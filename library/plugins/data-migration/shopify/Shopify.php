@@ -148,7 +148,7 @@ class Shopify extends DataMigrationBase
                 'shop_postalcode' => $seller->zipcode ?? '',
                 'shop_active' => 1,
                 'shop_cod_min_wallet_balance' => 0,
-                'shop_fulfillment_type' => Shipping::FULFILMENT_ALL,
+                'shop_fulfillment_type' => Shipping::FULFILMENT_SHIP_AND_PICKUP,
                 'shop_return_age' => 0,
                 'shop_cancellation_age' => 0,
                 'shop_seller_info' => $seller->description ?? '',

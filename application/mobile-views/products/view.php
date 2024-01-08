@@ -230,7 +230,7 @@ if (1 == $page) {
                 $fulfillmentLabel = Labels::getLabel('LBL_PICKUP_ONLY', $siteLangId);
                 $icon .= 'item_pickup_30x30.png';
                 break;
-            case Shipping::FULFILMENT_ALL:
+            case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                 $fulfillmentLabel = Labels::getLabel('LBL_SHIPPMENT_AND_PICKUP', $siteLangId);
                 $icon .= 'shipping_30x30.png';
                 break;

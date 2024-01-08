@@ -37,19 +37,24 @@ $btnSubmit->setFieldTagAttribute('class', "btn btn-brand btn-wide");
 $fld = $shopFrm->getField('shop_invoice_codes');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fld->addFieldTagAttribute('maxlength', Shop::GOVT_INFO_LEN);
+
+$displayMap = false;
+if ((FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0))  && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+    $displayMap = true;
+}
 ?>
 <div class="card-body ">
-    <?php echo $shopFrm->getFormHtml(); ?> 
-    <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0)  && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))  ) { ?>
+    <?php echo $shopFrm->getFormHtml(); ?>
+    <?php if (true == $displayMap) { ?>
         <div class="g-map" id="map" style="height:500px"></div>
     <?php } ?>
 </div>
-<?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) ) { ?>
+<?php if (true == $displayMap) { ?>
     <script>
         var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
         var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
-        $.getScript( "https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>", function( data, textStatus, jqxhr ) {
-            initMap(lat, lng);          
-        });      
+        $.getScript("https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>", function(data, textStatus, jqxhr) {
+            initMap(lat, lng);
+        });
     </script>
 <?php } ?>

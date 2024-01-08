@@ -61,7 +61,6 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_contact_person');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
-
 $fld = $frm->getField('shop_active');
 HtmlHelper::configureSwitchForCheckbox($fld);
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
@@ -80,8 +79,13 @@ if ($fld != null) {
 
 $formTitle = Labels::getLabel('LBL_SHOP_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
+
+$displayMap = false;
+if ((FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0))  && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+    $displayMap = true;
+}
 ?>
-<?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0)) { ?>
+<?php if (true == $displayMap) { ?>
     <script>
         $(document).ready(function() {
             var lat = $('#lat').val();

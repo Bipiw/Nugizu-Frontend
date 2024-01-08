@@ -3473,7 +3473,7 @@ class SellerController extends SellerBaseController
         $address = new Address(0, $this->siteLangId);
         $addresses = (is_array($shopDetails) && isset($shopDetails['shop_id'])) ? $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']) : '';
 
-        $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : Shipping::FULFILMENT_ALL;
+        $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : Shipping::FULFILMENT_SHIP_AND_PICKUP;
 
         $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO);

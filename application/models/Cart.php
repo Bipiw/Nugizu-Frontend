@@ -330,7 +330,7 @@ class Cart extends FatModel
                     $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                 }
 
-                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
+                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
                     unset($this->basketProducts[$key]);
                     continue;
                 }
@@ -497,7 +497,7 @@ class Cart extends FatModel
                         $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                     }
 
-                    if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL && $checkFulfilmentType) {
+                    if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL && $checkFulfilmentType) {
                         unset($this->products[$key]);
                         continue;
                     }
@@ -920,21 +920,21 @@ class Cart extends FatModel
 
             $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
-                if ($sellerProductRow['shop_fulfillment_type'] != Shipping::FULFILMENT_ALL) {
+                if ($sellerProductRow['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $sellerProductRow['shop_fulfillment_type'];
                     $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             } else {
                 $fulfillmentType = isset($sellerProductRow['product_fulfillment_type']) ? $sellerProductRow['product_fulfillment_type'] : Shipping::FULFILMENT_SHIP;
                 $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
-                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_ALL) {
+                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
                     $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             }
 
             if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
-                $fulfillmentType = Shipping::FULFILMENT_ALL;
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
             $sellerProductRows[$key]['fulfillment_type'] = $fulfillmentType;
             $sellerProductRows[$key]['quantity'] = $quantity;
@@ -2009,7 +2009,7 @@ class Cart extends FatModel
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
 
         foreach ($cartProducts as $val) {
-            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
+            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
                 continue;
             }
 

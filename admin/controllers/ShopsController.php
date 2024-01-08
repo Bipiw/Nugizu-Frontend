@@ -501,6 +501,7 @@ class ShopsController extends ListingBaseController
         $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO, [], Labels::getLabel('FRM_SELECT', $this->siteLangId));
         $fld->requirements()->setRequired(true);
+        
         $frm->addCheckBox(Labels::getLabel('FRM_STATUS', $this->siteLangId), 'shop_active', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
 
         $frm->addCheckBox(Labels::getLabel('FRM_FEATURED', $this->siteLangId), 'shop_featured', 1, array(), false, 0);

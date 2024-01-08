@@ -646,21 +646,21 @@ class ProductsController extends MyAppController
 
             $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
-                if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_ALL) {
+                if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $product['shop_fulfillment_type'];
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             } else {
                 $fulfillmentType = isset($product['product_fulfillment_type']) ? $product['product_fulfillment_type'] : Shipping::FULFILMENT_SHIP;
                 $product['selprod_fulfillment_type'] = $fulfillmentType;
-                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_ALL) {
+                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             }
 
             if ($product['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
-                $fulfillmentType = Shipping::FULFILMENT_ALL;
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
             $this->set('fulfillmentType', $fulfillmentType);

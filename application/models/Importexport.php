@@ -1622,7 +1622,7 @@ class Importexport extends ImportexportCommon
                         case Shipping::FULFILMENT_PICKUP:
                             $colValue = Labels::getLabel('LBL_PICKUP_ONLY', $langId);
                             break;
-                        case Shipping::FULFILMENT_ALL:
+                        case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                             $colValue = Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId);
                             break;
                         default:
@@ -2026,7 +2026,7 @@ class Importexport extends ImportexportCommon
                                     $colValue = Shipping::FULFILMENT_PICKUP;
                                     break;
                                 case Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId):
-                                    $colValue = Shipping::FULFILMENT_ALL;
+                                    $colValue = Shipping::FULFILMENT_SHIP_AND_PICKUP;
                                     break;
                                 default:
                                     $colValue = Shipping::FULFILMENT_SHIP;
@@ -3518,7 +3518,7 @@ class Importexport extends ImportexportCommon
                         case Shipping::FULFILMENT_PICKUP:
                             $colValue = Labels::getLabel('LBL_PICKUP_ONLY', $langId);
                             break;
-                        case Shipping::FULFILMENT_ALL:
+                        case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                             $colValue = Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId);
                             break;
                         default:
@@ -3665,7 +3665,7 @@ class Importexport extends ImportexportCommon
                                     $colValue = Shipping::FULFILMENT_PICKUP;
                                     break;
                                 case Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId):
-                                    $colValue = Shipping::FULFILMENT_ALL;
+                                    $colValue = Shipping::FULFILMENT_SHIP_AND_PICKUP;
                                     break;
                                 default:
                                     $colValue = Shipping::FULFILMENT_SHIP;

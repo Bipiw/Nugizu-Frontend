@@ -23,7 +23,7 @@ class Shipping
     private $shippingServicesArr = [];
     private $pluginData = [];
 
-    public const FULFILMENT_ALL = -1;
+    public const FULFILMENT_SHIP_AND_PICKUP = -1;
     public const FULFILMENT_PICKUP = 1;
     public const FULFILMENT_SHIP = 2;
 
@@ -84,7 +84,7 @@ class Shipping
                 break;
             default:
                 return [
-                    self::FULFILMENT_ALL => Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId),
+                    self::FULFILMENT_SHIP_AND_PICKUP => Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId),
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId),
                     self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
                 ];
@@ -183,18 +183,19 @@ class Shipping
      * getSellerProductShippingRates
      *
      * @param  array $selProdIdArr
-     * @param  int $countryId
-     * @param  int $stateId
+     * @param  array $shippingAddressDetail
+     * @param  array $productInfo
      * @return array
      */
 
-    public function getSellerProductShippingRates(array $selProdIdArr, int $countryId, int $stateId, array $productInfo = []): array
+    public function getSellerProductShippingRates(array $selProdIdArr, array $shippingAddressDetail, array $productInfo = []): array
     {
         if (empty($selProdIdArr)) {
             return [];
         }
 
-        $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
+        $countryId = isset($shippingAddressDetail['addr_country_id']) ? $shippingAddressDetail['addr_country_id'] : 0;
+        $stateId = isset($shippingAddressDetail['addr_state_id']) ? $shippingAddressDetail['addr_state_id'] : 0;
         $shippedByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
 
         $srch = new ProductSearch();
@@ -207,7 +208,7 @@ class Shipping
         $srch->joinShippingRates($this->langId);
         $srch->joinShippingLocations($countryId, $stateId, 0);
         $srch->addCondition('selprod_id', 'IN', $selProdIdArr);
-        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id'));
+        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id', 'shop_lat', 'shop_lng'));
         if (0 < $shippedByAdminOnly) {
             $srch->addFld('0 as shiippingBySeller');
         } else {
@@ -217,65 +218,118 @@ class Shipping
         $srch->addGroupBy('selprod_id');
         $srch->addGroupBy('shiprate_id');
         $srch->addOrder('shiprate_cost');
+        $srch->doNotCalculateRecords();
+
+        $res = [];
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $srchObj = clone $srch;
+            $srchObj->addCondition('shiprate_condition_type', '=', ShippingRate::CONDITION_TYPE_DISTANCE);
+            /* $srchObj->addCondition('shiprate_min_val', '<', $deliveryDistance);
+            $srchObj->addCondition('shiprate_max_val', '>', $deliveryDistance); */
+            $prodSrchRsObj = $srchObj->getResultSet();
+            while ($row = FatApp::getDb()->fetch($prodSrchRsObj)) {
+                $distance = 0;
+                if ($row['shiippingBySeller']) {
+                    $distance = $this->calculateDistance($row['shop_lat'], $row['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
+                } else {
+                    $distance = $this->calculateDistance(FatApp::getConfig('CONF_ADDRESS_LAT', FatUtility::VAR_FLOAT, 0), FatApp::getConfig('CONF_ADDRESS_LONG', FatUtility::VAR_FLOAT, 0), $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
+                }
+
+                if ($row['shiprate_min_val'] < $distance && $row['shiprate_max_val'] > $distance) {
+                    $res[] = $this->assignShippingRates($row, $productInfo);
+                }
+            }
+        }
+
+        $srch->addCondition('shiprate_condition_type', '!=', ShippingRate::CONDITION_TYPE_DISTANCE);
         //$srch->addOrder('shiprate_condition_type', 'desc');       
         $prodSrchRs = $srch->getResultSet();
         /*ToDo : Updated logic and fetch from query and also handle for states*/
-
-        $res = [];
         while ($row = FatApp::getDb()->fetch($prodSrchRs)) {
-            if ($row['shiploc_country_id'] == 0) {
-                continue;
-            }
-
-            if (0 < $row['shiippingBySeller']) {
-                $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
-            } else {
-                $row['shopAddress'] = $this->getShopAddress(0);
-            }
-
-            if (!empty($productInfo)) {
-                $product = $productInfo[$row['selprod_id']];
-                $shippedBy = -1; /*Shipped by admin */
-                $shippingLevel = self::LEVEL_PRODUCT;
-
-                if ($row['shiippingBySeller']) {
-                    $shippedBy = $product['shop_id'];
-                }
-
-                if ($row['shipprofile_default']) {
-                    $shippingLevel = self::LEVEL_ORDER;
-                    if ($row['shiippingBySeller']) {
-                        $shippingLevel = self::LEVEL_SHOP;
-                    }
-                }
-
-                $prodWeight = $product['product_weight'] * $product['quantity'];
-                $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
-                $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
-
-                $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
-
-                if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
-                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
-                        'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
-                        'selProdCombinedWeight' => $productWeightInOunce,
-                        'seleprodIds' => [$row['selprod_id']],
-                    ];
-                }
-
-                if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
-                    if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
-                        $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
-                        $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
-                        array_push($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'], $row['selprod_id']);
-                    }
-                }
-            }
-
-
-            $res[] = $row;
+            $res[] = $this->assignShippingRates($row, $productInfo);
         }
         return $res;
+    }
+
+    /* Method to check distance b/w 2 points(lat, long) */
+    public function calculateDistance($lat1, $lon1, $lat2, $lon2, $unit)
+    {
+        if ((($lat1 == $lat2) && ($lon1 == $lon2)) || empty($lat1) || empty($lat2)) {
+            return 0;
+        } else {
+            $theta = $lon1 - $lon2;
+            $dist = sin(deg2rad($lat1)) * sin(deg2rad($lat2)) +  cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * cos(deg2rad($theta));
+            $dist = acos($dist);
+            $dist = rad2deg($dist);
+            $miles = $dist * 60 * 1.1515;
+            $unit = strtoupper($unit);
+            if ($unit == "K") {
+                return ($miles * 1.609344);
+            } else if ($unit == "N") {
+                return ($miles * 0.8684);
+            } else {
+                return $miles;
+            }
+        }
+    }
+
+    private function assignShippingRates(array $row, array $productInfo)
+    {
+        $res = [];
+
+        if ($row['shiploc_country_id'] == 0) {
+            return $res;
+        }
+
+        $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
+
+        if (0 < $row['shiippingBySeller']) {
+            $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
+        } else {
+            $row['shopAddress'] = $this->getShopAddress(0);
+        }
+
+        if (!empty($productInfo)) {
+            $product = $productInfo[$row['selprod_id']];
+            $shippedBy = -1; /*Shipped by admin */
+            $shippingLevel = self::LEVEL_PRODUCT;
+
+            if ($row['shiippingBySeller']) {
+                $shippedBy = $product['shop_id'];
+            }
+
+            if ($row['shipprofile_default']) {
+                $shippingLevel = self::LEVEL_ORDER;
+                if ($row['shiippingBySeller']) {
+                    $shippingLevel = self::LEVEL_SHOP;
+                }
+            }
+
+            $prodWeight = $product['product_weight'] * $product['quantity'];
+            $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
+            $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
+
+            $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
+
+            if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
+                    'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
+                    'selProdCombinedWeight' => $productWeightInOunce,
+                    'seleprodIds' => [$row['selprod_id']],
+                ];
+            }
+
+            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
+                    array_push($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'], $row['selprod_id']);
+                }
+            }
+        }
+
+        return $row;
     }
 
     private function getShopAddress($shopId)
@@ -587,13 +641,10 @@ class Shipping
      */
     public function calculateCharges(array $physicalSelProdIdArr, array $shippingAddressDetail, array $productInfo): array
     {
-        $shipToCountryId = isset($shippingAddressDetail['addr_country_id']) ? $shippingAddressDetail['addr_country_id'] : 0;
-
-        $shipToStateId = isset($shippingAddressDetail['addr_state_id']) ? $shippingAddressDetail['addr_state_id'] : 0;
 
         $this->fetchShippingRatesFromApi($shippingAddressDetail, $productInfo, $physicalSelProdIdArr);
         if (count($physicalSelProdIdArr)) {
-            $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shipToCountryId, $shipToStateId, $productInfo);
+            $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo);
             if (!empty($this->selProdShipRates)) {
                 $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr);
             }
