@@ -3479,6 +3479,14 @@ class SellerController extends SellerBaseController
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO);
         $fld->requirements()->setRequired();
 
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
+            $fld->requirements()->setInt();
+            $fld->requirements()->setPositive();
+
+            $frm->addCheckBox(Labels::getLabel('FRM_BROADCAST_ORDERS', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+        }
+
         $pluginObj = new Plugin();
         $sellerPluginObj = new SellerPlugin(0, $shopUserId);
         if (0 === FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && ($pluginObj->getDefaultPluginData(Plugin::TYPE_SHIPPING_SERVICES, 'plugin_active') || $sellerPluginObj->getDefaultPluginData(Plugin::TYPE_SHIPPING_SERVICES, 'pu_active'))) {

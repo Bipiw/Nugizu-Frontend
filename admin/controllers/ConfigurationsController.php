@@ -1619,6 +1619,13 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_DISTANCE_BASED_SHIPPING", $langId), 'CONF_DISTANCE_SHIPPING_ENABLE', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld);
 
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS', 10);
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_NOTE:_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY", $langId) . '.</span>';
+                $fld->requirements()->setInt();
+
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+
                 $fld = $frm->addHtmlEditor(Labels::getLabel('FRM_MAINTENANCE_TEXT', $this->siteLangId), 'CONF_MAINTENANCE_TEXT_' . $langId);
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->requirements()->setRequired(true);

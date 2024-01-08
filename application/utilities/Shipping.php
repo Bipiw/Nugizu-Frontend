@@ -26,6 +26,7 @@ class Shipping
     public const FULFILMENT_SHIP_AND_PICKUP = -1;
     public const FULFILMENT_PICKUP = 1;
     public const FULFILMENT_SHIP = 2;
+    public const FULFILMENT_INSTANT = 3;
 
     /**
      * __construct
@@ -71,25 +72,37 @@ class Shipping
      */
     public static function getFulFillmentArr(int $langId, int $fulFillmentType = -1): array
     {
+        $arr = [];
         switch ($fulFillmentType) {
             case self::FULFILMENT_SHIP:
-                return [
+                $arr =  [
                     self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
                 ];
                 break;
             case self::FULFILMENT_PICKUP:
-                return [
+                $arr = [
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId)
                 ];
                 break;
+            case self::FULFILMENT_INSTANT:
+                $arr =  [
+                    self::FULFILMENT_INSTANT => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
+                ];
+                break;
             default:
-                return [
+                $arr = [
                     self::FULFILMENT_SHIP_AND_PICKUP => Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId),
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId),
-                    self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
+                    self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId),
+                    self::FULFILMENT_INSTANT => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId),
                 ];
                 break;
         }
+
+        if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && isset($arr[self::FULFILMENT_INSTANT])) {
+            unset($arr[self::FULFILMENT_INSTANT]);
+        }
+        return $arr;
     }
 
     /**
