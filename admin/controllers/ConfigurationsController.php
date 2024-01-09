@@ -1624,6 +1624,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->requirements()->setInt();
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_SINGLE_SELLER_CART", $langId), 'CONF_SINGLE_SELLER_CART', 1, array(), false, 0);
 

@@ -40,7 +40,7 @@ if ($recordId < 1 || empty($attachedFiles)) {;
 }
 $htmlFld = $frm->getField('add_remove_document');
 $htmlFld->developerTags['colWidthValues'] = [null, '2', null, null];
-$htmlFld->value = '<button class="add_document btn btn-brand" onclick="addDocument(this, \'1\');"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#plus"></use></svg></button>';
+$htmlFld->value = '<button class="add_document btn-sm btn-brand" onclick="addDocument(this, \'1\');"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add"></use></svg></button>';
 
 $formTitle = Labels::getLabel('LBL_SHIPPING_COMPANY_USER_SETUP', $siteLangId);
 $recordId = $recordId ?? 0;
@@ -123,7 +123,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
             fileDv = 12;
         }
 
-        $('<div class="row"><div class="col-md-' + fileDv + '"><div class="field-set"><div class="caption-wraper"><label class= "field_label"> </label></div> <div class="field-wraper"><div class="field_cover"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="remove_document btn btn-brand btn-icon"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#minus"></use></svg></button></div></div></div></div></div></div>').insertAfter($(ob).closest('.row'));
+        $('<div class="row"><div class="col-md-' + fileDv + '"><div class="field-set"><div class="caption-wraper"><label class= "field_label"> </label></div> <div class="field-wraper"><div class="field_cover"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="remove_document btn-sm btn-brand btn-icon"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#delete"></use></svg></button></div></div></div></div></div></div>').insertAfter($(ob).closest('.row'));
     };
     /* select2('user_parent', fcom.makeUrl('Users', 'autoComplete'), {
                     joinShop: 1,
