@@ -660,6 +660,11 @@ var marker;
 var geocoder;
 var infowindow;
 // Initialize the map.
+
+function loadMap() {
+    /* Not required. */
+}
+
 function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
     var lat = parseFloat(lat);
     var lng = parseFloat(lng);
@@ -695,34 +700,69 @@ function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
         );
     });
 
-    document.getElementById('postal_code').addEventListener('blur', function () {
-        var sel = document.getElementById('shop_country_code');
-        var country = sel.options[sel.selectedIndex].text;
+    if (0 == lat && 0 == lng) {
+        addressStr = '';
+        if ($('.addrLine1Js').length && '' != $('.addrLine1Js').val()) {
+            addressStr = $('.addrLine1Js').val();
+        }
 
-        var sel = document.getElementById('shop_state');
-        var state = sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '';
+        if ($('.addrLine2Js').length && '' != $('.addrLine2Js').val()) {
+            addressStr += ', ' + $('.addrLine2Js').val();
+        }
 
-        var postalCode = document.getElementById('postal_code').value;
-        geocodeAddress(geocoder, map, infowindow, { 'address': `${state} ${postalCode}, ${country}` });
-    });
+        if ($('.addrCityJs').length && '' != $('.addrCityJs').val()) {
+            addressStr += ', ' + $('.addrCityJs').val();
+        }
 
-    document.getElementById('shop_state').addEventListener('change', function () {
-        var sel = document.getElementById('shop_country_code');
-        var country = sel.options[sel.selectedIndex].text;
+        if ($('.addrStateJs').length && '' != $('.addrStateJs').val()) {
+            addressStr += ', ' + $(".addrStateJs option:selected").text();
+        }
 
-        var sel = document.getElementById('shop_state');
-        var state = sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text + ',' : '';
-        geocodeAddress(geocoder, map, infowindow, { 'address': `${state} ${country}` });
-    });
+        if ($('.addrPostCodeJs').length && '' != $('.addrPostCodeJs').val()) {
+            addressStr += ', ' + $('.addrPostCodeJs').val();
+        }
 
-    document.getElementById('shop_country_code').addEventListener('change', function () {
-        var sel = document.getElementById('shop_country_code');
-        var country = sel.options[sel.selectedIndex].text;
-        geocodeAddress(geocoder, map, infowindow, { 'address': country });
-    });
+        if ($('.addrCountryJs').length && '' != $('.addrCountryJs').val()) {
+            addressStr += ', ' + $(".addrCountryJs option:selected").text();
+        }
+        addressStr = addressStr.replace(', ', '');
+        geocodeAddress(geocoder, map, infowindow, { 'address': `${addressStr}` }, true);
+    }
+
+    if (null != document.getElementById('postal_code')) {
+        document.getElementById('postal_code').addEventListener('blur', function () {
+            var sel = document.getElementById('shop_country_code');
+            var country = sel.options[sel.selectedIndex].text;
+
+            var sel = document.getElementById('shop_state');
+            var state = sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '';
+
+            var postalCode = document.getElementById('postal_code').value;
+            geocodeAddress(geocoder, map, infowindow, { 'address': `${state} ${postalCode}, ${country}` });
+        });
+    }
+
+    if (null != document.getElementById('shop_state')) {
+        document.getElementById('shop_state').addEventListener('change', function () {
+            var sel = document.getElementById('shop_country_code');
+            var country = sel.options[sel.selectedIndex].text;
+
+            var sel = document.getElementById('shop_state');
+            var state = sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text + ',' : '';
+            geocodeAddress(geocoder, map, infowindow, { 'address': `${state} ${country}` });
+        });
+    }
+
+    if (null != document.getElementById('shop_country_code')) {
+        document.getElementById('shop_country_code').addEventListener('change', function () {
+            var sel = document.getElementById('shop_country_code');
+            var country = sel.options[sel.selectedIndex].text;
+            geocodeAddress(geocoder, map, infowindow, { 'address': country });
+        });
+    }
 }
 
-function geocodeAddress(geocoder, resultsMap, infowindow, address) {
+function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly = false) {
     geocoder.geocode(address, function (results, status) {
         if (status === google.maps.GeocoderStatus.OK) {
             resultsMap.setCenter(results[0].geometry.location);
@@ -734,7 +774,14 @@ function geocodeAddress(geocoder, resultsMap, infowindow, address) {
                 position: results[0].geometry.location,
                 draggable: true
             });
-            geocodeSetData(results);
+
+            if (setLatLngOnly) {
+                if (null != document.getElementById("lat") && null != document.getElementById("lng")) {
+                    document.getElementById('lat').value = marker.getPosition().lat();
+                    document.getElementById('lng').value = marker.getPosition().lng();
+                }
+            }
+
             google.maps.event.addListener(marker, 'dragend', function () {
                 geocoder.geocode({ 'latLng': marker.getPosition() }, function (results, status) {
                     if (status == google.maps.GeocoderStatus.OK) {
@@ -767,7 +814,6 @@ function geocodeSetData(results) {
             for (var i = 0; i < addressComponents.length; i++) {
                 var key = address_components[i].types[0];
                 var value = address_components[i].long_name;
-                data[key] = value;
                 if ('country' == key) {
                     data['country_code'] = address_components[i].short_name;
                     data['country'] = value;
@@ -776,11 +822,13 @@ function geocodeSetData(results) {
                     data['state'] = value;
                 } else if ('administrative_area_level_2' == key) {
                     data['city'] = value;
+                } else {
+                    data[key] = value;
                 }
             }
         }
-        $('#postal_code').val(data.postal_code);
 
+        $('#postal_code').val(data.postal_code);
         if ($('#shop_country_code').find("option[value='" + data.country_code + "']").length) {
             var state = $('#shop_state').val() != '' ? $('#shop_state').val() : 0;
             if (undefined != data.state_code) {
@@ -792,6 +840,81 @@ function geocodeSetData(results) {
                 });
             }
             getStatesByCountryCode(data.country_code, state, '#shop_state', 'state_code');
+        }
+
+        if ($('.addrLine1Js').length) {
+            var line1 = '';
+            if ('undefined' != typeof data.plus_code) {
+                line1 += data.plus_code + ', ';
+            }            
+            if ('undefined' != typeof data.street_number) {
+                line1 += data.street_number + ', ';
+            }
+            if ('undefined' != typeof data.route) {
+                line1 += data.route + ', ';
+            }
+            if ('undefined' != typeof data.premise) {
+                line1 += data.premise + ', ';
+            }
+            if ('undefined' != typeof data.subpremise) {
+                line1 += data.subpremise + ', ';
+            }
+            if ('undefined' != typeof data.political) {
+                line1 += data.political + ', ';
+            }            
+            line1 = line1.replace(/, $/, '');
+            $('.addrLine1Js').val(line1);
+        }
+
+        if ($('.addrLine2Js').length) {
+            var line2 = '';
+            if ('undefined' != typeof data.locality) {
+                line2 += data.locality + ', ';
+            }
+            if ('undefined' != typeof data.neighborhood) {
+                line2 += data.neighborhood + ', ';
+            }
+            if ('undefined' != typeof data.administrative_area_level_3) {
+                line2 += data.administrative_area_level_3 + ', ';
+            }
+            line2 = line2.replace(/, $/, '');
+            $('.addrLine2Js').val(line2);
+        }
+
+        if ($('.addrCityJs').length) {
+            var city = data.city;
+            if ('undefined' != typeof data.locality && 'undefined' == typeof city) {
+                city = data.locality;
+            }
+            $('.addrCityJs').val(city);
+        }
+
+        if ($('.addrCountryJs').length) {
+            $('.addrCountryJs option').each(function () {
+                if (this.text.toLowerCase() == data.country.toLowerCase()) {
+                    $('.addrCountryJs option:selected').removeAttr('selected');
+                    $(this).attr('selected', 'selected');
+
+                    if ($('.addrStateJs').length) {
+                        $('.addrStateJs option:selected').removeAttr('selected');
+                        var state = $('.addrStateJs').val() != '' ? $('.addrStateJs').val() : 0;
+                        if (undefined != data.state_code) {
+                            $('.addrStateJs option').each(function () {
+                                if ($(this).val() == data.state_code || this.text == data.state || this.text == data.locality) {
+                                    state = $(this).val();
+                                    return false;
+                                }
+                            });
+                        }
+                        getStatesByCountryCode(data.country_code, state, '.addrStateJs', 'state_id');
+                    }
+                    return false;
+                }
+            });
+        }
+
+        if ($('.addrPostCodeJs').length) {
+            $('.addrPostCodeJs').val(data.postal_code);
         }
     }
 }
