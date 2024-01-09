@@ -23,9 +23,9 @@ if (!$userActiveTab) {
 <footer class="footer">
     <div class="copyright">
         <p class="copyright-txt">
-            <?php 
+            <?php
             $str =  CommonHelper::getTechPartner(true);
-            $includeVesion = !empty($str) ? true:false;
+            $includeVesion = !empty($str) ? true : false;
             echo CommonHelper::getCopyRight($siteLangId, true, $includeVesion); ?>
         </p>
         <p class="version">
@@ -122,6 +122,12 @@ if (!$userActiveTab) {
         </div>
     </div>
 </div>
+
+<?php $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
+if (!empty($mapApiKey)) { ?>
+    <script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&callback=loadMap"></script>
+<?php } ?>
+
 <?php
 include(CONF_THEME_PATH . '_partial/footer-part/offcanvas-elements.php'); ?>
 </body>
