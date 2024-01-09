@@ -42,8 +42,8 @@ class ShippingCompanyUsersController extends ListingBaseController
         $this->set("frmSearch", $frmSearch);
         $this->getListingData();
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_USERNAME', $this->siteLangId));
-
-        $this->_template->addJs(array('shipping-company-users/page-js/index.js'));
+        $this->_template->addCss(array('css/select2.min.css'));
+        $this->_template->addJs(array('js/select2.js', 'shipping-company-users/page-js/index.js'));
         $this->_template->render(true, true, '_partial/listing/index.php');
     }
 
@@ -133,9 +133,10 @@ class ShippingCompanyUsersController extends ListingBaseController
 
         $fldUserType = $frm->getField('user_type');
         $fldUserType->value = User::USER_TYPE_SHIPPING_COMPANY;
-
+        $data = $attachedFiles = [];
         if (0 < $recordId) {
             $userObj = new User($recordId);
+            // $sellerId = $userObj->getAttributesById($recordId, 'user_parent');
             $srch = $userObj->getUserSearchObj();
             $srch->addMultipleFields(array('u.*'));
             $srch->doNotCalculateRecords();
@@ -145,10 +146,20 @@ class ShippingCompanyUsersController extends ListingBaseController
             if ($data === false) {
                 LibHelper::exitWithError($this->str_invalid_request, true);
             }
+            /* $fldSeller = $frm->getField('user_parent');
+            
+            if (0 < $sellerId) {
+                $userShopName = User::getUserShopName($sellerId, $this->siteLangId);
+                $fldSeller->options = [$sellerId => $userShopName['user_name'] . ' (' . $userShopName['shop_name'] . ')'];
+            } else {
+                $fldSeller->options = [0 => Labels::getLabel('FRM_ADMIN', $this->siteLangId)];
+            } */
+            $attachedFiles = $userObj->getShippingUserReqDocuments($this->siteLangId);
             $stateId = $data['user_state_id'];
             $frm->fill($data);
         }
         $this->set('includeTabs', false);
+        $this->set('attachedFiles', $attachedFiles);
         $this->set('languages', []);
         $this->set('stateId', $stateId ?? 0);
         $this->set('recordId', $recordId);
@@ -169,12 +180,33 @@ class ShippingCompanyUsersController extends ListingBaseController
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
 
+        $post['files'] = [];
+        if (
+            isset($_FILES['user_documents_upload'])
+            && ((isset($_FILES['user_documents_upload']['name']) && count(array_filter($_FILES['user_documents_upload']['name'])) > 0))
+        ) {
+            $totalFileSize = array_sum($_FILES['user_documents_upload']['size']);
+            $maxUploadLimit = CommonHelper::getMaxfileUploadSize();
+            if ($totalFileSize > $maxUploadLimit) {
+                $msg = CommonHelper::replaceStringData(
+                    Labels::getLabel('ERR_File_size_exceed_than_limit_{sizelimit}', $this->siteLangId),
+                    [
+                        '{sizelimit}' => Common::formatSizeUnits($maxUploadLimit)
+                    ]
+                );
+                FatUtility::dieJsonError($msg);
+            }
+
+            $post['files'] = $_FILES;
+        }
+
         $post['user_is_shipping_company'] = 1;
         $post['user_is_supplier'] = 0;
         $post['user_is_buyer'] = 0;
         $post['user_is_advertiser'] = 0;
         $post['user_is_affiliate'] = 0;
         $post['user_preferred_dashboard'] = 1;
+        // $post['user_parent'] = FatApp::getPostedData('user_parent', FatUtility::VAR_INT, 0);
         $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         $user_id = FatApp::getPostedData('user_id', FatUtility::VAR_INT, 0);
         $userObj = new User($user_id);
@@ -193,10 +225,71 @@ class ShippingCompanyUsersController extends ListingBaseController
                 LibHelper::exitWithError(Labels::getLabel("ERR_LOGIN_CREDENTIALS_COULD_NOT_BE_SET", $this->siteLangId), true);
             }
         }
+
+        if (count($post['files']) > 0) {
+            if ($userObj->uploadDocuments($user_id, $post['files']) === false) {
+                FatApp::getDB()->rollbackTransaction();
+                LibHelper::exitWithError($userObj->getError(), true);
+            }
+        }
         FatApp::getDB()->commitTransaction();
         $this->set('msg', Labels::getLabel("MSG_SETUP_SUCCESSFUL", $this->siteLangId));
         $this->set('userId', $user_id);
         $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function downloadAttachment($afileId)
+    {
+        $this->objPrivilege->canEditShippingCompanyUsers();
+
+        $afileId = FatUtility::int($afileId);
+
+        if (1 > $afileId) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
+        $file = AttachedFile::getAttributesById($afileId);
+
+        if (false == $file) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
+        $image_name = isset($file['afile_physical_path']) ? $file['afile_physical_path'] : '';
+        AttachedFile::downloadAttachment($image_name, $file['afile_name']);
+    }
+
+    public function removeAttachment($afileId)
+    {
+        $this->objPrivilege->canEditShippingCompanyUsers();
+
+        $afileId = FatUtility::int($afileId);
+
+        if (1 > $afileId) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
+        $file = AttachedFile::getAttributesById($afileId, ['afile_id', 'afile_physical_path']);
+
+        if (!$file) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
+        $db = FatApp::getDb();
+        $where = [
+            'smt' => 'afile_id = ?',
+            'vals' => [$afileId]
+        ];
+        if (!$db->deleteRecords(AttachedFile::DB_TBL, $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+
+        $path = CONF_UPLOADS_PATH;
+        if (file_exists($path . $file['afile_physical_path'])) {
+            unlink($path . $file['afile_physical_path']);
+        }
+
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_File_Removed_Successfully', $this->siteLangId));
     }
 
     public function updateStatus()
@@ -261,6 +354,8 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fld1->setUnique('tbl_user_credentials', 'credential_username', 'credential_user_id', 'user_id', 'user_id');
         $frm->addRequiredField(Labels::getLabel('FRM_CUSTOMER_NAME', $this->siteLangId), 'user_name');
         
+
+        // $frm->addSelectBox(Labels::getLabel('FRM_SELLER', $this->siteLangId), 'user_parent', [], '', ['id' => 'user_parent'], Labels::getLabel('FRM_ADMIN', $this->siteLangId));
         $frm->addDateField(Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'user_dob', '', array('placeholder' => Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'field--calender'));
         $frm->addHiddenField('', 'user_phone_dcode');
 
@@ -284,6 +379,9 @@ class ShippingCompanyUsersController extends ListingBaseController
                 $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url');
                 break;
         }
+        $fld = $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD_FILE', $this->siteLangId), 'user_documents_upload[]');
+        $fld->requirements()->setRequired(false);
+        $frm->addHtml('', 'add_remove_document', '');
         return $frm;
     }
 

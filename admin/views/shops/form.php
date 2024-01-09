@@ -61,15 +61,17 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_contact_person');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
-$fld = $frm->getField('shop_delivery_radius');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+    $fld = $frm->getField('shop_delivery_radius');
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+
+    $fld = $frm->getField('shop_order_broadcasting');
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+    $fld->developerTags['noCaptionTag'] = true;
+}
 
 $fld = $frm->getField('shop_active');
-HtmlHelper::configureSwitchForCheckbox($fld);
-$fld->developerTags['colWidthValues'] = [null, '12', null, null];
-$fld->developerTags['noCaptionTag'] = true;
-
-$fld = $frm->getField('shop_order_broadcasting');
 HtmlHelper::configureSwitchForCheckbox($fld);
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fld->developerTags['noCaptionTag'] = true;

@@ -567,6 +567,29 @@ class User extends MyAppModel
         return $srch;
     }
 
+    public function getShippingUserReqDocuments(int $langId)
+    {
+        $userId = $this->getMainTableRecordId();
+        if (1 > $userId) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $langId);
+            return false;
+        }
+        $srch = AttachedFile::getSearchObject();
+        $srch->doNotCalculateRecords();
+        $srch->addCondition('afile_record_id', '=', $userId);
+        $srch->addCondition('afile_type', '=', AttachedFile::FILETYPE_SHIPPING_COMPANY_USER_DOCUMENT);
+        $srch->addMultipleFields(
+            [
+                'afile_id',
+                'afile_physical_path',
+                'afile_name',
+                'afile_record_subid'
+            ]
+        );
+
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
     public function getUserInfo($attr = null, $isActive = true, $isVerified = true, $joinUserCredentials = false)
     {
         if (($this->mainTableRecordId < 1)) {
@@ -1450,6 +1473,22 @@ class User extends MyAppModel
         return true;
     }
 
+    public function uploadDocuments($userId, $documents)
+    {
+        if (1 > $userId) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST_USER_NOT_INITIALIZED', $this->commonLangId);
+            return false;
+        }
+
+        for ($i = 0; $i < count($documents['user_documents_upload']['name']); $i++) {
+            $fileHandlerObj = new AttachedFile();
+            if (!$res = $fileHandlerObj->saveAttachment($documents['user_documents_upload']['tmp_name'][$i], AttachedFile::FILETYPE_SHIPPING_COMPANY_USER_DOCUMENT, $userId, substr(time(), 0, 5) . $i, $documents['user_documents_upload']['name'][$i])) {
+                $this->error = $fileHandlerObj->getError();
+                return false;
+            }
+        }
+        return true;
+    }
     public function setUserInfo($data = array())
     {
         if (empty($data)) {
