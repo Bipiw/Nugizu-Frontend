@@ -47,3 +47,8 @@ ALTER TABLE `tbl_shipping_users_fee`
 
 ALTER TABLE `tbl_shipping_users_fee`
   MODIFY `suserfee_id` int NOT NULL AUTO_INCREMENT;
+ALTER TABLE `tbl_shops` ADD `shop_delivery_radius` INT NOT NULL AFTER `shop_lng`;
+ALTER TABLE `tbl_shop_specifics` ADD `shop_order_broadcasting` TINYINT(4) NOT NULL AFTER `shop_use_manual_shipping_rates`;
+ALTER TABLE `tbl_shops` ADD `shop_instant_delivery` TINYINT(4) NOT NULL AFTER `shop_fulfillment_type`;
+ALTER TABLE `tbl_products` ADD `product_instant_delivery` TINYINT(4) NOT NULL AFTER `product_fulfillment_type`;
+ALTER TABLE `tbl_seller_products` ADD `selprod_instant_delivery` TINYINT(4) NOT NULL AFTER `selprod_fulfillment_type`;

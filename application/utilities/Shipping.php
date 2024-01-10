@@ -26,8 +26,6 @@ class Shipping
     public const FULFILMENT_SHIP_AND_PICKUP = -1;
     public const FULFILMENT_PICKUP = 1;
     public const FULFILMENT_SHIP = 2;
-    public const FULFILMENT_INSTANT = 3;
-
     /**
      * __construct
      *
@@ -84,24 +82,15 @@ class Shipping
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId)
                 ];
                 break;
-            case self::FULFILMENT_INSTANT:
-                $arr =  [
-                    self::FULFILMENT_INSTANT => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
-                ];
-                break;
             default:
                 $arr = [
                     self::FULFILMENT_SHIP_AND_PICKUP => Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId),
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId),
-                    self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId),
-                    self::FULFILMENT_INSTANT => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId),
+                    self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
                 ];
                 break;
         }
 
-        if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && isset($arr[self::FULFILMENT_INSTANT])) {
-            unset($arr[self::FULFILMENT_INSTANT]);
-        }
         return $arr;
     }
 
@@ -241,16 +230,15 @@ class Shipping
             /* $srchObj->addCondition('shiprate_min_val', '<', $deliveryDistance);
             $srchObj->addCondition('shiprate_max_val', '>', $deliveryDistance); */
             $prodSrchRsObj = $srchObj->getResultSet();
-            while ($row = FatApp::getDb()->fetch($prodSrchRsObj)) {
-                $distance = 0;
-                if ($row['shiippingBySeller']) {
-                    $distance = $this->calculateDistance($row['shop_lat'], $row['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
-                } else {
-                    $distance = $this->calculateDistance(FatApp::getConfig('CONF_ADDRESS_LAT', FatUtility::VAR_FLOAT, 0), FatApp::getConfig('CONF_ADDRESS_LONG', FatUtility::VAR_FLOAT, 0), $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
-                }
+            while ($rows = FatApp::getDb()->fetch($prodSrchRsObj)) {
+                $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
 
-                if ($row['shiprate_min_val'] < $distance && $row['shiprate_max_val'] > $distance) {
-                    $res[] = $this->assignShippingRates($row, $productInfo);
+                if ($rows['shiprate_min_val'] < $distance && $rows['shiprate_max_val'] > $distance) {
+                    $arr = $this->assignShippingRates($rows, $productInfo);
+                    if (empty($arr)) {
+                        continue;
+                    }
+                    $res[] = $arr;
                 }
             }
         }
@@ -260,7 +248,11 @@ class Shipping
         $prodSrchRs = $srch->getResultSet();
         /*ToDo : Updated logic and fetch from query and also handle for states*/
         while ($row = FatApp::getDb()->fetch($prodSrchRs)) {
-            $res[] = $this->assignShippingRates($row, $productInfo);
+            $arr = $this->assignShippingRates($row, $productInfo);
+            if (empty($arr)) {
+                continue;
+            }
+            $res[] = $arr;
         }
         return $res;
     }
@@ -289,10 +281,8 @@ class Shipping
 
     private function assignShippingRates(array $row, array $productInfo)
     {
-        $res = [];
-
         if ($row['shiploc_country_id'] == 0) {
-            return $res;
+            return [];
         }
 
         $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
@@ -381,6 +371,18 @@ class Shipping
 
             if (0 < FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $isProductShippedBySeller = 0;
+            }
+
+            if ($product['product_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
+                if ($product['shop_instant_delivery'] > 0) {
+                    continue;
+                }
+
+                if (!$isProductShippedBySeller) {
+                    if ($product['product_instant_delivery'] > 0 || $product['selprod_instant_delivery'] > 0) {
+                        continue;
+                    }
+                }
             }
 
             $useManualShipping = FatApp::getConfig('CONF_MANUAL_SHIPPING_RATES_ADMIN', FatUtility::VAR_INT, 0);
@@ -564,7 +566,6 @@ class Shipping
     private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr): bool
     {
         $counter = [];
-
         foreach ($this->selProdShipRates as $rateId => $rates) {
             if (!empty($this->systemRatesToFetchSelprodIds) && !in_array($rates['selprod_id'], $this->systemRatesToFetchSelprodIds)) {
                 continue;
@@ -584,7 +585,6 @@ class Shipping
                     $shippingLevel = self::LEVEL_SHOP;
                 }
             }
-
             $shippingCost = [
                 'id' => $rates['shiprate_id'],
                 'code' => $rates['selprod_id'],
@@ -639,7 +639,6 @@ class Shipping
             }
             $this->shippedByArr[$shippedBy][$shippingLevel]['pickup_options'] = [];
         }
-
         // $this->setCombinedCharges();
         return true;
     }
