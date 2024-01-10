@@ -29,4 +29,23 @@ CREATE TABLE `tbl_calculative_data` (
     PRIMARY KEY (`cd_key`)
 ) ENGINE = InnoDB;
 
+-- Distance based shipping
+
+CREATE TABLE `tbl_shipping_users_fee` (
+  `suserfee_id` int NOT NULL,
+  `suserfee_shop_id` int NOT NULL,
+  `suserfee_user_id` int NOT NULL,
+  `suserfee_min_amount` int NOT NULL,
+  `suserfee_percentage` int NOT NULL,
+  `suserfee_added_on` datetime NOT NULL,
+  `suserfee_updated_on` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+ALTER TABLE `tbl_shipping_users_fee`
+  ADD PRIMARY KEY (`suserfee_id`),
+  ADD UNIQUE KEY `suserfee_shop_id` (`suserfee_shop_id`,`suserfee_user_id`);
+
+ALTER TABLE `tbl_shipping_users_fee`
+  MODIFY `suserfee_id` int NOT NULL AUTO_INCREMENT;
+
 ALTER TABLE `tbl_users` ADD `user_lat` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL AFTER `user_city`, ADD `user_lng` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL AFTER `user_lat`;

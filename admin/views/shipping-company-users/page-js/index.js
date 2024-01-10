@@ -53,9 +53,41 @@ var defaultController = controllerName;
         if (!$(frm).validate()) {
             return;
         }
+
+        var data = new FormData();
+        data.append('fIsAjax', 1);
+        $(frm).find('select,input[type=hidden],input[type=text]').each(function () {
+            data.append(this.name, $(this).val());
+        });
+
+        $(frm).find('input[type=file]').each(function (i, v) {
+            data.append(v.name, v.files[0]);
+        });
         $.ykmodal(fcom.getLoader());
-        var data = fcom.frmData(frm);
-        fcom.ajax(fcom.makeUrl(controllerName, 'setup'), data, function (res) {
+        $.ajax({
+            url: fcom.makeUrl(controllerName, 'setup'),
+            type: "POST",
+            data: data,
+            dataType: "json",
+            processData: false,
+            contentType: false,
+            success: function (t) {
+                fcom.removeLoader();
+                if (t.status == 0) {
+                    fcom.displayErrorMessage(t.msg);
+                    return;
+                }
+                fcom.displaySuccessMessage(t.msg);
+                reloadList();
+                $.ykmodal.close();
+                controllerName = defaultController;
+                return;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert("Error Occurred.");
+            }
+        });
+        /* fcom.ajax(fcom.makeUrl(controllerName, 'setup'), data, function (res) {
             $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading');
             fcom.removeLoader();
             var t = JSON.parse(res);
@@ -71,7 +103,22 @@ var defaultController = controllerName;
             }
             controllerName = defaultController;
             return;
+        }); */
+    };
+
+    removeAttachment = function (id, index) {
+        if (!confirm(langLbl.confirmDelete)) {
+            return;
+        }
+    
+        fcom.updateWithAjax(fcom.makeUrl('ShippingCompanyUsers', 'removeAttachment', [id]), '', function (res) {
+            fcom.displaySuccessMessage(res.msg);
+            $('.file_' + index).remove();
         });
+    };
+
+    getCurrentFrmLangId = function () {
+        return $("#addProductfrm [name='lang_id']").val();
     };
 
     goToTransactionPage = function (page) {

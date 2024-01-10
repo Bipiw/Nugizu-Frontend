@@ -18,6 +18,21 @@ $otherButtons = [];
 
 $fld = $frm->getField('user_order_tracking_url');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+$fldDocument = $frm->getField('user_documents_upload[]');
+$fldDocument->developerTags['colWidthValues'] = [null, '12', null, null];
+$fldDocument->developerTags['fldWidthValues'] = ['input-group', '', '', ''];
+if ($recordId < 1 || empty($attachedFiles)) {;
+    $fldDocument->requirements()->setRequired(true);
+}
+
+$fldDocument->htmlAfterField = '<button class="btn btn-brand" onclick="addDocument(this, \'1\');" type="button"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add"></use></svg></button>';
+$fldDocument->setWrapperAttribute('class', 'documentElementsJs');
+
+if (count($attachedFiles) > 0) {
+    $frm->addHtml('', 'attached-files', $this->includeTemplate('shipping-company-users/attached-files.php', $this->variables, false, true));
+    $fld = $frm->getField('attached-files');
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+}
 
 $formTitle = Labels::getLabel('LBL_SHIPPING_COMPANY_USER_SETUP', $siteLangId);
 
@@ -35,5 +50,25 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         /* $('.user_dob_js').datepicker('option', {
             maxDate: new Date()
         }); */
+        $(document).on('click', '.removeDocumentJs', function() {
+            $(this).closest('.documentElementJs').remove();
+        });
     });
+    var langId = getCurrentFrmLangId();
+    addDocument = function(ob, reqFrom = '') {
+        var fileDv = 6;
+        var required = 'data-fatreq="{&quot;required&quot;:true}"';
+        if (reqFrom == '1') {
+            fileDv = 12;
+        }
+        var htm = '<div class="col-md-' + fileDv + ' documentElementJs"><div class="form-group"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="btn btn-brand removeDocumentJs" type="button"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#delete"></use></svg></button></div></div></div>';
+        $(htm).insertAfter('.documentElementsJs');
+    };
+    /* select2('user_parent', fcom.makeUrl('Users', 'autoComplete'), {
+                    joinShop: 1,
+                    user_is_supplier: 1,
+                    langId
+                }, function(e) {
+                    // getShippingProfileOptions(e.params.args.data.id)
+                }); */
 </script>
