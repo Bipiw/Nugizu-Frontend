@@ -1,5 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+$colWidthValuesDefault = 6;
 
+$frm->setFormTagAttribute('data-onclear', "editRecord(" . $recordId . ", false, 'modal-dialog-vertical-md')");
 if ($recordId > 0) {
     $fld_credential_username = $frm->getField('credential_username');
     $fld_credential_username->setFieldTagAttribute('disabled', 'disabled');
@@ -14,26 +16,17 @@ $stateFld = $frm->getField('user_state_id');
 $stateFld->setFieldTagAttribute('id', 'user_state_id');
 $otherButtons = [];
 
-$fld = $frm->getField('credential_username');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('user_name');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('user_dob');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('user_phone');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('credential_email');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('user_country_id');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('user_state_id');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('user_city');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('user_order_tracking_url');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
 $formTitle = Labels::getLabel('LBL_SHIPPING_COMPANY_USER_SETUP', $siteLangId);
+
+if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+    $frm->addHtml('', 'g-map', $this->includeTemplate('shipping-company-users/map.php', [], false, true));
+    $fld = $frm->getField('g-map');
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+}
+
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
 ?>
 <script language="javascript">

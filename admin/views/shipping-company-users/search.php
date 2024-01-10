@@ -44,7 +44,9 @@ foreach ($arrListing as $sn => $row) {
                 ];
 
                 if ($canEdit) {
-                    $data['editButton'] = [];
+                    $data['editButton'] = [
+                        'onclick' => "editRecord(" . $row['user_id'] . ", false, 'modal-dialog-vertical-md')"
+                    ];
                 }
                 $data['otherButtons'] = [
                     [

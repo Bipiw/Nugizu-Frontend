@@ -28,3 +28,5 @@ CREATE TABLE `tbl_calculative_data` (
     `cd_value` VARCHAR(150) NOT NULL,
     PRIMARY KEY (`cd_key`)
 ) ENGINE = InnoDB;
+
+ALTER TABLE `tbl_users` ADD `user_lat` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL AFTER `user_city`, ADD `user_lng` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL AFTER `user_lat`;
