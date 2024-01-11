@@ -16,6 +16,7 @@ class TimeSlot extends MyAppModel
     public const DAY_FRIDAY = 5;
     public const DAY_SATURDAY = 6;
 
+    public const TIME_DIFF = 4;
 
 
     /**
@@ -62,12 +63,12 @@ class TimeSlot extends MyAppModel
         return $timeSlots;
     }
 
-
     public function timeSlotsByAddrId(int $addressId): array
     {
         $addressId = FatUtility::int($addressId);
         $srch = new SearchBase(static::DB_TBL, 'ts');
         $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $addressId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '!=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
         $srch->doNotCalculateRecords();
@@ -80,9 +81,83 @@ class TimeSlot extends MyAppModel
         $addressId = FatUtility::int($addressId);
         $srch = new SearchBase(static::DB_TBL, 'ts');
         $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $addressId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '!=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
         $srch->addCondition(self::tblFld('day'), '=', $day);
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         return  FatApp::getDb()->fetchAll($rs);
+    }
+
+    public function timeSlotsByShopId(int $shopId): array
+    {
+        $srch = new SearchBase(static::DB_TBL, 'ts');
+        if ($this->getMainTableRecordId() > 0) {
+            $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
+        }
+        $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $shopId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
+        $srch->addOrder(self::tblFld('day'), 'ASC');
+        $srch->addOrder(self::tblFld('from_time'), 'ASC');
+        $srch->doNotCalculateRecords();
+        $rs = $srch->getResultSet();
+        return  FatApp::getDb()->fetchAll($rs);
+    }
+
+    public function validateDeliverySlots(string $startTime, string $endTime, int $recordId, int $slotType): bool
+    {
+        if ($startTime == '' || $endTime == '') {
+            $this->error = Labels::getLabel("ERR_EMPTY_TIMINGS_ARE_NOT_ACCEPTED", $this->commonLangId);
+            return false;
+        }
+
+        $hoursRange = array_unique(CommonHelper::hoursRange(0, 86400, 60 * 30));
+        if (!in_array($startTime, $hoursRange) || !in_array($endTime, $hoursRange)) {
+            $this->error = Labels::getLabel("ERR_TIMINGS_SHOULD_BE_IN_HALF_HOURS_RANGE", $this->commonLangId);
+            return false;
+        }
+
+        if (strtotime($startTime) >= strtotime($endTime)) {
+            $this->error = Labels::getLabel('ERR_SLOT_START_TIMING_CAN_NOT_BE_GREATER_THAN_OR_EQUAL_TO_END_TIMING.', $this->commonLangId);
+            return false;
+        }
+
+        $time1 = new DateTime($startTime);
+        $time2 = new DateTime($endTime);
+        $diff = $time1->diff($time2);
+
+        if ((self::TIME_DIFF * 60) < (($diff->h * 60) + ($diff->i))) {
+            $msg = Labels::getLabel('ERR_SLOT_INTERVAL_SHOULD_BE_LESS_THAN_EQUAL_TO_{INTERVAL}_HOURS.', $this->commonLangId);
+            $this->error = CommonHelper::replaceStringData($msg, ['{INTERVAL}' => self::TIME_DIFF]);
+            return false;
+        }
+
+        $srch = new SearchBase(self::DB_TBL);
+        $srch->addCondition('tslot_record_id', '=', $recordId);
+        $srch->addCondition('tslot_from_time', '=', $startTime);
+        $srch->addCondition('tslot_to_time', '=', $endTime);
+        $srch->addCondition('tslot_type', '=', $slotType);
+        if ($this->getMainTableRecordId() > 0) {
+            $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
+        }
+        $srch->doNotCalculateRecords();
+        $slotsData = FatApp::getDb()->fetchAll($srch->getResultSet());
+
+        if (count($slotsData) > 0) {
+            $this->error = Labels::getLabel('ERR_SAME_SLOT_CAN_NOT_BE_ADDED_AGAIN', $this->commonLangId);
+            return false;
+        }
+        return true;
+    }
+
+    public function delete(int $slotType, int $recordId)
+    {
+        $whr = array('smt' => 'tslot_id = ? AND tslot_type = ? AND tslot_record_id = ?', 'vals' => array($this->getMainTableRecordId(), $slotType, $recordId));
+
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(static::DB_TBL, $whr)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        return true;
     }
 }

@@ -12,6 +12,12 @@ $splitPaymentMethodsPlugins = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_M
         <?php echo Labels::getLabel('LBL_Language_Data', $siteLangId); ?>
     </a>
 
+    <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+        <a class="nav-link" href="javascript:void(0);" onclick="deliverySlots()">
+            <?php echo Labels::getLabel('LBL_DELIVERY_SLOTS', $siteLangId); ?>
+        </a>
+    <?php } ?>
+
     <a class="nav-link" href="javascript:void(0);" onclick="getReturnAddress()">
         <?php echo Labels::getLabel('LBL_Return_Address', $siteLangId); ?>
     </a>

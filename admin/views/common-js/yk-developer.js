@@ -29,16 +29,18 @@ $(function () {
     /* Bind Max Length validator. */
     bindMaxLengthValidator();
 
-    $('[data-bs-toggle="popover"]').popover({
-        html: true,
-        content: function () {
-            var content = $(this).attr("data-popover-html");
-            if ('undefined' != typeof content) {
-                return $(content).html();
-            }
-            return $(this).attr("data-bs-content");
-        },
-    });
+    if ('function' == typeof $.fn.popover) {
+        $('[data-bs-toggle="popover"]').popover({
+            html: true,
+            content: function () {
+                var content = $(this).attr("data-popover-html");
+                if ('undefined' != typeof content) {
+                    return $(content).html();
+                }
+                return $(this).attr("data-bs-content");
+            },
+        });
+    }
     /* Bind bootstrap tooltip with ajax elements. */
     $('[data-bs-toggle="tooltip"]').tooltip({
         trigger: 'hover'
