@@ -38,6 +38,7 @@ class UserPrivilege
     public const SECTION_BADGES = 35;
     public const SECTION_BADGE_LINKS = 36;
     public const SECTION_MARKETPLACE_CHANNEL = 37;
+    public const SECTION_SHIPPING_COMPANY_USERS = 89;
 
     public const MODULE_SHOP = 1;
     public const MODULE_ORDERS = 2;
@@ -745,6 +746,22 @@ class UserPrivilege
             return $this->returnFalseOrDie($returnResult);
         }
         return $this->checkPermission($sellerId, static::SECTION_SHIPPING_PROFILE, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canViewShippingCompanyUsers($sellerId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($sellerId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canEditShippingCompanyUsers($sellerId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($sellerId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
     }
 
     public function canEditShippingProfiles($sellerId = 0, $returnResult = false)
