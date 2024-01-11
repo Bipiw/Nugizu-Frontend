@@ -61,3 +61,8 @@
 <?php if (FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '') && User::checkStatisticalCookiesEnabled() == true) {
     echo FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '');
 }
+
+$mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
+if (!empty($mapApiKey)) { ?>
+    <script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places&callback=loadMap"></script>
+<?php }

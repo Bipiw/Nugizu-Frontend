@@ -30,7 +30,23 @@ $addressFrm->removeField($fld);
 </div>
 <div class="modal-body form-edit">
     <div class="form-edit-body loaderContainerJs">
-        <?php echo $addressFrm->getFormHtml(); ?>
+        <div class="row">
+            <div class="col-md-12">
+                <?php echo $addressFrm->getFormHtml(); ?>
+            </div>
+        </div>
+        <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="g-map" id="map" style="height:500px"></div>
+                </div>
+            </div>
+            <script>
+                var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
+                var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
+                initMap(lat, lng);
+            </script>
+        <?php } ?>
     </div>
     <?php require_once(CONF_THEME_PATH . '_partial/sidebar/form-edit-foot.php'); ?>
 </div>

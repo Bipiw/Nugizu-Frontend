@@ -173,11 +173,11 @@ $("document").ready(function () {
             address_type = 0;
         }
 
-        $.ykmodal(fcom.getLoader());
+        $.ykmodal(fcom.getLoader(), false, 'modal-dialog-vertical-md');
         var data = "address_id=" + address_id + "&address_type=" + address_type;
         fcom.ajax(fcom.makeUrl("Checkout", "editAddress"), data, function (ans) {
             fcom.removeLoader();
-            $.ykmodal(ans);
+            $.ykmodal(ans, false, 'modal-dialog-vertical-md');
             if ($(".payment-js").hasClass("is-active") == false) {
                 setCheckoutFlow("BILLING");
             }
