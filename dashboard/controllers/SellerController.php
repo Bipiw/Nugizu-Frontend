@@ -5568,7 +5568,6 @@ class SellerController extends SellerBaseController
                         $slotData['tslot_day'] = $day;
                         $slotData['tslot_from_time'] = $fromTime;
                         $slotData['tslot_to_time'] = $post['tslot_to_time'][$day][$key];
-                        CommonHelper::printArray($slotData);
                         $timeSlot = new TimeSlot();
                         $timeSlot->assignValues($slotData);
                         if (!$timeSlot->save()) {
