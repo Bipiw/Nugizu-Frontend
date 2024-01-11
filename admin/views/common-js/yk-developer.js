@@ -473,11 +473,11 @@ $(function () {
         /* Binding Feather Light gallery */
 
         let textArea = $('textarea');
-        if(textArea.length > 0) {
+        if (textArea.length > 0) {
             $.each(textArea, function (key, item) {
                 let id = $(item).attr('id');
                 let editorEle = $('#idContentWordoEdit_' + id);
-                if('undefined' != id && item.style.display == 'none' && 0 < editorEle.length) {
+                if ('undefined' != id && item.style.display == 'none' && 0 < editorEle.length) {
                     editorEle.css('left', '0');
                 }
             });
@@ -485,11 +485,44 @@ $(function () {
     });
 })();
 
+function getAddressString() {
+    addressStr = '';
+    if ($('.addrLine1Js').length && '' != $('.addrLine1Js').val()) {
+        addressStr = $('.addrLine1Js').val();
+    }
+
+    if ($('.addrLine2Js').length && '' != $('.addrLine2Js').val()) {
+        addressStr += ', ' + $('.addrLine2Js').val();
+    }
+
+    if ($('.addrCityJs').length && '' != $('.addrCityJs').val()) {
+        addressStr += ', ' + $('.addrCityJs').val();
+    }
+
+    if ($('.addrStateJs').length && '' != $('.addrStateJs').val()) {
+        addressStr += ', ' + $(".addrStateJs option:selected").text();
+    }
+
+    if ($('.addrPostCodeJs').length && '' != $('.addrPostCodeJs').val()) {
+        addressStr += ', ' + $('.addrPostCodeJs').val();
+    }
+
+    if ($('.addrCountryJs').length && '' != $('.addrCountryJs').val()) {
+        addressStr += ', ' + $(".addrCountryJs option:selected").text();
+    }
+    return addressStr.replace(', ', '');
+}
+
 var map;
 var marker;
 var geocoder;
 var infowindow;
 /* Initialize the map. */
+
+function loadMap() {
+    /* Not required. */
+}
+
 function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
     var lat = parseFloat(lat);
     var lng = parseFloat(lng);
@@ -509,15 +542,19 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
     infowindow = new google.maps.InfoWindow();
 
     var sel = document.getElementById("geo_country_code");
-    var country = sel.options[sel.selectedIndex].text;
-    if (country != null || country != "") {
-        address = country;
+    if (null != sel) {
+        var country = sel.options[sel.selectedIndex].text;
+        if (country != null || country != "") {
+            address = country;
+        }
     }
 
     var sel = document.getElementById("geo_state_code");
-    var state = sel.options[sel.selectedIndex].text;
-    if (state != null || state != "") {
-        address = address + " " + state;
+    if (null != sel) {
+        var state = sel.options[sel.selectedIndex].text;
+        if (state != null || state != "") {
+            address = address + " " + state;
+        }
     }
 
     var zip = document.getElementById("geo_postal_code");
@@ -542,43 +579,58 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
         );
     });
 
-    document
-        .getElementById("geo_postal_code")
-        .addEventListener("blur", function () {
-            var sel = document.getElementById("geo_country_code");
-            var country = sel.options[sel.selectedIndex].text;
 
-            address = document.getElementById("geo_postal_code").value;
-            address = country + " " + address;
+    if (0 == lat && 0 == lng) {
+        geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` }, true);
+    }
 
-            geocodeAddress(geocoder, map, infowindow, { address: address });
-        });
+    if (null != document.getElementById('geo_postal_code')) {
+        document
+            .getElementById("geo_postal_code")
+            .addEventListener("blur", function () {
+                var sel = document.getElementById("geo_country_code");
+                var country = sel.options[sel.selectedIndex].text;
 
-    document
-        .getElementById("geo_state_code")
-        .addEventListener("change", function () {
-            var sel = document.getElementById("geo_country_code");
-            var country = sel.options[sel.selectedIndex].text;
+                address = document.getElementById("geo_postal_code").value;
+                address = country + " " + address;
 
-            var sel = document.getElementById("geo_state_code");
-            var state = sel.options[sel.selectedIndex].text;
+                geocodeAddress(geocoder, map, infowindow, { address: address });
+            });
+    }
 
-            address = country + " " + state;
+    if (null != document.getElementById('geo_state_code')) {
+        document
+            .getElementById("geo_state_code")
+            .addEventListener("change", function () {
+                var sel = document.getElementById("geo_country_code");
+                var country = sel.options[sel.selectedIndex].text;
 
-            geocodeAddress(geocoder, map, infowindow, { address: address });
-        });
+                var sel = document.getElementById("geo_state_code");
+                var state = sel.options[sel.selectedIndex].text;
 
-    document
-        .getElementById("geo_country_code")
-        .addEventListener("change", function () {
-            var sel = document.getElementById("geo_country_code");
-            var country = sel.options[sel.selectedIndex].text;
+                address = country + " " + state;
 
-            geocodeAddress(geocoder, map, infowindow, { address: country });
-        });
+                geocodeAddress(geocoder, map, infowindow, { address: address });
+            });
+    }
+
+    if (null != document.getElementById('geo_country_code')) {
+        document
+            .getElementById("geo_country_code")
+            .addEventListener("change", function () {
+                var sel = document.getElementById("geo_country_code");
+                var country = sel.options[sel.selectedIndex].text;
+
+                geocodeAddress(geocoder, map, infowindow, { address: country });
+            });
+    }
+
+    $(document).on('change', '.addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateJs, .addrPostCodeJs, .addrCountryJs', function () {
+        geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` });
+    });
 }
 
-function geocodeAddress(geocoder, resultsMap, infowindow, address) {
+function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly = false) {
     geocoder.geocode(address, function (results, status) {
         if (status === google.maps.GeocoderStatus.OK) {
             resultsMap.setCenter(results[0].geometry.location);
@@ -590,7 +642,14 @@ function geocodeAddress(geocoder, resultsMap, infowindow, address) {
                 position: results[0].geometry.location,
                 draggable: true,
             });
-            geocodeSetData(results);
+
+            if (setLatLngOnly) {
+                if (null != document.getElementById("lat") && null != document.getElementById("lng")) {
+                    document.getElementById('lat').value = marker.getPosition().lat();
+                    document.getElementById('lng').value = marker.getPosition().lng();
+                }
+            }
+
             google.maps.event.addListener(marker, 'dragend', function () {
                 geocoder.geocode(
                     { latLng: marker.getPosition() },
@@ -633,7 +692,6 @@ function geocodeSetData(results) {
             for (var i = 0; i < addressComponents.length; i++) {
                 var key = address_components[i].types[0];
                 var value = address_components[i].long_name;
-                data[key] = value;
                 if ("country" == key) {
                     data["country_code"] = address_components[i].short_name;
                     data["country"] = value;
@@ -644,6 +702,8 @@ function geocodeSetData(results) {
                     data["city"] = value;
                 } else if ("locality" == key) {
                     data["city"] = value;
+                } else {
+                    data[key] = value;
                 }
             }
         }
@@ -672,6 +732,82 @@ function geocodeSetData(results) {
                 return false;
             }
         });
+
+        console.log(data);
+        if ($('.addrLine1Js').length) {
+            var line1 = '';
+            if ('undefined' != typeof data.plus_code) {
+                line1 += data.plus_code + ', ';
+            }
+            if ('undefined' != typeof data.street_number) {
+                line1 += data.street_number + ', ';
+            }
+            if ('undefined' != typeof data.route) {
+                line1 += data.route + ', ';
+            }
+            if ('undefined' != typeof data.premise) {
+                line1 += data.premise + ', ';
+            }
+            if ('undefined' != typeof data.subpremise) {
+                line1 += data.subpremise + ', ';
+            }
+            if ('undefined' != typeof data.political) {
+                line1 += data.political + ', ';
+            }
+            line1 = line1.replace(/, $/, '');
+            $('.addrLine1Js').val(line1);
+        }
+
+        if ($('.addrLine2Js').length) {
+            var line2 = '';
+            if ('undefined' != typeof data.locality) {
+                line2 += data.locality + ', ';
+            }
+            if ('undefined' != typeof data.neighborhood) {
+                line2 += data.neighborhood + ', ';
+            }
+            if ('undefined' != typeof data.administrative_area_level_3) {
+                line2 += data.administrative_area_level_3 + ', ';
+            }
+            line2 = line2.replace(/, $/, '');
+            $('.addrLine2Js').val(line2);
+        }
+
+        if ($('.addrCityJs').length) {
+            var city = data.city;
+            if ('undefined' != typeof data.locality && 'undefined' == typeof city) {
+                city = data.locality;
+            }
+            $('.addrCityJs').val(city);
+        }
+
+        if ($('.addrCountryJs').length) {
+            $('.addrCountryJs option').each(function () {
+                if (this.text.toLowerCase() == data.country.toLowerCase()) {
+                    $('.addrCountryJs option:selected').removeAttr('selected');
+                    $(this).attr('selected', 'selected');
+
+                    if ($('.addrStateJs').length) {
+                        $('.addrStateJs option:selected').removeAttr('selected');
+                        var state = $('.addrStateJs').val() != '' ? $('.addrStateJs').val() : 0;
+                        if (undefined != data.state_code) {
+                            $('.addrStateJs option').each(function () {
+                                if ($(this).val() == data.state_code || this.text == data.state || this.text == data.locality) {
+                                    state = $(this).val();
+                                    return false;
+                                }
+                            });
+                        }
+                        getStatesByCountryCode(data.country_code, state, '.addrStateJs', 'state_id');
+                    }
+                    return false;
+                }
+            });
+        }
+
+        if ($('.addrPostCodeJs').length) {
+            $('.addrPostCodeJs').val(data.postal_code);
+        }
     }
 }
 

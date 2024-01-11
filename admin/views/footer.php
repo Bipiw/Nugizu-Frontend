@@ -26,8 +26,9 @@ echo $this->getJsCssIncludeHtml(!CONF_DEVELOPMENT_MODE, false, true, false, fals
 <?php } ?>
 </div>
 
-<?php if (!isset($_SESSION['geo_location']) && FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '') != '') { ?>
-    <script type="text/javascript" src='https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places&callback=initMap'></script>
+<?php $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
+if (!empty($mapApiKey)) { ?>
+    <script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&callback=loadMap"></script>
 <?php }
 
 $msgStrJs = '';
