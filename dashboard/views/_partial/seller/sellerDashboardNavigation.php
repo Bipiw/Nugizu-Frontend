@@ -90,6 +90,7 @@ $plugin = new Plugin();
     $shippingObj = new Shipping($siteLangId);
     $shippingProfileEnabled = $userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && (!$shippingObj->getShippingApiObj($userParentId) || Shop::getAttributesByUserId($userParentId, 'shop_use_manual_shipping_rates'));
     $shippingPackagesEnabled = $userPrivilege->canViewShippingPackages(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_PRODUCT_DIMENSIONS_ENABLE", FatUtility::VAR_INT, 1) && FatApp::getConfig('CONF_ENABLED_SELLER_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0);
+    $distanceShippingEnabled = $userPrivilege->canViewShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1);
         
     if (
         $shippingProfileEnabled ||
@@ -127,6 +128,14 @@ $plugin = new Plugin();
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingpackages') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_Packages', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingPackages'); ?>">
                             <span class="menu-sub-title navTextJs">
                                 <?php echo Labels::getLabel('LBL_Shipping_Packages', $siteLangId); ?></span>
+                        </a>
+                    </li>
+                <?php }
+                if ($distanceShippingEnabled) { ?>
+                    <li class="menu-sub-item navItemJs">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingCompanyUsers') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_Packages', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingCompanyUsers'); ?>">
+                            <span class="menu-sub-title navTextJs">
+                                <?php echo Labels::getLabel('LBL_Shipping_Company_users', $siteLangId); ?></span>
                         </a>
                     </li>
                 <?php } ?>

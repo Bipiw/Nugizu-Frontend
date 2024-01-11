@@ -4,7 +4,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 HtmlHelper::formatFormFields($frm);
 
-$frm->setFormTagAttribute('data-onclear', 'addNew()');
+$frm->setFormTagAttribute('data-onclear', 'addTransaction('.$userId.')');
+$frm->setFormTagAttribute('onsubmit', 'saveTransaction($("#' . $frm->getFormTagAttribute('id') . '")[0]); return(false);');
 $fld = $frm->getField('utxn_user_id');
 $fld->addFieldTagAttribute('id', 'userIdJs');
 $fld->addFieldTagAttribute('placeholder', Labels::getLabel('LBL_SELECT_USER', $siteLangId));

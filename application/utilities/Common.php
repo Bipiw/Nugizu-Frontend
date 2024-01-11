@@ -398,4 +398,8 @@ class Common
         $template->set('pollForm', $pollForm);
         $template->set('siteLangId', CommonHelper::getLangId());
     }
+    public static function excludeKeysForSort()
+    {
+        return ['select_all', 'listSerial', 'action'];
+    }
 }

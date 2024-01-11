@@ -1,3 +1,10 @@
+# Multivendor - Released Version : 
+
+## Enhancements:
+    Task-116794 delivery user management.
+
+## Bug Fixes:N/A
+
 # Multivendor - Released Version : RV-10.0.0
 
 > IOS/Android Buyer APP version : 2.0.1
