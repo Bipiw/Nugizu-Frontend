@@ -10,11 +10,15 @@ $allDay = (TimeSlot::DAY_ALL_DAYS == $slotData['tslot_availability']);
         $message = Labels::getLabel('LBL_NO_DELIVERY_SLOTS_FOUND', $siteLangId);
         $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message));
     } else { ?>
-        <table class="table table-justified">
+        <table class="table">
             <thead>
                 <tr>
-                    <th><?php echo Labels::getLabel('LBL_DAYS', $siteLangId); ?></th>
-                    <th><?php echo Labels::getLabel('LBL_TIMING', $siteLangId); ?></th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_DAYS', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_TIMING', $siteLangId); ?>
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -41,7 +45,7 @@ $allDay = (TimeSlot::DAY_ALL_DAYS == $slotData['tslot_availability']);
                             </span>
                         </td>
                     </tr>
-                <?php if ($allDay) {
+                    <?php if ($allDay) {
                         break;
                     }
                 } ?>

@@ -8,7 +8,7 @@
     font-family: inherit;
     font-size: 0.9em;
     font-weight: normal;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     cursor: pointer;
     padding-#{$start-direction}: 10px;
     padding-#{$end-direction}: 35px;
@@ -68,7 +68,7 @@
         opacity: 0;
         top: 100%;
         z-index: 2;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
 
         li {
             &:hover {

@@ -134,7 +134,7 @@
     &_body {
         .default {
             border: $border;
-            border-radius: $common-radius;
+            border-radius: $card-radius;
             padding: 1rem;
             padding-#{$end-direction}: 3rem;
             display: inline-flex;

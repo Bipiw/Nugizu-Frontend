@@ -185,7 +185,7 @@
 .cart-total {
     padding: 2rem;
     border: $border-black;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     position: relative;
 
     &-head {
@@ -393,7 +393,7 @@
     &__name {
         color: $brand-color;
         border: dashed 2px $brand-color;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         padding: 0.5rem 1rem;
         font-weight: $font-weight-normal;
         display: inline-block;
@@ -423,7 +423,7 @@
     align-items: center;
     padding: 1rem;
     background: $bg-gray;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     font-size: 0.85rem;
 
     .svg {
@@ -450,7 +450,7 @@
 
 .coupon-offers {
     border: $border;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
 
     &-item {
         border-bottom: solid 1px lighten($border-color, 05);
@@ -495,7 +495,7 @@
     font-weight: $font-weight-normal;
     background-color: #f4f5f6;
     border: 1px solid #dedede;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
 
     .svg {
         margin-#{$end-direction}: 10px;

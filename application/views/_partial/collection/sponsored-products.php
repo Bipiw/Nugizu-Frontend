@@ -1,15 +1,17 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($collection['products']) && count($collection['products']) > 0) { ?>
-    <section class="section">
+    <section class="section" data-collection="collection-name">
         <div class="container">
             <div class="section-head">
                 <div class="section-heading">
-                    <h2><?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?></h2>
+                    <h2>
+                        <?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?>
+                    </h2>
                 </div>
             </div>
             <div class="product-listing" data-view="4" dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                 <?php
-                $tRightRibbons = $collection['tRightRibbons'];               
+                $tRightRibbons = $collection['tRightRibbons'];
                 foreach ($collection['products'] as $product) {
                     $selProdRibbons = [];
                     if (array_key_exists($product['selprod_id'], $tRightRibbons)) {
@@ -19,7 +21,7 @@
                     if (isset($product['promotion_id']) && $product['promotion_id'] > 0) {
                         Promotion::updateImpressionData($product['promotion_id']);
                     }
-                ?>
+                    ?>
                     <div class="item">
                         <?php
                         $displayProductNotAvailableLable = false;

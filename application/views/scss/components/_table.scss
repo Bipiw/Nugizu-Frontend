@@ -38,13 +38,13 @@
             vertical-align: top;
 
             &:first-child {
-                border-top-#{$start-direction}-radius: $radius4;
-                border-bottom-#{$start-direction}-radius: $radius4;
+                border-top-#{$start-direction}-radius: $radius;
+                border-bottom-#{$start-direction}-radius: $radius;
             }
 
             &:last-child {
-                border-top-#{$end-direction}-radius: $radius4;
-                border-bottom-#{$end-direction}-radius: $radius4;
+                border-top-#{$end-direction}-radius: $radius;
+                border-bottom-#{$end-direction}-radius: $radius;
             }
         }
     }
@@ -433,7 +433,7 @@
     border: 1px solid #ddd;
     max-width: 100px;
     min-width: 100px;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     overflow: hidden;
 }
 
@@ -466,7 +466,7 @@
 .variants-wrap {
     margin-top: 1rem;
     border: $border;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
 
     table {
         th {
