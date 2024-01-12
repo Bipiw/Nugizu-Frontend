@@ -41,13 +41,13 @@ class TimeSlot extends MyAppModel
     public static function getDaysArr(int $langId): array
     {
         return [
+            self::DAY_SUNDAY => Labels::getLabel('LBL_SUNDAY', $langId),
             self::DAY_MONDAY => Labels::getLabel('LBL_MONDAY', $langId),
             self::DAY_TUESDAY => Labels::getLabel('LBL_TUESDAY', $langId),
             self::DAY_WEDNESDAY => Labels::getLabel('LBL_WEDNESDAY', $langId),
             self::DAY_THURSDAY => Labels::getLabel('LBL_THURSDAY', $langId),
             self::DAY_FRIDAY => Labels::getLabel('LBL_FRIDAY', $langId),
             self::DAY_SATURDAY => Labels::getLabel('LBL_SATURDAY', $langId),
-            self::DAY_SUNDAY => Labels::getLabel('LBL_SUNDAY', $langId),
         ];
     }
 
