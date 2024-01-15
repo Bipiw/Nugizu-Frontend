@@ -6,6 +6,7 @@
     right: 0;
     margin: 0 auto;
     text-align: center;
+
     li {
         vertical-align: middle;
         display: inline-block;
@@ -17,13 +18,15 @@
         background: rgba(255, 255, 255, 0.5);
         box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
         transition: all 0.5s ease-in-out;
+
         button {
             background: none;
             border: none;
             text-indent: -9999999px;
         }
+
         &.slick-active {
-            background: $brand-color;
+            background-color: $brand-color;
             width: 30px;
             border-radius: 15px;
         }

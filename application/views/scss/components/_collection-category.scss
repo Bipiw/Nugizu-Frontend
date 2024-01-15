@@ -11,7 +11,7 @@
 
     .category {
         font-size: 0.8rem;
-        background: $bg-white;
+        background-color: $bg-white;
         border-radius: $card-radius;
         color: $txt-body;
         display: flex;
@@ -190,14 +190,14 @@
     padding: 0;
     position: relative;
     z-index: 1;
-    background: $gray-light;
+    background-color: $bg-gray-light;
 
     &__content {
         padding: 15px;
         border: 1px solid #ddd;
         color: #333;
         border-top: none;
-        background: #fff;
+        background-color: #fff;
 
         p {
             font-size: 0.9em;
@@ -232,7 +232,7 @@
             &:first-child {}
 
             a {
-                background: #fff;
+                background-color: #fff;
                 border: $border;
                 border-radius: $card-radius;
                 color: inherit;

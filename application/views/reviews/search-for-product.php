@@ -4,20 +4,22 @@ if ($reviewsList) { ?>
         <?php foreach ($reviewsList as $review) {
             $images = AttachedFile::getMultipleAttachments(AttachedFile::FILETYPE_ORDER_FEEDBACK, $review['spreview_id']);
             if (!empty($images)) { ?>
-                <h6 class="mb-4"> <?php echo Labels::getLabel('LBL_REVIEWS_WITH_IMAGES'); ?></h6>
+                <h6 class="mb-4">
+                    <?php echo Labels::getLabel('LBL_REVIEWS_WITH_IMAGES'); ?>
+                </h6>
                 <div class="review-images featherLightGalleryJs">
                     <?php
                     foreach ($images as $image) {
                         $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'review', array($review['spreview_id'], 0, ImageDimension::VIEW_MINI_THUMB, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         $largeImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'review', array($review['spreview_id'], 0, ImageDimension::VIEW_LARGE, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                    ?>
+                        ?>
                         <div class="image">
                             <a class="thumbnail" href="<?php echo $largeImgUrl; ?>" data-featherlight="image">
                                 <img src="<?php echo $imgUrl; ?>" data-altimg="<?php echo $largeImgUrl; ?>">
                             </a>
                         </div>
-                    <?php
+                        <?php
                     } ?>
                 </div>
             <?php } ?>
@@ -28,22 +30,28 @@ if ($reviewsList) { ?>
                         if ($review['spreview_id'] != $rating['sprating_spreview_id']) {
                             continue;
                         }
-                    ?>
+                        ?>
                         <li class="rated-by-item">
                             <div class="product-ratings">
                                 <svg class="svg" width="10" height="10">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                                     </use>
                                 </svg>
-                                <span class="rate"><?php echo $rating['sprating_rating']; ?>/5</span>
-                            </div> <span class="rated-by-label"><?php echo $rating['ratingtype_name']; ?></span>
+                                <span class="rate">
+                                    <?php echo $rating['sprating_rating']; ?>/5
+                                </span>
+                            </div> <span class="rated-by-label">
+                                <?php echo $rating['ratingtype_name']; ?>
+                            </span>
 
                         </li>
                     <?php } ?>
                 </ul>
                 <div class="review-data">
                     <div class="cms">
-                        <h6><strong><?php echo htmlspecialchars($review['spreview_title']); ?></strong></h6>
+                        <h6><strong>
+                                <?php echo htmlspecialchars($review['spreview_title']); ?>
+                            </strong></h6>
                         <p class='lessText'>
                             <?php echo CommonHelper::truncateCharacters(htmlspecialchars($review['spreview_description']), 200, '', '', true); ?>
                         </p>
@@ -52,35 +60,48 @@ if ($reviewsList) { ?>
                                 <?php echo nl2br(htmlspecialchars($review['spreview_description'])); ?>
                             </p>
                             <a class="readMore link-underline" href="javascript:void(0);">
-                                <?php echo Labels::getLabel('Lbl_SHOW_MORE', $siteLangId); ?> </a>
+                                <?php echo Labels::getLabel('Lbl_SHOW_MORE', $siteLangId); ?>
+                            </a>
                         <?php } ?>
                     </div>
                 </div>
                 <div class="user-reviews-foot">
-                    <div class="reviews-by"><?php echo CommonHelper::displayName(htmlentities($review['user_name'])); ?> | <span class="dated"><?php echo FatDate::format($review['spreview_posted_on']); ?></span>
+                    <div class="reviews-by">
+                        <?php echo CommonHelper::displayName(htmlentities($review['user_name'])); ?> | <span class="dated">
+                            <?php echo FatDate::format($review['spreview_posted_on']); ?>
+                        </span>
                     </div>
                     <ul class="yes-no">
                         <li class="yes-no-item">
-                            <button class="btn btn-thumb btn-icon" type="button" title="<?php echo Labels::getLabel('LBL_LIKE', $siteLangId); ?>" onclick="markReviewHelpful(<?php echo FatUtility::int($review['spreview_id']); ?>,1)">
+                            <button class="yes-no-link" type="button"
+                                title="<?php echo Labels::getLabel('LBL_LIKE', $siteLangId); ?>"
+                                onclick="markReviewHelpful(<?php echo FatUtility::int($review['spreview_id']); ?>,1)">
                                 <svg class="svg" width="16" height="16">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#like">
                                     </use>
                                 </svg>
-                                <span class="counts">(<?php echo $review['helpful']; ?>)</span>
+                                <span class="counts">(
+                                    <?php echo $review['helpful']; ?>)
+                                </span>
                             </button>
                         </li>
                         <li class="yes-no-item">
-                            <button class="btn btn-thumb btn-icon" type="button" title="<?php echo Labels::getLabel('LBL_DISLIKE', $siteLangId); ?>" onclick="markReviewHelpful(<?php echo FatUtility::int($review['spreview_id']); ?>, 0)">
+                            <button class="yes-no-link" type="button"
+                                title="<?php echo Labels::getLabel('LBL_DISLIKE', $siteLangId); ?>"
+                                onclick="markReviewHelpful(<?php echo FatUtility::int($review['spreview_id']); ?>, 0)">
                                 <svg class="svg" width="16" height="16">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#dislike">
                                     </use>
                                 </svg>
-                                <span class="counts">(<?php echo $review['notHelpful']; ?>)</span>
+                                <span class="counts">(
+                                    <?php echo $review['notHelpful']; ?>)
+                                </span>
                             </button>
                         </li>
                         <?php if (1 > $reviewId) { ?>
-                            <li class="yes-no-item">
-                                <a class="btn btn-light btn-underline" href="<?php echo UrlHelper::generateUrl('Reviews', 'product', array($review['spreview_selprod_id'], $review['spreview_id'])) ?>">
+                            <li class="yes-no-item ">
+                                <a class="yes-no-link"
+                                    href="<?php echo UrlHelper::generateUrl('Reviews', 'product', array($review['spreview_selprod_id'], $review['spreview_id'])) ?>">
                                     <?php echo Labels::getLabel('LBL_PERMALINK', $siteLangId); ?>
                                 </a>
                             </li>
@@ -91,12 +112,13 @@ if ($reviewsList) { ?>
         <?php } ?>
 
         <?php if ($productView && count($reviewsList) > 1) { ?>
-            <a class="btn link-underline" href="<?php echo UrlHelper::generateUrl('Reviews', 'Product', array($selprod_id)); ?>">
+            <a class="btn link-underline"
+                href="<?php echo UrlHelper::generateUrl('Reviews', 'Product', array($selprod_id)); ?>">
                 <?php echo Labels::getLabel('LBL_ALL', $siteLangId) . ' ' . count($reviewsList) . ' ' . Labels::getLabel('LBL_REVIEWS', $siteLangId); ?>
             </a>
         <?php } ?>
     </div>
     <?php echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmSearchReviewsPaging')); ?>
 <?php } else {
-    // $this->includeTemplate('_partial/no-record-found.php', array('siteLangId'=>$siteLangId), false);
-} ?>
+        // $this->includeTemplate('_partial/no-record-found.php', array('siteLangId'=>$siteLangId), false);
+    } ?>

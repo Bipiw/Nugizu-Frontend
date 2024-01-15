@@ -11,47 +11,27 @@
 @import "layout/offcanvas-menu";
 
 //components
-
+@import "components/chips";
+@import "components/uploaded-media";
 @import "components/toaster";
 @import "components/searchbar";
 @import "components/alert";
-// @import 'components/main-search';
-// @import 'components/accordion';
-// @import 'components/categories';
 @import "components/tagify";
 @import "components/auto-complete";
-@import "components/uploaded-media";
-// @import 'components/avtar';
-// @import 'components/back-to-top';
 @import "components/breadcrumbs";
 // @import 'components/browser_ie';
 @import "components/form";
 @import "../../../application/views/scss/components/clipboard";
 @import "components/button";
-// @import 'components/cart';
-// @import 'components/side-cart';
-// @import 'components/catalog-popup';
 @import "../../../application/views/scss/components/checkbox";
 @import "components/cms";
 @import "components/cookies";
 @import "components/data-not-found";
 @import "components/dropdown";
 @import "components/featured-shop";
-// @import 'components/fetured-slider';
-// @import 'components/ftshops';
 @import "components/graph";
-// @import 'components/hamburger';
-// @import 'components/heart';
-// @import 'components/ion.rangeSlider';
-// @import 'components/ion.rangeSlider.skinHTML5';
-// @import 'components/jquery.datetimepicker';
-// @import 'components/jquery-ui-timepicker-addon';
-//@import "components/label";
 @import "components/loader";
 @import "components/spinner";
-// @import 'components/login-wrapper';
-// @import 'components/magnific-popup';
-// @import 'components/media';
 @import "components/messages";
 @import "components/usercard";
 @import "components/modal";
@@ -60,10 +40,6 @@
 @import "components/catalog-popup";
 @import "components/multi-list";
 @import "components/pagination";
-
-// @import 'components/preview';
-
-// @import 'components/pro-info';
 @import "components/scroll-hint";
 @import "components/slider";
 // @import 'components/social-profiles';
@@ -74,10 +50,7 @@
 @import "components/table";
 @import "components/actions";
 @import "components/tabs";
-// @import 'components/top-brands';
-// @import 'components/wrap-drop';
 @import "components/auto-suggestions";
-// @import 'components/filter-directory';
 @import "components/cards";
 @import "components/switch";
 @import "components/print";
@@ -106,15 +79,10 @@
 @import "vendors/fontawesome";
 @import "vendors/chartist";
 @import "vendors/cropper";
-//@import 'vendors/facebox';
 @import "vendors/jquery-ui";
 @import "vendors/jquery-ui-timepicker-addon";
-// @import 'vendors/simplebar';
 @import "vendors/slick";
-// @import 'vendors/xzoom';
-//@import "vendors/tagify";
 @import "vendors/intlTelInput.min";
-// @import 'vendors/nouislider.min';
 
 //pages
 @import "pages/dashboard";
@@ -126,6 +94,3 @@
 @import "../../../application/views/scss/pages/cart";
 @import "../../../application/views/scss/pages/checkout";
 //
-
-
-@import "components/chips";

@@ -11,7 +11,7 @@
 
     .featured-item {
         text-align: center;
-        background: $gray-light;
+        background-color: $bg-gray-light;
         position: relative;
         display: flex;
         align-items: center;
@@ -45,7 +45,7 @@
         }
 
         .featured_logo {
-            background: #fff;
+            background-color: #fff;
             border-radius: 50%;
             overflow: hidden;
             width: 142px;

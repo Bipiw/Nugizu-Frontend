@@ -14,7 +14,7 @@ if (!empty($slogan)) {
     }
 }
 ?>
-<div id="body" class="body">
+<div id="body" class="main">
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
@@ -24,7 +24,9 @@ if (!empty($slogan)) {
                     </div>
                 </div>
                 <div class="seller-register-form">
-                    <h2><?php echo Labels::getLabel('L_Advertise_With_Us', $siteLangId); ?></h2>
+                    <h2>
+                        <?php echo Labels::getLabel('L_Advertise_With_Us', $siteLangId); ?>
+                    </h2>
                     <?php echo $advertiserFrm->getFormHtml(); ?>
                 </div>
             </div>

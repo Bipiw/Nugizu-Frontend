@@ -23,7 +23,7 @@ $fld = $frm->getField('user_name');
 $fld->setFieldTagAttribute('disabled', 'disabled');
 $fld->value = $credential_username;
 ?>
-<div id="body" class="body enter-page">
+<div id="body" class="main enter-page">
     <div class="form-sign">
         <?php
         $logoUrl = UrlHelper::generateUrl();
@@ -33,7 +33,11 @@ $fld->value = $credential_username;
         $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         ?>
         <a class="form-sign-logo" href="<?php echo $logoUrl; ?>">
-            <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+            <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?>
+                    data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                src="<?php echo $siteLogo; ?>"
+                alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
         </a>
         <div class="form-sign-body">
             <div class="card-sign">
@@ -47,11 +51,12 @@ $fld->value = $credential_username;
                 </div>
                 <div class="card-sign_foot">
                     <div class="more-links">
-                        <a href="<?php echo UrlHelper::generateUrl('GuestUser', 'loginForm'); ?>" class="link-underline">
+                        <a href="<?php echo UrlHelper::generateUrl('GuestUser', 'loginForm'); ?>"
+                            class="link-underline">
                             <?php echo Labels::getLabel('LBL_BACK_TO_LOGIN', $siteLangId); ?>
                         </a>
                     </div>
-                </div>                
+                </div>
             </div>
         </div>
     </div>

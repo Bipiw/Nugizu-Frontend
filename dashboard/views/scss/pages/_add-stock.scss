@@ -164,7 +164,7 @@
             flex-direction: column;
 
             &:hover {
-                background: $bg-gray;
+                background-color: $bg-gray;
             }
 
             strong {
@@ -183,7 +183,7 @@
         --aspect-ratio2: 4/3;
         --aspect-ratio3: 3/4;
         --aspect-ratio4: 16/9;
-        background: $bg-placeholder;
+        background-color: $bg-placeholder;
         height: 100%;
         position: relative;
 
