@@ -183,10 +183,6 @@ HtmlHelper::configureSwitchForRadio($fld);
         let startTime = $(this).closest(".timeSlotJs").find(".timepickerStartTimeJs").val();
         if ('' != startTime) {
             let today = new Date().toISOString().slice(0, 10) + 'T' + startTime;
-            console.log({
-                'minTime': addHours(today, 1),
-                'maxTime': addHours(today, DELIVERY_SLOT_TIME_DIFF),
-            });
             $(this).datetimepicker({
                 'minTime': addHours(today, 1),
                 'maxTime': addHours(today, DELIVERY_SLOT_TIME_DIFF),
@@ -198,14 +194,17 @@ HtmlHelper::configureSwitchForRadio($fld);
         if ('' == $(this).val()) {
             return;
         }
-        var closestRow = $(this).closest('.timeSlotJs');
-        closestRow.find('.timepickerEndTimeJs').removeAttr('disabled');
-        closestRow.find('.addSlotJs' + $(this).data('row') + '[disabled]').removeAttr('disabled');
+        $(this).closest('.timeSlotJs').find('.timepickerEndTimeJs').removeAttr('disabled');
         addMintimeToEndTime(this);
     });
 
     $(document).on('change', ".timepickerEndTimeJs", function() {
-        $(this).closest('.timeSlotJs').find('.removeSlotJs').removeAttr('disabled');
+        if ('' == $(this).val()) {
+            return;
+        }
+        var closestRow = $(this).closest('.timeSlotJs');
+        closestRow.find('.removeSlotJs').removeAttr('disabled');
+        closestRow.find('.addSlotJs' + closestRow.data('day') + '[disabled]').removeAttr('disabled');
         addMintimeToStartTime(this);
     });
 
@@ -352,7 +351,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         var count = $(".js-slot-individual .rows").length;
         var toTime = $(".endTimeJs-" + day + ":last").val();
 
-        var rowHtml = '<tr data-count=' + count + ' class="rows timeSlotJs jsDay-' + day + ' row-' + count + '"><td></td>';
+        var rowHtml = '<tr data-count=' + count + ' data-day=' + day + ' class="rows timeSlotJs jsDay-' + day + ' row-' + count + '"><td></td>';
         rowHtml += '<td>' + fromTimeHtml + '</td>';
         rowHtml += '<td>' + toTimeHtml + '</td>';
         rowHtml += '<td class="align-right"><ul class="actions">';

@@ -509,7 +509,6 @@ class CheckoutController extends MyAppController
             $this->cartObj->unsetCartShippingAddress();
         }
 
-
         $template = 'checkout/shipping-summary-inner.php';
         $shippingRates = [];
         $orderShippingData = '';
@@ -568,8 +567,8 @@ class CheckoutController extends MyAppController
             LibHelper::exitWithError($this->errMessage, true);
         }
 
-
         $shippingServices = $post['shipping_services'] ?? [];
+
         $this->cartObj->setselectedShipping($shippingServices);
 
         $cartProducts = $this->cartObj->getProducts($this->siteLangId);
@@ -581,6 +580,16 @@ class CheckoutController extends MyAppController
 
         $selectedShippingMethods = [];
         $shipProducts = [];
+
+        $slotIdArr = FatApp::getPostedData('slot_id', FatUtility::VAR_INT, 0);
+        if (empty($slotIdArr)) {
+            $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
+            LibHelper::exitWithError($message, true);
+        }
+
+
+        /* $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, date('w', strtotime(date('Y-m-d'))), true); */
 
         $basketProducts = $this->cartObj->getBasketProducts($this->siteLangId);
         foreach ($shippingServices as $prodIdCobination => $rateId) {
@@ -597,6 +606,18 @@ class CheckoutController extends MyAppController
             if (!array_key_exists($rateId, $shippingRates[$prodIdCobination])) {
                 $message = Labels::getLabel('ERR_SOMETHING_WENT_WRONG,_PLEASE_TRY_AFTER_SOME_TIME.', $this->siteLangId);
                 LibHelper::exitWithError($message, true);
+            }
+
+            foreach ($slotIdArr as $shippedBy => $slotId) {
+                if (1 > $slotId && ShippingRate::CONDITION_TYPE_DISTANCE == $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type']) {
+                    $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
+                    LibHelper::exitWithError($message, true);
+                }
+                $slotData = TimeSlot::getAttributesById($slotId);
+                if (empty($slotData)) {
+                    $message = Labels::getLabel('ERR_NO_TIME_SLOT_FOUND.', $this->siteLangId);
+                    LibHelper::exitWithError($message, true);
+                }
             }
 
             $amt = 0;
@@ -2395,6 +2416,40 @@ class CheckoutController extends MyAppController
             $shippingData[$data['opshipping_code']][] = $data;
         }
         $this->set('orderShippingData', $shippingData);
+        $this->_template->render(false, false);
+    }
+
+    public function getShopSlots()
+    {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
+        if (1 > $shopId || 1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+        }
+
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, date('w', strtotime(date('Y-m-d'))), true);
+        if (!empty($timeSlots)) {
+            array_walk($timeSlots, function (&$value, $key) {
+                if (isset($value['tslot_from_time'])) {
+                    $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
+                }
+                if (isset($value['tslot_to_time'])) {
+                    $value['tslot_to_time'] = date("H:i", strtotime($value['tslot_to_time']));
+                }
+            });
+        }
+        $pickupInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+        if (empty($pickupInterval)) {
+            $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+        }
+
+        $this->set('pickupInterval', $pickupInterval);
+
+        $this->set('timeSlots', $timeSlots);
+        $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, ''));
+        $this->set('shippedBy', FatApp::getPostedData('shippedBy', FatUtility::VAR_INT, ''));
+
+        $this->set('shopId', $shopId);
         $this->_template->render(false, false);
     }
 }

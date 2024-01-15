@@ -1,3 +1,9 @@
+<?php
+$shippingOptions = $items['shipping_options'] ?? [];
+$hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
+    return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
+}));
+?>
 <ul class="list-cart list-shippings">
     <li class="list-cart-item list-shippings-head">
         <div class="shop-detail shipping-select">
@@ -7,6 +13,15 @@
                 ?>
             </h6>
             <div class="shipping-method">
+                <?php
+                if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                    <input type="hidden" name="slot_id[<?php echo $shippedBy; ?>]" class="selectedSlotsJs js-slot-id<?php echo $shippedBy; ?>">
+                    <button class="link-underline deliveryAddressBtnJs<?php echo $shippedBy; ?>" onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, <?php echo $shippedBy; ?>)">
+                        <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
+                    </button>
+                <?php
+                } ?>
+
                 <?php $shippingCharges = [];
                 if (isset($shippedByItemArr[$shipLevel]['rates'])) {
                     $shippingCharges = $shippedByItemArr[$shipLevel]['rates'];
@@ -32,8 +47,8 @@
                 } ?>
 
             </div>
+            <div class="shop-selected shopSlotJs<?php echo $shippedBy; ?>"></div>
         </div>
-
     </li>
     <?php
     foreach ($productData as $product) {

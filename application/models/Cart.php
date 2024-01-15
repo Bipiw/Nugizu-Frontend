@@ -396,7 +396,6 @@ class Cart extends FatModel
                         }
                     }
                 }
-
                 $this->basketProducts[$key] = $sellerProductRow;
                 $this->basketProducts[$key]['key'] = $key;
                 $this->basketProducts[$key]['is_batch'] = 0;
@@ -2029,7 +2028,6 @@ class Cart extends FatModel
         $digitalSelProdIdArr = [];
         $productInfo = [];
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
-
         foreach ($cartProducts as $val) {
             if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
                 continue;

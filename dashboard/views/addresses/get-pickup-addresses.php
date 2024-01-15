@@ -143,6 +143,10 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         $("input[name='slot_date[" + pickUpBy + "]']").val(slot_date);
         $(".js-slot-addr-" + pickUpBy).attr('data-addr-id', addr_id);
 
+        if ('' == calendarSelectedDate) {
+            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
+        }
+        
         var slot_time = $(ele).next().children('.time').html();
         var addrHtml = $("input[name='pickup_address']:checked").next('.js-addr').html();
         var html = '<address class="address shop-address">' + addrHtml + '<ul class="phone-list"><li class="phone-list-item time-txt"><svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time + '</li></ul></address>';
