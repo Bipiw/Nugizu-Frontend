@@ -5,7 +5,7 @@
 <?php
 $products = $orderInfo['orderProducts'];
 ?>
-<div id="body" class="body">
+<div id="body" class="main">
     <section class="section" data-collection="collection-name" >
         <div class="container">
             <div class="row justify-content-center">

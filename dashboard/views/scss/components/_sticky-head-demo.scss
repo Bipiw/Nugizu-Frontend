@@ -1,6 +1,6 @@
 .sticky-demo-header {
     .demo-header {
-        background: #fff;
+        background-color: #fff;
         position: -webkit-sticky;
         position: sticky;
         top: 0;
@@ -94,7 +94,7 @@
             a {
                 &:before {
                     height: 2px;
-                    background: $brand-color;
+                    background-color: $brand-color;
                     color: $brand-color-inverse;
                     position: absolute;
                     bottom: 0;
@@ -163,7 +163,7 @@
 }
 
 .demo-data-inner .heading:after {
-    background: $secondary-color;
+    background-color: $secondary-color;
     color: $secondary-color-inverse;
     width: 60px;
     height: 3px;
@@ -197,7 +197,7 @@
     top: 8px;
 
     transform: rotate(45deg);
-    background: #4c4c4c;
+    background-color: #4c4c4c;
 }
 
 .demo-data-inner ul ul {
@@ -225,7 +225,7 @@
         text-overflow: ellipsis;
         text-transform: uppercase;
         color: #fff;
-        background: #666;
+        background-color: #666;
         text-decoration: none;
         font-size: 2rem;
         letter-spacing: 0.15em;

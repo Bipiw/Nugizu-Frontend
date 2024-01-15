@@ -58,7 +58,7 @@
         }
 
         &--on & {
-            background: $gray-light;
+            background-color: $bg-gray-light;
             padding: 0;
             #{$start-direction}: 0;
             visibility: visible;
@@ -125,7 +125,7 @@
         z-index: 0;
         content: "";
         opacity: 0.6;
-        background: #232526;
+        background-color: #232526;
         background: -webkit-gradient(linear, left top, right top, from(#414345), to(#232526));
         background: linear-gradient(to right, #414345, #232526);
     }
@@ -250,7 +250,7 @@
 }
 
 .simple-step {
-    background: #f8f8f8 url(../images/bg-step-slider.png) no-repeat center bottom;
+    background-color: #f8f8f8 url(../images/bg-step-slider.png) no-repeat center bottom;
 }
 
 .simple-step .heading1 {
@@ -264,7 +264,7 @@
 }
 
 .simple-price {
-    background: $secondary-color;
+    background-color: $secondary-color;
     color: $secondary-color-inverse;
     text-align: center;
 }
@@ -368,7 +368,7 @@
                 &:after {
                     content: "";
                     bottom: 0;
-                    background: $brand-color;
+                    background-color: $brand-color;
                     color: $brand-color-inverse;
                     height: 2px;
                     width: 0;

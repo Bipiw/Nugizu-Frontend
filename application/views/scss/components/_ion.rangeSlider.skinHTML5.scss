@@ -20,11 +20,11 @@
 .irs-line {
     height: 6px;
     top: 35px;
-    background: #e1e1e1;
+    background-color: #e1e1e1;
     /* background: linear-gradient(to bottom, #DDD -50%, #FFF 150%);  W3C */
     /*   border: 1px solid #CCC;*/
     border-radius: 16px;
-     
+
 }
 
 .irs-line-left {
@@ -42,7 +42,7 @@
 .irs-bar {
     height: 6px;
     top: 35px;
-    background: $brand-color;
+    background-color: $brand-color;
     color: $brand-color-inverse;
     /*  background: linear-gradient(to top, rgba(66,139,202,1) 0%,rgba(127,195,232,1) 100%);  W3C */
 }
@@ -53,21 +53,21 @@
     width: 14px;
     border: 1px solid #428bca;
     border-#{$end-direction}: 0;
-    background: #428bca;
+    background-color: #428bca;
     background: -webkit-gradient(linear, left bottom, left top, from(rgba(66, 139, 202, 1)), to(rgba(127, 195, 232, 1)));
     background: linear-gradient(to top, rgba(66, 139, 202, 1) 0%, rgba(127, 195, 232, 1) 100%);
     /* W3C */
     border-radius: 16px 0 0 16px;
-    
+
 }
 
 .irs-shadow {
     height: 2px;
     top: 38px;
-    background: #000;
+    background-color: #000;
     opacity: 0.3;
     border-radius: 5px;
-     
+
 }
 
 .lt-ie9 .irs-shadow {
@@ -79,10 +79,10 @@
     width: 18px;
     height: 18px;
     /* border: 1px solid #AAA;*/
-    background: #DDD;
+    background-color: #DDD;
     /*background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(220,220,220,1) 20%,rgba(255,255,255,1) 100%);  W3C */
     border-radius: 27px;
-   
+
     /*  box-shadow: 1px 1px 3px rgba(0,0,0,0.3);*/
     cursor: pointer;
 }
@@ -91,7 +91,7 @@
 /*
 
 .irs-slider.state_hover, .irs-slider:hover {
-    background: #FFF;
+    background-color: #FFF;
 }
 */
 
@@ -105,12 +105,12 @@
     padding: 1px 5px;
     background: rgba(0, 0, 0, 0.1);
     border-radius: $radius3;
-    
+
 }
 
 .lt-ie9 .irs-min,
 .lt-ie9 .irs-max {
-    background: #ccc;
+    background-color: #ccc;
 }
 
 .irs-from,
@@ -121,15 +121,15 @@
     line-height: 1.333;
     text-shadow: none;
     padding: 1px 5px;
-    background: #0064ca;
+    background-color: #0064ca;
     border-radius: $radius3;
-   
+
 }
 
 .lt-ie9 .irs-from,
 .lt-ie9 .irs-to,
 .lt-ie9 .irs-single {
-    background: #999;
+    background-color: #999;
 }
 
 .irs-grid {
@@ -138,11 +138,11 @@
 
 .irs-grid-pol {
     opacity: 0.5;
-    background: #428bca;
+    background-color: #428bca;
 }
 
 .irs-grid-pol.small {
-    background: #999;
+    background-color: #999;
 }
 
 .irs-grid-text {

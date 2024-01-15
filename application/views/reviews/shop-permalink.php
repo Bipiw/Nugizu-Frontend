@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="body" class="body">
+<div id="body" class="main">
     <?php
     echo $frmReviewSearch->getFormHtml();
     $this->includeTemplate('_partial/shop-reviews.php', [

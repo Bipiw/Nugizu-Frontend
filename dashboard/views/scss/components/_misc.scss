@@ -70,7 +70,7 @@ mark,
 }
 
 .bg-gray {
-    background: $bg-gray;
+    background-color: $bg-gray;
 }
 
 .mleft-auto {
@@ -126,7 +126,7 @@ mark,
 
 .divider {
     height: 1px;
-    background: $border-color;
+    background-color: $border-color;
     margin: 15px 0;
 }
 
@@ -149,7 +149,7 @@ mark,
 }
 
 .not-allowed {
-    background: #ededed;
+    background-color: #ededed;
     color: $txt-body;
     cursor: not-allowed !important;
 }
@@ -296,7 +296,7 @@ mark,
 }
 
 .info-message {
-    background: #f9edbe;
+    background-color: #f9edbe;
     border: 1px solid #f0c36d;
     color: $txt-body;
     font-size: 0.85em;
@@ -445,7 +445,7 @@ mark,
     }
 
     .list-states {
-        background: $bg-gray;
+        background-color: $bg-gray;
         //padding: 1.5rem;
         border-radius: $card-radius;
         padding-#{$start-direction}: 2rem;
@@ -740,7 +740,7 @@ mark,
             margin-top: 8px !important;
 
             .dz-upload {
-                background: $brand-color !important;
+                background-color: $brand-color !important;
             }
         }
 
@@ -839,7 +839,7 @@ mark,
         content: "";
         height: 1px;
         width: 100%;
-        background: $border-color;
+        background-color: $border-color;
         position: absolute;
         top: 50%;
         left: 0;
@@ -848,7 +848,7 @@ mark,
     span {
         position: relative;
         z-index: 1;
-        background: $bg-white;
+        background-color: $bg-white;
         padding: 0 5px;
         letter-spacing: 2px;
         margin: 0 auto;
@@ -1553,7 +1553,7 @@ mark,
         flex: 1;
         padding: 2rem;
         margin: -1px;
-        background: $bg-white;
+        background-color: $bg-white;
         outline: $border;
 
         @include media-breakpoint-down(lg) {

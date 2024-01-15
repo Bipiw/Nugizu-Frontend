@@ -1,6 +1,6 @@
 .collection-shops {
     &-item {
-        background: #fff;
+        background-color: #fff;
         display: flex;
         flex-flow: row wrap;
         justify-content: space-between;
@@ -188,7 +188,7 @@
         }
 
         &-foot {
-            background: $bg-white;
+            background-color: $bg-white;
             flex: 1;
             display: flex;
             justify-content: center;
@@ -273,7 +273,7 @@
 
     .products {
         &-img {
-            background: $bg-placeholder;
+            background-color: $bg-placeholder;
             display: block;
             margin: 0;
             padding: 0;
@@ -323,7 +323,7 @@
 
     .product-item {
         position: relative;
-        background: $bg-placeholder;
+        background-color: $bg-placeholder;
         overflow: hidden;
         transition: all 0.2s linear;
         //border-radius: $radius;

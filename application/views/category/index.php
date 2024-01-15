@@ -1,4 +1,4 @@
-<div id="body" class="body">
+<div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_SHOP_BY_CATEGORIES')]); ?>
     <section class="section" data-collection="collection-name">
         <div class="container">

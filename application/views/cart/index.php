@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="body" class="body bg-gray-darkx">
+<div id="body" class="main bg-gray-darkx">
     <section class="">
         <div class="container">
             <div id="js-cart-listing">

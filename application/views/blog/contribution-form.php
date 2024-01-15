@@ -13,7 +13,7 @@ $btnSubmitFld = $frm->getField('btn_submit');
 $btnSubmitFld->developerTags['noCaptionTag'] = true;
 $btnSubmitFld->setFieldTagAttribute('class', 'btn btn-brand btn-wide');
 ?>
-<div id="body" class="body">
+<div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_BLOG_CONTRIBUTION'), 'subHeadLabel' => Labels::getLabel('LBL_BLOG_CONTRIBUTION_FORM_DESCRIPTION')]); ?>
     <section class="section" data-collection="collection-name">
         <div class="container">

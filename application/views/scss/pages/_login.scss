@@ -52,7 +52,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         content: "";
         height: 1px;
         width: 100%;
-        background: $border-color;
+        background-color: $border-color;
         position: absolute;
         top: 50%;
         left: 0;
@@ -61,7 +61,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     span {
         position: relative;
         z-index: 1;
-        background: $bg-white;
+        background-color: $bg-white;
         padding: 0 5px;
         letter-spacing: 2px;
         margin: 0 auto;
@@ -90,7 +90,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
         input {
             &[type="submit"] {
-                background: $secondary-color;
+                background-color: $secondary-color;
                 color: $secondary-color-inverse;
                 text-transform: uppercase;
                 font-size: 1em;
@@ -132,7 +132,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         display: table-cell;
         max-width: 40%;
         flex: 0 0 40%;
-        background: #fff url(../images/login-with.png) no-repeat bottom center;
+        background-color: #fff url(../images/login-with.png) no-repeat bottom center;
     }
 }
 
@@ -153,11 +153,11 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         }
 
         &.fb {
-            background: #3856a0;
+            background-color: #3856a0;
         }
 
         &.gp {
-            background: #dd4330;
+            background-color: #dd4330;
         }
     }
 
@@ -338,23 +338,23 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
     .btn-fb,
     .btn-FacebookLogin {
-        background: #3b5a99;
+        background-color: #3b5a99;
     }
 
     .btn-gp,
     .btn-GoogleLogin {
-        background: #da4a42;
+        background-color: #da4a42;
     }
 
     .btn-gm {
-        background: #333333;
+        background-color: #333333;
     }
 
     .btn-AppleLogin {
-        background: #000000;
+        background-color: #000000;
     }
 
     .btn-InstagramLogin {
-        background: #3f729b;
+        background-color: #3f729b;
     }
 }

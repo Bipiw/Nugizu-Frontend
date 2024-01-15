@@ -3,7 +3,7 @@ if (0 < $withPhone) {
     $frm->setFormTagAttribute('onsubmit', 'getOtpForm(this); return(false);');
 }
 ?>
-<div id="body" class="body enter-page forgotPwForm">
+<div id="body" class="main enter-page forgotPwForm">
     <div id="otpFom" class="form-sign">
         <?php
         $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_FRONT_LOGO, 0, 0, $siteLangId, false);
@@ -12,7 +12,9 @@ if (0 < $withPhone) {
         $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         ?>
         <a class="form-sign-logo" href="<?php echo UrlHelper::generateFullFileUrl(); ?>">
-            <img src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+            <img src="<?php echo $siteLogo; ?>"
+                alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
         </a>
         <div class="form-sign-body">
             <div class="card-sign">
@@ -28,11 +30,13 @@ if (0 < $withPhone) {
                         } ?>
                         <?php if (isset($smsPluginStatus) && true === $smsPluginStatus) {
                             if (isset($withPhone) && 1 > $withPhone) { ?>
-                                <a class="link-underline" href="javaScript:void(0)" onClick="forgotPwdForm(<?php echo applicationConstants::YES; ?>)">
+                                <a class="link-underline" href="javaScript:void(0)"
+                                    onClick="forgotPwdForm(<?php echo applicationConstants::YES; ?>)">
                                     <?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD', $siteLangId); ?>
                                 </a>
                             <?php } else { ?>
-                                <a class="link-underline" href="javaScript:void(0)" onClick="forgotPwdForm(<?php echo applicationConstants::NO; ?>)">
+                                <a class="link-underline" href="javaScript:void(0)"
+                                    onClick="forgotPwdForm(<?php echo applicationConstants::NO; ?>)">
                                     <?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD', $siteLangId); ?>
                                 </a>
                             <?php } ?>
