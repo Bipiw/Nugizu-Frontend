@@ -2302,4 +2302,20 @@ class CommonHelper extends FatUtility
         }
         return $str;
     }
+
+    public static function hoursRange($lower = 0, $upper = 86400, $step = 3600, $format = 'H:i')
+    {
+        $times = array();
+        if (empty($format)) {
+            $format = 'H:i';
+        }
+
+        foreach (range($lower, $upper, $step) as $increment) {
+            $increment = gmdate('H:i', $increment);
+            $times[] = $increment;
+        }
+
+        return $times;
+    }
+
 }

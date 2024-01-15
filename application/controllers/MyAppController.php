@@ -488,22 +488,24 @@ class MyAppController extends FatController
         $frm = new Form('frmAddress');
         $frm->addHiddenField('', 'addr_id');
         $frm->addHiddenField('', 'shipping_addr_id');
+        $frm->addHiddenField('', 'addr_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'addr_lng', '', ['id' => 'lng']);
         $fld = $frm->addTextBox(Labels::getLabel('LBL_Address_Label', $siteLangId), 'addr_title');
         $fld->requirement->setRequired(true);
         $fld->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_E.g:_My_Office_Address', $siteLangId));
         $frm->addRequiredField(Labels::getLabel('LBL_Name', $siteLangId), 'addr_name');
-        $frm->addRequiredField(Labels::getLabel('LBL_Address_Line1', $siteLangId), 'addr_address1');
-        $frm->addTextBox(Labels::getLabel('LBL_Address_Line2', $siteLangId), 'addr_address2');
+        $frm->addRequiredField(Labels::getLabel('LBL_Address_Line1', $siteLangId), 'addr_address1', '', ['class' => 'addrLine1Js']);
+        $frm->addTextBox(Labels::getLabel('LBL_Address_Line2', $siteLangId), 'addr_address2', '', ['class' => 'addrLine2Js']);
 
         $countryObj = new Countries();
         $countriesArr = $countryObj->getCountriesAssocArr($siteLangId);
-        $fld = $frm->addSelectBox(Labels::getLabel('LBL_Country', $siteLangId), 'addr_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY'), array(), Labels::getLabel('LBL_Select', $siteLangId));
+        $fld = $frm->addSelectBox(Labels::getLabel('LBL_Country', $siteLangId), 'addr_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY'), ['class' => 'addrCountryJs'], Labels::getLabel('LBL_Select', $siteLangId));
         $fld->requirement->setRequired(true);
 
-        $frm->addSelectBox(Labels::getLabel('LBL_State', $siteLangId), 'addr_state_id', array(), '', array(), Labels::getLabel('LBL_Select', $siteLangId))->requirement->setRequired(true);
-        $frm->addRequiredField(Labels::getLabel('LBL_City', $siteLangId), 'addr_city');
+        $frm->addSelectBox(Labels::getLabel('LBL_State', $siteLangId), 'addr_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('LBL_Select', $siteLangId))->requirement->setRequired(true);
+        $frm->addRequiredField(Labels::getLabel('LBL_City', $siteLangId), 'addr_city', '', ['class' => 'addrCityJs']);
 
-        $frm->addRequiredField(Labels::getLabel('LBL_Postalcode', $this->siteLangId), 'addr_zip');
+        $frm->addRequiredField(Labels::getLabel('LBL_Postalcode', $this->siteLangId), 'addr_zip', '', ['class' => 'addrPostCodeJs']);
 
         $frm->addHiddenField('', 'addr_phone_dcode');
         $phnFld = $frm->addRequiredField(Labels::getLabel('LBL_Phone', $siteLangId), 'addr_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));

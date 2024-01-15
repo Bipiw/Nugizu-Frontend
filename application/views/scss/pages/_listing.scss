@@ -286,7 +286,7 @@
     background: $brand-color;
     color: $brand-color-inverse;
     margin: 0 0 0 3px;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
 
     transition: width 250ms;
 }
@@ -597,9 +597,8 @@
 }
 
 .shop-slider {
-    .item {
+    &-item {
         //flex: 0 0 auto;
-
         //max-width: 610px;
         // margin: 0 0.5rem;
         position: relative;
@@ -614,7 +613,7 @@
             height: 100%;
             object-fit: cover;
             //@include img-absolute;
-            border-radius: $common-radius;
+            border-radius: $card-radius;
             //opacity: 0.2;
         }
     }

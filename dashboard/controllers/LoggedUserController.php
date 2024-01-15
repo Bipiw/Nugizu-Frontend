@@ -5,6 +5,7 @@ class LoggedUserController extends DashboardBaseController
     public $userParentId = 0;
     public $userId = 0;
     public $userInfo = [];
+    public $userPrivilege;
 
     public function __construct($action)
     {

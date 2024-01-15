@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-//$_SESSION['geo_location'] = true;
 if ($controllerName != 'GuestUser' && $controllerName != 'Error') {
     $_SESSION['referer_page_url'] = UrlHelper::getCurrUrl();
 }

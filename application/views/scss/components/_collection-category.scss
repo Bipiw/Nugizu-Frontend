@@ -12,7 +12,7 @@
     .category {
         font-size: 0.8rem;
         background: $bg-white;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         color: $txt-body;
         display: flex;
         flex-direction: column;
@@ -234,7 +234,7 @@
             a {
                 background: #fff;
                 border: $border;
-                border-radius: $common-radius;
+                border-radius: $card-radius;
                 color: inherit;
                 display: flex;
                 align-items: center;

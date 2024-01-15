@@ -142,7 +142,8 @@
                 flex-direction: row;
             }
 
-            .copyright,.tech-partner {
+            .copyright,
+            .tech-partner {
                 color: $txt-gray;
                 font-size: 0.75rem;
                 padding: 10px 0;
@@ -206,7 +207,7 @@
             font-weight: $font-weight-normal;
             padding: 5px 0;
             margin-bottom: 20px;
-            border-radius: $common-radius;
+            border-radius: $card-radius;
 
             @include media-breakpoint-up(lg) {
                 cursor: default;

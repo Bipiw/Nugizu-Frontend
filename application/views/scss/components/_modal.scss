@@ -7,7 +7,7 @@
 
     &-content {
         border: none;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         box-shadow: 0 2px 48px 0 rgba(0, 0, 0, 0.06);
 
         .close {
@@ -67,7 +67,7 @@
         margin-#{$start-direction}: auto;
 
         .modal-content {
-            border-radius: $common-radius;
+            border-radius: $card-radius;
             height: inherit;
             overflow-y: auto;
 
@@ -120,12 +120,14 @@ button.close {
         }
     }
 }
-.btn-close-start{
+
+.btn-close-start {
     position: absolute;
     top: 1rem;
     left: 1rem;
 }
-.btn-close-end{
+
+.btn-close-end {
     position: absolute;
     top: 1rem;
     right: 1rem;

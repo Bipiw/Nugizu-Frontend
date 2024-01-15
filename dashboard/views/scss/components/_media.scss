@@ -1,4 +1,4 @@
-.media > li {
+.media>li {
     width: 100%;
     display: inline-block;
     position: relative;
@@ -6,44 +6,43 @@
     border-top: $border;
 }
 
-.media > li:first-child {
+.media>li:first-child {
     border-top: none;
 }
 
-.media > li .avtar {
+.media>li .avtar {
     width: 50px;
     height: 50px;
 }
 
-.media > li .grid {
+.media>li .grid {
     display: inline-block;
     vertical-align: top;
     padding: 0 20px 0 0;
 }
 
-.media > li .grid--second {
+.media>li .grid--second {
     padding-top: 10px;
     width: 20%;
 }
 
-.media > li .grid--third {
+.media>li .grid--third {
     width: 64%;
     padding-top: 4px;
 }
 
-.media > li .grid--fourth {
+.media>li .grid--fourth {
     padding-#{$end-direction}: 0;
     float: right;
 }
 
-.media > li.is-read .media__title {
+.media>li.is-read .media__title {
     font-weight: normal;
 }
 
-.media > li.is-read .media__description {
-}
+.media>li.is-read .media__description {}
 
-.media > li a {
+.media>li a {
     color: inherit;
 }
 
@@ -69,43 +68,43 @@
     line-height: 1.3;
 }
 
-.media--small > li {
+.media--small>li {
     padding-#{$start-direction}: 65px;
     /* &:first-child{padding-top: 0;}*/
 }
 
-.media--small > li .grid {
+.media--small>li .grid {
     padding: 0;
 }
 
-.media--small > li .grid--first {
+.media--small>li .grid--first {
     position: absolute;
     #{$start-direction}: 0;
 }
 
-.media--small > li .grid--second {
+.media--small>li .grid--second {
     padding-top: 0;
     width: auto;
 }
 
-.media--small > li .grid--third {
+.media--small>li .grid--third {
     width: auto;
     display: block;
 }
 
-.media--details > li:first-child {
+.media--details>li:first-child {
     border-top: $border;
 }
 
-.media--details > li:last-child {
+.media--details>li:last-child {
     padding-bottom: 0;
 }
 
-.media--details > li .grid--first {
+.media--details>li .grid--first {
     padding: 5px 20px 0 0;
 }
 
-.media--details > li .grid--third {
+.media--details>li .grid--third {
     width: 100%;
     padding: 0 0 0 74px;
 }
@@ -113,23 +112,27 @@
 .inline-images {
     display: flex;
     flex-wrap: wrap;
+
     li {
         padding: 1rem;
         border: $border;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         position: relative;
         font-size: 0.8rem;
         position: relative;
         color: $txt-body;
         margin-#{$end-direction}: 0.5rem;
         margin-bottom: 10px;
+
         &:last-child {
             margin-#{$end-direction}: 0;
         }
+
         img {
             display: block;
             margin: auto;
         }
+
         .deleteLink {
             position: absolute;
             z-index: 1;
@@ -142,11 +145,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
+
             &:hover {
                 background: $txt-body;
                 color: #fff;
             }
         }
+
         p {
             margin: 0;
         }

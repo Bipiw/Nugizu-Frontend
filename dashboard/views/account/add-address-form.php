@@ -37,8 +37,7 @@ $addrLabelFld->setFieldTagAttribute('maxlength', Address::ADDRESS_TITLE_LENGTH);
                 <?php echo $addressFrm->getFormHtml(); ?>
             </div>
         </div>
-        <?php
-        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+        <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
             <div class="row">
                 <div class="col-md-12">
                     <div class="g-map" id="map" style="height:500px"></div>

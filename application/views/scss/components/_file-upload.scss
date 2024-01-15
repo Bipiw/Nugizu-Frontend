@@ -4,7 +4,7 @@
     align-items: center;
     color: $txt-gray;
     border: $border;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     padding: 0.45rem 1rem;
 
     //margin: .875rem 0;
@@ -63,7 +63,7 @@
         //width: 100px;
         //height: 80px;
         border: $border;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         padding: 5px;
         position: relative;
         background: #fff;

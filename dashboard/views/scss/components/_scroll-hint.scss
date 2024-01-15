@@ -3,9 +3,11 @@
         transform: translateX(2.5rem);
         opacity: 0;
     }
+
     10% {
         opacity: 1;
     }
+
     50%,
     100% {
         transform: translateX(-2.5rem);
@@ -18,9 +20,11 @@
         transform: translateX(2.5rem);
         opacity: 0;
     }
+
     10% {
         opacity: 1;
     }
+
     50%,
     100% {
         transform: translateX(-2.5rem);
@@ -47,7 +51,7 @@
     box-sizing: border-box;
     width: 120px;
     height: 80px;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     transition: opacity 0.3s;
     opacity: 0;
     background: rgba(0, 0, 0, 0.7);

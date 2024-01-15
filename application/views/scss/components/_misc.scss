@@ -268,7 +268,7 @@ mark,
     color: #6c6c6c;
     font-size: 0.85em;
     line-height: 1.2;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     padding: 0.8rem;
 }
 
@@ -287,7 +287,7 @@ mark,
     overflow: hidden;
     overflow-y: auto;
     box-shadow: 0 0 35px 10px rgba(0, 0, 0, 0.1);
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     font-weight: $font-weight-regular;
     font-size: 0.8rem !important;
     border: $border;
@@ -829,27 +829,27 @@ mark,
 /* Used in blog search autocomplete. */
 .text-suggestions {
     -webkit-flex: 1;
-  
+
     flex: 1;
-  
+
     display: -webkit-flex;
-  
+
     display: flex;
     -webkit-flex-direction: column;
-  
+
     flex-direction: column;
     font-size: 0.75rem;
-  
+
     li {
         padding-bottom: 8px;
         transition: all 0.2s ease-in-out;
-  
+
         a {
             display: block;
             position: relative;
-  
+
             transition: all 0.2s linear;
-  
+
             &:before {
                 visibility: hidden;
                 opacity: 0;
@@ -864,14 +864,14 @@ mark,
                 border-top: 1px solid currentColor;
                 border-#{$end-direction}: 1px solid currentColor;
                 transform: rotate(45deg);
-  
+
                 transition: all 0.2s linear;
             }
-  
+
             &:hover {
                 margin-#{$start-direction}: 10px;
                 color: $brand-color;
-  
+
                 &:before {
                     #{$start-direction}: -12px;
                     visibility: visible;
@@ -880,4 +880,4 @@ mark,
             }
         }
     }
-  }
+}

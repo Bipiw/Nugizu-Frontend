@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
+<section class="section" data-collection="collection-name">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-6 ">
@@ -10,8 +10,12 @@
                             <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
                         </svg>
                     </div>
-                    <h2><?php echo Labels::getLabel('MSG_Congratulations', $siteLangId); ?></h2>
-                    <p><?php echo $registrationMsg; ?> </p>
+                    <h2>
+                        <?php echo Labels::getLabel('MSG_Congratulations', $siteLangId); ?>
+                    </h2>
+                    <p>
+                        <?php echo $registrationMsg; ?>
+                    </p>
                     <button class="btn btn-secondary btn-wide mt-4 sign-in-popup-js">
                         <?php echo Labels::getLabel('MSG_LOG_IN_TO_YOUR_ACCOUNT', $siteLangId); ?>
                     </button>

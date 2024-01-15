@@ -2111,16 +2111,14 @@ class SellerController extends SellerBaseController
             $shop_id = $shopDetails['shop_id'];
         }
 
-        $this->_template->addJs('js/cropper.js');
-        $this->_template->addJs('js/cropper-main.js');
+        $this->_template->addJs(['js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/jquery.datetimepicker.js']);
+        $this->_template->addCss(['css/select2.min.css', 'css/jquery.datetimepicker.css']);
 
         $this->set('tab', $tab);
         $this->set('subTab', $subTab);
         $this->set('shop_id', $shop_id);
         $this->set('language', Language::getAllNames());
         $this->set('siteLangId', $this->siteLangId);
-        $this->_template->addJs(array('js/select2.js'));
-        $this->_template->addCss(array('css/select2.min.css'));
         $this->_template->render(true, true);
     }
 
