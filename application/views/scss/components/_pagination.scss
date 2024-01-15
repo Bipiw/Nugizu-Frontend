@@ -1,7 +1,7 @@
 .pagination {
     display: flex;
     background: transparent;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     overflow: hidden;
     margin: 1rem 0;
 
@@ -27,7 +27,7 @@
             color: $txt-body;
             border: none;
             border: $border;
-            border-radius: $common-radius;
+            border-radius: $card-radius;
             position: relative;
             overflow: hidden;
             margin: 0 3px;

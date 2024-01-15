@@ -160,7 +160,7 @@
             background-color: transparent;
             border: $border-black;
             padding: 10px;
-            border-radius: $common-radius;
+            border-radius: $card-radius;
             min-width: 50px;
             text-align: center;
         }
@@ -208,7 +208,7 @@ $sharing-height: 50px;
         min-width: 120px;
         height: $sharing-height;
         border: $border;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         background-color: transparent;
         color: $brand-color;
 
@@ -232,7 +232,7 @@ $sharing-height: 50px;
         justify-content: center;
         //grid-gap: 10px;
         border: $border;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         background-color: transparent;
         height: $sharing-height;
 
@@ -250,7 +250,7 @@ $sharing-height: 50px;
 //side-blocks
 .side-blocks {
     border: $border;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
 
     margin-top: 2rem;
 
@@ -585,7 +585,7 @@ $sharing-height: 50px;
 
 .reviews-lisitng {
     border: $border;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
 
     >ul {
         >li {
@@ -604,7 +604,7 @@ $sharing-height: 50px;
 
 .reviews-list {
     background: #fff;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     border: $border;
 
     .profile-avatar {
@@ -643,7 +643,7 @@ $sharing-height: 50px;
 }
 
 .shop-profile {
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     border: $border;
 }
 

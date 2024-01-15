@@ -1,9 +1,9 @@
 .back-to-top {
     background-color: #fff;
     border-radius: 0;
-    border-top-#{$start-direction}-radius: $common-radius;
-    border-bottom-#{$start-direction}-radius: $common-radius;
-    border-radius: $common-radius;
+    border-top-#{$start-direction}-radius: $card-radius;
+    border-bottom-#{$start-direction}-radius: $card-radius;
+    border-radius: $card-radius;
     border: none;
     cursor: pointer;
     width: 44px;

@@ -1318,6 +1318,8 @@ class Cart extends FatModel
         $roundingOff = 0;
         $originalTotalPrice = 0;
         $selProdTotalPrice = 0;
+        $hasInstantShipProduct = 0;
+
         $productSelectedShippingMethodsArr = $this->getProductShippingMethod();
         if (is_array($products) && count($products)) {
             foreach ($products as $product) {
@@ -1345,9 +1347,13 @@ class Cart extends FatModel
                 $isProductShippedBySeller = Product::isProductShippedBySeller($product['product_id'], $product['product_seller_id'], $product['selprod_user_id']);
 
                 $shippingCost = 0;
+
                 if (!empty($productSelectedShippingMethodsArr['product']) && isset($productSelectedShippingMethodsArr['product'][$product['selprod_id']])) {
                     $shippingDurationRow = $productSelectedShippingMethodsArr['product'][$product['selprod_id']];
                     $shippingCost = ROUND(($shippingDurationRow['mshipapi_cost']), 2);
+                    if (isset($shippingDurationRow['mshipapi_condition_type']) && ($shippingDurationRow['mshipapi_condition_type'] == ShippingRate::CONDITION_TYPE_DISTANCE)) {
+                        $hasInstantShipProduct =  true;
+                    }
                 }
 
                 $taxObj = new Tax();
@@ -1440,6 +1446,7 @@ class Cart extends FatModel
             'taxOptions' => $taxOptions,
             'prodTaxOptions' => $prodTaxOptions,
             'roundingOff' => $roundingOff,
+            'hasInstantShipProduct' => $hasInstantShipProduct,
             'totalSaving' => ($selProdTotalPrice - $originalTotalPrice) /* special price */ + $cartVolumeDiscount + ($cartDiscounts['coupon_discount_total'] ?? 0),
         );
         return $cartSummary;

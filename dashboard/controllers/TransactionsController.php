@@ -188,7 +188,6 @@ class TransactionsController extends SellerBaseController
         $userObj = new User($userId);
         $user = $userObj->getUserInfo(array('user_parent'), false, false);
         FatApp::getDB()->startTransaction();
-        // CommonHelper::printArray(User::getUserBalance($userId), 1);
         /* [ */
         if (!$user || 0 < $user['user_parent']) {
             $tObj1 = new Transactions();
@@ -200,7 +199,7 @@ class TransactionsController extends SellerBaseController
             $data = array(
                 'utxn_user_id' => $userParentUserId,
                 'utxn_date' => date('Y-m-d H:i:s'),
-                'utxn_comments' => $post['description'].' Note: Credit/Debit to Shipping company user',
+                'utxn_comments' => $post['description'].Labels::getLabel('LBL_Note:_Credit/Debit_To_Shipping_Company_User', $this->siteLangId),
                 'utxn_status' => Transactions::STATUS_COMPLETED
             );
 
@@ -214,7 +213,6 @@ class TransactionsController extends SellerBaseController
             if ($post['type'] == Transactions::DEBIT_TYPE) {
                 $data['utxn_credit'] = $post['amount'];
             }
-            // CommonHelper::printArray($data);
             if (!$tObj1->addTransaction($data)) {
                 FatApp::getDB()->rollbackTransaction();
                 LibHelper::exitWithError($tObj1->getError(), true);
@@ -237,7 +235,6 @@ class TransactionsController extends SellerBaseController
         if ($post['type'] == Transactions::DEBIT_TYPE) {
             $data['utxn_debit'] = $post['amount'];
         }
-        // CommonHelper::printArray(User::getUserBalance($userId), 1);
         if (!$tObj2->addTransaction($data)) {
             FatApp::getDB()->rollbackTransaction();
             LibHelper::exitWithError($tObj2->getError(), true);

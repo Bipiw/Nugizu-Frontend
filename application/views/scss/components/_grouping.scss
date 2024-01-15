@@ -14,6 +14,7 @@ $space: 25px;
   flex-direction: column;
   justify-content: center;
   font-size: 0.9rem;
+
   .show {
     // background-color: $bg-gray;
     // border-radius: 10px;
@@ -24,6 +25,7 @@ $space: 25px;
     border-radius: 5px;
     margin: 1rem 0;
   }
+
   &-item {
     transition: all 0.3s ease;
     margin: 0;
@@ -33,10 +35,12 @@ $space: 25px;
     &:last-child {
       // margin-bottom: 0;
     }
+
     &:not(:last-child) {
       // border-bottom: $border;
     }
   }
+
   &-section {
     position: relative;
     width: 100%;
@@ -51,16 +55,18 @@ $space: 25px;
     background-color: transparent;
     border: none;
     color: currentColor;
+
     &:focus {
       border: none;
       outline: none;
     }
+
     &::before {
       background: rgba(0, 0, 0, 0.08);
       content: "";
       height: 100%;
       width: 100%;
-      //border-radius: $common-radius;
+      //border-radius: $card-radius;
       position: absolute;
       z-index: -1;
       left: 0px;
@@ -70,17 +76,20 @@ $space: 25px;
       border-radius: 10px;
       transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
     }
+
     &:is(:hover, :focus, :active),
     &.active {
       &::before {
         opacity: 1;
         transform: scale(1);
       }
+
       outline: none;
       border: none;
       // background-color: rgba(255, 255, 255, 0.185);
     }
   }
+
   &-arrow {
     width: 20px;
     height: 20px;
@@ -90,6 +99,7 @@ $space: 25px;
     border: none;
     background-color: transparent;
   }
+
   &-link {
     background-color: transparent;
     color: currentColor;
@@ -105,6 +115,7 @@ $space: 25px;
     text-align: #{$start-direction};
     width: 100%;
   }
+
   &-icon {
     // display: none;
     display: flex;
@@ -113,16 +124,19 @@ $space: 25px;
     height: 16px;
     color: currentColor;
     margin-#{$end-direction}: 0.5rem;
+
     .svg {
       width: 100%;
       height: 100%;
       display: block;
     }
   }
+
   &-title {
     flex: 1;
     padding: 1rem $space;
     padding-#{$end-direction}: 0;
+
     &:is(:hover, :focus, :active) {
       text-decoration: none;
     }
@@ -133,6 +147,7 @@ $space: 25px;
       li {
         position: relative;
         padding-#{$start-direction}: 20px;
+
         &::after {
           content: "";
           width: 5px;

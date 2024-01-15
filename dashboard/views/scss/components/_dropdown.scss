@@ -9,19 +9,23 @@
     //box-shadow: $card-shadow;
     box-shadow: $shadow-theme;
     padding: 1rem 0;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     #{$start-direction}: 0;
     text-align: #{$start-direction};
+
     &-anim {
         animation: dropdown-menu-fade-in 0.3s ease 1, dropdown-menu-move-up 0.3s ease-out 1;
     }
+
     &-right {
         #{$end-direction}: 0;
         #{$start-direction}: auto;
     }
+
     &-item {
         border: none;
     }
+
     &-link {
         display: block;
         padding: 10px 1rem;
@@ -33,6 +37,7 @@
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -42,6 +47,7 @@
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -51,6 +57,7 @@
     from {
         margin-top: -10px;
     }
+
     to {
         margin-top: 0;
     }
@@ -60,6 +67,7 @@
     from {
         margin-top: -10px;
     }
+
     to {
         margin-top: 0;
     }
@@ -69,6 +77,7 @@
     from {
         margin-top: 10px;
     }
+
     to {
         margin-top: 0;
     }
@@ -78,6 +87,7 @@
     from {
         margin-top: 10px;
     }
+
     to {
         margin-top: 0;
     }
@@ -92,6 +102,7 @@
 
             transform: rotate(-90deg);
         }
+
         &[aria-expanded="true"] {
             &:after {
                 transform: rotate(0deg);
@@ -102,6 +113,7 @@
     &:hover {
         box-shadow: none;
     }
+
     &:focus {
         box-shadow: none;
     }

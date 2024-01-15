@@ -2,6 +2,7 @@
 
 ## Enhancements:
     Task-116794 delivery user management.
+    Task-116743 Delivery Slots & Fees Management.
 
 ## Bug Fixes:N/A
 

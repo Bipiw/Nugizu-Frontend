@@ -639,6 +639,11 @@ class UsersController extends ListingBaseController
             $srch->addCondition('u.user_is_affiliate', '=', $user_is_affiliate);
         }
 
+        if (isset($post['user_is_shipping_company'])) {
+            $user_is_shipping_company = FatUtility::int($post['user_is_shipping_company']);
+            $srch->addCondition('u.user_is_shipping_company', '=', $user_is_shipping_company);
+        }
+
         if (isset($post['credential_active'])) {
             $srch->addCondition('uc.credential_active', '=', $post['credential_active']);
         }

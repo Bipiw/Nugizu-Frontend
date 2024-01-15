@@ -720,7 +720,7 @@ $blog-header-height: 58px;
     }
 
     img {
-        border-radius: $common-radius;
+        border-radius: $card-radius;
     }
 
     .roll {
@@ -873,7 +873,7 @@ $blog-header-height: 58px;
 
 .comments {
     border: $border;
-    border-radius: $common-radius;
+    border-radius: $card-radius;
     margin: 2rem 0;
     padding: 2rem;
 

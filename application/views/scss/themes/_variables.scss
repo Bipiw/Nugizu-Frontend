@@ -17,7 +17,6 @@ $black: rgba(0, 0, 0, 1);
 $brand-color: var(--brand-color);
 $brand-color-inverse: var(--brand-color-inverse);
 $bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
-
 $bg-brand-100: rgba(var(--brand-color-alpha), 0.1);
 $bg-brand-200: rgba(var(--brand-color-alpha), 0.2);
 $bg-brand-300: rgba(var(--brand-color-alpha), 0.3);
@@ -69,10 +68,8 @@ $bg-white-inverse: $txt-body;
 $bg-brand: $brand-color;
 //$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
 $bg-brand-light: $bg-brand-light;
-
 $bg-secondary: $secondary-color;
 $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
-
 $bg-light: #f3f4f5;
 $bg-gray: #f3f4f5;
 $gray-light: #f3f4f5;
@@ -95,12 +92,11 @@ $shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
 //radius
-$common-radius: 4px;
-$radius4: 4px;
+$card-radius: 4px;
+$radius: 4px;
 $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
-$radius: 4px;
 
 //messages
 $success-color: #1dc9b7;
@@ -108,6 +104,20 @@ $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
 $star-color: #ff3a59;
+
+
+//$product-ratio: 155/84;
+$product-ratio: 1/1;
+$category-ratio: 4/1;
+$category-mobile-ratio: 4/3;
+$category-tablet-ratio: 4/3;
+$shop-ratio: 1/1;
+$shop-banner-ratio: 4/1;
+$hero-ratio: 10/3.33;
+$video-ratio: 16/9;
+$avatar-ratio: 1/1;
+
+
 
 //Bg brand
 @mixin bg-brand {
@@ -150,10 +160,39 @@ $star-color: #ff3a59;
     color: $txt-body;
 }
 
+//blur
 @mixin bg-blur-white {
-    background-color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.93);
     color: #000;
     backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-black {
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    backdrop-filter: blur(10px);
+}
+
+
+//bg messages
+@mixin bg-success {
+    background-color: lighten($color: #1dc9b7, $amount: 45);
+    color: darken($color: #1dc9b7, $amount: 10);
+}
+
+@mixin bg-warning {
+    background-color: lighten($color: #ffb822, $amount: 45);
+    color: darken($color: #ffb822, $amount: 10);
+}
+
+@mixin bg-info {
+    background-color: lighten($color: #5578eb, $amount: 25);
+    color: darken($color: #5578eb, $amount: 10);
+}
+
+@mixin bg-danger {
+    background-color: lighten($color: #fd397a, $amount: 35);
+    color: darken($color: #fd397a, $amount: 10);
 }
 
 //display

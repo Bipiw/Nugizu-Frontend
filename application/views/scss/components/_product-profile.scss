@@ -13,7 +13,7 @@
         img {
             min-width: 30px;
             max-width: 80px;
-            border-radius: $common-radius;
+            border-radius: $card-radius;
             //border: $border;
             border: none;
 
@@ -61,7 +61,7 @@
         max-width: 50px;
         width: 50px;
         border: $border;
-        border-radius: $common-radius;
+        border-radius: $card-radius;
         margin: 0;
         //margin-#{$end-direction}: 10px;
         display: flex;

@@ -573,6 +573,7 @@ class CheckoutController extends MyAppController
 
         $cartProducts = $this->cartObj->getProducts($this->siteLangId);
         $shippingRates = $this->cartObj->getShippingRates();
+
         if (false == $shippingRates) {
             $message = Labels::getLabel('ERR_SHIPPING_RATES_ARE_NOT_AVAILABLE', $this->siteLangId);
             LibHelper::exitWithError($message, true);
@@ -633,6 +634,11 @@ class CheckoutController extends MyAppController
 
             $selectedShippingMethods[$prodIdCobination]['totalAmount'] = $amt;
             $selectedShippingMethods[$prodIdCobination]['rates'] = $shippingRates[$prodIdCobination][$rateId];
+
+            /* $selectedShippingMethods[$prodIdCobination]['isInstantShipping'] = 0;
+            if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && isset($shippingRates[$prodIdCobination][$rateId]) && $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type'] == ShippingRate::CONDITION_TYPE_DISTANCE) {
+                $selectedShippingMethods[$prodIdCobination]['isInstantShipping'] = 1;
+            } */
         }
 
         /*break down shipping amount in proportional to each product price */
@@ -704,6 +710,7 @@ class CheckoutController extends MyAppController
                 'mshipapi_type' => $shipInfo['shipping_type'],
                 'mshipapi_is_seller_plugin' => $shipInfo['is_seller_plugin'],
                 'mshipapi_cost' => $shipProducts[$cartval['selprod_id']]['cost'],
+                'mshipapi_condition_type' => $shipInfo['shiprate_condition_type'],
                 'shipped_by_seller' => Product::isShippedBySeller($cartval['selprod_user_id'], $prodsData[$cartval['selprod_id']]['product_seller_id'], $prodsData[$cartval['selprod_id']]['shippedBySellerId']),
                 'mshipapi_level' => $shipInfo['shipping_level']
             );
@@ -907,7 +914,6 @@ class CheckoutController extends MyAppController
             LibHelper::exitWithError($this->cartObj->getError());
         }
         $cartSummary = $this->cartObj->getCartFinancialSummary($this->siteLangId);
-
         $userId = UserAuthentication::getLoggedUserId();
         $userWalletBalance = User::getUserBalance($userId, true);
 
@@ -922,6 +928,13 @@ class CheckoutController extends MyAppController
             }
         } else if ($fulfillmentType == Shipping::FULFILMENT_SHIP) {
             $codPlugInId = Plugin::getAttributesByCode('PayAtStore', 'plugin_id');
+            if (array_key_exists($codPlugInId, $regularPaymentMethodsPlugins)) {
+                unset($regularPaymentMethodsPlugins[$codPlugInId]);
+            }
+        }
+
+        if ($cartSummary['hasInstantShipProduct']) {
+            $codPlugInId = Plugin::getAttributesByCode('TransferBank', 'plugin_id');
             if (array_key_exists($codPlugInId, $regularPaymentMethodsPlugins)) {
                 unset($regularPaymentMethodsPlugins[$codPlugInId]);
             }

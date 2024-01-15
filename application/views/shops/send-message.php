@@ -49,7 +49,7 @@ if (isset($product)) {
     $this->includeTemplate('shops/templates/' . $template_id . '.php', $variables, false);
     ?>
 
-    <section class="section">
+    <section class="section" data-collection="collection-name">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-6">
@@ -58,7 +58,9 @@ if (isset($product)) {
                             <?php echo Labels::getLabel('LBL_Send_Message_to_shop_owner', $siteLangId); ?>
                         </h4>
                     </div>
-                    <div class=""><?php echo $frm->getFormHtml(); ?> </div>
+                    <div class="">
+                        <?php echo $frm->getFormHtml(); ?>
+                    </div>
                 </div>
             </div>
         </div>
