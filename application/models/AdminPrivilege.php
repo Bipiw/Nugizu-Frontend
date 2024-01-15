@@ -1394,6 +1394,22 @@ class AdminPrivilege
         return $this->checkPermission($adminId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
     }
 
+    public function canViewShippingCompanyUsersFee($adminId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($adminId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canEditShippingCompanyUsersFee($adminId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($adminId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
     public function canViewRewardsOnPurchase($adminId = 0, $returnResult = false)
     {
         return $this->checkPermission($adminId, static::SECTION_REWARDS_ON_PURCHASE, static::PRIVILEGE_READ, $returnResult);

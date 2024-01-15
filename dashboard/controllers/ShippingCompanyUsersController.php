@@ -56,7 +56,6 @@ class ShippingCompanyUsersController extends SellerBaseController
 
         $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
-        // CommonHelper::printArray($allowedKeysForSorting, 1);
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, current($allowedKeysForSorting));
         if (!array_key_exists($sortBy, $fields)) {
             $sortBy = current($allowedKeysForSorting);
@@ -82,7 +81,6 @@ class ShippingCompanyUsersController extends SellerBaseController
         // echo $srch->getQuery();die;
         $srch->addOrder($sortBy, $sortOrder);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        // CommonHelper::printArray($records, 1);
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
@@ -136,7 +134,6 @@ class ShippingCompanyUsersController extends SellerBaseController
         }
         $srch->addOrder($sortBy, $sortOrder);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        // CommonHelper::printArray($records, 1);
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
