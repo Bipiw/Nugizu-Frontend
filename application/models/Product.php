@@ -1567,7 +1567,7 @@ class Product extends MyAppModel
             $srch->joinTable('(' . $selProdRviewSubQuery . ')', 'LEFT OUTER JOIN', 'sq_sprating.spreview_product_id = product_id', 'sq_sprating');
             $srch->addMultipleFields(['COALESCE(prod_rating,0) prod_rating', 'COALESCE(totReviews,0) totReviews']);
         }
-     
+
         if (array_key_exists('category', $criteria)) {
             $srch->addCategoryCondition($criteria['category']);
         }
@@ -2298,6 +2298,39 @@ END,   special_price_found ) as special_price_found'
             $this->error = $db->getError();
             return false;
         }
+        return true;
+    }
+
+    public static function isAvailableForInstantDelivery(array $arr)
+    {
+        if (empty($arr)) {
+            return false;
+        }
+
+        /* if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 1) {
+            if (isset($arr['product_instant_delivery']) && $arr['product_instant_delivery'] == 1) {
+                if (isset($arr['selprod_instant_delivery']) && $arr['selprod_instant_delivery'] == 1) {
+                    return true;
+                }
+            }
+        } */
+
+        if (!isset($arr['shop_instant_delivery']) || !isset($arr['product_instant_delivery']) || !isset($arr['selprod_instant_delivery'])) {
+            return false;
+        }
+
+        if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 0) {
+            return false;
+        }
+
+        if (isset($arr['product_instant_delivery']) && $arr['product_instant_delivery'] == 0) {
+            return false;
+        }
+
+        if (isset($arr['selprod_instant_delivery']) && $arr['selprod_instant_delivery'] == 0) {
+            return false;
+        }
+
         return true;
     }
 }
