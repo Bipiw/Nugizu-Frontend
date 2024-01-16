@@ -509,7 +509,7 @@ $sharing-height: 50px;
     align-items: center;
 
     .owner_logo {
-        background: #fff;
+        background-color: #fff;
         border-radius: 50%;
         overflow: hidden;
         width: 70px;
@@ -603,7 +603,7 @@ $sharing-height: 50px;
 }
 
 .reviews-list {
-    background: #fff;
+    background-color: #fff;
     border-radius: $card-radius;
     border: $border;
 
@@ -749,7 +749,7 @@ $sharing-height: 50px;
         color: #fff !important;
         text-transform: uppercase;
         white-space: nowrap;
-        background: #000;
+        background-color: #000;
         display: flex;
         align-items: center;
 
@@ -779,7 +779,7 @@ $sharing-height: 50px;
 
 .icn-quickview {
     margin: 0 auto;
-    background: $brand-color;
+    background-color: $brand-color;
     color: $brand-color-inverse;
     border-radius: 50%;
     width: 2.5rem;
@@ -822,7 +822,7 @@ $sharing-height: 50px;
             }
 
             &__bar {
-                background: #ddd;
+                background-color: #ddd;
                 height: 6px;
                 flex: 1;
                 display: flex;
@@ -830,7 +830,7 @@ $sharing-height: 50px;
                 margin: 0 1rem;
 
                 .progress__fill {
-                    background: #616161;
+                    background-color: #616161;
                 }
             }
         }
@@ -838,7 +838,7 @@ $sharing-height: 50px;
 }
 
 .certified-bar {
-    background: $bg-gray;
+    background-color: $bg-gray;
     border-top: $border;
 
     ul {
@@ -899,7 +899,7 @@ $sharing-height: 50px;
 }
 
 .video-wrapper {
-    background: $bg-placeholder;
+    background-color: $bg-placeholder;
     @include placeholder;
     @include responsive-ratio(16, 9);
     position: relative;

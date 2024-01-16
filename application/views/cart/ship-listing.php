@@ -15,8 +15,8 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
         <script>
             var productData = [];
         </script>
-        <ul class="list-cart <?php echo (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) != $productsCount) ? '' : ''; ?>">
-            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) != $productsCount) { ?>
+        <ul class="list-cart">
+            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) != $productsCount && Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfilmentType) { ?>
                 <li class="list-cart-item minus-space">
                     <div class="delivery-info">
                         <svg class="svg" width="20" height="20">
@@ -102,7 +102,17 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
         <ul class="list-cart">
         <?php } ?>
         <?php foreach ($products as $product) {
-            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP) {
+            if (
+                Shipping::FULFILMENT_PICKUP == $product['fulfillment_type'] || 
+                (
+                    Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType && 
+                    SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == SellerProduct::getDeliveryType($product)
+                ) ||
+                (
+                    Shipping::FULFILMENT_SHIP == $fulfilmentType && 
+                    SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product)
+                )
+            ) {
                 continue;
             }
             $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
@@ -138,6 +148,7 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
                                     <a class="stores-link" href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
                                         <span class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'],  true); ?></span>
                                     </a>
+                                    <?php echo SellerProduct::getDeliveryTypeBadge($product, $siteLangId); ?>
                                 </div>
                                 <a class="title" href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
                                 <div class="products-price">

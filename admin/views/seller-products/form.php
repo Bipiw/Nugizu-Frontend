@@ -87,6 +87,10 @@ $fld = $frm->getField('selprod_condition');
 if (null != $fld) {
     $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 }
+$fld = $frm->getField('selprod_instant_delivery');
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 
 $fld = $frm->getField('use_shop_policy');
 HtmlHelper::configureSwitchForCheckbox($fld);

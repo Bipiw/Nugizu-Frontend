@@ -1,6 +1,6 @@
 .footer {
     color: $txt-gray;
-    background: $bg-white;
+    background-color: $bg-white;
     padding-bottom: 5rem !important;
 
     @include media-breakpoint-up(lg) {

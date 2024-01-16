@@ -38,6 +38,12 @@ $fld = $shopFrm->getField('shop_invoice_codes');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fld->addFieldTagAttribute('maxlength', Shop::GOVT_INFO_LEN);
 
+$fld = $shopFrm->getField('shop_ship_by_me');
+if ($fld != null) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['noCaptionTag'] = true;
+    $fld->developerTags['colWidthValues'] = [null, '4', null, null];
+}
 $fld = $shopFrm->getField('shop_order_broadcasting');
 if ($fld != null) {
     HtmlHelper::configureSwitchForCheckbox($fld);

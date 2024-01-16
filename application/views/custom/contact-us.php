@@ -21,7 +21,7 @@ $fld->developerTags['col'] = 12;
 <script>
     ykevents.contactUs();
 </script>
-<div id="body" class="body">
+<div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_GET_IN_TOUCH', $siteLangId), 'subHeadLabel' => Labels::getLabel('LBL_GET_IN_TOUCH_TXT', $siteLangId)]); ?>
     <section class="section" data-collection="collection-name">
         <div class="container">

@@ -18,6 +18,8 @@ class TimeSlot extends MyAppModel
 
     public const TIME_DIFF = 4;
 
+    public array $shopsTimeSlots = [];
+    public int $shopId = 0;
 
     /**
      * __contruct
@@ -88,19 +90,51 @@ class TimeSlot extends MyAppModel
         return  FatApp::getDb()->fetchAll($rs);
     }
 
-    public function timeSlotsByShopId(int $shopId): array
+    public function timeSlotsByShopId(int $shopId, int $day = null, bool $activeSlots = false): array
     {
+        if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
+            return $this->shopsTimeSlots;
+        }
+        $this->shopId = $shopId;
+
         $srch = new SearchBase(static::DB_TBL, 'ts');
         if ($this->getMainTableRecordId() > 0) {
             $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
         }
         $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $shopId, 'AND', true);
         $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
+        if (null != $day) {
+            $srch->addCondition(self::tblFld('day'), '=', $day);
+        }
+
+        if ($activeSlots) {
+            $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            if (empty($slotInterval)) {
+                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+            }
+            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
+            $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
+        }
+
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
         $srch->doNotCalculateRecords();
-        $rs = $srch->getResultSet();
-        return  FatApp::getDb()->fetchAll($rs);
+        return $this->shopsTimeSlots = FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public static function shopHasTimeSlots(int $shopId): bool
+    {
+        if (1 > $shopId) {
+            return false;
+        }
+        $srch = new SearchBase(static::DB_TBL, 'ts');
+        $srch->addFld(self::DB_TBL_PREFIX . "id");
+        $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $shopId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $slot = FatApp::getDb()->fetch($srch->getResultSet());
+        return (is_array($slot) && !empty($slot));
     }
 
     public function validateDeliverySlots(string $startTime, string $endTime, int $recordId, int $slotType): bool

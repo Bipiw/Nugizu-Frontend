@@ -9,7 +9,7 @@
 
     &::before {
         content: "";
-        background: $border-color;
+        background-color: $border-color;
         width: 1px;
         height: 20px;
         position: absolute;
@@ -191,7 +191,7 @@
             &:after,
             &:before {
                 width: 45%;
-                background: $border-color;
+                background-color: $border-color;
             }
         }
 

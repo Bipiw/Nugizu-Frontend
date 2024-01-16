@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $daysArr = TimeSlot::getDaysArr($siteLangId);
-$allDay = (TimeSlot::DAY_ALL_DAYS == $slotData['tslot_availability']);
+$allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $slotData['tslot_availability']);
 ?>
 
 <div class="js-scrollable table-wrap table-responsive">

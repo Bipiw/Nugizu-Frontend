@@ -13,7 +13,7 @@ if (null != $btnFld) {
 $userParentId = $userParentId ?? 0;
 ?>
 
-<div id="body" class="body template-<?php echo $template_id; ?>">
+<div id="body" class="main template-<?php echo $template_id; ?>">
     <?php
     $variables = array('shop' => $shop, 'siteLangId' => $siteLangId, 'template_id' => $template_id, 'action' => $action, 'shopTotalReviews' => $shopTotalReviews, 'shopRating' => $shopRating, 'socialPlatforms' => $socialPlatforms, 'userParentId' => $userParentId);
     $this->includeTemplate('shops/templates/' . $template_id . '.php', $variables, false);

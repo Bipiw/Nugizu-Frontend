@@ -302,6 +302,10 @@ $("document").ready(function () {
         $(shippingSummaryDiv).prepend(fcom.getLoader());
         $(financialSummary).prepend(fcom.getLoader(true));
         var data = $("#shipping-summary select").serialize();
+        if (0 < $(".selectedSlotsJs").length) {
+            data += '&' + $(".selectedSlotsJs").serialize();
+        }
+        
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpShippingMethod"),
             data,
@@ -604,21 +608,9 @@ $("document").ready(function () {
         var addrId = $(".js-slot-addr-" + pickUpBy).attr("data-addr-id");
         var slotId = $("input[name='slot_id[" + pickUpBy + "]']").val();
         var slotDate = $("input[name='slot_date[" + pickUpBy + "]']").val();
-        var data =
-            "pickUpBy=" +
-            pickUpBy +
-            "&recordId=" +
-            recordId +
-            "&addrId=" +
-            addrId +
-            "&slotId=" +
-            slotId +
-            "&slotDate=" +
-            slotDate;
+        var data = "pickUpBy=" + pickUpBy + "&recordId=" + recordId + "&addrId=" + addrId + "&slotId=" + slotId + "&slotDate=" + slotDate;
         fcom.ajax(
-            fcom.makeUrl(
-                "Addresses",
-                "getPickupAddresses",
+            fcom.makeUrl("Addresses", "getPickupAddresses",
                 [],
                 siteConstants.webroot_dashboard
             ),
@@ -627,6 +619,19 @@ $("document").ready(function () {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true, 'modal-dialog-vertical-md');
                 $("input[name='coupon_code']").focus();
+            }
+        );
+    };
+
+    displayDeliverySlots = function (shopId, shippedBy) {
+        fcom.displayProcessing();
+        var slotId = $(".js-slot-id").val();
+        var data = "shopId=" + shopId + "&slotId=" + slotId + '&shippedBy=' + shippedBy;
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "getShopSlots"), data,
+            function (rsp) {
+                $.ykmsg.close();
+                $.ykmodal(rsp, true);
             }
         );
     };

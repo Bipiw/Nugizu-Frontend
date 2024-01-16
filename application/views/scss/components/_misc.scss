@@ -141,7 +141,7 @@ mark,
 
 .divider {
     height: 1px;
-    background: $border-color;
+    background-color: $border-color;
     margin: 15px 0;
 }
 
@@ -176,7 +176,7 @@ mark,
 }
 
 .not-allowed {
-    background: #ededed;
+    background-color: #ededed;
     color: #888;
     cursor: not-allowed !important;
 }
@@ -263,7 +263,7 @@ mark,
 }
 
 .info-message {
-    background: #f9edbe;
+    background-color: #f9edbe;
     border: 1px solid #f0c36d;
     color: #6c6c6c;
     font-size: 0.85em;
@@ -460,7 +460,7 @@ mark,
 
     li {
         a {
-            background: $bg-brand-light;
+            background-color: $bg-brand-light;
             color: $brand-color;
             border-radius: 30px;
             padding: 0.5rem 1rem;
@@ -472,7 +472,7 @@ mark,
             &:hover,
             &:focus,
             &:active {
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
                 border-color: currentColor;
                 text-decoration: none;

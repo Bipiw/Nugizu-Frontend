@@ -7,7 +7,7 @@
                 <h5 class="h5"> <?php echo Labels::getLabel('LBL_Billing_to:', $siteLangId); ?>
                 </h5>
                 <div class="review-block-action">
-                    <button class="link-underline" type="button" onClick="showAddressList()"><span><?php echo Labels::getLabel('LBL_Edit', $siteLangId); ?></span></button>
+                    <button class="link-underline" type="button" onclick="showAddressList()"><?php echo Labels::getLabel('LBL_Edit', $siteLangId); ?></button>
                 </div>
 
             </div>
@@ -78,7 +78,7 @@
                                     <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id" data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
                                     <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date" data-level="<?php echo $pickUpBy; ?>" value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
                                     <?php if (count($levelItems['pickup_options']) > 0) { ?>
-                                        <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js" href="javascript:void(0); return false;" onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
+                                        <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js" onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
                                             <?php
                                             if (!empty($levelItems['pickup_address'])) {
                                                 echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);

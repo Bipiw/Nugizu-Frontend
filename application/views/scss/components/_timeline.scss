@@ -9,7 +9,7 @@
         width: 45px;
         height: 45px;
         border-radius: 50%;
-        background: $brand-color;
+        background-color: $brand-color;
         color: $brand-color-inverse;
         display: flex;
         align-items: center;
@@ -117,7 +117,7 @@
                 #{$start-direction}: -27px;
             }
 
-            background: $bg-white;
+            background-color: $bg-white;
             border-radius: 50%;
             height: 11px;
             width: 11px;

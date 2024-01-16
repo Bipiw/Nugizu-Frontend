@@ -32,7 +32,7 @@ class ShopSettingsController extends SellerBaseController
         $this->slotData = [];
         if (!empty($timeSlots)) {
             $this->slotData['tslot_availability'] = current($timeSlots)['tslot_availability'] ?? TimeSlot::DAY_INDIVIDUAL_DAYS;
-            foreach ($timeSlots as $key => $slot) {
+            foreach ($timeSlots as $slot) {
                 $this->slotData['tslot_day'][$slot['tslot_day']] = $slot['tslot_day'];
                 $this->slotData['tslot_from_time'][$slot['tslot_day']][] = $slot['tslot_from_time'];
                 $this->slotData['tslot_to_time'][$slot['tslot_day']][] = $slot['tslot_to_time'];

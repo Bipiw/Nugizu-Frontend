@@ -22,7 +22,7 @@
     bottom: 0;
     #{$start-direction}: 0;
     #{$end-direction}: 0;
-    background: $secondary-color;
+    background-color: $secondary-color;
     color: $secondary-color-inverse;
     z-index: 100000;
     display: flex;

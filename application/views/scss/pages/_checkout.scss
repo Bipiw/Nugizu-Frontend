@@ -5,7 +5,7 @@
 
 .header-checkout {
     min-height: var(--header-height);
-    background: $bg-white;
+    background-color: $bg-white;
     background-size: cover;
     border-bottom: $border;
     display: flex;
@@ -266,7 +266,7 @@
         top: 0;
         bottom: 0;
         left: 50%;
-        background: #efefef;
+        background-color: #efefef;
         width: 1px;
     }
 }
@@ -377,7 +377,7 @@
                     z-index: -1;
 
                     &:checked+.control-label {
-                        background: $brand-color;
+                        background-color: $brand-color;
                         border-color: $brand-color;
                         color: $brand-color-inverse;
                     }
@@ -385,7 +385,7 @@
 
                 .control-label {
                     display: block;
-                    background: $bg-white;
+                    background-color: $bg-white;
                     border: $border;
                     border-radius: $card-radius;
                     position: relative;
@@ -544,7 +544,7 @@
 }
 
 .earn-points {
-    background: $bg-gray;
+    background-color: $bg-gray;
     border-radius: $card-radius;
     padding: 0.7rem;
     text-align: center;
@@ -831,7 +831,7 @@
 
             &:after {
                 // content: "";
-                // background: $secondary-color;
+                // background-color: $secondary-color;
                 // height: 2px;
                 // width: 1rem;
                 // position: absolute;

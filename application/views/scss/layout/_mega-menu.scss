@@ -137,7 +137,7 @@
     z-index: 1;
 
     span {
-        background: #000;
+        background-color: #000;
         border-radius: 3px;
         display: block;
         margin-bottom: 5px;
@@ -275,7 +275,7 @@
     }
 
     .navigation-wrapper {
-        background: $bg-white;
+        background-color: $bg-white;
         bottom: 0;
         box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
         #{$start-direction}: 0;
@@ -321,7 +321,7 @@
 
                 &:before,
                 &:after {
-                    background: #000;
+                    background-color: #000;
                     content: "";
                     height: 2px;
                     #{$start-direction}: 14px;
@@ -347,7 +347,7 @@
                 width: 100%;
 
                 &-inner {
-                    background: $bg-white;
+                    background-color: $bg-white;
                     border-top: none;
                     box-shadow: none;
                     display: inline-block;

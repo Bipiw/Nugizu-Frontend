@@ -26,6 +26,8 @@ class Shipping
     public const FULFILMENT_SHIP_AND_PICKUP = -1;
     public const FULFILMENT_PICKUP = 1;
     public const FULFILMENT_SHIP = 2;
+    public const FULFILMENT_INSTANT_DELIVERY = 3;
+
     /**
      * __construct
      *
@@ -379,7 +381,7 @@ class Shipping
                 }
 
                 if (!$isProductShippedBySeller) {
-                    if ($product['product_instant_delivery'] > 0 || $product['selprod_instant_delivery'] > 0) {
+                    if ($product['selprod_instant_delivery'] > 0) {
                         continue;
                     }
                 }

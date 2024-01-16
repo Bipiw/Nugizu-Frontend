@@ -293,7 +293,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
             }
         }
@@ -411,7 +411,7 @@
             z-index: 10;
             #{$start-direction}: 0;
             top: 110%;
-            background: #fff;
+            background-color: #fff;
             box-shadow: 0 0px 10px 0 rgba(0, 0, 0, 0.2);
             position: absolute;
             transform: scaleY(0);
@@ -457,7 +457,7 @@
 
         .dropdown__target-head {
             padding: 15px;
-            background: $brand-color;
+            background-color: $brand-color;
             color: $brand-color-inverse;
         }
 
@@ -488,7 +488,7 @@
             width: 60px;
             height: 60px;
             border-radius: 100%;
-            background: #fff;
+            background-color: #fff;
             padding: 2px;
         }
 
@@ -519,8 +519,8 @@
         display: flex;
         flex-direction: column;
         flex: 1;
-        // background: $bg-gray;
-        //background: $bg-white;
+        // background-color: $bg-gray;
+        //background-color: $bg-white;
         width: 100%;
         min-width: 0;
         //height: 100%;
@@ -729,7 +729,7 @@
                 line-height: 1;
                 font-weight: 500;
                 border-radius: 2.5rem;
-                background: #fff;
+                background-color: #fff;
                 border: $border;
 
                 &:hover {
@@ -815,7 +815,7 @@
         overflow: hidden;
         margin-#{$end-direction}: 1rem;
         flex: 0 0 50px;
-        background: $bg-gray;
+        background-color: $bg-gray;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -881,7 +881,7 @@
 .dashboard-togles {
     position: relative;
     display: block;
-    background: $secondary-color;
+    background-color: $secondary-color;
     color: $secondary-color-inverse;
     padding: 5px 0 5px 10px;
     border-radius: $card-radius;
@@ -910,7 +910,7 @@
 }
 
 .dashboard-options {
-    background: #fff;
+    background-color: #fff;
     border-radius: $radius2;
     overflow: hidden;
 
@@ -1101,7 +1101,7 @@
     }
 
     .offer__box {
-        background: #f5f5f5;
+        background-color: #f5f5f5;
         text-align: center;
         color: #f15c5c;
         font-size: 2.1em;
@@ -1163,7 +1163,7 @@
 }
 
 .highlighted-note {
-    background: #ffc;
+    background-color: #ffc;
     border: 1px solid #f2f2ce;
     border-radius: $radius2;
     font-size: 0.8em;
@@ -1175,7 +1175,7 @@
 }
 
 .preview {
-    background: #f5f5f5;
+    background-color: #f5f5f5;
     border-radius: $card-radius;
     padding: 20px;
     margin-bottom: 1rem;
@@ -1479,7 +1479,7 @@
             }
 
             &.is-active {
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
 
                 >a {
@@ -1632,7 +1632,7 @@ input.sp-input {
             border: $border;
             position: relative;
             margin: -1px;
-            background: $bg-white;
+            background-color: $bg-white;
             padding: 1rem;
             flex: 0 0 33%;
             max-width: 33%;
@@ -1647,7 +1647,7 @@ input.sp-input {
                 left: 8px;
                 top: 10px;
                 border-radius: 50%;
-                background: $txt-body;
+                background-color: $txt-body;
             }*/
             strong {
                 color: $txt-body;
@@ -1685,7 +1685,7 @@ input.sp-input {
 
 .accordion {
     .dropdown-toggle {
-        background: $bg-gray;
+        background-color: $bg-gray;
         border-radius: $card-radius;
         padding: 1rem;
     }
@@ -1994,7 +1994,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
                     //text-transform: uppercase;
                     //letter-spacing: 1px;
                     font-weight: 500;
-                    background: $bg-white;
+                    background-color: $bg-white;
                     white-space: nowrap;
                     padding: 1rem 1.5rem;
                 }
@@ -2043,7 +2043,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
         //border: $border;
         //border-radius: $card-radius;
         //padding: 10px;
-        //background: $bg-white;
+        //background-color: $bg-white;
         .rating {
             --size: 1.5rem;
             --space: 0.4rem;
@@ -2086,7 +2086,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
         border: $border;
         border-radius: $card-radius;
         padding: 0.25rem;
-        background: $bg-white;
+        background-color: $bg-white;
         max-width: 150px;
     }
 

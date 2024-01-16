@@ -105,7 +105,7 @@
 
                         &:after {
                             // content: "";
-                            background: $brand-color;
+                            background-color: $brand-color;
                             height: 2px;
                             position: absolute;
                             bottom: -1px;
@@ -145,7 +145,7 @@
 
         &:after {
             // content: "";
-            background: $bg-gray;
+            background-color: $bg-gray;
             position: fixed;
             z-index: -1;
             width: 100%;
@@ -422,7 +422,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    background: $bg-gray;
+    background-color: $bg-gray;
     border-radius: $card-radius;
     font-size: 0.85rem;
 

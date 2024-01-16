@@ -31,8 +31,8 @@
         th {
             padding: 0.5rem 1rem;
             border-bottom: none;
-            background: $bg-gray;
-            background: $bg-brand-light;
+            background-color: $bg-gray;
+            background-color: $bg-brand-light;
             color: $brand-color;
             font-weight: $font-weight-regular;
             vertical-align: top;
@@ -51,7 +51,7 @@
 
     tr {
         &.selected-row {
-            background: $bg-gray;
+            background-color: $bg-gray;
         }
 
         &:last-child {
@@ -361,7 +361,7 @@
 .table.ver6 {
     border-radius: 16px;
     overflow: hidden;
-    background: #7918f2;
+    background-color: #7918f2;
     background: linear-gradient(-68deg, #ac32e4, #4801ff);
 }
 

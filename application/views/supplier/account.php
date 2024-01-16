@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<div id="body" class="body">
+<div id="body" class="main">
     <?php
     $bgImageUrl = '';
     if ($slogan) {
@@ -12,7 +12,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-6">
-                    <div class="seller-register-form" id="regFrmBlock"> <?php echo Labels::getLabel('LBL_Loading..', $siteLangId); ?> </div>
+                    <div class="seller-register-form" id="regFrmBlock">
+                        <?php echo Labels::getLabel('LBL_Loading..', $siteLangId); ?>
+                    </div>
                 </div>
             </div>
         </div>

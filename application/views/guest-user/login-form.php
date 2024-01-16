@@ -13,7 +13,7 @@ if (0 < $signinpopup) { ?>
         </div>
     </div>
 <?php } else { ?>
-    <div id="body" class="body enter-page loginFormJs">
+    <div id="body" class="main enter-page loginFormJs">
         <div class="form-sign">
             <?php
             $logoUrl = UrlHelper::generateUrl();
@@ -23,7 +23,11 @@ if (0 < $signinpopup) { ?>
             $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             ?>
             <a class="form-sign-logo" href="<?php echo $logoUrl; ?>">
-                <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+                <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?>
+                        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                    src="<?php echo $siteLogo; ?>"
+                    alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                    title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
             </a>
             <div class="form-sign-body">
                 <?php

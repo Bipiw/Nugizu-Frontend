@@ -6,7 +6,7 @@
     z-index: 1042;
     overflow: hidden;
     position: fixed;
-    background: #0b0b0b;
+    background-color: #0b0b0b;
     opacity: 0.8;
     filter: alpha(opacity=80);
 }
@@ -337,7 +337,7 @@ img.mfp-img {
     z-index: -1;
     -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
-    background: #444444;
+    background-color: #444444;
 }
 
 .mfp-figure small {
@@ -372,7 +372,9 @@ img.mfp-img {
     cursor: pointer;
 }
 
-@media screen and (max-width: 800px) and (orientation: landscape), screen and (max-height: 300px) {
+@media screen and (max-width: 800px) and (orientation: landscape),
+screen and (max-height: 300px) {
+
     /**
        * Remove all paddings around the image on small screen
        */

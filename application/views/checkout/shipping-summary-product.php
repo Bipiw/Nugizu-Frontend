@@ -4,6 +4,11 @@ $productUrl = !$isAppUser ? UrlHelper::generateUrl('Products', 'View', array($pr
 $shopUrl = !$isAppUser ? UrlHelper::generateUrl('Shops', 'View', array($product['shop_id'])) : 'javascript:void(0)';
 $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
 $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp');
+
+$shippingOptions = $items['shipping_options'][$product['selprod_id']] ?? [];
+$hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
+    return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
+}));
 ?>
 <ul class="list-cart list-shippings">
     <li class="list-cart-item list-shippings-head">
@@ -12,6 +17,12 @@ $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'pro
                 <?php echo $product['shop_name']; ?>
             </h6>
             <div class="shipping-method">
+                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                    <input type="hidden" name="slot_id[<?php echo $shippedBy; ?>]" class="selectedSlotsJs js-slot-id<?php echo $shippedBy; ?>">
+                    <button class="link-underline deliveryAddressBtnJs<?php echo $shippedBy; ?>" onclick="displayDeliverySlots(<?php echo $product['shop_id']; ?>, <?php echo $shippedBy; ?>)">
+                        <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
+                    </button>
+                <?php } ?>
                 <?php
                 $rates = isset($shippedByItemArr[$shipLevel]['rates']) ? $shippedByItemArr[$shipLevel]['rates'] : [];
                 $priceListCount = !empty($rates) && isset($rates[$product['selprod_id']]) ? count($rates[$product['selprod_id']]) : 0;
