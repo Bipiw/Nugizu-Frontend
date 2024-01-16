@@ -1629,7 +1629,7 @@ class SellerProduct extends MyAppModel
         return $validationArr;
     }
 
-    public static function getDeliverySpeedArr(int $langId): array
+    public static function getDeliveryTypeArr(int $langId): array
     {
         return [
             self::DELIVERY_TYPE_STANDARD_ONLY => Labels::getLabel('LBL_STANDARD_ONLY', $langId),
@@ -1638,7 +1638,7 @@ class SellerProduct extends MyAppModel
         ];
     }
 
-    public static function getDeliverySpeed(array $prodArr): int
+    public static function getDeliveryType(array $prodArr): int
     {
         if (isset($prodArr['shop_instant_delivery']) && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
             return $prodArr['shop_instant_delivery'];
@@ -1651,20 +1651,20 @@ class SellerProduct extends MyAppModel
         return self::DELIVERY_TYPE_INSTANT_AND_STANDARD;
     }
 
-    public static function getDeliverySpeedBadge(array $prodArr, int $langId): string
+    public static function getDeliveryTypeBadge(array $prodArr, int $langId): string
     {
-        $deliverySpeed = self::getDeliverySpeed($prodArr);
-        $deliverSpeedArr = self::getDeliverySpeedArr($langId);
+        $deliverySpeed = self::getDeliveryType($prodArr);
+        $deliverSpeedArr = self::getDeliveryTypeArr($langId);
         switch ($deliverySpeed) {
             case self::DELIVERY_TYPE_INSTANT_ONLY:
-                $badge = '<span class="badge bg-success">' . $deliverSpeedArr[$deliverySpeed] . '</span>';
+                $badge = '<span class="badge bg-success">' . Labels::getLabel('LBL_INSTANT_DELIVERY') . '</span>';
                 break;
             case self::DELIVERY_TYPE_STANDARD_ONLY:
-                $badge = '<span class="badge bg-info">' . $deliverSpeedArr[$deliverySpeed] . '</span>';
+                $badge = '<span class="badge bg-info">' . Labels::getLabel('LBL_STANDARD_DELIVERY') . '</span>';
                 break;
 
             default:
-                $badge = '<span class="badge bg-secondary">' . $deliverSpeedArr[$deliverySpeed] . '</span>';
+                $badge = '<span class="badge bg-secondary">' . Labels::getLabel('LBL_BOTH') . '</span>';
                 break;
         }
         return $badge;

@@ -96,12 +96,12 @@ class CartController extends MyAppController
             foreach ($productsArr as &$product) {
                 switch ($product['fulfillment_type']) {
                     case Shipping::FULFILMENT_SHIP:
-                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != SellerProduct::getDeliverySpeed($product)) {
+                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != SellerProduct::getDeliveryType($product)) {
                             $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
                         }
                         break;
                     case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliverySpeed($product)) {
+                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product)) {
                             $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                         }
                         break;
@@ -128,7 +128,7 @@ class CartController extends MyAppController
                     if ($fulfilmentType == Shipping::FULFILMENT_SHIP) {
                         $type = $product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP ? 'available' : 'notAvailable';
                     } else if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-                        $type = SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliverySpeed($product) ? 'available' : 'notAvailable';
+                        $type = SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product) ? 'available' : 'notAvailable';
                     } else {
                         $type = $product['fulfillment_type'] != Shipping::FULFILMENT_SHIP ? 'available' : 'notAvailable';
                     }
