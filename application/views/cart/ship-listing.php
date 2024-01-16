@@ -158,12 +158,6 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
                                     <?php }
                                     } ?>
                                 </div>
-                                <?php
-                                if ($cartSummary['hasInstantShipProduct'] && !Product::isAvailableForInstantDelivery($product)) { ?>
-                                    <p class="text-danger pt-2">
-                                        <?php echo Labels::getLabel('LBL_NOT_AVAILABLE_FOR_INSTANT_SHIPPING', $siteLangId); ?>
-                                    </p>
-                                <?php  } ?>
                             </div>
                         </div>
                         <div class="product-quantity">
