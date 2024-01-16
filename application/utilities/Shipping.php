@@ -381,7 +381,7 @@ class Shipping
                 }
 
                 if (!$isProductShippedBySeller) {
-                    if ($product['product_instant_delivery'] > 0 || $product['selprod_instant_delivery'] > 0) {
+                    if ($product['selprod_instant_delivery'] > 0) {
                         continue;
                     }
                 }

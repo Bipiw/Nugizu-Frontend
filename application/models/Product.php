@@ -2300,37 +2300,4 @@ END,   special_price_found ) as special_price_found'
         }
         return true;
     }
-
-    public static function isAvailableForInstantDelivery(array $arr)
-    {
-        if (empty($arr)) {
-            return false;
-        }
-
-        if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 0) {
-            return false;
-        }
-
-        /* if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 1) {
-            if (isset($arr['product_instant_delivery']) && $arr['product_instant_delivery'] == 1) {
-                if (isset($arr['selprod_instant_delivery']) && $arr['selprod_instant_delivery'] == 1) {
-                    return true;
-                }
-            }
-        } */
-
-        if (!isset($arr['product_instant_delivery']) || !isset($arr['selprod_instant_delivery'])) {
-            return false;
-        }
-
-        if (isset($arr['product_instant_delivery']) && $arr['product_instant_delivery'] == 0) {
-            return false;
-        }
-
-        if (isset($arr['selprod_instant_delivery']) && $arr['selprod_instant_delivery'] == 0) {
-            return false;
-        }
-
-        return true;
-    }
 }
