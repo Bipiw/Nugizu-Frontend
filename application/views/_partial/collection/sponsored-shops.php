@@ -9,10 +9,12 @@ if (isset($collection['shops']) && count($collection['shops'])) { ?>
                     </h2>
                 </div>
             </div>
-            <?php $collection = $collection['shops'];
-            $collection['rating'] = $collection['rating'];
-            $track = true;
-            include('shop-layout-1-list.php'); ?>
+            <div class="section-body">
+                <?php $collection = $collection['shops'];
+                $collection['rating'] = $collection['rating'];
+                $track = true;
+                include('shop-layout-1-list.php'); ?>
+            </div>
             <?php if (isset($collection['totShops']) && $collection['totShops'] > Collections::LIMIT_SHOP_LAYOUT1) { ?>
                 <div class="section-foot">
                     <a href="<?php echo UrlHelper::generateUrl('Collections', 'view', array($collection['collection_id'])); ?>"

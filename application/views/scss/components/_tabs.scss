@@ -1,76 +1,75 @@
 .nav-tabs {
-    border-bottom: solid 2px #000;
-    display: inline-grid;
-    grid-auto-flow: column;
-    // overflow: hidden;
-    //overflow-x: scroll;
-    grid-gap: 1rem;
-    white-space: nowrap;
-    margin-bottom: 2rem;
+  border-bottom: solid 2px #000;
+  display: inline-grid;
+  grid-auto-flow: column;
+  // overflow: hidden;
+  //overflow-x: scroll;
+  grid-gap: 1rem;
+  white-space: nowrap;
+  margin-bottom: 2rem;
+
+  @include media-breakpoint-up(lg) {
+    grid-gap: 2rem;
+    margin: 0;
+  }
+
+  @include media-breakpoint-down(sm) {
+    overflow: hidden;
+    overflow-x: auto;
+    //width: fill-available;
+    width: stretch;
+  }
+
+  &-center {
+    margin: 0 auto;
 
     @include media-breakpoint-up(lg) {
-        grid-gap: 2rem;
-        margin: 0;
+      justify-content: center;
+    }
+  }
+
+  .nav-item {
+    //margin: 0 1rem;
+    &:last-child {
+      .nav-link {
+        margin-#{$end-direction}: 0;
+      }
     }
 
-    @include media-breakpoint-down(sm) {
-        overflow: hidden;
-        overflow-x: auto;
-        //width: fill-available;
-        width: stretch;
+    &:first-child {
+      .nav-link {
+        margin-#{$start-direction}: 0;
+      }
+    }
+  }
+
+  .nav-link {
+    color: $txt-body;
+    border: none;
+    font-weight: $font-weight-normal;
+    font-size: 1rem;
+    padding: 0.7rem 0;
+
+    //margin: 0 2rem;
+    &:hover {
+      color: $brand-color;
     }
 
-    &-center {
-        margin: 0 auto;
+    &.active {
+      background: none;
+      border: none;
+      color: $brand-color;
+      position: relative;
 
-        @include media-breakpoint-up(lg) {
-            justify-content: center;
-        }
+      &:after {
+        content: "";
+        background-color: $brand-color;
+        width: 100%;
+        height: 4px;
+        position: absolute;
+        bottom: -1px;
+        #{$start-direction}: 0;
+      }
     }
-
-    .nav-item {
-
-        //margin: 0 1rem;
-        &:last-child {
-            .nav-link {
-                margin-#{$end-direction}: 0;
-            }
-        }
-
-        &:first-child {
-            .nav-link {
-                margin-#{$start-direction}: 0;
-            }
-        }
-    }
-
-    .nav-link {
-        color: $txt-body;
-        border: none;
-        font-weight: $font-weight-normal;
-        font-size: 1rem;
-        padding: 0.7rem 0;
-
-        //margin: 0 2rem;
-        &:hover {
-            color: $brand-color;
-        }
-
-        &.active {
-            background: none;
-            border: none;
-            color: $brand-color;
-            position: relative;
-
-            &:after {
-                content: "";
-                background-color: $brand-color;
-                width: 100%;
-                height: 4px;
-                position: absolute;
-                bottom: -1px;
-                #{$start-direction}: 0;
-            }
-        }
-    }
+  }
 }

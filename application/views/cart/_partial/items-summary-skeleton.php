@@ -1,7 +1,7 @@
 <?php $cartItemsCount = $cartItemsCount ?? 1; ?>
 <div class="step">
-    <div class="step_section">
-        <div class="step_body">
+    <div class="step-section">
+        <div class="step-body">
             <ul class="list-cart list-shippings">
                 <?php for ($i = 0; $i < $cartItemsCount; $i++) { ?>
                     <li class="list-cart-item list-shippings-head block-cart">

@@ -1,14 +1,15 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['products']) && count($collection['products']) > 0) { ?>
-    <section class="section" data-collection="collection-name">
-        <div class="container">
-            <div class="section-head section-head-center">
-                <div class="section-heading">
-                    <h2>
-                        <?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?>
-                    </h2>
-                </div>
+<section class="section" data-collection="collection-name">
+    <div class="container">
+        <div class="section-head section-head-center">
+            <div class="section-heading">
+                <h2>
+                    <?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?>
+                </h2>
             </div>
+        </div>
+        <div class="section-body">
             <div class="product-layout-2">
                 <?php
                 $tRightRibbons = $collection['tRightRibbons'];
@@ -25,14 +26,15 @@ if (isset($collection['products']) && count($collection['products']) > 0) { ?>
                     include('product-layout-1-list.php');
                 } ?>
             </div>
-            <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
-                <div class="section-foot">
-                    <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
-                        class="link-underline">
-                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
-                    </a>
-                </div>
-            <?php } ?>
         </div>
-    </section>
+        <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
+        <div class="section-foot">
+            <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                class="link-underline">
+                <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+            </a>
+        </div>
+        <?php } ?>
+    </div>
+</section>
 <?php }

@@ -33,10 +33,11 @@ if ($reviewsList) { ?>
                         ?>
                         <li class="rated-by-item">
                             <div class="product-ratings">
-                                <svg class="svg" width="10" height="10">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
-                                    </use>
-                                </svg>
+                                <span class="rating-star"> &#9733;</span>
+                                <!-- <svg class="svg" width="10" height="10">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
+                        </use>
+                    </svg> -->
                                 <span class="rate">
                                     <?php echo $rating['sprating_rating']; ?>/5
                                 </span>

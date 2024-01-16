@@ -67,7 +67,7 @@ if (isset($prodcat_code)) {
             </ul>
             <?php } else { ?>
             <div class="scrollbar-filters scroll scroll-y" id="scrollbar-filters">
-                <ul class="list-options list-options-brand list-vertical">
+                <ul class="list-options list-options-brand">
                     <?php
                             $seprator = '&raquo;&raquo;&nbsp;&nbsp;';
                             foreach ($categoriesArr as $cat) {
@@ -149,7 +149,7 @@ if (isset($prodcat_code)) {
         </div>
         <div class="sidebar-widget-body collapse show" id="brand">
             <div class="scrollbar-filters scroll scroll-y" id="scrollbar-filters">
-                <ul class="list-options list-options-brand list-vertical brandFilter-js">
+                <ul class="list-options list-options-brand brandFilter-js">
                     <?php foreach ($brandsArr as $brand) {
                             if ($brand['brand_id'] == null) {
                                 continue;
@@ -211,22 +211,24 @@ if (isset($prodcat_code)) {
         </div>
         <div class="sidebar-widget-body collapse show" id="option<?php echo $optionRow['option_id']; ?>">
             <div class="scrollbar-filters scroll scroll-y">
-                <ul class="list-options list-options-color list-vertical">
+                <ul class="list-options list-options-color">
                     <?php
             }
             $optionValueId = $optionRow['option_id'] . '_' . $optionRow['optionvalue_id'];
             //$liData.= "<li>".$optionRow['optionvalue_name']."</li>";
             ?>
                     <li class="list-options-item">
-                        <label class="checkbox optionvalue"
-                            id="optionvalue_<?php echo $optionRow['optionvalue_id']; ?>"><input name="optionvalues"
-                                value="<?php echo $optionValueId; ?>" type="checkbox" <?php if (in_array($optionRow['optionvalue_id'], $optionValueCheckedArr)) {
+                        <label class="checkbox list-options-color-checkbox optionvalue"
+                            id="optionvalue_<?php echo $optionRow['optionvalue_id']; ?>">
+                            <input class="color-checkbox" name="optionvalues" value="<?php echo $optionValueId; ?>"
+                                type="checkbox" <?php if (in_array($optionRow['optionvalue_id'], $optionValueCheckedArr)) {
                                                echo "checked='true'";
                                            } ?>>
                             <?php if ($optionRow['option_is_color'] == 1) { ?>
                             <span class="color-dot"
                                 style="background-color: <?php echo $optionRow['optionvalue_color_code']; ?>;">
                             </span>
+
                             <?php } ?>
                             <?php echo ($optionRow['optionvalue_name']) ? $optionRow['optionvalue_name'] : $optionRow['optionvalue_identifier']; ?>
                         </label>
@@ -249,7 +251,7 @@ if (isset($prodcat_code)) {
                             <?php echo Labels::getLabel('LBL_Condition', $siteLangId); ?>
                         </div>
                         <div class="sidebar-widget-body collapse show" id="condition">
-                            <ul class="list-options list-options-condition list-vertical">
+                            <ul class="list-options list-options-condition">
                                 <?php foreach ($conditionsArr as $condition) {
                                         if (empty($condition) || $condition['selprod_condition'] == 0) {
                                             continue;

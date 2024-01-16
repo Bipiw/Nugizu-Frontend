@@ -20,11 +20,11 @@
         </li>
     </ul>
 
-    <div class="step_section">
-        <div class="step_head skeleton w-50">
+    <div class="step-section">
+        <div class="step-head skeleton w-50">
             <!-- Shipping Summary Header -->
         </div>
-        <div class="step_body">
+        <div class="step-body">
             <ul class="list-cart list-shippings">
                 <li class="list-cart-item list-shippings-head">
                     <div class="shop-detail shipping-select">

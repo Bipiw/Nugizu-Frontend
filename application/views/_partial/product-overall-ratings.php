@@ -27,10 +27,13 @@ if ($totReviews) {
     <ul class="progress-block">
         <li class="progress-block-item">
             <span class="star">
-                <span class="txt">5</span> <svg class="svg" width="9" height="9">
+                <span class="txt">5</span>
+                <span class="rating-star"> &#9733;</span>
+                <!-- <svg class="svg" width="9" height="9">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
-                </svg></span>
+                </svg> -->
+            </span>
             <progress class="progress" min="0" max="100" value="<?php echo $rate_5_width; ?>"
                 data-rating="<?php echo $rated_5; ?>"></progress>
             <span class="count">
@@ -39,10 +42,13 @@ if ($totReviews) {
         </li>
         <li class="progress-block-item">
             <span class="star">
-                <span class="txt">4</span><svg class="svg" width="9" height="9">
+                <span class="txt">4</span>
+                <span class="rating-star"> &#9733;</span>
+                <!-- <svg class="svg" width="9" height="9">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
-                </svg></span>
+                </svg> -->
+            </span>
             <progress class="progress" min="0" max="100" value="<?php echo $rate_4_width; ?>"
                 data-rating="<?php echo $rated_4; ?>"></progress>
             <span class="count">
@@ -51,10 +57,13 @@ if ($totReviews) {
         </li>
         <li class="progress-block-item">
             <span class="star">
-                <span class="txt">3</span> <svg class="svg" width="9" height="9">
+                <span class="txt">3</span>
+                <span class="rating-star"> &#9733;</span>
+                <!-- <svg class="svg" width="9" height="9">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
-                </svg></span>
+                </svg> -->
+            </span>
             <progress class="progress" min="0" max="100" value="<?php echo $rate_3_width; ?>"
                 data-rating="<?php echo $rated_3; ?>"></progress>
             <span class="count">
@@ -63,10 +72,13 @@ if ($totReviews) {
         </li>
         <li class="progress-block-item">
             <span class="star">
-                <span class="txt">2</span><svg class="svg" width="9" height="9">
+                <span class="txt">2</span>
+                <span class="rating-star"> &#9733;</span>
+                <!-- <svg class="svg" width="9" height="9">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
-                </svg></span>
+                </svg> -->
+            </span>
             <progress class="progress" min="0" max="100" value="<?php echo $rate_2_width; ?>"
                 data-rating="<?php echo $rated_4; ?>"></progress>
             <span class="count">
@@ -76,10 +88,12 @@ if ($totReviews) {
         <li class="progress-block-item">
             <span class="star">
                 <span class="txt">1</span>
-                <svg class="svg" width="9" height="9">
+                <span class="rating-star"> &#9733;</span>
+                <!-- <svg class="svg" width="9" height="9">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
-                </svg></span>
+                </svg> -->
+            </span>
             <progress class="progress" min="0" max="100" value="<?php echo $rate_1_width; ?>"
                 data-rating="<?php echo $rated_1; ?>"></progress>
             <span class="count">
@@ -109,10 +123,11 @@ if ($totReviews) {
                         <?php echo $rating['ratingtype_name']; ?>
                     </span>
                     <span class="value">
-                        <svg class="svg" width="11" height="11">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
-                            </use>
-                        </svg>
+                        <span class="rating-star"> &#9733;</span>
+                        <!-- <svg class="svg" width="11" height="11">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
+                    </use>
+                </svg> -->
                         <span class="out-of">
                             <?php echo $ratingValue; ?> /5
                         </span>

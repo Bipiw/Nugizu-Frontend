@@ -11,6 +11,8 @@
 @import "layout/offcanvas-menu";
 
 //components
+@import "components/dashboard-user";
+@import "components/stats-number";
 @import "components/chips";
 @import "components/uploaded-media";
 @import "components/toaster";
@@ -28,6 +30,7 @@
 @import "components/cookies";
 @import "components/data-not-found";
 @import "components/dropdown";
+@import "components/dropdown-toggle-custom";
 @import "components/featured-shop";
 @import "components/graph";
 @import "components/loader";
@@ -48,6 +51,7 @@
 // @import 'components/sticky-head-demo';
 @import "components/system-messages";
 @import "components/table";
+@import "components/shipping-zone";
 @import "components/actions";
 @import "components/tabs";
 @import "components/auto-suggestions";
