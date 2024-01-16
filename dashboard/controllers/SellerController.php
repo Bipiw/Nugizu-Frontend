@@ -3489,7 +3489,6 @@ class SellerController extends SellerBaseController
         $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
         $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
 
-
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
             $fld->requirements()->setInt();

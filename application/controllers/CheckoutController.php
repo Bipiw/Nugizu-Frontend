@@ -608,16 +608,18 @@ class CheckoutController extends MyAppController
                 $message = Labels::getLabel('ERR_SOMETHING_WENT_WRONG,_PLEASE_TRY_AFTER_SOME_TIME.', $this->siteLangId);
                 LibHelper::exitWithError($message, true);
             }
-
-            foreach ($slotIdArr as $shippedBy => $slotId) {
-                if (1 > $slotId && ShippingRate::CONDITION_TYPE_DISTANCE == $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type']) {
-                    $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
-                    LibHelper::exitWithError($message, true);
-                }
-                $slotData = TimeSlot::getAttributesById($slotId);
-                if (empty($slotData)) {
-                    $message = Labels::getLabel('ERR_NO_TIME_SLOT_FOUND.', $this->siteLangId);
-                    LibHelper::exitWithError($message, true);
+            
+            if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                foreach ($slotIdArr as $shippedBy => $slotId) {
+                    if (1 > $slotId && ShippingRate::CONDITION_TYPE_DISTANCE == $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type']) {
+                        $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
+                        LibHelper::exitWithError($message, true);
+                    }
+                    $slotData = TimeSlot::getAttributesById($slotId);
+                    if (empty($slotData)) {
+                        $message = Labels::getLabel('ERR_NO_TIME_SLOT_FOUND.', $this->siteLangId);
+                        LibHelper::exitWithError($message, true);
+                    }
                 }
             }
 

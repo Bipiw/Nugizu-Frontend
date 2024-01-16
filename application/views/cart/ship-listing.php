@@ -15,7 +15,7 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
         <script>
             var productData = [];
         </script>
-        <ul class="list-cart <?php echo (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) != $productsCount) ? '' : ''; ?>">
+        <ul class="list-cart">
             <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) != $productsCount) { ?>
                 <li class="list-cart-item minus-space">
                     <div class="delivery-info">
@@ -140,6 +140,7 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
                                     </a>
                                 </div>
                                 <a class="title" href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
+                                <?php echo SellerProduct::getDeliverySpeedBadge($product, $siteLangId);?>
                                 <div class="products-price">
                                     <span class="products-price-new"><?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?></span>
                                     <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>

@@ -1638,8 +1638,8 @@ class SellerProduct extends MyAppModel
         ];
     }
 
-    public static function getDeliveryType(array $prodArr): int
-    {       
+    public static function getDeliverySpeed(array $prodArr): int
+    {
         if (isset($prodArr['shop_instant_delivery']) && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
             return $prodArr['shop_instant_delivery'];
         }
@@ -1649,5 +1649,24 @@ class SellerProduct extends MyAppModel
         }
 
         return self::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+    }
+
+    public static function getDeliverySpeedBadge(array $prodArr, int $langId): string
+    {
+        $deliverySpeed = self::getDeliverySpeed($prodArr);
+        $deliverSpeedArr = self::getDeliverySpeedArr($langId);
+        switch ($deliverySpeed) {
+            case self::DELIVERY_TYPE_INSTANT_ONLY:
+                $badge = '<span class="badge bg-success">' . $deliverSpeedArr[$deliverySpeed] . '</span>';
+                break;
+            case self::DELIVERY_TYPE_STANDARD_ONLY:
+                $badge = '<span class="badge bg-info">' . $deliverSpeedArr[$deliverySpeed] . '</span>';
+                break;
+
+            default:
+                $badge = '<span class="badge bg-secondary">' . $deliverSpeedArr[$deliverySpeed] . '</span>';
+                break;
+        }
+        return $badge;
     }
 }
