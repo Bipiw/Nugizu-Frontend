@@ -51,9 +51,9 @@ ALTER TABLE `tbl_shipping_users_fee`
 ALTER TABLE `tbl_shops` ADD `shop_delivery_radius` INT NOT NULL AFTER `shop_lng`;
 ALTER TABLE `tbl_shop_specifics` ADD `shop_order_broadcasting` TINYINT(4) NOT NULL AFTER `shop_use_manual_shipping_rates`;
 ALTER TABLE `tbl_shops` ADD `shop_instant_delivery` TINYINT(4) NOT NULL AFTER `shop_fulfillment_type`;
-ALTER TABLE `tbl_products` ADD `product_instant_delivery` TINYINT(4) NOT NULL AFTER `product_fulfillment_type`;
 ALTER TABLE `tbl_seller_products` ADD `selprod_instant_delivery` TINYINT(4) NOT NULL AFTER `selprod_fulfillment_type`;
 
 ALTER TABLE `tbl_users` ADD `user_lat` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL AFTER `user_city`, ADD `user_lng` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL AFTER `user_lat`;
 
 INSERT INTO `tbl_shipping_users_fee` (`suserfee_id`, `suserfee_shop_id`, `suserfee_user_id`, `suserfee_min_amount`, `suserfee_percentage`, `suserfee_added_on`, `suserfee_updated_on`) VALUES (NULL, '0', '0', '0', '0', '2024-01-11 10:52:55.000000', '2024-01-11 10:52:55.000000');
+ALTER TABLE `tbl_shops` ADD `shop_ship_by_me` TINYINT(4) NOT NULL AFTER `shop_instant_delivery`;

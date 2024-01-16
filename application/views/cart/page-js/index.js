@@ -5,18 +5,29 @@ $(function () {
 (function () {
 	listCartProducts = function (fulfilmentType = 2) {
 		if (true === isAjaxRunning) { return; }
-		if (fulfilmentType == 2) {
-			$("#shipping").prop("checked", true);
-			$("#pickup").prop("checked", false);
-			$(".shippingLblJs").addClass("is-active");
-			$(".pickupLblJs").removeClass("is-active");
-		}
 		if (fulfilmentType == 1) {
 			$("#pickup").prop("checked", true);
 			$("#shipping").prop("checked", false);
+			$("#instantShipping").prop("checked", false);
 			$(".pickupLblJs").addClass("is-active");
 			$(".shippingLblJs").removeClass("is-active");
+			$(".instantShippingLblJs").removeClass("is-active");
+		} else if (fulfilmentType == 2) {
+			$("#shipping").prop("checked", true);
+			$("#pickup").prop("checked", false);
+			$("#instantShipping").prop("checked", false);
+			$(".shippingLblJs").addClass("is-active");
+			$(".pickupLblJs").removeClass("is-active");
+			$(".instantShippingLblJs").removeClass("is-active");
+		} else if (fulfilmentType == 3) {
+			$("#instantShipping").prop("checked", true);
+			$("#shipping").prop("checked", false);
+			$("#pickup").prop("checked", false);
+			$(".instantShippingLblJs").addClass("is-active");
+			$(".shippingLblJs").removeClass("is-active");
+			$(".pickupLblJs").removeClass("is-active");
 		}
+
 		$('#cartList').prepend(fcom.getLoader());
 		fcom.ajax(fcom.makeUrl('Cart', 'listing', [fulfilmentType]), '', function (res) {
 			fcom.removeLoader();
@@ -123,7 +134,7 @@ $(function () {
 	};
 
 	removeFromWishlist = function (selprod_id, wish_list_id, event) {
-		if (!confirm(langLbl.confirmDelete)) { return false; };		
+		if (!confirm(langLbl.confirmDelete)) { return false; };
 		addRemoveWishListProduct(selprod_id, wish_list_id, event);
 	};
 

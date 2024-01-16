@@ -259,8 +259,7 @@ $sellerId = $productData['product_seller_id'] ?? 0;
             <div class="row">
                 <?php
                 echo HtmlHelper::getFieldHtml($frm, 'ptt_taxcat_id', 12, ['id' => 'ptt_taxcat_id'], '', '', ['label' => Labels::getLabel('FRM_ADD_TAX_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addTaxCategory()', 'class' => 'link']]);
-                echo HtmlHelper::getFieldHtml($frm, 'product_fulfillment_type', 6, ['id' => 'product_fulfillment_type']);
-                echo HtmlHelper::getFieldHtml($frm, 'product_instant_delivery', 6, ['id' => 'product_instant_delivery']);
+                echo HtmlHelper::getFieldHtml($frm, 'product_fulfillment_type', 6, ['id' => 'product_fulfillment_type']);               
                 echo HtmlHelper::getFieldHtml($frm, 'product_ship_package', 6, ['id' => 'product_ship_package'], '', '', ['label' => Labels::getLabel('FRM_ADD_SHIPPING_PACKAGE', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addShippingPackage()', 'class' => 'link']]);
                 echo HtmlHelper::getFieldHtml($frm, 'product_weight', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'product_weight_unit', 6);
