@@ -62,7 +62,7 @@
         }
 
         margin-bottom: 1rem;
-        background: $bg-gray;
+        background-color: $bg-gray;
         border-radius: $card-radius;
 
         h5 {
@@ -95,7 +95,7 @@
 
         &:after,
         &:before {
-            background: $txt-body;
+            background-color: $txt-body;
             content: "";
             height: 2px;
             position: absolute;

@@ -4,7 +4,7 @@
     ykevents.viewContent();
 </script>
 
-<div id="body" class="body">
+<div id="body" class="main">
     <?php foreach ($collectionTemplates as $collection) {
         echo FatUtility::decodeHtmlEntities($collection['html']);
     }

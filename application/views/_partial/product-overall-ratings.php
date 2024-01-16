@@ -21,7 +21,9 @@ if ($totReviews) {
 }
 ?>
 <div class="rating-block">
-    <p class="text-muted text-info"><?php echo $totalType . ' ' . Labels::getLabel('LBL_RATING`S_TYPE', $siteLangId); ?></p>
+    <p class="text-muted text-info">
+        <?php echo $totalType . ' ' . Labels::getLabel('LBL_RATING`S_TYPE', $siteLangId); ?>
+    </p>
     <ul class="progress-block">
         <li class="progress-block-item">
             <span class="star">
@@ -29,8 +31,11 @@ if ($totReviews) {
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
                 </svg></span>
-            <progress class="progress" min="0" max="100" value="<?php echo $rate_5_width; ?>" data-rating="<?php echo $rated_5; ?>"></progress>
-            <span class="count"><?php echo $rate_5_width; ?>%</span>
+            <progress class="progress" min="0" max="100" value="<?php echo $rate_5_width; ?>"
+                data-rating="<?php echo $rated_5; ?>"></progress>
+            <span class="count">
+                <?php echo $rate_5_width; ?>%
+            </span>
         </li>
         <li class="progress-block-item">
             <span class="star">
@@ -38,8 +43,11 @@ if ($totReviews) {
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
                 </svg></span>
-            <progress class="progress" min="0" max="100" value="<?php echo $rate_4_width; ?>" data-rating="<?php echo $rated_4; ?>"></progress>
-            <span class="count"><?php echo $rate_4_width; ?>%</span>
+            <progress class="progress" min="0" max="100" value="<?php echo $rate_4_width; ?>"
+                data-rating="<?php echo $rated_4; ?>"></progress>
+            <span class="count">
+                <?php echo $rate_4_width; ?>%
+            </span>
         </li>
         <li class="progress-block-item">
             <span class="star">
@@ -47,8 +55,11 @@ if ($totReviews) {
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
                 </svg></span>
-            <progress class="progress" min="0" max="100" value="<?php echo $rate_3_width; ?>" data-rating="<?php echo $rated_3; ?>"></progress>
-            <span class="count"><?php echo $rate_3_width; ?>%</span>
+            <progress class="progress" min="0" max="100" value="<?php echo $rate_3_width; ?>"
+                data-rating="<?php echo $rated_3; ?>"></progress>
+            <span class="count">
+                <?php echo $rate_3_width; ?>%
+            </span>
         </li>
         <li class="progress-block-item">
             <span class="star">
@@ -56,8 +67,11 @@ if ($totReviews) {
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
                 </svg></span>
-            <progress class="progress" min="0" max="100" value="<?php echo $rate_2_width; ?>" data-rating="<?php echo $rated_4; ?>"></progress>
-            <span class="count"><?php echo $rate_2_width; ?>%</span>
+            <progress class="progress" min="0" max="100" value="<?php echo $rate_2_width; ?>"
+                data-rating="<?php echo $rated_4; ?>"></progress>
+            <span class="count">
+                <?php echo $rate_2_width; ?>%
+            </span>
         </li>
         <li class="progress-block-item">
             <span class="star">
@@ -66,15 +80,20 @@ if ($totReviews) {
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                     </use>
                 </svg></span>
-            <progress class="progress" min="0" max="100" value="<?php echo $rate_1_width; ?>" data-rating="<?php echo $rated_1; ?>"></progress>
-            <span class="count"><?php echo $rate_1_width; ?>%</span>
+            <progress class="progress" min="0" max="100" value="<?php echo $rate_1_width; ?>"
+                data-rating="<?php echo $rated_1; ?>"></progress>
+            <span class="count">
+                <?php echo $rate_1_width; ?>%
+            </span>
         </li>
     </ul>
 </div>
 <?php if (0 < count($ratingAspects)) { ?>
     <div class="divider"></div>
     <div class="rating-block">
-        <h5 class="title-sub"><?php echo Labels::getLabel('LBL_BY_CATEGORY', $siteLangId); ?></h5>
+        <h5 class="title-sub">
+            <?php echo Labels::getLabel('LBL_BY_CATEGORY', $siteLangId); ?>
+        </h5>
         <ul class="rating-by-category">
             <?php foreach ($ratingAspects as $rating) {
                 $ratingValue = CommonHelper::numberFormat($rating['prod_rating'], false, true, 1);
@@ -84,7 +103,7 @@ if ($totReviews) {
                     '{RATING}' => $ratingValue,
                     '{NAME}' => $rating['ratingtype_name'],
                 ]);
-            ?>
+                ?>
                 <li class="rating-by-category-item">
                     <span class="label">
                         <?php echo $rating['ratingtype_name']; ?>
@@ -94,7 +113,9 @@ if ($totReviews) {
                             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                             </use>
                         </svg>
-                        <span class="out-of"><?php echo $ratingValue; ?> /5</span>
+                        <span class="out-of">
+                            <?php echo $ratingValue; ?> /5
+                        </span>
                     </span>
                 </li>
             <?php } ?>
@@ -105,9 +126,14 @@ if ($totReviews) {
     <div class="divider"></div>
     <div class="rating-block">
         <div class="review-cta">
-            <h5 class="title-sub"><?php echo Labels::getLabel('LBL_REVIEW_THIS_PRODUCT', $siteLangId); ?></h5>
-            <p><?php echo Labels::getLabel('LBL_SHARE_YOUR_THOUGHTS_WITH_OTHER_CUSTOMERS', $siteLangId); ?></p>
-            <button class="btn btn-brand btn-block" type="button" onclick="rateAndReviewProduct(<?php echo $product_id; ?>)">
+            <h5 class="title-sub">
+                <?php echo Labels::getLabel('LBL_REVIEW_THIS_PRODUCT', $siteLangId); ?>
+            </h5>
+            <p>
+                <?php echo Labels::getLabel('LBL_SHARE_YOUR_THOUGHTS_WITH_OTHER_CUSTOMERS', $siteLangId); ?>
+            </p>
+            <button class="btn btn-brand btn-block" type="button"
+                onclick="rateAndReviewProduct(<?php echo $product_id; ?>)">
                 <?php echo Labels::getLabel('LBL_WRITE_A_REVIEW', $siteLangId); ?>
             </button>
         </div>

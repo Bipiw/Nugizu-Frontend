@@ -24,7 +24,7 @@
             // border: $border;
             border-radius: $radius2;
             //border-radius: 50%;
-            //background: $bg-brand-light;
+            //background-color: $bg-brand-light;
             color: $txt-gray;
             display: flex;
             align-items: center;
@@ -33,7 +33,7 @@
             position: relative;
 
             &:before {
-                background: $bg-gray;
+                background-color: $bg-gray;
                 content: "";
                 height: 100%;
                 width: 100%;

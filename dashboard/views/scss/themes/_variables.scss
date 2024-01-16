@@ -16,7 +16,6 @@ $secondary-color-inverse: #ffffff;
 $third-color: var(--third-color);
 $third-color-inverse: var(--third-color-inverse);
 
-
 //fixed theme colors
 $txt-brand: $brand-color;
 $txt-secondary: $secondary-color;
@@ -41,7 +40,6 @@ $font-weight-extra-bold: 800;
 $gap: 1.5rem;
 $gap-sm: 1rem;
 
-
 //border colors
 $border-color: #dee2e6;
 $border: solid 1px $border-color;
@@ -50,7 +48,6 @@ $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
 $border-black: solid 1px #000;
 $border-brand: solid 1px $brand-color;
-
 
 //backgrounds colors
 $bg-body: #f2f7ff;
@@ -61,12 +58,13 @@ $bg-white-inverse: $txt-body;
 $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 $bg-light: #f3f4f5;
 $bg-gray: #f2f7ff;
-$gray-light: #f3f4f5;
+$bg-gray-light: #f3f4f5;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
 //shadow
 
 $shadow-rgb: var(--shadow-rgb);
-$shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1), 0 1px 3px rgba(40, 51, 65, 0.1);
+$shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1),
+  0 1px 3px rgba(40, 51, 65, 0.1);
 $shadow0: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 $shadow1: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 $shadow2: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
@@ -76,10 +74,12 @@ $shadow5: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 $shadow6: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow8: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
-$shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+$shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+  rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 $shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
-$shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
-
+$shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
+  rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
+  rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
 //radius
 $card-radius: 4px;
@@ -88,13 +88,11 @@ $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
 
-
 //messages
 $success-color: #1dc9b7;
 $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
-
 
 //$product-ratio: 155/84;
 $product-ratio: 1/1;
@@ -109,163 +107,177 @@ $avatar-ratio: 1/1;
 
 //Bg brand
 @mixin bg-brand {
-    background-color: $brand-color;
-    color: $brand-color-inverse;
+  background-color: $brand-color;
+  color: $brand-color-inverse;
 }
 
 @mixin bg-brand-light {
-    background-color: $bg-brand-light;
-    color: #000;
+  background-color: $bg-brand-light;
+  color: #000;
 }
 
 @mixin bg-secondary {
-    background-color: $secondary-color;
-    color: $secondary-color-inverse;
+  background-color: $secondary-color;
+  color: $secondary-color-inverse;
 }
 
 @mixin bg-third {
-    background-color: $third-color;
-    color: $third-color-inverse;
+  background-color: $third-color;
+  color: $third-color-inverse;
 }
 
 @mixin bg-white {
-    background-color: #fff;
-    color: #000;
+  background-color: #fff;
+  color: #000;
 }
 
 @mixin bg-black {
-    background-color: #000;
-    color: #fff;
+  background-color: #000;
+  color: #fff;
 }
 
 @mixin bg-gray {
-    background-color: $bg-gray;
-    color: $txt-body;
+  background-color: $bg-gray;
+  color: $txt-body;
 }
 
 @mixin bg-gray-dark {
-    background-color: $bg-gray;
-    color: $txt-body;
+  background-color: $bg-gray;
+  color: $txt-body;
 }
 
 @mixin bg-invert {
-    background-color: #222;
-    color: #fff;
+  background-color: #222;
+  color: #fff;
 }
-
 
 //bg messages
 @mixin bg-success {
-    background-color: lighten($color: #1dc9b7, $amount: 45);
-    color: darken($color: #1dc9b7, $amount: 10);
+  background-color: lighten($color: #1dc9b7, $amount: 45);
+  color: darken($color: #1dc9b7, $amount: 10);
 }
 
 @mixin bg-warning {
-    background-color: lighten($color: #ffb822, $amount: 45);
-    color: darken($color: #ffb822, $amount: 10);
+  background-color: lighten($color: #ffb822, $amount: 45);
+  color: darken($color: #ffb822, $amount: 10);
 }
 
 @mixin bg-info {
-    background-color: lighten($color: #5578eb, $amount: 25);
-    color: darken($color: #5578eb, $amount: 10);
+  background-color: lighten($color: #5578eb, $amount: 25);
+  color: darken($color: #5578eb, $amount: 10);
 }
 
 @mixin bg-danger {
-    background-color: lighten($color: #fd397a, $amount: 35);
-    color: darken($color: #fd397a, $amount: 10);
+  background-color: lighten($color: #fd397a, $amount: 35);
+  color: darken($color: #fd397a, $amount: 10);
 }
 
 //blur
 @mixin bg-blur-white {
-    background-color: rgba(255, 255, 255, 0.93);
-    color: #000;
-    backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.93);
+  color: #000;
+  backdrop-filter: blur(10px);
 }
 
 @mixin bg-blur-black {
-    background-color: rgba(0, 0, 0, 0.75);
-    color: #fff;
-    backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  backdrop-filter: blur(10px);
 }
 
 //Push auto
 @mixin push--auto {
-    margin: {
-        left: auto;
-        right: auto;
-    }
+  margin: {
+    left: auto;
+    right: auto;
+  }
 }
 
 //Pseudo
 @mixin pseudo($display: block, $pos: absolute, $content: "") {
-    content: $content;
-    display: $display;
-    position: $pos;
+  content: $content;
+  display: $display;
+  position: $pos;
 }
 
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
-    $padding: unquote(($y / $x) * 100 + "%");
+  $padding: unquote(($y / $x) * 100 + "%");
 
-    @if $pseudo {
-        &:before {
-            @include pseudo($pos: relative);
-            width: 100%;
-            padding-top: $padding;
-        }
+  @if $pseudo {
+    &:before {
+      @include pseudo($pos: relative);
+      width: 100%;
+      padding-top: $padding;
     }
-
-    @else {
-        padding-top: $padding;
-    }
+  } @else {
+    padding-top: $padding;
+  }
 }
 
 // img absolute
 @mixin img-absolute {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 //Truncate
 @mixin truncate($truncation-boundary) {
-    max-width: $truncation-boundary;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  max-width: $truncation-boundary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @mixin placeholder {
-    animation: placeholderShimmer 2s linear;
-    animation-iteration-count: infinite;
-    background-color: #fff;
-    background-image: -webkit-gradient(linear, left top, right top, from(rgba(0, 0, 0, 0.08)), color-stop(15%, rgba(0, 0, 0, 0.15)), color-stop(30%, rgba(0, 0, 0, 0.08)));
-    background-image: -webkit-linear-gradient(left, rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.15) 15%, rgba(0, 0, 0, 0.08) 30%);
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.15) 15%, rgba(0, 0, 0, 0.08) 30%);
-    background-size: 1200px 100%;
+  animation: placeholderShimmer 2s linear;
+  animation-iteration-count: infinite;
+  background-color: #fff;
+  background-image: -webkit-gradient(
+    linear,
+    left top,
+    right top,
+    from(rgba(0, 0, 0, 0.08)),
+    color-stop(15%, rgba(0, 0, 0, 0.15)),
+    color-stop(30%, rgba(0, 0, 0, 0.08))
+  );
+  background-image: -webkit-linear-gradient(
+    left,
+    rgba(0, 0, 0, 0.08) 0,
+    rgba(0, 0, 0, 0.15) 15%,
+    rgba(0, 0, 0, 0.08) 30%
+  );
+  background-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.08) 0,
+    rgba(0, 0, 0, 0.15) 15%,
+    rgba(0, 0, 0, 0.08) 30%
+  );
+  background-size: 1200px 100%;
 }
 
 @-webkit-keyframes placeholderShimmer {
-    0% {
-        background-position: -1200px 0;
-    }
+  0% {
+    background-position: -1200px 0;
+  }
 
-    100% {
-        background-position: 1200px 0;
-    }
+  100% {
+    background-position: 1200px 0;
+  }
 }
 
 @keyframes placeholderShimmer {
-    0% {
-        background-position: -1200px 0;
-    }
+  0% {
+    background-position: -1200px 0;
+  }
 
-    100% {
-        background-position: 1200px 0;
-    }
+  100% {
+    background-position: 1200px 0;
+  }
 }

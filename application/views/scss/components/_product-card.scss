@@ -1,7 +1,7 @@
 .products {
     position: relative;
     text-align: center;
-    //background: $bg-white;
+    //background-color: $bg-white;
     //border-radius: $card-radius;
     //overflow: hidden;
     //border: $border;
@@ -229,7 +229,7 @@
                 border-radius: 50%;
                 width: 9px;
                 height: 9px;
-                background: #d9d9d9;
+                background-color: #d9d9d9;
                 position: absolute;
                 #{$start-direction}: 0;
                 top: 5px;
@@ -429,7 +429,7 @@
             >span {
                 display: block;
                 width: 2.5rem;
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
                 border-radius: 50%;
                 height: 2.5rem;
@@ -460,7 +460,7 @@
     }
 
     >ul>li.is-active>span {
-        background: $secondary-color;
+        background-color: $secondary-color;
         color: $secondary-color-inverse;
     }
 }
@@ -484,7 +484,7 @@
 
         .link {
             &:after {
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
             }
         }

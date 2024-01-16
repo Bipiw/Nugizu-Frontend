@@ -3,7 +3,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $buyQuantity = $frmBuyProduct->getField('quantity');
 $buyQuantity->addFieldTagAttribute('class', 'qty-input cartQtyTextBox productQty-js');
 $buyQuantity->addFieldTagAttribute('data-page', 'product-view'); ?>
-<div id="body" class="body detail-page">
+<div id="body" class="main detail-page">
     <section class="">
         <div class="container">
             <div class="row justify-content-center">
@@ -110,10 +110,10 @@ $image = AttachedFile::getAttachment(AttachedFile::FILETYPE_PRODUCT_IMAGE, $prod
         "@context": "http://schema.org",
         "@type": "Product",
         <?php if (isset($reviews['prod_rating']) && 0 < $reviews['prod_rating']) { ?> "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": "<?php echo round(FatUtility::convertToType($reviews['prod_rating'], FatUtility::VAR_FLOAT), 1); ?>",
-                    "reviewCount": "<?php echo FatUtility::int($reviews['totReviews']); ?>"
-                },
+                        "@type": "AggregateRating",
+                        "ratingValue": "<?php echo round(FatUtility::convertToType($reviews['prod_rating'], FatUtility::VAR_FLOAT), 1); ?>",
+                        "reviewCount": "<?php echo FatUtility::int($reviews['totReviews']); ?>"
+                    },
         <?php } ?> "description": "<?php echo strip_tags(CommonHelper::renderHtml($product['product_description'])); ?>",
         "name": "<?php echo $product['selprod_title']; ?>",
         <?php if (isset($product['brand_name']) && $product['brand_name'] != '') { ?> "brand": "<?php echo $product['brand_name']; ?>",

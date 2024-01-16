@@ -15,16 +15,20 @@ if (!empty($slogan)) {
     }
 }
 ?>
-<div id="body" class="body">
+<div id="body" class="main">
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
                 <div class="seller-slogan">
                     <div class="seller-slogan-txt">
                         <?php if (isset($slogan['epage_label'])) { ?>
-                            <h3><?php echo $slogan['epage_label']; ?></h3>
+                            <h3>
+                                <?php echo $slogan['epage_label']; ?>
+                            </h3>
                         <?php } ?>
-                        <p><?php echo $pageContent; ?></p>
+                        <p>
+                            <?php echo $pageContent; ?>
+                        </p>
                     </div>
                 </div>
                 <div class="seller-register-form affiliate-register-form" id="regFrmBlock">

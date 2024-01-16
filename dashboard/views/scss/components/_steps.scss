@@ -1,12 +1,14 @@
 .steps {
     width: 100%;
-    background: #f5f5f5;
+    background-color: #f5f5f5;
     padding: 10px;
     text-align: center;
+
     ul {
         margin: auto;
         display: block;
         width: 80%;
+
         li {
             display: inline-block;
             /*padding: 0 150px 0 25px;*/
@@ -17,37 +19,45 @@
             color: rgba(0, 0, 0, 0.2);
             font-weight: 500;
             font-size: 1.1em;
+
             &:after {
                 width: 80px;
                 #{$start-direction}: 100%;
                 margin: 0 0 0 -45px;
                 top: 50%;
                 height: 1px;
-                background: #e6e6e6;
+                background-color: #e6e6e6;
                 position: absolute;
                 content: "";
             }
+
             &:last-child:after {
                 display: none;
             }
+
             &:before {
                 content: "\f05e";
                 font-family: "Font Awesome 5 Free";
                 font-size: 1.2em;
                 margin: 0 5px 0 0;
             }
+
             &.is-process {
                 color: #000;
+
                 &:before {
                     content: "\f021";
                 }
             }
+
             &.is-success {
                 color: #24b26b;
+
                 &:before {
                     content: "\f00c";
                 }
             }
+
             &:last-child {
                 padding-#{$end-direction}: 0;
             }

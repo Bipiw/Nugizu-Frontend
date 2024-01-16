@@ -138,7 +138,7 @@
     list-style: none;
     padding: 2px 10px 4px;
     position: relative;
-    background: #fdf7f6;
+    background-color: #fdf7f6;
     clear: both;
 }
 
@@ -170,7 +170,7 @@
     position: absolute;
     top: 2px;
     content: "";
-    background: #fff;
+    background-color: #fff;
 }
 
 .system_message .closeMsg:after {
@@ -181,7 +181,7 @@
     margin: -2px 0 0 0;
     position: absolute;
     content: "";
-    background: #fff;
+    background-color: #fff;
 }
 
 .alert--process:before {

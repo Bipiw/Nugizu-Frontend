@@ -20,7 +20,7 @@
             color: $txt-body;
             padding: 0.5rem 1.5rem;
             border-bottom: none;
-            background: $bg-gray;
+            background-color: $bg-gray;
             font-weight: 500;
             vertical-align: top;
 
@@ -191,7 +191,7 @@
         tr {
             box-shadow: $shadow0;
             margin: 0.5rem 0;
-            background: #fff;
+            background-color: #fff;
             display: inline-table;
             width: 100%;
             border-radius: $radius3;
