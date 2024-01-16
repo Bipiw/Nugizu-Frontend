@@ -674,6 +674,10 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         } else {
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), '', array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
             $fld->requirements()->setRequired();
+
+            $deliveryType = SellerProduct::getDeliveryTypesArr($this->siteLangId);
+            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'selprod_instant_delivery', $deliveryType, current($deliveryType), array(), '');
+            $fld->requirements()->setRequired();
         }
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {

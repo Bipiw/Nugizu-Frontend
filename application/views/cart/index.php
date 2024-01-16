@@ -12,20 +12,25 @@
                                     <ul class="shiporpickup" id="js-shiporpickup">
                                         <li class="shiporpickup-item" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>)">
                                             <label class="control-label radio is-active shippingLblJs">
-                                                <input class="control-input" type="radio" id="shipping" name="fulfillment_type" value="<?php echo Shipping::FULFILMENT_SHIP; ?>" <?php if ($pickUpProductsCount == 0) {
-                                                                                                                                                                                        echo "checked='true'";
-                                                                                                                                                                                    } ?>>
+                                                <input class="control-input" type="radio" id="shipping" name="fulfillment_type" value="<?php echo Shipping::FULFILMENT_SHIP; ?>" <?php echo ($pickUpProductsCount == 0) ? "checked='true'" : ''; ?>>
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#shipping">
                                                     </use>
-                                                </svg><?php echo Labels::getLabel('LBL_SHIP_MY_ORDER', $siteLangId); ?>
+                                                </svg><?php echo Labels::getLabel('LBL_STANDARD_DELIVERY', $siteLangId); ?>
+                                            </label>
+                                        </li>
+                                        <li class="shiporpickup-item" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>)">
+                                            <label class="control-label radio instantShippingLblJs">
+                                                <input class="control-input" type="radio" id="instantShipping" name="fulfillment_type" value="<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#shipping">
+                                                    </use>
+                                                </svg><?php echo Labels::getLabel('LBL_INSTANT_DELIVERY', $siteLangId); ?>
                                             </label>
                                         </li>
                                         <li class="shiporpickup-item" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>)">
                                             <label class="control-label radio pickupLblJs">
-                                                <input class="control-input" type="radio" id="pickup" name="fulfillment_type" value="<?php echo Shipping::FULFILMENT_PICKUP; ?>" <?php if ($shipProductsCount == 0) {
-                                                                                                                                                                                        echo "checked='true'";
-                                                                                                                                                                                    } ?>>
+                                                <input class="control-input" type="radio" id="pickup" name="fulfillment_type" value="<?php echo Shipping::FULFILMENT_PICKUP; ?>" <?php echo ($shipProductsCount == 0) ? "checked='true'" : ''; ?>>
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#store">
                                                     </use>

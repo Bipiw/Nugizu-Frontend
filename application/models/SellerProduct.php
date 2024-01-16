@@ -32,6 +32,10 @@ class SellerProduct extends MyAppModel
     public const MULTIPLE_OPTION_SEPARATOR = ' | ';
     public const MAX_RANGE_OF_AVAILBLE_QTY = 999999999;
 
+    public const DELIVERY_TYPE_STANDARD_ONLY = 0;
+    public const DELIVERY_TYPE_INSTANT_ONLY = 1;
+    public const DELIVERY_TYPE_INSTANT_AND_STANDARD = 2;
+
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
@@ -1623,5 +1627,27 @@ class SellerProduct extends MyAppModel
         }
 
         return $validationArr;
+    }
+
+    public static function getDeliverySpeedArr(int $langId): array
+    {
+        return [
+            self::DELIVERY_TYPE_STANDARD_ONLY => Labels::getLabel('LBL_STANDARD_ONLY', $langId),
+            self::DELIVERY_TYPE_INSTANT_ONLY => Labels::getLabel('LBL_INSTANT_ONLY', $langId),
+            self::DELIVERY_TYPE_INSTANT_AND_STANDARD => Labels::getLabel('LBL_INSTANT_AND_STANDARD', $langId),
+        ];
+    }
+
+    public static function getDeliveryType(array $prodArr): int
+    {       
+        if (isset($prodArr['shop_instant_delivery']) && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            return $prodArr['shop_instant_delivery'];
+        }
+
+        if (isset($prodArr['selprod_instant_delivery']) && $prodArr['selprod_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            return $prodArr['selprod_instant_delivery'];
+        }
+
+        return self::DELIVERY_TYPE_INSTANT_AND_STANDARD;
     }
 }
