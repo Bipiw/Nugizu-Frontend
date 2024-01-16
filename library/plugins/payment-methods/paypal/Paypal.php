@@ -214,12 +214,12 @@ class Paypal extends PaymentMethodBase
      * validatePaymentRequest
      *
      * @param  string $paypalOrderId
-     * @param  string $orderId
+     * @param  string $orderInvoiceId
      * @param  string $currencyCode
      * @param  float $totalAmount
      * @return bool
      */
-    public function validatePaymentRequest(string $paypalOrderId, string $orderId, string $currencyCode, float $totalAmount): bool
+    public function validatePaymentRequest(string $paypalOrderId, string $orderInvoiceId, string $currencyCode, float $totalAmount): bool
     {
         if (!empty(Orders::isExistTransactionId($paypalOrderId))) {
             $this->error = Labels::getLabel('ERR_INVALID_TXN_REQUEST._THIS_TRANSACTION_ALREADY_PROCESSED', $this->langId);
@@ -251,7 +251,7 @@ class Paypal extends PaymentMethodBase
             return false;
         }
 
-        if ($purchaseUnit->reference_id != $orderId) {
+        if ($purchaseUnit->invoice_id != $orderInvoiceId) {
             $this->error = Labels::getLabel('ERR_INVALID_ORDER.', $this->langId);
             return false;
         }
