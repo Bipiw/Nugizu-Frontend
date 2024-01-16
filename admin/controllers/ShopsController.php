@@ -507,6 +507,8 @@ class ShopsController extends ListingBaseController
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();
 
+            $frm->addCheckBox(Labels::getLabel('FRM_INSTANT_DELIVERY_ONLY', $this->siteLangId), 'shop_instant_delivery', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+
             $frm->addCheckBox(Labels::getLabel('FRM_BROADCAST_ORDERS', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
         }
 

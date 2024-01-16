@@ -2307,6 +2307,10 @@ END,   special_price_found ) as special_price_found'
             return false;
         }
 
+        if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 0) {
+            return false;
+        }
+
         /* if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 1) {
             if (isset($arr['product_instant_delivery']) && $arr['product_instant_delivery'] == 1) {
                 if (isset($arr['selprod_instant_delivery']) && $arr['selprod_instant_delivery'] == 1) {
@@ -2315,11 +2319,7 @@ END,   special_price_found ) as special_price_found'
             }
         } */
 
-        if (!isset($arr['shop_instant_delivery']) || !isset($arr['product_instant_delivery']) || !isset($arr['selprod_instant_delivery'])) {
-            return false;
-        }
-
-        if (isset($arr['shop_instant_delivery']) && $arr['shop_instant_delivery'] == 0) {
+        if (!isset($arr['product_instant_delivery']) || !isset($arr['selprod_instant_delivery'])) {
             return false;
         }
 

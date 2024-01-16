@@ -3478,6 +3478,8 @@ class SellerController extends SellerBaseController
         $fld->requirements()->setRequired();
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $frm->addCheckBox(Labels::getLabel('FRM_INSTANT_DELIVERY_ONLY', $this->siteLangId), 'shop_instant_delivery', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            
             $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();
