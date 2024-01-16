@@ -3477,22 +3477,19 @@ class SellerController extends SellerBaseController
         $fulFillmentfld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO, ['class' => 'fieldsVisibilityJs']);
         $fulFillmentfld->requirements()->setRequired();
 
-        $deliverySpeedArr = SellerProduct::getDeliverySpeedArr($this->siteLangId);
-        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'shop_instant_delivery', $deliverySpeedArr, current($deliverySpeedArr), array(), '');
-        $fld->requirements()->setRequired();
-
-        $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId));
-        $instantDeliveryReqObj->setRequired(true);
-        $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId));
-        $instantDeliveryObj->setRequired(false);
-
-        $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
-        $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
-
-
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-            $frm->addCheckBox(Labels::getLabel('FRM_INSTANT_DELIVERY_ONLY', $this->siteLangId), 'shop_instant_delivery', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
-            
+            $deliverySpeedArr = SellerProduct::getDeliverySpeedArr($this->siteLangId);
+            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliverySpeedArr, current($deliverySpeedArr), array(), '');
+            $fld->requirements()->setRequired();
+
+            $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
+            $instantDeliveryReqObj->setRequired(true);
+            $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
+            $instantDeliveryObj->setRequired(false);
+
+            $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
+            $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
+
             $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();
