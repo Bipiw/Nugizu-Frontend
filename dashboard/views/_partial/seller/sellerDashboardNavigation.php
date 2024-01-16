@@ -133,9 +133,15 @@ $plugin = new Plugin();
                 <?php }
                 if ($distanceShippingEnabled) { ?>
                     <li class="menu-sub-item navItemJs">
-                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingCompanyUsers') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_Packages', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingCompanyUsers'); ?>">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingCompanyUsers') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_Company_Users', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingCompanyUsers'); ?>">
                             <span class="menu-sub-title navTextJs">
                                 <?php echo Labels::getLabel('LBL_Shipping_Company_users', $siteLangId); ?></span>
+                        </a>
+                    </li>
+                    <li class="menu-sub-item navItemJs">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingCompanyUsers') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_users_Fee)', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingUsersFee'); ?>">
+                            <span class="menu-sub-title navTextJs">
+                                <?php echo Labels::getLabel('LBL_Shipping_users_Fee', $siteLangId); ?></span>
                         </a>
                     </li>
                 <?php } ?>

@@ -3,9 +3,6 @@
 class ShippingCompanyUsersController extends SellerBaseController
 {
 
-    protected string $modelClass = 'User';
-    protected $pageKey = 'SHIPPING_COMPANY_USERS';
-
     public function __construct($action)
     {
         parent::__construct($action);
@@ -31,14 +28,10 @@ class ShippingCompanyUsersController extends SellerBaseController
         $fields = $this->getFormColumns();
         $frmSearch = $this->getSearchForm($fields);
         $pageTitle = LibHelper::getControllerName(true);
-        // $this->setModel();
-        // $this->set('pageData', $pageData);
+        $this->set('statusButtons', true);
         $this->set('pageTitle', $pageTitle);
-        // $actionItemsData = array_merge(HtmlHelper::getDefaultActionItems($fields, $this->modelObj), ['statusButtons' => true, 'performBulkAction' => true]);
-        // $this->set('actionItemsData', $actionItemsData);
-        // $this->set('canEdit', $this->userPrivilege->canEditShippingCompanyUsers($this->admin_id, true));
+        $this->set('canEdit', $this->userPrivilege->canEditShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true));
         $this->set("frmSearch", $frmSearch);
-        $this->getListingData();
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_USERNAME', $this->siteLangId));
         $this->_template->addCss(array('css/select2.min.css'));
         $this->_template->addJs(array('js/select2.js', 'shipping-company-users/page-js/index.js'));
@@ -78,7 +71,6 @@ class ShippingCompanyUsersController extends SellerBaseController
             $srch->addCondition('u.user_name', 'LIKE', '%' . $post['keyword'] . '%')
                 ->attachCondition('uc.credential_username', 'LIKE', '%' . $post['keyword'] . '%');
         }
-        // echo $srch->getQuery();die;
         $srch->addOrder($sortBy, $sortOrder);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", $records);
@@ -93,58 +85,6 @@ class ShippingCompanyUsersController extends SellerBaseController
         $this->set('allowedKeysForSorting', $allowedKeysForSorting);
         $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers($userId, true));
         $this->_template->render(false, false);
-        /* $this->getListingData();
-        $jsonData = [
-            'listingHtml' => $this->_template->render(false, false, 'shipping-company-users/search.php', true),
-            'paginationHtml' => $this->_template->render(false, false, '_partial/listing/listing-foot.php', true)
-        ];
-        LibHelper::exitWithSuccess($jsonData, true); */
-    }
-
-    private function getListingData()
-    {
-        $pageSize = applicationConstants::getPageSize(FatApp::getPostedData('pageSize', FatUtility::VAR_INT));
-        $data = FatApp::getPostedData();
-        $fields = $this->getFormColumns();
-        $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
-        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
-
-        $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
-        $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
-        $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, current($allowedKeysForSorting));
-        if (!array_key_exists($sortBy, $fields)) {
-            $sortBy = current($allowedKeysForSorting);
-        }
-
-        $sortOrder = applicationConstants::getSortOrder(FatApp::getPostedData('sortOrder', FatUtility::VAR_STRING));
-
-        $searchForm = $this->getSearchForm($fields);
-
-        $page = (empty($data['page']) || $data['page'] <= 0) ? 1 : $data['page'];
-        $post = $searchForm->getFormDataFromArray($data);
-
-        $userObj = new User();
-        $srch = $userObj->getUserSearchObj();
-        $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::YES);
-
-        $keyword = FatApp::getPostedData('keyword', null, '');
-        if (!empty($keyword)) {
-            $srch->addCondition('u.user_name', 'LIKE', '%' . $post['keyword'] . '%')
-                ->attachCondition('uc.credential_username', 'LIKE', '%' . $post['keyword'] . '%');
-        }
-        $srch->addOrder($sortBy, $sortOrder);
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $this->set("arrListing", $records);
-        $this->set('pageCount', $srch->pages());
-        $this->set('recordCount', $srch->recordCount());
-        $this->set('page', $page);
-        $this->set('pageSize', $pageSize);
-        $this->set('postedData', $post);
-        $this->set('sortBy', $sortBy);
-        $this->set('sortOrder', $sortOrder);
-        $this->set('fields', $fields);
-        $this->set('allowedKeysForSorting', $allowedKeysForSorting);
-        $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true));
     }
 
     /**
@@ -218,7 +158,7 @@ class ShippingCompanyUsersController extends SellerBaseController
         $frm = $this->getUserForm(0, User::USER_TYPE_SHIPPING_COMPANY);
         $userId = UserAuthentication::getLoggedUserId();
         $post = FatApp::getPostedData();
-       
+
         $post = $frm->getFormDataFromArray($post, ['user_state_id']);
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
@@ -434,9 +374,7 @@ class ShippingCompanyUsersController extends SellerBaseController
         $frm->setFormTagAttribute('class', 'actionButtonsJs');
         $fld = $frm->addTextBox(Labels::getLabel('FRM_KEYWORD', $this->siteLangId), 'keyword', '', array('class' => 'search-input'));
         $fld->overrideFldType('search');
-        /* if (!empty($fields)) {
-            $this->addSortingElements($frm, 'brand_requested_on');
-        } */
+
         HtmlHelper::addSearchButton($frm);
         return $frm;
     }
@@ -448,8 +386,8 @@ class ShippingCompanyUsersController extends SellerBaseController
             return json_decode($shopsTblHeadingCols, true);
         }
         $arr = [
-            /* 'select_all' => Labels::getLabel('LBL_SELECT_ALL', $this->siteLangId), */
-            'listSerial' => Labels::getLabel('LBL_SR._NO', $this->siteLangId),
+            'select_all' => Labels::getLabel('LBL_SELECT_ALL', $this->siteLangId),
+            /* 'listSerial' => Labels::getLabel('LBL_SR._NO', $this->siteLangId), */
             'credential_username' => Labels::getLabel('LBL_USERNAME', $this->siteLangId),
             'user_name' => Labels::getLabel('LBL_NAME', $this->siteLangId),
             'credential_active' => Labels::getLabel('LBL_STATUS', $this->siteLangId),
@@ -462,8 +400,8 @@ class ShippingCompanyUsersController extends SellerBaseController
     protected function getDefaultColumns(): array
     {
         return [
-            /* 'select_all', */
-            'listSerial',
+            'select_all',
+            /* 'listSerial', */
             'credential_username',
             'user_name',
             'credential_active',

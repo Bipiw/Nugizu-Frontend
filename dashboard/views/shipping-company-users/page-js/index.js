@@ -25,6 +25,14 @@ $(document).ready(function () {
         });
     };
 
+    toggleBulkStatues = function (status) {
+		if (!confirm(langLbl.confirmUpdateStatus)) {
+			return false;
+		}
+		$("#frmSearchListing input[name='status']").val(status);
+		$("#frmSearchListing").submit();
+	};
+
     updateStatus = function (e, obj, recordId, status, callback = "") {
         if (false === checkControllerName()) {
             return false;

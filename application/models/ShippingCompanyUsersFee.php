@@ -21,7 +21,14 @@ class ShippingCompanyUsersFee extends MyAppModel
         if (!empty($criteria['keyword'])) {
             $srch->addKeywordSearch($criteria['keyword']);
         }
-        $srch->addCondition('suserfee_shop_id', '=', applicationConstants::NO);
+        if (!empty($criteria['user_parent'])) {
+            $srch->addCondition('user_parent', '=', $criteria['user_parent']);
+        }
+        if (!empty($criteria['shop_id'])) {
+            $srch->addCondition('suserfee_shop_id', '=', $criteria['shop_id']);
+        } else {
+            $srch->addCondition('suserfee_shop_id', '=', applicationConstants::NO);
+        }
 
         return $srch;
     }

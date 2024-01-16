@@ -2,7 +2,7 @@
 
 class ShippingCompanyUsersFeeController extends ListingBaseController
 {
-    protected string $modelClass = 'User';
+    protected string $modelClass = 'ShippingCompanyUsersFee';
     protected $pageKey = 'SHIPPING_COMPANY_USERS_FEE';
 
     public function __construct($action)
@@ -126,8 +126,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
         $this->objPrivilege->canEditShippingCompanyUsers();
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
         $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_SHIPPING_COMPANY);
-        $adminId = 0;
-        $data = $attachedFiles = [];
+        $data = [];
         if (0 < $recordId) {
             $feeObj = new ShippingCompanyUsersFee($recordId);
             $data = $feeObj->getFeeDataById();
@@ -136,9 +135,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
             if ($data['suserfee_user_id'] > 0) {
                 $userObj = new User($data['suserfee_user_id']);
                 $user = $userObj->getUserInfo(['credential_username', 'user_name'], false, false, true);
-                // CommonHelper::printArray($user);
                 $fld->options = [$data['suserfee_user_id'] => (!empty($user['user_name']) ?  $user['user_name'] . ' (' . $user['credential_username'] . ')' : $user['credential_username'])];
-                $adminId = $data['suserfee_user_id'];
             } else {
                 $fld->options = [0 => Labels::getLabel('FRM_ADMIN', $this->siteLangId)];
             }
@@ -148,7 +145,6 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
             $frm->fill($data);
         } 
 
-        $this->set('suserfee_user_id', $adminId);
         $this->set('includeTabs', false);
         $this->set('languages', []);
         $this->set('recordId', $recordId);

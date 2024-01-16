@@ -2448,6 +2448,23 @@ class SellerController extends SellerBaseController
         }
         $shop_id = $shopObj->getMainTableRecordId();
 
+        /* setup global delivery staff fee */
+        $feeObj = new ShippingCompanyUsersFee();
+        if (!$feeObj->isFeeExistsByUserId(0, $shop_id)) {
+            $feeObj->assignValues(
+                [
+                    'suserfee_shop_id' => $shop_id,
+                    'suserfee_percentage' => 0,
+                    'suserfee_min_amount' => 0,
+                    'suserfee_added_on' => date('Y-m-d H:i:s'),
+                    'suserfee_updated_on' => date('Y-m-d H:i:s')
+                ]
+            );
+            if (!$feeObj->save()) {
+                FatUtility::dieJsonError(Labels::getLabel('LBL_An_Error_Occurred_While_Adding_Global_Fee_Settings.', $this->siteLangId));
+            }
+        }
+
         $post['ss_shop_id'] = $shop_id;
         $shopSpecificsObj = new ShopSpecifics($shop_id);
         $shopSpecificsObj->assignValues($post);
