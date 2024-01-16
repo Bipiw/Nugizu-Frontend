@@ -4,7 +4,11 @@ $tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $serialNo = ($page - 1) * $pageSize + 1;
 foreach ($fields as $key => $val) {
-    $th->appendElement('th', array(), $val);
+    if ('select_all' == $key) {
+        $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll( $(this) )" class="selectAll-js"></label>', true);
+    } else {
+        $th->appendElement('th', array(), $val);
+    }
 }
 
 foreach ($arrListing as $sn => $row) {
@@ -14,9 +18,9 @@ foreach ($arrListing as $sn => $row) {
         $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : (('select_all' == $key) ? ['class' => 'col-check'] : []);
         $td = $tr->appendElement('td', $tdAttr);
         switch ($key) {
-            /* case 'select_all':
-                $td->appendElement('plaintext', $tdAttr, '<label class="checkbox"><input class="selectItemJs" type="checkbox" name="record_ids[]" value=' . $row['user_id'] . '><i class="input-helper"></i></label>', true);
-                break; */
+            case 'select_all':
+                $td->appendElement('plaintext', $tdAttr, '<label class="checkbox"><input class="selectItem--js" type="checkbox" name="record_ids[]" value=' . $row['user_id'] . '><i class="input-helper"></i></label>', true);
+                break;
             case 'listSerial':
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
@@ -94,9 +98,13 @@ if (count($arrListing) == 0) {
         true
     );
 }
-$frm = new Form('frmSearchListing'); ?>
+$frm = new Form('frmSearchListing', ['id' => 'frmSearchListing', 'class' => 'actionButtons-Js']);
+$frm->setFormTagAttribute('action', UrlHelper::generateUrl('ShippingCompanyUsers', 'toggleBulkStatuses'));
+$frm->setFormTagAttribute('onsubmit', 'formAction(this, reloadList ); return(false);');
+$frm->addHiddenField('', 'status'); ?>
 <div class="js-scrollable table-wrap table-responsive">
     <?php echo $frm->getFormTag();
+    echo $frm->getFieldHtml('status');
     echo $tbl->getHtml();
     echo '</form>';
     $postedData['page'] = $page;

@@ -644,6 +644,11 @@ class UsersController extends ListingBaseController
             $srch->addCondition('u.user_is_shipping_company', '=', $user_is_shipping_company);
         }
 
+        if (isset($post['user_parent'])) {
+            $user_parent_id = FatUtility::int($post['user_parent']);
+            $srch->addCondition('u.user_parent', '=', $user_parent_id);
+        }
+
         if (isset($post['credential_active'])) {
             $srch->addCondition('uc.credential_active', '=', $post['credential_active']);
         }

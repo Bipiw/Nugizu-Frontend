@@ -2,6 +2,8 @@
 $colWidthValuesDefault = 6;
 
 $frm->setFormTagAttribute('data-onclear', "editRecord(" . $recordId . ", false, 'modal-dialog-vertical')");
+$fld = $frm->getField('suserfee_user_id');
+$fld->developerTags['colWidthValues'] = [null, '12', null, null];
 if(1 == $recordId) {
     $fld = $frm->getField('suserfee_user_id'); 
     $fld->setFieldTagAttribute('disable', 'disable');
