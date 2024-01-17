@@ -38,10 +38,11 @@ foreach ($sellers as $key => $sellerDetail) {
             ?>
             <div class="shop-wrap">
                 <div class="product-ratings">
-                    <svg class="svg" width="14" height="14">
+                    <span class="rating-star"> &#9733;</span>
+                    <!-- <svg class="svg" width="14" height="14">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                         </use>
-                    </svg>
+                    </svg> -->
                     <?php
                     $shop_rating = 0;
                     if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {

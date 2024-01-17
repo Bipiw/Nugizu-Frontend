@@ -94,13 +94,21 @@ $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
 
+//aspect ratio
 //$product-ratio: 155/84;
 $product-ratio: 1/1;
+
+$category-thumb: 1/1;
 $category-ratio: 4/1;
 $category-mobile-ratio: 4/3;
 $category-tablet-ratio: 4/3;
-$shop-ratio: 1/1;
-$shop-banner-ratio: 4/1;
+
+$shop-thumb: 1/1;
+$shop-banner: 4/1;
+
+$brand-thumb: 1/1;
+$brand-banner: 4/1;
+
 $hero-ratio: 10/3.33;
 $video-ratio: 16/9;
 $avatar-ratio: 1/1;

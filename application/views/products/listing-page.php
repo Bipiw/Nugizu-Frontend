@@ -49,17 +49,17 @@ if (!empty($category['banner'])) {
         }
     }
     if (!empty($catBannerArr)) { ?>
-        <section class="bg-shop shop-banner">
-            <picture>
-                <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($mobile_url, ','); ?>" media="(max-width: 767px)">
-                <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($tablet_url, ','); ?>" media="(max-width: 1024px)">
-                <source data-aspect-ratio="4:1" srcset="<?php echo rtrim($desktop_url, ','); ?>">
-                <img data-aspect-ratio="4:1" src="<?php echo rtrim($desktop_url, ','); ?>"
-                    alt="<?php echo (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $pageTitle; ?>"
-                    title="<?php echo (!empty($fileRow['afile_attribute_title'])) ? $fileRow['afile_attribute_title'] : $pageTitle; ?>">
-            </picture>
-        </section>
-    <?php }
+<section class="bg-shop shop-banner">
+    <picture>
+        <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($mobile_url, ','); ?>" media="(max-width: 767px)">
+        <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($tablet_url, ','); ?>" media="(max-width: 1024px)">
+        <source data-aspect-ratio="4:1" srcset="<?php echo rtrim($desktop_url, ','); ?>">
+        <img data-aspect-ratio="4:1" src="<?php echo rtrim($desktop_url, ','); ?>"
+            alt="<?php echo (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $pageTitle; ?>"
+            title="<?php echo (!empty($fileRow['afile_attribute_title'])) ? $fileRow['afile_attribute_title'] : $pageTitle; ?>">
+    </picture>
+</section>
+<?php }
 }
 if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
     $brandImgArr = AttachedFile::getMultipleAttachments(AttachedFile::FILETYPE_BRAND_IMAGE, $postedData['brand_id'], 0, $siteLangId);
@@ -83,17 +83,17 @@ if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
         }
 
         ?>
-        <section class="bg-shop shop-banner">
-            <picture>
-                <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($mobile_url, ','); ?>" media="(max-width: 767px)">
-                <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($tablet_url, ','); ?>" media="(max-width: 1024px)">
-                <source data-aspect-ratio="4:1" srcset="<?php echo rtrim($desktop_url, ','); ?>">
-                <img data-aspect-ratio="4:1" srcset="<?php echo rtrim($desktop_url, ','); ?>"
-                    alt="<?php echo (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $pageTitle; ?>"
-                    title="<?php echo (!empty($fileRow['afile_attribute_title'])) ? $fileRow['afile_attribute_title'] : $pageTitle; ?>">
-            </picture>
-        </section>
-    <?php } ?>
+<section class="bg-shop shop-banner">
+    <picture>
+        <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($mobile_url, ','); ?>" media="(max-width: 767px)">
+        <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($tablet_url, ','); ?>" media="(max-width: 1024px)">
+        <source data-aspect-ratio="4:1" srcset="<?php echo rtrim($desktop_url, ','); ?>">
+        <img data-aspect-ratio="4:1" srcset="<?php echo rtrim($desktop_url, ','); ?>"
+            alt="<?php echo (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $pageTitle; ?>"
+            title="<?php echo (!empty($fileRow['afile_attribute_title'])) ? $fileRow['afile_attribute_title'] : $pageTitle; ?>">
+    </picture>
+</section>
+<?php } ?>
 <?php } ?>
 <?php
 
@@ -104,73 +104,73 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
             <div class="collection-search-head">
                 <div class="collection-search-top">
                     <?php if (isset($showBreadcrumb) && $showBreadcrumb) { ?>
-                        <div class="breadcrumb">
-                            <?php $this->includeTemplate('_partial/custom/header-breadcrumb.php'); ?>
-                        </div>
+                    <div class="breadcrumb">
+                        <?php $this->includeTemplate('_partial/custom/header-breadcrumb.php'); ?>
+                    </div>
                     <?php } ?>
                 </div>
                 <div class="collection-search-bottom">
                     <?php if (isset($pageTitle)) { ?>
-                        <div class="collection-search-title">
-                            <h1 class="h1">
-                                <?php $keywordStr = '';
+                    <div class="collection-search-title">
+                        <h1 class="h1">
+                            <?php $keywordStr = '';
                                 if (isset($keyword) && !empty($keyword)) {
                                     $short_keyword = (mb_strlen($keyword) > 20) ? mb_substr($keyword, 0, 20) . "..." : $keyword;
                                     $keywordStr = '<span title="' . $keyword . '" class="search-results">"' . $short_keyword . '"</span>';
                                 }
                                 echo $pageTitle; ?>
-                            </h1>
-                            <?php echo $keywordStr; ?>
-                            <span class="pipe"></span>
-                            <span class="total-products" id="total_records">
-                                <?php echo isset($scollection_name) && !empty($scollection_name) ? $scollection_name : ''; ?>
-                                <?php echo $recordCount; ?>
-                                <?php echo Labels::getLabel('LBL_ITEM(S)', $siteLangId); ?>
-                            </span>
+                        </h1>
+                        <?php echo $keywordStr; ?>
+                        <span class="pipe"></span>
+                        <span class="total-products" id="total_records">
+                            <?php echo isset($scollection_name) && !empty($scollection_name) ? $scollection_name : ''; ?>
+                            <?php echo $recordCount; ?>
+                            <?php echo Labels::getLabel('LBL_ITEM(S)', $siteLangId); ?>
+                        </span>
 
 
 
 
-                        </div>
+                    </div>
                     <?php } ?>
 
                     <div id="top-filters" class="collection-search-toolbar hide_on_no_product">
                         <ul class="page-sort">
                             <li class="page-sort-item">
                                 <?php if (!(UserAuthentication::isUserLogged()) || (UserAuthentication::isUserLogged() && (User::isBuyer()))) { ?>
-                                    <button class="btn btn-black btn-filters-control page-sort-link saveSearch-js"
-                                        type="button" onclick="saveProductSearch()">
-                                        <span class="txt">
-                                            <?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?>
-                                        </span></button>
+                                <button class="btn btn-black btn-filters-control page-sort-link saveSearch-js"
+                                    type="button" onclick="saveProductSearch()">
+                                    <span class="txt">
+                                        <?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?>
+                                    </span></button>
                                 <?php } ?>
                             </li>
                             <li class="page-sort-item">
                                 <?php echo $frmProductSearch->getFieldHtml('sortBy'); ?>
                             </li>
                             <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
-                                <li class="page-sort-item">
-                                    <button
-                                        class="btn btn-outline-black btn-map-view page-sort-link <?php echo $vtype == 'map' ? 'active' : ''; ?>"
-                                        type="button" onclick="toogleMapView();">
-                                        <?php echo Labels::getLabel('LBL_MAP_VIEW', $siteLangId); ?> <span
-                                            class="toggle-icon"></span>
-                                    </button>
-                                </li>
-                                <?php if ($vtype == "map") { ?>
-                                    <li class="page-sort-item">
-                                        <button class="btn btn-outline-black btn-icon  page-sort-link btn-filters" type="button"
-                                            data-bs-toggle="offcanvas" data-bs-target="#filters-right">
-                                            <?php echo Labels::getLabel('LBL_ALL_FILTERS', $siteLangId); ?>
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#filter">
-                                                </use>
-                                            </svg>
-                                            <span class="dot-count" id="mapFilterJs"></span>
-                                        </button>
-                                    </li>
-                                <?php }
+                            <li class="page-sort-item">
+                                <button
+                                    class="btn btn-outline-black btn-map-view page-sort-link <?php echo $vtype == 'map' ? 'active' : ''; ?>"
+                                    type="button" onclick="toogleMapView();">
+                                    <?php echo Labels::getLabel('LBL_MAP_VIEW', $siteLangId); ?> <span
+                                        class="toggle-icon"></span>
+                                </button>
+                            </li>
+                            <?php if ($vtype == "map") { ?>
+                            <li class="page-sort-item">
+                                <button class="btn btn-outline-black btn-icon  page-sort-link btn-filters" type="button"
+                                    data-bs-toggle="offcanvas" data-bs-target="#filters-right">
+                                    <?php echo Labels::getLabel('LBL_ALL_FILTERS', $siteLangId); ?>
+                                    <svg class="svg" width="18" height="18">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#filter">
+                                        </use>
+                                    </svg>
+                                    <span class="dot-count" id="mapFilterJs"></span>
+                                </button>
+                            </li>
+                            <?php }
                             } ?>
                         </ul>
                         <?php /* echo $frmProductSearch->getFieldHtml('pageSize'); */?>
@@ -180,8 +180,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
             </div>
         </div>
     </section>
-    <section class="section pt-0">
-
+    <section class="section py-0">
         <div class="container">
             <div class="">
                 <?php
@@ -198,22 +197,22 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                     'pageSizeArr' => $pageSizeArr,
                 );
                 if ($vtype != "map") { ?>
-                    <div class="collection-listing filter-left">
-                        <aside class="collection-sidebar productFiltersJs" data-close-on-click-outside="collection-sidebar">
-                        </aside>
-                        <main class="collection-content">
-                            <div class="">
-                                <?php $this->includeTemplate('products/products-list.php', $productsData, false); ?>
-                            </div>
-                            <button class="btn btn-float link__filter btn--filters-control" data-bs-toggle="offcanvas"
-                                data-bs-target="#filters-right">
-                                <svg class="svg" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#filter"></use>
-                                </svg>
-                                <span class="dot-count" id="mapFilterJs"></span>
-                            </button>
-                        </main>
-                    </div>
+                <div class="collection-listing filter-left">
+                    <aside class="collection-sidebar productFiltersJs" data-close-on-click-outside="collection-sidebar">
+                    </aside>
+                    <main class="collection-content">
+                        <div class="">
+                            <?php $this->includeTemplate('products/products-list.php', $productsData, false); ?>
+                        </div>
+                        <button class="btn btn-float link__filter btn--filters-control" data-bs-toggle="offcanvas"
+                            data-bs-target="#filters-right">
+                            <svg class="svg" width="18" height="18">
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#filter"></use>
+                            </svg>
+                            <span class="dot-count" id="mapFilterJs"></span>
+                        </button>
+                    </main>
+                </div>
                 <?php } ?>
             </div>
         </div>
@@ -235,13 +234,12 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
         </div>
     </div>
 </section>
-
 <script>
-    $(function () {
-        $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
-        $productSearchPageType = '<?php echo $productSearchPageType; ?>';
-        $recordId = <?php echo $recordId; ?>;
+$(function() {
+    $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
+    $productSearchPageType = '<?php echo $productSearchPageType; ?>';
+    $recordId = <?php echo $recordId; ?>;
     /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
-        loadProductListingfilters(document.frmProductSearch);
-    });
+    loadProductListingfilters(document.frmProductSearch);
+});
 </script>

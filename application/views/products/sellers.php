@@ -34,11 +34,12 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                                         <div class="average-rating">
                                             <span class="rate">
                                                 <?php echo round($product['prod_rating'], 1); ?>
-                                                <svg class="svg" width="16" height="16">
+                                                <span class="rating-star"> &#9733;</span>
+                                                <!-- <svg class="svg" width="16" height="16">
                                                     <use
                                                         xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                                                     </use>
-                                                </svg>
+                                                </svg> -->
                                             </span>
                                             <span class="totals">
                                                 <?php echo $label; ?>

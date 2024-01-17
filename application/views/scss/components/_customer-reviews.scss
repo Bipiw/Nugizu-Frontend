@@ -172,15 +172,15 @@
 
   .value {
     display: flex;
+    gap: 5px;
     margin-#{$start-direction}: auto;
   }
 
   .out-of {
-    margin-#{$start-direction}: 5px;
+    //margin-#{$start-direction}: 5px;
     white-space: nowrap;
-    min-width: 40px;
+    //min-width: 40px;
     text-align: #{$end-direction};
-
     font-size: 0.8rem;
   }
 

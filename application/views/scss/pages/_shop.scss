@@ -65,16 +65,17 @@
   }
 
   &-logo {
+    background-color: #fff;
     border: $border-black;
     border-radius: $card-radius;
     width: 75px;
     margin: 0;
-    background-color: #fff;
+
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    aspect-ratio: 1/1;
+    aspect-ratio: $shop-thumb;
 
     @include media-breakpoint-up(lg) {
       width: 155px;

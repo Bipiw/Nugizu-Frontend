@@ -1,15 +1,17 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
 <div class="product-description">
-    <?php include(CONF_THEME_PATH . 'products/product-info.php'); ?>
-
+    <div class="product-description-head">
+        <?php include(CONF_THEME_PATH . 'products/product-info.php'); ?>
+    </div>
     <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) { ?>
     <?php $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
     <div class="product-ratings">
-        <svg class="svg" width="14" height="14">
+        <span class="rating-star"> &#9733;</span>
+        <!-- <svg class="svg" width="14" height="14">
             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
             </use>
-        </svg>
+        </svg> -->
         <span class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
         <a href="#itemRatings" class="totals-review"><?php echo $label; ?></a>
     </div>
@@ -23,7 +25,6 @@
 
 
     <!-- Option block -->
-
     <?php if (!empty($optionRows)) { ?>
     <?php $selectedOptionsArr = $product['selectedOptionValues'] ?? [];
         $count = 0;

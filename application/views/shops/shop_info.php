@@ -9,12 +9,13 @@
         <div class="shop-information-detail">
             <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $shopTotalReviews > 0) { ?>
             <div class="product-ratings">
-                <svg class="svg" width="14" height="14">
+                <span class="rating-star"> &#9733;</span>
+                <!-- <svg class="svg" width="14" height="14">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow"></use>
-                </svg>
+                </svg> -->
                 <span class="rate">
                     <?php echo round($shopRating, 1), ' ', Labels::getLabel('Lbl_Out_of', $siteLangId), ' ', '5'; ?>
-                    - <a class="link-black-underline"
+                    - <a class="link-underline"
                         href="<?php echo UrlHelper::generateUrl('Reviews', 'shop', array($shop['shop_id'])); ?>"><?php echo $shopTotalReviews, ' ', Labels::getLabel('Lbl_Reviews', $siteLangId); ?></a>
                 </span>
             </div>
