@@ -16,7 +16,9 @@
                         }
                         $firstCharacter = $str; ?>
                         <div class="item">
-                            <h6 class="big-title"><?php echo $firstCharacter; ?></h6>
+                            <h6 class="big-title">
+                                <?php echo $firstCharacter; ?>
+                            </h6>
                             <ul>
                             <?php } ?>
                             <li>
@@ -25,8 +27,8 @@
                                 </a>
                             </li>
                         <?php } ?>
-                            </ul>
-                        </div>
+                    </ul>
+                </div>
             <?php }
         }
     } ?>

@@ -1,21 +1,21 @@
 .chips {
-    display: flex;
-    flex-flow: row wrap;
-    gap: 10px;
-    list-style: none;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 10px;
+  list-style: none;
 
-    .chip {
-        background-color: $bg-white;
-        border: $border-brand;
-        border-radius: $radius;
-        color: $txt-brand;
-        font-size: 0.85rem;
-        font-weight: $font-weight-bold;
-        padding: 0.5rem 0.85rem;
-        margin: 0;
-        position: relative;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-    }
+  .chip {
+    background-color: $bg-white;
+    border: $border;
+    border-radius: $radius;
+    color: $txt-body;
+    font-size: 0.85rem;
+    font-weight: $font-weight-regular;
+    padding: 0.5rem 0.85rem;
+    margin: 0;
+    position: relative;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+  }
 }
