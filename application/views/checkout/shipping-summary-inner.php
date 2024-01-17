@@ -79,6 +79,9 @@
                         case Shipping::LEVEL_PRODUCT:
                             if (isset($items['products']) && !empty($items['products'])) {
                                 foreach ($items['products'] as $selProdid => $product) {
+                                    if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product)) {
+                                        continue;
+                                    }
                                     require('shipping-summary-product.php'); ?>
                                     <script type="text/javascript">
                                         productData.push({

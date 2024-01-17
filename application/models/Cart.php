@@ -514,7 +514,36 @@ class Cart extends FatModel
                         $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                     }
 
-                    if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL && $checkFulfilmentType) {
+                    if (
+                        $this->valdateCheckoutType &&
+                        isset($fulfilmentType) &&
+                        $fulfilmentType > 0 &&
+                        $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP &&
+                        $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType &&
+                        Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfilmentType &&
+                        $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL &&
+                        $checkFulfilmentType
+                    ) {
+                        unset($this->products[$key]);
+                        continue;
+                    }
+
+                    $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
+                    if (
+                        Shipping::FULFILMENT_SHIP == $fulfilmentType &&
+                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType
+                    ) {
+                        unset($this->products[$key]);
+                        continue;
+                    }
+
+                    if (
+                        Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
+                        (
+                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
+                            $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
+                        )
+                    ) {
                         unset($this->products[$key]);
                         continue;
                     }
