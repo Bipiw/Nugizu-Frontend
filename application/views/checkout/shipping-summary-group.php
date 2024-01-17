@@ -57,6 +57,10 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
         $shopUrl = !$isAppUser ? UrlHelper::generateUrl('Shops', 'View', array($product['shop_id'])) : 'javascript:void(0)';
         $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
         $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.webp');
+
+        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product)) {
+            continue;
+        }
     ?>
     <script type="text/javascript">
     productData.push({

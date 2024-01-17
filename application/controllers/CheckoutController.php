@@ -519,6 +519,7 @@ class CheckoutController extends MyAppController
                 $template = 'checkout/shipping-summary-pickup.php';
                 break;
             case Shipping::FULFILMENT_SHIP:
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
                 $shippingRates = $this->cartObj->getShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
