@@ -4,10 +4,10 @@ defined('SYSTEM_INIT') or die('Invalid Usage');
 $bCount = 1;
 
 if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?>
-    <section class="section" data-collection="collection-name">
-        <div class="container">
-            <div class="poster-layout-2">
-                <?php foreach ($bannerLayout1['banners'] as $val) {
+<section class="section" data-collection="banners">
+    <div class="container">
+        <div class="poster-layout-2">
+            <?php foreach ($bannerLayout1['banners'] as $val) {
                     $desktopUrl = $desktopWebpUrl = '';
                     $tabletUrl = $tabletWebpUrl = '';
                     $mobileUrl = $mobileWebpUrl = '';
@@ -46,11 +46,11 @@ if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?
            Banner::updateImpressionData($val['banner_id']);
        } */?>
 
-                    <div class="poster">
-                        <a target="<?php echo $val['banner_target']; ?>"
-                            href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>"
-                            title="<?php echo $val['banner_title']; ?>">
-                            <?php
+            <div class="poster">
+                <a target="<?php echo $val['banner_target']; ?>"
+                    href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>"
+                    title="<?php echo $val['banner_title']; ?>">
+                    <?php
                             $bannerDimension = ImageDimension::getBannerData('', Collections::TYPE_BANNER_LAYOUT2);
                             $pictureAttr = [
                                 'webpImageUrl' => [ImageDimension::VIEW_MOBILE => $mobileWebpUrl, ImageDimension::VIEW_TABLET => $tabletWebpUrl, ImageDimension::VIEW_DESKTOP => $desktopWebpUrl],
@@ -63,12 +63,12 @@ if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?
 
                             $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
                             ?>
-                        </a>
-                    </div>
-
-                    <?php $bCount++;
-                } ?>
+                </a>
             </div>
+
+            <?php $bCount++;
+                } ?>
         </div>
-    </section>
+    </div>
+</section>
 <?php } ?>

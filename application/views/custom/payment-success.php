@@ -25,7 +25,7 @@ $products = $orderInfo['orderProducts'];
                                 if (Orders::ORDER_PRODUCT == $orderInfo['order_type']) {
                                     $msg = Labels::getLabel('LBL_YOUR_ORDER_{ORDER-ID}_HAS_BEEN_PLACED!', $siteLangId);
                                     $orderDetailUrl = UrlHelper::generateUrl('Buyer', 'viewOrder', array($orderInfo['order_id']), CONF_WEBROOT_DASHBOARD, null, false, false, false);
-                                    $orderDetailLinkHtml = '<a href="' . $orderDetailUrl . '" class="link-underline">#' . $orderInfo['order_number'] . '</a>';
+                                    $orderDetailLinkHtml = '<a href="' . $orderDetailUrl . '" class="">#' . $orderInfo['order_number'] . '</a>';
                                 } else {
                                     $msg = Labels::getLabel('LBL_ORDER_#{ORDER-ID}_TRANSACTION_COMPLETED!', $siteLangId);
                                     $orderDetailLinkHtml = $orderInfo['order_number'];
@@ -45,13 +45,14 @@ $products = $orderInfo['orderProducts'];
                             <p><?php echo CommonHelper::renderHtml($textMessage); ?></p>
                             <?php } ?>
                             <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE) { ?>
-                            <p>
-                                <svg class="svg" width="22px" height="22px">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#TimePlaced"
-                                        href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#TimePlaced">
-                                    </use>
-                                </svg>
-                                <?php
+                            <div class="order-placed-time">
+                                <p>
+                                    <svg class="svg" width="16" height="16">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#TimePlaced">
+                                        </use>
+                                    </svg>
+                                    <?php
                                     $replace = [
                                         '{TIME-PLACED}' => '<strong>' . Labels::getLabel('LBL_TIME_PLACED', $siteLangId) . '</strong>',
                                         '{DATE-TIME}' => $orderInfo['order_date_added'],
@@ -60,18 +61,19 @@ $products = $orderInfo['orderProducts'];
                                     $msg = CommonHelper::replaceStringData($msg, $replace);
                                     echo $msg;
                                     ?>
-                                &nbsp;&nbsp;&nbsp;
-                                <span class="no-print">
-                                    <a class="btn btn-link btn-icon" onclick="window.print();"
-                                        href="javascript:void(0)">
-                                        <svg class="svg" width="16" height="16">
-                                            <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#print">
-                                            </use>
-                                        </svg>
-                                        <?php echo Labels::getLabel("LBL_PRINT", $siteLangId); ?></a>
-                                </span>
-                            </p>
+                                    &nbsp;&nbsp;&nbsp;
+                                    <span class="no-print">
+                                        <a class="btn btn-link btn-icon" onclick="window.print();"
+                                            href="javascript:void(0)">
+                                            <svg class="svg" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#print">
+                                                </use>
+                                            </svg>
+                                            <?php echo Labels::getLabel("LBL_PRINT", $siteLangId); ?></a>
+                                    </span>
+                                </p>
+                            </div>
                             <?php } ?>
                         </div>
                         <?php if (true === $showOrderDetails) {   ?>
@@ -80,7 +82,6 @@ $products = $orderInfo['orderProducts'];
                                     $shippingAddress = $orderInfo['shippingAddress']; ?>
                             <li class="completed-detail-item">
                                 <h4>
-
                                     <?php echo Labels::getLabel("LBL_SHIPPING_ADDRESS", $siteLangId); ?>
                                 </h4>
                                 <p>
@@ -118,7 +119,6 @@ $products = $orderInfo['orderProducts'];
                                 <h4>
                                     <?php echo Labels::getLabel('LBL_ORDER_PICKUP', $siteLangId); ?>
                                 </h4>
-
                                 <?php
                                             foreach ($orderFulFillmentTypeArr as $orderAddDet) {
                                                 if (empty($orderAddDet['addr_id'])) {

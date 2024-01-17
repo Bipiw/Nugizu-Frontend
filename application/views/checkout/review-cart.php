@@ -42,7 +42,8 @@
                                 </figure>
                                 <div class="product-profile-data">
 
-                                    <div class="item__category"><?php echo Labels::getLabel('LBL_Shop', $siteLangId) ?>:
+                                    <div class="stores-link">
+                                        <?php echo Labels::getLabel('LBL_Shop', $siteLangId) ?>:
                                         <span
                                             class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'], true); ?></span>
                                     </div>

@@ -30,6 +30,11 @@
     top: calc(#{$header-height} + 30px);
     display: flex;
     flex-direction: column;
+
+    .badges-wrap {
+      #{$start-direction}: auto;
+      #{$end-direction}: 0;
+    }
   }
 }
 

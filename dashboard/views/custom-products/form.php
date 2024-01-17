@@ -2,11 +2,12 @@
 $displayDigitalDownloadAddBtn = false;
 $displayDigitalDownloadList = false;
 if (0 < $recordId) {
-    $displayDigitalDownloadAddBtn = ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL && $frm->getField('product_type')->value == Product::PRODUCT_TYPE_DIGITAL  && 0 < $productData['product_seller_id']);
+    $displayDigitalDownloadAddBtn = ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL && $frm->getField('product_type')->value == Product::PRODUCT_TYPE_DIGITAL && 0 < $productData['product_seller_id']);
     $displayDigitalDownloadList = $displayDigitalDownloadAddBtn && 1 > $productData['product_attachements_with_inventory'];
 }
 ?>
-<div class="content-wrapper content-space mainJs" <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
+<div class="content-wrapper content-space mainJs"
+    <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
     <?php
     $frm->setFormTagAttribute('class', 'form');
     $frm->setFormTagAttribute('id', 'addProductfrm');
@@ -26,7 +27,7 @@ if (0 < $recordId) {
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php', $this->variables, false); ?>
         </div>
         <?php
-        $langFld =  $frm->getField('lang_id');
+        $langFld = $frm->getField('lang_id');
         if (0 < $recordId) {
             $langFld->setfieldTagAttribute('class', 'form-control form-select select-language');
             $langFld->setfieldTagAttribute('onchange', 'langForm()');
@@ -34,7 +35,7 @@ if (0 < $recordId) {
             if (!empty($translatorSubscriptionKey) && $langId != CommonHelper::getDefaultFormLangId()) {
                 $langFld->developerTags['fldWidthValues'] = ['d-flex', '', '', ''];
                 $langFld->htmlAfterField = '<div class="input-group-append">
-                                                            <a href="javascript:void(0);"  class="btn btn-brand" onclick="langForm(' . $langId . ',1)" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
+                                                            <a href="javascript:void(0);"  class="btn btn-brand" onclick="langForm(' . $langId . ',1)" class="btn" title="' . Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
                                                                 <svg class="svg" width="18" height="18">
                                                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#icon-translate">
                                                                     </use>
@@ -59,8 +60,12 @@ if (0 < $recordId) {
                 <div class="card" id="basic-details">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_BASIC_DETAILS', $langId); ?> </h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_BASIC_INFORMATIONS', $langId); ?></span>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_BASIC_DETAILS', $langId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_BASIC_INFORMATIONS', $langId); ?>
+                            </span>
                         </div>
                     </div>
                     <div class="card-body">
@@ -75,28 +80,35 @@ if (0 < $recordId) {
                             echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                            ?>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <?php
+                                ?>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <?php
                                         $warrantTypes = Product::getWarrantyUnits($langId);
                                         ?>
-                                        <label class="form-label"><?php echo $fld->getCaption(); ?></label>
-                                        <div class="input-group">
-                                            <?php echo $fld->getHtml(); ?>
-                                            <div class="input-group-append">
-                                                <button type="button" class="btn btn-input dropdown-toggle warrantyTypeButtonJs" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                                    <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
-                                                </button>
-                                                <div class="dropdown-menu">
-                                                    <?php foreach ($warrantTypes as $type => $name) { ?>
-                                                        <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)" data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
-                                                    <?php } ?>
-                                                </div>
+                                    <label class="form-label">
+                                        <?php echo $fld->getCaption(); ?>
+                                    </label>
+                                    <div class="input-group">
+                                        <?php echo $fld->getHtml(); ?>
+                                        <div class="input-group-append">
+                                            <button type="button"
+                                                class="btn btn-outline-gray dropdown-toggle warrantyTypeButtonJs"
+                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                                <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <?php foreach ($warrantTypes as $type => $name) { ?>
+                                                <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
+                                                    data-type="<?php echo $type; ?>">
+                                                    <?php echo $name; ?>
+                                                </a>
+                                                <?php } ?>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
                             <?php }
                             echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 6);
                             echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
@@ -109,11 +121,15 @@ if (0 < $recordId) {
                     </div>
                 </div>
                 <div class="card card-toggle" id="variants-options">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
                             </h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_CUSTOMIZE_PRODUCT_VARIENTS_INCLUDING_SIZE_COLOR_ETC', $langId); ?></span>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_CUSTOMIZE_PRODUCT_VARIENTS_INCLUDING_SIZE_COLOR_ETC', $langId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                     </div>
@@ -122,15 +138,21 @@ if (0 < $recordId) {
                             <table class="table listingTableJs" id="variantsJs" data-autoColumnWidth="0">
                                 <thead class="tableHeadJs">
                                     <tr>
-                                        <th width="40%"><?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?></th>
-                                        <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?></th>
-                                        <th class="align-right" width="15%"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?></th>
+                                        <th width="40%">
+                                            <?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?>
+                                        </th>
+                                        <th width="45%">
+                                            <?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?>
+                                        </th>
+                                        <th class="align-right" width="15%">
+                                            <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php
                                     $optionCount = count($productOptions);
-                                    for ($i = 0; $i <=  (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
+                                    for ($i = 0; $i <= (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
                                         echo getVariantUiTr($langId, $i, ($productOptions[$i] ?? []));
                                     }
                                     ?>
@@ -140,7 +162,9 @@ if (0 < $recordId) {
                             <div class="form-group px-4">
                                 <div class="row">
                                     <div class="col">
-                                        <label class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                        <label class="label">
+                                            <?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?>
+                                        </label>
                                     </div>
                                     <div class="col-auto">
                                         <?php
@@ -159,10 +183,15 @@ if (0 < $recordId) {
                     </div>
                 </div>
                 <div class="card card-toggle" id="media">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#stock-block2" aria-expanded="false" aria-controls="stock-block2">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#stock-block2" aria-expanded="false" aria-controls="stock-block2">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_MEDIA', $langId); ?></h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_YOUR_PRODUCT_IMAGES_GALLERY', $langId); ?></span>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_MEDIA', $langId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_YOUR_PRODUCT_IMAGES_GALLERY', $langId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar">
                             <i class="dropdown-toggle-custom-arrow"></i>
@@ -172,25 +201,42 @@ if (0 < $recordId) {
                         <div class="card-body">
                             <div>
                                 <div class="d-flex justify-content-between mb-3">
-                                    <h6 class="h6 "><?php echo Labels::getLabel('LBL_UPLOADED_MEDIA', $langId); ?></h6>
-                                    <a href="javascript:void(0)" onclick="imageForm();" class="link"><?php echo Labels::getLabel('LBL_ADVANCED_MEDIA', $langId); ?></a>
+                                    <h6 class="h6 ">
+                                        <?php echo Labels::getLabel('LBL_UPLOADED_MEDIA', $langId); ?>
+                                    </h6>
+                                    <a href="javascript:void(0)" onclick="imageForm();" class="link">
+                                        <?php echo Labels::getLabel('LBL_ADVANCED_MEDIA', $langId); ?>
+                                    </a>
                                 </div>
                                 <ul class="uploaded-stocks" id="productDefaultImagesJs">
-                                    <li class="browse unsortableJs"><button type="button" class="browse-button" onclick="$('#hiddenMediaFrmFileJs').click();">
-                                            <strong> <?php echo Labels::getLabel('LBL_UPLOAD_IMAGES(S)', $langId); ?></strong>
-                                            <span class="text-muted form-text"><?php echo Labels::getLabel('MSG_PNG,JPEG_ACCEPTED', $langId); ?></span></button></li>
+                                    <li class="browse unsortableJs"><button type="button" class="browse-button"
+                                            onclick="$('#hiddenMediaFrmFileJs').click();">
+                                            <strong>
+                                                <?php echo Labels::getLabel('LBL_UPLOAD_IMAGES(S)', $langId); ?>
+                                            </strong>
+                                            <span class="text-muted form-text">
+                                                <?php echo Labels::getLabel('MSG_PNG,JPEG_ACCEPTED', $langId); ?>
+                                            </span></button>
+                                    </li>
                                 </ul>
-                                <div class="form-text text-muted pt-2"><?php echo sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), $imgFrm->getField('min_width')->value . ' x ' . $imgFrm->getField('min_height')->value); ?></div>
+                                <div class="form-text text-muted pt-2">
+                                    <?php echo sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), $imgFrm->getField('min_width')->value . ' x ' . $imgFrm->getField('min_height')->value); ?>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="card card-toggle" id="specifications">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#specifications-block" aria-expanded="false" aria-controls="specifications-block">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#specifications-block" aria-expanded="false"
+                        aria-controls="specifications-block">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_SPECIFICATIONS', $langId); ?>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_SPECIFICATIONS', $langId); ?>
                             </h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_SPECIFICATIONS', $langId); ?></span>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_SPECIFICATIONS', $langId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                     </div>
@@ -228,10 +274,16 @@ if (0 < $recordId) {
                                         <div class="form-group">
                                             <label class="label"></label>
                                             <input type="hidden" name="sp_id" id="sp_id" value="0" data-required="0">
-                                            <button type="button" id="btnAddSpecJs" class="btn btn-brand btn-wide" onclick="addSpecification()" data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>" data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
+                                            <button type="button" id="btnAddSpecJs" class="btn btn-brand btn-wide"
+                                                onclick="addSpecification()"
+                                                data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>"
+                                                data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
                                                 <?php echo Labels::getLabel('BTN_ADD', $langId); ?>
                                             </button>
-                                            <button type="button" id="btnClearSpecJs" class="btn btn-outline-brand btn-wide" onclick="clearProdSpecForm()" data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>" data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
+                                            <button type="button" id="btnClearSpecJs"
+                                                class="btn btn-outline-brand btn-wide" onclick="clearProdSpecForm()"
+                                                data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>"
+                                                data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
                                                 <?php echo Labels::getLabel('BTN_CLEAR', $langId); ?>
                                             </button>
                                         </div>
@@ -244,11 +296,15 @@ if (0 < $recordId) {
                     </div>
                 </div>
                 <div class="card card-toggle" id="tax-shipping">
-                    <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse" data-bs-target="#stock-block4" aria-expanded="true" aria-controls="stock-block4">
+                    <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse"
+                        data-bs-target="#stock-block4" aria-expanded="true" aria-controls="stock-block4">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); ?>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); ?>
                             </h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); ?></span>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                     </div>
@@ -270,81 +326,99 @@ if (0 < $recordId) {
                 </div>
 
                 <div class="card card-toggle digitalDownloadSectionJS hidden" id="digital-files">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#digital-file-block" aria-expanded="false" aria-controls="stock-block2">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#digital-file-block" aria-expanded="false" aria-controls="stock-block2">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_DIGITAL_FILES', $siteLangId); ?></h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_FILES', $siteLangId); ?></span>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_DIGITAL_FILES', $siteLangId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_FILES', $siteLangId); ?>
+                            </span>
                         </div>
                         <?php if ($displayDigitalDownloadList) { ?>
-                            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+                        <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         <?php } ?>
                     </div>
 
                     <?php if ($displayDigitalDownloadList) { ?>
-                        <div class="collapse" id="digital-file-block">
-                            <div class="card-table">
-                                <div id="digitalFilesDefaultListJs">
-                                </div>
+                    <div class="collapse" id="digital-file-block">
+                        <div class="card-table">
+                            <div id="digitalFilesDefaultListJs">
                             </div>
                         </div>
-                        <?php if ($displayDigitalDownloadAddBtn) { ?>
-                            <div class="card-foot">
-                                <div class="row justify-content-end">
-                                    <div class="col-auto">
-                                        <button class="btn btn-icon btn-outline-gray btn-sm" type="button" onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>);">
-                                            <svg class="svg btn-icon-start" width="18" height="18">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#add">
-                                                </use>
-                                            </svg>
-                                            <span><?php echo Labels::getLabel('BTN_DIGITAL_FILES', $langId); ?></span>
-                                        </button>
-                                    </div>
-                                </div>
+                    </div>
+                    <?php if ($displayDigitalDownloadAddBtn) { ?>
+                    <div class="card-foot">
+                        <div class="row justify-content-end">
+                            <div class="col-auto">
+                                <button class="btn btn-icon btn-outline-gray btn-sm" type="button"
+                                    onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>);">
+                                    <svg class="svg btn-icon-start" width="18" height="18">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#add">
+                                        </use>
+                                    </svg>
+                                    <span>
+                                        <?php echo Labels::getLabel('BTN_DIGITAL_FILES', $langId); ?>
+                                    </span>
+                                </button>
                             </div>
-                        <?php } ?>
+                        </div>
+                    </div>
+                    <?php } ?>
                     <?php } else { ?>
-                        <div class="card-body collapsed show">
-                            <?php echo HtmlHelper::getErrorMessageHtml(Labels::getLabel('ERR_YOU_CAN_UPLOAD_DIGITAL_FILES_AFTER_SETUP.')); ?>
-                        </div>
+                    <div class="card-body collapsed show">
+                        <?php echo HtmlHelper::getErrorMessageHtml(Labels::getLabel('ERR_YOU_CAN_UPLOAD_DIGITAL_FILES_AFTER_SETUP.')); ?>
+                    </div>
                     <?php } ?>
                 </div>
                 <div class="card card-toggle digitalDownloadSectionJS hidden" id="digital-links">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#digital-link-block" aria-expanded="false" aria-controls="stock-block2">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#digital-link-block" aria-expanded="false" aria-controls="stock-block2">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_DIGITAL_LINKS', $siteLangId); ?></h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_LINKS', $siteLangId); ?></span>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_DIGITAL_LINKS', $siteLangId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_LINKS', $siteLangId); ?>
+                            </span>
                         </div>
                         <?php if ($displayDigitalDownloadList) { ?>
-                            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+                        <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         <?php } ?>
                     </div>
 
                     <?php if ($displayDigitalDownloadList) { ?>
-                        <div class="collapse" id="digital-link-block">
-                            <div class="card-table">
-                                <div id="digitalLinksDefaultListJs">
-                                </div>
+                    <div class="collapse" id="digital-link-block">
+                        <div class="card-table">
+                            <div id="digitalLinksDefaultListJs">
                             </div>
                         </div>
-                        <?php if ($displayDigitalDownloadAddBtn) { ?>
-                            <div class="card-foot">
-                                <div class="row justify-content-end">
-                                    <div class="col-auto">
-                                        <button class="btn btn-icon btn-outline-gray btn-sm" type="button" onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>);">
-                                            <svg class="svg btn-icon-start" width="18" height="18">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#add">
-                                                </use>
-                                            </svg>
-                                            <span><?php echo Labels::getLabel('BTN_DIGITAL_LINKS', $langId); ?></span>
-                                        </button>
-                                    </div>
-                                </div>
+                    </div>
+                    <?php if ($displayDigitalDownloadAddBtn) { ?>
+                    <div class="card-foot">
+                        <div class="row justify-content-end">
+                            <div class="col-auto">
+                                <button class="btn btn-icon btn-outline-gray btn-sm" type="button"
+                                    onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>);">
+                                    <svg class="svg btn-icon-start" width="18" height="18">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#add">
+                                        </use>
+                                    </svg>
+                                    <span>
+                                        <?php echo Labels::getLabel('BTN_DIGITAL_LINKS', $langId); ?>
+                                    </span>
+                                </button>
                             </div>
-                        <?php } ?>
+                        </div>
+                    </div>
+                    <?php } ?>
                     <?php } else { ?>
-                        <div class="card-body collapsed show">
-                            <?php echo HtmlHelper::getErrorMessageHtml(Labels::getLabel('ERR_YOU_CAN_ADD_DIGITAL_LINKS_AFTER_SETUP.')); ?>
-                        </div>
+                    <div class="card-body collapsed show">
+                        <?php echo HtmlHelper::getErrorMessageHtml(Labels::getLabel('ERR_YOU_CAN_ADD_DIGITAL_LINKS_AFTER_SETUP.')); ?>
+                    </div>
                     <?php } ?>
                 </div>
             </div>
@@ -352,24 +426,26 @@ if (0 < $recordId) {
                 <div class="sticky-top">
                     <div class="card">
                         <div class="card-body">
-                            <button type="submit" class="btn btn-brand btn-block"><?php echo Labels::getLabel('FRM_SAVE', $langId); ?></button>
+                            <button type="submit" class="btn btn-brand btn-block">
+                                <?php echo Labels::getLabel('FRM_SAVE', $langId); ?>
+                            </button>
                             <div class="mt-3">
                                 <?php
 
                                 $fld = $frm->getField('product_active');
-                                if (null !=  $fld) {
+                                if (null != $fld) {
                                     HtmlHelper::configureSwitchForCheckbox($fld);
                                     echo '<div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div>';
                                 }
                                 $fld = $frm->getField('product_approved');
                                 $uLangDatafld = $frm->getField('auto_update_other_langs_data');
 
-                                if (null !=  $fld) {
+                                if (null != $fld) {
                                     HtmlHelper::configureSwitchForCheckbox($fld);
-                                    echo null ==  $uLangDatafld ? '<div class="setting-block">' . $fld->getHtml() . '</div>' : '<div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div>';
+                                    echo null == $uLangDatafld ? '<div class="setting-block">' . $fld->getHtml() . '</div>' : '<div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div>';
                                 }
 
-                                if (null !=  $uLangDatafld) {
+                                if (null != $uLangDatafld) {
                                     HtmlHelper::configureSwitchForCheckbox($uLangDatafld);
                                     echo '<div class="setting-block">' . $uLangDatafld->getHtml() . '</div>';
                                 }
@@ -378,11 +454,14 @@ if (0 < $recordId) {
                         </div>
                     </div>
                     <?php if (0 < $recordId && isset($productData['preq_submitted_for_approval']) && 1 > $productData['preq_submitted_for_approval']) { ?>
-                        <div class="card">
-                            <div class="card-body">
-                                <a href="<?php echo UrlHelper::generateUrl('CustomProducts', 'submitForApproval', [$recordId]); ?>" class="btn btn-brand btn-block"><?php echo Labels::getLabel('FRM_SUBMIT_FOR_APPROVAL', $langId); ?></a>
-                            </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <a href="<?php echo UrlHelper::generateUrl('CustomProducts', 'submitForApproval', [$recordId]); ?>"
+                                class="btn btn-brand btn-block">
+                                <?php echo Labels::getLabel('FRM_SUBMIT_FOR_APPROVAL', $langId); ?>
+                            </a>
                         </div>
+                    </div>
                     <?php } ?>
                     <div class="card">
                         <div class="card-body">
@@ -390,12 +469,12 @@ if (0 < $recordId) {
                                 <?php
                                 $fld = $frm->getField('product_featured');
                                 $codFld = $frm->getField('product_cod_enabled');
-                                if (null !=  $fld) {
+                                if (null != $fld) {
                                     HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_MARK_THIS_PRODUCT_AS_FEATURED_INFO', $langId));
-                                    echo null !=  $fld && $codEnabled ? '<li><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></li>' : '<li><div class="setting-block">' . $fld->getHtml() . '</div></li>';
+                                    echo null != $fld && $codEnabled ? '<li><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></li>' : '<li><div class="setting-block">' . $fld->getHtml() . '</div></li>';
                                 }
 
-                                if (null !=  $codFld && $codEnabled) {
+                                if (null != $codFld && $codEnabled) {
                                     HtmlHelper::configureSwitchForCheckbox($codFld, Labels::getLabel('FRM_PRODUCT_AVAILABLE_FOR_CASH_ON_DELIVERY', $langId));
                                     echo '<li><div class="setting-block">' . $codFld->getHtml() . '</div></li>';
                                 }
@@ -408,20 +487,20 @@ if (0 < $recordId) {
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                    ?>
-                        <div class="card">
-                            <div class="card-head">
-                                <div class="card-head-label">
-                                    <h3 class="card-head-title">Tags</h3>
-                                    <span class="text-muted">
-                                        <?php echo Labels::getLabel('FRM_CREATE_KEYWORD_TAGS_TO_MAKE_IT_EASIER_FOR_BUYERS', $langId); ?>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <?php echo $fld->getHtml(); ?>
+                        ?>
+                    <div class="card">
+                        <div class="card-head">
+                            <div class="card-head-label">
+                                <h3 class="card-head-title">Tags</h3>
+                                <span class="text-muted">
+                                    <?php echo Labels::getLabel('FRM_CREATE_KEYWORD_TAGS_TO_MAKE_IT_EASIER_FOR_BUYERS', $langId); ?>
+                                </span>
                             </div>
                         </div>
+                        <div class="card-body">
+                            <?php echo $fld->getHtml(); ?>
+                        </div>
+                    </div>
                     <?php } ?>
                 </div>
             </div>
@@ -429,7 +508,7 @@ if (0 < $recordId) {
     </div>
     </form>
     <table class="hidden" id="variantCloneJs">
-        <?php echo getVariantUiTr($langId, -1);  ?>
+        <?php echo getVariantUiTr($langId, -1); ?>
     </table>
     <?php echo $frm->getExternalJS();
     $imgFrm->setFormTagAttribute('class', 'hidden');
@@ -445,93 +524,95 @@ if (0 < $recordId) {
 </div>
 
 <script>
-    var canEditTags = <?php echo $canEditTags ? 1 : 0; ?>;
-    var tagsEditErr = '<?php echo Labels::getLabel('ERR_NOT_AUTHORIZED_TO_ADD_TAGS', $langId); ?>';
-    var tagifyObjs = {};
-    var productOptions = <?php echo json_encode($productOptions); ?>;
-    var forAllOptionsLbl = '<?php echo Labels::getLabel('FRM_FOR_ALL_OPTIONS', $langId); ?>';
-    var tempImageType = '<?php echo AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP; ?>';
-    var typeDigitalFile = '<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>';
-    var typeDigitalLink = '<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>';
-    var fulfilmentTypePickup = '<?php echo Shipping::FULFILMENT_PICKUP; ?>';
-    var prodTypeDigital = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
+var canEditTags = <?php echo $canEditTags ? 1 : 0; ?>;
+var tagsEditErr = '<?php echo Labels::getLabel('ERR_NOT_AUTHORIZED_TO_ADD_TAGS', $langId); ?>';
+var tagifyObjs = {};
+var productOptions = <?php echo json_encode($productOptions); ?>;
+var forAllOptionsLbl = '<?php echo Labels::getLabel('FRM_FOR_ALL_OPTIONS', $langId); ?>';
+var tempImageType = '<?php echo AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP; ?>';
+var typeDigitalFile = '<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>';
+var typeDigitalLink = '<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>';
+var fulfilmentTypePickup = '<?php echo Shipping::FULFILMENT_PICKUP; ?>';
+var prodTypeDigital = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
 
-    $(function() {
-        $('body').addClass('isLoading');
-        $('#addStock').prepend(fcom.getLoader());
-        prodSpecifications();
-        tagifyProducts();
-        productDefaultImages();
-        var langId = getCurrentFrmLangId();
-        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
-            brand_active: 1,
-            langId: langId
-        });
-        select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
-            langId
-        });
-
-        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants.webrootfront), {
-            langId
-        });
-
-        $('#addProductfrm .optionsJs').each(function(index) {
-            var selectedOptionData = [];
-            if (index in productOptions) {
-                let optionName = productOptions[index]['option_name'];
-                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
-                }
-                selectedOptionData = [{
-                    selected: true,
-                    id: productOptions[index]['option_id'],
-                    text: optionName,
-                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
-                }]
-            }
-            select2($(this).attr('id'), fcom.makeUrl('Seller', 'autoCompleteOptions'), optionDataCallback,
-                resetOptionValuesTag,
-                resetOptionValuesTag,
-                '',
-                selectedOptionData
-            );
-            $(this).data("select2").$container.addClass("w-100");
-
-        });
-
-
-        $('#addProductfrm .optionValuesJs').each(function(index) {
-            tagifyOptionValue("#" + $(this).attr('id'));
-        });
-
-
-        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-        <?php } ?>
-        upcType();
-        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
-            fixTableColumnWidth();
-        })
+$(function() {
+    $('body').addClass('isLoading');
+    $('#addStock').prepend(fcom.getLoader());
+    prodSpecifications();
+    tagifyProducts();
+    productDefaultImages();
+    var langId = getCurrentFrmLangId();
+    select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
+        brand_active: 1,
+        langId: langId
+    });
+    select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
+        langId
     });
 
-    $(document).ready(function() {
-        if (prodTypeDigital == $('.productTypeJs:checked').val() && 0 == $('.attachmentWithInventoryJs:checked').val()) {
-            $('.digitalDownloadSectionJS').removeClass('hidden');
-        } else if (!$('.digitalDownloadSectionJS').hasClass('hidden')) {
+    select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+        .webrootfront), {
+        langId
+    });
+
+    $('#addProductfrm .optionsJs').each(function(index) {
+        var selectedOptionData = [];
+        if (index in productOptions) {
+            let optionName = productOptions[index]['option_name'];
+            if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                optionName += '(' + productOptions[index]['option_identifier'] + ')';
+            }
+            selectedOptionData = [{
+                selected: true,
+                id: productOptions[index]['option_id'],
+                text: optionName,
+                option_is_separate_images: productOptions[index]['option_is_separate_images'],
+            }]
+        }
+        select2($(this).attr('id'), fcom.makeUrl('Seller', 'autoCompleteOptions'), optionDataCallback,
+            resetOptionValuesTag,
+            resetOptionValuesTag,
+            '',
+            selectedOptionData
+        );
+        $(this).data("select2").$container.addClass("w-100");
+
+    });
+
+
+    $('#addProductfrm .optionValuesJs').each(function(index) {
+        tagifyOptionValue("#" + $(this).attr('id'));
+    });
+
+
+    <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+    getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+    getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+    <?php } ?>
+    upcType();
+    document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+        fixTableColumnWidth();
+    })
+});
+
+$(document).ready(function() {
+    if (prodTypeDigital == $('.productTypeJs:checked').val() && 0 == $('.attachmentWithInventoryJs:checked')
+        .val()) {
+        $('.digitalDownloadSectionJS').removeClass('hidden');
+    } else if (!$('.digitalDownloadSectionJS').hasClass('hidden')) {
+        $('.digitalDownloadSectionJS').addClass('hidden');
+    }
+});
+
+$(document).on('change', '.attachmentWithInventoryJs', function() {
+    if (prodTypeDigital == $('.productTypeJs:checked').val()) {
+        if (1 == $(this).val()) {
             $('.digitalDownloadSectionJS').addClass('hidden');
+        } else {
+            $('.digitalDownloadSectionJS').removeClass('hidden');
         }
-    });
-
-    $(document).on('change', '.attachmentWithInventoryJs', function() {
-        if (prodTypeDigital == $('.productTypeJs:checked').val()) {
-            if (1 == $(this).val()) {
-                $('.digitalDownloadSectionJS').addClass('hidden');
-            } else {
-                $('.digitalDownloadSectionJS').removeClass('hidden');
-            }
-        }
-    });
+    }
+});
 </script>
 
 

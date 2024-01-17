@@ -18,7 +18,7 @@
   right: 5px;
   margin: 0 auto;
 
-  .checkmark__circle {
+  &__circle {
     stroke-dasharray: 166;
     stroke-dashoffset: 166;
     stroke-width: 2;
@@ -28,7 +28,7 @@
     animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
   }
 
-  .checkmark__check {
+  &__check {
     transform-origin: 50% 50%;
     stroke-dasharray: 48;
     stroke-dashoffset: 48;
@@ -107,17 +107,17 @@
   /*border-radius: 4px;
     border: $border;*/
   display: flex;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
+  gap: 1rem;
   margin-top: 2rem;
 
-  > li {
-    /*flex: 0 0 50%;
-        max-width: 50%;*/
+  &-item {
+    background-color: $bg-white;
+    border: $border;
+    border-radius: $radius * 2;
     flex: 1;
     padding: 2rem;
-    margin: -1px;
-    background-color: $bg-white;
-    outline: $border;
+    margin: 0;
 
     @include media-breakpoint-down(lg) {
       flex: 0 0 50%;
@@ -131,15 +131,9 @@
   }
 
   h4 {
-    font-weight: $font-weight-normal;
+    font-weight: $font-weight-bold;
     font-size: 1rem;
     margin-bottom: 1.5rem;
-
-    .svg {
-      margin-#{$end-direction}: 5px;
-      width: 1rem;
-      height: 1rem;
-    }
   }
 
   p {
@@ -149,12 +143,15 @@
   .preferred-shipping-list {
     max-height: 200px;
     overflow-y: auto;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 5px;
 
     li {
       background-color: $bg-gray;
-      border-radius: $radius2;
+      border: none;
+      border-radius: $radius;
       padding: 5px 8px;
-      margin-bottom: 5px;
       font-size: 0.75rem;
       font-weight: $font-weight-bold;
     }

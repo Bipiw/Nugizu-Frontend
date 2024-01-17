@@ -387,15 +387,21 @@
 
     &-nav {
       flex-direction: column;
+      padding: 0 1rem;
+      gap: 2px;
 
       &-link {
+        background-color: transparent;
+        border: none;
+        border-radius: $radius;
         font-size: 0.8rem;
-        padding: 0.3rem 1rem;
+        padding: 0.5rem;
         display: block;
         font-weight: 600;
         color: $txt-gray;
 
-        &:hover {
+        &:is(:hover, :focus, :active, .active) {
+          background-color: $bg-gray;
           color: $txt-body;
         }
       }

@@ -1,84 +1,92 @@
 .banner-wrappers {
-    .banner-ppc {
-        border-radius: $card-radius;
-        overflow: hidden;
+  .banner-ppc {
+    border-radius: $card-radius;
+    overflow: hidden;
 
-        .advertise__block {
-            margin-bottom: 2rem;
-            display: block;
-        }
-
-        img {
-            margin: 0 auto;
-            display: inline-block;
-        }
+    .advertise__block {
+      margin-bottom: 2rem;
+      display: block;
     }
+
+    img {
+      margin: 0 auto;
+      display: inline-block;
+    }
+  }
 }
 
 .poster-layout-1 {
-    padding: 0;
+  padding: 0;
 
-    .poster {
-        text-align: center;
-        background-color: $bg-placeholder;
-        aspect-ratio: 3/1;
+  .poster {
+    text-align: center;
+    background-color: $bg-placeholder;
+    aspect-ratio: 3/1;
 
-        img {
-            width: 100%;
-        }
+    img {
+      width: 100%;
     }
+  }
 }
 
 .poster-layout-2 {
-    display: grid;
-    grid-gap: 10px;
-    grid-template-columns: 1fr 1fr;
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 1fr 1fr;
 
-    @include media-breakpoint-down(sm) {
-        //display: block;
+  @include media-breakpoint-down(sm) {
+    //display: block;
+  }
+
+  .poster {
+    text-align: center;
+    background-color: $bg-placeholder;
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+
+    &:before {
+      position: absolute;
+      top: 0;
+      left: -75%;
+      z-index: 2;
+      display: block;
+      content: "";
+      width: 50%;
+      height: 100%;
+      background: -webkit-linear-gradient(
+        left,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%
+      );
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%
+      );
+      transform: skewX(-25deg);
     }
 
-    .poster {
-        text-align: center;
-        background-color: $bg-placeholder;
-        aspect-ratio: 4/3;
-        position: relative;
-        overflow: hidden;
-
-        &:before {
-            position: absolute;
-            top: 0;
-            left: -75%;
-            z-index: 2;
-            display: block;
-            content: "";
-            width: 50%;
-            height: 100%;
-            background: -webkit-linear-gradient(left, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%);
-            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%);
-            transform: skewX(-25deg);
-        }
-
-        &:hover::before {
-            animation: shine 0.75s;
-        }
-
-        @-webkit-keyframes shine {
-            100% {
-                left: 125%;
-            }
-        }
-
-        @keyframes shine {
-            100% {
-                left: 125%;
-            }
-        }
-
-        img {
-            object-fit: cover;
-            height: 100%;
-            width: 100%;
-        }
+    &:hover::before {
+      animation: shine 0.75s;
     }
+
+    @-webkit-keyframes shine {
+      100% {
+        left: 125%;
+      }
+    }
+
+    @keyframes shine {
+      100% {
+        left: 125%;
+      }
+    }
+
+    img {
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+    }
+  }
 }
