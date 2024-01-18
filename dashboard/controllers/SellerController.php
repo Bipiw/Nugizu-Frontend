@@ -2500,7 +2500,7 @@ class SellerController extends SellerBaseController
             $shop_id = $shopObj->getMainTableRecordId();
             $newTabLangId = $this->siteLangId;
         }
-
+      
         ShippingProfile::getDefaultProfileId($this->userParentId);
 
         $msg = !empty($errorMsg) ? $errorMsg : Labels::getLabel('MSG_SET_UP_SUCCESSFULLY', $this->siteLangId);
@@ -3495,7 +3495,7 @@ class SellerController extends SellerBaseController
         $fulFillmentfld->requirements()->setRequired();
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-            $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
+            $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId, true);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
             $fld->requirements()->setRequired();
 

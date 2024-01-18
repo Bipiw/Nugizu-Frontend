@@ -192,7 +192,7 @@ class Shipping
      * @return array
      */
 
-    public function getSellerProductShippingRates(array $selProdIdArr, array $shippingAddressDetail, array $productInfo = []): array
+    public function getSellerProductShippingRates(array $selProdIdArr, array $shippingAddressDetail, array $productInfo = [], $fetchInstantShip = false): array
     {
         if (empty($selProdIdArr)) {
             return [];
@@ -226,7 +226,7 @@ class Shipping
 
         $res = [];
 
-        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && true == $fetchInstantShip) {
             $srchObj = clone $srch;
             $srchObj->addCondition('shiprate_condition_type', '=', ShippingRate::CONDITION_TYPE_DISTANCE);
             /* $srchObj->addCondition('shiprate_min_val', '<', $deliveryDistance);
@@ -245,16 +245,18 @@ class Shipping
             }
         }
 
-        $srch->addCondition('shiprate_condition_type', '!=', ShippingRate::CONDITION_TYPE_DISTANCE);
-        //$srch->addOrder('shiprate_condition_type', 'desc');       
-        $prodSrchRs = $srch->getResultSet();
-        /*ToDo : Updated logic and fetch from query and also handle for states*/
-        while ($row = FatApp::getDb()->fetch($prodSrchRs)) {
-            $arr = $this->assignShippingRates($row, $productInfo);
-            if (empty($arr)) {
-                continue;
+        if (false == $fetchInstantShip) {
+            $srch->addCondition('shiprate_condition_type', '!=', ShippingRate::CONDITION_TYPE_DISTANCE);
+            //$srch->addOrder('shiprate_condition_type', 'desc');       
+            $prodSrchRs = $srch->getResultSet();
+            /*ToDo : Updated logic and fetch from query and also handle for states*/
+            while ($row = FatApp::getDb()->fetch($prodSrchRs)) {
+                $arr = $this->assignShippingRates($row, $productInfo);
+                if (empty($arr)) {
+                    continue;
+                }
+                $res[] = $arr;
             }
-            $res[] = $arr;
         }
         return $res;
     }
@@ -662,6 +664,30 @@ class Shipping
             if (!empty($this->selProdShipRates)) {
                 $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr);
             }
+        }
+
+        /*Include Physical products whose shipping rates not defined */
+        foreach ($physicalSelProdIdArr as $selProdId) {
+            $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['products'][$selProdId] = $productInfo[$selProdId];
+            $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['shipping_options'][$selProdId] = [];
+            $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['rates'][$selProdId] = [];
+        }
+
+        return $this->formatOutput(applicationConstants::SUCCESS, $this->shippedByArr);
+    }
+    /**
+     * calculateCharges
+     *
+     * @param  array $physicalSelProdIdArr
+     * @param  array $shippingAddressDetail
+     * @param  array $productInfo
+     * @return array
+     */
+    public function calculateInstantCharges(array $physicalSelProdIdArr, array $shippingAddressDetail, array $productInfo): array
+    {
+        $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo, true);
+        if (!empty($this->selProdShipRates)) {
+            $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr);
         }
 
         /*Include Physical products whose shipping rates not defined */

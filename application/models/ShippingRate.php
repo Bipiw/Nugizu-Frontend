@@ -32,7 +32,7 @@ class ShippingRate extends MyAppModel
         return $srch;
     }
 
-    public static function getConditionTypes($langId)
+    public static function getConditionTypes($langId, $zoneId = 0)
     {
         $arr = [
             self::CONDITION_TYPE_PRICE => Labels::getLabel('LBL_Item_price', $langId)
@@ -43,6 +43,9 @@ class ShippingRate extends MyAppModel
         }
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            if (0 < $zoneId) {
+                // Add condition to display this option for order level shipping profile with rest of the world.
+            }
             $arr[self::CONDITION_TYPE_DISTANCE] = Labels::getLabel('LBL_DISTANCE_BASED_(miles)', $langId);
         }
         return $arr;

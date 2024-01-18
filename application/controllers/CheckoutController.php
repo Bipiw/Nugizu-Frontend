@@ -140,9 +140,9 @@ class CheckoutController extends MyAppController
                                 $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_IS_TEMPORARY_OUT_OF_STOCK_OR_HOLD_BY_OTHER_CUSTOMER', $this->siteLangId);
                             } elseif ($product['selprod_min_order_qty'] > ($availableStock + $userTempHoldStock)) {
                                 $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_ITS_MIN_PURCHASE_QUANTITY_IS_HIGHER_THAN_AVAILABLE_STOCK_LIMIT._SO_UNABLE_TO_PROCEED_FURTHER.', $this->siteLangId);
-                            } elseif ($product['selprod_min_order_qty'] > $userTempHoldStock) {
+                            } /* elseif ($product['selprod_min_order_qty'] > $userTempHoldStock) {
                                 $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_ITS_PURCHASE_QUANTITY_IS_LESS_THAN_MIN_PURCHASE_QUANTITY._SO_UNABLE_TO_PROCEED_FURTHER.', $this->siteLangId);
-                            }
+                            } */
 
                             if (!empty($this->errMessage)) {
                                 $this->errMessage = CommonHelper::replaceStringData($this->errMessage, ['{PRODUCT-NAME}' => htmlentities($productName, ENT_QUOTES)]);
@@ -519,8 +519,14 @@ class CheckoutController extends MyAppController
                 $template = 'checkout/shipping-summary-pickup.php';
                 break;
             case Shipping::FULFILMENT_SHIP:
-            case Shipping::FULFILMENT_INSTANT_DELIVERY:
                 $shippingRates = $this->cartObj->getShippingOptions();
+                if (!empty($_SESSION['order_id'])) {
+                    $order = new Orders();
+                    $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
+                }
+                break;
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                $shippingRates = $this->cartObj->getInstantShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
