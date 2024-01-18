@@ -10,7 +10,7 @@
                     <ul class="time-slot js-time-slots">
                         <?php if (!empty($timeSlots)) {
                             foreach ($timeSlots as $slot) { ?>
-                                <li>
+                                <li class="time-slot-item">
                                     <input type="radio" class="control-input" name="timeSlot" id="<?php echo $slot['tslot_id'] ?>" onclick="selectTimeSlot(this, <?php echo $shippedBy; ?>);" <?php echo ($slotId == $slot['tslot_id']) ? 'checked=checked' : ''; ?>>
                                     <label class="control-label" for="<?php echo $slot['tslot_id'] ?>">
                                         <span class="time"><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?> - <?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?> </span>
@@ -18,7 +18,7 @@
                                 </li>
                             <?php }
                         } else { ?>
-                            <li>
+                            <li class="time-slot-item">
                                 <label class="control-label">
                                     <span class="time">
                                         <?php echo Labels::getLabel('LBL_NO_TIME_SLOTS_AVAILABLE.', $siteLangId); ?>
