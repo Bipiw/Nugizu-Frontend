@@ -111,6 +111,7 @@ class CartController extends MyAppController
                     default:
                         $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
                         $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                         break;
                 }
 
@@ -188,6 +189,8 @@ class CartController extends MyAppController
             $templateName = 'cart/ship-listing.php';
             if ($fulfilmentType == Shipping::FULFILMENT_PICKUP) {
                 $templateName = 'cart/pickup-listing.php';
+            } else if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                $templateName = 'cart/instant-listing.php';
             }
         } else {
             $srch = EmptyCartItems::getSearchObject($this->siteLangId);

@@ -2118,16 +2118,24 @@ class Cart extends FatModel
         $productInfo = [];
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
-            if (1 > $val['is_physical_product']) {
+            /* if (1 > $val['is_physical_product']) {
                 continue;
             }
 
             if ($val['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
                 continue;
+            } */
+
+            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
+                continue;
             }
 
             $productInfo[$val['selprod_id']] = $val;
-            $physicalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            if (0 < $val['is_physical_product']) {
+                $physicalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            } else {
+                $digitalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            }
         }
 
         if (!empty($physicalSelProdIdArr)) {
@@ -2142,6 +2150,16 @@ class Cart extends FatModel
             $response =  $shipping->calculateInstantCharges($physicalSelProdIdArr, $shippingAddressDetail, $productInfo);
             $shippedByArr = $response['data'];
         }
+
+        /*Include digital products */
+        if (!empty($digitalSelProdIdArr)) {
+            foreach ($digitalSelProdIdArr as $selProdId) {
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['digital_products'][$selProdId] = $productInfo[$selProdId];
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['shipping_options'][$selProdId] = [];
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['rates'][$selProdId] = [];
+            }
+        }
+
         return $shippedByArr;
     }
 

@@ -236,7 +236,7 @@ class Shipping
                 $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
 
                 if ($rows['shiprate_min_val'] < $distance && $rows['shiprate_max_val'] > $distance) {
-                    $arr = $this->assignShippingRates($rows, $productInfo);
+                    $arr = $this->assignInstantShippingRates($rows, $productInfo);
                     if (empty($arr)) {
                         continue;
                     }
@@ -311,6 +311,57 @@ class Shipping
                 if ($row['shiippingBySeller']) {
                     $shippingLevel = self::LEVEL_SHOP;
                 }
+            }
+
+            $prodWeight = $product['product_weight'] * $product['quantity'];
+            $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
+            $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
+
+            $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
+
+            if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
+                    'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
+                    'selProdCombinedWeight' => $productWeightInOunce,
+                    'seleprodIds' => [$row['selprod_id']],
+                ];
+            }
+
+            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
+                    array_push($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'], $row['selprod_id']);
+                }
+            }
+        }
+
+        return $row;
+    }
+
+    private function assignInstantShippingRates(array $row, array $productInfo)
+    {
+        if ($row['shiploc_country_id'] == 0) {
+            return [];
+        }
+
+        $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
+
+        $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
+
+        if (!empty($productInfo)) {
+            $product = $productInfo[$row['selprod_id']];
+            $shippedBy = -1; /*Shipped by admin */
+            $shippingLevel = self::LEVEL_PRODUCT;
+
+            if ($row['shiippingBySeller']) {
+                $shippedBy = $product['shop_id'];
+            }
+
+            if ($row['shipprofile_default']) {
+                $shippingLevel = self::LEVEL_ORDER;
+            } else {
+                $shippingLevel = self::LEVEL_SHOP;
             }
 
             $prodWeight = $product['product_weight'] * $product['quantity'];
