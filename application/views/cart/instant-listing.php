@@ -51,7 +51,7 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
                     </div>
                 </li>
                 <?php foreach ($products as $key => $product) {
-                    if ($product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                    if ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
                         continue;
                     }
                     $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
@@ -123,7 +123,7 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
         <ul class="list-cart">
         <?php } ?>
         <?php foreach ($products as $product) {
-            if ($product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
                 continue;
             }
             $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
