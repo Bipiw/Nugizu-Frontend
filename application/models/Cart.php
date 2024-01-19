@@ -348,9 +348,14 @@ class Cart extends FatModel
                     $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                 }
 
-                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
-                    unset($this->basketProducts[$key]);
-                    continue;
+                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
+                    if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY && $sellerProductRow['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                        unset($this->basketProducts[$key]);
+                        continue;
+                    } else if ($sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType) {
+                        unset($this->basketProducts[$key]);
+                        continue;
+                    }
                 }
 
                 $this->basketProducts[$key] = [
@@ -2116,17 +2121,14 @@ class Cart extends FatModel
         $shippedByArr = [];
         $physicalSelProdIdArr = [];
         $productInfo = [];
-        $cartProducts = $this->getBasketProducts($this->cart_lang_id);
+        $this->setCartCheckoutType(Shipping::FULFILMENT_INSTANT_DELIVERY);
+        $cartProducts =  $this->getProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
-            /* if (1 > $val['is_physical_product']) {
+            if (1 > $val['is_physical_product']) {
                 continue;
             }
 
-            if ($val['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
-                continue;
-            } */
-
-            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
+            if ($val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
                 continue;
             }
 

@@ -428,7 +428,7 @@ class Shipping
                 $isProductShippedBySeller = 0;
             }
 
-            if ($product['product_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
+            /* if ($product['product_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
                 if ($product['shop_instant_delivery'] > 0) {
                     continue;
                 }
@@ -438,7 +438,7 @@ class Shipping
                         continue;
                     }
                 }
-            }
+            } */
 
             $useManualShipping = FatApp::getConfig('CONF_MANUAL_SHIPPING_RATES_ADMIN', FatUtility::VAR_INT, 0);
             if (0 < $isProductShippedBySeller) {
@@ -618,9 +618,10 @@ class Shipping
      * @param  array $physicalSelProdIdArr
      * @return bool
      */
-    private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr): bool
+    private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr, $instantShipProd = false): bool
     {
         $counter = [];
+
         foreach ($this->selProdShipRates as $rateId => $rates) {
             if (!empty($this->systemRatesToFetchSelprodIds) && !in_array($rates['selprod_id'], $this->systemRatesToFetchSelprodIds)) {
                 continue;
@@ -636,10 +637,11 @@ class Shipping
 
             if ($rates['shipprofile_default']) {
                 $shippingLevel = self::LEVEL_ORDER;
-                if ($rates['shiippingBySeller']) {
+                if ($rates['shiippingBySeller'] && false == $instantShipProd) {
                     $shippingLevel = self::LEVEL_SHOP;
                 }
             }
+
             $shippingCost = [
                 'id' => $rates['shiprate_id'],
                 'code' => $rates['selprod_id'],
@@ -655,7 +657,6 @@ class Shipping
                 'carrier_code' => $rates['shipprofile_name'],
             ];
             unset($physicalSelProdIdArr[$rates['selprod_id']]);
-
             $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $rates['selprod_id'] : $rates['shippro_shipprofile_id'];
             $prodCombinedPrice = $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'];
             $prodCombinedWeight = $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'];
@@ -708,7 +709,6 @@ class Shipping
      */
     public function calculateCharges(array $physicalSelProdIdArr, array $shippingAddressDetail, array $productInfo): array
     {
-
         $this->fetchShippingRatesFromApi($shippingAddressDetail, $productInfo, $physicalSelProdIdArr);
         if (count($physicalSelProdIdArr)) {
             $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo);
@@ -738,7 +738,7 @@ class Shipping
     {
         $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo, true);
         if (!empty($this->selProdShipRates)) {
-            $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr);
+            $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr, true);
         }
 
         /*Include Physical products whose shipping rates not defined */
