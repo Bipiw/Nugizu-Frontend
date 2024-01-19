@@ -965,7 +965,7 @@ class Cart extends FatModel
             $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
             $instantDeliveryType = $sellerProductRow['selprod_instant_delivery'];
 
-            if ($sellerProductRow['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+            if ($sellerProductRow['shop_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
                 $instantDeliveryType = $sellerProductRow['shop_instant_delivery'];
             }
 
