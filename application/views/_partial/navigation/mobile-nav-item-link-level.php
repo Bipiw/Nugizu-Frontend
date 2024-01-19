@@ -9,20 +9,24 @@
         }
         $caption = $child['nlink_caption'];
     ?>
-        <li class="grouping-item groupingItemJs">
-            <span class="grouping-section groupingSectionJs">
-                <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>" target="<?php echo $target; ?>"><?php echo $caption; ?></a>
-                <?php if (0 < count($child['children'])) { ?>
-                    <button class="grouping-arrow dropdown-toggle-custom collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" href="#navItem-<?php echo $child['nlink_id']; ?>" aria-controls="navItem-<?php echo $child['nlink_id']; ?>">
-                        <i class="grouping-arrow-icon dropdown-toggle-custom-arrow"></i>
-                    </button>
-                <?php } ?>
-            </span>
+    <li class="grouping-item groupingItemJs">
+        <span class="grouping-section groupingSectionJs">
+            <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>"
+                target="<?php echo $target; ?>"><?php echo $caption; ?></a>
             <?php if (0 < count($child['children'])) { ?>
-                <div class="collapse collapseJs" id="navItem-<?php echo $child['nlink_id']; ?>" data-bs-parent="#level-link-<?php echo $linkId; ?>">
-                    <?php echo $childLevelHtml; ?>
-                </div>
+            <button class="grouping-arrow collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false"
+                href="#navItem-<?php echo $child['nlink_id']; ?>"
+                aria-controls="navItem-<?php echo $child['nlink_id']; ?>">
+
+            </button>
             <?php } ?>
-        </li>
+        </span>
+        <?php if (0 < count($child['children'])) { ?>
+        <div class="collapse collapseJs" id="navItem-<?php echo $child['nlink_id']; ?>"
+            data-bs-parent="#level-link-<?php echo $linkId; ?>">
+            <?php echo $childLevelHtml; ?>
+        </div>
+        <?php } ?>
+    </li>
     <?php } ?>
 </ul>

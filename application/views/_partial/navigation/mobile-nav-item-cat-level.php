@@ -7,21 +7,26 @@
             $childLevelHtml = $this->includeTemplate('_partial/navigation/mobile-nav-item-cat-level.php', ['prodcatId' => $child['prodcat_id'], 'children' => $child['children']], false, true);
         }
         $caption = $child['prodcat_name'];
-    ?>
-        <li class="grouping-item groupingItemJs">
-            <span class="grouping-section groupingSectionJs">
-                <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>"><?php echo $caption; ?></a>
-                <?php if (0 < count($child['children'])) { ?>
-                    <button class="grouping-arrow dropdown-toggle-custom collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" href="#navCatItem-<?php echo $child['prodcat_id']; ?>" aria-controls="navCatItem-<?php echo $child['prodcat_id']; ?>">
-                        <i class="grouping-arrow-icon dropdown-toggle-custom-arrow"></i>
-                    </button>
-                <?php } ?>
-            </span>
+        ?>
+    <li class="grouping-item groupingItemJs">
+        <span class="grouping-section groupingSectionJs">
+            <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>">
+                <?php echo $caption; ?>
+            </a>
             <?php if (0 < count($child['children'])) { ?>
-                <div class="collapse collapseJs" id="navCatItem-<?php echo $child['prodcat_id']; ?>" data-bs-parent="#level-cat-<?php echo $prodcatId; ?>">
-                    <?php echo $childLevelHtml; ?>
-                </div>
+            <button class="grouping-arrow collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false"
+                href="#navCatItem-<?php echo $child['prodcat_id']; ?>"
+                aria-controls="navCatItem-<?php echo $child['prodcat_id']; ?>">
+
+            </button>
             <?php } ?>
-        </li>
+        </span>
+        <?php if (0 < count($child['children'])) { ?>
+        <div class="collapse collapseJs" id="navCatItem-<?php echo $child['prodcat_id']; ?>"
+            data-bs-parent="#level-cat-<?php echo $prodcatId; ?>">
+            <?php echo $childLevelHtml; ?>
+        </div>
+        <?php } ?>
+    </li>
     <?php } ?>
 </ul>

@@ -12,16 +12,19 @@ $caption = $link['prodcat_name'];
     <span class="grouping-section groupingSectionJs">
         <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>"><?php echo $caption; ?></a>
         <?php if (0 < count($link['children'])) { ?>
-            <button class="grouping-arrow dropdown-toggle-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navCatItem-<?php echo $link['prodcat_id']; ?>" aria-expanded="false" aria-controls="navCatItem-<?php echo $link['prodcat_id']; ?>">
-                <?php if (0 < count($link['children'])) { ?>
-                    <i class="grouping-arrow-icon dropdown-toggle-custom-arrow"></i>
-                <?php } ?>
-            </button>
+        <button class="grouping-arrow collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navCatItem-<?php echo $link['prodcat_id']; ?>" aria-expanded="false"
+            aria-controls="navCatItem-<?php echo $link['prodcat_id']; ?>">
+            <?php if (0 < count($link['children'])) { ?>
+
+            <?php } ?>
+        </button>
         <?php } ?>
     </span>
     <?php if (0 < count($link['children'])) { ?>
-        <div class="collapse collapseJs" id="navCatItem-<?php echo $link['prodcat_id']; ?>" aria-labelledby="" data-bs-parent="#sidebarNavLinks">
-            <?php echo $childHtml; ?>
-        </div>
+    <div class="collapse collapseJs" id="navCatItem-<?php echo $link['prodcat_id']; ?>" aria-labelledby=""
+        data-bs-parent="#sidebarNavLinks">
+        <?php echo $childHtml; ?>
+    </div>
     <?php } ?>
 </li>
