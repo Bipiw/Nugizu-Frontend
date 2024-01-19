@@ -539,8 +539,7 @@ class Cart extends FatModel
 
                     if (
                         Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
-                        (
-                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
+                        ($deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
                         )
                     ) {
@@ -964,6 +963,12 @@ class Cart extends FatModel
             $sellerProductRows[$key]['isProductShippedBySeller'] = $isProductShippedBySeller;
 
             $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
+            $instantDeliveryType = $sellerProductRow['selprod_instant_delivery'];
+
+            if ($sellerProductRow['shop_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+                $instantDeliveryType = $sellerProductRow['shop_instant_delivery'];
+            }
+
             if (true == $isProductShippedBySeller) {
                 if ($sellerProductRow['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $sellerProductRow['shop_fulfillment_type'];
@@ -981,6 +986,12 @@ class Cart extends FatModel
             if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
+
+            if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                $instantDeliveryType = SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
+            }
+
+            $sellerProductRows[$key]['selprod_instant_delivery'] = $instantDeliveryType;
             $sellerProductRows[$key]['fulfillment_type'] = $fulfillmentType;
             $sellerProductRows[$key]['quantity'] = $quantity;
         }
@@ -2097,6 +2108,58 @@ class Cart extends FatModel
                 $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['rates'][$selProdId] = [];
             }
         }
+        return $shippedByArr;
+    }
+
+    public function getInstantShippingOptions()
+    {
+        $shippedByArr = [];
+        $physicalSelProdIdArr = [];
+        $productInfo = [];
+        $cartProducts = $this->getBasketProducts($this->cart_lang_id);
+        foreach ($cartProducts as $val) {
+            /* if (1 > $val['is_physical_product']) {
+                continue;
+            }
+
+            if ($val['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                continue;
+            } */
+
+            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
+                continue;
+            }
+
+            $productInfo[$val['selprod_id']] = $val;
+            if (0 < $val['is_physical_product']) {
+                $physicalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            } else {
+                $digitalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            }
+        }
+
+        if (!empty($physicalSelProdIdArr)) {
+            $address = new Address($this->getCartShippingAddress(), $this->cart_lang_id);
+            $shippingAddressDetail =  $address->getData(Address::TYPE_USER, $this->cart_user_id);
+            $shipping = new Shipping($this->cart_lang_id);
+
+            if (is_array($this->selectedShippingService) && 0 < count($this->selectedShippingService)) {
+                $shipping->setSelectedShipping($this->selectedShippingService);
+            }
+
+            $response =  $shipping->calculateInstantCharges($physicalSelProdIdArr, $shippingAddressDetail, $productInfo);
+            $shippedByArr = $response['data'];
+        }
+
+        /*Include digital products */
+        if (!empty($digitalSelProdIdArr)) {
+            foreach ($digitalSelProdIdArr as $selProdId) {
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['digital_products'][$selProdId] = $productInfo[$selProdId];
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['shipping_options'][$selProdId] = [];
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['rates'][$selProdId] = [];
+            }
+        }
+
         return $shippedByArr;
     }
 

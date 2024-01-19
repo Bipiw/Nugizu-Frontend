@@ -7,10 +7,10 @@ $shopFrm->setFormTagAttribute('class', 'form form--horizontal');
 $countryFld = $shopFrm->getField('shop_country_code');
 $countryFld->setFieldTagAttribute('id', 'shop_country_code');
 $countryFld->setFieldTagAttribute('onChange', 'getStatesByCountryCode(this.value,' . $stateId . ',\'#shop_state\', \'state_code\')');
-$countryFld->setFieldTagAttribute('class', 'addressSelection-js');
+$countryFld->setFieldTagAttribute('class', 'addrCountryJs');
 $stateFld = $shopFrm->getField('shop_state');
 $stateFld->setFieldTagAttribute('id', 'shop_state');
-$stateFld->setFieldTagAttribute('class', 'addressSelection-js');
+$stateFld->setFieldTagAttribute('class', 'addrStateJs');
 $urlFld = $shopFrm->getField('urlrewrite_custom');
 $urlFld->setFieldTagAttribute('id', "urlrewrite_custom");
 $urlFld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$shop_id)");
@@ -22,6 +22,7 @@ $identiFierFld->setFieldTagAttribute('onkeyup', "Slugify(this.value,'urlrewrite_
 $variables = array('language' => $language, 'siteLangId' => $siteLangId, 'shop_id' => $shop_id, 'action' => $action);
 $postalCode = $shopFrm->getField('shop_postalcode');
 $postalCode->setFieldTagAttribute('id', "postal_code");
+$postalCode->setFieldTagAttribute('class', 'addrPostCodeJs');
 
 $latFld = $shopFrm->getField('shop_lat');
 $latFld->setFieldTagAttribute('id', "lat");

@@ -728,7 +728,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
         );
     });
 
-    if (0 == lat && 0 == lng) {
+    if (0 == lat && 0 == lng && '' != getAddressString()) {
         geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` }, true);
     }
 

@@ -1629,26 +1629,35 @@ class SellerProduct extends MyAppModel
         return $validationArr;
     }
 
-    public static function getDeliveryTypeArr(int $langId): array
+    public static function getDeliveryTypeArr(int $langId, $forShop = false): array
     {
-        return [
+        $arr = [
             self::DELIVERY_TYPE_STANDARD_ONLY => Labels::getLabel('LBL_STANDARD_ONLY', $langId),
-            self::DELIVERY_TYPE_INSTANT_ONLY => Labels::getLabel('LBL_INSTANT_ONLY', $langId),
-            self::DELIVERY_TYPE_INSTANT_AND_STANDARD => Labels::getLabel('LBL_INSTANT_AND_STANDARD', $langId),
+            self::DELIVERY_TYPE_INSTANT_ONLY => Labels::getLabel('LBL_INSTANT_ONLY', $langId)
         ];
+
+        if (true == $forShop) {
+            $arr[self::DELIVERY_TYPE_INSTANT_AND_STANDARD] = Labels::getLabel('LBL_STANDARD_AND_INSTANT', $langId);
+        }
+
+        return $arr;
     }
 
     public static function getDeliveryType(array $prodArr): int
     {
+        if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            return SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
+        }
+
         if (isset($prodArr['shop_instant_delivery']) && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
             return $prodArr['shop_instant_delivery'];
         }
 
-        if (isset($prodArr['selprod_instant_delivery']) && $prodArr['selprod_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+        if (isset($prodArr['selprod_instant_delivery'])) {
             return $prodArr['selprod_instant_delivery'];
         }
 
-        return self::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+        return self::DELIVERY_TYPE_STANDARD_ONLY;
     }
 
     public static function getDeliveryTypeBadge(array $prodArr, int $langId): string

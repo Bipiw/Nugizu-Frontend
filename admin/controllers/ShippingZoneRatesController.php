@@ -236,7 +236,7 @@ class ShippingZoneRatesController extends ListingBaseController
 
     private function getForm($zoneId = 0, $rateId = 0)
     {
-        $conditionTypes = ShippingRate::getConditionTypes($this->siteLangId);
+        $conditionTypes = ShippingRate::getConditionTypes($this->siteLangId, $zoneId);
         $zoneId = FatUtility::int($zoneId);
         $rateId = FatUtility::int($rateId);
         $frm = new Form('frmShippingRates');
