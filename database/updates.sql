@@ -57,3 +57,5 @@ ALTER TABLE `tbl_users` ADD `user_lat` VARCHAR(150) CHARACTER SET utf8mb4 COLLAT
 
 INSERT INTO `tbl_shipping_users_fee` (`suserfee_id`, `suserfee_shop_id`, `suserfee_user_id`, `suserfee_min_amount`, `suserfee_percentage`, `suserfee_added_on`, `suserfee_updated_on`) VALUES (NULL, '0', '0', '0', '0', '2024-01-11 10:52:55.000000', '2024-01-11 10:52:55.000000');
 ALTER TABLE `tbl_shops` ADD `shop_ship_by_me` TINYINT(4) NOT NULL AFTER `shop_instant_delivery`;
+
+ALTER TABLE `tbl_order_products` ADD `op_comments` VARCHAR(250) NOT NULL AFTER `op_rounding_off`;

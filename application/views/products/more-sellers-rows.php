@@ -5,12 +5,11 @@ foreach ($sellers as $key => $sellerDetail) {
     $isActive = array_key_exists('isActive', $sellerDetail) && true === $sellerDetail['isActive'];
     if ($count > Product::VIEW_MORE_SELLER_COUNT) { ?>
         <li class="more-sellers-item more-link">
-            <a href="<?php echo UrlHelper::generateUrl('products', 'sellers', array($sellerDetail['selprod_id'])); ?>"
-                class="link-underline">
+            <a href="<?php echo UrlHelper::generateUrl('products', 'sellers', array($sellerDetail['selprod_id'])); ?>" class="link-underline">
                 <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
             </a>
         </li>
-        <?php break;
+    <?php break;
     }
     $shopTotalReviews = $sellerDetail['shopTotalReviews'] ?? $shopTotalReviews;
     if (1 == $count && !array_key_exists('isActive', $sellerDetail)) {
@@ -25,9 +24,7 @@ foreach ($sellers as $key => $sellerDetail) {
             <span class="sold-by-txt">
                 <?php echo Labels::getLabel('LBL_SOLD_BY', $siteLangId); ?>
             </span>
-            <a class="sold-by-name"
-                href="<?php echo UrlHelper::generateUrl('shops', 'view', array($sellerDetail['shop_id'])); ?>"
-                title="<?php echo $sellerDetail['shop_name']; ?>">
+            <a class="sold-by-name" href="<?php echo UrlHelper::generateUrl('shops', 'view', array($sellerDetail['shop_id'])); ?>" title="<?php echo $sellerDetail['shop_name']; ?>">
                 <?php echo $sellerDetail['shop_name']; ?>
             </a>
         </div>
@@ -35,7 +32,7 @@ foreach ($sellers as $key => $sellerDetail) {
         $badgesArr = Badge::getShopBadges($siteLangId, [$sellerDetail['shop_id']]);
         $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'siteLangId' => $siteLangId], false);
         if ($shopTotalReviews > 0) {
-            ?>
+        ?>
             <div class="shop-wrap">
                 <div class="product-ratings">
                     <span class="rating-star"> &#9733;</span>
@@ -47,15 +44,14 @@ foreach ($sellers as $key => $sellerDetail) {
                     $shop_rating = 0;
                     if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
                         $shop_rating = SelProdRating::getSellerRating($sellerDetail['selprod_user_id'], true);
-                        ?>
+                    ?>
                         <span class="rate">
                             <?php echo round($shop_rating, 1); ?>
                         </span>
-                        <?php
+                    <?php
                     }
                     ?>
-                    <a href="<?php echo UrlHelper::generateUrl('reviews', 'shop', array($sellerDetail['shop_id'])); ?>"
-                        class="totals-review">
+                    <a href="<?php echo UrlHelper::generateUrl('reviews', 'shop', array($sellerDetail['shop_id'])); ?>" class="totals-review">
                         <?php echo $shopTotalReviews; ?>
                         <?php echo Labels::getLabel('LBL_REVIEWS', $siteLangId); ?>
                     </a>
@@ -63,11 +59,8 @@ foreach ($sellers as $key => $sellerDetail) {
             </div>
         <?php }
         if (false === $isActive) { ?>
-            <button class="btn btn-outline-black btn-sm btnAddToCart--js" data-id='<?php echo $sellerDetail['selprod_id']; ?>'
-                data-min-qty="<?php echo $sellerDetail['selprod_min_order_qty']; ?>" type="button">
-                <?php echo Labels::getLabel('BTN_ADD_TO_CART', $siteLangId); ?>
-            </button>
+            <button class="btn btn-outline-black btn-sm btnAddToCart--js" data-id='<?php echo $sellerDetail['selprod_id']; ?>' data-min-qty="<?php echo $sellerDetail['selprod_min_order_qty']; ?>" type="button" data-cart-has-product="<?php echo $sellerDetail['selprod_user_id'] != $cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0); ?>"><?php echo Labels::getLabel('BTN_ADD_TO_CART', $siteLangId); ?></button>
         <?php } ?>
     </li>
-    <?php $count++;
+<?php $count++;
 }
