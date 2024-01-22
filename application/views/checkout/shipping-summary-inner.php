@@ -32,7 +32,7 @@
 
                     <?php if (strlen($addresses['addr_phone']) > 0) {
                         $addrPhone = ValidateElement::formatDialCode($addresses['addr_phone_dcode']) . $addresses['addr_phone'];
-                        ?>
+                    ?>
                         <ul class="phone-list">
                             <li class="phone-list-item phone-txt">
                                 <svg class="svg" width="20" height="20">
@@ -80,9 +80,6 @@
                         case Shipping::LEVEL_PRODUCT:
                             if (isset($items['products']) && !empty($items['products'])) {
                                 foreach ($items['products'] as $selProdid => $product) {
-                                    /* if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product)) {
-                                        continue;
-                                    } */
                                     require('shipping-summary-product.php'); ?>
                                     <script type="text/javascript">
                                         productData.push({
@@ -96,7 +93,7 @@
                                             quantity: "<?php echo $product['quantity']; ?>"
                                         })
                                     </script>
-                                    <?php
+                                <?php
                                 }
                             }
                             if (isset($items['digital_products']) && !empty($items['digital_products'])) {
@@ -114,7 +111,7 @@
                                             quantity: "<?php echo $product['quantity']; ?>"
                                         })
                                     </script>
-                                    <?php
+            <?php
                                 }
                             }
                             break;

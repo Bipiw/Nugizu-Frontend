@@ -234,7 +234,6 @@ class Shipping
             $prodSrchRsObj = $srchObj->getResultSet();
             while ($rows = FatApp::getDb()->fetch($prodSrchRsObj)) {
                 $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
-
                 if ($rows['shiprate_min_val'] < $distance && $rows['shiprate_max_val'] > $distance) {
                     $arr = $this->assignInstantShippingRates($rows, $productInfo);
                     if (empty($arr)) {
@@ -369,7 +368,6 @@ class Shipping
             $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
 
             $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
-
             if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
                 $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
                     'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
@@ -386,7 +384,6 @@ class Shipping
                 }
             }
         }
-
         return $row;
     }
 
