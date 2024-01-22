@@ -2081,6 +2081,10 @@ class Cart extends FatModel
         $productInfo = [];
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
+            if ($val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                continue;
+            }
+
             if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
                 continue;
             }
