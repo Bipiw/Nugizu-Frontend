@@ -62,6 +62,7 @@ class CartController extends MyAppController
         }
 
         $productsArr = $cartObj->getProducts($this->siteLangId, false);
+        
         $prodGroupIds = array();
         $fulfillmentProdArr = [
             Shipping::FULFILMENT_SHIP => [],
@@ -94,24 +95,29 @@ class CartController extends MyAppController
 
         if (0 < count($productsArr) || true === MOBILE_APP_API_CALL || 0 < count($saveForLaterProducts)) {
             foreach ($productsArr as &$product) {
+                $deliveryType = SellerProduct::getDeliveryType($product);
                 switch ($product['fulfillment_type']) {
                     case Shipping::FULFILMENT_SHIP:
-                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != SellerProduct::getDeliveryType($product)) {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        }
-                        break;
-                    case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product)) {
+                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
                             $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                        } else {
+                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
                         }
                         break;
                     case Shipping::FULFILMENT_PICKUP:
                         $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
                         break;
                     default:
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                        } else if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $deliveryType) {
+                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                        } else {
+                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                        }
                         break;
                 }
 
@@ -825,29 +831,14 @@ class CartController extends MyAppController
         LibHelper::exitWithSuccess($jsonData, true);
     }
 
-    public function removePickupOnlyProducts()
+    public function removeNotAvailableProducts(int $currentFulfillmentType)
     {
         $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
-        if (!$cart->removePickupOnlyProducts()) {
+        if (!$cart->removeNotAvailableProducts($currentFulfillmentType)) {
             LibHelper::exitWithError($cart->getError(), true);
         }
 
-        $this->set('msg', Labels::getLabel("MSG_PICKUP_ONLY_ITEMS_REMOVED_FROM_CART", $this->siteLangId));
-        if (true === MOBILE_APP_API_CALL) {
-            $this->set('data', ['cartItemsCount' => $cart->countProducts()]);
-            $this->_template->render();
-        }
-        $this->_template->render(false, false, 'json-success.php');
-    }
-
-    public function removeShippedOnlyProducts()
-    {
-        $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
-        if (!$cart->removeShippedOnlyProducts()) {
-            LibHelper::exitWithError($cart->getError(), true);
-        }
-
-        $this->set('msg', Labels::getLabel("MSG_SHIPPED_ONLY_ITEMS_REMOVED_FROM_CART", $this->siteLangId));
+        $this->set('msg', Labels::getLabel("MSG_NOT_AVAILABLE_ITEMS_REMOVED_FROM_CART", $this->siteLangId));
         if (true === MOBILE_APP_API_CALL) {
             $this->set('data', ['cartItemsCount' => $cart->countProducts()]);
             $this->_template->render();

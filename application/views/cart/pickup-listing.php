@@ -3,6 +3,15 @@ $showAddToFavorite = true;
 if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
     $showAddToFavorite = false;
 }
+
+$pickupItems = $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP] ?? [];
+$pickupItemsCount = count($pickupItems);
+
+$shipItems = $fulfillmentProdArr[Shipping::FULFILMENT_SHIP] ?? [];
+$shipItemsCount = count($shipItems);
+
+$instantDeliveryItems = $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY] ?? [];
+$instantDeliveryItemsCount = count($instantDeliveryItems);
 ?>
 <div class="cart-blocks">
     <?php
@@ -15,11 +24,8 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
         <script>
             var productData = [];
         </script>
-        <ul class="list-cart <?php echo (count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]) != $productsCount) ? '' : 'list-cart-page'; ?>">
-            <?php
-            //if (count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]) > 0 && count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]) != $productsCount) {
-            if (count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]) != $productsCount) {
-            ?>
+        <ul class="list-cart <?php echo ($pickupItemsCount != $productsCount) ? '' : 'list-cart-page'; ?>">
+            <?php if ($pickupItemsCount != $productsCount) { ?>
                 <li class="list-cart-item minus-space">
                     <div class="delivery-info">
                         <svg class="svg" width="20" height="20">
@@ -28,26 +34,25 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
                         </svg>
                         <span class="not-pickup">
                             <?php echo Labels::getLabel('MSG_SOME_ITEMS_NOT_AVAILABLE_FOR_PICKUP', $siteLangId); ?>
-                            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) == $productsCount) { ?>
+                            <?php if ($shipItemsCount == $productsCount) { ?>
                                 <button class="link-underline" onClick="listCartProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>);">
                                     <?php echo Labels::getLabel('LBL_SHIP_ENTIRE_ORDER', $siteLangId); ?>
                                 </button>
                             <?php } ?>
-                            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY]) == $productsCount) { ?>
+                            <?php if ($instantDeliveryItemsCount == $productsCount) { ?>
                                 <a class="link-underline" href="javascript:void(0);" onClick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>);">
                                     <?php echo Labels::getLabel('LBL_DELIVER_INSTANT_ENTIRE_ORDER', $siteLangId); ?>
                                 </a>
                             <?php } ?>
                         </span>
                         <div class="not-availables">
-                            <?php if (0 < count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP])) { ?>
-                                <span class="not-availables-items" onClick="removeShippedOnlyProducts();" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_REMOVE_SHIP_ONLY_PRODUCTS', $siteLangId); ?>"> <?php echo Labels::getLabel('MSG_STANDARD_DELIVERY_PRODUCTS', $siteLangId); ?><button class="btn-close">
-                                    </button>
-                                </span>
-                            <?php } ?>
-                            <?php if (0 < count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY])) { ?>
-                                <span class="not-availables-items" onClick="removeInstantDeliveryProducts();" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_REMOVE_INSTANT_DELIVERY_PRODUCTS', $siteLangId); ?>"> <?php echo Labels::getLabel('LBL_INSTANT_DELIVERY_PRODUCTS', $siteLangId); ?> <button class="btn-close">
-                                    </button>
+                            <?php if (
+                                0 < $shipItemsCount ||
+                                0 < $instantDeliveryItemsCount
+                            ) { ?>
+                                <span class="not-availables-items" onclick="removeNotAvailableProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>);" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_REMOVE_NOT_AVAILABLE_PRODUCTS', $siteLangId); ?>">
+                                    <?php echo Labels::getLabel('MSG_NOT_AVAILABLE_PRODUCTS', $siteLangId); ?>
+                                    <button class="btn-close"></button>
                                 </span>
                             <?php } ?>
                         </div>

@@ -2223,30 +2223,32 @@ class Cart extends FatModel
         $this->cartCache = false;
     }
 
-    public function removePickupOnlyProducts()
+    public function removeNotAvailableProducts($currentFulfillmentType)
     {
-        $cartProducts = $this->getProducts($this->cart_lang_id, false);
-        foreach ($cartProducts as $cartKey => $product) {
-            if ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
-                continue;
-            }
-
-            unset($this->SYSTEM_ARR['cart'][$cartKey]);
-            $this->updateTempStockHold($product['selprod_id'], 0, 0);
-            if (is_numeric($this->cart_user_id) && $this->cart_user_id > 0) {
-                AbandonedCart::saveAbandonedCart($this->cart_user_id, $product['selprod_id'], $product['quantity'], AbandonedCart::ACTION_DELETED);
-            }
-        }
-        $this->updateUserCart();
-        return true;
-    }
-
-    public function removeShippedOnlyProducts()
-    {
+        $this->unsetCartCheckoutType();
         $this->invalidateCheckoutType();
         $cartProducts = $this->getProducts($this->cart_lang_id, false);
         foreach ($cartProducts as $cartKey => $product) {
-            if ($product['fulfillment_type'] != Shipping::FULFILMENT_SHIP) {
+            $deliveryType = SellerProduct::getDeliveryType($product);
+            if (Shipping::FULFILMENT_INSTANT_DELIVERY == $currentFulfillmentType) {
+                if (
+                    Shipping::FULFILMENT_PICKUP != $product['fulfillment_type'] &&
+                    (
+                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType ||
+                        SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $deliveryType
+                    )
+                ) {
+                    continue;
+                }
+            } else if (Shipping::FULFILMENT_SHIP == $currentFulfillmentType) {
+                if (
+                    Shipping::FULFILMENT_SHIP == $product['fulfillment_type'] &&
+                    SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType
+                ) {
+
+                    continue;
+                }
+            } else if ($product['fulfillment_type'] == $currentFulfillmentType) {
                 continue;
             }
 

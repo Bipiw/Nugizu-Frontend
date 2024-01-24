@@ -153,22 +153,12 @@ $(function () {
 			}, 1000);
 		});
 	};
-
-	removePickupOnlyProducts = function () {
+	
+	removeNotAvailableProducts = function (currentFulfillmentType) {
 		if (confirm(langLbl.confirmRemove)) {
-			fcom.updateWithAjax(fcom.makeUrl('Cart', 'removePickupOnlyProducts'), '', function (ans) {
+			fcom.updateWithAjax(fcom.makeUrl('Cart', 'removeNotAvailableProducts', [currentFulfillmentType]), '', function (ans) {
 				fcom.removeLoader();
-				listCartProducts(2);
-				cart.loadCartSummary();
-			});
-		}
-	}
-
-	removeShippedOnlyProducts = function () {
-		if (confirm(langLbl.confirmRemove)) {
-			fcom.updateWithAjax(fcom.makeUrl('Cart', 'removeShippedOnlyProducts'), '', function (ans) {
-				fcom.removeLoader();
-				listCartProducts(1);
+				listCartProducts(currentFulfillmentType);
 				cart.loadCartSummary();
 			});
 		}
