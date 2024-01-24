@@ -358,9 +358,9 @@ class Shipping
 
             if ($row['shipprofile_default']) {
                 $shippingLevel = self::LEVEL_ORDER;
-            } else {
+            } /* else {
                 $shippingLevel = self::LEVEL_SHOP;
-            }
+            } */
 
             $prodWeight = $product['product_weight'] * $product['quantity'];
             $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
