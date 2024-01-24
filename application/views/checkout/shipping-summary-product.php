@@ -17,14 +17,6 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
                 <?php echo $product['shop_name']; ?>
             </h6>
             <div class="shipping-method">
-                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
-                    <input type="hidden" name="slot_id[<?php echo $shippedBy; ?>]"
-                        class="selectedSlotsJs js-slot-id<?php echo $shippedBy; ?>">
-                    <button class="link-underline deliveryAddressBtnJs<?php echo $shippedBy; ?>"
-                        onclick="displayDeliverySlots(<?php echo $product['shop_id']; ?>, <?php echo $shippedBy; ?>)">
-                        <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
-                    </button>
-                <?php } ?>
                 <?php
                 $rates = isset($shippedByItemArr[$shipLevel]['rates']) ? $shippedByItemArr[$shipLevel]['rates'] : [];
                 $priceListCount = !empty($rates) && isset($rates[$product['selprod_id']]) ? count($rates[$product['selprod_id']]) : 0;
@@ -45,7 +37,7 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
                     }
                     echo '</select>';
                 } elseif ($product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
-                    echo '<div class="alert alert-warning  mt-3">' . Labels::getLabel('MSG_Product_is_not_available_for_shipping', $siteLangId) . '</div>';
+                    echo '<div class="alert alert-warning  mt-3">' . Labels::getLabel('MSG_PRODUCT_IS_NOT_AVAILABLE_FOR_SHIPPING', $siteLangId) . '</div>';
                 }
                 ?>
             </div>
