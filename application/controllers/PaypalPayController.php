@@ -95,8 +95,7 @@ class PaypalPayController extends PaymentController
         if (false === $this->plugin->createOrder($orderId)) {
             $error = $this->plugin->getError();
             $msg = is_array($error) && isset($error['error']) ? $error['error'] . ' : ' . $error['error_description'] : $error;
-            $msg = is_array($msg) && isset($msg['message']) ? $msg['message'] : $msg;
-            $this->setErrorAndRedirect($msg, true);
+            LibHelper::exitWithError($msg, true);
         }
         $this->paymentInitiated($orderId);
         $order = $this->plugin->getResponse();
@@ -156,6 +155,7 @@ class PaypalPayController extends PaymentController
         $paypalOrderId = $post['id'];
         $currencyCode = $orderInfo["order_currency_code"];
         $paymentAmount = $orderPaymentObj->getOrderPaymentGatewayAmount();
+
         if (false === $this->plugin->validatePaymentRequest($paypalOrderId, $orderInfo['order_number'], $currencyCode, $paymentAmount)) {
             SystemLog::transaction(json_encode($post), self::KEY_NAME . "-" . $orderId);
             FatUtility::dieJsonError($this->plugin->getError());
