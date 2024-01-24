@@ -414,6 +414,8 @@ class Orders extends MyAppModel
         LEFT JOIN ' . static::DB_TBL_ORDER_PRODUCTS_LANG . ' as op_l ON op_l.oplang_op_id = op.op_id
         WHERE op.op_order_id = "' . $this->getOrderId() . '"';
 
+        $db->deleteRecords(OrderShop::DB_TBL, array('smt' => 'os_order_id = ?', 'vals' => array($this->getOrderId())));
+
         if (!$db->query($qry)) {
             $db->rollbackTransaction();
             $this->error = $recordObj->getError();
@@ -421,6 +423,7 @@ class Orders extends MyAppModel
         };
         if (!empty($products)) {
             $counter = 1;
+            $orderLevelShopIds = [];
             foreach ($products as $selprodId => $product) {
                 $op_invoice_number = $this->getOrderNo() . '-S' . str_pad($counter, 4, '0', STR_PAD_LEFT);
                 $product['op_order_id'] = $this->getOrderId();
@@ -605,6 +608,26 @@ class Orders extends MyAppModel
                     if (!$opShippingRecordObj->addNew()) {
                         $db->rollbackTransaction();
                         $this->error = $opShippingRecordObj->getError();
+                        return false;
+                    }
+                }
+                /*]*/
+
+                /* Saving shop specific order data[ */
+                if (!in_array($product['op_shop_id'], $orderLevelShopIds)) {
+                    $orderLevelShopIds[] = $product['op_shop_id'];
+                    $op_invoice_number = $this->getOrderNo() . '-S' . str_pad(count($orderLevelShopIds), 3, '0', STR_PAD_LEFT);
+                    $assignValues = array(
+                        OrderShop::DB_TBL_PREFIX . 'order_id' => $this->getOrderId(),
+                        OrderShop::DB_TBL_PREFIX . 'invoice_number' => $op_invoice_number,
+                        OrderShop::DB_TBL_PREFIX . 'shop_id' => $product['op_shop_id']
+                    );
+
+                    $orderShop = new OrderShop();
+                    $orderShop->assignValues($assignValues);
+                    if (!$orderShop->addNew()) {
+                        $db->rollbackTransaction();
+                        $this->error = $orderShop->getError();
                         return false;
                     }
                 }

@@ -59,3 +59,19 @@ INSERT INTO `tbl_shipping_users_fee` (`suserfee_id`, `suserfee_shop_id`, `suserf
 ALTER TABLE `tbl_shops` ADD `shop_ship_by_me` TINYINT(4) NOT NULL AFTER `shop_instant_delivery`;
 
 ALTER TABLE `tbl_order_products` ADD `op_comments` VARCHAR(250) NOT NULL AFTER `op_rounding_off`;
+
+CREATE TABLE `tbl_order_shops` (
+  `os_id` int(11) NOT NULL,
+  `os_order_id` int(11) NOT NULL,
+  `os_invoice_number` varchar(50) NOT NULL,
+  `os_shop_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `tbl_order_shops`
+  ADD PRIMARY KEY (`os_id`),
+  ADD UNIQUE KEY `os_invoice_number` (`os_invoice_number`);
+
+ALTER TABLE `tbl_order_shops`
+  MODIFY `os_id` int(11) NOT NULL AUTO_INCREMENT; 
+
+insert into `tbl_order_shops` (os_order_id,os_invoice_number,os_shop_id) SELECT * from( SELECT o.order_id,CONCAT(o.order_number,'-S',RIGHT(CONCAT('000000', temp.row_no), 4)),temp.op_shop_id FROM tbl_orders o inner join(select op_order_id,op_shop_id,row_number() over (partition by op_order_id order by op_shop_id) as row_no from tbl_order_products GROUP by op_order_id,op_shop_id) as temp on temp.op_order_id = o.order_id) as t
