@@ -3,6 +3,15 @@ $showAddToFavorite = true;
 if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
     $showAddToFavorite = false;
 }
+
+$shipItems = $fulfillmentProdArr[Shipping::FULFILMENT_SHIP] ?? [];
+$shipItemsCount = count($shipItems);
+
+$instantDeliveryItems = $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY] ?? [];
+$instantDeliveryItemsCount = count($instantDeliveryItems);
+
+$pickupItems = $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP] ?? [];
+$pickupItemsCount = count($pickupItems);
 ?>
 <div class="cart-blocks">
     <?php
@@ -16,7 +25,7 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
             var productData = [];
         </script>
         <ul class="list-cart">
-            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) != $productsCount) { ?>
+            <?php if ($shipItemsCount != $productsCount) { ?>
                 <li class="list-cart-item minus-space">
                     <div class="delivery-info">
                         <svg class="svg" width="20" height="20">
@@ -25,26 +34,22 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
                         </svg>
                         <span class="not-pickup">
                             <?php echo Labels::getLabel('MSG_SOME_ITEMS_NOT_AVAILABLE_FOR_SHIPPING', $siteLangId); ?>
-                            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]) == $productsCount) { ?>
+                            <?php if ($pickupItemsCount == $productsCount) { ?>
                                 <a class="link-underline" href="javascript:void(0);" onClick="listCartProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>);">
                                     <?php echo Labels::getLabel('LBL_PICKUP_ENTIRE_ORDER', $siteLangId); ?>
                                 </a>
                             <?php } ?>
-                            <?php if (count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY]) == $productsCount) { ?>
+                            <?php if ($instantDeliveryItemsCount == $productsCount) { ?>
                                 <a class="link-underline" href="javascript:void(0);" onClick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>);">
                                     <?php echo Labels::getLabel('LBL_DELIVER_INSTANT_ENTIRE_ORDER', $siteLangId); ?>
                                 </a>
                             <?php } ?>
                         </span>
                         <div class="not-availables">
-                            <?php if (0 < count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY])) { ?>
-                                <span class="not-availables-items" onClick="removeInstantDeliveryProducts();" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_REMOVE_INSTANT_DELIVERY_PRODUCTS', $siteLangId); ?>"> <?php echo Labels::getLabel('LBL_INSTANT_DELIVERY_PRODUCTS', $siteLangId); ?> <button class="btn-close">
-                                    </button>
-                                </span>
-                            <?php } ?>
-                            <?php if (0 < count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP])) { ?>
-                                <span class="not-availables-items" onClick="removePickupOnlyProducts();" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_REMOVE_PICKUP_ONLY_PRODUCTS', $siteLangId); ?>"> <?php echo Labels::getLabel('MSG_PICKUP_PRODUCTS', $siteLangId); ?><button class="btn-close">
-                                    </button>
+                            <?php if (0 < $instantDeliveryItemsCount || 0 < $pickupItemsCount) { ?>
+                                <span class="not-availables-items" onclick="removeNotAvailableProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>);" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_REMOVE_NOT_AVAILABLE_PRODUCTS', $siteLangId); ?>">
+                                    <?php echo Labels::getLabel('MSG_NOT_AVAILABLE_PRODUCTS', $siteLangId); ?>
+                                    <button class="btn-close"></button>
                                 </span>
                             <?php } ?>
                         </div>
