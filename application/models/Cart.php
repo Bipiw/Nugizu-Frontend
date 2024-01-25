@@ -828,7 +828,12 @@ class Cart extends FatModel
                     $shippingCost = ROUND(($shippingDurationRow['mshipapi_cost']), 2);
                 }
 
-                $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id']);
+                $fulfilmentType = $this->fulfilmentType;
+                if (isset($this->SYSTEM_ARR['shopping_cart']['checkout_type'])) {
+                    $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
+                }
+
+                $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id'], $fulfilmentType);
                 if (!$isProductShippedBySeller) {
                     $shipFromCountryId = FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 0);
                     $shipFromStateId = FatApp::getConfig('CONF_STATE', FatUtility::VAR_INT, 0);
@@ -964,7 +969,12 @@ class Cart extends FatModel
                 $sellerProductRows[$key]['options'] = SellerProduct::getSellerProductOptions($sellerProductRow['selprod_id'], false);
             }
 
-            $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id']);
+            $fulfilmentType = $this->fulfilmentType;
+            if (isset($this->SYSTEM_ARR['shopping_cart']['checkout_type'])) {
+                $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
+            }
+
+            $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id'], $fulfilmentType);
             $sellerProductRows[$key]['isProductShippedBySeller'] = $isProductShippedBySeller;
 
             $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
@@ -2233,8 +2243,7 @@ class Cart extends FatModel
             if (Shipping::FULFILMENT_INSTANT_DELIVERY == $currentFulfillmentType) {
                 if (
                     Shipping::FULFILMENT_PICKUP != $product['fulfillment_type'] &&
-                    (
-                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType ||
+                    (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType ||
                         SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $deliveryType
                     )
                 ) {

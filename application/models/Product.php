@@ -1184,7 +1184,7 @@ class Product extends MyAppModel
         return $records;
     }
 
-    public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId)
+    public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId, $fulfilmentType = null)
     {
         $productId = FatUtility::int($productId);
         $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
@@ -1194,6 +1194,8 @@ class Product extends MyAppModel
             $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);
             if (isset($shopInfo['shop_fulfillment_type']) && $shopInfo['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
                 if ($shopInfo['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                    return ($shopInfo['shop_ship_by_me']) ? true : false;
+                } else if ($fulfilmentType != null && $fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                     return ($shopInfo['shop_ship_by_me']) ? true : false;
                 }
             }
