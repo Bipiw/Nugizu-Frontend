@@ -27,16 +27,22 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
 <script>
     var shopId = "<?php echo $shopId; ?>";
+    var code = "<?php echo $code; ?>";
     var needToSeeDaysOfWeek = '<?php echo json_encode($slotDays); ?>';
     var calendarSelectedDate = '';
 
-    selectTimeSlot = function(ele, shippedBy) {
-        $(".js-slot-id" + shippedBy).val($(ele).attr('id'));
-
+    selectTimeSlot = function(ele, sCode) {
+        $(".js-slot-id" + sCode).val($(ele).attr('id'));
+        $(".js-slot-date" + sCode).val($('.js-datepicker').val());
         var slot_time = $(ele).next().children('.time').html();
-        var html = '<svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg><?php echo date($displayDateformat) ?> ' + slot_time;
-        $(".deliveryAddressBtnJs" + shippedBy).text(langLbl.changeDeliverySlot);
-        $(".shopSlotJs" + shippedBy).html(html).addClass('alert alert-success');
+
+        if ('' == calendarSelectedDate) {
+            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
+        }
+        
+        var html = '<svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time;
+        $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
+        $(".shopSlotJs" + sCode).html(html).addClass('alert alert-success');
         $.ykmodal.close();
     }
 
@@ -54,7 +60,11 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         $('input[name="timeSlot"]').prop("checked", false);
         var selectedDate = $('.js-datepicker').val();
         if (selectedDate != '') {
-            var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate;
+            var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate + '&code=' + code;
+            var slotId = $(".js-slot-id" + code).val();
+            if ('' != slotId) {
+                data = data + '&slotId=' + slotId;
+            }
             fcom.ajax(fcom.makeUrl('Checkout', 'getSlots'), data, function(rsp) {
                 $(".js-time-slots").html(rsp);
             });
