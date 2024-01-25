@@ -7,35 +7,29 @@
         <div class="pick-section">
             <div class="pickup-option">
                 <div class="pickup-time">
+                    <div class="calendar">
+                        <div class="js-datepicker calendar-pickup"></div>
+                    </div>
                     <ul class="time-slot js-time-slots">
-                        <?php if (!empty($timeSlots)) {
-                            foreach ($timeSlots as $slot) { ?>
-                                <li class="time-slot-item">
-                                    <input type="radio" class="control-input" name="timeSlot" id="<?php echo $slot['tslot_id'] ?>" onclick="selectTimeSlot(this, <?php echo $shippedBy; ?>);" <?php echo ($slotId == $slot['tslot_id']) ? 'checked=checked' : ''; ?>>
-                                    <label class="control-label" for="<?php echo $slot['tslot_id'] ?>">
-                                        <span class="time"><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?> - <?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?> </span>
-                                    </label>
-                                </li>
-                            <?php }
-                        } else { ?>
-                            <li class="time-slot-item">
-                                <label class="control-label">
-                                    <span class="time">
-                                        <?php echo Labels::getLabel('LBL_NO_TIME_SLOTS_AVAILABLE.', $siteLangId); ?>
-                                    </span>
-                                </label>
-                            </li>
-                        <?php } ?>
+                        <?php require('get-slots.php'); ?>
                     </ul>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<?php $displayDateformat = FatApp::getConfig('CONF_DATE_FORMAT', FatUtility::VAR_STRING, 'Y-m-d'); ?>
+<?php
+$displayDateformat = FatDate::convertDateFormatFromPhp(
+    FatApp::getConfig('CONF_DATE_FORMAT', FatUtility::VAR_STRING, 'Y-m-d'),
+    FatDate::FORMAT_JQUERY_UI
+);
+?>
 
 <script>
-    var slotId = "<?php echo $slotId; ?>";
+    var shopId = "<?php echo $shopId; ?>";
+    var needToSeeDaysOfWeek = '<?php echo json_encode($slotDays); ?>';
+    var calendarSelectedDate = '';
+
     selectTimeSlot = function(ele, shippedBy) {
         $(".js-slot-id" + shippedBy).val($(ele).attr('id'));
 
@@ -45,4 +39,35 @@
         $(".shopSlotJs" + shippedBy).html(html).addClass('alert alert-success');
         $.ykmodal.close();
     }
+
+    availableDates = function(date) {
+        var day = date.getDay();
+        for (var i = 0; i < needToSeeDaysOfWeek.length; i++) {
+            if (day == needToSeeDaysOfWeek[i]) {
+                return [true];
+            }
+        }
+        return [false];
+    }
+
+    displayDateSlots = function() {
+        $('input[name="timeSlot"]').prop("checked", false);
+        var selectedDate = $('.js-datepicker').val();
+        if (selectedDate != '') {
+            var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate;
+            fcom.ajax(fcom.makeUrl('Checkout', 'getSlots'), data, function(rsp) {
+                $(".js-time-slots").html(rsp);
+            });
+        }
+    }
+
+    $('.js-datepicker').datepicker({
+        minDate: '<?php echo $activeDate; ?>',
+        dateFormat: 'yy-mm-dd',
+        beforeShowDay: availableDates,
+        onSelect: function() {
+            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this).datepicker('getDate'));
+            displayDateSlots();
+        }
+    });
 </script>
