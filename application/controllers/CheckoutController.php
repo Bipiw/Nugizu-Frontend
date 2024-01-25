@@ -526,7 +526,7 @@ class CheckoutController extends MyAppController
                 }
                 break;
             case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                $shippingRates = $this->cartObj->getInstantShippingOptions();              
+                $shippingRates = $this->cartObj->getInstantShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
@@ -608,16 +608,15 @@ class CheckoutController extends MyAppController
 
             if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
                 $slotIdArr = $post['slot_id'] ?? [];
-                foreach ($slotIdArr as $shippedBy => $slotId) {
-                    if (1 > $slotId && ShippingRate::CONDITION_TYPE_DISTANCE == $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type']) {
-                        $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
-                        LibHelper::exitWithError($message, true);
-                    }
-                    $slotData = TimeSlot::getAttributesById($slotId);
-                    if (empty($slotData)) {
-                        $message = Labels::getLabel('ERR_NO_TIME_SLOT_FOUND.', $this->siteLangId);
-                        LibHelper::exitWithError($message, true);
-                    }
+                $slotId = $slotIdArr[$prodIdCobination] ?? 0;
+                if (1 > $slotId && ShippingRate::CONDITION_TYPE_DISTANCE == $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type']) {
+                    $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
+                    LibHelper::exitWithError($message, true);
+                }
+                $slotData = TimeSlot::getAttributesById($slotId, 'tslot_id');
+                if (empty($slotData)) {
+                    $message = Labels::getLabel('ERR_NO_TIME_SLOT_FOUND.', $this->siteLangId);
+                    LibHelper::exitWithError($message, true);
                 }
             }
 
@@ -2442,30 +2441,95 @@ class CheckoutController extends MyAppController
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
         }
 
-        $timeSlotObj = new TimeSlot();
-        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, date('w', strtotime(date('Y-m-d'))), true);
-        if (!empty($timeSlots)) {
-            array_walk($timeSlots, function (&$value, $key) {
-                if (isset($value['tslot_from_time'])) {
-                    $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
-                }
-                if (isset($value['tslot_to_time'])) {
-                    $value['tslot_to_time'] = date("H:i", strtotime($value['tslot_to_time']));
-                }
-            });
-        }
         $pickupInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
         if (empty($pickupInterval)) {
             $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
         }
 
+        $currentDay = date('w', strtotime(date('Y-m-d')));
+        $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
+
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
+
+        $slotDays = [];
+        $activeDate = '';
+        $activeTimeSlots = [];
+        if (!empty($timeSlots)) {
+            foreach ($timeSlots as $value) {
+                if (!in_array($value['tslot_day'], $slotDays)) {
+                    $slotDays[] = $value['tslot_day'];
+                }
+
+                if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
+                    if (empty($activeDate)) {
+                        $activeDate = date('Y-m-d');
+                        if (isset($value['tslot_from_time'])) {
+                            $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
+                        }
+                        if (isset($value['tslot_to_time'])) {
+                            $value['tslot_to_time'] = date("H:i", strtotime($value['tslot_to_time']));
+                        }
+                        $activeTimeSlots[] = $value;
+                    }
+                }
+            }
+        }
+
+        if (!empty($slotDays)) {
+            $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+            $currentDay = date('w', strtotime(date('Y-m-d')));
+
+            if (empty($activeDate)) {
+                if (in_array($currentDay, $slotDays)) {
+                    $index = array_search($currentDay, $slotDays);
+                    if ($index < count($slotDays) - 1) {
+                        $next = $slotDays[$index + 1];
+                        $activeDate = date('Y-m-d', strtotime('+' . ($next - $currentDay) . ' days'));
+                    } else {
+                        $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
+                    }
+                } else {
+                    foreach ($slotDays as $slotDay) {
+                        if ($slotDay > $currentDay) {
+                            $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
+                            break;
+                        }
+                    }
+                    if (empty($activeDate)) {
+                        $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
+                        $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                    }
+                }
+            }
+        }
+
         $this->set('pickupInterval', $pickupInterval);
 
+        $this->set('slotDays', $slotDays);
+        $this->set('timeSlots', $activeTimeSlots);
+        $this->set('activeDate', $activeDate);
+        $this->set('shopId', $shopId);
+        $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, 0));
+        $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
+        $this->_template->render(false, false);
+    }
+
+    public function getSlots()
+    {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
+        if (1 > $shopId || 1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+        }
+
+        $selectedDate = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+        $day = date('w', strtotime($selectedDate));
+        $currentDay = date('w', strtotime(date('Y-m-d')));
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, ($day == $currentDay));
         $this->set('timeSlots', $timeSlots);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, ''));
-        $this->set('shippedBy', FatApp::getPostedData('shippedBy', FatUtility::VAR_INT, ''));
-
-        $this->set('shopId', $shopId);
+        $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $this->_template->render(false, false);
     }
 }

@@ -9,6 +9,12 @@ $shippingOptions = $items['shipping_options'][$product['selprod_id']] ?? [];
 $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
     return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
 }));
+$rates = isset($shippedByItemArr[$shipLevel]['rates']) ? $shippedByItemArr[$shipLevel]['rates'] : [];
+$priceListCount = !empty($rates) && isset($rates[$product['selprod_id']]) ? count($rates[$product['selprod_id']]) : 0;
+$code = '';
+if ($priceListCount > 0) {
+    $code = current($rates[$product['selprod_id']])['code'];
+}
 ?>
 <ul class="list-cart list-shippings">
     <li class="list-cart-item list-shippings-head">
@@ -17,17 +23,20 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
                 <?php echo $product['shop_name']; ?>
             </h6>
             <div class="shipping-method">
-                <?php
-                $rates = isset($shippedByItemArr[$shipLevel]['rates']) ? $shippedByItemArr[$shipLevel]['rates'] : [];
-                $priceListCount = !empty($rates) && isset($rates[$product['selprod_id']]) ? count($rates[$product['selprod_id']]) : 0;
-                if ($priceListCount > 0) {
-                    $name = current($rates[$product['selprod_id']])['code'];
-                    echo '<select class="form-control custom-select" name="shipping_services[' . $name . ']">';
+                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                    <input type="hidden" name="slot_id[<?php echo $code; ?>]" class="selectedSlotsJs js-slot-id<?php echo $code; ?>">
+                    <input type="hidden" name="slot_date[<?php echo $code; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>">
+                    <button class="link-underline deliveryAddressBtnJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $product['shop_id']; ?>, <?php echo $code; ?>)">
+                        <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
+                    </button>
+                <?php } ?>
+                <?php if ($priceListCount > 0) {
+                    echo '<select class="form-control custom-select" name="shipping_services[' . $code . ']">';
                     foreach ($rates[$product['selprod_id']] as $key => $shippingcharge) {
                         $selected = '';
                         if (!empty($orderShippingData)) {
                             foreach ($orderShippingData as $shipdata) {
-                                if ($shipdata['opshipping_code'] == $name && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
+                                if ($shipdata['opshipping_code'] == $code && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
                                     $selected = 'selected=selected';
                                     break;
                                 }
@@ -41,6 +50,7 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
                 }
                 ?>
             </div>
+            <div class="shop-selected shopSlotJs<?php echo $code; ?>"></div>
         </div>
     </li>
     <li class="list-cart-item block-cart">
@@ -97,27 +107,21 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
                                     echo $option['option_name'] . ':'; ?> <span class="text-muted">
                                         <?php echo $option['optionvalue_name']; ?>
                                     </span>
-                                <?php }
+                            <?php }
                             } ?>
                         </div>
                     </div>
                 </div>
                 <div class="product-quantity">
                     <div class="quantity quantity-sm">
-                        <button
-                            class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
-                            type="button">
+                        <button class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>" type="button">
                             <svg class="svg" width="16" height="16">
                                 <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
                                 </use>
                             </svg>
                         </button>
-                        <input class="qty-input no-focus cartQtyTextBox productQty-js"
-                            title="<?php echo Labels::getLabel('LBL_Quantity', $siteLangId) ?>" data-page="checkout"
-                            type="text" name="qty_<?php echo md5($product['key']); ?>"
-                            data-key="<?php echo md5($product['key']); ?>" value="<?php echo $product['quantity']; ?>">
-                        <button
-                            class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
+                        <input class="qty-input no-focus cartQtyTextBox productQty-js" title="<?php echo Labels::getLabel('LBL_Quantity', $siteLangId) ?>" data-page="checkout" type="text" name="qty_<?php echo md5($product['key']); ?>" data-key="<?php echo md5($product['key']); ?>" value="<?php echo $product['quantity']; ?>">
+                        <button class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                             <svg class="svg" width="16" height="16">
                                 <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
                                 </use>
@@ -139,8 +143,7 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
             <div class="block-cart-detail-bottom">
                 <ul class="cart-action">
                     <li class="cart-action-item">
-                        <button class="btn btn-link" type="button"
-                            onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
+                        <button class="btn btn-link" type="button" onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
                             <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
                         </button>
                     </li>

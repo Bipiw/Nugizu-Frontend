@@ -3,6 +3,14 @@ $shippingOptions = $items['shipping_options'] ?? [];
 $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
     return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
 }));
+$shippingCharges = [];
+if (isset($shippedByItemArr[$shipLevel]['rates'])) {
+    $shippingCharges = $shippedByItemArr[$shipLevel]['rates'];
+}
+$code = '';
+if (count($shippingCharges) > 0) {
+    $code = current($shippingCharges)['code'];
+}
 ?>
 <ul class="list-cart list-shippings">
     <li class="list-cart-item list-shippings-head">
@@ -18,25 +26,20 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
             </h6>
             <div class="shipping-method">
                 <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
-                    <input type="hidden" name="slot_id[<?php echo $shippedBy; ?>]" class="selectedSlotsJs js-slot-id<?php echo $shippedBy; ?>">
-                    <input type="hidden" name="slot_date[<?php echo $shippedBy; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $shippedBy; ?>">
-                    <button class="link-underline deliveryAddressBtnJs<?php echo $shippedBy; ?>" onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, <?php echo $shippedBy; ?>)">
+                    <input type="hidden" name="slot_id[<?php echo $code; ?>]" class="selectedSlotsJs js-slot-id<?php echo $code; ?>">
+                    <input type="hidden" name="slot_date[<?php echo $code; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>">
+                    <button class="link-underline deliveryAddressBtnJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, '<?php echo $code; ?>')">
                         <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
                     </button>
                 <?php } ?>
 
-                <?php $shippingCharges = [];
-                if (isset($shippedByItemArr[$shipLevel]['rates'])) {
-                    $shippingCharges = $shippedByItemArr[$shipLevel]['rates'];
-                }
-                if (count($shippingCharges) > 0) {
-                    $name = current($shippingCharges)['code'];
-                    echo '<select class="form-control custom-select" name="shipping_services[' . $name . ']">';
+                <?php if (count($shippingCharges) > 0) {
+                    echo '<select class="form-control custom-select" name="shipping_services[' . $code . ']">';
                     foreach ($shippingCharges as $key => $shippingcharge) {
                         $selected = '';
                         if (!empty($orderShippingData)) {
                             foreach ($orderShippingData as $shipdata) {
-                                if ($shipdata['opshipping_code'] == $name && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
+                                if ($shipdata['opshipping_code'] == $code && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
                                     $selected = 'selected=selected';
                                     break;
                                 }
@@ -48,9 +51,8 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
                 } else {
                     echo '<div class="alert alert-warning mt-3">' . Labels::getLabel('MSG_Product_is_not_available_for_shipping', $siteLangId) . '</div>';
                 } ?>
-
             </div>
-            <div class="shop-selected shopSlotJs<?php echo $shippedBy; ?>"></div>
+            <div class="shop-selected shopSlotJs<?php echo $code; ?>"></div>
         </div>
     </li>
     <?php

@@ -624,10 +624,10 @@ $("document").ready(function () {
         );
     };
 
-    displayDeliverySlots = function (shopId, shippedBy) {
+    displayDeliverySlots = function (shopId, code) {
         fcom.displayProcessing();
-        var slotId = $(".js-slot-id").val();
-        var data = "shopId=" + shopId + "&slotId=" + slotId + '&shippedBy=' + shippedBy;
+        var slotId = $(".js-slot-id" + code).val();
+        var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code;
         fcom.ajax(
             fcom.makeUrl("Checkout", "getShopSlots"), data,
             function (rsp) {

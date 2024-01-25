@@ -84,7 +84,7 @@
             </div>
             <div class="further-actions">
                 <?php if ($cartHasPhysicalProduct) {
-                    $fn = Shipping::FULFILMENT_SHIP == $fulfillmentType ? 'setUpShippingMethod();' : 'setUpPickup();'; ?>
+                    $fn = in_array($fulfillmentType, [Shipping::FULFILMENT_SHIP, Shipping::FULFILMENT_INSTANT_DELIVERY]) ? 'setUpShippingMethod();' : 'setUpPickup();'; ?>
                     <button class="btn btn-brand btn-wide" type="button" onclick="<?php echo $fn; ?>">
                         <?php echo Labels::getLabel('LBL_Continue', $siteLangId); ?>
                     </button>
@@ -101,7 +101,7 @@
     <div class="cart-total-foot">
         <div class="cart-action">
             <?php if ($cartHasPhysicalProduct) {
-                $fn = Shipping::FULFILMENT_SHIP == $fulfillmentType ? 'setUpShippingMethod();' : 'setUpPickup();'; ?>
+                $fn = in_array($fulfillmentType, [Shipping::FULFILMENT_SHIP, Shipping::FULFILMENT_INSTANT_DELIVERY]) ? 'setUpShippingMethod();' : 'setUpPickup();'; ?>
                 <button class="btn btn-brand btn-block" type="button" onclick="<?php echo $fn; ?>">
                     <?php echo Labels::getLabel('LBL_Continue', $siteLangId); ?>
                 </button>
