@@ -515,4 +515,25 @@ class Shop extends MyAppModel
 
         return 0;
     }
+
+    public function updateShipBy()
+    {
+        if (0 < $this->mainTableRecordId) {
+            return;
+        }
+
+        $shop = Shop::getAttributesById($this->mainTableRecordId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);
+
+        if ($shop['shop_fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($shop['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $shop['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
+            return;
+        }
+
+        $query = "DELETE psbs.* FROM " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " AS psbs inner join ( SELECT selprod_id,selprod_product_id,selprod_user_id,shop_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE sp.selprod_instant_delivery != " . SellerProduct::DELIVERY_TYPE_STANDARD_ONLY . " and s.shop_id = 1 group by selprod_product_id ) as temp on temp.selprod_product_id = psbs_product_id and psbs_user_id = temp.selprod_user_id where temp.shop_id = 1";
+        FatApp::getDb()->query($query);
+
+        if ($shop['shop_ship_by_me']) {
+            $query = "INSERT into " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE sp.selprod_instant_delivery != " . SellerProduct::DELIVERY_TYPE_STANDARD_ONLY . " and s.shop_id = 1 group by selprod_product_id) as temp";
+            FatApp::getDb()->query($query);
+        }
+    }
 }

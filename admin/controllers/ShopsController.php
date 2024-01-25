@@ -185,6 +185,7 @@ class ShopsController extends ListingBaseController
             $shop->rewriteUrlContact($post['urlrewrite_custom']);
             $shop->rewriteUrlpolicy($post['urlrewrite_custom']);
         }
+        $shop->updateShipBy();
         Product::updateMinPrices(0, $shop_id);
         $this->set('msg', Labels::getLabel("MSG_SETUP_SUCCESSFUL", $this->siteLangId));
         $this->set('shopId', $shop_id);

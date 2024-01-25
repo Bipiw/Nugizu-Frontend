@@ -4,7 +4,6 @@
 
 class SellerProduct extends MyAppModel
 {
-
     public const DB_TBL = 'tbl_seller_products';
     public const DB_TBL_PREFIX = 'selprod_';
     public const DB_PROD_TBL = 'tbl_products';

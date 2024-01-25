@@ -2500,9 +2500,9 @@ class SellerController extends SellerBaseController
             $shop_id = $shopObj->getMainTableRecordId();
             $newTabLangId = $this->siteLangId;
         }
-      
-        ShippingProfile::getDefaultProfileId($this->userParentId);
 
+        ShippingProfile::getDefaultProfileId($this->userParentId);
+        $shopObj->updateShipBy();
         $msg = !empty($errorMsg) ? $errorMsg : Labels::getLabel('MSG_SET_UP_SUCCESSFULLY', $this->siteLangId);
 
         $this->set('shopId', $shop_id);
