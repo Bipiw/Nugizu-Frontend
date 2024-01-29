@@ -265,6 +265,11 @@ class User extends MyAppModel
         return (1 == UserAuthentication::getLoggedUserAttribute('user_is_affiliate', $returnNullIfNotLogged));
     }
 
+    public static function isDeliveryStaff($returnNullIfNotLogged = false)
+    {
+        return (1 == UserAuthentication::getLoggedUserAttribute('user_is_shipping_company', $returnNullIfNotLogged));
+    }
+
     public static function isSigningUpForSeller()
     {
         return (static::USER_TYPE_SELLER == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
@@ -283,6 +288,11 @@ class User extends MyAppModel
     public static function isSigningUpAffiliate()
     {
         return (static::USER_TYPE_AFFILIATE == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
+    }
+
+    public static function isSigningUpDeliveryStaff()
+    {
+        return (static::USER_TYPE_SHIPPING_COMPANY == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
     }
 
     public static function getUserMeta($userId, $key = '')
@@ -346,6 +356,14 @@ class User extends MyAppModel
         return false;
     }
 
+    public static function canAccessDeliveryStaffDashboard()
+    {
+        if (static::isDeliveryStaff()) {
+            return true;
+        }
+        return false;
+    }
+
     public static function isRequestedForSeller($userId)
     {
         $userId = FatUtility::int($userId);
@@ -372,6 +390,10 @@ class User extends MyAppModel
         }
 
         if (self::isAffiliate()) {
+            return false;
+        }
+
+        if (static::isDeliveryStaff()) {
             return false;
         }
 
@@ -420,6 +442,15 @@ class User extends MyAppModel
     public static function canViewAffiliateTab()
     {
         if (self::isAffiliate()) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static function canViewDeliveryStaffTab()
+    {
+        if (self::isDeliveryStaff()) {
             return true;
         }
 
@@ -489,6 +520,9 @@ class User extends MyAppModel
                 break;
             case User::USER_AFFILIATE_DASHBOARD:
                 return UrlHelper::generateFullUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
+                break;
+            case User::USER_TYPE_SHIPPING_COMPANY:
+                return UrlHelper::generateFullUrl('ShippingUser', '', [], CONF_WEBROOT_DASHBOARD);
                 break;
         }
         return UrlHelper::generateFullUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
@@ -2388,7 +2422,7 @@ class User extends MyAppModel
         $srch->addCondition('uttr_expiry', '>=', date('Y-m-d H:i:s'));
         $srch->addMultipleFields(array('uttr_user_id', 'uttr_token'));
         $srch->doNotCalculateRecords();
-        $srch->setPagesize(1);       
+        $srch->setPagesize(1);
         $rs = $srch->getResultSet();
         if ((!$row = FatApp::getDb()->fetch($rs)) || ($row['uttr_token'] !== $token)) {
             return false;
@@ -2785,7 +2819,7 @@ class User extends MyAppModel
         $srch = $this->getUserSearchObj($attr);
         $srch->joinTable(static::DB_TBL_META, 'LEFT OUTER JOIN', 't_um.' . static::DB_TBL_META_PREFIX . 'user_id = u.user_id', 't_um');
 
-        $srch->addDirectCondition('(credential_email = "' . $email .'" OR (usermeta_key = "' . strtolower($keyName) . '_account_id" AND usermeta_value = "' . $socialAccountId . '"))');
+        $srch->addDirectCondition('(credential_email = "' . $email . '" OR (usermeta_key = "' . strtolower($keyName) . '_account_id" AND usermeta_value = "' . $socialAccountId . '"))');
 
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
