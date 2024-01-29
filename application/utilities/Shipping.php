@@ -214,7 +214,7 @@ class Shipping
         $srch->joinShippingRates($this->langId);
         $srch->joinShippingLocations($countryId, $stateId, 0);
         $srch->addCondition('selprod_id', 'IN', $selProdIdArr);
-        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id', 'shop_lat', 'shop_lng', 'shop_ship_by_me'));
+        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id','shipprofile_user_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id', 'shop_lat', 'shop_lng', 'shop_ship_by_me'));
         if (0 < $shippedByAdminOnly) {
             $srch->addFld('0 as shiippingBySeller');
         } else {
@@ -658,6 +658,7 @@ class Shipping
                 'shipping_level' => $shippingLevel,
                 'shipping_type' => self::TYPE_MANUAL,
                 'is_seller_plugin' => 0,
+                'shipprofile_user_id' => $rates['shipprofile_user_id'],
                 /* 'shipprofile_key' => $rates['shipprofile_id'], */
                 'carrier_code' => $rates['shipprofile_name'],
             ];

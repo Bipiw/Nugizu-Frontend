@@ -305,6 +305,9 @@ $("document").ready(function () {
         if (0 < $(".selectedSlotsJs").length) {
             data += '&' + $(".selectedSlotsJs").serialize();
         }
+        if (0 < $(".selectedSlotsDateJs").length) {
+            data += '&' + $(".selectedSlotsDateJs").serialize();
+        }
         
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpShippingMethod"),
