@@ -579,17 +579,20 @@ class CheckoutController extends MyAppController
         $this->cartObj->setselectedShipping($shippingServices);
 
         $cartProducts = $this->cartObj->getProducts($this->siteLangId);
-        $shippingRates = $this->cartObj->getShippingRates();
-
+        $shippingRates = $this->cartObj->getShippingRates($this->cartObj->getCartCheckoutType());
         if (false == $shippingRates) {
             $message = Labels::getLabel('ERR_SHIPPING_RATES_ARE_NOT_AVAILABLE', $this->siteLangId);
             LibHelper::exitWithError($message, true);
         }
 
+        $slotIdArr = $post['slot_id'] ?? [];
+        $slotDateArr = $post['slot_date'] ?? [];
+
         $selectedShippingMethods = [];
         $shipProducts = [];
 
         $basketProducts = $this->cartObj->getBasketProducts($this->siteLangId);
+
         foreach ($shippingServices as $prodIdCobination => $rateId) {
             if (empty($rateId)) {
                 $message = Labels::getLabel('ERR_SHIPPING_METHOD_IS_NOT_SELECTED_ON_PRODUCTS_IN_CART', $this->siteLangId);
@@ -606,22 +609,36 @@ class CheckoutController extends MyAppController
                 LibHelper::exitWithError($message, true);
             }
 
-            if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-                $slotIdArr = $post['slot_id'] ?? [];
+            $productArr = explode('_', $prodIdCobination);
+            if (
+                FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) &&
+                Shipping::FULFILMENT_INSTANT_DELIVERY == $this->cartObj->getCartCheckoutType()
+            ) {
                 $slotId = $slotIdArr[$prodIdCobination] ?? 0;
+                $selectedDate = $slotDateArr[$prodIdCobination] ?? '';
                 if (1 > $slotId && ShippingRate::CONDITION_TYPE_DISTANCE == $shippingRates[$prodIdCobination][$rateId]['shiprate_condition_type']) {
                     $message = Labels::getLabel('ERR_DELIVERY_SLOT_IS_NOT_SELECTED.', $this->siteLangId);
                     LibHelper::exitWithError($message, true);
                 }
-                $slotData = TimeSlot::getAttributesById($slotId, 'tslot_id');
+                $slotData = TimeSlot::getAttributesById($slotId);
                 if (empty($slotData)) {
                     $message = Labels::getLabel('ERR_NO_TIME_SLOT_FOUND.', $this->siteLangId);
                     LibHelper::exitWithError($message, true);
                 }
+                foreach ($productArr as $selProdId) {
+                    $deliverySlotArr[$selProdId] = array(
+                        'shipped_by_seller' => $shippingRates[$prodIdCobination][$rateId]['shipprofile_user_id'],
+                        'time_slot_id' => $slotData['tslot_id'],
+                        'time_slot_type' => $slotData['tslot_type'],
+                        'time_slot_from_time' => $slotData['tslot_from_time'],
+                        'time_slot_to_time' => $slotData['tslot_to_time'],
+                        'time_slot_date' => $selectedDate,
+                    );
+                }
+                $this->cartObj->setPreferredDeliverySlots($deliverySlotArr);
             }
 
             $amt = 0;
-            $productArr = explode('_', $prodIdCobination);
             foreach ($productArr as $selProdId) {
                 foreach ($basketProducts as $cartKey => $product) {
                     if ($product['selprod_id'] != $selProdId) {
@@ -1121,6 +1138,8 @@ class CheckoutController extends MyAppController
         $allLanguages = Language::getAllNames();
         $productSelectedShippingMethodsArr = $this->cartObj->getProductShippingMethod();
         $productSelectedPickUpAddresses = $this->cartObj->getProductPickUpAddresses();
+        $preferredDeliverySlots = $this->cartObj->getPreferredDeliverySlots();
+
         $orderLangData = array();
         foreach ($allLanguages as $lang_id => $language_name) {
             $order_shippingapi_name = '';
@@ -1199,41 +1218,53 @@ class CheckoutController extends MyAppController
                         $productShippingData['opshipping_is_seller_plugin'] = $shippingDurationRow['mshipapi_is_seller_plugin'];
                         $productShippingData['opshipping_plugin_charges'] = $shippingDurationRow['mshipapi_cost'];
                     }
+
+                    if (!empty($preferredDeliverySlots) && isset($preferredDeliverySlots[$productInfo['selprod_id']])) {
+                        $preferredDeliverySlotsRow = $preferredDeliverySlots[$productInfo['selprod_id']];
+                        $productShippingData['opshipping_fulfillment_type'] = Shipping::FULFILMENT_INSTANT_DELIVERY;
+                        $productShippingData['opshipping_by_seller_user_id'] = $preferredDeliverySlotsRow['shipped_by_seller'];
+                        $productShippingData['opshipping_pickup_addr_id'] = 0;
+                        $productShippingData['opshipping_date'] = $preferredDeliverySlotsRow['time_slot_date'];
+                        $productShippingData['opshipping_time_slot_from'] = $preferredDeliverySlotsRow['time_slot_from_time'];
+                        $productShippingData['opshipping_time_slot_to'] = $preferredDeliverySlotsRow['time_slot_to_time'];
+                    }
                 }
 
                 $productPickUpData = array();
                 $productPickupAddress = array();
-                if ($productInfo['product_type'] == Product::PRODUCT_TYPE_PHYSICAL && !empty($productSelectedPickUpAddresses) && isset($productSelectedPickUpAddresses[$productInfo['selprod_id']])) {
-                    $pickUpDataRow = $productSelectedPickUpAddresses[$productInfo['selprod_id']];
-                    $productPickUpData = array(
-                        'opshipping_fulfillment_type' => Shipping::FULFILMENT_PICKUP,
-                        'opshipping_by_seller_user_id' => $pickUpDataRow['shipped_by_seller'],
-                        'opshipping_pickup_addr_id' => $pickUpDataRow['time_slot_addr_id'],
-                        'opshipping_date' => $pickUpDataRow['time_slot_date'],
-                        'opshipping_time_slot_from' => $pickUpDataRow['time_slot_from_time'],
-                        'opshipping_time_slot_to' => $pickUpDataRow['time_slot_to_time'],
-                    );
+                if ($productInfo['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+                    if (!empty($productSelectedPickUpAddresses) && isset($productSelectedPickUpAddresses[$productInfo['selprod_id']])) {
+                        $pickUpDataRow = $productSelectedPickUpAddresses[$productInfo['selprod_id']];
+                        $productPickUpData = array(
+                            'opshipping_fulfillment_type' => Shipping::FULFILMENT_PICKUP,
+                            'opshipping_by_seller_user_id' => $pickUpDataRow['shipped_by_seller'],
+                            'opshipping_pickup_addr_id' => $pickUpDataRow['time_slot_addr_id'],
+                            'opshipping_date' => $pickUpDataRow['time_slot_date'],
+                            'opshipping_time_slot_from' => $pickUpDataRow['time_slot_from_time'],
+                            'opshipping_time_slot_to' => $pickUpDataRow['time_slot_to_time'],
+                        );
 
-                    $addressRecordId = Address::getAttributesById($pickUpDataRow['time_slot_addr_id'], 'addr_record_id');
-                    $addr = new Address($pickUpDataRow['time_slot_addr_id'], $this->siteLangId);
-                    $pickUpAddressArr = $addr->getData($pickUpDataRow['time_slot_type'], $addressRecordId);
-                    $productPickupAddress = array(
-                        'oua_order_id' => $order_id,
-                        'oua_op_id' => '',
-                        'oua_type' => Orders::PICKUP_ADDRESS_TYPE,
-                        'oua_name' => $pickUpAddressArr['addr_name'],
-                        'oua_address1' => $pickUpAddressArr['addr_address1'],
-                        'oua_address2' => $pickUpAddressArr['addr_address2'],
-                        'oua_city' => $pickUpAddressArr['addr_city'],
-                        'oua_state' => $pickUpAddressArr['state_name'],
-                        'oua_country' => $pickUpAddressArr['country_name'],
-                        'oua_country_code' => $pickUpAddressArr['country_code'],
-                        'oua_country_code_alpha3' => $pickUpAddressArr['country_code_alpha3'],
-                        'oua_state_code' => $pickUpAddressArr['state_code'],
-                        'oua_phone_dcode' => $pickUpAddressArr['addr_phone_dcode'],
-                        'oua_phone' => $pickUpAddressArr['addr_phone'],
-                        'oua_zip' => $pickUpAddressArr['addr_zip'],
-                    );
+                        $addressRecordId = Address::getAttributesById($pickUpDataRow['time_slot_addr_id'], 'addr_record_id');
+                        $addr = new Address($pickUpDataRow['time_slot_addr_id'], $this->siteLangId);
+                        $pickUpAddressArr = $addr->getData($pickUpDataRow['time_slot_type'], $addressRecordId);
+                        $productPickupAddress = array(
+                            'oua_order_id' => $order_id,
+                            'oua_op_id' => '',
+                            'oua_type' => Orders::PICKUP_ADDRESS_TYPE,
+                            'oua_name' => $pickUpAddressArr['addr_name'],
+                            'oua_address1' => $pickUpAddressArr['addr_address1'],
+                            'oua_address2' => $pickUpAddressArr['addr_address2'],
+                            'oua_city' => $pickUpAddressArr['addr_city'],
+                            'oua_state' => $pickUpAddressArr['state_name'],
+                            'oua_country' => $pickUpAddressArr['country_name'],
+                            'oua_country_code' => $pickUpAddressArr['country_code'],
+                            'oua_country_code_alpha3' => $pickUpAddressArr['country_code_alpha3'],
+                            'oua_state_code' => $pickUpAddressArr['state_code'],
+                            'oua_phone_dcode' => $pickUpAddressArr['addr_phone_dcode'],
+                            'oua_phone' => $pickUpAddressArr['addr_phone'],
+                            'oua_zip' => $pickUpAddressArr['addr_zip'],
+                        );
+                    }
                 }
 
                 $productTaxOption = array();

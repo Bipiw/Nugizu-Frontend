@@ -349,15 +349,16 @@ class Cart extends FatModel
                 }
 
                 if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
-                    if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY && $sellerProductRow['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
-                        unset($this->basketProducts[$key]);
-                        continue;
+                    if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        if (SellerProduct::getDeliveryType($sellerProductRow) == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                            unset($this->basketProducts[$key]);
+                            continue;
+                        }
                     } else if ($sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType) {
                         unset($this->basketProducts[$key]);
                         continue;
                     }
                 }
-
                 $this->basketProducts[$key] = [
                     'shipping_cost' => 0,
                     'opshipping_rate_id' => 0,
@@ -2004,9 +2005,13 @@ class Cart extends FatModel
         $this->selectedShippingService = $selectedShippingService; /* Selected Shipping Service */
     }
 
-    public function getShippingRates()
+    public function getShippingRates($fulFillmentType = Shipping::FULFILMENT_SHIP)
     {
-        $shippingOptions = $this->getShippingOptions();
+        if ($fulFillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $shippingOptions = $this->getInstantShippingOptions();
+        } else {
+            $shippingOptions = $this->getShippingOptions();
+        }
         if (false == $shippingOptions) {
             return false;
         }
@@ -2355,5 +2360,23 @@ class Cart extends FatModel
         $key = static::CART_KEY_PREFIX_PRODUCT . $selprod_id;
         $key = base64_encode(json_encode($key));
         return $this->SYSTEM_ARR['cart'][$key] ?? 0;
+    }
+    public function setPreferredDeliverySlots($arr)
+    {
+        $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] = $arr;
+        $this->updateUserCart();
+        return true;
+    }
+
+    public function getPreferredDeliverySlots()
+    {
+        return isset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']) ? $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] : array();
+    }
+
+    public function removePreferredDeliverySlots()
+    {
+        unset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']);
+        $this->updateUserCart();
+        return true;
     }
 }
