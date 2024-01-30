@@ -267,6 +267,11 @@ class User extends MyAppModel
         return (1 == UserAuthentication::getLoggedUserAttribute('user_is_affiliate', $returnNullIfNotLogged));
     }
 
+    public static function isDeliveryStaff($returnNullIfNotLogged = false)
+    {
+        return (1 == UserAuthentication::getLoggedUserAttribute('user_is_shipping_company', $returnNullIfNotLogged));
+    }
+
     public static function isSigningUpForSeller()
     {
         return (static::USER_TYPE_SELLER == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
@@ -285,6 +290,11 @@ class User extends MyAppModel
     public static function isSigningUpAffiliate()
     {
         return (static::USER_TYPE_AFFILIATE == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
+    }
+
+    public static function isSigningUpDeliveryStaff()
+    {
+        return (static::USER_TYPE_SHIPPING_COMPANY == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
     }
 
     public static function getUserMeta($userId, $key = '')
@@ -348,6 +358,14 @@ class User extends MyAppModel
         return false;
     }
 
+    public static function canAccessDeliveryStaffDashboard()
+    {
+        if (static::isDeliveryStaff()) {
+            return true;
+        }
+        return false;
+    }
+
     public static function isRequestedForSeller($userId)
     {
         $userId = FatUtility::int($userId);
@@ -374,6 +392,10 @@ class User extends MyAppModel
         }
 
         if (self::isAffiliate()) {
+            return false;
+        }
+
+        if (static::isDeliveryStaff()) {
             return false;
         }
 
@@ -422,6 +444,15 @@ class User extends MyAppModel
     public static function canViewAffiliateTab()
     {
         if (self::isAffiliate()) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static function canViewDeliveryStaffTab()
+    {
+        if (self::isDeliveryStaff()) {
             return true;
         }
 
@@ -491,6 +522,9 @@ class User extends MyAppModel
                 break;
             case User::USER_AFFILIATE_DASHBOARD:
                 return UrlHelper::generateFullUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
+                break;
+            case User::USER_TYPE_SHIPPING_COMPANY:
+                return UrlHelper::generateFullUrl('ShippingUser', '', [], CONF_WEBROOT_DASHBOARD);
                 break;
         }
         return UrlHelper::generateFullUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
