@@ -223,8 +223,12 @@ class EmailHandler extends FatModel
         if (isset($d['user_is_affiliate']) && $d['user_is_affiliate']) {
             $tpl = 'new_affiliate_registration_admin';
         }
-
-        $userType = !empty($d['user_type']) ? User::getUserTypesArr($langId)[$d['user_type']] : '';
+        $userType = $d['user_type'] ?? '';
+        if (User::USER_TYPE_SHIPPING_COMPANY == $userType) {
+            $userType = Labels::getLabel('LBL_DELIVERY_STAFF', $langId);
+        } else {
+            $userType = User::getUserTypesArr($langId)[$userType] ?? '';
+        }
         $vars = array(
             '{name}' => $d['user_name'],
             '{email}' => $d['user_email'],
@@ -323,8 +327,8 @@ class EmailHandler extends FatModel
                 ->send();
         }
 
-        $sendSms = $this->sendSms($tpl, ValidateElement::formatDialCode($d['user_phone_dcode']) . $d['user_phone'], $vars, $langId);
-        if (false === $sendEmail && false === $sendSms) {
+        $this->sendSms($tpl, ValidateElement::formatDialCode($d['user_phone_dcode']) . $d['user_phone'], $vars, $langId);
+        if (false === $sendEmail) {
             return false;
         }
         return true;

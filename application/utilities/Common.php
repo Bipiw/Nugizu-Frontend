@@ -402,4 +402,11 @@ class Common
     {
         return ['select_all', 'listSerial', 'action'];
     }
+
+    public static function validateDateFormat($date)
+    {
+        $format = FatApp::getConfig('CONF_DATE_FORMAT');
+        $d = DateTime::createFromFormat($format, $date);
+        return $d && $d->format($format) === $date;
+    }
 }

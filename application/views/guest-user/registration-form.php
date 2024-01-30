@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div id="body" class="main enter-page">
     <div id="sign-up" class="form-sign">
         <?php $smsPluginStatus = $smsPluginStatus; ?>
