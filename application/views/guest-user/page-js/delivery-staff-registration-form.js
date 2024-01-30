@@ -43,6 +43,10 @@
                     return;
                 }
                 fcom.displaySuccessMessage(t.msg);
+                if ('undefined' != typeof t.html) {
+                    $('.registerationFormJs').html(t.html);
+                }
+
                 if ('undefined' != typeof t.redirectUrl) {
                     location.href = t.redirectUrl;
                 }

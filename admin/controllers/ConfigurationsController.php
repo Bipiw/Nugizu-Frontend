@@ -1620,7 +1620,7 @@ class ConfigurationsController extends ListingBaseController
                 HtmlHelper::configureSwitchForCheckbox($fld);
 
                 $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS', 10);
-                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_NOTE:_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY", $langId) . '.</span>';
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_NOTE:_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
                 $fld->requirements()->setInt();
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);

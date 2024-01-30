@@ -862,6 +862,23 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
 		);
 	});
 
+	let radius = $('#' + elementId).data('radius');
+	if ('undefined' != typeof radius && '' != radius) {
+		google.maps.event.addListener(map, 'zoom_changed', function () {
+			radiusCircle.setMap(null);
+			radiusCircle = new google.maps.Circle({
+				strokeColor: "#FF0000",
+				strokeOpacity: 0.8,
+				strokeWeight: 2,
+				fillColor: "#FF0000",
+				fillOpacity: 0.35,
+				map,
+				center: marker.getPosition(),
+				radius: radius,
+			});
+		});
+	}
+
 	if (0 == lat && 0 == lng && '' != getAddressString()) {
 		geocodeAddress(geocoder, map, infowindow, { address: `${getAddressString()}` }, true);
 	} else {

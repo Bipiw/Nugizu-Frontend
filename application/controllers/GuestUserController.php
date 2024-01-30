@@ -1168,9 +1168,8 @@ class GuestUserController extends MyAppController
         }
     }
 
-    public function otpForm($userId = 0)
+    public function otpForm(int $userId = 0, bool $formOnly = false)
     {
-        $userId = FatUtility::int($userId);
         if (1 > $userId && !isset($_SESSION[UserAuthentication::TEMP_SESSION_ELEMENT_NAME]['otpUserId'])) {
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'loginForm', [], CONF_WEBROOT_FRONTEND));
         }
@@ -1180,6 +1179,7 @@ class GuestUserController extends MyAppController
         $frm = $this->getOtpForm();
         $frm->fill(['user_id' => $userId]);
         $this->set('frm', $frm);
+        $this->set('formOnly', $formOnly);
         $json['html'] = $this->_template->render(false, false, 'guest-user/otp-form.php', true, false);
         FatUtility::dieJsonSuccess($json);
     }
@@ -1606,7 +1606,6 @@ class GuestUserController extends MyAppController
         return $frm;
     }
 
-
     public function deliveryStaffRegistrationForm()
     {
         if (UserAuthentication::isUserLogged()) {
@@ -1686,18 +1685,12 @@ class GuestUserController extends MyAppController
         if (1 === $signUpWithPhone) {
             $showNewsLetterCheckBox = false;
             if (false === SmsArchive::canSendSms(SmsTemplate::LOGIN)) {
-                $msg = Labels::getLabel(
-                    'LBL_Signup_with_phone_not_available',
-                    $this->siteLangId
-                );
+                $msg = Labels::getLabel('LBL_Signup_with_phone_not_available', $this->siteLangId);
                 LibHelper::exitWithError($msg, true);
             }
         }
 
-        $frm = $this->getDeliveryStaffRegistrationForm(
-            $showNewsLetterCheckBox,
-            $signUpWithPhone
-        );
+        $frm = $this->getDeliveryStaffRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
 
         $phoneNumber = $post['user_phone'];
         if (true === MOBILE_APP_API_CALL) {
@@ -1849,6 +1842,10 @@ class GuestUserController extends MyAppController
                 'LBL_REGISTRATION_SUCCESSFULL',
                 $this->siteLangId
             );
+        }
+
+        if (0 < $signUpWithPhone && true === $verificationRequired) {
+            $this->otpForm($userId);
         }
 
         $this->set('msg', $msg);

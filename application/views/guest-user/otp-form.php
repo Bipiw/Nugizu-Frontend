@@ -19,10 +19,12 @@ if (!$frm->getFormTagAttribute('onsubmit')) {
 
 $btnFld = $frm->getField('btn_submit');
 $btnFld->setFieldTagAttribute('class', 'btn btn-brand btn-block');
-?>
-<a class="form-sign-logo" id="logoOtp" href="<?php echo $logoUrl; ?>">
-    <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
-</a>
+
+if (false == $formOnly) { ?>
+    <a class="form-sign-logo" id="logoOtp" href="<?php echo $logoUrl; ?>">
+        <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+    </a>
+<?php } ?>
 <div class="login-popup">
     <div class="card-sign">
         <div class="card-sign_head">

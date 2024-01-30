@@ -20,7 +20,7 @@ $distanceShippingModule = FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", Fat
                         <?php echo Labels::getLabel('LBL_REGISTER_AS_DELIVERY_STAFF', $siteLangId); ?>
                     </h2>
                 </div>
-                <div class="section-body">
+                <div class="section-body registerationFormJs">
                     <div class="map-wrap">
                         <?php if ($distanceShippingModule) { ?>
                             <div class="map-start">

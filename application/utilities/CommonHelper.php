@@ -2342,15 +2342,15 @@ class CommonHelper extends FatUtility
         return true;
     }
 
-    public static function getDeliveryRadius(int $term = self::IN_MILES): float
+    public static function getDeliveryRadius(int $term = self::IN_KILOMETERS): float
     {
         $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
         switch ($term) {
             case self::IN_METERS:
-                $deliveryRadius *= 1609.34;
+                $deliveryRadius *= 1000;
                 break;
-            case self::IN_KILOMETERS:
-                $deliveryRadius *= 1.60934;
+            case self::IN_MILES:
+                $deliveryRadius *= 0.621371;
                 break;
         }
         return $deliveryRadius;
