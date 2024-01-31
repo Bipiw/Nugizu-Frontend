@@ -623,6 +623,7 @@ class ImportexportCommon extends FatModel
             $arr['selprod_active'] = Labels::getLabel('LBL_ACTIVE', $langId);
             $arr['selprod_cod_enabled'] = Labels::getLabel('LBL_COD_AVAILABLE', $langId);
             $arr['selprod_fulfillment_type'] = Labels::getLabel('LBL_FULFILLMENT_TYPE', $langId);
+            $arr['selprod_instant_delivery'] = Labels::getLabel('LBL_FULFILLMENT_TYPE', $langId);
             $arr['selprod_deleted'] = Labels::getLabel('LBL_DELETED', $langId);
             if (!$userId) {
                 $arr['selprod_sold_count'] = Labels::getLabel('LBL_SOLD_COUNT', $langId);

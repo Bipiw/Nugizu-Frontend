@@ -14,6 +14,8 @@ class AccountController extends LoggedUserController
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
             } elseif (User::isAffiliate() || User::isSigningUpAffiliate()) {
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
+            } elseif (User::isDeliveryStaff() || User::isSigningUpDeliveryStaff()) {
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
             }
         }
     }
@@ -36,6 +38,9 @@ class AccountController extends LoggedUserController
                 break;
             case 'AFFILIATE':
                 FatApp::redirectUser(UrlHelper::generateUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD));
+                break;
+            case 'D':
+                FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD));
                 break;
             default:
                 FatApp::redirectUser(UrlHelper::generateUrl('', '', [], CONF_WEBROOT_DASHBOARD));

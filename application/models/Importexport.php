@@ -3491,6 +3491,7 @@ class Importexport extends ImportexportCommon
         /* ] */
 
         $conditionArr = Product::getConditionArr($langId);
+        $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
 
         while ($row = $this->db->fetch($rs)) {
             $sheetData = array();
@@ -3527,6 +3528,10 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
+                if ('selprod_instant_delivery' == $columnKey) {
+                    $colValue = array_key_exists($row['selprod_instant_delivery'], $deliveryTypeArr) ? $deliveryTypeArr[$row['selprod_instant_delivery']] : $deliveryTypeArr[SellerProduct::DELIVERY_TYPE_STANDARD_ONLY];
+                }
+
                 $sheetData[] = $this->parseContentForExport($colValue);
             }
             CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
@@ -3546,6 +3551,8 @@ class Importexport extends ImportexportCommon
         $prodTypeArr = array();
         $userProdUploadLimit = array();
 
+        $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
+        $deliveryTypeArr = array_flip($deliveryTypeArr);
         $prodConditionArr = Product::getConditionArr($langId);
         $prodConditionArr = array_flip($prodConditionArr);
         $userId = $sellerId;
@@ -3634,6 +3641,11 @@ class Importexport extends ImportexportCommon
                                 $invalid = true;
                             }
                             $columnKey = 'selprod_condition';
+                            break;
+                        case 'selprod_instant_delivery':
+                            $colValue = mb_strtolower($colValue);
+                            $deliveryTypes = $this->array_change_key_case_unicode($deliveryTypeArr, CASE_LOWER);
+                            $colValue = array_key_exists($colValue, $deliveryTypes) ? $deliveryTypes[$colValue] : 0;
                             break;
                         case 'selprod_available_from':
                             $colValue = $this->getDateTime($colValue);

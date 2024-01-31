@@ -98,7 +98,7 @@ class ShippingUsersFeeController extends SellerBaseController
     {
         $this->userPrivilege->canEditShippingCompanyUsers();
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-        $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_DELIVERY_STAFF);
         $isGlobal = 0;
         
         $data = [];
@@ -133,7 +133,7 @@ class ShippingUsersFeeController extends SellerBaseController
     public function setup()
     {
         $this->userPrivilege->canEditShippingCompanyUsers();
-        $frm = $this->getShipUserFeeForm(0, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getShipUserFeeForm(0, User::USER_TYPE_DELIVERY_STAFF);
         $db = FatApp::getDB();
         $post = FatApp::getPostedData();
         $shipUserFeeId = FatApp::getPostedData('suserfee_id', FatUtility::VAR_INT, 0);

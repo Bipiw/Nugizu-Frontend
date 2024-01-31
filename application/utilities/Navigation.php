@@ -387,4 +387,15 @@ class Navigation
         $blogSearchFrm = $blog->getBlogSearchForm();
         $template->set('blogSearchFrm', $blogSearchFrm);
     }
+    
+    public static function deliveryStaffDashboardNavigation($template)
+    {
+        $siteLangId = CommonHelper::getLangId();
+        $controller = str_replace('Controller', '', FatApp::getController());
+        $action = FatApp::getAction();
+
+        $template->set('siteLangId', $siteLangId);
+        $template->set('controller', $controller);
+        $template->set('action', $action);
+    }
 }

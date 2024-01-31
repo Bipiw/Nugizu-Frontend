@@ -149,7 +149,7 @@ var defaultController = controllerName;
         if (!confirm(langLbl.confirmDelete)) {
             return;
         }
-    
+
         fcom.updateWithAjax(fcom.makeUrl('ShippingCompanyUsers', 'removeAttachment', [id]), '', function (res) {
             fcom.displaySuccessMessage(res.msg);
             $('.file_' + index).remove();
@@ -226,3 +226,10 @@ $(document).on("hidden.bs.modal", "." + $.ykmodal.element, function () {
     $.ykmodal.close()
 });
 
+$(document).on("search", "input[type='search']", function () {
+    var path = window.location.pathname;
+    var parts = path.split('/');
+    if (window.location.pathname.includes('index/') && 0 < parseInt(parts.pop())) {
+        location.href = fcom.makeUrl('ShippingCompanyUsers');
+    }
+});

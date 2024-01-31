@@ -125,7 +125,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
     {
         $this->objPrivilege->canEditShippingCompanyUsers();
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-        $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_DELIVERY_STAFF);
         $data = [];
         if (0 < $recordId) {
             $feeObj = new ShippingCompanyUsersFee($recordId);
@@ -156,7 +156,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
     public function setup()
     {
         $this->objPrivilege->canEditShippingCompanyUsers();
-        $frm = $this->getShipUserFeeForm(0, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getShipUserFeeForm(0, User::USER_TYPE_DELIVERY_STAFF);
         $db = FatApp::getDB();
         $post = FatApp::getPostedData();
         $shipUserFeeId = FatApp::getPostedData('suserfee_id', FatUtility::VAR_INT, 0);

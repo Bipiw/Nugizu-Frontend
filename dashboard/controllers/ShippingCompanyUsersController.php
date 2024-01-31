@@ -106,7 +106,7 @@ class ShippingCompanyUsersController extends SellerBaseController
     {
         $this->userPrivilege->canEditShippingCompanyUsers();
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-        $frm = $this->getUserForm($recordId, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getUserForm($recordId, User::USER_TYPE_DELIVERY_STAFF);
         $fldCredentialUserName = $frm->getField('credential_username');
         $fldCredentialUserName->requirements()->setRequired(true);
         $fldCredentialUserName->setUnique('tbl_user_credentials', 'credential_username', 'credential_user_id', 'user_id', 'user_id');
@@ -116,7 +116,7 @@ class ShippingCompanyUsersController extends SellerBaseController
         $fldCredentialEmail->setUnique('tbl_user_credentials', 'credential_email', 'credential_user_id', 'user_id', 'user_id');
 
         $fldUserType = $frm->getField('user_type');
-        $fldUserType->value = User::USER_TYPE_SHIPPING_COMPANY;
+        $fldUserType->value = User::USER_TYPE_DELIVERY_STAFF;
         $data = $attachedFiles = [];
         if (0 < $recordId) {
             $userObj = new User($recordId);
@@ -155,7 +155,7 @@ class ShippingCompanyUsersController extends SellerBaseController
     public function setup()
     {
         $this->userPrivilege->canEditShippingCompanyUsers();
-        $frm = $this->getUserForm(0, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getUserForm(0, User::USER_TYPE_DELIVERY_STAFF);
         $userId = UserAuthentication::getLoggedUserId();
         $post = FatApp::getPostedData();
 
@@ -359,7 +359,7 @@ class ShippingCompanyUsersController extends SellerBaseController
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city');
 
         switch ($userType) {
-            case User::USER_TYPE_SHIPPING_COMPANY:
+            case User::USER_TYPE_DELIVERY_STAFF:
                 $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url');
                 break;
         }

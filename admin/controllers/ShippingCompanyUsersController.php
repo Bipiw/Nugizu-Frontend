@@ -26,7 +26,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         }
     }
 
-    public function index()
+    public function index(int $recordId = 0)
     {
         $fields = $this->getFormColumns();
         $frmSearch = $this->getSearchForm($fields);
@@ -38,8 +38,11 @@ class ShippingCompanyUsersController extends ListingBaseController
         $actionItemsData = array_merge(HtmlHelper::getDefaultActionItems($fields, $this->modelObj), ['statusButtons' => true, 'performBulkAction' => true]);
         $this->set('actionItemsData', $actionItemsData);
         $this->set('canEdit', $this->objPrivilege->canEditShippingCompanyUsers($this->admin_id, true));
+        if (0 < $recordId) {
+            $frmSearch->fill(['keyword' => User::getAttributesById($recordId, 'user_name')]);
+        }
         $this->set("frmSearch", $frmSearch);
-        $this->getListingData();
+        $this->getListingData($recordId);
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_USERNAME', $this->siteLangId));
         $this->_template->addCss(array('css/select2.min.css'));
         $this->_template->addJs(array('js/select2.js', 'shipping-company-users/page-js/index.js'));
@@ -56,7 +59,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         LibHelper::exitWithSuccess($jsonData, true);
     }
 
-    private function getListingData()
+    private function getListingData(int $recordId = 0)
     {
         $pageSize = applicationConstants::getPageSize(FatApp::getPostedData('pageSize', FatUtility::VAR_INT));
         $data = FatApp::getPostedData();
@@ -84,6 +87,11 @@ class ShippingCompanyUsersController extends ListingBaseController
             $srch->addCondition('u.user_name', 'LIKE', '%' . $post['keyword'] . '%')
                 ->attachCondition('uc.credential_username', 'LIKE', '%' . $post['keyword'] . '%');
         }
+
+        if (0 < $recordId) {
+            $srch->addCondition('u.user_id', '=', $recordId);
+        }
+
         $srch->addOrder($sortBy, $sortOrder);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", $records);
@@ -118,7 +126,7 @@ class ShippingCompanyUsersController extends ListingBaseController
     {
         $this->objPrivilege->canEditShippingCompanyUsers();
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-        $frm = $this->getUserForm($recordId, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getUserForm($recordId, User::USER_TYPE_DELIVERY_STAFF);
         $fldCredentialUserName = $frm->getField('credential_username');
         $fldCredentialUserName->requirements()->setRequired(true);
         $fldCredentialUserName->setUnique('tbl_user_credentials', 'credential_username', 'credential_user_id', 'user_id', 'user_id');
@@ -128,7 +136,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fldCredentialEmail->setUnique('tbl_user_credentials', 'credential_email', 'credential_user_id', 'user_id', 'user_id');
 
         $fldUserType = $frm->getField('user_type');
-        $fldUserType->value = User::USER_TYPE_SHIPPING_COMPANY;
+        $fldUserType->value = User::USER_TYPE_DELIVERY_STAFF;
         $data = $attachedFiles = [];
         if (0 < $recordId) {
             $userObj = new User($recordId);
@@ -167,10 +175,10 @@ class ShippingCompanyUsersController extends ListingBaseController
     public function setup()
     {
         $this->objPrivilege->canEditShippingCompanyUsers();
-        $frm = $this->getUserForm(0, User::USER_TYPE_SHIPPING_COMPANY);
+        $frm = $this->getUserForm(0, User::USER_TYPE_DELIVERY_STAFF);
 
         $post = FatApp::getPostedData();
-       
+
         $post = $frm->getFormDataFromArray($post, ['user_state_id']);
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
@@ -349,7 +357,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fld1 = $frm->addTextBox(Labels::getLabel('FRM_USERNAME', $this->siteLangId), 'credential_username', '');
         $fld1->setUnique('tbl_user_credentials', 'credential_username', 'credential_user_id', 'user_id', 'user_id');
         $frm->addRequiredField(Labels::getLabel('FRM_CUSTOMER_NAME', $this->siteLangId), 'user_name');
-        
+
 
         // $frm->addSelectBox(Labels::getLabel('FRM_SELLER', $this->siteLangId), 'user_parent', [], '', ['id' => 'user_parent'], Labels::getLabel('FRM_ADMIN', $this->siteLangId));
         $frm->addDateField(Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'user_dob', '', array('placeholder' => Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'field--calender'));
@@ -361,7 +369,7 @@ class ShippingCompanyUsersController extends ListingBaseController
 
         $fld2 = $frm->addEmailField(Labels::getLabel('FRM_EMAIL', $this->siteLangId), 'credential_email', '');
         $fld2->setUnique('tbl_user_credentials', 'credential_email', 'credential_user_id', 'user_id', 'user_id');
-        
+
         $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId), 'user_address1', '', ['class' => 'addrLine1Js']);
 
         $countryObj = new Countries();
@@ -374,7 +382,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs']);
 
         switch ($userType) {
-            case User::USER_TYPE_SHIPPING_COMPANY:
+            case User::USER_TYPE_DELIVERY_STAFF:
                 $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url');
                 break;
         }
@@ -394,7 +402,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fld = $frm->addTextBox(Labels::getLabel('FRM_KEYWORD', $this->siteLangId), 'keyword', '', array('class' => 'search-input'));
         $fld->overrideFldType('search');
         if (!empty($fields)) {
-            $this->addSortingElements($frm, 'brand_requested_on');
+            $this->addSortingElements($frm, 'user_id', applicationConstants::SORT_DESC);
         }
         HtmlHelper::addSearchButton($frm);
         HtmlHelper::addClearButton($frm);

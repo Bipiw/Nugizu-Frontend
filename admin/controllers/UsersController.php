@@ -48,6 +48,14 @@ class UsersController extends ListingBaseController
 
     private function getListingData()
     {
+        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, -1);
+        if (0 < $recordId) {
+            $userType = User::getAttributesById($recordId, 'user_is_shipping_company');
+            if (applicationConstants::YES == $userType) {
+                FatApp::redirectUser(UrlHelper::generateUrl('ShippingCompanyUsers', 'index', [$recordId]));
+            }
+        }
+
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
         $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) +  $this->getDefaultColumns() : $this->getDefaultColumns();
@@ -76,7 +84,6 @@ class UsersController extends ListingBaseController
         $srch->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'user_id = shop.shop_user_id OR user_parent = shop.shop_user_id', 'shop');
         $srch->joinTable(Shop::DB_TBL_LANG, 'LEFT OUTER JOIN', 'shop.shop_id = s_l.shoplang_shop_id AND shoplang_lang_id = ' . $this->siteLangId, 's_l');
 
-        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, -1);
         $userId = FatApp::getPostedData('user_id', FatUtility::VAR_INT, $recordId);
         if (0 < $userId) {
             $srch->addCondition('user_id', '=', $userId);
@@ -137,6 +144,7 @@ class UsersController extends ListingBaseController
         $srch->addOrder($sortBy, $sortOrder);
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);
+        $data = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", FatApp::getDb()->fetchAll($srch->getResultSet()));
         $paginationArr = empty($postedData) ? $post : $postedData;
         $this->set('postedData', $paginationArr);

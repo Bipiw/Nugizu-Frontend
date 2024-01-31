@@ -339,7 +339,7 @@ class AdminBaseController extends FatController
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city');
 
         switch ($userType) {
-            case User::USER_TYPE_SHIPPING_COMPANY:
+            case User::USER_TYPE_DELIVERY_STAFF:
                 $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url');
                 break;
         }
