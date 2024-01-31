@@ -1168,9 +1168,8 @@ class GuestUserController extends MyAppController
         }
     }
 
-    public function otpForm($userId = 0)
+    public function otpForm(int $userId = 0, bool $formOnly = false)
     {
-        $userId = FatUtility::int($userId);
         if (1 > $userId && !isset($_SESSION[UserAuthentication::TEMP_SESSION_ELEMENT_NAME]['otpUserId'])) {
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'loginForm', [], CONF_WEBROOT_FRONTEND));
         }
@@ -1180,6 +1179,7 @@ class GuestUserController extends MyAppController
         $frm = $this->getOtpForm();
         $frm->fill(['user_id' => $userId]);
         $this->set('frm', $frm);
+        $this->set('formOnly', $formOnly);
         $json['html'] = $this->_template->render(false, false, 'guest-user/otp-form.php', true, false);
         FatUtility::dieJsonSuccess($json);
     }
@@ -1555,5 +1555,302 @@ class GuestUserController extends MyAppController
             }
         }
         return $userId;
+    }
+
+    private function getDeliveryStaffRegistrationForm($showNewsLetterCheckBox = true, $signUpWithPhone = 0)
+    {
+        if (UserAuthentication::isUserLogged()) {
+            FatApp::redirectUser(CommonHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD));
+        }
+        $frm = $this->getRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
+        $minYearRange = User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION;
+        $fld = $frm->addDateField(
+            Labels::getLabel('LBL_DATE_OF_BIRTH', $this->siteLangId),
+            'user_dob',
+            '',
+            array(
+                'class' => 'js-datepicker',
+                'readonly' => 'readonly',
+                'yearrange' => "-80:-" . $minYearRange,
+                'placeholder' => Labels::getLabel('LBL_DATE_OF_BIRTH', $this->siteLangId)
+            )
+        );
+        $fld->requirements()->setRequired();
+
+
+        $frm->addHiddenField('', 'user_phone_dcode');
+        $frm->addHtml(Labels::getLabel('LBL_Phone', $this->siteLangId), 'user_phone_dcode_html', '<span id="user_phone_dcode_html"></span>');
+
+        $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phone-js'));
+        $fld->requirements()->setRequired();
+
+        $frm->addFileUpload(Labels::getLabel('LBL_DOCUMENTS', $this->siteLangId), 'user_documents_upload[]', array('class' => 'user_documents_upload'));
+        $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-brand" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
+        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#plus">
+        </use></svg></button>');
+
+        $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId), 'user_address1', '', ['class' => 'addrLine1Js', 'placeholder' => Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId)]);
+
+        $countryObj = new Countries();
+        $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
+        $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'user_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), array('class' => 'addrCountryJs'), Labels::getLabel('FRM_SELECT', $this->siteLangId));
+        $fld->requirement->setRequired(true);
+
+        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired(true);
+        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrCityJs', 'placeholder' => Labels::getLabel('FRM_CITY', $this->siteLangId)]);
+        $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
+        $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url', '', ['placeholder' => Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId)]);
+
+        $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
+        return $frm;
+    }
+
+    public function deliveryStaffRegistrationForm()
+    {
+        if (UserAuthentication::isUserLogged()) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_YOU_ARE_ALREADY_LOGGED_IN_PLEASE_LOGOUT_AND_REGISTER_FOR_DELIVERY_STAFF', $this->siteLangId), redirect: true);
+            FatApp::redirectUser(CommonHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD));
+        }
+        $this->set('exculdeMainHeaderDiv', true);
+
+        $this->deliveryStaffSignUpWithEmail(1);
+
+        $this->_template->addJs(['js/jquery.datetimepicker.js']);
+        $this->_template->addCss(array('css/jquery.datetimepicker.css'), false);
+        $this->_template->render(true, false, 'guest-user/delivery-staff-registration-form.php');
+    }
+
+    public function deliveryStaffSignUpWithPhone()
+    {
+        $registerFrm = $this->getDeliveryStaffRegistrationForm(true, 1);
+        $registerFrm->addSecurityToken();
+        $this->set('frm', $registerFrm);
+
+        $this->set('canSignUpWithPhone', SmsArchive::canSendSms(SmsTemplate::LOGIN));
+        $cpageId = ContentPage::getAttributesById(FatApp::getConfig('CONF_TERMS_AND_CONDITIONS_PAGE', FatUtility::VAR_INT, 0), 'cpage_id');
+        $this->set('cpageId', $cpageId);
+
+        $this->set('signUpWithPhone', 1);
+        $this->_template->render(false, false, 'guest-user/delivery-staff-register-form-detail.php');
+    }
+
+    public function deliveryStaffSignUpWithEmail(int $return = 0)
+    {
+        $registerFrm = $this->getDeliveryStaffRegistrationForm(true, 0);
+        $registerFrm->addSecurityToken();
+        $this->set('frm', $registerFrm);
+
+        $this->set('canSignUpWithPhone', SmsArchive::canSendSms(SmsTemplate::LOGIN));
+
+        $cpageId = ContentPage::getAttributesById(FatApp::getConfig('CONF_TERMS_AND_CONDITIONS_PAGE', FatUtility::VAR_INT, 0), 'cpage_id');
+        $this->set('cpageId', $cpageId);
+
+        $this->set('signUpWithPhone', 0);
+        if ($return) {
+            return;
+        }
+        $this->_template->render(false, false, 'guest-user/delivery-staff-register-form-detail.php');
+    }
+
+    public function validateDocument()
+    {
+        $maxUploadLimit = CommonHelper::getMaxfileUploadSize();
+        if ($_FILES['document']['size'] > $maxUploadLimit) {
+            $msg = CommonHelper::replaceStringData(Labels::getLabel('ERR_FILE_SIZE_EXCEED_THAN_LIMIT_{LIMIT}', $this->siteLangId), ['{LIMIT}' => Common::formatSizeUnits($maxUploadLimit)]);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $attachedFile = new AttachedFile();
+        if (false === $attachedFile->validateFile($_FILES['document']['tmp_name'], $_FILES['document']['name'], $this->siteLangId)) {
+            LibHelper::exitWithError($attachedFile->getError(), true);
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS'));
+    }
+
+    public function deliveryStaffRegister()
+    {
+        $post = FatApp::getPostedData();
+
+        if (count($post) < 1) {
+            $msg = Labels::getLabel(
+                'LBL_Invalid_Request',
+                $this->siteLangId
+            );
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $signUpWithPhone = FatApp::getPostedData('signUpWithPhone', FatUtility::VAR_INT, 0);
+        $showNewsLetterCheckBox = true;
+        if (1 === $signUpWithPhone) {
+            $showNewsLetterCheckBox = false;
+            if (false === SmsArchive::canSendSms(SmsTemplate::LOGIN)) {
+                $msg = Labels::getLabel('LBL_Signup_with_phone_not_available', $this->siteLangId);
+                LibHelper::exitWithError($msg, true);
+            }
+        }
+
+        $frm = $this->getDeliveryStaffRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
+
+        $phoneNumber = $post['user_phone'];
+        if (true === MOBILE_APP_API_CALL) {
+            $post['user_id'] = 0;
+        }
+
+        $post = $frm->getFormDataFromArray($post, [], !MOBILE_APP_API_CALL);
+        if ($post === false) {
+            $msg = current($frm->getValidationErrors());
+            LibHelper::exitWithError($msg, true);
+        }
+
+        /* validate phone */
+        $post['signUpWithPhone'] = $signUpWithPhone;
+        $dialCode = FatApp::getPostedData('user_phone_dcode', FatUtility::VAR_STRING, '');
+        $countryIso = FatApp::getPostedData('user_country_iso', FatUtility::VAR_STRING, '');
+        $phoneNumber = isset($post['user_phone']) ? FatUtility::convertToType($post['user_phone'], FatUtility::VAR_STRING) : '';
+
+        if (0 < $signUpWithPhone && (empty($phoneNumber) || empty($dialCode))) {
+            $msg = Labels::getLabel("MSG_INVALID_PHONE_NUMBER", $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $errorMsgKey = '';
+        if (false === CommonHelper::validateDob($post['user_dob'], User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION, $errorMsgKey)) {
+            $msg = Labels::getLabel($errorMsgKey, $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        if (
+            !isset($_FILES['user_documents_upload'])
+            || ((isset($_FILES['user_documents_upload']['name']) && count(array_filter($_FILES['user_documents_upload']['name'])) == 0))
+        ) {
+            $msg = Labels::getLabel('ERR_PLEASE_UPLOAD_ATLEAST_ONE_FILE', $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        if (isset($_FILES['user_documents_upload']) && (isset($_FILES['user_documents_upload']['name']) && count(array_filter($_FILES['user_documents_upload']['name'])) > 0)) {
+            $totalFileSize = array_sum($_FILES['user_documents_upload']['size']);
+            $maxUploadLimit = CommonHelper::getMaxfileUploadSize();
+            if ($totalFileSize > $maxUploadLimit) {
+                $msg = sprintf(Labels::getLabel('ERR_File_size_exceed_than_limit_%s', $this->siteLangId), Common::formatSizeUnits($maxUploadLimit));
+                LibHelper::exitWithError($msg, true);
+            }
+        }
+
+        if (MOBILE_APP_API_CALL == false) {
+            // $frm->expireSecurityToken(FatApp::getPostedData());
+        }
+
+        $userObj = new User();
+
+        $post['user_is_shipping_company'] = applicationConstants::YES;
+        $post['user_preferred_dashboard'] = User::USER_BUYER_DASHBOARD;
+        $post['user_registered_initially_for'] = User::USER_TYPE_SHIPPING_COMPANY;
+        $post['user_phone'] = $phoneNumber;
+        $post['user_phone_dcode'] = $dialCode;
+        $post['verify_phone'] = SmsArchive::canSendSms(SmsTemplate::LOGIN);
+
+        // $post['user_country_iso'] = $countryIso;
+
+        $post['user_active'] = 0;
+        if (0 === FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION', FatUtility::VAR_INT, 1)) {
+            $post['user_active'] = 1;
+        }
+
+        $post['user_verify'] = 0;
+        $verificationRequired = true;
+        if (0 === FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1)) {
+            $post['user_verify'] = 1;
+            $verificationRequired = false;
+        }
+        $post['files'] = $_FILES;
+
+        if (!$userObj->saveUserData($post)) {
+            $msg = $userObj->getError();
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $userObj->notifyAdminRegistration($post, $this->siteLangId);
+
+        $userId = $userObj->getMainTableRecordId();
+
+        if (!empty($countryIso)) {
+            $userObj->updateUserMeta('user_country_iso', $countryIso);
+        }
+
+        //Send notification to admin
+        $notificationData = array(
+            'notification_record_type' => Notification::TYPE_USER,
+            'notification_record_id' => $userId,
+            'notification_user_id' => $userId,
+            'notification_label_key' => Notification::NEW_USER_REGISTERATION_NOTIFICATION,
+            'notification_added_on' => date('Y-m-d H:i:s'),
+        );
+        Notification::saveNotifications($notificationData);
+
+        $msg = '';
+        $approvalRequired = FatApp::getConfig('CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', FatUtility::VAR_INT, 1);
+        $data = array();
+        if (true === $verificationRequired && 1 == $approvalRequired) {
+            if ($signUpWithPhone == 1) {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_AND_SENT_FOR_APPROVAL._PLEASE_VERIFY_YOUR_PHONE',
+                    $this->siteLangId
+                );
+                $data = array(
+                    'data' => array(
+                        'userId' => $userObj->getMainTableRecordId()
+                    )
+                );
+            } else {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_SENT_FOR_APPROVAL_AND_ALSO_PLEASE_VERIFY_YOUR_EMAIL',
+                    $this->siteLangId
+                );
+            }
+        } elseif (1 == $approvalRequired) {
+            if ($signUpWithPhone == 1) {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_REQUEST_SENT_FOR_APPROVAL',
+                    $this->siteLangId
+                );
+            } else {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_REQUEST_SENT_FOR_APPROVAL',
+                    $this->siteLangId
+                );
+            }
+        } elseif (true === $verificationRequired) {
+            if ($signUpWithPhone == 1) {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_VERIFY_YOUR_PHONE',
+                    $this->siteLangId
+                );
+                $data = array(
+                    'data' => array(
+                        'userId' => $userObj->getMainTableRecordId()
+                    )
+                );
+            } else {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_VERIFY_YOUR_EMAIL',
+                    $this->siteLangId
+                );
+            }
+        } else {
+            $msg = Labels::getLabel(
+                'LBL_REGISTRATION_SUCCESSFULL',
+                $this->siteLangId
+            );
+        }
+
+        if (0 < $signUpWithPhone && true === $verificationRequired) {
+            $this->otpForm($userId, true);
+        }
+
+        $this->set('msg', $msg);
+        $this->set('status', applicationConstants::SUCCESS);
+        $this->set('redirectUrl', CommonHelper::generateUrl('GuestUser', 'registrationSuccess'));
+        $this->_template->render(false, false, 'json-success.php');
     }
 }

@@ -178,6 +178,7 @@ class MyAppController extends FatController
                     'changeDeliverySlot' => Labels::getLabel('LBL_CHANGE_DELIVERY_SLOT', $this->siteLangId),
                     'overwriteCartItems' => Labels::getLabel('LBL_DO_YOU_WANT_TO_REPLACE_EXISTING_SHOP_ITEMS?', $this->siteLangId),
                     'maxLengthValidator' => CommonHelper::replaceStringData(Labels::getLabel('FRM_USED_{charsTyped}_of_{charsTotal}_CHAR', $this->siteLangId), ["{charsTyped}" => "%charsTyped%", "{charsTotal}" => "%charsTotal%"]), /* Used By Maxlength bootstrap validator. */
+                    'geoLocationNotSupported' => Labels::getLabel('FRM_GEO_LOCATION_NOT_SUPPORTED', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);

@@ -80,7 +80,7 @@ $(function () {
 		fcom.updateWithAjax(fcom.makeUrl('Cart', 'applyPromoCode'), data, function (res) {
 			fcom.removeLoader();
 			fcom.closeProcessing();
-			listCartProducts();
+			listCartProducts($('input[name="fulfillment_type"]:checked').val());
 			$.ykmodal.close();
 		});
 	};
@@ -102,7 +102,7 @@ $(function () {
 		$("#js-cartFinancialSummary").prepend(fcom.getLoader());
 		fcom.updateWithAjax(fcom.makeUrl('Cart', 'removePromoCode'), '', function (res) {
 			fcom.removeLoader();
-			listCartProducts();
+			listCartProducts($('input[name="fulfillment_type"]:checked').val());
 		});
 	};
 

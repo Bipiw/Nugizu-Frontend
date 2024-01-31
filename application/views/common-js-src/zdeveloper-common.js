@@ -149,12 +149,8 @@ loginPopupOtp = function (userId, getOtpOnly = 0) {
             if ($(".contentBody--js form").hasClass("loginpopup--js")) {
                 formClass = "form.loginpopup--js";
             }
-            $(formClass + " .countdownFld--js, " + formClass + " .resendOtp-js")
-                .parent()
-                .removeClass("d-none");
-            $(
-                formClass + ".otpFieldBlock--js," + formClass + " .countdownFld--js"
-            ).removeClass("d-none");
+            $(formClass + " .countdownFld--js, " + formClass + " .resendOtp-js").parent().removeClass("d-none");
+            $(formClass + ".otpFieldBlock--js," + formClass + " .countdownFld--js").removeClass("d-none");
             startOtpInterval(parent);
         }
     );

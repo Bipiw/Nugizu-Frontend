@@ -101,6 +101,8 @@ class User extends MyAppModel
     public const OTP_FOR_NEW_PHONE_NO = 2;
     public const OTP_FOR_EMAIL = 3;
 
+    public const MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION = 18;
+    /** In years */
 
     public const USER_INFO_ATTR = [
         'user_id',
@@ -591,6 +593,7 @@ class User extends MyAppModel
                     'u.' . static::DB_TBL_PREFIX . 'preferred_dashboard',
                     'u.' . static::DB_TBL_PREFIX . 'registered_initially_for',
                     'u.' . static::DB_TBL_PREFIX . 'parent',
+                    'u.' . static::DB_TBL_PREFIX . 'updated_on',
                     'uc.' . static::DB_TBL_CRED_PREFIX . 'username',
                     'uc.' . static::DB_TBL_CRED_PREFIX . 'email',
                     'uc.' . static::DB_TBL_CRED_PREFIX . 'active',
@@ -1877,6 +1880,7 @@ class User extends MyAppModel
             'user_phone' => $phone,
             'user_type' => $userType,
         );
+        
         $email = new EmailHandler();
         if (!$email->sendNewRegistrationNotification($langId, $data)) {
             $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_NOTIFICATION_EMAIL_TO_ADMIN", $langId);
@@ -2572,6 +2576,7 @@ class User extends MyAppModel
         $db->startTransaction();
 
         $userPhone = array_key_exists('user_phone', $postedData) ? $postedData['user_phone_dcode'] . $postedData['user_phone'] : '';
+        $verifyPhone = array_key_exists('verify_phone', $postedData) ? $postedData['verify_phone'] : true;
 
         if (empty($userPhone) && !filter_var($postedData['user_email'], FILTER_VALIDATE_EMAIL)) {
             $this->error = Labels::getLabel("ERR_Invalid_email_address", $this->commonLangId);
@@ -2582,6 +2587,12 @@ class User extends MyAppModel
 
         if (!$this->validateUserForRegistration($postedData['user_username'], $email, $userPhone)) {
             return false;
+        }
+
+        $files = array();
+        if (isset($postedData['files'])) {
+            $files = $postedData['files'];
+            unset($postedData['files']);
         }
 
         $this->assignValues($postedData);
@@ -2595,6 +2606,18 @@ class User extends MyAppModel
         if (!$this->setLoginCredentials($postedData['user_username'], $email, $password, $postedData['user_active'], $postedData['user_verify'])) {
             $db->rollbackTransaction();
             return false;
+        }
+
+        $userId = $this->getMainTableRecordId();
+
+        if (isset($postedData['user_is_shipping_company']) && $postedData['user_is_shipping_company'] == 1) {
+            if (count($files) > 0) {
+                if ($this->uploadDocuments($userId, $files) === false) {
+                    $db->rollbackTransaction();
+                    $this->error = $this->getError();
+                    return false;
+                }
+            }
         }
 
         if (empty($userPhone) && isset($postedData['user_newsletter_signup']) && $postedData['user_newsletter_signup'] == 1) {
@@ -2619,7 +2642,7 @@ class User extends MyAppModel
                 $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_VERIFICATION_EMAIL", $this->commonLangId);
                 return false;
             }
-        } elseif (!empty($userPhone)) {
+        } elseif (!empty($userPhone) && $verifyPhone) {
             if (!$this->userPhoneVerification($postedData, $this->commonLangId)) {
                 $db->rollbackTransaction();
                 $this->error = !empty($this->error) ? $this->error : Labels::getLabel("ERR_ERROR_IN_SENDING_VERIFICATION_SMS", $this->commonLangId);

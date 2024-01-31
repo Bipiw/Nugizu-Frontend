@@ -519,6 +519,7 @@ var map;
 var marker;
 var geocoder;
 var infowindow;
+var radiusCircle;
 /* Initialize the map. */
 
 function loadMap() {
@@ -570,19 +571,78 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
         title: address,
         draggable: true,
     });
+
+    if ('undefined' != typeof $('#' + elementId).data('autocomplete')) {
+        let autoCompleteEle = $('#' + elementId).data('autocomplete');
+        if (0 < $('#' + autoCompleteEle).length) {
+            var el = document.getElementById(autoCompleteEle);
+            var jautocomplete = new google.maps.places.Autocomplete(el);
+            jautocomplete.addListener('place_changed', function () {
+                marker.setVisible(false);
+
+                const place = jautocomplete.getPlace();
+
+                if (!place.geometry || !place.geometry.location) {
+                    // User entered the name of a Place that was not suggested and
+                    // pressed the Enter key, or the Place Details request failed.
+                    window.alert("No details available for input: '" + place.name + "'");
+                    return;
+                }
+
+                // If the place has a geometry, then present it on a map.
+                if (place.geometry.viewport) {
+                    map.fitBounds(place.geometry.viewport);
+                } else {
+                    map.setCenter(place.geometry.location);
+                    map.setZoom(12);
+                }
+
+                marker.setPosition(place.geometry.location);
+                marker.setVisible(true);
+                geocoder.geocode(
+                    { latLng: marker.getPosition() },
+                    function (results, status) {
+                        if (status == google.maps.GeocoderStatus.OK) {
+                            geocodeSetData(results);
+                        }
+                    }
+                );
+            });
+        }
+    }
+
     google.maps.event.addListener(marker, 'dragend', function () {
         geocoder.geocode(
             { latLng: marker.getPosition() },
             function (results, status) {
                 if (status == google.maps.GeocoderStatus.OK) {
+                    if ('undefined' != typeof radiusCircle && '' != radiusCircle) {
+                        radiusCircle.setMap(null);
+                    }
                     geocodeSetData(results);
                 }
             }
         );
     });
 
+    let radius = $('#' + elementId).data('radius');
+    if ('undefined' != typeof radius && '' != radius) {
+        google.maps.event.addListener(map, 'zoom_changed', function () {
+            radiusCircle.setMap(null);
+            radiusCircle = new google.maps.Circle({
+                strokeColor: "#FF0000",
+                strokeOpacity: 0.8,
+                strokeWeight: 2,
+                fillColor: "#FF0000",
+                fillOpacity: 0.35,
+                map,
+                center: marker.getPosition(),
+                radius: radius,
+            });
+        });
+    }
 
-    if (0 == lat && 0 == lng) {
+    if (0 == lat && 0 == lng && '' != getAddressString()) {
         geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` }, true);
     }
 
@@ -627,12 +687,27 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
             });
     }
 
-    $(document).on('change', '.addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateJs, .addrPostCodeJs, .addrCountryJs', function () {
-        geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` });
-    });
+    if ('undefined' == typeof $('#' + elementId).data('syncFormToMap') || 1 == $('#' + elementId).data('syncFormToMap')) {
+        $(document).on('change', '.addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateJs, .addrPostCodeJs, .addrCountryJs', function () {
+            geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` });
+        });
+    }
+
+    if ('undefined' != typeof radius && '' != radius && ('undefined' == typeof radiusCircle || '' == radiusCircle)) {
+        radiusCircle = new google.maps.Circle({
+            strokeColor: "#FF0000",
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: "#FF0000",
+            fillOpacity: 0.35,
+            map,
+            center: marker.getPosition(),
+            radius: radius,
+        });
+    }
 }
 
-function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly = false) {
+function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly = false, elementId = "map") {
     geocoder.geocode(address, function (results, status) {
         if (status === google.maps.GeocoderStatus.OK) {
             resultsMap.setCenter(results[0].geometry.location);
@@ -651,6 +726,12 @@ function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly
                     document.getElementById('lng').value = marker.getPosition().lng();
                 }
             }
+            let radius = $('#' + elementId).data('radius');
+            if ('undefined' != typeof radius && '' != radius) {
+                google.maps.event.addListener(marker, "dragend", function () {
+                    radiusCircle.setMap(null);
+                });
+            }
 
             google.maps.event.addListener(marker, 'dragend', function () {
                 geocoder.geocode(
@@ -662,6 +743,19 @@ function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly
                     }
                 );
             });
+
+            if ('undefined' != typeof radius && '' != radius) {
+                radiusCircle = new google.maps.Circle({
+                    strokeColor: "#FF0000",
+                    strokeOpacity: 0.8,
+                    strokeWeight: 2,
+                    fillColor: "#FF0000",
+                    fillOpacity: 0.35,
+                    map,
+                    center: marker.getPosition(),
+                    radius: radius,
+                });
+            }
         } else {
             fcom.displayErrorMessage(
                 "Geocode was not successful for the following reason: " + status
@@ -677,13 +771,26 @@ function bytesToSize(bytes) {
     return Math.round(bytes / Math.pow(1024, i), 2) + " " + sizes[i];
 }
 
-function geocodeSetData(results) {
-    if (null == document.getElementById("lat") || null == document.getElementById("lng")) {
-        return false;
-    }
+function geocodeSetData(results, elementId = 'map') {
     document.getElementById("lat").value = marker.getPosition().lat();
     document.getElementById("lng").value = marker.getPosition().lng();
-    if (results[0]) {
+
+    let radius = $('#' + elementId).data('radius');
+    if ('undefined' != typeof radius && '' != radius) {
+        radiusCircle = new google.maps.Circle({
+            strokeColor: "#FF0000",
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: "#FF0000",
+            fillOpacity: 0.35,
+            map,
+            center: marker.getPosition(),
+            radius: radius,
+        });
+    }
+
+    let syncLatLngOnly = $('#' + elementId).data('syncLatlngOnly');
+    if (results[0] && ('undefined' == typeof syncLatLngOnly || 0 == syncLatLngOnly)) {
         infowindow.setContent(results[0].formatted_address);
         infowindow.open(map, marker);
         var address_components = results[0].address_components;
@@ -812,6 +919,105 @@ function geocodeSetData(results) {
         }
     }
 }
+
+function displayGeoAddress(address) {
+    if ('' != marker && 'undefined' != typeof marker) {
+        marker.setPosition(new google.maps.LatLng(address.lat, address.lng));
+    }
+}
+function loadGeoLocation() {
+    if (!CONF_ENABLE_GEO_LOCATION) {
+        return;
+    }
+
+    if (typeof navigator.geolocation == "undefined") {
+        fcom.displayErrorMessage(langLbl.geoLocationNotSupported);
+        return false;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            var lat = position.coords.latitude;
+            var lng = position.coords.longitude;
+            codeLatLng(lat, lng, displayGeoAddress);
+        },
+        function (error) {
+            if (1 == error.code) {
+                fcom.displayErrorMessage(error.message);
+            }
+        }
+    );
+}
+
+
+function initialize() {
+    if (typeof google == "undefined") {
+        return;
+    }
+
+    if ('' != geocoder && 'undefined' != typeof geocoder) {
+        return;
+    }
+
+    geocoder = new google.maps.Geocoder();
+}
+
+function codeLatLng(lat, lng, callback) {
+    initialize();
+    var latlng = new google.maps.LatLng(lat, lng);
+    geocoder.geocode({
+        latLng: latlng,
+    },
+        function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                if (results[1]) {
+                    var lat = results[0]["geometry"]["location"].lat();
+                    var lng = results[0]["geometry"]["location"].lng();
+                    for (var i = 0; i < results[0].address_components.length; i++) {
+                        if (results[0].address_components[i].types[0] == "country") {
+                            var country = results[0].address_components[i].long_name;
+                        }
+                        if (results[0].address_components[i].types[0] == "country") {
+                            var country_code = results[0].address_components[i].short_name;
+                        }
+                        if (
+                            results[0].address_components[i].types[0] ==
+                            "administrative_area_level_1"
+                        ) {
+                            var state_code = results[0].address_components[i].short_name;
+                            var state = results[0].address_components[i].long_name;
+                        }
+                        if (
+                            results[0].address_components[i].types[0] ==
+                            "administrative_area_level_2"
+                        ) {
+                            var city = results[0].address_components[i].long_name;
+                        }
+                        if (results[0].address_components[i].types[0] == "postal_code") {
+                            var postal_code = results[0].address_components[i].long_name;
+                        }
+                    }
+                    var data = {
+                        country: country,
+                        country_code: country_code,
+                        state: state,
+                        state_code: state_code,
+                        city: city,
+                        lat: lat,
+                        lng: lng,
+                        postal_code: postal_code,
+                    };
+                    callback(data);
+                } else {
+                    console.log("Geocoder No results found");
+                }
+            } else {
+                console.log("Geocoder failed due to: " + status);
+            }
+        }
+    );
+}
+
 
 /* Reset result on clear(cross) icon on keyword search field. */
 $(document).on("search", "#quickSearchJs", function () {

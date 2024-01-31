@@ -6,6 +6,10 @@ class CommonHelper extends FatUtility
     private static $_langData = [];
     private static $_currencyData = [];
 
+    public const IN_MILES = 1;
+    public const IN_METERS = 2;
+    public const IN_KILOMETERS = 3;
+
     public static function initCommonVariables($isAdmin = false)
     {
         self::setClassVariables($isAdmin);
@@ -2318,4 +2322,37 @@ class CommonHelper extends FatUtility
         return $times;
     }
 
+    public static function validateDob($dob, $minAgeRestriction = 0, &$errorMessageKey = '')
+    {
+        if (!FatDate::validateDateString($dob)) {
+            $errorMessageKey = 'LBL_INVALID_DATE';
+            return false;
+        }
+
+        if (0 < $minAgeRestriction) {
+            $curDateObj = new DateTime(date('Y-m-d'));
+            $dobObj = new DateTime($dob);
+            $interval = $curDateObj->diff($dobObj);
+
+            if ($minAgeRestriction > $interval->y) {
+                $errorMessageKey = 'MSG_AGE_SHOULD_BE_MORE_THAN_' . $minAgeRestriction . '_YEARS';
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static function getDeliveryRadius(int $term = self::IN_KILOMETERS): float
+    {
+        $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        switch ($term) {
+            case self::IN_METERS:
+                $deliveryRadius *= 1000;
+                break;
+            case self::IN_MILES:
+                $deliveryRadius *= 0.621371;
+                break;
+        }
+        return $deliveryRadius;
+    }
 }

@@ -67,12 +67,8 @@ class ShippingCompanyUsersController extends ListingBaseController
 
         $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
-        $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, current($allowedKeysForSorting));
-        if (!array_key_exists($sortBy, $fields)) {
-            $sortBy = current($allowedKeysForSorting);
-        }
-
-        $sortOrder = applicationConstants::getSortOrder(FatApp::getPostedData('sortOrder', FatUtility::VAR_STRING));
+        $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, 'user_id');
+        $sortOrder = applicationConstants::getSortOrder(FatApp::getPostedData('sortOrder', FatUtility::VAR_STRING, applicationConstants::SORT_DESC), applicationConstants::SORT_DESC);
 
         $searchForm = $this->getSearchForm($fields);
 
@@ -374,7 +370,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fld->requirement->setRequired(true);
 
         $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired(true);
-        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrStateJs']);
+        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrCityJs']);
         $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs']);
 
         switch ($userType) {
@@ -415,7 +411,7 @@ class ShippingCompanyUsersController extends ListingBaseController
             'select_all' => Labels::getLabel('LBL_SELECT_ALL', $this->siteLangId),
             /* 'listSerial' => Labels::getLabel('LBL_SR._NO', $this->siteLangId), */
             'credential_username' => Labels::getLabel('LBL_USERNAME', $this->siteLangId),
-            'user_name' => Labels::getLabel('LBL_NAME', $this->siteLangId),
+            // 'user_name' => Labels::getLabel('LBL_NAME', $this->siteLangId),
             'credential_active' => Labels::getLabel('LBL_STATUS', $this->siteLangId),
             'action' => Labels::getLabel('LBL_ACTION_BUTTONS', $this->siteLangId),
         ];
@@ -429,7 +425,7 @@ class ShippingCompanyUsersController extends ListingBaseController
             'select_all',
             /* 'listSerial', */
             'credential_username',
-            'user_name',
+            // 'user_name',
             'credential_active',
             'action',
         ];

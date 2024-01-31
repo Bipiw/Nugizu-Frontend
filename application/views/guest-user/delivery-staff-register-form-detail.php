@@ -1,0 +1,263 @@
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+
+$frm->setFormTagAttribute('class', 'form form-normal');
+$fld = $frm->getField('btn_submit');
+
+$frm->developerTags['colClassPrefix'] = 'col-lg-12 col-md-12 col-sm-';
+$frm->developerTags['fld_default_col'] = 12;
+// $frm->setFormTagAttribute('action', CommonHelper::generateUrl('GuestUser', 'delivery-staff-register'));
+$frm->setFormTagAttribute('onsubmit', 'registerDeliveryStaff(this); return(false);');
+$fld = $frm->getField('user_documents_upload[]');
+$fld->setFieldTagAttribute('class', 'document_upload documentUploadJs');
+$fld->requirements()->setRequired();
+$fld->developerTags['col'] = 5;
+
+$phoneFld = $frm->getField('user_phone');
+$phoneFld->setFieldTagAttribute('id', 'user_phone');
+
+$fld = $frm->getField('btn_submit');
+$fld->setFieldTagAttribute('class', 'btn btn-brand btn-block');
+
+$countryFld = $frm->getField('user_country_id');
+$countryFld->setFieldTagAttribute('id', 'user_country_id');
+$countryFld->setFieldTagAttribute('onChange', 'getCountryStates(this.value, 0,\'#user_state_id\')');
+
+$stateFld = $frm->getField('user_state_id');
+$stateFld->setFieldTagAttribute('id', 'user_state_id');
+
+$stateFld = $frm->getField('user_dob');
+$stateFld->setFieldTagAttribute('class', 'calendar');
+
+?>
+
+<?php echo $frm->getFormTag();  ?>
+<div class="row gx-2">
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_name'); ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_username'); ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php if (0 == $signUpWithPhone) { ?>
+    <div class="row gx-2 ">
+        <div class="col-md-12">
+            <div class="field-set">
+                <div class="field-wraper">
+                    <div class="field_cover"><?php echo $frm->getFieldHtml('user_email'); ?></div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php } ?>
+<div class="row gx-2 ">
+    <div class="col-md-5">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_dob'); ?></div>
+                <span class="form-text text-muted">
+                    <?php
+                    echo CommonHelper::replaceStringData(Labels::getLabel('LBL_MUST_BE_OLDER_THAN_{YEARS}_YEARS.', $siteLangId), ['{YEARS}' => User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION]);
+                    ?>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_phone'); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php if (0 == $signUpWithPhone) { ?>
+    <div class="row gx-2">
+        <div class="col-md-6">
+            <div class="field-set">
+                <div class="field-wraper">
+                    <div class="field_cover"><?php echo $frm->getFieldHtml('user_password'); ?></div>
+                    <span class="form-text text-muted">
+                        <?php echo sprintf(Labels::getLabel('LBL_Example_password', $siteLangId), 'User@1234') ?>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="field-set">
+                <div class="field-wraper">
+                    <div class="field_cover"><?php echo $frm->getFieldHtml('password1'); ?></div>
+                    <span class="form-text text-muted">
+                        <?php echo Labels::getLabel('LBL_NOTE:_LEADING_AND_TRAILING_SPACES_ARE_NOT_ALLOWED_&_WILL_BE_REMOVED_AUTOMATICALLY.', $siteLangId); ?>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php } ?>
+<div class="row">
+    <div class="col-md-12">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_order_tracking_url'); ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_country_id'); ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_state_id'); ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_city'); ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('user_zip'); ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-9">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover" id="first_document"><?php echo $frm->getFieldHtml('user_documents_upload[]'); ?></div>
+                <span class="form-text text-muted">
+                    <?php echo Labels::getLabel('LBL_NOTE:_UPLOAD_YOUR_VEHICLE_REGISTRATION_AND_DRIVING_LICENSE.', $siteLangId); ?>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover"><?php echo $frm->getFieldHtml('add_remove_document'); ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <label class="checkbox">
+                <?php
+                $fld = $frm->getFieldHTML('agree');
+                $fld = str_replace("<label >", "", $fld);
+                $fld = str_replace("</label>", "", $fld);
+                echo $fld;
+                ?>
+
+                <?php
+                $terms = Labels::getLabel('LBL_Terms_Conditions', $siteLangId);
+                if ($cpageId > 0) {
+                    $terms = "<a target='_blank' href='" . CommonHelper::generateUrl('Cms', 'view', array($cpageId)) . "'>" . Labels::getLabel('LBL_Terms_Conditions', $siteLangId) . '</a>';
+                }
+                echo sprintf(
+                    Labels::getLabel('LBL_I_agree_to_the_terms_conditions', $siteLangId),
+                    $terms
+                ) ?>
+            </label>
+        </div>
+        <div>
+            <?php
+            if (!empty(FatApp::getAction()) && (FatApp::getAction() != 'deliveryStaffRegistrationForm' && FatApp::getAction() != 'deliveryStaffRegister')) {
+            ?>
+                <?php if ($frm->getField('user_newsletter_signup')) { ?>
+
+                    <label class="checkbox">
+                        <?php
+                        $fld = $frm->getFieldHTML('user_newsletter_signup');
+                        $fld = str_replace("<label >", "", $fld);
+                        $fld = str_replace("</label>", "", $fld);
+                        echo $fld;
+                        ?>
+
+                    </label>
+            <?php }
+            }
+            if ($frm->getField('isCheckOutPage')) {
+                echo $frm->getFieldHTML('isCheckOutPage');
+            } ?>
+        </div>
+    </div>
+</div>
+<div class="row gx-2 ">
+    <div class="col-md-12">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php
+                    echo $frm->getFieldHTML('user_id'), $frm->getFieldHTML('btn_submit');
+                    if (isset($signUpWithPhone) && 1 == $signUpWithPhone) {
+                        echo $frm->getFieldHTML('signUpWithPhone');
+                    }
+                    echo $frm->getFieldHtml('fatpostsectkn');
+                    ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php
+echo $frm->getFieldHtml('user_lat');
+echo $frm->getFieldHtml('user_lng');
+echo '</form>' . $frm->getExternalJS(); ?>
+
+
+<div class="">
+    <h6><?php echo Labels::getLabel('LBL_DON’T_HAVE_AN_ACCOUNT?', $siteLangId); ?></h6>
+    <div class="more-links">
+        <?php if (isset($signUpWithPhone) && true === $canSignUpWithPhone) {
+            if (0 == $signUpWithPhone) { ?>
+                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithPhone()"><?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?></a>
+            <?php } else { ?>
+                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithEmail()"><?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?></a>
+            <?php } ?>
+        <?php } ?>
+
+        <a class="link-underline loginRegBtn--js" href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
+            <?php echo Labels::getLabel('LBL_SIGN_IN_NOW', $siteLangId); ?>
+        </a>
+    </div>
+</div>
+<script>
+    getCountryStates($('.addrCountryJs').val(), 0, '#user_state_id');
+</script>
