@@ -666,6 +666,10 @@ function displayGeoAddress(address) {
 		$("#ga-autoComplete-header").val(address);
 		$(".geo-location-selected").text(address);
 	}
+
+	if ('' != marker && 'undefined' != typeof marker) {
+		marker.setPosition(new google.maps.LatLng(address.lat, address.lng));
+	}
 }
 
 function googleAddressAutocomplete(

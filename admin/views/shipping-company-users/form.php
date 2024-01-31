@@ -37,7 +37,7 @@ if (count($attachedFiles) > 0) {
 $formTitle = Labels::getLabel('LBL_SHIPPING_COMPANY_USER_SETUP', $siteLangId);
 
 if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-    $frm->addHtml('', 'g-map', $this->includeTemplate('shipping-company-users/map.php', [], false, true));
+    $frm->addHtml('', 'g-map', $this->includeTemplate('shipping-company-users/map.php', ['autoCompleteField' => true, 'siteLangId' => $siteLangId], false, true));
     $fld = $frm->getField('g-map');
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 }
@@ -64,11 +64,4 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         var htm = '<div class="col-md-' + fileDv + ' documentElementJs"><div class="form-group"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="btn btn-brand removeDocumentJs" type="button"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#delete"></use></svg></button></div></div></div>';
         $(htm).insertAfter('.documentElementsJs');
     };
-    /* select2('user_parent', fcom.makeUrl('Users', 'autoComplete'), {
-                    joinShop: 1,
-                    user_is_supplier: 1,
-                    langId
-                }, function(e) {
-                    // getShippingProfileOptions(e.params.args.data.id)
-                }); */
 </script>
