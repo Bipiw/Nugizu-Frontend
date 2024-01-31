@@ -8,17 +8,24 @@ if (count($attachedFiles) > 0) { ?>
                     $i = 0;
                     foreach ($attachedFiles as $val) {
                         $i++;
-                    ?>
+                        ?>
                         <li class="uploaded-media-item file_<?php echo $i; ?>">
                             <div class="uploaded-file">
-                                <span class="form-text text-muted"> <?php echo $val['afile_name']; ?></span>
-                                <a class="btn-close text-reset file-remove" href="javascript:void(0)" onclick="removeAttachment('<?php echo $val['afile_id']; ?>', '<?php echo $i; ?>')"></a>
-                                <a class="uploaded-file-download" href='<?php echo UrlHelper::generateUrl('ShippingCompanyUsers', 'downloadAttachment', array($val['afile_id'])); ?>'>
+                                <span class="uploaded-file-title">
+                                    <?php echo $val['afile_name']; ?>
+                                </span>
+                                <a class="uploaded-file-download"
+                                    href='<?php echo UrlHelper::generateUrl('ShippingCompanyUsers', 'downloadAttachment', array($val['afile_id'])); ?>'>
                                     <svg class="svg" width="18" height="18">
-                                        <use xlink:href=" <?php echo CONF_WEBROOT_URL ?>images/retina/sprite-actions.svg#download">
+                                        <use
+                                            xlink:href=" <?php echo CONF_WEBROOT_URL ?>images/retina/sprite-actions.svg#download">
                                         </use>
                                     </svg>
                                 </a>
+                                <a class="btn-close text-reset file-remove" href="javascript:void(0)"
+                                    onclick="removeAttachment('<?php echo $val['afile_id']; ?>', '<?php echo $i; ?>')">
+                                </a>
+
                             </div>
                         </li>
                     <?php }

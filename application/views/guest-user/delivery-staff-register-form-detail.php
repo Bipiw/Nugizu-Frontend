@@ -30,19 +30,23 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
 
 ?>
 
-<?php echo $frm->getFormTag();  ?>
+<?php echo $frm->getFormTag(); ?>
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_name'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_name'); ?>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_username'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_username'); ?>
+                </div>
             </div>
         </div>
     </div>
@@ -52,17 +56,21 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         <div class="col-md-12">
             <div class="field-set">
                 <div class="field-wraper">
-                    <div class="field_cover"><?php echo $frm->getFieldHtml('user_email'); ?></div>
+                    <div class="field_cover">
+                        <?php echo $frm->getFieldHtml('user_email'); ?>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 <?php } ?>
-<div class="row gx-2 ">
+<div class="row gx-2">
     <div class="col-md-5">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_dob'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_dob'); ?>
+                </div>
                 <span class="form-text text-muted">
                     <?php
                     echo CommonHelper::replaceStringData(Labels::getLabel('LBL_MUST_BE_OLDER_THAN_{YEARS}_YEARS.', $siteLangId), ['{YEARS}' => User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION]);
@@ -86,7 +94,9 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         <div class="col-md-6">
             <div class="field-set">
                 <div class="field-wraper">
-                    <div class="field_cover"><?php echo $frm->getFieldHtml('user_password'); ?></div>
+                    <div class="field_cover">
+                        <?php echo $frm->getFieldHtml('user_password'); ?>
+                    </div>
                     <span class="form-text text-muted">
                         <?php echo sprintf(Labels::getLabel('LBL_Example_password', $siteLangId), 'User@1234') ?>
                     </span>
@@ -96,7 +106,9 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         <div class="col-md-6">
             <div class="field-set">
                 <div class="field-wraper">
-                    <div class="field_cover"><?php echo $frm->getFieldHtml('password1'); ?></div>
+                    <div class="field_cover">
+                        <?php echo $frm->getFieldHtml('password1'); ?>
+                    </div>
                     <span class="form-text text-muted">
                         <?php echo Labels::getLabel('LBL_NOTE:_LEADING_AND_TRAILING_SPACES_ARE_NOT_ALLOWED_&_WILL_BE_REMOVED_AUTOMATICALLY.', $siteLangId); ?>
                     </span>
@@ -105,61 +117,75 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         </div>
     </div>
 <?php } ?>
-<div class="row">
+<div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_order_tracking_url'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_order_tracking_url'); ?>
+                </div>
             </div>
         </div>
     </div>
 </div>
-<div class="row">
+<div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_address1'); ?>
+                </div>
             </div>
         </div>
     </div>
 </div>
-<div class="row">
+<div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_country_id'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_country_id'); ?>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_state_id'); ?></div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6">
-        <div class="field-set">
-            <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_city'); ?></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="field-set">
-            <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_zip'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_state_id'); ?>
+                </div>
             </div>
         </div>
     </div>
 </div>
-<div class="row">
+<div class="row gx-2">
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_city'); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_zip'); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row gx-2">
     <div class="col-md-9">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover" id="first_document"><?php echo $frm->getFieldHtml('user_documents_upload[]'); ?></div>
+                <div class="field_cover" id="first_document">
+                    <?php echo $frm->getFieldHtml('user_documents_upload[]'); ?>
+                </div>
                 <span class="form-text text-muted">
                     <?php echo Labels::getLabel('LBL_NOTE:_UPLOAD_YOUR_VEHICLE_REGISTRATION_AND_DRIVING_LICENSE.', $siteLangId); ?>
                 </span>
@@ -169,12 +195,14 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     <div class="col-md-3">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('add_remove_document'); ?></div>
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('add_remove_document'); ?>
+                </div>
             </div>
         </div>
     </div>
 </div>
-<div class="row">
+<div class="row gx-2">
     <div class="col-md-12">
         <div class="form-group">
             <label class="checkbox">
@@ -199,7 +227,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         <div>
             <?php
             if (!empty(FatApp::getAction()) && (FatApp::getAction() != 'deliveryStaffRegistrationForm' && FatApp::getAction() != 'deliveryStaffRegister')) {
-            ?>
+                ?>
                 <?php if ($frm->getField('user_newsletter_signup')) { ?>
 
                     <label class="checkbox">
@@ -211,7 +239,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
                         ?>
 
                     </label>
-            <?php }
+                <?php }
             }
             if ($frm->getField('isCheckOutPage')) {
                 echo $frm->getFieldHTML('isCheckOutPage');
@@ -219,7 +247,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         </div>
     </div>
 </div>
-<div class="row gx-2 ">
+<div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
             <div class="field-wraper">
@@ -242,18 +270,25 @@ echo $frm->getFieldHtml('user_lng');
 echo '</form>' . $frm->getExternalJS(); ?>
 
 
-<div class="">
-    <h6><?php echo Labels::getLabel('LBL_DON’T_HAVE_AN_ACCOUNT?', $siteLangId); ?></h6>
+<div class="map-end-foot">
+    <h6>
+        <?php echo Labels::getLabel('LBL_DON’T_HAVE_AN_ACCOUNT?', $siteLangId); ?>
+    </h6>
     <div class="more-links">
         <?php if (isset($signUpWithPhone) && true === $canSignUpWithPhone) {
             if (0 == $signUpWithPhone) { ?>
-                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithPhone()"><?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?></a>
+                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithPhone()">
+                    <?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?>
+                </a>
             <?php } else { ?>
-                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithEmail()"><?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?></a>
+                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithEmail()">
+                    <?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?>
+                </a>
             <?php } ?>
         <?php } ?>
 
-        <a class="link-underline loginRegBtn--js" href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
+        <a class="link-underline loginRegBtn--js"
+            href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
             <?php echo Labels::getLabel('LBL_SIGN_IN_NOW', $siteLangId); ?>
         </a>
     </div>

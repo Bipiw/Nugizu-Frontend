@@ -190,13 +190,10 @@ $input-border-focus: #000;
 
     &[type="file"] {
       @include input;
-      width: auto;
+      height: calc(#{$input-height} - 2px);
       overflow: hidden;
-    }
-
-    &[type="file"] {
-      height: auto;
       width: 100%;
+      padding-#{$start-direction}: 0;
     }
 
     &.field--calender,
