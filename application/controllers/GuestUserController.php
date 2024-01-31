@@ -244,6 +244,9 @@ class GuestUserController extends MyAppController
                 case User::USER_TYPE_ADVERTISER:
                     $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
                     break;
+                case User::USER_TYPE_DELIVERY_STAFF:
+                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
+                    break;
             }
         }
 
@@ -1599,7 +1602,6 @@ class GuestUserController extends MyAppController
         $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired(true);
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrCityJs', 'placeholder' => Labels::getLabel('FRM_CITY', $this->siteLangId)]);
         $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
-        $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url', '', ['placeholder' => Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId)]);
 
         $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
@@ -1744,8 +1746,8 @@ class GuestUserController extends MyAppController
         $userObj = new User();
 
         $post['user_is_shipping_company'] = applicationConstants::YES;
-        $post['user_preferred_dashboard'] = User::USER_BUYER_DASHBOARD;
-        $post['user_registered_initially_for'] = User::USER_TYPE_SHIPPING_COMPANY;
+        $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
+        $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
         $post['user_phone'] = $phoneNumber;
         $post['user_phone_dcode'] = $dialCode;
         $post['verify_phone'] = SmsArchive::canSendSms(SmsTemplate::LOGIN);

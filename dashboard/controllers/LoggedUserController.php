@@ -65,6 +65,9 @@ class LoggedUserController extends DashboardBaseController
                 case User::USER_TYPE_ADVERTISER:
                     $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
                     break;
+                case User::USER_TYPE_DELIVERY_STAFF:
+                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
+                    break;
             }
         }
 

@@ -224,7 +224,7 @@ class EmailHandler extends FatModel
             $tpl = 'new_affiliate_registration_admin';
         }
         $userType = $d['user_type'] ?? '';
-        if (User::USER_TYPE_SHIPPING_COMPANY == $userType) {
+        if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
             $userType = Labels::getLabel('LBL_DELIVERY_STAFF', $langId);
         } else {
             $userType = User::getUserTypesArr($langId)[$userType] ?? '';

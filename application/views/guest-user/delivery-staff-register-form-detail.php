@@ -109,15 +109,6 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     <div class="col-md-12">
         <div class="field-set">
             <div class="field-wraper">
-                <div class="field_cover"><?php echo $frm->getFieldHtml('user_order_tracking_url'); ?></div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-12">
-        <div class="field-set">
-            <div class="field-wraper">
                 <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
             </div>
         </div>
@@ -243,7 +234,7 @@ echo '</form>' . $frm->getExternalJS(); ?>
 
 
 <div class="">
-    <h6><?php echo Labels::getLabel('LBL_DON’T_HAVE_AN_ACCOUNT?', $siteLangId); ?></h6>
+    <h6><?php echo Labels::getLabel('LBL_ALREADY_HAVE_AN_ACCOUNT?', $siteLangId); ?></h6>
     <div class="more-links">
         <?php if (isset($signUpWithPhone) && true === $canSignUpWithPhone) {
             if (0 == $signUpWithPhone) { ?>

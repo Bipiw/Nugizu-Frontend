@@ -19,8 +19,12 @@ if (UserAuthentication::isUserLogged()) {
         $userActiveTab = true;
         $dashboardUrl = UrlHelper::generateUrl('Affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
         $dashboardOrgUrl = UrlHelper::generateUrl('Affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false);
+    } elseif (User::canViewDeliveryStaffTab()  && (isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) && $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] == 'SC')) {
+        $userActiveTab = true;
+        $dashboardUrl = UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
+        $dashboardOrgUrl = UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false);
     }
-    if (!$userActiveTab) {        
+    if (!$userActiveTab) {
         $dashboardUrl = UrlHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
         $dashboardOrgUrl = UrlHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false);
     }

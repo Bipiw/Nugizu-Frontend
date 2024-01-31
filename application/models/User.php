@@ -67,12 +67,13 @@ class User extends MyAppModel
     public const USER_SELLER_DASHBOARD = 2;
     public const USER_AFFILIATE_DASHBOARD = 3;
     public const USER_ADVERTISER_DASHBOARD = 4;
+    public const USER_DELIVERY_STAFF_DASHBOARD = 5;
 
     public const USER_TYPE_BUYER = 1;
     public const USER_TYPE_SELLER = 2;
     public const USER_TYPE_AFFILIATE = 3;
     public const USER_TYPE_ADVERTISER = 4;
-    public const USER_TYPE_SHIPPING_COMPANY = 5;
+    public const USER_TYPE_DELIVERY_STAFF = 5;
     public const USER_TYPE_BUYER_SELLER = 6;
     public const USER_TYPE_SUB_USER = 7;
 
@@ -294,7 +295,7 @@ class User extends MyAppModel
 
     public static function isSigningUpDeliveryStaff()
     {
-        return (static::USER_TYPE_SHIPPING_COMPANY == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
+        return (static::USER_TYPE_DELIVERY_STAFF == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
     }
 
     public static function getUserMeta($userId, $key = '')
@@ -504,6 +505,7 @@ class User extends MyAppModel
             static::USER_SELLER_DASHBOARD => Labels::getLabel('LBL_Seller', $langId),
             static::USER_ADVERTISER_DASHBOARD => Labels::getLabel('LBL_Advertiser', $langId),
             static::USER_AFFILIATE_DASHBOARD => Labels::getLabel('LBL_Affiliate', $langId),
+            static::USER_DELIVERY_STAFF_DASHBOARD => Labels::getLabel('LBL_DELIVERY_STAFF', $langId),
         );
         return $arr;
     }
@@ -523,8 +525,8 @@ class User extends MyAppModel
             case User::USER_AFFILIATE_DASHBOARD:
                 return UrlHelper::generateFullUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
                 break;
-            case User::USER_TYPE_SHIPPING_COMPANY:
-                return UrlHelper::generateFullUrl('ShippingUser', '', [], CONF_WEBROOT_DASHBOARD);
+            case User::USER_DELIVERY_STAFF_DASHBOARD:
+                return UrlHelper::generateFullUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD);
                 break;
         }
         return UrlHelper::generateFullUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);

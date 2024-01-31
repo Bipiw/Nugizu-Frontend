@@ -401,11 +401,11 @@ class UserAuthentication extends FatModel
             return false;
         }
 
-        if ($row['user_is_shipping_company'] == applicationConstants::YES) {
+        /* if ($row['user_is_shipping_company'] == applicationConstants::YES) {
             $this->logFailedAttempt($ip, $username);
             $this->error = Labels::getLabel('ERR_Shipping_user_are_not_allowed_to_login', $this->commonLangId);
             return false;
-        }
+        } */
 
         if (!$isAdmin) {
             if ($row['credential_verified'] != applicationConstants::YES) {
