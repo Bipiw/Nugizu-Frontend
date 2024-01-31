@@ -1712,4 +1712,17 @@ class ProductCategory extends MyAppModel
         }
         return true;
     }
+
+    public function getAttributes(int $langId): array
+    {
+        $srch = AttrGroupAttribute::getSearchObject();
+        $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT JOIN', 'lang.attrlang_attr_id = ' . AttrGroupAttribute::DB_TBL_PREFIX . 'id AND attrlang_lang_id = ' . $langId, 'lang');
+        $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT JOIN', 'attr_attrgrp_id = ' . AttributeGroup::DB_TBL_PREFIX . 'id');
+        $srch->joinTable(AttributeGroup::DB_TBL . '_lang', 'LEFT JOIN', AttributeGroup::DB_TBL_PREFIX . 'id= attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $this->mainTableRecordId);
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'active', '=', applicationConstants::ACTIVE);
+        $srch->addOrder(AttrGroupAttribute::DB_TBL_PREFIX . 'display_order');
+        $srch->addMultipleFields(array('attrgrp.*', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_postfix', 'IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name', 'attr_options'));
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
 }

@@ -52,7 +52,7 @@ class ProductCategoriesController extends ListingBaseController
         $records = (array) $prodCat->getCategories(true, true);
         $this->set("arrListing", $records);
 
-        $this->_template->addJs(array('js/select2.js', 'js/jquery-sortable-lists.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js', 'js/cropper.js', 'js/cropper-main.js', 'product-categories/page-js/add-media.js', 'product-categories/page-js/saveCategoryRecord.js'));
+        $this->_template->addJs(array('js/select2.js', 'js/jquery-sortable-lists.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js', 'js/cropper.js', 'js/cropper-main.js', 'product-categories/page-js/add-media.js', 'product-categories/page-js/add-custom-field.js', 'product-categories/page-js/saveCategoryRecord.js'));
         $this->_template->addCss(array('css/select2.min.css', 'css/cropper.css', 'css/tagify.min.css'));
 
         $this->_template->render();
@@ -832,5 +832,89 @@ class ProductCategoriesController extends ListingBaseController
             );
         }
         die(json_encode($json));
+    }
+
+    public function getAttributes()
+    {
+        $post = FatApp::getPostedData();
+        $prodCatId = FatUtility::int($post['catId']);
+
+        if (1 > $prodCatId) {
+            Message::addErrorMessage(Labels::getLabel('MSG_INVALID_REQUEST', $this->siteLangId));
+            FatUtility::dieJsonError(Message::getHtml());
+        }
+
+        $prodCatObj = new ProductCategory($prodCatId);
+        $attributes = $prodCatObj->getAttributes($this->siteLangId);
+
+        $attributesArr = [];
+
+        foreach($attributes as $val) {
+            $grp = (!empty($val['attrgrp_name']))?$val['attrgrp_name']:'others';
+            $attributesArr[$grp][] = $val;
+        }
+
+        $this->set('frm', $this->getForm());
+        $this->set('recordId', $prodCatId);
+        $this->set('attributes', $attributesArr);
+        $this->set('postedData', $post);
+        $this->set('languages', Language::getAllNames());
+        $this->set('adminLangId', $this->siteLangId);
+        $this->set('attrTypes', AttrGroupAttribute::getAllAttributeTypeArr($this->siteLangId));
+        $this->_template->render(false, false);
+    }
+
+    private function getForm()
+    {
+        $this->objPrivilege->canEditProductCategories();
+        //$siteDefaultLangId = FatApp::getConfig('conf_default_site_lang', FatUtility::VAR_INT, 1);
+        $yesNoArr = applicationConstants::getYesNoArr($this->siteLangId);
+        $attrTypes = AttrGroupAttribute::getNumericTypeArr($this->siteLangId) + AttrGroupAttribute::getTextualTypeArr($this->siteLangId);
+
+        $languages = Language::getAllNames();
+        unset($languages[$this->siteLangId]);
+
+        $frm = new Form('frmAttr', array('id' => 'frmAttr'));
+
+        $frm->addRequiredField(Labels::getLabel('LBL_Field_Name', $this->siteLangId), 'attr_name[' . $this->siteLangId . ']');
+        $fldType = $frm->addSelectBox(Labels::getLabel('LBL_Field_type', $this->siteLangId), 'attr_type', $attrTypes, '', array(), '');
+
+        $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $this->siteLangId . ']');
+        $fld->htmlAfterField = Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO', $this->siteLangId);
+        $optionDataFldReqObj = new FormFieldRequirement('attr_options[' . $this->siteLangId . ']', Labels::getLabel('LBL_Option_Data', $this->siteLangId));
+        $optionDataFldReqObj->setRequired(true);
+
+        $optionDataFldUnReqObj = new FormFieldRequirement('attr_options[' . $this->siteLangId . ']', Labels::getLabel('LBL_Option_Data', $this->siteLangId));
+        $optionDataFldUnReqObj->setRequired(false);
+
+        $fldType->requirements()->addOnChangerequirementUpdate(AttrGroupAttribute::ATTRTYPE_SELECT_BOX, 'eq', 'attr_options[' . $this->siteLangId . ']', $optionDataFldReqObj);
+        $fldType->requirements()->addOnChangerequirementUpdate(AttrGroupAttribute::ATTRTYPE_CHECKBOXES, 'eq', 'attr_options[' . $this->siteLangId . ']', $optionDataFldReqObj);
+        $fldType->requirements()->addOnChangerequirementUpdate(AttrGroupAttribute::ATTRTYPE_SELECT_BOX, 'ne', 'attr_options[' . $this->siteLangId . ']', $optionDataFldUnReqObj);
+        $fldType->requirements()->addOnChangerequirementUpdate(AttrGroupAttribute::ATTRTYPE_CHECKBOXES, 'ne', 'attr_options[' . $this->siteLangId . ']', $optionDataFldUnReqObj);
+
+        $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $this->siteLangId . ']');
+        $frm->addTextBox(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $this->siteLangId . ']');
+        $frm->addSelectBox(Labels::getLabel('LBL_Display_in_filter', $this->siteLangId), 'attr_display_in_filter', $yesNoArr);
+		
+		$frm->addSelectBox(Labels::getLabel('LBL_Display_with_Product_Listing', $this->siteLangId), 'attr_display_in_listing', $yesNoArr);
+		
+        $frm->addHiddenField('', 'attr_prodcat_id');
+        $frm->addHiddenField('', 'attr_attrgrp_id');
+        $frm->addHiddenField('', 'attr_id');
+        $frm->addHiddenField('', 'lang_id', $this->siteLangId);
+
+        foreach ($languages as $key => $language) {
+            $frm->addTextBox(Labels::getLabel('LBL_Field_Name', $key), 'attr_name[' . $key . ']');
+
+            $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $key), 'attr_options[' . $key . ']');
+            $fld->htmlAfterField = Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $key) . '<br />' . Labels::getLabel('LBL_Yes:', $key) . '<br />' . Labels::getLabel('LBL_NO:', $key);
+
+            $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $key), 'attr_postfix[' . $key . ']');
+            $frm->addTextBox(Labels::getLabel('LBL_Field_Group_Name', $key), 'attrgrp_name[' . $key . ']');
+        }
+
+        //$frm->addSubmitButton('', 'btn_submit', Labels::getLabel('LBL_Save', $this->siteLangId));
+        //$frm->addButton('', 'btn_discard', Labels::getLabel('LBL_Clear', $this->siteLangId));
+        return $frm;
     }
 }

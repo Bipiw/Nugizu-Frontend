@@ -10,6 +10,15 @@ $otherButtons = [
         ],
         'label' => Labels::getLabel('LBL_MEDIA', $siteLangId),
         'isActive' => false
+    ],
+    [
+        'attr' => [
+            'href' => 'javascript:void(0)',
+            'onclick' => 'catCustomFieldForm(' . $recordId . ')',
+            'title' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
+        ],
+        'label' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
+        'isActive' => false
     ]
 ]; 
 

@@ -13,3 +13,18 @@ INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 ALTER TABLE `tbl_upc_codes` ADD INDEX(`upc_code`);
 ALTER TABLE `tbl_upc_codes` ADD INDEX(`upc_product_id`);
+
+/*************************/
+
+ALTER TABLE `tbl_attribute_groups` CHANGE `attrgrp_name` `attrgrp_identifier` VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL;
+
+CREATE TABLE `tbl_attribute_groups_lang` (
+  `attrgrplang_attrgrp_id` int(10) NOT NULL,
+  `attrgrplang_lang_id` int(10) NOT NULL,
+  `attrgrp_name` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+ALTER TABLE `tbl_attribute_groups_lang`
+  ADD PRIMARY KEY (`attrgrplang_attrgrp_id`,`attrgrplang_lang_id`);
+
+ALTER TABLE `tbl_attribute_group_attributes` ADD `attr_prodcat_id` INT(11) NOT NULL AFTER `attr_id`, ADD `attr_active` INT NOT NULL DEFAULT '1' AFTER `attr_fld_name`, ADD `attr_display_in_filter` INT NOT NULL DEFAULT '0' AFTER `attr_active`, ADD `attr_display_in_listing` TINYINT(4) NOT NULL AFTER `attr_display_in_filter`;

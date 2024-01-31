@@ -4,11 +4,14 @@ class AttrGroupAttribute extends MyAppModel
 {
     public const DB_TBL = 'tbl_attribute_group_attributes';
     public const DB_TBL_PREFIX = 'attr_';
+    public const DB_TBL_LANG = 'tbl_attribute_group_attributes_lang';
+    public const DB_TBL_LANG_PREFIX = 'attrlang_';
 
     public const ATTRTYPE_NUMBER = 1;
     public const ATTRTYPE_DECIMAL = 2;
     public const ATTRTYPE_SELECT_BOX = 3;
     public const ATTRTYPE_TEXT = 4;
+    public const ATTRTYPE_CHECKBOXES = 5;
 
     public const MAX_NUMERIC_ATTRIBUTE_ROWS = 30; /*Do not play with value of this variable, unless you have not known about this */
     public const MAX_TEXTUAL_ATTRIBUTE_ROWS = 40; /*Do not play with value of this variable, unless you have not known about this */
@@ -109,5 +112,33 @@ class AttrGroupAttribute extends MyAppModel
             $records = $this->db->fetchAll($rs);
         }
         return $records;
+    }
+
+    public static function getNumericTypeArr(int $langId): array
+    {
+        if ($langId == 0) {
+            trigger_error(Labels::getLabel('MSG_Language_Id_not_specified.', $langId), E_USER_ERROR);
+        }
+        return array(
+            static::ATTRTYPE_NUMBER => Labels::getLabel('LBL_Number', $langId),
+            static::ATTRTYPE_DECIMAL => Labels::getLabel('LBL_Decimal', $langId),
+            static::ATTRTYPE_SELECT_BOX => Labels::getLabel('LBL_(Drop_Down)_Select_Box', $langId),
+            static::ATTRTYPE_CHECKBOXES => Labels::getLabel('LBL_Checkboxes', $langId),
+        );
+    }
+
+    public static function getTextualTypeArr(int $langId): array
+    {
+        if ($langId == 0) {
+            trigger_error(Labels::getLabel('MSG_Language_Id_not_specified.', $langId), E_USER_ERROR);
+        }
+        return array(
+            static::ATTRTYPE_TEXT => Labels::getLabel('LBL_Text', $langId),
+        );
+    }
+
+    public static function getAllAttributeTypeArr(int $langId): array
+    {
+        return SELF::getNumericTypeArr($langId) + SELF::getTextualTypeArr($langId);
     }
 }
