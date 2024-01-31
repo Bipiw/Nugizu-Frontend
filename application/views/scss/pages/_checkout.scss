@@ -1192,3 +1192,18 @@
   margin: 0;
   font-size: 0.85rem;
 }
+
+//shipping-comments
+
+.shipping-comments {
+  margin-bottom: 1rem;
+  .btn-dropdown {
+    background-color: transparent;
+    border: none;
+    font-weight: $font-weight-bold;
+    padding-#{$start-direction}: 0;
+  }
+  .form-textarea {
+    margin-top: 1rem;
+  }
+}
