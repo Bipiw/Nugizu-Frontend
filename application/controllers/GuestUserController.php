@@ -1845,7 +1845,7 @@ class GuestUserController extends MyAppController
         }
 
         if (0 < $signUpWithPhone && true === $verificationRequired) {
-            $this->otpForm($userId);
+            $this->otpForm($userId, true);
         }
 
         $this->set('msg', $msg);

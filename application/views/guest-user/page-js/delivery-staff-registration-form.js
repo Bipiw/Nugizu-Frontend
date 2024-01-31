@@ -45,6 +45,9 @@
                 fcom.displaySuccessMessage(t.msg);
                 if ('undefined' != typeof t.html) {
                     $('.registerationFormJs').html(t.html);
+                    $(".countdownFld--js, .resendOtp-js").parent().removeClass("d-none");
+                    $(".otpFieldBlock--js, .countdownFld--js").removeClass("d-none");
+                    startOtpInterval();
                 }
 
                 if ('undefined' != typeof t.redirectUrl) {
@@ -58,6 +61,23 @@
         });
         return false;
     }
+
+    resendOtp = function (userId, getOtpOnly = 0) {
+        fcom.displayProcessing();
+        $('.registerationFormJs').prepend(fcom.getLoader());
+        fcom.ajax(fcom.makeUrl('GuestUser', 'resendOtp', [userId, getOtpOnly]), '', function (t) {
+            fcom.removeLoader();
+            t = $.parseJSON(t);
+            if (typeof t.status != 'undefined' && 1 > t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return false
+            }
+            fcom.displaySuccessMessage(t.msg);
+            $('.registerationFormJs').html(t.html);
+            startOtpInterval();
+        });
+        return false;
+    };
 })();
 
 $(document).ready(function () {
