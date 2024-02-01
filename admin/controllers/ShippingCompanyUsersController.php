@@ -71,6 +71,9 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, 'user_id');
+        if (!array_key_exists($sortBy, $fields)) {
+            $sortBy = 'user_id';
+        }
         $sortOrder = applicationConstants::getSortOrder(FatApp::getPostedData('sortOrder', FatUtility::VAR_STRING, applicationConstants::SORT_DESC), applicationConstants::SORT_DESC);
 
         $searchForm = $this->getSearchForm($fields);
@@ -92,7 +95,7 @@ class ShippingCompanyUsersController extends ListingBaseController
             $srch->addCondition('u.user_id', '=', $recordId);
         }
 
-        $srch->addOrder($sortBy, $sortOrder);
+        $srch->addOrder($sortBy, $sortOrder);       
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
