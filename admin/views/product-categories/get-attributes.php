@@ -1,6 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
-
 $otherButtons = [
     [
         'attr' => [
@@ -22,31 +21,39 @@ $otherButtons = [
     ]
 ];
 $formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
-require_once(CONF_THEME_PATH . '_partial/listing/form.php'); ?>
+//require_once(CONF_THEME_PATH . '_partial/listing/form.php');
+require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');  ?>
+<script>
+   var catId = <?php echo $recordId;?>;
+    /* 
+    $('#add_custom_form').on('click', function(){
+        $('.form-edit-body').show();
+        $('.form-edit-foot').show();
+    }); */
+</script>
 
-<h3 class="form__heading"><?php echo Labels::getLabel('LBL_Custom_fields', $adminLangId); ?></h3>
-<?php foreach($attributes as $grp => $data) { 
-?>
+<div id="attr_form"></div>
+
+<a href="javascript:void(0);" onclick="editAttr(0);" id="add_custom_form"><?php echo Labels::getLabel('LBL_Add', $adminLangId);?></a>
+<?php foreach($attributes as $grp => $data) { ?>
 <div class="group-filed">
 	<h3 class="form__heading"><?php echo $grp;?></h3>
 	<div class="row">
 		<div class="col-md-12">
-			<div class="tablewrap">
+			<div class="tablewrap" style="width:100%;">
 				<table class="table table-responsive table--hovered" width="100%">
 					<thead>
-						<tr>					
-							<th width="5%"></th>
+						<tr>
 							<th width="25%"><?php echo Labels::getLabel('LBL_Field_Name', $adminLangId);?></th>
-							<th width="30%"><?php echo Labels::getLabel('LBL_Field_Type', $adminLangId);?></th>
+							<th width="25%"><?php echo Labels::getLabel('LBL_Field_Type', $adminLangId);?></th>
 							<th width="15%"><?php echo Labels::getLabel('LBL_For_Filters', $adminLangId);?></th>
 							<th width="10%"><?php echo Labels::getLabel('LBL_Postfix', $adminLangId);?></th>
-							<th width="15%"></th>
+							<th width="25%"></th>
 						</tr>
 					</thead>
 					<tbody>
 						<?php foreach($data as $val) { ?> 
 						<tr>
-							<td class="dragHandle"><i class="ion-arrow-move icon"></i></td>
 							<td><?php echo $val['attr_name'];?></td>
 							<td><?php echo (!empty($attrTypes[$val['attr_type']])) ? $attrTypes[$val['attr_type']] : 'N/A';?></td>
 							<td><?php 

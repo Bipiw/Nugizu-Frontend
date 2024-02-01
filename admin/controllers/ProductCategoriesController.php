@@ -854,7 +854,6 @@ class ProductCategoriesController extends ListingBaseController
             $attributesArr[$grp][] = $val;
         }
 
-        $this->set('frm', $this->getForm());
         $this->set('recordId', $prodCatId);
         $this->set('attributes', $attributesArr);
         $this->set('postedData', $post);
@@ -862,6 +861,260 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('adminLangId', $this->siteLangId);
         $this->set('attrTypes', AttrGroupAttribute::getAllAttributeTypeArr($this->siteLangId));
         $this->_template->render(false, false);
+    }
+
+    public function attrForm()
+    {
+        $prodCatId = FatApp::getPostedData('prodCategoryId', FatUtility::VAR_INT, 0);
+        $attrData = array('attr_prodcat_id' => $prodCatId);
+        $frm = $this->getForm();
+
+        $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
+        if ($attrId > 0) {
+            $attr = new AttrGroupAttribute($attrId);
+            $attrData = $attr->getDetail();
+            unset($attrData[$this->siteLangId]['attr_type']);
+            $attrData = $this->formatAttrData($attrData);
+        }
+
+        $frm->fill($attrData);
+
+        $this->set('frm', $frm);
+        $this->_template->render(false, false);
+    }
+    
+    public function attrLangForm()
+    {
+       //$prodCatId = FatApp::getPostedData('prodCategoryId', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
+        $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
+
+        $attrData = array('attr_prodcat_id' => $attrId);
+        if ($langId == 0) {
+            $languageArr = Language::getDropDownList(CommonHelper::getDefaultFormLangId());
+            $langId = key($languageArr);
+        }
+        $frm = $this->getAttrLangForm($attrId, $langId);
+
+        
+        if ($attrId > 0) {
+            $attr = new AttrGroupAttribute($attrId);
+            $attrData = $attr->getDetail();
+            unset($attrData[$this->siteLangId]['attr_type']);
+            $attrData = $this->formatAttrData($attrData);
+        }
+
+        $frm->fill($attrData);
+
+        $this->set('langFrm', $frm);
+        $this->set('langId', $langId);
+        $this->_template->render(false, false);
+    }
+
+    public function setupattrLang()
+    {
+        $prodCatId = FatApp::getPostedData('attr_prodcat_id', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
+        
+        $post = FatApp::getPostedData();
+
+        $data = array(
+            'attr_name' => $post['attr_name'][$langId],
+            'attr_prefix' => '',
+            'attr_postfix' => $post['attr_postfix'][$langId],
+            'attr_options' => $post['attr_options'][$langId],
+        );
+
+        $this->attrLangSetup($prodCatId, $data, $langId);
+
+        $this->set('msg', $this->str_update_record);
+        $this->set('attr_id', $prodCatId);
+        $this->set('lang_id', $langId);
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    protected function getAttrLangForm($recordId, $langId = 0)
+    {
+        $frm = new Form('frmEmptyCustomFieldLang');
+        $frm->addHiddenField('', 'attr_prodcat_id', $recordId);
+        
+        
+        $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', Language::getDropDownList(CommonHelper::getDefaultFormLangId()), $langId, array(), '');
+        //$frm->addRequiredField(Labels::getLabel('FRM_FIELD_NAME', $this->siteLangId), 'attr_name');
+
+        $frm->addTextBox(Labels::getLabel('LBL_Field_Name', $this->siteLangId), 'attr_name[' . $langId . ']');
+
+        $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $langId . ']');
+        $fld->htmlAfterField = Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId);
+
+        $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $langId . ']');
+        $frm->addTextBox(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $langId . ']');
+        return $frm;
+    }
+
+    public function setupAttr()
+    {
+        $this->objPrivilege->canEditAttributes();
+        $flagToDeletOldEntry = 0;
+
+        $frm = $this->getForm();
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        if ($post == false) {
+            FatUtility::dieWithError(current($frm->getValidationErrors()));
+        }
+
+        $languages = Language::getAllNames();
+        $prodCatId = FatUtility::int($post['attr_prodcat_id']);
+        $attrGrpId = FatUtility::int($post['attr_attrgrp_id']);
+        $attrId = FatUtility::int($post['attr_id']);
+
+        if (0 < $attrId) {
+            $attrData = AttrGroupAttribute::getAttributesById($attrId, array('attr_fld_name', 'attr_identifier', 'attr_type', 'attr_attrgrp_id'));
+            if ($attrData === false) {
+                Message::addErrorMessage(Labels::getLabel('MSG_Invalid_Request', $this->siteLangId));
+                FatUtility::dieJsonError(Message::getHtml());
+            }
+            $attrFldName = $attrData['attr_fld_name'];
+        }
+        $siteDefaultId = FatApp::getConfig('conf_default_site_lang', FatUtility::VAR_INT, 1);
+
+        if (0 < $attrGrpId) {
+            $attrGrpRow = AttributeGroup::getAttributesById($attrGrpId);
+            if (empty($attrGrpRow)) {
+                Message::addErrorMessage(Labels::getLabel('MSG_Invalid_Group', $this->siteLangId));
+                FatUtility::dieJsonError(Message::getHtml());
+            }
+            $attrGrpLangData = AttributeGroup::getLangDataArr($attrGrpId);
+            foreach ($languages as $key => $language) {
+                if (!array_key_exists($key, $attrGrpLangData) && !empty($post['attrgrp_name'][$key])) {
+                    $grpLangData[$key] = $post['attrgrp_name'][$key];
+                }
+            }
+
+            if (!empty($grpLangData)) {
+                $attrGrpObj = new AttributeGroup($attrGrpId);
+                $attrGrpObj->setupLangData($grpLangData);
+            }
+        } else if (!empty($post['attrgrp_name'][$siteDefaultId])) {
+
+            $attrGrpObj = new AttributeGroup($attrGrpId);
+            $response = $attrGrpObj->getAttrGrpByName($post['attrgrp_name'][$siteDefaultId], $siteDefaultId);
+            
+            if (!empty($response)) {
+                $attrGrpId = $response['attrgrp_id'];
+            } else {
+                $attrGrpObj = new AttributeGroup();
+                $attrGrpObj->setup($post['attrgrp_name'], $siteDefaultId);
+                $attrGrpId = $attrGrpObj->getMainTableRecordId();
+
+                $attrGrpObj = new AttributeGroup($attrGrpId);
+                $attrGrpObj->setupLangData($post['attrgrp_name']);
+            }
+        }
+
+        if ((0 == $attrId) || (0 < $attrId && ($attrData['attr_type'] != $post['attr_type'] || $attrData['attr_attrgrp_id'] != $attrGrpId))) {
+            $numAttributes = AttrGroupAttribute::getNumericTypeArr($this->siteLangId);
+
+            $attrGrpObj = new AttributeGroup($attrGrpId);
+            $lastNumAndTxtAttr = $attrGrpObj->getLastNumAndTxtAttr($prodCatId);
+
+            $nextNumAttr = intval($lastNumAndTxtAttr['num_attributes']) + 1;
+            $nextTextAttr = intval($lastNumAndTxtAttr['text_attributes']) + 1;
+
+            if (0 < $attrId && array_key_exists($attrData['attr_type'], $numAttributes) && array_key_exists($post['attr_type'], $numAttributes) && $attrData['attr_attrgrp_id'] == $attrGrpId) {
+                $attrFldName = $attrData['attr_fld_name'];
+            } else if ($post['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
+                if ($nextTextAttr > 30) {
+                    Message::addErrorMessage(Labels::getLabel('MSG_Text_Field_Limit_Error', $this->siteLangId));
+                    FatUtility::dieJsonError(Message::getHtml());
+                }
+                $attrFldName = 'prodtxtattr_text_' . $nextTextAttr;
+                $flagToDeletOldEntry = 1;
+            } else {
+                if ($nextNumAttr > 30) {
+                    Message::addErrorMessage(Labels::getLabel('MSG_Numeric_Field_Limit_Error', $this->siteLangId));
+                    FatUtility::dieJsonError(Message::getHtml());
+                }
+                $attrFldName = 'prodnumattr_num_' . $nextNumAttr;
+                $flagToDeletOldEntry = 1;
+            }
+        }
+
+        if ($flagToDeletOldEntry == 1 && $attrId > 0) {
+            $attrGrpAttrObj = new AttrGroupAttribute($attrId);
+            if (!$attrGrpAttrObj->resetLangData()) {
+                Message::addErrorMessage(Labels::getLabel('MSG_Invalid_Request', $this->siteLangId));
+                FatUtility::dieJsonError(Message::getHtml());
+            }
+        }
+
+        $dataToSaveArr = array(
+            'attr_attrgrp_id' => $attrGrpId,
+            'attr_prodcat_id' => $prodCatId,
+            'attr_identifier' => $post['attr_name'][$this->siteLangId],
+            'attr_type' => $post['attr_type'],
+            'attr_fld_name' => $attrFldName,
+            'attr_display_in_filter' => isset($post['attr_display_in_filter']) ? $post['attr_display_in_filter'] : 0,
+            'attr_display_in_listing' => isset($post['attr_display_in_listing']) ? $post['attr_display_in_listing'] : 0,
+        );
+
+        $record = new AttrGroupAttribute($attrId);
+        $record->assignValues($dataToSaveArr);
+        if (!$record->save()) {
+            FatUtility::dieWithError($record->getError());
+        }
+
+        $data = array(
+            'attr_name' => $post['attr_name'][$this->siteLangId],
+            'attr_prefix' => '',
+            'attr_postfix' => $post['attr_postfix'][$this->siteLangId],
+            'attr_options' => $post['attr_options'][$this->siteLangId],
+        );
+
+        $this->attrLangSetup($record->getMainTableRecordId(), $data, $this->siteLangId);
+
+        /* foreach ($languages as $key => $language) {
+            $data = array(
+                'attr_name' => $post['attr_name'][$key],
+                'attr_prefix' => '',
+                'attr_postfix' => $post['attr_postfix'][$key],
+                'attr_options' => $post['attr_options'][$key],
+            );
+
+            $this->attrLangSetup($record->getMainTableRecordId(), $data, $key);
+        } */
+
+        $this->set('msg', $this->str_update_record);
+        $this->set('attr_id', $record->getMainTableRecordId());
+        $this->set('lang_id', 1);
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function attrLangSetup(int $attrId, array $data, int $langId)
+    {
+
+        if ($attrId < 1 || $langId < 1 || empty($data)) {
+            Message::addErrorMessage(Labels::getLabel('MSG_Invalid_Request', $this->siteLangId));
+            FatUtility::dieJsonError(Message::getHtml());
+        }
+
+        $data_to_update = array(
+            'attrlang_attr_id' => $attrId,
+            'attrlang_lang_id' => $langId,
+            'attr_name' => $data['attr_name'],
+            'attr_prefix' => $data['attr_prefix'],
+            'attr_postfix' => $data['attr_postfix'],
+        );
+        if (isset($data['attr_options'])) {
+            $data_to_update['attr_options'] = $data['attr_options'];
+        }
+        $attrGrpAttrObj = new AttrGroupAttribute($attrId);
+        if (!$attrGrpAttrObj->updateLangData($langId, $data_to_update)) {
+            Message::addErrorMessage($attrGrpAttrObj->getError());
+            FatUtility::dieJsonError(Message::getHtml());
+        }
+
+        return true;
     }
 
     private function getForm()
@@ -902,7 +1155,9 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addHiddenField('', 'attr_attrgrp_id');
         $frm->addHiddenField('', 'attr_id');
         $frm->addHiddenField('', 'lang_id', $this->siteLangId);
-
+        
+        /* $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', Language::getDropDownList(CommonHelper::getDefaultFormLangId()), $langId, array(), '');
+        
         foreach ($languages as $key => $language) {
             $frm->addTextBox(Labels::getLabel('LBL_Field_Name', $key), 'attr_name[' . $key . ']');
 
@@ -911,10 +1166,26 @@ class ProductCategoriesController extends ListingBaseController
 
             $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $key), 'attr_postfix[' . $key . ']');
             $frm->addTextBox(Labels::getLabel('LBL_Field_Group_Name', $key), 'attrgrp_name[' . $key . ']');
-        }
+        } */
 
         //$frm->addSubmitButton('', 'btn_submit', Labels::getLabel('LBL_Save', $this->siteLangId));
         //$frm->addButton('', 'btn_discard', Labels::getLabel('LBL_Clear', $this->siteLangId));
         return $frm;
+    }
+
+    private function formatAttrData(array $attrData = []): array
+    {
+        $response = array();
+        $langSpecificFlds = array('attr_name', 'attrgrp_name', 'attr_postfix', 'attr_options');
+        foreach ($attrData as $lang => $data) {
+            foreach ($data as $key => $attr) {
+                if (in_array($key, $langSpecificFlds)) {
+                    $response[$key][$lang] = $attr;
+                } else {
+                    $response[$key] = $attr;
+                }
+            }
+        }
+        return $response;
     }
 }
