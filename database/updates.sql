@@ -93,3 +93,4 @@ INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`
 ('APP_LONG_MSG', 1, 'Your message is too long', 3),
 ('APP_EDIT_CHARACTERS', 1, 'Please edit it down to %s characters', 3)
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+ALTER TABLE `tbl_order_shops` ADD `os_delivery_fee` DECIMAL(10,2) NOT NULL AFTER `os_shop_id`;

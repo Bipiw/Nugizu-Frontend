@@ -77,7 +77,6 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
 
         $page = (empty($data['page']) || $data['page'] <= 0) ? 1 : $data['page'];
         $post = $searchForm->getFormDataFromArray($data);
-        $shipUserFeeObj = new ShippingCompanyUsersFee();
         $attr = [
             'suserfee_id',
             'user_name',
@@ -89,7 +88,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
             'suserfee_min_amount',
             'suserfee_percentage',
         ];
-        $srch = $shipUserFeeObj->getFeeList($attr, $post);
+        $srch = ShippingCompanyUsersFee::geListObject($attr, $post);
         $srch->addOrder($sortBy, $sortOrder);
         $srch->doNotCalculateRecords();
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -128,8 +127,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
         $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_DELIVERY_STAFF);
         $data = [];
         if (0 < $recordId) {
-            $feeObj = new ShippingCompanyUsersFee($recordId);
-            $data = $feeObj->getFeeDataById();
+            $data = ShippingCompanyUsersFee::getAttributesById($recordId);
 
             $fld = $frm->getField('suserfee_user_id');
             if ($data['suserfee_user_id'] > 0) {
@@ -143,7 +141,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
                 LibHelper::exitWithError($this->str_invalid_request, true);
             }
             $frm->fill($data);
-        } 
+        }
 
         $this->set('includeTabs', false);
         $this->set('languages', []);
@@ -167,13 +165,13 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
         $data = $post;
         $data['suserfee_shop_id'] = 0;
         $usersParentUserId = User::getAttributesById($post['suserfee_user_id'], 'user_parent');
-        if(0 < $usersParentUserId) {
+        if (0 < $usersParentUserId) {
             LibHelper::exitWithError(Labels::getLabel("LBL_NOT_AN_ADMIN's_USER", $this->siteLangId), true);
-        }        
+        }
         $db->startTransaction();
         $shipUserFeeObj = new ShippingCompanyUsersFee($shipUserFeeId);
         /* check if fee already exists for the selected user */
-        if($shipUserFeeObj->isFeeExistsByUserId($post['suserfee_user_id'], $data['suserfee_shop_id'])) {
+        if ($shipUserFeeObj->isFeeExistsByUserId($post['suserfee_user_id'], $data['suserfee_shop_id'])) {
             LibHelper::exitWithError(Labels::getLabel('LBL_Fee_Already_Exists_For_This_User', $this->siteLangId), true);
         }
         $shipUserFeeObj->assignValues($data);
@@ -190,7 +188,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
     {
         $this->objPrivilege->canEditShippingCompanyUsers();
         $deleteSingle = 0;
-        if(0 == $recordId) {
+        if (0 == $recordId) {
             $deleteSingle = 1;
             $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
         }
@@ -206,7 +204,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
             LibHelper::exitWithError(Labels::getLabel('LBL_Invalid_Action._Cannot_Delete_Default_Data', $this->siteLangId), true);
         }
 
-        $shipUserObj = User:: getSearchObject();
+        $shipUserObj = User::getSearchObject();
         $cnd = $shipUserObj->addCondition('user_is_shipping_company', '=', applicationConstants::YES);
         $cnd->attachCondition('user_parent', '=', applicationConstants::NO, 'AND');
         $cnd->attachCondition('user_id', '=', $shipFeeData['suserfee_user_id'], 'AND');
@@ -221,7 +219,7 @@ class ShippingCompanyUsersFeeController extends ListingBaseController
         if (!$obj->deleteRecord(false)) {
             LibHelper::exitWithError($obj->getError(), true);
         }
-        if($deleteSingle > 0) {
+        if ($deleteSingle > 0) {
             $this->set('msg', $this->str_delete_record);
             $this->_template->render(false, false, 'json-success.php');
         }

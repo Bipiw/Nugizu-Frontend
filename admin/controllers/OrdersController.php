@@ -309,6 +309,7 @@ class OrdersController extends ListingBaseController
         $srch->addMultipleFields(array('user_id', 'credential_username'));
         $srch->addCondition('uc.credential_active', '=', applicationConstants::ACTIVE);
         $srch->addCondition('uc.credential_verified', '=', applicationConstants::YES);
+        $srch->addCondition('u.user_parent', '=', applicationConstants::NO);
         $records = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
 
         $frm = new Form('frmShippingUser');
@@ -1320,7 +1321,7 @@ class OrdersController extends ListingBaseController
         if (empty($orderDetail)) {
             LibHelper::exitWithError(Labels::getLabel('MSG_Invalid_Access', $this->siteLangId));
         }
-        
+
         $orderObj = new Orders();
         $notAllowedStatues = $orderObj->getNotAllowedOrderCancellationStatuses();
 

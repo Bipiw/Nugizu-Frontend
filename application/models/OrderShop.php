@@ -14,5 +14,4 @@ class OrderShop extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'os');
         return $srch;
     }
-
-}    
+}
