@@ -13,13 +13,26 @@ $attrtypeFld->setFieldTagAttribute('id', 'attr-type-js');
 HtmlHelper::formatFormFields($frm, 6);
 
 $formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
+
+$disbled = ($attrId > 0) ? false : 'disabled';
+
 ?>
+<div class="form-edit-head">
+    <nav class="nav nav-tabs navTabsJs">
+        <a class="nav-link active" href="javascript:void(0);" title="<?php echo Labels::getLabel('LBL_GENERAL', $siteLangId); ?>">
+            <?php echo Labels::getLabel('LBL_GENERAL', $siteLangId); ?>
+        </a>
+        <a class="nav-link <?php echo $disbled;?>" href="javascript:void(0);" onclick='attrLangForm(<?php echo $attrId ;?>, <?php echo  array_key_first($languages) ?>);' title="<?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>">
+            <?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>
+        </a>
+    </nav>
+</div>
 <div class="form-edit-body loaderContainerJs">
-    <?php require_once(CONF_THEME_PATH . '_partial/listing/form.php');
-    //echo $frm->getFormHtml();
-    //require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php');?>
+    <?php echo $frm->getFormHtml();
+
+    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php');?>
 </div>
 
 <script>
-$('#attr-type-js').trigger('change');
+    $('#attr-type-js').trigger('change');
 </script>
