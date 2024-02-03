@@ -293,23 +293,22 @@ $(document).ready(function() {
         });
     };
 
-    changeUserPassword = function(id) {
-        fcom.updateWithAjax(fcom.makeUrl('Users', 'changePasswordForm', [id], siteConstants.webroot_admin), '', function(t) {
-            fcom.displaySuccessMessage(t.msg);
-            $.ykmodal(t.html, true);
-            fcom.removeLoader();
+    userPasswordForm = function(id) {
+        fcom.ajax(fcom.makeUrl('Seller', 'subUserPasswordForm', [id]), '', function(t) {
+            $.ykmodal(t);
         });
     };
 
-    updatePassword = function(frm) {
-        if (!$(frm).validate()) return;
+    updateUserPassword = function(frm) {
+        if (!$(frm).validate())
+            return;
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'updatePassword', [], siteConstants.webroot_admin), data, function(t) {
-            fcom.displaySuccessMessage(t.msg);
-            fcom.removeLoader();
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateUserPassword'), data, function(t) {
             $.ykmodal.close();
+            fcom.displaySuccessMessage(t.msg);
+            reloadList();
         });
-    }
+    };
 
 
 })();
