@@ -74,6 +74,32 @@ foreach ($arrListing as $sn => $row) {
                                                 </use>
                                             </svg>
                                         </i>'
+                    ],
+                    [
+                        'attr' => [
+                            'href' => 'javascript:void(0)',
+                            'onclick' => 'changeUserPassword(' . $row['user_id'] . ')',
+                            'title' => Labels::getLabel('LBL_CHANGE_PASSWORD', $siteLangId)
+                        ],
+                        'label' => '<i class="icn">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#password">
+                                                </use>
+                                            </svg>
+                                        </i>'
+                    ],
+                    [
+                        'attr' => [
+                            'href' => UrlHelper::generateUrl('Users', 'login', array($row['user_id'])),
+                            'onclick' => '',
+                            'title' => Labels::getLabel('LBL_LOGIN_TO_USER_PROFILE', $siteLangId)
+                        ],
+                        'label' => '<i class="icn">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#login">
+                                                </use>
+                                            </svg>
+                                        </i>'
                     ]
                 ];
                 $actionItems = $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false, true);
@@ -87,7 +113,7 @@ foreach ($arrListing as $sn => $row) {
     $serialNo++;
 }
 
-include (CONF_THEME_PATH . '_partial/listing/no-record-found.php');
+include(CONF_THEME_PATH . '_partial/listing/no-record-found.php');
 
 if ($printData) {
     echo $tbody->getHtml();

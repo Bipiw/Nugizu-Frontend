@@ -1,28 +1,28 @@
 var defaultController = controllerName;
-(function () {
+(function() {
     var transactionUserId = 0;
-    transactions = function (userId) {
+    transactions = function(userId) {
         transactionUserId = userId;
-        $.facebox(function () {
+        $.facebox(function() {
             getTransactions(userId);
         });
     };
 
-    getTransactions = function (userId, frm = '') {
+    getTransactions = function(userId, frm = '') {
         var data = 'utxn_user_id=' + userId;
         if (frm) {
             data = fcom.frmData(frm);
         }
-        fcom.updateWithAjax(fcom.makeUrl('Transactions', 'shippingTransactionSearch'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Transactions', 'shippingTransactionSearch'), data, function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false, '');
             fcom.removeLoader();
         });
     };
 
-    addTransaction = function (userId) {
+    addTransaction = function(userId) {
         var data = 'utxn_user_id=' + userId;
-        fcom.updateWithAjax(fcom.makeUrl('transactions', 'form'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('transactions', 'form'), data, function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false);
             fcom.removeLoader();
@@ -30,7 +30,7 @@ var defaultController = controllerName;
         controllerName = defaultController;
     };
 
-    goToSearchPage = function (page) {
+    goToSearchPage = function(page) {
         if (typeof page == undefined || page == null) {
             page = 1;
         }
@@ -39,15 +39,15 @@ var defaultController = controllerName;
         getTransactions(0, frm);
     }
 
-    setTranPageSize = function (pageSize) {
+    setTranPageSize = function(pageSize) {
         var frm = document.frmShippingSearchPaging;
         $(frm).append("<input type='hidden' name='pageSize' value='" + pageSize + "' />");
         getTransactions(0, frm);
     };
 
-    addUserTransaction = function (userId) {
+    addUserTransaction = function(userId) {
         var data = 'utxn_user_id=' + userId;
-        fcom.updateWithAjax(fcom.makeUrl('transactions', 'form'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('transactions', 'form'), data, function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false);
             fcom.removeLoader();
@@ -55,7 +55,7 @@ var defaultController = controllerName;
         controllerName = defaultController;
     };
 
-    saveTransaction = function (frm, callback = '') {
+    saveTransaction = function(frm, callback = '') {
         if (false === checkControllerName()) {
             return false;
         }
@@ -65,7 +65,7 @@ var defaultController = controllerName;
         }
         $.ykmodal(fcom.getLoader());
         var data = fcom.frmData(frm);
-        fcom.ajax(fcom.makeUrl(controllerName, 'setup'), data, function (res) {
+        fcom.ajax(fcom.makeUrl(controllerName, 'setup'), data, function(res) {
             $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading');
             fcom.removeLoader();
             var t = JSON.parse(res);
@@ -84,7 +84,7 @@ var defaultController = controllerName;
         });
     };
 
-    saveRecord = function (frm, callback = '') {
+    saveRecord = function(frm, callback = '') {
         if (false === checkControllerName()) {
             return false;
         }
@@ -95,11 +95,11 @@ var defaultController = controllerName;
 
         var data = new FormData();
         data.append('fIsAjax', 1);
-        $(frm).find('select,input[type=hidden],input[type=text]').each(function () {
+        $(frm).find('select,input[type=hidden],input[type=text]').each(function() {
             data.append(this.name, $(this).val());
         });
 
-        $(frm).find('input[type=file]').each(function (i, v) {
+        $(frm).find('input[type=file]').each(function(i, v) {
             data.append(v.name, v.files[0]);
         });
         $.ykmodal(fcom.getLoader());
@@ -110,7 +110,7 @@ var defaultController = controllerName;
             dataType: "json",
             processData: false,
             contentType: false,
-            success: function (t) {
+            success: function(t) {
                 fcom.removeLoader();
                 if (t.status == 0) {
                     fcom.displayErrorMessage(t.msg);
@@ -122,7 +122,7 @@ var defaultController = controllerName;
                 controllerName = defaultController;
                 return;
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function(jqXHR, textStatus, errorThrown) {
                 alert("Error Occurred.");
             }
         });
@@ -145,22 +145,22 @@ var defaultController = controllerName;
         }); */
     };
 
-    removeAttachment = function (id, index) {
+    removeAttachment = function(id, index) {
         if (!confirm(langLbl.confirmDelete)) {
             return;
         }
 
-        fcom.updateWithAjax(fcom.makeUrl('ShippingCompanyUsers', 'removeAttachment', [id]), '', function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('ShippingCompanyUsers', 'removeAttachment', [id]), '', function(res) {
             fcom.displaySuccessMessage(res.msg);
             $('.file_' + index).remove();
         });
     };
 
-    getCurrentFrmLangId = function () {
+    getCurrentFrmLangId = function() {
         return $("#addProductfrm [name='lang_id']").val();
     };
 
-    goToTransactionPage = function (page) {
+    goToTransactionPage = function(page) {
         if (typeof page == undefined || page == null) {
             page = 1;
         }
@@ -168,12 +168,12 @@ var defaultController = controllerName;
         $(frm.page).val(page);
         data = fcom.frmData(frm);
         fcom.displayProcessing();
-        fcom.ajax(fcom.makeUrl('Users', 'transaction', [transactionUserId]), data, function (t) {
+        fcom.ajax(fcom.makeUrl('Users', 'transaction', [transactionUserId]), data, function(t) {
             $.ykmodal(t);
         });
     };
 
-    loadMore = function () {
+    loadMore = function() {
         if (false === checkControllerName()) {
             return false;
         }
@@ -196,7 +196,7 @@ var defaultController = controllerName;
         var btnText = loadMoreBtn.text();
         loadMoreBtn.html(fcom.getRowSpinner());
 
-        fcom.updateWithAjax(fcom.makeUrl('transactions', "getRows"), data, function (rows) {
+        fcom.updateWithAjax(fcom.makeUrl('transactions', "getRows"), data, function(rows) {
             fcom.closeProcessing();
             $(".appendRowsJs").append(rows.html);
             loadMoreBtn.html(btnText);
@@ -215,18 +215,44 @@ var defaultController = controllerName;
         });
     };
 
+
+    changeUserPassword = function(id) {
+        fcom.updateWithAjax(fcom.makeUrl('Users', 'changePasswordForm', [id]), '', function(t) {
+            fcom.displaySuccessMessage(t.msg);
+            $.ykmodal(t.html, true);
+            fcom.removeLoader();
+        });
+    };
+
+    updatePassword = function(frm) {
+        if (!$(frm).validate()) return;
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'updatePassword'), data, function(t) {
+            fcom.displaySuccessMessage(t.msg);
+            fcom.removeLoader();
+            $.ykmodal.close();
+        });
+    }
+
+
+
+
 })();
 
-$(document).bind("close.ykmodal", function () {
+
+
+
+
+$(document).bind("close.ykmodal", function() {
     controllerName = defaultController;
     $.ykmodal.close();
 });
-$(document).on("hidden.bs.modal", "." + $.ykmodal.element, function () {
+$(document).on("hidden.bs.modal", "." + $.ykmodal.element, function() {
     controllerName = defaultController;
     $.ykmodal.close()
 });
 
-$(document).on("search", "input[type='search']", function () {
+$(document).on("search", "input[type='search']", function() {
     var path = window.location.pathname;
     var parts = path.split('/');
     if (window.location.pathname.includes('index/') && 0 < parseInt(parts.pop())) {

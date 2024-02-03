@@ -189,7 +189,8 @@ class ShippingCompanyUsersController extends SellerBaseController
         $post['user_is_buyer'] = 0;
         $post['user_is_advertiser'] = 0;
         $post['user_is_affiliate'] = 0;
-        $post['user_preferred_dashboard'] = 1;
+        $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
+        $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
         $post['user_parent'] = $userId;
         $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         $user_id = FatApp::getPostedData('user_id', FatUtility::VAR_INT, 0);
@@ -337,7 +338,7 @@ class ShippingCompanyUsersController extends SellerBaseController
         $fld1 = $frm->addTextBox(Labels::getLabel('FRM_USERNAME', $this->siteLangId), 'credential_username', '');
         $fld1->setUnique('tbl_user_credentials', 'credential_username', 'credential_user_id', 'user_id', 'user_id');
         $frm->addRequiredField(Labels::getLabel('FRM_CUSTOMER_NAME', $this->siteLangId), 'user_name');
-        
+
 
         // $frm->addSelectBox(Labels::getLabel('FRM_SELLER', $this->siteLangId), 'user_parent', [], '', ['id' => 'user_parent'], Labels::getLabel('FRM_ADMIN', $this->siteLangId));
         $frm->addDateField(Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'user_dob', '', array('placeholder' => Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'field--calender'));
@@ -349,7 +350,7 @@ class ShippingCompanyUsersController extends SellerBaseController
 
         $fld2 = $frm->addEmailField(Labels::getLabel('FRM_EMAIL', $this->siteLangId), 'credential_email', '');
         $fld2->setUnique('tbl_user_credentials', 'credential_email', 'credential_user_id', 'user_id', 'user_id');
-        
+
         $countryObj = new Countries();
         $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'user_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));

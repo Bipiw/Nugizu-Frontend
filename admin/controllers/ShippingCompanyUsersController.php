@@ -95,7 +95,7 @@ class ShippingCompanyUsersController extends ListingBaseController
             $srch->addCondition('u.user_id', '=', $recordId);
         }
 
-        $srch->addOrder($sortBy, $sortOrder);       
+        $srch->addOrder($sortBy, $sortOrder);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
@@ -212,7 +212,8 @@ class ShippingCompanyUsersController extends ListingBaseController
         $post['user_is_buyer'] = 0;
         $post['user_is_advertiser'] = 0;
         $post['user_is_affiliate'] = 0;
-        $post['user_preferred_dashboard'] = 1;
+        $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
+        $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
         // $post['user_parent'] = FatApp::getPostedData('user_parent', FatUtility::VAR_INT, 0);
         $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         $user_id = FatApp::getPostedData('user_id', FatUtility::VAR_INT, 0);
