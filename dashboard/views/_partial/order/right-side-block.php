@@ -244,7 +244,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             </div>
         <?php } ?>
 
-        <?php if (!empty($childOrderDetail['op_comments'])) { ?>
+        <?php if (!empty(trim($childOrderDetail['op_comments']))) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block-comments" aria-expanded="false" aria-controls="order-block2">
                     <?php echo Labels::getLabel('LBL_CUSTOMER_COMMENTS', $siteLangId); ?>
