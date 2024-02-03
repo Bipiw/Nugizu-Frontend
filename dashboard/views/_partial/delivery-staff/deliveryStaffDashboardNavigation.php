@@ -7,6 +7,34 @@ $action = strtolower($action);
 ?>
 
 <ul class="dashboard-menu <?php echo $quickSearchUlClass; ?>">
+
+    <li class="dashboard-menu-item dropdownJs">
+        <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?> data-bs-toggle="collapse" data-bs-target="#nav-orders" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
+            <span class="dashboard-menu-icon">
+                <svg class="svg" width="18" height="18">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#order-sales">
+                    </use>
+                </svg>
+            </span>
+            <span class="dashboard-menu-head menuTitleJs">
+                <?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?>
+            </span>
+
+            <?php if (false === $quickSearch) { ?>
+                <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
+            <?php } ?>
+        </button>
+        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-orders" aria-labelledby="" data-parent="#dashboard-menu">
+            <li class="menu-sub-item navItemJs">
+                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'deliveryStaff' && ($action == 'orders' || $action == 'vieworder')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('DeliveryStaff', 'Orders', [], CONF_WEBROOT_DASHBOARD); ?>">
+                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?></span>
+                </a>
+            </li>
+
+        </ul>
+    </li>
+
+
     <li class="dashboard-menu-item dropdownJs">
         <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?> data-bs-toggle="collapse" data-bs-target="#nav-general" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
