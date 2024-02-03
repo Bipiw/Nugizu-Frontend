@@ -99,5 +99,5 @@ ALTER TABLE `tbl_order_shops` ADD `os_delivery_fee` DECIMAL(10,2) NOT NULL AFTER
 
 /* 03-02-2024  */
 UPDATE tbl_users set user_preferred_dashboard = 5, user_registered_initially_for = 5 where user_is_shipping_company = 1; 
-
+ALTER TABLE `tbl_order_shops` ADD `os_shipping_user_fee` JSON NOT NULL AFTER `os_delivery_fee`;
 /* 03-02-2024 */

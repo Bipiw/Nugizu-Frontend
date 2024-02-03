@@ -68,4 +68,31 @@ class ShippingCompanyUsersFee extends MyAppModel
         }
         return parent::save();
     }
+
+    public static function getValueArr($userId, $shipByShopId)
+    {
+        $srch = new ShippingCompanyUsersFeeSearch();
+        $srch->doNotCalculateRecords();
+        $srch->addCondition('suserfee_user_id', '=', $userId);
+        $srch->addCondition('suserfee_shop_id', '=', $shipByShopId);
+        if ($row = FatApp::getDb()->fetch($srch->getResultSet())) {
+            return [
+                'suserfee_min_amount' => $row['suserfee_min_amount'],
+                'suserfee_percentage' => $row['suserfee_percentage'],
+            ];
+        }
+
+        $srch = new ShippingCompanyUsersFeeSearch();
+        $srch->doNotCalculateRecords();
+        $srch->addCondition('suserfee_user_id', '=', 0);
+        $srch->addCondition('suserfee_shop_id', '=', $shipByShopId);
+        if ($row = FatApp::getDb()->fetch($srch->getResultSet())) {
+            return [
+                'suserfee_min_amount' => $row['suserfee_min_amount'],
+                'suserfee_percentage' => $row['suserfee_percentage'],
+            ];
+        }
+
+        return [];
+    }
 }

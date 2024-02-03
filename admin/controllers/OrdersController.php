@@ -473,13 +473,13 @@ class OrdersController extends ListingBaseController
         }
 
         foreach ($dataArr as $data) {
-            $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id']);
+            $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
         }
         $this->set('msg', $this->str_update_record);
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    private function setShippingUser($opId, $optsu_user_id)
+    private function setShippingUser($opId, $optsu_user_id, $shipBySellerID)
     {
         $this->objPrivilege->canEditSellerOrders();
         if (1 > $opId || 1 > $optsu_user_id) {
@@ -495,7 +495,7 @@ class OrdersController extends ListingBaseController
         $srch->addCondition('op_id', '=', $opId);
         $srch->addMultipleFields(
             array(
-                'order_id', 'order_pmethod_id', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_order_id',
+                'order_id', 'order_pmethod_id', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_order_id', 'op_shop_id',
                 'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_commission_percentage',   'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone', 'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_other_charges', 'op_rounding_off', 'optsu_user_id', 'op_product_weight', 'credential_email', 'plugin_code', 'opshipping_fulfillment_type'
             )
         );
@@ -556,6 +556,18 @@ class OrdersController extends ListingBaseController
             if (!$txnObj->addTransaction($txnDataArr)) {
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($txnObj->getError(), true);
+            }
+        }
+
+        $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
+        $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);
+        if (!empty($shippingUserFeeArr)) {
+            $updateArray = [
+                'os_shipping_user_fee' => json_encode($shippingUserFeeArr)
+            ];
+            $whr =  array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
+            if (!$db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr)) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_Invalid_Access', $this->siteLangId), true);
             }
         }
 
