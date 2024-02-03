@@ -264,7 +264,7 @@ $deliveryStaff = $deliveryStaff ?? false;
         </div>
     <?php } ?>
     <?php
-    if ($isSellerDashboardView) {
+    if ($isSellerDashboardView || $deliveryStaff) {
         if (isset($cancelForm)) {
             include CONF_THEME_PATH . 'seller/_partial/order-cancel-form.php';
         } else {

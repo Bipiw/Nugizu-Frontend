@@ -81,6 +81,7 @@ if (!$print) {
 </div>
 
 <script>
+    var orderShippedStatus = <?php echo FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"); ?>;
     $(document).ready(function() {
         setTimeout(function() {
             $('.printBtn-js').fadeIn();
@@ -93,24 +94,4 @@ if (!$print) {
             }, 500);
         });
     });
-
-    /* function increaseDownloadedCount(linkId, opId) {
-        fcom.ajax(fcom.makeUrl('DeliveryStaff', 'downloadDigitalProductFromLink', [linkId, opId]), '', function(t) {
-            var ans = $.parseJSON(t);
-            if (ans.status == 0) {
-                fcom.displayErrorMessage(ans.msg);
-                return false;
-            }
-            location.reload();
-            return true;
-        });
-    }
-
-    trackOrder = function(trackingNumber, courier, orderNumber) {
-        fcom.displayProcessing();
-        fcom.ajax(fcom.makeUrl('Buyer', 'orderTrackingInfo', [trackingNumber, courier, orderNumber]), '', function(res) {
-            $.ykmsg.close();
-            $.ykmodal(res);
-        });
-    }; */
 </script>
