@@ -50,7 +50,7 @@ $sellerId = $productData['product_seller_id'] ?? 0;
                 echo HtmlHelper::getFieldHtml($frm, 'product_identifier', 12, [], Labels::getLabel('MSG_A_UNIQUE_IDENTIFIER_ASSOCIATED_FOR_PRODUCT_NAME', $langId));
                 echo HtmlHelper::getFieldHtml($frm, 'product_name', 12, [], Labels::getLabel('MSG_A_NAME_OF_THE_PRODUCT_TO_BE_LISTED', $langId));
                 echo HtmlHelper::getFieldHtml($frm, 'product_brand_id', 6, ['id' => 'product_brand_id'], '', '', ['label' => Labels::getLabel('FRM_ADD_BRAND', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addBrand()', 'class' => 'link']]);
-                echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id'], '', '', ['label' => Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategory()', 'class' => 'link']]);
+                echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id', 'onChange' => 'loadCustomFields(this.value)'], '', '', ['label' => Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategory()', 'class' => 'link']]);
                 echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
                 $fld = $frm->getField('product_warranty');
@@ -243,6 +243,64 @@ $sellerId = $productData['product_seller_id'] ?? 0;
             </div>
             <div id="specificationsListSeprJs" class="separator separator-dashed my-4 hide"></div>
             <div id="specificationsListJs">
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-toggle" id="customFields">
+        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#custom-fields-block" aria-expanded="false" aria-controls="custom-fields-block">
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
+                </h3>
+                <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_CUSTOM_FIELDS', $langId); ?></span>
+            </div>
+            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+        </div>
+        <div class="card-body p-0 show" id="custom-fields-block">
+            <div class="p-4" id="customFieldsFormJs">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="label">
+                                <?php echo Labels::getLabel('FRM_SPECIFICATION_NAME', $langId); ?>
+                            </label>
+                            <input type="text" name="sp_label" id="sp_label" value="" data-required="1">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="label">
+                                <?php echo Labels::getLabel('FRM_SPECIFICATION_VALUE', $langId); ?>
+                            </label>
+                            <input type="text" name="sp_value" id="sp_value" value="" data-required="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="label">
+                                <?php echo Labels::getLabel('FRM_SPECIFICATION_GROUP', $langId); ?>
+                            </label>
+                            <input type="text" name="sp_group" id="sp_group" value="" data-required="0">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="label"></label>
+                            <input type="hidden" name="sp_id" id="sp_id" value="0" data-required="0">
+                            <button type="button" id="btnAddSpecJs" class="btn btn-brand btn-wide" onclick="addSpecification()" data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>" data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
+                                <?php echo Labels::getLabel('BTN_ADD', $langId); ?>
+                            </button>
+                            <button type="button" id="btnClearSpecJs" class="btn btn-outline-brand btn-wide" onclick="clearProdSpecForm()" data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>" data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
+                                <?php echo Labels::getLabel('BTN_CLEAR', $langId); ?>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="customFieldsListSeprJs" class="separator separator-dashed my-4 hide"></div>
+            <div id="customFieldsListJs">
             </div>
         </div>
     </div>

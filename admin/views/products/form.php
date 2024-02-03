@@ -67,6 +67,7 @@ if (0 < $recordId) {
             $('.mainJs').addClass('isLoading');
             $('#productWrapper').prepend(fcom.getLoader());
             prodSpecifications();
+            //prodCustomFields();
             tagifyProducts();
             productDefaultImages();
             var langId = getCurrentFrmLangId();

@@ -39,12 +39,12 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');  ?>
         
         <?php foreach($attributes as $grp => $data) { ?>
         <ul class="sorting-categories">
-            <li class="form__heading accordianheader p-2" data-id="<?php echo $grp;?>">
+            <li class="form__heading accordianheader p-2" data-id="<?php echo CommonHelper::createSlug(strtolower($grp));?>">
             <svg class="svg btn-icon-start" width="18" height="18">
                 <use xlink:href="/admin/images/retina/sprite-actions.svg#add">
                     </use>
             </svg>&nbsp;<?php echo $grp;?>
-            <div class="row accordianbody" id="fields-<?php echo $grp;?>" style="display:none;">
+            <div class="row accordianbody" id="fields-<?php echo CommonHelper::createSlug(strtolower($grp));?>" style="display:none;">
                 <div class="col-md-12">
                     <div class="tablewrap" style="width:100%;">
                         <table class="table table-responsive table--hovered" width="100%">

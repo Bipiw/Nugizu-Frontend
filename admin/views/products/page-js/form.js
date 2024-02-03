@@ -226,6 +226,19 @@
             fixTableColumnWidth();
         }, { fOutMode: 'json' });
     };
+    
+    loadCustomFields = function (catId) {
+        var recordId = getCurrentFrmRecordId();
+        var langId = $("#addProductfrm [name='lang_id']").val();
+        fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
+            $('#specificationsListJs').html(res.html);
+            if ($('#specificationsListJs').find('table tbody tr').length == 0) {
+                $('#specificationsListJs').find('table').addClass('hide');
+                $('#specificationsListSeprJs').addClass('hide');
+            }
+            fixTableColumnWidth();
+        }, { fOutMode: 'json' });
+    };
 
     editProdSpec = function (el) {
         let trEle = $(el).closest('tr');

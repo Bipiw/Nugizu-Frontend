@@ -994,6 +994,44 @@ class ProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+    public function prodCustomFields()
+    {
+        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
+        $catId = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+        
+        if (1 > $langId) {
+            $langId = CommonHelper::getDefaultFormLangId();
+        }
+
+        $prodCatObj = new ProductCategory($prodCatId);
+        $attributes = $prodCatObj->getAttributes($this->siteLangId);
+
+        $attributesArr = [];
+
+        foreach($attributes as $val) {
+            $grp = (!empty($val['attrgrp_name']))?$val['attrgrp_name']:'others';
+            $attributesArr[$grp][] = $val;
+        }
+
+        $this->set('recordId', $prodCatId);
+        $this->set('attributes', $attributesArr);
+        $this->set('postedData', $post);
+        $this->set('languages', Language::getAllNames());
+        $this->set('adminLangId', $this->siteLangId);
+        $this->set('attrTypes', AttrGroupAttribute::getAllAttributeTypeArr($this->siteLangId));
+
+        $productSpecifications = [];
+        if (0 < $recordId) {
+            $prod = new Product($recordId);
+            $productSpecifications = $prod->getProdSpecificationsByLangId($langId);
+        }
+        $this->set('productSpecifications', $productSpecifications);
+        $this->set('langId', $langId);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
     public function deleteProdSpec()
     {
         $this->checkEditPrivilege();
