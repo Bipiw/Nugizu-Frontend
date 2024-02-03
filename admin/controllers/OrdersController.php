@@ -420,6 +420,7 @@ class OrdersController extends ListingBaseController
         $srch->joinShippingUsers();
         $srch->joinOrderUser();
         $srch->addOrderProductCharges();
+        $srch->joinShippingCharges();
         $srch->addCondition('op_id', '=', $opId);
         $srch->addMultipleFields(
             array(
@@ -849,8 +850,10 @@ class OrdersController extends ListingBaseController
         }
 
         $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
+        $shipBySellerId = $shippingHanldedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0;
+
         $shippingObj = new Shipping($this->siteLangId);
-        $shippingApiObj = $shippingObj->getShippingApiObj(($shippingHanldedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0)) ?? NULL;
+        $shippingApiObj = $shippingObj->getShippingApiObj($shipBySellerId);
 
         if ($status ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && empty($shippingApiObj)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId), true);
@@ -880,8 +883,7 @@ class OrdersController extends ListingBaseController
             (array) unserialize(FatApp::getConfig("CONF_COMPLETED_ORDER_STATUS"))
         );
 
-        $isShipBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
-        if (!$orderDetail['optsu_user_id'] && ((!$isShipBySeller && in_array($post["op_status_id"], $restrictOrderStatusChange) && $orderDetail['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) || $orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY)) {
+        if (!$orderDetail['optsu_user_id'] && ((!$shippingHanldedBySeller && in_array($post["op_status_id"], $restrictOrderStatusChange) && $orderDetail['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) || $orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_ASSIGN_SHIPPING_USER', $this->siteLangId), true);
         }
 
