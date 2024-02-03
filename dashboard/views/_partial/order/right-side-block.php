@@ -2,7 +2,7 @@
 $canViewShippingCharges = isset($canViewShippingCharges) ? $canViewShippingCharges : false;
 $canViewTaxCharges = isset($canViewTaxCharges) ? $canViewTaxCharges : false;
 $primaryOrder = isset($primaryOrder) ? $primaryOrder : true;
-
+$canViewBillingAddress = isset($canViewBillingAddress) ? $canViewBillingAddress : true;
 $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderDetail['plugin_code']);
 $cartTotal = $shippingCharges = $totalTax = $selProdTotalSpecialPrice = 0;
 $taxableAmount = 0;
@@ -182,21 +182,24 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                 </div>
             </div>
         <?php } ?>
-        <div class="order-block">
-            <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block2" aria-expanded="false" aria-controls="order-block2">
-                <?php echo Labels::getLabel('LBL_Billing_ADDRESS', $siteLangId); ?>: <i class="dropdown-toggle-custom-arrow"></i></h4>
-            <div class="collapse" id="order-block2">
-                <div class="order-block-data">
-                    <?php
-                    $data = $this->variables + [
-                        'address' => $orderDetail['billingAddress'],
-                    ];
-                    $this->includeTemplate('_partial/order/address.php', $data, false);
-                    ?>
-                </div>
-            </div>
 
-        </div>
+        <?php if (true == $canViewBillingAddress) { ?>
+            <div class="order-block">
+                <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block2" aria-expanded="false" aria-controls="order-block2">
+                    <?php echo Labels::getLabel('LBL_Billing_ADDRESS', $siteLangId); ?>: <i class="dropdown-toggle-custom-arrow"></i></h4>
+                <div class="collapse" id="order-block2">
+                    <div class="order-block-data">
+                        <?php
+                        $data = $this->variables + [
+                            'address' => $orderDetail['billingAddress'],
+                        ];
+                        $this->includeTemplate('_partial/order/address.php', $data, false);
+                        ?>
+                    </div>
+                </div>
+
+            </div>
+        <?php } ?>
         <?php if ($primaryOrder && !empty($orderDetail['pickupAddress'])) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block3" aria-expanded="false" aria-controls="order-block3">
@@ -244,7 +247,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             </div>
         <?php } ?>
 
-        <?php if (!empty($childOrderDetail['op_comments'])) { ?>
+        <?php if (!empty(trim($childOrderDetail['op_comments']))) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block-comments" aria-expanded="false" aria-controls="order-block2">
                     <?php echo Labels::getLabel('LBL_CUSTOMER_COMMENTS', $siteLangId); ?>

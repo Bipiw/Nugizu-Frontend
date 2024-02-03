@@ -494,6 +494,7 @@ class CheckoutController extends MyAppController
         $this->cartObj->setCartCheckoutType($fulfillmentType);
 
         $cartProducts = $this->cartObj->getProducts($this->siteLangId);
+
         if (count($cartProducts) == 0) {
             $this->errMessage = Labels::getLabel('ERR_YOUR_CART_IS_EMPTY', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
@@ -503,11 +504,13 @@ class CheckoutController extends MyAppController
             FatUtility::dieWithError(Message::getHtml());
         }
 
+
         $hasPhysicalProd = $this->cartObj->hasPhysicalProduct();
         if (!$hasPhysicalProd) {
             $this->cartObj->unSetShippingAddressSameAsBilling();
             $this->cartObj->unsetCartShippingAddress();
         }
+
 
         $template = 'checkout/shipping-summary-inner.php';
         $shippingRates = [];
@@ -1380,7 +1383,7 @@ class CheckoutController extends MyAppController
                         $productInfo['return_age'] = FatApp::getConfig("CONF_DEFAULT_RETURN_AGE", FatUtility::VAR_INT, 7);
                     }
                 */
-
+                $comment = $opComments[$productInfo['selprod_id']] ?? '';
                 $orderData['products'][CART::CART_KEY_PREFIX_PRODUCT . $productInfo['selprod_id']] = array(
                     'op_selprod_id' => $productInfo['selprod_id'],
                     'op_is_batch' => 0,
@@ -1435,7 +1438,7 @@ class CheckoutController extends MyAppController
                         'op_special_price' => ($cartProduct['selprod_price'] > $cartProduct['actualPrice']) ? $cartProduct['selprod_price'] - $cartProduct['actualPrice'] : 0,
                     ],
                     'op_rounding_off' => $cartProduct['rounding_off'],
-                    'op_comments' => $opComments[$productInfo['selprod_id']] ?? '',
+                    'op_comments' => trim($comment),
                     'selprod_product_id' => $productInfo['selprod_product_id'],
                     'product_attachements_with_inventory' => $productInfo['product_attachements_with_inventory'],
                 );

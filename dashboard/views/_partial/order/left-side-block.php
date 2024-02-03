@@ -2,6 +2,7 @@
 
 $primaryOrder = $primaryOrder ?? true;
 $cancelOrder = $cancelOrder ?? false;;
+$deliveryStaff = $deliveryStaff ?? false;
 ?>
 <div class="col-md-8">
     <div class="card">
@@ -21,7 +22,7 @@ $cancelOrder = $cancelOrder ?? false;;
                     </span>
                 </div>
             </h5>
-            <?php if (false === $cancelOrder) { ?>
+            <?php if (false === $cancelOrder && $deliveryStaff === false) { ?>
                 <div class="dropdown">
                     <button class="btn btn-icon btn-outline-gray btn-sm" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
                         <svg class="svg" width="20" height="20">
@@ -263,7 +264,7 @@ $cancelOrder = $cancelOrder ?? false;;
         </div>
     <?php } ?>
     <?php
-    if ($isSellerDashboardView) {
+    if ($isSellerDashboardView || $deliveryStaff) {
         if (isset($cancelForm)) {
             include CONF_THEME_PATH . 'seller/_partial/order-cancel-form.php';
         } else {
