@@ -861,6 +861,60 @@ class OrdersController extends ListingBaseController
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
 
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderProductShipment();
+        $srch->joinPaymentMethod();
+        $srch->joinShippingUsers();
+        //$srch->joinSellerProducts();
+        $srch->joinShippingCharges();
+        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->joinOrderUser();
+        $srch->addCondition('op_id', '=', $opId);
+        $srch->addMultipleFields(['op.*', 'pm.*', 'order_id', 'order_language_id', 'order_payment_status', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opshipping_by_seller_user_id', 'op_selprod_user_id', 'opshipping_carrier_code', 'optsu_user_id', 'opship_tracking_number', 'orderstatus_id', 'opshipping_fulfillment_type']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
+
+        if (empty($orderDetail)) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
+        $dataArr = [];
+        if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            /* Fetch all order items form same shop */
+            $srch = new OrderProductSearch($this->siteLangId, true, true);
+            $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
+            $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $rs = $srch->getResultSet();
+            while ($row = FatApp::getDb()->fetch($rs)) {
+                $dataArr[] = array('op_id' => $row['op_id']);
+            }
+        } else {
+            $dataArr[] = array('op_id' => $opId);
+        }
+
+        foreach ($dataArr as $data) {
+            $this->setOrderStatus($data['op_id']);
+        }
+
+        $this->set('msg', $this->str_update_record);
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    private function setOrderStatus($opId)
+    {
+        $this->objPrivilege->canEditSellerOrders();
+        $db = FatApp::getDb();
+        $db->startTransaction();
+
+        $post = FatApp::getPostedData();
+        $opId = FatUtility::int($opId);
+        if (1 > $opId) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
         $manualShipping = FatApp::getPostedData('manual_shipping', FatUtility::VAR_INT, 0);
         $trackingNumber = FatApp::getPostedData('tracking_number', FatUtility::VAR_STRING, '');
@@ -966,7 +1020,7 @@ class OrdersController extends ListingBaseController
                         if (count($trackData)) {
                             $trackingCourierCode = !empty($trackData['tccr_tracking_courier_code']) ? $trackData['tccr_tracking_courier_code'] : '';
                             $updateData = [
-                                'opship_op_id' => $post['op_id'],
+                                'opship_op_id' => $opId,
                                 "opship_tracking_courier_code" => $trackingCourierCode,
                                 "opship_tracking_plugin_id" => $activatedTrackPluginId,
                             ];
@@ -1023,9 +1077,8 @@ class OrdersController extends ListingBaseController
 
         $db->commitTransaction();
         CalculativeDataRecord::updateOrderCancelRequestCount();
-        $this->set('msg', $this->str_update_record);
-        $this->_template->render(false, false, 'json-success.php');
     }
+
 
     public function orderProductsCharges($orderId, int $chargeType = 0)
     {
