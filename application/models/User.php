@@ -2613,7 +2613,8 @@ class User extends MyAppModel
 
         $userId = $this->getMainTableRecordId();
 
-        if (isset($postedData['user_is_shipping_company']) && $postedData['user_is_shipping_company'] == 1) {
+        $isDeliveryStaffRegisteration = (isset($postedData['user_is_shipping_company']) && $postedData['user_is_shipping_company'] == 1);
+        if ($isDeliveryStaffRegisteration) {
             if (count($files) > 0) {
                 if ($this->uploadDocuments($userId, $files) === false) {
                     $db->rollbackTransaction();
@@ -2639,7 +2640,7 @@ class User extends MyAppModel
             }
         }
 
-        if (empty($userPhone) && FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1) && $socialUser == false) {
+        if ((empty($userPhone) || !empty($data['user_email'])) && FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1) && $socialUser == false) {
             if (!$this->userEmailVerification($postedData, $this->commonLangId)) {
                 $db->rollbackTransaction();
                 $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_VERIFICATION_EMAIL", $this->commonLangId);
