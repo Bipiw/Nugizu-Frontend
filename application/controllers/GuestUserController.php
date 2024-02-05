@@ -1853,7 +1853,6 @@ class GuestUserController extends MyAppController
                 $this->set('msg', $msg);
             }
             $this->_template->render();
-            return;
         }
 
         if (0 < $signUpWithPhone && true === $verificationRequired) {
