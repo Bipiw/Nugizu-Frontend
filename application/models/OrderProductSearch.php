@@ -282,6 +282,18 @@ class OrderProductSearch extends SearchBase
         $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id', 'co');
     }
 
+    public function addCountsOfOrderedShopProducts()
+    {
+        $srch = new SearchBase(Orders::DB_TBL_ORDER_PRODUCTS, 'temp_op');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addGroupBy('temp_op.op_order_id');
+        $srch->addGroupBy('temp_op.op_shop_id');
+        $srch->addMultipleFields(array('temp_op.op_order_id','temp_op.op_shop_id', "count(temp_op.op_order_id) as totCombinedOrders"));
+        $qryCombinedOrders = $srch->getQuery();
+        $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id and op.op_shop_id = co.op_shop_id', 'co');
+    }
+
     public function addBuyerOrdersCounts($startDate = false, $endDate = false, $alias = 'buyerOrder')
     {
         if (!$this->isOrdersTableJoined) {

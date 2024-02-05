@@ -35,7 +35,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $qryOtherCharges = $ocSrch->getQuery();
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
-        $srch->addCountsOfOrderedProducts();
+        $srch->addCountsOfOrderedShopProducts();
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
         $srch->joinOrderShop();
