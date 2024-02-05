@@ -1,39 +1,39 @@
 var defaultController = controllerName;
 
-$(document).ready(function () {
-	searchRecords(document.frmRecordSearch);
+$(document).ready(function() {
+    searchRecords(document.frmRecordSearch);
 });
-(function () {
+(function() {
     var transactionUserId = 0;
     var dv = '#shippingUserListing';
 
-	searchRecords = function (frm) {
-		/*[ this block should be written before overriding html of 'form's parent div/element, otherwise it will through exception in ie due to form being removed from div */
-		var data = fcom.frmData(frm);
-		/*]*/
+    searchRecords = function(frm) {
+        /*[ this block should be written before overriding html of 'form's parent div/element, otherwise it will through exception in ie due to form being removed from div */
+        var data = fcom.frmData(frm);
+        /*]*/
 
-		$(dv).prepend(fcom.getLoader());
-		fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', 'search'), data, function (res) {
+        $(dv).prepend(fcom.getLoader());
+        fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', 'search'), data, function(res) {
             fcom.removeLoader();
-			$(dv).html(res);
-		});
-	};
-    transactions = function (userId) {
+            $(dv).html(res);
+        });
+    };
+    transactions = function(userId) {
         transactionUserId = userId;
-        $.facebox(function () {
+        $.facebox(function() {
             getTransactions(userId);
         });
     };
 
-    toggleBulkStatues = function (status) {
-		if (!confirm(langLbl.confirmUpdateStatus)) {
-			return false;
-		}
-		$("#frmSearchListing input[name='status']").val(status);
-		$("#frmSearchListing").submit();
-	};
+    toggleBulkStatues = function(status) {
+        if (!confirm(langLbl.confirmUpdateStatus)) {
+            return false;
+        }
+        $("#frmSearchListing input[name='status']").val(status);
+        $("#frmSearchListing").submit();
+    };
 
-    updateStatus = function (e, obj, recordId, status, callback = "") {
+    updateStatus = function(e, obj, recordId, status, callback = "") {
         if (false === checkControllerName()) {
             return false;
         }
@@ -52,7 +52,7 @@ $(document).ready(function () {
 
         data = "recordId=" + recordId + "&status=" + status;
         fcom.ajax(fcom.makeUrl(controllerName, "updateStatus"), data,
-            function (ans) {
+            function(ans) {
                 fcom.removeLoader();
                 fcom.closeProcessing();
                 $(obj).prop("checked", 1 == status);
@@ -71,44 +71,44 @@ $(document).ready(function () {
         );
     };
 
-    reloadList = function () {
+    reloadList = function() {
         searchRecords(document.frmRecordSearchPaging);
     };
 
-    getTransactions = function (userId, frm = '') {
+    getTransactions = function(userId, frm = '') {
         var data = 'utxn_user_id=' + userId;
         if (frm) {
             data = fcom.frmData(frm);
         }
-        fcom.updateWithAjax(fcom.makeUrl('Transactions', 'shippingTransactionSearch'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Transactions', 'shippingTransactionSearch'), data, function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false, '');
             fcom.removeLoader();
         });
     };
-    addNew = function () {
+    addNew = function() {
         /* Uncheck all if checked. */
         $(".selectAllJs, .selectItemJs").prop("checked", false)
 
-        fcom.updateWithAjax(fcom.makeUrl(controllerName, "form"), "", function (t) {
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, "form"), "", function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false, 'modal-dialog-vertical');
             fcom.removeLoader();
         });
     }
-    editRecord = function (recordId, displayInPopup = false, dialogClass = '') {
+    editRecord = function(recordId, displayInPopup = false, dialogClass = '') {
         if (false === checkControllerName()) {
             return false;
         }
         fcom.resetEditorInstance();
         data = "recordId=" + recordId;
-        fcom.updateWithAjax(fcom.makeUrl(controllerName, "form"), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, "form"), data, function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, displayInPopup, dialogClass);
             fcom.removeLoader();
         });
     };
-    goToSearchPage = function (page) {
+    goToSearchPage = function(page) {
         if (typeof page == undefined || page == null) {
             page = 1;
         }
@@ -117,15 +117,15 @@ $(document).ready(function () {
         getTransactions(0, frm);
     }
 
-    setTranPageSize = function (pageSize) {
+    setTranPageSize = function(pageSize) {
         var frm = document.frmShippingSearchPaging;
         $(frm).append("<input type='hidden' name='pageSize' value='" + pageSize + "' />");
         getTransactions(0, frm);
     };
 
-    addTransaction = function (userId) {
+    addTransaction = function(userId) {
         var data = 'utxn_user_id=' + userId;
-        fcom.updateWithAjax(fcom.makeUrl('transactions', 'form'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('transactions', 'form'), data, function(t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false);
             fcom.removeLoader();
@@ -133,7 +133,7 @@ $(document).ready(function () {
         controllerName = defaultController;
     };
 
-    saveTransaction = function (frm, callback = '') {
+    saveTransaction = function(frm, callback = '') {
         if (false === checkControllerName()) {
             return false;
         }
@@ -143,7 +143,7 @@ $(document).ready(function () {
         }
         $.ykmodal(fcom.getLoader());
         var data = fcom.frmData(frm);
-        fcom.ajax(fcom.makeUrl(controllerName, 'setup'), data, function (res) {
+        fcom.ajax(fcom.makeUrl(controllerName, 'setup'), data, function(res) {
             $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading');
             fcom.removeLoader();
             var t = JSON.parse(res);
@@ -162,7 +162,7 @@ $(document).ready(function () {
         });
     };
 
-    saveRecord = function (frm, callback = '') {
+    saveRecord = function(frm, callback = '') {
         if (false === checkControllerName()) {
             return false;
         }
@@ -173,11 +173,11 @@ $(document).ready(function () {
 
         var data = new FormData();
         data.append('fIsAjax', 1);
-        $(frm).find('select,input[type=hidden],input[type=text]').each(function () {
+        $(frm).find('select,input[type=hidden],input[type=text]').each(function() {
             data.append(this.name, $(this).val());
         });
 
-        $(frm).find('input[type=file]').each(function (i, v) {
+        $(frm).find('input[type=file]').each(function(i, v) {
             data.append(v.name, v.files[0]);
         });
         $.ykmodal(fcom.getLoader());
@@ -188,7 +188,7 @@ $(document).ready(function () {
             dataType: "json",
             processData: false,
             contentType: false,
-            success: function (t) {
+            success: function(t) {
                 fcom.removeLoader();
                 if (t.status == 0) {
                     fcom.displayErrorMessage(t.msg);
@@ -200,7 +200,7 @@ $(document).ready(function () {
                 controllerName = defaultController;
                 return;
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function(jqXHR, textStatus, errorThrown) {
                 alert("Error Occurred.");
             }
         });
@@ -223,22 +223,22 @@ $(document).ready(function () {
         }); */
     };
 
-    removeAttachment = function (id, index) {
+    removeAttachment = function(id, index) {
         if (!confirm(langLbl.confirmDelete)) {
             return;
         }
-    
-        fcom.updateWithAjax(fcom.makeUrl('ShippingCompanyUsers', 'removeAttachment', [id]), '', function (res) {
+
+        fcom.updateWithAjax(fcom.makeUrl('ShippingCompanyUsers', 'removeAttachment', [id]), '', function(res) {
             fcom.displaySuccessMessage(res.msg);
             $('.file_' + index).remove();
         });
     };
 
-    getCurrentFrmLangId = function () {
+    getCurrentFrmLangId = function() {
         return $("#addProductfrm [name='lang_id']").val();
     };
 
-    goToTransactionPage = function (page) {
+    goToTransactionPage = function(page) {
         if (typeof page == undefined || page == null) {
             page = 1;
         }
@@ -246,12 +246,12 @@ $(document).ready(function () {
         $(frm.page).val(page);
         data = fcom.frmData(frm);
         fcom.displayProcessing();
-        fcom.ajax(fcom.makeUrl('Users', 'transaction', [transactionUserId]), data, function (t) {
+        fcom.ajax(fcom.makeUrl('Users', 'transaction', [transactionUserId]), data, function(t) {
             $.ykmodal(t);
         });
     };
 
-    loadMore = function () {
+    loadMore = function() {
         if (false === checkControllerName()) {
             return false;
         }
@@ -274,7 +274,7 @@ $(document).ready(function () {
         var btnText = loadMoreBtn.text();
         loadMoreBtn.html(fcom.getRowSpinner());
 
-        fcom.updateWithAjax(fcom.makeUrl('transactions', "getRows"), data, function (rows) {
+        fcom.updateWithAjax(fcom.makeUrl('transactions', "getRows"), data, function(rows) {
             fcom.closeProcessing();
             $(".appendRowsJs").append(rows.html);
             loadMoreBtn.html(btnText);
@@ -293,14 +293,31 @@ $(document).ready(function () {
         });
     };
 
+    userPasswordForm = function(id) {
+        fcom.ajax(fcom.makeUrl('Seller', 'subUserPasswordForm', [id]), '', function(t) {
+            $.ykmodal(t);
+        });
+    };
+
+    updateUserPassword = function(frm) {
+        if (!$(frm).validate())
+            return;
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateUserPassword'), data, function(t) {
+            $.ykmodal.close();
+            fcom.displaySuccessMessage(t.msg);
+            reloadList();
+        });
+    };
+
+
 })();
 
-$(document).bind("close.ykmodal", function () {
+$(document).bind("close.ykmodal", function() {
     controllerName = defaultController;
     $.ykmodal.close();
 });
-$(document).on("hidden.bs.modal", "." + $.ykmodal.element, function () {
+$(document).on("hidden.bs.modal", "." + $.ykmodal.element, function() {
     controllerName = defaultController;
     $.ykmodal.close()
 });
-

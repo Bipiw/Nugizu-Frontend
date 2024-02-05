@@ -88,8 +88,8 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                             <?php echo '-' . CommonHelper::displayMoneyFormat($volDiscount, true, false, true, false, true); ?>
                         </span>
                     </li>
-                <?php }                 
-                if($op_tax_after_discount){
+                    <?php }
+                if ($op_tax_after_discount) {
                     $discount = (0 < $opSellerId) ? abs($discount) : $order['order_discount_total'];
                     if (0 < $discount) { ?>
                         <li class="discounted">
@@ -98,7 +98,7 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                                 <?php echo '-' . CommonHelper::displayMoneyFormat($discount, true, false, true, false, true); ?>
                             </span>
                         </li>
-                    <?php } 
+                    <?php }
                     $rewards = (0 < $opSellerId) ? abs($rewards) : $order['order_reward_point_value'];
                     if (0 < $rewards) { ?>
                         <li class="discounted">
@@ -117,13 +117,13 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                             </span>
                         </li>
                     <?php }
-                } 
+                }
                 if (0 < $totalTax) { ?>
                     <li>
-                        <span class="label">                         
-                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $order['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_TAX; ?>)">
-                             <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
-                         </a>
+                        <span class="label">
+                            <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $order['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_TAX; ?>)">
+                                <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
+                            </a>
                         </span>
                         <span class="value">
                             <span class="currency-value" dir="ltr">
@@ -131,36 +131,36 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                             </span>
                         </span>
                     </li>
+                    <?php }
+                if (!$op_tax_after_discount) {
+                    $discount = (0 < $opSellerId) ? abs($discount) : $order['order_discount_total'];
+                    if (0 < $discount) { ?>
+                        <li class="discounted">
+                            <span class="label"><?php echo Labels::getLabel('LBL_Discount', $siteLangId) ?></span>
+                            <span class="value">
+                                <?php echo '-' . CommonHelper::displayMoneyFormat($discount, true, false, true, false, true); ?>
+                            </span>
+                        </li>
+                    <?php }
+                    $rewards = (0 < $opSellerId) ? abs($rewards) : $order['order_reward_point_value'];
+                    if (0 < $rewards) { ?>
+                        <li class="discounted">
+                            <span class="label">
+                                <?php
+                                if (1 == count($order['products'])) {
+                                    echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT', $siteLangId);
+                                } else { ?>
+                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpRewards('<?php echo $order['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_REWARD_POINT_DISCOUNT; ?>)">
+                                        <?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT', $siteLangId); ?>
+                                    </a>
+                                <?php } ?>
+                            </span>
+                            <span class="value">
+                                <?php echo '-' . CommonHelper::displayMoneyFormat($rewards, true, false, true, false, true); ?>
+                            </span>
+                        </li>
                 <?php }
-                if(!$op_tax_after_discount){
-                $discount = (0 < $opSellerId) ? abs($discount) : $order['order_discount_total'];
-                if (0 < $discount) { ?>
-                    <li class="discounted">
-                        <span class="label"><?php echo Labels::getLabel('LBL_Discount', $siteLangId) ?></span>
-                        <span class="value">
-                            <?php echo '-' . CommonHelper::displayMoneyFormat($discount, true, false, true, false, true); ?>
-                        </span>
-                    </li>
-                <?php } 
-                $rewards = (0 < $opSellerId) ? abs($rewards) : $order['order_reward_point_value'];
-                if (0 < $rewards) { ?>
-                    <li class="discounted">
-                        <span class="label">
-                            <?php
-                            if (1 == count($order['products'])) {
-                                echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT', $siteLangId);
-                            } else { ?>
-                                <a class="link-dotted" href="javascript:void(0)" onclick="loadOpRewards('<?php echo $order['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_REWARD_POINT_DISCOUNT; ?>)">
-                                    <?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT', $siteLangId); ?>
-                                </a>
-                            <?php } ?>
-                        </span>
-                        <span class="value">
-                            <?php echo '-' . CommonHelper::displayMoneyFormat($rewards, true, false, true, false, true); ?>
-                        </span>
-                    </li>
-                <?php }
-            } ?>
+                } ?>
 
 
 

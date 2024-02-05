@@ -17,7 +17,7 @@ class AccountController extends LoggedUserController
             } elseif (User::isDeliveryStaff() || User::isSigningUpDeliveryStaff()) {
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
             }
-        }
+        }        
     }
 
     public function index()

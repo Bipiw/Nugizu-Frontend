@@ -71,6 +71,9 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, 'user_id');
+        if (!array_key_exists($sortBy, $fields)) {
+            $sortBy = 'user_id';
+        }
         $sortOrder = applicationConstants::getSortOrder(FatApp::getPostedData('sortOrder', FatUtility::VAR_STRING, applicationConstants::SORT_DESC), applicationConstants::SORT_DESC);
 
         $searchForm = $this->getSearchForm($fields);
@@ -209,7 +212,8 @@ class ShippingCompanyUsersController extends ListingBaseController
         $post['user_is_buyer'] = 0;
         $post['user_is_advertiser'] = 0;
         $post['user_is_affiliate'] = 0;
-        $post['user_preferred_dashboard'] = 1;
+        $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
+        $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
         // $post['user_parent'] = FatApp::getPostedData('user_parent', FatUtility::VAR_INT, 0);
         $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         $user_id = FatApp::getPostedData('user_id', FatUtility::VAR_INT, 0);

@@ -63,8 +63,7 @@ class ShippingUsersFeeController extends SellerBaseController
 
         $page = (empty($data['page']) || $data['page'] <= 0) ? 1 : $data['page'];
         $post = $searchForm->getFormDataFromArray($data);
-        $post['shop_id'] = Shop::getAttributesByUserId($userId, 'shop_id');
-        $shipUserFeeObj = new ShippingCompanyUsersFee();
+        $post['shop_id'] = Shop::getAttributesByUserId($userId, 'shop_id');       
         $attr = [
             'suserfee_id',
             'user_name',
@@ -76,7 +75,7 @@ class ShippingUsersFeeController extends SellerBaseController
             'suserfee_min_amount',
             'suserfee_percentage',
         ];
-        $srch = $shipUserFeeObj->getFeeList($attr, $post);
+        $srch = ShippingCompanyUsersFee::geListObject($attr, $post);
         $srch->addOrder($sortBy, $sortOrder);
         $srch->doNotCalculateRecords();
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -102,9 +101,8 @@ class ShippingUsersFeeController extends SellerBaseController
         $isGlobal = 0;
         
         $data = [];
-        if (0 < $recordId) {
-            $feeObj = new ShippingCompanyUsersFee($recordId);
-            $data = $feeObj->getFeeDataById();
+        if (0 < $recordId) {            
+            $data = ShippingCompanyUsersFee::getAttributesById($recordId);
 
             $fld = $frm->getField('suserfee_user_id');
             if ($data['suserfee_user_id'] > 0) {

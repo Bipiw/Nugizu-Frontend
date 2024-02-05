@@ -1883,7 +1883,7 @@ class User extends MyAppModel
             'user_phone' => $phone,
             'user_type' => $userType,
         );
-        
+
         $email = new EmailHandler();
         if (!$email->sendNewRegistrationNotification($langId, $data)) {
             $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_NOTIFICATION_EMAIL_TO_ADMIN", $langId);
@@ -3340,5 +3340,26 @@ class User extends MyAppModel
             return $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['credential_username'] = $result['credential_username'];
         }
         return '';
+    }
+
+    public static function setUserActiveTab($userPreferedDashboardType)
+    {
+        switch ($userPreferedDashboardType) {
+            case User::USER_TYPE_BUYER:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
+                break;
+            case User::USER_TYPE_SELLER:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'S';
+                break;
+            case User::USER_TYPE_AFFILIATE:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
+                break;
+            case User::USER_TYPE_ADVERTISER:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
+                break;
+            case User::USER_TYPE_DELIVERY_STAFF:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
+                break;
+        }
     }
 }

@@ -216,38 +216,20 @@ class GuestUserController extends MyAppController
         }
         setcookie('uc_id', $userId, time() + 3600 * 24 * 30, CONF_WEBROOT_URL);
 
-        $data = User::getAttributesById($userId, array('user_preferred_dashboard', 'user_registered_initially_for'));
+        $data = User::getAttributesById($userId, array('user_preferred_dashboard', 'user_registered_initially_for', 'user_is_buyer'));
 
         $preferredDashboard = 0;
         if ($data != false) {
-            $preferredDashboard = $data['user_preferred_dashboard'];
+            $preferredDashboard = ($data['user_is_buyer']) ? $data['user_preferred_dashboard'] : $data['user_registered_initially_for'];
         }
+        $userPreferedDashboardType = ($preferredDashboard) ? $preferredDashboard : $data['user_registered_initially_for'];
+        User::setUserActiveTab($userPreferedDashboardType);
 
         $redirectUrl = '';
 
         if (isset($_SESSION['referer_page_url'])) {
             $redirectUrl = $_SESSION['referer_page_url'];
-            unset($_SESSION['referer_page_url']);
-
-            $userPreferedDashboardType = ($data['user_preferred_dashboard']) ? $data['user_preferred_dashboard'] : $data['user_registered_initially_for'];
-
-            switch ($userPreferedDashboardType) {
-                case User::USER_TYPE_BUYER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
-                    break;
-                case User::USER_TYPE_SELLER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'S';
-                    break;
-                case User::USER_TYPE_AFFILIATE:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
-                    break;
-                case User::USER_TYPE_ADVERTISER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
-                    break;
-                case User::USER_TYPE_DELIVERY_STAFF:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
-                    break;
-            }
+            unset($_SESSION['referer_page_url']);            
         }
 
         if ($redirectUrl == '') {

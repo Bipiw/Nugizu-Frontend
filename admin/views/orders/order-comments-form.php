@@ -6,11 +6,11 @@ $frm->setFormTagAttribute('data-onclear', 'getOrderCommentForm(' . $op['order_id
 
 $manualFld = $frm->getField('manual_shipping');
 
-if($manualFld != null){
+if ($manualFld != null) {
     if ($manualFld->fldType == 'checkbox') {
         HtmlHelper::configureSwitchForCheckbox($manualFld);
         $manualFld->developerTags['noCaptionTag'] = true;
-    }else{
+    } else {
         $manualFld->developerTags['rdLabelAttributes'] = ['class' => 'radio'];
     }
 }

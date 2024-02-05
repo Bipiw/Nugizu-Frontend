@@ -100,6 +100,8 @@ class Cart extends FatModel
         $this->cartCache = true;
         $this->pageType = $pageType;
         $this->discounts = [];
+        $this->fulfilmentType = Shipping::FULFILMENT_INSTANT_DELIVERY;
+        $this->SYSTEM_ARR['shopping_cart']['checkout_type'] = Shipping::FULFILMENT_INSTANT_DELIVERY;
     }
 
     public static function getCartKeyPrefixArr()

@@ -73,8 +73,24 @@ foreach ($arrListing as $sn => $row) {
                                                 </use>
                                             </svg>
                                         </i>'
+                    ],
+                    [
+                        'attr' => [
+                            'href' => 'javascript:void(0)',
+                            'onclick' => 'userPasswordForm(' . $row['user_id'] . ')',
+                            'title' => Labels::getLabel('LBL_CHANGE_PASSWORD', $siteLangId)
+                        ],
+                        'label' => '<i class="icn">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#password">
+                                                </use>
+                                            </svg>
+                                        </i>'
                     ]
                 ];
+
+
+
                 $actionItems = $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false, true);
                 $td->appendElement('plaintext', $tdAttr, $actionItems, true);
                 break;
@@ -114,5 +130,3 @@ $frm->addHiddenField('', 'status'); ?>
     $pagingArr = array('pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount, 'siteLangId' => $siteLangId);
     $this->includeTemplate('_partial/pagination.php', $pagingArr, false); ?>
 </div>
-
-

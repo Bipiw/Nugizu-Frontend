@@ -10,9 +10,15 @@ class ShippingCompanyUsersFee extends MyAppModel
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $shipUserFeeId);
     }
 
-    public function getFeeList(array $attr = [], array $criteria = [])
+    public static function getSearchObject()
     {
         $srch = new ShippingCompanyUsersFeeSearch();
+        return $srch;
+    }
+
+    public static function geListObject(array $attr = [], array $criteria = [])
+    {
+        $srch = self::getSearchObject();
         $srch->joinUser(true);                  //For admin the id is 0.
         if (count($attr) > 0) {
             $srch->addMultipleFields($attr);
@@ -55,31 +61,6 @@ class ShippingCompanyUsersFee extends MyAppModel
         return false;
     }
 
-    public function getFeeDataById(array $attr = [])
-    {
-        $id = $this->getMainTableRecordId();
-
-        $srch = new ShippingCompanyUsersFeeSearch();
-        $srch->addCondition('suserfee_id', '=', $id);
-        $srch->joinUser();
-
-        if (count($attr) > 0) {
-            $srch->addMultipleFields($attr);
-        } else {
-            $srch->addMultipleFields(
-                [
-                    'suserfee_user_id',
-                    'user_name',
-                    'suserfee_percentage',
-                    'suserfee_id',
-                    'suserfee_min_amount',
-                ]
-            );
-        }
-        $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetch($srch->getResultSet());
-    }
-
     public function save()
     {
         if ($this->getMainTableRecordId() == 0) {
@@ -88,4 +69,30 @@ class ShippingCompanyUsersFee extends MyAppModel
         return parent::save();
     }
 
+    public static function getValueArr($userId, $shipByShopId)
+    {
+        $srch = new ShippingCompanyUsersFeeSearch();
+        $srch->doNotCalculateRecords();
+        $srch->addCondition('suserfee_user_id', '=', $userId);
+        $srch->addCondition('suserfee_shop_id', '=', $shipByShopId);
+        if ($row = FatApp::getDb()->fetch($srch->getResultSet())) {
+            return [
+                'suserfee_min_amount' => $row['suserfee_min_amount'],
+                'suserfee_percentage' => $row['suserfee_percentage'],
+            ];
+        }
+
+        $srch = new ShippingCompanyUsersFeeSearch();
+        $srch->doNotCalculateRecords();
+        $srch->addCondition('suserfee_user_id', '=', 0);
+        $srch->addCondition('suserfee_shop_id', '=', $shipByShopId);
+        if ($row = FatApp::getDb()->fetch($srch->getResultSet())) {
+            return [
+                'suserfee_min_amount' => $row['suserfee_min_amount'],
+                'suserfee_percentage' => $row['suserfee_percentage'],
+            ];
+        }
+
+        return [];
+    }
 }

@@ -79,6 +79,11 @@ class Shipping
                     self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
                 ];
                 break;
+            case self::FULFILMENT_INSTANT_DELIVERY:
+                $arr =  [
+                    self::FULFILMENT_INSTANT_DELIVERY => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
+                ];
+                break;
             case self::FULFILMENT_PICKUP:
                 $arr = [
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId)

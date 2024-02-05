@@ -615,7 +615,7 @@ class SellerController extends SellerBaseController
 
         $this->_template->addJs(array('js/jquery.datetimepicker.js'));
         $this->_template->addCss(array('css/jquery.datetimepicker.css'), false);
-        $this->_template->render(true, true);
+        $this->_template->render();
     }
 
     public function viewInvoice($op_id)
@@ -767,6 +767,8 @@ class SellerController extends SellerBaseController
         if (!isset($post['op_id'])) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
+
+
 
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
         $manualShipping = FatApp::getPostedData('manual_shipping', FatUtility::VAR_INT, 0);
