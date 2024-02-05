@@ -88,6 +88,11 @@ class OrderProductSearch extends SearchBase
         $this->isOrderUserTableJoined = true;
     }
 
+    public function joinOrderShop()
+    {
+        $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id', 'oso');
+    }
+
     public function joinSellerProducts($langId = 0)
     {
         $langId = FatUtility::int($langId);
@@ -277,6 +282,18 @@ class OrderProductSearch extends SearchBase
         $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id', 'co');
     }
 
+    public function addCountsOfOrderedShopProducts()
+    {
+        $srch = new SearchBase(Orders::DB_TBL_ORDER_PRODUCTS, 'temp_op');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addGroupBy('temp_op.op_order_id');
+        $srch->addGroupBy('temp_op.op_shop_id');
+        $srch->addMultipleFields(array('temp_op.op_order_id','temp_op.op_shop_id', "count(temp_op.op_order_id) as totCombinedOrders"));
+        $qryCombinedOrders = $srch->getQuery();
+        $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id and op.op_shop_id = co.op_shop_id', 'co');
+    }
+
     public function addBuyerOrdersCounts($startDate = false, $endDate = false, $alias = 'buyerOrder')
     {
         if (!$this->isOrdersTableJoined) {
@@ -354,7 +371,7 @@ class OrderProductSearch extends SearchBase
         $cnd = $subSrch->addCondition($alias . '_tc.opcharge_type', '=', OrderProduct::CHARGE_TYPE_TAX, 'OR');
         $cnd->attachCondition('op_tax_collected_by_seller', '>', 0, 'AND');
         $subSrch->addCondition($alias . '_tc.opcharge_type', 'IN', array(OrderProduct::CHARGE_TYPE_VOLUME_DISCOUNT, /*OrderProduct::CHARGE_TYPE_DISCOUNT, OrderProduct::CHARGE_TYPE_REWARD_POINT_DISCOUNT*/), 'OR');
-        
+
         $srch->joinTable('(' . $subSrch->getQuery() . ')', 'LEFT OUTER JOIN', $alias . 'c.opcharge_op_id = ' . $alias . '.op_id', $alias . 'c');
 
         switch ($type) {
@@ -370,7 +387,7 @@ class OrderProductSearch extends SearchBase
         }
 
         $srch->addGroupBy($alias . '.op_selprod_user_id');
-       
+
         $qrytotalOrders = $srch->getQuery();
         $this->joinTable('(' . $qrytotalOrders . ')', 'LEFT OUTER JOIN', 'op.op_selprod_user_id = ' . $alias . '.' . $alias . '_op_selprod_user_id', $alias);
     }
