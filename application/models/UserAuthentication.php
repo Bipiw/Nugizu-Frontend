@@ -347,12 +347,14 @@ class UserAuthentication extends FatModel
                 case User::USER_TYPE_AFFILIATE:
                     $srch->addCondition('user_is_affiliate', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
                     break;
+                case User::USER_TYPE_DELIVERY_STAFF:
+                    $srch->addCondition('user_is_shipping_company', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+                    break;
                 default:
                     $srch->addCondition('user_registered_initially_for', '=', $userType);
                     break;
             }
         }
-
         if (!$row = $db->fetch($srch->getResultSet())) {
             $this->error = Labels::getLabel('ERR_INVALID_USER_NAME_OR_PASSWORD', $this->commonLangId);
             if ($withPhone) {

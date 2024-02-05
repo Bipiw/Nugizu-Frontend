@@ -229,7 +229,7 @@ class GuestUserController extends MyAppController
 
         if (isset($_SESSION['referer_page_url'])) {
             $redirectUrl = $_SESSION['referer_page_url'];
-            unset($_SESSION['referer_page_url']);            
+            unset($_SESSION['referer_page_url']);
         }
 
         if ($redirectUrl == '') {
@@ -1826,6 +1826,34 @@ class GuestUserController extends MyAppController
                 'LBL_REGISTRATION_SUCCESSFULL',
                 $this->siteLangId
             );
+        }
+
+
+
+        if (true === MOBILE_APP_API_CALL) {
+            if (!$token = $userObj->setMobileAppToken()) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+            }
+            $data = [
+                'user_name' => $post['user_name'],
+                'user_id' => $userId,
+                'user_phone_dcode' => $post['user_phone_dcode'] ?? '',
+                'user_phone' => $post['user_phone'] ?? '',
+                'credential_email' => $post['credential_email'] ?? '',
+                'token' => $token,
+                'user_image' => UrlHelper::generateFullUrl('image', 'user', array($userId, ImageDimension::VIEW_THUMB))
+            ];
+
+            if (0 < $signUpWithPhone && true === $verificationRequired) {
+                $data = array_merge($data, ['user_id' => $userId]);
+                $this->set('data', $data);
+                $this->set('msg', Labels::getLabel('MSG_OTP_SENT!_PLEASE_CHECK_YOUR_PHONE.', $this->siteLangId));
+            } else {
+                $this->set('data', $data);
+                $this->set('msg', $msg);
+            }
+            $this->_template->render();
+            return;
         }
 
         if (0 < $signUpWithPhone && true === $verificationRequired) {
