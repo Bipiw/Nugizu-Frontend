@@ -2640,7 +2640,7 @@ class User extends MyAppModel
             }
         }
 
-        if ((empty($userPhone) || !empty($data['user_email'])) && FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1) && $socialUser == false) {
+        if ((empty($userPhone) || (isset($postedData['user_email']) && !empty($postedData['user_email']))) && FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1) && $socialUser == false) {
             if (!$this->userEmailVerification($postedData, $this->commonLangId)) {
                 $db->rollbackTransaction();
                 $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_VERIFICATION_EMAIL", $this->commonLangId);
