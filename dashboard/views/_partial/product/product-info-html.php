@@ -27,7 +27,13 @@ if (isset($order)) {
 
     $shopName = $order['op_shop_name'] ?? '';
     if (isset($order['totOrders']) && $order['totOrders'] > 1) {
-        $otherInfo = Labels::getLabel('LBL_Part_combined_order', $siteLangId) . ' <a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+        $otherInfo = Labels::getLabel('LBL_Part_combined_order', $siteLangId);
+
+        if ('B' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+            $otherInfo .= ' <a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+        } elseif ('D' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+            $otherInfo .= ' <a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('DeliveryStaff', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+        }
     }
 
     $date = isset($showDate) && $order['order_date_added']   ? FatDate::format($order['order_date_added']) : '';
@@ -92,7 +98,7 @@ if (isset($order)) {
             </div>
         <?php } ?>
 
-        <?php if ('B' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) { ?>
+        <?php if (in_array($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'], ['B', 'D'])) { ?>
             <?php if (!empty($shopName)) { ?>
                 <div class="product-profile__sold_by">
                     <?php echo Labels::getLabel('LBL_Sold_By', $siteLangId) . ': ' . $shopName; ?>
@@ -103,6 +109,10 @@ if (isset($order)) {
                     <?php echo $otherInfo ?>
                 </div>
             <?php } ?>
+        <?php } else if ('S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] && !empty($order['os_invoice_number'])) { ?>
+            <div class="product-profile__specification">
+                <?php echo  Labels::getLabel('LBL_SHOP_ORDER', $siteLangId) . ' ' . $order['os_invoice_number']; ?>
+            </div>
         <?php } ?>
     </div>
 </div>

@@ -27,8 +27,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $page = (empty($post['page']) || $post['page'] <= 0) ? 1 : FatUtility::int($post['page']);
         $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
 
-        $user_id = UserAuthentication::getLoggedUserId();
-
         $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
         $ocSrch->doNotCalculateRecords();
         $ocSrch->doNotLimitRecords();
@@ -40,6 +38,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCountsOfOrderedProducts();
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
+        $srch->joinOrderShop();
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(
@@ -56,7 +55,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         );
         $srch->joinSellerProducts();
 
-        $srch->addCondition('optsu_user_id', '=', $user_id);
+        $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->joinPaymentMethod();
         $keyword = FatApp::getPostedData('keyword', null, '');
         if (!empty($keyword)) {
@@ -109,11 +108,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
                 'op_selprod_cancellation_age', 'order_payment_status',
-                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id'
+                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
             )
         );
-
-
 
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         $oObj = new Orders();
@@ -182,8 +179,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $primaryOrderDisplay = false;
 
         $orderObj = new Orders();
-        $userId = UserAuthentication::getLoggedUserId();
-
         $orderDetail = $orderObj->getOrderById($orderId, $this->siteLangId);
         if (!$orderDetail) {
             $message = Labels::getLabel('MSG_Invalid_Access', $this->siteLangId);
@@ -206,7 +201,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinShippingCharges();
         $srch->joinAddress();
         $srch->joinOrderProductSpecifics();
-        $srch->addCondition('optsu_user_id', '=', $userId);
+        $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->addCondition('order_id', '=', $orderId);
 
         if (0 < $opId) {
@@ -362,15 +357,18 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $orderStatusArr = Orders::getOrderPaymentStatusArr($this->siteLangId);
 
-
-
-        $data = array(
-            'op_id' => $op_id,
-            'op_status_id' => $childOrderDetail['op_status_id'],
-            'tracking_number' => $childOrderDetail['opship_tracking_number']
-        );
-        $frm = $this->getOrderCommentsForm($childOrderDetail, [FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")]);
-        $frm->fill($data);
+        if (true == $primaryOrderDisplay) {
+            $data = array(
+                'op_id' => $op_id,
+                'op_status_id' => $childOrderDetail['op_status_id'],
+                'tracking_number' => $childOrderDetail['opship_tracking_number']
+            );
+            $frm = $this->getOrderCommentsForm($childOrderDetail, [FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")]);
+            $frm->fill($data);
+            $this->set('frm', $frm);
+            /** dsiplay form should be current status of order is - shipped  and statu show be changed is delivered only */
+            $this->set('displayForm', (in_array($childOrderDetail['op_status_id'], $processingStatuses)));
+        }
         $arr = (true == $primaryOrderDisplay) ? [$childOrderDetail] : $childOrderDetail;
         $this->set('arr', $arr);
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
@@ -396,16 +394,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $urlParts = array($orderId, $opId);
         $this->set('urlParts', $urlParts);
         $print = ($print !== false);
-
         $this->set('print', $print);
-
         $this->set('opId', $opId);
         $this->set('canEdit', $this->userPrivilege->canEditSales(UserAuthentication::getLoggedUserId(), true));
-        $this->set('frm', $frm);
-        /** dsiplay form should be current status of order is - shipped  and statu show be changed is delivered only */
-        $this->set('displayForm', (in_array($childOrderDetail['op_status_id'], $processingStatuses)));
-
-
         $this->_template->render();
     }
 

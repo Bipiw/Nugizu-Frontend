@@ -617,7 +617,7 @@ class Orders extends MyAppModel
               $opshipping_by_seller_user_id =  !empty($productPickUpData['opshipping_by_seller_user_id']) ? $productPickUpData['opshipping_by_seller_user_id'] : 0;
                 if (!in_array($product['op_shop_id'], $orderLevelShopIds)) {
                     $orderLevelShopIds[] = $product['op_shop_id'];
-                    $op_invoice_number = $this->getOrderNo() . '-S' . str_pad(count($orderLevelShopIds), 3, '0', STR_PAD_LEFT);
+                    $op_invoice_number = $this->getOrderNo() . '-' . $product['op_shop_id'];
                     $assignValues = array(
                         OrderShop::DB_TBL_PREFIX . 'order_id' => $this->getOrderId(),
                         OrderShop::DB_TBL_PREFIX . 'invoice_number' => $op_invoice_number,
