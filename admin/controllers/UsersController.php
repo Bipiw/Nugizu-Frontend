@@ -49,12 +49,6 @@ class UsersController extends ListingBaseController
     private function getListingData()
     {
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, -1);
-        if (0 < $recordId) {
-            $userType = User::getAttributesById($recordId, 'user_is_shipping_company');
-            if (applicationConstants::YES == $userType) {
-                FatApp::redirectUser(UrlHelper::generateUrl('ShippingCompanyUsers', 'index', [$recordId]));
-            }
-        }
 
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
@@ -123,9 +117,12 @@ class UsersController extends ListingBaseController
                 $srch->addCondition('u.user_is_supplier', '=', applicationConstants::YES);
                 $srch->addCondition('u.user_is_buyer', '=', applicationConstants::YES);
                 break;
+            case User::USER_TYPE_DELIVERY_STAFF:
+                $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::YES);
+                break;
         }
 
-        $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
+        // $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
 
         $user_regdate_from = FatApp::getPostedData('user_regdate_from', FatUtility::VAR_DATE, '');
         if (!empty($user_regdate_from)) {
@@ -140,7 +137,7 @@ class UsersController extends ListingBaseController
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
 
-        $srch->addMultipleFields(array('user_id', 'user_name', 'user_phone_dcode', 'user_phone', 'user_profile_info', 'user_regdate', 'user_is_buyer', 'user_parent', 'credential_username', 'credential_email', 'credential_active', 'credential_verified', 'shop_id', 'shop_user_id', 'IFNULL(shop_name, shop_identifier) as shop_name', 'user_is_buyer', 'user_is_supplier', 'user_is_advertiser', 'user_is_affiliate', 'user_registered_initially_for', 'user_updated_on', 'shop_updated_on'));
+        $srch->addMultipleFields(array('user_id', 'user_name', 'user_phone_dcode', 'user_phone', 'user_profile_info', 'user_regdate', 'user_is_buyer', 'user_parent', 'credential_username', 'credential_email', 'credential_active', 'credential_verified', 'shop_id', 'shop_user_id', 'IFNULL(shop_name, shop_identifier) as shop_name', 'user_is_buyer', 'user_is_supplier', 'user_is_advertiser', 'user_is_affiliate', 'user_registered_initially_for', 'user_updated_on', 'shop_updated_on', 'user_is_shipping_company'));
         $srch->addOrder($sortBy, $sortOrder);
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);

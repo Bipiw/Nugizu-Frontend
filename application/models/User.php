@@ -165,7 +165,8 @@ class User extends MyAppModel
             static::USER_TYPE_BUYER => Labels::getLabel('LBL_Buyer', $langId),
             static::USER_TYPE_SELLER => Labels::getLabel('LBL_Seller', $langId),
             static::USER_TYPE_ADVERTISER => Labels::getLabel('LBL_Advertiser', $langId),
-            static::USER_TYPE_AFFILIATE => Labels::getLabel('LBL_Affiliate', $langId)
+            static::USER_TYPE_AFFILIATE => Labels::getLabel('LBL_Affiliate', $langId),
+            static::USER_TYPE_DELIVERY_STAFF => Labels::getLabel('LBL_DELIVERY_STAFF', $langId)
         );
     }
 
