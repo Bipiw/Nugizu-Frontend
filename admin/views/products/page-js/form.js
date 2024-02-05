@@ -230,14 +230,15 @@
     loadCustomFields = function (catId) {
         var recordId = getCurrentFrmRecordId();
         var langId = $("#addProductfrm [name='lang_id']").val();
+        
         fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
-            $('#specificationsListJs').html(res.html);
-            if ($('#specificationsListJs').find('table tbody tr').length == 0) {
-                $('#specificationsListJs').find('table').addClass('hide');
-                $('#specificationsListSeprJs').addClass('hide');
+            $('#customFieldsFormJs').html(res);
+            if ($('#customFieldsFormJs').find('table tbody tr').length == 0) {
+                $('#customFieldsFormJs').find('table').addClass('hide');
+                $('#customFieldsListSeprJs').addClass('hide');
             }
             fixTableColumnWidth();
-        }, { fOutMode: 'json' });
+        }, { fOutMode: 'html' });
     };
 
     editProdSpec = function (el) {

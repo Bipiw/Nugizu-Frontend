@@ -110,4 +110,14 @@ class AttributeGroup extends MyAppModel
 
         return array('text_attributes' => $lastTxtAttr, 'num_attributes' => $lastNumAttr);
     }
+
+    public static function displayTitle(int $grpId, int $langId) : string
+    {
+        $srch = static::getSearchObject($langId);
+        $srch->addCondition('attrgrp_id', '=', $grpId);
+        $srch->addFld('IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name');
+        $rs = $srch->getResultSet();
+        $row = FatApp::getDb()->fetch($rs);
+        return (!empty($row)) ? $row['attrgrp_name'] : "";
+    }
 }

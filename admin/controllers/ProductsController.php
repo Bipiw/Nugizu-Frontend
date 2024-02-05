@@ -994,11 +994,11 @@ class ProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
-    public function prodCustomFields()
+    /*public function prodCustomFields()
     {
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
         $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
-        $catId = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+        $prodCatId = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
         
         if (1 > $langId) {
             $langId = CommonHelper::getDefaultFormLangId();
@@ -1013,6 +1013,8 @@ class ProductsController extends ListingBaseController
             $grp = (!empty($val['attrgrp_name']))?$val['attrgrp_name']:'others';
             $attributesArr[$grp][] = $val;
         }
+
+        print_r($attributesArr); die;
 
         $this->set('recordId', $prodCatId);
         $this->set('attributes', $attributesArr);
@@ -1030,6 +1032,70 @@ class ProductsController extends ListingBaseController
         $this->set('langId', $langId);
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
+    }*/
+
+
+    public function prodCustomFields()
+    {
+        $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
+        if (1 > $productId) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+        
+        $prod = new Product();
+        $productCategories = $prod->getProductCategories($productId);
+        $prodCatAttr = array();
+        $prodCat = 0;
+        if (!empty($productCategories)) {
+            $numericAttributes = Product::getProductNumericAttributes($productId);
+            $textualAttributes = Product::getProductTextualAttributes($this->siteLangId, $productId);
+            $attrData = array(
+                'product_id' => $productId,
+            );
+            if (!empty($numericAttributes)) {
+                foreach ($numericAttributes as $numericAttribute) {
+                    $attrGrpId = $numericAttribute['prodnumattr_attrgrp_id'];
+                    unset($numericAttribute['prodnumattr_product_id']);
+                    unset($numericAttribute['prodnumattr_attrgrp_id']);
+                    $attrData['num_attributes'][$attrGrpId] = $numericAttribute;
+                }
+            }
+            
+            if (!empty($textualAttributes)) {
+                foreach ($textualAttributes as $textualAttribute) {
+                    $attrGrpId = $textualAttribute['prodtxtattr_attrgrp_id'];
+                    $langId = $textualAttribute['prodtxtattr_lang_id'];
+                    unset($textualAttribute['prodtxtattr_product_id']);
+                    unset($textualAttribute['prodtxtattr_attrgrp_id']);
+                    unset($textualAttribute['prodtxtattr_lang_id']);
+                    $attrData['text_attributes'][$attrGrpId][$langId] = $textualAttribute;
+                }
+            }
+
+            $selectedCat = array_keys($productCategories);
+            $prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+            $prodCatObj = new ProductCategory($prodCat);
+            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
+            $updatedProdCatAttr = array();
+            foreach ($prodCatAttr as $attr) {
+                $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
+            }
+            $prodCatAttr = $prod->formatAttributesData($prodCatAttr);
+            $frm = $prod->getProdCatCustomFieldsForm($prodCatAttr, $this->siteLangId, false, $attrData);
+            //$frm->fill($attrData);
+            $this->set('frm', $frm);
+        }
+        
+        $languages = Language::getAllNames();
+        unset($languages[$this->siteLangId]);
+        $this->set('updatedProdCatAttr', $updatedProdCatAttr);
+        $this->set('otherLangData', $languages);
+        $this->set('prodCat', $prodCat);
+        $this->set('siteDefaultLangId', $this->siteLangId);
+        $this->set('prodCatAttr', $prodCatAttr);
+        $this->set('productId', $productId);
+        $this->set('productType', Product::getAttributesById($productId, 'product_type'));
+        $this->_template->render(false, false);
     }
 
     public function deleteProdSpec()

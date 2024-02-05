@@ -1725,4 +1725,38 @@ class ProductCategory extends MyAppModel
         $srch->addMultipleFields(array('attrgrp.*', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_postfix', 'IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name', 'attr_options'));
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
+
+    public function getAttrDetail(int $langId = 0, $attrType = 0, string $addOrder = '', array $catIds = [], bool $forListingOnly = false): array
+    {
+        $srch = AttrGroupAttribute::getSearchObject();
+        if (0 < $langId) {
+            $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id AND attrLang_lang_id = ' . $langId);
+            $srch->joinTable(AttributeGroup::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attr_attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
+        } else {
+            $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
+        }
+		if (!empty($catIds)) {
+			$srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', 'IN', $catIds);
+		} else {
+			$srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $this->mainTableRecordId);
+		}
+		if ($forListingOnly) {
+			$srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'display_in_listing', '=', applicationConstants::YES);
+		}
+		
+        
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'active', '=', applicationConstants::YES);
+
+        if (is_array($attrType) && !empty($attrType)) {
+             $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'type', 'IN', $attrType);
+        } elseif(is_int($attrType) && $attrType > 0) {
+            $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'type', '=', $attrType);
+        }
+        
+        if ($addOrder != '') {
+            $srch->addOrder($addOrder, 'ASC');
+        }
+        $rs = $srch->getResultSet();
+        return FatApp::getDb()->fetchAll($rs);
+    }
 }

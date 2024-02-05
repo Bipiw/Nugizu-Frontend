@@ -2300,4 +2300,136 @@ END,   special_price_found ) as special_price_found'
         }
         return true;
     }
+
+    public function formatAttributesData($prodCatAttr)
+    {
+        $response = array();
+        foreach ($prodCatAttr as $attr) {
+            $response[$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
+        }
+        return $response;
+    }
+
+    public function getProdCatCustomFieldsForm(array $attributes, int $langId, bool $isCustomRequestForm = false, array $attrList = [])
+    {
+        $languages = Language::getAllNames();
+        $frm = new Form('prodCatCustomFieldForm', array('id' => 'prodCatCustomFieldForm'));
+
+        if (!empty($attributes)) {
+            foreach ($attributes as $attr) {
+                if (!isset($attr[$langId])) {
+                    $attr[$langId] = current($attr);
+                    $attr[$langId]['attrlang_lang_id'] = $langId;
+                }
+                $caption = ($attr[$langId]['attr_name'] != '') ? $attr[$langId]['attr_name'] : $attr[$langId]['attr_identifier'];
+                switch ($attr[$langId]['attr_type']) {
+                    case AttrGroupAttribute::ATTRTYPE_NUMBER:
+                        $selectedValue = '';
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                        }
+                        $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
+                        $fld = $frm->addIntegerField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
+                        $fld->requirements()->setRange(0, 99999999999);
+                        /* $fld->requirements()->setFloat(); */
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_DECIMAL:
+                        $selectedValue = '';
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                        }
+                        $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
+                        $fld = $frm->addFloatField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
+                        $fld->requirements()->setRange(0, 99999999999);
+                        /* $fld->requirements()->setFloat(); */
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_SELECT_BOX:
+                        $arr_options = array();
+
+                        $selectedoptions = [];
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                            if (is_array($selectedValue)) {
+                                $selectedoptions = $selectedValue;
+                            } else {
+                                if (trim($selectedValue) != '') {
+                                    $selectedoptions = explode(',', $selectedValue);
+                                }
+                            }
+                        }
+
+                        if ($attr[$langId]['attr_options'] != '') {
+                            $arr_options = explode("\n", $attr[$langId]['attr_options']);
+                            if (is_array($arr_options)) {
+                                $arr_options = array_map('trim', $arr_options);
+                            }
+                        }
+
+                        $arr_options = array_filter($arr_options);
+                        $fld = $frm->addSelectBox($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array(), '');
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_CHECKBOXES:
+                        $arr_options = array();
+
+                        $selectedoptions = [];
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                            if (is_array($selectedValue)) {
+                                $selectedoptions = $selectedValue;
+                            } else {
+                                if (trim($selectedValue) != '') {
+                                    $selectedoptions = explode(',', $selectedValue);
+                                }
+                            }
+                        }
+
+                        if ($attr[$langId]['attr_options'] != '') {
+                            $arr_options = explode("\n", $attr[$langId]['attr_options']);
+                            if (is_array($arr_options)) {
+                                $arr_options = array_map('trim', $arr_options);
+                            }
+                        }
+
+                        $arr_options = array_filter($arr_options);
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-inline list-inline-fluid'));
+                        break;
+
+
+                    case AttrGroupAttribute::ATTRTYPE_TEXT:
+                        foreach ($languages as $key => $language) {
+                            $selectedValue = '';
+                            if (!empty($attrList) && isset($attrList['text_attributes'][$attr[$langId]['attr_attrgrp_id']][$key][$attr[$langId]['attr_fld_name']])) {
+                                $selectedValue = $attrList['text_attributes'][$attr[$langId]['attr_attrgrp_id']][$key][$attr[$langId]['attr_fld_name']];
+                            }
+                            $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
+                            $fld = $frm->addTextBox($caption, 'text_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $key . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
+
+                            //$postfix_hint = Labels::getLabel('LBL_Enter_N.A._if_value_not_required.',$key);
+                            $postfix_hint = '';
+                            if (isset($attr[$key]['attr_postfix']) && $attr[$key]['attr_postfix'] != '') {
+                                $postfix_hint .= '<small>(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $key), $caption) . $attr[$key]['attr_postfix'] . ')</small>';
+                            }
+
+                            $fld->htmlAfterField = $postfix_hint;
+                        }
+                        break;
+                }
+                if ($attr[$langId]['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT) {
+                    if ($attr[$langId]['attr_postfix'] != '') {
+                        //$fld->htmlAfterField = '<small>' . $attr[$langId]['attr_postfix'] . ')</small>';
+                        $fld->htmlAfterField = '<small>(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $langId), $caption) . $attr[$langId]['attr_postfix'] . ')</small>';
+                    }
+                }
+            }
+        }
+        $frm->addHiddenField('', 'product_id', $attrList['product_id']);
+        $frm->addHiddenField('', 'preq_id', $attrList['product_id']);
+        /* $frm->addButton('', 'btn_back', Labels::getLabel('LBL_Back', $langId));
+        $label = Labels::getLabel('LBL_Save_And_Next', $langId);
+        if ($isCustomRequestForm) {
+            $label = Labels::getLabel('LBL_Save_Changes', $langId);
+        }
+        $frm->addSubmitButton('', 'btn_submit', $label); */
+        return $frm;
+    }
 }
