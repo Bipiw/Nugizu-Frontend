@@ -1038,6 +1038,7 @@ class ProductsController extends ListingBaseController
     public function prodCustomFields()
     {
         $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
+		$prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
         if (1 > $productId) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
@@ -1045,7 +1046,6 @@ class ProductsController extends ListingBaseController
         $prod = new Product();
         $productCategories = $prod->getProductCategories($productId);
         $prodCatAttr = array();
-        $prodCat = 0;
         if (!empty($productCategories)) {
             $numericAttributes = Product::getProductNumericAttributes($productId);
             $textualAttributes = Product::getProductTextualAttributes($this->siteLangId, $productId);
@@ -1073,7 +1073,7 @@ class ProductsController extends ListingBaseController
             }
 
             $selectedCat = array_keys($productCategories);
-            $prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+            
             $prodCatObj = new ProductCategory($prodCat);
             $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
             $updatedProdCatAttr = array();
