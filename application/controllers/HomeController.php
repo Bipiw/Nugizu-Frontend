@@ -1645,7 +1645,7 @@ class HomeController extends MyAppController
             'CONF_DEFAULT_CURRENCY_SEPARATOR' => FatApp::getConfig('CONF_DEFAULT_CURRENCY_SEPARATOR', FatUtility::VAR_STRING, '.'),
             'CONF_SINGLE_SELLER_CART' => FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0),
             'CONF_DISTANCE_SHIPPING_ENABLE' => FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0),
-            'deliveryRadius' => CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS),
+            'deliveryRadiusInMeters' => CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS),
         ];
 
         $data['languageLabels'] = [
