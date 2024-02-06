@@ -614,7 +614,7 @@ class Orders extends MyAppModel
                 /*]*/
 
                 /* Saving shop specific order data[ */
-              $opshipping_by_seller_user_id =  !empty($productPickUpData['opshipping_by_seller_user_id']) ? $productPickUpData['opshipping_by_seller_user_id'] : 0;
+                $opshipping_by_seller_user_id =  !empty($productPickUpData['opshipping_by_seller_user_id']) ? $productPickUpData['opshipping_by_seller_user_id'] : 0;
                 if (!in_array($product['op_shop_id'], $orderLevelShopIds)) {
                     $orderLevelShopIds[] = $product['op_shop_id'];
                     $op_invoice_number = $this->getOrderNo() . '-' . $product['op_shop_id'];
@@ -2237,6 +2237,13 @@ class Orders extends MyAppModel
         }
 
         return $processingStatuses;
+    }
+
+    public function getDeliveryBoyAllowedOrderStatues($fetchForCOD = false, $productType = false, $fetchForPayPickup = false)
+    {
+        $processingStatuses = $this->getAdminAllowedUpdateOrderStatuses($fetchForCOD, $productType, $fetchForPayPickup);
+        $processingStatuses = array_merge((array) $processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        return array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
     }
 
     public function getAdminAllowedUpdateOrderStatuses($fetchForCOD = false, $productType = false, $fetchForPayPickup = false)

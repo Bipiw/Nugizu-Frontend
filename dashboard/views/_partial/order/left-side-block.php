@@ -264,6 +264,19 @@ $deliveryStaff = $deliveryStaff ?? false;
         </div>
     <?php } ?>
     <?php
+
+    if (isset($shipUserFrm)) { ?>
+        <div class="mt-5 no-print">
+            <h5><?php echo Labels::getLabel('LBL_ASSIGN_DELIVERY_AGENT', $siteLangId); ?></h5>
+            <?php
+            $shipUserFrm->setFormTagAttribute('onsubmit', 'updateShippingUser(this); return(false);');
+            $shipUserFrm->setFormTagAttribute('class', 'form markAsShipped-js');
+            $shipUserFrm->developerTags['colClassPrefix'] = 'col-md-';
+            $shipUserFrm->developerTags['fld_default_col'] = 12;
+            echo $shipUserFrm->getFormHtml(); ?>
+        </div>
+    <?php }
+
     if ($isSellerDashboardView || $deliveryStaff) {
         if (isset($cancelForm)) {
             include CONF_THEME_PATH . 'seller/_partial/order-cancel-form.php';
@@ -273,5 +286,6 @@ $deliveryStaff = $deliveryStaff ?? false;
     } else {
         include CONF_THEME_PATH . 'buyer/partial-view-order.php';
     }
+
     ?>
 </div>

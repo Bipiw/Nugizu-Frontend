@@ -109,9 +109,12 @@ if (isset($order)) {
                     <?php echo $otherInfo ?>
                 </div>
             <?php } ?>
-        <?php } else if ('S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] && !empty($order['os_invoice_number'])) { ?>
+        <?php } else if (
+            'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
+            !empty($order['os_invoice_number']) && $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY
+        ) { ?>
             <div class="product-profile__specification">
-                <?php echo  Labels::getLabel('LBL_SHOP_ORDER', $siteLangId) . ' ' . $order['os_invoice_number']; ?>
+                <?php echo  Labels::getLabel('LBL_Part_combined_order', $siteLangId) . ' ' . $order['os_invoice_number']; ?>
             </div>
         <?php } ?>
     </div>

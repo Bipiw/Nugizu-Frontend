@@ -259,7 +259,7 @@ class SellerController extends SellerBaseController
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
-            array('order_number', 'order_id', 'order_status', 'order_payment_status', 'order_user_id', 'op_selprod_id', 'op_is_batch', 'selprod_product_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'totCombinedOrders as totOrders', 'op_selprod_title', 'op_product_name', 'op_id', 'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_other_charges', 'op_unit_price', 'op_tax_collected_by_seller', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'orderstatus_id', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class', 'plugin_code', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'opship.*', 'opr_response', 'opshipping_fulfillment_type', 'op_rounding_off', 'op_product_type', 'op_status_id', 'opshipping_carrier_code', 'opshipping_service_code','os_invoice_number')
+            array('order_number', 'order_id', 'order_status', 'order_payment_status', 'order_user_id', 'op_selprod_id', 'op_is_batch', 'selprod_product_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'totCombinedOrders as totOrders', 'op_selprod_title', 'op_product_name', 'op_id', 'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_other_charges', 'op_unit_price', 'op_tax_collected_by_seller', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'orderstatus_id', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class', 'plugin_code', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'opship.*', 'opr_response', 'opshipping_fulfillment_type', 'op_rounding_off', 'op_product_type', 'op_status_id', 'opshipping_carrier_code', 'opshipping_service_code', 'os_invoice_number')
         );
 
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -501,6 +501,16 @@ class SellerController extends SellerBaseController
         );
         $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
         $frm->fill($data);
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $shipUserFrm = $this->getShippingUserForm();
+            $data = array(
+                'op_id' => $op_id,
+                'optsu_user_id' => $orderDetail['optsu_user_id']
+            );            
+            $shipUserFrm->fill($data);
+            $this->set('shipUserFrm', $shipUserFrm);
+        }
 
         $digitalDownloads = array();
         $digitalDownloadLinks = array();
@@ -5918,5 +5928,22 @@ class SellerController extends SellerBaseController
             LibHelper::exitWithError($product->getError(), true);
         }
         CalculativeDataRecord::updateSelprodRequestCount();
+    }
+
+    private function getShippingUserForm()
+    {
+        $srch = User::getSearchObject(true);
+        $srch->addOrder('u.user_id', 'DESC');
+        $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::YES);
+        $srch->addMultipleFields(array('user_id', 'credential_username'));
+        $srch->addCondition('uc.credential_active', '=', applicationConstants::ACTIVE);
+        $srch->addCondition('uc.credential_verified', '=', applicationConstants::YES);
+        $srch->addCondition('u.user_parent', '=', $this->userId);
+        $records = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+
+        $frm = new Form('frmShippingUser');
+        $frm->addHiddenField('', 'op_id');
+        $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_USER', $this->siteLangId), 'optsu_user_id', $records)->requirements()->setRequired();
+        return $frm;
     }
 }

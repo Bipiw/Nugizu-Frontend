@@ -1,4 +1,4 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); 
 if ($canEdit && $displayForm && !$print) { ?>
     <div class="mt-5 no-print">
         <h5><?php echo Labels::getLabel('LBL_Comments_on_order', $siteLangId); ?></h5>
