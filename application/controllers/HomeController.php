@@ -1644,6 +1644,7 @@ class HomeController extends MyAppController
             'CONF_ENABLE_GEO_LOCATION' => FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0),
             'CONF_DEFAULT_CURRENCY_SEPARATOR' => FatApp::getConfig('CONF_DEFAULT_CURRENCY_SEPARATOR', FatUtility::VAR_STRING, '.'),
             'CONF_SINGLE_SELLER_CART' => FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0),
+            'CONF_GOOGLEMAP_API_KEY' => FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''),
             'CONF_DISTANCE_SHIPPING_ENABLE' => FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0),
             'deliveryRadiusInMeters' => CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS),
         ];
@@ -1675,8 +1676,8 @@ class HomeController extends MyAppController
         $data['newsletterEnabled'] = FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 1);
 
         $data['app_session_id'] = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();
+        $data['languages'] = array_values(Language::getAllNames(false));
 
-        $this->set('data', $data);
         $this->set('data', $data);
         $this->_template->render();
     }
