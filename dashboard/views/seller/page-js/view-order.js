@@ -44,6 +44,15 @@ $(document).ready(function () {
         });
     };
 
+    updateShippingUser = function (frm) { 
+        var data = fcom.frmData(frm);
+        if (!$(frm).validate()) return;       
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
+            fcom.removeLoader();
+            fcom.displaySuccessMessage(t.msg);
+        });
+    };
+
     /* ShippingServices */
     generateLabel = function (opId) {
         fcom.updateWithAjax(fcom.makeUrl('ShippingServices', 'generateLabel', [opId]), '', function (t) {

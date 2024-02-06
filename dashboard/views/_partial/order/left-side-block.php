@@ -272,7 +272,10 @@ $deliveryStaff = $deliveryStaff ?? false;
             $shipUserFrm->setFormTagAttribute('onsubmit', 'updateShippingUser(this); return(false);');
             $shipUserFrm->setFormTagAttribute('class', 'form markAsShipped-js');
             $shipUserFrm->developerTags['colClassPrefix'] = 'col-md-';
-            $shipUserFrm->developerTags['fld_default_col'] = 12;
+            $shipUserFrm->developerTags['fld_default_col'] = 9;
+            $btnFld = $shipUserFrm->getField('btn_submit');
+            $btnFld->developerTags['col'] = 3;
+            $btnFld->setFieldTagAttribute('class', 'btn btn-brand btn-block');
             echo $shipUserFrm->getFormHtml(); ?>
         </div>
     <?php }
