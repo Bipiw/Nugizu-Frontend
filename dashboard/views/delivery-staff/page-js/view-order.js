@@ -1,5 +1,5 @@
-(function() {
-    updateStatus = function(frm) {
+(function () {
+    updateStatus = function (frm) {
         var canShipByPlugin = 1;
         if (!$(frm).validate()) { return; }
         var op_id = $(frm.op_id).val();
@@ -15,9 +15,17 @@
         if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId) {
             proceedToShipment(op_id);
         } else {
-            fcom.updateWithAjax(fcom.makeUrl('DeliveryStaff', 'changeOrderStatus'), data, function(t) {
+            fcom.updateWithAjax(fcom.makeUrl('DeliveryStaff', 'changeOrderStatus'), data, function (t) {
                 setTimeout("pageRedirect(" + op_id + ")", 1000);
             });
         }
+    };
+
+    getOrderCommentForm = function (orderId, opId) {
+        fcom.updateWithAjax(fcom.makeUrl('DeliveryStaff', 'orderCommentsForm', [orderId]), 'op_id=' + opId, function (ans) {
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal(ans.html);
+        });
     };
 })();

@@ -12,6 +12,7 @@ class SellerController extends SellerBaseController
 
     private $paymentPlugin;
     private $method = '';
+    private $processingStatuses;
 
     public function __construct($action)
     {
@@ -412,7 +413,7 @@ class SellerController extends SellerBaseController
             array(
                 'ops.*', 'order_id', 'order_number', 'order_payment_status', 'order_pmethod_id', 'order_tax_charged', 'order_date_added', 'op_id', 'op_qty', 'op_order_id', 'orderstatus_id', 'op_unit_price', 'op_selprod_user_id', 'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'op_is_batch', 'op_selprod_id', 'selprod_product_id', 'pm.plugin_code', 'IFNULL(pm_l.plugin_name, IFNULL(pm.plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_qty', 'op_commission_percentage', 'ou.user_name as buyer_name', 'ouc.credential_username as user_name', 'ouc.credential_email as buyer_email', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone',
                 'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_product_type',
-                'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_selprod_cancellation_age as cancellation_age', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'op_special_price', 'op_selprod_price', 'op_tax_after_discount', 'op_comments'
+                'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_selprod_cancellation_age as cancellation_age', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'op_special_price', 'op_selprod_price', 'op_tax_after_discount', 'op_comments', 'optsu_op_id'
             )
         );
         $srch->addCondition('op_selprod_user_id', '=', $userId);
@@ -444,40 +445,7 @@ class SellerController extends SellerBaseController
         }
         $this->set('shippingApiObj', $shippingApiObj);
 
-        $codOrder = false;
-        if (isset($orderDetail['plugin_code']) && strtolower($orderDetail['plugin_code']) == 'cashondelivery') {
-            $codOrder = true;
-        }
-
-        $pickupOrder = false;
-        if (isset($orderDetail['plugin_code']) && strtolower($orderDetail['plugin_code']) == 'payatstore') {
-            $pickupOrder = true;
-        }
-
-        if ($orderDetail['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
-            $processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(true, $codOrder, $pickupOrder);
-        } elseif ($orderDetail['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
-            $processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(false, $codOrder, $pickupOrder);
-        } else {
-            $processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(false, $codOrder, $pickupOrder);
-        }
-
-        /* [ if shipping not handled by seller then seller can not update status to ship and delived */
-        if (!CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id'])) {
-            $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
-            if ($pickupOrder) {
-                $processingStatuses = [];
-            } else {
-                $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"));
-            }
-        }
-        /* ] */
-
-        if ($orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
-            $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
-        } else {
-            $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
-        }
+        $this->displayShippingUserForm($orderDetail);
 
         $charges = $orderObj->getOrderProductChargesArr($op_id);
         $orderDetail['charges'] = $charges;
@@ -493,24 +461,6 @@ class SellerController extends SellerBaseController
         $opChargesLog = new OrderProductChargeLog($op_id);
         $taxOptions = $opChargesLog->getData($this->siteLangId);
         $orderDetail['taxOptions'] = $taxOptions;
-
-        $data = array(
-            'op_id' => $op_id,
-            'op_status_id' => $orderDetail['op_status_id'],
-            'tracking_number' => $orderDetail['opship_tracking_number']
-        );
-        $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
-        $frm->fill($data);
-
-        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-            $shipUserFrm = $this->getShippingUserForm();
-            $data = array(
-                'op_id' => $op_id,
-                'optsu_user_id' => $orderDetail['optsu_user_id']
-            );
-            $shipUserFrm->fill($data);
-            $this->set('shipUserFrm', $shipUserFrm);
-        }
 
         $digitalDownloads = array();
         $digitalDownloadLinks = array();
@@ -595,6 +545,7 @@ class SellerController extends SellerBaseController
         $this->set('arr', [$orderDetail]);
         $this->set('unitTypeArray', ShippingPackage::getUnitTypes($this->siteLangId));
 
+        $this->set('isShippingUserAssigned', (0 < FatUtility::int($orderDetail['optsu_op_id'])));
         $this->set('highlightEnabled', $highlightEnabled);
         $this->set('currentStatus', $currentStatus);
         $this->set('orderProductStatusArr', $orderProductStatusArr);
@@ -612,8 +563,6 @@ class SellerController extends SellerBaseController
         $this->set('userId', $userId);
         $this->set('languages', Language::getAllNames());
         $this->set('yesNoArr', applicationConstants::getYesNoArr($this->siteLangId));
-        $this->set('frm', $frm);
-        $this->set('displayForm', (in_array($orderDetail['op_status_id'], $processingStatuses)));
         $this->set('orderColorClasses', $orderColorClasses);
         if ($print) {
             $print = true;
@@ -6098,6 +6047,26 @@ class SellerController extends SellerBaseController
         CalculativeDataRecord::updateSelprodRequestCount();
     }
 
+    private function getCommentData(array $attr)
+    {
+        $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
+
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderProductShipment();
+        $srch->joinOrderUser();
+        $srch->joinPaymentMethod();
+        $srch->joinShippingUsers();
+        $srch->joinShippingCharges();
+        $srch->joinAddress();
+        $srch->addOrderProductCharges();
+        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->addMultipleFields($attr);
+        $srch->addCondition('op_id', '=', $opId);
+        $srch->setPageSize(1);
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
     private function getShippingUserForm()
     {
         $srch = User::getSearchObject(true);
@@ -6112,7 +6081,133 @@ class SellerController extends SellerBaseController
         $frm = new Form('frmShippingUser');
         $frm->addHiddenField('', 'op_id');
         $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_USER', $this->siteLangId), 'optsu_user_id', $records)->requirements()->setRequired();
-        $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SAVE_CHANGES', $this->siteLangId));
+        // $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SAVE_CHANGES', $this->siteLangId));
         return $frm;
+    }
+
+    private function displayShippingUserForm(array $opRow = [])
+    {
+        if (empty($opRow)) {
+            $opRow = $this->getCommentData([
+                'pm.plugin_code',
+                'order_id',
+                'op_product_type',
+                'op_selprod_user_id',
+                'opshipping_by_seller_user_id',
+                'op_status_id',
+                'opshipping_fulfillment_type'
+            ]);
+        }
+        $codOrder = (isset($opRow['plugin_code']) && strtolower($opRow['plugin_code']) == 'cashondelivery');
+        $pickupOrder = (isset($opRow['plugin_code']) && strtolower($opRow['plugin_code']) == 'payatstore');
+
+        $orderObj = new Orders($opRow['order_id']);
+        if ($opRow['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+            $this->processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(true, $codOrder, $pickupOrder);
+        } elseif ($opRow['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+            $this->processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(false, $codOrder, $pickupOrder);
+        } else {
+            $this->processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(false, $codOrder, $pickupOrder);
+        }
+
+        /* [ if shipping not handled by seller then seller can not update status to ship and delived */
+        if (!CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id'])) {
+            $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
+            if ($pickupOrder) {
+                $this->processingStatuses = [];
+            } else {
+                $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"));
+            }
+        }
+        /* ] */
+
+        if ($opRow["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
+            $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
+        } else {
+            $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        }
+        /* --------------------- */
+
+        $displayForm = (in_array($opRow['op_status_id'], $this->processingStatuses));
+        $fOutMode = FatApp::getPostedData('fOutMode', FatUtility::VAR_STRING);
+        if (!$displayForm && 'json' == strtolower($fOutMode)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_NOT_ALLOWED_TO_UPDATE_STATUS', $this->siteLangId), true);
+        }
+
+        if ($opRow["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $displayForm = true;
+        }
+        $this->set('displayForm', $displayForm);
+        $this->set('includeTabs', $displayForm);
+        return true;
+    }
+
+    public function shippingUsersForm(int $orderId)
+    {
+        $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
+        $opRow = $this->getCommentData(['optsu_user_id', 'op_selprod_title', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
+        if ($opRow == false) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
+        $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('optosu.optsu_op_id', '=', $opId);
+        $rs = $srch->getResultSet();
+        $shippingUser = (array) FatApp::getDb()->fetch($rs);
+
+        $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id']);
+        if (false == $shippedBySeller) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_CANNOT_BE_SHIPPED_BY_SELLER', $this->siteLangId), true);
+        }
+
+        $this->displayShippingUserForm();
+
+        $frm = $this->getShippingUserForm();
+        $frm->fill(['op_id' => $opId, 'optsu_user_id' => $opRow['optsu_user_id']]);
+        $this->set('frm', $frm);
+        $this->set('isShippingUserAssigned', (0 < count($shippingUser)));
+        $this->set('orderId', $orderId);
+        $this->set('recordId', $opId);
+        $this->set('formTitle', $opRow['op_selprod_title']);
+        $this->set('displayLangTab', false);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function orderCommentsForm($orderId = 0)
+    {
+        $opRow = $this->getCommentData([
+            'ops.*', 'order_number', 'order_id', 'order_payment_status', 'order_pmethod_id', 'order_tax_charged', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'pm.plugin_code', 'IFNULL(pm_l.plugin_name, IFNULL(pm.plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_qty', 'op_commission_percentage', 'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone',
+            'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_product_type',
+            'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'orderstatus_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'opshipping_by_seller_user_id'
+        ]);
+        if ($opRow == false) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+        $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id']);
+        if (false == $shippingHanldedBySeller) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_CANNOT_BE_SHIPPED_BY_SELLER', $this->siteLangId), true);
+        }
+
+        $this->displayShippingUserForm($opRow);
+
+        $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
+        $data = [
+            'op_id' => $opId,
+            'order_id' => $orderId,
+            'op_status_id' => $opRow['op_status_id'],
+            'tracking_number' => $opRow['opship_tracking_number'],
+
+        ];
+
+        $frm = $this->getOrderCommentsForm($opRow, $this->processingStatuses);
+        $frm->fill($data);
+        $this->set('frm', $frm);
+        $this->set('op', $opRow);
+        $this->set('displayLangTab', false);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
     }
 }

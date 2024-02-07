@@ -260,4 +260,31 @@ $(document).ready(function () {
             });
         }
     };
+
+    getShippingUsersForm = function (orderId, opId) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'shippingUsersForm', [orderId]), 'op_id=' + opId, function (ans) {
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal(ans.html);
+        });
+    };
+
+    getOrderCommentForm = function (orderId, opId) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'orderCommentsForm', [orderId]), 'op_id=' + opId, function (ans) {
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal(ans.html);
+        });
+    };
+
+    updateShippingUser = function (frm) {
+        var data = fcom.frmData(frm);
+        if (!$(frm).validate()) {return;}
+        $.ykmodal(fcom.getLoader());
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
+            $('.navTabsJs .active').click();
+            fcom.removeLoader();
+            fcom.displaySuccessMessage(t.msg);
+        });
+    };
 })();
