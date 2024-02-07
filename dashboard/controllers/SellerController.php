@@ -396,7 +396,6 @@ class SellerController extends SellerBaseController
         $orderObj = new Orders();
 
         $orderStatuses = Orders::getOrderProductStatusArr($this->siteLangId);
-        $userId = $this->userParentId;
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->joinOrderProductShipment();
@@ -416,7 +415,7 @@ class SellerController extends SellerBaseController
                 'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_selprod_cancellation_age as cancellation_age', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'op_special_price', 'op_selprod_price', 'op_tax_after_discount', 'op_comments', 'optsu_op_id'
             )
         );
-        $srch->addCondition('op_selprod_user_id', '=', $userId);
+        $srch->addCondition('op_selprod_user_id', '=', $this->userParentId);
         $srch->addCondition('op_id', '=', $op_id);
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $rs = $srch->getResultSet();
@@ -456,7 +455,7 @@ class SellerController extends SellerBaseController
         $pickUpAddress = $orderObj->getOrderAddresses($orderDetail['op_order_id'], $orderDetail['op_id']);
         $orderDetail['pickupAddress'] = (isset($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
 
-        $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $op_id, 'seller_id' => $userId));
+        $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $op_id, 'seller_id' => $this->userParentId));
 
         $opChargesLog = new OrderProductChargeLog($op_id);
         $taxOptions = $opChargesLog->getData($this->siteLangId);
@@ -537,7 +536,7 @@ class SellerController extends SellerBaseController
         $canDownload = $ddpObj->canDownload(
             $orderDetail['op_selprod_id'],
             Product::CATALOG_TYPE_INVENTORY,
-            $userId,
+            $this->userParentId,
             $this->siteLangId
         );
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
@@ -560,7 +559,7 @@ class SellerController extends SellerBaseController
         $this->set('digitalDownloads', $digitalDownloads);
         $this->set('digitalDownloadLinks', $digitalDownloadLinks);
         $this->set('canAttachMoreFiles', $canAttachMoreFiles);
-        $this->set('userId', $userId);
+        $this->set('userId', $this->userParentId);
         $this->set('languages', Language::getAllNames());
         $this->set('yesNoArr', applicationConstants::getYesNoArr($this->siteLangId));
         $this->set('orderColorClasses', $orderColorClasses);
@@ -4096,7 +4095,7 @@ class SellerController extends SellerBaseController
         }
 
         $data = array('psbs_product_id' => $product_id, 'psbs_user_id' => $this->userParentId);
-        if (!FatApp::getDb()->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {
+        if (!FatApp::getDb()->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data, false, [], $data)) {
             Message::addErrorMessage(FatApp::getDb()->getError());
             FatUtility::dieWithError(Message::getHtml());
         }
