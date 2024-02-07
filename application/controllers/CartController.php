@@ -191,8 +191,13 @@ class CartController extends MyAppController
                 $this->set('selectedShippingAddressId', $shippingAddressId);
 
                 $this->set('cartProductsCount', count($productsArr));
-                $this->set('shipProductsCount', count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]));
-                $this->set('pickUpProductsCount', count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]));
+                $shipProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]);
+                $pickUpProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]);
+                $instantProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY]);
+        
+                $this->set('shipProductsCount', $shipProductsCount);
+                $this->set('pickUpProductsCount', $pickUpProductsCount);
+                $this->set('instantProductsCount', $instantProductsCount);
                 $this->set('availableProductsArr', $availableProductsArr);
             }
 

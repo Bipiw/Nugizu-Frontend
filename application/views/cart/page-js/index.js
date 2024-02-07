@@ -5,29 +5,10 @@ $(function () {
 (function () {
 	listCartProducts = function (fulfilmentType = 2) {
 		if (true === isAjaxRunning) { return; }
+		$('input[name="fulfillment_type"]:checked').prop('checked', false);
 		$('input[name="fulfillment_type"][value="' + fulfilmentType + '"]').prop('checked', true);
-		if (fulfilmentType == 1) {
-			$("#pickup").prop("checked", true);
-			$("#shipping").prop("checked", false);
-			$("#instantShipping").prop("checked", false);
-			$(".pickupLblJs").addClass("is-active");
-			$(".shippingLblJs").removeClass("is-active");
-			$(".instantShippingLblJs").removeClass("is-active");
-		} else if (fulfilmentType == 2) {
-			$("#shipping").prop("checked", true);
-			$("#pickup").prop("checked", false);
-			$("#instantShipping").prop("checked", false);
-			$(".shippingLblJs").addClass("is-active");
-			$(".pickupLblJs").removeClass("is-active");
-			$(".instantShippingLblJs").removeClass("is-active");
-		} else if (fulfilmentType == 3) {
-			$("#instantShipping").prop("checked", true);
-			$("#shipping").prop("checked", false);
-			$("#pickup").prop("checked", false);
-			$(".instantShippingLblJs").addClass("is-active");
-			$(".shippingLblJs").removeClass("is-active");
-			$(".pickupLblJs").removeClass("is-active");
-		}
+		$('.tabLabelJs.is-active').removeClass('is-active');
+		$('.tabLabelJs-' + fulfilmentType).addClass('is-active');
 
 		$('#cartList').prepend(fcom.getLoader());
 		fcom.ajax(fcom.makeUrl('Cart', 'listing', [fulfilmentType]), '', function (res) {
@@ -45,17 +26,21 @@ $(function () {
 			}
 
 			if (json.shipProductsCount == 0) {
-				$("#pickup").prop("checked", true);
-				$("#shipping").prop("checked", false).prop("disabled", true).next('label').addClass("disabled").parent().attr("onclick", null);
+				$("#shipping").prop("disabled", true).next('label').addClass("disabled").parent().attr("onclick", null);
 			} else {
 				$("#shipping").prop("disabled", false).next('label').removeClass("disabled").parent().attr("onclick", "listCartProducts(2)");
 			}
 
 			if (json.pickUpProductsCount == 0) {
-				$("#shipping").prop("checked", true);
-				$("#pickup").prop("checked", false).prop("disabled", true).next('label').addClass("disabled").parent().attr("onclick", null);
+				$("#pickup").prop("disabled", true).next('label').addClass("disabled").parent().attr("onclick", null);
 			} else {
 				$("#pickup").prop("disabled", false).next('label').removeClass("disabled").parent().attr("onclick", "listCartProducts(1)");
+			}
+
+			if (json.instantProductsCount == 0) {
+				$("#instantShipping").prop("disabled", true).next('label').addClass("disabled").parent().attr("onclick", null);
+			} else {
+				$("#instantShipping").prop("disabled", false).next('label').removeClass("disabled").parent().attr("onclick", "listCartProducts(3)");
 			}
 		});
 	};

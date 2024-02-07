@@ -534,16 +534,16 @@ class Cart extends FatModel
                         continue;
                     }
 
-                    /* $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
+                    $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
                     if (
                         Shipping::FULFILMENT_SHIP == $fulfilmentType &&
                         SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType
                     ) {
                         unset($this->products[$key]);
                         continue;
-                    } */
+                    }
 
-                    /* if (
+                    if (
                         Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
                         ($deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
@@ -551,7 +551,7 @@ class Cart extends FatModel
                     ) {
                         unset($this->products[$key]);
                         continue;
-                    } */
+                    }
 
                     $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
                     $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
