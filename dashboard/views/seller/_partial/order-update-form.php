@@ -1,70 +1,5 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); 
-if ($canEdit && $displayForm && !$print) { ?>
-    <div class="mt-5 no-print">
-        <h5><?php echo Labels::getLabel('LBL_Comments_on_order', $siteLangId); ?></h5>
-        <?php
-        $frm->setFormTagAttribute('onsubmit', 'updateStatus(this); return(false);');
-        $frm->setFormTagAttribute('class', 'form markAsShipped-js');
-        $frm->developerTags['colClassPrefix'] = 'col-md-';
-        $frm->developerTags['fld_default_col'] = 12;
-
-        $manualFld = $frm->getField('manual_shipping');
-
-        $fld = $frm->getField('op_status_id');
-        if (null != $fld) {
-            $fld->developerTags['col'] = (null != $manualFld) ? 4 : 6;
-        }
-
-        $statusFld = $frm->getField('op_status_id');
-        $statusFld->setFieldTagAttribute('class', 'status-js fieldsVisibilityJs');
-
-        $fld1 = $frm->getField('customer_notified');
-        $fld1->setFieldTagAttribute('class', 'notifyCustomer-js');
-        $fld1->developerTags['col'] = (null != $manualFld) ? 4 : 6;
-
-
-        if (null != $manualFld) {
-            $manualFld->setFieldTagAttribute('class', 'manualShippingJs fieldsVisibilityJs');
-            $manualFld->developerTags['col'] = 4;
-            HtmlHelper::configureSwitchForCheckbox($manualFld);
-            $manualFld->developerTags['noCaptionTag'] = false;
-
-            $fld = $frm->getField('tracking_number');
-            $fld->developerTags['col'] = 4;
-
-            $fld = $frm->getField('opship_tracking_url');
-            $courierFld = $frm->getField('oshistory_courier');
-            if (null != $fld) {
-                $fld->developerTags['col'] = 4;
-                $fld->setWrapperAttribute('class', 'trackingUrlBlk--js');
-                $fld->setFieldTagAttribute('class', 'trackingUrlFld--js');
-                if (null != $courierFld) {
-                    $fld->htmlAfterField = '<a href="javascript:void(0)" onclick="courierFld()" class="link"><small>' . Labels::getLabel(
-                        'LBL_OR_SELECT_COURIER_?',
-                        $siteLangId
-                    ) . '</small></a>';
-                }
-            }
-
-            if (null != $courierFld) {
-                $courierFld->developerTags['col'] = 4;
-                $courierFld->setWrapperAttribute('class', 'courierBlk--js d-none');
-                $courierFld->setFieldTagAttribute('class', 'courierFld--js');
-                $courierFld->htmlAfterField = '<a href="javascript:void(0)" onclick="trackingUrlFld()" class="link"><small>' . Labels::getLabel(
-                    'LBL_OR_TRACK_THROUGH_URL_?',
-                    $siteLangId
-                ) . '</small></a>';
-            }
-        }
-
-        $fldBtn = $frm->getField('btn_submit');
-        $fldBtn->setFieldTagAttribute('class', 'btn btn-brand');
-        $fldBtn->developerTags['col'] = 6;
-        echo $frm->getFormHtml(); ?>
-    </div>
-<?php } ?>
-
-<?php if (true === $canAttachMoreFiles) { ?>
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+if (true === $canAttachMoreFiles) { ?>
     <div class="mt-5 no-print">
         <h5><?php echo Labels::getLabel('LBL_Add_more_attachments', $siteLangId); ?></h5>
         <?php
@@ -73,7 +8,7 @@ if ($canEdit && $displayForm && !$print) { ?>
         $moreAttachmentsFrm->developerTags['colClassPrefix'] = 'col-md-';
         $moreAttachmentsFrm->developerTags['fld_default_col'] = 8;
         $fld = $moreAttachmentsFrm->getField('downloadable_file');
-        $fld->setFieldTagAttribute('onchange', 'uploadAdditionalAttachment(this); return false;');        
+        $fld->setFieldTagAttribute('onchange', 'uploadAdditionalAttachment(this); return false;');
         echo $moreAttachmentsFrm->getFormHtml();
         ?>
     </div>

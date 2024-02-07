@@ -127,7 +127,7 @@ $deliveryStaff = $deliveryStaff ?? false;
                                 <a class="dropdown-menu-link no-print" href="<?php echo (0 < $opId) ? UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $opId]) : UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PRINT_BUYER_INVOICE', $siteLangId); ?>"><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></a>
                             </li>
                         <?php } ?>
-                        <?php if ($shippedBySeller && $isSellerDashboardView) {
+                        <?php if (true === $displayForm && $shippedBySeller && $isSellerDashboardView) {
                             $fn = false == $isShippingUserAssigned ? 'getShippingUsersForm' : 'getOrderCommentForm';
                             $fn = $fn . '(' . $orderDetail['order_id'] . ', ' . $orderDetail['op_id'] . ')';
                         ?>
@@ -273,11 +273,10 @@ $deliveryStaff = $deliveryStaff ?? false;
         if (isset($cancelForm)) {
             include CONF_THEME_PATH . 'seller/_partial/order-cancel-form.php';
         } else {
-            // include CONF_THEME_PATH . 'seller/_partial/order-update-form.php';
+            include CONF_THEME_PATH . 'seller/_partial/order-update-form.php';
         }
     } else {
         include CONF_THEME_PATH . 'buyer/partial-view-order.php';
     }
-
     ?>
 </div>

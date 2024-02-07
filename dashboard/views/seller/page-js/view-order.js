@@ -282,6 +282,7 @@ $(document).ready(function () {
         if (!$(frm).validate()) {return;}
         $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
+            $('.navTabsJs .active').click();
             fcom.removeLoader();
             fcom.displaySuccessMessage(t.msg);
         });
