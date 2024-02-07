@@ -487,6 +487,28 @@ class ProductSearch extends SearchBase
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $sellerId = 0;
         }
+
+        $shop_ship_by_me = 0;
+        if (0 < $sellerId) {
+            $shop_ship_by_me = Shop::getAttributesByUserId($sellerId, 'shop_ship_by_me');
+        }
+
+        if ($shop_ship_by_me) {
+            $this->addFld('1 as shipByShopOnly');
+        } else {
+            $this->addFld('0 as shipByShopOnly');
+        }
+        /*if ($shop_ship_by_me) {
+            $srch = new SearchBase(Product::DB_PRODUCT_SHIPPED_BY_SELLER);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $srch->addCondition('psbs_user_id', '=', 'mysql_func_' . $sellerId, 'AND', true);
+            $srch->addMultipleFields(['psbs_product_id', $sellerId . ' as psbs_user_id']);
+            $query = $srch->getQuery();
+            $this->joinTable('(' . $query . ')', 'LEFT OUTER JOIN', 'psbs.psbs_product_id = p.product_id and psbs.psbs_user_id = ' . $sellerId, 'psbs');
+        } else {
+            $this->joinTable(Product::DB_PRODUCT_SHIPPED_BY_SELLER, 'LEFT OUTER JOIN', 'psbs.psbs_product_id = p.product_id and psbs.psbs_user_id = ' . $sellerId, 'psbs');
+        } */
         $this->joinTable(Product::DB_PRODUCT_SHIPPED_BY_SELLER, 'LEFT OUTER JOIN', 'psbs.psbs_product_id = p.product_id and psbs.psbs_user_id = ' . $sellerId, 'psbs');
     }
 
@@ -589,7 +611,7 @@ class ProductSearch extends SearchBase
                     }
 
                     if ($zipBased && array_key_exists('ykGeoZip', $this->geoAddress) && $this->geoAddress['ykGeoZip'] > 0) {
-                        $locCondition .= ' and shop.shop_postalcode = "' . $this->geoAddress['ykGeoZip'].'"';
+                        $locCondition .= ' and shop.shop_postalcode = "' . $this->geoAddress['ykGeoZip'] . '"';
                     }
 
                     if (true == $this->locationBasedInnerJoin) {

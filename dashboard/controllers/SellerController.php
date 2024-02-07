@@ -632,7 +632,7 @@ class SellerController extends SellerBaseController
     public function updateShippingUser()
     {
         $this->userPrivilege->canEditSales(UserAuthentication::getLoggedUserId());
-        $post = FatApp::getPostedData();       
+        $post = FatApp::getPostedData();
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
         if (1 > $opId) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -654,7 +654,7 @@ class SellerController extends SellerBaseController
         );
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
-        $rs = $srch->getResultSet();       
+        $rs = $srch->getResultSet();
         $orderDetail = FatApp::getDb()->fetch($rs);
         if (!$orderDetail) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -1830,10 +1830,10 @@ class SellerController extends SellerBaseController
             'product_model',
             'product_attrgrp_id',
             'attrgrp_name',
-            'psbs_user_id',
             'product_seller_id ',
             'product_added_by_admin_id',
             'product_type',
+            'psbs_user_id',
             'product_active',
             'product_approved',
             'product_updated_on',
@@ -1849,7 +1849,6 @@ class SellerController extends SellerBaseController
         $db = FatApp::getDb();
         $rs = $srch->getResultSet();
         $arrListing = $db->fetchAll($rs);
-
         $this->set("arrListing", $arrListing);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
@@ -3691,7 +3690,7 @@ class SellerController extends SellerBaseController
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();
 
-            $frm->addCheckBox(Labels::getLabel('FRM_INSTANT_SHIPPING_HANDLING_BY_SHOP', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
 
             $frm->addCheckBox(Labels::getLabel('FRM_BROADCAST_ORDERS', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
         }
@@ -4059,7 +4058,6 @@ class SellerController extends SellerBaseController
         $srch->addCondition('product_id', '=', $productId);
         $rs = $srch->getResultSet();
         $productDetails = FatApp::getDb()->fetch($rs);
-
         if ($productDetails['product_seller_id'] > 0) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
         }
@@ -4148,6 +4146,11 @@ class SellerController extends SellerBaseController
             FatUtility::dieWithError(Message::getHtml());
         }
 
+        $data = array('psbs_product_id' => $product_id, 'psbs_user_id' => $this->userParentId);
+        if (!FatApp::getDb()->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {
+            Message::addErrorMessage(FatApp::getDb()->getError());
+            FatUtility::dieWithError(Message::getHtml());
+        }
         /* ] */
 
         if (isset($post['shipping_profile']) && $post['shipping_profile'] > 0) {
