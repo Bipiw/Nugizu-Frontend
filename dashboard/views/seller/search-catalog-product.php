@@ -67,9 +67,13 @@
                     case 'product_shipped_by':
                         $str = Labels::getLabel('LBL_N/A', $siteLangId);
                         if (!$row['product_seller_id'] && $row['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
-                            $attributes = ($row['psbs_user_id']) ? "checked" : "";
+                            $attributes = ($row['psbs_user_id'] || $row['shipByShopOnly']) ? "checked" : "";
                             $statucAct = (!$row['psbs_user_id']) ? 'setShippedBySeller(' . $row['product_id'] . ')' : 'setShippedByAdmin(' . $row['product_id'] . ')';
-                            $attributes .= ' onclick="' . $statucAct . '"';
+                            if (!$row['shipByShopOnly']) {
+                                $attributes .= ' onclick="' . $statucAct . '"';
+                            } else {
+                                $attributes .= ' disabled="disabled"';
+                            }
                             $str = HtmlHelper::configureSwitchForCheckboxStatic('', $row['product_id'], $attributes);
                         }
 
@@ -143,7 +147,7 @@
                                 </i>', true);
                             }
 
-                            if ($canEditShipProfile && $row['product_added_by_admin_id'] && $row['psbs_user_id'] && $row['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+                            if ($canEditShipProfile && 0 == $row['product_seller_id'] && ($row['psbs_user_id'] || $row['shipByShopOnly']) && $row['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
                                 $li = $ul->appendElement("li");
                                 $li->appendElement("a", array('title' => Labels::getLabel('LBL_Edit_Shipping', $siteLangId), 'onclick' => 'sellerShippingForm(' . $row['product_id'] . ')', 'href' => 'javascript:void(0)'), '<i class="icn">
                                 <svg class="svg" width="18" height="18">
