@@ -45,7 +45,6 @@ $deliveryStaff = $deliveryStaff ?? false;
                             </li>
                             <?php
                             if (!in_array($orderDetail['op_status_id'], unserialize(FatApp::getConfig("CONF_COMPLETED_ORDER_STATUS"))) && $orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_SHIP && $shippedBySeller && is_object($shippingApiObj) && ('CashOnDelivery' == $orderDetail['plugin_code'] || Orders::ORDER_PAYMENT_PAID == $orderDetail['order_payment_status']) && false === OrderCancelRequest::getCancelRequestById($orderDetail['op_id'])) {
-
                                 $opId = $orderDetail['op_id'];
                                 if (0 < $orderDetail['opshipping_rate_id'] && (empty($orderDetail['opshipping_plugin_id']) || ($shippingApiObj->getKey('plugin_id') != $orderDetail['opshipping_plugin_id'] && empty($orderDetail['opr_response'])))) {
                             ?>
@@ -96,12 +95,10 @@ $deliveryStaff = $deliveryStaff ?? false;
                                                     <span><?php echo $label; ?></span>
                                                 </a>
                                             </li>
-                                        <?php
+                                            <?php
                                         }
 
                                         if ($orderDetail['orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && true === $shippingApiObj->canCreatePickup()) {
-                                        ?>
-                                            <?php
                                             $pickUpDetails =  OrderProduct::getPickUpShedule($opId);
                                             if (!$pickUpDetails || 1 > $pickUpDetails['opsp_scheduled']) {
                                             ?>
@@ -128,6 +125,14 @@ $deliveryStaff = $deliveryStaff ?? false;
                             </li>
                             <li class="dropdown-menu-item">
                                 <a class="dropdown-menu-link no-print" href="<?php echo (0 < $opId) ? UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $opId]) : UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PRINT_BUYER_INVOICE', $siteLangId); ?>"><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></a>
+                            </li>
+                        <?php } ?>
+                        <?php if ($shippedBySeller && $isSellerDashboardView) {
+                            $fn = false == $isShippingUserAssigned ? 'getShippingUsersForm' : 'getOrderCommentForm';
+                            $fn = $fn . '(' . $orderDetail['order_id'] . ', ' . $orderDetail['op_id'] . ')';
+                        ?>
+                            <li class="dropdown-menu-item">
+                                <a class="dropdown-menu-link no-print" href="javascript:void(0);" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>"><?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?></a>
                             </li>
                         <?php } ?>
                     </ul>
@@ -264,24 +269,11 @@ $deliveryStaff = $deliveryStaff ?? false;
         </div>
     <?php } ?>
     <?php
-
-    if (isset($shipUserFrm)) { ?>
-        <div class="mt-5 no-print">
-            <h5><?php echo Labels::getLabel('LBL_ASSIGN_DELIVERY_AGENT', $siteLangId); ?></h5>
-            <?php
-            $shipUserFrm->setFormTagAttribute('onsubmit', 'updateShippingUser(this); return(false);');
-            $shipUserFrm->setFormTagAttribute('class', 'form markAsShipped-js');
-            $shipUserFrm->developerTags['colClassPrefix'] = 'col-md-';
-            $shipUserFrm->developerTags['fld_default_col'] = 12;
-            echo $shipUserFrm->getFormHtml(); ?>
-        </div>
-    <?php }
-
     if ($isSellerDashboardView || $deliveryStaff) {
         if (isset($cancelForm)) {
             include CONF_THEME_PATH . 'seller/_partial/order-cancel-form.php';
         } else {
-            include CONF_THEME_PATH . 'seller/_partial/order-update-form.php';
+            // include CONF_THEME_PATH . 'seller/_partial/order-update-form.php';
         }
     } else {
         include CONF_THEME_PATH . 'buyer/partial-view-order.php';

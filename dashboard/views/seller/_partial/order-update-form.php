@@ -65,7 +65,6 @@ if ($canEdit && $displayForm && !$print) { ?>
 <?php } ?>
 
 <?php if (true === $canAttachMoreFiles) { ?>
-
     <div class="mt-5 no-print">
         <h5><?php echo Labels::getLabel('LBL_Add_more_attachments', $siteLangId); ?></h5>
         <?php
