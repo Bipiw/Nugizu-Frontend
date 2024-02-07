@@ -73,11 +73,11 @@
                         case Shipping::LEVEL_SHOP:
                             if (isset($items['products']) && !empty($items['products'])) {
                                 $productData = $items['products'];
-                                $productInfo = current($productData);
+                                $productInfo = current($productData);                                
                                 require('shipping-summary-group.php');
                             }
                             break;
-                        case Shipping::LEVEL_PRODUCT:
+                        case Shipping::LEVEL_PRODUCT:                            
                             if (isset($items['products']) && !empty($items['products'])) {
                                 foreach ($items['products'] as $selProdid => $product) {
                                     require('shipping-summary-product.php'); ?>

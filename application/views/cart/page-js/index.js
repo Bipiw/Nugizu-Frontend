@@ -5,6 +5,7 @@ $(function () {
 (function () {
 	listCartProducts = function (fulfilmentType = 2) {
 		if (true === isAjaxRunning) { return; }
+		$('input[name="fulfillment_type"][value="' + fulfilmentType + '"]').prop('checked', true);
 		if (fulfilmentType == 1) {
 			$("#pickup").prop("checked", true);
 			$("#shipping").prop("checked", false);
@@ -153,7 +154,7 @@ $(function () {
 			}, 1000);
 		});
 	};
-	
+
 	removeNotAvailableProducts = function (currentFulfillmentType) {
 		if (confirm(langLbl.confirmRemove)) {
 			fcom.updateWithAjax(fcom.makeUrl('Cart', 'removeNotAvailableProducts', [currentFulfillmentType]), '', function (ans) {
