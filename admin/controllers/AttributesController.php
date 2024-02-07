@@ -34,7 +34,7 @@ class AttributesController extends ListingBaseController
         $srch->addFld('ag.*');
 
         if (isset($post['keyword']) && '' != $post['keyword']) {
-            $srch->addCondition('ag.attrgrp_name', 'like', '%' . $post['keyword'] . '%');
+            $srch->addCondition('attrgrp_name', 'like', '%' . $post['keyword'] . '%');
         }
 
         $page = (empty($page) || $page <= 0) ? 1 : $page;

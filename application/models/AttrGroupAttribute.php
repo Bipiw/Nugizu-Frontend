@@ -148,9 +148,17 @@ class AttrGroupAttribute extends MyAppModel
         $srch->addMultipleFields(array('attr_id', 'attr_name', 'attr_attrgrp_id', 'attr_prodcat_id', 'attr_type', 'attrgrp_name', 'attr_postfix', 'attrlang_lang_id', 'attr_options', 'attr_display_in_filter', 'attr_display_in_listing'));
         $srch->joinTable(static::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'attrgrp.attr_attrgrp_id = attrgrp_id');
-        $srch->joinTable(AttributeGroup::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = attrlang_lang_id');
+        $srch->joinTable(AttributeGroup::DB_LANG_TBL, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = attrlang_lang_id');
         $srch->addCondition(self::DB_TBL_PREFIX . 'id', '=', $this->mainTableRecordId);
         $rs = $srch->getResultSet();
         return $this->db->fetchAll($rs, 'attrlang_lang_id');
+    }
+
+    public function resetLangData(): bool
+    {
+        if (!$this->db->updateFromArray(SELF::DB_TBL . '_lang', array('attr_options' => ''), array('smt' => 'attrlang_attr_id=?', 'vals' => array($this->mainTableRecordId)))) {
+            return false;
+        }
+        return true;
     }
 }

@@ -66,7 +66,7 @@
                             <a class="stock-nav-link" href="#customFields">
                                 <i class="stock-nav-icn">
                                     <svg class="svg" width="20" height="20">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-add-product.svg#icn-custom-fields">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-add-product.svg#icn-specifications">
                                         </use>
                                     </svg>
                                 </i>

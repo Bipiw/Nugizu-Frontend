@@ -927,7 +927,7 @@ class Product extends MyAppModel
         return true;
     }
 
-    public static function getProductNumericAttributes($product_id)
+    /* public static function getProductNumericAttributes($product_id)
     {
         if (!$product_id) {
             trigger_error(Labels::getLabel('ERR_INVALID_ARGUMENTS!', CommonHelper::getLangId()), E_USER_ERROR);
@@ -947,6 +947,50 @@ class Product extends MyAppModel
         $record = new TableRecord(static::DB_TEXT_ATTRIBUTES_TBL);
         $record->loadFromDb(array('smt' => static::DB_TEXT_ATTRIBUTES_PREFIX . 'product_id = ? AND ' . static::DB_TEXT_ATTRIBUTES_PREFIX . 'lang_id = ?', 'vals' => array($product_id, $langId)));
         return $record->getFlds();
+    } */
+
+    public static function getProductNumericAttributes(int $prodId, bool $keyByGroupId = false)
+    {
+        if (empty($prodId)) {
+            trigger_error(Labels::getLabel('ERR_Invalid_Arguments', CommonHelper::getLangId()), E_USER_ERROR);
+        }
+        $srch = new SearchBase(static::DB_NUMERIC_ATTRIBUTES_TBL);
+        if (!is_array($prodId)) {
+            $srch->addCondition(static::DB_NUMERIC_ATTRIBUTES_PREFIX . 'product_id', '=', $prodId);
+        } else {
+            $srch->addCondition(static::DB_NUMERIC_ATTRIBUTES_PREFIX . 'product_id', 'IN', $prodId);
+        }
+
+        $rs = $srch->getResultSet();
+        if ($keyByGroupId) {
+            $records = FatApp::getDb()->fetchAll($rs, 'prodnumattr_attrgrp_id');
+        } else {
+            $records = FatApp::getDb()->fetchAll($rs);
+        }
+        return $records;
+    }
+
+    public static function getProductTextualAttributes(int $prodId, int $langId = 0, bool $keyByGroupId = false): array
+    {
+        if (empty($prodId)) {
+            trigger_error(Labels::getLabel('ERR_Invalid_Arguments', CommonHelper::getLangId()), E_USER_ERROR);
+        }
+        $srch = new SearchBase(static::DB_TEXT_ATTRIBUTES_TBL);
+        if (!is_array($prodId)) {
+            $srch->addCondition(static::DB_TEXT_ATTRIBUTES_PREFIX . 'product_id', '=', $prodId);
+        } else {
+            $srch->addCondition(static::DB_TEXT_ATTRIBUTES_PREFIX . 'product_id', 'IN', $prodId);
+        }
+        if (0 < $langId) {
+            $srch->addCondition(static::DB_TEXT_ATTRIBUTES_PREFIX . 'lang_id', '=', $langId);
+        }
+        $rs = $srch->getResultSet();
+        if ($keyByGroupId) {
+            $records = FatApp::getDb()->fetchAll($rs, 'prodtxtattr_attrgrp_id');
+        } else {
+            $records = FatApp::getDb()->fetchAll($rs);
+        }
+        return $records;
     }
 
     public static function generateProductOptionsUrl($selprod_id, $selectedOptions, $option_id, $optionvalue_id, $product_id, $returnId = false)
@@ -2329,7 +2373,7 @@ END,   special_price_found ) as special_price_found'
                             $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
                         }
                         $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
-                        $fld = $frm->addIntegerField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
+                        $fld = $frm->addIntegerField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', FatUtility::int($selectedValue));
                         $fld->requirements()->setRange(0, 99999999999);
                         /* $fld->requirements()->setFloat(); */
                         break;
@@ -2391,7 +2435,7 @@ END,   special_price_found ) as special_price_found'
                         }
 
                         $arr_options = array_filter($arr_options);
-                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-inline list-inline-fluid'));
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-radio product-type'));
                         break;
 
 

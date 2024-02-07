@@ -47,7 +47,6 @@ if (0 < $recordId) {
     $fld->addFieldTagAttribute('accept', "image/*");
     $fld->addFieldTagAttribute('data-name', Labels::getLabel("FRM_PRODUCT_IMAGE", $siteLangId));
     echo $imgFrm->getFormHtml();
-
     ?>
     <script>
         var canEditTags = <?php echo $canEditTags ? 1 : 0; ?>;
@@ -67,7 +66,7 @@ if (0 < $recordId) {
             $('.mainJs').addClass('isLoading');
             $('#productWrapper').prepend(fcom.getLoader());
             prodSpecifications();
-            //prodCustomFields();
+            loadCustomFields('<?php echo $productData['product_prodcat_id'];?>');
             tagifyProducts();
             productDefaultImages();
             var langId = getCurrentFrmLangId();

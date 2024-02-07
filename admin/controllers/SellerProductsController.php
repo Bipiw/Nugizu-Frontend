@@ -1614,6 +1614,7 @@ class SellerProductsController extends ListingBaseController
 
         $srch = Product::getSearchObject($this->siteLangId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
+        $srch->joinTable(AttributeGroup::DB_LANG_TBL, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
         //$cnd = $srch->addCondition( 'product_seller_id', '=',0);
         /* if( User::canAddCustomProduct() ){
           $cnd->attachCondition( 'product_seller_id', '=',UserAuthentication::getLoggedUserId(),'OR');

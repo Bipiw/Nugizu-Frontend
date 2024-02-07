@@ -112,6 +112,8 @@ trait CatalogProduct
         $frm->addHiddenField('', 'options');
         $frm->addHiddenField('', 'optionValues');
         $frm->addHiddenField('', 'specifications');
+        $frm->addHiddenField('', 'num_attributes');
+        $frm->addHiddenField('', 'text_attributes');
 
         if (1 > $recordId) {
             $fld = $frm->addHiddenField('', 'temp_product_id');

@@ -355,6 +355,7 @@ class ProductsController extends ListingBaseController
                 'product_fulfillment_type' => $productData['product_fulfillment_type'],
                 'product_seller_id' => $productData['product_seller_id'],
                 'product_attachements_with_inventory' => $productData['product_attachements_with_inventory'],
+                'product_prodcat_id' => $productData['ptc_prodcat_id'],
             ]);
 
             /* to select product type in get */
@@ -543,6 +544,62 @@ class ProductsController extends ListingBaseController
                 }
             }
         }
+
+        /* Save Custom Fields [ */
+        if (!empty($post['num_attributes'])) {
+            for ($i = 1; $i <= 30; $i++) {
+                $numeicKeysArr[] = 'prodnumattr_num_' . $i;
+            }
+            foreach ($post['num_attributes'] as $key => $attributes) {
+                $updatedKeys = [];
+                foreach ($attributes as $numericKey => $attr) {
+                    $num_data_update_arr = array(
+                        'prodnumattr_product_id' => $recordId,
+                        'prodnumattr_attrgrp_id' => $key,
+                        $numericKey => (is_array($attr)) ? implode(',', $attr) : $attr,
+                    );
+                    $updatedKeys[] = $numericKey;
+                    if (!$prodObj->addUpdateNumericAttributes($num_data_update_arr)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
+                }
+                /* [ UPDATE MISSING FIELDS OR UNCHECKED CHECKBOXES VALUE */
+                $missingKeys = array_diff($numeicKeysArr, $updatedKeys);
+                if (!empty($missingKeys)) {
+                    $num_data_update_arr = array(
+                        'prodnumattr_product_id' => $recordId,
+                        'prodnumattr_attrgrp_id' => $key
+                    );
+                    foreach ($missingKeys as $keyName) {
+                        $num_data_update_arr[$keyName] = "";
+                    }
+                    if (!$prodObj->addUpdateNumericAttributes($num_data_update_arr)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
+                }
+                /* ] */
+            }
+        }
+        
+        if (!empty($post['text_attributes'])) {
+            foreach ($post['text_attributes'] as $key => $textAttributes) {
+                foreach ($textAttributes as $langId => $attributes) {
+                    $text_data_update = array(
+                        'prodtxtattr_product_id' => $recordId,
+                        'prodtxtattr_attrgrp_id' => $key,
+                        'prodtxtattr_lang_id' => $langId,
+                    );
+                    $text_data_update = array_merge($text_data_update, $attributes);
+                    if (!$prodObj->addUpdateTextualAttributes($text_data_update)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
+                }
+            }
+        }
+        /* ] */
 
         $psFree = isset($post['ps_free']) ? $post['ps_free'] : 0;
         if (!$prodObj->saveProductSellerShipping($post['product_seller_id'], $psFree, $post['ps_from_country_id'])) {
@@ -1034,11 +1091,11 @@ class ProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }*/
 
-
     public function prodCustomFields()
     {
         $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
 		$prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+		$langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
         if (1 > $productId) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
@@ -1048,7 +1105,7 @@ class ProductsController extends ListingBaseController
         $prodCatAttr = array();
         if (!empty($productCategories)) {
             $numericAttributes = Product::getProductNumericAttributes($productId);
-            $textualAttributes = Product::getProductTextualAttributes($this->siteLangId, $productId);
+            $textualAttributes = Product::getProductTextualAttributes($productId, $langId);
             $attrData = array(
                 'product_id' => $productId,
             );
@@ -1081,17 +1138,16 @@ class ProductsController extends ListingBaseController
                 $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
             }
             $prodCatAttr = $prod->formatAttributesData($prodCatAttr);
-            $frm = $prod->getProdCatCustomFieldsForm($prodCatAttr, $this->siteLangId, false, $attrData);
-            //$frm->fill($attrData);
+            $frm = $prod->getProdCatCustomFieldsForm($prodCatAttr, $langId, false, $attrData);
             $this->set('frm', $frm);
         }
         
         $languages = Language::getAllNames();
-        unset($languages[$this->siteLangId]);
+        unset($languages[$langId]);
         $this->set('updatedProdCatAttr', $updatedProdCatAttr);
         $this->set('otherLangData', $languages);
         $this->set('prodCat', $prodCat);
-        $this->set('siteDefaultLangId', $this->siteLangId);
+        $this->set('siteDefaultLangId', $langId);
         $this->set('prodCatAttr', $prodCatAttr);
         $this->set('productId', $productId);
         $this->set('productType', Product::getAttributesById($productId, 'product_type'));
