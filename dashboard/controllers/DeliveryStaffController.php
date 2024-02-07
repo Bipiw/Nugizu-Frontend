@@ -373,7 +373,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
 
         $this->set('shippedBySeller', $shippedBySeller);
-        $this->set('isShippingUserAssigned', (0 < FatUtility::int($childOrderDetail['optsu_op_id'])));
+        $this->set('isShippingUserAssigned', isset($childOrderDetail['optsu_op_id']) ? (0 < FatUtility::int($childOrderDetail['optsu_op_id'])) : 0);
         $this->set('highlightEnabled', $highlightEnabled);
         $this->set('currentStatus', $currentStatus);
         $this->set('cancellationComment', $cancellationComment);
