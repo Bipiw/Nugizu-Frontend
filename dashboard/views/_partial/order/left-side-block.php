@@ -22,15 +22,15 @@ $deliveryStaff = $deliveryStaff ?? false;
                     </span>
                 </div>
             </h5>
-            <?php if (false === $cancelOrder && $deliveryStaff === false) { ?>
-                <div class="dropdown">
-                    <button class="btn btn-icon btn-outline-gray btn-sm" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                        <svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#three-dots">
-                            </use>
-                        </svg>
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <div class="dropdown">
+                <button class="btn btn-icon btn-outline-gray btn-sm" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <svg class="svg" width="20" height="20">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#three-dots">
+                        </use>
+                    </svg>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <?php if (false === $cancelOrder && $deliveryStaff === false) { ?>
                         <?php if ($isSellerDashboardView) { ?>
                             <li class="dropdown-menu-item">
                                 <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl('Seller', 'viewInvoice', [$orderDetail['op_id']]); ?>" title="
@@ -127,17 +127,19 @@ $deliveryStaff = $deliveryStaff ?? false;
                                 <a class="dropdown-menu-link no-print" href="<?php echo (0 < $opId) ? UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $opId]) : UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PRINT_BUYER_INVOICE', $siteLangId); ?>"><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></a>
                             </li>
                         <?php } ?>
-                        <?php if (true === $displayForm && $shippedBySeller && $isSellerDashboardView) {
-                            $fn = false == $isShippingUserAssigned ? 'getShippingUsersForm' : 'getOrderCommentForm';
-                            $fn = $fn . '(' . $orderDetail['order_id'] . ', ' . $orderDetail['op_id'] . ')';
-                        ?>
-                            <li class="dropdown-menu-item">
-                                <a class="dropdown-menu-link no-print" href="javascript:void(0);" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>"><?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?></a>
-                            </li>
-                        <?php } ?>
-                    </ul>
-                </div>
-            <?php } ?>
+                    <?php } ?>
+                    <?php
+                    if (false === $cancelOrder && true === $displayForm && $shippedBySeller && ($isSellerDashboardView || $deliveryStaff)) {
+                        $fn = false == $isShippingUserAssigned ? 'getShippingUsersForm' : 'getOrderCommentForm';
+                        $odrOpId = $orderDetail['op_id'] ?? $childOrderDetail['op_id'];
+                        $fn = $fn . '(' . $orderDetail['order_id'] . ', ' . $odrOpId . ')';
+                    ?>
+                        <li class="dropdown-menu-item">
+                            <a class="dropdown-menu-link no-print" href="javascript:void(0);" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>"><?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?></a>
+                        </li>
+                    <?php } ?>
+                </ul>
+            </div>
         </div>
         <div class="card-table">
             <div class="js-scrollable table-wrap">
