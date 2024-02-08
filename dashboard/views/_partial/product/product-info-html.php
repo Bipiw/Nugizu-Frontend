@@ -1,5 +1,4 @@
-<?php
-defined('SYSTEM_INIT') or die('Invalid Usage.');
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $shopName = $options = $otherInfo = $date = '';
 if (isset($order)) {
@@ -114,7 +113,10 @@ if (isset($order)) {
             !empty($order['os_invoice_number']) && $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY
         ) { ?>
             <div class="product-profile__specification">
-                <?php echo  Labels::getLabel('LBL_Part_combined_order', $siteLangId) . ' ' . $order['os_invoice_number']; ?>
+                <?php echo Labels::getLabel('LBL_Part_combined_order', $siteLangId); ?>
+                <a href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
+                    <?php echo $order['os_invoice_number']; ?>
+                </a>
             </div>
         <?php } ?>
     </div>
