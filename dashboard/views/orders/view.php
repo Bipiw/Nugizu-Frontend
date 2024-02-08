@@ -45,30 +45,6 @@ $data['otherButtons'][] = [
                 <div class="card">
                     <?php require_once(CONF_THEME_PATH . 'orders/item-summary.php'); ?>
                 </div>
-                <?php
-                $plugInCode = $order['plugin_code'] ?? ' ';
-                $paymentFormCond = (!$order["order_payment_status"] && $canEdit && !in_array($plugInCode, ['CashOnDelivery', 'PayAtStore']));
-                $paymentHistory = (!empty($order['payments']));
-                if (!$order['order_deleted'] && ($paymentFormCond || $paymentHistory) && !in_array($plugInCode, ['CashOnDelivery', 'PayAtStore'])) { ?>
-                    <div class="card">
-                        <div class="card-head">
-                            <div class="card-head-label">
-                                <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_ORDER_PAYMENTS', $siteLangId); ?></h3>
-                            </div>
-                        </div>
-                        <?php if ($paymentFormCond) { ?>
-                            <div class="card-body">
-                                <?php require_once(CONF_THEME_PATH . 'orders/payment-form.php'); ?>
-                            </div>
-                            <?php if (!empty($order['payments'])) { ?>
-                                <div class="separator separator-dashed my-3"></div>
-                            <?php } ?>
-                        <?php } ?>
-                        <div class="card-table paymentListJs">
-                            <?php require_once(CONF_THEME_PATH . 'orders/payment-history.php'); ?>
-                        </div>
-                    </div>
-                <?php } ?>
             </div>
             <div class="col-md-3">
                 <?php require_once(CONF_THEME_PATH . 'orders/order-summary.php'); ?>

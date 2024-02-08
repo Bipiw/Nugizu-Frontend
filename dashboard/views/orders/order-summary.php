@@ -219,6 +219,16 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                         <?php echo CommonHelper::displayMoneyFormat($order['order_site_commission'], true, true); ?>
                     </span>
                 </li>
+                <?php if (!empty($fulfillmentType) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                    $deliveryFee = OrderShop::deliveryFee($order['order_id'], $userParentId, $shippingCharges);
+                ?>
+                    <li>
+                        <span class="label"><?php echo Labels::getLabel('LBL_DELIVERY_USER_FEE', $siteLangId) ?></span>
+                        <span class="value">
+                            <?php echo CommonHelper::displayMoneyFormat($deliveryFee, true, false, true, false, true); ?>
+                        </span>
+                    </li>
+                <?php } ?>
             </ul>
         </div>
     </div>
