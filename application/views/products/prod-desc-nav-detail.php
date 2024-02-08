@@ -34,22 +34,72 @@
                                 if (!empty(trim($key))) { ?>
                                     <div class="specification-group">
                                         <h6><?php echo ucfirst($key); ?></h6>
+                                <?php } ?>
+
+                                <ul class="list-specification">
+                                    <?php foreach ($speciGroup as $specification) { ?>
+                                        <li class="list-specification-item">
+                                            <span class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
+                                            <span class="value"><?php echo CommonHelper::renderHtml($specification['prodspec_value']); ?>
+                                            </span>
+                                        </li>
                                     <?php } ?>
+                                </ul>
+                                <?php if (!empty(trim($key))) { ?>
+                                </div>
+                                <?php  }
+                            }
+
+                            if (!empty($attributes)) {
+                                foreach ($attributes as $key => $attribute) {?>
+                                <div class="specification-group">
+                                    <?php if ($attribute['attr_group_name'] != '') { ?>
+                                    
+                                        <h6><?php echo $attribute['attr_group_name']; ?></h6>
+                                    
+                                    <?php }?>
                                     <ul class="list-specification">
-                                        <?php foreach ($speciGroup as $specification) { ?>
-                                            <li class="list-specification-item">
-                                                <span class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
-                                                <span class="value"><?php echo CommonHelper::renderHtml($specification['prodspec_value']); ?>
-                                                </span>
-                                            </li>
+                                        <?php foreach ($attribute['attributes'] as $attr) {
+                                            if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                continue;
+                                            }?>
+                                                <li class="list-specification-item">
+                                                    <span class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier'];
+                                                    echo ":"; ?></span>
+                                                    <span class="value"><?php if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                        echo Labels::getLabel('LBL_N/A', $siteLangId);
+                                                    } else {
+                                                        if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX) {
+                                                            $attrOpt = explode("\n", $attr['attr_options']);
+                                                            $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
+                                                            $selectedOptions = explode(',', $selectedOptions);
+                                                            $i = 1;
+                                                            if (!empty($selectedOptions)) {
+                                                                foreach ($selectedOptions as $option) {
+                                                                    echo $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                                    if ($i < count($selectedOptions)) {
+                                                                        echo ', ';
+                                                                    }
+                                                                    $i++;
+                                                                }
+                                                            } else {
+                                                                echo Labels::getLabel('LBL_N/A', $siteLangId);
+                                                            }
+                                                        } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                                                            echo intval($productCustomFields[$key][$attr['attr_fld_name']]);
+                                                            echo $attr['attr_postfix'];
+                                                        } else {
+                                                            echo $productCustomFields[$key][$attr['attr_fld_name']];
+                                                            echo $attr['attr_postfix'];
+                                                        }
+                                                    } ?>
+                                                    </span>
+                                                </li>
                                         <?php } ?>
                                     </ul>
-                                    <?php
-                                    if (!empty(trim($key))) { ?>
-                                    </div>
-                            <?php  }
-                                }
-                            ?>
+                                </div>
+                                <?php }
+                            }?>
                         </div>
                     </div>
                 </div>
@@ -70,7 +120,7 @@
                         </div>
                     </div>
                 </div>
-            <?php $firstIsVisible = true;
+                <?php $firstIsVisible = true;
             } ?>
             <?php if ($youtube_embed_code) { ?>
                 <div class="descriptions-item accordianSectionJs">

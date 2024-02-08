@@ -481,7 +481,7 @@ class ProductsController extends MyAppController
                 'theprice', 'selprod_stock', 'selprod_threshold_stock_level', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'brand_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'brand_short_description', 'user_name',
                 'shop_id', 'COALESCE(shop_name, shop_identifier) as shop_name', 'COALESCE(sq_sprating.prod_rating,0) prod_rating ', 'COALESCE(sq_sprating.totReviews,0) totReviews',
                 'splprice_display_dis_type', 'splprice_display_dis_val', 'splprice_display_list_price', 'product_attrgrp_id', 'product_youtube_video', 'product_cod_enabled', 'selprod_cod_enabled', 'selprod_available_from', 'selprod_min_order_qty', 'product_updated_on', 'product_warranty', 'selprod_return_age', 'selprod_cancellation_age', 'shop_return_age',
-                'shop_cancellation_age', 'selprod_fulfillment_type', 'shop_fulfillment_type', 'product_fulfillment_type', 'product_attachements_with_inventory', 'selprod_product_id', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'selprod_condition', 'product_warranty_unit'
+                'shop_cancellation_age', 'selprod_fulfillment_type', 'shop_fulfillment_type', 'product_fulfillment_type', 'product_attachements_with_inventory', 'selprod_product_id', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'selprod_condition', 'product_warranty_unit', 'ptc_prodcat_id'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -784,6 +784,16 @@ class ProductsController extends MyAppController
             $displayProductNotAvailableLable = true;
         }
 
+        /* Get Product Custom Fields */
+        $prodCatAttributes = $prodCustomFldsData = array();
+        if (0 < $product['ptc_prodcat_id']) {
+            $prodCatObj = new ProductCategory($product['ptc_prodcat_id']);
+            $prodCatAttr = $prodCatObj->getAttrDetail($this->siteLangId, 0, 'attr_attrgrp_id');
+            $prodCatAttributes = $this->formatAttributes($prodCatAttr);
+            $prodCustomFldsData = $this->getCustomFields($product['product_id']);
+        }
+        //print_r($prodCustomFldsData);
+        //print_r($prodCatAttributes);
         $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, [$selprod_id]);
         $selProdRibbons = [];
         if (array_key_exists($selprod_id, $tRightRibbons)) {
@@ -797,6 +807,8 @@ class ProductsController extends MyAppController
         $this->set('productView', true);
         $this->set('displayProductNotAvailableLable', $displayProductNotAvailableLable);
         $this->set('sellers', [$product]);
+        $this->set('productCustomFields', $prodCustomFldsData);
+        $this->set('attributes', $prodCatAttributes);
 
         $this->set('currSelprodId', $selprod_id);
         $this->set('canSubmitFeedback', $canSubmitFeedback);
@@ -1002,6 +1014,43 @@ class ProductsController extends MyAppController
             $this->_template->addJs(['js/popper.min.js', 'js/slick.min.js', 'js/jquery.fancybox.min.js']);
         }
         $this->_template->render();
+    }
+
+    private function formatAttributes(array $prodCatAttr): array
+    {
+        $response = array();
+        foreach ($prodCatAttr as $attr) {
+            $response[$attr['attr_attrgrp_id']]['attr_group_name'] = $attr['attrgrp_name'];
+            $response[$attr['attr_attrgrp_id']]['attributes'][] = $attr;
+        }
+
+        $formattedArr = $response;
+        if (isset($response[0]) && !empty($response[0])) {
+            $othersArr[] = $response[0];
+            unset($response[0]);
+            $formattedArr = $response + $othersArr;
+        }
+        return $formattedArr;
+    }
+
+    private function getCustomFields(int $catalogId): array
+    {
+        $infoAttributes = Product::getProductNumericAttributes($catalogId, true);
+        $textualAttributes = Product::getProductTextualAttributes($catalogId, $this->siteLangId);
+
+        if (empty($infoAttributes)) {
+            $infoAttributes = $textualAttributes;
+        } else {
+            foreach ($textualAttributes as $textualAttribute) {
+                $key = $textualAttribute['prodtxtattr_attrgrp_id'];
+                if (!empty($infoAttributes[$key])) {
+                    $infoAttributes[$key] = $infoAttributes[$key] + $textualAttribute;
+                } else {
+                    $infoAttributes[$key] = $textualAttribute;
+                }
+            }
+        }
+        return $infoAttributes;
     }
 
     public function moreSellersRows(string $selprodCode, int $sellerId)
