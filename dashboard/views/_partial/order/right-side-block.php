@@ -144,6 +144,20 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             ?>
                         </span>
                     </li>
+                    <?php if ($deliveryStaff && false === $primaryOrder) {
+                        $deliveryFee = OrderShop::deliveryFee($orderDetail['order_id'], $userParentId, $shippingCharges);
+                        if ($deliveryFee) {
+                    ?>
+                            <li class="highlighted">
+                                <span class="lable"><?php echo Labels::getLabel('LBL_DELIVERY_BOY_FEE', $siteLangId) ?></span>
+                                <span class="value">
+                                    <?php
+                                     echo CommonHelper::displayMoneyFormat($deliveryFee, true, false, true, false, true);
+                                    ?>
+                                </span>
+                            </li>
+                    <?php }
+                    } ?>
                 </ul>
             </div>
 

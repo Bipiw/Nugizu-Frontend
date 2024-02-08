@@ -72,7 +72,9 @@ if (!$print) {
                 'canViewShippingCharges' => true,
                 'canViewTaxCharges' => true,
                 'isSellerDashboardView' => false,
-                'canViewBillingAddress' => false
+                'canViewBillingAddress' => false,
+                'deliveryStaff' => true,
+                'userParentId' => $userParentId ?? 0
             ];
             $this->includeTemplate('_partial/order/right-side-block.php', $data, false); ?>
         </div>

@@ -19,7 +19,7 @@ class ShippingUsersFeeController extends SellerBaseController
     protected function checkEditPrivilege(bool $setVariable = false): void
     {
         if (true === $setVariable) {
-            $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true));
+            $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers($this->userId, true));
         } else {
             $this->userPrivilege->canEditShippingCompanyUsers();
         }
@@ -28,13 +28,12 @@ class ShippingUsersFeeController extends SellerBaseController
     public function index()
     {
         $fields = $this->getFormColumns();
-        $userId = UserAuthentication::getLoggedUserId();
         $frmSearch = $this->getSearchForm($fields);
         $pageTitle = LibHelper::getControllerName(true);
         $this->set('pageTitle', $pageTitle);
         $this->set("frmSearch", $frmSearch);
         $this->set('deleteButton', true);
-        $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers($userId, true));
+        $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers($this->userId, true));
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_USERNAME', $this->siteLangId));
         $this->_template->addCss(array('css/select2.min.css'));
         $this->_template->addJs(array('js/select2.js', 'shipping-users-fee/page-js/index.js'));
@@ -45,7 +44,6 @@ class ShippingUsersFeeController extends SellerBaseController
     {
         $pageSize = applicationConstants::getPageSize(FatApp::getPostedData('pageSize', FatUtility::VAR_INT));
         $data = FatApp::getPostedData();
-        $userId = UserAuthentication::getLoggedUserId();
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
         $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
@@ -63,7 +61,7 @@ class ShippingUsersFeeController extends SellerBaseController
 
         $page = (empty($data['page']) || $data['page'] <= 0) ? 1 : $data['page'];
         $post = $searchForm->getFormDataFromArray($data);
-        $post['shop_id'] = Shop::getAttributesByUserId($userId, 'shop_id');       
+        $post['shop_id'] = Shop::getAttributesByUserId($this->userId, 'shop_id');
         $attr = [
             'suserfee_id',
             'user_name',
@@ -89,7 +87,7 @@ class ShippingUsersFeeController extends SellerBaseController
         $this->set('sortOrder', $sortOrder);
         $this->set('fields', $fields);
         $this->set('allowedKeysForSorting', $allowedKeysForSorting);
-        $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers($userId, true));
+        $this->set("canEdit", $this->userPrivilege->canEditShippingCompanyUsers($this->userId, true));
         $this->_template->render(false, false);
     }
 
@@ -99,9 +97,9 @@ class ShippingUsersFeeController extends SellerBaseController
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
         $frm = $this->getShipUserFeeForm($recordId, User::USER_TYPE_DELIVERY_STAFF);
         $isGlobal = 0;
-        
+
         $data = [];
-        if (0 < $recordId) {            
+        if (0 < $recordId) {
             $data = ShippingCompanyUsersFee::getAttributesById($recordId);
 
             $fld = $frm->getField('suserfee_user_id');
@@ -135,7 +133,6 @@ class ShippingUsersFeeController extends SellerBaseController
         $db = FatApp::getDB();
         $post = FatApp::getPostedData();
         $shipUserFeeId = FatApp::getPostedData('suserfee_id', FatUtility::VAR_INT, 0);
-        $userParentId = UserAuthentication::getLoggedUserId();
 
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
@@ -143,17 +140,21 @@ class ShippingUsersFeeController extends SellerBaseController
 
         unset($post['suserfee_id']);
         $data = $post;
-        $data['suserfee_shop_id'] = Shop::getAttributesByUserId($userParentId, 'shop_id');
-        $usersParentUserId = User::getAttributesById($post['suserfee_user_id'], 'user_parent');
-        if($userParentId != $usersParentUserId) {
-            LibHelper::exitWithError(Labels::getLabel("LBL_SHIPPING_USER_NOT_ASSOCIATED_WITH_THIS_ACCOUNT", $this->siteLangId), true);
+        $data['suserfee_shop_id'] = Shop::getAttributesByUserId($this->userParentId, 'shop_id');
+        if ($post['suserfee_user_id']) {
+            $usersParentUserId = User::getAttributesById($post['suserfee_user_id'], 'user_parent');
+            if ($this->userParentId != $usersParentUserId) {
+                LibHelper::exitWithError(Labels::getLabel("LBL_SHIPPING_USER_NOT_ASSOCIATED_WITH_THIS_ACCOUNT", $this->siteLangId), true);
+            }
         }
+
         $db->startTransaction();
         $shipUserFeeObj = new ShippingCompanyUsersFee($shipUserFeeId);
         /* check if fee already exists for the selected user */
-        if($shipUserFeeObj->isFeeExistsByUserId($post['suserfee_user_id'], $data['suserfee_shop_id'])) {
+        if ($shipUserFeeObj->isFeeExistsByUserId($post['suserfee_user_id'], $data['suserfee_shop_id'])) {
             LibHelper::exitWithError(Labels::getLabel('LBL_Fee_Already_Exists_For_This_User', $this->siteLangId), true);
         }
+
         $shipUserFeeObj->assignValues($data);
         if (!$shipUserFeeObj->save()) {
             $db->rollbackTransaction();
@@ -176,7 +177,7 @@ class ShippingUsersFeeController extends SellerBaseController
         $fld = $frm->addFloatField(Labels::getLabel('FRM_SHIPPING_USER_FEE(%)', $this->siteLangId), 'suserfee_percentage', '');
         $fld->requirements()->setPositive();
         $fld->requirements()->setRange(0, 100);
-        
+
         return $frm;
     }
 
@@ -195,14 +196,14 @@ class ShippingUsersFeeController extends SellerBaseController
         $sellerUserId = UserAuthentication::getLoggedUserId();
         $shopId = Shop::getAttributesByUserId($sellerUserId, 'shop_id');
         $deleteSingle = 0;
-        if(0 == $recordId) {
+        if (0 == $recordId) {
             $deleteSingle = 1;
             $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
         }
         if ($recordId < 1) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
-        
+
         if (!$shipFeeData = ShippingCompanyUsersFee::getAttributesById($recordId, ['suserfee_user_id', 'suserfee_shop_id'])) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
@@ -210,11 +211,11 @@ class ShippingUsersFeeController extends SellerBaseController
         if (0 == $shipFeeData['suserfee_user_id'] && $shopId == $shipFeeData['suserfee_shop_id']) {
             LibHelper::exitWithError(Labels::getLabel('LBL_Invalid_Action._Cannot_Delete_Default_Data', $this->siteLangId), true);
         }
-        if($sellerUserId != $shipUsersParentId) {
+        if ($sellerUserId != $shipUsersParentId) {
             LibHelper::exitWithError(Labels::getLabel("LBL_SHIPPING_USER_NOT_ASSOCIATED_WITH_THIS_ACCOUNT", $this->siteLangId), true);
         }
 
-        $shipUserObj = User:: getSearchObject();
+        $shipUserObj = User::getSearchObject();
         $cnd = $shipUserObj->addCondition('user_is_shipping_company', '=', applicationConstants::YES);
         $cnd->attachCondition('user_parent', '=', $sellerUserId, 'AND');
         $cnd->attachCondition('user_id', '=', $shipFeeData['suserfee_user_id'], 'AND');
@@ -229,7 +230,7 @@ class ShippingUsersFeeController extends SellerBaseController
         if (!$obj->deleteRecord(false)) {
             LibHelper::exitWithError($obj->getError(), true);
         }
-        if($deleteSingle > 0) {
+        if ($deleteSingle > 0) {
             $this->set('msg', $this->str_delete_record);
             $this->_template->render(false, false, 'json-success.php');
         }

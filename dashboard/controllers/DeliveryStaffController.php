@@ -271,7 +271,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         } else {
             $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("order_id" => $orderDetail['order_id']));
         }
-
+       
         $opSrchObj = Orders::searchOrderProducts(['order_id' => $orderDetail['order_id']]);
         $opSrchObj->addFld('count(1) as opCount');
         $opSrchObj->doNotCalculateRecords();
@@ -394,6 +394,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('canAttachMoreFiles', false);
         $urlParts = array($orderId, $opId);
         $this->set('urlParts', $urlParts);
+        $this->set('userParentId', $this->userParentId);
         $print = ($print !== false);
         $this->set('print', $print);
         $this->set('opId', $opId);

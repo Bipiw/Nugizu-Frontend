@@ -14,4 +14,40 @@ class OrderShop extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'os');
         return $srch;
     }
+
+    public static function getDeliveryFeeByOrderId($orderId, $shopUserId = 0)
+    {
+        $srch = self::getSearchObject();
+        $srch->addCondition('os_order_id', '=', $orderId);
+        if (0 < $shopUserId) {
+            $srch->addCondition('os_user_id', '=', $shopUserId);
+        }
+        $srch->addMultipleFields(['os_invoice_number', 'os_user_id', 'os_shipping_user_fee']);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $result = FatApp::getDb()->fetchAll($srch->getResultSet(), 'os_user_id');
+        foreach ($result as $row) {
+            $arr = json_decode($row['os_shipping_user_fee']);
+            foreach ($arr as $key => $val) {
+                $result[$row['os_user_id']][$key] = $val;
+            }
+        }
+        return $result;
+    }
+
+    public static function deliveryFee($orderId, $shopUserId, $shippingCharges)
+    {        
+        $deliveryConfArr = self::getDeliveryFeeByOrderId($orderId, $shopUserId);       
+        if (empty($deliveryConfArr)) {
+            return 0;
+        }
+        $deliveryConfArr = $deliveryConfArr[$shopUserId];
+
+        $deliveryFee = $minCharges = $deliveryConfArr['suserfee_min_amount'] ?? 0;
+        if (isset($deliveryConfArr['suserfee_percentage']) && 0 < $deliveryConfArr['suserfee_percentage']) {
+            $deliveryFee =  $shippingCharges * ($deliveryConfArr['suserfee_percentage'] / 100);
+        }
+
+        return $deliveryFee = max($deliveryFee, $minCharges);
+    }
 }
