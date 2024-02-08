@@ -17,6 +17,7 @@ class OrdersController extends SellerBaseController
 
         $orderStatusArr = Orders::getOrderPaymentStatusArr($this->siteLangId);
         $this->set('orderStatusArr', $orderStatusArr);
+        $this->set('userParentId', $this->userParentId);
         $this->_template->addJs(array('js/jquery.datetimepicker.js'), false);
         $this->_template->addCss(array('css/jquery.datetimepicker.css'), false);
         $this->_template->render();
@@ -42,7 +43,7 @@ class OrdersController extends SellerBaseController
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
-    
+
     public function orderProductsCharges($orderId, int $chargeType = 0)
     {
         $opSrch = new OrderProductSearch($this->siteLangId, true, true, true);
