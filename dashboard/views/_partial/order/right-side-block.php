@@ -6,6 +6,7 @@ $canViewBillingAddress = isset($canViewBillingAddress) ? $canViewBillingAddress 
 $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderDetail['plugin_code']);
 $cartTotal = $shippingCharges = $totalTax = $selProdTotalSpecialPrice = 0;
 $taxableAmount = 0;
+$deliveryStaff = $deliveryStaff ?? false;
 foreach ($arr as $childOrder) {
     $selProdTotalSpecialPrice += $childOrder['op_special_price'] * $childOrder["op_qty"];
     $cartTotal = $cartTotal + CommonHelper::orderProductAmount($childOrder, 'cart_total');

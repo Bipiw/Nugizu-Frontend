@@ -12,7 +12,7 @@ $data = [
     ]
 ];
 
-$data['otherButtons'][] = [
+/* $data['otherButtons'][] = [
     'attr' => [
         'href' => 'javascript:void(0);',
         'onclick' => 'getShippingUsersForm(' . $order['order_id'] . ')',
@@ -35,7 +35,7 @@ $data['otherButtons'][] = [
                         </use>
                     </svg>',
     'label' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
-];
+]; */
 ?>
 <div class="content-wrapper content-space">
     <?php $this->includeTemplate('_partial/header/content-header.php', $data, false); ?>

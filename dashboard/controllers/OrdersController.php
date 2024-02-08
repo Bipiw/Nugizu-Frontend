@@ -32,6 +32,17 @@ class OrdersController extends SellerBaseController
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
+
+    public function getItem($orderId)
+    {
+        $this->orderData($orderId);
+        $subcriptionPeriodArr = SellerPackagePlans::getSubscriptionPeriods($this->siteLangId);
+
+        $this->set('subcriptionPeriodArr', $subcriptionPeriodArr);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+    
     public function orderProductsCharges($orderId, int $chargeType = 0)
     {
         $opSrch = new OrderProductSearch($this->siteLangId, true, true, true);

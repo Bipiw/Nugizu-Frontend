@@ -6091,6 +6091,7 @@ class SellerController extends SellerBaseController
 
     private function displayShippingUserForm(array $opRow = [])
     {
+        $opId = 0;
         if (empty($opRow)) {
             $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
             $opRow = $this->getCommentData([
@@ -6152,16 +6153,18 @@ class SellerController extends SellerBaseController
         if (!$displayForm && 'json' == strtolower($fOutMode)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_NOT_ALLOWED_TO_UPDATE_STATUS', $this->siteLangId), true);
         }
-        
+
         $this->set('displayForm', $displayForm);
         $this->set('includeTabs', $displayForm);
         return true;
     }
 
     public function shippingUsersForm(int $orderId)
-    {
-        $this->sellerOrderId = $orderId;
+    {        
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
+        if(1 > $opId){
+            $this->sellerOrderId = $orderId;
+        }
         $opRow = $this->getCommentData(['optsu_user_id', 'op_selprod_title', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
         if ($opRow == false) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -6198,9 +6201,11 @@ class SellerController extends SellerBaseController
     }
 
     public function orderCommentsForm($orderId = 0)
-    {
-        $this->sellerOrderId = $orderId;
+    {        
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
+        if(1 > $opId){
+            $this->sellerOrderId = $orderId;
+        }
         $opRow = $this->getCommentData([
             'ops.*', 'order_number', 'order_id', 'order_payment_status', 'order_pmethod_id', 'order_tax_charged', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'pm.plugin_code', 'IFNULL(pm_l.plugin_name, IFNULL(pm.plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_qty', 'op_commission_percentage', 'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone',
             'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_product_type',

@@ -52,7 +52,19 @@
             fcom.removeLoader();
             $.ykmodal(t.html, true, "modal-lg");
         });
-    }
+    };
+
+    getItem = function (orderId, opId) {
+        if (0 < $(".opDetailsJs" + opId).length) {
+            $.ykmodal.show();
+        } else {
+            fcom.updateWithAjax(fcom.makeUrl('Orders', 'getItem', [orderId]), 'op_id=' + opId, function (ans) {
+                fcom.closeProcessing();
+                fcom.removeLoader();
+                $.ykmodal(ans.html);
+            });
+        }
+    };
 
     loadOpShippingCharges = function (orderId, chargeType) {
         if (0 < $(".opShippingChargesJs").length) {
