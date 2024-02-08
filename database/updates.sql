@@ -84,7 +84,9 @@ INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`
 ('APP_WRITE_COMMENT', 1, 'Write your Comment', 3)
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
-insert into `tbl_order_shops` (os_order_id,os_invoice_number,os_shop_id) SELECT * from( SELECT o.order_id,CONCAT(o.order_number,'-',temp.op_shop_id),temp.op_shop_id FROM tbl_orders o inner join(select op_order_id,op_shop_id,row_number() over (partition by op_order_id order by op_shop_id) as row_no from tbl_order_products GROUP by op_order_id,op_shop_id) as temp on temp.op_order_id = o.order_id) as t;
+ALTER TABLE `tbl_order_shops` ADD `os_user_id` BIGINT NOT NULL AFTER `os_shop_id`;
+
+INSERT INTO `tbl_order_shops` (os_order_id,os_invoice_number,os_shop_id,os_user_id) SELECT * from( SELECT o.order_id,CONCAT(o.order_number,'-',temp.op_shop_id),temp.op_shop_id,temp.op_selprod_user_id FROM tbl_orders o inner join(select op_order_id,op_shop_id,row_number() over (partition by op_order_id order by op_shop_id) as row_no,op_selprod_user_id from tbl_order_products GROUP by op_order_id,op_shop_id) as temp on temp.op_order_id = o.order_id) as t;
 
 INSERT INTO `tbl_navigation_links` (`nlink_id`, `nlink_nav_id`, `nlink_cpage_id`, `nlink_category_id`, `nlink_identifier`, `nlink_target`, `nlink_type`, `nlink_parent_id`, `nlink_login_protected`, `nlink_deleted`, `nlink_url`, `nlink_display_order`) 
 VALUES (NULL, '2', '0', '0', 'Register As Delivery Staff', '_self', '2', '0', '0', '0', '{SITEROOT}guest-user/delivery-staff-registration-form', '4');

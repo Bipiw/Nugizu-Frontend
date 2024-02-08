@@ -622,6 +622,7 @@ class Orders extends MyAppModel
                         OrderShop::DB_TBL_PREFIX . 'order_id' => $this->getOrderId(),
                         OrderShop::DB_TBL_PREFIX . 'invoice_number' => $op_invoice_number,
                         OrderShop::DB_TBL_PREFIX . 'shop_id' => $product['op_shop_id'],
+                        OrderShop::DB_TBL_PREFIX . 'user_id' => $product['op_selprod_user_id'],
                         OrderShop::DB_TBL_PREFIX . 'delivery_fee' => 0,
                     );
 

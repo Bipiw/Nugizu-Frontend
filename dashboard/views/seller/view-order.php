@@ -1,8 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 if (!$print) {
-    $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
-<?php
+    $this->includeTemplate('_partial/dashboardNavigation.php');
 }
 
 $shippingCharges = CommonHelper::orderProductAmount($orderDetail, 'shipping');
