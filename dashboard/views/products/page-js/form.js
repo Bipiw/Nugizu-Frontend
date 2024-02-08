@@ -213,11 +213,6 @@ var advanceMedia = false; /* open via advance media*/
         
         fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
             $('#customFieldsFormJs').html(res);
-            if ($('#customFieldsFormJs').find('table tbody tr').length == 0) {
-                $('#customFieldsFormJs').find('table').addClass('hide');
-                $('#customFieldsListSeprJs').addClass('hide');
-            }
-            fixTableColumnWidth();
         }, { fOutMode: 'html' });
     };
 

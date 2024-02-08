@@ -270,7 +270,6 @@ if (0 < $recordId) {
                     </div>
                     <div class="collapse" id="customFields-block">
                         <div class="card-body">
-                            <div id="customFieldsListSeprJs" class="separator separator-dashed my-4 hide"></div>
                             <div id="customFieldsFormJs">
                             </div>
                         </div>
