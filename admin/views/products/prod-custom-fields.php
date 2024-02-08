@@ -52,3 +52,7 @@ if ($prodCat < 1) {
    
     <?php } ?>
 <?php } ?>
+
+<style>
+.product-type.list-checkboxes {gap:2px;}
+</style>

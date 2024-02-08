@@ -1051,59 +1051,15 @@ class ProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
-    /*public function prodCustomFields()
-    {
-        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-        $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
-        $prodCatId = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
-        
-        if (1 > $langId) {
-            $langId = CommonHelper::getDefaultFormLangId();
-        }
-
-        $prodCatObj = new ProductCategory($prodCatId);
-        $attributes = $prodCatObj->getAttributes($this->siteLangId);
-
-        $attributesArr = [];
-
-        foreach($attributes as $val) {
-            $grp = (!empty($val['attrgrp_name']))?$val['attrgrp_name']:'others';
-            $attributesArr[$grp][] = $val;
-        }
-
-        print_r($attributesArr); die;
-
-        $this->set('recordId', $prodCatId);
-        $this->set('attributes', $attributesArr);
-        $this->set('postedData', $post);
-        $this->set('languages', Language::getAllNames());
-        $this->set('adminLangId', $this->siteLangId);
-        $this->set('attrTypes', AttrGroupAttribute::getAllAttributeTypeArr($this->siteLangId));
-
-        $productSpecifications = [];
-        if (0 < $recordId) {
-            $prod = new Product($recordId);
-            $productSpecifications = $prod->getProdSpecificationsByLangId($langId);
-        }
-        $this->set('productSpecifications', $productSpecifications);
-        $this->set('langId', $langId);
-        $this->set('html', $this->_template->render(false, false, NULL, true));
-        $this->_template->render(false, false, 'json-success.php', true, false);
-    }*/
-
     public function prodCustomFields()
     {
         $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
 		$prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
 		$langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
-        if (1 > $productId) {
-            LibHelper::exitWithError($this->str_invalid_request, true);
-        }
         
         $prod = new Product();
-        $productCategories = $prod->getProductCategories($productId);
         $prodCatAttr = array();
-        if (!empty($productCategories)) {
+        if (!empty($prodCat)) {
             $numericAttributes = Product::getProductNumericAttributes($productId);
             $textualAttributes = Product::getProductTextualAttributes($productId, $langId);
             $attrData = array(
@@ -1128,8 +1084,6 @@ class ProductsController extends ListingBaseController
                     $attrData['text_attributes'][$attrGrpId][$langId] = $textualAttribute;
                 }
             }
-
-            $selectedCat = array_keys($productCategories);
             
             $prodCatObj = new ProductCategory($prodCat);
             $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
@@ -1150,7 +1104,6 @@ class ProductsController extends ListingBaseController
         $this->set('siteDefaultLangId', $langId);
         $this->set('prodCatAttr', $prodCatAttr);
         $this->set('productId', $productId);
-        $this->set('productType', Product::getAttributesById($productId, 'product_type'));
         $this->_template->render(false, false);
     }
 

@@ -66,7 +66,7 @@ if (0 < $recordId) {
             $('.mainJs').addClass('isLoading');
             $('#productWrapper').prepend(fcom.getLoader());
             prodSpecifications();
-            loadCustomFields('<?php echo $productData['product_prodcat_id'];?>');
+            <?php if (isset($productData['product_prodcat_id'])) {?>loadCustomFields('<?php echo $productData['product_prodcat_id'];?>');<?php }?>
             tagifyProducts();
             productDefaultImages();
             var langId = getCurrentFrmLangId();

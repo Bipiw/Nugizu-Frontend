@@ -207,6 +207,20 @@ var advanceMedia = false; /* open via advance media*/
         }, { fOutMode: 'json' });
     };
 
+    loadCustomFields = function (catId) {
+        var recordId = getCurrentFrmRecordId();
+        var langId = $("#addProductfrm [name='lang_id']").val();
+        
+        fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
+            $('#customFieldsFormJs').html(res);
+            if ($('#customFieldsFormJs').find('table tbody tr').length == 0) {
+                $('#customFieldsFormJs').find('table').addClass('hide');
+                $('#customFieldsListSeprJs').addClass('hide');
+            }
+            fixTableColumnWidth();
+        }, { fOutMode: 'html' });
+    };
+
     editProdSpec = function(el) {
         let trEle = $(el).closest('tr');
         let prodSpecId = parseInt(trEle.data('id'));

@@ -258,46 +258,7 @@ $sellerId = $productData['product_seller_id'] ?? 0;
         </div>
         <div class="card-body p-0 show" id="custom-fields-block">
             <div class="p-4" id="customFieldsFormJs">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="label">
-                                <?php echo Labels::getLabel('FRM_SPECIFICATION_NAME', $langId); ?>
-                            </label>
-                            <input type="text" name="sp_label" id="sp_label" value="" data-required="1">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="label">
-                                <?php echo Labels::getLabel('FRM_SPECIFICATION_VALUE', $langId); ?>
-                            </label>
-                            <input type="text" name="sp_value" id="sp_value" value="" data-required="1">
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="label">
-                                <?php echo Labels::getLabel('FRM_SPECIFICATION_GROUP', $langId); ?>
-                            </label>
-                            <input type="text" name="sp_group" id="sp_group" value="" data-required="0">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="label"></label>
-                            <input type="hidden" name="sp_id" id="sp_id" value="0" data-required="0">
-                            <button type="button" id="btnAddSpecJs" class="btn btn-brand btn-wide" onclick="addSpecification()" data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>" data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
-                                <?php echo Labels::getLabel('BTN_ADD', $langId); ?>
-                            </button>
-                            <button type="button" id="btnClearSpecJs" class="btn btn-outline-brand btn-wide" onclick="clearProdSpecForm()" data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>" data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
-                                <?php echo Labels::getLabel('BTN_CLEAR', $langId); ?>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+               
             </div>
             <div id="customFieldsListSeprJs" class="separator separator-dashed my-4 hide"></div>
             <div id="customFieldsListJs">

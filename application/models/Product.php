@@ -952,7 +952,7 @@ class Product extends MyAppModel
     public static function getProductNumericAttributes(int $prodId, bool $keyByGroupId = false)
     {
         if (empty($prodId)) {
-            trigger_error(Labels::getLabel('ERR_Invalid_Arguments', CommonHelper::getLangId()), E_USER_ERROR);
+            return [];
         }
         $srch = new SearchBase(static::DB_NUMERIC_ATTRIBUTES_TBL);
         if (!is_array($prodId)) {
@@ -973,7 +973,7 @@ class Product extends MyAppModel
     public static function getProductTextualAttributes(int $prodId, int $langId = 0, bool $keyByGroupId = false): array
     {
         if (empty($prodId)) {
-            trigger_error(Labels::getLabel('ERR_Invalid_Arguments', CommonHelper::getLangId()), E_USER_ERROR);
+            return [];
         }
         $srch = new SearchBase(static::DB_TEXT_ATTRIBUTES_TBL);
         if (!is_array($prodId)) {
@@ -2435,7 +2435,7 @@ END,   special_price_found ) as special_price_found'
                         }
 
                         $arr_options = array_filter($arr_options);
-                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-radio product-type'));
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type'));
                         break;
 
 
@@ -2451,7 +2451,7 @@ END,   special_price_found ) as special_price_found'
                             //$postfix_hint = Labels::getLabel('LBL_Enter_N.A._if_value_not_required.',$key);
                             $postfix_hint = '';
                             if (isset($attr[$key]['attr_postfix']) && $attr[$key]['attr_postfix'] != '') {
-                                $postfix_hint .= '<small>(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $key), $caption) . $attr[$key]['attr_postfix'] . ')</small>';
+                                $postfix_hint .= '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $key), $caption) . $attr[$key]['attr_postfix'] . ')</span>';
                             }
 
                             $fld->htmlAfterField = $postfix_hint;
@@ -2461,19 +2461,13 @@ END,   special_price_found ) as special_price_found'
                 if ($attr[$langId]['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT) {
                     if ($attr[$langId]['attr_postfix'] != '') {
                         //$fld->htmlAfterField = '<small>' . $attr[$langId]['attr_postfix'] . ')</small>';
-                        $fld->htmlAfterField = '<small>(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $langId), $caption) . $attr[$langId]['attr_postfix'] . ')</small>';
+                        $fld->htmlAfterField = '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $langId), $caption) . $attr[$langId]['attr_postfix'] . ')</span>';
                     }
                 }
             }
         }
         $frm->addHiddenField('', 'product_id', $attrList['product_id']);
         $frm->addHiddenField('', 'preq_id', $attrList['product_id']);
-        /* $frm->addButton('', 'btn_back', Labels::getLabel('LBL_Back', $langId));
-        $label = Labels::getLabel('LBL_Save_And_Next', $langId);
-        if ($isCustomRequestForm) {
-            $label = Labels::getLabel('LBL_Save_Changes', $langId);
-        }
-        $frm->addSubmitButton('', 'btn_submit', $label); */
         return $frm;
     }
 }
