@@ -298,29 +298,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $orderProductStatusArr = [];
         if (true === $primaryOrderDisplay) {
             $orderObj = new Orders($childOrderDetail['order_id']);
-            if ($childOrderDetail['plugin_code'] == 'CashOnDelivery') {
-                $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues(true);
-            } else if ($childOrderDetail['plugin_code'] == 'PayAtStore') {
-                $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues(false, false, true);
-            } else {
-                $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues(false, $childOrderDetail['op_product_type']);
-            }
-
-            if ($childOrderDetail['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
-                $processingStatuses = array_diff($processingStatuses, [FatApp::getConfig("CONF_DEFAULT_APPROVED_ORDER_STATUS")]);
-            }
-
-            if (FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS") == $childOrderDetail['orderstatus_id'] || FatApp::getConfig("CONF_RETURN_REQUEST_ORDER_STATUS") == $childOrderDetail['orderstatus_id']) {
-                $processingStatuses[] = $childOrderDetail['orderstatus_id'];
-                $processingStatuses = array_diff($processingStatuses, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
-            }
-
-            if (FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_STATUS") == $childOrderDetail['orderstatus_id']) {
-                $processingStatuses[] = $childOrderDetail['orderstatus_id'];
-                $processingStatuses = array_diff($processingStatuses, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
-            }
-
-            $processingStatuses[] = $childOrderDetail['orderstatus_id'];
+            $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues();
 
             $orderProductStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $processingStatuses);
         }
@@ -363,9 +341,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $frm->fill($data);
             $this->set('frm', $frm);
             /** dsiplay form should be current status of order is - shipped  and statu show be changed is delivered only */
-            $this->set('displayForm', (in_array($childOrderDetail['op_status_id'], $processingStatuses)));
-        } else {
-            $this->set('displayForm', false);
+            // $this->set('displayForm', (in_array($childOrderDetail['op_status_id'], $processingStatuses)));
         }
 
         $arr = (true == $primaryOrderDisplay) ? [$childOrderDetail] : $childOrderDetail;
@@ -399,13 +375,14 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('print', $print);
         $this->set('opId', $opId);
         $this->set('canEdit', true);
+        $this->set('orderId', $orderId);
+        $this->set('orderId', $orderId);
         $this->_template->render();
     }
 
 
     private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [])
     {
-
         $frm = new Form('frmOrderComments');
         $frm->addTextArea(Labels::getLabel('FRM_YOUR_COMMENTS', $this->siteLangId), 'comments');
         $orderStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $processingOrderStatus, $orderData['op_status_id']);
@@ -414,6 +391,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $fld->requirements()->setRequired();
 
         $frm->addSelectBox(Labels::getLabel('FRM_NOTIFY_CUSTOMER', $this->siteLangId), 'customer_notified', applicationConstants::getYesNoArr($this->siteLangId), applicationConstants::YES, array(), Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirements()->setRequired();
+        
         if (array_key_exists('opship_tracking_number', $orderData) && (empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping') && $orderData['orderstatus_id'] != FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
 
             $shippedBySeller = applicationConstants::NO;
@@ -516,12 +494,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->addCondition('op_id', '=', $op_id);
         $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id']);
-
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($orderDetail)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
-
+        
         $dataArr = [];
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
@@ -579,7 +556,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             FatUtility::dieJsonError(Labels::getLabel('ERR_CANCEL_REQUEST_IS_SUBMITTED_FOR_THIS_ORDER', $this->siteLangId));
         }
 
-        $orderObj = new Orders();
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->joinOrderProductShipment();
@@ -609,6 +585,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             FatUtility::dieJsonError(Labels::getLabel('ERR_BUYER_ORDER_CANCELLATION_REQUEST_IS_PENDING', $this->siteLangId));
         }
 
+        $orderObj = new Orders();
         $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues();
 
         $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
@@ -622,7 +599,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
 
-        if (in_array($orderDetail["op_status_id"], $processingStatuses) && in_array($post["op_status_id"], $processingStatuses)) {
+        if (in_array($post["op_status_id"], $processingStatuses)) {
             $trackingCourierCode = '';
             $opship_tracking_url = FatApp::getPostedData('opship_tracking_url', FatUtility::VAR_STRING, '');
 
@@ -674,7 +651,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 FatUtility::dieJsonError($orderObj->getError());
             }
         } else {
-            FatUtility::dieJsonError(Labels::getLabel('M_ERROR_INVALID_REQUEST', $this->siteLangId));
+            FatUtility::dieJsonError(Labels::getLabel('ERR_ERROR_INVALID_REQUEST', $this->siteLangId));
         }
 
         if (isset($orderDetail['plugin_code']) &&  in_array(strtolower($orderDetail['plugin_code']), ['cashondelivery', 'payatstore']) && (FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS") == $post["op_status_id"] || FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS") == $post["op_status_id"]) && Orders::ORDER_PAYMENT_PAID != $orderDetail['order_payment_status']) {
@@ -731,60 +708,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
-    private function displayShippingUserForm(array $opRow = [])
-    {
-        if (empty($opRow)) {
-            $opRow = $this->getCommentData([
-                'pm.plugin_code',
-                'order_id',
-                'op_product_type',
-                'op_selprod_user_id',
-                'opshipping_by_seller_user_id',
-                'op_status_id',
-                'opshipping_fulfillment_type',
-                'orderstatus_id'
-            ]);
-        }
-
-        $orderObj = new Orders($opRow['order_id']);
-        if ($opRow['plugin_code'] == 'CashOnDelivery') {
-            $this->processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues(true);
-        } else if ($opRow['plugin_code'] == 'PayAtStore') {
-            $this->processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues(false, false, true);
-        } else {
-            $this->processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues(false, $opRow['op_product_type']);
-        }
-
-        if ($opRow['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
-            $this->processingStatuses = array_diff($this->processingStatuses, [FatApp::getConfig("CONF_DEFAULT_APPROVED_ORDER_STATUS")]);
-        }
-
-        if (FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS") == $opRow['orderstatus_id'] || FatApp::getConfig("CONF_RETURN_REQUEST_ORDER_STATUS") == $opRow['orderstatus_id']) {
-            $this->processingStatuses[] = $opRow['orderstatus_id'];
-            $this->processingStatuses = array_diff($this->processingStatuses, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
-        }
-
-        if (FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_STATUS") == $opRow['orderstatus_id']) {
-            $this->processingStatuses[] = $opRow['orderstatus_id'];
-            $this->processingStatuses = array_diff($this->processingStatuses, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
-        }
-
-        $this->processingStatuses[] = $opRow['orderstatus_id'];
-
-        $displayForm = (in_array($opRow['op_status_id'], $this->processingStatuses));
-        $fOutMode = FatApp::getPostedData('fOutMode', FatUtility::VAR_STRING);
-        if (!$displayForm && 'json' == strtolower($fOutMode)) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_NOT_ALLOWED_TO_UPDATE_STATUS', $this->siteLangId), true);
-        }
-
-        if ($opRow["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-            $displayForm = true;
-        }
-        $this->set('displayForm', $displayForm);
-        $this->set('includeTabs', $displayForm);
-        return true;
-    }
-
     public function orderCommentsForm($orderId = 0)
     {
         $opRow = $this->getCommentData([
@@ -800,18 +723,17 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             LibHelper::exitWithError(Labels::getLabel('ERR_CANNOT_BE_SHIPPED_BY_SELLER', $this->siteLangId), true);
         }
 
-        $this->displayShippingUserForm($opRow);
-
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
         $data = [
             'op_id' => $opId,
             'order_id' => $orderId,
             'op_status_id' => $opRow['op_status_id'],
             'tracking_number' => $opRow['opship_tracking_number'],
-
         ];
 
-        $frm = $this->getOrderCommentsForm($opRow, $this->processingStatuses);
+        $orderObj = new Orders();
+        $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues();
+        $frm = $this->getOrderCommentsForm($opRow, $processingStatuses);
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('op', $opRow);

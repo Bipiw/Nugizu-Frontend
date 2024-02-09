@@ -4,7 +4,7 @@ $canReturnRefund = true;
 $canReviewOrders = false;
 $canSubmitFeedback = false;
 $selProdTotalSpecialPrice = 0;
-
+$validOpId = 0;
 if (true == $primaryOrder) {
     if ($childOrderDetail['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
         $canCancelOrder = (in_array($childOrderDetail["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses(true)));
@@ -17,6 +17,7 @@ if (true == $primaryOrder) {
         $returnAge = $childOrderDetail['op_selprod_return_age'];
         $canReturnRefund =  $canReturnRefund && $returnAge > $daysSpent;
         $canCancelOrder = $canCancelOrder && $childOrderDetail['op_selprod_cancellation_age'] > $daysSpent;
+        $validOpId = $childOrderDetail["op_id"];
     }
 
     if (in_array($childOrderDetail["op_status_id"], SelProdReview::getBuyerAllowedOrderReviewStatuses())) {
@@ -36,6 +37,9 @@ if (true == $primaryOrder) {
     foreach ($childOrderDetail as $childOrder) {
         $selProdTotalSpecialPrice += $childOrder['op_special_price'] * $childOrder["op_qty"];
         $cartTotal += $childOrder["op_unit_price"] * $childOrder["op_qty"];
+        if ($childOrder['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL && 0 == $validOpId) {
+            $validOpId = $childOrder['op_id'];
+        }
     }
     $totalSaving = $selProdTotalSpecialPrice + $firstOrderInfo['order_discount_total'] + $firstOrderInfo['order_volume_discount_total'];
 }
@@ -58,11 +62,22 @@ if (!$print) {
             'siteLangId' => $siteLangId,
             'headingBackButton' => [
                 'href' => UrlHelper::generateUrl('DeliveryStaff', 'Orders'),
+            ],
+            'otherButtons' => [
+                [
+                    'attr' => [
+                        'href' => 'javascript:void(0);',
+                        'onclick' => 'getOrderCommentForm(' . $orderId . ',' . $validOpId . ')',
+                        'title' => Labels::getLabel('LBL_UPDATE_STATUS_FOR_ALL_ORDERS', $siteLangId)
+                    ],
+                    'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories">
+                                    </use>
+                                </svg>',
+                    'label' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
+                ]
             ]
         ];
-
-        if (true == $primaryOrder && !$print) {
-        }
         $this->includeTemplate('_partial/header/content-header.php', $data, false);
     } ?>
     <div class="content-body">
