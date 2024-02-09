@@ -2240,11 +2240,9 @@ class Orders extends MyAppModel
         return $processingStatuses;
     }
 
-    public function getDeliveryBoyAllowedOrderStatues($fetchForCOD = false, $productType = false, $fetchForPayPickup = false)
+    public function getDeliveryBoyAllowedOrderStatues()
     {
-        $processingStatuses = $this->getAdminAllowedUpdateOrderStatuses($fetchForCOD, $productType, $fetchForPayPickup);
-        $processingStatuses = array_merge((array) $processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
-        return array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        return [FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS", FatUtility::VAR_INT, 0)];
     }
 
     public function getAdminAllowedUpdateOrderStatuses($fetchForCOD = false, $productType = false, $fetchForPayPickup = false)
