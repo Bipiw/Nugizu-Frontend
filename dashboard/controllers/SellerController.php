@@ -954,7 +954,7 @@ class SellerController extends SellerBaseController
                 $dataArr[] = array('op_id' => $row['op_id']);
             }
         } else {
-            $dataArr[] = array('op_id' => $opId);
+            $dataArr[] = array('op_id' => $op_id);
         }
 
         foreach ($dataArr as $data) {
