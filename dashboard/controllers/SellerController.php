@@ -918,8 +918,6 @@ class SellerController extends SellerBaseController
 
         $loggedUserId = $this->userParentId;
 
-        $orderObj = new Orders();
-
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->joinOrderProductShipment();
         $srch->joinPaymentMethod();
@@ -939,8 +937,9 @@ class SellerController extends SellerBaseController
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
 
+        $updateToAll = FatApp::getPostedData('updateToAll', FatUtility::VAR_INT, 0);
         $dataArr = [];
-        if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+        if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY && 0 < $updateToAll) {
             /* Fetch all order items form same shop */
             $srch = new OrderProductSearch($this->siteLangId, true, true);
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
@@ -3902,7 +3901,7 @@ class SellerController extends SellerBaseController
         return $frm;
     }
 
-    private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [])
+    private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [], $updateToAll = 0)
     {
         $frm = new Form('frmOrderComments');
         $frm->addTextArea(Labels::getLabel('FRM_YOUR_COMMENTS', $this->siteLangId), 'comments');
@@ -3972,7 +3971,12 @@ class SellerController extends SellerBaseController
                 $manualFld->requirements()->addOnChangerequirementUpdate(applicationConstants::NO, 'eq', 'oshistory_courier', $trackCarrierFldUnReqObj);
             }
         }
-
+        if (1 > $updateToAll) {
+            $fld = $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_TO_ALL', $this->siteLangId), 'updateToAll', 1, array(), false, 0);
+            HtmlHelper::configureSwitchForCheckbox($fld);
+        } else {
+            $frm->addHiddenField('', 'updateToAll', $updateToAll);
+        }
         $frm->addHiddenField('', 'shipped_by_plugin', 0, ['id' => 'shippedByPluginJs']);
         $frm->addHiddenField('', 'op_id', 0);
         $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SAVE_CHANGES', $this->siteLangId));
@@ -6246,7 +6250,7 @@ class SellerController extends SellerBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
-    public function orderCommentsForm($orderId = 0)
+    public function orderCommentsForm($orderId = 0, $updateToAll = 0)
     {
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
         $opRow = $this->getCommentData([
@@ -6273,7 +6277,7 @@ class SellerController extends SellerBaseController
 
         ];
 
-        $frm = $this->getOrderCommentsForm($opRow, $this->processingStatuses);
+        $frm = $this->getOrderCommentsForm($opRow, $this->processingStatuses, $updateToAll);
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('op', $opRow);

@@ -1,4 +1,5 @@
 <?php
+
 class OrderShop extends MyAppModel
 {
     public const DB_TBL = 'tbl_order_shops';
@@ -27,7 +28,7 @@ class OrderShop extends MyAppModel
         $srch->doNotLimitRecords();
         $result = FatApp::getDb()->fetchAll($srch->getResultSet(), 'os_user_id');
         foreach ($result as $row) {
-            $arr = json_decode($row['os_shipping_user_fee']);
+            $arr = 'null' != $row['os_shipping_user_fee'] ? json_decode($row['os_shipping_user_fee']) : [];
             foreach ($arr as $key => $val) {
                 $result[$row['os_user_id']][$key] = $val;
             }

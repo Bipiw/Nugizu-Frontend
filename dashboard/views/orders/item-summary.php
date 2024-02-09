@@ -398,23 +398,6 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                 ];
                             }
 
-                            if ($shippingHanldedBySeller) {
-                                $data['dropdownButtons']['otherButtons'][] = [
-                                    'attr' => [
-                                        'href' => 'javascript:void(0)',
-                                        'onclick' => 'getShippingUsersForm(' . $op['order_id'] . ', ' . $op['op_id'] . ')',
-                                        'title' => Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId)
-                                    ],
-                                    'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories">
-                                                </use>
-                                            </svg>
-                                        </i>' . Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId),
-                                ];
-                            }
-
                             $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false);
                             ?>
                         </td>

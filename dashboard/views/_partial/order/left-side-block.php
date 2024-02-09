@@ -131,9 +131,8 @@ $displayForm = $displayForm ?? false;
                     <?php } ?>
                     <?php
                     if (false === $cancelOrder && true === $displayForm && $shippedBySeller && ($isSellerDashboardView || $deliveryStaff)) {
-                        $fn = false == $isShippingUserAssigned ? 'getShippingUsersForm' : 'getOrderCommentForm';
                         $odrOpId = $orderDetail['op_id'] ?? $childOrderDetail['op_id'];
-                        $fn = $fn . '(' . $orderDetail['order_id'] . ', ' . $odrOpId . ')';
+                        $fn = 'getOrderCommentForm(' . $orderDetail['order_id'] . ', ' . $odrOpId . ')';
                     ?>
                         <li class="dropdown-menu-item">
                             <a class="dropdown-menu-link no-print" href="javascript:void(0);" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>"><?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?></a>

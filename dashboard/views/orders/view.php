@@ -16,7 +16,7 @@ $data['otherButtons'][] = [
     'attr' => [
         'href' => 'javascript:void(0);',
         'onclick' => 'getShippingUsersForm(' . $order['order_id'] . ',' . $validOpId . ')',
-        'title' => Labels::getLabel('LBL_ASSIGN_DELIVERY_STAFF', $siteLangId)
+        'title' => Labels::getLabel('LBL_ASSIGN_DELIVERY_STAFF_FOR_ALL_ORDERS', $siteLangId)
     ],
     'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
                         <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#shipping">
@@ -27,8 +27,8 @@ $data['otherButtons'][] = [
 $data['otherButtons'][] = [
     'attr' => [
         'href' => 'javascript:void(0);',
-        'onclick' => 'getOrderCommentForm(' . $order['order_id'] . ',' . $validOpId . ')',
-        'title' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
+        'onclick' => 'getOrderCommentForm(' . $order['order_id'] . ',' . $validOpId . ',1)',
+        'title' => Labels::getLabel('LBL_UPDATE_STATUS_FOR_ALL_ORDERS', $siteLangId)
     ],
     'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
                         <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories">

@@ -13,7 +13,7 @@
         }
     };
 
-    getShippingUsersForm = function (orderId, opId = 0) {
+    getShippingUsersForm = function (orderId, opId) {
         fcom.updateWithAjax(fcom.makeUrl('Seller', 'shippingUsersForm', [orderId]), 'op_id=' + opId, function (ans) {
             fcom.closeProcessing();
             fcom.removeLoader();
@@ -21,8 +21,8 @@
         });
     };
 
-    getOrderCommentForm = function (orderId, opId = 0) {
-        fcom.updateWithAjax(fcom.makeUrl('Seller', 'orderCommentsForm', [orderId]), 'op_id=' + opId, function (ans) {
+    getOrderCommentForm = function (orderId, opId, updateToAll = 0) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'orderCommentsForm', [orderId, updateToAll]), 'op_id=' + opId, function (ans) {
             fcom.closeProcessing();
             fcom.removeLoader();
             $.ykmodal(ans.html);

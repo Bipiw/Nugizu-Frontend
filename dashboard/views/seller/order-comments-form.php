@@ -60,28 +60,4 @@ if (null != $manualFld) {
 
 $formTitle = $op['op_selprod_title'];
 
-if (true === $displayForm) {
-    $recordId = $op['op_id'];
-    $generalTab = [
-        'attr' => [
-            'href' => 'javascript:void(0);',
-            'onclick' => "getShippingUsersForm(" . $op['order_id'] . ", " . $op['op_id'] . ");",
-            'title' => Labels::getLabel('LBL_DELIVERY_AGENT', $siteLangId)
-        ],
-        'label' => Labels::getLabel('LBL_DELIVERY_AGENT', $siteLangId),
-        'isActive' => false
-    ];
-
-    $otherButtons = [
-        [
-            'attr' => [
-                'href' => 'javascript:void(0);',
-                'onclick' => "getOrderCommentForm(" . $op['order_id'] . ", " . $op['op_id'] . ")",
-                'title' => Labels::getLabel('LBL_ORDER_STATUS', $siteLangId)
-            ],
-            'label' => Labels::getLabel('LBL_ORDER_STATUS', $siteLangId),
-            'isActive' => true
-        ]
-    ];
-}
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
