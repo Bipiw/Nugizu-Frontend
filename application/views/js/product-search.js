@@ -224,6 +224,18 @@ $(function () {
         }
     }
 
+    $(document).on('change', 'input[name=attributes]', function () {
+        var id = $(this).parent().parent().find('label').attr('id');
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, this);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+    });
+
 });
 
 

@@ -134,8 +134,6 @@ if (isset($prodcat_code)) {
     <?php
     } ?>
 
-
-
     <?php if (isset($brandsArr) && count($brandsArr) > 1) {
         $brandsCheckedArr = (isset($brandsCheckedArr) && !empty($brandsCheckedArr)) ? $brandsCheckedArr : array(); ?>
 
@@ -169,8 +167,6 @@ if (isset($prodcat_code)) {
         </div>
     <?php
     } ?>
-
-
 
     <?php
     $optionIds = array();
@@ -221,9 +217,6 @@ if (isset($prodcat_code)) {
                 }
                 echo "</div></ul></div> </div>";
             } ?>
-
-
-
 
                     <?php if (isset($conditionsArr) && count($conditionsArr) > 1) {
                         $conditionsCheckedArr = (isset($conditionsCheckedArr) && !empty($conditionsCheckedArr)) ? $conditionsCheckedArr : array(); ?>
@@ -279,7 +272,50 @@ if (isset($prodcat_code)) {
                     } ?>
 
                         </div>
-
+                        <?php
+    if (isset($attrList) && count($attrList) > 0) {
+        $attrCheckedArr = (isset($attrCheckedArr) && !empty($attrCheckedArr)) ? $attrCheckedArr : array();
+        foreach ($attrList as $attKey => $attr) {
+            $attrOpts = explode("\n", $attr['attr_options']);
+            if (!empty($attrOpts) && $attr['attr_display_in_filter'] == applicationConstants::YES) {
+                $attrFldName = str_replace("prodnumattr_", "", $attr['attr_fld_name']);
+                $attrFldName = $attrFldName . '_' . $attr['attr_attrgrp_id'];
+                ?>
+        <div class="sidebar-widget">
+            <div class="sidebar-widget__head  collapsed" data-toggle="collapse"
+                data-target="#attributes_<?php echo $attKey; ?>" aria-expanded="true">
+                <?php echo $attr['attr_name']; ?>
+            </div>
+            <div class="sidebar-widget__body collapse show" id="attributes_<?php echo $attKey; ?>"
+                data-parent="#collection-sidebar">
+                <div class="toggle-target">
+                    <ul class="listing--vertical listing--vertical-chcek">
+                        <?php
+                                foreach ($attrOpts as $key => $attrOpt) {
+                                    $attrId = $attrFldName . '_' . $key;
+                                    ?>
+                        <li>
+                            <label class="checkbox" id="<?php echo $attrId; ?>"
+                                group_name="<?php echo $attr['attr_name']; ?>">
+                                <input name="attributes" value="1" type="checkbox" <?php
+                                            if (in_array($attrId, $attrCheckedArr)) {
+                                                echo "checked='checked'";
+                                            }
+                                            ?>>
+                                <i
+                                    class="input-helper"></i><?php echo $attr['attr_prefix'] . $attrOpt . $attr['attr_postfix']; ?>
+                            </label>
+                        </li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <?php
+            }
+        }
+    }
+    ?>
                         <script>
                             var catCodeArr = <?php echo json_encode($catCodeArr); ?>;
                             $.each(catCodeArr, function(key, value) {

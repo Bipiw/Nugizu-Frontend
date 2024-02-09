@@ -237,7 +237,25 @@ class ProductsController extends MyAppController
         $headerFormParamsAssocArr['joinWithRelationTableInstead'] = true;
 
         /* Categories Data[ ToDO need to update logic fetch from prodsrch obj or catid only*/
+
+        $prodSrchObj = $this->getFilterSearchObj($langIdForKeywordSeach, $headerFormParamsAssocArr);
+        $prodSrchObj->doNotCalculateRecords();
+
+        
         $categoriesArr = array();
+        $attrList = array();
+        $attrCheckedArr = array();
+        if (empty($keyword)) {
+            $categoriesArr = FilterHelper::getCategories($this->siteLangId, $categoryId, $prodSrchObj, $cacheKey);
+            if (0 < $categoryId) {
+                $attrCheckedArr = FilterHelper::selectedAttributes($headerFormParamsAssocArr);
+                $prodCatObj = new ProductCategory($categoryId);
+                $attrList = $prodCatObj->getAttrDetail($this->siteLangId, [AttrGroupAttribute::ATTRTYPE_SELECT_BOX, AttrGroupAttribute::ATTRTYPE_CHECKBOXES]);
+            }
+        }
+        $this->set('attrList', $attrList);
+        $this->set('attrCheckedArr', $attrCheckedArr);
+
         if (empty($keyword)) {
             $catCriteria = $headerFormParamsAssocArr;
             $catCriteria['addFld'] = 'DISTINCT(prodcat_id) as prodcatid';

@@ -378,4 +378,21 @@ class FilterHelper extends FatUtility
         $iv = substr(hash('sha256', self::ENCRYPTION_IV), 0, 16);
         return openssl_decrypt(base64_decode($string), "AES-256-CBC", $key, 0, $iv);
     }
+
+    public static function selectedAttributes(array $post): array
+    {
+        $attrCheckedArr = array();
+        if (array_key_exists('attributes', $post)) {
+            foreach ($post['attributes'] as $group => $attributes) {
+                $attributesData = unserialize($attributes);
+                foreach ($attributesData as $key => $attrValueArr) {
+                    $keyArr = explode('_', $key);
+                    foreach ($attrValueArr as $attrValue) {
+                        $attrCheckedArr[] = $keyArr[1] . '_' . $keyArr[2] . '_' . $group . '_' . $attrValue;
+                    }
+                }
+            }
+        }
+        return $attrCheckedArr;
+    }
 }
