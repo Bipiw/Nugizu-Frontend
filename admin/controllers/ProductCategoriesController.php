@@ -1151,7 +1151,7 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $this->siteLangId . ']');
         $frm->addSelectBox(Labels::getLabel('LBL_Display_in_filter', $this->siteLangId), 'attr_display_in_filter', $yesNoArr);
 		
-		$frm->addSelectBox(Labels::getLabel('LBL_Display_with_Product_Listing', $this->siteLangId), 'attr_display_in_listing', $yesNoArr);
+		//$frm->addSelectBox(Labels::getLabel('LBL_Display_with_Product_Listing', $this->siteLangId), 'attr_display_in_listing', $yesNoArr);
 		
         $frm->addHiddenField('', 'attr_prodcat_id');
         $frm->addHiddenField('', 'attr_attrgrp_id');
