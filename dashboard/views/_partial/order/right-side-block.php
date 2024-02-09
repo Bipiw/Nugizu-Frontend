@@ -27,11 +27,11 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             <div class="cart-summary">
                 <ul>
                     <li>
-                        <span class="lable"><?php echo Labels::getLabel('MSG_Order_Created', $siteLangId); ?> </span>
+                        <span class="lable"><?php echo Labels::getLabel('MSG_ORDER_CREATED', $siteLangId); ?> </span>
                         <span class="value"><?php echo FatDate::format($orderDetail['order_date_added']); ?></span>
                     </li>
                     <li>
-                        <span class="lable"><?php echo Labels::getLabel('Lbl_Cart_Total', $siteLangId) ?></span>
+                        <span class="lable"><?php echo Labels::getLabel('LBL_CART_TOTAL', $siteLangId) ?></span>
                         <span class="value"><?php echo CommonHelper::displayMoneyFormat($cartTotal, true, false, true, false, true); ?></span>
                     </li>
                     <?php if (0 < $volDiscount) { ?>
