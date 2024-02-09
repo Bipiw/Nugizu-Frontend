@@ -40,6 +40,60 @@
         });
     };
 
+    updateStatus = function (frm) {
+        if (!$(frm).validate()) { return; }
+        var op_id = $(frm.op_id).val();
+        var manualShipping = 0;
+        var orderStatusId = $(frm.op_status_id).val();
+        if (0 < $("input.manualShippingJs").length) {
+            manualShipping = $("input.manualShippingJs:checked").val();
+        } else if (0 < $("select.manualShippingJs").length) {
+            manualShipping = $("select.manualShippingJs").val();
+        }
+
+        var data = fcom.frmData(frm);
+        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId) {
+            proceedToShipment(op_id);
+        } else {
+            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {
+                $('.navTabsJs .active').click();
+                fcom.removeLoader();
+                fcom.displaySuccessMessage(t.msg);
+            });
+        }
+    };
+
+    proceedToShipment = function (opId) {
+        fcom.displayProcessing();
+        if ('' == $(".shippingUser-js").val()) {
+            fcom.displayErrorMessage(langLbl.shippingUser);
+            return;
+        }
+        fcom.ajax(fcom.makeUrl('ShippingServices', 'proceedToShipment', [opId]), '', function (t) {
+            $.ykmsg.close();
+            t = $.parseJSON(t);
+            if (1 > t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return;
+            }
+
+            var form = "form.markAsShipped-js";
+            if (0 < $(form).length) {
+                $(form + " .status-js").val(orderShippedStatus).change();
+                $(form + " .notifyCustomer-js").val(1);
+                $(form + " #shippedByPluginJs").val(1);
+                $(form + " input[name='tracking_number']").val(t.tracking_number);
+                canShipByPlugin = 0;
+                if ('' != t.tracking_number) {
+                    $(form + ' .manualShippingJs').attr('data-fatreq', '{"required":false}');
+                }
+                updateStatus($(form)[0]);
+            } else {
+                window.location.reload();
+            }
+        });
+    }
+
     viewPaymemntGatewayResponse = function (orderId) {
         fcom.ajax(fcom.makeUrl('Orders', 'viewPaymemntGatewayResponse'), 'order_id=' + orderId, function (t) {
             $.ykmodal(t.html, true, "modal-lg");

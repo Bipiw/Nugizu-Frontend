@@ -625,7 +625,7 @@ class SellerController extends SellerBaseController
         $frm = $this->getShippingUserForm();
         $post = $frm->getFormDataFromArray($post);
 
-        if (!false === $post) {
+        if (false == $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
 
@@ -897,24 +897,16 @@ class SellerController extends SellerBaseController
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
 
-        $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
-        $manualShipping = FatApp::getPostedData('manual_shipping', FatUtility::VAR_INT, 0);
-        $trackingNumber = FatApp::getPostedData('tracking_number', FatUtility::VAR_STRING, '');
-        $shippedByPlugin = FatApp::getPostedData('shipped_by_plugin', FatUtility::VAR_INT, 0);
-
-        $db = FatApp::getDb();
-        $db->startTransaction();
-
         $op_id = FatUtility::int($post['op_id']);
         if (1 > $op_id) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
 
-        $oldStatus = OrderProduct::getAttributesById($op_id, 'op_status_id');
+        /*  $oldStatus = OrderProduct::getAttributesById($op_id, 'op_status_id');
         if ($status == $oldStatus) {
             $msg = current(OrderStatus::getAttributesByLangId($this->siteLangId, $status, ['COALESCE(orderstatus_name, orderstatus_identifier) as orderstatus_name'], applicationConstants::JOIN_RIGHT));
             FatUtility::dieJsonError(sprintf(Labels::getLabel('MSG_ALREADY_%S', $this->siteLangId), $msg));
-        }
+        } */
 
         $oCancelRequestSrch = new OrderCancelRequestSearch();
         $oCancelRequestSrch->doNotCalculateRecords();
@@ -942,6 +934,89 @@ class SellerController extends SellerBaseController
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $srch->addCondition('op_selprod_user_id', '=', $loggedUserId);
         $srch->addCondition('op_id', '=', $op_id);
+        $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id']);
+
+        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
+        if (empty($orderDetail)) {
+            FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
+        }
+
+        $dataArr = [];
+        if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            /* Fetch all order items form same shop */
+            $srch = new OrderProductSearch($this->siteLangId, true, true);
+            $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
+            $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $rs = $srch->getResultSet();
+            while ($row = FatApp::getDb()->fetch($rs)) {
+                $dataArr[] = array('op_id' => $row['op_id']);
+            }
+        } else {
+            $dataArr[] = array('op_id' => $opId);
+        }
+
+        foreach ($dataArr as $data) {
+            $this->setOrderStatus($data['op_id']);
+        }
+        $this->set('op_id', $op_id);
+        $this->set('msg', Labels::getLabel('MSG_Updated_Successfully', $this->siteLangId));
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    private function setOrderStatus($opId)
+    {
+        $this->userPrivilege->canEditSales(UserAuthentication::getLoggedUserId());
+        $post = FatApp::getPostedData();
+        if (!isset($opId)) {
+            FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
+        }
+
+        $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
+        $manualShipping = FatApp::getPostedData('manual_shipping', FatUtility::VAR_INT, 0);
+        $trackingNumber = FatApp::getPostedData('tracking_number', FatUtility::VAR_STRING, '');
+        $shippedByPlugin = FatApp::getPostedData('shipped_by_plugin', FatUtility::VAR_INT, 0);
+
+        $db = FatApp::getDb();
+        $db->startTransaction();
+
+        if (1 > $opId) {
+            FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
+        }
+
+        $oldStatus = OrderProduct::getAttributesById($opId, 'op_status_id');
+        if ($status == $oldStatus) {
+            $msg = current(OrderStatus::getAttributesByLangId($this->siteLangId, $status, ['COALESCE(orderstatus_name, orderstatus_identifier) as orderstatus_name'], applicationConstants::JOIN_RIGHT));
+            FatUtility::dieJsonError(sprintf(Labels::getLabel('MSG_ALREADY_%S', $this->siteLangId), $msg));
+        }
+
+        $oCancelRequestSrch = new OrderCancelRequestSearch();
+        $oCancelRequestSrch->doNotCalculateRecords();
+        $oCancelRequestSrch->doNotLimitRecords();
+        $oCancelRequestSrch->addCondition('ocrequest_op_id', '=', $opId);
+        $oCancelRequestSrch->addCondition('ocrequest_status', '!=', OrderCancelRequest::CANCELLATION_REQUEST_STATUS_DECLINED);
+        $oCancelRequestRs = $oCancelRequestSrch->getResultSet();
+        if (FatApp::getDb()->fetch($oCancelRequestRs)) {
+            FatUtility::dieJsonError(Labels::getLabel('ERR_CANCEL_REQUEST_IS_SUBMITTED_FOR_THIS_ORDER', $this->siteLangId));
+        }
+
+        $loggedUserId = $this->userParentId;
+
+        $orderObj = new Orders();
+
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderProductShipment();
+        $srch->joinPaymentMethod();
+        $srch->joinSellerProducts();
+        $srch->joinOrderUser();
+        $srch->joinShippingUsers();
+        $srch->joinShippingCharges();
+        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->joinOrderCancellationRequest();
+        $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
+        $srch->addCondition('op_selprod_user_id', '=', $loggedUserId);
+        $srch->addCondition('op_id', '=', $opId);
         $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id']);
 
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
@@ -1016,7 +1091,7 @@ class SellerController extends SellerBaseController
             if ($post["op_status_id"] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && 0 < $activatedTrackPluginId && in_array($activatedTrackPluginCode, ['AfterShipShipment'])) {
                 if (array_key_exists('manual_shipping', $post) && 0 < $post['manual_shipping']) {
                     $updateData = [
-                        'opship_op_id' => $post['op_id'],
+                        'opship_op_id' => $opId,
                         "opship_tracking_number" => $post['tracking_number']
                     ];
                     if (array_key_exists('opship_tracking_url', $post)) {
@@ -1042,7 +1117,7 @@ class SellerController extends SellerBaseController
                         if (count($trackData)) {
                             $trackingCourierCode = !empty($trackData['tccr_tracking_courier_code']) ? $trackData['tccr_tracking_courier_code'] : '';
                             $updateData = [
-                                'opship_op_id' => $post['op_id'],
+                                'opship_op_id' => $opId,
                                 "opship_tracking_courier_code" => $trackingCourierCode,
                                 "opship_tracking_plugin_id" => $activatedTrackPluginId,
                             ];
@@ -1055,7 +1130,7 @@ class SellerController extends SellerBaseController
             }
 
             $trackingNumber = FatApp::getPostedData("tracking_number", FatUtility::VAR_STRING, '');
-            if (!$orderObj->addChildProductOrderHistory($op_id, $orderDetail["order_language_id"], $post["op_status_id"], $post["comments"], $post["customer_notified"], $trackingNumber, 0, true, $trackingCourierCode, $opship_tracking_url)) {
+            if (!$orderObj->addChildProductOrderHistory($opId, $orderDetail["order_language_id"], $post["op_status_id"], $post["comments"], $post["customer_notified"], $trackingNumber, 0, true, $trackingCourierCode, $opship_tracking_url)) {
                 FatUtility::dieJsonError($orderObj->getError());
             }
         } else {
@@ -1096,9 +1171,6 @@ class SellerController extends SellerBaseController
 
         $db->commitTransaction();
         CalculativeDataRecord::updateOrderCancelRequestCount();
-        $this->set('op_id', $op_id);
-        $this->set('msg', Labels::getLabel('MSG_Updated_Successfully', $this->siteLangId));
-        $this->_template->render(false, false, 'json-success.php');
     }
 
     public function cancelOrder($op_id)
@@ -6160,9 +6232,9 @@ class SellerController extends SellerBaseController
     }
 
     public function shippingUsersForm(int $orderId)
-    {        
+    {
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
-        if(1 > $opId){
+        if (1 > $opId) {
             $this->sellerOrderId = $orderId;
         }
         $opRow = $this->getCommentData(['optsu_user_id', 'op_selprod_title', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
@@ -6201,9 +6273,9 @@ class SellerController extends SellerBaseController
     }
 
     public function orderCommentsForm($orderId = 0)
-    {        
+    {
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
-        if(1 > $opId){
+        if (1 > $opId) {
             $this->sellerOrderId = $orderId;
         }
         $opRow = $this->getCommentData([
