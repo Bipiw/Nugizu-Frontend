@@ -1567,23 +1567,25 @@ class GuestUserController extends MyAppController
         $frm->addHtml(Labels::getLabel('LBL_Phone', $this->siteLangId), 'user_phone_dcode_html', '<span id="user_phone_dcode_html"></span>');
 
         $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phone-js'));
-        $fld->requirements()->setRequired();
 
         $frm->addFileUpload(Labels::getLabel('LBL_DOCUMENTS', $this->siteLangId), 'user_documents_upload[]', array('class' => 'user_documents_upload'));
         $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-brand" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
         <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#plus">
         </use></svg></button>');
 
-        $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId), 'user_address1', '', ['class' => 'addrLine1Js', 'placeholder' => Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId)]);
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId), 'user_address1', '', ['class' => 'addrLine1Js', 'placeholder' => Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId)]);
+        $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
 
         $countryObj = new Countries();
         $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'user_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), array('class' => 'addrCountryJs'), Labels::getLabel('FRM_SELECT', $this->siteLangId));
-        $fld->requirement->setRequired(true);
+        $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
 
-        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired(true);
+        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired((!MOBILE_APP_API_CALL));
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrCityJs', 'placeholder' => Labels::getLabel('FRM_CITY', $this->siteLangId)]);
-        $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
+
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
+        $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
 
         $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
