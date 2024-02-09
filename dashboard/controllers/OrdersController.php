@@ -150,6 +150,7 @@ class OrdersController extends SellerBaseController
         $opSrch->doNotLimitRecords();
         $opSrch->addCondition('op.op_order_id', '=', $this->order['order_id']);
         $opSrch->addCondition('op.op_selprod_user_id', '=', $this->userParentId);
+        $opSrch->addCondition('op.op_status_id', '!=', FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS"));
 
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
         if (0 < $opId) {
@@ -174,7 +175,11 @@ class OrdersController extends SellerBaseController
         $shippingObj = new Shipping($this->siteLangId);
 
         $shippingApiObj = NULL;
+        $validOpId = 0;
         foreach ($this->order['products'] as $opId => $opVal) {
+            if (Product::PRODUCT_TYPE_DIGITAL != $opVal['op_product_type'] && 0 == $validOpId) {
+                $validOpId = $opId;
+            }
             $this->order['products'][$opId]['charges'] = $charges[$opId];
             $opChargesLog = new OrderProductChargeLog($opId);
             $taxOptions = $opChargesLog->getData($this->siteLangId);
@@ -203,6 +208,7 @@ class OrdersController extends SellerBaseController
         $this->order['comments'] = $orderObj->getOrderComments($this->siteLangId, array("order_id" => $this->order['order_id']));
         $this->order['payments'] = $orderObj->getOrderPayments(array("order_id" => $this->order['order_id']));
 
+        $this->set('validOpId', $validOpId);
         $this->set('unitTypeArray', ShippingPackage::getUnitTypes($this->siteLangId));
         $this->set('shippingApiObj', $shippingApiObj);
         $this->set('shippedOrderStatus', FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));

@@ -12,10 +12,10 @@ $data = [
     ]
 ];
 
-/* $data['otherButtons'][] = [
+$data['otherButtons'][] = [
     'attr' => [
         'href' => 'javascript:void(0);',
-        'onclick' => 'getShippingUsersForm(' . $order['order_id'] . ')',
+        'onclick' => 'getShippingUsersForm(' . $order['order_id'] . ',' . $validOpId . ')',
         'title' => Labels::getLabel('LBL_ASSIGN_DELIVERY_STAFF', $siteLangId)
     ],
     'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
@@ -27,7 +27,7 @@ $data = [
 $data['otherButtons'][] = [
     'attr' => [
         'href' => 'javascript:void(0);',
-        'onclick' => 'getOrderCommentForm(' . $order['order_id'] . ')',
+        'onclick' => 'getOrderCommentForm(' . $order['order_id'] . ',' . $validOpId . ')',
         'title' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
     ],
     'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
@@ -35,7 +35,7 @@ $data['otherButtons'][] = [
                         </use>
                     </svg>',
     'label' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
-]; */
+];
 ?>
 <div class="content-wrapper content-space">
     <?php $this->includeTemplate('_partial/header/content-header.php', $data, false); ?>
