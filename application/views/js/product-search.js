@@ -620,7 +620,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         }
         var data = fcom.frmData(frm);
         var currUrl = getSearchQueryUrl(true);
-
+        
         fcom.ajax(currUrl, data, function (res) {
             fcom.removeLoader();
             $('#productsList').replaceWith(res);

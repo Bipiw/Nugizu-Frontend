@@ -949,7 +949,7 @@ class Product extends MyAppModel
         return $record->getFlds();
     } */
 
-    public static function getProductNumericAttributes(int $prodId, bool $keyByGroupId = false)
+    public static function getProductNumericAttributes($prodId, bool $keyByGroupId = false)
     {
         if (empty($prodId)) {
             return [];
@@ -970,7 +970,7 @@ class Product extends MyAppModel
         return $records;
     }
 
-    public static function getProductTextualAttributes(int $prodId, int $langId = 0, bool $keyByGroupId = false): array
+    public static function getProductTextualAttributes($prodId, int $langId = 0, bool $keyByGroupId = false): array
     {
         if (empty($prodId)) {
             return [];
@@ -1612,8 +1612,15 @@ class Product extends MyAppModel
             $srch->addMultipleFields(['COALESCE(prod_rating,0) prod_rating', 'COALESCE(totReviews,0) totReviews']);
         }
      
+        /* if (array_key_exists('category', $criteria)) {
+            $srch->addCategoryCondition($criteria['category']);
+        } */
+
         if (array_key_exists('category', $criteria)) {
             $srch->addCategoryCondition($criteria['category']);
+            if (array_key_exists('attributes', $criteria)) {
+                $srch->joinAttributes($criteria['attributes']);
+            }
         }
 
         if (array_key_exists('prodcat', $criteria)) {
@@ -2352,6 +2359,57 @@ END,   special_price_found ) as special_price_found'
             $response[$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
         }
         return $response;
+    }
+
+    public static function getCustomFields(array $catalogIds, int $langId): array
+    {
+        $numericAttributes = Product::getProductNumericAttributes($catalogIds);
+        $textualAttributes = Product::getProductTextualAttributes($catalogIds, $langId);
+        $infoAttributes = $groupedArr = [];
+
+        /* if (empty($infoAttributes) && empty($textualAttributes)) {
+            $groupedArr = [];
+        } */
+         
+        if (!empty($numericAttributes)) {
+            foreach ($numericAttributes as $numericAttribute) {
+                $catalogId = $numericAttribute['prodnumattr_product_id'];
+                $key = $numericAttribute['prodnumattr_attrgrp_id'];
+                $infoAttributes[$catalogId][$key] = $numericAttribute;
+            }
+        }
+        if (!empty($textualAttributes)) {
+            foreach ($textualAttributes as $textualAttribute) {
+                $catalogId = $textualAttribute['prodtxtattr_product_id'];
+                $key = $textualAttribute['prodtxtattr_attrgrp_id'];
+                if (!empty($infoAttributes[$catalogId][$key])) {
+                    $groupedArr[$catalogId][$key] = $infoAttributes[$catalogId][$key] + $textualAttribute;
+                    unset($infoAttributes[$catalogId][$key]);
+                    if (empty($infoAttributes[$catalogId])) {
+                        unset($infoAttributes[$catalogId]);
+                    }
+                } else {
+                    $groupedArr[$catalogId][$key] = $textualAttribute;
+                }
+            }
+        }
+        //print_r($infoAttributes);
+        //print_r($groupedArr);
+        $groupedArr = array_merge($infoAttributes , $groupedArr);
+        //print_r($groupedArr);
+        return $groupedArr;
+    }
+
+    public static function formatArrByCatId(array $prodCatAttributes): array
+    {
+        if (empty($prodCatAttributes)) {
+            return [];
+        }
+        $groupedArr = [];
+        foreach ($prodCatAttributes as $attribute) {
+            $groupedArr[$attribute['attr_prodcat_id']][$attribute['attr_attrgrp_id']][] = $attribute;
+        }
+        return $groupedArr;
     }
 
     public function getProdCatCustomFieldsForm(array $attributes, int $langId, bool $isCustomRequestForm = false, array $attrList = [])

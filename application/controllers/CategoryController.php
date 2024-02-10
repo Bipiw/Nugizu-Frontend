@@ -112,8 +112,22 @@ class CategoryController extends MyAppController
         if ($pageSize) {
             $srch->setPageSize($pageSize);
         }
-
+        //echo $srch->getQuery();
         $products = FatApp::getDb()->fetchAll($srch->getResultSet());
+        //print_r($products);
+        $prodCatAttributes = [];
+        $prodCustomFldsData = [];
+        if (!empty($products)) {
+            $productCatArr = array($categoryId);
+            $productIdsArr = array_unique(array_column($products, 'product_id'));
+            $prodCatObj = new ProductCategory();
+            $prodCatAttributes = $prodCatObj->getAttrDetail($this->siteLangId, 0, 'attr_attrgrp_id', $productCatArr, true);
+            $prodCatAttributes = Product::formatArrByCatId($prodCatAttributes);
+            $prodCustomFldsData = Product::getCustomFields($productIdsArr, $this->siteLangId);
+        }
+        //print_r($prodCatAttributes);
+        //print_r($prodCustomFldsData);
+        
 
         $selProdIdsArr = array_column($products, 'selprod_id');
         $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
@@ -125,6 +139,8 @@ class CategoryController extends MyAppController
             'products' => $products,
             'tRightRibbons' => $tRightRibbons,
             /* 'moreSellersProductsArr' => $moreSellersArr,*/
+            'prodCatAttributes' => $prodCatAttributes,
+            'prodCustomFldsData' => $prodCustomFldsData,
             'page' => $this->pageData['page'],
             'pageSize' => $this->pageData['pageSize'],
             'pageCount' => $this->pageData['pageCount'],
@@ -147,6 +163,8 @@ class CategoryController extends MyAppController
             $this->set('pageCount', $srch->pages());
             $this->set('recordCount', $srch->recordCount());
             $this->set('pageSize', $data['pageSize']); */
+            $this->set('prodCatAttributes', $prodCatAttributes);
+            $this->set('prodCustomFldsData', $prodCustomFldsData);
             $this->set('postedData', $get);
             $this->set('siteLangId', $this->siteLangId);
             $this->set('pageSizeArr', $data['pageSizeArr']);

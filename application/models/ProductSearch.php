@@ -900,6 +900,33 @@ class ProductSearch extends SearchBase
         }
     }
 
+    public function joinAttributes(array $attributes)
+    {
+        if (!empty($attributes)) {
+            foreach ($attributes as $group => $attribute) {
+                $attrData = unserialize($attribute);
+                $this->joinTable(Product::DB_NUMERIC_ATTRIBUTES_TBL, 'INNER JOIN', 'pna_' . $group . '.prodnumattr_product_id = p.product_id AND pna_' . $group . '.prodnumattr_attrgrp_id = ' . $group, 'pna_' . $group);
+
+                if (!empty($attrData)) {
+                    foreach ($attrData as $key => $attr) {
+                        /* $this->addCondition('pna_'. $group .'.'. $key, 'IN',  $attr); */
+                        $findInSetQry = " (";
+                        $i = 1;
+                        foreach ($attr as $val) {
+                            $findInSetQry .= " FIND_IN_SET('" . $val . "', pna_" . $group . "." . $key . ")";
+                            if ($i < count($attr)) {
+                                $findInSetQry .= ' OR ';
+                            }
+                            $i++;
+                        }
+                        $findInSetQry .= " )";
+                        $this->addDirectCondition($findInSetQry);
+                    }
+                }
+            }
+        }
+    }
+
     public function addProductShippedBySellerCondition($sellerId = 0)
     {
         $sellerId = FatUtility::int($sellerId);
