@@ -1946,8 +1946,10 @@ class Orders extends MyAppModel
         /* ] */
 
         /* If current order status is not delivered but new Status is delivered and the order is of COD, then, check if delivered by seller then debiting transaction entry from seller wallet [ */
-        if (!in_array($childOrderInfo['op_status_id'], (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")) && in_array($opStatusId, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")) && (isset($childOrderInfo['plugin_code']) && (isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore'])))) {
-            if (CommonHelper::canAvailShippingChargesBySeller($childOrderInfo['op_selprod_user_id'], $childOrderInfo['opshipping_by_seller_user_id'])) {
+        if (!in_array($childOrderInfo['op_status_id'], (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")) && in_array($opStatusId, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"))) {
+            $shipBySeller = CommonHelper::canAvailShippingChargesBySeller($childOrderInfo['op_selprod_user_id'], $childOrderInfo['opshipping_by_seller_user_id']);
+
+            if ($shipBySeller && isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore']) && $childOrderInfo['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
                 $comments = Labels::getLabel('LBL_CASH_COLLECTED_FOR_COD_ORDER', $langId) . ' ' . $formattedInvoiceNumber;
                 $amt = CommonHelper::orderProductAmount($childOrderInfo);
@@ -1963,6 +1965,41 @@ class Orders extends MyAppModel
                 $transObj = new Transactions();
                 if ($txnId = $transObj->addTransaction($txnDataArr)) {
                     $emailNotificationObj->sendTxnNotification($txnId, $langId);
+                }
+            }
+
+            if ($shipBySeller && isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore']) && $childOrderInfo['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                $amt = CommonHelper::orderProductAmount($childOrderInfo);
+                $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
+                $comments = Labels::getLabel('LBL_CASH_DEPOSITED_FOR_COD_ORDER', $langId) . ' ' . $formattedInvoiceNumber;
+
+                if (in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery'])) {
+                    $txnDataArr = array(
+                        'utxn_user_id' => $childOrderInfo['optsu_user_id'],
+                        'utxn_comments' => $comments,
+                        'utxn_status' => Transactions::STATUS_COMPLETED,
+                        'utxn_credit' => $amt,
+                        'utxn_op_id' => $childOrderInfo['op_id'],
+                    );
+                    $transObj = new Transactions();
+                    if ($txnId = $transObj->addTransaction($txnDataArr)) {
+                        $emailNotificationObj->sendTxnNotification($txnId, $langId);
+                    }
+                }
+
+                if (in_array(strtolower($childOrderInfo['plugin_code']), ['payatstore'])) {
+                    $txnDataArr = array(
+                        'utxn_user_id' => $childOrderInfo['op_selprod_user_id'],
+                        'utxn_comments' => $comments,
+                        'utxn_status' => Transactions::STATUS_COMPLETED,
+                        'utxn_debit' => $amt,
+                        'utxn_op_id' => $childOrderInfo['op_id'],
+                        'utxn_type' => Transactions::TYPE_ORDER_SHIPPING,
+                    );
+                    $transObj = new Transactions();
+                    if ($txnId = $transObj->addTransaction($txnDataArr)) {
+                        $emailNotificationObj->sendTxnNotification($txnId, $langId);
+                    }
                 }
             }
 
@@ -2113,6 +2150,61 @@ class Orders extends MyAppModel
                 }
             }
             /* ] */
+
+            /* Add Commission/fees to the delivery user [*/
+            if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+                $srch = new OrderProductSearch(0, true, true);
+                $srch->addCondition('order_payment_status', '!=', Orders::ORDER_PAYMENT_CANCELLED);
+                $srch->addCondition('op.op_status_id', 'NOT in', $this->getVendorOrderPaymentCreditedStatuses());
+                $srch->doNotCalculateRecords();
+                $srch->doNotLimitRecords();
+                $srch->addMultipleFields(['count(op.op_id) as recordCount']);
+                $srch->doNotLimitRecords();
+                $srch->addCondition('op.op_order_id', '=', $childOrderInfo['op_order_id']);
+                $srch->addCondition('op.op_selprod_user_id', '=', $childOrderInfo['op_selprod_user_id']);
+                $row = FatApp::getDb()->fetch($srch->getResultSet());
+                if (false != $row && 1 == $row['recordCount']) {
+                    $orderShipCharges = OrderShop::getShippingCharges($childOrderInfo['op_order_id'], $childOrderInfo['op_selprod_user_id']);
+
+                    $updateArray = [
+                        'os_delivery_fee' => json_encode($orderShipCharges)
+                    ];
+                    $whr =  array('smt' => 'os_user_id = ? AND os_order_id = ?', 'vals' => array($childOrderInfo['op_selprod_user_id'], $childOrderInfo['op_order_id']));
+                    $db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr);
+
+                    $formattedInvoiceNumber = "#" . $childOrderInfo["order_number"] . '-' . $childOrderInfo['op_shop_id'];
+                    $comments = str_replace("{invoicenumber}", $formattedInvoiceNumber, Labels::getLabel('LBL_DELIVERY_FEE_FOR_ORDER_{invoicenumber}', $langId));
+
+                    $deliveryFee = OrderShop::deliveryFee($childOrderInfo['op_order_id'], $childOrderInfo['op_selprod_user_id'], $orderShipCharges);
+
+                    $txnDataArr = array(
+                        'utxn_user_id' => $childOrderInfo['optsu_user_id'],
+                        'utxn_comments' => $comments,
+                        'utxn_status' => Transactions::STATUS_COMPLETED,
+                        'utxn_credit' => $deliveryFee,
+                        'utxn_order_id' => $childOrderInfo['op_order_id'],
+                    );
+                    $transObj = new Transactions();
+                    if ($txnId = $transObj->addTransaction($txnDataArr)) {
+                        $emailNotificationObj->sendTxnNotification($txnId, $langId);
+                    }
+
+                    /* Charged delivery fee from vendor */
+                    if ($shippedBySeller) {
+                        $txnDataArr = array(
+                            'utxn_user_id' => $childOrderInfo['op_selprod_user_id'],
+                            'utxn_comments' => $comments,
+                            'utxn_status' => Transactions::STATUS_COMPLETED,
+                            'utxn_debit' => $deliveryFee,
+                            'utxn_order_id' => $childOrderInfo['op_order_id'],
+                        );
+                        $transObj = new Transactions();
+                        if ($txnId = $transObj->addTransaction($txnDataArr)) {
+                            $emailNotificationObj->sendTxnNotification($txnId, $langId);
+                        }
+                    }
+                }
+            }
 
 
             /* Commission to Affiliate, if sale is linked with Affiliate referral [ */

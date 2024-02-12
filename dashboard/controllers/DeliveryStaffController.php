@@ -521,7 +521,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (empty($orderDetail)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
-
+       
         $dataArr = [];
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
@@ -554,7 +554,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (1 > $opId) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
-
+       
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
         $manualShipping = FatApp::getPostedData('manual_shipping', FatUtility::VAR_INT, 0);
         $trackingNumber = FatApp::getPostedData('tracking_number', FatUtility::VAR_STRING, '');
@@ -599,7 +599,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (empty($orderDetail)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
-
+        
         $activatedTrackPlugin = (new Plugin())->getDefaultPluginData(Plugin::TYPE_SHIPMENT_TRACKING, ['plugin_id', 'plugin_code']);
         if ($status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && false === $activatedTrackPlugin) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId));
@@ -622,7 +622,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
 
-        if (in_array($orderDetail["op_status_id"], $processingStatuses) && in_array($post["op_status_id"], $processingStatuses)) {
+        if (in_array($post["op_status_id"], $processingStatuses)) {
             $trackingCourierCode = '';
             $opship_tracking_url = FatApp::getPostedData('opship_tracking_url', FatUtility::VAR_STRING, '');
 

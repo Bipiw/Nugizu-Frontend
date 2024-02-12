@@ -37,8 +37,8 @@ class OrderShop extends MyAppModel
     }
 
     public static function deliveryFee($orderId, $shopUserId, $shippingCharges)
-    {        
-        $deliveryConfArr = self::getDeliveryFeeByOrderId($orderId, $shopUserId);       
+    {
+        $deliveryConfArr = self::getDeliveryFeeByOrderId($orderId, $shopUserId);
         if (empty($deliveryConfArr)) {
             return 0;
         }
@@ -50,5 +50,23 @@ class OrderShop extends MyAppModel
         }
 
         return $deliveryFee = max($deliveryFee, $minCharges);
+    }
+
+    public static function getShippingCharges($orderId, $sellerId)
+    {
+        $srch = new OrderProductSearch(0, true);
+        $srch->joinSellerProducts(0);
+        $srch->joinOrderProductCharges(OrderProduct::CHARGE_TYPE_SHIPPING, 'opShip');
+        $srch->addCondition('order_id', '=', $orderId);
+        $srch->addCondition('op.op_selprod_user_id', '=', $sellerId);
+        $srch->addCondition('op_product_type', '=', product::PRODUCT_TYPE_PHYSICAL);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addFld('SUM(IFNULL(opShip.opcharge_amount,0)) as shippingCharges');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (false == $row) {
+            return 0;
+        }
+        return $row['shippingCharges'];
     }
 }
