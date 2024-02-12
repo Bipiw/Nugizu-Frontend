@@ -5,9 +5,12 @@ HtmlHelper::formatFormFields($langFrm);
 $langFrm->setFormTagAttribute('onsubmit', 'setupAttrLang($("#' . $langFrm->getFormTagAttribute('id') . '")[0]); return(false);');
 $langFrm->setFormTagAttribute('class', 'form modalFormJs');
 
-/* $fld = $langFrm->getField('attr_options[' . $langId . ']');
-$fld->setWrapperAttribute('class', 'attr-options-js');
-$fld->developerTags['colWidthValues'] = [null, '12', null, null]; */
+$fld = $langFrm->getField('attr_options[' . $langId . ']');
+if ($fld) {
+    $fld->setWrapperAttribute('class', 'attr-options-js');
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+
+}
 
 $fld = $langFrm->getField('lang_id');
 $fld->setFieldTagAttribute('onChange', 'attrLangForm('.$attrId .', this.value)');

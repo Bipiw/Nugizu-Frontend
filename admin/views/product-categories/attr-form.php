@@ -7,6 +7,9 @@ $fld = $frm->getField('attr_options[' . CommonHelper::getDefaultFormLangId() . '
 $fld->setWrapperAttribute('class', 'attr-options-js');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
+$fld = $frm->getField('attr_display_in_filter');
+$fld->setWrapperAttribute('class', 'display-in-filter-field-js');
+
 $attrtypeFld = $frm->getField('attr_type');
 $attrtypeFld->setFieldTagAttribute('id', 'attr-type-js');
 
