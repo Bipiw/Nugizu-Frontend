@@ -21,7 +21,7 @@ $fulfillmentType = $cartObj->getCartCheckoutType();
                     <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>">
                 </a>
                 <ul class="checkout-progress">
-                    <?php 
+                    <?php
                     if ('walletpay' == strtolower($controllerName) && 'recharge' == $action) { ?>
                         <li id="step1" class="checkout-progress-step  payment-js">
                             <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
@@ -34,7 +34,7 @@ $fulfillmentType = $cartObj->getCartCheckoutType();
                         </li>
                         <li id="step2" class="checkout-progress-step checkoutNav-js shipping-js">
                             <?php
-                            if ($fulfillmentType == Shipping::FULFILMENT_SHIP && $cartObj->hasPhysicalProduct()) {
+                            if ($fulfillmentType != Shipping::FULFILMENT_PICKUP && $cartObj->hasPhysicalProduct()) {
                                 echo Labels::getLabel('LBL_Shipping', $siteLangId);
                             } else if ($cartObj->hasPhysicalProduct()) {
                                 echo Labels::getLabel('LBL_PICKUP', $siteLangId);
