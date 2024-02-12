@@ -167,10 +167,10 @@
 			}
 		});
 	};
-	catMediaForm = function (record_id) {
+	catMediaForm = function (record_id, dialogClass = 'modal-dialog-vertical-md') {
 		fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'imagesForm', [record_id]), '', function (t) {
 			fcom.closeProcessing();
-			$.ykmodal(t.html);
+			$.ykmodal(t.html, false, dialogClass);
 			fcom.removeLoader();
 			if (record_id > 0) {
 				categoryImages(record_id, 'icon', 0);

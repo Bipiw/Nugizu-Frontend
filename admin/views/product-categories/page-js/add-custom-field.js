@@ -14,7 +14,12 @@
             return;
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'setupAttr'), data, function (t) {
-            attrLangForm(t.attr_id);
+            if (t.skipLangTab) {
+                catCustomFieldForm(catId);
+            } else {
+                attrLangForm(t.attr_id);
+            }
+            
             fcom.closeProcessing();
         });
     };

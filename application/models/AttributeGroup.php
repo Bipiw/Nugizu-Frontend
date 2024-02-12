@@ -5,7 +5,7 @@ class AttributeGroup extends MyAppModel
     public const DB_TBL = 'tbl_attribute_groups';
     public const DB_TBL_PREFIX = 'attrgrp_';
 
-    public const DB_LANG_TBL = 'tbl_attribute_groups_lang';
+    public const DB_TBL_LANG = 'tbl_attribute_groups_lang';
     public const DB_TBL_LANG_PREFIX = 'attrgrplang_';
 
     public const DB_TBL_ATTRIBUTES = 'tbl_attribute_group_attributes';
@@ -23,7 +23,7 @@ class AttributeGroup extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL, 'ag');
         if ($langId > 0) {
-            $srch->joinTable(static::DB_LANG_TBL, 'LEFT OUTER JOIN',
+            $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN',
                     'ag_l.' . static::DB_TBL_LANG_PREFIX . 'attrgrp_id = ag.' . static::tblFld('id') . ' and
 			ag_l.' . static::DB_TBL_LANG_PREFIX . 'lang_id = ' . $langId, 'ag_l');
         }

@@ -888,6 +888,7 @@ class ProductCategoriesController extends ListingBaseController
             $attrFldName = $attrData['attr_fld_name'];
         }
         $siteDefaultId = FatApp::getConfig('conf_default_site_lang', FatUtility::VAR_INT, 1);
+        $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
 
         if (0 < $attrGrpId) {
             $attrGrpRow = AttributeGroup::getAttributesById($attrGrpId);
@@ -920,6 +921,15 @@ class ProductCategoriesController extends ListingBaseController
 
                 $attrGrpObj = new AttributeGroup($attrGrpId);
                 $attrGrpObj->setupLangData($post['attrgrp_name']);
+
+
+                
+                if (0 < $autoUpdateOtherLangsData) {
+                    $translateLangobj = new TranslateLangData(AttributeGroup::DB_TBL_LANG);
+                    if (false === $translateLangobj->updateTranslatedData($attrGrpId, $siteDefaultId, 0)) {
+                        FatUtility::dieWithError($translateLangobj->getError());
+                    }
+                }
             }
         }
 
@@ -987,6 +997,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('msg', $this->str_update_record);
         $this->set('attr_id', $record->getMainTableRecordId());
         $this->set('attr_grp_id', $attrGrpId);
+        $this->set('skipLangTab', $autoUpdateOtherLangsData);
         $this->set('lang_id', 1);
         $this->_template->render(false, false, 'json-success.php');
     }
@@ -995,8 +1006,7 @@ class ProductCategoriesController extends ListingBaseController
     {
 
         if ($attrId < 1 || $langId < 1 || empty($data)) {
-            Message::addErrorMessage(Labels::getLabel('MSG_Invalid_Request', $this->siteLangId));
-            FatUtility::dieJsonError(Message::getHtml());
+            FatUtility::dieWithError(Labels::getLabel('MSG_Invalid_Request', $this->siteLangId));
         }
 
         $data_to_update = array(
@@ -1011,8 +1021,15 @@ class ProductCategoriesController extends ListingBaseController
         }
         $attrGrpAttrObj = new AttrGroupAttribute($attrId);
         if (!$attrGrpAttrObj->updateLangData($langId, $data_to_update)) {
-            Message::addErrorMessage($attrGrpAttrObj->getError());
-            FatUtility::dieJsonError(Message::getHtml());
+            FatUtility::dieWithError($attrGrpAttrObj->getError());
+        }
+
+        $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
+        if (0 < $autoUpdateOtherLangsData) {
+            $translateLangobj = new TranslateLangData(AttrGroupAttribute::DB_TBL_LANG);
+            if (false === $translateLangobj->updateTranslatedData($attrId, $langId, 0)) {
+                FatUtility::dieWithError($translateLangobj->getError());
+            }
         }
         return true;
     }
@@ -1152,6 +1169,12 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addSelectBox(Labels::getLabel('LBL_Display_in_filter', $this->siteLangId), 'attr_display_in_filter', $yesNoArr);
 		
 		//$frm->addSelectBox(Labels::getLabel('LBL_Display_with_Product_Listing', $this->siteLangId), 'attr_display_in_listing', $yesNoArr);
+
+        $languageArr = Language::getDropDownList();
+        $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
+        if (!empty($translatorSubscriptionKey) && 1 < count($languageArr)) {
+            $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_OTHER_LANGUAGES_DATA', $this->siteLangId), 'auto_update_other_langs_data', 1, array(), false, 0);
+        }
 		
         $frm->addHiddenField('', 'attr_prodcat_id');
         $frm->addHiddenField('', 'attr_attrgrp_id');

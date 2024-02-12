@@ -13,6 +13,14 @@ $fld->setWrapperAttribute('class', 'display-in-filter-field-js');
 $attrtypeFld = $frm->getField('attr_type');
 $attrtypeFld->setFieldTagAttribute('id', 'attr-type-js');
 
+$fld = $frm->getField('auto_update_other_langs_data');
+if ($fld != null) {
+    if(!isset($fld->developerTags['colWidthValues'])){
+        $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+    }
+    HtmlHelper::configureSwitchForCheckbox($fld);
+}
+
 HtmlHelper::formatFormFields($frm, 6);
 
 $formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
