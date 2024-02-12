@@ -55,7 +55,6 @@ if (isset($order)) {
         }
     }
 }
-
 ?>
 <div class="product-profile">
     <figure class="product-profile__pic">

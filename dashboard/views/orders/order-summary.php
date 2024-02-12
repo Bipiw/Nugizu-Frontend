@@ -34,15 +34,9 @@ foreach ($order['products'] as $op) {
 $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $order['order_volume_discount_total'];
 ?>
 
-<div class="card orderSummaryJs">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title">
-                <i class="fas fa-file"></i> <?php echo Labels::getLabel('LBL_ORDER_SUMMARY', $siteLangId); ?>
-            </h3>
-        </div>
-    </div>
-    <div class="card-body">
+<div class="ml-md-4">
+    <div class="order-block">
+        <h4><?php echo Labels::getLabel('LBL_ORDER_SUMMARY', $siteLangId); ?></h4>
         <div class="cart-summary">
             <ul>
                 <?php if (!empty($fulfillmentType)) { ?>
@@ -59,11 +53,11 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                     </li>
                 <?php } ?>
                 <li>
-                    <span class="label"><?php echo Labels::getLabel('LBL_ADDED_ON', $siteLangId); ?></span>
+                    <span class="label"><?php echo Labels::getLabel('MSG_ORDER_CREATED', $siteLangId); ?></span>
                     <span class="value"><?php echo FatDate::format($order['order_date_added']); ?></span>
                 </li>
                 <li>
-                    <span class="label"><?php echo Labels::getLabel('Lbl_Cart_Total', $siteLangId) ?></span>
+                    <span class="label"><?php echo Labels::getLabel('LBL_CART_TOTAL', $siteLangId) ?></span>
                     <span class="value">
                         <span class="currency-value" dir="ltr">
                             <?php echo CommonHelper::displayMoneyFormat($cartTotal, true, false, true, false, true); ?>
@@ -162,11 +156,6 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                 <?php }
                 } ?>
 
-
-
-
-
-
                 <?php if (0 < $shippingCharges) { ?>
                     <li>
                         <span class="label">
@@ -213,23 +202,8 @@ $totalSaving = $selProdTotalSpecialPrice + $order['order_discount_total'] + $ord
                         <?php echo CommonHelper::displayMoneyFormat($netAmount, true, false, true, false, true); ?>
                     </span>
                 </li>
-                <li>
-                    <span class="label"><?php echo Labels::getLabel('LBL_SITE_COMMISSION', $siteLangId) ?></span>
-                    <span class="value">
-                        <?php echo CommonHelper::displayMoneyFormat($order['order_site_commission'], true, true); ?>
-                    </span>
-                </li>
-                <?php if (!empty($fulfillmentType) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-                    $deliveryFee = OrderShop::deliveryFee($order['order_id'], $userParentId, $shippingCharges);
-                ?>
-                    <li>
-                        <span class="label"><?php echo Labels::getLabel('LBL_DELIVERY_USER_FEE', $siteLangId) ?></span>
-                        <span class="value">
-                            <?php echo CommonHelper::displayMoneyFormat($deliveryFee, true, false, true, false, true); ?>
-                        </span>
-                    </li>
-                <?php } ?>
             </ul>
         </div>
+
     </div>
 </div>
