@@ -1024,7 +1024,13 @@ class SellerController extends SellerBaseController
         $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
 
         $activatedTrackPlugin = (new Plugin())->getDefaultPluginData(Plugin::TYPE_SHIPMENT_TRACKING, ['plugin_id', 'plugin_code']);
-        if ($status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && false === $activatedTrackPlugin) {
+        if (
+            $status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && 
+            empty($trackingNumber) && 
+            1 > $manualShipping && 
+            false === $activatedTrackPlugin &&
+            Shipping::FULFILMENT_INSTANT_DELIVERY != $orderDetail["opshipping_fulfillment_type"]
+        ) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId));
         }
 
@@ -1065,7 +1071,7 @@ class SellerController extends SellerBaseController
             $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
         }
 
-        $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
+        $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses, 0, $orderDetail["opshipping_fulfillment_type"]);
 
         if (1 == $shippedByPlugin) {
             $fld = $frm->getField('op_status_id');
@@ -3901,7 +3907,7 @@ class SellerController extends SellerBaseController
         return $frm;
     }
 
-    private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [], $updateToAll = 0)
+    private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [], $updateToAll = 0, $fulfillmentType = '')
     {
         $frm = new Form('frmOrderComments');
         $frm->addTextArea(Labels::getLabel('FRM_YOUR_COMMENTS', $this->siteLangId), 'comments');
@@ -3911,8 +3917,15 @@ class SellerController extends SellerBaseController
         $fld->requirements()->setRequired();
 
         $frm->addSelectBox(Labels::getLabel('FRM_NOTIFY_CUSTOMER', $this->siteLangId), 'customer_notified', applicationConstants::getYesNoArr($this->siteLangId), applicationConstants::YES, array(), Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirements()->setRequired();
-        if (array_key_exists('opship_tracking_number', $orderData) && (empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping') && $orderData['orderstatus_id'] != FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
-
+        
+        if (
+            array_key_exists('opship_tracking_number', $orderData) && 
+            (
+                empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping'
+            ) && 
+            $orderData['orderstatus_id'] != FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") &&
+            Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfillmentType
+        ) {
             $shippedBySeller = applicationConstants::NO;
             if (CommonHelper::canAvailShippingChargesBySeller($orderData['op_selprod_user_id'], $orderData['opshipping_by_seller_user_id'])) {
                 $shippedBySeller = applicationConstants::YES;
@@ -6256,7 +6269,7 @@ class SellerController extends SellerBaseController
         $opRow = $this->getCommentData([
             'ops.*', 'order_number', 'order_id', 'order_payment_status', 'order_pmethod_id', 'order_tax_charged', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'pm.plugin_code', 'IFNULL(pm_l.plugin_name, IFNULL(pm.plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_qty', 'op_commission_percentage', 'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone',
             'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_product_type',
-            'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'orderstatus_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'opshipping_by_seller_user_id'
+            'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'orderstatus_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'opshipping_by_seller_user_id', 'opshipping_fulfillment_type'
         ]);
         if ($opRow == false) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -6274,10 +6287,9 @@ class SellerController extends SellerBaseController
             'order_id' => $orderId,
             'op_status_id' => $opRow['op_status_id'],
             'tracking_number' => $opRow['opship_tracking_number'],
-
         ];
-
-        $frm = $this->getOrderCommentsForm($opRow, $this->processingStatuses, $updateToAll);
+        $fulfillmentType = $opRow['opshipping_fulfillment_type'];
+        $frm = $this->getOrderCommentsForm($opRow, $this->processingStatuses, $updateToAll, $fulfillmentType);
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('op', $opRow);
