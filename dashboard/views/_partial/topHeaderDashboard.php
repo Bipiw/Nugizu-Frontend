@@ -15,7 +15,9 @@
                     'AFFILIATE' => Labels::getLabel('NAV_AFFILIATE_DASHBOARD', $siteLangId),
                 ];
                 ?>
-                <span class="meta"><?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr[$activeTab]); ?></span>
+                <span class="meta">
+                    <?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr[$activeTab]); ?>
+                </span>
                 <?php echo $dashboardArr[$activeTab]; ?>
                 <i class="dropdown-toggle-custom-arrow"></i>
             </button>
@@ -25,7 +27,9 @@
                     <li class="dropdown-menu-item <?php echo ($activeTab == 'S') ? 'is-active' : ''; ?>">
                         <a class="dropdown-menu-link" href="<?php echo UrlHelper::generateUrl('Seller'); ?>">
                             <div class="meta-block">
-                                <span class="meta-img"><?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr['S']); ?></span>
+                                <span class="meta-img">
+                                    <?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr['S']); ?>
+                                </span>
                                 <?php echo $dashboardArr['S']; ?>
                             </div>
 
@@ -36,7 +40,9 @@
                     <li class="dropdown-menu-item <?php echo ($activeTab == 'B') ? 'is-active' : ''; ?>">
                         <a class="dropdown-menu-link" href="<?php echo UrlHelper::generateUrl('Buyer'); ?>">
                             <div class="meta-block">
-                                <span class="meta-img"><?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr['B']); ?></span>
+                                <span class="meta-img">
+                                    <?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr['B']); ?>
+                                </span>
                                 <?php echo $dashboardArr['B']; ?>
                             </div>
                         </a>
@@ -46,7 +52,9 @@
                     <li class="dropdown-menu-item <?php echo ($activeTab == 'Ad') ? 'is-active' : ''; ?>">
                         <a class="dropdown-menu-link" href="<?php echo UrlHelper::generateUrl('Advertiser'); ?>">
                             <div class="meta-block">
-                                <span class="meta-img"><?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr['Ad']); ?></span>
+                                <span class="meta-img">
+                                    <?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr['Ad']); ?>
+                                </span>
                                 <?php echo $dashboardArr['Ad']; ?>
                             </div>
                         </a>
@@ -55,8 +63,21 @@
             </ul>
         </div>
     <?php } ?>
-    <div class="header-icons-group">
 
+    <?php if (User::canViewDeliveryStaffTab()) { ?>
+        <label class="switch switch-sm switch-green" title="">
+            <input type="checkbox" data-old-status="<?php echo $isOnline; ?>" value="52" <?php echo $isOnline ? 'checked': '';?>>
+            <?php 
+            if ($isOnline) {
+                echo Labels::getLabel('LBL_ONLINE', $siteLangId); 
+            } else {
+                echo Labels::getLabel('LBL_OFFLINE', $siteLangId); 
+            }
+            ?>
+        </label>
+    <?php } ?>
+
+    <div class="header-icons-group">
         <button class="c-header-icon quick-search" data-bs-toggle="modal" data-bs-target="#search-main">
             <svg class="svg" width="20" height="20">
                 <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#icon-search">

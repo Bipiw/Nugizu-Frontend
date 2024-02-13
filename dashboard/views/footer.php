@@ -125,7 +125,7 @@ if (!$userActiveTab) {
 
 <?php $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
 if (!empty($mapApiKey)) { ?>
-    <script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&callback=loadMap"></script>
+    <script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places&callback=loadMap"></script>
 <?php } ?>
 
 <?php

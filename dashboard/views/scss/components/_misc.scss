@@ -1357,3 +1357,72 @@ mark,
     position: static;
   }
 }
+
+//.address-map
+.address-map {
+  background-color: $bg-gray;
+  position: relative;
+  flex: 1;
+  min-height: 620px;
+
+  .delivery-map {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.form-on-map {
+  $height: 52px;
+  @include bg-blur-white;
+  border: none;
+  border-radius: $radius;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  padding: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+
+  @include media-breakpoint-up(lg) {
+    // flex-flow: row wrap;
+    top: 4rem;
+  }
+
+  &-field {
+    flex: 1;
+    position: relative;
+    // max-width: 350px;
+  }
+
+  &-input {
+    background-color: #fff;
+    border-radius: $radius;
+    border: $border;
+    box-shadow: $shadow1;
+    font-size: 0.85rem;
+    font-weight: $font-weight-normal;
+    height: $height;
+    line-height: $height;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    padding-#{$end-direction}: 4rem;
+  }
+
+  .icn-detect {
+    background-color: transparent;
+    border: none;
+    color: $brand-color;
+    position: absolute;
+    top: 7px;
+    #{$end-direction}: 1rem;
+  }
+
+  .btn-locate {
+    height: $height;
+    line-height: $height;
+  }
+}

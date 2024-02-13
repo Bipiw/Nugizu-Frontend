@@ -2342,9 +2342,23 @@ class CommonHelper extends FatUtility
         return true;
     }
 
-    public static function getDeliveryRadius(int $term = self::IN_KILOMETERS): float
+    /**
+     * getDeliveryRadius
+     *
+     * @param  int $term //Default in KMS
+     * @return float
+     */
+    public static function getDeliveryRadius(int $term = self::IN_KILOMETERS, bool $adminRadiusOnly = false): float
     {
-        $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        $deliveryRadius = 0;
+        if (false == $adminRadiusOnly && UserAuthentication::isUserLogged()) {
+            $shippingUserConf = User::getShippingConf(UserAuthentication::getLoggedUserId());
+            $deliveryRadius = $shippingUserConf['suc_delivery_radius'] ?? 0;
+        }
+
+        if (0 == $deliveryRadius) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
         switch ($term) {
             case self::IN_METERS:
                 $deliveryRadius *= 1000;
