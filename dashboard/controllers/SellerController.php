@@ -1025,9 +1025,9 @@ class SellerController extends SellerBaseController
 
         $activatedTrackPlugin = (new Plugin())->getDefaultPluginData(Plugin::TYPE_SHIPMENT_TRACKING, ['plugin_id', 'plugin_code']);
         if (
-            $status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && 
-            empty($trackingNumber) && 
-            1 > $manualShipping && 
+            $status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") &&
+            empty($trackingNumber) &&
+            1 > $manualShipping &&
             false === $activatedTrackPlugin &&
             Shipping::FULFILMENT_INSTANT_DELIVERY != $orderDetail["opshipping_fulfillment_type"]
         ) {
@@ -3710,13 +3710,16 @@ class SellerController extends SellerBaseController
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
 
-            $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
-            $fld->requirements()->setInt();
-            $fld->requirements()->setPositive();
+            if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
+                $fld->requirements()->setInt();
+                $fld->requirements()->setPositive();
 
-            $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
-
-            $frm->addCheckBox(Labels::getLabel('FRM_BROADCAST_ORDERS', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $frm->addCheckBox(Labels::getLabel('FRM_BROADCAST_ORDERS', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            } else {
+                $frm->addHiddenField('', 'shop_ship_by_me', 0);
+            }
         }
 
         $pluginObj = new Plugin();
@@ -3917,12 +3920,11 @@ class SellerController extends SellerBaseController
         $fld->requirements()->setRequired();
 
         $frm->addSelectBox(Labels::getLabel('FRM_NOTIFY_CUSTOMER', $this->siteLangId), 'customer_notified', applicationConstants::getYesNoArr($this->siteLangId), applicationConstants::YES, array(), Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirements()->setRequired();
-        
+
         if (
-            array_key_exists('opship_tracking_number', $orderData) && 
-            (
-                empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping'
-            ) && 
+            array_key_exists('opship_tracking_number', $orderData) &&
+            (empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping'
+            ) &&
             $orderData['orderstatus_id'] != FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") &&
             Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfillmentType
         ) {
