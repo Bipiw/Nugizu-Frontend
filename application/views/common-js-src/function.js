@@ -803,7 +803,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
 	}
 
 	map = new google.maps.Map(document.getElementById(elementId), {
-		zoom: 12,
+		zoom: 15,
 		center: latlng,
 	});
 	geocoder = new google.maps.Geocoder();
