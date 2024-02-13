@@ -296,8 +296,8 @@ class OrdersController extends ListingBaseController
             $displayShippingUserForm = true;
         }
 
-
-        $frm = $this->getOrderCommentsForm($opRow, $processingStatuses);
+        $fulfillmentType = $opRow['opshipping_fulfillment_type'];
+        $frm = $this->getOrderCommentsForm($opRow, $processingStatuses, $fulfillmentType);
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('op', $opRow);
@@ -326,7 +326,7 @@ class OrdersController extends ListingBaseController
     }
 
 
-    private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [])
+    private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [], $fulfillmentType = '')
     {
         $frm = new Form('frmOrderComments');
         $frm->addTextArea(Labels::getLabel('FRM_YOUR_COMMENTS', $this->siteLangId), 'comments');
@@ -338,8 +338,15 @@ class OrdersController extends ListingBaseController
         $fld->requirements()->setRequired();
 
         $frm->addSelectBox(Labels::getLabel('FRM_NOTIFY_CUSTOMER', $this->siteLangId), 'customer_notified', applicationConstants::getYesNoArr($this->siteLangId), '', [], '')->requirements()->setRequired();
-        if (array_key_exists('opship_tracking_number', $orderData) && (empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping') && $orderData['orderstatus_id'] !=  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
-
+        if (
+            array_key_exists('opship_tracking_number', $orderData) && 
+            (
+                empty($orderData['opship_tracking_number']) || 
+                $orderData['opshipping_plugin_code'] == 'ShipStationShipping'
+            ) && 
+            $orderData['orderstatus_id'] !=  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") &&
+            Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfillmentType
+        ) {
             $shippedBySeller = applicationConstants::NO;
             if (CommonHelper::canAvailShippingChargesBySeller($orderData['op_selprod_user_id'], $orderData['opshipping_by_seller_user_id'])) {
                 $shippedBySeller = applicationConstants::YES;
@@ -980,7 +987,8 @@ class OrdersController extends ListingBaseController
             $processingStatuses = $orderObj->getAdminAllowedUpdateOrderStatuses(false, $orderDetail['op_product_type']);
         }
 
-        $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
+        $fulfillmentType = $orderDetail['opshipping_fulfillment_type'];
+        $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses, $fulfillmentType);
         if (1 == $shippedByPlugin) {
             $fld = $frm->getField('op_status_id');
             $fld->requirements()->removeOnChangerequirementUpdate(FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT), 'eq');
