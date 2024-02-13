@@ -51,6 +51,8 @@ class User extends MyAppModel
     public const DB_TBL_USR_COOKIES_PREFERENCES = 'tbl_user_cookies_preferences';
     public const DB_TBL_USR_COOKIES_PREFERENCES_PREFIX = 'ucp_';
 
+    public const DB_TBL_SHIPPING_USR_CONF = 'tbl_shipping_users_conf';
+
     public const USER_FIELD_TYPE_TEXT = 1;
     public const USER_FIELD_TYPE_TEXTAREA = 2;
     public const USER_FIELD_TYPE_FILE = 3;
@@ -3362,5 +3364,15 @@ class User extends MyAppModel
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
                 break;
         }
+    }
+
+    public static function getShippingConf(int $userId): array
+    {
+        $srch = new SearchBase(self::DB_TBL_SHIPPING_USR_CONF, 'suc');
+        $srch->doNotCalculateRecords();
+        $srch->addMultipleFields(['suc_delivery_radius', 'suc_online']);
+        $srch->addCondition('suc_user_id', '=', $userId);
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return is_array($row) ? $row : [];
     }
 }

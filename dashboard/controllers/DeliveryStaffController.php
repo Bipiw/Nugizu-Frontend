@@ -1,7 +1,6 @@
 <?php
 class DeliveryStaffController extends DeliveryStaffBaseController
 {
-    private $processingStatuses;
     public function __construct($action)
     {
         parent::__construct($action);
@@ -18,7 +17,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $frmSearch = $this->getOrderSearchForm($this->siteLangId);
         $this->set('frmSearch', $frmSearch);
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_ORDER_ID,_PRODUCT_NAME_OR_SHOP_NAME', $this->siteLangId));
-        $this->_template->render(true, true);
+        $this->_template->render();
     }
 
     public function orderSearchListing()
@@ -740,5 +739,51 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('displayLangTab', false);
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function getSettingsForm(): Form
+    {
+        $frm = new Form('frmSettings');
+        $frm->addTextBox(Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId), 'location_autocomplete');
+        $frm->addTextBox(Labels::getLabel('LBL_RADIUS_(KM)', $this->siteLangId), 'suc_delivery_radius');
+        $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
+        $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_UPDATE', $this->siteLangId));
+        return $frm;
+    }
+
+    public function settings()
+    {
+        $userLatLng = User::getAttributesById(UserAuthentication::getLoggedUserId(), ['user_lat', 'user_lng']);
+        $frm = $this->getSettingsForm();
+        $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()]);
+        $this->set('frm', $frm);
+        $this->set('userLatLng', $userLatLng);
+        $this->_template->render();
+    }
+
+    public function saveSettings()
+    {
+        $adminRadius = CommonHelper::getDeliveryRadius(adminRadiusOnly: true);
+        $deliveryRadius = FatApp::getPostedData('suc_delivery_radius', FatUtility::VAR_INT, $adminRadius);
+        if ($adminRadius > $deliveryRadius) {
+            $msg = Labels::getLabel('LBL_RADIUS_MUST_BE_GREATER_THAN_EQUAL_TO_ADMIN_RADIUS_{RADIUS}KMS', $this->siteLangId);
+            $msg = CommonHelper::replaceStringData($msg, ['{RADIUS}' => $adminRadius]);
+            LibHelper::exitWithError($msg, true);
+        }
+        $db = FatApp::getDb();
+
+        if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, ['suc_user_id' => UserAuthentication::getLoggedUserId(), 'suc_delivery_radius' => $deliveryRadius], false, [], ['suc_delivery_radius' => $deliveryRadius])) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+        
+        $whr = array('smt' => 'user_id = ?', 'vals' => [UserAuthentication::getLoggedUserId()]);
+        $lat = FatApp::getPostedData('user_lat', FatUtility::VAR_FLOAT, 0);
+        $lng = FatApp::getPostedData('user_lng', FatUtility::VAR_FLOAT, 0);
+        if (!$db->updateFromArray(User::DB_TBL, ['user_lat' => $lat, 'user_lng' => $lng], $whr)) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 }

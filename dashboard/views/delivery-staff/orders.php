@@ -1,5 +1,4 @@
-<?php
-defined('SYSTEM_INIT') or die('Invalid Usage.');
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $dateFromFld = $frmSearch->getField('date_from');
 $dateFromFld->setFieldTagAttribute('class', 'field--calender');

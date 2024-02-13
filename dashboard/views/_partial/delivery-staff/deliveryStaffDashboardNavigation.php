@@ -30,11 +30,13 @@ $action = strtolower($action);
                     <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?></span>
                 </a>
             </li>
-
+            <li class="menu-sub-item navItemJs">
+                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'deliveryStaff' && ($action == 'settings')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_SETTINGS", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('DeliveryStaff', 'Settings', [], CONF_WEBROOT_DASHBOARD); ?>">
+                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_DELIVERY_SETTINGS", $siteLangId); ?></span>
+                </a>
+            </li>
         </ul>
     </li>
-
-
     <li class="dashboard-menu-item dropdownJs">
         <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?> data-bs-toggle="collapse" data-bs-target="#nav-general" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">

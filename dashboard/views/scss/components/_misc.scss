@@ -28,8 +28,7 @@ h2,
 h3,
 h4,
 h5,
-h6 {
-}
+h6 {}
 
 p {
   margin: 0;
@@ -199,7 +198,7 @@ mark,
     position: relative;
     overflow: visible;
 
-    > img {
+    >img {
       width: inherit;
       height: inherit;
       border-radius: 50%;
@@ -827,7 +826,7 @@ mark,
     }
   }
 
-  > li {
+  >li {
     position: relative;
     margin-bottom: 2rem;
     padding: 0;
@@ -1133,6 +1132,7 @@ mark,
   // padding: 10px;
   // cursor: pointer;
   &:hover {
+
     // background-color: $bg-gray;
     .actions {
       // display: block;
@@ -1189,12 +1189,10 @@ mark,
 }
 
 .skeleton {
-  background: linear-gradient(
-      to right,
+  background: linear-gradient(to right,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 80%
-    ),
+      rgba(255, 255, 255, 0) 80%),
     lightgray;
   border-radius: 2px;
   height: 20px;
@@ -1210,12 +1208,10 @@ mark,
     top: 0;
     height: 100%;
     width: 150px;
-    background: linear-gradient(
-      to right,
-      transparent 0%,
-      #e8e8e8 50%,
-      transparent 100%
-    );
+    background: linear-gradient(to right,
+        transparent 0%,
+        #e8e8e8 50%,
+        transparent 100%);
     animation: load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 }
@@ -1249,8 +1245,7 @@ mark,
   display: flex;
   flex-flow: row wrap;
 
-  &-item {
-  }
+  &-item {}
 
   .txt {
     display: none;
@@ -1326,6 +1321,7 @@ mark,
   }
 
   &--white {
+
     &:before,
     &:after {
       background-color: #fff;
@@ -1355,5 +1351,80 @@ mark,
 .badge-wrap {
   .badges-wrap {
     position: static;
+  }
+}
+
+//.address-map
+.address-map {
+  background-color: $bg-gray;
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+
+  .delivery-map {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.form-on-map {
+  $height: 52px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+
+  @include media-breakpoint-up(lg) {
+    // flex-flow: row wrap;
+    top: 4rem;
+  }
+
+  &-group {
+    display: flex;
+    gap: 1rem;
+    flex: 1 1 100%;
+    position: relative;
+  }
+
+  &-field {
+    flex: 1;
+    position: relative;
+    // max-width: 350px;
+  }
+
+  &-input {
+    background-color: #fff;
+    border-radius: $radius;
+    border: $border;
+    box-shadow: $shadow1;
+    font-size: 0.85rem;
+    font-weight: $font-weight-normal;
+    height: $height;
+    line-height: $height;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    padding-#{$end-direction}: 4rem;
+  }
+
+  .icn-detect {
+    background-color: transparent;
+    border: none;
+    color: $brand-color;
+    position: absolute;
+    top: 7px;
+    #{$end-direction}: 1rem;
+  }
+
+  .btn-locate {
+    height: $height;
+    line-height: $height;
   }
 }
