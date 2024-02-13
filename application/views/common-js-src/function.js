@@ -803,7 +803,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
 	}
 
 	map = new google.maps.Map(document.getElementById(elementId), {
-		zoom: 15,
+		zoom: 10,
 		center: latlng,
 	});
 	geocoder = new google.maps.Geocoder();
@@ -838,7 +838,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
 					map.fitBounds(place.geometry.viewport);
 				} else {
 					map.setCenter(place.geometry.location);
-					map.setZoom(12);
+					map.setZoom(10);
 				}
 
 				marker.setPosition(place.geometry.location);
