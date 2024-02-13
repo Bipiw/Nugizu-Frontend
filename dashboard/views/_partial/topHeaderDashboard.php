@@ -66,8 +66,14 @@
 
     <?php if (User::canViewDeliveryStaffTab()) { ?>
         <label class="switch switch-sm switch-green" title="">
-            <input type="checkbox" data-old-status="1" value="52" checked="">
-            <?php echo Labels::getLabel('LBL_ONLINE', $siteLangId); ?>
+            <input type="checkbox" data-old-status="<?php echo $isOnline; ?>" value="52" <?php echo $isOnline ? 'checked': '';?>>
+            <?php 
+            if ($isOnline) {
+                echo Labels::getLabel('LBL_ONLINE', $siteLangId); 
+            } else {
+                echo Labels::getLabel('LBL_OFFLINE', $siteLangId); 
+            }
+            ?>
         </label>
     <?php } ?>
 

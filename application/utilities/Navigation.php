@@ -115,12 +115,21 @@ class Navigation
         } elseif (isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'])) {
             $activeTab = $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'];
         }
+
+        $isOnline = 0;
+        if ('D' == $activeTab && User::canViewDeliveryStaffTab()) {
+            $shippingUserConf = User::getShippingConf($userId);
+            $isOnline = $shippingUserConf['suc_online'] ?? 0;
+        }
+
+
         /*
         $shop = new Shop(0, $userId);
         $isShopActive = $shop->isActive();
         $template->set('shop_id', $shop_id);
         $template->set('isShopActive', $isShopActive);
         */
+        $template->set('isOnline', $isOnline);
         $template->set('userPrivilege', UserPrivilege::getInstance());
         $template->set('activeTab', $activeTab);
         $template->set('controllerName', $controllerName);
