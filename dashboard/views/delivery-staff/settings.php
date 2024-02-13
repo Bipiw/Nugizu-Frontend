@@ -22,6 +22,7 @@ $fld->htmlAfterField = '<button class="icn-detect" type="button" onclick="loadGe
                         </button>';
 
 $fld = $frm->getField('suc_delivery_radius');
+$fld->setFieldTagAttribute('class', 'radiusJs');
 $fld->developerTags['col'] = 3;
 ?>
 

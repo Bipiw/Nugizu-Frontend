@@ -770,9 +770,27 @@ function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
     });
 
     let radius = $('#' + elementId).data('radius');
+    if (0 < $('input.radiusJs').length && '' != $('input.radiusJs').val()) {
+        let inputRadius = parseInt($('input.radiusJs').val());
+        if (0 < inputRadius) {
+            /* Convert to Meter from Kilometer */
+            radius = (inputRadius * 1000);
+        }
+
+        $(document).on('change', 'input.radiusJs', function () {
+            let inputRadius = parseInt($(this).val());
+            if (0 < inputRadius) {
+                /* Convert to Meter from Kilometer */
+                radius = (inputRadius * 1000);
+                google.maps.event.trigger(map, 'zoom_changed');
+            }
+        });
+    }
     if ('undefined' != typeof radius && '' != radius) {
         google.maps.event.addListener(map, 'zoom_changed', function () {
-            radiusCircle.setMap(null);
+            if ('undefined' != typeof radiusCircle) {
+                radiusCircle.setMap(null);
+            }
             radiusCircle = new google.maps.Circle({
                 strokeColor: "#FF0000",
                 strokeOpacity: 0.8,
@@ -789,8 +807,8 @@ function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
     if (0 == lat && 0 == lng && '' != getAddressString()) {
         geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` }, true);
     } else {
-		geocodeAddress(geocoder, map, infowindow, { location: latlng });
-	}
+        geocodeAddress(geocoder, map, infowindow, { location: latlng });
+    }
 
     if (null != document.getElementById('postal_code')) {
         document.getElementById('postal_code').addEventListener('blur', function () {
@@ -860,6 +878,13 @@ function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly
             }
 
             let radius = $('#' + elementId).data('radius');
+            if (0 < $('input.radiusJs').length && '' != $('input.radiusJs').val()) {
+                let inputRadius = parseInt($('input.radiusJs').val());
+                if (0 < inputRadius) {
+                    /* Convert to Meter from Kilometer */
+                    radius = (inputRadius * 1000);
+                }
+            }
             if ('undefined' != typeof radius && '' != radius) {
                 google.maps.event.addListener(marker, "dragend", function () {
                     radiusCircle.setMap(null);
@@ -899,6 +924,13 @@ function geocodeSetData(results, elementId = 'map') {
     document.getElementById('lng').value = marker.getPosition().lng();
 
     let radius = $('#' + elementId).data('radius');
+    if (0 < $('input.radiusJs').length && '' != $('input.radiusJs').val()) {
+        let inputRadius = parseInt($('input.radiusJs').val());
+        if (0 < inputRadius) {
+            /* Convert to Meter from Kilometer */
+            radius = (inputRadius * 1000);
+        }
+    }
     if ('undefined' != typeof radius && '' != radius) {
         radiusCircle = new google.maps.Circle({
             strokeColor: "#FF0000",
@@ -912,7 +944,7 @@ function geocodeSetData(results, elementId = 'map') {
         });
     }
 
-	let syncLatLngOnly = $('#' + elementId).data('syncLatlngOnly');
+    let syncLatLngOnly = $('#' + elementId).data('syncLatlngOnly');
     if (results[0] && ('undefined' == typeof syncLatLngOnly || 0 == syncLatLngOnly)) {
         infowindow.setContent(results[0].formatted_address);
         infowindow.open(map, marker);
