@@ -42,9 +42,9 @@
         });
     };
 
-    attrLangForm = function (attrId, langId=0) {
+    attrLangForm = function (attrId, langId=0, autoFillLangData = 0) {
         var data = 'attrId=' + attrId + '&langId='+langId;
-        fcom.ajax(fcom.makeUrl('ProductCategories', 'attrLangForm'), data, function (res) {
+        fcom.ajax(fcom.makeUrl('ProductCategories', 'attrLangForm', [autoFillLangData]), data, function (res) {
             $('#attr_form').html(res);
             fcom.closeProcessing();
         });

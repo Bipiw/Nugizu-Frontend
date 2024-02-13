@@ -1057,7 +1057,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->_template->render(false, false);
     }
     
-    public function attrLangForm()
+    public function attrLangForm($autoFillLangData = 0)
     {
         $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
         $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
@@ -1075,6 +1075,18 @@ class ProductCategoriesController extends ListingBaseController
         }
         
         if ($attrId > 0) {
+            if (0 < $autoFillLangData) {
+                $translateLangobj = new TranslateLangData(AttributeGroup::DB_TBL_LANG);
+                if (false === $translateLangobj->updateTranslatedData($attrInfo['attr_attrgrp_id'], $this->siteLangId, $langId)) {
+                    FatUtility::dieWithError($translateLangobj->getError());
+                }
+
+                $translateLangobj = new TranslateLangData(AttrGroupAttribute::DB_TBL_LANG);
+                if (false === $translateLangobj->updateTranslatedData($attrId, $this->siteLangId, $langId)) {
+                    FatUtility::dieWithError($translateLangobj->getError());
+                }
+            }
+
             $attr = new AttrGroupAttribute($attrId);
             $attrData = $attr->getDetail();
             unset($attrData[$this->siteLangId]['attr_type']);
@@ -1086,6 +1098,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('langFrm', $frm);
         $this->set('attrId', $attrId);
         $this->set('langId', $langId);
+        $this->set('formLayout', Language::getLayoutDirection($langId));
         $this->_template->render(false, false);
     }
 

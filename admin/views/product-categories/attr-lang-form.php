@@ -3,7 +3,11 @@
 HtmlHelper::formatFormFields($langFrm);
 
 $langFrm->setFormTagAttribute('onsubmit', 'setupAttrLang($("#' . $langFrm->getFormTagAttribute('id') . '")[0]); return(false);');
-$langFrm->setFormTagAttribute('class', 'form modalFormJs');
+$langFrm->setFormTagAttribute('class', 'modal-body form form-edit modalFormJs');
+if (CommonHelper::getLayoutDirection() != $formLayout) {
+    $langFrm->addFormTagAttribute('class', "layout--" . $formLayout);
+    $langFrm->setFormTagAttribute('dir', $formLayout);
+}
 
 $fld = $langFrm->getField('attr_options[' . $langId . ']');
 if ($fld) {
@@ -12,8 +16,21 @@ if ($fld) {
 
 }
 
-$fld = $langFrm->getField('lang_id');
-$fld->setFieldTagAttribute('onChange', 'attrLangForm('.$attrId .', this.value)');
+$langFld = $langFrm->getField('lang_id');
+$langFld->setFieldTagAttribute('onChange', 'attrLangForm('.$attrId .', this.value)');
+
+if (!isset($langFld->htmlAfterField) || empty($langFld->htmlAfterField)) {
+    $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
+    if (!empty($translatorSubscriptionKey) && $langId != CommonHelper::getDefaultFormLangId()) {
+        $langFld->developerTags['fldWidthValues'] = ['d-flex', '', '', ''];
+        $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="attrLangForm(' . $attrId . ', ' . $langId . ', 1)" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $siteLangId) . '">
+                            <svg class="svg" width="18" height="18">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#icon-translate">
+                                </use>
+                            </svg>
+                        </a>';
+    }
+}
 
 HtmlHelper::formatFormFields($langFrm, 6);
 
