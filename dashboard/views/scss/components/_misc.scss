@@ -28,7 +28,8 @@ h2,
 h3,
 h4,
 h5,
-h6 {}
+h6 {
+}
 
 p {
   margin: 0;
@@ -198,7 +199,7 @@ mark,
     position: relative;
     overflow: visible;
 
-    >img {
+    > img {
       width: inherit;
       height: inherit;
       border-radius: 50%;
@@ -826,7 +827,7 @@ mark,
     }
   }
 
-  >li {
+  > li {
     position: relative;
     margin-bottom: 2rem;
     padding: 0;
@@ -1132,7 +1133,6 @@ mark,
   // padding: 10px;
   // cursor: pointer;
   &:hover {
-
     // background-color: $bg-gray;
     .actions {
       // display: block;
@@ -1189,10 +1189,12 @@ mark,
 }
 
 .skeleton {
-  background: linear-gradient(to right,
+  background: linear-gradient(
+      to right,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 80%),
+      rgba(255, 255, 255, 0) 80%
+    ),
     lightgray;
   border-radius: 2px;
   height: 20px;
@@ -1208,10 +1210,12 @@ mark,
     top: 0;
     height: 100%;
     width: 150px;
-    background: linear-gradient(to right,
-        transparent 0%,
-        #e8e8e8 50%,
-        transparent 100%);
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      #e8e8e8 50%,
+      transparent 100%
+    );
     animation: load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 }
@@ -1245,7 +1249,8 @@ mark,
   display: flex;
   flex-flow: row wrap;
 
-  &-item {}
+  &-item {
+  }
 
   .txt {
     display: none;
@@ -1321,7 +1326,6 @@ mark,
   }
 
   &--white {
-
     &:before,
     &:after {
       background-color: #fff;
@@ -1359,7 +1363,7 @@ mark,
   background-color: $bg-gray;
   position: relative;
   flex: 1;
-  min-height: 320px;
+  min-height: 620px;
 
   .delivery-map {
     position: absolute;
@@ -1369,9 +1373,9 @@ mark,
 
 .form-on-map {
   $height: 52px;
-  background-color: transparent;
+  @include bg-blur-white;
   border: none;
-  border-radius: 0;
+  border-radius: $radius;
   display: flex;
   flex-direction: column;
   position: absolute;
@@ -1379,19 +1383,13 @@ mark,
   top: 1rem;
   right: 1rem;
   left: 1rem;
-  max-width: 500px;
+  padding: 1rem;
+  max-width: 900px;
   margin: 0 auto;
 
   @include media-breakpoint-up(lg) {
     // flex-flow: row wrap;
     top: 4rem;
-  }
-
-  &-group {
-    display: flex;
-    gap: 1rem;
-    flex: 1 1 100%;
-    position: relative;
   }
 
   &-field {
