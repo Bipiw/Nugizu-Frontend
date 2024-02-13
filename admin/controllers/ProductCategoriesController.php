@@ -1152,7 +1152,7 @@ class ProductCategoriesController extends ListingBaseController
         $fldType = $frm->addSelectBox(Labels::getLabel('LBL_Field_type', $this->siteLangId), 'attr_type', $attrTypes, '', array(), '');
 
         $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $this->siteLangId . ']');
-        $fld->htmlAfterField = Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO', $this->siteLangId);
+        $fld->htmlAfterField = "<span class='form-text text-muted'>".Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO', $this->siteLangId)."</span>";
         $optionDataFldReqObj = new FormFieldRequirement('attr_options[' . $this->siteLangId . ']', Labels::getLabel('LBL_Option_Data', $this->siteLangId));
         $optionDataFldReqObj->setRequired(true);
 
@@ -1193,7 +1193,7 @@ class ProductCategoriesController extends ListingBaseController
 
         $frm->addTextBox(Labels::getLabel('LBL_Field_Name', $this->siteLangId), 'attr_name[' . $langId . ']');
         $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $langId . ']');
-        $fld->htmlAfterField = Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId);
+        $fld->htmlAfterField = "<span class='form-text text-muted'>".Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId)."</span>";
 
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $langId . ']');
         $frm->addTextBox(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $langId . ']');

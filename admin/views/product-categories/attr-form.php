@@ -15,7 +15,7 @@ $attrtypeFld->setFieldTagAttribute('id', 'attr-type-js');
 
 $fld = $frm->getField('auto_update_other_langs_data');
 if ($fld != null) {
-    if(!isset($fld->developerTags['colWidthValues'])){
+    if (!isset($fld->developerTags['colWidthValues'])) {
         $fld->developerTags['colWidthValues'] = [null, '12', null, null];
     }
     HtmlHelper::configureSwitchForCheckbox($fld);
