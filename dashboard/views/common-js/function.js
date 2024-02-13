@@ -749,7 +749,6 @@ function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
                     { latLng: marker.getPosition() },
                     function (results, status) {
                         if (status == google.maps.GeocoderStatus.OK) {
-                            console.log(results);
                             geocodeSetData(results);
                         }
                     }
