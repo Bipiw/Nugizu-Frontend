@@ -872,10 +872,10 @@ class GuestUserController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'forgotPasswordForm', [], CONF_WEBROOT_FRONTEND));
         }
 
-        if ($row['user_is_shipping_company'] == applicationConstants::YES) {
+        /* if ($row['user_is_shipping_company'] == applicationConstants::YES) {
             LibHelper::exitWithError(Labels::getLabel('ERR_SHIPPING_USER_ARE_NOT_ALLOWED_TO_PLACE_FORGOT_PASSWORD_REQUEST', $this->siteLangId), false, true);
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'forgotPasswordForm', [], CONF_WEBROOT_FRONTEND));
-        }
+        } */
 
         if (1 > $withPhone && $userAuthObj->checkUserPwdResetRequest($row['user_id'])) {
             LibHelper::exitWithError($userAuthObj->getError(), false, true);
