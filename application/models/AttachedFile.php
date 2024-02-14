@@ -518,7 +518,7 @@ class AttachedFile extends MyAppModel
         return $this->saveAttachment($fl, $fileType, $recordId, $recordSubid, $name, $displayOrder, $uniqueRecord, $lang_id, $screen, $aspectRatio);
     }
 
-    public static function displayWebpImage($imageName, $w, $h, $noImage = 'no_image.jpg', $uploadedFilePath = '', $resizeType = ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, $apply_watermark = false, $cache = true, $imageCompression = true)
+    public static function displayWebpImage($imageName, $w, $h, $noImage = 'no_image.jpg', $uploadedFilePath = '', $resizeType = ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, $apply_watermark = false, $cache = true, $imageCompression = false)
     {
         ob_end_clean();
         ini_set('memory_limit', '-1');
@@ -647,7 +647,7 @@ class AttachedFile extends MyAppModel
     }
 
     /* always call this function using image controller and pass relavant arguments. */
-    public static function displayImage($imageName, $w, $h, $noImage = 'no_image.jpg', $uploadedFilePath = '', $resizeType = ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, $apply_watermark = false, $cache = true, $imageCompression = true)
+    public static function displayImage($imageName, $w, $h, $noImage = 'no_image.jpg', $uploadedFilePath = '', $resizeType = ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, $apply_watermark = false, $cache = true, $imageCompression = false)
     {
 
         if (substr($imageName, 0, 5) == 'webp/') {
@@ -1237,7 +1237,7 @@ class AttachedFile extends MyAppModel
         if (empty($dateTime)) {
             return;
         }
-        
+
         $time = strtotime($dateTime);
         if (0 < $time) {
             return '?t=' . $time;
