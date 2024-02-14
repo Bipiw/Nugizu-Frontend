@@ -66,14 +66,16 @@
 
     <?php if (User::canViewDeliveryStaffTab()) { ?>
         <label class="switch switch-sm switch-green" title="">
-            <input type="checkbox" data-old-status="<?php echo $isOnline; ?>" value="52" <?php echo $isOnline ? 'checked': '';?>>
-            <?php 
-            if ($isOnline) {
-                echo Labels::getLabel('LBL_ONLINE', $siteLangId); 
-            } else {
-                echo Labels::getLabel('LBL_OFFLINE', $siteLangId); 
-            }
-            ?>
+            <input type="checkbox" class="onlineStatusJs" value="<?php echo $isOnline; ?>" <?php echo $isOnline ? 'checked' : ''; ?>>
+            <span class="onlineLblJs">
+                <?php
+                if ($isOnline) {
+                    echo Labels::getLabel('LBL_ONLINE', $siteLangId);
+                } else {
+                    echo Labels::getLabel('LBL_OFFLINE', $siteLangId);
+                }
+                ?>
+            </span>
         </label>
     <?php } ?>
 

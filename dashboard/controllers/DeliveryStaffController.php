@@ -873,4 +873,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
+
+    public function updateOnlineStaus()
+    {
+        $whr = array('smt' => 'suc_user_id = ?', 'vals' => [UserAuthentication::getLoggedUserId()]);
+        $db = FatApp::getDb();
+        if (!$db->updateFromArray(User::DB_TBL_SHIPPING_USR_CONF, ['suc_online' => FatApp::getPostedData('suc_online', FatUtility::VAR_INT, 0)], $whr)) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
 }

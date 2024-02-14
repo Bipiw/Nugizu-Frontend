@@ -127,7 +127,7 @@ foreach ($arrListing as $sn => $row) {
                         ];
                     }
 
-                    if (!$row['user_is_buyer']) {
+                    if (!$row['user_is_buyer'] && !$row['user_is_shipping_company']) {
                         $data['dropdownButtons']['otherButtons'][] = [
                             'attr' => [
                                 'href' => 'javascript:void(0)',

@@ -1270,6 +1270,16 @@ $(document).ready(function () {
             $(this).tooltip('hide');
         }, 100);
     });
+
+    $(document).on('change', '.onlineStatusJs', function () {
+        let isOnline = $(this).is(':checked') ? 1 : 0;
+        if (isOnline) {
+            $('.onlineLblJs').text(langLbl.online);
+        } else {
+            $('.onlineLblJs').text(langLbl.offline);
+        }
+        fcom.ajax(fcom.makeUrl("DeliveryStaff", "updateOnlineStaus"), "suc_online=" + isOnline, function () { });
+    });
 });
 $(document).on("change", "input[type='file']", fileSizeValidation);
 
