@@ -3,7 +3,9 @@
     <?php
     $arr_flds = array(
         'order_id' => Labels::getLabel('LBL_Order_ID_Date', $siteLangId),
-        'total' => Labels::getLabel('LBL_Total', $siteLangId),
+        'op_shop_name' => Labels::getLabel('LBL_SHOP', $siteLangId),
+        'totOrders' => Labels::getLabel('LBL_Items', $siteLangId),
+        'totalAmount' => Labels::getLabel('LBL_Total', $siteLangId),
         'action' => '',
     );
     $tableClass = '';
@@ -39,31 +41,16 @@
             $td = $tr->appendElement('td');
             switch ($key) {
                 case 'order_id':
-                    $txt = '<a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . $orderDetailUrl . '">';
-                    $txt .= $order['order_number'];
-                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']);
-                    $td->appendElement('plaintext', array(), $txt, true);
-                    break;              
-                case 'total':
-                    $txt = CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($order));
+                    $txt = $order['order_number'];
+                    $txt .= '<br/>' . FatDate::format($order['order_date_added']);
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
-                case 'action':
-                    $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                    $li = $ul->appendElement("li");
-                    $li->appendElement(
-                        'a',
-                        array(
-                            'href' => $orderDetailUrl, 'class' => '',
-                            'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
-                        ),
-                        '<svg class="svg" width="18" height="18">
-                            <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
-                            </use>
-                        </svg>',
-                        true
-                    );
+                case 'totalAmount':
+                    $totalAmount = $order['totalAmount'] + $order['totalCharges'];
+                    $txt = CommonHelper::displayMoneyFormat($totalAmount);
+                    $td->appendElement('plaintext', array(), $txt, true);
+                    break;
+                case 'action':                    
 
                     break;
                 default:

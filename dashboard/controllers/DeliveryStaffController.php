@@ -82,7 +82,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $srch->addGroupBy('os_shop_id');
         $srch->addFld('order_id');
-
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
@@ -90,25 +89,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
             array(
-                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'op_other_charges',
-                'totCombinedOrders as totOrders', 'op_selprod_id', 'op_selprod_title', 'op_product_name', 'op_id',  'op_unit_price',
-                'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_status_id', 'op_product_type',
+                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'sum(op_unit_price*op_qty) as totalAmount', 'sum(op_other_charges) as totalCharges', 'order_net_amount',
+                'totCombinedOrders as totOrders', 'op_selprod_id', 'op_shop_name', 'op_status_id', 'op_product_type',
                 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
-                'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
-                'op_selprod_cancellation_age', 'order_payment_status',
+                'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
             )
         );
-
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $oObj = new Orders();
-        foreach ($orders as &$order) {
-            $charges = $oObj->getOrderProductChargesArr($order['op_id'], MOBILE_APP_API_CALL);
-            $order['charges'] = $charges;
-            $order['orderstatus_color_code'] = applicationConstants::getClassColor((int)$order['orderstatus_color_class']);
-            $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
-        }
         $this->set('orders', $orders);
         $this->set('postedData', $post);
         $this->set('classArr', applicationConstants::getClassArr());
@@ -923,7 +912,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function settings()
     {
-        $userLatLng = User::getAttributesById(UserAuthentication::getLoggedUserId(), ['user_lat', 'user_lng']);
+        $userLatLng = User::getAttributesById($this->userId, ['user_lat', 'user_lng']);
         $frm = $this->getSettingsForm();
         $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()]);
         $this->set('frm', $frm);
@@ -942,11 +931,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
         $db = FatApp::getDb();
 
-        if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, ['suc_user_id' => UserAuthentication::getLoggedUserId(), 'suc_delivery_radius' => $deliveryRadius], false, [], ['suc_delivery_radius' => $deliveryRadius])) {
+        if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, ['suc_user_id' => $this->userId, 'suc_delivery_radius' => $deliveryRadius], false, [], ['suc_delivery_radius' => $deliveryRadius])) {
             LibHelper::exitWithError($db->getError(), true);
         }
 
-        $whr = array('smt' => 'user_id = ?', 'vals' => [UserAuthentication::getLoggedUserId()]);
+        $whr = array('smt' => 'user_id = ?', 'vals' => [$this->userId]);
         $lat = FatApp::getPostedData('user_lat', FatUtility::VAR_FLOAT, 0);
         $lng = FatApp::getPostedData('user_lng', FatUtility::VAR_FLOAT, 0);
         if (!$db->updateFromArray(User::DB_TBL, ['user_lat' => $lat, 'user_lng' => $lng], $whr)) {
@@ -958,12 +947,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function updateOnlineStaus()
     {
-        $whr = array('smt' => 'suc_user_id = ?', 'vals' => [UserAuthentication::getLoggedUserId()]);
         $db = FatApp::getDb();
-        if (!$db->updateFromArray(User::DB_TBL_SHIPPING_USR_CONF, ['suc_online' => FatApp::getPostedData('suc_online', FatUtility::VAR_INT, 0)], $whr)) {
+        $data = ['suc_user_id' => $this->userId, 'suc_online' => FatApp::getPostedData('suc_online', FatUtility::VAR_INT, 0)];
+        if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, false, [], $data)) {
             LibHelper::exitWithError($db->getError(), true);
         }
-
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 }

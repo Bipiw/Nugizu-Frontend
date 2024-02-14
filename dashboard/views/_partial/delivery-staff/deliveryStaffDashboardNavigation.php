@@ -7,7 +7,6 @@ $action = strtolower($action);
 ?>
 
 <ul class="dashboard-menu <?php echo $quickSearchUlClass; ?>">
-
     <li class="dashboard-menu-item dropdownJs">
         <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?> data-bs-toggle="collapse" data-bs-target="#nav-orders" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
