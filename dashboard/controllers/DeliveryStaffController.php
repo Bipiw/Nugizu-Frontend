@@ -12,6 +12,116 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->_template->render();
     }
 
+    public function newOrders()
+    {
+        $frmSearch = $this->getOrderSearchForm($this->siteLangId);
+        $this->set('frmSearch', $frmSearch);
+        $this->_template->render(true, true);
+    }
+
+    public function newOrderSearchListing()
+    {
+        $frm = $this->getOrderSearchForm($this->siteLangId);
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 : FatUtility::int($post['page']);
+        $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
+
+        $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
+        $ocSrch->doNotCalculateRecords();
+        $ocSrch->doNotLimitRecords();
+        $ocSrch->addMultipleFields(array('opcharge_op_id', 'sum(opcharge_amount) as op_other_charges'));
+        $ocSrch->addGroupBy('opc.opcharge_op_id');
+        $qryOtherCharges = $ocSrch->getQuery();
+
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->addCountsOfOrderedShopProducts();
+        $srch->joinShippingCharges();
+        $srch->joinShippingUsers();
+        $srch->joinOrderShop();
+        $srch->joinOrderProductSpecifics();
+        $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
+        $srch->joinTable(
+            OrderReturnRequest::DB_TBL,
+            'LEFT OUTER JOIN',
+            'orr.orrequest_op_id = op.op_id',
+            'orr'
+        );
+        $srch->joinTable(
+            OrderCancelRequest::DB_TBL,
+            'LEFT OUTER JOIN',
+            'ocr.ocrequest_op_id = op.op_id',
+            'ocr'
+        );
+        $srch->joinSellerProducts();
+        $srch->joinPaymentMethod();
+        if ($this->userParentId) {
+            $srch->addCondition('op_selprod_user_id', '=', $this->userParentId);
+        }
+        $srch->addCondition('opshipping_fulfillment_type', '=', Shipping::FULFILMENT_INSTANT_DELIVERY);
+        $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        $srch->addDirectCondition('optsu_user_id is NULL');
+        $srch->addDirectCondition('orrequest_id is NULL');
+        $srch->addDirectCondition('ocrequest_op_id is NULL');
+        $srch->addDirectCondition("(((plugin_code = 'CashOnDelivery' or plugin_code = 'PayAtStore') and order_payment_status = 0) or order_payment_status = 1)");
+
+        $keyword = FatApp::getPostedData('keyword', null, '');
+        if (!empty($keyword)) {
+            $srch->joinOrderUser();
+            $srch->addKeywordSearch($keyword);
+        }
+
+        $dateFrom = FatApp::getPostedData('date_from', null, '');
+        if (!empty($dateFrom)) {
+            $srch->addDateFromCondition($dateFrom);
+        }
+
+        $dateTo = FatApp::getPostedData('date_to', null, '');
+        if (!empty($dateTo)) {
+            $srch->addDateToCondition($dateTo);
+        }
+
+        $srch->addGroupBy('os_shop_id');
+        $srch->addFld('order_id');
+
+        $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
+        $srch->doNotCalculateRecords();
+        $srch->addOrder("op_id", "DESC");
+        $srch->setPageNumber($page);
+        $srch->setPageSize($pagesize);
+        $srch->addMultipleFields(
+            array(
+                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'op_other_charges',
+                'totCombinedOrders as totOrders', 'op_selprod_id', 'op_selprod_title', 'op_product_name', 'op_id',  'op_unit_price',
+                'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_status_id', 'op_product_type',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
+                'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
+                'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
+                'op_selprod_cancellation_age', 'order_payment_status',
+                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
+            )
+        );
+
+        $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $oObj = new Orders();
+        foreach ($orders as &$order) {
+            $charges = $oObj->getOrderProductChargesArr($order['op_id'], MOBILE_APP_API_CALL);
+            $order['charges'] = $charges;
+            $order['orderstatus_color_code'] = applicationConstants::getClassColor((int)$order['orderstatus_color_class']);
+            $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
+        }
+        $this->set('orders', $orders);
+        $this->set('postedData', $post);
+        $this->set('classArr', applicationConstants::getClassArr());
+
+        if (true === MOBILE_APP_API_CALL) {
+            $orderStatuses = Orders::getOrderProductStatusArr($this->siteLangId, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")), 0, 0, false);
+            $this->set('orderStatuses', $orderStatuses);
+            $this->_template->render();
+        }
+        $this->_template->render(false, false);
+    }
+
+
     public function orders()
     {
         $frmSearch = $this->getOrderSearchForm($this->siteLangId);
@@ -101,46 +211,19 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
             array(
-                'order_number',
-                'order_id',
-                'order_user_id',
-                'order_date_added',
-                'order_net_amount',
-                'op_invoice_number',
-                'totCombinedOrders as totOrders',
-                'op_selprod_id',
-                'op_selprod_title',
-                'op_product_name',
-                'op_id',
-                'op_other_charges',
-                'op_unit_price',
-                'op_qty',
-                'op_selprod_options',
-                'op_brand_name',
-                'op_shop_name',
-                'op_status_id',
-                'op_product_type',
-                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
-                'orderstatus_color_class',
-                'order_pmethod_id',
-                'order_status',
-                'plugin_name',
-                'IFNULL(orrequest_id, 0) as return_request',
-                'IFNULL(ocrequest_id, 0) as cancel_request',
-                'op_selprod_return_age',
-                'op_selprod_cancellation_age',
-                'order_payment_status',
-                'order_deleted',
-                'plugin_code',
-                'opshipping_fulfillment_type',
-                'op_rounding_off',
-                'selprod_product_id',
-                'orderstatus_id',
-                'os_invoice_number'
+                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'op_other_charges',
+                'totCombinedOrders as totOrders', 'op_selprod_id', 'op_selprod_title', 'op_product_name', 'op_id', 'op_unit_price',
+                'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_status_id', 'op_product_type',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
+                'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
+                'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
+                'op_selprod_cancellation_age', 'order_payment_status',
+                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
             )
         );
 
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
+
         $oObj = new Orders();
         foreach ($orders as &$order) {
             $charges = $oObj->getOrderProductChargesArr($order['op_id'], MOBILE_APP_API_CALL);
@@ -873,7 +956,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
-
+    
     public function updateOnlineStaus()
     {
         $whr = array('smt' => 'suc_user_id = ?', 'vals' => [UserAuthentication::getLoggedUserId()]);
