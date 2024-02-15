@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-
+$selectorClass = $selectorClass ?? '';
 $href = UrlHelper::generateUrl('category', 'view', array($link['prodcat_id']));
 $childHtml = '';
 if (0 < count($link['children'])) {
-    $childHtml = $this->includeTemplate('_partial/navigation/mobile-nav-item-cat-level.php', ['prodcatId' => $link['prodcat_id'], 'level' => 2, 'children' => $link['children']], false, true);;
+    $childHtml = $this->includeTemplate('_partial/navigation/mobile-nav-item-cat-level.php', ['prodcatId' => $link['prodcat_id'], 'level' => 2, 'children' => $link['children'], 'selectorClass' => $selectorClass], false, true);
 }
 $caption = $link['prodcat_name'];
 ?>
@@ -12,19 +12,16 @@ $caption = $link['prodcat_name'];
     <span class="grouping-section groupingSectionJs">
         <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>"><?php echo $caption; ?></a>
         <?php if (0 < count($link['children'])) { ?>
-        <button class="grouping-arrow collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navCatItem-<?php echo $link['prodcat_id']; ?>" aria-expanded="false"
-            aria-controls="navCatItem-<?php echo $link['prodcat_id']; ?>">
-            <?php if (0 < count($link['children'])) { ?>
-
-            <?php } ?>
-        </button>
+            <button class="grouping-arrow dropdown-toggle-custom collapseBtnJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<?php echo $selectorClass; ?>navCatItem-<?php echo $link['prodcat_id']; ?>" aria-expanded="false" aria-controls="<?php echo $selectorClass; ?>navCatItem-<?php echo $link['prodcat_id']; ?>">
+                <?php if (0 < count($link['children'])) { ?>
+                    <i class="grouping-arrow-icon dropdown-toggle-custom-arrow"></i>
+                <?php } ?>
+            </button>
         <?php } ?>
     </span>
     <?php if (0 < count($link['children'])) { ?>
-    <div class="collapse collapseJs" id="navCatItem-<?php echo $link['prodcat_id']; ?>" aria-labelledby=""
-        data-bs-parent="#sidebarNavLinks">
-        <?php echo $childHtml; ?>
-    </div>
+        <div class="collapse collapseJs" id="<?php echo $selectorClass; ?>navCatItem-<?php echo $link['prodcat_id']; ?>" aria-labelledby="" data-bs-parent="#sidebarNavLinks">
+            <?php echo $childHtml; ?>
+        </div>
     <?php } ?>
 </li>

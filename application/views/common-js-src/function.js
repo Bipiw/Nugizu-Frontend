@@ -1406,24 +1406,23 @@ function openMobileMenu() {
 }
 
 function markCatLinkActive() {
-	var uri = window.location.pathname.replace(/^\/|\/$/g, "");
-	$(".sidebarNavLinksJs").each(function () {
-		$(this)
-			.find(".groupingLinkJs")
-			.each(function () {
-				var attr = $(this).attr("href");
-				var href = "";
-				if (typeof attr !== "undefined" && attr !== false) {
-					var href = attr.replace(/^\/|\/$/g, "");
-				}
+    var uri = window.location.pathname.replace(/^\/|\/$/g, "");
+    $(".sidebarNavLinksJs").each(function () {
+        $(this).find(".groupingLinkJs").each(function () {
+            var attr = $(this).attr("href");
+            var href = '';
+            if (typeof attr !== 'undefined' && attr !== false) {
+                var href = attr.replace(/^\/|\/$/g, "");
+            }
 
-				if (uri == href) {
-					$(this).parent().addClass("active");
-					if (0 < $(this).siblings().length) {
-						$(this).parent().siblings(".collapseJs").addClass("show");
-					}
-					$(this).parents(".collapseJs").addClass("show");
-				}
-			});
-	});
+            if (uri == href) {
+                $(this).parent().addClass('active');
+                $(this).siblings('.collapseBtnJs').attr('aria-expanded', 'true');
+                if (0 < $(this).siblings().length) {
+                    $(this).parent().siblings('.collapseJs').addClass('show');
+                }
+                $(this).parents('.collapseJs').addClass('show');
+            }
+        });
+    });
 }

@@ -55,8 +55,7 @@ h2,
 h3,
 h4,
 h5,
-h6 {
-}
+h6 {}
 
 p {
   margin: 0;
@@ -189,7 +188,7 @@ mark,
 .-inline-link {
   text-decoration: underline;
   font-size: 0.9em;
-  color: $brand-color !important;
+  color: $brand-color  !important;
 }
 
 .gap {
@@ -373,6 +372,7 @@ mark,
   }
 
   &--white {
+
     &:before,
     &:after {
       background-color: #fff;
@@ -629,12 +629,10 @@ mark,
 // }
 
 .skeleton {
-  background: linear-gradient(
-      to right,
+  background: linear-gradient(to right,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 80%
-    ),
+      rgba(255, 255, 255, 0) 80%),
     lightgray;
   border-radius: 2px;
   height: 10px;
@@ -650,12 +648,10 @@ mark,
     top: 0;
     height: 100%;
     width: 150px;
-    background: linear-gradient(
-      to right,
-      transparent 0%,
-      #e8e8e8 50%,
-      transparent 100%
-    );
+    background: linear-gradient(to right,
+        transparent 0%,
+        #e8e8e8 50%,
+        transparent 100%);
     animation: load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 }
@@ -704,13 +700,13 @@ mark,
   font-family: inherit;
   box-shadow: $shadow1;
   z-index: 1040;
-  border: $border !important;
+  border: $border  !important;
   border-radius: 4px;
 
   .pac-item {
     cursor: pointer;
     padding: 8px 10px;
-    border-top: $border !important;
+    border-top: $border  !important;
   }
 
   .pac-icon {
@@ -741,6 +737,7 @@ mark,
   display: flex;
   flex-direction: column;
   font-size: 0.75rem;
+
   li {
     padding-bottom: 8px;
     transition: all 0.2s ease-in-out;
@@ -749,6 +746,7 @@ mark,
       display: block;
       position: relative;
       transition: all 0.2s linear;
+
       &:before {
         visibility: hidden;
         opacity: 0;
@@ -789,40 +787,50 @@ mark,
     align-items: center;
     gap: 1rem;
     margin-bottom: 2rem;
+
     .logo {
       //display: inline-block;
     }
+
     .h2 {
       font-size: 1.6rem;
       font-weight: $font-weight-bold;
     }
   }
+
   .map-wrap {
     &:has(.map-start) {
       border: $border;
       border-radius: $radius;
       display: grid;
+
       @include media-breakpoint-up(lg) {
         grid-template-columns: 2fr 1fr;
       }
+
       .map-end {
         max-width: none;
         margin: 0;
+
         @include media-breakpoint-up(lg) {
           border-#{$start-direction}: $border;
         }
       }
     }
+
     .title {
       font-size: 1rem;
       margin: 1rem 0;
     }
+
     .map-start {
       display: flex;
       flex-direction: column;
+
       .title {
         padding-#{$start-direction}: 1.5rem;
       }
+
       .address-map {
         background-color: $bg-gray;
         position: relative;
@@ -835,6 +843,7 @@ mark,
         }
       }
     }
+
     .map-end {
       max-width: 500px;
       margin: 0 auto;
