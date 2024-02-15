@@ -340,7 +340,8 @@ function addHours(datetime, hours) {
     datetime.setTime(datetime.getTime() + hours * 60 * 60 * 1000);
     return datetime.toLocaleTimeString([], {
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        hour12: false
     });
 }
 
