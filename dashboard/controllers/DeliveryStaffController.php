@@ -914,7 +914,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
     {
         $userLatLng = User::getAttributesById($this->userId, ['user_lat', 'user_lng']);
         $frm = $this->getSettingsForm();
-        $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()]);
+        $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()] + $userLatLng);
         $this->set('frm', $frm);
         $this->set('userLatLng', $userLatLng);
         $this->_template->render();
@@ -938,8 +938,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $whr = array('smt' => 'user_id = ?', 'vals' => [$this->userId]);
         $lat = FatApp::getPostedData('user_lat', FatUtility::VAR_FLOAT, 0);
         $lng = FatApp::getPostedData('user_lng', FatUtility::VAR_FLOAT, 0);
-        if (!$db->updateFromArray(User::DB_TBL, ['user_lat' => $lat, 'user_lng' => $lng], $whr)) {
-            LibHelper::exitWithError($db->getError(), true);
+        if (!empty($lat) && !empty($lng)) {
+            if (!$db->updateFromArray(User::DB_TBL, ['user_lat' => $lat, 'user_lng' => $lng], $whr)) {
+                LibHelper::exitWithError($db->getError(), true);
+            }
         }
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));

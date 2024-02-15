@@ -50,10 +50,6 @@ $fld->developerTags['col'] = 3;
                     </div>
                 </div>
                 <script>
-                    /* $(document).ready(function() {
-                                            setTimeout(() => {
-                                            }, 1000);
-                                        }); */
                     $(window).on('load', function () {
                         initMap("<?php echo $userLatLng['user_lat']; ?>", "<?php echo $userLatLng['user_lng']; ?>");
                     });
