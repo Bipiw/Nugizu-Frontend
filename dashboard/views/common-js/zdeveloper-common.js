@@ -1,7 +1,7 @@
 $(window).on("load", function () {
     setTimeout(function () {
         $("body").addClass("loaded");
-        stylePhoneNumberFld(".phone-js");
+        stylePhoneNumberFld(".phoneJs");
     }, 1000);
 
     if (
@@ -1168,7 +1168,9 @@ $(document).ready(function () {
     });
 });
 $(document).ajaxComplete(function () {
-    stylePhoneNumberFld(".phone-js");
+    /* Format Phone Number */
+    stylePhoneNumberFld(".phoneJs");
+
     new ScrollHint(".js-scrollable:not(.scroll-hint)", {
         i18n: {
             scrollable: langLbl.scrollable,

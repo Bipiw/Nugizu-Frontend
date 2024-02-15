@@ -6,7 +6,7 @@ $frm->setFormTagAttribute('class', 'form modalFormJs');
 $frm->setFormTagAttribute('data-onclear', "addUserForm(" . $userId . ")");
 
 $phoneFld = $frm->getField('user_phone');
-$phoneFld->setFieldTagAttribute('class', 'phone-js ltr-right');
+$phoneFld->setFieldTagAttribute('class', 'phoneJs ltr-right');
 $phoneFld->setFieldTagAttribute('placeholder', ValidateElement::PHONE_NO_FORMAT);
 $phoneFld->setFieldTagAttribute('maxlength', ValidateElement::PHONE_NO_LENGTH);
 $countryFld = $frm->getField('user_country_id');

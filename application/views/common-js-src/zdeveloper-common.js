@@ -1,7 +1,7 @@
 $(window).on("load", function () {
     setTimeout(function () {
         $("body").addClass("loaded");
-        stylePhoneNumberFld(".phone-js");
+        stylePhoneNumberFld(".phoneJs");
     }, 1000);
 
     if (
@@ -1731,7 +1731,7 @@ $(function () {
 });
 
 $(document).ajaxComplete(function () {
-    stylePhoneNumberFld(".phone-js");
+    stylePhoneNumberFld(".phoneJs");
     if (0 < $("#facebox").length) {
         if ($("#facebox").is(":visible")) {
             $("html").addClass("pop-on");
