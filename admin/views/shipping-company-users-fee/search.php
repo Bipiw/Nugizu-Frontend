@@ -15,8 +15,7 @@ foreach ($arrListing as $sn => $row) {
         $td = $tr->appendElement('td', $tdAttr);
         switch ($key) {
             case 'select_all':
-                if(1 == $row['suserfee_id']) {
-                    
+                if (1 == $row['suserfee_id']) {
                 } else {
                     $td->appendElement('plaintext', $tdAttr, '<label class="checkbox"><input class="selectItemJs" type="checkbox" name="record_ids[]" value=' . $row['suserfee_id'] . '><i class="input-helper"></i></label>', true);
                 }
@@ -25,12 +24,12 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
             case 'user_name':
-                    if(1 == $row['suserfee_id']) {
-                        $txt = Labels::getLabel('LBL_Global_Fee_(Default)', $siteLangId);
-                    } else {
-                        $txt = $row['user_name'];
-                    }
-                    $td->appendElement('plaintext', array(), $txt, true);
+                if (1 == $row['suserfee_id']) {
+                    $txt = Labels::getLabel('LBL_Global_Fee_(Default)', $siteLangId);
+                } else {
+                    $txt = $row['user_name'];
+                }
+                $td->appendElement('plaintext', array(), $txt, true);
                 break;
             case 'credential_active':
                 $statusAct = ($canEdit) ? 'updateStatus(event, this, ' . $row['suserfee_id'] . ', ' . ((int) !$row[$key]) . ')' : 'return false;';
@@ -56,7 +55,9 @@ foreach ($arrListing as $sn => $row) {
                     $data['editButton'] = [
                         'onclick' => "editRecord(" . $row['suserfee_id'] . ", false, 'modal-dialog-vertical')"
                     ];
-                    $data['deleteButton'] = [];
+                    if (1 < $row['suserfee_id']) {
+                        $data['deleteButton'] = [];
+                    }
                 }
                 $actionItems = $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false, true);
                 $td->appendElement('plaintext', $tdAttr, $actionItems, true);
@@ -69,7 +70,7 @@ foreach ($arrListing as $sn => $row) {
     $serialNo++;
 }
 
-include (CONF_THEME_PATH . '_partial/listing/no-record-found.php');
+include(CONF_THEME_PATH . '_partial/listing/no-record-found.php');
 
 if ($printData) {
     echo $tbody->getHtml();
