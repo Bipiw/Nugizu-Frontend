@@ -1,5 +1,4 @@
-<?php
-defined('SYSTEM_INIT') or die('Invalid Usage.');
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 HtmlHelper::formatFormFields($shopFrm, 4);
 $shopFrm->setFormTagAttribute('onsubmit', 'setupShop(this); return(false);');
 $shopFrm->setFormTagAttribute('class', 'form form--horizontal');
@@ -42,14 +41,35 @@ $fld->addFieldTagAttribute('maxlength', Shop::GOVT_INFO_LEN);
 $fld = $shopFrm->getField('shop_ship_by_me');
 if ($fld != null) {
     HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->setWrapperAttribute('class', 'shipByShopJs');
     $fld->developerTags['noCaptionTag'] = true;
     $fld->developerTags['colWidthValues'] = [null, '4', null, null];
 }
 $fld = $shopFrm->getField('shop_order_broadcasting');
 if ($fld != null) {
     HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->setWrapperAttribute('class', 'orderBroadCastingJs');
     $fld->developerTags['noCaptionTag'] = true;
     $fld->developerTags['colWidthValues'] = [null, '4', null, null];
+}
+
+$fld = $shopFrm->getField('shop_use_manual_shipping_rates');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'manualShippingRatesJs');
+}
+
+$fld = $shopFrm->getField('shop_fulfillment_type');
+if ($fld != null) {
+    $fld->setFieldTagAttribute('class', 'fulfillmentTypeJs');
+}
+
+$fld = $shopFrm->getField('shop_delivery_radius');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'deliveryRadiusJs');
+}
+$fld = $shopFrm->getField('shop_instant_delivery');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'instantDeliveryJs');
 }
 ?>
 <div class="card-body ">

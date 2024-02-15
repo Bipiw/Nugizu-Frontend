@@ -40,6 +40,16 @@ $(document).on("change", ".state", function () {
     $(this).removeAttr("disabled");
 });
 
+$(document).on("change", ".fulfillmentTypeJs", function () {
+    let shipElements = $('.shipByShopJs, .orderBroadCastingJs, .manualShippingRatesJs, .deliveryRadiusJs, .instantDeliveryJs');
+    /* Pickup only */
+    if (1 == $(this).val()) {
+        shipElements.hide();
+    } else {
+        shipElements.show();
+    }
+});
+
 (function () {
     var runningAjaxReq = false;
     var dv = '#shopFormBlock';
