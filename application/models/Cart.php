@@ -8,6 +8,7 @@ class Cart extends FatModel
     private $shippingService;
     private $cartCache;
     private $valdateCheckoutType;
+    private bool $validateDeliveryType = true;
     private $fulfilmentType = 0;
     private $includeTax = true;
     private $pageType = 0;
@@ -537,7 +538,8 @@ class Cart extends FatModel
                     $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
                     if (
                         Shipping::FULFILMENT_SHIP == $fulfilmentType &&
-                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType
+                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType &&
+                        $this->validateDeliveryType
                     ) {
                         unset($this->products[$key]);
                         continue;
@@ -545,9 +547,11 @@ class Cart extends FatModel
 
                     if (
                         Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
-                        ($deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
+                        (
+                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
-                        )
+                        ) &&
+                        $this->validateDeliveryType
                     ) {
                         unset($this->products[$key]);
                         continue;
@@ -2343,6 +2347,11 @@ class Cart extends FatModel
     public function invalidateCheckoutType()
     {
         $this->valdateCheckoutType = false;
+    }
+
+    public function validateDeliveryType(bool $flag = true)
+    {
+        $this->validateDeliveryType = $flag;
     }
 
     public function excludeTax()

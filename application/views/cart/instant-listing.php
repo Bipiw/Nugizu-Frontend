@@ -247,8 +247,8 @@ $pickupItemsCount = count($pickupItems);
                                                 <?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>
                                             </button>
                                         <?php } else { ?>
-                                            <button class="btn btn-link favourite wishListLink-Js is-active" data-id="<?php echo $product['selprod_id']; ?>" onClick="viewWishList(<?php echo $product['selprod_id']; ?>,this,event);" title="<?php echo Labels::getLabel('LBL_Remove_product_from_your_wishlist', $siteLangId); ?>">
-                                                <?php echo Labels::getLabel('LBL_Remove_product_from_your_wishlist', $siteLangId); ?>
+                                            <button class="btn btn-link favourite wishListLink-Js is-active" data-id="<?php echo $product['selprod_id']; ?>" onClick="viewWishList(<?php echo $product['selprod_id']; ?>,this,event);" title="<?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>">
+                                                <?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>
                                             </button>
                                     <?php }
                                     } ?>
