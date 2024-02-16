@@ -396,10 +396,33 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $orderProductStatusArr = [];
         if (true === $primaryOrderDisplay) {
-            $orderObj = new Orders($childOrderDetail['order_id']);
-            $processingStatuses = $orderObj->getDeliveryBoyAllowedOrderStatues();
+            if ($childOrderDetail['plugin_code'] == 'CashOnDelivery') {
+                $opTimeLineStatus = $orderObj->getAdminAllowedUpdateOrderStatuses(true, $childOrderDetail['op_product_type']);
+            } else if ($childOrderDetail['plugin_code'] == 'PayAtStore') {
+                $opTimeLineStatus = $orderObj->getAdminAllowedUpdateOrderStatuses(false, $childOrderDetail['op_product_type'], true);
+            } else {
+                $opTimeLineStatus = $orderObj->getAdminAllowedUpdateOrderStatuses(false, $childOrderDetail['op_product_type']);
+            }
 
-            $orderProductStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $processingStatuses);
+            if ($childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
+                $opTimeLineStatus = array_diff($opTimeLineStatus, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
+            } else {
+                $opTimeLineStatus = array_diff($opTimeLineStatus, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
+            }
+
+            if ($childOrderDetail['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+                $opTimeLineStatus = array_diff($opTimeLineStatus, [FatApp::getConfig("CONF_DEFAULT_APPROVED_ORDER_STATUS")]);
+            }
+
+            if (FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS") == $childOrderDetail['orderstatus_id'] || FatApp::getConfig("CONF_RETURN_REQUEST_ORDER_STATUS") == $childOrderDetail['orderstatus_id']) {
+                $opTimeLineStatus[] = $childOrderDetail['orderstatus_id'];
+                $opTimeLineStatus = array_diff($opTimeLineStatus, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
+            }
+            if (FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_STATUS") == $childOrderDetail['orderstatus_id']) {
+                $opTimeLineStatus[] = $childOrderDetail['orderstatus_id'];
+                $opTimeLineStatus = array_diff($opTimeLineStatus, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
+            }
+            $orderProductStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $opTimeLineStatus);
         }
 
         $orderTimeLine = [];
