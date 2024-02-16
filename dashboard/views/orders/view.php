@@ -12,7 +12,7 @@ $data = [
     ]
 ];
 
-if (User::isSeller()) {
+if (User::isSeller() && $isShippedBySeller) {
     $data['otherButtons'][] = [
         'attr' => [
             'href' => 'javascript:void(0);',

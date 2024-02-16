@@ -176,6 +176,7 @@ class OrdersController extends SellerBaseController
 
         $shippingApiObj = NULL;
         $validOpId = 0;
+        $isShippedBySeller = false;
         foreach ($this->order['products'] as $opId => $opVal) {
             if (Product::PRODUCT_TYPE_DIGITAL != $opVal['op_product_type'] && 0 == $validOpId) {
                 $validOpId = $opId;
@@ -184,8 +185,11 @@ class OrdersController extends SellerBaseController
             $opChargesLog = new OrderProductChargeLog($opId);
             $taxOptions = $opChargesLog->getData($this->siteLangId);
             $this->order['products'][$opId]['taxOptions'] = $taxOptions;
+            $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($opVal['op_selprod_user_id'], $opVal['opshipping_by_seller_user_id']);
+            if (false == $isShippedBySeller && $shippingHanldedBySeller) {
+                $isShippedBySeller = true;
+            }
             if (!empty($opVal["opship_orderid"])) {
-                $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($opVal['op_selprod_user_id'], $opVal['opshipping_by_seller_user_id']);
                 $shippingApiObj = $shippingObj->getShippingApiObj(($shippingHanldedBySeller ? $opVal['opshipping_by_seller_user_id'] : 0)) ?? NULL;
                 if ($shippingApiObj && false === $shippingApiObj->loadOrder($opVal["opship_orderid"])) {
                     LibHelper::exitWithError($shippingApiObj->getError(), true);
@@ -215,6 +219,7 @@ class OrdersController extends SellerBaseController
         $this->set('opSellerId', $this->userParentId);
         $this->set('order', $this->order);
         $this->set("allowedShippingUserStatuses", $orderObj->getAdminAllowedUpdateShippingUser());
+        $this->set("isShippedBySeller", $isShippedBySeller);
     }
 
     private function rowsData(int $orderId)

@@ -131,7 +131,7 @@ $displayForm = $displayForm ?? false;
                             <?php } ?>
                         <?php } ?>
                         <?php
-                        if (false === $cancelOrder && true === $displayForm && $shippedBySeller && $isSellerDashboardView) {
+                        if (false === $cancelOrder && true === $displayForm && $isSellerDashboardView) {
                             $odrOpId = $orderDetail['op_id'] ?? $childOrderDetail['op_id'];
                             $fn = 'getOrderCommentForm(' . $orderDetail['order_id'] . ', ' . $odrOpId . ')';
                         ?>

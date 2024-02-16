@@ -26,7 +26,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                             (isset($op['plugin_code']) && in_array(strtolower($op['plugin_code']), ['cashondelivery', 'payatstore'])) ||
                             (in_array($op['op_status_id'], $allowedShippingUserStatuses))
                         ) &&
-                        !$shippingHanldedBySeller &&
+                        $shippingHanldedBySeller &&
                         ($op['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL &&
                             $op['order_payment_status'] != Orders::ORDER_PAYMENT_CANCELLED)
                     );
@@ -282,12 +282,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     'onclick' => 'generateLabel(' . $op['op_id'] . ')',
                                                 ],
                                                 'label' => '<i class="icn">
-                                                                    <svg class="svg" width="18" height="18">
-                                                                        <use
-                                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print-label">
-                                                                        </use>
-                                                                    </svg>
-                                                                </i>' . Labels::getLabel('LBL_GENERATE_LABEL', $siteLangId),
+                                                                <svg class="svg" width="18" height="18">
+                                                                    <use
+                                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print-label">
+                                                                    </use>
+                                                                </svg>
+                                                            </i>' . Labels::getLabel('LBL_GENERATE_LABEL', $siteLangId),
                                             ];
                                         } elseif (!empty($op['opr_response'])) {
                                             $method = ($returnRequestApproved == $op["op_status_id"]) ? 'previewReturnLabel' : 'previewLabel';
@@ -298,12 +298,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     'target' => "_blank",
                                                 ],
                                                 'label' => '<i class="icn">
-                                                                    <svg class="svg" width="18" height="18">
-                                                                        <use
-                                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#export">
-                                                                        </use>
-                                                                    </svg>
-                                                                </i>' . Labels::getLabel($title, $siteLangId),
+                                                                <svg class="svg" width="18" height="18">
+                                                                    <use
+                                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#export">
+                                                                    </use>
+                                                                </svg>
+                                                            </i>' . Labels::getLabel($title, $siteLangId),
                                             ];
                                         }
                                         if ((!empty($opStatus) && 'awaiting_shipment' == $opStatus && !empty($op['opr_response']) || ($shippingApiObj->canGenerateLabelFromShipment() || !empty($orderDetail['opship_tracking_number']))) && empty($op['opship_order_number'])) {
@@ -318,12 +318,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     'onclick' => 'proceedToShipment(' . $op['op_id'] . ')',
                                                 ],
                                                 'label' => '<i class="icn">
-                                                                    <svg class="svg" width="18" height="18">
-                                                                        <use
-                                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#icon-shipping-pickup">
-                                                                        </use>
-                                                                    </svg>
-                                                                </i>' . $label,
+                                                                <svg class="svg" width="18" height="18">
+                                                                    <use
+                                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#icon-shipping-pickup">
+                                                                    </use>
+                                                                </svg>
+                                                            </i>' . $label,
                                             ];
                                         }
 
@@ -335,12 +335,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                         'onclick' => 'getPickupForm(' . $op['op_id'] . ')',
                                                     ],
                                                     'label' => '<i class="icn">
-                                                                        <svg class="svg" width="18" height="18">
-                                                                            <use
-                                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#pickup">
-                                                                            </use>
-                                                                        </svg>
-                                                                    </i>' . Labels::getLabel('LBL_CREATE_PICKUP', $siteLangId),
+                                                                    <svg class="svg" width="18" height="18">
+                                                                        <use
+                                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#pickup">
+                                                                        </use>
+                                                                    </svg>
+                                                                </i>' . Labels::getLabel('LBL_CREATE_PICKUP', $siteLangId),
                                                 ];
                                             } else {
                                                 $data['dropdownButtons']['otherButtons'][] = [
@@ -349,12 +349,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                         'onclick' => 'cancelPickup(' . $op['op_id'] . ')',
                                                     ],
                                                     'label' => '<i class="icn">
-                                                                        <svg class="svg" width="18" height="18">
-                                                                            <use
-                                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#not-allowed">
-                                                                            </use>
-                                                                        </svg>
-                                                                    </i>' . Labels::getLabel('LBL_CANCEL_PICKUP', $siteLangId),
+                                                                    <svg class="svg" width="18" height="18">
+                                                                        <use
+                                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#not-allowed">
+                                                                        </use>
+                                                                    </svg>
+                                                                </i>' . Labels::getLabel('LBL_CANCEL_PICKUP', $siteLangId),
                                                 ];
                                             }
                                         }
@@ -371,12 +371,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'onclick' => 'viewAttachments(' . $op['op_id'] . ')',
                                     ],
                                     'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#link">
-                                                            </use>
-                                                        </svg>
-                                                    </i>' . Labels::getLabel('LBL_VIEW_ATTACHMENTS', $siteLangId),
+                                                    <svg class="svg" width="18" height="18">
+                                                        <use
+                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#link">
+                                                        </use>
+                                                    </svg>
+                                                </i>' . Labels::getLabel('LBL_VIEW_ATTACHMENTS', $siteLangId),
                                 ];
                             }
 
@@ -389,12 +389,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($op['op_id'])),
                                     ],
                                     'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#close">
-                                                            </use>
-                                                        </svg>
-                                                    </i>' . Labels::getLabel('LBL_CANCEL_ORDER', $siteLangId),
+                                                    <svg class="svg" width="18" height="18">
+                                                        <use
+                                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#close">
+                                                        </use>
+                                                    </svg>
+                                                </i>' . Labels::getLabel('LBL_CANCEL_ORDER', $siteLangId),
                                 ];
                             }
 
