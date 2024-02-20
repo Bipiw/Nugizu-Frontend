@@ -247,6 +247,7 @@ class Shipping
             $prodSrchRsObj = $srchObj->getResultSet();
             while ($rows = FatApp::getDb()->fetch($prodSrchRsObj)) {
                 $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
+                $distance = (1 > $distance)? $distance+0.01:$distance;
                 if ($rows['shiprate_min_val'] < $distance && $rows['shiprate_max_val'] > $distance) {
                     $arr = $this->assignInstantShippingRates($rows, $productInfo);
                     if (empty($arr)) {
