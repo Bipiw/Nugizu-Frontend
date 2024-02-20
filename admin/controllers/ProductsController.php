@@ -290,7 +290,7 @@ class ProductsController extends ListingBaseController
                 }
             }
 
-            $productCategories = $this->modelObj->getProductCategories($recordId);           
+            $productCategories = $this->modelObj->getProductCategories($recordId);
             if (!empty($productCategories)) {
                 $selectedCat = current($productCategories)['prodcat_id'];
                 $productData['ptc_prodcat_id'] = $selectedCat;
@@ -320,10 +320,12 @@ class ProductsController extends ListingBaseController
             }
 
             /* [ GET ATTACHED PROFILE ID */
-            $profileUser = $productData['product_seller_id'];
+            $shopInfo = Shop::getAttributesByUserId($productData['product_seller_id'], array('shop_ship_by_me'), false);
+            $profileUser = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $productData['product_seller_id'];
             if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $profileUser = 0;
             }
+
             $profSrch = ShippingProfileProduct::getSearchObject();
             $profSrch->addCondition('shippro_product_id', '=', $recordId);
             $profSrch->addCondition('shippro_user_id', '=', $profileUser);
@@ -500,7 +502,7 @@ class ProductsController extends ListingBaseController
             LibHelper::exitWithError($prodObj->getError(), true);
         }
         $recordId = $prodObj->getMainTableRecordId();
-        
+
         $this->setLangData($prodObj, [
             $prodObj::tblFld('name') => $post[$prodObj::tblFld('name')],
             $prodObj::tblFld('description') => $post[$prodObj::tblFld('description')],
@@ -550,18 +552,22 @@ class ProductsController extends ListingBaseController
             LibHelper::exitWithError($prodObj->getError(), true);
         }
 
-        if (isset($post['shipping_profile'])) {
-            $shipProProdData = array(
-                'shippro_shipprofile_id' => !empty($post['shipping_profile']) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($post['product_seller_id']),
-                'shippro_product_id' => $recordId,
-                'shippro_user_id' => FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) ? 0 : $post['product_seller_id'],
-            );
-            $spObj = new ShippingProfileProduct();
-            if (!$spObj->addProduct($shipProProdData)) {
-                $db->rollbackTransaction();
-                LibHelper::exitWithError($spObj->getError(), true);
-            }
+        $shopInfo = Shop::getAttributesByUserId($post['product_seller_id'], array('shop_ship_by_me'), false);
+        $profileUser = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $profileUser = 0;
         }
+        $shipProProdData = array(
+            'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($profileUser),
+            'shippro_product_id' => $recordId,
+            'shippro_user_id' => $profileUser,
+        );
+        $spObj = new ShippingProfileProduct();
+        if (!$spObj->addProduct($shipProProdData)) {
+            $db->rollbackTransaction();
+            LibHelper::exitWithError($spObj->getError(), true);
+        }
+
 
         $productSpecifics = new ProductSpecifics($recordId);
         $productSpecifics->assignValues(($post + ['ps_product_id' => $recordId]));
@@ -1492,7 +1498,10 @@ class ProductsController extends ListingBaseController
         $fullfilmentOptions = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
 
         if (1 === $showShippingProfile) {
-            $shipProfileArr = ShippingProfile::getProfileArr($langId, $userId, true, true);
+            $shopInfo = Shop::getAttributesByUserId($userId, array('shop_ship_by_me'), false);
+            $product_seller_id = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $userId;
+
+            $shipProfileArr = ShippingProfile::getProfileArr($langId, $product_seller_id, true, true);
         }
 
         FatUtility::dieJsonSuccess(['shipProfileArr' => $shipProfileArr, 'showShippingProfile' => $showShippingProfile, 'fullfilmentOptions' => $fullfilmentOptions]);

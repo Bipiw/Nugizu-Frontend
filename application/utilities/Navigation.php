@@ -162,8 +162,7 @@ class Navigation
         $controller = str_replace('Controller', '', FatApp::getController());
         $action = FatApp::getAction();
 
-        $shopDetails = Shop::getAttributesByUserId($userId, array('shop_id'), false);
-
+        $shopDetails = Shop::getAttributesByUserId($userId, array('shop_id','shop_ship_by_me','shop_use_manual_shipping_rates'), false);
         $shop_id = 0;
         if (!false == $shopDetails) {
             $shop_id = $shopDetails['shop_id'];
@@ -179,6 +178,7 @@ class Navigation
         $template->set('siteLangId', $siteLangId);
         $template->set('controller', $controller);
         $template->set('action', $action);
+        $template->set('shopDetails', $shopDetails);
         $template->set('params', FatApp::getParameters());
         $template->set('todayUnreadMessageCount', $todayUnreadMessageCount);
     }
