@@ -927,8 +927,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $frm = new Form('frmSettings');
         $frm->addTextBox(Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId), 'location_autocomplete');
         $frm->addTextBox(Labels::getLabel('LBL_RADIUS_(KM)', $this->siteLangId), 'suc_delivery_radius');
-        $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
-        $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
+        $frm->addHiddenField('', 'user_delivery_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'user_delivery_lng', '', ['id' => 'lng']);
         $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_UPDATE', $this->siteLangId));
         return $frm;
     }
@@ -959,10 +959,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         $whr = array('smt' => 'user_id = ?', 'vals' => [$this->userId]);
-        $lat = FatApp::getPostedData('user_lat', FatUtility::VAR_FLOAT, 0);
-        $lng = FatApp::getPostedData('user_lng', FatUtility::VAR_FLOAT, 0);
+        $lat = FatApp::getPostedData('user_delivery_lat', FatUtility::VAR_FLOAT, 0);
+        $lng = FatApp::getPostedData('user_delivery_lng', FatUtility::VAR_FLOAT, 0);
         if (!empty($lat) && !empty($lng)) {
-            if (!$db->updateFromArray(User::DB_TBL, ['user_lat' => $lat, 'user_lng' => $lng], $whr)) {
+            if (!$db->updateFromArray(User::DB_TBL, ['user_delivery_lat' => $lat, 'user_delivery_lng' => $lng], $whr)) {
                 LibHelper::exitWithError($db->getError(), true);
             }
         }
@@ -975,6 +975,25 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $db = FatApp::getDb();
         $data = ['suc_user_id' => $this->userId, 'suc_online' => FatApp::getPostedData('suc_online', FatUtility::VAR_INT, 0)];
         if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, false, [], $data)) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    public function updateCurrentLatLng()
+    {
+        $lat = FatApp::getPostedData('suc_current_lat', FatUtility::VAR_FLOAT, 0);
+        $lng = FatApp::getPostedData('suc_current_lng', FatUtility::VAR_FLOAT, 0);
+        if (empty($lat) || empty($lng)) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_LATITUDE_AND_LONGITUDE_VALUES_CANNOT_BE_BLANK.'), true);
+        }
+        $db = FatApp::getDb();
+        $data = [
+            'suc_current_lat' => $lat, 
+            'suc_current_lng' => $lng
+        ];
+        $whr = array('smt' => 'suc_user_id = ?', 'vals' => [$this->userId]);
+        if (!$db->updateFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, $whr)) {
             LibHelper::exitWithError($db->getError(), true);
         }
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
