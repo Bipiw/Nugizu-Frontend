@@ -1587,8 +1587,8 @@ class GuestUserController extends MyAppController
         $fld = $frm->addTextBox(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
         $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
 
-        $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
-        $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
+        $frm->addHiddenField('', 'user_delivery_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'user_delivery_lng', '', ['id' => 'lng']);
         return $frm;
     }
 

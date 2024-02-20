@@ -105,3 +105,6 @@ ALTER TABLE `tbl_order_shops` ADD `os_shipping_user_fee` JSON NOT NULL AFTER `os
 /* 03-02-2024 */
 
 CREATE TABLE `tbl_shipping_users_conf` (`suc_user_id` BIGINT NOT NULL , `suc_delivery_radius` INT NOT NULL , `suc_online` TINYINT NOT NULL , PRIMARY KEY (`suc_user_id`)) ENGINE = InnoDB;
+ALTER TABLE `tbl_shipping_users_conf` ADD `suc_current_lat` VARCHAR(150) NOT NULL AFTER `suc_online`, ADD `suc_current_lng` VARCHAR(150) NOT NULL AFTER `suc_current_lat`;
+
+ALTER TABLE `tbl_users` ADD `user_delivery_lat` VARCHAR(150) NOT NULL AFTER `user_lng`, ADD `user_delivery_lng` VARCHAR(150) NOT NULL AFTER `user_delivery_lat`;

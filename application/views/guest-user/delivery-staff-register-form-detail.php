@@ -252,8 +252,8 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     </div>
 </div>
 <?php
-echo $frm->getFieldHtml('user_lat');
-echo $frm->getFieldHtml('user_lng');
+echo $frm->getFieldHtml('user_delivery_lat');
+echo $frm->getFieldHtml('user_delivery_lng');
 echo '</form>' . $frm->getExternalJS(); ?>
 
 
