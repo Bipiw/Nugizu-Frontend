@@ -11,3 +11,4 @@ Features:
 
 Fixes: 
     #080537 - UI issues on product detail page for added custom specification. 
+    #080438 - Mandatory validations are not proper for custom fields.

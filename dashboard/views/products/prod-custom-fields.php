@@ -50,3 +50,9 @@ if ($prodCat < 1) {
         <?php echo $frm->getFieldHtml('product_id'); ?>
     <?php } ?>
 <?php } ?>
+
+<style>
+.product-type {position:relative;}
+.product-type .errorlist  {position: absolute; width:100%; margin-top:25px;}
+.product-type .errorlist li {max-width:100%;}
+</style>

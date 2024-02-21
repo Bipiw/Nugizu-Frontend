@@ -2433,6 +2433,7 @@ END,   special_price_found ) as special_price_found'
                         $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
                         $fld = $frm->addIntegerField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', FatUtility::int($selectedValue));
                         $fld->requirements()->setRange(0, 99999999999);
+                        $fld->requirements()->setRequired(false);
                         /* $fld->requirements()->setFloat(); */
                         break;
                     case AttrGroupAttribute::ATTRTYPE_DECIMAL:
@@ -2443,6 +2444,7 @@ END,   special_price_found ) as special_price_found'
                         $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
                         $fld = $frm->addFloatField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
                         $fld->requirements()->setRange(0, 99999999999);
+                        $fld->requirements()->setRequired(false);
                         /* $fld->requirements()->setFloat(); */
                         break;
                     case AttrGroupAttribute::ATTRTYPE_SELECT_BOX:
@@ -2493,10 +2495,11 @@ END,   special_price_found ) as special_price_found'
                         }
 
                         $arr_options = array_filter($arr_options);
-                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type'));
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type' ), array('data-field-caption' => $caption));
+                        if ($attr[$langId]['attr_display_in_filter']) {
+                            $fld->requirements()->setRequired(true);
+                        }
                         break;
-
-
                     case AttrGroupAttribute::ATTRTYPE_TEXT:
                         foreach ($languages as $key => $language) {
                             $selectedValue = '';
