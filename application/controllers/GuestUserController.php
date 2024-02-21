@@ -197,7 +197,7 @@ class GuestUserController extends MyAppController
             }
 
             $uObj = new User($userId);
-            if (!$token = $uObj->setMobileAppToken()) {
+            if (!$token = $uObj->setMobileAppToken(clearAll:(User::USER_TYPE_DELIVERY_STAFF == $userType))) {
                 $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
                 LibHelper::dieJsonResponse($resp);
             }
