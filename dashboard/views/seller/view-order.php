@@ -37,6 +37,21 @@ $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderD
             ]
         ];
 
+        if (User::isSeller() && $shippedBySeller && $orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $data['otherButtons'][] = [
+                'attr' => [
+                    'href' => 'javascript:void(0);',
+                    'onclick' => 'getShippingUsersForm(' . $orderDetail['order_id'] . ',' . $orderDetail['op_id'] . ')',
+                    'title' => Labels::getLabel('LBL_ASSIGN_DELIVERY_STAFF_FOR_ALL_ORDERS', $siteLangId)
+                ],
+                'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#shipping">
+                                </use>
+                            </svg>',
+                'label' => Labels::getLabel('LBL_ASSIGN_STAFF', $siteLangId)
+            ];
+        }
+
         if ($canCancelOrder && $canEdit) {
             $data['otherButtons'][] = [
                 'attr' => [
