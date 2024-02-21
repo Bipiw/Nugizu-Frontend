@@ -29,7 +29,7 @@
                             foreach ($attributes as $key => $attribute) {?>
                             <div class="specification-group">
                                 <?php if ($attribute['attr_group_name'] != '') { ?>
-                                    <h6><?php echo $attribute['attr_group_name']; ?></h6>
+                                    <h4><?php echo $attribute['attr_group_name']; ?></h4>
                                 <?php }?>
                                 <ul class="list-specification">
                                     <?php $previewList = $fullList = '';
@@ -75,9 +75,9 @@
                                     }
                                     echo $previewList;?>
                                 </ul>
-                                <div id="fullList-<?php echo $key;?>" style="display:none;"><ul class="p-4"><?php echo $fullList;?></ul></div>
-                                <?php if ($j > 2) {?>
-                                    <a href="javascript:void(0);" onclick="$.ykmodal(document.getElementById('fullList-<?php echo $key;?>').innerHTML );"><?php echo Labels::getLabel('LBL_OTHER_Specifications', $siteLangId); ?></a>
+                                <div id="fullList-<?php echo $key;?>" style="display:none;"><div class="modal-header"><h5 class="modal-title"><?php echo $attribute['attr_group_name']; ?></h5></div><div class="modal-body form-edit pd-0"><ul class="p-4"><?php echo $fullList;?></ul></div></div>
+                                <?php if ($j > 3) {?>
+                                    <br/><a href="javascript:void(0);" onclick="$.ykmodal(document.getElementById('fullList-<?php echo $key;?>').innerHTML );" class="btn-link text-decoration-underline"><?php echo Labels::getLabel('LBL_OTHER_Specifications', $siteLangId); ?></a>
                                 <?php }?>
                             </div>
                             <?php }

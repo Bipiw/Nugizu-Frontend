@@ -9,4 +9,5 @@ Updates: N/A
 Features:
     Task-117507 - Admin level Product Specifications
 
-Fixes: N/A
+Fixes: 
+    #080537 - UI issues on product detail page for added custom specification. 
