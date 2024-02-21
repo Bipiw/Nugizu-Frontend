@@ -62,9 +62,13 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');  ?>
                                 <tr>
                                     <td><?php echo $val['attr_name'];?></td>
                                     <td><?php echo (!empty($attrTypes[$val['attr_type']])) ? $attrTypes[$val['attr_type']] : 'N/A';?></td>
-                                    <td><?php 
-                                    $yesNoArr = applicationConstants::getYesNoArr($adminLangId);
-                                    echo $yesNoArr[$val['attr_display_in_filter']];?></td>
+                                    <td><?php if ($val['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $val['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
+                                        $yesNoArr = applicationConstants::getYesNoArr($adminLangId);
+                                        echo $yesNoArr[$val['attr_display_in_filter']];
+                                    } else {
+                                        echo 'N/A';
+                                    }
+                                    ?></td>
                                     <td><?php echo $val['attr_postfix'];?></td>
                                     <td class="text-right">
                                         <a href="javascript:void(0)" class="btn btn-sm btn-clean btn-icon btn-icon-md" title="Edit" onclick="editAttr(<?php echo $val['attr_id'];?>)"><i class="fa fa-edit"></i></a>

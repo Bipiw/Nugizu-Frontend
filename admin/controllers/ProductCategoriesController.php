@@ -863,6 +863,32 @@ class ProductCategoriesController extends ListingBaseController
         $this->_template->render(false, false);
     }
 
+    public function attrForm()
+    {
+        $prodCatId = FatApp::getPostedData('prodCategoryId', FatUtility::VAR_INT, 0);
+        $attrData = array('attr_prodcat_id' => $prodCatId);
+        $frm = $this->getForm();
+
+        $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
+        if ($attrId > 0) {
+            $attr = new AttrGroupAttribute($attrId);
+            $attrData = $attr->getDetail();
+            unset($attrData['attr_type']);
+            unset($attrData['attr_attrgrp_id']);
+            $attrData = $this->formatAttrData($attrData);
+            $fldType = $frm->getField('attr_type');
+            $fldType->setFieldTagAttribute('disabled', 'true');
+        }
+
+        $frm->fill($attrData);
+        $languages = Language::getAllNames();
+        unset($languages[$this->siteLangId]);
+        $this->set('languages', $languages);
+        $this->set('frm', $frm);
+        $this->set('attrId', $attrId);
+        $this->_template->render(false, false);
+    }
+
     public function setupAttr()
     {
         $this->checkEditPrivilege();
@@ -886,6 +912,7 @@ class ProductCategoriesController extends ListingBaseController
                 FatUtility::dieJsonError(Message::getHtml());
             }
             $attrFldName = $attrData['attr_fld_name'];
+            $attrGrpId = 0;
         }
         $siteDefaultId = FatApp::getConfig('conf_default_site_lang', FatUtility::VAR_INT, 1);
         $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
@@ -1032,29 +1059,6 @@ class ProductCategoriesController extends ListingBaseController
             }
         }
         return true;
-    }
-
-    public function attrForm()
-    {
-        $prodCatId = FatApp::getPostedData('prodCategoryId', FatUtility::VAR_INT, 0);
-        $attrData = array('attr_prodcat_id' => $prodCatId);
-        $frm = $this->getForm();
-
-        $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
-        if ($attrId > 0) {
-            $attr = new AttrGroupAttribute($attrId);
-            $attrData = $attr->getDetail();
-            unset($attrData[$this->siteLangId]['attr_type']);
-            $attrData = $this->formatAttrData($attrData);
-        }
-
-        $frm->fill($attrData);
-        $languages = Language::getAllNames();
-        unset($languages[$this->siteLangId]);
-        $this->set('languages', $languages);
-        $this->set('frm', $frm);
-        $this->set('attrId', $attrId);
-        $this->_template->render(false, false);
     }
     
     public function attrLangForm($autoFillLangData = 0)
