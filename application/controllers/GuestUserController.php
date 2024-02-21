@@ -192,6 +192,10 @@ class GuestUserController extends MyAppController
         }
 
         if (true === MOBILE_APP_API_CALL) {
+            if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
+                $this->setUserPushNotificationToken(true);
+            }
+
             $uObj = new User($userId);
             if (!$token = $uObj->setMobileAppToken()) {
                 $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
@@ -244,7 +248,7 @@ class GuestUserController extends MyAppController
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    public function setUserPushNotificationToken()
+    public function setUserPushNotificationToken(bool $return  = false)
     {
         $fcmToken = FatApp::getPostedData('deviceToken', FatUtility::VAR_STRING, '');
         $deviceOs = FatApp::getPostedData('deviceOs', FatUtility::VAR_INT, 0);
@@ -264,6 +268,11 @@ class GuestUserController extends MyAppController
                 FatUtility::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE', $this->siteLangId));
             }
         }
+
+        if ($return) {
+            return;
+        }
+
         $this->set('msg', Labels::getLabel('MSG_SUCCESSFULLY_UPDATED', $this->siteLangId));
         $this->_template->render();
     }
@@ -1763,6 +1772,8 @@ class GuestUserController extends MyAppController
         if (!empty($countryIso)) {
             $userObj->updateUserMeta('user_country_iso', $countryIso);
         }
+
+        $this->setUserPushNotificationToken(true);
 
         //Send notification to admin
         $notificationData = array(
