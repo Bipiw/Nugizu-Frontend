@@ -25,6 +25,12 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');  ?>
 <script>
    var catId = <?php echo $recordId;?>;
 </script>
+
+<?php if (empty($attributes)) {?>
+<script>
+    editAttr(0);
+</script>
+<?php }?>
 <div class="form-edit-body card" id="attr_form">
     <div class="mt-2 mb-2 align-right">
         <a href="javascript:void(0)" class="btn btn-icon btn-outline-brand" onclick="editAttr(0)" id="add_custom_form" title="" data-bs-toggle="tooltip" data-placement="top" data-bs-original-title="<?php echo Labels::getLabel('LBL_New_Record', $adminLangId);?>">
@@ -88,6 +94,3 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');  ?>
     </div>
 </div>
 
-<script>
-
-</script>

@@ -14,5 +14,4 @@ Fixes:
     #080438 - Mandatory validations are not proper for custom fields.
     #080437 - Earlier selections made should not appear when user changes field type.
     #080435 - N/a should appear instead of NO. 
-    #080434	User is unable to edit the field group name.
-    
+    #080434 - User is unable to edit the field group name.
