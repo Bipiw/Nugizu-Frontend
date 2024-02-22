@@ -359,7 +359,16 @@ class ProductsController extends SellerBaseController
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($spObj->getError(), true);
             }
-        } 
+        }
+
+        if ($isNewProduct) {
+            $data = array('psbs_product_id' => $recordId, 'psbs_user_id' => 0);
+            if (!$db->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {
+                $db->rollbackTransaction();
+                Message::addErrorMessage($db->getError());
+                FatUtility::dieWithError(Message::getHtml());
+            }
+        }
 
         $productSpecifics = new ProductSpecifics($recordId);
         $productSpecifics->assignValues(($post + ['ps_product_id' => $recordId]));

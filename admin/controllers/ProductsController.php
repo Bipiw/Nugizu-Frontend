@@ -557,6 +557,16 @@ class ProductsController extends ListingBaseController
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $profileUser = 0;
         }
+
+        if ($isNewProduct) {
+            $data = array('psbs_product_id' => $recordId, 'psbs_user_id' => 0);
+            if (!$db->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {
+                $db->rollbackTransaction();
+                Message::addErrorMessage($db->getError());
+                FatUtility::dieWithError(Message::getHtml());
+            }
+        }
+
         $shipProProdData = array(
             'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($profileUser),
             'shippro_product_id' => $recordId,

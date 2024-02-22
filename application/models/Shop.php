@@ -527,7 +527,7 @@ class Shop extends MyAppModel
             $query = "INSERT IGNORE INTO " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE s.shop_id = " . $this->mainTableRecordId . " group by selprod_product_id) as temp";
             FatApp::getDb()->query($query);
         } else {
-            $query = "INSERT IGNORE INTO " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,0 as selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE s.shop_id = " . $this->mainTableRecordId . " group by selprod_product_id) as temp";
+             $query = "INSERT IGNORE INTO " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,0 as selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE s.shop_id = " . $this->mainTableRecordId . " group by selprod_product_id) as temp";
             FatApp::getDb()->query($query);
         }
 
