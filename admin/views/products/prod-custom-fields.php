@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-/* echo "<pre>"; print_r($updatedProdCatAttr); echo "</pre>"; */
+
 if ($prodCat < 1) {
     echo Labels::getLabel('LBL_No_category_attached_with_product', $siteDefaultLangId);
     echo '<input type="hidden" name="product_id" value="' . $productId . '">';
@@ -55,4 +55,8 @@ if ($prodCat < 1) {
 
 <style>
 .product-type.list-checkboxes {gap:2px;}
+
+.product-type {position:relative;}
+.product-type .errorlist  {position: absolute; width:100%; margin-top:25px;}
+.product-type .errorlist li {max-width:100%;}
 </style>
