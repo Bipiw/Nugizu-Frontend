@@ -223,10 +223,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             if (true === MOBILE_APP_API_CALL) {
                 $address = $oObj->getOrderAddresses($order['order_id']);
                 $order['billingAddress'] = $address[Orders::BILLING_ADDRESS_TYPE] ?? [];
-                $order['shippingAddress'] = (!empty($address[Orders::SHIPPING_ADDRESS_TYPE])) ? $address[Orders::SHIPPING_ADDRESS_TYPE] : array();
+                $order['shippingAddress'] = $address[Orders::SHIPPING_ADDRESS_TYPE] ?? [];
 
                 $pickUpAddress = $oObj->getOrderAddresses($order['order_id'], $order['op_id']);
-                $order['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
+                $order['pickupAddress'] = $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] ?? [];
             }
         }
         $this->set('orders', $orders);
