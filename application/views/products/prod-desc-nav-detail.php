@@ -23,10 +23,18 @@
                         </svg>
                     </h2>
                     <div id="specification" class="collapse show" data-bs-parent="#accordionExample">
-                        
                         <?php /* Custom Fields */
                         if (!empty($attributes)) {
-                            foreach ($attributes as $key => $attribute) {?>
+                            foreach ($attributes as $key => $attribute) {
+                                if (empty($attribute['attributes'])) continue;
+                                $attrfound = false;
+                                foreach ($attribute['attributes'] as $attr) {
+                                    if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                        continue;
+                                    }
+                                    $attrfound = true;
+                                }
+                                if (!$attrfound) continue;?>
                             <div class="specification-group">
                                 <?php if ($attribute['attr_group_name'] != '') { ?>
                                     <h5><?php echo $attribute['attr_group_name']; ?></h5>
