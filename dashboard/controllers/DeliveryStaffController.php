@@ -8,7 +8,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function index()
     {
-        FatApp::redirectUser(UrlHelper::generateUrl('Account', 'profileInfo'));
+        FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', 'Orders'));
         $this->_template->render();
     }
 

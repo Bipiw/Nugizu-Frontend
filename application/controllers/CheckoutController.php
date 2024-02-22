@@ -435,7 +435,7 @@ class CheckoutController extends MyAppController
                 $this->cartObj->setShippingAddressSameAsBilling();
                 $shipping_address_id = $billing_address_id;
             }
-
+            
             $address = new Address($shipping_address_id);
             $shippingAddressDetail = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
             if (!$shippingAddressDetail) {
@@ -1011,7 +1011,7 @@ class CheckoutController extends MyAppController
             'oua_zip' => $billingAddressArr['addr_zip'],
         );
 
-        if (!empty($shippingAddressArr) && $fulfillmentType == Shipping::FULFILMENT_SHIP) {
+        if (!empty($shippingAddressArr) && ($fulfillmentType == Shipping::FULFILMENT_SHIP || $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY)) {
             $userAddresses[1] = array(
                 'oua_order_id' => $order_id,
                 'oua_type' => Orders::SHIPPING_ADDRESS_TYPE,
