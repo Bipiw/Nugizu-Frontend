@@ -219,6 +219,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $order['charges'] = $charges;
             $order['orderstatus_color_code'] = applicationConstants::getClassColor((int) $order['orderstatus_color_class']);
             $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
+
+            if (true === MOBILE_APP_API_CALL) {
+                $address = $oObj->getOrderAddresses($order['order_id']);
+                $order['billingAddress'] = $address[Orders::BILLING_ADDRESS_TYPE] ?? [];
+                $order['shippingAddress'] = (!empty($address[Orders::SHIPPING_ADDRESS_TYPE])) ? $address[Orders::SHIPPING_ADDRESS_TYPE] : array();
+
+                $pickUpAddress = $oObj->getOrderAddresses($order['order_id'], $order['op_id']);
+                $order['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
+            }
         }
         $this->set('orders', $orders);
         $this->set('postedData', $post);
@@ -989,7 +998,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
         $db = FatApp::getDb();
         $data = [
-            'suc_current_lat' => $lat, 
+            'suc_current_lat' => $lat,
             'suc_current_lng' => $lng
         ];
         $whr = array('smt' => 'suc_user_id = ?', 'vals' => [$this->userId]);
