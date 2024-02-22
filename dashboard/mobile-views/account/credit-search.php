@@ -26,6 +26,6 @@ $data = array(
 );
 
 if (1 > $recordCount) {
-    $status = applicationConstants::OFF;
+    // $status = applicationConstants::OFF;
     $msg = Labels::getLabel('ERR_NO_TRANSACTION_MADE_YET.');
 }
