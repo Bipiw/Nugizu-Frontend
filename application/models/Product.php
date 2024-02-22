@@ -2497,6 +2497,8 @@ END,   special_price_found ) as special_price_found'
                         $arr_options = array_filter($arr_options);
                         $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type' ), array('data-field-caption' => $caption));
                         if ($attr[$langId]['attr_display_in_filter']) {
+                            $fld->setFieldTagAttribute('class', 'checkbox-required');
+                            $fld->setFieldTagAttribute('onclick', 'validateCheckbox(this)');
                             $fld->requirements()->setRequired(true);
                         }
                         break;

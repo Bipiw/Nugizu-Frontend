@@ -53,6 +53,19 @@ if ($prodCat < 1) {
 
 <style>
 .product-type {position:relative;}
-.product-type .errorlist  {position: absolute; width:100%; margin-top:25px;}
+.product-type .errorlist  {position: absolute; width:100%; margin-top:25px;left:0;}
 .product-type .errorlist li {max-width:100%;}
 </style>
+
+<script>
+validateCheckbox = function(ths){
+    if ($('input[name="'+ths.name+'"]:checked').length > 0) {
+        $('input[name="'+ths.name+'"]').attr('data-fatreq', '{"required":false}');
+    } else {
+        $('input[name="'+ths.name+'"]').attr('data-fatreq', '{"required":true}');
+    }
+}
+$('.checkbox-required').each(function(){
+    validateCheckbox(this);
+});
+</script>
