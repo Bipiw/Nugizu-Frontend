@@ -29,7 +29,7 @@
                             foreach ($attributes as $key => $attribute) {?>
                             <div class="specification-group">
                                 <?php if ($attribute['attr_group_name'] != '') { ?>
-                                    <h4><?php echo $attribute['attr_group_name']; ?></h4>
+                                    <h5><?php echo $attribute['attr_group_name']; ?></h5>
                                 <?php }?>
                                 <ul class="list-specification">
                                     <?php $previewList = $fullList = '';
@@ -91,7 +91,7 @@
                             foreach ($prodSpeciByGroup as $key => $speciGroup) {
                                 if (!empty(trim($key))) { ?>
                                     <div class="specification-group">
-                                        <h6><?php echo ucfirst($key); ?></h6>
+                                        <h5><?php echo ucfirst($key); ?></h5>
                                 <?php } ?>
 
                                         <ul class="list-specification">
