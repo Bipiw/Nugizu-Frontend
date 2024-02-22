@@ -2375,11 +2375,22 @@ class User extends MyAppModel
         return false;
     }
 
-    public function setMobileAppToken(int $expirationAge = 7)
+    public function setMobileAppToken(int $expirationAge = 7, bool $clearAll = false)
     {
         if (($this->mainTableRecordId < 1)) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST_USER_NOT_INITIALIZED', $this->commonLangId);
             return false;
+        }
+
+        if ($clearAll) {
+            $db = FatApp::getDb();
+            $db->deleteRecords(
+                UserAuthentication::DB_TBL_USER_AUTH,
+                array(
+                    'smt' => 'uauth_user_id = ?',
+                    'vals' => array($this->getMainTableRecordId())
+                )
+            );
         }
 
         $generatedToken = substr(md5(rand(1, 99999) . microtime()), 0, UserAuthentication::TOKEN_LENGTH);
