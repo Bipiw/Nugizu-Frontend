@@ -1,7 +1,6 @@
 <?php
 class BuyerController extends BuyerBaseController
 {
-
     private const DIGITAL_FILES_ZIP = 1;
     private const DIGITAL_LINKS_FILE = 2;
 

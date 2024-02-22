@@ -258,7 +258,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (!$orderId) {
             $message = Labels::getLabel('MSG_Invalid_Access', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
-                LibHelper::dieJsonError($message);
+                LibHelper::exitWithError($message, true);
             }
             Message::addErrorMessage($message);
             CommonHelper::redirectUserReferer();
@@ -270,7 +270,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             if ($orderId != $opOrderId) {
                 $message = Labels::getLabel('MSG_Invalid_Order', $this->siteLangId);
                 if (true === MOBILE_APP_API_CALL) {
-                    LibHelper::dieJsonError($message);
+                    LibHelper::exitWithError($message, true);
                 }
                 Message::addErrorMessage($message);
                 CommonHelper::redirectUserReferer();
@@ -283,7 +283,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (!$orderDetail) {
             $message = Labels::getLabel('MSG_Invalid_Access', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
-                LibHelper::dieJsonError($message);
+                LibHelper::exitWithError($message, true);
             }
             Message::addErrorMessage($message);
             CommonHelper::redirectUserReferer();
@@ -335,7 +335,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (empty($childOrderDetail) || 1 > count($childOrderDetail)) {
             $message = Labels::getLabel('MSG_Invalid_Access', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
-                LibHelper::dieJsonError($message);
+                LibHelper::exitWithError($message, true);
             }
             Message::addErrorMessage($message);
             CommonHelper::redirectUserReferer();
