@@ -211,21 +211,21 @@ class Shipping
 
         $srch = new ProductSearch();
         $srch->setDefinedCriteria(0, 0, array(), false);
-        $srch->joinProductShippedBy();
-        $srch->joinShippingProfileProducts();
+        $srch->joinProductShippedBy($fetchInstantShip);
+        $srch->joinShippingProfileProducts($fetchInstantShip);
         $srch->joinShippingProfile($this->langId);
         $srch->joinShippingProfileZones();
         $srch->joinShippingZones();
         $srch->joinShippingRates($this->langId);
         $srch->joinShippingLocations($countryId, $stateId, 0);
         $srch->addCondition('selprod_id', 'IN', $selProdIdArr);
-        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id','shipprofile_user_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id', 'shop_lat', 'shop_lng', 'shop_ship_by_me'));
+        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id', 'shipprofile_user_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id', 'shop_lat', 'shop_lng', 'shop_ship_by_me'));
         if (0 < $shippedByAdminOnly) {
             $srch->addFld('0 as shiippingBySeller');
         } else {
             if (true == $fetchInstantShip) {
                 $srch->addFld('if(shop_ship_by_me > 0, 1, 0) as shiippingBySeller');
-                $srch->addDirectCondition('(case when shop_ship_by_me > 0 THEN shipprofile_user_id > 0 else shipprofile_user_id = 0 END)');
+                $srch->addDirectCondition('(case when shop_ship_by_me > 0 THEN shipprofile_user_id > 0 else shipprofile_user_id = 0 or shipprofile_user_id is null END)');
             } else {
                 $srch->addFld('if(psbs_user_id > 0 or product_seller_id > 0, 1, 0) as shiippingBySeller');
             }
@@ -236,7 +236,6 @@ class Shipping
         $srch->addGroupBy('shiprate_id');
         $srch->addOrder('shiprate_cost');
         $srch->doNotCalculateRecords();
-
         $res = [];
 
         if (true == $fetchInstantShip) {
@@ -244,10 +243,11 @@ class Shipping
             $srchObj->addCondition('shiprate_condition_type', '=', ShippingRate::CONDITION_TYPE_DISTANCE);
             /* $srchObj->addCondition('shiprate_min_val', '<', $deliveryDistance);
             $srchObj->addCondition('shiprate_max_val', '>', $deliveryDistance); */
+            // echo $srchObj->getQuery();
             $prodSrchRsObj = $srchObj->getResultSet();
             while ($rows = FatApp::getDb()->fetch($prodSrchRsObj)) {
                 $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
-                $distance = (1 > $distance)? $distance+0.01:$distance;
+                $distance = (1 > $distance) ? $distance + 0.01 : $distance;
                 if ($rows['shiprate_min_val'] <= $distance && $rows['shiprate_max_val'] > $distance) {
                     $arr = $this->assignInstantShippingRates($rows, $productInfo);
                     if (empty($arr)) {

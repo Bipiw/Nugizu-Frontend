@@ -321,7 +321,7 @@ class ProductsController extends ListingBaseController
 
             /* [ GET ATTACHED PROFILE ID */
             $shopInfo = Shop::getAttributesByUserId($productData['product_seller_id'], array('shop_ship_by_me'), false);
-            $profileUser = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $productData['product_seller_id'];
+            $profileUser = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $productData['product_seller_id'];
             if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $profileUser = 0;
             }
@@ -553,7 +553,7 @@ class ProductsController extends ListingBaseController
         }
 
         $shopInfo = Shop::getAttributesByUserId($post['product_seller_id'], array('shop_ship_by_me'), false);
-        $profileUser = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
+        $profileUser = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $profileUser = 0;
         }
@@ -1499,7 +1499,7 @@ class ProductsController extends ListingBaseController
 
         if (1 === $showShippingProfile) {
             $shopInfo = Shop::getAttributesByUserId($userId, array('shop_ship_by_me'), false);
-            $product_seller_id = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $userId;
+            $product_seller_id = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $userId;
 
             $shipProfileArr = ShippingProfile::getProfileArr($langId, $product_seller_id, true, true);
         }

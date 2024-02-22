@@ -346,7 +346,7 @@ class ProductsController extends SellerBaseController
 
         if (isset($post['shipping_profile']) || $isNewProduct) {
             $shopInfo = Shop::getAttributesByUserId($post['product_seller_id'], array('shop_ship_by_me'), false);
-            $product_seller_id = (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
+            $product_seller_id = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
 
             $shipProProdData = array(
                 'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($product_seller_id),
@@ -757,7 +757,7 @@ class ProductsController extends SellerBaseController
         $profileFld = $frm->getField('shipping_profile');
         if (null != $profileFld) {
             $shopInfo = Shop::getAttributesByUserId($this->userParentId, array('shop_ship_by_me', 'shop_use_manual_shipping_rates'), false);
-            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates']) || (!$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1))) {
+            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates']) || (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1))) {
                 $frm->removeField($profileFld);
             } else {
                 $profileFld->options = ShippingProfile::getProfileArr($langId, $this->userParentId, true, true);

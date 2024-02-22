@@ -512,10 +512,26 @@ class ProductSearch extends SearchBase
         $this->joinTable(Product::DB_PRODUCT_SHIPPED_BY_SELLER, 'LEFT OUTER JOIN', 'psbs.psbs_product_id = p.product_id and psbs.psbs_user_id = ' . $sellerId, 'psbs');
     }
 
-    public function joinProductShippedBy()
+    public function joinProductShippedBy($fetchInstantShip = false)
     {
         $this->joinProductShippedBy = true;
-        $cond = 'and psbs.psbs_user_id = selprod_user_id';
+        $cond = '';
+        if (!$fetchInstantShip) {
+            $cond = 'and psbs.psbs_user_id = selprod_user_id';
+        }
+        /* if ($fetchInstantShip) {
+            $srch = new Searchbase(Product::DB_PRODUCT_SHIPPED_BY_SELLER);
+            $srch->addMultipleFields(['psbs_user_id','psbs_product_id','shop_ship_by_me as shipByMe']);
+            $srch->joinTable(Product::DB_PRODUCT_SHIPPED_BY_SELLER, 'LEFT OUTER JOIN', 'psbs_user_id = shop_user_id', 'temppsbs');
+            $srch->addCondition
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            echo $srch->getQuery();
+            
+
+            $cond = 'and psbs.psbs_user_id = if(shop_ship_by_me > 0,selprod_user_id,0)';
+        } */
+
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $cond = 'and psbs.psbs_user_id = 0';
         }
@@ -1312,13 +1328,19 @@ class ProductSearch extends SearchBase
         $this->joinTable(ShippingPackage::DB_TBL, 'LEFT OUTER JOIN', 'shipkg.shippack_id = p.product_ship_package', 'shipkg');
     }
 
-    public function joinShippingProfileProducts()
+    public function joinShippingProfileProducts($fetchInstantShip = false)
     {
         if (!$this->joinProductShippedBy) {
             trigger_error(Labels::getLabel('ERR_JOINPRODUCTSHIPPEDBY_FUNCTION_NOT_JOINED.', $this->commonLangId), E_USER_ERROR);
         }
 
-        $joinCondition = 'if(product_seller_id = 0, (if(psbs.psbs_user_id > 0, spprod.shippro_user_id = psbs.psbs_user_id, spprod.shippro_user_id = 0)), (spprod.shippro_user_id = selprod_user_id))';
+        $joinCondition = '';
+        if(!$fetchInstantShip){
+            $joinCondition = 'if(product_seller_id = 0, (if(psbs.psbs_user_id > 0, spprod.shippro_user_id = psbs.psbs_user_id, spprod.shippro_user_id = 0)), (spprod.shippro_user_id = selprod_user_id))';
+        }else{
+            $joinCondition = 'if(shop_ship_by_me > 0, spprod.shippro_user_id = psbs.psbs_user_id, spprod.shippro_user_id = 0)';
+        }
+
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $joinCondition = 'spprod.shippro_user_id = 0';
         }
