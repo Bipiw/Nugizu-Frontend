@@ -180,6 +180,7 @@ class StripePayController extends PaymentController
 
         if (1 > $this->paymentAmount || empty($this->orderInfo)) {
             $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
+            $orderPaymentObj->markUserIsGuest(UserAuthentication::isGuestUserLogged());
             $this->paymentAmount = $orderPaymentObj->getOrderPaymentGatewayAmount();
             $this->orderInfo = $orderPaymentObj->getOrderPrimaryinfo();
         }
