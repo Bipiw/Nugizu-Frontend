@@ -3704,12 +3704,12 @@ class SellerController extends SellerBaseController
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId, true);
-            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
             $fld->requirements()->setRequired();
 
-            $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
+            $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId));
             $instantDeliveryReqObj->setRequired(true);
-            $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
+            $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId));
             $instantDeliveryObj->setRequired(false);
 
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
@@ -4522,7 +4522,12 @@ class SellerController extends SellerBaseController
                 $shopFulfillmentType = $shopData['shop_fulfillment_type'];
                 $shopInstantDelivery = $shopData['shop_instant_delivery'];
             }
-            if (isset($productData['product_fulfillment_type']) && Shipping::FULFILMENT_PICKUP != $productData['product_fulfillment_type'] && Shipping::FULFILMENT_PICKUP != $shopFulfillmentType) {
+            if (
+                isset($productData['product_fulfillment_type']) && 
+                Shipping::FULFILMENT_PICKUP != $productData['product_fulfillment_type'] && 
+                Shipping::FULFILMENT_PICKUP != $shopFulfillmentType &&
+                0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)
+            ) {
                 $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
                 if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD != $shopInstantDelivery) {
                     $deliveryTypeArr = [$shopInstantDelivery => $deliveryTypeArr[$shopInstantDelivery]];
