@@ -356,7 +356,9 @@ function subtractHours(datetime, hours) {
 
 function displayFields(day, ele) {
     if ($(ele).prop("checked") == true) {
-        $(".startTimeJs-" + day).removeAttr('disabled');
+        if ('' == $(".startTimeJs-" + day).val()) {
+            $(".startTimeJs-" + day).removeAttr('disabled');
+        }
     } else {
         $('.jsDay-' + day + ':not(:first)').remove();
         $(".startTimeJs-" + day).val('').attr('disabled', 'disabled');
