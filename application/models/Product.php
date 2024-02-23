@@ -1186,6 +1186,10 @@ class Product extends MyAppModel
 
     public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId, $fulfilmentType = null)
     {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            return false;
+        }
+
         $productId = FatUtility::int($productId);
         $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
         $selProdSellerId = FatUtility::int($selProdSellerId);
@@ -1503,9 +1507,9 @@ class Product extends MyAppModel
         }
         $criteria['max_price'] = true;
         //$srch->setDefinedCriteria($join_price, 0, $criteria, true);
-        if(0 < $shop_id){
-            $srch->joinSellerProducts(0,'', $criteria, true);
-        }else{
+        if (0 < $shop_id) {
+            $srch->joinSellerProducts(0, '', $criteria, true);
+        } else {
             $srch->joinForPrice('', $criteria, true);
         }
         $srch->unsetDefaultLangForJoins();

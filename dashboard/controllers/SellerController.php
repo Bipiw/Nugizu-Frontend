@@ -4523,8 +4523,8 @@ class SellerController extends SellerBaseController
                 $shopInstantDelivery = $shopData['shop_instant_delivery'];
             }
             if (
-                isset($productData['product_fulfillment_type']) && 
-                Shipping::FULFILMENT_PICKUP != $productData['product_fulfillment_type'] && 
+                isset($productData['product_fulfillment_type']) &&
+                Shipping::FULFILMENT_PICKUP != $productData['product_fulfillment_type'] &&
                 Shipping::FULFILMENT_PICKUP != $shopFulfillmentType &&
                 0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)
             ) {
@@ -4593,6 +4593,9 @@ class SellerController extends SellerBaseController
             if ($productData['sellerProduct'] > 0 || $shipBySeller) {
                 $sellerId = ($shipBySeller > 0) ? $this->userParentId : $productData['product_seller_id'];
                 $fulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
+                if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                    $fulfillmentType = -1;
+                }
             } else {
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }

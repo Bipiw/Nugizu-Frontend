@@ -635,11 +635,14 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
 
         $frm->addRequiredField(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title');
 
-        $isPickupEnabled = applicationConstants::NO;
+        $fulfillmentType = applicationConstants::NO;
         if ($productData['sellerProduct'] > 0) {
-            $isPickupEnabled = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_fulfillment_type');
+            $fulfillmentType = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_fulfillment_type');
+            if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                $fulfillmentType = -1;
+            }
         } else {
-            $isPickupEnabled = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+            $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
         }
 
         $frm->addHiddenField('', 'selprod_user_id');
@@ -684,7 +687,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
                 $codFld->htmlAfterField = '<br/><small>' . Labels::getLabel('FRM_COD_OPTION_IS_DISABLED_IN_PAYMENT_GATEWAY_SETTINGS', $this->siteLangId) . '</small>';
             }
 
-            $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $isPickupEnabled);
+            $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'selprod_fulfillment_type', $fulFillmentArr, applicationConstants::NO, array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
             $fld->requirement->setRequired(true);
 
