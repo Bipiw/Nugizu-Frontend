@@ -1,6 +1,8 @@
 <?php
 class DeliveryStaffController extends DeliveryStaffBaseController
 {
+    private const ORDERS_ACCEPTED = 1;
+    private const ORDERS_SHIPPED = 2;
     public function __construct($action)
     {
         parent::__construct($action);
@@ -110,7 +112,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->_template->render(false, false);
     }
 
-
     public function orders()
     {
         $frmSearch = $this->getOrderSearchForm($this->siteLangId);
@@ -192,6 +193,18 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $srch->addMaxPriceCondition($priceTo);
             $srch->addFld('totCombinedOrders as totOrders');
         }
+
+        $ordersType = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0);
+        if (0 < $ordersType) {
+            if (self::ORDERS_ACCEPTED == $ordersType) {
+                $srch->addCondition('op_status_id', '<', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+            }
+            
+            if (self::ORDERS_SHIPPED == $ordersType) {
+                $srch->addCondition('op_status_id', '>=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+            }
+        }
+
         $srch->addFld('order_id');
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
