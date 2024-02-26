@@ -584,7 +584,7 @@ class UserAuthentication extends FatModel
                 )
             );
         }
-        setcookie($_COOKIE[static::SYSTEMUSER_COOKIE_NAME], '', time() - 3600, CONF_WEBROOT_URL);       
+        setcookie($_COOKIE[static::SYSTEMUSER_COOKIE_NAME], '', time() - 3600, CONF_WEBROOT_URL);
         return true;
     }
 
@@ -929,6 +929,11 @@ class UserAuthentication extends FatModel
         }
 
         $message = Labels::getLabel('MSG_SESSION_SEEMS_TO_BE_EXPIRED', CommonHelper::getLangId());
+        if (true === MOBILE_APP_API_CALL) {
+            $arr = array('status' => -1, 'msg' => $message);
+            die(json_encode($arr));
+        }
+        
         LibHelper::exitWithError($message, false, $redirect, ['displayLoginForm' => 1]);
 
         $_SESSION['referer_page_url'] = UrlHelper::getCurrUrl();
