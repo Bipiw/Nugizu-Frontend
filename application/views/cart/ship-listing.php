@@ -167,8 +167,6 @@ $pickupItemsCount = count($pickupItems);
                                         <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
                                     </span>
                                 </a>
-                                <?php echo SellerProduct::getDeliveryTypeBadge($product, $siteLangId); ?>
-
                                 <a class="title" href="<?php echo $productUrl; ?>">
                                     <?php echo $productTitle; ?>
                                 </a>
