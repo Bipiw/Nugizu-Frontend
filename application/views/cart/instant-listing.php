@@ -163,14 +163,11 @@ $pickupItemsCount = count($pickupItems);
                     <div class="block-cart-detail-top">
                         <div class="product-profile">
                             <div class="product-profile-data">
-
                                 <a class="stores-link" href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
                                     <span class="text--dark">
                                         <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
                                     </span>
                                 </a>
-                                <?php echo SellerProduct::getDeliveryTypeBadge($product, $siteLangId); ?>
-
                                 <a class="title" href="<?php echo $productUrl; ?>">
                                     <?php echo $productTitle; ?>
                                 </a>
