@@ -936,9 +936,11 @@ class SellerController extends SellerBaseController
         if (empty($orderDetail)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
+        
+        $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
 
         $shippingUserId = FatUtility::int($orderDetail['optsu_user_id']);
-        if (1 > $shippingUserId) {
+        if (1 > $shippingUserId && $shippedBySeller && $orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_ASSIGN_SHIPPING_STAFF_FIRST', $this->siteLangId));
         }
 

@@ -24,123 +24,132 @@ $displayForm = $displayForm ?? false;
                 </div>
             </h5>
             <?php if ($deliveryStaff === false) { ?>
-                <div class="dropdown">
-                    <button class="btn btn-icon btn-outline-gray btn-sm" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                        <svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#three-dots">
-                            </use>
-                        </svg>
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                        <?php if (false === $cancelOrder) { ?>
-                            <?php if ($isSellerDashboardView) { ?>
-                                <li class="dropdown-menu-item">
-                                    <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl('Seller', 'viewInvoice', [$orderDetail['op_id']]); ?>" title="
-								<?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?>">
-                                        <span><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></span>
-                                    </a>
-                                </li>
-                                <li class="dropdown-menu-item">
-                                    <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $orderDetail['op_id']]); ?>" title="<?php echo Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId); ?>">
-                                        <span><?php echo Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId); ?></span>
-                                    </a>
-                                </li>
-                                <?php
-                                if (!in_array($orderDetail['op_status_id'], unserialize(FatApp::getConfig("CONF_COMPLETED_ORDER_STATUS"))) && $orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_SHIP && $shippedBySeller && is_object($shippingApiObj) && ('CashOnDelivery' == $orderDetail['plugin_code'] || Orders::ORDER_PAYMENT_PAID == $orderDetail['order_payment_status']) && false === OrderCancelRequest::getCancelRequestById($orderDetail['op_id'])) {
-                                    $opId = $orderDetail['op_id'];
-                                    if (0 < $orderDetail['opshipping_rate_id'] && (empty($orderDetail['opshipping_plugin_id']) || ($shippingApiObj->getKey('plugin_id') != $orderDetail['opshipping_plugin_id'] && empty($orderDetail['opr_response'])))) {
-                                ?>
+                <ul class="actions">
+                    <?php
+                    if (false === $cancelOrder && true === $displayForm && $isSellerDashboardView) {
+                        $odrOpId = $orderDetail['op_id'] ?? $childOrderDetail['op_id'];
+                        $fn = 'getOrderCommentForm(' . $orderDetail['order_id'] . ', ' . $odrOpId . ')';
+                    ?>
+                        <li>
+                            <button class="btn btn-icon btn-outline-gray btn-sm no-print" type="button" data-bs-toggle="tooltip" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>">
+                                <svg class="svg" width="20" height="20">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#form">
+                                    </use>
+                                </svg>
+                            </button>
+                        </li>
+                    <?php } ?>
+                    <li>
+                        <div class="dropdown">
+                            <button class="btn btn-icon btn-outline-gray btn-sm" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                <svg class="svg" width="20" height="20">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#three-dots">
+                                    </use>
+                                </svg>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                <?php if (false === $cancelOrder) { ?>
+                                    <?php if ($isSellerDashboardView) { ?>
                                         <li class="dropdown-menu-item">
-                                            <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="shippingRatesForm(<?php echo $opId; ?>)" title="<?php echo Labels::getLabel('LBL_FETCH_SHIPPING_RATES', $siteLangId); ?>">
-                                                <span><?php echo Labels::getLabel('LBL_FETCH_SHIPPING_RATES', $siteLangId); ?></span>
+                                            <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl('Seller', 'viewInvoice', [$orderDetail['op_id']]); ?>" title="
+								<?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?>">
+                                                <span><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></span>
                                             </a>
                                         </li>
-
+                                        <li class="dropdown-menu-item">
+                                            <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $orderDetail['op_id']]); ?>" title="<?php echo Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId); ?>">
+                                                <span><?php echo Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId); ?></span>
+                                            </a>
+                                        </li>
                                         <?php
-                                    } else {
-                                        if ($shippingApiObj->getKey('plugin_id') == $orderDetail['opshipping_plugin_id']) {
-                                            if (empty($orderDetail['opr_response']) && empty($orderDetail['opship_tracking_number']) && true === $shippingApiObj->canGenerateLabelSeparately()) {
-                                                $orderId = $orderDetail['order_id'];
+                                        if (!in_array($orderDetail['op_status_id'], unserialize(FatApp::getConfig("CONF_COMPLETED_ORDER_STATUS"))) && $orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_SHIP && $shippedBySeller && is_object($shippingApiObj) && ('CashOnDelivery' == $orderDetail['plugin_code'] || Orders::ORDER_PAYMENT_PAID == $orderDetail['order_payment_status']) && false === OrderCancelRequest::getCancelRequestById($orderDetail['op_id'])) {
+                                            $opId = $orderDetail['op_id'];
+                                            if (0 < $orderDetail['opshipping_rate_id'] && (empty($orderDetail['opshipping_plugin_id']) || ($shippingApiObj->getKey('plugin_id') != $orderDetail['opshipping_plugin_id'] && empty($orderDetail['opr_response'])))) {
                                         ?>
                                                 <li class="dropdown-menu-item">
-                                                    <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick='generateLabel(<?php echo $opId; ?>)' title="<?php echo Labels::getLabel('LBL_GENERATE_LABEL', $siteLangId); ?>">
-                                                        <span><?php echo Labels::getLabel('LBL_GENERATE_LABEL', $siteLangId); ?></span>
+                                                    <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="shippingRatesForm(<?php echo $opId; ?>)" title="<?php echo Labels::getLabel('LBL_FETCH_SHIPPING_RATES', $siteLangId); ?>">
+                                                        <span><?php echo Labels::getLabel('LBL_FETCH_SHIPPING_RATES', $siteLangId); ?></span>
                                                     </a>
                                                 </li>
-                                                <?php
-                                            } elseif (!empty($orderDetail['opr_response'])) {
-                                                if (FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_STATUS") == $orderDetail["op_status_id"]) {
-                                                ?>
-                                                    <li class="dropdown-menu-item">
-                                                        <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl("ShippingServices", 'previewReturnLabel', [$orderDetail['op_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PREVIEW_RETURN_LABEL', $siteLangId); ?>">
-                                                            <span><?php echo Labels::getLabel('LBL_PREVIEW_RETURN_LABEL', $siteLangId); ?></span>
-                                                        </a>
-                                                    </li>
-                                                <?php } else { ?>
-                                                    <li class="dropdown-menu-item">
-                                                        <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl("ShippingServices", 'previewLabel', [$orderDetail['op_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PREVIEW_LABEL', $siteLangId); ?>">
-                                                            <span><?php echo Labels::getLabel('LBL_PREVIEW_LABEL', $siteLangId); ?></span>
-                                                        </a>
-                                                    </li>
-                                                <?php } ?>
-                                            <?php
-                                            }
-                                            if ((!empty($orderStatus) && 'awaiting_shipment' == $orderStatus && !empty($orderDetail['opr_response']) || ($shippingApiObj->canGenerateLabelFromShipment() || !empty($orderDetail['opship_tracking_number']))) && empty($orderDetail['opship_order_number'])) {
-                                                if (true === $shippingApiObj->canGenerateLabelFromShipment()) {
-                                                    $label = Labels::getLabel('LBL_BUY_SHIPMENT_&_GENERATE_LABEL', $siteLangId);
-                                                } else {
-                                                    $label = Labels::getLabel('LBL_BUY_SHIPMENT', $siteLangId);
-                                                }
-                                            ?>
-                                                <li class="dropdown-menu-item">
-                                                    <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="proceedToShipment(<?php echo $opId; ?>)" title="<?php echo $label; ?>">
-                                                        <span><?php echo $label; ?></span>
-                                                    </a>
-                                                </li>
-                                                <?php
-                                            }
 
-                                            if ($orderDetail['orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && true === $shippingApiObj->canCreatePickup()) {
-                                                $pickUpDetails =  OrderProduct::getPickUpShedule($opId);
-                                                if (!$pickUpDetails || 1 > $pickUpDetails['opsp_scheduled']) {
+                                                <?php
+                                            } else {
+                                                if ($shippingApiObj->getKey('plugin_id') == $orderDetail['opshipping_plugin_id']) {
+                                                    if (empty($orderDetail['opr_response']) && empty($orderDetail['opship_tracking_number']) && true === $shippingApiObj->canGenerateLabelSeparately()) {
+                                                        $orderId = $orderDetail['order_id'];
                                                 ?>
-                                                    <li class="dropdown-menu-item">
-                                                        <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="getPickupForm(<?php echo $opId; ?>)" title="<?php echo Labels::getLabel('LBL_CREATE_PICKUP', $siteLangId); ?>">
-                                                            <span><?php echo Labels::getLabel('LBL_CREATE_PICKUP', $siteLangId); ?></span>
-                                                        </a>
-                                                    </li>
-                                                <?php } else { ?>
-                                                    <li>
-                                                        <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="cancelPickup(<?php echo $opId; ?>)" title="<?php echo Labels::getLabel('LBL_CANCEL_PICKUP', $siteLangId); ?>">
-                                                            <span><?php echo Labels::getLabel('LBL_CANCEL_PICKUP', $siteLangId); ?></span>
-                                                        </a>
-                                                    </li>
-                                                <?php } ?>
-                                <?php }
+                                                        <li class="dropdown-menu-item">
+                                                            <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick='generateLabel(<?php echo $opId; ?>)' title="<?php echo Labels::getLabel('LBL_GENERATE_LABEL', $siteLangId); ?>">
+                                                                <span><?php echo Labels::getLabel('LBL_GENERATE_LABEL', $siteLangId); ?></span>
+                                                            </a>
+                                                        </li>
+                                                        <?php
+                                                    } elseif (!empty($orderDetail['opr_response'])) {
+                                                        if (FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_STATUS") == $orderDetail["op_status_id"]) {
+                                                        ?>
+                                                            <li class="dropdown-menu-item">
+                                                                <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl("ShippingServices", 'previewReturnLabel', [$orderDetail['op_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PREVIEW_RETURN_LABEL', $siteLangId); ?>">
+                                                                    <span><?php echo Labels::getLabel('LBL_PREVIEW_RETURN_LABEL', $siteLangId); ?></span>
+                                                                </a>
+                                                            </li>
+                                                        <?php } else { ?>
+                                                            <li class="dropdown-menu-item">
+                                                                <a class="dropdown-menu-link no-print" target="_blank" href="<?php echo UrlHelper::generateUrl("ShippingServices", 'previewLabel', [$orderDetail['op_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PREVIEW_LABEL', $siteLangId); ?>">
+                                                                    <span><?php echo Labels::getLabel('LBL_PREVIEW_LABEL', $siteLangId); ?></span>
+                                                                </a>
+                                                            </li>
+                                                        <?php } ?>
+                                                    <?php
+                                                    }
+                                                    if ((!empty($orderStatus) && 'awaiting_shipment' == $orderStatus && !empty($orderDetail['opr_response']) || ($shippingApiObj->canGenerateLabelFromShipment() || !empty($orderDetail['opship_tracking_number']))) && empty($orderDetail['opship_order_number'])) {
+                                                        if (true === $shippingApiObj->canGenerateLabelFromShipment()) {
+                                                            $label = Labels::getLabel('LBL_BUY_SHIPMENT_&_GENERATE_LABEL', $siteLangId);
+                                                        } else {
+                                                            $label = Labels::getLabel('LBL_BUY_SHIPMENT', $siteLangId);
+                                                        }
+                                                    ?>
+                                                        <li class="dropdown-menu-item">
+                                                            <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="proceedToShipment(<?php echo $opId; ?>)" title="<?php echo $label; ?>">
+                                                                <span><?php echo $label; ?></span>
+                                                            </a>
+                                                        </li>
+                                                        <?php
+                                                    }
+
+                                                    if ($orderDetail['orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && true === $shippingApiObj->canCreatePickup()) {
+                                                        $pickUpDetails =  OrderProduct::getPickUpShedule($opId);
+                                                        if (!$pickUpDetails || 1 > $pickUpDetails['opsp_scheduled']) {
+                                                        ?>
+                                                            <li class="dropdown-menu-item">
+                                                                <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="getPickupForm(<?php echo $opId; ?>)" title="<?php echo Labels::getLabel('LBL_CREATE_PICKUP', $siteLangId); ?>">
+                                                                    <span><?php echo Labels::getLabel('LBL_CREATE_PICKUP', $siteLangId); ?></span>
+                                                                </a>
+                                                            </li>
+                                                        <?php } else { ?>
+                                                            <li>
+                                                                <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="cancelPickup(<?php echo $opId; ?>)" title="<?php echo Labels::getLabel('LBL_CANCEL_PICKUP', $siteLangId); ?>">
+                                                                    <span><?php echo Labels::getLabel('LBL_CANCEL_PICKUP', $siteLangId); ?></span>
+                                                                </a>
+                                                            </li>
+                                                        <?php } ?>
+                                        <?php }
+                                                }
+                                            }
                                         }
-                                    }
-                                }
-                            } else {
-                                ?>
-                                <li class="dropdown-menu-item">
-                                    <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="return addItemsToCart('<?php echo $orderDetail['order_id']; ?>');"><?php echo Labels::getLabel('LBL_Buy_Again', $siteLangId); ?></a>
-                                </li>
-                                <li class="dropdown-menu-item">
-                                    <a class="dropdown-menu-link no-print" href="<?php echo (0 < $opId) ? UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $opId]) : UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PRINT_BUYER_INVOICE', $siteLangId); ?>"><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></a>
-                                </li>
-                            <?php } ?>
-                        <?php } ?>
-                        <?php
-                        if (false === $cancelOrder && true === $displayForm && $isSellerDashboardView) {
-                            $odrOpId = $orderDetail['op_id'] ?? $childOrderDetail['op_id'];
-                            $fn = 'getOrderCommentForm(' . $orderDetail['order_id'] . ', ' . $odrOpId . ')';
-                        ?>
-                            <li class="dropdown-menu-item">
-                                <a class="dropdown-menu-link no-print" href="javascript:void(0);" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>"><?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?></a>
-                            </li>
-                        <?php } ?>
-                    </ul>
-                </div>
+                                    } else {
+                                        ?>
+                                        <li class="dropdown-menu-item">
+                                            <a class="dropdown-menu-link no-print" href="javascript:void(0)" onclick="return addItemsToCart('<?php echo $orderDetail['order_id']; ?>');"><?php echo Labels::getLabel('LBL_Buy_Again', $siteLangId); ?></a>
+                                        </li>
+                                        <li class="dropdown-menu-item">
+                                            <a class="dropdown-menu-link no-print" href="<?php echo (0 < $opId) ? UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id'], $opId]) : UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$orderDetail['order_id']]); ?>" title="<?php echo Labels::getLabel('LBL_PRINT_BUYER_INVOICE', $siteLangId); ?>"><?php echo Labels::getLabel('LBL_ORDER_RECEIPT', $siteLangId); ?></a>
+                                        </li>
+                                    <?php } ?>
+                                <?php } ?>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
             <?php } ?>
         </div>
         <div class="card-table">
