@@ -12,7 +12,6 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                 if (isset($items['products']) && !empty($items['products'])) {
                     $productData = $items['products'];
                     $productInfo = current($productData);
-
                     if (!isset($productItems[$shippedBy . '-' . $shipLevel]['title'])) {
                         $productItems[$shippedBy . '-' . $shipLevel]['title'] = ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
                     }
@@ -57,6 +56,12 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                     }
                     $data['shipLevel'] = $shipLevel;
 
+                    $shippingOptions = $items['shipping_options'] ?? [];
+                    $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
+                        return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
+                    }));
+
+                    $data['hasDistanceBasedShipping'] = $hasDistanceBasedShipping;
                     $productItems[$shippedBy . '-' . $shipLevel]['data'][] = $data;
                 }
                 break;
@@ -98,6 +103,12 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
 
+                        $shippingOptions = $items['shipping_options'][$product['selprod_id']] ?? [];
+                        $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
+                            return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
+                        }));
+
+                        $data['hasDistanceBasedShipping'] = $hasDistanceBasedShipping;
                         $productItems[$shippedBy]['data'][] = $data;
                     }
                 }
