@@ -520,7 +520,7 @@ class Cart extends FatModel
                     if (isset($this->SYSTEM_ARR['shopping_cart']['checkout_type'])) {
                         $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                     }
-
+                    
                     if (
                         $this->valdateCheckoutType &&
                         isset($fulfilmentType) &&

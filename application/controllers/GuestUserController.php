@@ -197,7 +197,7 @@ class GuestUserController extends MyAppController
             }
 
             $uObj = new User($userId);
-            if (!$token = $uObj->setMobileAppToken(clearAll:(User::USER_TYPE_DELIVERY_STAFF == $userType))) {
+            if (!$token = $uObj->setMobileAppToken(clearAll: (User::USER_TYPE_DELIVERY_STAFF == $userType))) {
                 $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
                 LibHelper::dieJsonResponse($resp);
             }
@@ -1668,10 +1668,7 @@ class GuestUserController extends MyAppController
         $post = FatApp::getPostedData();
 
         if (count($post) < 1) {
-            $msg = Labels::getLabel(
-                'LBL_Invalid_Request',
-                $this->siteLangId
-            );
+            $msg = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
             LibHelper::exitWithError($msg, true);
         }
 
@@ -1733,7 +1730,7 @@ class GuestUserController extends MyAppController
         }
 
         if (MOBILE_APP_API_CALL == false) {
-            $frm->expireSecurityToken(FatApp::getPostedData());
+            // $frm->expireSecurityToken(FatApp::getPostedData());
         }
 
         $userObj = new User();
@@ -1773,8 +1770,9 @@ class GuestUserController extends MyAppController
             $userObj->updateUserMeta('user_country_iso', $countryIso);
         }
 
-        $this->setUserPushNotificationToken(true);
-
+        if (true === MOBILE_APP_API_CALL) {
+            $this->setUserPushNotificationToken(true);
+        }
         //Send notification to admin
         $notificationData = array(
             'notification_record_type' => Notification::TYPE_USER,
@@ -1840,8 +1838,6 @@ class GuestUserController extends MyAppController
                 $this->siteLangId
             );
         }
-
-
 
         if (true === MOBILE_APP_API_CALL) {
             if (!$token = $userObj->setMobileAppToken()) {
