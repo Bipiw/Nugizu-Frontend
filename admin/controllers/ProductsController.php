@@ -1511,10 +1511,10 @@ class ProductsController extends ListingBaseController
             $shopInfo = Shop::getAttributesByUserId($userId, array('shop_ship_by_me'), false);
             $product_seller_id = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $userId;
 
-            $shipProfileArr = ShippingProfile::getProfileArr($langId, $product_seller_id, true, true);
+            $shipProfileArr =  ShippingProfile::getProfileArr($langId, $product_seller_id, true, true);
         }
 
-        FatUtility::dieJsonSuccess(['shipProfileArr' => $shipProfileArr, 'showShippingProfile' => $showShippingProfile, 'fullfilmentOptions' => $fullfilmentOptions]);
+        FatUtility::dieJsonSuccess(['shipProfileArr' => ['0' => Labels::getLabel('FRM_SELECT', $langId)] + $shipProfileArr , 'showShippingProfile' => $showShippingProfile, 'fullfilmentOptions' => $fullfilmentOptions]);
     }
 
     protected function getFormColumns(): array

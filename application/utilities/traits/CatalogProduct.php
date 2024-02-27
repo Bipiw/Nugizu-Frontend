@@ -89,7 +89,7 @@ trait CatalogProduct
             }
 
             if (0 == $isRequested) {
-                $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_PROFILE', $langId), 'shipping_profile', [], '', [], '');
+                $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_PROFILE', $langId), 'shipping_profile', [], '', [], Labels::getLabel('FRM_SELECT', $langId));
             }
         }
 

@@ -141,8 +141,7 @@ class ShippingProfileProductsController extends SellerBaseController {
             $srch->addCondition(ShippingProfileProduct::DB_TBL_PREFIX . 'shipprofile_id', '!=', $shipProfileId);
         }
         $srch->doNotCalculateRecords();
-        $srch->addGroupBy('product_id');
-        //echo $srch->getQuery();
+        $srch->addGroupBy('product_id');      
         $srch->addMultipleFields(
                 array(
                     'product_id as id', 'IFNULL(product_name, product_identifier) as product_name', 'product_identifier')
