@@ -189,6 +189,8 @@ $data = array(
     'digitalDownloadLinks' => !empty($digitalDownloadLinks) ? $digitalDownloadLinks : (object)array(),
     'languages' => !empty($languages) ? $languages : (object)array(),
     'yesNoArr' => $yesNoArr,
+    'currentStatus' => $currentStatus,
+    'orderProductStatusArr' => $orderProductStatusArr,
 );
 
 if (!$primaryOrder) {

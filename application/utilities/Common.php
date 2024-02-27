@@ -30,7 +30,8 @@ class Common
         if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
             $cartObj->excludeTax();
         }
-        $productsArr = $cartObj->getProducts($siteLangId);
+        $cartObj->validateDeliveryType(false);
+        $productsArr = $cartObj->getProducts($siteLangId, false);
         $cartSummary = $cartObj->getCartFinancialSummary($siteLangId);
 
         $saveForLaterProducts = [];
