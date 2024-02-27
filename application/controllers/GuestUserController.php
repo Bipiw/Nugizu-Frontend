@@ -1730,7 +1730,7 @@ class GuestUserController extends MyAppController
         }
 
         if (MOBILE_APP_API_CALL == false) {
-            // $frm->expireSecurityToken(FatApp::getPostedData());
+            $frm->expireSecurityToken(FatApp::getPostedData());
         }
 
         $userObj = new User();
