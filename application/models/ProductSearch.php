@@ -1335,9 +1335,9 @@ class ProductSearch extends SearchBase
         }
 
         $joinCondition = '';
-        if(!$fetchInstantShip){
+        if (!$fetchInstantShip && !FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             $joinCondition = 'if(product_seller_id = 0, (if(psbs.psbs_user_id > 0, spprod.shippro_user_id = psbs.psbs_user_id, spprod.shippro_user_id = 0)), (spprod.shippro_user_id = selprod_user_id))';
-        }else{
+        } else {
             $joinCondition = 'if(shop_ship_by_me > 0, spprod.shippro_user_id = psbs.psbs_user_id, spprod.shippro_user_id = 0)';
         }
 
