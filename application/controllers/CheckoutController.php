@@ -504,7 +504,6 @@ class CheckoutController extends MyAppController
             FatUtility::dieWithError(Message::getHtml());
         }
 
-
         $hasPhysicalProd = $this->cartObj->hasPhysicalProduct();
         if (!$hasPhysicalProd) {
             $this->cartObj->unSetShippingAddressSameAsBilling();
@@ -2553,7 +2552,7 @@ class CheckoutController extends MyAppController
     {
         $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
         if (1 > $shopId || 1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
         }
 
         $selectedDate = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
@@ -2561,6 +2560,12 @@ class CheckoutController extends MyAppController
         $currentDay = date('w', strtotime(date('Y-m-d')));
         $timeSlotObj = new TimeSlot();
         $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, ($day == $currentDay));
+
+        if (MOBILE_APP_API_CALL) {
+            $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlots]);
+            FatUtility::dieJsonSuccess($data);
+        }
+
         $this->set('timeSlots', $timeSlots);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, ''));
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
