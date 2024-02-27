@@ -69,7 +69,7 @@
                         if (!$row['product_seller_id'] && $row['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
                             $attributes = ($row['psbs_user_id'] || $row['shipByShopOnly']) ? "checked" : "";
                             $statucAct = (!$row['psbs_user_id']) ? 'setShippedBySeller(' . $row['product_id'] . ')' : 'setShippedByAdmin(' . $row['product_id'] . ')';
-                            if (!$row['shipByShopOnly']) {
+                            if (null == $row['shipByShopOnly']) {
                                 $attributes .= ' onclick="' . $statucAct . '"';
                             } else {
                                 $attributes .= ' disabled="disabled"';

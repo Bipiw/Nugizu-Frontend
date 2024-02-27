@@ -488,16 +488,22 @@ class ProductSearch extends SearchBase
             $sellerId = 0;
         }
 
-        $shop_ship_by_me = 0;
-        if (0 < $sellerId) {
-            $shop_ship_by_me = Shop::getAttributesByUserId($sellerId, 'shop_ship_by_me');
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $shop_ship_by_me = 0;
+            if (0 < $sellerId) {
+                $shop_ship_by_me = Shop::getAttributesByUserId($sellerId, 'shop_ship_by_me');
+            }
+
+            if ($shop_ship_by_me) {
+                $this->addFld('1 as shipByShopOnly');
+            } else {
+                $this->addFld('0 as shipByShopOnly');
+                $sellerId = 0;
+            }
+        } else {
+            $this->addFld('null as shipByShopOnly');
         }
 
-        if ($shop_ship_by_me) {
-            $this->addFld('1 as shipByShopOnly');
-        } else {
-            $this->addFld('0 as shipByShopOnly');
-        }
         /*if ($shop_ship_by_me) {
             $srch = new SearchBase(Product::DB_PRODUCT_SHIPPED_BY_SELLER);
             $srch->doNotCalculateRecords();
