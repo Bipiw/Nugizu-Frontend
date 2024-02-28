@@ -9,7 +9,3 @@ $data = array(
     'total_pages' => $total_pages,
     'total_records' => $total_records,
 );
-
-if (empty($notifications)) {
-    $status = applicationConstants::OFF;
-}
