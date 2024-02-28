@@ -1854,6 +1854,12 @@ END,   special_price_found ) as special_price_found'
             return false;
         }
 
+        if (0 < $productSellerId && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $sellerId = (0 < $productSellerId) ? $productSellerId : $shippedBySellerId;
+            $shopInfo = Shop::getAttributesByUserId($sellerId, ['shop_ship_by_me']);
+            return ($shopInfo['shop_ship_by_me']) ? true : false;
+        }
+
         if ($productSellerId > 0 && $selprodUserId == $productSellerId) {
             /* Catalog-Product Added By Seller so also shipped by seller */
             return $selprodUserId;
