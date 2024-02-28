@@ -1195,14 +1195,15 @@ class Product extends MyAppModel
         $selProdSellerId = FatUtility::int($selProdSellerId);
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-            $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);
-            if (isset($shopInfo['shop_fulfillment_type']) && $shopInfo['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
+            $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);            
+            return ($shopInfo['shop_ship_by_me']) ? true : false;
+            /*  if (isset($shopInfo['shop_fulfillment_type']) && $shopInfo['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
                 if ($shopInfo['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
                     return ($shopInfo['shop_ship_by_me']) ? true : false;
                 } else if ($fulfilmentType != null && $fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                     return ($shopInfo['shop_ship_by_me']) ? true : false;
                 }
-            }
+            } */
         }
 
         if ($productAddedBySellerId && $productAddedBySellerId == $selProdSellerId) {

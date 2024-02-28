@@ -4590,7 +4590,7 @@ class SellerController extends SellerBaseController
             }
 
 
-            $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], UserAuthentication::getLoggedUserId());
+            $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $this->userParentId);
             // $shipBySeller = SellerProduct::prodShipByseller($product_id);
 
             $fulfillmentType = -1;
