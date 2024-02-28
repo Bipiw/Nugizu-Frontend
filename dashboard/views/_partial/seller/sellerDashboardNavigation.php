@@ -86,9 +86,8 @@ $plugin = new Plugin();
             </ul>
         </li>
     <?php }
-
     $shippingObj = new Shipping($siteLangId);
-    $shippingProfileEnabled = $userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && ($shopDetails['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) && (!$shippingObj->getShippingApiObj($userParentId) || $shopDetails['shop_use_manual_shipping_rates']);
+    $shippingProfileEnabled = $userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && (isset($shopDetails['shop_ship_by_me']) && $shopDetails['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) && (!$shippingObj->getShippingApiObj($userParentId) || (isset($shopDetails['shop_use_manual_shipping_rates']) && $shopDetails['shop_use_manual_shipping_rates']));
     $shippingPackagesEnabled = $userPrivilege->canViewShippingPackages(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_PRODUCT_DIMENSIONS_ENABLE", FatUtility::VAR_INT, 1) && FatApp::getConfig('CONF_ENABLED_SELLER_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0);
     $distanceShippingEnabled = $userPrivilege->canViewShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1);
 
