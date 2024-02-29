@@ -39,7 +39,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCountsOfOrderedShopProducts();
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
+        $srch->joinShop();
         $srch->joinOrderShop();
+        $srch->joinDeliveryStaff();
+        $srch->joinDeliveryStaffConf();
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(
@@ -54,6 +57,12 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             'ocr.ocrequest_op_id = op.op_id',
             'ocr'
         );
+        $srch->joinTable(
+            Orders::DB_TBL_ORDER_USER_ADDRESS,
+            'INNER JOIN',
+            'oua.oua_order_id = order_id AND oua.oua_type = ' . Orders::SHIPPING_ADDRESS_TYPE,
+            'oua'
+        );
         $srch->joinSellerProducts();
         $srch->joinPaymentMethod();
         if ($this->userParentId) {
@@ -61,11 +70,14 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
         $srch->addCondition('opshipping_fulfillment_type', '=', Shipping::FULFILMENT_INSTANT_DELIVERY);
         $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        $srch->addCondition('du.user_id', '=', UserAuthentication::getLoggedUserId());
+        $srch->addCondition('suc.suc_online', '=', applicationConstants::ACTIVE);
+        $srch->addHaving('sh.shop_delivery_radius', '>=', 'mysql_func_shop_to_du_distance', 'AND', true);
+        $srch->addHaving('suc.suc_delivery_radius', '>=', 'mysql_func_du_to_buyer_distance', 'AND', true);
         $srch->addDirectCondition('optsu_user_id is NULL');
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addDirectCondition("(((plugin_code = 'CashOnDelivery' or plugin_code = 'PayAtStore') and order_payment_status = 0) or order_payment_status = 1)");
-
         $keyword = FatApp::getPostedData('keyword', null, '');
         if (!empty($keyword)) {
             $srch->joinOrderUser();
@@ -83,7 +95,20 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         $srch->addGroupBy('os_shop_id');
-        $srch->addFld('order_id');
+        $srch->addMultipleFields(['order_id', 'ROUND(
+            6371 * acos (
+                cos (radians(suc_current_lat)) * cos(radians(shop_lat)) * cos(
+                    radians(shop_lng) - radians(suc_current_lng)
+                ) + sin (radians(suc_current_lat)) * sin(radians(shop_lat))
+            )
+        ) AS shop_to_du_distance', 'shop_delivery_radius', 'suc_delivery_radius', 'ROUND(
+            6371 * acos (
+                cos (radians(oua_lat)) * cos(radians(suc_current_lat)) * cos(
+                    radians(suc_current_lng) - radians(oua_lng)
+                ) + sin (radians(oua_lat)) * sin(radians(suc_current_lat))
+            )
+        ) AS du_to_buyer_distance'
+        ]);
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
@@ -92,14 +117,23 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addMultipleFields(
             array(
                 'order_number', 'order_id', 'order_user_id', 'order_date_added', 'sum(op_unit_price*op_qty) as totalAmount', 'sum(op_other_charges) as totalCharges', 'order_net_amount',
-                'totCombinedOrders as totOrders', 'op_selprod_id', 'op_shop_name', 'op_status_id', 'op_product_type',
+                'totCombinedOrders as totOrders', 'op_id', 'op_selprod_id', 'op_shop_name', 'op_status_id', 'op_product_type',
                 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
-                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
+                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number',
+                'du.user_id as shipping_user_id', 'shop_lat', 'shop_lng', 'suc_current_lat', 'suc_current_lng', 'oua_lat', 'oua_lng'
             )
         );
+        /* 
+            To convert to miles, multiply by 3971.
+            To convert to kilometers, multiply by 6373.
+            To convert to meters, multiply by 6373000.
+        */
+        
+        echo $srch->getQuery();
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
+        // CommonHelper::printArray($orders, 1);
         $this->set('orders', $orders);
         $this->set('postedData', $post);
         $this->set('classArr', applicationConstants::getClassArr());

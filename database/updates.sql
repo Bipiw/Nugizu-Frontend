@@ -109,3 +109,5 @@ ALTER TABLE `tbl_shipping_users_conf` ADD `suc_current_lat` VARCHAR(150) NOT NUL
 
 ALTER TABLE `tbl_users` ADD `user_delivery_lat` VARCHAR(150) NOT NULL AFTER `user_lng`, ADD `user_delivery_lng` VARCHAR(150) NOT NULL AFTER `user_delivery_lat`;
 INSERT IGNORE INTO tbl_products_shipped_by_seller (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,0 as selprod_user_id FROM tbl_seller_products AS sp INNER JOIN tbl_shops AS s on (s.shop_user_id = sp.selprod_user_id) group by selprod_product_id) as temp;
+
+ALTER TABLE `tbl_order_user_address` ADD `oua_lat` VARCHAR(150) NOT NULL AFTER `oua_zip`, ADD `oua_lng` VARCHAR(150) NOT NULL AFTER `oua_lat`;

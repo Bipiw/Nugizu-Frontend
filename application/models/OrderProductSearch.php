@@ -94,6 +94,15 @@ class OrderProductSearch extends SearchBase
     {
         $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id', 'oso');
     }
+    
+    public function joinDeliveryStaff()
+    {
+        $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_parent = oso.os_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
+    }
+    public function joinDeliveryStaffConf()
+    {
+        $this->joinTable(User::DB_TBL_SHIPPING_USR_CONF, 'LEFT JOIN', 'suc.suc_user_id = du.user_id', 'suc');
+    }
 
     public function joinSellerProducts($langId = 0)
     {

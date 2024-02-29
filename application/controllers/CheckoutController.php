@@ -1008,6 +1008,8 @@ class CheckoutController extends MyAppController
             'oua_phone_dcode' => $billingAddressArr['addr_phone_dcode'],
             'oua_phone' => $billingAddressArr['addr_phone'],
             'oua_zip' => $billingAddressArr['addr_zip'],
+            'oua_lat' => $billingAddressArr['addr_lat'],
+            'oua_lng' => $billingAddressArr['addr_lng'],
         );
 
         if (!empty($shippingAddressArr) && ($fulfillmentType == Shipping::FULFILMENT_SHIP || $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY)) {
@@ -1026,6 +1028,8 @@ class CheckoutController extends MyAppController
                 'oua_phone_dcode' => $shippingAddressArr['addr_phone_dcode'],
                 'oua_phone' => $shippingAddressArr['addr_phone'],
                 'oua_zip' => $shippingAddressArr['addr_zip'],
+                'oua_lat' => $shippingAddressArr['addr_lat'],
+                'oua_lng' => $shippingAddressArr['addr_lng'],
             );
         }
 

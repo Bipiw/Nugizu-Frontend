@@ -757,7 +757,7 @@ class Orders extends MyAppModel
                 $counter++;
             }
         }
-        /* CommonHelper::printArray($addresses);die; */
+        
         if (!empty($addresses)) {
             $db->deleteRecords(static::DB_TBL_ORDER_USER_ADDRESS, array('smt' => 'oua_order_id = ? and oua_op_id = ?', 'vals' => array($this->getOrderId(), 0)));
             $ouaRecordObj = new TableRecord(static::DB_TBL_ORDER_USER_ADDRESS);
