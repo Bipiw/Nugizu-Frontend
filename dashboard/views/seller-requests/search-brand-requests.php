@@ -61,18 +61,16 @@
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     if ($row['brand_status'] == Brand::BRAND_REQUEST_PENDING) {
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'onclick' => "addBrandReqForm(" . $row['brand_id'] . ")", 'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            array('href' => 'javascript:void(0)', 'onclick' => "addBrandReqForm(" . $row['brand_id'] . ")", 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
                     }

@@ -174,13 +174,11 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'onclick' => 'getItem(' . $op['order_id'] . ',' . $op['op_id'] . ')',
                                         'title' => Labels::getLabel('MSG_VIEW_DETAIL', $siteLangId),
                                     ],
-                                    'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
-                                                            </use>
-                                                        </svg>
-                                                    </i>',
+                                    'label' => '<svg class="svg" width="18" height="18">
+                                                    <use
+                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
+                                                    </use>
+                                                </svg>',
                                 ],
                             ];
 
@@ -191,13 +189,11 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'onclick' => $fn,
                                         'title' => Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId),
                                     ],
-                                    'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#form">
-                                                            </use>
-                                                        </svg>
-                                                    </i>',
+                                    'label' => '<svg class="svg" width="18" height="18">
+                                                    <use
+                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#form">
+                                                    </use>
+                                                </svg>',
                                 ];
                             }
 
@@ -207,39 +203,33 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'href' => UrlHelper::generateUrl('Seller', 'viewInvoice', [$op['op_id']]),
                                         'target' => '_blank',
                                     ],
-                                    'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print">
-                                                            </use>
-                                                        </svg>
-                                                    </i>' . Labels::getLabel('LBL_SELLER_ORDER_RECEIPT', $siteLangId),
+                                    'label' => '<svg class="svg" width="18" height="18">
+                                                    <use
+                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print">
+                                                    </use>
+                                                </svg>' . Labels::getLabel('LBL_SELLER_ORDER_RECEIPT', $siteLangId),
                                 ],
                                 [
                                     'attr' => [
                                         'href' => UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$op['order_id'], $op['op_id']]),
                                         'target' => '_blank',
                                     ],
-                                    'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print">
-                                                            </use>
-                                                        </svg>
-                                                    </i>' . Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId),
+                                    'label' => '<svg class="svg" width="18" height="18">
+                                                    <use
+                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print">
+                                                    </use>
+                                                </svg>' . Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId),
                                 ],
                                 [
                                     'attr' => [
                                         'href' => 'javascript:void(0)',
                                         'onclick' => 'getItemStatusHistory(' . $op['order_id'] . ',' . $op['op_id'] . ')',
                                     ],
-                                    'label' => '<i class="icn">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#history">
-                                                            </use>
-                                                        </svg>
-                                                    </i>' . Labels::getLabel('MSG_STATUS_HISTORY', $siteLangId),
+                                    'label' => '<svg class="svg" width="18" height="18">
+                                                    <use
+                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#history">
+                                                    </use>
+                                                </svg>' . Labels::getLabel('MSG_STATUS_HISTORY', $siteLangId),
                                 ]
                             ];
 

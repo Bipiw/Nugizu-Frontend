@@ -54,54 +54,42 @@ foreach ($arrListing as $sn => $row) {
                 break;    
             case 'action':
                 $ul = $td->appendElement("ul", array("class" => "actions"));
-                $li = $ul->appendElement("li");
+                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                 $li->appendElement(
                     'a',
                     array(
                         'href' => 'javascript:void(0)',
-                        'class' => 'button small green', 'title' => Labels::getLabel('LBL_Edit', $siteLangId),
+                        'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId),
                         "onclick" => "optionForm(" . $row['option_id'] . ")"
                     ),
-                    '<i class="icn">
-                        <svg class="svg" width="18" height="18">
-                            <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
-                            </use>
-                        </svg>
-                    </i>',
+                    '<svg class="svg" width="18" height="18">
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit"></use>
+                    </svg>',
                     true
                 );
-                $li = $ul->appendElement("li");
+                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                 $li->appendElement(
                     'a',
                     array(
                         'href' => UrlHelper::generateUrl('optionValues', 'index', [$row['option_id']]),
-                        'class' => 'button small green', 'title' => Labels::getLabel('LBL_OPTION_VALUES', $siteLangId)
+                        'class' => 'actions-link', 'title' => Labels::getLabel('LBL_OPTION_VALUES', $siteLangId)
                     ),
-                    '<i class="icn">
-                    <svg class="svg" width="18" height="18">
-                        <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#menu">
-                        </use>
-                    </svg>
-                </i>',
+                    '<svg class="svg" width="18" height="18">
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#menu"></use>
+                    </svg>',
                     true
                 );
 
-                $li = $ul->appendElement("li");
+                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                 $li->appendElement(
                     'a',
                     array(
-                        'href' => "javascript:void(0)", 'class' => 'button small green',
+                        'href' => "javascript:void(0)", 'class' => 'actions-link',
                         'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "deleteOptionRecord(" . $row['option_id'] . ")"
                     ),
-                    '<i class="icn">
-                    <svg class="svg" width="18" height="18">
-                        <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
-                        </use>
-                    </svg>
-                </i>',
+                    '<svg class="svg" width="18" height="18">
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete"></use>
+                    </svg>',
                     true
                 );
                 break;

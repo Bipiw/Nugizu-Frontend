@@ -46,20 +46,18 @@
                                         break;
                                     case 'action':
                                         $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                                        $li = $ul->appendElement("li");
-                                        $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "sellerProductVolumeDiscountForm(" . $selprod_id . ", " . $row['voldiscount_id'] . ")"), '<svg class="svg" width="18" height="18">
+                                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                                        $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "sellerProductVolumeDiscountForm(" . $selprod_id . ", " . $row['voldiscount_id'] . ")"), '<svg class="svg" width="18" height="18">
         <use
             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
         </use>
     </svg>', true);
-                                        $li = $ul->appendElement("li");
-                                        $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => '', 'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "deleteSellerProductVolumeDiscount(" . $row['voldiscount_id'] . ")"), '<i class="icn">
-                                        <svg class="svg" width="18" height="18">
+                                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                                        $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "deleteSellerProductVolumeDiscount(" . $row['voldiscount_id'] . ")"), '<svg class="svg" width="18" height="18">
                                             <use
                                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
                                             </use>
-                                        </svg>
-                                    </i>', true);
+                                        </svg>', true);
                                         break;
                                     default:
                                         $td->appendElement('plaintext', array(), $row[$key], true);

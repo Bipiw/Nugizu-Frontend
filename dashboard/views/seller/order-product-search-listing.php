@@ -71,38 +71,34 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => $orderDetailUrl, 'class' => '',
+                            'href' => $orderDetailUrl, 'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );               
 
                     if (!in_array($order['orderstatus_id'], $notAllowedCancelStatuses) && $canEdit) {
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($order['op_id'])), 'class' => '',
+                                'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($order['op_id'])), 'class' => 'actions-link',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#close">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
                     }

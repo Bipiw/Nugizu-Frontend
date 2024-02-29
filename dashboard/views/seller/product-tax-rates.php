@@ -37,26 +37,24 @@
                                         break;
                                     case 'action':
                                         $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                                        $li = $ul->appendElement("li");
+                                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                         $li->appendElement(
                                             'a',
                                             array(
-                                                'href' => 'javascript:void(0)', 'class' => '',
+                                                'href' => 'javascript:void(0)', 'class' => 'actions-link',
                                                 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "changeTaxCategory(" . $selprod_id . ")"
                                             ),
                                             '<svg class="svg" width="18" height="18">
-        <use
-            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
-        </use>
-    </svg>',
+                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit"></use>
+                                            </svg>',
                                             true
                                         );
                                         if ($row['ptt_seller_user_id'] == $userId) {
-                                            $li = $ul->appendElement("li");
+                                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                             $li->appendElement(
                                                 'a',
                                                 array(
-                                                    'href' => 'javascript:void(0)', 'class' => '',
+                                                    'href' => 'javascript:void(0)', 'class' => 'actions-link',
                                                     'title' => Labels::getLabel('LBL_Reset_to_Default', $siteLangId), "onclick" => "resetTaxRates(" . $selprod_id . ")"
                                                 ),
                                                 '<i class="fa fa-undo"></i>',
