@@ -1212,7 +1212,7 @@ class CheckoutController extends MyAppController
                         'opshipping_code' => $shippingDurationRow['mshipapi_code'],
                         'opshipping_level' => $shippingDurationRow['mshipapi_level'],
                         'opshipping_label' => $shippingDurationRow['mshipapi_label'],
-                        'opshipping_by_seller_user_id' => $shippingDurationRow['shipped_by_seller']
+                        'opshipping_by_seller_user_id' => ($shippingDurationRow['shipped_by_seller'] ? $productInfo['selprod_user_id'] : 0)
                     );
                     if ($shippingDurationRow['mshipapi_type'] == Shipping::TYPE_MANUAL) {
                         $productShippingData['opshipping_rate_id'] = $shippingDurationRow['mshipapi_id'];
