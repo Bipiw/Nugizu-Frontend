@@ -54,12 +54,10 @@ foreach ($arrListing as $sn => $row) {
                             'onclick' => 'addTransaction(' . $row['user_id'] . ')',
                             'title' => Labels::getLabel('LBL_ADD_TRANSACTIONS', $siteLangId)
                         ],
-                        'label' => '<i class="icn">
-                        <svg class="svg" width="18" height="18">
-                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add">
-                            </use>
-                        </svg>
-                    </i>'
+                        'label' => '<svg class="svg" width="18" height="18">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add">
+                                        </use>
+                                    </svg>'
                     ],
                     [
                         'attr' => [
@@ -67,12 +65,10 @@ foreach ($arrListing as $sn => $row) {
                             'onclick' => 'getTransactions(' . $row['user_id'] . ')',
                             'title' => Labels::getLabel('LBL_TRANSACTIONS', $siteLangId)
                         ],
-                        'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#history">
-                                                </use>
-                                            </svg>
-                                        </i>'
+                        'label' => '<svg class="svg" width="18" height="18">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#history">
+                                        </use>
+                                    </svg>'
                     ],
                     [
                         'attr' => [
@@ -80,12 +76,10 @@ foreach ($arrListing as $sn => $row) {
                             'onclick' => 'userPasswordForm(' . $row['user_id'] . ')',
                             'title' => Labels::getLabel('LBL_CHANGE_PASSWORD', $siteLangId)
                         ],
-                        'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#password">
-                                                </use>
-                                            </svg>
-                                        </i>'
+                        'label' => '<svg class="svg" width="18" height="18">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#password">
+                                        </use>
+                                    </svg>'
                     ]
                 ];
 

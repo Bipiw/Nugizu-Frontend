@@ -101,11 +101,11 @@ $prm_budget_dur_arr = Promotion::getPromotionBudgetDurationArr($siteLangId); ?>
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), ' ', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'class' => '',
+                            'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "promotionGeneralForm(" . $row['promotion_id'] . ")"
                         ),
                         '<svg class="svg" width="18" height="18">
@@ -116,10 +116,11 @@ $prm_budget_dur_arr = Promotion::getPromotionBudgetDurationArr($siteLangId); ?>
                         true
                     );
                     if ($row['promotion_status'] == 0) :
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             "a",
                             array(
+                                'class' => 'actions-link',
                                 'title' => Labels::getLabel('LBL_Enable', $siteLangId),
                                 'onclick' => '', 'href' => UrlHelper::generateUrl('account', 'promotion_status', array($row['promotion_id'], 'unblock', $row['promotion_type']))
                             ),
@@ -127,10 +128,11 @@ $prm_budget_dur_arr = Promotion::getPromotionBudgetDurationArr($siteLangId); ?>
                             true
                         );
                     else :
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             "a",
                             array(
+                                'class' => 'actions-link',
                                 'title' => Labels::getLabel('LBL_Disable', $siteLangId),
                                 'onclick' => '', 'href' => UrlHelper::generateUrl('account', 'promotion_status', array($row['promotion_id'], 'block', $row['promotion_type']))
                             ),
@@ -138,10 +140,11 @@ $prm_budget_dur_arr = Promotion::getPromotionBudgetDurationArr($siteLangId); ?>
                             true
                         );
                     endif;
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         "a",
                         array(
+                            'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_Analytics', $siteLangId),
                             'onclick' => '', 'href' => UrlHelper::generateUrl('account', 'promotion_analytics', array($row['promotion_id']))
                         ),

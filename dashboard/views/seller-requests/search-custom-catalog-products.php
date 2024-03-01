@@ -50,35 +50,31 @@
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     if ($row['preq_status'] == ProductRequest::STATUS_PENDING) {
                         $li->appendElement(
                             'a',
-                            array('href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])), 'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            array('href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
 
                         /* $li = $ul->appendElement("li");
                     $li->appendElement("a", array('title' => Labels::getLabel('LBL_Product_Images', $siteLangId), 'onclick' => 'customCatalogProductImages('.$row['preq_id'].')', 'href'=>'javascript:void(0)'), '<i class="fas fa-images"></i>', true); */
                     }
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => 'javascript:void(0)', 'onclick' => 'customCatalogInfo(' . $row['preq_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_product_Info', $siteLangId), true),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        array('href' => 'javascript:void(0)', 'onclick' => 'customCatalogInfo(' . $row['preq_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_product_Info', $siteLangId), true),
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
                     break;

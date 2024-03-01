@@ -37,10 +37,10 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"));
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement('a', array(
                         'href' => 'javascript:void(0)',
-                        'class' => 'button small green', 'title' => Labels::getLabel('LBL_EDIT', $langId),
+                        'class' => 'actions-link', 'title' => Labels::getLabel('LBL_EDIT', $langId),
                         "onclick" => "form(" . $row['optionvalue_option_id'] . "," . $row['optionvalue_id'] . ")"
                     ), '<svg class="svg" width="18" height="18">
                             <use
@@ -48,10 +48,10 @@
                             </use>
                         </svg>', true);
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement('a', array(
                         'href' => "javascript:void(0)",
-                        'class' => 'button small green', 'title' => Labels::getLabel('LBL_DELETE', $langId), "onclick" => "deleteRecord(" . $row['optionvalue_option_id'] . "," . $row['optionvalue_id'] . ")"
+                        'class' => 'actions-link', 'title' => Labels::getLabel('LBL_DELETE', $langId), "onclick" => "deleteRecord(" . $row['optionvalue_option_id'] . "," . $row['optionvalue_id'] . ")"
                     ), '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">

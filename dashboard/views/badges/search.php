@@ -100,14 +100,14 @@ foreach ($arrListing as $sn => $row) {
                                                             </svg>';
                         $title = $condManualReq ? Labels::getLabel('LBL_VIEW', $siteLangId) : Labels::getLabel('LBL_BIND_CONDITION', $siteLangId);
 
-                        $li = $ul->appendElement("li");
-                        $li->appendElement('a', array('href' => UrlHelper::generateUrl('BadgeLinkConditions', 'list', [$row[Badge::DB_TBL_PREFIX . 'id'], $row[Badge::DB_TBL_PREFIX . 'type']]), 'title' => $title), $icon, true);
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement('a', array('class' => 'actions-link', 'href' => UrlHelper::generateUrl('BadgeLinkConditions', 'list', [$row[Badge::DB_TBL_PREFIX . 'id'], $row[Badge::DB_TBL_PREFIX . 'type']]), 'title' => $title), $icon, true);
 
                         if ($condManualReq && 0 < $row[BadgeRequest::DB_TBL_PREFIX . 'id']) {
-                            $li = $ul->appendElement("li");
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
                             $li->appendElement(
                                 'a',
-                                array('href' => 'javascript:void(0)', 'onclick' => "deleteBadgeRequest(" . $row['breq_id'] . ")", 'title' => Labels::getLabel('LBL_DELETE_REQUEST', $siteLangId)),
+                                array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'onclick' => "deleteBadgeRequest(" . $row['breq_id'] . ")", 'title' => Labels::getLabel('LBL_DELETE_REQUEST', $siteLangId)),
                                 '<svg class="svg" width="18" height="18">
                                     <use
                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
@@ -124,12 +124,12 @@ foreach ($arrListing as $sn => $row) {
                                         <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#requests"></use>
                                     </svg>';
                         $function = "addBadgeReqForm(0, " . $row[Badge::DB_TBL_PREFIX . 'id'] . ")";
-                        $li = $ul->appendElement("li");
-                        $li->appendElement('a', array('href' => 'javascript:void(0)', 'onclick' => $function, 'title' => Labels::getLabel('LBL_REQUEST', $siteLangId)), $icon, true);
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement('a', array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'onclick' => $function, 'title' => Labels::getLabel('LBL_REQUEST', $siteLangId)), $icon, true);
                     }
                 } else {
-                    $li = $ul->appendElement("li");
-                    $li->appendElement('a', array('href' => UrlHelper::generateUrl('BadgeLinkConditions', 'list', [$row[Badge::DB_TBL_PREFIX . 'id'], $row[Badge::DB_TBL_PREFIX . 'type']]), 'title' => Labels::getLabel('LBL_VIEW', $siteLangId)), '<svg class="svg" width="18" height="18">
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                    $li->appendElement('a', array('class' => 'actions-link', 'href' => UrlHelper::generateUrl('BadgeLinkConditions', 'list', [$row[Badge::DB_TBL_PREFIX . 'id'], $row[Badge::DB_TBL_PREFIX . 'type']]), 'title' => Labels::getLabel('LBL_VIEW', $siteLangId)), '<svg class="svg" width="18" height="18">
                                                                                 <use
                                                                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
                                                                                 </use>

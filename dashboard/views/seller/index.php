@@ -361,7 +361,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                         </td>
                                         <td>
                                             <ul class="actions">
-                                                <li><a title="<?php echo Labels::getLabel('LBL_View_Order', $siteLangId); ?>"
+                                                <li class="actions-item"><a class="actions-link" title="<?php echo Labels::getLabel('LBL_View_Order', $siteLangId); ?>"
                                                         href="<?php echo $orderDetailUrl; ?>"><svg class="svg"
                                                             width="18" height="18">
                                                             <use
@@ -369,7 +369,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                             </use>
                                                         </svg></a></li>
                                                 <?php if (!in_array($row["op_status_id"], $notAllowedStatues)) { ?>
-                                                <li><a href="<?php echo UrlHelper::generateUrl('seller', 'cancelOrder', array($row['op_id'])); ?>"
+                                                <li class="actions-item"><a class="actions-link" href="<?php echo UrlHelper::generateUrl('seller', 'cancelOrder', array($row['op_id'])); ?>"
                                                         title="<?php echo Labels::getLabel('LBL_Cancel_Order', $siteLangId); ?>"><svg
                                                             class="svg btn-icon-start" width="18" height="18">
                                                             <use
@@ -542,8 +542,8 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                         <td> <?php
                                                             $url = UrlHelper::generateUrl('Seller', 'ViewOrderReturnRequest', array($row['orrequest_id'])); ?>
                                             <ul class="actions">
-                                                <li>
-                                                    <a title="<?php echo Labels::getLabel('LBL_View_Request', $siteLangId); ?>"
+                                                <li class="actions-item">
+                                                    <a class="actions-link" title="<?php echo Labels::getLabel('LBL_View_Request', $siteLangId); ?>"
                                                         href="<?php echo $url; ?>">
                                                         <svg class="svg" width="18" height="18">
                                                             <use
