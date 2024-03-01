@@ -12,6 +12,8 @@ class Shipping
     public const TYPE_MANUAL = -1;
     public const RATE_CACHE_KEY_NAME = "shipRateCache_";
     public const CARRIER_CACHE_KEY_NAME = "shipCarrierCache_";
+    public const DELIVERY_HANDLING_TYPE_RADIUS = 1;
+    public const DELIVERY_HANDLING_TYPE_ZIP = 2;
 
     private $langId;
     private $error = '';
@@ -1035,5 +1037,13 @@ class Shipping
     public static function canUseShippingApi(int $userId): bool
     {
         return (1 > (int) User::getUserMeta($userId, 'easyEcomSyncingStatus'));
+    }
+
+    public static function deliveryHandlingTypeArr(int $langId): array
+    {
+        return [
+            self::DELIVERY_HANDLING_TYPE_RADIUS => Labels::getLabel('LBL_BY_RADIUS', $langId),
+            self::DELIVERY_HANDLING_TYPE_ZIP => Labels::getLabel('LBL_BY_ZIP', $langId)
+        ];
     }
 }

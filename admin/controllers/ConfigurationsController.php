@@ -398,8 +398,7 @@ class ConfigurationsController extends ListingBaseController
                 $sellerCategoriesArr = FaqCategory::getSellerPageCategories();
 
                 /* $frm->addSelectBox(Labels::getLabel('FRM_FAQ_PAGE_MAIN_CATEGORY', $langId), 'CONF_FAQ_PAGE_MAIN_CATEGORY', $faqCategoriesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
-                $frm->addSelectBox(Labels::getLabel('FRM_SELLER_PAGE_MAIN_FAQ_CATEGORY', $langId), 'CONF_SELLER_PAGE_MAIN_CATEGORY', $sellerCategoriesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
- */
+                $frm->addSelectBox(Labels::getLabel('FRM_SELLER_PAGE_MAIN_FAQ_CATEGORY', $langId), 'CONF_SELLER_PAGE_MAIN_CATEGORY', $sellerCategoriesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));*/
                 /* $fld3 = $frm->addTextBox(Labels::getLabel("FRM_ADMIN_DEFAULT_ITEMS_PER_PAGE", $langId), "CONF_ADMIN_PAGESIZE");
                 $fld3->requirements()->setInt();
                 $fld3->requirements()->setRange('1', '2000');
@@ -1616,16 +1615,6 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_HEADER_MEGA_MENU", $langId), 'CONF_LAYOUT_MEGA_MENU', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld);
 
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_DISTANCE_BASED_SHIPPING", $langId), 'CONF_DISTANCE_SHIPPING_ENABLE', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld);
-
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS', 10);
-                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_NOTE:_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
-                $fld->requirements()->setInt();
-
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld);
-
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_SINGLE_SELLER_CART", $langId), 'CONF_SINGLE_SELLER_CART', 1, array(), false, 0);
 
                 HtmlHelper::configureSwitchForCheckbox($fld);
@@ -1635,6 +1624,44 @@ class ConfigurationsController extends ListingBaseController
                 $fld->requirements()->setRequired(true);
 
                 break;
+            case Configurations::FORM_DELIVERY_SETTINGS:
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_DISTANCE_BASED_SHIPPING", $langId), 'CONF_DISTANCE_SHIPPING_ENABLE', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+                
+                $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
+                $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>';
+
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
+                $fld->requirements()->setInt();
+                $fld->requirements()->setRequired(true);
+
+                $fld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
+                $fld1->setRequired(false);
+                $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
+                $reqFld1->setRequired(true);
+
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_ZIP', $langId), 'CONF_DELIVERY_ZIP');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_ZIP_DESCRIPTION", $langId) . '.</span>';
+                $fld->requirements()->setInt();
+                $fld->requirements()->setRequired(true);
+
+                $fld2 = new FormFieldRequirement('CONF_DELIVERY_ZIP', Labels::getLabel('FRM_DELIVERY_ZIP', $langId));
+                $fld2->setRequired(false);
+                $reqFld2 = new FormFieldRequirement('CONF_DELIVERY_ZIP', Labels::getLabel('FRM_DELIVERY_ZIP', $langId));
+                $reqFld2->setRequired(true);
+                
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_ZIP', $fld2);
+
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_ZIP', $reqFld2);
+                
+                break;
+
             case Configurations::FORM_PPC:
                 $fld = $frm->addFloatField(Labels::getLabel('FRM_MINIMUM_WALLET_BALANCE', $langId), 'CONF_PPC_MIN_WALLET_BALANCE');
                 $fld->requirements()->setPositive();
