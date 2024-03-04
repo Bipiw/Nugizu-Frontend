@@ -95,7 +95,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         $srch->addGroupBy('os_shop_id');
-        $srch->addMultipleFields(['order_id', 'ROUND(
+        $srch->addMultipleFields([
+            'order_id', 'ROUND(
             6371 * acos (
                 cos (radians(suc_current_lat)) * cos(radians(shop_lat)) * cos(
                     radians(shop_lng) - radians(suc_current_lng)
@@ -130,7 +131,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             To convert to kilometers, multiply by 6373.
             To convert to meters, multiply by 6373000.
         */
-        
+
         echo $srch->getQuery();
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         // CommonHelper::printArray($orders, 1);
@@ -233,7 +234,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             if (self::ORDERS_ACCEPTED == $ordersType) {
                 $srch->addCondition('op_status_id', '<', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
             }
-            
+
             if (self::ORDERS_SHIPPED == $ordersType) {
                 $srch->addCondition('op_status_id', '>=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
             }
@@ -991,11 +992,26 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function settings()
     {
-        $userLatLng = User::getAttributesById($this->userId, ['user_lat', 'user_lng']);
-        $frm = $this->getSettingsForm();
-        $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()] + $userLatLng);
-        $this->set('frm', $frm);
-        $this->set('userLatLng', $userLatLng);
+        if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+            $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+            $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
+            $srch->addCondition('dz_record_id', '=', $this->userId);
+            $srch->addOrder('dz_id', applicationConstants::SORT_ASC);
+            $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $zipCodes = FatApp::getDb()->fetchAll($srch->getResultSet());
+            $this->set('zipCodes', $zipCodes);
+
+            $this->_template->addJs(['js/tagify.min.js', 'js/tagify.polyfills.min.js']);
+            $this->_template->addCss(['css/tagify.min.css']);
+        } else {
+            $userLatLng = User::getAttributesById($this->userId, ['user_lat', 'user_lng']);
+            $frm = $this->getSettingsForm();
+            $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()] + $userLatLng);
+            $this->set('frm', $frm);
+            $this->set('userLatLng', $userLatLng);
+        }
         $this->_template->render();
     }
 
@@ -1052,6 +1068,45 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (!$db->updateFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, $whr)) {
             LibHelper::exitWithError($db->getError(), true);
         }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    public function bindZipCode()
+    {
+        $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
+        if (empty($zipCode)) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
+        }
+
+        $linkData = array(
+            'dz_zip_code' => $zipCode,
+            'dz_record_type' => Address::DLV_ZIP_CODE_FOR_DELIVERY_USER,
+            'dz_record_id' => $this->userId
+        );
+        $db = FatApp::getDb();
+        if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    public function removeZipCode()
+    {
+        $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
+        if (empty($zipCode)) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
+        }
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(
+            Address::DB_TBL_DELIVERY_ZIP_CODES,
+            [
+                'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
+                'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_DELIVERY_USER, $this->userId]
+            ]
+        )) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 }

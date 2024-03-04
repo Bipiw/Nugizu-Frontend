@@ -4,6 +4,7 @@ class Address extends MyAppModel
 {
     public const DB_TBL = 'tbl_addresses';
     public const DB_TBL_PREFIX = 'addr_';
+    public const DB_TBL_DELIVERY_ZIP_CODES = 'tbl_delivery_zip_codes';
 
     public const TYPE_USER = 1;
     public const TYPE_SHOP_PICKUP = 2;
@@ -17,6 +18,10 @@ class Address extends MyAppModel
     public const ADDRESS_TITLE_LENGTH = 20;
 
     private const GOOGLE_GEOCODE_URL = 'https://maps.googleapis.com/maps/api/geocode/json?';
+
+    public const DLV_ZIP_CODE_FOR_SHOP = 1;
+    public const DLV_ZIP_CODE_FOR_DELIVERY_USER = 2;
+
     private $langId;
 
     /**

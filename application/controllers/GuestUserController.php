@@ -1596,6 +1596,10 @@ class GuestUserController extends MyAppController
         $fld = $frm->addTextBox(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
         $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
 
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+            $frm->addTextBox(Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $this->siteLangId), 'user_dlv_zip_codes');
+        }
+
         $frm->addHiddenField('', 'user_delivery_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'user_delivery_lng', '', ['id' => 'lng']);
         return $frm;
@@ -1611,8 +1615,8 @@ class GuestUserController extends MyAppController
 
         $this->deliveryStaffSignUpWithEmail(1);
 
-        $this->_template->addJs(['js/jquery.datetimepicker.js']);
-        $this->_template->addCss(array('css/jquery.datetimepicker.css'), false);
+        $this->_template->addCss(array('css/jquery.datetimepicker.css', 'css/tagify.min.css'));
+        $this->_template->addJs(['js/jquery.datetimepicker.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js']);
         $this->_template->render(true, false, 'guest-user/delivery-staff-registration-form.php');
     }
 
@@ -1765,6 +1769,22 @@ class GuestUserController extends MyAppController
         $userObj->notifyAdminRegistration($post, $this->siteLangId);
 
         $userId = $userObj->getMainTableRecordId();
+
+        $userZipCodes = FatApp::getPostedData('user_dlv_zip_codes', FatUtility::VAR_STRING, '');
+        if (!empty($userZipCodes) && 0 < $userId) {
+            $userZipCodes = json_decode($userZipCodes, true);
+            foreach ($userZipCodes as $zipCode) {
+                $linkData = array(
+                    'dz_zip_code' => $zipCode['value'],
+                    'dz_record_type' => Address::DLV_ZIP_CODE_FOR_DELIVERY_USER,
+                    'dz_record_id' => $userId
+                );
+                $db = FatApp::getDb();
+                if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)) {
+                    LibHelper::exitWithError($db->getError(), true);
+                }
+            }
+        }
 
         if (!empty($countryIso)) {
             $userObj->updateUserMeta('user_country_iso', $countryIso);

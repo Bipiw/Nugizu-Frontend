@@ -517,9 +517,11 @@ class ShopsController extends ListingBaseController
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
 
             if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
-                $fld->requirements()->setInt();
-                $fld->requirements()->setPositive();
+                if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+                    $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
+                    $fld->requirements()->setInt();
+                    $fld->requirements()->setPositive();
+                }
 
                 $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
 

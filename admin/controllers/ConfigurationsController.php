@@ -1625,12 +1625,12 @@ class ConfigurationsController extends ListingBaseController
 
                 break;
             case Configurations::FORM_DELIVERY_SETTINGS:
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_DISTANCE_BASED_SHIPPING", $langId), 'CONF_DISTANCE_SHIPPING_ENABLE', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld);
+                $distanceFld = $frm->addCheckBox(Labels::getLabel("FRM_DISTANCE_BASED_SHIPPING", $langId), 'CONF_DISTANCE_SHIPPING_ENABLE', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($distanceFld);
 
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld);
-                
+                $broadcastfld = $frm->addCheckBox(Labels::getLabel("FRM_BROADCAST_ORDERS", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($broadcastfld);
+
                 $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
                 $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>';
 
@@ -1643,22 +1643,9 @@ class ConfigurationsController extends ListingBaseController
                 $fld1->setRequired(false);
                 $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
                 $reqFld1->setRequired(true);
-
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_ZIP', $langId), 'CONF_DELIVERY_ZIP');
-                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_ZIP_DESCRIPTION", $langId) . '.</span>';
-                $fld->requirements()->setInt();
-                $fld->requirements()->setRequired(true);
-
-                $fld2 = new FormFieldRequirement('CONF_DELIVERY_ZIP', Labels::getLabel('FRM_DELIVERY_ZIP', $langId));
-                $fld2->setRequired(false);
-                $reqFld2 = new FormFieldRequirement('CONF_DELIVERY_ZIP', Labels::getLabel('FRM_DELIVERY_ZIP', $langId));
-                $reqFld2->setRequired(true);
                 
-                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
-                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_ZIP', $fld2);
-
-                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
-                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DELIVERY_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_ZIP', $reqFld2);
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
                 
                 break;
 

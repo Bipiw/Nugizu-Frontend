@@ -44,8 +44,8 @@ class ShippingCompanyUsersController extends ListingBaseController
         $this->set("frmSearch", $frmSearch);
         $this->getListingData($recordId);
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_USERNAME', $this->siteLangId));
-        $this->_template->addCss(array('css/select2.min.css'));
-        $this->_template->addJs(array('js/select2.js', 'shipping-company-users/page-js/index.js'));
+        $this->_template->addCss(array('css/select2.min.css', 'css/tagify.min.css'));
+        $this->_template->addJs(array('js/select2.js', 'shipping-company-users/page-js/index.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js'));
         $this->_template->render(true, true, '_partial/listing/index.php');
     }
 
@@ -161,6 +161,18 @@ class ShippingCompanyUsersController extends ListingBaseController
             } else {
                 $fldSeller->options = [0 => Labels::getLabel('FRM_ADMIN', $this->siteLangId)];
             } */
+
+            if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+                $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+                $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
+                $srch->addCondition('dz_record_id', '=', $recordId);
+                $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+                $srch->doNotCalculateRecords();
+                $srch->doNotLimitRecords();
+                $zipCodes = FatApp::getDb()->fetchAll($srch->getResultSet());
+                $data['user_dlv_zip_codes'] = json_encode($zipCodes);
+            }
+
             $attachedFiles = $userObj->getShippingUserReqDocuments($this->siteLangId);
             $stateId = $data['user_state_id'];
             $frm->fill($data);
@@ -217,6 +229,12 @@ class ShippingCompanyUsersController extends ListingBaseController
         // $post['user_parent'] = FatApp::getPostedData('user_parent', FatUtility::VAR_INT, 0);
         $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         $user_id = FatApp::getPostedData('user_id', FatUtility::VAR_INT, 0);
+
+        $userZipCodes = ''; /* Add zip codes if new user.*/
+        if (1 > $user_id) {
+            $userZipCodes = FatApp::getPostedData('user_dlv_zip_codes', FatUtility::VAR_STRING, '');
+        }
+
         $userObj = new User($user_id);
         $userObj->assignValues($post);
         FatApp::getDB()->startTransaction();
@@ -240,6 +258,22 @@ class ShippingCompanyUsersController extends ListingBaseController
                 LibHelper::exitWithError($userObj->getError(), true);
             }
         }
+
+        if (!empty($userZipCodes) && 0 < $user_id) {
+            $userZipCodes = json_decode($userZipCodes, true);
+            foreach ($userZipCodes as $zipCode) {
+                $linkData = array(
+                    'dz_zip_code' => $zipCode['value'],
+                    'dz_record_type' => Address::DLV_ZIP_CODE_FOR_DELIVERY_USER,
+                    'dz_record_id' => $user_id
+                );
+                $db = FatApp::getDb();
+                if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)) {
+                    LibHelper::exitWithError($db->getError(), true);
+                }
+            }
+        }
+
         FatApp::getDB()->commitTransaction();
         $this->set('msg', Labels::getLabel("MSG_SETUP_SUCCESSFUL", $this->siteLangId));
         $this->set('userId', $user_id);
@@ -394,6 +428,10 @@ class ShippingCompanyUsersController extends ListingBaseController
         $fld = $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD_FILE', $this->siteLangId), 'user_documents_upload[]');
         $fld->requirements()->setRequired(false);
 
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+            $frm->addTextBox(Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $this->siteLangId), 'user_dlv_zip_codes');
+        }
+
         $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
         return $frm;
@@ -411,6 +449,47 @@ class ShippingCompanyUsersController extends ListingBaseController
         HtmlHelper::addSearchButton($frm);
         HtmlHelper::addClearButton($frm);
         return $frm;
+    }
+
+    public function bindZipCode()
+    {
+        $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
+        $userId = FatApp::getPostedData('shipping_user_id', FatUtility::VAR_INT, 0);
+        if (empty($zipCode) || empty($userId)) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_INVALID_ZIP_CODE_OR_DELIVERY_USER", $this->siteLangId), true);
+        }
+
+        $linkData = array(
+            'dz_zip_code' => $zipCode,
+            'dz_record_type' => Address::DLV_ZIP_CODE_FOR_DELIVERY_USER,
+            'dz_record_id' => $userId
+        );
+        $db = FatApp::getDb();
+        if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    public function removeZipCode()
+    {
+        $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
+        $userId = FatApp::getPostedData('shipping_user_id', FatUtility::VAR_INT, 0);
+        if (empty($zipCode) || empty($userId)) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_INVALID_ZIP_CODE_OR_DELIVERY_USER", $this->siteLangId), true);
+        }
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(
+            Address::DB_TBL_DELIVERY_ZIP_CODES,
+            [
+                'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
+                'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_DELIVERY_USER, $userId]
+            ]
+        )) {
+            LibHelper::exitWithError($db->getError(), true);
+        }
+
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 
     private function getFormColumns(): array
