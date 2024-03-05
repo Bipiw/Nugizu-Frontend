@@ -1011,6 +1011,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()] + $userLatLng);
             $this->set('frm', $frm);
             $this->set('userLatLng', $userLatLng);
+            if (true === MOBILE_APP_API_CALL) {
+                $this->set('data', ['suc_delivery_radius' => CommonHelper::getDeliveryRadius()] + $userLatLng);
+            }
         }
         $this->_template->render();
     }
