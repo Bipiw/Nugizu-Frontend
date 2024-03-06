@@ -1,4 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+$frm->setFormTagAttribute('data-onclear', 'editRecord(' . $recordId . ', false, \'modal-dialog-vertical-md\')');
 $countryFld = $frm->getField('shop_country_code');
 $countryFld->setFieldTagAttribute('id', 'geo_country_code');
 $countryFld->setFieldTagAttribute('class', 'addressSelection-js');
@@ -73,7 +74,9 @@ if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) 
 
     if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
         $fld = $frm->getField('shop_delivery_radius');
-        $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+        if (null != $fld) {
+            $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+        }
 
         $fld = $frm->getField('shop_order_broadcasting');
         HtmlHelper::configureSwitchForCheckbox($fld);

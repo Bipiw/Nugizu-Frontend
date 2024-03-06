@@ -150,4 +150,60 @@ class ShopSettingsController extends SellerBaseController
 
         return $frm;
     }
+
+    public function deliveryZipCodes()
+    {
+        $shopId = Shop::getAttributesByUserId(UserAuthentication::getLoggedUserId(), 'shop_id');
+        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+        $srch->addCondition('dz_record_id', '=', $shopId);
+        $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $zipCodes = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $this->set('zipCodes', $zipCodes);
+        $this->_template->render(false, false);
+    }
+
+    public function bindZipCode()
+    {
+        $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
+        if (empty($zipCode)) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
+        }
+
+        $shopId = Shop::getAttributesByUserId(UserAuthentication::getLoggedUserId(), 'shop_id');
+        $linkData = array(
+            'dz_zip_code' => $zipCode,
+            'dz_record_type' => Address::DLV_ZIP_CODE_FOR_SHOP,
+            'dz_record_id' => $shopId
+        );
+        $db = FatApp::getDb();
+        if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)){
+            LibHelper::exitWithError($db->getError(), true); 
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId)); 
+    }
+    
+    public function removeZipCode()
+    {
+        $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
+        if (empty($zipCode)) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
+        }
+        $shopId = Shop::getAttributesByUserId(UserAuthentication::getLoggedUserId(), 'shop_id');
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(
+                Address::DB_TBL_DELIVERY_ZIP_CODES, 
+                [
+                    'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
+                    'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_SHOP, $shopId]
+                ]
+            )
+        ) {
+            LibHelper::exitWithError($db->getError(), true); 
+        }
+
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId)); 
+    }
 }

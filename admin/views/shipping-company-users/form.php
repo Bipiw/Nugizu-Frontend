@@ -18,6 +18,7 @@ $otherButtons = [];
 
 $fld = $frm->getField('user_order_tracking_url');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+
 $fldDocument = $frm->getField('user_documents_upload[]');
 $fldDocument->developerTags['colWidthValues'] = [null, '12', null, null];
 $fldDocument->developerTags['fldWidthValues'] = ['input-group', '', '', ''];
@@ -36,10 +37,19 @@ if (count($attachedFiles) > 0) {
 
 $formTitle = Labels::getLabel('LBL_SHIPPING_COMPANY_USER_SETUP', $siteLangId);
 
-if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
     $frm->addHtml('', 'g-map', $this->includeTemplate('shipping-company-users/map.php', ['autoCompleteField' => true, 'siteLangId' => $siteLangId], false, true));
     $fld = $frm->getField('g-map');
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+}
+
+$fld = $frm->getField('user_id');
+$fld->setFieldTagAttribute('class', 'shippingUserIdJs');
+
+$dlvZipCode = $frm->getField('user_dlv_zip_codes');
+if (null != $dlvZipCode) {
+    $dlvZipCode->developerTags['colWidthValues'] = [null, '12', null, null];
+    $dlvZipCode->setFieldTagAttribute('class', 'tagifyJs');
 }
 
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
@@ -64,4 +74,37 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         var htm = '<div class="col-md-' + fileDv + ' documentElementJs"><div class="form-group"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="btn btn-brand removeDocumentJs" type="button"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#delete"></use></svg></button></div></div></div>';
         $(htm).insertAfter('.documentElementsJs');
     };
+    <?php if (null != $dlvZipCode) { ?>
+        var newRecord = <?php echo (1 > $recordId) ? 1 : 0; ?>
+        /* Bind Tagify */
+        bindZipCode = function(e) {
+            if (0 < newRecord) {
+                return;
+            }
+
+            if ('undefined' == typeof e.detail.data.id) {
+                var data = 'zip_code=' + e.detail.data.value + '&shipping_user_id=' + $('.shippingUserIdJs').val();
+                fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', "bindZipCode"), data, function(t) {}, {
+                    fOutMode: 'json'
+                });
+            }
+        }
+
+        removeZipCode = function(e) {
+            if (0 < newRecord) {
+                return;
+            }
+
+            var data = 'zip_code=' + e.detail.data.value + '&shipping_user_id=' + $('.shippingUserIdJs').val();
+            fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', 'removeZipCode'), data, function(t) {}, {
+                fOutMode: 'json'
+            });
+        }
+
+        bindTagify = function() {
+            new Tagify(document.querySelector('.tagifyJs')).on('add', bindZipCode).on('remove', removeZipCode);
+        };
+
+        bindTagify();
+    <?php } ?>
 </script>

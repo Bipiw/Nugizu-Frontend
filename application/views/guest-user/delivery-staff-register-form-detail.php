@@ -28,12 +28,19 @@ $stateFld->setFieldTagAttribute('id', 'user_state_id');
 $stateFld = $frm->getField('user_dob');
 $stateFld->setFieldTagAttribute('class', 'calendar');
 
+
+$dlvZipCode = $frm->getField('user_dlv_zip_codes');
+if (null != $dlvZipCode) {
+    $dlvZipCode->setFieldTagAttribute('class', 'tagifyJs');
+    $dlvZipCode->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_DELIVERY_POSTAL_CODES'));
+}
 ?>
 
 <?php echo $frm->getFormTag(); ?>
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_name'); ?>
@@ -43,6 +50,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     </div>
     <div class="col-md-6">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_username')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_username'); ?>
@@ -55,6 +63,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     <div class="row gx-2 ">
         <div class="col-md-12">
             <div class="field-set">
+                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_email')->getCaption(); ?></label></div>
                 <div class="field-wraper">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHtml('user_email'); ?>
@@ -67,6 +76,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
 <div class="row gx-2">
     <div class="col-md-5">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_dob')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_dob'); ?>
@@ -81,6 +91,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     </div>
     <div class="col-md-7">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_phone')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_phone'); ?>
@@ -93,6 +104,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     <div class="row gx-2">
         <div class="col-md-6">
             <div class="field-set">
+                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_password')->getCaption(); ?></label></div>
                 <div class="field-wraper">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHtml('user_password'); ?>
@@ -105,6 +117,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         </div>
         <div class="col-md-6">
             <div class="field-set">
+                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('password1')->getCaption(); ?></label></div>
                 <div class="field-wraper">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHtml('password1'); ?>
@@ -120,6 +133,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
 <div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
             </div>
@@ -129,6 +143,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_country_id')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_country_id'); ?>
@@ -138,6 +153,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     </div>
     <div class="col-md-6">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_state_id')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_state_id'); ?>
@@ -149,6 +165,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_city')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_city'); ?>
@@ -158,6 +175,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     </div>
     <div class="col-md-6">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_zip')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_zip'); ?>
@@ -166,9 +184,28 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         </div>
     </div>
 </div>
+
+<?php if (null != $dlvZipCode) { ?>
+    <div class="row gx-2">
+        <div class="col-md-12">
+            <div class="field-set">
+                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_dlv_zip_codes')->getCaption(); ?></label></div>
+                <div class="field-wraper">
+                    <div class="field_cover">
+                        <?php echo $frm->getFieldHtml('user_dlv_zip_codes'); ?>
+                    </div>
+                    <span class="form-text text-muted">
+                        <?php echo Labels::getLabel('LBL_NOTE:_DESIRED_DELIVERY_POSTAL_CODES.', $siteLangId); ?>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php } ?>
 <div class="row gx-2">
     <div class="col-md-9">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_documents_upload[]')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover" id="first_document">
                     <?php echo $frm->getFieldHtml('user_documents_upload[]'); ?>
@@ -181,6 +218,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
     </div>
     <div class="col-md-3">
         <div class="field-set">
+            <div class="caption-wraper"><label class="field_label"></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('add_remove_document'); ?>
@@ -214,7 +252,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
         <div>
             <?php
             if (!empty(FatApp::getAction()) && (FatApp::getAction() != 'deliveryStaffRegistrationForm' && FatApp::getAction() != 'deliveryStaffRegister')) {
-                ?>
+            ?>
                 <?php if ($frm->getField('user_newsletter_signup')) { ?>
 
                     <label class="checkbox">
@@ -226,7 +264,7 @@ $stateFld->setFieldTagAttribute('class', 'calendar');
                         ?>
 
                     </label>
-                <?php }
+            <?php }
             }
             if ($frm->getField('isCheckOutPage')) {
                 echo $frm->getFieldHTML('isCheckOutPage');
@@ -272,12 +310,15 @@ echo '</form>' . $frm->getExternalJS(); ?>
             <?php } ?>
         <?php } ?>
 
-        <a class="link-underline loginRegBtn--js"
-            href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
+        <a class="link-underline loginRegBtn--js" href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
             <?php echo Labels::getLabel('LBL_SIGN_IN_NOW', $siteLangId); ?>
         </a>
     </div>
 </div>
 <script>
     getCountryStates($('.addrCountryJs').val(), 0, '#user_state_id');
+
+    <?php if (null != $dlvZipCode) { ?>
+        new Tagify(document.querySelector('.tagifyJs'));
+    <?php } ?>
 </script>

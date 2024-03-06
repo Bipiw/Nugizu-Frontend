@@ -2321,8 +2321,8 @@ class SellerController extends SellerBaseController
             $shop_id = $shopDetails['shop_id'];
         }
 
-        $this->_template->addJs(['js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/jquery.datetimepicker.js']);
-        $this->_template->addCss(['css/select2.min.css', 'css/jquery.datetimepicker.css']);
+        $this->_template->addJs(['js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/jquery.datetimepicker.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js']);
+        $this->_template->addCss(['css/select2.min.css', 'css/jquery.datetimepicker.css', 'css/tagify.min.css']);
 
         $this->set('tab', $tab);
         $this->set('subTab', $subTab);
@@ -3718,9 +3718,11 @@ class SellerController extends SellerBaseController
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
 
             if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
-                $fld->requirements()->setInt();
-                $fld->requirements()->setPositive();
+                if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, Shipping::DLV_HANDLING_TYPE_RADIUS)) {
+                    $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
+                    $fld->requirements()->setInt();
+                    $fld->requirements()->setPositive();
+                }
 
                 $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
                 $frm->addCheckBox(Labels::getLabel('FRM_BROADCAST_ORDERS', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);

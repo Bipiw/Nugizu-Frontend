@@ -983,6 +983,15 @@ $(document).on("change", ".fulfillmentTypeJs", function () {
             deliverySlots();
         });
     };
+
+    deliveryZipCodes = function () {
+        markMainTabActive();
+        $(dv).prepend(fcom.getLoader());
+        fcom.ajax(fcom.makeUrl('ShopSettings', 'deliveryZipCodes'), '', function (t) {
+            fcom.removeLoader();
+            $(dv).html(t);
+        });
+    };
 })();
 
 function bindAutoComplete() {

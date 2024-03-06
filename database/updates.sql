@@ -111,3 +111,13 @@ ALTER TABLE `tbl_users` ADD `user_delivery_lat` VARCHAR(150) NOT NULL AFTER `use
 INSERT IGNORE INTO tbl_products_shipped_by_seller (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,0 as selprod_user_id FROM tbl_seller_products AS sp INNER JOIN tbl_shops AS s on (s.shop_user_id = sp.selprod_user_id) group by selprod_product_id) as temp;
 
 ALTER TABLE `tbl_order_user_address` ADD `oua_lat` VARCHAR(150) NOT NULL AFTER `oua_zip`, ADD `oua_lng` VARCHAR(150) NOT NULL AFTER `oua_lat`;
+
+CREATE TABLE `tbl_delivery_zip_codes` (
+    `dz_id` BIGINT NOT NULL AUTO_INCREMENT,
+    `dz_zip_code` VARCHAR(15) NOT NULL,
+    `dz_record_type` TINYINT NOT NULL,
+    `dz_record_id` BIGINT NOT NULL,
+    PRIMARY KEY (`dz_id`)
+) ENGINE = InnoDB;
+
+ALTER TABLE `tbl_delivery_zip_codes` ADD UNIQUE(`dz_zip_code`, `dz_record_type`, `dz_record_id`);
