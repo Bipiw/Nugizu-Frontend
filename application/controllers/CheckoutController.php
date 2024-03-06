@@ -773,7 +773,7 @@ class CheckoutController extends MyAppController
 
         $criteria = array('isUserLogged' => true, 'hasProducts' => true, 'hasStock' => true, 'hasBillingAddress' => true);
         if ($this->cartObj->hasPhysicalProduct()) {
-            if ($fulfillmentType == Shipping::FULFILMENT_SHIP) {
+            if ($fulfillmentType == Shipping::FULFILMENT_SHIP || $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $criteria['hasShippingAddress'] = true;
                 $criteria['isProductShippingMethodSet'] = true;
             } elseif ($fulfillmentType == Shipping::FULFILMENT_PICKUP) {
