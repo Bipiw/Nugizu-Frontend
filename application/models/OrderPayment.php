@@ -35,6 +35,11 @@ class OrderPayment extends Orders
     {
         return $this->attributes['plugin_code'];
     }
+    
+    public function markUserIsGuest(bool $flag = true)
+    {
+        $this->userIsGuest = $flag;
+    }
 
     public function markUserIsGuest(bool $flag = true)
     {
