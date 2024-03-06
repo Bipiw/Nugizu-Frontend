@@ -86,6 +86,7 @@ class CartController extends MyAppController
         $fulfillmentProdArr = [
             Shipping::FULFILMENT_SHIP => [],
             Shipping::FULFILMENT_PICKUP => [],
+            Shipping::FULFILMENT_INSTANT_DELIVERY => [],
         ];
 
         $saveForLaterProducts = UserWishList::savedForLaterItems($loggedUserId, $this->siteLangId);
