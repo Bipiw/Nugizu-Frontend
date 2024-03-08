@@ -3381,7 +3381,7 @@ class User extends MyAppModel
     {
         $srch = new SearchBase(self::DB_TBL_SHIPPING_USR_CONF, 'suc');
         $srch->doNotCalculateRecords();
-        $srch->addMultipleFields(['suc_delivery_radius', 'suc_online']);
+        $srch->addMultipleFields(['suc_delivery_radius', 'suc_online','suc_current_lat','suc_current_lng']);
         $srch->addCondition('suc_user_id', '=', $userId);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         return is_array($row) ? $row : [];

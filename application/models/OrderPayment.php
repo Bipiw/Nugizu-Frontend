@@ -41,11 +41,6 @@ class OrderPayment extends Orders
         $this->userIsGuest = $flag;
     }
 
-    public function markUserIsGuest(bool $flag = true)
-    {
-        $this->userIsGuest = $flag;
-    }
-
     public function getOrderPrimaryinfo()
     {
         $arrOrder = array();

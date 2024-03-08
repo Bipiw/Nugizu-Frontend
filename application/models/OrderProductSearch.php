@@ -94,7 +94,7 @@ class OrderProductSearch extends SearchBase
     {
         $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id', 'oso');
     }
-    
+
     public function joinDeliveryStaff()
     {
         $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_parent = oso.os_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
@@ -217,6 +217,16 @@ class OrderProductSearch extends SearchBase
         $this->joinTable(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'LEFT OUTER JOIN', 'optosu.optsu_op_id = op.op_id', 'optosu');
     }
 
+    public function joinOrderAddress($addressType = Orders::SHIPPING_ADDRESS_TYPE)
+    {
+        $this->joinTable(
+            Orders::DB_TBL_ORDER_USER_ADDRESS,
+            'INNER JOIN',
+            'oua.oua_order_id = order_id AND oua.oua_type = ' . $addressType,
+            'oua'
+        );
+    }
+
     public function joinShippingCharges(bool $joinShippingUser = false)
     {
         $this->isShippingChargesTblJoined = true;
@@ -300,7 +310,7 @@ class OrderProductSearch extends SearchBase
         $srch->doNotLimitRecords();
         $srch->addGroupBy('temp_op.op_order_id');
         $srch->addGroupBy('temp_op.op_shop_id');
-        $srch->addMultipleFields(array('temp_op.op_order_id','temp_op.op_shop_id', "count(temp_op.op_order_id) as totCombinedOrders"));
+        $srch->addMultipleFields(array('temp_op.op_order_id', 'temp_op.op_shop_id', "count(temp_op.op_order_id) as totCombinedOrders"));
         $qryCombinedOrders = $srch->getQuery();
         $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id and op.op_shop_id = co.op_shop_id', 'co');
     }

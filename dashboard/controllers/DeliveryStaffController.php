@@ -41,9 +41,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinShippingUsers();
         $srch->joinShop();
         $srch->joinOrderShop();
-        $srch->joinDeliveryStaff();
-        $srch->joinDeliveryStaffConf();
-        $srch->joinOrderProductSpecifics();
+        $srch->joinPaymentMethod();
+        $srch->joinOrderAddress();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(
             OrderReturnRequest::DB_TBL,
@@ -57,59 +56,43 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             'ocr.ocrequest_op_id = op.op_id',
             'ocr'
         );
-        $srch->joinTable(
-            Orders::DB_TBL_ORDER_USER_ADDRESS,
-            'INNER JOIN',
-            'oua.oua_order_id = order_id AND oua.oua_type = ' . Orders::SHIPPING_ADDRESS_TYPE,
-            'oua'
-        );
-        $srch->joinSellerProducts();
-        $srch->joinPaymentMethod();
-        if ($this->userParentId) {
-            $srch->addCondition('op_selprod_user_id', '=', $this->userParentId);
-        }
         $srch->addCondition('opshipping_fulfillment_type', '=', Shipping::FULFILMENT_INSTANT_DELIVERY);
         $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
-        $srch->addCondition('du.user_id', '=', UserAuthentication::getLoggedUserId());
-        $srch->addCondition('suc.suc_online', '=', applicationConstants::ACTIVE);
-        $srch->addHaving('sh.shop_delivery_radius', '>=', 'mysql_func_shop_to_du_distance', 'AND', true);
-        $srch->addHaving('suc.suc_delivery_radius', '>=', 'mysql_func_du_to_buyer_distance', 'AND', true);
+        $srch->addDirectCondition("(((plugin_code = 'CashOnDelivery' or plugin_code = 'PayAtStore') and order_payment_status = 0) or order_payment_status = 1)");
         $srch->addDirectCondition('optsu_user_id is NULL');
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
-        $srch->addDirectCondition("(((plugin_code = 'CashOnDelivery' or plugin_code = 'PayAtStore') and order_payment_status = 0) or order_payment_status = 1)");
-        $keyword = FatApp::getPostedData('keyword', null, '');
-        if (!empty($keyword)) {
-            $srch->joinOrderUser();
-            $srch->addKeywordSearch($keyword);
-        }
-
-        $dateFrom = FatApp::getPostedData('date_from', null, '');
-        if (!empty($dateFrom)) {
-            $srch->addDateFromCondition($dateFrom);
-        }
-
-        $dateTo = FatApp::getPostedData('date_to', null, '');
-        if (!empty($dateTo)) {
-            $srch->addDateToCondition($dateTo);
-        }
-
         $srch->addGroupBy('os_shop_id');
-        $srch->addMultipleFields([
-            'order_id', 'ROUND(
-            6371 * acos (
-                cos (radians(suc_current_lat)) * cos(radians(shop_lat)) * cos(
-                    radians(shop_lng) - radians(suc_current_lng)
-                ) + sin (radians(suc_current_lat)) * sin(radians(shop_lat))
-            )
-        ) AS shop_to_du_distance', 'shop_delivery_radius', 'suc_delivery_radius', 'ROUND(
-            6371 * acos (
-                cos (radians(oua_lat)) * cos(radians(suc_current_lat)) * cos(
-                    radians(suc_current_lng) - radians(oua_lng)
-                ) + sin (radians(oua_lat)) * sin(radians(suc_current_lat))
-            )
-        ) AS du_to_buyer_distance'
-        ]);
+        
+        $userShippingConf = User::getShippingConf($this->userId);
+        if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
+            $servicableZipCodes = $this->getServicableZipCodes();
+            // order oua_zip and (if ship by shop then shop_postalcode else admin postal code) should present in $servicableZipCodes.
+            $srch->addDirectCondition("oua_zip in (" . implode(',', $servicableZipCodes) . ") and shop_postalcode in (" . implode(',', $servicableZipCodes) . ")");
+        }
+
+        if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
+            //$userShippingConf['suc_delivery_radius'] should be between order shop delivery radius      
+            $userCurrentLat = !empty($userShippingConf['suc_current_lat']) ? $userShippingConf['suc_current_lat'] : 0;
+            $userCurrentLng = !empty($userShippingConf['suc_current_lat']) ? $userShippingConf['suc_current_lat'] : 0;
+            $srch->addDirectCondition("ROUND(
+                6371 * acos (
+                    cos (radians(" . $userCurrentLat . ")) * cos(radians(shop_lat)) * cos(
+                        radians(shop_lng) - radians(" . $userCurrentLng . ")
+                    ) + sin (radians(" . $userCurrentLat . ")) * sin(radians(shop_lat))
+                )
+            ) <=  shop_delivery_radius");
+
+            $srch->addDirectCondition("ROUND(
+                6371 * acos (
+                    cos (radians(" . $userCurrentLat . ")) * cos(radians(oua_lat)) * cos(
+                        radians(oua_lng) - radians(" . $userCurrentLng . ")
+                    ) + sin (radians(" . $userCurrentLat . ")) * sin(radians(oua_lat))
+                )
+            ) <=  shop_delivery_radius");
+        }
+
+        $srch->addMultipleFields(['order_id', 'shop_delivery_radius']);
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
@@ -122,8 +105,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
-                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number',
-                'du.user_id as shipping_user_id', 'shop_lat', 'shop_lng', 'suc_current_lat', 'suc_current_lng', 'oua_lat', 'oua_lng'
+                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'orderstatus_id', 'os_invoice_number',
+                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng'
             )
         );
         /* 
@@ -131,10 +114,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             To convert to kilometers, multiply by 6373.
             To convert to meters, multiply by 6373000.
         */
-
-        echo $srch->getQuery();
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
-        // CommonHelper::printArray($orders, 1);
         $this->set('orders', $orders);
         $this->set('postedData', $post);
         $this->set('classArr', applicationConstants::getClassArr());
@@ -1114,5 +1094,16 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    private function getServicableZipCodes()
+    {
+        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
+        $srch->addCondition('dz_record_id', '=', $this->userId);
+        $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 }

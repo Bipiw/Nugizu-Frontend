@@ -25,13 +25,18 @@ $action = strtolower($action);
         </button>
         <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-orders" aria-labelledby="" data-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
+                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'deliveryStaff' && ($action == 'newOrders')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('DeliveryStaff', 'newOrders', [], CONF_WEBROOT_DASHBOARD); ?>">
+                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_NEW_ORDERS", $siteLangId); ?></span>
+                </a>
+            </li>
+            <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'deliveryStaff' && ($action == 'orders' || $action == 'vieworder')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('DeliveryStaff', 'Orders', [], CONF_WEBROOT_DASHBOARD); ?>">
-                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?></span>
+                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_Orders", $siteLangId); ?></span>
                 </a>
             </li>
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'deliveryStaff' && ($action == 'settings')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_SETTINGS", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('DeliveryStaff', 'Settings', [], CONF_WEBROOT_DASHBOARD); ?>">
-                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_DELIVERY_SETTINGS", $siteLangId); ?></span>
+                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_DELIVERY_SETTINGS", $siteLangId); ?></span>
                 </a>
             </li>
         </ul>
