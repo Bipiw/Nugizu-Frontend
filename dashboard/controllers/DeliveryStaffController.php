@@ -649,7 +649,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (1 > $op_id) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
-
         $oCancelRequestSrch = new OrderCancelRequestSearch();
         $oCancelRequestSrch->doNotCalculateRecords();
         $oCancelRequestSrch->doNotLimitRecords();
@@ -696,6 +695,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         foreach ($dataArr as $data) {
             $this->setOrderStatus($data['op_id']);
+        }
+
+        if (true === MOBILE_APP_API_CALL) {
+            FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
         }
 
         $this->set('op_id', $op_id);

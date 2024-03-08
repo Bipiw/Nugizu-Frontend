@@ -22,7 +22,7 @@ $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fldDocument = $frm->getField('user_documents_upload[]');
 $fldDocument->developerTags['colWidthValues'] = [null, '12', null, null];
 $fldDocument->developerTags['fldWidthValues'] = ['input-group', '', '', ''];
-if ($recordId < 1 || empty($attachedFiles)) {;
+if ($recordId < 1 || empty($attachedFiles)) {
     $fldDocument->requirements()->setRequired(true);
 }
 
