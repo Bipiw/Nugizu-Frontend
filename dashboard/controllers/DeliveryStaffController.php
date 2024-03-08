@@ -63,7 +63,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addGroupBy('os_shop_id');
-        
+
         $userShippingConf = User::getShippingConf($this->userId);
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             $servicableZipCodes = $this->getServicableZipCodes();
@@ -106,7 +106,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'orderstatus_id', 'os_invoice_number',
-                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng'
+                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng','opshipping_date','opshipping_time_slot_from','opshipping_time_slot_to'
             )
         );
         /* 
@@ -116,6 +116,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         */
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('orders', $orders);
+        $this->set('orderStatusArr', Orders::getOrderPaymentStatusArr($this->siteLangId));
         $this->set('postedData', $post);
         $this->set('classArr', applicationConstants::getClassArr());
 

@@ -5,6 +5,8 @@
         'order_id' => Labels::getLabel('LBL_Order_ID_Date', $siteLangId),
         'op_shop_name' => Labels::getLabel('LBL_SHOP', $siteLangId),
         'totOrders' => Labels::getLabel('LBL_Items', $siteLangId),
+        'opshipping_date' => Labels::getLabel('LBL_DELIVERY_DATE', $siteLangId),
+        'order_payment_status' => Labels::getLabel('LBL_PAYMENT_STATUS', $siteLangId),
         'totalAmount' => Labels::getLabel('LBL_Total', $siteLangId),
         'action' => '',
     );
@@ -50,8 +52,31 @@
                     $txt = CommonHelper::displayMoneyFormat($totalAmount);
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
-                case 'action':                    
+                case 'order_payment_status':
+                    $orderStatus = ucwords($order['orderstatus_name']);
+                    if (Orders::ORDER_PAYMENT_CANCELLED == $order["order_payment_status"]) {
+                        $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
+                        $labelClass = 'label-danger';
+                    } else {
+                        $pMethod = '';
+                        $paymentMethodCode = Plugin::getAttributesById($order['order_pmethod_id'], 'plugin_code');
+                        if (isset($paymentMethodCode) && in_array(strtolower($paymentMethodCode), ['cashondelivery', 'payatstore'])) {
+                            if ($orderStatus != $order['plugin_name']) {
+                                $orderStatus .= " - " . $order['plugin_name'];
+                            }
+                        }
 
+                        $labelClass = isset($classArr[$order['orderstatus_color_class']]) ? $classArr[$order['orderstatus_color_class']] : 'badge-info';
+                    }
+
+                    $td->appendElement('span', array('class' => 'badge badge-inline ' . $labelClass), $orderStatus . '<br>', true);
+                    break;
+                case 'opshipping_date':
+                    $txt = FatDate::format($order[$key]);
+                    $txt .= '<br>(' . date('H:i', strtotime($order['opshipping_time_slot_from'])) . ' - ' . date('H:i', strtotime($order['opshipping_time_slot_to'])) . ')';
+                    $td->appendElement('plaintext', array(), $txt, true);
+                    break;
+                case 'action':
                     break;
                 default:
                     $td->appendElement('plaintext', array(), $order[$key], true);
