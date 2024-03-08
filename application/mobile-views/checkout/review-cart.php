@@ -6,9 +6,10 @@ switch ($fulfillmentType) {
         require_once(CONF_THEME_PATH . 'checkout/fulfillment-pickup-summary.php');
         break;
     case Shipping::FULFILMENT_SHIP:
+    case Shipping::FULFILMENT_INSTANT_DELIVERY:
         require_once(CONF_THEME_PATH . 'checkout/review-ship-summary.php');
         break;
-    
+
     default:
         $msg = Labels::getLabel("ERR_INVALID_FULFILLMENT_TYPE", $siteLangId);
         FatUtility::dieJsonError($msg);

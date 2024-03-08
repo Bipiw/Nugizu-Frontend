@@ -76,11 +76,12 @@ class CartController extends MyAppController
         }
         $cartObj->unsetCartCheckoutType();
         $cartObj->invalidateCheckoutType();
-        if (MOBILE_APP_API_CALL) {
-            // $cartObj->setFulfilmentType($fulfilmentType);
-        }
 
         $productsArr = $cartObj->getProducts($this->siteLangId, false);
+
+        if (MOBILE_APP_API_CALL) {
+            $cartObj->setFulfilmentType($fulfilmentType);
+        }
 
         $prodGroupIds = array();
         $fulfillmentProdArr = [
