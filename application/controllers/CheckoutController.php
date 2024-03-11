@@ -435,7 +435,7 @@ class CheckoutController extends MyAppController
                 $this->cartObj->setShippingAddressSameAsBilling();
                 $shipping_address_id = $billing_address_id;
             }
-            
+
             $address = new Address($shipping_address_id);
             $shippingAddressDetail = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
             if (!$shippingAddressDetail) {
@@ -821,6 +821,9 @@ class CheckoutController extends MyAppController
                 break;
             case Shipping::FULFILMENT_SHIP:
                 $shippingRates = $this->cartObj->getShippingOptions();
+                break;
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                $shippingRates = $this->cartObj->getInstantShippingOptions();
                 break;
         }
 
