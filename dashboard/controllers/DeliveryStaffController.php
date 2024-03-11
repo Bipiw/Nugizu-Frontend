@@ -63,36 +63,37 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addGroupBy('os_shop_id');
-
+        $srch->addGroupBy('order_id');
+    
         $userShippingConf = User::getShippingConf($this->userId);
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             $servicableZipCodes = $this->getServicableZipCodes();
             // order oua_zip and (if ship by shop then shop_postalcode else admin postal code) should present in $servicableZipCodes.
-            $srch->addDirectCondition("oua_zip in (" . implode(',', $servicableZipCodes) . ") and shop_postalcode in (" . implode(',', $servicableZipCodes) . ")");
+            $srch->addCondition('oua_zip', 'in', $servicableZipCodes);
+            $srch->addCondition('shop_postalcode', 'in', $servicableZipCodes);
         }
 
         if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             //$userShippingConf['suc_delivery_radius'] should be between order shop delivery radius      
             $userCurrentLat = !empty($userShippingConf['suc_current_lat']) ? $userShippingConf['suc_current_lat'] : 0;
-            $userCurrentLng = !empty($userShippingConf['suc_current_lat']) ? $userShippingConf['suc_current_lat'] : 0;
+            $userCurrentLng = !empty($userShippingConf['suc_current_lng']) ? $userShippingConf['suc_current_lng'] : 0;
             $srch->addDirectCondition("ROUND(
                 6371 * acos (
-                    cos (radians(" . $userCurrentLat . ")) * cos(radians(shop_lat)) * cos(
-                        radians(shop_lng) - radians(" . $userCurrentLng . ")
-                    ) + sin (radians(" . $userCurrentLat . ")) * sin(radians(shop_lat))
+                    cos (radians(oua_lat)) * cos(radians('" . $userCurrentLat . "')) * cos(
+                        radians('" . $userCurrentLng . "') - radians(oua_lng)
+                    ) + sin (radians(oua_lat)) * sin(radians('" . $userCurrentLat . "'))
                 )
             ) <=  shop_delivery_radius");
 
             $srch->addDirectCondition("ROUND(
                 6371 * acos (
-                    cos (radians(" . $userCurrentLat . ")) * cos(radians(oua_lat)) * cos(
-                        radians(oua_lng) - radians(" . $userCurrentLng . ")
-                    ) + sin (radians(" . $userCurrentLat . ")) * sin(radians(oua_lat))
+                    cos (radians('" . $userCurrentLat . "')) * cos(radians(shop_lat)) * cos(
+                        radians(shop_lng) - radians('" . $userCurrentLng . "')
+                    ) + sin (radians('" . $userCurrentLat . "')) * sin(radians(shop_lat))
                 )
-            ) <=  shop_delivery_radius");
+            ) <=  shop_delivery_radius");           
         }
-
-        $srch->addMultipleFields(['order_id', 'shop_delivery_radius']);
+        $srch->addMultipleFields(['order_id', 'shop_delivery_radius']);      
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
