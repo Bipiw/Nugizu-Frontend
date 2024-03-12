@@ -64,10 +64,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addGroupBy('os_shop_id');
         $srch->addGroupBy('order_id');
-    
+
         $userShippingConf = User::getShippingConf($this->userId);
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             $servicableZipCodes = $this->getServicableZipCodes();
+            $servicableZipCodes = !empty($servicableZipCodes) ? $servicableZipCodes:['-1'];
             // order oua_zip and (if ship by shop then shop_postalcode else admin postal code) should present in $servicableZipCodes.
             $srch->addCondition('oua_zip', 'in', $servicableZipCodes);
             $srch->addCondition('shop_postalcode', 'in', $servicableZipCodes);
@@ -91,9 +92,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                         radians(shop_lng) - radians('" . $userCurrentLng . "')
                     ) + sin (radians('" . $userCurrentLat . "')) * sin(radians(shop_lat))
                 )
-            ) <=  shop_delivery_radius");           
+            ) <=  shop_delivery_radius");
         }
-        $srch->addMultipleFields(['order_id', 'shop_delivery_radius']);      
+        $srch->addMultipleFields(['order_id', 'shop_delivery_radius']);
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
@@ -107,7 +108,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'orderstatus_id', 'os_invoice_number',
-                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng','opshipping_date','opshipping_time_slot_from','opshipping_time_slot_to'
+                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng', 'opshipping_date', 'opshipping_time_slot_from', 'opshipping_time_slot_to'
             )
         );
         /* 
