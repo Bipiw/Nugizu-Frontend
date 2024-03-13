@@ -68,6 +68,13 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
         }
 
+
+        if ($this->userParentId != $this->userId) {
+            $srch->addCondition('opshipping_by_seller_user_id', '=', $this->userParentId);
+        } else {
+            $srch->addCondition('opshipping_by_seller_user_id', '=', 0);
+        }
+
         $userShippingConf = User::getShippingConf($this->userId);
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             $servicableZipCodes = $this->getServicableZipCodes();
