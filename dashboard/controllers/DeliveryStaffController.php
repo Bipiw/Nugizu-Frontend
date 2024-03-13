@@ -140,6 +140,24 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             To convert to meters, multiply by 6373000.
         */
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
+
+        $oObj = new Orders();
+        foreach ($orders as &$order) {
+            $charges = $oObj->getOrderProductChargesArr($order['op_id'], MOBILE_APP_API_CALL);
+            $order['charges'] = $charges;
+            $order['orderstatus_color_code'] = applicationConstants::getClassColor((int) $order['orderstatus_color_class']);
+            $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
+
+            if (true === MOBILE_APP_API_CALL) {
+                $address = $oObj->getOrderAddresses($order['order_id']);
+                $order['billingAddress'] = $address[Orders::BILLING_ADDRESS_TYPE] ?? [];
+                $order['shippingAddress'] = $address[Orders::SHIPPING_ADDRESS_TYPE] ?? [];
+
+                $pickUpAddress = $oObj->getOrderAddresses($order['order_id'], $order['op_id']);
+                $order['pickupAddress'] = $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] ?? [];
+            }
+        }
+
         $this->set('orders', $orders);
         $this->set('orderStatusArr', Orders::getOrderPaymentStatusArr($this->siteLangId));
         $this->set('postedData', $post);
