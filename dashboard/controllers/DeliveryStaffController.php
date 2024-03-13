@@ -46,13 +46,27 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         );
 
         $srch->addCondition('opshipping_fulfillment_type', '=', Shipping::FULFILMENT_INSTANT_DELIVERY);
-        $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
         $srch->addDirectCondition("(((plugin_code = 'CashOnDelivery' or plugin_code = 'PayAtStore') and order_payment_status = 0) or order_payment_status = 1)");
-        $srch->addDirectCondition('optsu_user_id is NULL');
+
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addGroupBy('os_shop_id');
         $srch->addGroupBy('order_id');
+
+        $acceptedOrderOnly = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0);
+        if (0 < $acceptedOrderOnly) {
+            $srch->addCondition('optsu_user_id', '=', $this->userId);
+            if (self::ORDERS_SHIPPED == $acceptedOrderOnly) {
+                $srch->addCondition('op_status_id', '>=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+            }
+
+            if (self::ORDERS_ACCEPTED == $acceptedOrderOnly) {
+                $srch->addCondition('op_status_id', '<', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+            }
+        } else {
+            $srch->addDirectCondition('optsu_user_id is NULL');
+            $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        }
 
         $userShippingConf = User::getShippingConf($this->userId);
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
@@ -1040,7 +1054,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 
-    public function orderAcceptance()
+    public function acceptOrder()
     {
         $orderId = FatApp::getPostedData('order_id', FatUtility::VAR_INT, 0);
         $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
@@ -1058,7 +1072,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCondition('os_shop_id', '=', $shopId);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(['op_id', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
-        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());  
+        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (false == $orderDetail) {
             LibHelper::exitWithError(Labels::getLabel('MSG_INVALID_ACCESS', $this->siteLangId), true);
         }
