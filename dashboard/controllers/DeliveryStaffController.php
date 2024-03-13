@@ -21,20 +21,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->_template->render(true, true);
     }
 
-    public function newOrderSearchListing()
+    private function getNewOrderListObj()
     {
-        $frm = $this->getOrderSearchForm($this->siteLangId);
-        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
-        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 : FatUtility::int($post['page']);
-        $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
-
-        $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
-        $ocSrch->doNotCalculateRecords();
-        $ocSrch->doNotLimitRecords();
-        $ocSrch->addMultipleFields(array('opcharge_op_id', 'sum(opcharge_amount) as op_other_charges'));
-        $ocSrch->addGroupBy('opc.opcharge_op_id');
-        $qryOtherCharges = $ocSrch->getQuery();
-
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->addCountsOfOrderedShopProducts();
         $srch->joinShippingCharges();
@@ -43,7 +31,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinOrderShop();
         $srch->joinPaymentMethod();
         $srch->joinOrderAddress();
-        $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
+
         $srch->joinTable(
             OrderReturnRequest::DB_TBL,
             'LEFT OUTER JOIN',
@@ -56,6 +44,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             'ocr.ocrequest_op_id = op.op_id',
             'ocr'
         );
+
         $srch->addCondition('opshipping_fulfillment_type', '=', Shipping::FULFILMENT_INSTANT_DELIVERY);
         $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
         $srch->addDirectCondition("(((plugin_code = 'CashOnDelivery' or plugin_code = 'PayAtStore') and order_payment_status = 0) or order_payment_status = 1)");
@@ -68,7 +57,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $userShippingConf = User::getShippingConf($this->userId);
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             $servicableZipCodes = $this->getServicableZipCodes();
-            $servicableZipCodes = !empty($servicableZipCodes) ? $servicableZipCodes:['-1'];
+            $servicableZipCodes = !empty($servicableZipCodes) ? $servicableZipCodes : ['-1'];
             // order oua_zip and (if ship by shop then shop_postalcode else admin postal code) should present in $servicableZipCodes.
             $srch->addCondition('oua_zip', 'in', $servicableZipCodes);
             $srch->addCondition('shop_postalcode', 'in', $servicableZipCodes);
@@ -94,7 +83,27 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 )
             ) <=  shop_delivery_radius");
         }
-        $srch->addMultipleFields(['order_id', 'shop_delivery_radius']);
+        $srch->addMultipleFields(['order_id', 'shop_delivery_radius', 'os_shop_id']);
+        return $srch;
+    }
+
+
+    public function newOrderSearchListing()
+    {
+        $frm = $this->getOrderSearchForm($this->siteLangId);
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 : FatUtility::int($post['page']);
+        $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
+
+        $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
+        $ocSrch->doNotCalculateRecords();
+        $ocSrch->doNotLimitRecords();
+        $ocSrch->addMultipleFields(array('opcharge_op_id', 'sum(opcharge_amount) as op_other_charges'));
+        $ocSrch->addGroupBy('opc.opcharge_op_id');
+        $qryOtherCharges = $ocSrch->getQuery();
+
+        $srch = $this->getNewOrderListObj();
+        $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
@@ -1029,6 +1038,144 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    public function orderAcceptance()
+    {
+        $orderId = FatApp::getPostedData('order_id', FatUtility::VAR_INT, 0);
+        $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
+        if (1 > $shopId || 1 > $orderId) {
+            LibHelper::exitWithError(Labels::getLabel('MSG_INVALID_ACCESS', $this->siteLangId), true);
+        }
+
+        $userShippingConf = User::getShippingConf($this->userId);
+        if (empty($userShippingConf) || false == $userShippingConf['suc_online']) {
+            LibHelper::exitWithError(Labels::getLabel('MSG_YOUR_DELIVERY_STATUS_IS_OFFLINE', $this->siteLangId), true);
+        }
+
+        $srch = $this->getNewOrderListObj();
+        $srch->addCondition('order_id', '=', $orderId);
+        $srch->addCondition('os_shop_id', '=', $shopId);
+        $srch->doNotCalculateRecords();
+        $srch->addMultipleFields(['op_id', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
+        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());  
+        if (false == $orderDetail) {
+            LibHelper::exitWithError(Labels::getLabel('MSG_INVALID_ACCESS', $this->siteLangId), true);
+        }
+
+        /* Fetch all order items form same shop */
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->addCondition('op_order_id', '=', $orderDetail['order_id']);
+        $srch->addCondition('op_shop_id', '=', $orderDetail['os_shop_id']);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addMultipleFields(['op_id']);
+        $rs = $srch->getResultSet();
+        while ($row = FatApp::getDb()->fetch($rs)) {
+            $dataArr[] = array('optsu_op_id' => $row['op_id'], 'optsu_user_id' => $this->userId);
+        }
+
+        $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
+        $shipBySellerID = ($shippedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0);
+        foreach ($dataArr as $data) {
+            $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
+        }
+
+        $this->set('msg', $this->str_update_record);
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    private function setShippingUser($opId, $optsu_user_id, $shipBySellerID)
+    {
+        if (1 > $opId || 1 > $optsu_user_id) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinPaymentMethod();
+        $srch->joinShippingUsers();
+        $srch->joinOrderUser();
+        $srch->addOrderProductCharges();
+        $srch->joinShippingCharges();
+        $srch->addCondition('op_id', '=', $opId);
+        $srch->addMultipleFields(
+            array(
+                'order_id', 'order_pmethod_id', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_order_id', 'op_shop_id',
+                'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_commission_percentage',   'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone', 'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_other_charges', 'op_rounding_off', 'optsu_user_id', 'op_product_weight', 'credential_email', 'plugin_code', 'opshipping_fulfillment_type'
+            )
+        );
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $rs = $srch->getResultSet();
+        $orderDetail = FatApp::getDb()->fetch($rs);
+        if (!$orderDetail) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
+        $data = array('optsu_op_id' => $opId, 'optsu_user_id' => $optsu_user_id);
+        $db = FatApp::getDb();
+        $db->startTransaction();
+        if ($orderDetail['optsu_user_id'] == null) {
+            $row = $db->insertFromArray(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, $data);
+        } else {
+            $row = $db->updateFromArray(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, $data, array('smt' => 'optsu_op_id = ?', 'vals' => array($opId)));
+        }
+
+        if (!$row) {
+            $db->rollbackTransaction();
+            LibHelper::exitWithError($db->getError(), true);
+        }
+
+        $orderObj = new Orders($orderDetail['order_id']);
+        $addresses = $orderObj->getOrderAddresses($orderDetail['order_id']);
+        $orderDetail['billingAddress'] = $addresses[Orders::BILLING_ADDRESS_TYPE];
+        $orderDetail['shippingAddress'] = (!empty($addresses[Orders::SHIPPING_ADDRESS_TYPE])) ? $addresses[Orders::SHIPPING_ADDRESS_TYPE] : $addresses[Orders::BILLING_ADDRESS_TYPE];
+
+        $shopSrch = new ShopSearch(1);
+        $shopSrch->joinShopCountry();
+        $shopSrch->joinShopState();
+        $shopSrch->addCondition('shop_id', '=', $orderDetail['op_shop_id']);
+        $shopSrch->addMultipleFields(array('ifnull(country_name,country_code) as country_name', 'ifnull(state_name,state_identifier) as state_name', 'shop_city', 'shop_address_line_1', 'shop_address_line_2'));
+        $shopSrch->doNotCalculateRecords();
+        $shopSrch->setPageSize(1);
+        $rs = $shopSrch->getResultSet();
+        $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
+
+        $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
+        $rs = $srch->getResultSet();
+        $shippingUserRow = FatApp::getDb()->fetch($rs);
+        if ($shippingUserRow && $orderDetail['plugin_code'] == "CashOnDelivery") {
+            $comments = Labels::getLabel('MSG_CASH_WILL_COLLECT_AGAINST_COD_ORDER', $this->siteLangId) . ' ' . $orderDetail['op_invoice_number'];
+            $amt = CommonHelper::orderProductAmount($orderDetail);
+            $txnObj = new Transactions();
+            $txnDataArr = array(
+                'utxn_user_id' => $shippingUserRow['optsu_user_id'],
+                'utxn_comments' => $comments,
+                'utxn_status' => Transactions::STATUS_COMPLETED,
+                'utxn_debit' => $amt,
+                'utxn_op_id' => $orderDetail['op_id'],
+            );
+            if (!$txnObj->addTransaction($txnDataArr)) {
+                $db->rollbackTransaction();
+                LibHelper::exitWithError($txnObj->getError(), true);
+            }
+        }
+
+        $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
+        $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);
+        if (!empty($shippingUserFeeArr)) {
+            $updateArray = [
+                'os_shipping_user_fee' => json_encode($shippingUserFeeArr)
+            ];
+            $whr =  array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
+            if (!$db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr)) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_Invalid_Access', $this->siteLangId), true);
+            }
+        }
+        $db->commitTransaction();
     }
 
     public function updateOnlineStaus()

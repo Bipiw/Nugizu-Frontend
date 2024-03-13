@@ -700,7 +700,7 @@ class SellerController extends SellerBaseController
         $shopSrch = new ShopSearch(1);
         $shopSrch->joinShopCountry();
         $shopSrch->joinShopState();
-        $shopSrch->addCondition('shop_id', '=', 1);
+        $shopSrch->addCondition('shop_id', '=', $orderDetail['op_shop_id']);
         $shopSrch->addMultipleFields(array('ifnull(country_name,country_code) as country_name', 'ifnull(state_name,state_identifier) as state_name', 'shop_city', 'shop_address_line_1', 'shop_address_line_2'));
         $shopSrch->doNotCalculateRecords();
         $shopSrch->setPageSize(1);
