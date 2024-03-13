@@ -57,7 +57,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (0 < $acceptedOrderOnly) {
             $srch->addCondition('optsu_user_id', '=', $this->userId);
             if (self::ORDERS_SHIPPED == $acceptedOrderOnly) {
-                $srch->addCondition('op_status_id', '>=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+                $srch->addCondition('op_status_id', '=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
             }
 
             if (self::ORDERS_ACCEPTED == $acceptedOrderOnly) {
