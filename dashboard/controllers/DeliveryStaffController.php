@@ -94,7 +94,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                         radians('" . $userCurrentLng . "') - radians(oua_lng)
                     ) + sin (radians(oua_lat)) * sin(radians('" . $userCurrentLat . "'))
                 )
-            ) <=  shop_delivery_radius");
+            ) <=  min(shop_delivery_radius)");
 
             $srch->addDirectCondition("ROUND(
                 6371 * acos (
@@ -289,6 +289,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
             )
         );
+
+        if (true === MOBILE_APP_API_CALL) {
+            $srch->addCondition('op_status_id', '>', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+        }
 
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
 
