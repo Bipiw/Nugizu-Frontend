@@ -993,7 +993,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (false == $shippingHanldedBySeller) {
             LibHelper::exitWithError(Labels::getLabel('ERR_CANNOT_BE_SHIPPED_BY_SELLER', $this->siteLangId), true);
         } */
-        if ($opRow['optsu_user_id'] != $this->userId) {
+        if ($opRow['optsu_user_id'] != $this->userId || $opRow['op_status_id'] != FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_YOU_ARE_NOT_AUTHORIZED', $this->siteLangId), true);
         }
 
