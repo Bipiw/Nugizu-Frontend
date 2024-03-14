@@ -975,7 +975,7 @@ class OrdersController extends ListingBaseController
         $shippingObj = new Shipping($this->siteLangId);
         $shippingApiObj = $shippingObj->getShippingApiObj($shipBySellerId);
 
-        if ($status ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && empty($shippingApiObj)) {
+        if ($orderDetail['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY && $status ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && empty($shippingApiObj)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId), true);
         }
 
