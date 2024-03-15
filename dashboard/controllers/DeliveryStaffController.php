@@ -1081,7 +1081,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $this->_template->addJs(['js/tagify.min.js', 'js/tagify.polyfills.min.js']);
             $this->_template->addCss(['css/tagify.min.css']);
         } else {
-            $userLatLng = User::getAttributesById($this->userId, ['user_lat', 'user_lng']);
+            $userLatLng = User::getAttributesById($this->userId, ['user_delivery_lat', 'user_delivery_lng']);
             $frm = $this->getSettingsForm();
             $frm->fill(['suc_delivery_radius' => CommonHelper::getDeliveryRadius()] + $userLatLng);
             $this->set('frm', $frm);
