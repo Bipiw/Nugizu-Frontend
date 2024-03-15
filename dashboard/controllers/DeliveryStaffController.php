@@ -90,11 +90,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             if (empty($userShippingConf['suc_delivery_radius']) || empty($userShippingConf['suc_current_lat'])) {
                 $message = Labels::getLabel('MSG_PLEASE_CONFIGURE_DELIVERY_SETTINGS', $this->siteLangId);
-                if (true === MOBILE_APP_API_CALL) {
-                    LibHelper::exitWithError($message, true);
-                }
-                Message::addErrorMessage($message);
-                FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', 'settings'));
+                LibHelper::exitWithError($message);
             }
 
             $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
