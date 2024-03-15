@@ -46,17 +46,29 @@ if (isset($frm) && null != $frm) {
                         </div>
                     </div>
                     <div class="card-body">
-                        <input type="text" class="form-control tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_TYPE_TO_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>'>
+                        <input type="text" class="tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_TYPE_TO_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>'>
                     </div>
 
                     <script>
+                        bindTagify = function () {
+                            var input = document.querySelectorAll('.tagifyJs');
+                            var list = '<?php echo json_encode($shopZipCodes); ?>';
+                            input.forEach(function (element) {
+                                tagify = new Tagify(element, {
+                                    enforceWhitelist: true,
+                                    whitelist: JSON.parse(list),
+                                    dropdown: {
+                                        position: 'input',
+                                        enabled: 0 // show suggestions dropdown after 1 typed character
+                                    }
+                                }).on('dropdown:select', bindZipCode).on('remove', removeZipCode);
+                            });
+                        };
                         /* Bind Tagify */
                         bindZipCode = function(e) {
-                            if ('undefined' == typeof e.detail.data.id) {
                                 fcom.ajax(fcom.makeUrl('DeliveryStaff', "bindZipCode"), 'zip_code=' + e.detail.data.value, function(t) {}, {
                                     fOutMode: 'json'
                                 });
-                            }
                         }
 
                         removeZipCode = function(e) {
@@ -64,10 +76,6 @@ if (isset($frm) && null != $frm) {
                                 fOutMode: 'json'
                             });
                         }
-
-                        bindTagify = function() {
-                            new Tagify(document.querySelector('.tagifyJs')).on('add', bindZipCode).on('remove', removeZipCode);
-                        };
 
                         bindTagify();
                     </script>

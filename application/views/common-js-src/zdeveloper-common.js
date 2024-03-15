@@ -354,10 +354,10 @@ toggleShopFavorite = function (shop_id) {
             if (ans.status) {
                 if (ans.action == "A") {
                     $("#shop_" + shop_id).addClass("active");
-                    $("#shop_" + shop_id).prop("title", "Unfavorite Shop");
+                    $("#shop_" + shop_id).prop("title", langLbl.unFavoriteShop);
                 } else if (ans.action == "R") {
                     $("#shop_" + shop_id).removeClass("active");
-                    $("#shop_" + shop_id).prop("title", "Favorite Shop");
+                    $("#shop_" + shop_id).prop("title", langLbl.favoriteShop);
                 }
             }
         }

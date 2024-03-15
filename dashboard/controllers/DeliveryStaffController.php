@@ -1036,6 +1036,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $srch->doNotLimitRecords();
             $zipCodes = FatApp::getDb()->fetchAll($srch->getResultSet());
             $this->set('zipCodes', $zipCodes);
+            $this->set('shopZipCodes', $this->getShopZipCode());
 
             $this->_template->addJs(['js/tagify.min.js', 'js/tagify.polyfills.min.js']);
             $this->_template->addCss(['css/tagify.min.css']);
@@ -1257,6 +1258,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
         }
 
+        $res = $this->getShopZipCode($zipCode);
+        if(empty($res)){
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
+        }
+
         $linkData = array(
             'dz_zip_code' => $zipCode,
             'dz_record_type' => Address::DLV_ZIP_CODE_FOR_DELIVERY_USER,
@@ -1298,5 +1304,26 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+    }
+    private function getShopZipCode(string $zipCode = '')
+    {
+        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
+        $srch->doNotLimitRecords();
+        $srch->doNotCalculateRecords();
+
+        if($this->userParentId != $this->userId){
+            $shopId = Shop::getAttributesByUserId($this->userParentId, 'shop_id');            
+            $srch->addCondition('dz_record_id', '=', $shopId);
+        }
+        
+        $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
+        if(!empty($zipCode)){
+            $srch->addCondition('dz_zip_code', '=', $zipCode);
+        }
+        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+        $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
+        $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+        $srch->addGroupBy('dz_zip_code');
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 }
