@@ -87,7 +87,25 @@ $plugin = new Plugin();
         </li>
     <?php }
     $shippingObj = new Shipping($siteLangId);
-    $shippingProfileEnabled = $userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && (isset($shopDetails['shop_ship_by_me']) && $shopDetails['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) && (!$shippingObj->getShippingApiObj($userParentId) || (isset($shopDetails['shop_use_manual_shipping_rates']) && $shopDetails['shop_use_manual_shipping_rates']));
+
+    $shippingProfileEnabled = (
+        $userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) && 
+        !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && 
+        (
+            isset($shopDetails['shop_ship_by_me']) && 
+            $shopDetails['shop_ship_by_me'] && 
+            FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)
+        ) && 
+        (
+            !$shippingObj->getShippingApiObj($userParentId) || 
+            (
+                isset($shopDetails['shop_use_manual_shipping_rates']) && 
+                $shopDetails['shop_use_manual_shipping_rates']
+            ) ||
+            FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)
+        )
+    );
+
     $shippingPackagesEnabled = $userPrivilege->canViewShippingPackages(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_PRODUCT_DIMENSIONS_ENABLE", FatUtility::VAR_INT, 1) && FatApp::getConfig('CONF_ENABLED_SELLER_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0);
     $distanceShippingEnabled = $userPrivilege->canViewShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1) && isset($shopDetails['shop_ship_by_me']) && $shopDetails['shop_ship_by_me'];
 
@@ -112,9 +130,7 @@ $plugin = new Plugin();
                 <?php } ?>
             </button>
             <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-shipping" aria-labelledby="" data-parent="#dashboard-menu">
-                <?php
-                if ($shippingProfileEnabled) {
-                ?>
+                <?php if ($shippingProfileEnabled) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingprofile') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_Profiles', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingProfile'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel('LBL_Shipping_Profiles', $siteLangId); ?>
