@@ -93,7 +93,7 @@ if (isset($frm) && null != $frm) {
                     </div>
                     <script>
                         $(window).on('load', function() {
-                            initMap("<?php echo $userLatLng['user_lat']; ?>", "<?php echo $userLatLng['user_lng']; ?>");
+                            initMap("<?php echo $userLatLng['user_delivery_lat']; ?>", "<?php echo $userLatLng['user_delivery_lng']; ?>");
                         });
                     </script>
                 <?php } ?>
