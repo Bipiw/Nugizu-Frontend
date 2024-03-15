@@ -56,7 +56,7 @@
             <?php if ($showAddToFavorite) { ?>
             <li class="contact-social-item">
                 <a class="contact-social-link <?php echo ($shop['is_favorite']) ? 'active' : ''; ?>"
-                    title="<?php echo ($shop['is_favorite']) ? Labels::getLabel('Lbl_Unfavorite_Shop', $siteLangId) : Labels::getLabel('Lbl_Favorite_Shop', $siteLangId); ?>"
+                    title="<?php echo ($shop['is_favorite']) ? Labels::getLabel('LBL_UNFAVORITE_SHOP', $siteLangId) : Labels::getLabel('LBL_FAVORITE_SHOP', $siteLangId); ?>"
                     onclick="toggleShopFavorite(<?php echo $shop['shop_id']; ?>);"
                     id="shop_<?php echo $shop['shop_id']; ?>">
                     <svg class="svg" width="20" height="20">

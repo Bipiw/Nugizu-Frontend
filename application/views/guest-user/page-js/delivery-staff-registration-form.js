@@ -82,6 +82,7 @@
 })();
 
 $(document).ready(function () {
+    bindTagify();
     $('body').on('click', '.remove_document', function () {
         $(this).closest('.row').remove();
     });

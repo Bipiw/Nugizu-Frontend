@@ -6,7 +6,7 @@
     </div>
 </div>
 <div class="card-body">
-    <input type="text" class="form-control tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_TYPE_TO_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>'>
+    <input type="text" class="tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_TYPE_TO_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>'>
 </div>
 
 <script>
