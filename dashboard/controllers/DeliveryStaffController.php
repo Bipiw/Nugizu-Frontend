@@ -104,7 +104,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
             if (empty($userShippingConf['suc_delivery_radius']) || empty($userShippingConf['suc_current_lat'])) {
                 $message = Labels::getLabel('MSG_PLEASE_CONFIGURE_DELIVERY_SETTINGS', $this->siteLangId);
-                LibHelper::exitWithError($message);
+                LibHelper::exitWithError($message, false, true);
+                FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', 'settings', [], CONF_WEBROOT_DASHBOARD));
             }
 
             $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
@@ -1120,6 +1121,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             if (!$db->updateFromArray(User::DB_TBL, ['user_delivery_lat' => $lat, 'user_delivery_lng' => $lng], $whr)) {
                 LibHelper::exitWithError($db->getError(), true);
             }
+        }
+        
+        $data = [
+            'suc_current_lat' => $lat,
+            'suc_current_lng' => $lng
+        ];
+        $whr = array('smt' => 'suc_user_id = ?', 'vals' => [$this->userId]);
+        if (!$db->updateFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, $whr)) {
+            LibHelper::exitWithError($db->getError(), true);
         }
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
