@@ -8,6 +8,10 @@ $(document).ready(function() {
         var data = fcom.frmData(frm);
         /*]*/
 
+        if (0 < parseInt($('#orderTypeJs').val())) {
+            data += '&order_type=' + $('#orderTypeJs').val();
+        }
+
         $("#ordersListing").prepend(fcom.getLoader());
         fcom.ajax(fcom.makeUrl('DeliveryStaff', 'newOrderSearchListing'), data, function(res) {
             fcom.removeLoader();

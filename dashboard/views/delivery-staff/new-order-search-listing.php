@@ -1,6 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="js-scrollable table-wrap table-responsive">
     <?php
+    $hidePagination = $hidePagination ?? false;
     $arr_flds = array(
         'order_id' => Labels::getLabel('LBL_Order_ID_Date', $siteLangId),
         'op_shop_name' => Labels::getLabel('LBL_SHOP', $siteLangId),
@@ -90,7 +91,10 @@
         $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message));
     } ?>
 </div>
-<?php $postedData['page'] = $page;
-echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmRecordSearchPaging'));
-$pagingArr = array('pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount, 'callBackJsFunc' => 'goToSearchPage');
-$this->includeTemplate('_partial/pagination.php', $pagingArr, false);
+<?php
+if ($hidePagination) {
+    $postedData['page'] = $page;
+    echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmRecordSearchPaging'));
+    $pagingArr = array('pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount, 'callBackJsFunc' => 'goToSearchPage');
+    $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
+}

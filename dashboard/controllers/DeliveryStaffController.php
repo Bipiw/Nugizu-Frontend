@@ -10,18 +10,31 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function index()
     {
-        FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', 'Orders'));
-        $this->_template->render();
+        $srch = $this->getNewOrderListObj(self::ORDERS_ACCEPTED);
+        $srch->getResultSet();
+        $this->set('acceptedOrders', $srch->recordCount());
+
+        $srch = $this->getNewOrderListObj(self::ORDERS_SHIPPED);
+        $srch->getResultSet();
+        $this->set('shippedOrders', $srch->recordCount());
+
+        $srch = $this->getOrderSearchListingObj(FatApp::getConfig('CONF_DEFAULT_DEIVERED_ORDER_STATUS', FatUtility::VAR_INT, 0));
+        $srch->getResultSet();
+        $this->set('deliveredOrders', $srch->recordCount());
+
+        $this->newOrderSearchListing(true);
+        $this->_template->render(true, true, NULL, false, false);
     }
 
     public function newOrders()
     {
         $frmSearch = $this->getOrderSearchForm($this->siteLangId);
         $this->set('frmSearch', $frmSearch);
+        $this->set('orderType', FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0));
         $this->_template->render(true, true);
     }
 
-    private function getNewOrderListObj()
+    private function getNewOrderListObj(int $orderType = 0)
     {
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->addCountsOfOrderedShopProducts();
@@ -53,7 +66,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addGroupBy('os_shop_id');
         $srch->addGroupBy('order_id');
 
-        $acceptedOrderOnly = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0);
+        $acceptedOrderOnly = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, $orderType);
+        // echo $acceptedOrderOnly;
         if (0 < $acceptedOrderOnly) {
             $srch->addCondition('optsu_user_id', '=', $this->userId);
             if (self::ORDERS_SHIPPED == $acceptedOrderOnly) {
@@ -107,9 +121,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addMultipleFields(['order_id', 'shop_delivery_radius', 'os_shop_id']);
         return $srch;
     }
-
-
-    public function newOrderSearchListing()
+    public function newOrderSearchListing(bool $return = false)
     {
         $frm = $this->getOrderSearchForm($this->siteLangId);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
@@ -170,6 +182,12 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('postedData', $post);
         $this->set('classArr', applicationConstants::getClassArr());
 
+        if ($return) {
+            $this->set('hidePagination', true);
+            $this->set('newOrdersHtml', $this->_template->render(false, false, 'delivery-staff/new-order-search-listing.php', true));
+            return;
+        }
+
         if (true === MOBILE_APP_API_CALL) {
             $orderStatuses = Orders::getOrderProductStatusArr($this->siteLangId, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")), 0, 0, false);
             $this->set('orderStatuses', $orderStatuses);
@@ -186,13 +204,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->_template->render();
     }
 
-    public function orderSearchListing()
+    private function getOrderSearchListingObj(int $orderStatusId = 0)
     {
-        $frm = $this->getOrderSearchForm($this->siteLangId);
-        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
-        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 : FatUtility::int($post['page']);
-        $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
-
         $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
         $ocSrch->doNotCalculateRecords();
         $ocSrch->doNotLimitRecords();
@@ -223,17 +236,29 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->joinPaymentMethod();
-        $keyword = FatApp::getPostedData('keyword', null, '');
-        if (!empty($keyword)) {
-            $srch->joinOrderUser();
-            $srch->addKeywordSearch($keyword);
-        }
 
-        $op_status_id = FatApp::getPostedData('status', null, '0');
+        $op_status_id = FatApp::getPostedData('status', null, $orderStatusId);
         if (in_array($op_status_id, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")))) {
             $srch->addStatusCondition($op_status_id, ($op_status_id == FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS")));
         } else {
             $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")), ($op_status_id == FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS")));
+        }
+
+        return $srch;
+    }
+
+    public function orderSearchListing()
+    {
+        $frm = $this->getOrderSearchForm($this->siteLangId);
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 : FatUtility::int($post['page']);
+        $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
+
+        $srch = $this->getOrderSearchListingObj();
+        $keyword = FatApp::getPostedData('keyword', null, '');
+        if (!empty($keyword)) {
+            $srch->joinOrderUser();
+            $srch->addKeywordSearch($keyword);
         }
 
         $dateFrom = FatApp::getPostedData('date_from', null, '');
