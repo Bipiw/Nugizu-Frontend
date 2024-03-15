@@ -8,8 +8,8 @@ $(document).ready(function() {
         var data = fcom.frmData(frm);
         /*]*/
 
-        if (0 < parseInt($('#orderTypeJs').val())) {
-            data += '&order_type=' + $('#orderTypeJs').val();
+        if (0 < parseInt($('#ordersTypeJs').val())) {
+            data += '&orders_type=' + $('#ordersTypeJs').val();
         }
 
         $("#ordersListing").prepend(fcom.getLoader());

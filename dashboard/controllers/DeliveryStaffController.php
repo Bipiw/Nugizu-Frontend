@@ -22,6 +22,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->getResultSet();
         $this->set('deliveredOrders', $srch->recordCount());
 
+        $this->set('userWalletBalance', User::getUserBalance($this->userId));
         $this->newOrderSearchListing(true);
         $this->_template->render(true, true, NULL, false, false);
     }
@@ -30,7 +31,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
     {
         $frmSearch = $this->getOrderSearchForm($this->siteLangId);
         $this->set('frmSearch', $frmSearch);
-        $this->set('orderType', FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0));
+        $this->set('ordersType', FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0));
         $this->_template->render(true, true);
     }
 
@@ -207,6 +208,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
     public function orders()
     {
         $frmSearch = $this->getOrderSearchForm($this->siteLangId);
+        $status = FatApp::getPostedData('status', FatUtility::VAR_INT, 0);
+        if (0 < $status) {
+            $frmSearch->fill(['status' => $status]);
+        }
         $this->set('frmSearch', $frmSearch);
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_ORDER_ID,_PRODUCT_NAME_OR_SHOP_NAME', $this->siteLangId));
         $this->_template->render();

@@ -18,7 +18,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
     <div class="content-body">
         <div class="card">            
             <div class="card-table">
-                <input type="hidden" value="<?php echo $orderType; ?>" id="orderTypeJs">
+                <input type="hidden" value="<?php echo $ordersType; ?>" id="ordersTypeJs">
                 <div id="ordersListing"></div>
             </div>
         </div>

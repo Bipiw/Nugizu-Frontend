@@ -88,6 +88,28 @@
                             <div class="card-body"></div>
                         </a>
                     </div>
+                    <div class="widget widget-stats">
+                        <a class="card card-commerce card-commerce-bg" href="<?php echo UrlHelper::generateUrl('Account', 'credits');?>" title="<?php echo Labels::getLabel('LBL_EARNINGS', $siteLangId); ?>" style="background-image: url(<?php echo CONF_WEBROOT_URL; ?>images/card-commerce-bg-3.png);">
+                            <div class="card-head border-0">
+                                <h4 class="card-title">
+                                    <?php echo Labels::getLabel('LBL_CREDITS', $siteLangId); ?>
+                                </h4>
+                                <div class="stats-number">
+                                    <ul>
+                                        <li>
+                                            <span class="total">
+                                                <?php echo Labels::getLabel('LBL_NET_EARNINGS', $siteLangId); ?>
+                                            </span>
+                                            <span class="total-numbers">
+                                                <?php echo $userWalletBalance; ?>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-body"></div>
+                        </a>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-8">
