@@ -87,7 +87,7 @@ if (isset($frm) && null != $frm) {
                             <?php echo $frm->getFormHtml(); ?>
                             <p class="form-text text-muted">
                                 <?php $lbl = Labels::getLabel('LBL_DEFAULT_RADIUS_{RADIUS}KM`S_WILL_BE_CONSIDERED_IF_BLANK.', $siteLangId);
-                                echo CommonHelper::replaceStringData($lbl, ['{RADIUS}' => CommonHelper::getDeliveryRadius(adminRadiusOnly: true)]); ?>
+                                echo CommonHelper::replaceStringData($lbl, ['{RADIUS}' => CommonHelper::getDeliveryRadius(parentRadiusOnly: true)]); ?>
                             </p>
                         </div>
                     </div>
