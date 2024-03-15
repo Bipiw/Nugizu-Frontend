@@ -88,6 +88,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
+            if (empty($userShippingConf['suc_delivery_radius']) || empty($userShippingConf['suc_current_lat'])) {
+                $message = Labels::getLabel('MSG_PLEASE_CONFIGURE_DELIVERY_SETTINGS', $this->siteLangId);
+                if (true === MOBILE_APP_API_CALL) {
+                    LibHelper::exitWithError($message, true);
+                }
+                Message::addErrorMessage($message);
+                FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', 'settings'));
+            }
+
             $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
 
             $userCurrentLat = !empty($userShippingConf['suc_current_lat']) ? $userShippingConf['suc_current_lat'] : 0;
@@ -1270,7 +1279,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         $res = $this->getShopZipCode($zipCode);
-        if(empty($res)){
+        if (empty($res)) {
             LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
         }
 
@@ -1322,13 +1331,13 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->doNotLimitRecords();
         $srch->doNotCalculateRecords();
 
-        if($this->userParentId != $this->userId){
-            $shopId = Shop::getAttributesByUserId($this->userParentId, 'shop_id');            
+        if ($this->userParentId != $this->userId) {
+            $shopId = Shop::getAttributesByUserId($this->userParentId, 'shop_id');
             $srch->addCondition('dz_record_id', '=', $shopId);
         }
-        
+
         $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
-        if(!empty($zipCode)){
+        if (!empty($zipCode)) {
             $srch->addCondition('dz_zip_code', '=', $zipCode);
         }
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
