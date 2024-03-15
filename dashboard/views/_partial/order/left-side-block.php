@@ -132,7 +132,7 @@ $displayForm = $displayForm ?? false;
                                                                 </a>
                                                             </li>
                                                         <?php } ?>
-                                        <?php }
+                                                <?php }
                                                 }
                                             }
                                         }

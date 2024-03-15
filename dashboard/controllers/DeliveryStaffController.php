@@ -53,14 +53,14 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addGroupBy('os_shop_id');
         $srch->addGroupBy('order_id');
 
-        $acceptedOrderOnly = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0);
-        if (0 < $acceptedOrderOnly) {
+        $orderType = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, 0);
+        if (0 < $orderType) {
             $srch->addCondition('optsu_user_id', '=', $this->userId);
-            if (self::ORDERS_SHIPPED == $acceptedOrderOnly) {
+            if (self::ORDERS_SHIPPED == $orderType) {
                 $srch->addCondition('op_status_id', '=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
             }
 
-            if (self::ORDERS_ACCEPTED == $acceptedOrderOnly) {
+            if (self::ORDERS_ACCEPTED == $orderType) {
                 $srch->addCondition('op_status_id', '<', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
             }
         } else {
@@ -76,16 +76,20 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         $userShippingConf = User::getShippingConf($this->userId);
-        if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
-            $servicableZipCodes = $this->getServicableZipCodes();
-            $servicableZipCodes = !empty($servicableZipCodes) ? $servicableZipCodes : ['-1'];
-            // order oua_zip and (if ship by shop then shop_postalcode else admin postal code) should present in $servicableZipCodes.
-            $srch->addCondition('oua_zip', 'in', $servicableZipCodes);
-            $srch->addCondition('shop_postalcode', 'in', $servicableZipCodes);
+        if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
+            $duServicableZipCodes = $this->getServicableZipCodes();
+            $duServicableZipCodes = !empty($duServicableZipCodes) ? $duServicableZipCodes : ['-1'];
+            $srch->addCondition('oua_zip', 'in', $duServicableZipCodes);
+            $srch->addCondition('shop_postalcode', 'in', $duServicableZipCodes);
+
+            $shopServicableZipCodes = $this->getServicableZipCodes();
+            $shopServicableZipCodes = !empty($shopServicableZipCodes) ? $shopServicableZipCodes : ['-1'];
+            $srch->addCondition('oua_zip', 'in', $shopServicableZipCodes);
         }
 
-        if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
-            //$userShippingConf['suc_delivery_radius'] should be between order shop delivery radius      
+        if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+
             $userCurrentLat = !empty($userShippingConf['suc_current_lat']) ? $userShippingConf['suc_current_lat'] : 0;
             $userCurrentLng = !empty($userShippingConf['suc_current_lng']) ? $userShippingConf['suc_current_lng'] : 0;
             $srch->addDirectCondition("ROUND(
@@ -94,7 +98,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                         radians('" . $userCurrentLng . "') - radians(oua_lng)
                     ) + sin (radians(oua_lat)) * sin(radians('" . $userCurrentLat . "'))
                 )
-            ) <=  shop_delivery_radius");
+            ) <=  if(opshipping_by_seller_user_id = 0,LEAST(" . $deliveryRadius . "," . $userShippingConf['suc_delivery_radius'] . "),LEAST(shop_delivery_radius," . $userShippingConf['suc_delivery_radius'] . "))");
 
             $srch->addDirectCondition("ROUND(
                 6371 * acos (
@@ -102,7 +106,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                         radians(shop_lng) - radians('" . $userCurrentLng . "')
                     ) + sin (radians('" . $userCurrentLat . "')) * sin(radians(shop_lat))
                 )
-            ) <=  shop_delivery_radius");
+            ) <=  if(opshipping_by_seller_user_id = 0,LEAST(" . $deliveryRadius . "," . $userShippingConf['suc_delivery_radius'] . "),LEAST(shop_delivery_radius," . $userShippingConf['suc_delivery_radius'] . "))");
         }
         $srch->addMultipleFields(['order_id', 'shop_delivery_radius', 'os_shop_id']);
         return $srch;
@@ -289,6 +293,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
             )
         );
+
+        if (true === MOBILE_APP_API_CALL) {
+            $srch->addCondition('op_status_id', '>', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+        }
 
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
 
@@ -989,9 +997,12 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if ($opRow == false) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
-        $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id']);
+        /* $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id']);
         if (false == $shippingHanldedBySeller) {
             LibHelper::exitWithError(Labels::getLabel('ERR_CANNOT_BE_SHIPPED_BY_SELLER', $this->siteLangId), true);
+        } */
+        if ($opRow['optsu_user_id'] != $this->userId || $opRow['op_status_id'] != FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_YOU_ARE_NOT_AUTHORIZED', $this->siteLangId), true);
         }
 
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
