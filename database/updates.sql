@@ -123,3 +123,4 @@ CREATE TABLE `tbl_delivery_zip_codes` (
 ALTER TABLE `tbl_delivery_zip_codes` ADD UNIQUE(`dz_zip_code`, `dz_record_type`, `dz_record_id`);
 UPDATE `tbl_orders_status` SET `orderstatus_priority` = `orderstatus_priority` +1 WHERE orderstatus_priority >= 7;
 UPDATE `tbl_orders_status` SET `orderstatus_priority` = '7' WHERE `tbl_orders_status`.`orderstatus_id` = 4;
+INSERT INTO tbl_cron_schedules(cron_name, cron_command, cron_duration, cron_active) VALUES ('Broadcast Orders','BroadCastOrder/notify', 5, 1);

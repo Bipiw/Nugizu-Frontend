@@ -10,6 +10,18 @@ class BroadCastOrder extends FatModel
         parent::__construct();
     }
 
+    public static function notify()
+    {
+        if (false == CONF_LAUNCHED_WITH_DELIVERY_APP) {
+            return 'Delivery APP is not enabled';
+        }
+
+        $obj = new self(CommonHelper::getLangId());
+        $obj->toDeliveryStaff();
+
+        echo "Orders Broadcasted";
+    }
+
     public function toDeliveryStaff(int $langId = 0)
     {
         $srch = $this->getOrderListObj($langId);
