@@ -16,8 +16,8 @@ class BroadCastOrder extends FatModel
             return 'Delivery APP is not enabled';
         }
 
-        $obj = new self(CommonHelper::getLangId());
-        $obj->toDeliveryStaff();
+        $obj = new self();
+        $obj->toDeliveryStaff(CommonHelper::getLangId());
 
         echo "Orders Broadcasted";
     }
