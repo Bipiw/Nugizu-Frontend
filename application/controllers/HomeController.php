@@ -3,9 +3,6 @@ class HomeController extends MyAppController
 {
     public function index()
     {
-        $obj = new BroadCastOrder();
-
-        $obj->toDeliveryStaff($this->siteLangId);    
         $loggedUserId = UserAuthentication::getLoggedUserId(true);
 
         $productSrchObj = $this->getProductSearchObj($loggedUserId);
