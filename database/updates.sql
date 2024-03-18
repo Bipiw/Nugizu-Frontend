@@ -118,7 +118,7 @@ CREATE TABLE `tbl_delivery_zip_codes` (
     `dz_record_type` TINYINT NOT NULL,
     `dz_record_id` BIGINT NOT NULL,
     PRIMARY KEY (`dz_id`)
-) ENGINE = InnoDB;
+) ENGINE = InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;;
 
 ALTER TABLE `tbl_delivery_zip_codes` ADD UNIQUE(`dz_zip_code`, `dz_record_type`, `dz_record_id`);
 UPDATE `tbl_orders_status` SET `orderstatus_priority` = `orderstatus_priority` +1 WHERE orderstatus_priority >= 7;

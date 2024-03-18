@@ -79,7 +79,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
         } else {
             $srch->addDirectCondition('optsu_user_id is NULL');
-            $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
+            $srch->addCondition('op_status_id', '<=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
         }
 
 
@@ -91,14 +91,25 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $userShippingConf = User::getShippingConf($this->userId);
         if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
-            $duServicableZipCodes = $this->getServicableZipCodes();
+            $duServicableZipCodes = $this->getServicableZipCodes($this->userId, Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
             $duServicableZipCodes = !empty($duServicableZipCodes) ? $duServicableZipCodes : ['-1'];
             $srch->addCondition('oua_zip', 'in', $duServicableZipCodes);
             $srch->addCondition('shop_postalcode', 'in', $duServicableZipCodes);
 
-            $shopServicableZipCodes = $this->getServicableZipCodes();
-            $shopServicableZipCodes = !empty($shopServicableZipCodes) ? $shopServicableZipCodes : ['-1'];
-            $srch->addCondition('oua_zip', 'in', $shopServicableZipCodes);
+            if ($this->userParentId != $this->userId) {
+                $shopId = Shop::getAttributesByUserId($this->userParentId, 'shop_id');
+                $shopServicableZipCodes = $this->getServicableZipCodes($shopId, Address::DLV_ZIP_CODE_FOR_SHOP);
+                $shopServicableZipCodes = !empty($shopServicableZipCodes) ? $shopServicableZipCodes : ['-1'];
+                $srch->addCondition('oua_zip', 'in', $shopServicableZipCodes);
+            } else {
+                $zSrch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+                $zSrch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+                $zSrch->addMultipleFields(['dz_id', 'dz_zip_code']);
+                $zSrch->doNotCalculateRecords();
+                $zSrch->doNotLimitRecords();
+                $qryOtherCharges = $zSrch->getQuery();
+                $srch->joinTable('(' . $qryOtherCharges . ')', 'INNER JOIN', 'tmp.dz_id = os_shop_id and tmp.dz_zip_code = oua_zip', 'tmp');
+            }
         }
 
         if (0 == $orderType && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
@@ -1122,7 +1133,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 LibHelper::exitWithError($db->getError(), true);
             }
         }
-        
+
         $data = [
             'suc_current_lat' => $lat,
             'suc_current_lng' => $lng
@@ -1350,16 +1361,17 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 
-    private function getServicableZipCodes()
+    private function getServicableZipCodes(int $recordId, int $type = Address::DLV_ZIP_CODE_FOR_DELIVERY_USER)
     {
         $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
-        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
-        $srch->addCondition('dz_record_id', '=', $this->userId);
+        $srch->addCondition('dz_record_type', '=', $type);
+        $srch->addCondition('dz_record_id', '=', $recordId);
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
+
     private function getShopZipCode(string $zipCode = '')
     {
         $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
