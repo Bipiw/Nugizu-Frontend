@@ -1112,11 +1112,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function saveSettings()
     {
-        $adminRadius = CommonHelper::getDeliveryRadius(adminRadiusOnly: true);
-        $deliveryRadius = FatApp::getPostedData('suc_delivery_radius', FatUtility::VAR_INT, $adminRadius);
-        if ($adminRadius > $deliveryRadius) {
-            $msg = Labels::getLabel('LBL_RADIUS_MUST_BE_GREATER_THAN_EQUAL_TO_ADMIN_RADIUS_{RADIUS}KMS', $this->siteLangId);
-            $msg = CommonHelper::replaceStringData($msg, ['{RADIUS}' => $adminRadius]);
+        $parentRadius = CommonHelper::getDeliveryRadius(parentRadiusOnly: true);
+        $deliveryRadius = FatApp::getPostedData('suc_delivery_radius', FatUtility::VAR_INT, $parentRadius);
+        if ($parentRadius < $deliveryRadius) {
+            $msg = Labels::getLabel('LBL_RADIUS_MUST_BE_LESS_THAN_EQUAL_TO_{RADIUS}KMS', $this->siteLangId);
+            $msg = CommonHelper::replaceStringData($msg, ['{RADIUS}' => $parentRadius]);
             LibHelper::exitWithError($msg, true);
         }
         $db = FatApp::getDb();
