@@ -10,19 +10,10 @@ class BroadCastOrder extends FatModel
         parent::__construct();
     }
 
-    public function execute()
-    {
-        /* if (CONF_LAUNCHED_WITH_DELIVERY_APP == true) {
-            $this->toDeliveryStaff();
-        } */
-        // Fetch all the orders for broadcasting
-        // check shipped by admin/shop
-        // applied
-    }
-
     public function toDeliveryStaff(int $langId = 0)
     {
         $srch = $this->getOrderListObj($langId);
+        $srch->setPageSize($this->pageSize);
         $rs = $srch->getResultSet();
         $orders = FatApp::getDb()->fetchAll($rs);
         foreach ($orders as $order) {
@@ -31,26 +22,43 @@ class BroadCastOrder extends FatModel
                 continue;
             }
 
+            $deliveryStaff = [];
             if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
-                $deliveryStaff = $this->getDeliveryUsersBasedOnZipCode($order['opshipping_by_seller_user_id'], $order['oua_zip'], $order['shop_postalcode']);
-                foreach ($deliveryStaff as $dUserId => $duServicableZipCodes) {
-                    if (!in_array($order['oua_zip'], $duServicableZipCodes) || !in_array($order['shop_postalcode'], $duServicableZipCodes)) {
-                        continue;
-                    }
-                    $this->notifyToDeliveryStaff($order['order_id'], $order['os_shop_id'], $dUserId);
-                }
+                $deliveryStaff = $this->getDeliveryUsersBasedOnZipCode($order['oua_zip'], $order['shop_postalcode'], $order['opshipping_by_seller_user_id']);
             }
 
             if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0)) {
-                
+                $deliveryStaff = $this->getDeliveryuserBasedOnRadius($order['oua_lat'], $order['oua_lng'], $order['shop_lat'], $order['shop_lng'], $order['opshipping_by_seller_user_id'], $order['shop_delivery_radius']);
+            }
+
+            foreach ($deliveryStaff as $dUserId) {
+                $this->notifyToDeliveryStaff($dUserId, $order);
             }
         }
     }
 
-    public function notifyToDeliveryStaff($orderId, $shopId, $dUserId)
+    public function notifyToDeliveryStaff($dUserId, $order)
     {
-        $str = $orderId . '-' . $shopId . '-' . $dUserId;
-        CommonHelper::logData($str);
+        $langId = CommonHelper::getLangId();
+        $notiArrReplacements = array(
+            '{ORDERID}' => $order['order_number'],
+            '{SHOP_NAME}' => $order['shop_name']
+        );
+
+        $appNotification = CommonHelper::replaceStringData(Labels::getLabel('APP_NEW_ORDER_{ORDERID}_FROM_{SHOP_NAME}_HAS_PLACED', $langId), $notiArrReplacements);
+
+        $notificationObj = new Notifications();
+        $notificationDataArr = array(
+            'unotification_user_id' => $dUserId,
+            'unotification_body' => $appNotification,
+            'unotification_type' => 'BROADCAST_ORDERS',
+            'unotification_data' => json_encode(array('orderId' => $order['order_id'])),
+        );
+
+        if (!$notificationObj->addNotification($notificationDataArr)) {
+            $this->error = $notificationObj->getError();
+            return false;
+        }
     }
 
     public function getOrderListObj(int $langId = 0, int $orderType = 0)
@@ -90,14 +98,38 @@ class BroadCastOrder extends FatModel
             $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
         }
 
-        $srch->addMultipleFields(['order_id', 'shop_delivery_radius', 'os_shop_id', 'oua_zip', 'shop_postalcode', 'shop_user_id']);
-
+        $srch->addMultipleFields(['order_id', 'order_number', 'shop_delivery_radius', 'os_shop_id', 'oua_zip', 'shop_postalcode', 'shop_user_id', 'oua_lat', 'oua_lng', 'shop_lat', 'shop_lng', 'opshipping_by_seller_user_id', 'coalesce(shop_name, shop_identifier) as shop_name']);
         return $srch;
     }
 
-    public function getDeliveryUsersBasedOnZipCode($sellerId, $shipToZip, $shopPostalCode)
+    public function getDeliveryUsersBasedOnZipCode($shipToZip, $shopPostalCode, $sellerId = 0)
     {
-        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
+        $tSrch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'ts');
+        $tSrch->joinTable(User::DB_TBL, 'LEFT JOIN', 'u.user_id = dz_record_id', 'u');
+        $tSrch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
+        $tSrch->addCondition('dz_zip_code', '=', $shopPostalCode);
+        $tSrch->addCondition('u.user_parent', '=', $sellerId);
+        $tSrch->addMultipleFields(['dz_record_id as id', 'dz_record_id']);
+        $tSrch->doNotCalculateRecords();
+        $tSrch->doNotLimitRecords();
+        $usersAsPerShopZip = FatApp::getDb()->fetchAllAssoc($tSrch->getResultSet());
+
+        if (empty($usersAsPerShopZip)) {
+            return [];
+        }
+
+        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'ts');
+        $srch->joinTable(User::DB_TBL, 'LEFT JOIN', 'u.user_id = dz_record_id', 'u');
+        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
+        $srch->addCondition('dz_zip_code', '=', $shipToZip);
+        $srch->addCondition('u.user_parent', '=', $sellerId);
+        $srch->addMultipleFields(['dz_record_id as id', 'dz_record_id']);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $usersAsPerShipLocZip = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+        return array_intersect($usersAsPerShopZip, $usersAsPerShipLocZip);
+
+        /* $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
         $srch->joinTable(User::DB_TBL, 'LEFT JOIN', 'u.user_id = dz.dz_record_id', 'u');
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
         $srch->addCondition('u.user_parent', '=', $sellerId);
@@ -120,7 +152,49 @@ class BroadCastOrder extends FatModel
             $deliveryStaff[$user['dz_record_id']] = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
         }
 
-        return $deliveryStaff;
+        return $deliveryStaff; */
+    }
+
+    public function getDeliveryuserBasedOnRadius($ouaLat, $ouaLng, $shopLat, $shopLng, $shipBySeller, $shopDeliveryRadius)
+    {
+        $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+
+        $srch = new SearchBase(User::DB_TBL_SHIPPING_USR_CONF, 'suc');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('suc_online', '=', applicationConstants::YES);
+        $srch->addMultipleFields(['suc_user_id as user_id', 'suc_user_id']);
+        $srch->addDirectCondition("ROUND(
+            6371 * acos (
+                cos (radians('" . $ouaLat . "')) * cos(radians(suc_current_lat)) * cos(
+                    radians(suc_current_lng) - radians('" . $ouaLng . "')
+                ) + sin (radians('" . $ouaLat . "')) * sin(radians(suc_current_lat))
+            )
+        ) <=  if(" . $shipBySeller . " = 0,LEAST(" . $deliveryRadius . ",suc_delivery_radius),LEAST(" . $shopDeliveryRadius . ",suc_delivery_radius))");
+        $usersAsPerShipLocRadius = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+        if (empty($usersAsPerShipLocRadius)) {
+            return [];
+        }
+
+
+        $srch = new SearchBase(User::DB_TBL_SHIPPING_USR_CONF, 'suc');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('suc_online', '=', applicationConstants::YES);
+        $srch->addMultipleFields(['suc_user_id as user_id', 'suc_user_id']);
+        $srch->addDirectCondition("ROUND(
+            6371 * acos (
+                cos (radians(suc_current_lat)) * cos(radians('" . $shopLat . "')) * cos(
+                    radians('" . $shopLng . "') - radians(suc_current_lng)
+                ) + sin (radians(suc_current_lat)) * sin(radians('" . $shopLat . "'))
+            )
+        ) <=  if(" . $shipBySeller . " = 0,LEAST(" . $deliveryRadius . ",suc_delivery_radius),LEAST(" . $shopDeliveryRadius . ",suc_delivery_radius))");
+        $usersAsPerShopRadius = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+        if (empty($usersAsPerShopRadius)) {
+            return [];
+        }
+
+        return array_intersect($usersAsPerShipLocRadius, $usersAsPerShopRadius);
     }
 
     public function getShopZipCodes(int $shopId, $zipCode = ''): array
@@ -128,7 +202,6 @@ class BroadCastOrder extends FatModel
         $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
         $srch->addCondition('dz_record_id', '=', $shopId);
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
-        $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
         if (!empty($zipCode)) {
             $srch->addCondition('dz_zip_code', '=', $zipCode);
         }
