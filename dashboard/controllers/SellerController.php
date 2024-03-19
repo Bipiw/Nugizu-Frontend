@@ -4520,11 +4520,11 @@ class SellerController extends SellerBaseController
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), $defaultProductCond, array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
             $fld->requirements()->setRequired();
 
-            if (0 == $productData['product_seller_id']) {
+            $shopData = Shop::getAttributesByUserId($this->userParentId, ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+            if (0 == $shopData['shop_ship_by_me']) {
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
                 $shopInstantDelivery = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
             } else {
-                $shopData = Shop::getAttributesByUserId($productData['product_seller_id'], ['shop_fulfillment_type', 'shop_instant_delivery']);
                 $shopFulfillmentType = $shopData['shop_fulfillment_type'];
                 $shopInstantDelivery = $shopData['shop_instant_delivery'];
             }
