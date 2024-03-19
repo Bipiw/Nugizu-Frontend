@@ -247,6 +247,10 @@ class UsersController extends ListingBaseController
                 $post['user_is_advertiser'] = 1;
                 $post['user_registered_initially_for'] = User::USER_TYPE_ADVERTISER;
                 $post['user_preferred_dashboard'] = User::USER_ADVERTISER_DASHBOARD;
+            } elseif ($post['user_type'] == User::USER_TYPE_DELIVERY_STAFF) {
+                $post['user_is_shipping_company'] = 1;
+                $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
+                $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
             }
         }
         /* new user ]   */
