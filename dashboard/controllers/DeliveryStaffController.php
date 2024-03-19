@@ -1381,6 +1381,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if ($this->userParentId != $this->userId) {
             $shopId = Shop::getAttributesByUserId($this->userParentId, 'shop_id');
             $srch->addCondition('dz_record_id', '=', $shopId);
+            $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
         }
 
         $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
@@ -1388,7 +1389,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $srch->addCondition('dz_zip_code', '=', $zipCode);
         }
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
-        $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->addGroupBy('dz_zip_code');
         return FatApp::getDb()->fetchAll($srch->getResultSet());
