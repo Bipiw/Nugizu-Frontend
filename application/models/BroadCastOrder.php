@@ -29,7 +29,7 @@ class BroadCastOrder extends FatModel
         $rs = $srch->getResultSet();
         $orders = FatApp::getDb()->fetchAll($rs);
         foreach ($orders as $order) {
-            $shopServicableZipCodes = $this->getShopZipCodes($order['shop_user_id'], $order['oua_zip']);
+            $shopServicableZipCodes = $this->getShopZipCodes($order['os_shop_id'], $order['oua_zip']);
             if (empty($shopServicableZipCodes)) {
                 continue;
             }
@@ -54,10 +54,10 @@ class BroadCastOrder extends FatModel
         $langId = CommonHelper::getLangId();
         $notiArrReplacements = array(
             '{ORDERID}' => $order['order_number'],
-            '{SHOP_NAME}' => $order['shop_name']
+            '{SHOP-NAME}' => $order['shop_name']
         );
 
-        $appNotification = CommonHelper::replaceStringData(Labels::getLabel('APP_NEW_ORDER_{ORDERID}_FROM_{SHOP_NAME}_HAS_PLACED', $langId), $notiArrReplacements);
+        $appNotification = CommonHelper::replaceStringData(Labels::getLabel('APP_NEW_ORDER_{ORDERID}_FROM_{SHOP-NAME}_HAS_PLACED', $langId), $notiArrReplacements);
 
         $notificationObj = new Notifications();
         $notificationDataArr = array(
