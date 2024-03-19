@@ -70,7 +70,7 @@
                         </a>
                     </div>
                     <div class="widget widget-stats">
-                        <a class="card card-commerce card-commerce-bg" href="javascript:void(0);" onclick="deliveredOrders()" title="<?php echo Labels::getLabel('LBL_VIEW_DELIVERED_ORDERS', $siteLangId); ?>" style="background-image: url(<?php echo CONF_WEBROOT_URL; ?>images/card-commerce-bg-3.png);">
+                        <a class="card card-commerce card-commerce-bg" href="javascript:void(0);" onclick="deliveredOrders()" title="<?php echo Labels::getLabel('LBL_VIEW_DELIVERED_ORDERS', $siteLangId); ?>" style="background-image: url(<?php echo CONF_WEBROOT_URL; ?>images/card-commerce-bg-1.png);">
                             <div class="card-head border-0">
                                 <h4 class="card-title">
                                     <?php echo Labels::getLabel('LBL_DELIVERED_ORDERS', $siteLangId); ?>
