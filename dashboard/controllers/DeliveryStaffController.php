@@ -763,13 +763,27 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
             $srch = new OrderProductSearch($this->siteLangId, true, true);
+            $srch->addOrderProductCharges();
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
             $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
+            $srch->addMultipleFields(['op_id', 'SUM((op_unit_price * op_qty ) + COALESCE(op_other_charges,0) - COALESCE(op_refund_amount,0)) as totalAmount']);
+
             $rs = $srch->getResultSet();
+            $totalOrderAmountOfShopOrder = 0;
             while ($row = FatApp::getDb()->fetch($rs)) {
+                $totalOrderAmountOfShopOrder += $row['totalAmount'];
                 $dataArr[] = array('op_id' => $row['op_id']);
+            }
+
+            if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
+                if (false == User::canAcceptCODOrder($this->userId, $totalOrderAmountOfShopOrder)) {
+                    $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
+                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_WALLENT_AMOUNT_{WALLET_LIMT}', $this->siteLangId);
+                    $str = CommonHelper::replaceStringData($str, ['{WALLET_LIMT}' => $requiredLimit]);
+                    LibHelper::exitWithError($str, true);
+                }
             }
         } else {
             $dataArr[] = array('op_id' => $op_id);

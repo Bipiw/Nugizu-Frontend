@@ -1644,6 +1644,11 @@ class ConfigurationsController extends ListingBaseController
                 $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
                 $reqFld1->setRequired(true);
                 
+                if(FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT,0)){
+                    $fld = $frm->addFloatField(Labels::getLabel("LBL_Minimum_Wallet_Amount_Limit_for_Delivery_staff", $langId) . ' [' . CommonHelper::getCurrencyCode() . ']', 'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', '');
+                    $fld->htmlAfterField = "<small class='form-text text-muted'>" . Labels::getLabel("TXT_This_is_the_minimum_Wallet_Amount_Balance_for_Delivery_staff", $langId) . "</small>";
+                }                
+                
                 $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
                 $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
                 

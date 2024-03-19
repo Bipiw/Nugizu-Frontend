@@ -3381,9 +3381,19 @@ class User extends MyAppModel
     {
         $srch = new SearchBase(self::DB_TBL_SHIPPING_USR_CONF, 'suc');
         $srch->doNotCalculateRecords();
-        $srch->addMultipleFields(['suc_delivery_radius', 'suc_online','suc_current_lat','suc_current_lng']);
+        $srch->addMultipleFields(['suc_delivery_radius', 'suc_online', 'suc_current_lat', 'suc_current_lng']);
         $srch->addCondition('suc_user_id', '=', $userId);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         return is_array($row) ? $row : [];
+    }
+
+    public static function canAcceptCODOrder(int $userId, float $totalOrderAmountOfShopOrder)
+    {
+        $userWalletBalance = self::getUserBalance($userId);
+        $availableBalanceToAcceptCOD = $userWalletBalance + FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
+        if ($totalOrderAmountOfShopOrder <= $availableBalanceToAcceptCOD) {
+            return true;
+        }
+        return false;
     }
 }

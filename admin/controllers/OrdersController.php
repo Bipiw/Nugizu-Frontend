@@ -339,11 +339,10 @@ class OrdersController extends ListingBaseController
 
         $frm->addSelectBox(Labels::getLabel('FRM_NOTIFY_CUSTOMER', $this->siteLangId), 'customer_notified', applicationConstants::getYesNoArr($this->siteLangId), '', [], '')->requirements()->setRequired();
         if (
-            array_key_exists('opship_tracking_number', $orderData) && 
-            (
-                empty($orderData['opship_tracking_number']) || 
+            array_key_exists('opship_tracking_number', $orderData) &&
+            (empty($orderData['opship_tracking_number']) ||
                 $orderData['opshipping_plugin_code'] == 'ShipStationShipping'
-            ) && 
+            ) &&
             $orderData['orderstatus_id'] !=  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") &&
             Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfillmentType
         ) {
@@ -467,13 +466,27 @@ class OrdersController extends ListingBaseController
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
             $srch = new OrderProductSearch($this->siteLangId, true, true);
+            $srch->addOrderProductCharges();
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
             $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
+            $srch->addMultipleFields(['op_id', 'SUM((op_unit_price * op_qty ) + COALESCE(op_other_charges,0) - COALESCE(op_refund_amount,0)) as totalAmount']);
             $rs = $srch->getResultSet();
+
+            $totalOrderAmountOfShopOrder = 0;
             while ($row = FatApp::getDb()->fetch($rs)) {
+                $totalOrderAmountOfShopOrder += $row['totalAmount'];
                 $dataArr[] = array('optsu_op_id' => $row['op_id'], 'optsu_user_id' => $post['optsu_user_id']);
+            }
+
+            if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
+                if (false == User::canAcceptCODOrder($post['optsu_user_id'], $totalOrderAmountOfShopOrder)) {
+                    $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
+                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_WALLENT_AMOUNT_{WALLET_LIMT}', $this->siteLangId);
+                    $str = CommonHelper::replaceStringData($str, ['{WALLET_LIMT}' => $requiredLimit]);
+                    LibHelper::exitWithError($str, true);
+                }
             }
         } else {
             $dataArr[] = array('optsu_op_id' => $opId, 'optsu_user_id' => $post['optsu_user_id']);
