@@ -6,6 +6,7 @@ $data = [
     'shippedOrders' => $shippedOrders,
     'deliveredOrders' => $deliveredOrders,
     'userWalletBalance' => $userWalletBalance,
+    'todayEarning' => CommonHelper::displayMoneyFormat($todayEarning),
     'orders' => $orders,
     'page' => $page,
     'pageCount' => $pageCount,

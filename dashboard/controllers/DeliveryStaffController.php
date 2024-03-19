@@ -23,6 +23,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('deliveredOrders', $srch->recordCount());
 
         $this->set('userWalletBalance', User::getUserBalance($this->userId));
+        $this->set('todayEarning', $this->getTodayEarnings());
         $this->newOrderSearchListing(true);
         $this->_template->render(true, true, NULL, false, false);
     }
@@ -228,7 +229,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_ORDER_ID,_PRODUCT_NAME_OR_SHOP_NAME', $this->siteLangId));
         $this->_template->render();
     }
-
     private function getOrderSearchListingObj(int $orderStatusId = 0)
     {
         $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
@@ -393,8 +393,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         HtmlHelper::addClearButton($frm, 'btn btn-clear');
         return $frm;
     }
-
-
     public function viewOrder($orderId, $opId = 0, $print = false)
     {
         if (!$orderId) {
@@ -644,7 +642,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->_template->render();
     }
 
-
     private function getOrderCommentsForm($orderData = array(), $processingOrderStatus = [])
     {
         $frm = new Form('frmOrderComments');
@@ -790,7 +787,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('msg', Labels::getLabel('MSG_Updated_Successfully', $this->siteLangId));
         $this->_template->render(false, false, 'json-success.php');
     }
-
     private function setOrderStatus($opId)
     {
         $post = FatApp::getPostedData();
@@ -1145,7 +1141,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
-
     public function acceptOrder()
     {
         $orderId = FatApp::getPostedData('order_id', FatUtility::VAR_INT, 0);
@@ -1371,7 +1366,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
-
     private function getShopZipCode(string $zipCode = '')
     {
         $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
@@ -1392,5 +1386,18 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->addGroupBy('dz_zip_code');
         return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    private function getTodayEarnings()
+    {
+        $srch = Transactions::getUserTransactionsObj($this->userId);
+        $srch->addCondition('cast( utxn.`utxn_date` as date)', '=', date('Y-m-d'), 'AND', true);
+        $srch->addCondition('utxn.utxn_credit', '>', 'mysql_func_0', 'AND', true);
+        $srch->addCondition('utxn.utxn_debit', '=', 'mysql_func_0', 'AND', true);
+        $srch->addFld('SUM(utxn_credit) as todayEarning');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $txns = FatApp::getDb()->fetch($srch->getResultSet());
+        return $txns['todayEarning'] ?? 0;
     }
 }

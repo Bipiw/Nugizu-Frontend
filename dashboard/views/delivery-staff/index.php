@@ -89,11 +89,13 @@
                         </a>
                     </div>
                     <div class="widget widget-stats">
-                        <a class="card card-commerce card-commerce-bg" href="<?php echo UrlHelper::generateUrl('Account', 'credits');?>" title="<?php echo Labels::getLabel('LBL_EARNINGS', $siteLangId); ?>" style="background-image: url(<?php echo CONF_WEBROOT_URL; ?>images/card-commerce-bg-3.png);">
+                        <a class="card card-commerce card-commerce-bg" href="<?php echo UrlHelper::generateUrl('Account', 'credits'); ?>" title="<?php echo Labels::getLabel('LBL_EARNINGS', $siteLangId); ?>" style="background-image: url(<?php echo CONF_WEBROOT_URL; ?>images/card-commerce-bg-3.png);">
                             <div class="card-head border-0">
                                 <h4 class="card-title">
                                     <?php echo Labels::getLabel('LBL_CREDITS', $siteLangId); ?>
                                 </h4>
+                            </div>
+                            <div class="card-body">
                                 <div class="stats-number">
                                     <ul>
                                         <li>
@@ -101,13 +103,20 @@
                                                 <?php echo Labels::getLabel('LBL_NET_EARNINGS', $siteLangId); ?>
                                             </span>
                                             <span class="total-numbers">
-                                                <?php echo $userWalletBalance; ?>
+                                                <?php echo CommonHelper::displayMoneyFormat($userWalletBalance); ?>
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <span class="total">
+                                                <?php echo Labels::getLabel('LBL_TODAY_EARNINGS', $siteLangId); ?>
+                                            </span>
+                                            <span class="total-numbers">
+                                                <?php echo CommonHelper::displayMoneyFormat($todayEarning); ?>
                                             </span>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
-                            <div class="card-body"></div>
                         </a>
                     </div>
                 </div>
