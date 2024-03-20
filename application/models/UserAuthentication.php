@@ -541,11 +541,7 @@ class UserAuthentication extends FatModel
 
     public static function updateFcmDeviceToken(&$values, $where)
     {
-        $db = FatApp::getDb();
-        if ($db->updateFromArray(static::DB_TBL_USER_AUTH, $values, $where)) {
-            return true;
-        }
-        return false;
+        return (FatApp::getDb()->updateFromArray(static::DB_TBL_USER_AUTH, $values, $where));
     }
 
     public static function saveLoginToken(&$values)

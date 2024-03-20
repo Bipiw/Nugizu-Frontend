@@ -197,8 +197,9 @@ class GuestUserController extends MyAppController
                 $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
                 LibHelper::dieJsonResponse($resp);
             }
-            
+
             if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
+                $this->appToken = $token;
                 $this->setUserPushNotificationToken(true);
             }
 
@@ -248,7 +249,7 @@ class GuestUserController extends MyAppController
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    public function setUserPushNotificationToken(bool $return  = false)
+    public function setUserPushNotificationToken(bool $return  = false, int $userId = 0)
     {
         $fcmToken = FatApp::getPostedData('deviceToken', FatUtility::VAR_STRING, '');
         $deviceOs = FatApp::getPostedData('deviceOs', FatUtility::VAR_INT, 0);
@@ -257,12 +258,14 @@ class GuestUserController extends MyAppController
             FatUtility::dieJSONError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
         }
 
-        if (!UserAuthentication::isUserLogged()) {
+        if (!UserAuthentication::isUserLogged() && 1 > $userId) {
             if (!User::setGuestFcmToken($userType, $fcmToken, $deviceOs, $this->getAppTempUserId())) {
                 FatUtility::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE.', $this->siteLangId));
             }
         } else {
-            $userId = UserAuthentication::getLoggedUserId();
+            if (1 > $userId) {
+                $userId = UserAuthentication::getLoggedUserId();
+            }
             $uObj = new User($userId);
             if (!$uObj->setPushNotificationToken($this->appToken, $fcmToken, $userType, $deviceOs)) {
                 FatUtility::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE', $this->siteLangId));
@@ -1554,6 +1557,7 @@ class GuestUserController extends MyAppController
     private function getDeliveryStaffRegistrationForm($showNewsLetterCheckBox = true, $signUpWithPhone = 0)
     {
         if (UserAuthentication::isUserLogged()) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_USER_ALREADY_LOGGEDIN', $this->siteLangId), false, true);
             FatApp::redirectUser(CommonHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD));
         }
         $frm = $this->getRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
@@ -1685,7 +1689,6 @@ class GuestUserController extends MyAppController
                 LibHelper::exitWithError($msg, true);
             }
         }
-
         $frm = $this->getDeliveryStaffRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
 
         $phoneNumber = $post['user_phone'];
@@ -1790,9 +1793,6 @@ class GuestUserController extends MyAppController
             $userObj->updateUserMeta('user_country_iso', $countryIso);
         }
 
-        if (true === MOBILE_APP_API_CALL) {
-            $this->setUserPushNotificationToken(true);
-        }
         //Send notification to admin
         $notificationData = array(
             'notification_record_type' => Notification::TYPE_USER,
@@ -1863,6 +1863,12 @@ class GuestUserController extends MyAppController
             if (!$token = $userObj->setMobileAppToken()) {
                 LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
             }
+
+            if (true === MOBILE_APP_API_CALL) {
+                $this->appToken = $token;
+                $this->setUserPushNotificationToken(true, $userId);
+            }
+
             $data = [
                 'user_name' => $post['user_name'],
                 'user_id' => $userId,
@@ -1905,7 +1911,7 @@ class GuestUserController extends MyAppController
         }
 
         $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
-        
+
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
         $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
