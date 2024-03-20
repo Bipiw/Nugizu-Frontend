@@ -1647,6 +1647,7 @@ class HomeController extends MyAppController
             'CONF_GOOGLEMAP_API_KEY' => FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''),
             'CONF_DISTANCE_SHIPPING_ENABLE' => FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0),
             'CONF_DELIVERY_HANDLING_TYPE' => FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, Shipping::DLV_HANDLING_TYPE_RADIUS),
+            'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT' => FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_FLOAT, 0),
             'deliveryRadiusInMeters' => CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS),
         ];
 
