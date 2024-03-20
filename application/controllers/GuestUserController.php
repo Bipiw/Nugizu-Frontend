@@ -192,14 +192,14 @@ class GuestUserController extends MyAppController
         }
 
         if (true === MOBILE_APP_API_CALL) {
-            if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
-                $this->setUserPushNotificationToken(true);
-            }
-
             $uObj = new User($userId);
             if (!$token = $uObj->setMobileAppToken(clearAll: (User::USER_TYPE_DELIVERY_STAFF == $userType))) {
                 $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
                 LibHelper::dieJsonResponse($resp);
+            }
+            
+            if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
+                $this->setUserPushNotificationToken(true);
             }
 
             $userInfo = $uObj->getUserInfo(array('user_name', 'user_id', 'user_phone_dcode', 'user_phone', 'credential_email'), true, true, true);
