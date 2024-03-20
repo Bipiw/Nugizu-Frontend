@@ -116,6 +116,10 @@ class BroadCastOrder extends FatModel
 
     public function getDeliveryUsersBasedOnZipCode($shipToZip, $shopPostalCode, $sellerId = 0)
     {
+        if (empty($shipToZip) || empty($shopPostalCode)) {
+            return [];
+        }
+
         $tSrch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'ts');
         $tSrch->joinTable(User::DB_TBL, 'LEFT JOIN', 'u.user_id = dz_record_id', 'u');
         $tSrch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);

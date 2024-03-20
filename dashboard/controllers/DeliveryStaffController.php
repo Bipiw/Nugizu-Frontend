@@ -105,11 +105,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             } else {
                 $zSrch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
                 $zSrch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
-                $zSrch->addMultipleFields(['dz_id', 'dz_zip_code']);
+                $zSrch->addMultipleFields(['dz_record_id', 'dz_zip_code']);
                 $zSrch->doNotCalculateRecords();
                 $zSrch->doNotLimitRecords();
                 $qryOtherCharges = $zSrch->getQuery();
-                $srch->joinTable('(' . $qryOtherCharges . ')', 'INNER JOIN', 'tmp.dz_id = os_shop_id and tmp.dz_zip_code = oua_zip', 'tmp');
+                $srch->joinTable('(' . $qryOtherCharges . ')', 'INNER JOIN', 'tmp.dz_record_id = os_shop_id and tmp.dz_zip_code = oua_zip', 'tmp');
             }
         }
 
