@@ -8,7 +8,6 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
         $data = [];
         switch ($shipLevel) {
             case Shipping::LEVEL_ORDER:
-            case Shipping::LEVEL_SHOP:
                 if (isset($items['products']) && !empty($items['products'])) {
                     $productData = $items['products'];
                     $productInfo = current($productData);
@@ -63,6 +62,71 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
 
                     $data['hasDistanceBasedShipping'] = $hasDistanceBasedShipping;
                     $productItems[$shippedBy . '-' . $shipLevel]['data'][] = $data;
+                }
+                break;
+            case Shipping::LEVEL_SHOP:
+                foreach ($items as $itemListShopId => $itemList) {    
+                    $data['products'] = [];              
+                    if (isset($itemList['products']) && !empty($itemList['products'])) {
+                        $shippingOptions = $itemList['shipping_options'] ?? [];
+                        $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
+                            return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
+                        }));
+
+                        $productData = $itemList['products'];
+                        $productInfo = current($productData);
+                        if (!isset($productItems[$shippedBy . '-' . $shipLevel. '-' . $itemListShopId]['title'])) {
+                            if ($hasDistanceBasedShipping) {
+                                $title = $productInfo['shop_name'];
+                            } else {
+                                $title = ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
+                            }
+
+                            $productItems[$shippedBy . '-' . $shipLevel. '-' . $itemListShopId]['title'] = $title;
+                        }
+                       
+                        $shippingCharges = [];
+                        if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'])) {
+                            $shippingCharges = $shippedByItemArr[$shipLevel][$itemListShopId]['rates'];
+                        }
+
+                        $data['rates']['data'] = [];
+                        if (count($shippingCharges) > 0) {
+                            $name = current($shippingCharges)['code'];
+                            $data['rates']['code'] =  $name;
+                            foreach ($shippingCharges as $key => $shippingcharge) {
+                                if (!empty($orderShippingData)) {
+                                    foreach ($orderShippingData as $shipdata) {
+                                        if ($shipdata['opshipping_code'] == $name && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
+                                            $data['rates']['selected'] = $key;
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                $data['rates']['data'][] = [
+                                    'title' => $shippingcharge['title'],
+                                    'cost' => CommonHelper::displayMoneyFormat($shippingcharge['cost']),
+                                    'id' => $shippingcharge['id'],
+                                    'carrier_code' => $shippingcharge['carrier_code'],
+                                    'service_code' => $key,
+                                ];
+                            }
+                        }
+
+                        foreach ($productData as $product) {
+                            $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
+                            $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
+                            $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                            $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
+                            $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
+                            $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                            $data['products'][] = $product;
+                        }
+                        $data['shipLevel'] = $shipLevel;
+                        $data['hasDistanceBasedShipping'] = $hasDistanceBasedShipping;
+                        $productItems[$shippedBy . '-' . $shipLevel. '-' . $itemListShopId]['data'][] = $data;
+                    }
                 }
                 break;
             case Shipping::LEVEL_PRODUCT:

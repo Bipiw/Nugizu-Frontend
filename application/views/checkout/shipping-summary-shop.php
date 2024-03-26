@@ -18,7 +18,7 @@ if (count($shippingCharges) > 0) {
             <h6 class="shop-title">
                 <?php
                 if ($hasDistanceBasedShipping) {
-                    echo ($shippedBy != -1) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
+                    echo $productInfo['shop_name'];
                 } else {
                     echo ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
                 }
