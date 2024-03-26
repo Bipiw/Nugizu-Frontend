@@ -374,7 +374,7 @@ class Shipping
             }
 
             if ($row['shipprofile_default']) {
-                $shippingLevel = self::LEVEL_ORDER;
+                $shippingLevel = self::LEVEL_SHOP;
             } /* else {
                 $shippingLevel = self::LEVEL_SHOP;
             } */
@@ -650,7 +650,7 @@ class Shipping
 
             if ($rates['shipprofile_default']) {
                 $shippingLevel = self::LEVEL_ORDER;
-                if ($rates['shiippingBySeller'] && false == $instantShipProd) {
+                if ($rates['shiippingBySeller'] || true == $instantShipProd) {
                     $shippingLevel = self::LEVEL_SHOP;
                 }
             }
@@ -671,7 +671,14 @@ class Shipping
                 'carrier_code' => $rates['shipprofile_name'],
             ];
             unset($physicalSelProdIdArr[$rates['selprod_id']]);
+
+            /* if (self::LEVEL_SHOP == $shippingLevel) {
+                $combineRateId = $product['shop_id'] . '-' . $rates['shippro_shipprofile_id'];
+            } else {
+                $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $rates['selprod_id'] : $rates['shippro_shipprofile_id'];
+            } */
             $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $rates['selprod_id'] : $rates['shippro_shipprofile_id'];
+
             $prodCombinedPrice = $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'];
             $prodCombinedWeight = $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'];
 
@@ -689,21 +696,23 @@ class Shipping
 
                     break;
                 case self::LEVEL_ORDER:
-                case self::LEVEL_SHOP:
-
                     $this->shippedByArr[$shippedBy][$shippingLevel]['products'][$rates['selprod_id']] = $product;
                     $this->shippedByArr[$shippedBy][$shippingLevel]['shipping_options'][$rates['shiprate_id']] = $rates;
                     if (isset($this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']]) && $this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']] != null) {
                         $this->setCost($this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']], $shippingCost);
                     }
                     $this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']] = $shippingCost;
-
-                    // if (!isset($counter[$shippedBy][$shippingLevel][$combineRateId]['counter'])) {
-                    //     $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel]['rates'], $prodCombinedWeight, $prodCombinedPrice);
-                    //     $counter[$shippedBy][$shippingLevel][$combineRateId]['counter'] = 1;
-                    // }
-
                     $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel]['rates'], $prodCombinedWeight, $prodCombinedPrice);
+                    break;
+
+                case self::LEVEL_SHOP:
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['products'][$rates['selprod_id']] = $product;
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['shipping_options'][$rates['shiprate_id']] = $rates;
+                    if (isset($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']]) && $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']] != null) {
+                        $this->setCost($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']], $shippingCost);
+                    }
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']] = $shippingCost;
+                    $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'], $prodCombinedWeight, $prodCombinedPrice);
 
                     break;
             }

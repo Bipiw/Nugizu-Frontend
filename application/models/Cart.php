@@ -524,7 +524,7 @@ class Cart extends FatModel
                     if (isset($this->SYSTEM_ARR['shopping_cart']['checkout_type'])) {
                         $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                     }
-                    
+
                     if (
                         $this->valdateCheckoutType &&
                         isset($fulfilmentType) &&
@@ -551,8 +551,7 @@ class Cart extends FatModel
 
                     if (
                         Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
-                        (
-                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
+                        ($deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
                         ) &&
                         $this->validateDeliveryType
@@ -2028,20 +2027,44 @@ class Cart extends FatModel
         $shippingRates = [];
         foreach ($shippedByArr as $shippedBy) {
             foreach ($shippingOptions[$shippedBy] as $level => $levelItems) {
-                $rates = isset($levelItems['rates']) ? $levelItems['rates'] : [];
-                if (count($rates) <= 0) {
-                    continue;
-                }
-                if ($level != Shipping::LEVEL_PRODUCT) {
-                    $name = current($rates)['code'];
-                    $shippingRates[$name] =  $rates;
-                } else if (isset($levelItems['products'])) {
-                    foreach ($levelItems['products'] as $product) {
-                        if (!array_key_exists($product['selprod_id'], $rates) || count($rates[$product['selprod_id']]) <= 0) {
+
+                if ($level == Shipping::LEVEL_SHOP) {
+                    foreach ($levelItems as $itemShopId => $items) {
+                        $rates = isset($items['rates']) ? $items['rates'] : [];
+                        if (count($rates) <= 0) {
                             continue;
                         }
-                        $name = current($rates[$product['selprod_id']])['code'];
-                        $shippingRates[$name] =  $rates[$product['selprod_id']];
+
+                        if ($level != Shipping::LEVEL_PRODUCT) {
+                            $name = current($rates)['code'];
+                            $shippingRates[$name] =  $rates;
+                        } else if (isset($items['products'])) {
+                            foreach ($items['products'] as $product) {
+                                if (!array_key_exists($product['selprod_id'], $rates) || count($rates[$product['selprod_id']]) <= 0) {
+                                    continue;
+                                }
+                                $name = current($rates[$product['selprod_id']])['code'];
+                                $shippingRates[$name] =  $rates[$product['selprod_id']];
+                            }
+                        }
+                    }
+                } else {
+                    $rates = isset($levelItems['rates']) ? $levelItems['rates'] : [];
+                    if (count($rates) <= 0) {
+                        continue;
+                    }
+
+                    if ($level != Shipping::LEVEL_PRODUCT) {
+                        $name = current($rates)['code'];
+                        $shippingRates[$name] =  $rates;
+                    } else if (isset($levelItems['products'])) {
+                        foreach ($levelItems['products'] as $product) {
+                            if (!array_key_exists($product['selprod_id'], $rates) || count($rates[$product['selprod_id']]) <= 0) {
+                                continue;
+                            }
+                            $name = current($rates[$product['selprod_id']])['code'];
+                            $shippingRates[$name] =  $rates[$product['selprod_id']];
+                        }
                     }
                 }
             }

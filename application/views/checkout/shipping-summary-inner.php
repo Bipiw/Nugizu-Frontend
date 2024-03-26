@@ -70,14 +70,22 @@
                 foreach ($shippedByItemArr as $shipLevel => $items) {
                     switch ($shipLevel) {
                         case Shipping::LEVEL_ORDER:
-                        case Shipping::LEVEL_SHOP:
                             if (isset($items['products']) && !empty($items['products'])) {
                                 $productData = $items['products'];
-                                $productInfo = current($productData);                                
+                                $productInfo = current($productData);
                                 require('shipping-summary-group.php');
                             }
                             break;
-                        case Shipping::LEVEL_PRODUCT:                            
+                        case Shipping::LEVEL_SHOP:
+                            foreach ($items as $itemListShopId => $itemList) {
+                                if (isset($itemList['products']) && !empty($itemList['products'])) {
+                                    $productData = $itemList['products'];
+                                    $productInfo = current($productData);
+                                    require('shipping-summary-shop.php');
+                                }
+                            }
+                            break;
+                        case Shipping::LEVEL_PRODUCT:
                             if (isset($items['products']) && !empty($items['products'])) {
                                 foreach ($items['products'] as $selProdid => $product) {
                                     require('shipping-summary-product.php'); ?>
@@ -111,7 +119,7 @@
                                             quantity: "<?php echo $product['quantity']; ?>"
                                         })
                                     </script>
-                                <?php
+            <?php
                                 }
                             }
                             break;
