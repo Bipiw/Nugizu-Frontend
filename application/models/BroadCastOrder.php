@@ -24,8 +24,8 @@ class BroadCastOrder extends FatModel
 
     public function toDeliveryStaff(int $langId = 0)
     {
-        $srch = $this->getOrderListObj($langId);
-        $srch->setPageSize($this->pageSize);
+        $srch = $this->getOrderListObj($langId);        
+        $srch->setPageSize($this->pageSize);      
         $rs = $srch->getResultSet();
         $orders = FatApp::getDb()->fetchAll($rs);
         foreach ($orders as $order) {
@@ -80,6 +80,7 @@ class BroadCastOrder extends FatModel
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
         $srch->joinShop();
+        $srch->joinShopSpecifics();
         $srch->joinOrderShop();
         $srch->joinPaymentMethod();
         $srch->joinOrderAddress();
@@ -104,6 +105,10 @@ class BroadCastOrder extends FatModel
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addGroupBy('os_shop_id');
         $srch->addGroupBy('order_id');
+
+        $adminOrderBroadcast = FatApp::getConfig('CONF_ORDER_BROADCASTING', FatUtility::VAR_INT, 0);
+
+        $srch->addDirectCondition("(if(shop_ship_by_me = 1,shop_order_broadcasting > 0," . $adminOrderBroadcast . " > 0))");
 
         if (0 == $orderType) {
             $srch->addDirectCondition('optsu_user_id is NULL');
