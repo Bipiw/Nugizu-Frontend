@@ -140,9 +140,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 )
             ) <=  if(opshipping_by_seller_user_id = 0,LEAST(" . $deliveryRadius . "," . $userShippingConf['suc_delivery_radius'] . "),LEAST(shop_delivery_radius," . $userShippingConf['suc_delivery_radius'] . "))");
         }
-        $srch->addMultipleFields(['order_id', 'shop_delivery_radius', 'os_shop_id']);
+        $srch->addMultipleFields(['order_id', 'shop_delivery_radius', 'shop_id']);
         return $srch;
     }
+
     public function newOrderSearchListing(bool $return = false)
     {
         $frm = $this->getOrderSearchForm($this->siteLangId);
