@@ -11,7 +11,6 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
         $data = [];
         switch ($shipLevel) {
             case Shipping::LEVEL_ORDER:
-            case Shipping::LEVEL_SHOP:
                 if (isset($items['products']) && !empty($items['products'])) {
                     $productData = $items['products'];
                     $productInfo = current($productData);
@@ -39,7 +38,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $data['rates']['totalShippingCost'] += $selectedRates['mshipapi_cost'];
                             $selectedRates['mshipapi_cost'] = CommonHelper::displayMoneyFormat($selectedRates['mshipapi_cost']);
                         }
-                        
+
                         $data['rates']['data'][] = (object)$selectedRates;
 
                         $data['products'][] = $product;
@@ -48,6 +47,53 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                     $data['shipLevel'] = $shipLevel;
 
                     $productItems[$shippedBy]['data'][] = $data;
+                }
+                break;
+            case Shipping::LEVEL_SHOP:
+                foreach ($items as $itemListShopId => $itemList) {
+                    $data['products'] = [];
+                    if (isset($itemList['products']) && !empty($itemList['products'])) {
+                        $shippingOptions = $itemList['shipping_options'] ?? [];
+                        $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
+                            return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
+                        }));
+
+                        $productData = $itemList['products'];
+                        $productInfo = current($productData);
+
+                        if (!isset($productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['title'])) {
+                            $productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['title'] = ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
+                        }
+
+                        $shippingCharges = [];
+                        if (isset($shippedByItemArr[$shipLevel]['rates'])) {
+                            $shippingCharges = $shippedByItemArr[$shipLevel]['rates'];
+                        }
+
+                        $data['rates']['totalShippingCost'] = 0;
+                        $data['rates']['data'] = [];
+                        foreach ($productData as $product) {
+                            $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', [$product['selprod_id']]);
+                            $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
+                            $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                            $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
+                            $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
+                            $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                            $selectedRates = isset($selectedShippingProducts[$product['selprod_id']]) ? $selectedShippingProducts[$product['selprod_id']] : [];
+                            if (array_key_exists('mshipapi_cost', $selectedRates)) {
+                                $data['rates']['totalShippingCost'] += $selectedRates['mshipapi_cost'];
+                                $selectedRates['mshipapi_cost'] = CommonHelper::displayMoneyFormat($selectedRates['mshipapi_cost']);
+                            }
+
+                            $data['rates']['data'][] = (object)$selectedRates;
+
+                            $data['products'][] = $product;
+                        }
+                        $data['rates']['totalShippingCost'] = CommonHelper::displayMoneyFormat($data['rates']['totalShippingCost']);
+                        $data['shipLevel'] = $shipLevel;
+
+                        $productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['data'][] = $data;
+                    }
                 }
                 break;
             case Shipping::LEVEL_PRODUCT:
