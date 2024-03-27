@@ -65,8 +65,8 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                 }
                 break;
             case Shipping::LEVEL_SHOP:
-                foreach ($items as $itemListShopId => $itemList) {    
-                    $data['products'] = [];              
+                foreach ($items as $itemListShopId => $itemList) {
+                    $data['products'] = [];
                     if (isset($itemList['products']) && !empty($itemList['products'])) {
                         $shippingOptions = $itemList['shipping_options'] ?? [];
                         $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
@@ -75,16 +75,16 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
 
                         $productData = $itemList['products'];
                         $productInfo = current($productData);
-                        if (!isset($productItems[$shippedBy . '-' . $shipLevel. '-' . $itemListShopId]['title'])) {
+                        if (!isset($productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['title'])) {
                             if ($hasDistanceBasedShipping) {
                                 $title = $productInfo['shop_name'];
                             } else {
                                 $title = ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
                             }
 
-                            $productItems[$shippedBy . '-' . $shipLevel. '-' . $itemListShopId]['title'] = $title;
+                            $productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['title'] = $title;
                         }
-                       
+
                         $shippingCharges = [];
                         if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'])) {
                             $shippingCharges = $shippedByItemArr[$shipLevel][$itemListShopId]['rates'];
@@ -125,7 +125,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         }
                         $data['shipLevel'] = $shipLevel;
                         $data['hasDistanceBasedShipping'] = $hasDistanceBasedShipping;
-                        $productItems[$shippedBy . '-' . $shipLevel. '-' . $itemListShopId]['data'][] = $data;
+                        $productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['data'][] = $data;
                     }
                 }
                 break;
