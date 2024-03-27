@@ -65,7 +65,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
-        $srch->addGroupBy('os_shop_id');
+        $srch->addGroupBy('shop_id');
         $srch->addGroupBy('order_id');
 
         $orderType = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, $orderType);
