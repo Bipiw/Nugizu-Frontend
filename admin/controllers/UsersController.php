@@ -255,6 +255,17 @@ class UsersController extends ListingBaseController
         }
         /* new user ]   */
 
+        $userType = $post['user_type'] ?? 0;
+        if (0 < $recordId && 1 > $userType) {
+            $userType = User::getAttributesById($recordId, 'user_registered_initially_for');
+        }
+
+        $errorMsgKey = '';
+        if ($userType == User::USER_TYPE_DELIVERY_STAFF && false === CommonHelper::validateDob($post['user_dob'], User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION, $errorMsgKey)) {
+            $msg = Labels::getLabel($errorMsgKey, $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
         $db = FatApp::getDb();
         $db->startTransaction();
         $userObj = new User($recordId);
