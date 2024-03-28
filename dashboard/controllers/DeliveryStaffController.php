@@ -764,27 +764,14 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
             $srch = new OrderProductSearch($this->siteLangId, true, true);
-            $srch->addOrderProductCharges();
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
             $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
-            $srch->addMultipleFields(['op_id', 'SUM((op_unit_price * op_qty ) + COALESCE(op_other_charges,0) - COALESCE(op_refund_amount,0)) as totalAmount']);
-
+            $srch->addMultipleFields(['op_id']);
             $rs = $srch->getResultSet();
-            $totalOrderAmountOfShopOrder = 0;
             while ($row = FatApp::getDb()->fetch($rs)) {
-                $totalOrderAmountOfShopOrder += $row['totalAmount'];
                 $dataArr[] = array('op_id' => $row['op_id']);
-            }
-
-            if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
-                if (false == User::canAcceptCODOrder($this->userId, $totalOrderAmountOfShopOrder)) {
-                    $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
-                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_MINIMUM_WALLET_BALANCE_OF_{WALLET-LIMIT}', $this->siteLangId);
-                    $str = CommonHelper::replaceStringData($str, ['{WALLET-LIMIT}' => CommonHelper::displayMoneyFormat($requiredLimit)]);
-                    LibHelper::exitWithError($str, true);
-                }
             }
         } else {
             $dataArr[] = array('op_id' => $op_id);
@@ -1173,7 +1160,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCondition('order_id', '=', $orderId);
         $srch->addCondition('shop_id', '=', $shopId);
         $srch->doNotCalculateRecords();
-        $srch->addMultipleFields(['op_id', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
+        $srch->addMultipleFields(['op_id', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'plugin_code']);
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (false == $orderDetail) {
             LibHelper::exitWithError(Labels::getLabel('MSG_INVALID_ACCESS', $this->siteLangId), true);
@@ -1186,9 +1173,26 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addMultipleFields(['op_id']);
+        if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
+            $srch->addOrderProductCharges();
+            $srch->addFld('SUM((op_unit_price * op_qty ) + COALESCE(op_other_charges,0) - COALESCE(op_refund_amount,0)) as totalAmount');
+        }
+        $srch->addGroupBy('op_id');
         $rs = $srch->getResultSet();
+
+        $totalOrderAmountOfShopOrder = 0;
         while ($row = FatApp::getDb()->fetch($rs)) {
+            $totalOrderAmountOfShopOrder += $row['totalAmount'] ?? 0;
             $dataArr[] = array('optsu_op_id' => $row['op_id'], 'optsu_user_id' => $this->userId);
+        }
+
+        if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
+            if (false == User::canAcceptCODOrder($this->userId, $totalOrderAmountOfShopOrder)) {
+                $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
+                $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_MINIMUM_WALLET_BALANCE_OF_{WALLET-LIMIT}', $this->siteLangId);
+                $str = CommonHelper::replaceStringData($str, ['{WALLET-LIMIT}' => CommonHelper::displayMoneyFormat($requiredLimit)]);
+                LibHelper::exitWithError($str, true);
+            }
         }
 
         $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
