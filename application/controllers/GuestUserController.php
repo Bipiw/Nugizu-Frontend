@@ -1917,6 +1917,27 @@ class GuestUserController extends MyAppController
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->addGroupBy('dz_zip_code');
         $json = FatApp::getDb()->fetchAll($srch->getResultSet());
+        if (true === MOBILE_APP_API_CALL) {
+            if (empty($json)) {
+                $json = LibHelper::formatResponse(
+                    applicationConstants::FAILURE,
+                    Labels::getLabel('MSG_NOT_FOUND', $this->siteLangId),
+                    [
+                        'zipCodes' => []
+                    ],
+                    LibHelper::RC_NOT_FOUND
+                );
+            } else {
+                $json = LibHelper::formatResponse(
+                    applicationConstants::SUCCESS,
+                    Labels::getLabel('MSG_SUCCESS', $this->siteLangId),
+                    [
+                        'zipCodes' => $json
+                    ],
+                    LibHelper::RC_OK
+                );
+            }
+        }
         die(json_encode($json));
     }
 }
