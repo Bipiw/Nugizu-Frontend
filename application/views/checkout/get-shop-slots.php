@@ -40,9 +40,12 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
         }
         
-        var html = '<svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time;
+        var html = '<svg class="svg" width="16" height="16"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time;
         $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
-        $(".shopSlotJs" + sCode).html(html).addClass('alert alert-success');
+        $(".shopSlotJs" + sCode).html(html);
+        if (1 > $(".shopSlotJs" + sCode).siblings('.pipe').length) {
+            $(".shopSlotJs" + sCode).before('<span class="pipe"></span>');
+        }
         $.ykmodal.close();
     }
 

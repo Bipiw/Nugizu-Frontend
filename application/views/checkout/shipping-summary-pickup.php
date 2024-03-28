@@ -69,64 +69,68 @@
                             $seletedAddrId = $address['addr_id'];
                         } ?>
 
-                        <li class="list-cart-item list-shippings-head">
+                        <li class="list-cart-item">
                             <div class="shop-detail pickup-select">
-                                <h6 class="shop-title">
-                                    <?php echo 0 < $pickUpBy ? $productData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
-                                </h6>
-                                <div class="shipping-method js-slot-addr-<?php echo $pickUpBy; ?>" data-addr-id="<?php echo $seletedAddrId; ?>">
-                                    <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id" data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
-                                    <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date" data-level="<?php echo $pickUpBy; ?>" value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
-                                    <?php if (count($levelItems['pickup_options']) > 0) { ?>
-                                        <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js" onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
-                                            <?php
-                                            if (!empty($levelItems['pickup_address'])) {
-                                                echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);
-                                            } else {
-                                                echo Labels::getLabel('LBL_SELECT_PICKUP', $siteLangId);
-                                            }
-                                            ?>
-                                        </button>
-                                    <?php } else {
-                                        echo Labels::getLabel('MSG_NO_PICKUP_ADDRESS_CONFIGURED', $siteLangId);
-                                    } ?>
+                                <div class="list-shippings-head">
+                                    <h6 class="shop-title">
+                                        <?php echo 0 < $pickUpBy ? $productData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
+                                    </h6>
+                                    <div class="shipping-method js-slot-addr-<?php echo $pickUpBy; ?>" data-addr-id="<?php echo $seletedAddrId; ?>">
+                                        <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id" data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
+                                        <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date" data-level="<?php echo $pickUpBy; ?>" value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
+                                        <?php if (count($levelItems['pickup_options']) > 0) { ?>
+                                            <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js" onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
+                                                <?php
+                                                if (!empty($levelItems['pickup_address'])) {
+                                                    echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);
+                                                } else {
+                                                    echo Labels::getLabel('LBL_SELECT_PICKUP', $siteLangId);
+                                                }
+                                                ?>
+                                            </button>
+                                        <?php } else {
+                                            echo Labels::getLabel('MSG_NO_PICKUP_ADDRESS_CONFIGURED', $siteLangId);
+                                        } ?>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="shop-selected js-slot-addr_<?php echo $pickUpBy; ?>">
-                                <?php if (!empty($levelItems['pickup_address'])) {
-                                    $fromTime = date('H:i', strtotime($address["time_slot_from"]));
-                                    $toTime = date('H:i', strtotime($address["time_slot_to"]));
-                                ?>
-                                    <address class="address shop-address">
-                                        <p><?php echo $address['addr_name'] . ', ' . $address['addr_address1']; ?>
-                                            <?php if (strlen($address['addr_address2']) > 0) {
-                                                echo ", " . $address['addr_address2']; ?>
-                                            <?php } ?>
-                                        </p>
-                                        <p><?php echo $address['addr_city'] . ", " . $address['state_name']; ?></p>
-                                        <p><?php echo $address['country_name'] . ", " . $address['addr_zip']; ?></p>
-                                        <ul class="phone-list">
-                                            <?php if (strlen($address['addr_phone']) > 0) {
-                                                $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
-                                            ?>
-                                                <li class="phone-list-item phone-txt">
-                                                    <svg class="svg" width="20" height="20">
-                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
-                                                        </use>
-                                                    </svg>
-                                                    <?php echo $addrPhone; ?>
-                                                </li>
-                                            <?php } ?>
-                                            <li class="phone-list-item time-txt">
-                                                <svg class="svg" width="20" height="20">
-                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
-                                                    </use>
-                                                </svg>
-                                                <?php echo FatDate::format($address["time_slot_date"]) . ' ' . $fromTime . ' - ' . $toTime; ?>
-                                            </li>
-                                        </ul>
-                                    </address>
-                                <?php } ?>
+                                <div class="list-shippings-body">
+                                    <div class="shop-selected js-slot-addr_<?php echo $pickUpBy; ?>">
+                                        <?php if (!empty($levelItems['pickup_address'])) {
+                                            $fromTime = date('H:i', strtotime($address["time_slot_from"]));
+                                            $toTime = date('H:i', strtotime($address["time_slot_to"]));
+                                        ?>
+                                            <address class="address shop-address">
+                                                <p><?php echo $address['addr_name'] . ', ' . $address['addr_address1']; ?>
+                                                    <?php if (strlen($address['addr_address2']) > 0) {
+                                                        echo ", " . $address['addr_address2']; ?>
+                                                    <?php } ?>
+                                                </p>
+                                                <p><?php echo $address['addr_city'] . ", " . $address['state_name']; ?></p>
+                                                <p><?php echo $address['country_name'] . ", " . $address['addr_zip']; ?></p>
+                                                <ul class="phone-list">
+                                                    <?php if (strlen($address['addr_phone']) > 0) {
+                                                        $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
+                                                    ?>
+                                                        <li class="phone-list-item phone-txt">
+                                                            <svg class="svg" width="20" height="20">
+                                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                                                </use>
+                                                            </svg>
+                                                            <?php echo $addrPhone; ?>
+                                                        </li>
+                                                    <?php } ?>
+                                                    <li class="phone-list-item time-txt">
+                                                        <svg class="svg" width="20" height="20">
+                                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
+                                                            </use>
+                                                        </svg>
+                                                        <?php echo FatDate::format($address["time_slot_date"]) . ' ' . $fromTime . ' - ' . $toTime; ?>
+                                                    </li>
+                                                </ul>
+                                            </address>
+                                        <?php } ?>
+                                    </div>
+                                </div>
                             </div>
                         </li>
                         <!-- Header -->

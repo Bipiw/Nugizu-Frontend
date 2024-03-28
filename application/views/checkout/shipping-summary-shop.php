@@ -13,18 +13,19 @@ if (count($shippingCharges) > 0) {
 }
 ?>
 <ul class="list-cart list-shippings">
-    <li class="list-cart-item list-shippings-head">
+    <li class="list-cart-item">
         <div class="shop-detail shipping-select">
-            <h6 class="shop-title">
-                <?php
-                if ($hasDistanceBasedShipping) {
-                    echo $productInfo['shop_name'];
-                } else {
-                    echo ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
-                }
-                ?>
-            </h6>
-            <div class="shipping-method">
+            <div class="list-shippings-head">
+                <h6 class="shop-title">
+                    <?php
+                    if ($hasDistanceBasedShipping) {
+                        echo $productInfo['shop_name'];
+                    } else {
+                        echo ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
+                    }
+                    ?>
+                    <span class="delivery-slot-time shopSlotJs<?php echo $code; ?>"></span>
+                </h6>
                 <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
                     <input type="hidden" name="slot_id[<?php echo $code; ?>]" class="selectedSlotsJs js-slot-id<?php echo $code; ?>">
                     <input type="hidden" name="slot_date[<?php echo $code; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>">
@@ -32,27 +33,29 @@ if (count($shippingCharges) > 0) {
                         <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
                     </button>
                 <?php } ?>
-
-                <?php if (count($shippingCharges) > 0) {
-                    echo '<select class="form-control custom-select" name="shipping_services[' . $code . ']">';
-                    foreach ($shippingCharges as $key => $shippingcharge) {
-                        $selected = '';
-                        if (!empty($orderShippingData)) {
-                            foreach ($orderShippingData as $shipdata) {
-                                if ($shipdata['opshipping_code'] == $code && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
-                                    $selected = 'selected=selected';
-                                    break;
+            </div>
+            <div class="list-shippings-body">
+                <div class="shipping-method">
+                    <?php if (count($shippingCharges) > 0) {
+                        echo '<select class="form-control custom-select" name="shipping_services[' . $code . ']">';
+                        foreach ($shippingCharges as $key => $shippingcharge) {
+                            $selected = '';
+                            if (!empty($orderShippingData)) {
+                                foreach ($orderShippingData as $shipdata) {
+                                    if ($shipdata['opshipping_code'] == $code && ($key == $shipdata['opshipping_carrier_code'] . "|" . $shipdata['opshipping_label'] || $key == $shipdata['opshipping_rate_id'])) {
+                                        $selected = 'selected=selected';
+                                        break;
+                                    }
                                 }
                             }
+                            echo '<option ' . $selected . ' value="' . $key . '">' . $shippingcharge['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingcharge['cost']) . ' ) </option>';
                         }
-                        echo '<option ' . $selected . ' value="' . $key . '">' . $shippingcharge['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingcharge['cost']) . ' ) </option>';
-                    }
-                    echo '</select>';
-                } else {
-                    echo '<div class="alert alert-warning mt-3">' . Labels::getLabel('MSG_Product_is_not_available_for_shipping', $siteLangId) . '</div>';
-                } ?>
+                        echo '</select>';
+                    } else {
+                        echo '<div class="alert alert-warning mt-3">' . Labels::getLabel('MSG_Product_is_not_available_for_shipping', $siteLangId) . '</div>';
+                    } ?>
+                </div>
             </div>
-            <div class="shop-selected shopSlotJs<?php echo $code; ?>"></div>
         </div>
     </li>
     <?php
