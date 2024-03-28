@@ -472,8 +472,8 @@ class OrdersController extends ListingBaseController
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
             $srch->addMultipleFields(['op_id', 'SUM((op_unit_price * op_qty ) + COALESCE(op_other_charges,0) - COALESCE(op_refund_amount,0)) as totalAmount']);
+            $srch->addGroupBy('op_id');
             $rs = $srch->getResultSet();
-
             $totalOrderAmountOfShopOrder = 0;
             while ($row = FatApp::getDb()->fetch($rs)) {
                 $totalOrderAmountOfShopOrder += $row['totalAmount'];

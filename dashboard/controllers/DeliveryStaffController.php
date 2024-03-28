@@ -781,8 +781,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
                 if (false == User::canAcceptCODOrder($this->userId, $totalOrderAmountOfShopOrder)) {
                     $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
-                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_WALLENT_AMOUNT_{WALLET_LIMT}', $this->siteLangId);
-                    $str = CommonHelper::replaceStringData($str, ['{WALLET_LIMT}' => $requiredLimit]);
+                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_MINIMUM_WALLET_BALANCE_OF_{WALLET-LIMIT}', $this->siteLangId);
+                    $str = CommonHelper::replaceStringData($str, ['{WALLET-LIMIT}' => CommonHelper::displayMoneyFormat($requiredLimit)]);
                     LibHelper::exitWithError($str, true);
                 }
             }
