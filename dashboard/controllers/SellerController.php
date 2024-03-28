@@ -648,15 +648,15 @@ class SellerController extends SellerBaseController
             if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
                 if (false == User::canAcceptCODOrder($post['optsu_user_id'], $totalOrderAmountOfShopOrder)) {
                     $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
-                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_WALLENT_AMOUNT_{WALLET_LIMT}', $this->siteLangId);
-                    $str = CommonHelper::replaceStringData($str, ['{WALLET_LIMT}' => $requiredLimit]);
+                    $str = Labels::getLabel('ERR_SHIPPING_USER_WALLET_DOES_NOT_MEET_WALLET_AMOUNT_REQUIREMENT_OF_{WALLET-LIMIT}', $this->siteLangId);
+                    $str = CommonHelper::replaceStringData($str, ['{WALLET-LIMIT}' => CommonHelper::displayMoneyFormat($requiredLimit)]);
                     LibHelper::exitWithError($str, true);
                 }
             }
         } else {
             $dataArr[] = array('optsu_op_id' => $opId, 'optsu_user_id' => $post['optsu_user_id']);
         }
-
+die('hi');
         foreach ($dataArr as $data) {
             $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
         }
