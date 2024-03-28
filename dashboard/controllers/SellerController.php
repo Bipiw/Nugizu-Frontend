@@ -637,6 +637,7 @@ class SellerController extends SellerBaseController
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
             $srch->addMultipleFields(['op_id', 'SUM((op_unit_price * op_qty ) + COALESCE(op_other_charges,0) - COALESCE(op_refund_amount,0)) as totalAmount']);
+            $srch->addGroupBy('op_id');
             $rs = $srch->getResultSet();
 
             $totalOrderAmountOfShopOrder = 0;
@@ -656,7 +657,7 @@ class SellerController extends SellerBaseController
         } else {
             $dataArr[] = array('optsu_op_id' => $opId, 'optsu_user_id' => $post['optsu_user_id']);
         }
-die('hi');
+        
         foreach ($dataArr as $data) {
             $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
         }
