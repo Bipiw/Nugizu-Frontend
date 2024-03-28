@@ -1171,7 +1171,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $srch = $this->getNewOrderListObj();
         $srch->addCondition('order_id', '=', $orderId);
-        $srch->addCondition('os_shop_id', '=', $shopId);
+        $srch->addCondition('shop_id', '=', $shopId);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(['op_id', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
