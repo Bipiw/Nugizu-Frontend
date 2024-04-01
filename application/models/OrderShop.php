@@ -60,7 +60,7 @@ class OrderShop extends MyAppModel
         $srch->addCondition('order_id', '=', $orderId);
         $srch->addCondition('op.op_selprod_user_id', '=', $sellerId);
         $srch->addCondition('op_product_type', '=', Product::PRODUCT_TYPE_PHYSICAL);
-        $srch->addCondition('op_status_id', '!=', FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0));
+       /*  $srch->addCondition('op_status_id', '!=', FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)); */
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addFld('SUM(IFNULL(opShip.opcharge_amount,0)) as shippingCharges');
