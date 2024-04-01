@@ -43,7 +43,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
         $srch->joinShop();
-        $srch->joinOrderShop();
+        $srch->joinOrderShop(true);
         $srch->joinPaymentMethod();
         $srch->joinOrderAddress();
 
@@ -65,9 +65,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
-        $srch->addGroupBy('shop_id');
-        $srch->addGroupBy('order_id');
-
+        $srch->addGroupBy('os_id');
+               
         $orderType = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, $orderType);
         if (0 < $orderType) {
             $srch->addCondition('optsu_user_id', '=', $this->userId);
@@ -230,6 +229,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_ORDER_ID,_PRODUCT_NAME_OR_SHOP_NAME', $this->siteLangId));
         $this->_template->render();
     }
+
     private function getOrderSearchListingObj(int $orderStatusId = 0)
     {
         $ocSrch = new SearchBase(OrderProduct::DB_TBL_CHARGES, 'opc');
@@ -243,7 +243,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCountsOfOrderedShopProducts();
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
-        $srch->joinOrderShop();
+        $srch->joinShop();
+        $srch->joinOrderShop(true);
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(
@@ -770,7 +771,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
             $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
             if ($status) {
-                $srch->addCondition('op_status_id', 'NOT IN', [$status,FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)]);
+                $srch->addCondition('op_status_id', 'NOT IN', [$status, FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)]);
             }
 
             $srch->doNotCalculateRecords();

@@ -208,7 +208,8 @@ class SellerController extends SellerBaseController
         $srch->joinSellerProducts();
         $srch->joinPaymentMethod();
         $srch->joinShippingUsers();
-        $srch->joinOrderShop();
+        $srch->joinShop();
+        $srch->joinOrderShop(true);
         $srch->joinShippingCharges(true);
         $srch->addCountsOfOrderedProducts();
         $srch->joinOrderProductShipment();

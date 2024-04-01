@@ -132,7 +132,7 @@ $displayForm = $displayForm ?? false;
                                                                 </a>
                                                             </li>
                                                         <?php } ?>
-                                                <?php }
+                                        <?php }
                                                 }
                                             }
                                         }
@@ -192,6 +192,23 @@ $displayForm = $displayForm ?? false;
                                         </del>
                                     <?php
                                         } ?>
+
+                                    <?php $orderStatus = ucwords($childOrder['orderstatus_name']);
+                                    if (Orders::ORDER_PAYMENT_CANCELLED == $childOrder["order_payment_status"]) {
+                                        $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
+                                        $labelClass = 'label-danger';
+                                    } else {
+                                        $pMethod = '';
+                                        $paymentMethodCode = Plugin::getAttributesById($childOrder['order_pmethod_id'], 'plugin_code');
+                                        if (isset($paymentMethodCode) && in_array(strtolower($paymentMethodCode), ['cashondelivery', 'payatstore'])) {
+                                            if ($orderStatus != $childOrder['plugin_name']) {
+                                                $orderStatus .= " - " . $childOrder['plugin_name'];
+                                            }
+                                        }
+
+                                        $labelClass = isset($classArr[$childOrder['orderstatus_color_class']]) ? $classArr[$childOrder['orderstatus_color_class']] : 'badge-info';
+                                    } ?>
+                                    <br /><br /><span class="badge badge-inline <?php echo $labelClass; ?>"><?php echo $orderStatus; ?></span>
                                 </td>
                                 <td><?php echo $childOrder['op_qty']; ?></td>
                                 <td>

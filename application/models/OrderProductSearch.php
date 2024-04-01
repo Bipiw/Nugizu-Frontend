@@ -90,9 +90,13 @@ class OrderProductSearch extends SearchBase
         $this->isOrderUserTableJoined = true;
     }
 
-    public function joinOrderShop()
+    public function joinOrderShop($joinByShop = false)
     {
-        $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id', 'oso');
+        $cnd = '';
+        if (true == $joinByShop) {
+            $cnd = ' AND sh.shop_id = oso.os_shop_id';
+        }
+        $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id' . $cnd, 'oso');
     }
 
     public function joinOrderShopShop($langId = 0)

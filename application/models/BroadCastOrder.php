@@ -81,7 +81,7 @@ class BroadCastOrder extends FatModel
         $srch->joinShippingUsers();
         $srch->joinShop();
         $srch->joinShopSpecifics();
-        $srch->joinOrderShop();
+        $srch->joinOrderShop(true);
         $srch->joinPaymentMethod();
         $srch->joinOrderAddress();
 

@@ -29,9 +29,9 @@ if (isset($order)) {
         $otherInfo = Labels::getLabel('LBL_Part_combined_order', $siteLangId);
 
         if ('B' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
-            $otherInfo .= ' <a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+            $otherInfo .= ' <a  class="text-link" title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
         } elseif ('D' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
-            $otherInfo .= ' <a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('DeliveryStaff', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+            $otherInfo .= ' <a class="text-link" title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('DeliveryStaff', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
         }
     }
 
@@ -109,13 +109,13 @@ if (isset($order)) {
             <?php } ?>
         <?php } else if (
             'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
-            !empty($order['os_invoice_number']) && 
+            !empty($order['os_invoice_number']) &&
             $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
             1 < $order['totOrders']
         ) { ?>
             <div class="product-profile__specification">
                 <?php echo Labels::getLabel('LBL_PART_COMBINED_ORDER', $siteLangId); ?>
-                <a href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
+                <a class="text-link" href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
                     <?php echo $order['os_invoice_number']; ?>
                 </a>
             </div>
