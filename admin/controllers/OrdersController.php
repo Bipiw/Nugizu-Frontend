@@ -916,10 +916,15 @@ class OrdersController extends ListingBaseController
 
         $dataArr = [];
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-            /* Fetch all order items form same shop */
+
+            $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
+
             $srch = new OrderProductSearch($this->siteLangId, true, true);
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
             $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
+            if ($status) {
+                $srch->addCondition('op_status_id', 'NOT IN', [$status, FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)]);
+            }
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
             $rs = $srch->getResultSet();

@@ -732,7 +732,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (1 > $op_id) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
         }
-        $oCancelRequestSrch = new OrderCancelRequestSearch();
+
+        /* $oCancelRequestSrch = new OrderCancelRequestSearch();
         $oCancelRequestSrch->doNotCalculateRecords();
         $oCancelRequestSrch->doNotLimitRecords();
         $oCancelRequestSrch->addCondition('ocrequest_op_id', '=', $op_id);
@@ -740,7 +741,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $oCancelRequestRs = $oCancelRequestSrch->getResultSet();
         if (FatApp::getDb()->fetch($oCancelRequestRs)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_CANCEL_REQUEST_IS_SUBMITTED_FOR_THIS_ORDER', $this->siteLangId));
-        }
+        } */
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->joinOrderProductShipment();
@@ -763,9 +764,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $dataArr = [];
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
+            $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
+
             $srch = new OrderProductSearch($this->siteLangId, true, true);
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
             $srch->addCondition('op_selprod_user_id', '=', $orderDetail['op_selprod_user_id']);
+            if ($status) {
+                $srch->addCondition('op_status_id', 'NOT IN', [$status,FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)]);
+            }
+
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
             $srch->addMultipleFields(['op_id']);
@@ -789,6 +796,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $this->set('msg', Labels::getLabel('MSG_Updated_Successfully', $this->siteLangId));
         $this->_template->render(false, false, 'json-success.php');
     }
+
     private function setOrderStatus($opId)
     {
         $post = FatApp::getPostedData();
@@ -820,7 +828,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if (FatApp::getDb()->fetch($oCancelRequestRs)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_CANCEL_REQUEST_IS_SUBMITTED_FOR_THIS_ORDER', $this->siteLangId));
         }
-
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->joinOrderProductShipment();
