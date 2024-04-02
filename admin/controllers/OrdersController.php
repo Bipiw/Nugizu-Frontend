@@ -268,7 +268,7 @@ class OrdersController extends ListingBaseController
 
         if ($opRow["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
             $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
-        } else {
+        } else if ($opRow["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
             $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
         }
 

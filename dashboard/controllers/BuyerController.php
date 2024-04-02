@@ -220,7 +220,7 @@ class BuyerController extends BuyerBaseController
                 'ocr.ocrequest_op_id = op.op_id',
                 'ocr'
             );
-            $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
+            $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'COLEASCE(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
         }
         $childOrderDetail = FatApp::getDb()->fetchAll($srch->getResultSet(), 'op_id');
 
@@ -298,7 +298,7 @@ class BuyerController extends BuyerBaseController
 
             if ($childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
                 $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
-            } else {
+            } else if ($childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY){
                 $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
             }
 
