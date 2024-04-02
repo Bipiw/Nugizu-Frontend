@@ -323,7 +323,7 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
                                 <?php
                                 }
                             }
-                            if ($childOrder['op_product_type'] != Product::PRODUCT_TYPE_DIGITAL && $childOrder['opshipping_fulfillment_type'] == Shipping::FULFILMENT_SHIP && 0 < CommonHelper::orderProductAmount($childOrder, 'shipping')) {  ?>
+                            if ($childOrder['op_product_type'] != Product::PRODUCT_TYPE_DIGITAL && $childOrder['opshipping_fulfillment_type'] == Shipping::FULFILMENT_PICKUP && 0 < CommonHelper::orderProductAmount($childOrder, 'shipping')) {  ?>
                                 <tr>
                                     <td style="padding:10px; ;text-align: left;border-top:1px solid #ddd;border-left:1px solid #ddd;" colspan="2"><?php echo Labels::getLabel('LBL_Delivery_Charges', $siteLangId) ?></td>
                                     <td style="padding:10px;text-align: right;border-top:1px solid #ddd;border-left:1px solid #ddd;" colspan="1"><?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($childOrder, 'shipping'), true, false, true, false, true); ?></td>
