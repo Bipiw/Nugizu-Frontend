@@ -120,8 +120,7 @@ class OrdersController extends SellerBaseController
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $srch->joinOrderBuyerUser();
-        $srch->joinShop();
-        $srch->joinOrderShop(true);
+        $srch->joinOrderShop();
         $srch->addMultipleFields(
             array(
                 'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_payment_status', 'order_tax_charged', 'order_site_commission',
