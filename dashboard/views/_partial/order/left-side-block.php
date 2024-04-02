@@ -196,7 +196,7 @@ $displayForm = $displayForm ?? false;
                                     <?php $orderStatus = ucwords($childOrder['orderstatus_name'] ?? $childOrder['orderstatus_identifier']);
                                     if (Orders::ORDER_PAYMENT_CANCELLED == $childOrder["order_payment_status"]) {
                                         $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
-                                        $labelClass = 'label-danger';
+                                        $labelClass = 'badge-danger';
                                     } else {
                                         $pMethod = '';
                                         $paymentMethodCode = Plugin::getAttributesById($childOrder['order_pmethod_id'], 'plugin_code');

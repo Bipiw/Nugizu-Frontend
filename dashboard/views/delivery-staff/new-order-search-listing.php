@@ -57,7 +57,7 @@
                     $orderStatus = ucwords($order['orderstatus_name']);
                     if (Orders::ORDER_PAYMENT_CANCELLED == $order["order_payment_status"]) {
                         $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
-                        $labelClass = 'label-danger';
+                        $labelClass = 'badge-danger';
                     } else {
                         $pMethod = '';
                         $paymentMethodCode = Plugin::getAttributesById($order['order_pmethod_id'], 'plugin_code');

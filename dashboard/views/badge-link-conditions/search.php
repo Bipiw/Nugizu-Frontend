@@ -111,10 +111,10 @@ foreach ($arrListing as $sn => $row) {
                         }
                     } else if (in_array($row['blinkcond_condition_type'], BadgeLinkCondition::SHOP_BADGES_COND_TYPES)) {
                         $lbl = Labels::getLabel('LBL_N/A', $siteLangId);
-                        $class = 'label-danger';
+                        $class = 'badge-danger';
                         if (in_array($row['blinkcond_id'], $autoSatisfiedBadgesArr)) {
                             $lbl = Labels::getLabel('LBL_TRUE', $siteLangId);
-                            $class = 'label-success';
+                            $class = 'badge-success';
                         }
 
                         $htm = ' <span class="badge badge-inline ' . $class . ' rounded-pill">' . $lbl . '</span>';

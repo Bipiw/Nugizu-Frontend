@@ -58,7 +58,7 @@
                 case 'status':
                     if (Orders::ORDER_PAYMENT_CANCELLED == $order["order_payment_status"]) {
                         $txt = Labels::getLabel('LBL_CANCELLED', $siteLangId);
-                        $labelClass = 'label-danger';
+                        $labelClass = 'badge-danger';
                     } else {
                         $txt = $order['orderstatus_name'];
                         if (FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS") != $order['orderstatus_id'] && isset($order['plugin_code']) && (isset($order['plugin_code']) && in_array(strtolower($order['plugin_code']), ['cashondelivery', 'payatstore']))) {
