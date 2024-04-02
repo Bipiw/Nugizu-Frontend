@@ -112,7 +112,7 @@ class BroadCastOrder extends FatModel
 
         if (0 == $orderType) {
             $srch->addDirectCondition('optsu_user_id is NULL');
-            $srch->addCondition('op_status_id', '=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
+            $srch->addDirectCondition("(op_status_id <=  " . FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0) . " or op_status_id = " . FatApp::getConfig("CONF_COD_ORDER_STATUS", FatUtility::VAR_INT, 0) . ")");
         }
 
         $srch->addMultipleFields(['order_id', 'order_number', 'shop_delivery_radius', 'os_shop_id', 'oua_zip', 'shop_postalcode', 'shop_user_id', 'oua_lat', 'oua_lng', 'shop_lat', 'shop_lng', 'opshipping_by_seller_user_id', 'coalesce(shop_name, shop_identifier) as shop_name']);
