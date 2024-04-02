@@ -103,8 +103,7 @@ class BroadCastOrder extends FatModel
 
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
-        $srch->addGroupBy('os_shop_id');
-        $srch->addGroupBy('order_id');
+        $srch->addGroupBy('os_id');
 
         $adminOrderBroadcast = FatApp::getConfig('CONF_ORDER_BROADCASTING', FatUtility::VAR_INT, 0);
 
