@@ -206,7 +206,8 @@ $displayForm = $displayForm ?? false;
                                             }
                                         }
 
-                                        $labelClass = isset($classArr[$childOrder['orderstatus_color_class']]) ? $classArr[$childOrder['orderstatus_color_class']] : 'badge-info';
+                                        $orderstatus_color_class = $childOrder['orderstatus_color_class'] ?? 0;
+                                        $labelClass = isset($classArr[$orderstatus_color_class]) ? $classArr[$orderstatus_color_class] : 'badge-info';
                                     } ?>
                                     <br /><br /><span class="badge badge-inline <?php echo $labelClass; ?>"><?php echo $orderStatus; ?></span>
                                 </td>

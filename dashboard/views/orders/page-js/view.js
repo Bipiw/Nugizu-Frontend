@@ -59,6 +59,7 @@
                 $('.navTabsJs .active').click();
                 fcom.removeLoader();
                 fcom.displaySuccessMessage(t.msg);
+                location.reload();
             });
         }
     };
