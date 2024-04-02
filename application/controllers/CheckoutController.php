@@ -961,6 +961,13 @@ class CheckoutController extends MyAppController
             }
         }
 
+        if ($fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $payStorePlugInId = Plugin::getAttributesByCode('PayAtStore', 'plugin_id');
+            if (array_key_exists($payStorePlugInId, $regularPaymentMethodsPlugins)) {
+                unset($regularPaymentMethodsPlugins[$payStorePlugInId]);
+            }
+        }
+
         $paymentMethods = array_merge($splitPaymentMethodsPlugins, $regularPaymentMethodsPlugins);
         /* ] */
 
