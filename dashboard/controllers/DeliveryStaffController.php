@@ -66,7 +66,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addDirectCondition('orrequest_id is NULL');
         $srch->addDirectCondition('ocrequest_op_id is NULL');
         $srch->addGroupBy('os_id');
-               
+
         $orderType = FatApp::getPostedData('orders_type', FatUtility::VAR_INT, $orderType);
         if (0 < $orderType) {
             $srch->addCondition('optsu_user_id', '=', $this->userId);
@@ -79,7 +79,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
         } else {
             $srch->addDirectCondition('optsu_user_id is NULL');
-            $srch->addCondition('op_status_id', '<=', FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0));
+            $srch->addDirectCondition("(op_status_id <=  " . FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0) . " or op_status_id = " . FatApp::getConfig("CONF_COD_ORDER_STATUS", FatUtility::VAR_INT, 0) . ")");
         }
 
 
@@ -548,7 +548,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
             if ($childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
                 $opTimeLineStatus = array_diff($opTimeLineStatus, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
-            } else if ($childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY){
+            } else if ($childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $opTimeLineStatus = array_diff($opTimeLineStatus, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
             }
 
