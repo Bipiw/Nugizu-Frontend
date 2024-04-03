@@ -24,8 +24,8 @@ class BroadCastOrder extends FatModel
 
     public function toDeliveryStaff(int $langId = 0)
     {
-        $srch = $this->getOrderListObj($langId);        
-        $srch->setPageSize($this->pageSize);      
+        $srch = $this->getOrderListObj($langId);
+        $srch->setPageSize($this->pageSize);
         $rs = $srch->getResultSet();
         $orders = FatApp::getDb()->fetchAll($rs);
         foreach ($orders as $order) {
@@ -106,8 +106,12 @@ class BroadCastOrder extends FatModel
         $srch->addGroupBy('os_id');
 
         $adminOrderBroadcast = FatApp::getConfig('CONF_ORDER_BROADCASTING', FatUtility::VAR_INT, 0);
-
-        $srch->addDirectCondition("(if(shop_ship_by_me = 1,shop_order_broadcasting > 0," . $adminOrderBroadcast . " > 0))");
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+        if ($shipByAdminOnly) {
+            $srch->addDirectCondition($adminOrderBroadcast . " > 0");
+        } else {
+            $srch->addDirectCondition("(if(shop_ship_by_me = 1,shop_order_broadcasting > 0," . $adminOrderBroadcast . " > 0))");
+        }
 
         if (0 == $orderType) {
             $srch->addDirectCondition('optsu_user_id is NULL');
@@ -133,7 +137,6 @@ class BroadCastOrder extends FatModel
         $tSrch->doNotCalculateRecords();
         $tSrch->doNotLimitRecords();
         $usersAsPerShopZip = FatApp::getDb()->fetchAllAssoc($tSrch->getResultSet());
-
         if (empty($usersAsPerShopZip)) {
             return [];
         }
