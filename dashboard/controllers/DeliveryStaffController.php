@@ -472,6 +472,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             );
             $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
         }
+        $srch->addMultipleFields(['*','pm.plugin_code as opshipping_plugin_code']);
         $childOrderDetail = FatApp::getDb()->fetchAll($srch->getResultSet(), 'op_id');
 
         if (empty($childOrderDetail) || 1 > count($childOrderDetail)) {
