@@ -1327,7 +1327,7 @@ var imagesPreview = function (input, placeToInsertImagePreview) {
             var reader = new FileReader();
             reader.onload = function (event) {
                 var htm =
-                    '<li class="uploaded-media-item"><div class="uploaded-file"><span class="uploaded-file__thumb"></span><button class="file-remove fileRemove--js" data-filefld="' + fileFldName + '"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></button></div></li>';
+                    '<li class="uploaded-media-item"><div class="uploaded-file"><span class="uploaded-file__thumb"></span><button class="btn btn-sm file-remove fileRemove--js" data-filefld="' + fileFldName + '"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></button></div></li>';
                 $(placeToInsertImagePreview + " ul").append(htm);
                 $(
                     $.parseHTML(
