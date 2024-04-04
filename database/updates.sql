@@ -166,3 +166,4 @@ ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 -- ------------TV-10.0.0.20230327-----------------------------
 ALTER TABLE `tbl_orders_status` CHANGE `orderstatus_color_class` `orderstatus_color_class` TINYINT NULL DEFAULT '0' COMMENT 'Defined in applicationConstant';
 update `tbl_orders_status` set orderstatus_color_class = 0 WHERE orderstatus_color_class is null;
+-- -------------TV-10.0.0.20230404------------------------------
