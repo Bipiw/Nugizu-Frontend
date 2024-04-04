@@ -48,7 +48,7 @@ foreach ($arrListing as $sn => $row) {
             case 'user_registered_initially_for':
                 $statusHtm = User::getUserTypeHtml($siteLangId, $row[$key]);
                 if (0 < $row['user_parent']) {
-                    $statusHtm = '<span class="badge badge-info">' . Labels::getLabel('LBL_SUB_USER', $siteLangId) . '</span>';;
+                    $statusHtm .= '<span class="badge badge-info">' . Labels::getLabel('LBL_SUB_USER', $siteLangId) . '</span>';;
                 }
                 $td->appendElement('plaintext', $tdAttr, $statusHtm, true);
                 break;
