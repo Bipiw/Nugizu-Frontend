@@ -547,4 +547,13 @@ class Shop extends MyAppModel
             FatApp::getDb()->query($query);
         } */
     }
+
+    public static function canAccessShippingPlugins(int $userId)
+    {
+        $shipByShop = Shop::getAttributesByUserId($userId, 'shop_ship_by_me', false);
+        if (1 > $shipByShop && 1 == FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            return false;
+        }
+        return true;
+    }
 }
