@@ -69,15 +69,18 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                         </li>
                         <li>
                             <span class="lable">
-                                <?php if (true === $primaryOrder) { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>',<?php echo OrderProduct::CHARGE_TYPE_TAX; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
-                                    </a>
-
+                                <?php if (true == $deliveryStaff) { ?>
+                                    <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
                                 <?php } else { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_TAX; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
-                                    </a>
+                                    <?php if (true === $primaryOrder) { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>',<?php echo OrderProduct::CHARGE_TYPE_TAX; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } else { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_TAX; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } ?>
                                 <?php } ?>
                             </span>
                             <span class="value"><?php echo CommonHelper::displayMoneyFormat($totalTax, true, false, true, false, true); ?></span>
@@ -107,14 +110,18 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                     <?php if (0 < $shippingCharges && true == $canViewShippingCharges) { ?>
                         <li>
                             <span class="lable">
-                                <?php if (true === $primaryOrder) { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
-                                    </a>
+                                <?php if (true == $deliveryStaff) { ?>
+                                    <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
                                 <?php } else { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
-                                    </a>
+                                    <?php if (true === $primaryOrder) { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } else { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } ?>
                                 <?php } ?>
                             </span>
                             <span class="value">
@@ -153,7 +160,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                                 <span class="lable"><?php echo Labels::getLabel('LBL_DELIVERY_BOY_FEE', $siteLangId) ?></span>
                                 <span class="value">
                                     <?php
-                                     echo CommonHelper::displayMoneyFormat($deliveryFee, true, false, true, false, true);
+                                    echo CommonHelper::displayMoneyFormat($deliveryFee, true, false, true, false, true);
                                     ?>
                                 </span>
                             </li>
