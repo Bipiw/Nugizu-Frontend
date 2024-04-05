@@ -188,7 +188,7 @@ class BuyerController extends BuyerBaseController
         $srch->joinPaymentMethod();
         $srch->joinSellerProducts();
         $srch->joinOrderUser();
-        //$srch->joinShippingUsers();
+        $srch->joinShippingUsers();
         $srch->addOrderProductCharges();
         $srch->joinShippingCharges();
         $srch->joinAddress();
@@ -371,7 +371,6 @@ class BuyerController extends BuyerBaseController
         $this->set('yesNoArr', applicationConstants::getYesNoArr($this->siteLangId));
         $this->set('shippingApiObj', $shippingApiObj);
         $this->set('orderColorClasses', $orderColorClasses);
-
         $urlParts = array($orderId, $opId);
         $this->set('urlParts', $urlParts);
         $print = ($print !== false);

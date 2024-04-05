@@ -1642,7 +1642,7 @@ class CheckoutController extends MyAppController
         $this->set('paymentMethod', $paymentMethod);
         $this->set('frm', $frm);
         /* Partial Payment is not allowed, Wallet + COD, So, disabling COD in case of Partial Payment Wallet Selected. [ */
-        if (isset($methodCode) && in_array(strtolower($methodCode), ['cashondelivery', 'payatstore'])) {
+        if (isset($methodCode) && in_array(strtolower($methodCode), ['cashondelivery'])) {
             if ($this->cartObj->hasDigitalProduct()) {
                 $str = Labels::getLabel('ERR_{COD}_IS_NOT_AVAILABLE_IF_YOUR_CART_HAS_ANY_DIGITAL_PRODUCT', $this->siteLangId);
                 $str = str_replace('{cod}', $paymentMethod['plugin_name'], $str);
