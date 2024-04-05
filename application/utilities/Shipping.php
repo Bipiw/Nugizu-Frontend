@@ -255,7 +255,6 @@ class Shipping
                     if (empty($arr)) {
                         continue;
                     }
-                    //$res[$arr['psbs_user_id']][$arr['shiprate_id']] = $arr;
                     $res[] = $arr;
                 }
             }
@@ -635,8 +634,8 @@ class Shipping
     private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr, $instantShipProd = false): bool
     {
         $counter = [];
-        $selProdShipRates = $this->selProdShipRates;
-        foreach ($selProdShipRates as $rateId => $rates) {
+
+        foreach ($this->selProdShipRates as $rateId => $rates) {
             if (!empty($this->systemRatesToFetchSelprodIds) && !in_array($rates['selprod_id'], $this->systemRatesToFetchSelprodIds)) {
                 continue;
             }

@@ -86,8 +86,13 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         }
 
                         $shippingCharges = [];
-                        if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'][$productInfo['psbs_user_id']])) {
-                            $shippingCharges = $shippedByItemArr[$shipLevel][$itemListShopId]['rates'][$productInfo['psbs_user_id']];
+                        if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'])) {
+                            foreach ($shippedByItemArr[$shipLevel][$itemListShopId]['rates'] as $shipRates) {
+                                if ($shipRates['shipprofile_user_id'] != $productInfo['psbs_user_id']) {
+                                    continue;
+                                }
+                                $shippingCharges[$shipRates['id']] = $shipRates;
+                            }
                         }
 
                         $data['rates']['data'] = [];
