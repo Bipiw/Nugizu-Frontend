@@ -243,7 +243,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCountsOfOrderedShopProducts();
         $srch->joinShippingCharges();
         $srch->joinShippingUsers();
-        $srch->joinShop();
+        $srch->joinShop($this->siteLangId);
         $srch->joinOrderShop(true);
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
@@ -333,11 +333,11 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             array(
                 'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'op_other_charges',
                 'totCombinedOrders as totOrders', 'op_selprod_id', 'op_selprod_title', 'op_product_name', 'op_id', 'op_unit_price',
-                'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_status_id', 'op_product_type',
+                'op_qty', 'op_selprod_options', 'op_brand_name', '  ', 'op_status_id', 'op_product_type',
                 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
-                'op_selprod_cancellation_age', 'order_payment_status',
+                'op_selprod_cancellation_age', 'order_payment_status','coalesce(shop_name, shop_identifier) as shop_name', 'shop_address_line_1', 'shop_address_line_2', 'shop_address_city',
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number'
             )
         );
