@@ -4,8 +4,8 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
     return (isset($arr['shiprate_condition_type']) && ShippingRate::CONDITION_TYPE_DISTANCE == $arr['shiprate_condition_type']);
 }));
 $shippingCharges = [];
-if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'])) {
-    $shippingCharges = $shippedByItemArr[$shipLevel][$itemListShopId]['rates'];
+if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'][$productInfo['psbs_user_id']])) {
+    $shippingCharges = $shippedByItemArr[$shipLevel][$itemListShopId]['rates'][$productInfo['psbs_user_id']];
 }
 $code = '';
 if (count($shippingCharges) > 0) {

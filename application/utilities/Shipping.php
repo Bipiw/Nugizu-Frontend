@@ -255,6 +255,7 @@ class Shipping
                     if (empty($arr)) {
                         continue;
                     }
+                    //$res[$arr['psbs_user_id']][$arr['shiprate_id']] = $arr;
                     $res[] = $arr;
                 }
             }
@@ -634,8 +635,8 @@ class Shipping
     private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr, $instantShipProd = false): bool
     {
         $counter = [];
-
-        foreach ($this->selProdShipRates as $rateId => $rates) {
+        $selProdShipRates = $this->selProdShipRates;
+        foreach ($selProdShipRates as $rateId => $rates) {
             if (!empty($this->systemRatesToFetchSelprodIds) && !in_array($rates['selprod_id'], $this->systemRatesToFetchSelprodIds)) {
                 continue;
             }
@@ -708,11 +709,11 @@ class Shipping
                 case self::LEVEL_SHOP:
                     $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['products'][$rates['selprod_id']] = $product;
                     $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['shipping_options'][$rates['shiprate_id']] = $rates;
-                    if (isset($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']]) && $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']] != null) {
-                        $this->setCost($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']], $shippingCost);
+                    if (isset($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']]) && $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shipprofile_user_id']][$rates['shiprate_id']] != null) {
+                        $this->setCost($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shipprofile_user_id']][$rates['shiprate_id']], $shippingCost);
                     }
-                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']] = $shippingCost;
-                    $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'], $prodCombinedWeight, $prodCombinedPrice);
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shipprofile_user_id']][$rates['shiprate_id']] = $shippingCost;
+                    $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shipprofile_user_id']], $prodCombinedWeight, $prodCombinedPrice);
 
                     break;
             }

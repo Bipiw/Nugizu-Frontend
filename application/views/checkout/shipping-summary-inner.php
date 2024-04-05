@@ -77,7 +77,7 @@
                             }
                             break;
                         case Shipping::LEVEL_SHOP:
-                            foreach ($items as $itemListShopId => $itemList) {
+                            foreach ($items as $itemListShopId => $itemList) {                                
                                 if (isset($itemList['products']) && !empty($itemList['products'])) {
                                     $productData = $itemList['products'];
                                     $productInfo = current($productData);
