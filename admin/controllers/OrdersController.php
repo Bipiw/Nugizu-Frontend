@@ -926,10 +926,11 @@ class OrdersController extends ListingBaseController
                 $srch->addCondition('op_status_id', 'NOT IN', [$status, FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)]);
             }
             $srch->doNotCalculateRecords();
+            $srch->addMultipleFields(['op_id', 'op_invoice_number']);
             $srch->doNotLimitRecords();
             $rs = $srch->getResultSet();
             while ($row = FatApp::getDb()->fetch($rs)) {
-                $dataArr[] = array('op_id' => $row['op_id']);
+                $dataArr[] = array('op_id' => $row['op_id'], 'op_invoice_number' => $row['op_invoice_number']);
             }
         } else {
             $dataArr[] = array('op_id' => $opId);
@@ -937,6 +938,13 @@ class OrdersController extends ListingBaseController
 
         foreach ($dataArr as $data) {
             $this->setOrderStatus($data['op_id']);
+            if (!empty($this->error) && isset($data['op_invoice_number'])) {
+                $this->error = $data['op_invoice_number'] . '-' . $this->error;
+            }
+        }
+
+        if (!empty($this->error) && isset($data['op_invoice_number'])) {
+            LibHelper::exitWithError($data['op_invoice_number'] . '-' . $this->error, true);
         }
 
         $this->set('msg', $this->str_update_record);
@@ -952,7 +960,8 @@ class OrdersController extends ListingBaseController
         $post = FatApp::getPostedData();
         $opId = FatUtility::int($opId);
         if (1 > $opId) {
-            LibHelper::exitWithError($this->str_invalid_request, true);
+            $this->error = $this->str_invalid_request;
+            return;
         }
 
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
@@ -967,7 +976,8 @@ class OrdersController extends ListingBaseController
         $oCancelRequestSrch->addCondition('ocrequest_status', '!=', OrderCancelRequest::CANCELLATION_REQUEST_STATUS_DECLINED);
         $oCancelRequestRs = $oCancelRequestSrch->getResultSet();
         if (FatApp::getDb()->fetch($oCancelRequestRs)) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_Cancel_request_is_submitted_for_this_order', $this->siteLangId), true);
+            $this->error = Labels::getLabel('ERR_Cancel_request_is_submitted_for_this_order', $this->siteLangId);
+            return;
         }
 
         $orderObj = new Orders();
@@ -987,7 +997,8 @@ class OrdersController extends ListingBaseController
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
 
         if (empty($orderDetail)) {
-            LibHelper::exitWithError($this->str_invalid_request, true);
+            $this->error = $this->str_invalid_request;
+            return;
         }
 
         $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
@@ -997,7 +1008,8 @@ class OrdersController extends ListingBaseController
         $shippingApiObj = $shippingObj->getShippingApiObj($shipBySellerId);
 
         if ($orderDetail['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY && $status ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && empty($shippingApiObj)) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId), true);
+            $this->error = Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId);
+            return;
         }
 
         if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
@@ -1016,7 +1028,8 @@ class OrdersController extends ListingBaseController
         }
         $post = $frm->getFormDataFromArray($post);
         if (!false === $post) {
-            LibHelper::exitWithError(current($frm->getValidationErrors()), true);
+            $this->error = current($frm->getValidationErrors());
+            return;
         }
 
         $restrictOrderStatusChange = array_merge(
@@ -1026,7 +1039,8 @@ class OrdersController extends ListingBaseController
         );
 
         if (!$orderDetail['optsu_user_id'] && ((!$shippingHanldedBySeller && in_array($post["op_status_id"], $restrictOrderStatusChange) && $orderDetail['op_product_type'] == Product::PRODUCT_TYPE_PHYSICAL) || $orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY)) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_ASSIGN_SHIPPING_USER', $this->siteLangId), true);
+            $this->error = Labels::getLabel('ERR_PLEASE_ASSIGN_SHIPPING_USER', $this->siteLangId);
+            return;
         }
 
         if (in_array($orderDetail["op_status_id"], $processingStatuses) && in_array($post["op_status_id"], $processingStatuses)) {
@@ -1051,7 +1065,8 @@ class OrdersController extends ListingBaseController
                         $updateData['opship_tracking_plugin_id'] = $activatedTrackPluginId;
                     }
                     if (!FatApp::getDb()->insertFromArray(OrderProductShipment::DB_TBL, $updateData, false, array(), $updateData)) {
-                        LibHelper::exitWithError(FatApp::getDb()->getError(), true);
+                        $this->error = FatApp::getDb()->getError();
+                        return;
                     }
                 } else {
                     if (0 < $activatedTrackPluginId && !$shippingApiObj->canFetchTrackingDetail()) {
@@ -1067,7 +1082,8 @@ class OrdersController extends ListingBaseController
                             ];
 
                             if (!FatApp::getDb()->insertFromArray(OrderProductShipment::DB_TBL, $updateData, false, array(), $updateData)) {
-                                LibHelper::exitWithError(FatApp::getDb()->getError(), true);
+                                $this->error = FatApp::getDb()->getError();
+                                return;
                             }
                         }
                     }
@@ -1076,10 +1092,12 @@ class OrdersController extends ListingBaseController
 
             $trackingNumber = FatApp::getPostedData("tracking_number", FatUtility::VAR_STRING, '');
             if (!$orderObj->addChildProductOrderHistory($opId, $orderDetail["order_language_id"], $post["op_status_id"], $post["comments"], $post["customer_notified"], $trackingNumber, 0, true, $trackingCourierCode, $opship_tracking_url)) {
-                LibHelper::exitWithError($this->str_invalid_request, true);
+                $this->error = $this->str_invalid_request;
+                return;
             }
         } else {
-            LibHelper::exitWithError($this->str_invalid_request, true);
+            $this->error = $this->str_invalid_request;
+            return;
         }
 
         if (isset($orderDetail['plugin_code']) && in_array(strtolower($orderDetail['plugin_code']), ['cashondelivery', 'payatstore']) && (FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS") == $post["op_status_id"] || FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS") == $post["op_status_id"]) && Orders::ORDER_PAYMENT_PAID != $orderDetail['order_payment_status']) {
@@ -1096,7 +1114,8 @@ class OrdersController extends ListingBaseController
                     $updateArray = array('order_payment_status' => Orders::ORDER_PAYMENT_PAID);
                     $whr = array('smt' => 'order_id = ?', 'vals' => array($orderDetail['order_id']));
                     if (!FatApp::getDb()->updateFromArray(Orders::DB_TBL, $updateArray, $whr)) {
-                        LibHelper::exitWithError(Labels::getLabel('ERR_Invalid_Access', $this->siteLangId), true);
+                        $this->error = Labels::getLabel('ERR_Invalid_Access', $this->siteLangId);
+                        return;
                     }
                 }
                 if (!empty($orderDetail['order_discount_coupon_code'])) {
@@ -1108,7 +1127,7 @@ class OrdersController extends ListingBaseController
                     if (!empty($couponData)) {
                         if (!FatApp::getDb()->insertFromArray(CouponHistory::DB_TBL, array('couponhistory_coupon_id' => $couponData['coupon_id'], 'couponhistory_order_id' => $orderDetail['order_id'], 'couponhistory_user_id' => $orderDetail['order_user_id'], 'couponhistory_amount' => $orderDetail['order_discount_total'], 'couponhistory_added_on' => $orderDetail['order_date_added']))) {
                             $this->error = FatApp::getDb()->getError();
-                            return false;
+                            return;
                         }
                     }
                     FatApp::getDb()->deleteRecords(DiscountCoupons::DB_TBL_COUPON_HOLD_PENDING_ORDER, array('smt' => 'ochold_order_id = ?', 'vals' => array($orderDetail['order_id'])));

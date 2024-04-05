@@ -472,7 +472,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             );
             $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
         }
-        $srch->addMultipleFields(['*','pm.plugin_code as opshipping_plugin_code']);
+        $srch->addMultipleFields(['*', 'pm.plugin_code as opshipping_plugin_code']);
         $childOrderDetail = FatApp::getDb()->fetchAll($srch->getResultSet(), 'op_id');
 
         if (empty($childOrderDetail) || 1 > count($childOrderDetail)) {
@@ -777,10 +777,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
-            $srch->addMultipleFields(['op_id']);
+            $srch->addMultipleFields(['op_id', 'op_invoice_number']);
             $rs = $srch->getResultSet();
             while ($row = FatApp::getDb()->fetch($rs)) {
-                $dataArr[] = array('op_id' => $row['op_id']);
+                $dataArr[] = array('op_id' => $row['op_id'], 'op_invoice_number' => $row['op_invoice_number']);
             }
         } else {
             $dataArr[] = array('op_id' => $op_id);
@@ -788,6 +788,13 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         foreach ($dataArr as $data) {
             $this->setOrderStatus($data['op_id']);
+            if (!empty($this->error) && isset($data['op_invoice_number'])) {
+                $this->error = $data['op_invoice_number'] . '-' . $this->error;
+            }
+        }
+
+        if (!empty($this->error)) {
+            FatUtility::dieJsonError($this->error);
         }
 
         if (true === MOBILE_APP_API_CALL) {
@@ -804,7 +811,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $post = FatApp::getPostedData();
 
         if (1 > $opId) {
-            FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
+            $this->error = Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId);
+            return;
         }
 
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
@@ -818,7 +826,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $oldStatus = OrderProduct::getAttributesById($opId, 'op_status_id');
         if ($status == $oldStatus) {
             $msg = current(OrderStatus::getAttributesByLangId($this->siteLangId, $status, ['COALESCE(orderstatus_name, orderstatus_identifier) as orderstatus_name'], applicationConstants::JOIN_RIGHT));
-            FatUtility::dieJsonError(sprintf(Labels::getLabel('MSG_ALREADY_%S', $this->siteLangId), $msg));
+            $this->error = sprintf(Labels::getLabel('MSG_ALREADY_%S', $this->siteLangId), $msg);
+            return;
         }
 
         $oCancelRequestSrch = new OrderCancelRequestSearch();
@@ -828,7 +837,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $oCancelRequestSrch->addCondition('ocrequest_status', '!=', OrderCancelRequest::CANCELLATION_REQUEST_STATUS_DECLINED);
         $oCancelRequestRs = $oCancelRequestSrch->getResultSet();
         if (FatApp::getDb()->fetch($oCancelRequestRs)) {
-            FatUtility::dieJsonError(Labels::getLabel('ERR_CANCEL_REQUEST_IS_SUBMITTED_FOR_THIS_ORDER', $this->siteLangId));
+            $this->error = Labels::getLabel('ERR_CANCEL_REQUEST_IS_SUBMITTED_FOR_THIS_ORDER', $this->siteLangId);
+            return;
         }
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
@@ -847,16 +857,19 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($orderDetail)) {
-            FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
+            $this->error = Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId);
+            return;
         }
 
         $activatedTrackPlugin = (new Plugin())->getDefaultPluginData(Plugin::TYPE_SHIPMENT_TRACKING, ['plugin_id', 'plugin_code']);
         if ($orderDetail['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY && $status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && false === $activatedTrackPlugin) {
-            FatUtility::dieJsonError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId));
+            $this->error = Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId);
+            return;
         }
 
         if ($orderDetail["op_status_id"] != $post['op_status_id'] && $orderDetail['ocrequest_status'] != '' && $orderDetail['ocrequest_status'] == OrderCancelRequest::CANCELLATION_REQUEST_STATUS_PENDING) {
-            FatUtility::dieJsonError(Labels::getLabel('ERR_BUYER_ORDER_CANCELLATION_REQUEST_IS_PENDING', $this->siteLangId));
+            $this->error = Labels::getLabel('ERR_BUYER_ORDER_CANCELLATION_REQUEST_IS_PENDING', $this->siteLangId);
+            return;
         }
 
         $orderObj = new Orders();
@@ -870,7 +883,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $post = $frm->getFormDataFromArray($post);
 
         if (false == $post) {
-            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+            $this->error = current($frm->getValidationErrors());
+            return;
         }
 
         if (in_array($post["op_status_id"], $processingStatuses)) {
@@ -895,7 +909,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                         $updateData['opship_tracking_plugin_id'] = $activatedTrackPluginId;
                     }
                     if (!FatApp::getDb()->insertFromArray(OrderProductShipment::DB_TBL, $updateData, false, array(), $updateData)) {
-                        LibHelper::dieJsonError(FatApp::getDb()->getError());
+                        $this->error = FatApp::getDb()->getError();
+                        return;
                     }
                 } else {
                     $shippingHanldedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
@@ -913,7 +928,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                                 "opship_tracking_plugin_id" => $activatedTrackPluginId,
                             ];
                             if (!FatApp::getDb()->insertFromArray(OrderProductShipment::DB_TBL, $updateData, false, array(), $updateData)) {
-                                LibHelper::dieJsonError(FatApp::getDb()->getError());
+                                $this->error = FatApp::getDb()->getError();
                             }
                         }
                     }
@@ -922,10 +937,12 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
             $trackingNumber = FatApp::getPostedData("tracking_number", FatUtility::VAR_STRING, '');
             if (!$orderObj->addChildProductOrderHistory($opId, $orderDetail["order_language_id"], $post["op_status_id"], $post["comments"], $post["customer_notified"], $trackingNumber, 0, true, $trackingCourierCode, $opship_tracking_url)) {
-                FatUtility::dieJsonError($orderObj->getError());
+                $this->error = $orderObj->getError();
+                return;
             }
         } else {
-            FatUtility::dieJsonError(Labels::getLabel('ERR_ERROR_INVALID_REQUEST', $this->siteLangId));
+            $this->error = Labels::getLabel('ERR_ERROR_INVALID_REQUEST', $this->siteLangId);
+            return;
         }
 
         if (isset($orderDetail['plugin_code']) && in_array(strtolower($orderDetail['plugin_code']), ['cashondelivery', 'payatstore']) && (FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS") == $post["op_status_id"] || FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS") == $post["op_status_id"]) && Orders::ORDER_PAYMENT_PAID != $orderDetail['order_payment_status']) {
@@ -941,7 +958,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 $updateArray = array('order_payment_status' => Orders::ORDER_PAYMENT_PAID);
                 $whr = array('smt' => 'order_id = ?', 'vals' => array($orderDetail['order_id']));
                 if (!FatApp::getDb()->updateFromArray(Orders::DB_TBL, $updateArray, $whr)) {
-                    FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
+                    $this->error = Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId);
+                    return;
                 }
             }
 
@@ -952,7 +970,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 $couponData = FatApp::getDb()->fetch($srch->getResultSet());
                 if (!empty($couponData)) {
                     if (!FatApp::getDb()->insertFromArray(CouponHistory::DB_TBL, array('couponhistory_coupon_id' => $couponData['coupon_id'], 'couponhistory_order_id' => $orderDetail['order_id'], 'couponhistory_user_id' => $orderDetail['order_user_id'], 'couponhistory_amount' => $orderDetail['order_discount_total'], 'couponhistory_added_on' => $orderDetail['order_date_added']))) {
-                        FatUtility::dieJsonError(FatApp::getDb()->getError());
+                        $this->error = FatApp::getDb()->getError();
+                        return;
                     }
                 }
                 FatApp::getDb()->deleteRecords(DiscountCoupons::DB_TBL_COUPON_HOLD_PENDING_ORDER, array('smt' => 'ochold_order_id = ?', 'vals' => array($orderDetail['order_id'])));
