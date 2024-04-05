@@ -172,7 +172,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
                 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'orderstatus_id', 'os_invoice_number',
-                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng', 'opshipping_date', 'opshipping_time_slot_from', 'opshipping_time_slot_to', 'op_shipped_date'
+                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng', 'opshipping_date', 'opshipping_time_slot_from', 'opshipping_time_slot_to'
             )
         );
         /* 
