@@ -34,9 +34,13 @@
         if (!$(frm).validate()) { return; }
         $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
-            $('.navTabsJs .active').click();
             fcom.removeLoader();
+            $('.navTabsJs .active').click(); 
+            $('.itemSummaryJs').prepend(fcom.getLoader());
             fcom.displaySuccessMessage(t.msg);
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
         });
     };
 

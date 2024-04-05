@@ -247,4 +247,25 @@ class OrdersController extends SellerBaseController
         $this->set('recordId', $recordId);
         $this->set('postedData', FatApp::getPostedData());
     }
+
+    public function getBreadcrumbNodes($action)
+    {
+        if (FatUtility::isAjaxCall()) {
+            return;
+        }
+
+        $className = get_class($this);
+        $arr = explode('-', FatUtility::camel2dashed($className));
+        array_pop($arr);
+        $className = ucwords(implode('_', $arr));
+
+        if ($action == 'view') {
+            $this->nodes[] = array('title' => Labels::getLabel('LBL_SALES'), 'href' => UrlHelper::generateUrl("Seller", "sales"));
+            $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
+        } else {
+            $action = str_replace('-', '_', FatUtility::camel2dashed($action));
+            $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
+        }
+        return $this->nodes;
+    }
 }
