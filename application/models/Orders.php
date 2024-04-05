@@ -2152,7 +2152,7 @@ class Orders extends MyAppModel
             /* ] */
 
             /* Add Commission/fees to the delivery user [*/
-            if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && 0 < $childOrderInfo['optsu_user_id']) {
                 $srch = new OrderProductSearch(0, true, true);
                 $srch->addCondition('order_payment_status', '!=', Orders::ORDER_PAYMENT_CANCELLED);
                 $srch->addCondition('op.op_status_id', 'NOT in', $this->getVendorOrderPaymentCreditedStatuses());
