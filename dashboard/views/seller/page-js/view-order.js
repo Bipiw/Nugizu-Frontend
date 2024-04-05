@@ -44,9 +44,9 @@ $(document).ready(function () {
         });
     };
 
-    updateShippingUser = function (frm) { 
+    updateShippingUser = function (frm) {
         var data = fcom.frmData(frm);
-        if (!$(frm).validate()) return;       
+        if (!$(frm).validate()) return;
         fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
             fcom.removeLoader();
             fcom.displaySuccessMessage(t.msg);
@@ -74,27 +74,11 @@ $(document).ready(function () {
                 return;
             }
 
-            var form = "form.markAsShipped-js";
-            if (0 < $(form).length) {
-                $(form + " .status-js").val(orderShippedStatus).change();
-                $(form + " .notifyCustomer-js").val(1);
-                $(form + " #shippedByPluginJs").val(1);
-                $(form + " input[name='tracking_number']").val(t.tracking_number);
-                canShipByPlugin = 0;
-                if ('' != t.tracking_number) {
-                    $(form + ' .manualShippingJs').attr('data-fatreq', '{"required":false}');
-                }
-                if (orderShippedStatus == $(form + " .status-js").val()) {
-                    console.log("Updating local shipment status.");
-                    fcom.displayProcessing();
-                    setTimeout(() => {
-                        updateStatus($(form)[0]);
-                    }, 1000);
-                }
-            } else {
-                console.error("'form.markAsShipped-js' Form Not Found");
-                window.location.reload();
-            }
+            data = 'op_status_id=' + orderShippedStatus + '&op_id=' + opId + '&shipped_by_plugin=1&customer_notified=1&tracking_number=' + t.tracking_number;
+
+            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {
+                setTimeout("pageRedirect(" + opId + ")", 1000);
+            });
         });
     }
     /* ShippingServices */
@@ -286,7 +270,7 @@ $(document).ready(function () {
 
     updateShippingUser = function (frm) {
         var data = fcom.frmData(frm);
-        if (!$(frm).validate()) {return;}
+        if (!$(frm).validate()) { return; }
         $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
             $('.navTabsJs .active').click();

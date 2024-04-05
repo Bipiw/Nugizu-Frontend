@@ -608,6 +608,9 @@ $plugin = new Plugin();
             </button>
             <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-plugins" aria-labelledby="" data-parent="#dashboard-menu">
                 <?php foreach (SellerPlugin::getAllowedTypeArr($siteLangId) as $type => $name) {
+                    if (SellerPlugin::TYPE_SHIPPING_SERVICES == $type && false == Shop::canAccessShippingPlugins(UserAuthentication::getLoggedUserId())) {
+                        continue;
+                    }
                     $canUseShippingApi = Shipping::canUseShippingApi(UserAuthentication::getLoggedUserId(0));
                     if (false === $canUseShippingApi && Plugin::TYPE_SHIPPING_SERVICES == $type) {
                         continue;
