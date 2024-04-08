@@ -503,8 +503,8 @@ class SellerController extends SellerBaseController
             $opTimeLineStatus[] = $orderDetail['orderstatus_id'];
             $opTimeLineStatus = array_diff($opTimeLineStatus, [FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS")]);
         }
-        $orderProductStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $opTimeLineStatus);
 
+        $orderProductStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $opTimeLineStatus);
         $orderTimeLine = [];
         $currentStatus = Orders::ORDER_PAYMENT_PENDING == $orderDetail['order_payment_status'] ? Orders::ORDER_PAYMENT_PENDING : FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS");
         $highlightEnabled = [];
@@ -6297,7 +6297,7 @@ class SellerController extends SellerBaseController
         $opFulfillmentType = $opRow["opshipping_fulfillment_type"];
         if ($opFulfillmentType == Shipping::FULFILMENT_PICKUP) {
             $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
-        } else {
+        } else if ($opFulfillmentType != Shipping::FULFILMENT_INSTANT_DELIVERY) {
             $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
         }
         $displayForm = (in_array($opRow['op_status_id'], $this->processingStatuses));
