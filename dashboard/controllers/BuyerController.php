@@ -2745,8 +2745,9 @@ class BuyerController extends BuyerBaseController
             $product = $this->getProductDetail($selprod_id);
             if (!$product) {
                 $notAvailable++;
+            } else {
+                $cartObj->add($selprod_id, $quantity);
             }
-            $cartObj->add($selprod_id, $quantity);
         }
 
         if ($outOfStock) {
