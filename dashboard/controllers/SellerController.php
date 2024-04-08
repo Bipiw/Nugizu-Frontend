@@ -4043,12 +4043,16 @@ class SellerController extends SellerBaseController
                 $manualFld->requirements()->addOnChangerequirementUpdate(applicationConstants::NO, 'eq', 'oshistory_courier', $trackCarrierFldUnReqObj);
             }
         }
-        if (1 > $updateToAll) {
-            $fld = $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_TO_ALL', $this->siteLangId), 'updateToAll', 1, array(), false, 0);
-            HtmlHelper::configureSwitchForCheckbox($fld);
-        } else {
-            $frm->addHiddenField('', 'updateToAll', $updateToAll);
+
+        if (Shipping::FULFILMENT_INSTANT_DELIVERY == $orderData['opshipping_fulfillment_type']) {
+            if (1 > $updateToAll) {
+                $fld = $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_TO_ALL', $this->siteLangId), 'updateToAll', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+            } else {
+                $frm->addHiddenField('', 'updateToAll', $updateToAll);
+            }
         }
+
         $frm->addHiddenField('', 'shipped_by_plugin', 0, ['id' => 'shippedByPluginJs']);
         $frm->addHiddenField('', 'op_id', 0);
         $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SAVE_CHANGES', $this->siteLangId));
