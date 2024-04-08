@@ -19,7 +19,6 @@ foreach ($arr as $childOrder) {
 $discount = true === $primaryOrder ? abs(CommonHelper::orderProductAmount($childOrderDetail, 'DISCOUNT')) : $orderDetail['order_discount_total'];
 $volDiscount = true === $primaryOrder ? abs(CommonHelper::orderProductAmount($childOrderDetail, 'VOLUME_DISCOUNT')) : $orderDetail['order_volume_discount_total'];
 $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
-
 ?>
 <div class="col-md-4">
     <div class="ml-md-4">
@@ -43,7 +42,8 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             </span>
                         </li>
                     <?php } ?>
-                    <?php if (!$isSellerDashboardView && $childOrderDetail['op_tax_after_discount']) {
+                    <?php 
+                    if (!$isSellerDashboardView && true === $primaryOrder && $childOrderDetail['op_tax_after_discount']) {
                         if (0 < $discount) { ?>
                             <li class="discounted">
                                 <span class="lable"><?php echo Labels::getLabel('LBL_Discount', $siteLangId) ?></span>
@@ -87,7 +87,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             <span class="value"><?php echo CommonHelper::displayMoneyFormat($totalTax, true, false, true, false, true); ?></span>
                         </li>
                     <?php } ?>
-                    <?php if (!$isSellerDashboardView && !$childOrder['op_tax_after_discount']) {
+                    <?php if (!$isSellerDashboardView && true === $primaryOrder && !$childOrderDetail['op_tax_after_discount']) {
                         if (0 < $discount) {
                     ?>
                             <li class="discounted">
