@@ -1195,7 +1195,7 @@ class Product extends MyAppModel
         $selProdSellerId = FatUtility::int($selProdSellerId);
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-            $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);            
+            $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);
             return ($shopInfo['shop_ship_by_me']) ? true : false;
             /*  if (isset($shopInfo['shop_fulfillment_type']) && $shopInfo['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
                 if ($shopInfo['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
@@ -1847,18 +1847,18 @@ END,   special_price_found ) as special_price_found'
         return $srch->recordCount();
     }
 
-    public static function isShippedBySeller($selprodUserId = 0, $productSellerId = 0, $shippedBySellerId = false)
+    public static function getShippedByUserId($selprodUserId = 0, $productSellerId = 0, $shippedBySellerId = 0): int
     {
         $productSellerId = FatUtility::int($productSellerId);
         $selprodUserId = FatUtility::int($selprodUserId);
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-            return false;
+            return 0;
         }
 
         if (0 < $productSellerId && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             $sellerId = (0 < $productSellerId) ? $productSellerId : $shippedBySellerId;
             $shopInfo = Shop::getAttributesByUserId($sellerId, ['shop_ship_by_me']);
-            return ($shopInfo['shop_ship_by_me']) ? true : false;
+            return ($shopInfo['shop_ship_by_me']) ? $sellerId : 0;
         }
 
         if ($productSellerId > 0 && $selprodUserId == $productSellerId) {
@@ -1870,7 +1870,7 @@ END,   special_price_found ) as special_price_found'
                 return $shippedBySellerId;
             }
         }
-        return false;
+        return 0;
     }
 
     public static function updateMinPrices($productId = 0, $shopId = 0, $brandId = 0, $countryId = 0, $stateId = 0)
