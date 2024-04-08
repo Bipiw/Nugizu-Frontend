@@ -729,7 +729,7 @@ class CheckoutController extends MyAppController
                 'mshipapi_is_seller_plugin' => $shipInfo['is_seller_plugin'],
                 'mshipapi_cost' => $shipProducts[$cartval['selprod_id']]['cost'],
                 'mshipapi_condition_type' => $shipInfo['shiprate_condition_type'],
-                'shipped_by_seller' => Product::isShippedBySeller($cartval['selprod_user_id'], $prodsData[$cartval['selprod_id']]['product_seller_id'], $prodsData[$cartval['selprod_id']]['shippedBySellerId']),
+                'shipped_by_seller' => Product::getShippedByUserId($cartval['selprod_user_id'], $prodsData[$cartval['selprod_id']]['product_seller_id'], $prodsData[$cartval['selprod_id']]['shippedBySellerId']),
                 'mshipapi_level' => $shipInfo['shipping_level']
             );
         }
@@ -2290,7 +2290,7 @@ class CheckoutController extends MyAppController
                     /* ] */
                     $pickupAddressArr[$cartval['selprod_id']] = array(
                         'selprod_id' => $cartval['selprod_id'],
-                        'shipped_by_seller' => Product::isShippedBySeller($cartval['selprod_user_id'], $productInfo['product_seller_id'], $productInfo['shippedBySellerId']),
+                        'shipped_by_seller' => Product::getShippedByUserId($cartval['selprod_user_id'], $productInfo['product_seller_id'], $productInfo['shippedBySellerId']),
                         'time_slot_addr_id' => $slotData['tslot_record_id'],
                         'time_slot_id' => $slotData['tslot_id'],
                         'time_slot_type' => $slotData['tslot_type'],
