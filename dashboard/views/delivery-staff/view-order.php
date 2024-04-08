@@ -4,8 +4,10 @@ $canReturnRefund = true;
 $canReviewOrders = false;
 $canSubmitFeedback = false;
 $selProdTotalSpecialPrice = 0;
+$canChangeStatus = false;
 $validOpId = 0;
 if (true == $primaryOrder) {
+    $canChangeStatus = ($childOrderDetail['op_status_id'] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
     if ($childOrderDetail['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
         $canCancelOrder = (in_array($childOrderDetail["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses(true)));
         $canReturnRefund = (in_array($childOrderDetail["op_status_id"], (array) Orders::getBuyerAllowedOrderReturnStatuses(true)));
@@ -42,6 +44,8 @@ if (true == $primaryOrder) {
         }
     }
     $totalSaving = $selProdTotalSpecialPrice + $firstOrderInfo['order_discount_total'] + $firstOrderInfo['order_volume_discount_total'];
+
+    $canChangeStatus = ($firstOrderInfo['op_status_id'] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
 }
 
 $opshippingDate = $timeSlotFrom = $timeSlotTo = "";
@@ -62,22 +66,22 @@ if (!$print) {
             'siteLangId' => $siteLangId,
             'headingBackButton' => [
                 'href' => UrlHelper::generateUrl('DeliveryStaff', 'Orders'),
-            ],
-            'otherButtons' => [
-                [
-                    'attr' => [
-                        'href' => 'javascript:void(0);',
-                        'onclick' => 'getOrderCommentForm(' . $orderId . ',' . $validOpId . ')',
-                        'title' => Labels::getLabel('LBL_UPDATE_STATUS_FOR_ALL_ORDERS', $siteLangId)
-                    ],
-                    'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories">
-                                    </use>
-                                </svg>',
-                    'label' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
-                ]
             ]
         ];
+        if ($canChangeStatus) {
+            $data['otherButtons'][] = [
+                'attr' => [
+                    'href' => 'javascript:void(0);',
+                    'onclick' => 'getOrderCommentForm(' . $orderId . ',' . $validOpId . ')',
+                    'title' => Labels::getLabel('LBL_UPDATE_STATUS_FOR_ALL_ORDERS', $siteLangId)
+                ],
+                'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories">
+                                </use>
+                            </svg>',
+                'label' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)
+            ];
+        }
         $this->includeTemplate('_partial/header/content-header.php', $data, false);
     } ?>
     <div class="content-body">
