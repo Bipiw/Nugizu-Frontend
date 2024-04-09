@@ -7,6 +7,7 @@ $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderD
 $cartTotal = $shippingCharges = $totalTax = $selProdTotalSpecialPrice = 0;
 $taxableAmount = 0;
 $deliveryStaff = $deliveryStaff ?? false;
+$shippingUserDetail = $childOrderDetail['shippingUserDetail'] ?? [];
 foreach ($arr as $childOrder) {
     $selProdTotalSpecialPrice += $childOrder['op_special_price'] * $childOrder["op_qty"];
     $cartTotal = $cartTotal + CommonHelper::orderProductAmount($childOrder, 'cart_total');
@@ -18,7 +19,6 @@ foreach ($arr as $childOrder) {
 $discount = true === $primaryOrder ? abs(CommonHelper::orderProductAmount($childOrderDetail, 'DISCOUNT')) : $orderDetail['order_discount_total'];
 $volDiscount = true === $primaryOrder ? abs(CommonHelper::orderProductAmount($childOrderDetail, 'VOLUME_DISCOUNT')) : $orderDetail['order_volume_discount_total'];
 $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
-
 ?>
 <div class="col-md-4">
     <div class="ml-md-4">
@@ -42,7 +42,8 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             </span>
                         </li>
                     <?php } ?>
-                    <?php if (!$isSellerDashboardView && $childOrder['op_tax_after_discount']) {
+                    <?php 
+                    if (!$isSellerDashboardView && true === $primaryOrder && $childOrderDetail['op_tax_after_discount']) {
                         if (0 < $discount) { ?>
                             <li class="discounted">
                                 <span class="lable"><?php echo Labels::getLabel('LBL_Discount', $siteLangId) ?></span>
@@ -86,7 +87,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             <span class="value"><?php echo CommonHelper::displayMoneyFormat($totalTax, true, false, true, false, true); ?></span>
                         </li>
                     <?php } ?>
-                    <?php if (!$isSellerDashboardView && !$childOrder['op_tax_after_discount']) {
+                    <?php if (!$isSellerDashboardView && true === $primaryOrder && !$childOrderDetail['op_tax_after_discount']) {
                         if (0 < $discount) {
                     ?>
                             <li class="discounted">
@@ -219,7 +220,6 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                         ?>
                     </div>
                 </div>
-
             </div>
         <?php } ?>
         <?php if ($primaryOrder && !empty($orderDetail['pickupAddress'])) { ?>
@@ -376,49 +376,73 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                 </div>
             </div>
         <?php } ?>
-        <?php if (!empty($orderDetail['payments'])) { ?>
+
+        <?php if (!empty($shippingUserDetail)) { ?>
             <div class="order-block">
-                <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block6" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_Payment_History', $siteLangId); ?>:
+                <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block-shippping-user" aria-expanded="false" aria-controls="order-block3">
+                    <?php echo Labels::getLabel('LBL_DELIVERY_USER', $siteLangId); ?>:
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
-                <div class="collapse" id="order-block6">
+                <div class="collapse" id="order-block-shippping-user">
                     <div class="order-block-data">
-
-                        <?php foreach ($orderDetail['payments'] as $i => $row) { ?>
-                            <ul class="list-stats">
-                                <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_Date_Added', $siteLangId); ?></span>
-                                    <span class="value"><?php echo FatDate::format($row['opayment_date']); ?></span>
-                                </li>
-                                <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_Txn_Id', $siteLangId); ?></span>
-                                    <span class="value"><?php echo $row['opayment_gateway_txn_id']; ?></span>
-                                </li>
-                                <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_Payment_Method', $siteLangId); ?></span>
-                                    <span class="value"><?php echo $row['opayment_method']; ?></span>
-                                </li>
-                                <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_Amount', $siteLangId); ?></span>
-                                    <span class="value"><?php echo CommonHelper::displayMoneyFormat($row['opayment_amount'], true, false, true, false, true); ?></span>
-                                </li>
-                                <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_Comments', $siteLangId); ?></span>
-                                    <span class="value"><?php echo nl2br($row['opayment_comments']); ?></span>
-                                </li>
-                                <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_STATUS', $siteLangId); ?></span>
-                                    <span class="value"><?php echo $orderStatusArr[$row['opayment_txn_status']]; ?></span>
-                                </li>
-                            </ul>
-                            <?php if (isset($orderDetail['payments'][$i + 1])) { ?>
-                                <hr class="link-dotted">
-                            <?php } ?>
-                        <?php } ?>
+                        <ul class="list-stats list-stats-double">
+                            <li class="list-stats-item">
+                                <span class="label"><?php echo Labels::getLabel('LBL_NAME', $siteLangId); ?> </span>
+                                <span class="value"><?php echo $shippingUserDetail['user_name']; ?></span>
+                            </li>
+                            <li class="list-stats-item">
+                                <span class="label"><?php echo Labels::getLabel('LBL_PHONE', $siteLangId); ?> </span>
+                                <span class="value"><?php echo ValidateElement::formatDialCode($shippingUserDetail['user_phone_dcode']) . $shippingUserDetail['user_phone']; ?></span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
+            <?php } ?>
+
+
+            <?php if (!empty($orderDetail['payments'])) { ?>
+                <div class="order-block">
+                    <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block6" aria-expanded="false" aria-controls="order-block3">
+                        <?php echo Labels::getLabel('LBL_Payment_History', $siteLangId); ?>:
+                        <i class="dropdown-toggle-custom-arrow"></i>
+                    </h4>
+                    <div class="collapse" id="order-block6">
+                        <div class="order-block-data">
+
+                            <?php foreach ($orderDetail['payments'] as $i => $row) { ?>
+                                <ul class="list-stats">
+                                    <li class="list-stats-item">
+                                        <span class="lable"><?php echo Labels::getLabel('LBL_Date_Added', $siteLangId); ?></span>
+                                        <span class="value"><?php echo FatDate::format($row['opayment_date']); ?></span>
+                                    </li>
+                                    <li class="list-stats-item">
+                                        <span class="lable"><?php echo Labels::getLabel('LBL_Txn_Id', $siteLangId); ?></span>
+                                        <span class="value"><?php echo $row['opayment_gateway_txn_id']; ?></span>
+                                    </li>
+                                    <li class="list-stats-item">
+                                        <span class="lable"><?php echo Labels::getLabel('LBL_Payment_Method', $siteLangId); ?></span>
+                                        <span class="value"><?php echo $row['opayment_method']; ?></span>
+                                    </li>
+                                    <li class="list-stats-item">
+                                        <span class="lable"><?php echo Labels::getLabel('LBL_Amount', $siteLangId); ?></span>
+                                        <span class="value"><?php echo CommonHelper::displayMoneyFormat($row['opayment_amount'], true, false, true, false, true); ?></span>
+                                    </li>
+                                    <li class="list-stats-item">
+                                        <span class="lable"><?php echo Labels::getLabel('LBL_Comments', $siteLangId); ?></span>
+                                        <span class="value"><?php echo nl2br($row['opayment_comments']); ?></span>
+                                    </li>
+                                    <li class="list-stats-item">
+                                        <span class="lable"><?php echo Labels::getLabel('LBL_STATUS', $siteLangId); ?></span>
+                                        <span class="value"><?php echo $orderStatusArr[$row['opayment_txn_status']]; ?></span>
+                                    </li>
+                                </ul>
+                                <?php if (isset($orderDetail['payments'][$i + 1])) { ?>
+                                    <hr class="link-dotted">
+                                <?php } ?>
+                            <?php } ?>
+                        </div>
+                    </div>
+                </div>
+            <?php } ?>
             </div>
-        <?php } ?>
     </div>
-</div>

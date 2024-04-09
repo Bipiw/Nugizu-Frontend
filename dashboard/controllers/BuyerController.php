@@ -238,7 +238,12 @@ class BuyerController extends BuyerBaseController
 
             $opChargesLog = new OrderProductChargeLog($op_id);
             $childOrderDetail[$op_id]['taxOptions'] = $opChargesLog->getData($this->siteLangId);
+
+            if (isset($val['optsu_user_id']) && !empty($val['optsu_user_id'])) {
+                $childOrderDetail[$op_id]['shippingUserDetail'] = User::getAttributesById($val['optsu_user_id'], ['user_name', 'user_phone', 'user_phone_dcode']);
+            }
         }
+        // CommonHelper::printArray($childOrderDetail);
 
         $shippingApiObj = NULL;
         if ($opId > 0) {
@@ -298,7 +303,7 @@ class BuyerController extends BuyerBaseController
 
             if ($childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
                 $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
-            } else if ($childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY){
+            } else if ($childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
             }
 
@@ -1225,7 +1230,7 @@ class BuyerController extends BuyerBaseController
             $this->set('msg', $msg);
             $this->_template->render();
         }
-        
+
         FatUtility::dieJsonSuccess($msg);
         //$this->_template->render( false, false, 'json-success.php' );
     }
