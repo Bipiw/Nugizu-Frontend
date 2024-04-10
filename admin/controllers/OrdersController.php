@@ -486,8 +486,8 @@ class OrdersController extends ListingBaseController
             if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
                 if (false == User::canAcceptCODOrder($post['optsu_user_id'], $totalOrderAmountOfShopOrder)) {
                     $requiredLimit = $totalOrderAmountOfShopOrder - FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
-                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_WALLENT_AMOUNT_{WALLET_LIMT}', $this->siteLangId);
-                    $str = CommonHelper::replaceStringData($str, ['{WALLET_LIMT}' => $requiredLimit]);
+                    $str = Labels::getLabel('ERR_PLEASE_MAINTAIN_WALLENT_AMOUNT_{WALLET-LIMIT}', $this->siteLangId);
+                    $str = CommonHelper::replaceStringData($str, ['{WALLET-LIMIT}' => $requiredLimit]);
                     LibHelper::exitWithError($str, true);
                 }
             }

@@ -266,10 +266,10 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinPaymentMethod();
 
         $op_status_id = FatApp::getPostedData('status', null, $orderStatusId);
-        if (in_array($op_status_id, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")))) {
+        if (in_array($op_status_id, unserialize(FatApp::getConfig("CONF_DELIVERY_USER_ORDER_STATUS")))) {
             $srch->addStatusCondition($op_status_id, ($op_status_id == FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS")));
         } else {
-            $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")), ($op_status_id == FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS")));
+            $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_DELIVERY_USER_ORDER_STATUS")), ($op_status_id == FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS")));
         }
 
         return $srch;
@@ -324,7 +324,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 $srch->addDirectCondition("(op_status_id >=  " . FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0) . " and op_status_id != " . FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0) . ")");
             }
         }
-
+       
         $srch->addFld('order_id');
         $this->setRecordCount(clone $srch, $pagesize, $page, $post, true);
         $srch->doNotCalculateRecords();

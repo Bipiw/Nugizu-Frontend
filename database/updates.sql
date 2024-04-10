@@ -167,3 +167,4 @@ ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 ALTER TABLE `tbl_orders_status` CHANGE `orderstatus_color_class` `orderstatus_color_class` TINYINT NULL DEFAULT '0' COMMENT 'Defined in applicationConstant';
 update `tbl_orders_status` set orderstatus_color_class = 0 WHERE orderstatus_color_class is null;
 -- -------------TV-10.0.0.20230404------------------------------
+UPDATE `tbl_configurations` SET `conf_val` = 'a:5:{i:0;s:1:\"5\";i:1;s:1:\"6\";i:2;s:1:\"7\";i:3;s:1:\"8\";i:4;s:1:\"9\";}' WHERE `tbl_configurations`.`conf_name` = 'CONF_DELIVERY_USER_ORDER_STATUS';
