@@ -1484,7 +1484,7 @@ class ProductsController extends ListingBaseController
         $shippingObj = new Shipping($userId);
         $shipProfileArr = [];
         $showShippingProfile = 1;
-        if ($shippingObj->getShippingApiObj($userId)) {
+        if ($shippingObj->getShippingApiObj($userId) && !FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
             $showShippingProfile = 0;
             if (1 === FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && 1 == FatApp::getConfig('CONF_MANUAL_SHIPPING_RATES_ADMIN', FatUtility::VAR_INT, 0)) {
                 $showShippingProfile = 1;
@@ -1494,7 +1494,6 @@ class ProductsController extends ListingBaseController
                 $showShippingProfile = 1;
             }
         }
-
         $fulfillmentType = -1;
         if ($userId && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $fulfillmentType = Shop::getAttributesByUserId($userId, 'shop_fulfillment_type');
@@ -1514,7 +1513,7 @@ class ProductsController extends ListingBaseController
             $shipProfileArr =  ShippingProfile::getProfileArr($langId, $product_seller_id, true, true);
         }
 
-        FatUtility::dieJsonSuccess(['shipProfileArr' => ['0' => Labels::getLabel('FRM_SELECT', $langId)] + $shipProfileArr , 'showShippingProfile' => $showShippingProfile, 'fullfilmentOptions' => $fullfilmentOptions]);
+        FatUtility::dieJsonSuccess(['shipProfileArr' => ['0' => Labels::getLabel('FRM_SELECT', $langId)] + $shipProfileArr, 'showShippingProfile' => $showShippingProfile, 'fullfilmentOptions' => $fullfilmentOptions]);
     }
 
     protected function getFormColumns(): array
