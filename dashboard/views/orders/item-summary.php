@@ -59,7 +59,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                         </td>
                         <td>
                             <?php
-                            $label = (0 == $op['opshipping_by_seller_user_id'] ? Labels::getLabel('LBL_ME', $siteLangId) : Labels::getLabel('LBL_SELLER', $siteLangId));
+                            $label = (0 == $op['opshipping_by_seller_user_id'] ? Labels::getLabel('LBL_ADMIN', $siteLangId) : Labels::getLabel('LBL_ME', $siteLangId));
                             $class = (0 == $op['opshipping_by_seller_user_id'] ? 'badge-warning' : 'badge-success');
                             if ($op['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
                                 $label = Labels::getLabel('LBL_N/A', $siteLangId);

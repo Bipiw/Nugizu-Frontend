@@ -75,7 +75,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
 
             if (self::ORDERS_ACCEPTED == $orderType) {
-                $srch->addCondition('op_status_id', '<', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+                // $srch->addCondition('op_status_id', '<', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+                $orderStatusArrToInclude = [FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0), FatApp::getConfig("CONF_COD_ORDER_STATUS", FatUtility::VAR_INT, 0)];
+                $srch->addDirectCondition("(op_status_id <  " . FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0) . " or op_status_id in (" . implode(',', $orderStatusArrToInclude) . "))");
             }
         } else {
             $srch->addDirectCondition('optsu_user_id is NULL');
@@ -319,7 +321,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
 
             if (self::ORDERS_SHIPPED == $ordersType) {
-                $srch->addCondition('op_status_id', '>=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+                //$srch->addCondition('op_status_id', '>=', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+                $srch->addDirectCondition("(op_status_id >=  " . FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0) . " and op_status_id != " . FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0) . ")");
             }
         }
 
@@ -343,7 +346,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         );
 
         if (true === MOBILE_APP_API_CALL) {
-            $srch->addCondition('op_status_id', '>', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+            //$srch->addCondition('op_status_id', '>', FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS', FatUtility::VAR_INT, 0));
+            $srch->addDirectCondition("(op_status_id >  " . FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0) . " and op_status_id != " . FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0) . ")");
         }
 
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -503,7 +507,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         } else {
             $shopId = current($childOrderDetail)['op_shop_id'];
         }
-        
+
         $fields = array('shop_postalcode as postalCode', 'shop_address_line_1 as line1', 'shop_address_line_2 as line2', 'shop_city as city', 'state_name as state', 'state_code as stateCode', 'country_code as countryCode', 'country_name as country', 'shop_phone as phone', 'shop_name', 'shop_id');
         $shopAddress = (array) Shop::getShopAddress($shopId, false, $this->siteLangId, $fields);
         $orderDetail['shopAddress'] = $shopAddress;

@@ -99,4 +99,5 @@ $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderD
     });
     var canShipByPlugin = <?php echo (!empty($shippingApiObj) ? 1 : 0); ?>;
     var orderShippedStatus = <?php echo FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"); ?>;
+    var instantDeliveryOrder = <?php echo ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) ? 1 : 0; ?>;
 </script>

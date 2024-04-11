@@ -56,7 +56,7 @@
         }
 
         var data = fcom.frmData(frm);
-        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId) {
+        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId && 1 != instantDeliveryOrder) {
             proceedToShipment(op_id);
         } else {
             fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {

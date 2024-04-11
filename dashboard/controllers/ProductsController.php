@@ -766,7 +766,7 @@ class ProductsController extends SellerBaseController
         $profileFld = $frm->getField('shipping_profile');
         if (null != $profileFld) {
             $shopInfo = Shop::getAttributesByUserId($this->userParentId, array('shop_ship_by_me', 'shop_use_manual_shipping_rates'), false);
-            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates']) || (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1))) {
+            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates'] && !FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) || (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'])) {
                 $frm->removeField($profileFld);
             } else {
                 $profileFld->options = ShippingProfile::getProfileArr($langId, $this->userParentId, true, true);

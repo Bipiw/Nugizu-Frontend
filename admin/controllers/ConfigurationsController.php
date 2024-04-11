@@ -2,7 +2,7 @@
 class ConfigurationsController extends ListingBaseController
 {
     /* these variables must be only those which will store array type data and will saved as serialized array [*/
-    private array $serializeArrayValues = ['CONF_VENDOR_ORDER_STATUS', 'CONF_BUYER_ORDER_STATUS', 'CONF_PROCESSING_ORDER_STATUS', 'CONF_COMPLETED_ORDER_STATUS', 'CONF_REVIEW_READY_ORDER_STATUS', 'CONF_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_DIGITAL_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_RETURN_EXCHANGE_READY_ORDER_STATUS', 'CONF_DIGITAL_RETURN_READY_ORDER_STATUS', 'CONF_ENABLE_DIGITAL_DOWNLOADS', 'CONF_PURCHASE_ORDER_STATUS', 'CONF_BUYING_YEAR_REWARD_ORDER_STATUS', 'CONF_SUBSCRIPTION_ORDER_STATUS', 'CONF_SELLER_SUBSCRIPTION_STATUS', /* 'CONF_BADGE_COUNT_ORDER_STATUS', */ 'CONF_PRODUCT_IS_ON_ORDER_STATUSES', 'CONF_ALLOW_FILES_TO_ADD_WITH_ORDER_STATUSES'];
+    private array $serializeArrayValues = ['CONF_VENDOR_ORDER_STATUS', 'CONF_BUYER_ORDER_STATUS', 'CONF_DELIVERY_USER_ORDER_STATUS', 'CONF_PROCESSING_ORDER_STATUS', 'CONF_COMPLETED_ORDER_STATUS', 'CONF_REVIEW_READY_ORDER_STATUS', 'CONF_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_DIGITAL_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_RETURN_EXCHANGE_READY_ORDER_STATUS', 'CONF_DIGITAL_RETURN_READY_ORDER_STATUS', 'CONF_ENABLE_DIGITAL_DOWNLOADS', 'CONF_PURCHASE_ORDER_STATUS', 'CONF_BUYING_YEAR_REWARD_ORDER_STATUS', 'CONF_SUBSCRIPTION_ORDER_STATUS', 'CONF_SELLER_SUBSCRIPTION_STATUS', /* 'CONF_BADGE_COUNT_ORDER_STATUS', */ 'CONF_PRODUCT_IS_ON_ORDER_STATUSES', 'CONF_ALLOW_FILES_TO_ADD_WITH_ORDER_STATUSES'];
     /* ] */
     protected $pageKey = 'GENERAL_CONFIGURATION';
 
@@ -937,7 +937,15 @@ class ConfigurationsController extends ListingBaseController
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
-                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_the_order_starts_displaying_to_Buyers.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER'S_ORDER_MUST_REACH_BEFORE_THE_ORDER_STARTS_DISPLAYING_TO_BUYERS.", $langId) . "</span>";
+
+                if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+                    $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_DELIVERY_USER_ORDER_STATUSES", $langId), 'CONF_DELIVERY_USER_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+                    $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
+                    $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
+                    $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_DELIVERY_USER'S_ORDER_MUST_REACH_BEFORE_THE_ORDER_STARTS_DISPLAYING_TO_BUYERS.", $langId) . "</span>";
+                }
 
                 $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_PROCESSING_ORDER_STATUS", $langId), 'CONF_PROCESSING_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
@@ -1647,15 +1655,15 @@ class ConfigurationsController extends ListingBaseController
                 $fld1->setRequired(false);
                 $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
                 $reqFld1->setRequired(true);
-                
-                if(FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT,0)){
+
+                if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
                     $fld = $frm->addFloatField(Labels::getLabel("LBL_Minimum_Wallet_Amount_Limit_for_Delivery_staff", $langId) . ' [' . CommonHelper::getCurrencyCode() . ']', 'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', '');
                     $fld->htmlAfterField = "<small class='form-text text-muted'>" . Labels::getLabel("TXT_This_is_the_minimum_Wallet_Amount_Balance_for_Delivery_staff", $langId) . "</small>";
-                }                
-                
+                }
+
                 $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
                 $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
-                
+
                 break;
 
             case Configurations::FORM_PPC:

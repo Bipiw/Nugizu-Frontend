@@ -112,7 +112,12 @@ $data['otherButtons'][] = [
         </div>
     </div>
 </div>
+<?php
+$products = current($order['products']);
+$opshipping_fulfillment_type = (isset($products['opshipping_fulfillment_type']) && $products['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) ? 1 : 0;
+?>
 <script>
     var canShipByPlugin = <?php echo (!empty($shippingApiObj) ? 1 : 0); ?>;
     var orderShippedStatus = <?php echo $shippedOrderStatus; ?>;
+    var instantDeliveryOrder = <?php echo $opshipping_fulfillment_type; ?>;
 </script>

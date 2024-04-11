@@ -245,7 +245,7 @@ class Shipping
             $srchObj = clone $srch;
             $srchObj->addCondition('shiprate_condition_type', '=', ShippingRate::CONDITION_TYPE_DISTANCE);
             /* $srchObj->addCondition('shiprate_min_val', '<', $deliveryDistance);
-            $srchObj->addCondition('shiprate_max_val', '>', $deliveryDistance); */
+            $srchObj->addCondition('shiprate_max_val', '>', $deliveryDistance); */           
             $prodSrchRsObj = $srchObj->getResultSet();
             while ($rows = FatApp::getDb()->fetch($prodSrchRsObj)) {
                 $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
