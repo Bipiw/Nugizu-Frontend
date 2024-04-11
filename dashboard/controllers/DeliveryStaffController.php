@@ -82,6 +82,14 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         } else {
             $srch->addDirectCondition('optsu_user_id is NULL');
             $srch->addDirectCondition("(op_status_id <=  " . FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0) . " or op_status_id = " . FatApp::getConfig("CONF_COD_ORDER_STATUS", FatUtility::VAR_INT, 0) . ")");
+
+            if (true === MOBILE_APP_API_CALL) {
+                $shippingUserConf = User::getShippingConf($this->userId);
+                $isOnline = $shippingUserConf['suc_online'] ?? 0;
+                if (1 > $isOnline) {
+                    LibHelper::exitWithError(Labels::getLabel('MSG_PLEASE_BE_ONLINE_TO_VIEW_NEW_ORDERS', $this->siteLangId), true);
+                }
+            }
         }
 
 
@@ -1304,7 +1312,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $rs = $shopSrch->getResultSet();
         $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
 
-        $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        /* $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
@@ -1325,7 +1333,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($txnObj->getError(), true);
             }
-        }
+        } */
 
         $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
         $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);
