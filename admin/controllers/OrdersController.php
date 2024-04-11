@@ -559,7 +559,7 @@ class OrdersController extends ListingBaseController
         $rs = $shopSrch->getResultSet();
         $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
 
-        $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        /* $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
@@ -580,7 +580,7 @@ class OrdersController extends ListingBaseController
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($txnObj->getError(), true);
             }
-        }
+        } */
 
         $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
         $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);

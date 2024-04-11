@@ -1944,15 +1944,15 @@ class Orders extends MyAppModel
             );
         }
         /* ] */
-
+        
         /* If current order status is not delivered but new Status is delivered and the order is of COD, then, check if delivered by seller then debiting transaction entry from seller wallet [ */
         if (!in_array($childOrderInfo['op_status_id'], (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")) && in_array($opStatusId, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"))) {
             $shipBySeller = CommonHelper::canAvailShippingChargesBySeller($childOrderInfo['op_selprod_user_id'], $childOrderInfo['opshipping_by_seller_user_id']);
+            $amt = CommonHelper::orderProductAmount($childOrderInfo);
 
             if ($shipBySeller && isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore']) && $childOrderInfo['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
                 $comments = Labels::getLabel('LBL_CASH_COLLECTED_FOR_COD_ORDER', $langId) . ' ' . $formattedInvoiceNumber;
-                $amt = CommonHelper::orderProductAmount($childOrderInfo);
 
                 $txnDataArr = array(
                     'utxn_user_id' => $childOrderInfo['op_selprod_user_id'],
@@ -1969,11 +1969,11 @@ class Orders extends MyAppModel
             }
 
             if ($shipBySeller && isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore']) && $childOrderInfo['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-                $amt = CommonHelper::orderProductAmount($childOrderInfo);
+
                 $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
                 $comments = Labels::getLabel('LBL_CASH_DEPOSITED_FOR_COD_ORDER', $langId) . ' ' . $formattedInvoiceNumber;
 
-                if (in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery'])) {
+                /* if (in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery'])) {
                     $txnDataArr = array(
                         'utxn_user_id' => $childOrderInfo['optsu_user_id'],
                         'utxn_comments' => $comments,
@@ -1985,7 +1985,7 @@ class Orders extends MyAppModel
                     if ($txnId = $transObj->addTransaction($txnDataArr)) {
                         $emailNotificationObj->sendTxnNotification($txnId, $langId);
                     }
-                }
+                } */
 
                 if (in_array(strtolower($childOrderInfo['plugin_code']), ['payatstore'])) {
                     $txnDataArr = array(
@@ -2002,7 +2002,24 @@ class Orders extends MyAppModel
                     }
                 }
             }
-
+            
+            /* Deduct amount from delivery user wallet*/
+            if (isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery'])) {
+                $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
+                $comments = Labels::getLabel('LBL_CASH_COLLECTED_FOR_COD_ORDER', $langId) . ' ' . $formattedInvoiceNumber;
+                $txnDataArr = array(
+                    'utxn_user_id' => $childOrderInfo['optsu_user_id'],
+                    'utxn_comments' => $comments,
+                    'utxn_status' => Transactions::STATUS_COMPLETED,
+                    'utxn_debit' => $amt,
+                    'utxn_op_id' => $childOrderInfo['op_id'],
+                );
+                $transObj = new Transactions();
+                if ($txnId = $transObj->addTransaction($txnDataArr)) {
+                    $emailNotificationObj->sendTxnNotification($txnId, $langId);
+                }
+            }
+            
             /* add payment in tbl_order_payments in case of cod and paystore order*/
             $db->updateFromArray(
                 Orders::DB_TBL_ORDER_PAYMENTS,
@@ -2024,6 +2041,7 @@ class Orders extends MyAppModel
         // If current order status is not completed but new status is completed then commence completing the order
         if (!in_array($childOrderInfo['op_status_id'], (array) $this->getVendorOrderPaymentCreditedStatuses()) && in_array($opStatusId, (array) $this->getVendorOrderPaymentCreditedStatuses()) && ($childOrderInfo["order_payment_status"] == Orders::ORDER_PAYMENT_PAID || (isset($childOrderInfo['plugin_code']) && (isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore']))))) {
             /* If shipped by admin credit to shipping user as COD order payment deposited by them[*/
+            /* Not required delivery user will deposit cash to admin staff and adin can credit to their wallet.
             $amt = CommonHelper::orderProductAmount($childOrderInfo);
             if (!CommonHelper::canAvailShippingChargesBySeller($childOrderInfo['op_selprod_user_id'], $childOrderInfo['opshipping_by_seller_user_id']) && (isset($childOrderInfo['plugin_code']) && (isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore'])))) {
                 $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
@@ -2040,7 +2058,7 @@ class Orders extends MyAppModel
                 if ($txnId = $transObj->addTransaction($txnDataArr)) {
                     $emailNotificationObj->sendTxnNotification($txnId, $langId);
                 }
-            }
+            } */
             /*]*/
 
             /* add payment in tbl_order_payments in case of cod and paystore order*/
