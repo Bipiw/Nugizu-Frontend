@@ -169,7 +169,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addMultipleFields(
             array(
                 'order_number', 'order_id', 'order_user_id', 'order_date_added', 'sum(op_unit_price*op_qty) as totalAmount', 'sum(op_other_charges) as totalCharges', 'order_net_amount',
-                'totCombinedOrders as totOrders', 'op_id', 'op_selprod_id', 'op_shop_name', 'op_status_id', 'op_product_type',
+                'totCombinedOrders as totOrders', 'op_id', 'op_invoice_number', 'op_selprod_id', 'op_shop_name', 'op_status_id', 'op_product_type',
                 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
