@@ -1630,6 +1630,10 @@ class ConfigurationsController extends ListingBaseController
 
                 $broadcastfld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_ORDER_BROADCASTING", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($broadcastfld);
+                
+                $dsApprovalfld = $frm->addCheckBox(Labels::getLabel("FRM_ACTIVATE_ADMIN_APPROVAL_AFTER_REGISTRATION", $langId), 'CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', 1, array(), false, 0);
+
+                HtmlHelper::configureSwitchForCheckbox($dsApprovalfld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_ADMIN_NEED_TO_APPROVE_AFTER_REGISTRATION", $langId));
 
                 $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
                 $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>';

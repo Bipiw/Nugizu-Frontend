@@ -1751,8 +1751,9 @@ class GuestUserController extends MyAppController
 
         // $post['user_country_iso'] = $countryIso;
 
+        $approvalRequired = FatApp::getConfig('CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', FatUtility::VAR_INT, 1);
         $post['user_active'] = 0;
-        if (0 === FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION', FatUtility::VAR_INT, 1)) {
+        if (0 === $approvalRequired) {
             $post['user_active'] = 1;
         }
 
@@ -1804,7 +1805,6 @@ class GuestUserController extends MyAppController
         Notification::saveNotifications($notificationData);
 
         $msg = '';
-        $approvalRequired = FatApp::getConfig('CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', FatUtility::VAR_INT, 1);
         $data = array();
         if (true === $verificationRequired && 1 == $approvalRequired) {
             if ($signUpWithPhone == 1) {
