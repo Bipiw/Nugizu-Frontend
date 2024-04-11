@@ -103,7 +103,7 @@ class TimeSlot extends MyAppModel
         }
         $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $shopId, 'AND', true);
         $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
-        if (null != $day) {
+        if (!is_null($day)) {
             $srch->addCondition(self::tblFld('day'), '=', $day);
         }
 

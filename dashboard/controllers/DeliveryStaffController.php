@@ -86,7 +86,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             if (true === MOBILE_APP_API_CALL) {
                 $shippingUserConf = User::getShippingConf($this->userId);
                 $isOnline = $shippingUserConf['suc_online'] ?? 0;
-                if (!$isOnline) {
+                if (1 > $isOnline) {
                     LibHelper::exitWithError(Labels::getLabel('MSG_PLEASE_BE_ONLINE_TO_VIEW_NEW_ORDERS', $this->siteLangId), true);
                 }
             }
