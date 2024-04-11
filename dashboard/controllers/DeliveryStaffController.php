@@ -417,6 +417,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             Message::addErrorMessage($message);
             CommonHelper::redirectUserReferer();
         }
+        $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
 
         $opId = FatUtility::int($opId);
         if (0 < $opId) {
@@ -457,6 +458,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinOrderProductSpecifics();
         $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->addCondition('order_id', '=', $orderId);
+        if(0 < $shopId){
+            $srch->addCondition('op_shop_id', '=', $shopId);
+        }
 
         if (0 < $opId) {
             if (true === MOBILE_APP_API_CALL) {
