@@ -873,7 +873,7 @@ class MyAppController extends FatController
                     LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
                 }
 
-                $userInfo = $uObj->getUserInfo(array('user_name', 'user_id', 'user_phone_dcode', 'user_phone', 'credential_email'), true, true, true);
+                $userInfo = $uObj->getUserInfo(array('user_name', 'user_id', 'user_phone_dcode', 'user_phone', 'credential_email'), false, false, true);
                 $data = array_merge(['token' => $token], $userInfo);
                 $this->set('data', $data);
             }
