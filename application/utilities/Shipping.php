@@ -259,7 +259,7 @@ class Shipping
                 }
             }
         }
-
+        
         if (false == $fetchInstantShip) {
             $srch->addCondition('shiprate_condition_type', '!=', ShippingRate::CONDITION_TYPE_DISTANCE);
             //$srch->addOrder('shiprate_condition_type', 'desc');       
@@ -359,7 +359,7 @@ class Shipping
         if ($row['shiploc_country_id'] == 0) {
             return [];
         }
-
+      
         $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
 
         $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
@@ -392,7 +392,7 @@ class Shipping
                 ];
             }
 
-            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {               
                 if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
                     $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
                     $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
