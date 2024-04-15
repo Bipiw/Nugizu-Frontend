@@ -32,6 +32,10 @@ class Shop extends MyAppModel
     public const USE_SHOP_POLICY = 1;
     public const SHOP_PRODUCTS_COUNT_AT_HOMEPAGE = 2;
 
+    public const TYPE_GENERAL = 1;
+    public const TYPE_PHARMA = 2;
+    public const TYPE_RESTAURANT = 3;
+
     public const GOVT_INFO_LEN = 255;
 
     private $userId = 0;
@@ -555,5 +559,14 @@ class Shop extends MyAppModel
             return false;
         }
         return true;
+    }
+
+    public static function getTypes($langId)
+    {
+        return array(
+            static::TYPE_GENERAL => Labels::getLabel('LBL_GENRERAL', $langId),
+            static::TYPE_PHARMA => Labels::getLabel('LBL_PHARMA', $langId),
+            static::TYPE_RESTAURANT => Labels::getLabel('LBL_RESTAURANT', $langId),
+        );
     }
 }
