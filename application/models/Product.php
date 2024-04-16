@@ -1646,8 +1646,16 @@ END,   special_price_found ) as special_price_found'
             if (true === MOBILE_APP_API_CALL) {
                 $criteria['condition'] = json_decode($criteria['condition'], true);
             }
-            $condition = is_array($criteria['condition']) ? array_filter($criteria['condition']) : $criteria['condition'];
+            $condition = is_array($criteria['condition']) ? array_filter($criteria['condition'], 'is_numeric') : $criteria['condition'];
             $srch->addConditionCondition($condition);
+        }
+
+        if (array_key_exists('stype', $criteria)) {
+            if (true === MOBILE_APP_API_CALL) {
+                $criteria['stype'] = json_decode($criteria['stype'], true);
+            }
+            $condition = is_array($criteria['stype']) ? array_filter($criteria['stype'], 'is_numeric') : $criteria['stype'];
+            $srch->addShopTypeCondition($condition);
         }
 
         if (array_key_exists('out_of_stock', $criteria)) {
@@ -1753,7 +1761,6 @@ END,   special_price_found ) as special_price_found'
             $srch->addGroupBy('keywordmatched');
             // $srch->addOrder('keywordmatched', 'desc');
         }
-
         return $srch;
     }
 
