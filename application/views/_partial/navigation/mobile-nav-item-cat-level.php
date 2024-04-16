@@ -14,9 +14,7 @@ $selectorClass = $selectorClass ?? '';
             <span class="grouping-section groupingSectionJs">
                 <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>"><?php echo $caption; ?></a>
                 <?php if (0 < count($child['children'])) { ?>
-                    <button class="grouping-arrow dropdown-toggle-custom collapseBtnJs collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" data-bs-target="#<?php echo $selectorClass; ?>navCatItem-<?php echo $child['prodcat_id']; ?>" aria-controls="<?php echo $selectorClass; ?>navCatItem-<?php echo $child['prodcat_id']; ?>">
-                        <i class="grouping-arrow-icon dropdown-toggle-custom-arrow"></i>
-                    </button>
+                    <button class="grouping-arrow collapseBtnJs collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" data-bs-target="#<?php echo $selectorClass; ?>navCatItem-<?php echo $child['prodcat_id']; ?>" aria-controls="<?php echo $selectorClass; ?>navCatItem-<?php echo $child['prodcat_id']; ?>"></button>
                 <?php } ?>
             </span>
             <?php if (0 < count($child['children'])) { ?>

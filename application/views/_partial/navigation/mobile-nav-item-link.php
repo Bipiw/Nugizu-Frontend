@@ -14,9 +14,6 @@ if(empty($link['nlink_category_id'])){
             <a class="grouping-title groupingLinkJs" href="<?php echo $href; ?>" target="<?php echo $target; ?>"><?php echo $caption; ?></a>
             <?php if (0 < count($link['children'])) { ?>
                 <button class="grouping-arrow collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navItem-<?php echo $link['nlink_id']; ?>" aria-expanded="false" aria-controls="navItem-<?php echo $link['nlink_id']; ?>">
-                    <?php if (0 < count($link['children'])) { ?>
-                        <i class="grouping-arrow-icon dropdown-toggle-custom-arrow"></i>
-                    <?php } ?>
                 </button>
             <?php } ?>
         </span>
