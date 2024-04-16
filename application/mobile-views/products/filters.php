@@ -33,7 +33,16 @@ if (isset($options) && 0 < count($options)) {
     }
     $optionsResult = array_replace_recursive($optionRows, $optionsValues);
 }
-
+$shopTypeFilterArr = [];
+foreach ($shopTypesArr as $condition) {
+    if (empty($condition)) {
+        continue;
+    }
+    $shopTypeFilterArr[] = array(
+        'title' => Shop::getTypes($siteLangId)[$condition['shop_type']],
+        'value' => $condition['shop_type'],
+    );
+}
 $data = array(
     'productFiltersArr' => empty($productFiltersArr) ? (object)array() : $productFiltersArr,
     'headerFormParamsAssocArr' => $headerFormParamsAssocArr,
@@ -48,6 +57,7 @@ $data = array(
     'filterDefaultMaxValue' => $filterDefaultMaxValue,
     'availability' => $availability,
     'availabilityArr' => array_values($availabilityArr),
+    'shopTypeFilterArr' => $shopTypeFilterArr,
 );
 
 if (Product::FILTER_POSITION_DEFAULT == $position) {
