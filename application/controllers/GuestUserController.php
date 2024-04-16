@@ -1913,7 +1913,7 @@ class GuestUserController extends MyAppController
         $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
 
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
-        $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
+        // $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->addGroupBy('dz_zip_code');
         $json = FatApp::getDb()->fetchAll($srch->getResultSet());
