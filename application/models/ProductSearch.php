@@ -1159,6 +1159,26 @@ class ProductSearch extends SearchBase
         }
     }
 
+    public function addShopTypeCondition($condition, $obj = false)
+    {
+        if ($obj === false) {
+            $obj = $this;
+        }
+
+        if (is_numeric($condition)) {
+            $condition = FatUtility::int($condition);
+            $obj->addCondition('shop_type', '=', 'mysql_func_' . $condition, 'AND', true);
+        } elseif (is_array($condition)) {
+            $condition = array_filter(array_unique($condition), 'is_numeric');
+            $obj->addDirectCondition('shop_type IN (' . implode(',', $condition) . ')');
+        } else {
+            $condition = explode(",", $condition);
+            $condition = FatUtility::int($condition);
+            $condition = array_filter(array_unique($condition), 'is_numeric');
+            $obj->addDirectCondition('shop_type IN (' . implode(',', $condition) . ')');
+        }
+    }
+
     public function addMoreSellerCriteria($productCode, $sellerId = 0, $includeSeller = false)
     {
         $sellerId = FatUtility::int($sellerId);

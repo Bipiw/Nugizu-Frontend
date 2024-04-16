@@ -32,9 +32,9 @@ class Shop extends MyAppModel
     public const USE_SHOP_POLICY = 1;
     public const SHOP_PRODUCTS_COUNT_AT_HOMEPAGE = 2;
 
-    public const TYPE_GENERAL = 1;
-    public const TYPE_PHARMA = 2;
-    public const TYPE_RESTAURANT = 3;
+    public const TYPE_GENERAL = 0;
+    public const TYPE_PHARMA = 1;
+    public const TYPE_RESTAURANT = 2;
 
     public const GOVT_INFO_LEN = 255;
 

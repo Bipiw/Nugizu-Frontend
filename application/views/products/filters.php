@@ -225,7 +225,35 @@ if (isset($prodcat_code)) {
                 echo "</div></ul></div> </div>";
             } ?>
 
+                    <?php if (isset($shopTypesArr) && count($shopTypesArr) > 1) {
+                        $shopTypesCheckedArr = (isset($shopTypesCheckedArr) && !empty($shopTypesCheckedArr)) ? $shopTypesCheckedArr : array(); ?>
 
+                        <div class="sidebar-widget">
+                            <div class="sidebar-widget-head" data-bs-toggle="collapse" data-bs-target="#shop_type" aria-expanded="true">
+                                <?php echo Labels::getLabel('LBL_SHOP_TYPE', $siteLangId); ?>
+                            </div>
+                            <div class="sidebar-widget-body collapse show" id="shop_type">
+                                <ul class="list-options list-options-condition">
+                                    <?php foreach ($shopTypesArr as $condition) {
+                                        if (empty($condition)) {
+                                            continue;
+                                        } ?>
+                                        <li class="list-options-item">
+                                            <label class="checkbox condition" id="stype_<?php echo $condition['shop_type']; ?>">
+                                                <input value="<?php echo $condition['shop_type']; ?>" data-id="condition_<?php echo $condition['shop_type']; ?>" name="stype" type="checkbox" <?php if (in_array($condition['shop_type'], $shopTypesCheckedArr)) {
+                                                                                                                                                                                                    echo "checked='true'";
+                                                                                                                                                                                                } ?>>
+                                                <?php echo Shop::getTypes($siteLangId)[$condition['shop_type']]; ?>
+                                            </label>
+                                        </li>
+                                    <?php
+                                    } ?>
+                                </ul>
+                            </div>
+                        </div>
+
+                    <?php
+                    } ?>
 
 
                     <?php if (isset($conditionsArr) && count($conditionsArr) > 1) {
