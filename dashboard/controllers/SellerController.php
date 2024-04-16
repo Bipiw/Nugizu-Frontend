@@ -3722,12 +3722,15 @@ class SellerController extends SellerBaseController
           $zipFld->requirements()->setCustomErrorMessage(Labels::getLabel('FRM_ONLY_ALPHANUMERIC_VALUE_IS_ALLOWED.', $this->siteLangId)); */
 
         $onOffArr = applicationConstants::getOnOffArr($this->siteLangId);
-
         $frm->addSelectBox(Labels::getLabel('FRM_DISPLAY_STATUS', $this->siteLangId), 'shop_supplier_display_status', $onOffArr);
 
         /* $fld = $frm->addTextBox(Labels::getLabel('FRM_FREE_SHIPPING_ON', $this->siteLangId), 'shop_free_ship_upto');
           $fld->requirements()->setInt();
           $fld->requirements()->setPositive(); */
+
+        $typeArr = Shop::getTypes($this->siteLangId);
+        $fld = $frm->addSelectBox(Labels::getLabel('FRM_TYPE', $this->siteLangId), 'shop_type', $typeArr);
+        $fld->requirement->setRequired(true);
 
         $fld = $frm->addTextBox(Labels::getLabel('FRM_ORDER_RETURN_AGE', $this->siteLangId), 'shop_return_age');
         $fld->requirements()->setInt();
