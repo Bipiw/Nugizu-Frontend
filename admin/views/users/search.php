@@ -46,9 +46,10 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', $tdAttr, $str, true);
                 break;
             case 'user_registered_initially_for':
-                $statusHtm = User::getUserTypeHtml($siteLangId, $row[$key]);
-                if (0 < $row['user_parent']) {
-                    $statusHtm .= '<span class="badge badge-info">' . Labels::getLabel('LBL_SUB_USER', $siteLangId) . '</span>';;
+                if (0 < $row['user_parent'] && 0 == $row['user_is_shipping_company']) {
+                    $statusHtm = '<span class="badge badge-info">' . Labels::getLabel('LBL_SUB_USER', $siteLangId) . '</span>';;
+                } else {
+                    $statusHtm = User::getUserTypeHtml($siteLangId, $row[$key]);
                 }
                 $td->appendElement('plaintext', $tdAttr, $statusHtm, true);
                 break;
