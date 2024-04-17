@@ -107,7 +107,7 @@ if (Product::FILTER_POSITION_DEFAULT == $position) {
         ];
     }
     
-    if (count($shopTypeFilterArr) > 1) {
+    if (!empty($shopTypeFilterArr)) {
         $data['filters'][] = [
             'title' => Labels::getLabel('LBL_SHOP_TYPE_FILTER', $siteLangId),
             'type' => Product::FILTER_TYPE_SHOP_TYPE,
