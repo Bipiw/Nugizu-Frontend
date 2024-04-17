@@ -57,7 +57,6 @@ $data = array(
     'filterDefaultMaxValue' => $filterDefaultMaxValue,
     'availability' => $availability,
     'availabilityArr' => array_values($availabilityArr),
-    'shopTypeFilterArr' => $shopTypeFilterArr,
 );
 
 if (Product::FILTER_POSITION_DEFAULT == $position) {
@@ -65,6 +64,7 @@ if (Product::FILTER_POSITION_DEFAULT == $position) {
     $data['brandsArr'] = $brandsArr;
     $data['options'] = array_values($optionsResult);
     $data['priceArr'] = $priceArr;
+    $data['shopTypeFilterArr'] = $shopTypeFilterArr;
 } else if (Product::FILTER_POSITION_ALTERNATE == $position) {
     $data['filters'] = [];
 
@@ -104,6 +104,14 @@ if (Product::FILTER_POSITION_DEFAULT == $position) {
             'title' => Labels::getLabel('LBL_AVAILABILITY_FILTER', $siteLangId),
             'type' => Product::FILTER_TYPE_AVAILABILITY,
             'data' => [$availabilityArr],
+        ];
+    }
+    
+    if (count($shopTypeFilterArr) > 1) {
+        $data['filters'][] = [
+            'title' => Labels::getLabel('LBL_SHOP_TYPE_FILTER', $siteLangId),
+            'type' => Product::FILTER_TYPE_SHOP_TYPE,
+            'data' => $shopTypeFilterArr,
         ];
     }
 

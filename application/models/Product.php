@@ -82,6 +82,7 @@ class Product extends MyAppModel
     public const FILTER_TYPE_PRICE = 5;
     public const FILTER_TYPE_CONDITION = 6;
     public const FILTER_TYPE_AVAILABILITY = 7;
+    public const FILTER_TYPE_SHOP_TYPE = 8;
 
     /* Used in products/view API response */
     public const CONTENT_TYPE_PRODUCT = 1;
