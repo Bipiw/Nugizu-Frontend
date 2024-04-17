@@ -63,7 +63,6 @@ class ShippingCompanyUsersController extends ListingBaseController
     {
         $pageSize = applicationConstants::getPageSize(FatApp::getPostedData('pageSize', FatUtility::VAR_INT));
         $data = FatApp::getPostedData();
-        $adminId = 0;                     //For admin the id is 0.
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
         $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
@@ -84,7 +83,7 @@ class ShippingCompanyUsersController extends ListingBaseController
         $userObj = new User();
         $srch = $userObj->getUserSearchObj();
         $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::YES);
-        $srch->addCondition('u.user_parent', '=', $adminId);
+        $srch->addCondition('u.user_parent', '=', 0);//For admin the id is 0.
         $keyword = FatApp::getPostedData('keyword', null, '');
         if (!empty($keyword)) {
             $srch->addCondition('u.user_name', 'LIKE', '%' . $post['keyword'] . '%')
