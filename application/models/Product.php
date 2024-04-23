@@ -2352,14 +2352,12 @@ END,   special_price_found ) as special_price_found'
             $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
             $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
             $srch->addCondition('dz_record_id', '=', $shopId);
-            $srch->addMultipleFields(['dz_id', 'dz_zip_code']);
+            $srch->addCondition('dz_zip_code', '=', $addressData['addr_zip']);
+            $srch->addFld('dz_id');
+            $srch->setPageSize(1);
             $srch->doNotCalculateRecords();
-            $srch->doNotLimitRecords();
-            $zipCodes = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
-            if (empty($zipCodes)) {
-                return false;
-            }
-            return in_array($addressData['addr_zip'], $zipCodes);
+            $zipCodes = FatApp::getDb()->fetch($srch->getResultSet());
+            return !empty($zipCodes);
         }
 
         $shopData = Shop::getAttributesById($shopId, ['shop_lat', 'shop_lng', 'shop_delivery_radius']);
