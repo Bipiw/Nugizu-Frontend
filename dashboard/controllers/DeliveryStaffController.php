@@ -1449,7 +1449,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->addGroupBy('dz_zip_code');
-        echo $srch->getQuery();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 

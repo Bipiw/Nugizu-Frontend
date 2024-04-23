@@ -50,6 +50,7 @@ $dlvZipCode = $frm->getField('user_dlv_zip_codes');
 if (null != $dlvZipCode) {
     $dlvZipCode->developerTags['colWidthValues'] = [null, '12', null, null];
     $dlvZipCode->setFieldTagAttribute('class', 'tagifyJs');
+    $dlvZipCode->setFieldTagAttribute('readonly', 'readonly');
 }
 
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
@@ -90,7 +91,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
             }
         }
 
-        removeZipCode = function(e) {
+        /* removeZipCode = function(e) {
             if (0 < newRecord) {
                 return;
             }
@@ -99,10 +100,10 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
             fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', 'removeZipCode'), data, function(t) {}, {
                 fOutMode: 'json'
             });
-        }
+        } */
 
         bindTagify = function() {
-            new Tagify(document.querySelector('.tagifyJs')).on('add', bindZipCode).on('remove', removeZipCode);
+            new Tagify(document.querySelector('.tagifyJs')).on('add', bindZipCode);
         };
 
         bindTagify();

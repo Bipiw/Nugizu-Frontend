@@ -82,6 +82,7 @@ class Product extends MyAppModel
     public const FILTER_TYPE_PRICE = 5;
     public const FILTER_TYPE_CONDITION = 6;
     public const FILTER_TYPE_AVAILABILITY = 7;
+    public const FILTER_TYPE_SHOP_TYPE = 8;
 
     /* Used in products/view API response */
     public const CONTENT_TYPE_PRODUCT = 1;
@@ -2333,5 +2334,42 @@ END,   special_price_found ) as special_price_found'
             return false;
         }
         return true;
+    }
+
+    public static function isValidForCheckout(int $shopId, int $shippingAddressId): bool
+    {
+        $distanceBaseShippingEnabled = FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0);
+        if (1 > $distanceBaseShippingEnabled) {
+            return true;
+        }
+
+        $addressData = Address::getAttributesById($shippingAddressId, ['addr_zip', 'addr_lat', 'addr_lng']);
+        if (empty($addressData)) {
+            return false;
+        }
+        $handlingType = FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0);
+        if (Shipping::DLV_HANDLING_TYPE_ZIP == $handlingType) {
+            $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+            $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+            $srch->addCondition('dz_record_id', '=', $shopId);
+            $srch->addCondition('dz_zip_code', '=', $addressData['addr_zip']);
+            $srch->addFld('dz_id');
+            $srch->setPageSize(1);
+            $srch->doNotCalculateRecords();
+            $zipCodes = FatApp::getDb()->fetch($srch->getResultSet());
+            return !empty($zipCodes);
+        }
+
+        $shopData = Shop::getAttributesById($shopId, ['shop_lat', 'shop_lng', 'shop_delivery_radius']);
+        if (empty($shopData)) {
+            return false;
+        }
+
+        $deliveryRadius = $shopData['shop_delivery_radius'];
+        if (empty($deliveryRadius)) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
+        $distance = (new Shipping(CommonHelper::getLangId()))->calculateDistance($shopData['shop_lat'], $shopData['shop_lng'], $addressData['addr_lat'], $addressData['addr_lng'], 'K');
+        return ($deliveryRadius >= ceil($distance));
     }
 }

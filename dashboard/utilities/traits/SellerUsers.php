@@ -48,6 +48,7 @@ trait SellerUsers
             $cnd->attachCondition('credential_username', 'LIKE', '%' . $keyword . '%');
             $cnd->attachCondition('credential_email', 'LIKE', '%' . $keyword . '%');
         }
+        $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(array('user_id', 'user_name', 'credential_username', 'credential_email', 'credential_active'));

@@ -15,6 +15,7 @@ $code = '';
 if ($priceListCount > 0) {
     $code = current($rates[$product['selprod_id']])['code'];
 }
+$isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
 ?>
 <ul class="list-cart list-shippings">
     <li class="list-cart-item">
@@ -82,6 +83,9 @@ if ($priceListCount > 0) {
                         <a class="title" href="<?php echo $productUrl; ?>">
                             <?php echo ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name']; ?>
                         </a>
+                        <?php if (false == $isValidForCheckout) { ?>
+                            <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_ADDRESS.', $siteLangId); ?></span>
+                        <?php } ?>
                         <div class="products-price">
                             <span class="products-price-new">
                                 <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>
