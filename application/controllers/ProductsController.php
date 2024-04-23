@@ -2,6 +2,8 @@
 
 class ProductsController extends MyAppController
 {
+    private int $sellerId = 0;
+    private int $cartSellerId = 0;
     public function __construct($action)
     {
         parent::__construct($action);
@@ -685,13 +687,19 @@ class ProductsController extends MyAppController
             $this->set('codEnabled', $codEnabled);
             /*]*/
 
-            $sellerId = (false === MOBILE_APP_API_CALL) ? $product['selprod_user_id'] : 0;
-            $product['moreSellersArr'] = Product::getMoreSeller($product['selprod_code'], $this->siteLangId, $sellerId);
+            $this->sellerId = (false === MOBILE_APP_API_CALL) ? $product['selprod_user_id'] : 0;
+            $product['moreSellersArr'] = Product::getMoreSeller($product['selprod_code'], $this->siteLangId, $this->sellerId);
+
+            $cartObj = new Cart();
+            $cartObj->getBasketProducts($this->siteLangId);
+            $this->cartSellerId = $cartObj->singleCartSellerId;
 
             /* Form buy product[ */
             $frm = $this->getCartForm($this->siteLangId);
             $frm->fill(array('selprod_id' => $selprod_id));
             $this->set('frmBuyProduct', $frm);
+            $this->set('cartSellerId', $this->cartSellerId);
+            $this->set('cartHasProducts', $cartObj->hasProducts());
             /* ] */
 
             $optionSrchObj = new ProductSearch($this->siteLangId);
@@ -981,7 +989,7 @@ class ProductsController extends MyAppController
                 $this->setRecentlyViewedItem($selprod_id);
             }
 
-            $this->_template->addJs(array('js/slick.js', 'js/modaal.js', 'js/product-detail.js', 'js/magnific-popup.js', 'js/jw-player.js', 'js/slick-carousels.js'));
+            $this->_template->addJs(array('js/slick.min.js', 'js/modaal.js', 'js/product-detail.js', 'js/magnific-popup.js', 'js/jw-player.js', 'js/slick-carousels.js'));
         }
 
         if (FatApp::getConfig('CONF_ANALYTICS_ADVANCE_ECOMMERCE', FatUtility::VAR_INT, 0)) {
@@ -1026,6 +1034,7 @@ class ProductsController extends MyAppController
             }
             $et->sendRequest();
         }
+
 
         if (false === MOBILE_APP_API_CALL) {
             $this->includeFeatherLight();
@@ -1077,7 +1086,13 @@ class ProductsController extends MyAppController
         foreach ($moreSellers as &$sellerDetail) {
             $sellerDetail['shopTotalReviews'] = SelProdReview::getSellerTotalReviews($sellerDetail['shop_user_id'], true);
         }
+
+        $cartObj = new Cart();
+        $cartObj->getBasketProducts($this->siteLangId);
+        $this->cartSellerId = $cartObj->singleCartSellerId;
+        $this->set('cartSellerId', $this->cartSellerId);
         $this->set('sellers', $moreSellers);
+        $this->set('cartHasProducts', $cartObj->hasProducts());
         $this->_template->render(false, false);
     }
 
@@ -1284,7 +1299,7 @@ class ProductsController extends MyAppController
     {
         if (isset($ids) && is_array($ids) && count($ids)) {
             $prodSrch = new ProductSearch($this->siteLangId);
-            $prodSrch->setDefinedCriteria();
+            $prodSrch->setDefinedCriteria(0, 0, ['selProdIds' => $ids]);
             $prodSrch->joinProductToCategory();
             $prodSrch->doNotCalculateRecords();
 
@@ -1555,10 +1570,11 @@ class ProductsController extends MyAppController
 
     private function getCartForm($formLangId)
     {
+        $cart = new Cart();
         $frm = new Form('frmBuyProduct', array('id' => 'frmBuyProduct'));
         $fld = $frm->addTextBox(Labels::getLabel('FRM_QUANTITY', $formLangId), 'quantity', 1);
         $fld->requirements()->setIntPositive();
-        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-brand btn-block quickView add-to-cart add-to-cart--js "> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
+        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-brand btn-block quickView add-to-cart add-to-cart--js" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
         $frm->addHiddenField('', 'selprod_id');
         return $frm;
     }
@@ -1600,12 +1616,12 @@ class ProductsController extends MyAppController
         $productSrchObj->doNotCalculateRecords();
         $productSrchObj->setPageSize(1);
         $productSrchObj->setDefinedCriteria();
-        $productSrchObj->joinProductRating();
+        // $productSrchObj->joinProductRating();
         $productSrchObj->addMultipleFields(
             array(
                 'product_id', 'selprod_id', 'COALESCE(product_name, product_identifier) as product_name', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title',
                 'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type',
-                'theprice', 'selprod_price', 'selprod_stock', 'selprod_condition', 'prodcat_id', 'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'COALESCE(sq_sprating.prod_rating,0) prod_rating ', 'selprod_sold_count'
+                'theprice', 'selprod_price', 'selprod_stock', 'selprod_condition', 'prodcat_id', 'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'product_rating as prod_rating ', 'selprod_sold_count'
             )
         );
 

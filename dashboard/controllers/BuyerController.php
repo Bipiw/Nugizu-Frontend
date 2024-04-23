@@ -264,7 +264,7 @@ class BuyerController extends BuyerBaseController
         }
 
         $opSrchObj = Orders::searchOrderProducts(['order_id' => $orderDetail['order_id']]);
-        $opSrchObj->addFld('count(*) as opCount');
+        $opSrchObj->addFld('count(1) as opCount');
         $opSrchObj->doNotCalculateRecords();
         $childOrderProductsCountData = FatApp::getDb()->fetch($opSrchObj->getResultSet());
         if (1 > $opId || 1 == $childOrderProductsCountData['opCount']) {
@@ -353,7 +353,6 @@ class BuyerController extends BuyerBaseController
         $arr = (true == $primaryOrderDisplay) ? [$childOrderDetail] : $childOrderDetail;
         $this->set('arr', $arr);
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
-
         $frm = $this->getTransferBankForm($this->siteLangId, $orderId);
         $this->set('frm', $frm);
         $this->set('highlightEnabled', $highlightEnabled);
@@ -1203,6 +1202,8 @@ class BuyerController extends BuyerBaseController
             FatUtility::dieWithError(Message::getHtml());
         }
 
+        CalculativeDataRecord::updateOrderCancelRequestCount();
+
         /* send notification to admin */
         $notificationData = array(
             'notification_record_type' => Notification::TYPE_ORDER_CANCELATION,
@@ -1226,7 +1227,7 @@ class BuyerController extends BuyerBaseController
             $this->set('msg', $msg);
             $this->_template->render();
         }
-
+        
         FatUtility::dieJsonSuccess($msg);
         //$this->_template->render( false, false, 'json-success.php' );
     }
@@ -1544,6 +1545,7 @@ class BuyerController extends BuyerBaseController
             Message::addErrorMessage($message);
             FatApp::redirectUser(UrlHelper::generateUrl('Buyer', 'viewOrderReturnRequest', array($orrequest_id)));
         }
+        CalculativeDataRecord::updateOrderReturnRequestCount();
 
         /* email notification handling[ */
         $emailNotificationObj = new EmailHandler();
@@ -2020,6 +2022,7 @@ class BuyerController extends BuyerBaseController
 
         SelProdRating::updateSellerRating($sellerId);
         SelProdReview::updateSellerTotalReviews($sellerId);
+        SelProdReview::updateProductRating($productId);
 
         $spreviewId = $selProdReview->getMainTableRecordId();
 
@@ -2324,6 +2327,7 @@ class BuyerController extends BuyerBaseController
         $orderObj = new Orders();
         $orderObj->addChildProductOrderHistory($opDetail['op_id'], $opDetail['order_language_id'], FatApp::getConfig("CONF_RETURN_REQUEST_ORDER_STATUS"), Labels::getLabel('LBL_Buyer_Raised_Return_Request', $opDetail['order_language_id']), 1);
         /* ] */
+        CalculativeDataRecord::updateOrderReturnRequestCount();
 
         /* sending of email notification[ */
         $emailNotificationObj = new EmailHandler();

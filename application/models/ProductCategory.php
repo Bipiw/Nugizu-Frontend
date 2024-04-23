@@ -333,9 +333,8 @@ class ProductCategory extends MyAppModel
         );
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addMultipleFields(['cr.pcr_prodcat_id', 'cr.pcr_parent_id']);
         $srch->addGroupBy('cr.pcr_parent_id');
-        $srch->addMultipleFields(array('c.prodcat_id', 'COALESCE(c_l.prodcat_name,c.prodcat_identifier ) as prodcat_name', 'substr(c.prodcat_code,1,6) AS prodrootcat_code',  'c_l.prodcat_content_block', 'c.prodcat_active', 'c.prodcat_parent', 'c.prodcat_code', 'c.prodcat_ordercode'));
+        $srch->addMultipleFields(array('cr.pcr_prodcat_id', 'cr.pcr_parent_id', 'c.prodcat_id', 'COALESCE(c_l.prodcat_name,c.prodcat_identifier ) as prodcat_name', 'substr(c.prodcat_code,1,6) AS prodrootcat_code',  'c_l.prodcat_content_block', 'c.prodcat_active', 'c.prodcat_parent', 'c.prodcat_code', 'c.prodcat_ordercode'));
 
         if ($excludeCatHavingNoProducts) {
             $prodSrchObj = new ProductSearch();
@@ -1165,7 +1164,8 @@ class ProductCategory extends MyAppModel
         $prodCatId = FatUtility::int($post['prodcat_id']);
         unset($post['prodcat_id']);
 
-        $siteDefaultLangId = FatApp::getConfig('conf_default_site_lang', FatUtility::VAR_INT, 1);
+        // $siteDefaultLangId = FatApp::getConfig('CONF_DEFAULT_SITE_LANG', FatUtility::VAR_INT, 1);
+        $siteDefaultLangId = CommonHelper::getDefaultFormLangId();
         if ($this->mainTableRecordId == 0) {
             $post['prodcat_display_order'] = $this->getMaxOrder($parentCatId);
         }
@@ -1350,7 +1350,8 @@ class ProductCategory extends MyAppModel
 
         if (true === $includeSubCategoriesCount) {
             $srchRelation = new SearchBase(ProductCategory::DB_TBL_PROD_CAT_RELATIONS, 'cr');
-            $srchRelation->joinTable(static::DB_TBL, 'INNER JOIN', 'cr.pcr_prodcat_id = pccr.prodcat_id AND pccr.prodcat_deleted = 0', 'pccr');
+            $srchRelation->joinTable(static::DB_TBL, 'INNER JOIN', 'cr.pcr_prodcat_id = pccr.prodcat_id AND pccr.prodcat_deleted = 0 AND pccr.prodcat_status = 1', 'pccr');
+
             $srchRelation->addCondition('pcr_parent_id', '=', 'mysql_func_m.prodcat_id', 'AND', true);
             $srchRelation->addFld('(COUNT(pcr_prodcat_id) - 1) as subcategory_count');
 
