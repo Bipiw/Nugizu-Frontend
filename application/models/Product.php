@@ -2338,6 +2338,11 @@ END,   special_price_found ) as special_price_found'
 
     public static function isValidForCheckout(int $shopId, int $shippingAddressId): bool
     {
+        $distanceBaseShippingEnabled = FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0);
+        if (1 > $distanceBaseShippingEnabled) {
+            return true;
+        }
+
         $addressData = Address::getAttributesById($shippingAddressId, ['addr_zip', 'addr_lat', 'addr_lng']);
         if (empty($addressData)) {
             return false;
