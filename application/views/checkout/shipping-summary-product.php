@@ -84,7 +84,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
                             <?php echo ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name']; ?>
                         </a>
                         <?php if (false == $isValidForCheckout) { ?>
-                            <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_STATE.', $siteLangId); ?></span>
+                            <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_ADDRESS.', $siteLangId); ?></span>
                         <?php } ?>
                         <div class="products-price">
                             <span class="products-price-new">
