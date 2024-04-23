@@ -207,6 +207,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 $pickUpAddress = $oObj->getOrderAddresses($order['order_id'], $order['op_id']);
                 $order['pickupAddress'] = $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] ?? [];
             }
+            $order['shopOrderCharges'] = $order['totalAmount'] + $order['totalCharges'];
         }
 
         $this->set('orders', $orders);
@@ -451,7 +452,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinOrderProductSpecifics();
         $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->addCondition('order_id', '=', $orderId);
-        if(0 < $shopId){
+        if (0 < $shopId) {
             $srch->addCondition('op_shop_id', '=', $shopId);
         }
 
