@@ -2335,4 +2335,38 @@ END,   special_price_found ) as special_price_found'
         }
         return true;
     }
+
+    public static function isValidForCheckout(int $shopId, int $shippingAddressId): bool
+    {
+        $addressData = Address::getAttributesById($shippingAddressId, ['addr_zip', 'addr_lat', 'addr_lng']);
+        if (empty($addressData)) {
+            return false;
+        }
+        $handlingType = FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0);
+        if (Shipping::DLV_HANDLING_TYPE_ZIP == $handlingType) {
+            $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+            $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+            $srch->addCondition('dz_record_id', '=', $shopId);
+            $srch->addMultipleFields(['dz_id', 'dz_zip_code']);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $zipCodes = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+            if (empty($zipCodes)) {
+                return false;
+            }
+            return in_array($addressData['addr_zip'], $zipCodes);
+        }
+
+        $shopData = Shop::getAttributesById($shopId, ['shop_lat', 'shop_lng', 'shop_delivery_radius']);
+        if (empty($shopData)) {
+            return false;
+        }
+
+        $deliveryRadius = $shopData['shop_delivery_radius'];
+        if (empty($deliveryRadius)) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
+        $distance = (new Shipping(CommonHelper::getLangId()))->calculateDistance($shopData['shop_lat'], $shopData['shop_lng'], $addressData['addr_lat'], $addressData['addr_lng'], 'K');
+        return ($deliveryRadius >= ceil($distance));
+    }
 }

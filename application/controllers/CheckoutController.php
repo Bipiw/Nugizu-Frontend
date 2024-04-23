@@ -612,6 +612,17 @@ class CheckoutController extends MyAppController
             }
 
             $productArr = explode('_', $prodIdCobination);
+
+            foreach ($productArr as $selProdId) {
+                foreach ($basketProducts as $cartKey => $product) {
+                    $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
+                    if (false == $isValidForCheckout) {
+                        $message = Labels::getLabel('ERR_PLEASE_REMOVE_NON_DELIVERABLE_ITEMS_FROM_THE_CART.', $this->siteLangId);
+                        LibHelper::exitWithError($message, true);
+                    }
+                }
+            }
+
             if (
                 FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) &&
                 Shipping::FULFILMENT_INSTANT_DELIVERY == $this->cartObj->getCartCheckoutType()

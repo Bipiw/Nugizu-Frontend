@@ -407,6 +407,12 @@ class Cart extends FatModel
                         }
                     }
                 }
+
+                $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
+                if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
+                    $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($sellerProductRow['shop_id'], self::getCartShippingAddress());
+                }
+
                 $this->basketProducts[$key] = $sellerProductRow;
                 $this->basketProducts[$key]['key'] = $key;
                 $this->basketProducts[$key]['is_batch'] = 0;
@@ -592,6 +598,11 @@ class Cart extends FatModel
                                 $this->hasPhysicalProduct = true;
                             }
                         }
+                    }
+                    
+                    $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
+                    if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
+                        $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($sellerProductRow['shop_id'], self::getCartShippingAddress());
                     }
 
                     $this->products[$key] = $sellerProductRow;

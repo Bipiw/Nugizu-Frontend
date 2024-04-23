@@ -65,6 +65,7 @@ if (count($shippingCharges) > 0) {
         $shopUrl = !$isAppUser ? UrlHelper::generateUrl('Shops', 'View', array($product['shop_id'])) : 'javascript:void(0)';
         $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
         $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.webp');
+        $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
     ?>
         <script type="text/javascript">
             productData.push({
@@ -103,7 +104,9 @@ if (count($shippingCharges) > 0) {
                             <a class="title" href="<?php echo $productUrl; ?>">
                                 <?php echo ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name']; ?>
                             </a>
-
+                            <?php if (false == $isValidForCheckout) { ?>
+                                <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_STATE.', $siteLangId); ?></span>
+                            <?php } ?>
                             <div class="products-price">
                                 <span class="products-price-new">
                                     <?php echo trim(CommonHelper::displayMoneyFormat($product['actualPrice'], true, false, true, false, false, true)); ?>
