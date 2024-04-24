@@ -1128,14 +1128,18 @@ class DeliveryStaffController extends DeliveryStaffBaseController
     public function settings()
     {
         if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
-            $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
-            $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
-            $srch->addCondition('dz_record_id', '=', $this->userId);
-            $srch->addOrder('dz_id', applicationConstants::SORT_ASC);
-            $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
-            $srch->doNotCalculateRecords();
-            $srch->doNotLimitRecords();
-            $zipCodes = FatApp::getDb()->fetchAll($srch->getResultSet());
+            $zipCodes = [];
+            $shopZipCodes = $this->getShopZipCode();
+            if (!empty($shopZipCodes)) {
+                $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+                $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_DELIVERY_USER);
+                $srch->addCondition('dz_record_id', '=', $this->userId);
+                $srch->addOrder('dz_id', applicationConstants::SORT_ASC);
+                $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+                $srch->doNotCalculateRecords();
+                $srch->doNotLimitRecords();
+                $zipCodes = FatApp::getDb()->fetchAll($srch->getResultSet());
+            }
             $this->set('zipCodes', $zipCodes);
             $this->set('shopZipCodes', $this->getShopZipCode());
 

@@ -1902,6 +1902,8 @@ class GuestUserController extends MyAppController
 
     public function getZipCode()
     {
+        $loggedUserId = UserAuthentication::getLoggedUserId(true);
+
         $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
         $srch->doNotLimitRecords();
         $srch->doNotCalculateRecords();
@@ -1911,9 +1913,16 @@ class GuestUserController extends MyAppController
         }
 
         $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
+        if (0 < $loggedUserId) {
+            $userParent = User::getAttributesById($loggedUserId, 'user_parent');
+            if (0 < $userParent) {
+                $shopId = Shop::getAttributesByUserId($userParent, 'shop_id');
+                $srch->addCondition('dz_record_id', '=', $shopId);
+                $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
+            }
+        }
 
         $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
-        // $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
         $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
         $srch->addGroupBy('dz_zip_code');
         $json = FatApp::getDb()->fetchAll($srch->getResultSet());

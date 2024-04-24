@@ -46,7 +46,10 @@ if (isset($frm) && null != $frm) {
                         </div>
                     </div>
                     <div class="card-body">
-                        <input type="text" class="tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>'>
+                        <input type="text" class="tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>' <?php echo empty($shopZipCodes) ? 'readonly' : '';?>>
+                        <?php if (empty($shopZipCodes)) { ?>
+                            <span class="form-text text-muted"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES_ARE_NOT_AVAILABLE'); ?></span>
+                        <?php } ?>
                     </div>
 
                     <script>
