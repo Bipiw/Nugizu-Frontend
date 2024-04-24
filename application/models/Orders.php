@@ -2455,8 +2455,7 @@ class Orders extends MyAppModel
         $srch->addMultipleFields(array(OrderProduct::DB_TBL_CHARGES_PREFIX . 'type', OrderProduct::DB_TBL_CHARGES_PREFIX . 'amount'));
         $srch->addCondition(OrderProduct::DB_TBL_CHARGES_PREFIX . 'op_id', '=', $op_id);
         $srch->addCondition(OrderProduct::DB_TBL_CHARGES_PREFIX . 'order_type', '=', Orders::ORDER_PRODUCT);
-        $rs = $srch->getResultSet();
-
+        $rs = $srch->getResultSet();       
         if (true === $mobileApiCall) {
             return FatApp::getDb()->fetchAll($rs);
         } else {
