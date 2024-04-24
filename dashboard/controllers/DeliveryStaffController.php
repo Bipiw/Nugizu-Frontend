@@ -369,6 +369,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 $pickUpAddress = $oObj->getOrderAddresses($order['order_id'], $order['op_id']);
                 $order['pickupAddress'] = $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] ?? [];
             }
+            $orders['orderProdAmount'] = CommonHelper::orderProductAmount($order);
         }
         $this->set('orders', $orders);
         $this->set('postedData', $post);
