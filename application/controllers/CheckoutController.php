@@ -2583,8 +2583,9 @@ class CheckoutController extends MyAppController
         $selectedDate = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
         $day = date('w', strtotime($selectedDate));
         $currentDay = date('w', strtotime(date('Y-m-d')));
+        $activeSlots = ($day == $currentDay && date('d', strtotime($selectedDate)) == date('d', strtotime(date('Y-m-d'))));
         $timeSlotObj = new TimeSlot();
-        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, ($day == $currentDay));
+        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, $activeSlots);
 
         if (MOBILE_APP_API_CALL) {
             $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlots]);
