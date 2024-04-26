@@ -1642,27 +1642,11 @@ class ConfigurationsController extends ListingBaseController
                 $dsApprovalfld = $frm->addCheckBox(Labels::getLabel("FRM_ACTIVATE_ADMIN_APPROVAL_AFTER_REGISTRATION", $langId), 'CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', 1, array(), false, 0);
 
                 HtmlHelper::configureSwitchForCheckbox($dsApprovalfld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_ADMIN_NEED_TO_APPROVE_AFTER_REGISTRATION", $langId));
-
-                /* $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
-                $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>'; */
                 
-                /* $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
-                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
-                $fld->requirements()->setInt();
-                $fld->requirements()->setRequired(true); */
-
-                /* $fld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
-                $fld1->setRequired(false);
-                $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
-                $reqFld1->setRequired(true); */
-
                 if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
                     $fld = $frm->addFloatField(Labels::getLabel("LBL_Minimum_Wallet_Amount_Limit_for_Delivery_staff", $langId) . ' [' . CommonHelper::getCurrencyCode() . ']', 'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', '');
                     $fld->htmlAfterField = "<small class='form-text text-muted'>" . Labels::getLabel("TXT_This_is_the_minimum_Wallet_Amount_Balance_for_Delivery_staff", $langId) . "</small>";
                 }
-
-               /*  $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
-                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1); */
 
                 break;
 
