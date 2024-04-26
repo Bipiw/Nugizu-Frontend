@@ -1052,7 +1052,6 @@ class Shipping
     public static function deliveryHandlingTypeArr(int $langId): array
     {
         return [
-            self::DLV_HANDLING_TYPE_RADIUS => Labels::getLabel('LBL_BY_RADIUS', $langId),
             self::DLV_HANDLING_TYPE_ZIP => Labels::getLabel('LBL_BY_ZIP', $langId)
         ];
     }

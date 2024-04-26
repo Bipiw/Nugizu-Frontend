@@ -171,3 +171,5 @@ UPDATE `tbl_configurations` SET `conf_val` = 'a:5:{i:0;s:1:\"5\";i:1;s:1:\"6\";i
 ALTER TABLE `tbl_shops` ADD `shop_type` TINYINT(4) NOT NULL AFTER `shop_featured`;
 
 -- -----------------TV-10.0.0.20230423-------------------------
+UPDATE `tbl_configurations` SET `conf_val` = '2' WHERE `tbl_configurations`.`conf_name` = 'CONF_DELIVERY_HANDLING_TYPE';
+-- ------------------TV-10.0.0.20240426-----------------------
