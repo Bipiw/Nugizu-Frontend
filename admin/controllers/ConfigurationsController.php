@@ -1646,15 +1646,15 @@ class ConfigurationsController extends ListingBaseController
                 /* $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
                 $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>'; */
                 
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
+                /* $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
                 $fld->requirements()->setInt();
-                $fld->requirements()->setRequired(true);
+                $fld->requirements()->setRequired(true); */
 
-                $fld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
+                /* $fld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
                 $fld1->setRequired(false);
                 $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
-                $reqFld1->setRequired(true);
+                $reqFld1->setRequired(true); */
 
                 if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
                     $fld = $frm->addFloatField(Labels::getLabel("LBL_Minimum_Wallet_Amount_Limit_for_Delivery_staff", $langId) . ' [' . CommonHelper::getCurrencyCode() . ']', 'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', '');
