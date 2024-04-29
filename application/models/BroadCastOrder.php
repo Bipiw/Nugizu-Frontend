@@ -26,6 +26,7 @@ class BroadCastOrder extends FatModel
     {
         $srch = $this->getOrderListObj($langId);
         $srch->setPageSize($this->pageSize);
+        $srch->addOrder('o.order_id', 'DESC');
         $rs = $srch->getResultSet();
         $orders = FatApp::getDb()->fetchAll($rs);
         foreach ($orders as $order) {
