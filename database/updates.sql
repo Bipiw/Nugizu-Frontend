@@ -173,3 +173,10 @@ ALTER TABLE `tbl_shops` ADD `shop_type` TINYINT(4) NOT NULL AFTER `shop_featured
 -- -----------------TV-10.0.0.20230423-------------------------
 UPDATE `tbl_configurations` SET `conf_val` = '2' WHERE `tbl_configurations`.`conf_name` = 'CONF_DELIVERY_HANDLING_TYPE';
 -- ------------------TV-10.0.0.20240426-----------------------
+
+INSERT IGNORE INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
+('FRM_AVAILABLE_FOR_CASH_ON_DELIVERY_(COD)', 1, 'Available for Cash on Delivery (COD) and Pay at Store', 1),
+('FRM_PRODUCT_AVAILABLE_FOR_CASH_ON_DELIVERY', 1, 'Activate this if the product is available for COD and Pay at Store.
+COD will work only if the fulfillment method is Shipping.
+Pay at Store will work only if the fulfillment method is Pickup.', 1)
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
