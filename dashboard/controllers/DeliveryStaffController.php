@@ -413,7 +413,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             CommonHelper::redirectUserReferer();
         }
         $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
-
+        
         $opId = FatUtility::int($opId);
         if (0 < $opId) {
             $opOrderId = OrderProduct::getAttributesById($opId, 'op_order_id');
@@ -451,7 +451,9 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinShippingCharges();
         $srch->joinAddress();
         $srch->joinOrderProductSpecifics();
-        $srch->addCondition('optsu_user_id', '=', $this->userId);
+
+        $srch->addDirectCondition('if(optsu_user_id > 0, optsu_user_id =  '.$this->userId.',1)');
+
         $srch->addCondition('order_id', '=', $orderId);
         if (0 < $shopId) {
             $srch->addCondition('op_shop_id', '=', $shopId);
