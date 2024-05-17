@@ -6,6 +6,7 @@ if (isset($order['op_is_batch']) && $order['op_is_batch']) {
     $imgSrc = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'BatchProduct', array($order['op_selprod_id'], $siteLangId, ImageDimension::VIEW_SMALL), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
     $imgOrgSrc = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'BatchProduct', array($order['op_selprod_id'], $siteLangId, ImageDimension::VIEW_ORIGINAL), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
 } else {
+    $selprod_product_id = $order['selprod_product_id'] ?? 0;
     if (Product::verifyProductIsValid($order['op_selprod_id']) == true) {
         $prodUrl = UrlHelper::generateUrl('Products', 'view', array($order['op_selprod_id']), CONF_WEBROOT_FRONTEND);
     }
