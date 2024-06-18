@@ -1581,12 +1581,16 @@ class SellerProduct extends MyAppModel
                     }
                 }
 
-                $brand = Brand::getAttributesById($product['product_brand_id'], ['brand_active', 'brand_deleted']);
-                if ($brand) {
-                    $validationArr['brand_active']['valid'] = $brand['brand_active'] === applicationConstants::YES;
-                    $validationArr['brand_active']['currentStatus'] = $brand['brand_active'];
-                    $validationArr['brand_deleted']['valid'] = $brand['brand_deleted'] === applicationConstants::NO;
-                    $validationArr['brand_deleted']['currentStatus'] = $brand['brand_deleted'];
+                if (1 > FatApp::getConfig('CONF_PRODUCT_BRAND_MANDATORY', FatUtility::VAR_INT, 1)) {
+                    unset($validationArr['brand_active'],  $validationArr['brand_deleted']);
+                } else {
+                    $brand = Brand::getAttributesById($product['product_brand_id'], ['brand_active', 'brand_deleted']);
+                    if ($brand) {
+                        $validationArr['brand_active']['valid'] = $brand['brand_active'] === applicationConstants::YES;
+                        $validationArr['brand_active']['currentStatus'] = $brand['brand_active'];
+                        $validationArr['brand_deleted']['valid'] = $brand['brand_deleted'] === applicationConstants::NO;
+                        $validationArr['brand_deleted']['currentStatus'] = $brand['brand_deleted'];
+                    }
                 }
 
                 $userObj = User::getSearchObject(true, 0, false);
