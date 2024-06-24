@@ -189,3 +189,6 @@ INSERT IGNORE INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_
 ('ERR_PACKAGE_SUPPORT_MAXIMUM_UP_TO_{PROD-CNT}_PRODUCTS_AND_{INV-CNT}_INVENTORIES._MARK_ALL_THE_INVENTORIES_INACTIVE', 1, 'This package support maximum up to 5 products and 10 inventories. Please mark all the inventories as inactive before buying a plan. Then you can re-activate them again.', 1)
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
+ALTER TABLE `tbl_orders` ADD INDEX( `order_date_added`);
+ALTER TABLE `tbl_order_products` ADD INDEX( `op_status_id`);
+ALTER TABLE `tbl_orders` ADD INDEX( `order_payment_status`);
