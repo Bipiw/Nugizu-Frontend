@@ -17,7 +17,7 @@ class AccountController extends LoggedUserController
             } elseif (User::isDeliveryStaff() || User::isSigningUpDeliveryStaff()) {
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
             }
-        }        
+        }
     }
 
     public function index()
@@ -908,6 +908,16 @@ class AccountController extends LoggedUserController
             $splitPaymentMethods = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_METHOD, $this->siteLangId);
             $this->loadBankInfoForm();
             $personalInfo = $this->personalInfo();
+            $deliveryLat = $personalInfo['user_delivery_lat'] ?? '';
+            $deliveryLng = $personalInfo['user_delivery_lng'] ?? '';
+            $personalInfo['user_delivery_formatted_address'] = '';
+            if (!empty($deliveryLat) && !empty($deliveryLng)) {
+                $address = new Address();
+                $geoData = $address->getGeoData($deliveryLat, $deliveryLng);
+                if ($geoData['status']) {
+                    $personalInfo['user_delivery_formatted_address'] = $geoData['data']['formatted_address'];
+                }
+            }
             $personalInfo['userImage'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'user', array($this->userId, ImageDimension::VIEW_SMALL, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             $this->set('personalInfo', empty($personalInfo) ? (object) array() : $personalInfo);
             $this->set('privacyPolicyLink', FatApp::getConfig('CONF_PRIVACY_POLICY_PAGE', FatUtility::VAR_STRING, ''));
