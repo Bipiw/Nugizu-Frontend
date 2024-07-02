@@ -538,23 +538,29 @@ class ProductsController extends MyAppController
             $prodSrch->joinUserWishListProducts($loggedUserId);
             $prodSrch->addFld('COALESCE(uwlp.uwlp_selprod_id, 0) as is_in_any_wishlist');
         }
-
-        $selProdReviewObj = $this->getSelProdReviewObj();
-        $selProdReviewObj->addCondition('spr.spreview_product_id', '=', 'mysql_func_' . $productId, 'AND', true);
-        $prodSrch->joinTable('(' . $selProdReviewObj->getQuery() . ')', 'LEFT OUTER JOIN', 'sq_sprating.spreview_product_id = product_id', 'sq_sprating');
         $prodSrch->addMultipleFields(
             array(
                 'product_id', 'selprod_sku', 'product_identifier', 'COALESCE(product_name,product_identifier) as product_name', 'product_seller_id', 'product_model', 'product_type', 'prodcat_id', 'COALESCE(prodcat_name,prodcat_identifier) as prodcat_name', 'product_upc', 'product_isbn', 'product_short_description', 'product_description',
                 'selprod_id', 'selprod_user_id', 'selprod_code', 'selprod_condition', 'selprod_price', 'special_price_found', 'splprice_start_date', 'splprice_end_date', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'selprod_warranty', 'selprod_return_policy', 'selprodComments',
                 'theprice', 'selprod_stock', 'selprod_threshold_stock_level', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'brand_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'brand_short_description', 'user_name',
-                'shop_id', 'COALESCE(shop_name, shop_identifier) as shop_name', 'COALESCE(sq_sprating.prod_rating,0) prod_rating ', 'COALESCE(sq_sprating.totReviews,0) totReviews',
+                'shop_id', 'COALESCE(shop_name, shop_identifier) as shop_name',
                 'splprice_display_dis_type', 'splprice_display_dis_val', 'splprice_display_list_price', 'product_attrgrp_id', 'product_youtube_video', 'product_cod_enabled', 'selprod_cod_enabled', 'selprod_available_from', 'selprod_min_order_qty', 'product_updated_on', 'product_warranty', 'selprod_return_age', 'selprod_cancellation_age', 'shop_return_age',
                 'shop_cancellation_age', 'selprod_fulfillment_type', 'shop_fulfillment_type', 'product_fulfillment_type', 'product_attachements_with_inventory', 'selprod_product_id', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'selprod_condition', 'product_warranty_unit'
             )
         );
         $productRs = $prodSrch->getResultSet();
         $row = FatApp::getDb()->fetch($productRs);
-        return (is_array($row) ? $row : []);
+        $row = (is_array($row) ? $row : []);
+
+        if (!empty($row)) {
+            $selProdReviewObj = $this->getSelProdReviewObj();
+            $selProdReviewObj->addCondition('spr.spreview_product_id', '=', 'mysql_func_' . $productId, 'AND', true);
+            $selProdReviewObj->addCondition('spreview_product_id', '=', $row['product_id']);
+            $row += (array)FatApp::getDb()->fetch($selProdReviewObj->getResultSet());
+        }
+        $row['prod_rating'] = $row['prod_rating'] ?? 0;
+        $row['totReviews'] = $row['totReviews'] ?? 0;
+        return $row;
     }
 
     public function view(int $selprod_id)
@@ -956,7 +962,6 @@ class ProductsController extends MyAppController
 
             /* Reviews with Images*/
             $selProdReviewObj = $this->getSelProdReviewObj(false);
-            $selProdReviewObj = $this->getSelProdReviewObj(false);
             $selProdReviewObj->joinSelProdReviewHelpful();
             $selProdReviewObj->addGroupBy('spr.spreview_id');
             $selProdReviewObj->addCondition('spr.spreview_product_id', '=', $product['product_id']);
@@ -1168,7 +1173,7 @@ class ProductsController extends MyAppController
         $srch = new ProductSearch($langId);
         $join_price = 1;
         $srch->setGeoAddress();
-        $srch->setDefinedCriteria($join_price);
+        $srch->setDefinedCriteria($join_price, 0, ['doNotJoinSellers' => true]);
         $srch->joinProductToCategory();
         $srch->joinSellerSubscription();
         $srch->addSubscriptionValidCondition();
@@ -1179,7 +1184,7 @@ class ProductsController extends MyAppController
                 'product_id', 'prodcat_id', 'substring_index(group_concat(COALESCE(prodcat_name, prodcat_identifier) ORDER BY COALESCE(prodcat_name, prodcat_identifier) ASC SEPARATOR "," ) , ",", 1) as prodcat_name', 'COALESCE(product_name, product_identifier) as product_name', 'product_model', 'product_short_description', 'product_updated_on',
                 'selprod_id', 'selprod_user_id',  'selprod_code', 'selprod_stock', 'selprod_condition', 'selprod_price', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title',
                 'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type',
-                'theprice', 'brand_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'brand_short_description', 'user_name',
+                'theprice', 'brand_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'brand_short_description',
                 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_sold_count', 'selprod_return_policy', 'shop_id'
             )
         );
@@ -1268,7 +1273,7 @@ class ProductsController extends MyAppController
 
         $prodSrch = new ProductSearch($this->siteLangId);
         $prodSrch->setGeoAddress();
-        $prodSrch->setDefinedCriteria();
+        $prodSrch->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true]);
         $prodSrch->joinSellerSubscription();
         $prodSrch->addSubscriptionValidCondition();
         $prodSrch->validateAndJoinDeliveryLocation();
@@ -1298,7 +1303,7 @@ class ProductsController extends MyAppController
     {
         if (isset($ids) && is_array($ids) && count($ids)) {
             $prodSrch = new ProductSearch($this->siteLangId);
-            $prodSrch->setDefinedCriteria(0, 0, ['selProdIds' => $ids]);
+            $prodSrch->setDefinedCriteria(0, 0, ['selProdIds' => $ids, 'doNotJoinSellers' => true]);
             $prodSrch->joinProductToCategory();
             $prodSrch->doNotCalculateRecords();
 
@@ -2120,15 +2125,28 @@ class ProductsController extends MyAppController
         die(json_encode($products));
     }
 
+    private function getRelatedProdIdArr($sellProdId)
+    {
+        $srch = new SearchBase(SellerProduct::DB_TBL_RELATED_PRODUCTS);
+        $srch->joinTable(SellerProduct::DB_TBL, 'INNER JOIN', SellerProduct::DB_TBL_PREFIX . 'id = ' . SellerProduct::DB_TBL_RELATED_PRODUCTS_PREFIX . 'recommend_sellerproduct_id');
+        $srch->joinTable(Product::DB_TBL, 'LEFT JOIN', Product::DB_TBL_PREFIX . 'id = ' . SellerProduct::DB_TBL_PREFIX . 'product_id');
+        $srch->addCondition('related_sellerproduct_id', '=', 'mysql_func_' . $sellProdId, 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(5);
+        $rs = $srch->getResultSet();
+        $db = FatApp::getDb();
+        return $db->fetchAll($rs, 'selprod_id');
+    }
+
     public function interRelatedProducts(int $selprodId)
     {
         $prodData = $this->getProductDetail($selprodId);
         $this->set('product', $prodData);
 
         /* Related Products */
-        $product = $this->getProductDetail($selprodId);
-        $sellerProduct = new SellerProduct($selprodId);
-        $relatedProducts = $sellerProduct->getRelatedProducts($this->siteLangId, $product['selprod_id'], ['selprod_id']);
+        //$sellerProduct = new SellerProduct($selprodId);
+        // $relatedProducts = $sellerProduct->getRelatedProducts($this->siteLangId, $prodData['selprod_id'], ['selprod_id']);
+        $relatedProducts = $this->getRelatedProdIdArr($prodData['selprod_id']);
         $relatedProductsRs = $this->relatedProductsById(array_keys($relatedProducts));
         $relSelProdIdsArr = array_column($relatedProducts, 'selprod_id');
         $relatedProductsRibbons = [
