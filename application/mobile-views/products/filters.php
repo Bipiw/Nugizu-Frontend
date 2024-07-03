@@ -33,7 +33,7 @@ if (isset($options) && 0 < count($options)) {
     }
     $optionsResult = array_replace_recursive($optionRows, $optionsValues);
 }
-$shopTypeFilterArr = [];
+/* $shopTypeFilterArr = [];
 foreach ($shopTypesArr as $condition) {
     if (empty($condition)) {
         continue;
@@ -42,7 +42,7 @@ foreach ($shopTypesArr as $condition) {
         'title' => Shop::getTypes($siteLangId)[$condition['shop_type']],
         'value' => $condition['shop_type'],
     );
-}
+} */
 $data = array(
     'productFiltersArr' => empty($productFiltersArr) ? (object)array() : $productFiltersArr,
     'headerFormParamsAssocArr' => $headerFormParamsAssocArr,
@@ -64,7 +64,7 @@ if (Product::FILTER_POSITION_DEFAULT == $position) {
     $data['brandsArr'] = $brandsArr;
     $data['options'] = array_values($optionsResult);
     $data['priceArr'] = $priceArr;
-    $data['shopTypeFilterArr'] = $shopTypeFilterArr;
+   /*  $data['shopTypeFilterArr'] = $shopTypeFilterArr; */
 } else if (Product::FILTER_POSITION_ALTERNATE == $position) {
     $data['filters'] = [];
 
@@ -107,13 +107,13 @@ if (Product::FILTER_POSITION_DEFAULT == $position) {
         ];
     }
     
-    if (count($shopTypeFilterArr) > 1) {
+    /* if (count($shopTypeFilterArr) > 1) {
         $data['filters'][] = [
             'title' => Labels::getLabel('LBL_SHOP_TYPE_FILTER', $siteLangId),
             'type' => Product::FILTER_TYPE_SHOP_TYPE,
             'data' => $shopTypeFilterArr,
         ];
-    }
+    } */
 
     if (is_array($optionsResult) && !empty($optionsResult)) {
         foreach (array_values($optionsResult) as $option) {
