@@ -40,5 +40,7 @@
     - Bug-083863 - A fatal error occurs when the admin enables the Payout settings in the production mode.
     - Bug-084137 - Please remove the duplicity in the settings
     - Bug-084136 - Need to remove Brand parameters from Inventory Missing Info when linking brand with the catalog is not mandatory
+    - Bug-085068 - cancellation is not working properly if strpe connect is on
+
 ## Hit URL:
     - admin/patch-update/updateProductRating  
