@@ -457,7 +457,7 @@ class ProductsController extends MyAppController
         $this->set('brandsCheckedArr', $brandsCheckedArr);
         $this->set('optionValueCheckedArr', $optionValueCheckedArr);
         $this->set('conditionsArr', $conditionsArr);
-        $this->set('shopTypesArr', $shopTypesArr);
+      /*   $this->set('shopTypesArr', $shopTypesArr); */
         $this->set('conditionsCheckedArr', $conditionsCheckedArr);
         $this->set('shopTypesCheckedArr', $shopTypesCheckedArr);
         $this->set('options', $options);
