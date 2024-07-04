@@ -180,7 +180,7 @@ class Shipping
         }
 
         $srch = new ProductSearch($this->langId);
-        $srch->setDefinedCriteria(0, 0, array(), false);
+        $srch->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinSpecialPrice' => true], false);
         $srch->joinProductShippedBySeller();
         $srch->joinShippingProfileProducts();
         $srch->addCondition('selprod_id', 'IN', $selProdIdArr);
@@ -213,7 +213,7 @@ class Shipping
         }
 
         $srch = new ProductSearch();
-        $srch->setDefinedCriteria(0, 0, array(), false);
+        $srch->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinSpecialPrice' => true], false);
         $srch->joinProductShippedBy($fetchInstantShip);
         $srch->joinShippingProfileProducts($fetchInstantShip);
         $srch->joinShippingProfile($this->langId);
@@ -239,6 +239,13 @@ class Shipping
         $srch->addGroupBy('shiprate_id');
         $srch->addOrder('shiprate_cost');
         $srch->doNotCalculateRecords();
+<<<<<<< HEAD
+=======
+        //$srch->addOrder('shiprate_condition_type', 'desc');       
+        $prodSrchRs = $srch->getResultSet();
+        /*ToDo : Updated logic and fetch from query and also handle for states*/
+
+>>>>>>> develop_temp
         $res = [];
 
         if (true == $fetchInstantShip) {
@@ -526,7 +533,7 @@ class Shipping
                 $referenceId = str_pad($shopAddress['shop_id'], 6, "0", STR_PAD_LEFT);
                 $shippingApiObj->setAddressReference($referenceId);
             }
-            
+
             if (method_exists($shippingApiObj, 'setShopSellerId')) {
                 $shippingApiObj->setShopSellerId($product['selprod_user_id']);
             }
