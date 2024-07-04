@@ -137,7 +137,7 @@ if (isset($options) && $options) { ?>
             echo "</div></ul></div> </div>";
         } ?>
 
-                <?php if (isset($shopTypesArr) && count($shopTypesArr) > 1) {
+                <?php /* if (isset($shopTypesArr) && count($shopTypesArr) > 1) {
                     $shopTypesCheckedArr = (isset($shopTypesCheckedArr) && !empty($shopTypesCheckedArr)) ? $shopTypesCheckedArr : array(); ?>
 
                     <div class="sidebar-widget">
@@ -165,7 +165,7 @@ if (isset($options) && $options) { ?>
                     </div>
 
                 <?php
-                } ?>
+                }  */?>
 
 
                 <?php if (isset($conditionsArr) && count($conditionsArr) > 1) {

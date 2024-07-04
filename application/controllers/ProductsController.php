@@ -354,7 +354,7 @@ class ProductsController extends MyAppController
         /* ] */
 
         /* Condition filters data[ */
-        $shopTypesArr = array();
+        /* $shopTypesArr = array();
         $shopType = CacheHelper::get('shopType' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
         if (!$shopType) {
             $shopTypeArr = Shop::getTypes($this->siteLangId);
@@ -375,7 +375,7 @@ class ProductsController extends MyAppController
         } else {
             $shopTypesArr = unserialize($shopType);
         }
-        $shopTypesArr = array_filter($shopTypesArr);        
+        $shopTypesArr = array_filter($shopTypesArr);  */       
         /* ] */
 
         /* Price Filters[ */

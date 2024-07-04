@@ -3743,9 +3743,9 @@ class SellerController extends SellerBaseController
           $fld->requirements()->setInt();
           $fld->requirements()->setPositive(); */
 
-        $typeArr = Shop::getTypes($this->siteLangId);
+        /* $typeArr = Shop::getTypes($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_TYPE', $this->siteLangId), 'shop_type', $typeArr);
-        $fld->requirement->setRequired(true);
+        $fld->requirement->setRequired(true); */
 
         $fld = $frm->addTextBox(Labels::getLabel('FRM_ORDER_RETURN_AGE', $this->siteLangId), 'shop_return_age');
         $fld->requirements()->setInt();
