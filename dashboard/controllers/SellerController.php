@@ -2703,6 +2703,8 @@ class SellerController extends SellerBaseController
             FatUtility::dieJsonError($shopObj->getError());
         }
         $shop_id = $shopObj->getMainTableRecordId();
+        $user = new User($userId);
+        $user->updateShopValidUser();
 
         /* setup global delivery staff fee */
         $feeObj = new ShippingCompanyUsersFee();
@@ -2841,7 +2843,7 @@ class SellerController extends SellerBaseController
                 break;
             }
         }
-        
+
         $shipping = new Shipping($this->siteLangId);
         $shippingService = $shipping->getShippingApiObj();
         if (false !== $shippingService) {
@@ -4887,7 +4889,7 @@ class SellerController extends SellerBaseController
         if (!$userObj->updateUserReturnAddressLang($post)) {
             FatUtility::dieJsonError(Labels::getLabel($userObj->getError(), $this->siteLangId));
         }
-        
+
         $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
         if (0 < $autoUpdateOtherLangsData) {
             $updateLangDataobj = new TranslateLangData($userObj::DB_TBL_USR_RETURN_ADDR_LANG);
