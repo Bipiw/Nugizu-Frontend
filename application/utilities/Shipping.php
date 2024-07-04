@@ -239,13 +239,7 @@ class Shipping
         $srch->addGroupBy('shiprate_id');
         $srch->addOrder('shiprate_cost');
         $srch->doNotCalculateRecords();
-<<<<<<< HEAD
-=======
-        //$srch->addOrder('shiprate_condition_type', 'desc');       
-        $prodSrchRs = $srch->getResultSet();
-        /*ToDo : Updated logic and fetch from query and also handle for states*/
 
->>>>>>> develop_temp
         $res = [];
 
         if (true == $fetchInstantShip) {
