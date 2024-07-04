@@ -213,38 +213,45 @@ class PaymentMethods
                             }
                         }
                     }
-                }
+                    if (!empty($transferAmtArr)) {
+                        foreach ($transferAmtArr as $transferId => $txnAmt) {
+                            $this->transferId = $transferId;
+                            $this->sellerTxnAmount = $txnAmt;
 
-                if (!empty($transferAmtArr)) {
-                    foreach ($transferAmtArr as $transferId => $txnAmt) {
-                        $this->transferId = $transferId;
-                        $this->sellerTxnAmount = $txnAmt;
+                            $this->refundFromWallet();
 
-                        $this->refundFromWallet();
-
-                        $comments = Labels::getLabel('MSG_REFUND_INITIATE_-', $this->langId) .  $txnData[$transferId]['utxn_comments'];
-                        $requestParam = [
-                            'transferId' => $this->transferId,
-                            'data' => [
-                                'amount' => $this->convertInPaisa($this->sellerTxnAmount), // In Paisa
-                                'description' => $comments,
-                                'metadata' => [
-                                    'op_id' => $this->opId
+                            $comments = Labels::getLabel('MSG_REFUND_INITIATE_-', $this->langId) .  $txnData[$transferId]['utxn_comments'];
+                            $requestParam = [
+                                'transferId' => $this->transferId,
+                                'data' => [
+                                    'amount' => $this->convertInPaisa($this->sellerTxnAmount), // In Paisa
+                                    'description' => $comments,
+                                    'metadata' => [
+                                        'op_id' => $this->opId
+                                    ],
                                 ],
-                            ],
-                        ];
-                        $respStatus = $this->paymentPlugin->revertTransfer($requestParam);
-                        if (false == $respStatus) {
-                            $this->error = $this->paymentPlugin->getError();
-                            return false;
-                        }
+                            ];
+                            $respStatus = $this->paymentPlugin->revertTransfer($requestParam);
+                            if (false == $respStatus) {
+                                $this->error = $this->paymentPlugin->getError();
+                                return false;
+                            }
 
-                        //To get response object
-                        $this->resp = $this->paymentPlugin->getResponse();
-                        if (!empty($this->resp->id)) {
-                            $this->remoteTxnId = $this->resp->id;
-                            // Credit to wallet if successfully refund from remote account
-                            $this->returnRefundAmount($comments);
+                            //To get response object
+                            $this->resp = $this->paymentPlugin->getResponse();
+                            if (!empty($this->resp->id)) {
+                                $this->remoteTxnId = $this->resp->id;
+                                // Credit to wallet if successfully refund from remote account
+                                $this->returnRefundAmount($comments);
+                            }
+                        }
+                    }
+                } else {
+                    $txnData = $this->getTransferTxnData(type: Transactions::TYPE_PRODUCT_SALE);
+                    if (!empty($txnData)) {
+                        foreach ($txnData as $txn) {
+                            $this->sellerTxnAmount = $txn['utxn_credit'];
+                            $this->refundFromWallet();
                         }
                     }
                 }
@@ -279,23 +286,25 @@ class PaymentMethods
      *
      * @return void
      */
-    public function getTransferTxnData(int $sellerId = 0, int $opId = 0)
+    public function getTransferTxnData(int $sellerId = 0, int $opId = 0, int $type = Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT)
     {
         $sellerId = 0 < $sellerId ? $sellerId : $this->sellerId;
         $opId = 0 < $opId ? $opId : $this->opId;
 
         $db = FatApp::getDb();
         $srch = Transactions::getUserTransactionsObj($sellerId);
-        $srch->addCondition('utxn.utxn_type', '=', Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT);
+        $srch->addCondition('utxn.utxn_type', '=', $type);
         $srch->addCondition('utxn.utxn_op_id', '=', $opId);
         $srch->addOrder('utxn_debit', 'DESC');
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
-        $records = $db->fetchAll($rs, 'utxn_gateway_txn_id');
+        $col = Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT == $type ? 'utxn_gateway_txn_id' : 'utxn_id';
+        $records = $db->fetchAll($rs, $col);
         if (!$records) {
             $this->error = $db->getError();
             return false;
         }
+
         return $records;
     }
 
