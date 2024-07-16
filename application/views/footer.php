@@ -106,11 +106,11 @@ if ('' != $pixelId) { ?>
                         <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-4.svg" width="36" height="23"
                             alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
                     </div>
-                <?php } else { ?>
+                <?php } else {/*  ?>
                     <div class="tech-partner">
                         <?php echo CommonHelper::getTechPartner(); ?>
                     </div>
-                <?php } ?>
+                <?php */ } ?>
             </div>
         </div>
     </section>
