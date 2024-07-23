@@ -558,10 +558,13 @@
                 if (1 > elementRow.length) {
                     elementRow = elementObj.closest('.form-group').parent();
                 }
-                if (false == arr[i].requirement.required) {
-                    elementRow.hide();
-                } else {
-                    elementRow.show();
+
+                if (0 < elementRow.length) {
+                    if (false == arr[i].requirement.required) {
+                        elementRow.hide();
+                    } else {
+                        elementRow.show();
+                    }
                 }
             }
         }

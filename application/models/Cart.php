@@ -19,6 +19,7 @@ class Cart extends FatModel
 
     private $hasPhysicalProduct = -1;
     private $hasDigitalProduct = -1;
+    private $hasServiceProduct = -1;
     private $isAnyOutOfStock = -1;
     private array $removedItems = [];
     public int $singleCartSellerId = 0;
@@ -160,9 +161,10 @@ class Cart extends FatModel
             return false;
         }
 
+        $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_user_id', 'selprod_track_inventory']);
         if ($this->hasProducts() > 0 && FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) {
             $this->getBasketProducts($this->cart_lang_id);
-            $sellerUserId = SellerProduct::getAttributesById($selprod_id, 'selprod_user_id');
+            $sellerUserId = $selProdData['selprod_user_id'];
             if ($this->singleCartSellerId > 0 && $sellerUserId != $this->singleCartSellerId) {
                 $this->clear();
             }
@@ -188,13 +190,18 @@ class Cart extends FatModel
                 foreach ($products as $cartKey => $product) {
                     if ($product['is_batch'] && $prodgroup_id == $product['prodgroup_id']) {
                         foreach ($product['products'] as $pgProduct) {
+                            if (1 > $pgProduct['selprod_track_inventory']) {
+                                continue;
+                            }
                             $this->updateTempStockHold($pgProduct['selprod_id'], $this->SYSTEM_ARR['cart'][$key], $product['prodgroup_id']);
                         }
                     }
                 }
             }
         } else {
-            $this->updateTempStockHold($selprod_id, $this->SYSTEM_ARR['cart'][$key]);
+            if (0 < $selProdData['selprod_track_inventory']) {
+                $this->updateTempStockHold($selprod_id, $this->SYSTEM_ARR['cart'][$key]);
+            }
         }
         $this->removeCartDiscountCoupon();
         $this->updateUserCart();
@@ -264,6 +271,34 @@ class Cart extends FatModel
         return false;
     }
 
+    public function hasServiceProduct()
+    {
+        if (-1 !== $this->hasServiceProduct) {
+            return $this->hasServiceProduct;
+        }
+
+        foreach ($this->getBasketProducts($this->cart_lang_id) as $product) {
+            if (-1 !== $this->hasServiceProduct) {
+                return $this->hasServiceProduct;
+            }
+            if (isset($product['is_service_product']) && $product['is_service_product']) {
+                return true;
+            }
+
+            if ($product['is_batch'] && !empty($product['products'])) {
+                foreach ($product['products'] as $pgproduct) {
+                    if ($pgproduct['is_service_product']) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        $this->products = [];
+        $this->basketProducts = [];
+        return false;
+    }
+
     public function hasPhysicalProduct()
     {
         if (-1 !== $this->hasPhysicalProduct) {
@@ -298,6 +333,7 @@ class Cart extends FatModel
             $this->isAnyOutOfStock = true;
             $this->hasDigitalProduct = false;
             $this->hasPhysicalProduct = false;
+            $this->hasServiceProduct = false;
 
             $loggedUserId = 0;
             if (UserAuthentication::isUserLogged() || UserAuthentication::isGuestUserLogged()) {
@@ -353,16 +389,9 @@ class Cart extends FatModel
                     $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                 }
 
-                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
-                    if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-                        if (SellerProduct::getDeliveryType($sellerProductRow) == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
-                            unset($this->basketProducts[$key]);
-                            continue;
-                        }
-                    } else if ($sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType) {
-                        unset($this->basketProducts[$key]);
-                        continue;
-                    }
+                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && !in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
+                    unset($this->basketProducts[$key]);
+                    continue;
                 }
                 $this->basketProducts[$key] = [
                     'shipping_cost' => 0,
@@ -390,16 +419,26 @@ class Cart extends FatModel
                 }
                 /* Has Digital Product */
 
+                /* Has Service Product */
+                if (isset($sellerProductRow['is_service_product']) && $sellerProductRow['is_service_product'] && false === $this->hasServiceProduct) {
+                    $this->hasServiceProduct = true;
+                }
+                /* Has Service Product */
+
                 /* Has Physical Product */
                 if (isset($sellerProductRow['is_physical_product']) && !empty($sellerProductRow['is_physical_product']) && false === $this->hasPhysicalProduct) {
                     $this->hasPhysicalProduct = true;
                 }
                 /* Has Physical Product */
 
-                if (isset($sellerProductRow['is_batch']) && !empty($sellerProductRow['products']) && (false === $this->hasDigitalProduct || false === $this->hasPhysicalProduct)) {
+                if (isset($sellerProductRow['is_batch']) && !empty($sellerProductRow['products']) && (false === $this->hasDigitalProduct || false === $this->hasPhysicalProduct || false === $this->hasServiceProduct)) {
                     foreach ($sellerProductRow['products'] as $pgproduct) {
                         if ($pgproduct['is_digital_product'] && false === $this->hasDigitalProduct) {
                             $this->hasDigitalProduct = true;
+                        }
+
+                        if ($pgproduct['is_service_product'] && false === $this->hasServiceProduct) {
+                            $this->hasServiceProduct = true;
                         }
 
                         if ($pgproduct['is_physical_product'] && false === $this->hasPhysicalProduct) {
@@ -446,6 +485,7 @@ class Cart extends FatModel
             $this->isAnyOutOfStock = true;
             $this->hasDigitalProduct = false;
             $this->hasPhysicalProduct = false;
+            $this->hasServiceProduct = false;
             //$this->getBasketProducts($siteLangId);
 
             $productSelectedShippingMethodsArr = $this->getProductShippingMethod();
@@ -582,16 +622,26 @@ class Cart extends FatModel
                     }
                     /* Has Digital Product */
 
+                    /* Has Service Product */
+                    if (isset($sellerProductRow['is_service_product']) && $sellerProductRow['is_service_product'] && false === $this->hasServiceProduct) {
+                        $this->hasServiceProduct = true;
+                    }
+                    /* Has Digital Product */
+
                     /* Has Physical Product */
                     if (isset($sellerProductRow['is_physical_product']) && !empty($sellerProductRow['is_physical_product']) && false === $this->hasPhysicalProduct) {
                         $this->hasPhysicalProduct = true;
                     }
                     /* Has Physical Product */
 
-                    if (isset($sellerProductRow['is_batch']) && !empty($sellerProductRow['products']) && (false === $this->hasDigitalProduct || false === $this->hasPhysicalProduct)) {
+                    if (isset($sellerProductRow['is_batch']) && !empty($sellerProductRow['products']) && (false === $this->hasDigitalProduct || false === $this->hasPhysicalProduct || false === $this->hasServiceProduct)) {
                         foreach ($sellerProductRow['products'] as $pgproduct) {
                             if ($pgproduct['is_digital_product'] && false === $this->hasDigitalProduct) {
                                 $this->hasDigitalProduct = true;
+                            }
+
+                            if ($pgproduct['is_service_product'] && false === $this->hasServiceProduct) {
+                                $this->hasServiceProduct = true;
                             }
 
                             if ($pgproduct['is_physical_product'] && false === $this->hasPhysicalProduct) {
@@ -650,7 +700,7 @@ class Cart extends FatModel
                         $this->products[$key]['shipping_address'] = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
                     }
                     /*]*/
-                    if ($this->products[$key]['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+                    if (in_array($this->products[$key]['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                         if (UserAuthentication::isUserLogged() || UserAuthentication::isGuestUserLogged()) {
                             $addressBilling = new Address($this->getCartBillingAddress(), $siteLangId);
                             $this->products[$key]['billing_address'] = $addressBilling->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
@@ -786,7 +836,7 @@ class Cart extends FatModel
             'selprod_id', 'selprod_code', 'selprod_stock', 'selprod_user_id', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_min_order_qty',
             'special_price_found', 'theprice', 'shop_id', 'shop_free_ship_upto', 'shop_state_id', 'shop_country_id',
             'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'selprod_price', 'selprod_cost', 'product_seller_id', 'product_cod_enabled', 'shop_fulfillment_type', 'selprod_fulfillment_type', 'selprod_cod_enabled', 'shippack_length', 'shippack_width', 'shippack_height', 'shippack_units',
-            'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'product_updated_on', 'selprod_instant_delivery', 'shop_instant_delivery'
+            'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'product_updated_on', 'selprod_instant_delivery', 'shop_instant_delivery','selprod_track_inventory'
         ));
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $prodSrch->addFld('psbs_user_id  as psbs_user_id');
@@ -826,7 +876,7 @@ class Cart extends FatModel
                 $shipFromCountryId = $sellerProductRow['shop_country_id'];
                 $shipToStateId = 0;
                 $shipToCountryId = 0;
-                if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+                if (in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                     $shippingAddressId = $this->getCartBillingAddress();
                 } else {
                     $shippingAddressId = $this->getCartShippingAddress();
@@ -985,6 +1035,7 @@ class Cart extends FatModel
 
             $sellerProductRows[$key]['is_digital_product'] = ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_DIGITAL) ? 1 : 0;
             $sellerProductRows[$key]['is_physical_product'] = ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) ? 1 : 0;
+            $sellerProductRows[$key]['is_service_product'] = ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) ? 1 : 0;
 
 
             if ($siteLangId) {
@@ -1022,7 +1073,7 @@ class Cart extends FatModel
                 }
             }
 
-            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+            if (in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
@@ -1166,7 +1217,9 @@ class Cart extends FatModel
                         if ($quantity) {
                             $this->SYSTEM_ARR['cart'][$cartKey] = $quantity;
                             /* to keep track of temporary hold the product stock[ */
-                            $this->updateTempStockHold($product['selprod_id'], $quantity);
+                            if (0 < $product['selprod_track_inventory']) {
+                                $this->updateTempStockHold($product['selprod_id'], $quantity);
+                            }
                             /* ] */
                             if (is_numeric($this->cart_user_id) && $this->cart_user_id > 0) {
                                 AbandonedCart::saveAbandonedCart($this->cart_user_id, $product['selprod_id'], $quantity, AbandonedCart::ACTION_ADDED);
@@ -1239,7 +1292,9 @@ class Cart extends FatModel
                         if ($product['is_batch'] && $product['prodgroup_id'] == $prodgroup_id) {
                             $this->SYSTEM_ARR['cart'][$cartKey] = $quantity;
                             foreach ($product['products'] as $pgproduct) {
-                                $this->updateTempStockHold($pgproduct['selprod_id'], $quantity, $prodgroup_id);
+                                if (0 < $pgproduct['selprod_track_inventory']) {
+                                    $this->updateTempStockHold($pgproduct['selprod_id'], $quantity, $prodgroup_id);
+                                }
                             }
                         }
                     }

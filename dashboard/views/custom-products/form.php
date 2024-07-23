@@ -5,6 +5,12 @@ if (0 < $recordId) {
     $displayDigitalDownloadAddBtn = ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL && $frm->getField('product_type')->value == Product::PRODUCT_TYPE_DIGITAL && 0 < $productData['product_seller_id']);
     $displayDigitalDownloadList = $displayDigitalDownloadAddBtn && 1 > $productData['product_attachements_with_inventory'];
 }
+if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+    $fld = $frm->getField('selprod_url_keyword');
+    $fld->setFieldTagAttribute('id', "urlrewrite_custom");
+    $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$selProdId)");
+    $fld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selProdId), CONF_WEBROOT_FRONTEND) . '</span>';
+}
 ?>
 <div class="content-wrapper content-space mainJs"
     <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
@@ -74,10 +80,10 @@ if (0 < $recordId) {
                             echo HtmlHelper::getFieldHtml($frm, 'product_type', 6, ['onchange' => 'productType(this)', 'class' => 'productTypeJs']);
                             echo HtmlHelper::getFieldHtml($frm, 'product_identifier', 12, [], Labels::getLabel('MSG_A_UNIQUE_IDENTIFIER_ASSOCIATED_FOR_PRODUCT_NAME', $langId));
                             echo HtmlHelper::getFieldHtml($frm, 'product_name', 12, [], Labels::getLabel('MSG_A_NAME_OF_THE_PRODUCT_TO_BE_LISTED', $langId));
+                            echo HtmlHelper::getFieldHtml($frm, 'selprod_url_keyword', 12);
                             echo HtmlHelper::getFieldHtml($frm, 'product_brand_id', 6, ['id' => 'product_brand_id'], '', '', ['label' => FatApp::getConfig('CONF_BRAND_REQUEST_APPROVAL', FatUtility::VAR_INT, 0) ? Labels::getLabel('FRM_REQUEST_FOR_BRAND', $langId) : Labels::getLabel('FRM_ADD_BRAND', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addBrandReqForm(0)', 'class' => 'link']]);
                             echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id'], '', '', ['label' => FatApp::getConfig('CONF_PRODUCT_CATEGORY_REQUEST_APPROVAL', FatUtility::VAR_INT, 0) ? Labels::getLabel('FRM_REQUEST_FOR_CATEGORY', $langId) : Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategoryReqForm(0)', 'class' => 'link']]);
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
-                            echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
                                 ?>
@@ -110,78 +116,128 @@ if (0 < $recordId) {
                                 </div>
                             </div>
                             <?php }
-                            echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 6);
+                            echo HtmlHelper::getFieldHtml($frm, 'selprod_cost', 6);
+                            echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
+                            echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 12);
                             echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
                             echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
                             echo HtmlHelper::getFieldHtml($frm, 'record_id', 6);
+                            echo HtmlHelper::getFieldHtml($frm, 'selprod_id', 6);
                             echo HtmlHelper::getFieldHtml($frm, 'temp_product_id', 6, ['id' => 'temp_product_id']);
                             echo HtmlHelper::getFieldHtml($frm, 'product_warranty_unit', 6, ['id' => 'product_warranty_unit']);
                             ?>
                         </div>
                     </div>
                 </div>
-                <div class="card card-toggle" id="variants-options">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
-                        data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
-                        <div class="card-head-label">
-                            <h3 class="card-head-title">
-                                <?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
-                            </h3>
-                            <span class="text-muted">
-                                <?php echo Labels::getLabel('MSG_CUSTOMIZE_PRODUCT_VARIENTS_INCLUDING_SIZE_COLOR_ETC', $langId); ?>
-                            </span>
+                <?php if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
+                    <div class="card card-toggle" id="inventory">
+                        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#inventory-block1" aria-expanded="false" aria-controls="inventory-block1">
+                            <div class="card-head-label">
+                                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_INVENTORY', $langId); ?>
+                                </h3>
+                                <span class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
+                            </div>
+                            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>
-                        <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
-                    </div>
-                    <div class="card-body collapse" id="stock-block1">
-                        <div class="js-scrollable table-wrap table-responsive">
-                            <table class="table listingTableJs" id="variantsJs" data-autoColumnWidth="0">
-                                <thead class="tableHeadJs">
-                                    <tr>
-                                        <th width="40%">
-                                            <?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?>
-                                        </th>
-                                        <th width="45%">
-                                            <?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?>
-                                        </th>
-                                        <th class="align-right" width="15%">
-                                            <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?>
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php
-                                    $optionCount = count($productOptions);
-                                    for ($i = 0; $i <= (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
-                                        echo getVariantUiTr($langId, $i, ($productOptions[$i] ?? []));
-                                    }
-                                    ?>
-                                </tbody>
-                            </table>
-                            <div class="separator separator-dashed my-4"></div>
-                            <div class="form-group px-4">
-                                <div class="row">
-                                    <div class="col">
-                                        <label class="label">
-                                            <?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?>
-                                        </label>
-                                    </div>
-                                    <div class="col-auto">
+                        <div class="show" id="inventory-block1">
+                            <div class="card-body p-0">
+                                <div class="px-4">
+                                    <div class="row justify-content-between">
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 4); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', 6, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', 6); ?>
+
                                         <?php
-                                        $fld = $frm->getField('upc_type');
-                                        HtmlHelper::configureSwitchForRadio($fld);
-                                        $fld->addOptionListTagAttribute('class', 'list-radio');
-                                        $fld->addFieldTagAttribute('onchange', 'upcType()');
-                                        $fld->addFieldTagAttribute('class', 'upc_type');
-                                        echo $fld->getHtml();
+                                        $fld = $frm->getField('selprod_subtract_stock');
+                                        if (null != $fld) {
+                                            HtmlHelper::configureSwitchForCheckbox($fld);
+                                            $fld->developerTags['noCaptionTag'] = true;
+                                            echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                                        }
                                         ?>
+                                        <?php
+                                        $fld = $frm->getField('selprod_track_inventory');
+                                        if (null != $fld) {
+                                            HtmlHelper::configureSwitchForCheckbox($fld);
+                                            $fld->developerTags['noCaptionTag'] = true;
+                                            $fld->addFieldtagAttribute('id', 'selprod_track_inventory');
+                                            echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                                        }
+                                        ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_threshold_stock_level', 6); ?>
+                                        <?php
+                                        $fld = $frm->getField('use_shop_policy');
+                                        if (null != $fld) {
+                                            $fld->setFieldTagAttribute('class', "fieldsVisibility-js");
+                                            HtmlHelper::configureSwitchForCheckbox($fld);
+                                            $fld->developerTags['noCaptionTag'] = true;
+                                            echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                                        }
+                                        ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
                                     </div>
                                 </div>
                             </div>
-                            <div id="variantsListJs"></div>
                         </div>
                     </div>
-                </div>
+                <?php } else { ?>
+                    <div class="card card-toggle" id="variants-options">
+                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
+                            <div class="card-head-label">
+                                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
+                                </h3>
+                                <span class="text-muted"><?php echo Labels::getLabel('MSG_CUSTOMIZE_PRODUCT_VARIENTS_INCLUDING_SIZE_COLOR_ETC', $langId); ?></span>
+                            </div>
+                            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+                        </div>
+                        <div class="card-body collapse" id="stock-block1">
+                            <div class="js-scrollable table-wrap table-responsive">
+                                <table class="table listingTableJs" id="variantsJs" data-autoColumnWidth="0">
+                                    <thead class="tableHeadJs">
+                                        <tr>
+                                            <th width="40%"><?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?></th>
+                                            <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?></th>
+                                            <th class="align-right" width="15%"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php
+                                        $optionCount = count($productOptions);
+                                        for ($i = 0; $i <=  (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
+                                            echo getVariantUiTr($langId, $i, ($productOptions[$i] ?? []));
+                                        }
+                                        ?>
+                                    </tbody>
+                                </table>
+                                <div class="separator separator-dashed my-4"></div>
+                                <div class="form-group px-4">
+                                    <div class="row">
+                                        <div class="col">
+                                            <label class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <?php
+                                            $fld = $frm->getField('upc_type');
+                                            HtmlHelper::configureSwitchForRadio($fld);
+                                            $fld->addOptionListTagAttribute('class', 'list-radio');
+                                            $fld->addFieldTagAttribute('onchange', 'upcType()');
+                                            $fld->addFieldTagAttribute('class', 'upc_type');
+                                            echo $fld->getHtml();
+                                            ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="variantsListJs"></div>
+                            </div>
+                        </div>
+                    </div>
+                <?php } ?>
                 <div class="card card-toggle" id="media">
                     <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
                         data-bs-target="#stock-block2" aria-expanded="false" aria-controls="stock-block2">
@@ -467,6 +523,7 @@ if (0 < $recordId) {
                         <div class="card-body">
                             <ul class="list-featured">
                                 <?php
+                                $publishInventory = $frm->getField('selprod_active');
                                 $fld = $frm->getField('product_featured');
                                 $codFld = $frm->getField('product_cod_enabled');
                                 if (null != $fld) {

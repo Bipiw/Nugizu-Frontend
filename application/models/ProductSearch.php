@@ -464,6 +464,11 @@ class ProductSearch extends SearchBase
         }
     }
 
+    public function joinProductVariant($joinType = 'LEFT OUTER JOIN')
+    {
+        $this->joinTable(Product::DB_PRODUCT_TO_OPTION, $joinType, 'tpv.prodoption_product_id = p.product_id', 'tpv');
+    }
+
     /* public function joinProductVariantOptions(){
     $this->joinTable( SellerProduct::DB_TBL_SELLER_PROD_OPTIONS, 'LEFT OUTER JOIN', 'pricetbl.selprod_id = tspo.selprodoption_selprod_id', 'tspo');
     $this->joinTable( OptionValue::DB_TBL, 'LEFT OUTER JOIN', 'tspo.selprodoption_optionvalue_id = opval.optionvalue_id', 'opval' );

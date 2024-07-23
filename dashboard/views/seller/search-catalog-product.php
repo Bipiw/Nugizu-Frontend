@@ -64,9 +64,12 @@
                     case 'product_active':
                         $td->appendElement('span', array('class' => 'badge badge-inline ' . $activeInactiveClassArr[$row[$key]]), $activeInactiveArr[$row[$key]] . '<br>', true);
                         break;
+                    case 'product_model':
+                        $td->appendElement('plaintext', array(), $row[$key], true);
+                        break;
                     case 'product_shipped_by':
                         $str = Labels::getLabel('LBL_N/A', $siteLangId);
-                        if (!$row['product_seller_id'] && $row['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
+                        if (!$row['product_seller_id'] && !in_array($row['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                             $attributes = ($row['psbs_user_id'] || $row['shipByShopOnly']) ? "checked" : "";
                             $statucAct = (!$row['psbs_user_id']) ? 'setShippedBySeller(' . $row['product_id'] . ')' : 'setShippedByAdmin(' . $row['product_id'] . ')';
                             if (null == $row['shipByShopOnly']) {
@@ -88,8 +91,8 @@
                         $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
                         if ($canEdit) {
                             $hasInventory = Product::hasInventory($row['product_id'], UserAuthentication::getLoggedUserId());
-                            if ($hasInventory) {
-                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                            if ($hasInventory && !FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                               $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement(
                                     'a',
                                     array('href' => 'javascript:void(0)', 'onclick' => 'sellerProducts(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Inventories', $siteLangId), true),
