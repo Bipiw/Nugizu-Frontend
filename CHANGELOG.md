@@ -43,6 +43,7 @@
     - Bug-085068 - cancellation is not working properly if strpe connect is on
     - Bug-085143 - 404 on the product details page when the new user creates a product.
     - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
+    - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
 
 ## Hit URL:
     - admin/patch-update/updateProductRating  
