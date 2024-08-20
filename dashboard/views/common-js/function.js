@@ -785,7 +785,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
             }
         });
     }
-    
+
     if (0 == lat && 0 == lng && '' != getAddressString()) {
         geocodeAddress(geocoder, map, infowindow, { 'address': `${getAddressString()}` }, true);
     } else {
@@ -1036,7 +1036,14 @@ function geocodeSetData(results, elementId = 'map') {
                                 }
                             });
                         }
-                        getStatesByCountryCode(data.country_code, state, '.addrStateJs', 'state_id');
+
+                        if (0 < $('.addrStateJs').length) {
+                            getStatesByCountryCode(data.country_code, state, '.addrStateJs', 'state_id');
+                        }
+
+                        if (0 < $('.addrStateCodeJs').length) {
+                            getStatesByCountryCode(data.country_code, state, '.addrStateCodeJs', 'state_code');
+                        }
                     }
                     return false;
                 }

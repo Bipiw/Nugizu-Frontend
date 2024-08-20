@@ -42,6 +42,7 @@
     - Bug-084136 - Need to remove Brand parameters from Inventory Missing Info when linking brand with the catalog is not mandatory
     - Bug-085068 - cancellation is not working properly if strpe connect is on
     - Bug-085143 - 404 on the product details page when the new user creates a product.
+    - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
 
 ## Hit URL:
     - admin/patch-update/updateProductRating  
