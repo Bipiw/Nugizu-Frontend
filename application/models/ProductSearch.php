@@ -494,7 +494,7 @@ class ProductSearch extends SearchBase
         $this->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'credential_user_id = seller_user.user_id and credential_active = ' . applicationConstants::ACTIVE . ' and credential_verified = ' . applicationConstants::YES, 'seller_user_cred');
     }
 
-    public function joinProductShippedBySeller($sellerId = 0)
+    public function joinProductShippedBySeller($sellerId = 0, $addShipByShopOnlyFld = true)
     {
         $sellerId = FatUtility::int($sellerId);
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
@@ -508,13 +508,19 @@ class ProductSearch extends SearchBase
             }
 
             if ($shop_ship_by_me) {
-                $this->addFld('1 as shipByShopOnly');
+                if ($addShipByShopOnlyFld) {
+                    $this->addFld('1 as shipByShopOnly');
+                }
             } else {
-                $this->addFld('0 as shipByShopOnly');
+                if ($addShipByShopOnlyFld) {
+                    $this->addFld('0 as shipByShopOnly');
+                }
                 $sellerId = 0;
             }
         } else {
-            $this->addFld('null as shipByShopOnly');
+            if ($addShipByShopOnlyFld) {
+                $this->addFld('null as shipByShopOnly');
+            }
         }
 
         /*if ($shop_ship_by_me) {
