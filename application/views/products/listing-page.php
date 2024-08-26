@@ -138,11 +138,10 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                         <ul class="page-sort">
                             <li class="page-sort-item">
                                 <?php if (!(UserAuthentication::isUserLogged()) || (UserAuthentication::isUserLogged() && (User::isBuyer()))) { ?>
-                                <button class="btn btn-black btn-filters-control page-sort-link saveSearch-js"
-                                    type="button" onclick="saveProductSearch()">
-                                    <span class="txt">
-                                        <?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?>
-                                    </span></button>
+                                <button class="btn btn-black btn-filters-control saveSearch-js" type="button"
+                                    onclick="saveProductSearch()">
+                                    <span
+                                        class="txt"><?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?></span></button>
                                 <?php } ?>
                             </li>
                             <li class="page-sort-item">
@@ -151,7 +150,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                             <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
                             <li class="page-sort-item">
                                 <button
-                                    class="btn btn-outline-black btn-map-view page-sort-link <?php echo $vtype == 'map' ? 'active' : ''; ?>"
+                                    class="btn btn-outline-black btn-map-view <?php echo $vtype == 'map' ? 'active' : ''; ?>"
                                     type="button" onclick="toogleMapView();">
                                     <?php echo Labels::getLabel('LBL_MAP_VIEW', $siteLangId); ?> <span
                                         class="toggle-icon"></span>
@@ -159,7 +158,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                             </li>
                             <?php if ($vtype == "map") { ?>
                             <li class="page-sort-item">
-                                <button class="btn btn-outline-black btn-icon  page-sort-link btn-filters" type="button"
+                                <button class="btn btn-outline-black btn-icon btn-filters" type="button"
                                     data-bs-toggle="offcanvas" data-bs-target="#filters-right">
                                     <?php echo Labels::getLabel('LBL_ALL_FILTERS', $siteLangId); ?>
                                     <svg class="svg" width="18" height="18">

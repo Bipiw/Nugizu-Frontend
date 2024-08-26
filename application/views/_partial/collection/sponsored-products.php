@@ -1,12 +1,11 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($collection['products']) && count($collection['products']) > 0) { ?>
-<section class="section" data-collection="collection-name">
-    <div class="container">
-        <div class="section-head">
-            <div class="section-heading">
-                <h2>
-                    <?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?>
-                </h2>
+    <section class="section" data-section="section">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-heading">
+                    <h2><?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?></h2>
+                </div>
             </div>
         </div>
         <div class="section-body">
@@ -23,17 +22,16 @@
                         Promotion::updateImpressionData($product['promotion_id']);
                     }
                     ?>
-                <div class="item">
-                    <?php
+                    <div class="item">
+                        <?php
                         $displayProductNotAvailableLable = false;
                         if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
                             $displayProductNotAvailableLable = true;
                         }
-                        include('product-layout-1-list.php'); ?>
-                </div>
+                        include ('product-layout-1-list.php'); ?>
+                    </div>
                 <?php } ?>
             </div>
         </div>
-    </div>
 </section>
 <?php }

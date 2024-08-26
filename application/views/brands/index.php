@@ -2,7 +2,7 @@
 
 <div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_ALL_TOP_BRANDS'), 'includeBreadcrumb' => true]); ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -29,9 +29,7 @@
                                         <?php } ?>
                                         <li>
                                             <a
-                                                href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>">
-                                                <?php echo $brands['brand_name']; ?>
-                                            </a>
+                                                href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>"><?php echo $brands['brand_name']; ?></a>
                                         </li>
                                     <?php } ?>
                                 </ul>

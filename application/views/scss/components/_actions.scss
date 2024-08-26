@@ -58,6 +58,11 @@
     &:is(:hover, :focus, :active, .active, .is-active) {
       text-decoration: none;
 
+      //color: $brand-color-inverse;
+      .svg {
+        //fill: $brand-color-inverse;
+      }
+
       &:before {
         opacity: 1;
         transform: scale(1);

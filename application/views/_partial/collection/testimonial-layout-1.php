@@ -1,6 +1,6 @@
 <?php
 if (isset($collection['testimonials']) && count($collection['testimonials']) > 0) { ?>
-<section class="section bg-gray" data-collection="collection-name">
+<section class="section bg-gray" data-section="section">
     <div class="container">
         <div class="section-head section-head-center">
             <div class="section-heading">

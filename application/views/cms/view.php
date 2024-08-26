@@ -6,11 +6,8 @@
             style="background-repeat: no-repeat;background-position: center;background-image:url(<?php echo UrlHelper::generateFileUrl('image', 'cpageBackgroundImage', array($cPage['cpage_id'], $siteLangId, '', 0, false), CONF_WEBROOT_URL); ?>);">
             <div class="container">
                 <div class="page-banner-txt">
-                    <h1>
-                        <?php echo $cPage['cpage_image_title']; ?>
-                    </h1>
-                    <p>
-                        <?php echo (isset($cPage['cpage_image_content']) && !empty($cPage['cpage_image_content'])) ? nl2br($cPage['cpage_image_content']) : ''; ?>
+                    <h1><?php echo $cPage['cpage_image_title']; ?></h1>
+                    <p><?php echo (isset($cPage['cpage_image_content']) && !empty($cPage['cpage_image_content'])) ? nl2br($cPage['cpage_image_content']) : ''; ?>
                     </p>
                 </div>
             </div>
@@ -18,7 +15,7 @@
         <?php if ($blockData) { ?>
             <div class="about-us">
                 <?php if (isset($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_1]['cpblocklang_text']) && !empty(trim($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_1]['cpblocklang_text']))) { ?>
-                    <section class="section" data-collection="collection-name">
+                    <section class="section" data-section="section">
                         <div class="container">
                             <?php echo FatUtility::decodeHtmlEntities($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_1]['cpblocklang_text']); ?>
                         </div>
@@ -27,7 +24,7 @@
                 }
                 if (isset($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_2]['cpblocklang_text']) && !empty(trim($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_2]['cpblocklang_text']))) {
                     ?>
-                    <section class="section" data-collection="collection-name">
+                    <section class="section" data-section="section">
                         <div class="container">
                             <?php echo FatUtility::decodeHtmlEntities($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_2]['cpblocklang_text']); ?>
                         </div>
@@ -36,7 +33,7 @@
                 }
                 if (isset($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_3]['cpblocklang_text']) && !empty(trim($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_3]['cpblocklang_text']))) {
                     ?>
-                    <section class="section" data-collection="collection-name">
+                    <section class="section" data-section="section">
                         <div class="container">
                             <?php echo FatUtility::decodeHtmlEntities($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_3]['cpblocklang_text']); ?>
                         </div>
@@ -54,7 +51,7 @@
                 }
                 if (isset($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_5]['cpblocklang_text']) && !empty(trim($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_5]['cpblocklang_text']))) {
                     ?>
-                    <section class="section" data-collection="collection-name">
+                    <section class="section" data-section="section">
                         <div class="container">
                             <?php echo FatUtility::decodeHtmlEntities($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_5]['cpblocklang_text']); ?>
                         </div>

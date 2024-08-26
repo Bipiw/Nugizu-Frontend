@@ -1,5 +1,5 @@
 <?php if (isset($collection['brands']) && count($collection['brands']) > 0) { ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="section-head section-head-center">
                 <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>

@@ -12,33 +12,32 @@ if (isset($prodcat_code)) {
 ?>
 <?php if (isset($priceArr) && $priceArr) { ?>
     <div class="sidebar-widget">
-        <div class="sidebar-widget-head" data-bs-toggle="collapse" data-bs-target="#price" aria-expanded="true">
+        <div class="sidebar-widget_head" data-bs-toggle="collapse" data-bs-target="#price" aria-expanded="true">
             <?php echo Labels::getLabel('LBL_Price', $siteLangId) . ' (' . (CommonHelper::getCurrencySymbolRight() ? CommonHelper::getCurrencySymbolRight() : CommonHelper::getCurrencySymbolLeft()) . ')'; ?>
         </div>
-        <div class="sidebar-widget-body collapse show" id="price">
+        <div class="sidebar-widget_body collapse show" id="price">
             <div class="filter-content toggle-target">
                 <div class="prices" id="perform_price">
                     <div class="rangeSlider"></div>
                 </div>
                 <div class="clear"></div>
-                <div class="price-input">
+                <div class="slide__fields">
                     <?php $symbol = CommonHelper::getCurrencySymbolRight() ? CommonHelper::getCurrencySymbolRight() : CommonHelper::getCurrencySymbolLeft(); ?>
+                    <div class="price-input">
+                        <div class="price-text-box input-group">
+                            <div class="input-group-prepend"><span class="input-group-text"><?php echo $symbol; ?></span></div>
+                            <input class="input-filter form-control" value="<?php echo floor($priceArr['minPrice']); ?>" data-defaultvalue="<?php echo $filterDefaultMinValue; ?>" name="priceFilterMinValue" type="text" id="priceFilterMinValue">
 
-                    <div class="price-input-box">
-                        <span class="price-input-symbol">
-                            <?php echo $symbol; ?>
-                        </span>
-                        <input class="price-input-filter" value="<?php echo floor($priceArr['minPrice']); ?>" data-defaultvalue="<?php echo $filterDefaultMinValue; ?>" name="priceFilterMinValue" type="text" id="priceFilterMinValue">
+                        </div>
                     </div>
                     <span class="dash"></span>
-                    <div class="price-input-box">
-                        <span class="price-input-symbol">
-                            <?php echo $symbol; ?>
-                        </span>
-                        <input class="price-input-filter" value="<?php echo ceil($priceArr['maxPrice']); ?>" data-defaultvalue="<?php echo $filterDefaultMaxValue; ?>" name="priceFilterMaxValue" type="text" id="priceFilterMaxValue">
+                    <div class="price-input">
+                        <div class="price-text-box input-group">
+                            <div class="input-group-prepend"><span class="input-group-text"><?php echo $symbol; ?></span></div>
+                            <input class="input-filter form-control" value="<?php echo ceil($priceArr['maxPrice']); ?>" data-defaultvalue="<?php echo $filterDefaultMaxValue; ?>" name="priceFilterMaxValue" type="text" id="priceFilterMaxValue">
 
+                        </div>
                     </div>
-
                 </div>
 
             </div>
@@ -82,9 +81,9 @@ if (isset($prodcat_code)) {
             </div>
         <?php } ?>
     </div>
+    </div>
 <?php
 } ?>
-
 <?php
 $optionIds = array();
 $optionValueCheckedArr = (isset($optionValueCheckedArr) && !empty($optionValueCheckedArr)) ? $optionValueCheckedArr : array();

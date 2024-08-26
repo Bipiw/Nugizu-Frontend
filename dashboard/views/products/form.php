@@ -3,7 +3,7 @@
 $displayDigitalDownloadAddBtn = false;
 $displayDigitalDownloadList = false;
 if (0 < $recordId) {
-    $displayDigitalDownloadAddBtn = ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL && $frm->getField('product_type')->value == Product::PRODUCT_TYPE_DIGITAL  && 0 < $productData['product_seller_id']);
+    $displayDigitalDownloadAddBtn = ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL && $frm->getField('product_type')->value == Product::PRODUCT_TYPE_DIGITAL && 0 < $productData['product_seller_id']);
     $displayDigitalDownloadList = $displayDigitalDownloadAddBtn && 1 > $productData['product_attachements_with_inventory'];
 }
 if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
@@ -16,6 +16,11 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
 <div class="content-wrapper content-space mainJs"
     <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
     <?php
+    $prodUrl = UrlHelper::generateUrl('seller', 'products');
+    if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        $prodUrl = UrlHelper::generateUrl('seller', 'catalog');
+    }
+
     $frm->setFormTagAttribute('class', 'form');
     $frm->setFormTagAttribute('id', 'addProductfrm');
     $frm->setFormTagAttribute('onsubmit', 'setup($(\'#addProductfrm\'));return false;');
@@ -23,7 +28,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     <div class="content-header">
         <div class="content-header-title">
             <h2>
-                <a class="btn btn-back" href="<?php echo UrlHelper::generateUrl('seller', 'products'); ?>">
+                <a class="btn btn-back" href="<?php echo $prodUrl; ?>">
                     <svg class="svg" width="24" height="24">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#back">
                         </use>
@@ -35,7 +40,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
             <!-- span class="text-muted"> <span class="required"></span> DUMMY INFORMATION</span -->
         </div>
         <?php
-        $langFld =  $frm->getField('lang_id');
+        $langFld = $frm->getField('lang_id');
         if (0 < $recordId) {
             $langFld->setfieldTagAttribute('class', 'form-control form-select select-language');
             $langFld->setfieldTagAttribute('onchange', 'langForm()');
@@ -43,7 +48,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
             if (!empty($translatorSubscriptionKey) && $langId != CommonHelper::getDefaultFormLangId()) {
                 $langFld->developerTags['fldWidthValues'] = ['d-flex', '', '', ''];
                 $langFld->htmlAfterField = '<div class="input-group-append">
-                                                            <a href="javascript:void(0);"  class="btn xxx" onclick="langForm(' . $langId . ',1)" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
+                                                            <a href="javascript:void(0);"  class="btn xxx" onclick="langForm(' . $langId . ',1)" class="btn" title="' . Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
                                                                 <svg class="svg" width="18" height="18">
                                                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#icon-translate">
                                                                     </use>
@@ -90,7 +95,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                            ?>
+                                ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -102,8 +107,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                             <?php echo $fld->getHtml(); ?>
                                             <div class="input-group-append">
                                                 <button type="button"
-                                                    class="btn btn-outline-gray dropdown-toggle warrantyTypeButtonJs"
-                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                                    class="btn btn-input dropdown-toggle warrantyTypeButtonJs"
+                                                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                                    aria-haspopup="true" aria-expanded="true">
                                                     <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
                                                 </button>
                                                 <div class="dropdown-menu">
@@ -132,11 +138,13 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 </div>
                 <?php if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
                     <div class="card card-toggle" id="inventory">
-                        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#inventory-block1" aria-expanded="false" aria-controls="inventory-block1">
+                        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse"
+                            data-bs-target="#inventory-block1" aria-expanded="false" aria-controls="inventory-block1">
                             <div class="card-head-label">
                                 <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_INVENTORY', $langId); ?>
                                 </h3>
-                                <span class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
+                                <span
+                                    class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
                             </div>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>

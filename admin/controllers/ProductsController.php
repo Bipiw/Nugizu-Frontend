@@ -248,8 +248,10 @@ class ProductsController extends ListingBaseController
         }
 
         $frm = $this->getForm($langId, $productType, $recordId);
-        $prodSellerIdFld = $frm->getField('product_seller_id');
-        $prodSellerIdFld->requirements()->setRequired();
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            $prodSellerIdFld = $frm->getField('product_seller_id');
+            $prodSellerIdFld->requirements()->setRequired();
+        }
 
         $imgFrm = $this->getImageFrm();
         $isSelProdCreatedBySeller = false;
@@ -487,8 +489,10 @@ class ProductsController extends ListingBaseController
         }
 
         $frm = $this->getForm($langId, $productType, $recordId);
-        $fld = $frm->getField('product_seller_id');
-        $fld->requirements()->setRequired();
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            $fld = $frm->getField('product_seller_id');
+            $fld->requirements()->setRequired();
+        }
 
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         if (false === $post) {
@@ -645,17 +649,38 @@ class ProductsController extends ListingBaseController
                 Message::addErrorMessage($db->getError());
                 FatUtility::dieWithError(Message::getHtml());
             }
+
         }
 
-        $shipProProdData = array(
-            'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($profileUser),
-            'shippro_product_id' => $recordId,
-            'shippro_user_id' => $profileUser,
-        );
-        $spObj = new ShippingProfileProduct();
-        if (!$spObj->addProduct($shipProProdData)) {
-            $db->rollbackTransaction();
-            LibHelper::exitWithError($spObj->getError(), true);
+        if (isset($post['shipping_profile'])) {
+            $sellerShippingProfile = false;
+            if (1 > FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && 0 < $post['product_seller_id']) {
+                $defaultShippingProfileId = ShippingProfile::getDefaultProfileId($post['product_seller_id']);
+                $shipProProdData = array(
+                    'shippro_shipprofile_id' => !empty($post['shipping_profile']) ? $post['shipping_profile'] : $defaultShippingProfileId,
+                    'shippro_product_id' => $recordId,
+                    'shippro_user_id' => $post['product_seller_id'],
+                );
+                $spObj = new ShippingProfileProduct();
+                if (!$spObj->addProduct($shipProProdData)) {
+                    $db->rollbackTransaction();
+                    LibHelper::exitWithError($spObj->getError(), true);
+                }
+                $sellerShippingProfile = true;
+            }
+
+            $defaultShippingProfileId = ShippingProfile::getDefaultProfileId(0);
+            $shipProProdData = array(
+                'shippro_shipprofile_id' => !empty($post['shipping_profile']) && false == $sellerShippingProfile ? $post['shipping_profile'] : $defaultShippingProfileId,
+                'shippro_product_id' => $recordId,
+                'shippro_user_id' => 0,
+            );
+            $spObj = new ShippingProfileProduct();
+            if (!$spObj->addProduct($shipProProdData)) {
+                $db->rollbackTransaction();
+                LibHelper::exitWithError($spObj->getError(), true);
+            }
+
         }
 
 

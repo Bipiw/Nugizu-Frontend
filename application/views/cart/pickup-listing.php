@@ -86,9 +86,21 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
 
                                         $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
                                         ?>
-                                    </a>
-                                </div>
+                        </a>
+                    </div>
 
+                </div>
+            </div>
+            <div class="block-cart-detail">
+                <div class="block-cart-detail-top">
+                    <div class="product-profile">
+                        <div class="product-profile-data">
+                            <div class="item__category">
+                                <a class="stores-link"
+                                    href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
+                                    <span
+                                        class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'], true); ?></span>
+                                </a>
                             </div>
                         </div>
                         <div class="block-cart-detail">
@@ -118,30 +130,31 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                                         </span>
                                                 <?php }
                                                 } ?>
-                                            </p>
-                                        </div>
-
-                                        <p class="text-danger pt-2">
-                                            <?php echo Labels::getLabel('LBL_NOT_AVAILABLE_FOR_PICKUP', $siteLangId); ?>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="block-cart-detail-bottom">
-                                <ul class="cart-action">
-                                    <li>
-                                        <button class="btn btn-link" onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_PICKUP; ?> );">
-                                            <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
-                                        </button>
-                                    </li>
-                                </ul>
+                                </p>
                             </div>
 
+                            <p class="text-danger pt-2">
+                                <?php echo Labels::getLabel('LBL_NOT_AVAILABLE_FOR_PICKUP', $siteLangId); ?>
+                            </p>
                         </div>
-                    </li>
-                <?php } ?>
-        </ul>
-        <ul class="list-cart">
+                    </div>
+                </div>
+                <div class="block-cart-detail-bottom">
+                    <ul class="cart-action">
+                        <li>
+                            <button class="btn btn-link"
+                                onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_PICKUP; ?> );">
+                                <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </li>
+        <?php } ?>
+    </ul>
+    <ul class="list-cart">
         <?php } ?>
         <?php foreach ($products as $product) {
             if ($product['fulfillment_type'] == Shipping::FULFILMENT_SHIP || $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
@@ -332,9 +345,49 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
 
                                 $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
                                 ?>
-                            </a>
-                        </div>
+                    </a>
+                </div>
 
+            </div>
+            <div class="block-cart-detail">
+                <div class="block-cart-detail-top">
+                    <div class="product-profile">
+                        <div class="product-profile-data">
+                            <div class="item__category">
+                                <a class="stores-link"
+                                    href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
+                                    <span
+                                        class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'], true); ?></span>
+                                </a>
+                            </div>
+                            <a class="title" href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
+                            <div class="products-price">
+                                <span
+                                    class="products-price-new"><?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?></span>
+                                <?php if ($product['selprod_price'] > $product['theprice']) { ?>
+                                <del
+                                    class="products-price-old"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?></del>
+                                <div class="products-price-off">
+                                    <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
+                                </div>
+                                <?php } ?>
+                            </div>
+                            <div class="options">
+                                <p>
+                                    <?php
+                                            if (isset($product['options']) && count($product['options'])) {
+                                                foreach ($product['options'] as $key => $option) {
+                                                    if (0 < $key) {
+                                                        echo ' | ';
+                                                    }
+                                                    echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
+                                    <span
+                                        class="text--dark"><?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?></span>
+                                    <?php }
+                                            } ?>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                     <div class="block-cart-detail">
                         <div class="block-cart-detail-top">
@@ -366,36 +419,38 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                                 </span>
                                         <?php }
                                         } ?>
-                                    </div>
-                                </div>
                             </div>
                         </div>
-                        <div class="block-cart-detail-bottom">
-                            <ul class="cart-action">
-                                <li class="cart-action-item">
-                                    <button class="btn btn-link" type="button" onclick="removeFromWishlist(<?php echo $product['selprod_id']; ?>, <?php echo $product['uwlp_uwlist_id']; ?>, event)">
-                                        <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
-                                    </button>
-                                </li>
-                                <li class="cart-action-item">
-                                    <button class="btn btn-link" onclick="moveToCart(<?php echo $product['selprod_id']; ?>, <?php echo $product['uwlp_uwlist_id']; ?>, event, <?php echo Shipping::FULFILMENT_PICKUP; ?>)">
-                                        <?php echo Labels::getLabel('LBL_MOVE_TO_CART', $siteLangId); ?>
-                                    </button>
-                                </li>
-                            </ul>
-                        </div>
                     </div>
-                </li>
-            <?php } ?>
-        </ul>
+                </div>
+                <div class="block-cart-detail-bottom">
+                    <ul class="cart-action">
+                        <li class="cart-action-item">
+                            <button class="btn btn-link" type="button"
+                                onclick="removeFromWishlist(<?php echo $product['selprod_id']; ?>, <?php echo $product['uwlp_uwlist_id']; ?>, event)">
+                                <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
+                            </button>
+                        </li>
+                        <li class="cart-action-item">
+                            <button class="btn btn-link"
+                                onclick="moveToCart(<?php echo $product['selprod_id']; ?>, <?php echo $product['uwlp_uwlist_id']; ?>, event, <?php echo Shipping::FULFILMENT_PICKUP; ?>)">
+                                <?php echo Labels::getLabel('LBL_MOVE_TO_CART', $siteLangId); ?>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+        <?php } ?>
+    </ul>
     <?php } ?>
 </div>
 <?php $netChargeAmt = $cartSummary['cartTotal'] - ((0 < $cartSummary['cartVolumeDiscount']) ? $cartSummary['cartVolumeDiscount'] : 0);
 $netChargeAmt = $netChargeAmt - ((isset($cartSummary['cartDiscounts']['coupon_discount_total']) && 0 < $cartSummary['cartDiscounts']['coupon_discount_total']) ? $cartSummary['cartDiscounts']['coupon_discount_total'] : 0); ?>
 <script type="text/javascript">
-    ykevents.viewCart({
-        currency: currencyCode,
-        value: "<?php echo $netChargeAmt; ?>",
-        items: productData
-    });
+ykevents.viewCart({
+    currency: currencyCode,
+    value: "<?php echo $netChargeAmt; ?>",
+    items: productData
+});
 </script>

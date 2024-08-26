@@ -32,9 +32,7 @@
 
   &-title {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.55rem;
+    flex-direction: column;
     margin-bottom: 1rem;
 
     @include media-breakpoint-up(lg) {
@@ -51,10 +49,14 @@
       width: 1px;
       height: 20px;
       background-color: $border-color;
+      margin: 0;
+
+      .search-results {
+        font-weight: $font-weight-bold;
+      }
     }
 
     .total-products {
-      font-weight: $font-weight-bold;
       font-size: 0.85rem;
       color: $txt-gray;
     }
@@ -109,7 +111,7 @@
   .dot-count {
     width: 10px;
     height: 10px;
-    background-color: $secondary-color;
+    background: $secondary-color;
     display: block;
     position: absolute;
     #{$end-direction}: -3px;
@@ -296,8 +298,7 @@
   background-color: $brand-color;
   color: $brand-color-inverse;
   margin: 0 0 0 3px;
-  border-radius: $card-radius;
-
+  border-radius: $common-radius;
   transition: width 250ms;
 }
 
@@ -619,7 +620,7 @@
       height: 100%;
       object-fit: cover;
       //@include img-absolute;
-      border-radius: $card-radius;
+      border-radius: $common-radius;
       //opacity: 0.2;
     }
   }
@@ -667,7 +668,6 @@
     }
   }
 }
-
 .filter-content {
   margin: 0;
   transition: height 0.3s ease 0s;
@@ -714,6 +714,11 @@
     padding-#{$start-direction}: 3px;
     position: absolute;
     top: 10px;
+  }
+  
+  .slide__fields {
+    display: flex;
+    align-items: center;
   }
 
   .prices {

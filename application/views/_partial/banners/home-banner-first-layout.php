@@ -4,7 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage');
 $bCount = 1;
 
 if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?>
-    <section class="poster-layout-1" data-collection="poster">
+    <section class="poster-layout-1" data-section="poster">
         <?php foreach ($bannerLayout1['banners'] as $val) {
             $desktopUrl = $desktopWebpUrl = '';
             $tabletUrl = $tabletWebpUrl = '';
@@ -64,8 +64,8 @@ if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?
                     ?>
                 </a>
             </div>
-            <?php $bCount++;
+        <?php $bCount++;
         } ?>
     </section>
-    <?php
+<?php
 } ?>

@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if ($relatedProductsRs) { ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="section-head">
                 <div class="section-heading">

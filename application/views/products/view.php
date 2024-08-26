@@ -3,8 +3,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $buyQuantity = $frmBuyProduct->getField('quantity');
 $buyQuantity->addFieldTagAttribute('class', 'qty-input cartQtyTextBox productQty-js');
 $buyQuantity->addFieldTagAttribute('data-page', 'product-view'); ?>
-<div id="body" class="main detail-page">
-    <section class="section p-0">
+<main id="main" class="main detail-page">
+    <section class="">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
@@ -20,7 +20,7 @@ $buyQuantity->addFieldTagAttribute('data-page', 'product-view'); ?>
         </div>
     </section>
     <div class="relatedProductsSectionJs"></div>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <?php include('prod-desc-nav-detail.php'); ?>
         </div>
@@ -35,63 +35,62 @@ $buyQuantity->addFieldTagAttribute('data-page', 'product-view'); ?>
     <?php include('banners.php'); ?>
     <!-- Banners -->
     <div class="recentlyViewedProductsSectionJs"></div>
-</div>
-
+</main>
 <script>
-var mainSelprodId = <?php echo $product['selprod_id']; ?>;
-var layout = '<?php echo CommonHelper::getLayoutDirection(); ?>';
+    var mainSelprodId = <?php echo $product['selprod_id']; ?>;
+    var layout = '<?php echo CommonHelper::getLayoutDirection(); ?>';
 
-$(function() {
-    let fnCalled = false;
-    $(window).scroll(function() {
-        if (false == fnCalled) {
-            fnCalled = true;
-            interRelatedProducts(<?php echo $product['selprod_id']; ?>);
-        }
+    $(function() {
+        let fnCalled = false;
+        $(window).scroll(function() {
+            if (false == fnCalled) {
+                fnCalled = true;
+                interRelatedProducts(<?php echo $product['selprod_id']; ?>);
+            }
+        });
+
+        /*zheight = $(window).height() - 180; */
+        zwidth = $(window).width() / 3 - 15;
+
+        window.setInterval(function() {
+            var scrollPos = $(window).scrollTop();
+            if (scrollPos > 0) {
+                setProductWeightage('<?php echo $product['selprod_code']; ?>');
+            }
+        }, 5000);
+
+        $("#btnAddToCart").addClass("quickView");
+        // $('#slider-for').slick(getSlickGallerySettings(false));
+        // $('#slider-nav').slick(getSlickGallerySettings(true, '<?php /* echo CommonHelper::getLayoutDirection(); */ ?>'));
+
+        /* for toggling of tab/list view[ */
+        $('.list-js').hide();
+        $('.view--link-js').on('click', function(e) {
+            $('.view--link-js').removeClass("btn--active");
+            $(this).addClass("btn--active");
+            if ($(this).hasClass('list')) {
+                $('.tab-js').hide();
+                $('.list-js').show();
+            } else if ($(this).hasClass('tab')) {
+                $('.list-js').hide();
+                $('.tab-js').show();
+            }
+        });
+        /* ] */
     });
 
-    /*zheight = $(window).height() - 180; */
-    zwidth = $(window).width() / 3 - 15;
-
-    window.setInterval(function() {
-        var scrollPos = $(window).scrollTop();
-        if (scrollPos > 0) {
-            setProductWeightage('<?php echo $product['selprod_code']; ?>');
-        }
-    }, 5000);
-
-    $("#btnAddToCart").addClass("quickView");
-    // $('#slider-for').slick(getSlickGallerySettings(false));
-    // $('#slider-nav').slick(getSlickGallerySettings(true, '<?php /* echo CommonHelper::getLayoutDirection(); */?>'));
-
-    /* for toggling of tab/list view[ */
-    $('.list-js').hide();
-    $('.view--link-js').on('click', function(e) {
-        $('.view--link-js').removeClass("btn--active");
-        $(this).addClass("btn--active");
-        if ($(this).hasClass('list')) {
-            $('.tab-js').hide();
-            $('.list-js').show();
-        } else if ($(this).hasClass('tab')) {
-            $('.list-js').hide();
-            $('.tab-js').show();
-        }
+    $(document).ready(function() {
+        ykevents.viewItem({
+            item_id: "<?php echo $product['selprod_id']; ?>",
+            item_name: "<?php echo $product['selprod_title']; ?>",
+            discount: "<?php echo ($product['selprod_price'] - $product['theprice']); ?>",
+            index: 0,
+            item_brand: "<?php echo $product['brand_name']; ?>",
+            item_category: "<?php echo $product['prodcat_name']; ?>",
+            price: "<?php echo $product['theprice']; ?>",
+            quantity: 1
+        });
     });
-    /* ] */
-});
-
-$(document).ready(function() {
-    ykevents.viewItem({
-        item_id: "<?php echo $product['selprod_id']; ?>",
-        item_name: "<?php echo $product['selprod_title']; ?>",
-        discount: "<?php echo ($product['selprod_price'] - $product['theprice']); ?>",
-        index: 0,
-        item_brand: "<?php echo $product['brand_name']; ?>",
-        item_category: "<?php echo $product['prodcat_name']; ?>",
-        price: "<?php echo $product['theprice']; ?>",
-        quantity: 1
-    });
-});
 </script>
 
 <!-- Product Schema Code -->
@@ -129,6 +128,6 @@ $image = AttachedFile::getAttachment(AttachedFile::FILETYPE_PRODUCT_IMAGE, $prod
 
 <!-- JWPlayer -->
 <script>
-jwplayer.key = '<?php echo FatApp::getConfig("CONF_JW_PLAYER_KEY", null, ''); ?>';
+    jwplayer.key = '<?php echo FatApp::getConfig("CONF_JW_PLAYER_KEY", null, ''); ?>';
 </script>
 <!-- JWPlayer -->

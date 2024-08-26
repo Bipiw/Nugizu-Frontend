@@ -35,16 +35,20 @@ $primary-color-inverse: var(--primary-color-inverse);
 // $secondary-color-inverse: #FFFFFF;
 $third-color: var(--third-color);
 $third-color-inverse: var(--third-color-inverse);
+
 //fixed theme colors
+$txt-brand: $brand-color;
 $txt-body: rgba(0, 0, 0, 0.87);
 $txt-gray: rgba(0, 0, 0, 0.67);
 $text-muted: #888888 !default;
+
 //border colors
 $border-color: #dee2e6;
 $border: solid 1px $border-color;
 $border-light: solid 1px lighten($border-color, 5);
 $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
+
 //backgrounds colors
 $bg-white: #fff;
 $bg-white-inverse: $txt-body;
@@ -76,6 +80,7 @@ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px
 
 //radius
 $common-radius: 1px;
+$card-radius: 4px;
 $radius: 4px;
 $radius4: 4px;
 $radius3: 3px;

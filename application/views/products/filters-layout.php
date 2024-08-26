@@ -1,4 +1,4 @@
-<aside class="collection-sidebar" id="collection-sidebar" data-close-on-click-outside="collection-sidebar">
+<aside class="collection-sidebar" id="collection-sidebar" data-sidebar="collection-sidebar">
     <?php if (isset($shop)) { ?>
     <div class="shop-information">
         <div class="shop-logo">
@@ -23,11 +23,9 @@
                 <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) { ?>
                 <div class="product-ratings">
                     <i class="icn">
-                        <span class="rating-star"> &#9733;</span>
-                        <!-- <svg class="svg" width="14" height="14">
+                        <svg class="svg" width="14" height="14">
                             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow"></use>
-                        </svg> -->
-                    </i>
+                        </svg></i>
                     <span class="rate">
                         <?php echo round($shopRating, 1), ' ', Labels::getLabel('Lbl_Out_of', $siteLangId), ' ', '5';
                                 if ($shopTotalReviews) { ?>
@@ -45,7 +43,8 @@
             </div>
             <div class="shop-btn-group">
                 <div class="dropdown">
-                    <a class="dropdown-toggle no-after share-icon" href="javascript:void(0)" data-bs-toggle="dropdown">
+                    <a class="dropdown-toggle no-after share-icon" href="javascript:void(0)" data-bs-toggle="dropdown"
+                        data-bs-auto-close="outside">
                         <i class="icn" title="<?php echo Labels::getLabel('Lbl_Share', $siteLangId); ?>">
                             <svg class="svg" width="20" height="20">
                                 <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#share"></use>
@@ -155,7 +154,7 @@
 
     <?php } ?>
     <?php if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
-    ?>
+        ?>
     <div class="shop-information">
         <div class="shop-logo">
             <?php
@@ -169,7 +168,7 @@
                 title="<?php echo (!empty($fileData['afile_attribute_alt'])) ? $fileData['afile_attribute_alt'] : $pageTitle; ?>">
         </div>
     </div> <?php
-            } ?>
+    } ?>
     <div class="filters">
         <div class="filters__ele">
             <div class="productFiltersJs"></div>

@@ -1406,14 +1406,16 @@ function openMobileMenu() {
 }
 
 function markCatLinkActive() {
-    var uri = window.location.pathname.replace(/^\/|\/$/g, "");
-    $(".sidebarNavLinksJs").each(function () {
-        $(this).find(".groupingLinkJs").each(function () {
-            var attr = $(this).attr("href");
-            var href = '';
-            if (typeof attr !== 'undefined' && attr !== false) {
-                var href = attr.replace(/^\/|\/$/g, "");
-            }
+  var uri = window.location.pathname.replace(/^\/|\/$/g, "");
+  $(".sidebarNavLinksJs").each(function () {
+    $(this)
+      .find(".groupingLinkJs")
+      .each(function () {
+        var attr = $(this).attr("href");
+        var href = "";
+        if (typeof attr !== "undefined" && attr !== false) {
+          var href = attr.replace(/^\/|\/$/g, "");
+        }
 
             if (uri == href) {
                 $(this).parent().addClass('active');

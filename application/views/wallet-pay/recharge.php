@@ -7,7 +7,7 @@ foreach ($paymentMethods as $key => $val) {
     }
     $gatewayCount++;
 } ?>
-<section class="section" data-collection="collection-name">
+<section class="section" data-section="section">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8">
@@ -25,8 +25,7 @@ foreach ($paymentMethods as $key => $val) {
                                 <?php echo Labels::getLabel('LBL_Net_Payable', $siteLangId); ?> :
                                 <?php echo CommonHelper::displayMoneyFormat($orderInfo['order_net_amount'], true, false, true, false, true); ?>
                                 <?php if (CommonHelper::getCurrencyId() != FatApp::getConfig('CONF_CURRENCY', FatUtility::VAR_INT, 1)) { ?>
-                                    <p>
-                                        <?php echo CommonHelper::currencyDisclaimer($siteLangId, $orderInfo['order_net_amount']); ?>
+                                    <p><?php echo CommonHelper::currencyDisclaimer($siteLangId, $orderInfo['order_net_amount']); ?>
                                     </p>
                                 <?php } ?>
                             </h5>

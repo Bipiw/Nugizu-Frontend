@@ -411,6 +411,17 @@ class AccountController extends LoggedUserController
         return $canAddMoneyToWallet;
     }
 
+
+    private function canRedeemGiftCard(): bool
+    {
+        if (User::isAffiliate()) {
+            return false;
+        }
+        
+        $giftCard = GiftCards::getGiftCards($this->userParentId);
+        return !empty($giftCard);
+    }
+
     public function walletRechargeForm()
     {
         if (false === $this->canAddMoneyWallet()) {
@@ -445,6 +456,7 @@ class AccountController extends LoggedUserController
         $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_TRANSACTION_ID,_ORDER_ID_OR_COMMENT', $this->siteLangId));
         $this->set('accountSummary', $accountSummary);
         $this->set('canAddMoneyToWallet', $this->canAddMoneyWallet());
+        $this->set('canRedeemGiftCard', $this->canRedeemGiftCard());
         $this->_template->render();
     }
 
@@ -643,6 +655,7 @@ class AccountController extends LoggedUserController
         $this->set('siteLangId', $this->siteLangId);
         $this->set('statusArr', Transactions::getStatusArr($this->siteLangId));
         $this->set('statusClassArr', Transactions::getStatusClassArr());
+        $this->set('canRedeemGiftCard', $this->canRedeemGiftCard());
         if (true === MOBILE_APP_API_CALL) {
             $this->creditsInfo();
             $this->_template->render();
@@ -3855,5 +3868,33 @@ class AccountController extends LoggedUserController
 
         $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SAVE', $this->siteLangId));
         return $frm;
+    }
+
+    public function redeemGiftCardForm()
+    {
+        $this->set('frm', $this->getGiftcardRedeemForm($this->siteLangId));
+        $this->_template->render(false, false);
+    }
+
+
+    private function getGiftcardRedeemForm($langId)
+    {
+        $frm = new Form('giftCardReeedem');
+        $frm->addTextBox('', 'giftcard_code');
+        $frm->addHtml('', 'btn_submit', HtmlHelper::addButtonHtml(Labels::getLabel('BTN_REDEEM', $langId), 'submit', 'btn_submit', 'btn-apply'));
+        return $frm;
+    }
+
+    public function reedemGiftcard()
+    {
+        $frm = $this->getGiftcardRedeemForm($this->siteLangId);
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $giftcard = new GiftCards();
+        if (!$giftcard->redeem($post['giftcard_code'], UserAuthentication::getLoggedUserId(), $this->siteLangId)) {
+            FatUtility::dieJsonError($giftcard->getError());
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('MSG_GIFTCARD_REDEEMED_SUCCESSFULLY'));
     }
 }

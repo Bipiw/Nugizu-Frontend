@@ -20,8 +20,8 @@ $third-color-inverse: var(--third-color-inverse);
 $txt-brand: $brand-color;
 $txt-secondary: $secondary-color;
 $txt-black: rgba(0, 0, 0, 1);
-$txt-body: rgba(0, 0, 0, 0.87);
-$txt-gray: rgba(0, 0, 0, 0.67);
+$txt-body: rgba(0, 0, 0, 0.97);
+$txt-gray: rgba(0, 0, 0, 0.77);
 $text-muted: #888888 !default;
 $text-secondary: #696969;
 
@@ -83,10 +83,16 @@ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px
 
 //radius
 $card-radius: 4px;
+$common-radius: 4px;
 $radius: 4px;
 $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
+
+//Space
+$space: 24px !default;
+$gap: 1.5rem !default;
+$gap-sm: 1rem !default;
 
 //messages
 $success-color: #1dc9b7;
@@ -94,24 +100,21 @@ $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
 
-//aspect ratio
-//$product-ratio: 155/84;
-$product-ratio: 1/1;
-
+//Aspect ratio
+$product-ratio: 1/1 !default;
 $category-thumb: 1/1;
-$category-ratio: 4/1;
-$category-mobile-ratio: 4/3;
-$category-tablet-ratio: 4/3;
-
+$category-ratio: 1/1 !default;
+$seller-ratio: 1/1 !default;
+$category-mobile-ratio: 16/9 !default;
+$category-tablet-ratio: 16/9 !default;
+$shop-ratio: 1/1 !default;
 $shop-thumb: 1/1;
 $shop-banner: 4/1;
-
-$brand-thumb: 1/1;
-$brand-banner: 4/1;
-
-$hero-ratio: 10/3.33;
-$video-ratio: 16/9;
-$avatar-ratio: 1/1;
+$shop-banner-ratio: 4/1 !default;
+$shop-banner-mobile-ratio: 4/3 !default;
+$hero-ratio: 10/3.33 !default;
+$video-ratio: 16/9 !default;
+$avatar-ratio: 1/1 !default;
 
 //Bg brand
 @mixin bg-brand {
@@ -211,7 +214,6 @@ $avatar-ratio: 1/1;
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
   $padding: unquote(($y / $x) * 100 + "%");
-
   @if $pseudo {
     &:before {
       @include pseudo($pos: relative);
@@ -274,7 +276,6 @@ $avatar-ratio: 1/1;
   0% {
     background-position: -1200px 0;
   }
-
   100% {
     background-position: 1200px 0;
   }

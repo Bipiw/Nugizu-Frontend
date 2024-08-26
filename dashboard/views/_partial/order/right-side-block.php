@@ -3,6 +3,8 @@ $canViewShippingCharges = isset($canViewShippingCharges) ? $canViewShippingCharg
 $canViewTaxCharges = isset($canViewTaxCharges) ? $canViewTaxCharges : false;
 $primaryOrder = isset($primaryOrder) ? $primaryOrder : true;
 $canViewBillingAddress = isset($canViewBillingAddress) ? $canViewBillingAddress : true;
+$sellerView = isset($sellerView) ? $sellerView : false;
+
 $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderDetail['plugin_code']);
 $cartTotal = $shippingCharges = $totalTax = $selProdTotalSpecialPrice = 0;
 $taxableAmount = 0;
@@ -194,7 +196,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             </div>
         <?php } ?>
 
-        <?php if (!empty($orderDetail['shippingAddress']) && $productType != Product::PRODUCT_TYPE_DIGITAL) { ?>
+        <?php if (!empty($orderDetail['shippingAddress']) && ($productType != Product::PRODUCT_TYPE_DIGITAL && $productType != Product::PRODUCT_TYPE_SERVICE)) { ?>
             <div class="order-block">
                 <h4><?php echo Labels::getLabel('LBL_Shipping_ADDRESS', $siteLangId); ?></h4>
                 <div class="order-block-data">
@@ -277,7 +279,13 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                 </h4>
                 <div class="collapse" id="order-block-comments">
                     <div class="order-block-data">
-                        <?php echo $childOrderDetail['op_comments']; ?>
+                        <?php
+                        if ($sellerView) {
+                            echo FatUtility::decodeHtmlEntities($childOrderDetail['op_comments']);                            
+                        } else {
+                            echo $childOrderDetail['op_comments'];
+                        }
+                        ?>
                     </div>
                 </div>
             </div>

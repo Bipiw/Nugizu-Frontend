@@ -18,13 +18,12 @@ $userParentId = $userParentId ?? 0;
     $variables = array('shop' => $shop, 'siteLangId' => $siteLangId, 'template_id' => $template_id, 'action' => $action, 'shopTotalReviews' => $shopTotalReviews, 'shopRating' => $shopRating, 'socialPlatforms' => $socialPlatforms, 'userParentId' => $userParentId);
     $this->includeTemplate('shops/templates/' . $template_id . '.php', $variables, false);
     ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-7">
                     <div class="section__head">
-                        <h4>
-                            <?php echo Labels::getLabel('LBL_Why_are_you_reporting_this_shop_as_spam', $siteLangId); ?>
+                        <h4><?php echo Labels::getLabel('LBL_Why_are_you_reporting_this_shop_as_spam', $siteLangId); ?>
                         </h4>
                     </div>
                     <div class="">

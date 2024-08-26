@@ -35,14 +35,11 @@
                                     src="<?php echo UrlHelper::generateFileUrl('Image', 'shopCollectionImage', array($collection['scollection_id'], $siteLangId, ImageDimension::VIEW_SHOP)); ?>"
                                     <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_COLLECTION_IMAGE, ImageDimension::VIEW_SHOP); ?>>
                                 <div class="overlay-content">
-                                    <h4>
-                                        <?php echo $collection['scollection_name']; ?>
-                                    </h4>
+                                    <h4><?php echo $collection['scollection_name']; ?></h4>
                                     <!--<p>From the runway to your wardrobe</p>-->
                                     <a class="link-underline"
                                         href="<?php echo UrlHelper::generateUrl('Shops', 'collection', array($shop['shop_id'], $collection['scollection_id'])) ?>">
-                                        <?php echo Labels::getLabel('MSG_Explore', $siteLangId) ?>
-                                    </a>
+                                        <?php echo Labels::getLabel('MSG_Explore', $siteLangId) ?></a>
                                 </div>
                             </div>
                         </div>

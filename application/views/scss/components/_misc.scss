@@ -55,7 +55,8 @@ h2,
 h3,
 h4,
 h5,
-h6 {}
+h6 {
+}
 
 p {
   margin: 0;
@@ -188,7 +189,7 @@ mark,
 .-inline-link {
   text-decoration: underline;
   font-size: 0.9em;
-  color: $brand-color  !important;
+  color: $brand-color !important;
 }
 
 .gap {
@@ -372,7 +373,6 @@ mark,
   }
 
   &--white {
-
     &:before,
     &:after {
       background-color: #fff;
@@ -454,11 +454,46 @@ mark,
   }
 }
 
-.btn-dropdown {
-  padding-#{$end-direction}: 3rem;
+//.dropdown-toggle-custom
+.dropdown-toggle-custom {
+  text-align: #{$start-direction};
+  cursor: pointer;
+  position: relative;
+  padding-#{$end-direction}: 2rem;
 
-  .dropdown-toggle-custom-arrow {
-    #{$end-direction}: 1rem;
+  &-arrow {
+    position: absolute;
+    transform: translate(-6px, 0);
+    top: calc(50% - 4px);
+    #{$end-direction}: 0;
+
+    &:after,
+    &:before {
+      content: "";
+      position: absolute;
+      background-color: currentColor;
+      width: 1px;
+      height: 9px;
+      transition: all 0.25s ease-in-out;
+    }
+
+    &:before {
+      transform: translate(-3px * $transform-direction, 0) rotate(-45deg);
+    }
+
+    &:after {
+      transform: translate(3px * $transform-direction, 0) rotate(45deg);
+    }
+
+    [aria-expanded="true"] & {
+      &:before {
+        transform: translate(-3px * $transform-direction, 0) rotate(45deg);
+      }
+
+      &:after {
+        transform: translate(3px * $transform-direction, 0) rotate(-45deg);
+      }
+    }
   }
 }
 
@@ -497,8 +532,8 @@ mark,
 
     &-prev span {
       display: inline-block;
-      border-#{$end-direction}: 1px solid black;
-      border-bottom: 1px solid black;
+      border-#{$end-direction}: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
       width: 10px;
       height: 10px;
       transform: rotate(136deg * $transform-direction);
@@ -507,8 +542,8 @@ mark,
 
     &-next span {
       display: inline-block;
-      border-#{$end-direction}: 1px solid black;
-      border-bottom: 1px solid black;
+      border-#{$end-direction}: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
       width: 10px;
       height: 10px;
       transform: rotate(-45deg * $transform-direction);
@@ -629,10 +664,12 @@ mark,
 // }
 
 .skeleton {
-  background: linear-gradient(to right,
+  background: linear-gradient(
+      to right,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 80%),
+      rgba(255, 255, 255, 0) 80%
+    ),
     lightgray;
   border-radius: 2px;
   height: 10px;
@@ -648,10 +685,12 @@ mark,
     top: 0;
     height: 100%;
     width: 150px;
-    background: linear-gradient(to right,
-        transparent 0%,
-        #e8e8e8 50%,
-        transparent 100%);
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      #e8e8e8 50%,
+      transparent 100%
+    );
     animation: load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 }
@@ -699,14 +738,14 @@ mark,
 .pac-container {
   font-family: inherit;
   box-shadow: $shadow1;
-  z-index: 1040;
-  border: $border  !important;
+  z-index: 1060;
+  border: $border !important;
   border-radius: 4px;
 
   .pac-item {
     cursor: pointer;
     padding: 8px 10px;
-    border-top: $border  !important;
+    border-top: $border !important;
   }
 
   .pac-icon {

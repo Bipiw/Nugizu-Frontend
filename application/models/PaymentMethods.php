@@ -195,22 +195,30 @@ class PaymentMethods
                     return false;
                 }
 
-                $txnData = $this->getTransferTxnData();
+                $txnTypes = [
+                    Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT,
+                    Transactions::TYPE_ADMIN_COMMISSION,
+                ];
+                $txnData = $this->getTransferTxnData(type: $txnTypes);
                 $transferAmtArr = [];
-                if (!empty($txnData)) {
+                $transferAmtCmtsArr = [];
+                if (!empty($txnData) && array_search(Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT, array_column($txnData, 'utxn_type')) !== FALSE) {
                     foreach ($txnData as $txn) {
-                        if (empty($txn['utxn_gateway_txn_id'])) {
-                            continue;
-                        }
-
-                        $transferAmtArr[$txn['utxn_gateway_txn_id']] = $txn['utxn_debit'];
-                        if (self::REFUND_TYPE_RETURN == $refundType) {
-                            if ($txn['utxn_debit'] >= $deductableSellerAmount) {
-                                $transferAmtArr[$txn['utxn_gateway_txn_id']] = $deductableSellerAmount;
-                                $deductableSellerAmount = 0;
-                            } else {
-                                $deductableSellerAmount = $deductableSellerAmount - $transferAmtArr[$txn['utxn_gateway_txn_id']];
+                        if (!empty($txn['utxn_gateway_txn_id'])) {
+                            $transferAmtArr[$txn['utxn_gateway_txn_id']] = $txn['utxn_debit'];
+                            $transferAmtCmtsArr[$txn['utxn_gateway_txn_id']]['utxn_comments'] = $txn['utxn_comments'];
+                            if (self::REFUND_TYPE_RETURN == $refundType) {
+                                if ($txn['utxn_debit'] >= $deductableSellerAmount) {
+                                    $transferAmtArr[$txn['utxn_gateway_txn_id']] = $deductableSellerAmount;
+                                    $deductableSellerAmount = 0;
+                                } else {
+                                    $deductableSellerAmount = $deductableSellerAmount - $transferAmtArr[$txn['utxn_gateway_txn_id']];
+                                }
                             }
+                        } else if (Transactions::TYPE_ADMIN_COMMISSION == $txn['utxn_type']) {
+                            $comments = Labels::getLabel('MSG_REFUND_OF_COMMISSION_CHARGED_FOR_#{INVOICE}', $this->langId);
+                            $comments = CommonHelper::replaceStringData($comments, ['{INVOICE}' => $this->invoiceNumber]);
+                            Transactions::creditWallet($this->sellerId, Transactions::TYPE_ORDER_REFUND, $txn['utxn_debit'], $this->langId, $comments, $this->opId);
                         }
                     }
                     if (!empty($transferAmtArr)) {
@@ -220,7 +228,7 @@ class PaymentMethods
 
                             $this->refundFromWallet();
 
-                            $comments = Labels::getLabel('MSG_REFUND_INITIATE_-', $this->langId) .  $txnData[$transferId]['utxn_comments'];
+                            $comments = Labels::getLabel('MSG_REFUND_INITIATE_-', $this->langId) .  $transferAmtCmtsArr[$transferId]['utxn_comments'];
                             $requestParam = [
                                 'transferId' => $this->transferId,
                                 'data' => [
@@ -247,11 +255,21 @@ class PaymentMethods
                         }
                     }
                 } else {
-                    $txnData = $this->getTransferTxnData(type: Transactions::TYPE_PRODUCT_SALE);
+                    $txnTypes = [
+                        Transactions::TYPE_PRODUCT_SALE,
+                        Transactions::TYPE_ADMIN_COMMISSION,
+                    ];
+                    $txnData = $this->getTransferTxnData(type: $txnTypes);
                     if (!empty($txnData)) {
                         foreach ($txnData as $txn) {
-                            $this->sellerTxnAmount = $txn['utxn_credit'];
-                            $this->refundFromWallet();
+                            if (Transactions::TYPE_PRODUCT_SALE == $txn['utxn_type']) {
+                                $this->sellerTxnAmount = $txn['utxn_credit'];
+                                $this->refundFromWallet();
+                            } else if (Transactions::TYPE_ADMIN_COMMISSION == $txn['utxn_type']) {
+                                $comments = Labels::getLabel('MSG_REFUND_OF_COMMISSION_CHARGED_FOR_#{INVOICE}', $this->langId);
+                                $comments = CommonHelper::replaceStringData($comments, ['{INVOICE}' => $this->invoiceNumber]);
+                                Transactions::creditWallet($this->sellerId, Transactions::TYPE_ORDER_REFUND, $txn['utxn_debit'], $this->langId, $comments, $this->opId);
+                            }
                         }
                     }
                 }
@@ -286,20 +304,23 @@ class PaymentMethods
      *
      * @return void
      */
-    public function getTransferTxnData(int $sellerId = 0, int $opId = 0, int $type = Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT)
+    public function getTransferTxnData(int $sellerId = 0, int $opId = 0, array $type = [])
     {
         $sellerId = 0 < $sellerId ? $sellerId : $this->sellerId;
         $opId = 0 < $opId ? $opId : $this->opId;
 
+        if (empty($type)) {
+            $type = [Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT];
+        }
+
         $db = FatApp::getDb();
         $srch = Transactions::getUserTransactionsObj($sellerId);
-        $srch->addCondition('utxn.utxn_type', '=', $type);
+        $srch->addCondition('utxn.utxn_type', 'IN', $type);
         $srch->addCondition('utxn.utxn_op_id', '=', $opId);
         $srch->addOrder('utxn_debit', 'DESC');
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
-        $col = Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT == $type ? 'utxn_gateway_txn_id' : 'utxn_id';
-        $records = $db->fetchAll($rs, $col);
+        $records = $db->fetchAll($rs);
         if (!$records) {
             $this->error = $db->getError();
             return false;

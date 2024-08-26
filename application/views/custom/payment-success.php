@@ -5,8 +5,8 @@ var productData = [];
 <?php
 $products = $orderInfo['orderProducts'];
 ?>
-<div id="body" class="main">
-    <section class="section" data-collection="collection-name">
+<div id="body" class="body">
+    <section class="section"  data-section="section">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9">
@@ -44,8 +44,7 @@ $products = $orderInfo['orderProducts'];
                             <?php if (!CommonHelper::isAppUser()) { ?>
                             <p><?php echo CommonHelper::renderHtml($textMessage); ?></p>
                             <?php } ?>
-                            <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE) { ?>
-                            <div class="order-placed-time">
+                            <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::GIFT_CARD_TYPE) { ?>
                                 <p>
                                     <svg class="svg" width="16" height="16">
                                         <use
@@ -190,17 +189,17 @@ $products = $orderInfo['orderProducts'];
                         <?php } ?>
                     </div>
                     <?php if (true === $showOrderDetails) {
-                        if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE) { ?>
-                    <div class="pagebreak"> </div>
-                    <div class="row justify-content-center">
-                        <div class="col-md-12">
-                            <div class="completed-cart cart-page">
-                                <div class="cart-page-main">
-                                    <div class="cart-page-head">
-                                        <h2 class="h2">
-                                            <?php echo Labels::getLabel('LBL_ORDER_DETAIL', $siteLangId); ?>
-                                        </h2>
-                                    </div>
+                        if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::GIFT_CARD_TYPE) { ?>
+                            <div class="pagebreak"> </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-12">
+                                    <div class="completed-cart cart-page">
+                                        <div class="cart-page_main">
+                                            <div class="cart-page-head">
+                                                <h2 class="h2">
+                                                    <?php echo Labels::getLabel('LBL_ORDER_DETAIL', $siteLangId); ?>
+                                                </h2>
+                                            </div>
 
                                     <ul class="list-cart">
                                         <?php

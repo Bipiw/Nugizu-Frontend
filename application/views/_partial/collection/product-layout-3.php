@@ -1,12 +1,11 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['products']) && count($collection['products']) > 0) { ?>
-<section class="section bg-gray" data-collection="collection-name">
-    <div class="container">
-        <div class="section-head section-head-center">
-            <div class="section-heading">
-                <h2>
-                    <?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?>
-                </h2>
+    <section class="section bg-gray" data-section="section">
+        <div class="container">
+            <div class="section-head section-head-center">
+                <div class="section-heading">
+                    <h2><?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?></h2>
+                </div>
             </div>
         </div>
         <div class="section-body">

@@ -1,6 +1,6 @@
 <div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_SHOP_BY_CATEGORIES')]); ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="category-layout-2 category-layout-page">
                 <?php foreach ($categoriesArr as $category) { ?>
@@ -38,8 +38,7 @@
                                         <li class="category-list-item">
                                             <a
                                                 href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>">
-                                                <?php echo $subCat['prodcat_name']; ?>
-                                            </a>
+                                                <?php echo $subCat['prodcat_name']; ?></a>
                                         </li>
                                         <?php
                                     }

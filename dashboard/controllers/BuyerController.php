@@ -378,7 +378,6 @@ class BuyerController extends BuyerBaseController
         }
 
         $orderStatusArr = Orders::getOrderPaymentStatusArr($this->siteLangId);
-
         $arr = (true == $primaryOrderDisplay) ? [$childOrderDetail] : $childOrderDetail;
         $this->set('arr', $arr);
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
@@ -3163,5 +3162,189 @@ class BuyerController extends BuyerBaseController
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
         }
         return $this->nodes;
+    }
+
+    public function giftCards()
+    {
+        $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($this->siteLangId);
+        if ($isSplitPaymentMethod) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORISED_ACCESS'), false, true);
+            CommonHelper::redirectUserReferer();
+        }
+        $frm = $this->getGiftCardSearchForm($this->siteLangId);
+        $this->set('keywordPlaceholder', Labels::getLabel('FRM_SEARCH_BY_RECEIVER_NAME,_EMAIL_OR_CODE', $this->siteLangId));
+        $this->set('frmSearch', $frm);
+        $this->_template->render(true, true);
+    }
+
+    public function searchGiftCards()
+    {
+        $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($this->siteLangId);
+        if ($isSplitPaymentMethod) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORISED_ACCESS'));
+        }
+        $frm = $this->getGiftCardSearchForm($this->siteLangId);
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
+        if ($page < 2) {
+            $page = 1;
+        }
+        $keyword = $post['keyword'];
+        $pagesize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
+
+        $srch = GiftCards::getSearchObject();
+        $srch->joinTable(Orders::DB_TBL, 'INNER JOIN', 'ogc.ogcards_order_id = orders.order_id', 'orders');
+        $srch->addCondition('ogcards_sender_id', '=', UserAuthentication::getLoggedUserId());
+        if (!empty($keyword)) {
+            $cond = $srch->addCondition('ogcards_receiver_name', 'like', '%' . $keyword . '%');
+            $cond->attachCondition('ogcards_receiver_email', 'like', '%' . $keyword . '%');
+            $cond->attachCondition('ogcards_code', 'like', '%' . $keyword . '%');
+        }
+        $orderUsed = FatApp::getPostedData('ogcards_status', FatUtility::VAR_INT, -1);
+        if ($orderUsed >= 0) {
+            $cond = $srch->addCondition('ogcards_status', '=', $orderUsed);
+        }
+
+        $paymetType = FatApp::getPostedData('order_payment_status', FatUtility::VAR_INT, -1);
+        if ($paymetType >= 0) {
+            $cond = $srch->addCondition('order_payment_status', '=', $paymetType);
+        }
+        $fromDate = FatApp::getPostedData('date_from', FatUtility::VAR_DATE, '');
+        if (!empty($fromDate)) {
+            $cond = $srch->addCondition('ogcards_created_on', '>=', $fromDate);
+        }
+
+        $toDate = FatApp::getPostedData('date_to', FatUtility::VAR_DATE, '');
+        if (!empty($toDate)) {
+            $cond = $srch->addCondition('ogcards_created_on', '<=', $toDate, 'and', true);
+        }
+
+        $srch->addMultipleFields(array('ogcards_id', 'ogcards_order_id', 'ogcards_code', 'ogcards_sender_id', 'ogcards_receiver_name', 'ogcards_receiver_email', 'ogcards_status', 'ogcards_created_on', 'order_payment_status', 'ogcards_created_on'));
+
+        $srch->doNotCalculateRecords();
+        $recordCountSrch = clone $srch;
+        $srch->doNotCalculateRecords();
+        $srch->setPageNumber($page);
+        $srch->setPageSize($pagesize);
+        $srch->addOrder('ogcards_created_on', 'DESC');
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+
+        $this->setRecordCount($recordCountSrch, $pagesize, $page, $post, false);
+        $orderPaymentStatusArr = Orders::getOrderPaymentStatusArr($this->siteLangId);
+        unset($orderPaymentStatusArr[Orders::ORDER_PAYMENT_CANCELLED]);
+        $this->set('orderPaymentStatusArr', $orderPaymentStatusArr);
+        $this->set('useStatusArr', GiftCards::getStatusArr($this->siteLangId));
+        $this->set('arrListing', $records);
+        $this->set('postedData', $post);
+        $this->set('siteLangId', $this->siteLangId);
+
+        if (MOBILE_APP_API_CALL) {
+            $this->_template->render();
+            return;
+        }
+
+        $this->_template->render(false, false);
+    }
+
+    private function getGiftCardSearchForm($langId)
+    {
+        $frm = new Form('frmRecordSearch');
+        $frm->addHiddenField('', 'total_record_count', '');
+        $frm->addHiddenField('', 'page');
+        $frm->addTextBox(Labels::getLabel('FRM_KEYWORD', $langId), 'keyword', '');
+
+        $useStatusArr = GiftCards::getStatusArr($langId);
+        $frm->addSelectBox(Labels::getLabel('FRM_GIFT_CARD_USED', $langId), 'ogcards_status', array(-1 => Labels::getLabel('FRM_SELECT', $langId)) + $useStatusArr, -1, array(), '');
+
+        $orderStatusArr = Orders::getOrderPaymentStatusArr($langId);
+        unset($orderStatusArr[Orders::ORDER_PAYMENT_CANCELLED]);
+        $frm->addSelectBox(Labels::getLabel('FRM_PAYMENT_TYPE', $langId), 'order_payment_status', array(-1 => Labels::getLabel('FRM_SELECT', $langId)) + $orderStatusArr, -1, array(), '');
+        $frm->addDateField(Labels::getLabel('FRM_DATE_FROM', $langId), 'date_from', '', array('readonly' => 'readonly', 'class' => 'field--calender'));
+        $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $langId), 'date_to', '', array('readonly' => 'readonly', 'class' => 'field--calender'));
+        HtmlHelper::addSearchButton($frm);
+        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        return $frm;
+    }
+
+    public function giftCardForm()
+    {
+        $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($this->siteLangId);
+        if ($isSplitPaymentMethod) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORISED_ACCESS'));
+        }
+        $this->set('frm', $this->getForm());
+        $this->set('currency',  Currency::getAttributesById(CommonHelper::getCurrencyId()));
+        $this->set('minAmount', FatApp::getConfig('CONF_MINIMUM_GIFT_CARD_AMOUNT', FatUtility::VAR_FLOAT, 100));
+        $this->_template->render(false, false);
+    }
+
+    private function getForm(): Form
+    {
+        $currency = Currency::getAttributesById(CommonHelper::getCurrencyId());
+        $lbl = CommonHelper::replaceStringData(Labels::getLabel('LBL_ENTER_AMOUNT_({CURRENCY-CODE})'), ['{CURRENCY-CODE}' => $currency['currency_code']]);
+
+        $frm = new Form('frmAddMoney');
+        $frm->addRequiredField($lbl, 'order_total_amount');
+        $frm->addRequiredField(Labels::getLabel('LBL_RECEIVER_NAME'), 'ogcards_receiver_name');
+        $frm->addEmailField(Labels::getLabel('LBL_RECEIVER_EMAIL'), 'ogcards_receiver_email');
+        return $frm;
+    }
+
+    public function setupGiftCard()
+    {
+        $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($this->siteLangId);
+        if ($isSplitPaymentMethod) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORISED_ACCESS'), true);
+        }
+        $frm = $this->getForm();
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            LibHelper::exitWithError(current($frm->getValidationErrors()), true);
+        }
+
+        $userData = $this->userInfo;
+        $minAmount = FatApp::getConfig('CONF_MINIMUM_GIFT_CARD_AMOUNT', FatUtility::VAR_FLOAT, 100);
+        if ($post['ogcards_receiver_email'] == $userData['credential_email']) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_YOU_CANNOT_BUY_GIFTCARD_FOR_YOURSELF'), true);
+        }
+
+        if (FatUtility::int($post['order_total_amount']) < $minAmount) {
+            $lbl = Labels::getLabel('LBL_AMOUNT_SHOULD_BE_GREATER_THEN_({MIN-AMOUNT})');
+            $lbl = CommonHelper::replaceStringData($lbl, ['{MIN-AMOUNT}' => $minAmount]);
+            LibHelper::exitWithError($lbl, true);
+        }
+
+        $post['order_language_id'] = $this->siteLangId;
+        $post['order_language_code'] = CommonHelper::getLangCode();
+        $order = new Orders(0);
+        $orderId  = $order->placeGiftcardOrder($post);
+        if (empty($orderId)) {
+            LibHelper::exitWithError($order->getError(), true);
+        }
+
+        if (true === MOBILE_APP_API_CALL) {
+            $excludePaymentGatewaysArr = applicationConstants::getExcludePaymentGatewayArr(applicationConstants::CHECKOUT_GIFT_CARD);
+            /* Payment Methods[ */
+            $pmSrch = PaymentMethods::getSearchObject($this->siteLangId);
+            $pmSrch->doNotCalculateRecords();
+            $pmSrch->doNotLimitRecords();
+            $pmSrch->addMultipleFields(Plugin::ATTRS);
+            $pmSrch->addCondition('plugin_code', 'not in ', $excludePaymentGatewaysArr);
+            $pmRs = $pmSrch->getResultSet();
+            $paymentMethods = FatApp::getDb()->fetchAll($pmRs);
+            /* ] */
+
+            $userWalletBalance = User::getUserBalance($this->userParentId, true);
+            $this->set('userWalletBalance', $userWalletBalance);
+            $this->set('displayUserWalletBalance', CommonHelper::displayMoneyFormat($userWalletBalance));
+            $this->set('canUseWalletForPayment', PaymentMethods::canUseWalletForPayment());
+            $this->set('orderNetAmount', $post['order_total_amount']);
+            $this->set('paymentMethods', $paymentMethods);
+            $this->set('order_id', $orderId);
+            $this->set('orderType', Orders::GIFT_CARD_TYPE);
+            $this->_template->render();
+        }
+
+        $redirectUrl = UrlHelper::generateFullUrl('Checkout', 'giftCharge', [$orderId], CONF_WEBROOT_FRONT_URL);
+        FatUtility::dieJsonSuccess(['msg' => Labels::getLabel('MSG_REDIRECTING_PLEASE_WAIT'), 'redirectUrl' => $redirectUrl]);
     }
 }

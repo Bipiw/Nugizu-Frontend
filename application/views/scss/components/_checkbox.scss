@@ -10,14 +10,14 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
 .checkbox {
   margin: 0;
   font-size: 0.8rem;
-  font-weight: $font-weight-regular;
+  font-weight: $font-weight-normal;
   line-height: 1rem;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   gap: 8px;
 
   a {
-    color: $brand-color;
+    color: $txt-brand;
     text-decoration: underline;
   }
 
@@ -34,11 +34,10 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
     max-width: $checkbox-size;
     transition: all 0.15s ease-out 0s;
     border: solid 1px darken($border-color, 10);
-    border-radius: 2px;
+    border-radius: 4px;
     background-color: transparent;
     cursor: pointer;
     display: inline-block;
-
     padding: 0 !important;
     outline: none;
     position: relative;
@@ -59,6 +58,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
     &:focus {
       outline: none !important;
       box-shadow: $checkbox-focus-shadow;
+      border: solid 1px darken($border-color, 10) !important;
     }
 
     &:active {
@@ -66,27 +66,27 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
     }
 
     &:checked {
-      // background-color: $brand-color;
-      // color: $brand-color-inverse;
+      // @include bg-brand;
+
       background-color: #000;
       border-color: #000;
       color: #fff;
 
       &:before {
-        height: 10px;
-        width: 6px;
+        height: 9px;
+        width: 5px;
         position: absolute;
         content: "";
         display: inline-block;
         font-size: 1rem;
         text-align: center;
         line-height: 1rem;
-        border-right: 2px solid currentColor;
-        border-bottom: 2px solid currentColor;
+        border-right: 2px solid #fff;
+        border-bottom: 2px solid #fff;
         transform: rotate(45deg);
         left: 50%;
         top: 50%;
-        margin: -7px 0 0 -3px;
+        margin: -6px 0 0 -2px;
       }
 
       &:after {
@@ -113,6 +113,12 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
   }
 }
 
+label:has(.checkbox) {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
 //switch
 .switch {
   display: flex;
@@ -122,7 +128,9 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
   cursor: pointer;
 
   input {
+    appearance: none;
     &:empty {
+      appearance: none;
       overflow: hidden;
       position: absolute;
       display: inline-block;
@@ -180,7 +188,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
       }
 
       &:before {
-        background-color: #0b57d0;
+        @include bg-brand;
       }
     }
 
@@ -199,7 +207,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
       }
     }
   }
-
+  
   &#{&}-lg {
     input {
       &:empty {
@@ -244,7 +252,6 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
         margin: 2px 0;
         height: 20px;
         width: 40px;
-        border-radius: 12px;
 
         &:before {
           width: 38px;
@@ -271,5 +278,16 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
         }
       }
     }
+  }
+}
+
+.radio-group {
+  border-radius: $radius;
+  border: $border;
+  padding: 1rem;
+
+  &:hover {
+    @include bg-brand-light;
+    border-color: currentColor;
   }
 }

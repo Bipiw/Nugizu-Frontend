@@ -1,23 +1,23 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['categories']) && count($collection['categories'])) { ?>
-<section class="section" data-collection="collection-name">
-    <div class="container">
-        <div class="section-head category-product">
-            <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
-            <div class="section-action">
-                <ul class="nav nav-tabs" role="tablist">
-                    <?php
+    <section class="section" data-section="section">
+        <div class="container">
+            <div class="section-head category-product">
+                <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
+                <div class="section-action">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <?php
                         $x = 0;
                         foreach ($collection['categories'] as $key => $category) {
                             $x++; ?>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link <?php echo 1 == $x ? 'active' : ''; ?>" data-bs-toggle="tab"
-                            data-bs-target="#tb-<?php echo $key . "-" . $collection['collection_id']; ?>" role="tab"
-                            aria-controls="tabpanel-<?php echo $key . "-" . $collection['collection_id']; ?>">
-                            <?php echo $category['catData']['prodcat_name']; ?>
-                        </button>
-                    </li>
-                    <?php if (4 == $x) {
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link <?php echo 1 == $x ? 'active' : ''; ?>" data-bs-toggle="tab"
+                                    data-bs-target="#tb-<?php echo $key . "-" . $collection['collection_id']; ?>" role="tab"
+                                    aria-controls="tabpanel-<?php echo $key . "-" . $collection['collection_id']; ?>">
+                                    <?php echo $category['catData']['prodcat_name']; ?>
+                                </button>
+                            </li>
+                            <?php if (4 == $x) {
                                 break;
                             }
                         } ?>
@@ -30,10 +30,10 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                 foreach ($collection['categories'] as $key => $category) {
                     $j++;
                     ?>
-                <div class="tab-pane fade category-product-layout-1  <?php echo 1 == $j ? 'show active' : ''; ?>"
-                    id="tb-<?php echo $key . "-" . $collection['collection_id']; ?>">
-                    <div class="product-listing" data-view="4">
-                        <?php
+                    <div class="tab-pane fade category-product-layout-1  <?php echo 1 == $j ? 'show active' : ''; ?>"
+                        id="tb-<?php echo $key . "-" . $collection['collection_id']; ?>">
+                        <div class="product-listing" data-view="4">
+                            <?php
                             $tRightRibbons = $category['tRightRibbons'];
 
                             $i = 1;
@@ -44,16 +44,16 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     $selProdRibbons[] = $tRightRibbons[$product['selprod_id']];
                                 }
                                 ?>
-                        <div class="item">
-                            <div
-                                class="products <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
-                                <div class="products-body">
-                                    <?php if ($product['selprod_stock'] <= 0) { ?>
-                                    <div class="out-of-stock-txt">
-                                        <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
-                                    </div>
-                                    <?php } ?>
-                                    <?php
+                                <div class="item">
+                                    <div
+                                        class="products <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
+                                        <div class="products-body">
+                                            <?php if ($product['selprod_stock'] <= 0) { ?>
+                                                <div class="out-of-stock-txt">
+                                                    <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
+                                                </div>
+                                            <?php } ?>
+                                            <?php
                                             if (!empty($selProdRibbons)) {
                                                 foreach ($selProdRibbons as $ribbRow) {
                                                     $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
@@ -112,12 +112,18 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                         <?php $i++;
                             } ?>
                     </div>
-                </div>
-                <?php if (4 == $j) {
+                    <?php if (4 == $j) {
                         break;
                     }
                 } ?>
             </div>
+            <?php if (count($collection['categories']) > 4) { ?>
+                <div class="section-foot">
+                    <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                        class="link-underline"><?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
+                </div>
+            <?php } ?>
+
         </div>
         <?php if (count($collection['categories']) > 4) { ?>
         <div class="section-foot">

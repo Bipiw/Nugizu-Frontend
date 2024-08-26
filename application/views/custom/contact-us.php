@@ -23,7 +23,7 @@ $fld->developerTags['col'] = 12;
 </script>
 <div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_GET_IN_TOUCH', $siteLangId), 'subHeadLabel' => Labels::getLabel('LBL_GET_IN_TOUCH_TXT', $siteLangId)]); ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="row justify-content-center mt-3">
 
@@ -178,9 +178,8 @@ $fld->developerTags['col'] = 12;
                                                     </use>
                                                 </svg>
                                             </span>
-                                            <span class="label">
-                                                <?php echo Labels::getLabel('LBL_24_A_DAY_7_DAYS_WEEK', $siteLangId); ?>
-                                            </span>
+                                            <span
+                                                class="label"><?php echo Labels::getLabel('LBL_24_A_DAY_7_DAYS_WEEK', $siteLangId); ?></span>
                                         </li>
                                     </ul>
                                 </div>

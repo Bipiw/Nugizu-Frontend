@@ -131,11 +131,13 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 </div>
                 <?php if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
                     <div class="card card-toggle" id="inventory">
-                        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#inventory-block1" aria-expanded="false" aria-controls="inventory-block1">
+                        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse"
+                            data-bs-target="#inventory-block1" aria-expanded="false" aria-controls="inventory-block1">
                             <div class="card-head-label">
                                 <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_INVENTORY', $langId); ?>
                                 </h3>
-                                <span class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
+                                <span
+                                    class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
                             </div>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>
@@ -188,11 +190,14 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                     </div>
                 <?php } else { ?>
                     <div class="card card-toggle" id="variants-options">
-                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
+                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                            data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
                             <div class="card-head-label">
-                                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
+                                <h3 class="card-head-title">
+                                    <?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
                                 </h3>
-                                <span class="text-muted"><?php echo Labels::getLabel('MSG_CUSTOMIZE_PRODUCT_VARIENTS_INCLUDING_SIZE_COLOR_ETC', $langId); ?></span>
+                                <span
+                                    class="text-muted"><?php echo Labels::getLabel('MSG_CUSTOMIZE_PRODUCT_VARIENTS_INCLUDING_SIZE_COLOR_ETC', $langId); ?></span>
                             </div>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>
@@ -202,14 +207,16 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                     <thead class="tableHeadJs">
                                         <tr>
                                             <th width="40%"><?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?></th>
-                                            <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?></th>
-                                            <th class="align-right" width="15%"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?></th>
+                                            <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?>
+                                            </th>
+                                            <th class="align-right" width="15%">
+                                                <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php
                                         $optionCount = count($productOptions);
-                                        for ($i = 0; $i <=  (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
+                                        for ($i = 0; $i <= (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
                                             echo getVariantUiTr($langId, $i, ($productOptions[$i] ?? []));
                                         }
                                         ?>
@@ -219,7 +226,8 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                 <div class="form-group px-4">
                                     <div class="row">
                                         <div class="col">
-                                            <label class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                            <label
+                                                class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
                                         </div>
                                         <div class="col-auto">
                                             <?php
@@ -526,6 +534,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                 $publishInventory = $frm->getField('selprod_active');
                                 $fld = $frm->getField('product_featured');
                                 $codFld = $frm->getField('product_cod_enabled');
+
+                                if (null != $publishInventory) {
+                                    HtmlHelper::configureSwitchForCheckbox($publishInventory);
+                                    echo '<li><div class="form-group"><div class="setting-block">' . $publishInventory->getHtml() . '</div></div></li>';
+                                }
+
                                 if (null != $fld) {
                                     HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_MARK_THIS_PRODUCT_AS_FEATURED_INFO', $langId));
                                     echo null != $fld && $codEnabled ? '<li><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></li>' : '<li><div class="setting-block">' . $fld->getHtml() . '</div></li>';

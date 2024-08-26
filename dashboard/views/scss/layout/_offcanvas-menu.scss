@@ -49,11 +49,29 @@
             }
         }
     }
-
-    .txt {
-        font-weight: 600;
-        margin-top: 5px;
+    &-link {
+      margin: 0 auto;
+      border: none;
+      background-color: transparent;
+      padding: 1rem 10px;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      color: $txt-body;
+      .svg {
+        width: 20px;
+        height: 20px;
+      }
+      &:hover,
+      &.active {
+        color: $txt-brand;
+      }
     }
+  
+  .txt {
+    font-weight: 600;
+    margin-top: 5px;
+  }
 }
 
 .offcanvas-mbl {
@@ -110,9 +128,35 @@
             font-size: 0.8rem;
         }
     }
+    &-avatar {
+      border-radius: 50%;
+      max-width: 80px;
+      box-shadow: 0 0px 2px rgba(0, 0, 0, 0.33);
+      // box-shadow: $shadow1;
+    }
+    &-name {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    &-email,
+    &-phone {
+      font-weight: $font-weight-light;
+      font-size: 0.8rem;
+    }  
+  .offcanvas-foot {
+    padding: 1rem 2rem;
+  }
 }
 
 .account-nav {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  &-item {
+    border-bottom: $border;
+  }
+
+  &-link {
     display: flex;
     flex-direction: column;
     font-size: 1rem;
@@ -155,6 +199,7 @@
             transform: translate(-75%, -50%) rotate(135deg);
         }
     }
+  }
 }
 
 .btn-logout {
@@ -162,5 +207,5 @@
     width: 100%;
     background-color: $brand-color;
     color: $brand-color-inverse;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
 }

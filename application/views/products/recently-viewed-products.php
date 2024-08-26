@@ -4,7 +4,7 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
     $displayProductNotAvailableLable = true;
 }
 if ($recentViewedProducts) { ?>
-    <section class="section bg-gray" data-collection="collection-name">
+    <section class="section bg-gray" data-section="section">
         <div class="container">
             <div class="section-head">
                 <div class="section-heading">

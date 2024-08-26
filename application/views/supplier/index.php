@@ -54,30 +54,24 @@ if (!empty($slogan)) {
         </div>
     </div>
     <?php if (!empty($block1)) { ?>
-        <section class="section" data-collection="collection-name">
-            <div class="container">
-                <?php echo FatUtility::decodeHtmlEntities($block1['epage_content']); ?>
-            </div>
+        <section class="section" data-section="section">
+            <div class="container"><?php echo FatUtility::decodeHtmlEntities($block1['epage_content']); ?></div>
         </section>
     <?php }
     if (!empty($block2)) { ?>
-        <section class="section bg-gray" data-collection="collection-name">
-            <div class="container">
-                <?php echo FatUtility::decodeHtmlEntities($block2['epage_content']); ?>
-            </div>
+        <section class="section bg-gray" data-section="section">
+            <div class="container"> <?php echo FatUtility::decodeHtmlEntities($block2['epage_content']); ?> </div>
         </section>
     <?php }
     if (!empty($block3)) { ?>
-        <section class="section" data-collection="collection-name">
-            <div class="container">
-                <?php echo FatUtility::decodeHtmlEntities($block3['epage_content']); ?>
-            </div>
+        <section class="section" data-section="section">
+            <div class="container"> <?php echo FatUtility::decodeHtmlEntities($block3['epage_content']); ?> </div>
         </section>
     <?php } ?>
 
     <?php if ($faqCount > 0) { ?>
         <div class="divider"></div>
-        <section class="section" data-collection="collection-name">
+        <section class="section" data-section="section">
             <div class="container">
                 <div class="row align-items-center justify-content-center">
                     <div class="col-lg-8">
@@ -114,7 +108,7 @@ if (!empty($slogan)) {
         </section>
         <div class="divider"></div>
     <?php } ?>
-    <section class="section" data-collection="collection-name">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="align-center">
                 <div class="section-head section-head-center">
@@ -125,8 +119,7 @@ if (!empty($slogan)) {
                     </div>
 
                 </div> <a href="<?php echo UrlHelper::generateUrl('custom', 'contact-us'); ?>"
-                    class="btn btn-secondary">
-                    <?php echo Labels::getLabel('LBL_Contact_Customer_Care', $siteLangId) ?>
+                    class="btn btn-secondary"><?php echo Labels::getLabel('LBL_Contact_Customer_Care', $siteLangId) ?>
                 </a>
             </div>
         </div>

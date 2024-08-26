@@ -51,6 +51,7 @@ $(document).on("click", ".headerColumnJs", function (e) {
 
 $(function () {
     $("#sortable").sortable({
+		handle: ".handleJs",
         stop: function () {
             reloadList();
         }
@@ -441,6 +442,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
 
         setTimeout(() => {
             isAjaxRunning = false;
+            $(frm).attr('onsubmit', onSubmitFn);
         }, 5000);
     };
 

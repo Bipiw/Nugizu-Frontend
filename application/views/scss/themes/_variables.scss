@@ -52,7 +52,7 @@ $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-normal: 500;
 $font-weight-bold: 600;
-$font-weight-boldest: 700;
+$font-weight-boldest: 800;
 
 //border colors
 $border: solid 1px $border-color;
@@ -100,10 +100,16 @@ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px
 
 //radius
 $card-radius: 4px;
+$common-radius: 4px;
 $radius: 4px;
 $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
+
+//Space
+$space: 24px !default;
+$gap: 1.5rem !default;
+$gap-sm: 1rem !default;
 
 //messages
 $success-color: #1dc9b7;
@@ -112,24 +118,20 @@ $info-color: #5578eb;
 $danger-color: #fd397a;
 $star-color: #ff3a59;
 
-//aspect ratio
-//$product-ratio: 155/84;
-$product-ratio: 1/1;
-
-$category-thumb: 1/1;
-$category-ratio: 4/1;
-$category-mobile-ratio: 4/3;
-$category-tablet-ratio: 4/3;
-
+//Aspect ratio
+$product-ratio: 1/1 !default;
+$category-ratio: 1/1 !default;
+$seller-ratio: 1/1 !default;
+$category-mobile-ratio: 16/9 !default;
+$category-tablet-ratio: 16/9 !default;
 $shop-thumb: 1/1;
-$shop-banner: 4/1;
+$shop-ratio: 1/1 !default;
+$shop-banner-ratio: 4/1 !default;
+$shop-banner-mobile-ratio: 4/3 !default;
+$hero-ratio: 10/3.33 !default;
+$video-ratio: 16/9 !default;
+$avatar-ratio: 1/1 !default;
 
-$brand-thumb: 1/1;
-$brand-banner: 4/1;
-
-$hero-ratio: 10/3.33;
-$video-ratio: 16/9;
-$avatar-ratio: 1/1;
 
 //Bg brand
 @mixin bg-brand {
@@ -337,5 +339,51 @@ $avatar-ratio: 1/1;
 
   100% {
     background-position: 1200px 0;
+  }
+}
+
+@mixin underline {
+  text-rendering: optimizeLegibility;
+  transition: color 0.3s ease-in-out;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 50% 100%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  transition: background-size 0.2s;
+  text-decoration: none;
+  background-size: 0% 1px;
+  border: none;
+  &:is(:hover, :focus, :active) {
+    color: currentColor;
+    text-decoration: none !important;
+    background-size: 100% 1px;
+  }
+}
+@mixin btn-hover {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    @include bg-brand;
+    position: absolute;
+    #{$end-direction}: 100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    content: "";
+    z-index: -1;
+    transition: all 0.2s ease;
+  }
+  &:is(:hover, :focus, :active, .active) {
+    color: $txt-white;
+    &::after {
+      #{$end-direction}: 0;
+      transition: all 0.2s ease;
+    }
   }
 }

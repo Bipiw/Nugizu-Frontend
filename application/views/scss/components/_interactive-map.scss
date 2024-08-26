@@ -21,7 +21,7 @@
   &-photo {
     margin-#{$end-direction}: 1rem;
     border: $border;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     display: block;
 
     img {
@@ -188,6 +188,68 @@
     &:before {
       width: 2px;
       height: 12px;
+    }
+  }
+}
+
+.dropdown--mapfilter {
+  .dropdown-toggle {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    font-weight: $font-weight-boldest;
+    background-color: #ffffff;
+    padding: 1rem 1.875rem;
+    position: relative;
+    color: #161616;
+    display: inline-flex;
+    align-items: center;
+
+    @include media-breakpoint-down(sm) {
+      border: $border;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &:hover {
+      background-color: #f6f6f6;
+    }
+
+    &:after {
+      content: "";
+      display: block;
+      width: 8px;
+      height: 8px;
+      border: none;
+      border-#{$start-direction}: 2px solid #333;
+      border-bottom: 2px solid #333;
+      transform: rotate(-45deg * $transform-direction);
+      margin-#{$start-direction}: 0.5rem;
+      margin-top: -4px;
+    }
+  }
+
+  &.show {
+    .dropdown-toggle {
+      background-color: #f6f6f6;
+
+      &:after {
+        border: none;
+        border-#{$end-direction}: 2px solid currentColor;
+        border-top: 2px solid currentColor;
+        margin-top: 1px;
+      }
+    }
+  }
+
+  .dropdown-menu {
+    border-radius: 0;
+
+    .nav-block {
+      overflow: auto;
+      max-height: 200px;
+      overflow-y: auto;
+      display: block;
     }
   }
 }

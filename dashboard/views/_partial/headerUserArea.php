@@ -27,8 +27,8 @@ if (!$userActiveTab) {
 
 if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
 <div class="my-account dropstart">
-    <button class="my-account-btn dropdown-toggle no-after" data-bs-toggle="dropdown" type="button"
-        id="my-account-target" aria-expanded="false">
+    <button class="my-account-btn dropdown-toggle no-after" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+        type="button" id="my-account-target" aria-expanded="false">
         <img class="my-account-avatar" src="<?php echo $profilePicUrl; ?>" alt="<?php echo $userName; ?>">
     </button>
     <div class="my-account-target dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim"
@@ -48,16 +48,14 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
         </div>
         <div class="divider"></div>
         <nav class="nav my-account-nav">
-            <a class="my-account-nav-link" href="<?php echo $dashboardOrgUrl; ?>">
-                <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#dashboard">
-                    </use>
-                </svg>
-                <?php echo Labels::getLabel("NAV_DASHBOARD", $siteLangId); ?>
+            <a class="my-account-nav-link" href="<?php echo $dashboardOrgUrl; ?>"> <svg class="svg" width="14"
+                    height="14">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icn-dashboard"></use>
+                </svg><?php echo Labels::getLabel("NAV_DASHBOARD", $siteLangId); ?>
             </a>
             <a class="my-account-nav-link" target="_blank"
                 href="<?php echo UrlHelper::generateUrl('', '', [], CONF_WEBROOT_FRONTEND); ?>"> <svg class="svg"
-                    width="18" height="18">
+                    width="14" height="14">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#home"></use>
                 </svg>
                 <?php echo Labels::getLabel("NAV_HOME", $siteLangId); ?>
@@ -66,36 +64,29 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
             <a class="my-account-nav-link" title="<?php echo Labels::getLabel('NAV_SHOP', $siteLangId); ?>"
                 target="_blank"
                 href="<?php echo UrlHelper::generateUrl('Shops', 'view', array($shop_id), CONF_WEBROOT_FRONTEND); ?>">
-                <svg class="svg" width="18" height="18">
+                <svg class="svg" width="14" height="14">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#manage-shop">
                     </use>
-                </svg>
-                <?php echo Labels::getLabel("NAV_SHOP", $siteLangId); ?>
+                </svg><?php echo Labels::getLabel("NAV_SHOP", $siteLangId); ?>
             </a>
             <?php } ?>
             <a class="my-account-nav-link"
                 href="<?php echo UrlHelper::generateUrl('account', 'profileInfo', [], CONF_WEBROOT_DASHBOARD); ?>">
-                <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#account"></use>
-                </svg>
-                <?php echo Labels::getLabel("NAV_PROFILE", $siteLangId); ?>
-            </a>
+                <svg class="svg" width="14" height="14">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icn-user"></use>
+                </svg><?php echo Labels::getLabel("NAV_PROFILE", $siteLangId); ?></a>
 
             <a class="my-account-nav-link"
-                href="<?php echo UrlHelper::generateUrl('Account', 'changeEmailPassword'); ?>">
-                <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#update"></use>
-                </svg>
-                <?php echo Labels::getLabel('NAV_UPDATE_CREDENTIALS', $siteLangId); ?>
-            </a>
+                href="<?php echo UrlHelper::generateUrl('Account', 'changeEmailPassword'); ?>"> <svg class="svg"
+                    width="14" height="14">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icn-update"></use>
+                </svg><?php echo Labels::getLabel('NAV_UPDATE_CREDENTIALS', $siteLangId); ?></a>
             <div class="divider"></div>
             <a class="my-account-nav-link"
                 href="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', [], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>">
-                <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#logout"></use>
-                </svg>
-                <?php echo Labels::getLabel('NAV_LOGOUT', $siteLangId); ?>
-            </a>
+                <svg class="svg" width="14" height="14">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icn-logout"></use>
+                </svg><?php echo Labels::getLabel('NAV_LOGOUT', $siteLangId); ?></a>
         </nav>
     </div>
 </div>
@@ -103,9 +94,7 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
 } elseif ($layoutType == applicationConstants::SCREEN_MOBILE) { ?>
 <div class="offcanvas  offcanvas-start offcanvas-account" tabindex="-1" id="offcanvas-account">
     <div class="offcanvas-header">
-        <h5 class="offcanvas-title">
-            <?php echo Labels::getLabel('LBL_Profile', $siteLangId); ?>
-        </h5>
+        <h5 class="offcanvas-title"><?php echo Labels::getLabel('LBL_Profile', $siteLangId); ?> </h5>
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body p-0">
@@ -114,17 +103,11 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
                 <img class="profile-avatar" width="80" height="80" src="<?php echo $profilePicUrl; ?>" alt="">
             </div>
             <div class="profile-data">
-                <h6 class="profile-name">
-                    <?php echo $userName; ?>
-                </h6>
-                <p class="profile-email">
-                    <?php echo $userEmail; ?>
-                </p>
+                <h6 class="profile-name"><?php echo $userName; ?> </h6>
+                <p class="profile-email"><?php echo $userEmail; ?></p>
                 <?php
                     if (!empty($userPhone)) { ?>
-                <p class="profile-phone">
-                    <?php echo $userPhone; ?>
-                </p>
+                <p class="profile-phone"><?php echo $userPhone; ?></p>
                 <?php } ?>
             </div>
         </div>

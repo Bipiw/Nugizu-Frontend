@@ -107,6 +107,16 @@ $action = strtolower($action); ?>
                 </a>
             </li>
             <?php } ?>
+            <?php
+                $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($siteLangId);
+                if (!$isSplitPaymentMethod) {
+                ?>
+                    <li class="menu-sub-item navItemJs">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'buyer' && $action == 'giftcards') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_Gift_Cards", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Buyer', 'giftCards', [], CONF_WEBROOT_DASHBOARD); ?>">
+                            <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_Gift_Cards", $siteLangId); ?></span>
+                        </a>
+                    </li>
+                <?php } ?>
         </ul>
     </li>
     <?php } ?>

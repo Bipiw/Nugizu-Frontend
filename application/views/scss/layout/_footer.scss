@@ -1,6 +1,6 @@
 .footer {
   color: $txt-gray;
-  background-color: $bg-white;
+  background: $bg-white;
   padding-bottom: 5rem !important;
 
   @include media-breakpoint-up(lg) {
@@ -41,9 +41,28 @@
     }
   }
 
-  &-top {
-    padding: 2rem 0;
+  .dropdown-lang {
+    @include media-breakpoint-down(sm) {
+      flex: 1;
+    }
   }
+
+  .btn-language {
+    .dropdown-toggle-custom-arrow {
+      transform: none;
+    }
+
+    @include media-breakpoint-down(sm) {
+      display: block;
+      width: 100%;
+    }
+
+    .svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
   &-bottom {
     border-top: $border;
 
@@ -91,6 +110,10 @@
     }
   }
 
+  &-top {
+    padding-bottom: 2rem;
+  }
+
   .footer-layout {
     display: grid;
     grid-gap: 2rem;
@@ -118,26 +141,12 @@
       font-size: 1rem;
       font-weight: $font-weight-normal;
       padding: 5px 0;
-      margin-bottom: 20px;
-      border-radius: $card-radius;
+      margin-bottom: 10px;
+      border-radius: $radius;
 
       @include media-breakpoint-up(lg) {
-        cursor: default;
+        pointer-events: none;
       }
-
-      .dropdown-toggle-custom {
-        cursor: default;
-      }
-
-      .dropdown-toggle-custom-arrow {
-        #{$end-direction}: 1rem;
-        display: none;
-
-        @include media-breakpoint-down(sm) {
-          display: block;
-        }
-      }
-
       @include media-breakpoint-down(sm) {
         background-color: $bg-gray;
         padding: 1rem;
@@ -146,11 +155,23 @@
           background-color: darken($bg-gray, 10);
         }
       }
+      .dropdown-toggle-custom-arrow {
+        #{$end-direction}: 2rem;
+        display: none;
+
+        @include media-breakpoint-down(sm) {
+          display: block;
+        }
+      }
     }
 
     .footer-nav {
+      display: block;
       @include media-breakpoint-down(sm) {
         display: none;
+        &.show {
+          display: block;
+        }
       }
 
       &-item {
@@ -183,90 +204,70 @@
     }
   }
 }
-.dropdown-lang {
-  position: static !important;
-  @include media-breakpoint-down(sm) {
-    flex: 1;
+
+//select-lang-currency
+.select-lang-currency {
+  min-width: 330px;
+  font-size: 0.85rem;
+  padding: 2rem;
+  color: $txt-gray;
+
+  .h6 {
+    display: block;
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    color: currentColor;
   }
-  .btn-language {
-    .dropdown-toggle-custom-arrow {
-      transform: none;
+
+  .list-options {
+    overflow: auto;
+    max-height: 200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    &-item {
+      border: none;
+
+      &.is-active {
+        .list-options-link {
+          // border-color: $brand-color;
+          // color: $brand-color;
+          border-color: #000;
+          color: $txt-body;
+        }
+      }
+
+      &:last-child {
+        margin: 0;
+      }
     }
 
-    @include media-breakpoint-down(sm) {
-      display: block;
-      width: 100%;
+    &-link {
+      color: currentColor;
+      background-color: transparent;
+      border: $border;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 0.8rem;
     }
 
-    .svg {
+    .icon {
+      margin-#{$end-direction}: 5px;
       width: 14px;
       height: 14px;
     }
   }
-  .select-lang-currency {
-    min-width: 330px;
 
-    font-size: 0.85rem;
-    padding: 1rem 2rem;
-    color: $txt-gray;
-
-    .h6 {
-      display: block;
-      padding: 0;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      white-space: nowrap;
-      color: currentColor;
-      text-transform: uppercase;
-    }
-
-    .list-options {
-      overflow: auto;
-      max-height: 200px;
-      max-width: 400px;
-      display: flex;
-      flex-flow: row wrap;
-      gap: 10px;
-      &-item {
-        border: none;
-
-        &.is-active {
-          .list-options-link {
-            // border-color: $brand-color;
-            // color: $brand-color;
-            border-color: #000;
-            color: $txt-body;
-          }
-        }
-
-        &:last-child {
-          margin: 0;
-        }
-      }
-
-      &-link {
-        color: currentColor;
-        background-color: transparent;
-        border: $border;
-        border-radius: 0;
-        display: flex;
-        align-items: center;
-        padding: 0.4rem 0.8rem;
-      }
-
-      .icon {
-        margin-#{$end-direction}: 5px;
-        width: 14px;
-        height: 14px;
-      }
-    }
-
-    .space {
-      display: table;
-      margin: 1rem 0;
-    }
+  .space {
+    display: table;
+    margin: 1rem 0;
   }
 }
+
 .footer-social {
   margin: 0;
   padding: 0;

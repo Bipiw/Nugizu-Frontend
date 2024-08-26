@@ -405,6 +405,11 @@ class ProductsController extends SellerBaseController
                 'shippro_user_id' => $product_seller_id,
             );
 
+            $shipProProdData = array(
+                'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($product_seller_id),
+                'shippro_product_id' => $recordId,
+                'shippro_user_id' => 0,
+            );
             $spObj = new ShippingProfileProduct();
             if (!$spObj->addProduct($shipProProdData)) {
                 $db->rollbackTransaction();

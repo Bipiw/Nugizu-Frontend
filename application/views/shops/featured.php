@@ -22,7 +22,7 @@
         </div>
 
     <?php } else { ?>
-        <section class="section" data-collection="collection-name">
+        <section class="section" data-section="section">
             <div class="container">
                 <div id="listing"></div>
                 <div id="loadMoreBtnDiv"></div>

@@ -15,6 +15,8 @@
     - Maintain Single seller products to buyer cart.
     - Collect customer comments on order product while checkout.
     - Hide product variants and merge product catalog and inventory form.
+    - Product type as a service is added under product type.
+    - Gift card feature added for buyers.
 
 ## Known Issues and Problems :
 
@@ -25,6 +27,11 @@
 ## Enhancements:
     - Load all categories on ajax call instead of page load.
     - Performance optimization to handle product ratings.
+    - Geo location popup at the header section.
+    - Language and currency selection via popup.
+    - Displayed review images at the top of reviews list.
+    - Performance optimization ar admin end, product search, filters and collections list.
+    
 
 ## Bug Fixes:
     - Bug-074802 - Omise Payment gateway deprecated issue.
@@ -42,10 +49,34 @@
     - Bug-083863 - A fatal error occurs when the admin enables the Payout settings in the production mode.
     - Bug-084137 - Please remove the duplicity in the settings
     - Bug-084136 - Need to remove Brand parameters from Inventory Missing Info when linking brand with the catalog is not mandatory
+<<<<<<< HEAD
     - Bug-085068 - cancellation is not working properly if strpe connect is on
     - Bug-085143 - 404 on the product details page when the new user creates a product.
     - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
     - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
 
+=======
+    - Bug-085143 - 404 on the product details page when the new user creates a product.
+    - Bug-085068 - cancellation is not working properly if stripe connect is on.
+    - Bug-086044 - Branch 1: The image added in the review also appears in the product images gallery.
+    - Bug-086039 - Branch 1: Admin sellers should not be able to add Volume discounts for services.
+    - Bug-086030 - Branch 1: Order status changed to Paid if admin approves any transaction of less amount than the order amount.
+    - Bug-086026 - Delivery Address field appears on the service order details page if ordered with physical products.
+    - Bug-086006 - Branch 1: The deleted file also appears again if the user adds a new product with the same details as the deleted one.
+    - Bug-086054 - 'Share and earn' page vibrates or shakes while scrolling
+    - Bug-085928 - RTL >> 'Product Listing' Page Appears in English When Buyer Has Selected Arabic Language
+    - Bug-085916 - RTL >> Issue on 'Inventory setup form
+    - Bug-085851 - Deprecation appears on the reviews listing page on the front end.
+    - Bug-085849 - Suggestion listing does not appear in the location popup on the homepage
+    - Bug-085923 - "Without product variant" seller inventory listing still appears
+    - Bug-085914 - A fatal error occurs on the checkout page when the admin enables the shipping plugin
+    - Bug-085880 - Seller-added pickup address is visible on the checkout page even if shipped by admin only setting is enabled
+    - Bug-085921 - Without product variants >> minimum selling price language label should be managebale for both conditions
+    - Bug-085951 - Admin's default order-level shipping profile should get linked with seller products when "Shipped by admin" setting is enabled.
+    - Bug-086019 - Suggestion >> The currently selected tab is not visually highlighted
+    - Bug-085989 - Responsive >> Issue on sub modules of 'Reports' module
+    - Bug-085957 - Branch 1 RTL >> Issues on ' Order Invoice' page on both buyer and seller end
+    - Bug-085899 - Branch 1 RTL >> Month navigation icon on calendar does not appear in correct direction
+>>>>>>> task-121741-120304-service-and-variants
 ## Hit URL:
     - admin/patch-update/updateProductRating  

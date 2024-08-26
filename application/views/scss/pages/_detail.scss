@@ -41,61 +41,57 @@
 .product-description {
   margin-bottom: 1.5rem;
 
-  &-head {
-    .brand-title {
-      font-size: 0.8rem;
-      font-weight: $font-weight-normal;
-      color: $txt-gray;
-    }
+  .brand-title {
+    font-size: 1rem;
+    font-weight: $font-weight-regular;
+    color: $txt-gray;
+  }
 
-    .product-title {
+  .product-title {
+    font-size: 1.625rem;
+    line-height: 1.5;
+    font-weight: $font-weight-regular;
+    color: #000;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-all;
+    word-break: break-word;
+    hyphens: auto;
+    margin-bottom: 1.5rem;
+    padding: 0;
+
+    //display: flex;
+    //align-items: center;
+    &_badge {
+      margin-top: 4px;
+      margin-#{$end-direction}: 8px;
+    }
+  }
+
+  .products-price {
+    color: $txt-body;
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+    font-size: 1.125rem;
+
+    &-new {
+      font-weight: $font-weight-bold;
       font-size: 1.625rem;
-      line-height: 1.5;
+    }
+
+    &-old {
       font-weight: $font-weight-regular;
-      color: #000;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
-      word-break: break-all;
-      word-break: break-word;
-      hyphens: auto;
-      margin-bottom: 1.5rem;
-      padding: 0;
-
-      //display: flex;
-      //align-items: center;
-      &_badge {
-        margin-top: 4px;
-        margin-#{$end-direction}: 8px;
-      }
+      font-size: inherit;
+      text-decoration: line-through;
     }
-    .products-price {
-      color: $txt-body;
-      display: flex;
-      align-items: center;
-      margin: 1rem 0;
 
-      &-new {
-        font-weight: $font-weight-bold;
-        font-size: 1.625rem;
-      }
-
-      &-old {
-        font-weight: $font-weight-regular;
-        font-size: 1.125rem;
-        text-decoration: line-through;
-      }
-
-      &-off {
-        font-weight: $font-weight-normal;
-        font-size: 1.125rem;
-        color: $secondary-color;
-        white-space: nowrap;
-      }
+    &-off {
+      font-weight: $font-weight-normal;
+      font-size: inherit;
+      color: $secondary-color;
+      white-space: nowrap;
     }
-  }
-  &-body {
-  }
-  &-foot {
   }
 
   .tax-inclusive {
@@ -170,7 +166,7 @@
       background-color: transparent;
       border: $border-black;
       padding: 10px;
-      border-radius: $card-radius;
+      border-radius: $common-radius;
       min-width: 50px;
       text-align: center;
     }
@@ -218,7 +214,7 @@ $sharing-height: 50px;
     min-width: 120px;
     height: $sharing-height;
     border: $border;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     background-color: transparent;
     color: $brand-color;
 
@@ -241,7 +237,7 @@ $sharing-height: 50px;
     justify-content: center;
     //grid-gap: 10px;
     border: $border;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     background-color: transparent;
     height: $sharing-height;
 
@@ -259,7 +255,7 @@ $sharing-height: 50px;
 //side-blocks
 .side-blocks {
   border: $border;
-  border-radius: $card-radius;
+  border-radius: $common-radius;
 
   margin-top: 2rem;
 
@@ -307,7 +303,7 @@ $sharing-height: 50px;
     color: $txt-gray;
     font-size: 0.875rem;
     font-weight: $font-weight-regular;
-    margin-bottom: 10px;
+    margin-bottom: 0;
   }
 
   .products-price {
@@ -340,17 +336,30 @@ $sharing-height: 50px;
       border-bottom: none;
     }
   }
-
+  .product-profile {
+    gap: 0.5rem;
+  }
   .title {
     font-size: 0.875rem;
-    font-weight: $font-weight-regular;
+    font-weight: $font-weight-bold;
     color: $txt-gray;
+    margin: 0;
   }
 
   .products-price {
     font-size: 1rem;
     color: $txt-body;
     font-weight: $font-weight-normal;
+  }
+  $checkbox-size: 1.5rem;
+  .checkbox {
+    input {
+      height: $checkbox-size !important;
+      width: $checkbox-size !important;
+      flex: 0 0 $checkbox-size;
+      max-width: $checkbox-size;
+      border-radius: 50%;
+    }
   }
 }
 
@@ -518,7 +527,7 @@ $sharing-height: 50px;
   align-items: center;
 
   .owner_logo {
-    background-color: #fff;
+    background: #fff;
     border-radius: 50%;
     overflow: hidden;
     width: 70px;
@@ -594,7 +603,7 @@ $sharing-height: 50px;
 
 .reviews-lisitng {
   border: $border;
-  border-radius: $card-radius;
+  border-radius: $common-radius;
 
   > ul {
     > li {
@@ -612,8 +621,8 @@ $sharing-height: 50px;
 }
 
 .reviews-list {
-  background-color: #fff;
-  border-radius: $card-radius;
+  background: #fff;
+  border-radius: $common-radius;
   border: $border;
 
   .profile-avatar {
@@ -652,7 +661,7 @@ $sharing-height: 50px;
 }
 
 .shop-profile {
-  border-radius: $card-radius;
+  border-radius: $common-radius;
   border: $border;
 }
 
@@ -758,7 +767,7 @@ $sharing-height: 50px;
     color: #fff !important;
     text-transform: uppercase;
     white-space: nowrap;
-    background-color: #000;
+    background: #000;
     display: flex;
     align-items: center;
 
@@ -788,7 +797,7 @@ $sharing-height: 50px;
 
 .icn-quickview {
   margin: 0 auto;
-  background-color: $brand-color;
+  background: $brand-color;
   color: $brand-color-inverse;
   border-radius: 50%;
   width: 2.5rem;

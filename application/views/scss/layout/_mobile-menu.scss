@@ -201,7 +201,8 @@ body {
 
 .seemore {
   > a {
-    font-weight: 600 !important;
+    font-weight: $font-weight-bold !important;
+    color: $secondary-color !important;
     border: none;
 
     &::after {
