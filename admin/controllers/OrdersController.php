@@ -561,34 +561,12 @@ class OrdersController extends ListingBaseController
         $rs = $shopSrch->getResultSet();
         $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
 
-        /* $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
-        $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
-        $rs = $srch->getResultSet();
-        $shippingUserRow = FatApp::getDb()->fetch($rs);
-        if ($shippingUserRow && $orderDetail['plugin_code'] == "CashOnDelivery") {
-            $comments = Labels::getLabel('MSG_CASH_WILL_COLLECT_AGAINST_COD_ORDER', $this->siteLangId) . ' ' . $orderDetail['op_invoice_number'];
-            $amt = CommonHelper::orderProductAmount($orderDetail);
-            $txnObj = new Transactions();
-            $txnDataArr = array(
-                'utxn_user_id' => $shippingUserRow['optsu_user_id'],
-                'utxn_comments' => $comments,
-                'utxn_status' => Transactions::STATUS_COMPLETED,
-                'utxn_debit' => $amt,
-                'utxn_op_id' => $orderDetail['op_id'],
-            );
-            if (!$txnObj->addTransaction($txnDataArr)) {
-                $db->rollbackTransaction();
-                LibHelper::exitWithError($txnObj->getError(), true);
-            }
-        } */
-
         $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
         $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);
         if (!empty($shippingUserFeeArr)) {
             $updateArray = [
-                'os_shipping_user_fee' => json_encode($shippingUserFeeArr)
+                'os_shipping_user_fee' => json_encode($shippingUserFeeArr),
+                'os_delivery_user_id' => $optsu_user_id
             ];
             $whr =  array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
             if (!$db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr)) {

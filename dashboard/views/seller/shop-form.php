@@ -75,11 +75,18 @@ if ($fld != null) {
 <div class="card-body ">
     <?php echo $shopFrm->getFormHtml(); ?>
     <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
-        <div class="g-map" id="map" style="height:500px"></div>
+        <div class="g-map" id="map" style="height:500px;display:none;"></div>
         <script>
             var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
             var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
             initMap(lat, lng);
+            setTimeout(() => {
+                if ('' == $('#map').html()) {
+                    $('#map').remove();
+                } else {
+                    $('#map').fadeIn();
+                }
+            }, 1500);
         </script>
     <?php } ?>
 </div>

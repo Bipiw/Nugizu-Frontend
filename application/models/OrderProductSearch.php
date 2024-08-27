@@ -116,7 +116,7 @@ class OrderProductSearch extends SearchBase
 
     public function joinDeliveryStaff()
     {
-        $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_id = oso.os_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
+        $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_id = oso.os_delivery_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
     }
     public function joinDeliveryStaffConf()
     {

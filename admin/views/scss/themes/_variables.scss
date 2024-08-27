@@ -87,6 +87,13 @@ $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
 
+@mixin bg-blur-white {
+  background-color: rgba(255, 255, 255, 0.75);
+  color: #000;
+  backdrop-filter: blur(7px);
+}
+
+
 //Bg brand
 @mixin bg-brand {
   background-color: $brand-color;

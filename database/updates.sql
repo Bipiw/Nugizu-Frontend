@@ -234,3 +234,6 @@ ALTER TABLE `tbl_delivery_coordinates`
 
 ALTER TABLE `tbl_delivery_coordinates`
   MODIFY `dcord_id` int NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `tbl_order_shops` CHANGE `os_user_id` `os_user_id` BIGINT NOT NULL COMMENT 'Seller Id';
+ALTER TABLE `tbl_order_shops`  ADD `os_delivery_user_id` INT NOT NULL  AFTER `os_user_id`;

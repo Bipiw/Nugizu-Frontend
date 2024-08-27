@@ -1,6 +1,7 @@
 <?php
 class BuyerController extends BuyerBaseController
 {
+    use TrackOrder;
     private const DIGITAL_FILES_ZIP = 1;
     private const DIGITAL_LINKS_FILE = 2;
 
@@ -636,6 +637,7 @@ class BuyerController extends BuyerBaseController
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->addCountsOfOrderedProducts();
         $srch->joinShippingCharges();
+        $srch->joinOrderShop();
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(
@@ -705,7 +707,7 @@ class BuyerController extends BuyerBaseController
                 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
                 'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
                 'op_selprod_cancellation_age', 'order_payment_status',
-                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id'
+                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_id'
             )
         );
 
@@ -2994,6 +2996,23 @@ class BuyerController extends BuyerBaseController
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
             $this->nodes[] = array('title' => Labels::getLabel('LBL_ORDERS'), 'href' => UrlHelper::generateUrl("Buyer", "orders"));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
+        } else if ($action == 'track') {
+            $pageTitle = Labels::getLabel('LBL_ORDER', $this->siteLangId);
+            
+            $url = FatApp::getQueryStringData('url');
+            $urlParts = explode('/', $url);
+            $title = Labels::getLabel('LBL_VIEW_ORDER', $this->siteLangId);
+            $pageUrl = UrlHelper::generateUrl('Buyer', 'orders');
+            if (isset($urlParts[2])) {
+                $data = OrderShop::getAttributesById($urlParts[2], ['os_invoice_number', 'os_order_id']);
+                $title = $data['os_invoice_number'];
+                $pageUrl = UrlHelper::generateUrl('Buyer', 'viewOrder', [$data['os_order_id']]);
+            }
+
+            $this->nodes = [
+                ['title' => $pageTitle, 'href' => $pageUrl],
+                ['title' => $title]
+            ];
         } else {
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));

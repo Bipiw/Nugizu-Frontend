@@ -102,6 +102,24 @@
                             true
                         );
                     }
+
+                    if ($order["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS') && $order["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement(
+                            'a',
+                            array(
+                                'class' => 'actions-link',
+                                'href' => UrlHelper::generateUrl('Seller', 'track', [$order['os_id']]),
+                                'title' => Labels::getLabel('LBL_TRACK', $siteLangId)
+                            ),
+                            '<svg class="svg" width="18" height="18">
+                                <use
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#truck">
+                                </use>
+                            </svg>',
+                            true
+                        );
+                    }
                     break;
                 default:
                     $td->appendElement('plaintext', array(), '' . $order[$key], true);

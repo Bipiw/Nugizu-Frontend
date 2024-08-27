@@ -582,6 +582,23 @@ class SellerOrdersController extends ListingBaseController
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
 
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderProductShipment();
+        $srch->joinPaymentMethod();
+        $srch->joinShippingUsers();
+        $srch->joinShippingCharges();
+        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->joinOrderUser();
+        $srch->addCondition('op_id', '=', $op_id);
+        $srch->addMultipleFields(['op.*', 'pm.*', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
+
+        if (empty($orderDetail)) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
         $shippingApiObj = (new Shipping($this->siteLangId))->getShippingApiObj() ?? NULL;
 
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
@@ -602,29 +619,6 @@ class SellerOrdersController extends ListingBaseController
         }
 
         $orderObj = new Orders();
-
-        $srch = new OrderProductSearch($this->siteLangId, true, true);
-        $srch->joinOrderProductShipment();
-        $srch->joinPaymentMethod();
-        $srch->joinShippingUsers();
-        //$srch->joinSellerProducts();
-        $srch->joinShippingCharges();
-        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
-        $srch->joinOrderUser();
-        $srch->addCondition('op_id', '=', $op_id);
-        $srch->addMultipleFields(['op.*', 'pm.*', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code']);
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
-        $rs = $srch->getResultSet();
-        $orderDetail = array();
-        if ($rs) {
-            $orderDetail = FatApp::getDb()->fetch($rs);
-        }
-
-        if (empty($orderDetail)) {
-            LibHelper::exitWithError($this->str_invalid_request, true);
-        }
-
         if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
             $processingStatuses = $orderObj->getAdminAllowedUpdateOrderStatuses(true);
         } else if ($orderDetail['plugin_code'] == 'PayAtStore') {

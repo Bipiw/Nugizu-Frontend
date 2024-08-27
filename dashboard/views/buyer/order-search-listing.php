@@ -115,6 +115,7 @@
                             true
                         );
                     }
+
                     $canSubmitFeedback = Orders::canSubmitFeedback($order['order_user_id'], $order['order_id'], $order['op_selprod_id']);
                     if ($canSubmitFeedback && $isValidForReview) {
                         $opFeedBackUrl = UrlHelper::generateUrl('Buyer', 'orderFeedback', array($order['op_id']));
@@ -178,6 +179,24 @@
                                 'title' => Labels::getLabel('LBL_ADD_PAYMENT_DETAIL', $siteLangId)
                             ),
                             '<i class="fas fa-box-open"></i>',
+                            true
+                        );
+                    }
+
+                    if ($order["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS') && $order["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement(
+                            'a',
+                            array(
+                                'class' => 'actions-link',
+                                'href' => UrlHelper::generateUrl('Buyer', 'track', [$order['os_id']]),
+                                'title' => Labels::getLabel('LBL_TRACK', $siteLangId)
+                            ),
+                            '<svg class="svg" width="18" height="18">
+                                <use
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#truck">
+                                </use>
+                            </svg>',
                             true
                         );
                     }

@@ -65,16 +65,4 @@ class OrderShop extends MyAppModel
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         return $row['shippingCharges'] ?? 0;
     }
-
-    public static function isValidDeliveryUser(int $osId, int $deliveryUserId): bool
-    {
-        $srch = self::getSearchObject();
-        $srch->joinTable(OrderProduct::DB_TBL, 'INNER JOIN', 'op_order_id = os_order_id AND op_shop_id = os_shop_id', 'op');
-        $srch->joinTable(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'INNER JOIN', 'optsu_op_id = op_id', 'optsu');
-        $srch->addCondition('os_id', '=', $osId);
-        $srch->addCondition('optsu_user_id', '=', $deliveryUserId);
-        $srch->doNotCalculateRecords();
-        $result = FatApp::getDb()->fetch($srch->getResultSet());
-        return !empty($result);
-    }
 }

@@ -369,6 +369,7 @@ trait OrdersPackage
     {
         switch ($action) {
             case 'view':
+            case 'track':
                 $lbl = Labels::getLabel('LBL_ORDER', $this->siteLangId);
                 $pageUrl = UrlHelper::generateUrl('Orders');
                 if ($this->ordersType == Orders::ORDER_SUBSCRIPTION) {
@@ -383,7 +384,11 @@ trait OrdersPackage
                 $urlParts = explode('/', $url);
                 $title = Labels::getLabel('LBL_VIEW_ORDER', $this->siteLangId);
                 if (isset($urlParts[2])) {
-                    $title = Orders::getAttributesById($urlParts[2], 'order_number');
+                    if ('track' == $action) {
+                        $title = OrderShop::getAttributesById($urlParts[2], 'os_invoice_number');
+                    } else {
+                        $title = Orders::getAttributesById($urlParts[2], 'order_number');
+                    }
                 }
 
                 $this->nodes = [
