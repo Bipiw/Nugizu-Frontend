@@ -769,14 +769,14 @@ class Cart extends FatModel
     {
         $selProdIds = array_keys($cartData);
         $prodSrch = new ProductSearch($siteLangId);
-        $prodSrch->setDefinedCriteria(0, 0, ['selProdIds' => $selProdIds]);
+        $prodSrch->setDefinedCriteria(0, 0, ['selProdIds' => $selProdIds, 'doNotJoinSellers' => true]);
+        $prodSrch->joinShops(0, true, true, 0, true);
         $prodSrch->joinProductToCategory();
         $prodSrch->joinSellerSubscription();
         $prodSrch->addSubscriptionValidCondition();
         $prodSrch->joinProductShippedBy();
         $prodSrch->joinProductFreeShipping();
-        $prodSrch->joinSellers();
-        $prodSrch->joinShops();
+        // $prodSrch->joinSellers();        
         $prodSrch->doNotCalculateRecords();
         $prodSrch->doNotLimitRecords();
         $prodSrch->addDirectCondition('selprod_id IN (' . implode(',', $selProdIds) . ')');
@@ -1694,7 +1694,7 @@ class Cart extends FatModel
                         $balTotal = ($subTotal - $cartVolumeDiscount);
                         $balTotal = 1 > $balTotal ? 1 : $balTotal;
 
-                        $totalSelProdDiscount = 1 > $discountTotal ? 0 : round(($discountTotal * ($cartProduct['total'] - $cartProduct['volume_discount_total'])) / $balTotal, 2);
+                        $totalSelProdDiscount = (0.001 > $discountTotal) ? 0 : round(($discountTotal * ($cartProduct['total'] - $cartProduct['volume_discount_total'])) / $balTotal, 2);
 
                         $selProdDiscountTotal += $totalSelProdDiscount;
                         $discountedSelProdIds[$cartProduct['selprod_id']] = round($totalSelProdDiscount, 2);
@@ -1713,7 +1713,7 @@ class Cart extends FatModel
                             $balTotal = ($subTotal - $cartVolumeDiscount);
                             $balTotal = 1 > $balTotal ? 1 : $balTotal;
 
-                            $totalSelProdDiscount = 1 > $discountTotal ? 0 : round(($discountTotal * ($cartProduct['total'] - $cartProduct['volume_discount_total'])) / $balTotal, 2);
+                            $totalSelProdDiscount = (0.001 > $discountTotal) ? 0 : round(($discountTotal * ($cartProduct['total'] - $cartProduct['volume_discount_total'])) / $balTotal, 2);
                             $selProdDiscountTotal += $totalSelProdDiscount;
                             $discountedSelProdIds[$cartProduct['selprod_id']] = round($totalSelProdDiscount, 2);
                         }

@@ -9,7 +9,7 @@ $countryFld->setFieldTagAttribute('onChange', 'getStatesByCountryCode(this.value
 $countryFld->setFieldTagAttribute('class', 'addrCountryJs');
 $stateFld = $shopFrm->getField('shop_state');
 $stateFld->setFieldTagAttribute('id', 'shop_state');
-$stateFld->setFieldTagAttribute('class', 'addrStateJs');
+$stateFld->setFieldTagAttribute('class', 'addrStateCodeJs');
 $urlFld = $shopFrm->getField('urlrewrite_custom');
 $urlFld->setFieldTagAttribute('id', "urlrewrite_custom");
 $urlFld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$shop_id)");

@@ -10,7 +10,7 @@ class OrderProductSearch extends SearchBase
     private $isOrderProductStatusJoined;
     private $isShippingChargesTblJoined;
 
-    public function __construct($langId = 0, $joinOrders = false, $joinOrderProductStatus = false, $deletedOrders = false)
+    public function __construct($langId = 0, $joinOrders = false, $joinOrderProductStatus = false, $deletedOrders = false, $joinSettings = true)
     {
         parent::__construct(Orders::DB_TBL_ORDER_PRODUCTS, 'op');
         $this->langId = FatUtility::int($langId);
@@ -41,7 +41,9 @@ class OrderProductSearch extends SearchBase
             $this->addCondition('order_deleted', '=', applicationConstants::NO);
         }
 
-        $this->joinSettings();
+        if ($joinSettings) {
+            $this->joinSettings();
+        }
     }
 
     public function joinSellerUser()

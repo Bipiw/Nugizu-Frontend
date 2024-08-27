@@ -11,8 +11,8 @@ $additionalAttributes = (CommonHelper::getLayoutDirection() == 'rtl') ? 'directi
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo strtolower(CommonHelper::getLangCode()); ?>" data-version="<?php echo CONF_WEB_APP_VERSION; ?>" data-kit="F!YK" data-theme="light" dir="<?php echo CommonHelper::getLayoutDirection(); ?>" prefix="og: http://ogp.me/ns#" <?php echo $additionalAttributes; ?> class="<?php echo $htmlClass; ?> <?php if (FatApp::getConfig('CONF_AUTO_RESTORE_ON', FatUtility::VAR_INT, 1) && CommonHelper::demoUrl()) {
-                                                                                                                                                                                                                                                                                                            echo "sticky-demo-header";
-                                                                                                                                                                                                                                                                                                        } ?>">
+                                                                                                                                                                                                                                                                                                                            echo "sticky-demo-header";
+                                                                                                                                                                                                                                                                                                                        } ?>">
 
 <head>
     <!-- Yo!Kart -->
@@ -20,9 +20,16 @@ $additionalAttributes = (CommonHelper::getLayoutDirection() == 'rtl') ? 'directi
     <meta name="author" content="">
     <!-- Mobile Specific Metas ===================== -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <?php if (CommonHelper::demoUrl() && $controllerName != 'Home') { ?>
-        <meta name="robots" content="noindex" />
-    <?php } ?>
+    <?php if (CommonHelper::demoUrl()) {
+        if (in_array($controllerName, ['Home', 'GuestUser'])) {
+            if (($controllerName == 'Home' && $actionName != 'index') || ($controllerName == 'GuestUser' && $actionName != 'loginForm')) {
+    ?>
+                <meta name="robots" content="noindex" />
+            <?php }
+        } else { ?>
+            <meta name="robots" content="noindex" />
+    <?php }
+    } ?>
     <!-- F!YK -->
     <!-- favicon ================================================== -->
     <meta name="theme-color" content="<?php echo FatApp::getConfig('CONF_THEME_COLOR', FatUtility::VAR_STRING, "#FF3A59"); ?>">

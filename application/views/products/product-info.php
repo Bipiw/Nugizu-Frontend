@@ -15,7 +15,7 @@ if (array_key_exists($product['selprod_condition'], $productCondArr)) { ?>
         <?php
         echo $productCondArr[$product['selprod_condition']]; ?>
     </div>
-    <?php
+<?php
 }
 $selProdBadge = Badge::getSelprodBadges($siteLangId, [$product['selprod_id']]);
 $shopBadge = Badge::getShopBadges($siteLangId, [$product['shop_id']]);
@@ -32,8 +32,8 @@ $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'sit
             <?php echo CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true); ?>
         </del>
 
-        <span class="products-price-off">(
-            <?php echo CommonHelper::showProductDiscountedText($product, $siteLangId); ?>)
+        <span class="products-price-off">
+            (<?php echo CommonHelper::showProductDiscountedText($product, $siteLangId); ?>)
         </span>
     <?php } ?>
 </div>

@@ -488,9 +488,9 @@ class ShopsController extends ListingBaseController
         $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'shop_state', array(), '', [], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired(true);
         $frm->addRequiredField(Labels::getLabel('FRM_POSTAL_CODE', $this->siteLangId), 'shop_postalcode');
 
-        $typeArr = Shop::getTypes($this->siteLangId);
+        /* $typeArr = Shop::getTypes($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_TYPE', $this->siteLangId), 'shop_type', $typeArr);
-        $fld->requirement->setRequired(true);
+        $fld->requirement->setRequired(true); */
 
         $fld = $frm->addTextBox(Labels::getLabel('FRM_ORDER_CANCELLATION_AGE', $this->siteLangId), 'shop_cancellation_age');
         $fld->requirements()->setInt();

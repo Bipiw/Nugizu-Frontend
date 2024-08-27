@@ -92,9 +92,17 @@ INSERT INTO `tbl_navigation_links` (`nlink_id`, `nlink_nav_id`, `nlink_cpage_id`
 VALUES (NULL, '2', '0', '0', 'Register As Delivery Staff', '_self', '2', '0', '0', '0', '{SITEROOT}guest-user/delivery-staff-registration-form', '4');
 
 INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES
-('APP_LONG_MSG', 1, 'Your message is too long', 3),
-('APP_EDIT_CHARACTERS', 1, 'Please edit it down to %s characters', 3)
+('APP_LONG_MSG', 1, 'Your message is too long', 2),
+('APP_EDIT_CHARACTERS', 1, 'Please edit it down to %s characters', 2)
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption), label_type = VALUES(label_type);
+
+INSERT IGNORE INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
+('FRM_AVAILABLE_FOR_CASH_ON_DELIVERY_(COD)', 1, 'Available for Cash on Delivery (COD) and Pay at Store', 1),
+('FRM_PRODUCT_AVAILABLE_FOR_CASH_ON_DELIVERY', 1, 'Activate this if the product is available for COD and Pay at Store.
+COD will work only if the fulfillment method is Shipping.
+Pay at Store will work only if the fulfillment method is Pickup.', 1)
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+
 ALTER TABLE `tbl_order_shops` ADD `os_delivery_fee` DECIMAL(10,2) NOT NULL AFTER `os_shop_id`;
 
 
@@ -168,12 +176,50 @@ ALTER TABLE `tbl_orders_status` CHANGE `orderstatus_color_class` `orderstatus_co
 update `tbl_orders_status` set orderstatus_color_class = 0 WHERE orderstatus_color_class is null;
 -- -------------TV-10.0.0.20230404------------------------------
 UPDATE `tbl_configurations` SET `conf_val` = 'a:5:{i:0;s:1:\"5\";i:1;s:1:\"6\";i:2;s:1:\"7\";i:3;s:1:\"8\";i:4;s:1:\"9\";}' WHERE `tbl_configurations`.`conf_name` = 'CONF_DELIVERY_USER_ORDER_STATUS';
-ALTER TABLE `tbl_shops` ADD `shop_type` TINYINT(4) NOT NULL AFTER `shop_featured`;
+/* ALTER TABLE `tbl_shops` ADD `shop_type` TINYINT(4) NOT NULL AFTER `shop_featured`; */
 
 -- -----------------TV-10.0.0.20230423-------------------------
 UPDATE `tbl_configurations` SET `conf_val` = '2' WHERE `tbl_configurations`.`conf_name` = 'CONF_DELIVERY_HANDLING_TYPE';
 -- ------------------TV-10.0.0.20240426-----------------------
+INSERT INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
+('FRM_SELECTING_THIS_FEATURE_WILL_UPDATE_PAYOUT_SETTINGS_FOR_ALL_PREVIOUS_CONNECTED_ACCOUNTS.',1,'When activated, all the payout settings will be updated for every previously connected account. This setting will not remain enabled after saving.',1)
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
+INSERT IGNORE INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
+('ERR_PACKAGE_SUPPORT_MAXIMUM_UP_TO_{PROD-CNT}_PRODUCTS_AND_{INV-CNT}_INVENTORIES._MARK_ALL_THE_INVENTORIES_INACTIVE', 1, 'This package support maximum up to 5 products and 10 inventories. Please mark all the inventories as inactive before buying a plan. Then you can re-activate them again.', 1)
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+
+ALTER TABLE `tbl_orders` ADD INDEX( `order_date_added`);
+ALTER TABLE `tbl_order_products` ADD INDEX( `op_status_id`);
+ALTER TABLE `tbl_orders` ADD INDEX( `order_payment_status`);
+
+ALTER TABLE `tbl_calculative_data` ADD `cd_updated_on` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `cd_value`;
+ALTER TABLE `tbl_calculative_data` CHANGE `cd_updated_on` `cd_updated_on` DATETIME on update CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE `tbl_calculative_data` CHANGE `cd_value` `cd_value` TEXT CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL;
+
+INSERT INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
+('LBL_PLEASE_FOLLOW_{STEPS}_TO_GET_FIREBASE_SERVICE_ACCOUNT_JSON_KEY',1,'Please follow {STEPS} to get firebase service account JSON Key',1)
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+
+INSERT INTO `tbl_extra_pages` (`epage_identifier`, `epage_type`, `epage_content_for`, `epage_active`, `epage_default`, `epage_default_content`) VALUES 
+('Firebase Service Account Private Key JSON File', 86, 0, 1, 0, '<h6 class=\"mt-2\"><strong>To generate a private key file for your service account:</strong></h6>\n<ul class=\"listing--bullet\">\n	<li>\n		<p>In the Firebase console, open <strong>Settings > <a href=\"https://console.firebase.google.com/project/\">Service Accounts</a></strong>.</p></li>\n	<li>\n		<p>Click <strong>Generate New Private Key</strong>, then confirm by clicking <strong>Generate Key</strong>.</p></li>\n	<li>\n		<p>Securely store the JSON file containing the key.</p></li>\n</ul>')
+ON DUPLICATE KEY UPDATE epage_identifier = VALUES(epage_identifier), epage_default_content = VALUES(epage_default_content);
+
+ALTER TABLE `tbl_shops` ADD `shop_has_valid_subscription` TINYINT(4) NOT NULL AFTER `shop_total_reviews`;
+ALTER TABLE `tbl_shops` ADD `shop_user_valid` TINYINT(0) NOT NULL AFTER `shop_has_valid_subscription`;
+UPDATE tbl_shops AS s
+INNER JOIN (
+    SELECT user_id
+    FROM tbl_users u
+    INNER JOIN tbl_user_credentials c ON u.user_id = c.credential_user_id
+    WHERE u.user_deleted = 0 AND c.credential_active = 1 AND c.credential_verified = 1 and u.user_is_supplier = 1
+) t ON t.user_id = s.shop_user_id
+SET s.shop_user_valid = 1;
+-- admin/admin-users/create-procedures/------------
+ALTER TABLE `tbl_shops` ADD INDEX( `shop_user_valid`);
+ALTER TABLE `tbl_states` ADD INDEX( `state_active`);
+
+-- ------------Live tracking -------------
 CREATE TABLE `tbl_delivery_coordinates` (
   `dcord_id` int NOT NULL,
   `dcord_os_id` int NOT NULL,

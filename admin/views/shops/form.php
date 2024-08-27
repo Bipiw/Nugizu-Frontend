@@ -47,8 +47,8 @@ $fld = $frm->getField('shop_state');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_postalcode');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('shop_type');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+/* $fld = $frm->getField('shop_type');
+$fld->developerTags['colWidthValues'] = [null, '6', null, null]; */
 
 $fld = $frm->getField('shop_cod_min_wallet_balance');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
