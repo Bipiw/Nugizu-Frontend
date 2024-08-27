@@ -49,13 +49,11 @@
     - Bug-083863 - A fatal error occurs when the admin enables the Payout settings in the production mode.
     - Bug-084137 - Please remove the duplicity in the settings
     - Bug-084136 - Need to remove Brand parameters from Inventory Missing Info when linking brand with the catalog is not mandatory
-<<<<<<< HEAD
     - Bug-085068 - cancellation is not working properly if strpe connect is on
     - Bug-085143 - 404 on the product details page when the new user creates a product.
     - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
     - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
 
-=======
     - Bug-085143 - 404 on the product details page when the new user creates a product.
     - Bug-085068 - cancellation is not working properly if stripe connect is on.
     - Bug-086044 - Branch 1: The image added in the review also appears in the product images gallery.
@@ -77,6 +75,5 @@
     - Bug-085989 - Responsive >> Issue on sub modules of 'Reports' module
     - Bug-085957 - Branch 1 RTL >> Issues on ' Order Invoice' page on both buyer and seller end
     - Bug-085899 - Branch 1 RTL >> Month navigation icon on calendar does not appear in correct direction
->>>>>>> task-121741-120304-service-and-variants
 ## Hit URL:
     - admin/patch-update/updateProductRating  
