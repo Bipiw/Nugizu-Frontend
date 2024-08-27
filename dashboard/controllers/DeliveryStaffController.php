@@ -92,7 +92,6 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
         }
 
-
         if ($this->userParentId != $this->userId) {
             $srch->addCondition('opshipping_by_seller_user_id', '=', $this->userParentId);
         } else {
@@ -176,13 +175,41 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
             array(
-                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'sum(op_unit_price*op_qty) as totalAmount', 'sum(op_other_charges) as totalCharges', 'order_net_amount',
-                'totCombinedOrders as totOrders', 'op_id', 'op_invoice_number', 'op_selprod_id', 'op_shop_name', 'op_status_id', 'op_product_type',
-                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
-                'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
-                'IFNULL(ocrequest_id, 0) as cancel_request', 'order_payment_status',
-                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'orderstatus_id', 'os_invoice_number',
-                'shop_lat', 'shop_lng', 'oua_lat', 'oua_lng', 'opshipping_date', 'opshipping_time_slot_from', 'opshipping_time_slot_to'
+                'order_number',
+                'order_id',
+                'order_user_id',
+                'order_date_added',
+                'sum(op_unit_price*op_qty) as totalAmount',
+                'sum(op_other_charges) as totalCharges',
+                'order_net_amount',
+                'totCombinedOrders as totOrders',
+                'op_id',
+                'op_invoice_number',
+                'op_selprod_id',
+                'op_shop_name',
+                'op_status_id',
+                'op_product_type',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'orderstatus_color_class',
+                'order_pmethod_id',
+                'order_status',
+                'plugin_name',
+                'IFNULL(orrequest_id, 0) as return_request',
+                'IFNULL(ocrequest_id, 0) as cancel_request',
+                'order_payment_status',
+                'order_deleted',
+                'plugin_code',
+                'opshipping_fulfillment_type',
+                'op_rounding_off',
+                'orderstatus_id',
+                'os_invoice_number',
+                'shop_lat',
+                'shop_lng',
+                'oua_lat',
+                'oua_lng',
+                'opshipping_date',
+                'opshipping_time_slot_from',
+                'opshipping_time_slot_to'
             )
         );
         /* 
@@ -343,7 +370,43 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
             array(
-                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_net_amount', 'op_invoice_number', 'op_other_charges', 'totCombinedOrders as totOrders', 'op_selprod_id', 'op_selprod_title', 'op_product_name', 'op_id', 'op_unit_price', 'op_qty', 'op_selprod_options',  'op_brand_name', 'op_shop_name', 'op_status_id', 'op_product_type', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class', 'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age', 'op_selprod_cancellation_age', 'order_payment_status', 'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'os_invoice_number', 'shop_id'
+                'order_number',
+                'order_id',
+                'order_user_id',
+                'order_date_added',
+                'order_net_amount',
+                'op_invoice_number',
+                'op_other_charges',
+                'totCombinedOrders as totOrders',
+                'op_selprod_id',
+                'op_selprod_title',
+                'op_product_name',
+                'op_id',
+                'op_unit_price',
+                'op_qty',
+                'op_selprod_options',
+                'op_brand_name',
+                'op_shop_name',
+                'op_status_id',
+                'op_product_type',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'orderstatus_color_class',
+                'order_pmethod_id',
+                'order_status',
+                'plugin_name',
+                'IFNULL(orrequest_id, 0) as return_request',
+                'IFNULL(ocrequest_id, 0) as cancel_request',
+                'op_selprod_return_age',
+                'op_selprod_cancellation_age',
+                'order_payment_status',
+                'order_deleted',
+                'plugin_code',
+                'opshipping_fulfillment_type',
+                'op_rounding_off',
+                'selprod_product_id',
+                'orderstatus_id',
+                'os_invoice_number',
+                'shop_id'
             )
         );
 
@@ -1274,8 +1337,50 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addCondition('op_id', '=', $opId);
         $srch->addMultipleFields(
             array(
-                'order_id', 'order_pmethod_id', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_order_id', 'op_shop_id',
-                'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_commission_percentage',   'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone', 'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_other_charges', 'op_rounding_off', 'optsu_user_id', 'op_product_weight', 'credential_email', 'plugin_code', 'opshipping_fulfillment_type'
+                'order_id',
+                'order_pmethod_id',
+                'order_date_added',
+                'op_id',
+                'op_qty',
+                'op_unit_price',
+                'op_selprod_user_id',
+                'opshipping_by_seller_user_id',
+                'op_order_id',
+                'op_shop_id',
+                'op_invoice_number',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'ou.user_name as buyer_user_name',
+                'ouc.credential_username as buyer_username',
+                'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name',
+                'op_commission_charged',
+                'op_commission_percentage',
+                'ou.user_name as buyer_name',
+                'ouc.credential_username as buyer_username',
+                'ouc.credential_email as buyer_email',
+                'ou.user_phone_dcode as buyer_phone_dcode',
+                'ou.user_phone as buyer_phone',
+                'op.op_shop_owner_name',
+                'op.op_shop_owner_username',
+                'op_l.op_shop_name',
+                'op.op_shop_owner_email',
+                'op.op_shop_owner_phone_dcode',
+                'op.op_shop_owner_phone',
+                'op_selprod_title',
+                'op_product_name',
+                'op_brand_name',
+                'op_selprod_options',
+                'op_selprod_sku',
+                'op_product_model',
+                'op_shipping_duration_name',
+                'op_shipping_durations',
+                'op_status_id',
+                'op_other_charges',
+                'op_rounding_off',
+                'optsu_user_id',
+                'op_product_weight',
+                'credential_email',
+                'plugin_code',
+                'opshipping_fulfillment_type'
             )
         );
         $srch->doNotCalculateRecords();
@@ -1468,5 +1573,35 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->doNotLimitRecords();
         $txns = FatApp::getDb()->fetch($srch->getResultSet());
         return $txns['todayEarning'] ?? 0;
+    }
+
+    public function updateTrackingCoordinates()
+    {
+        $osIdArr = FatApp::getPostedData('os_id', FatUtility::VAR_INT, 0);
+        if (!is_array($osIdArr)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_OSD_ID_SHOULD_BE_IN_ARRAY_FORMAT'), true);
+        }
+        $lat = FatApp::getPostedData('lat', FatUtility::VAR_FLOAT, 0);
+        $lng = FatApp::getPostedData('lng', FatUtility::VAR_FLOAT, 0);
+        if (empty($osIdArr) || empty($lat) || empty($lng)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_LAT,_LNG'), true);
+        }
+
+        foreach ($osIdArr as $osId) {
+            if (!OrderShop::isValidDeliveryUser($osId, $this->userId)) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORIZED_ACCESS'), true);
+            }
+
+            $deliveryCoordinates = new DeliveryCoordinates();
+            if (!$deliveryCoordinates->add([
+                'dcord_os_id' => $osId,
+                'dcord_lat' => $lat,
+                'dcord_lng' => $lng,
+            ])) {
+
+                LibHelper::exitWithError($deliveryCoordinates->getError(), true);
+            }
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_UPDATED'));
     }
 }

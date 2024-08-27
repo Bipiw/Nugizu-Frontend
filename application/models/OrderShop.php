@@ -12,8 +12,7 @@ class OrderShop extends MyAppModel
 
     public static function getSearchObject()
     {
-        $srch = new SearchBase(static::DB_TBL, 'os');
-        return $srch;
+        return new SearchBase(static::DB_TBL, 'os');
     }
 
     public static function getDeliveryFeeByOrderId($orderId, $shopUserId = 0)
@@ -60,14 +59,22 @@ class OrderShop extends MyAppModel
         $srch->addCondition('order_id', '=', $orderId);
         $srch->addCondition('op.op_selprod_user_id', '=', $sellerId);
         $srch->addCondition('op_product_type', '=', Product::PRODUCT_TYPE_PHYSICAL);
-       /*  $srch->addCondition('op_status_id', '!=', FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)); */
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addFld('SUM(IFNULL(opShip.opcharge_amount,0)) as shippingCharges');
         $row = FatApp::getDb()->fetch($srch->getResultSet());
-        if (false == $row) {
-            return 0;
-        }
-        return $row['shippingCharges'];
+        return $row['shippingCharges'] ?? 0;
+    }
+
+    public static function isValidDeliveryUser(int $osId, int $deliveryUserId): bool
+    {
+        $srch = self::getSearchObject();
+        $srch->joinTable(OrderProduct::DB_TBL, 'INNER JOIN', 'op_order_id = os_order_id AND op_shop_id = os_shop_id', 'op');
+        $srch->joinTable(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'INNER JOIN', 'optsu_op_id = op_id', 'optsu');
+        $srch->addCondition('os_id', '=', $osId);
+        $srch->addCondition('optsu_user_id', '=', $deliveryUserId);
+        $srch->doNotCalculateRecords();
+        $result = FatApp::getDb()->fetch($srch->getResultSet());
+        return !empty($result);
     }
 }

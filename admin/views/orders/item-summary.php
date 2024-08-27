@@ -57,19 +57,30 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                     }
 
                     if ($store != $op['op_shop_name']) {
+                        $isShipped = $op["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS');
                         if (!empty($store)) { ?>
                             </tbody>
                             <tbody>
                         <?php } ?>
                         <tr>
-                            <td colspan="6">
+                            <td colspan="<?php echo $isShipped ? 5 : 6;?>">
                                 <div class="sold_by">
                                     <svg class="svg" width="20" height="20">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg#icon-store">
                                         </use>
-                                    </svg> <?php echo $op['op_shop_name']; ?>
+                                    </svg> <?php echo $op["op_status_id"]. $op['op_shop_name']; ?>
                                 </div>
                             </td>
+                            <?php if ($isShipped) { ?>
+                                <td>
+                                    <a class="track_order" href="<?php echo UrlHelper::generateUrl('Orders', 'track', [$op['os_id']]); ?>" title="<?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>" data-bs-toggle="tooltip">
+                                        <svg class="svg" width="20" height="20">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg#icon-shipping-pickup">
+                                            </use>
+                                        </svg>
+                                    </a>
+                                </td>
+                            <?php } ?>
                         </tr>
                     <?php } ?>
                     <tr>
@@ -400,7 +411,6 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     </i>' . Labels::getLabel('LBL_VIEW_ATTACHMENTS', $siteLangId),
                                     ];
                                 }
-
 
                                 $orderObj = new Orders($order['order_id']);
                                 $notAllowedStatues = $orderObj->getNotAllowedOrderCancellationStatuses();

@@ -173,3 +173,18 @@ ALTER TABLE `tbl_shops` ADD `shop_type` TINYINT(4) NOT NULL AFTER `shop_featured
 -- -----------------TV-10.0.0.20230423-------------------------
 UPDATE `tbl_configurations` SET `conf_val` = '2' WHERE `tbl_configurations`.`conf_name` = 'CONF_DELIVERY_HANDLING_TYPE';
 -- ------------------TV-10.0.0.20240426-----------------------
+
+CREATE TABLE `tbl_delivery_coordinates` (
+  `dcord_id` int NOT NULL,
+  `dcord_os_id` int NOT NULL,
+  `dcord_lat` decimal(10,8) NOT NULL,
+  `dcord_lng` decimal(11,8) NOT NULL,
+  `dcord_updated_on` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+ALTER TABLE `tbl_delivery_coordinates`
+  ADD PRIMARY KEY (`dcord_id`),
+  ADD UNIQUE KEY `dcord_os_id` (`dcord_os_id`,`dcord_lat`,`dcord_lng`);
+
+ALTER TABLE `tbl_delivery_coordinates`
+  MODIFY `dcord_id` int NOT NULL AUTO_INCREMENT;
