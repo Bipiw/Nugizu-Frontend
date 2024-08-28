@@ -4,6 +4,7 @@ $primaryOrder = $primaryOrder ?? true;
 $cancelOrder = $cancelOrder ?? false;;
 $deliveryStaff = $deliveryStaff ?? false;
 $displayForm = $displayForm ?? false;
+$displayShopName = $displayShopName ?? true;
 ?>
 <div class="col-md-8">
     <div class="card">
@@ -165,6 +166,7 @@ $displayForm = $displayForm ?? false;
                     </thead>
                     <tbody>
                         <?php
+                        $store = '';
                         foreach ($arr as $childOrder) {
                             $shippingCost = CommonHelper::orderProductAmount($childOrder, 'SHIPPING', false, ($isSellerDashboardView ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER));
                             $volumeDiscount = CommonHelper::orderProductAmount($childOrder, 'VOLUME_DISCOUNT');
@@ -172,10 +174,60 @@ $displayForm = $displayForm ?? false;
                             $discount = CommonHelper::orderProductAmount($childOrder, 'DISCOUNT');
                             $tax = CommonHelper::orderProductAmount($childOrder, 'TAX', false, ($isSellerDashboardView ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER));
                             $taxableAmount = CommonHelper::orderProductAmount($childOrder, 'TAXABLE_AMOUNT', false, ($isSellerDashboardView ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER));
-                        ?>
+                        
+                            if ($store != $childOrder['op_shop_name']) {
+                                $isShipped = ($childOrder["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS') && $childOrder["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY);
+                                if (!empty($store)) { ?>
+                                    </tbody>
+                                    <tbody>
+                                <?php } ?>
+                                <tr>
+                                    <td colspan="<?php echo $isShipped ? 2 : 4;?>" class="text-start">
+                                        <div class="sold_by">
+                                            <svg class="svg" width="20" height="20">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg#icon-store">
+                                                </use>
+                                            </svg> <?php echo $childOrder['op_shop_name']; ?>
+                                        </div>
+                                    </td>
+                                    <?php if ($isShipped) { ?>
+                                        <td colspan="2" class="text-end">
+                                            <?php 
+                                            if ('S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+                                                $trackUrl = UrlHelper::generateUrl('Seller', 'track', [$childOrder['os_id']]);
+                                            } else {
+                                                $trackUrl = UrlHelper::generateUrl('Buyer', 'track', [$childOrder['os_id']]);
+                                            }
+                                            ?>
+                                            <a class="link-dotted" href="<?php echo $trackUrl; ?>" title="<?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>" data-bs-toggle="tooltip">
+                                                <?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>
+                                            </a>
+                                        </td>
+                                    <?php } ?>
+                                </tr>
+                            <?php } ?>
                             <tr>
                                 <td>
-                                    <?php $this->includeTemplate('_partial/product/product-info-html.php', $this->variables + ['order' => $childOrder], false); ?>
+                                    <?php $orderStatus = ucwords($childOrder['orderstatus_name'] ?? $childOrder['orderstatus_identifier']);
+                                    if (Orders::ORDER_PAYMENT_CANCELLED == $childOrder["order_payment_status"]) {
+                                        $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
+                                        $labelClass = 'badge-danger';
+                                    } else {
+                                        $pMethod = '';
+                                        $paymentMethodCode = Plugin::getAttributesById($childOrder['order_pmethod_id'], 'plugin_code');
+                                        if (isset($paymentMethodCode) && in_array(strtolower($paymentMethodCode), ['cashondelivery', 'payatstore'])) {
+                                            if ($orderStatus != $childOrder['plugin_name']) {
+                                                $orderStatus .= " - " . $childOrder['plugin_name'];
+                                            }
+                                        }
+
+                                        $orderstatus_color_class = $childOrder['orderstatus_color_class'] ?? 0;
+                                        $labelClass = isset($classArr[$orderstatus_color_class]) ? $classArr[$orderstatus_color_class] : 'badge-info';
+                                    }
+                                    $statusHtm = '<span class="badge badge-inline ' . $labelClass . '">' . $orderStatus . '</span>';
+                                    
+                                    $this->includeTemplate('_partial/product/product-info-html.php', $this->variables + ['order' => $childOrder, 'displayShopName' => $displayShopName, 'otherInfo' => $statusHtm], false); 
+                                    ?>
                                 </td>
                                 <td>
                                     <?php if ($childOrder['op_selprod_price'] > $childOrder['op_unit_price']) { ?>
@@ -192,24 +244,6 @@ $displayForm = $displayForm ?? false;
                                         </del>
                                     <?php
                                         } ?>
-
-                                    <?php $orderStatus = ucwords($childOrder['orderstatus_name'] ?? $childOrder['orderstatus_identifier']);
-                                    if (Orders::ORDER_PAYMENT_CANCELLED == $childOrder["order_payment_status"]) {
-                                        $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
-                                        $labelClass = 'badge-danger';
-                                    } else {
-                                        $pMethod = '';
-                                        $paymentMethodCode = Plugin::getAttributesById($childOrder['order_pmethod_id'], 'plugin_code');
-                                        if (isset($paymentMethodCode) && in_array(strtolower($paymentMethodCode), ['cashondelivery', 'payatstore'])) {
-                                            if ($orderStatus != $childOrder['plugin_name']) {
-                                                $orderStatus .= " - " . $childOrder['plugin_name'];
-                                            }
-                                        }
-
-                                        $orderstatus_color_class = $childOrder['orderstatus_color_class'] ?? 0;
-                                        $labelClass = isset($classArr[$orderstatus_color_class]) ? $classArr[$orderstatus_color_class] : 'badge-info';
-                                    } ?>
-                                    <br /><br /><span class="badge badge-inline <?php echo $labelClass; ?>"><?php echo $orderStatus; ?></span>
                                 </td>
                                 <td><?php echo $childOrder['op_qty']; ?></td>
                                 <td>
@@ -277,7 +311,8 @@ $displayForm = $displayForm ?? false;
                                     </div>
                                 </td>
                             </tr>
-                        <?php } ?>
+                        <?php $store = $childOrder['op_shop_name'];
+                        } ?>
                     </tbody>
                 </table>
             </div>

@@ -100,7 +100,7 @@ if (!$print) {
     } ?>
     <div class="content-body">
         <div class="row">
-            <?php $this->includeTemplate('_partial/order/left-side-block.php', $this->variables + ['isSellerDashboardView' => false], false);
+            <?php $this->includeTemplate('_partial/order/left-side-block.php', $this->variables + ['isSellerDashboardView' => false, 'displayShopName' => false], false);
             $data = $this->variables + [
                 'canViewShippingCharges' => true,
                 'canViewTaxCharges' => true,

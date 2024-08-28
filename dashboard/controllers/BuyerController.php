@@ -189,6 +189,7 @@ class BuyerController extends BuyerBaseController
         $srch->joinPaymentMethod();
         $srch->joinSellerProducts();
         $srch->joinOrderUser();
+        $srch->joinOrderShop(false, true);
         $srch->joinShippingUsers();
         $srch->addOrderProductCharges();
         $srch->joinShippingCharges();
@@ -637,7 +638,7 @@ class BuyerController extends BuyerBaseController
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->addCountsOfOrderedProducts();
         $srch->joinShippingCharges();
-        $srch->joinOrderShop();
+        $srch->joinOrderShop(false, true);
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(

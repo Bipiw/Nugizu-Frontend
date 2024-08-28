@@ -46,11 +46,12 @@ trait TrackOrder
                                 'shop_city',
                                 'opshipping_by_seller_user_id',
                                 'op_status_id',
-                                'os_invoice_number'
+                                'os_invoice_number',
+                                'os_shop_id'
                             ]);
-        $srch->joinOrderShop();
+        $srch->joinOrderShop(false, true);
         $srch->joinShippingCharges();
-        $srch->joinShop($this->siteLangId);
+        $srch->joinShop($this->siteLangId, true);
         $srch->joinShopCountry($this->siteLangId);
         $srch->joinShopState($this->siteLangId);
         $srch->joinDeliveryStaff();

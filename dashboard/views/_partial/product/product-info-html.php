@@ -1,6 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
-$shopName = $options = $otherInfo = $date = '';
+$displayShopName = $displayShopName ?? true;
+$otherInfo = $otherInfo ?? '';
+$shopName = $options = $date = '';
 if (isset($order)) {
     $prodUrl = 'javascript:fcom.displayErrorMessage(\'' . Labels::getLabel('ERR_THIS_PRODUCT_IS_NOT_AVAILABLE.') . '\')';
     if (isset($order['op_is_batch']) && $order['op_is_batch']) {
@@ -97,12 +99,13 @@ if (isset($order)) {
         <?php } ?>
 
         <?php if (in_array($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'], ['B', 'D'])) { ?>
-            <?php if (!empty($shopName)) { ?>
+            <?php if (!empty($shopName) && $displayShopName) { ?>
                 <div class="product-profile__sold_by">
                     <?php echo Labels::getLabel('LBL_Sold_By', $siteLangId) . ': ' . $shopName; ?>
                 </div>
             <?php } ?>
-            <?php if (!empty($otherInfo)) { ?>
+            <?php 
+            if (!empty($otherInfo)) { ?>
                 <div class="product-profile__specification">
                     <?php echo $otherInfo ?>
                 </div>
