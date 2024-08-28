@@ -476,7 +476,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             CommonHelper::redirectUserReferer();
         }
         $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
-        
+
         $opId = FatUtility::int($opId);
         if (0 < $opId) {
             $opOrderId = OrderProduct::getAttributesById($opId, 'op_order_id');
@@ -505,6 +505,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $orderDetail['charges'] = $orderObj->getOrderProductChargesByOrderId($orderDetail['order_id']);
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderShop(false, true);
         $srch->joinOrderProductShipment();
         $srch->joinPaymentMethod();
         $srch->joinSellerProducts();
@@ -515,7 +516,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinAddress();
         $srch->joinOrderProductSpecifics();
 
-        $srch->addDirectCondition('if(optsu_user_id > 0, optsu_user_id =  '.$this->userId.',1)');
+        $srch->addDirectCondition('if(optsu_user_id > 0, optsu_user_id =  ' . $this->userId . ',1)');
 
         $srch->addCondition('order_id', '=', $orderId);
         if (0 < $shopId) {
@@ -548,7 +549,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             );
             $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
         }
-        $srch->addMultipleFields(['*', 'pm.plugin_code as opshipping_plugin_code']);
+        $srch->addMultipleFields(['*', 'pm.plugin_code as opshipping_plugin_code', 'os_id']);
         $childOrderDetail = FatApp::getDb()->fetchAll($srch->getResultSet(), 'op_id');
 
         if (empty($childOrderDetail) || 1 > count($childOrderDetail)) {

@@ -175,7 +175,7 @@ $displayShopName = $displayShopName ?? true;
                             $tax = CommonHelper::orderProductAmount($childOrder, 'TAX', false, ($isSellerDashboardView ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER));
                             $taxableAmount = CommonHelper::orderProductAmount($childOrder, 'TAXABLE_AMOUNT', false, ($isSellerDashboardView ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER));
                         
-                            if ($store != $childOrder['op_shop_name']) {
+                            if ($store != $childOrder['op_shop_name'] && 'D' != $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
                                 $isShipped = ($childOrder["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS') && $childOrder["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY);
                                 if (!empty($store)) { ?>
                                     </tbody>

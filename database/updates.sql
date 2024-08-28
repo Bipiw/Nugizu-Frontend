@@ -237,3 +237,9 @@ ALTER TABLE `tbl_delivery_coordinates`
 
 ALTER TABLE `tbl_order_shops` CHANGE `os_user_id` `os_user_id` BIGINT NOT NULL COMMENT 'Seller Id';
 ALTER TABLE `tbl_order_shops`  ADD `os_delivery_user_id` INT NOT NULL  AFTER `os_user_id`;
+
+UPDATE `tbl_order_shops` 
+INNER JOIN tbl_order_products as op ON os_order_id = op_order_id AND os_shop_id = op_shop_id
+INNER JOIN `tbl_order_product_to_shipping_users` as optsu ON optsu_op_id = op_id
+SET `os_delivery_user_id`= optsu_user_id 
+WHERE `os_delivery_user_id`= 0;
