@@ -738,6 +738,25 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_STATUS', $this->siteLangId), 'op_status_id', $orderStatusArr, '', [], Labels::getLabel('FRM_SELECT', $this->siteLangId));
         $fld->requirements()->setRequired();
 
+        if (true == SmsArchive::canSendSms(SmsTemplate::DELIVERY_OTP)) {
+            $attr = ['maxlength' => 1, 'size' => 1, 'placeholder' => '*', 'class' => 'field-otp otpVal-js'];
+            $otpFld = $frm->addTextBox(Labels::getLabel('LBL_ENTER_OTP'), 'delivery_confirm_otp[0]', '', $attr);
+            $otpFld->htmlAfterField = '<span class="form-text text-muted">-</span>';
+            $otpFld->fieldWrapper = ['<div class="otp-col">', '</div>'];
+            $otpFld->setWrapperAttribute('class', 'form-otp otpFieldSectionJs');
+            for ($i = 1; $i < User::OTP_LENGTH; $i++) {
+                $newFld = $frm->addTextBox('', 'delivery_confirm_otp[' . $i . ']', '', $attr);
+                if ($i < (User::OTP_LENGTH - 1)) {
+                    $newFld->htmlAfterField = '<span class="form-text text-muted">-</span>';
+                }
+                $otpFld->attachField($newFld);
+            }
+            $label = Labels::getLabel('LBL_ENTER_OTP_RECEIVED_ON_BUYER_PHONE._{GET-OTP}');
+            $label = CommonHelper::replaceStringData($label, ['{GET-OTP}' => '<a class="link-underline getOtpFldJs" href="javascript:void(0);" onclick="getOtp(' . $orderData['os_id'] . ')">' . Labels::getLabel('LBL_GET_OTP?') . '</a>']);
+            $fld = $frm->addHTML('', 'otp_info', '<div class="form-text text-muted">' . $label . '</div>');
+            $fld->setWrapperAttribute('class', 'otpFieldSectionJs');
+        }
+
         $frm->addSelectBox(Labels::getLabel('FRM_NOTIFY_CUSTOMER', $this->siteLangId), 'customer_notified', applicationConstants::getYesNoArr($this->siteLangId), applicationConstants::YES, array(), Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirements()->setRequired();
 
         if (array_key_exists('opship_tracking_number', $orderData) && (empty($orderData['opship_tracking_number']) || $orderData['opshipping_plugin_code'] == 'ShipStationShipping') && $orderData['orderstatus_id'] != FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
@@ -841,7 +860,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->addCondition('op_id', '=', $op_id);
-        $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id']);
+        $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id', 'order_user_id']);
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($orderDetail)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
@@ -851,6 +870,22 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             /* Fetch all order items form same shop */
             $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
+            $deliveryConfirmOtpArr = FatApp::getPostedData('delivery_confirm_otp');
+            if ($status == FatApp::getConfig('CONF_DEFAULT_DEIVERED_ORDER_STATUS', FatUtility::VAR_INT, 0) && true == SmsArchive::canSendSms(SmsTemplate::DELIVERY_OTP)) {
+                if (empty(array_filter($deliveryConfirmOtpArr))) {
+                    FatUtility::dieJsonError(Labels::getLabel('ERR_PLEASE_PROVIDE_OTP', $this->siteLangId));
+                }
+
+                $user = new user($orderDetail['order_user_id']);
+                $otpResult = $user->getOtpDetail();
+                if (!$otpResult) {
+                    FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_OTP!_REQUEST_FOR_NEW_ONE', $this->siteLangId));
+                } else if ($otpResult['upv_otp'] != implode("", $deliveryConfirmOtpArr)) {
+                    FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_OTP', $this->siteLangId));
+                } else if (time() > strtotime($otpResult['upv_expired_on'])) {
+                    FatUtility::dieJsonError(Labels::getLabel('ERR_OTP_EXPIRED!_REQUEST_FOR_NEW_ONE', $this->siteLangId));
+                }
+            }
 
             $srch = new OrderProductSearch($this->siteLangId, true, true);
             $srch->addCondition('op_order_id', '=', $orderDetail['op_order_id']);
@@ -926,6 +961,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderShop(false, true);
         $srch->joinOrderProductShipment();
         $srch->joinPaymentMethod();
         $srch->joinSellerProducts();
@@ -937,7 +973,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $srch->addCondition('optsu_user_id', '=', $this->userId);
         $srch->addCondition('op_id', '=', $opId);
-        $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id']);
+        $srch->addMultipleFields(['op.*', 'pm.*', 'opshipping_by_seller_user_id', 'ocrequest_status', 'opshipping_fulfillment_type', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'opship_tracking_number', 'orderstatus_id', 'opshipping_carrier_code', 'order_payment_status', 'order_id', 'os_id']);
 
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($orderDetail)) {
@@ -1070,6 +1106,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->joinOrderProductShipment();
+        $srch->joinOrderShop(false, true);
         $srch->joinOrderUser();
         $srch->joinPaymentMethod();
         $srch->joinShippingUsers();
@@ -1148,7 +1185,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             'op_product_width',
             'op_product_height',
             'op_product_dimension_unit',
-            'opshipping_by_seller_user_id'
+            'opshipping_by_seller_user_id',
+            'os_id'
         ]);
         if ($opRow == false) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -1584,5 +1622,29 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
         }
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_UPDATED'));
+    }
+
+    public function getOtp(int $osId)
+    {
+        $userId = (int)Orders::getAttributesById(OrderShop::getAttributesById($osId, 'os_order_id'), 'order_user_id');
+        if (1 > $userId) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_ORDER_NOT_FOUND'), true);
+        }
+        $user = new user($userId);
+        if ($result = $user->getOtpDetail()) {
+            $seconds = time() - strtotime($result['upv_added_on']);
+            if (User::OTP_INTERVAL > $seconds) {
+                $msg = Labels::getLabel('LBL_PLEASE_WAIT_{SECONDS}_SECONDS_TO_RESEND', $this->siteLangId);
+                $replace = [
+                    '{SECONDS}' => (User::OTP_INTERVAL - $seconds),
+                ];
+                LibHelper::exitWithError(CommonHelper::replaceStringData($msg, $replace), true);
+            }
+        }
+
+        if (!$user->resendOtp(SmsTemplate::DELIVERY_OTP)) {
+            LibHelper::exitWithError($user->getError(), true);
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_OTP_SENT!'));
     }
 }

@@ -243,3 +243,9 @@ INNER JOIN tbl_order_products as op ON os_order_id = op_order_id AND os_shop_id 
 INNER JOIN `tbl_order_product_to_shipping_users` as optsu ON optsu_op_id = op_id
 SET `os_delivery_user_id`= optsu_user_id 
 WHERE `os_delivery_user_id`= 0;
+
+INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`)
+VALUES ('DELIVERY_OTP',1,'Delivery OTP','Hello {USER_NAME},\r\n{OTP} is the OTP for delivered Order.\r\n\r\n{SITE_NAME} Team','[{\"title\":\"Name\", \"variable\":\"{USER_NAME}\"},{\"title\":\"OTP\", \"variable\":\"{OTP}\"},{\"title\":\"Site Name\", \"variable\":\"{SITE_NAME}\"}]',1)
+ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements), stpl_status = VALUES(stpl_status);
+
+ALTER TABLE `tbl_user_phone_verification`  ADD `upv_added_on` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP  AFTER `upv_expired_on`;
