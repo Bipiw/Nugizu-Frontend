@@ -14,6 +14,8 @@
 ## New Features : 
     - Maintain Single seller products to buyer cart.
     - Collect customer comments on order product while checkout.
+    - Orders live tracking for instant delivery.
+    - Otp verification for instant delivery.
 
 ## Known Issues and Problems :
 
