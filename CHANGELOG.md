@@ -17,6 +17,8 @@
     - Hide product variants and merge product catalog and inventory form.
     - Product type as a service is added under product type.
     - Gift card feature added for buyers.
+    - Orders live tracking for instant delivery.
+    - Otp verification for instant delivery.
 
 ## Known Issues and Problems :
 

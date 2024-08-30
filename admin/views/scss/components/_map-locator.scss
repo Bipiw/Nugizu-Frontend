@@ -1,0 +1,269 @@
+//map-locator
+.map-locator {
+	display: flex;
+	flex-flow: column;
+	gap: 2rem;
+
+	&.no-space {
+		gap: 0;
+	}
+
+	@include media-breakpoint-up(lg) {
+		flex-flow: row nowrap;
+	}
+
+	.map-placeholder {
+		background-color: $bg-placeholder;
+		min-height: 350px;
+		position: relative;
+		border-radius: $radius;
+
+		@include media-breakpoint-up(lg) {
+			flex: 0 0 60%;
+			max-width: 60%;
+		}
+
+		.show-location-map {
+			height: 100%;
+			width: 100%;
+			position: absolute !important;
+		}
+	}
+
+	.form-on-map {
+		$height: 52px;
+		display: flex;
+		flex-direction: column;
+		position: absolute;
+		z-index: 1;
+		top: 1rem;
+		right: 1rem;
+		left: 1rem;
+
+		@include media-breakpoint-up(lg) {
+			// flex-flow: row wrap;
+			top: 4rem;
+		}
+
+		&-group {
+			display: flex;
+			gap: 1rem;
+			flex: 1 1 100%;
+			position: relative;
+		}
+
+		&-field {
+			flex: 1;
+			position: relative;
+			// max-width: 350px;
+		}
+
+		&-input {
+			font-size: 0.85rem;
+			font-weight: $font-weight-bold;
+			border-radius: $radius;
+			border: $border;
+			background-color: #fff;
+			box-shadow: $shadow1;
+			height: $height;
+			line-height: $height;
+			width: 100%;
+			padding: 0.5rem 1rem;
+			padding-#{$end-direction}: 4rem;
+		}
+
+		.icn-detect {
+			background-color: transparent;
+			border: none;
+			color: $brand-color;
+			position: absolute;
+			top: 12px;
+			#{$end-direction}: 1rem;
+		}
+
+		.btn-locate {
+			height: $height;
+			line-height: $height;
+		}
+	}
+
+	.map-form {
+		flex: 1;
+		// padding-#{$start-direction}: 2rem;
+		//flex: 1 0 0%;
+	}
+
+	.locate-me-txt {
+		color: red;
+		font-size: 0.8rem;
+		border: none;
+		background-color: transparent;
+	}
+}
+
+//map-tracking
+
+$directions-width: 450px;
+
+.tracking-map {
+	position: relative;
+
+	display: flex;
+	flex-flow: column;
+	aspect-ratio: 16/9;
+
+	@include media-breakpoint-up(lg) {
+		overflow: hidden;
+		flex-flow: row nowrap;
+	}
+
+	&-placeholder {
+		width: 100%;
+		background-color: $bg-placeholder;
+		min-height: 350px;
+		position: relative;
+		border-radius: $radius;
+	}
+
+	&-location-map {
+		height: 100%;
+		width: 100%;
+		position: absolute !important;
+	}
+
+	&-directions {
+		width: $directions-width;
+		position: absolute;
+		right: 0;
+		top: 0;
+		bottom: 0;
+		transition: all 0.1s ease;
+		transform: translateX(100%);
+
+		&.show {
+			display: flex;
+			transform: none;
+			visibility: visible;
+		}
+
+		&.collapse:not(.show) {
+			display: flex;
+		}
+
+		@include media-breakpoint-down(md) {
+			display: none !important;
+		}
+	}
+
+	.map-btn {
+		position: absolute;
+		z-index: 9;
+		#{$start-direction}: -38px;
+		top: 49px;
+		@include bg-blur-white;
+		border: none !important;
+		outline: none;
+		border-radius: 4px;
+		box-shadow: $shadow1;
+		padding: 10px;
+		border-top-#{$end-direction}-radius: 0 !important;
+		border-bottom-#{$end-direction}-radius: 0 !important;
+
+		&:hover {
+			background-color: #fff;
+		}
+	}
+}
+
+.list-track {
+	border-left: dashed 2px $brand-color;
+	padding-left: 35px;
+	margin-left: 20px;
+
+	&-item {
+		position: relative;
+		padding: 0;
+		margin-bottom: 2rem;
+	}
+
+	&-icon {
+		position: absolute;
+		left: -54px;
+		@include bg-brand;
+		border-radius: 50%;
+		width: 36px;
+		height: 36px;
+		aspect-ratio: 1/1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		&.shop {
+			top: 0;
+		}
+
+		&.home {
+			bottom: 0;
+		}
+	}
+}
+
+.directions-panel {
+	@include bg-blur-white;
+	box-shadow: $shadow1;
+	font-family: inherit;
+	display: flex;
+	gap: 10px;
+	flex-direction: column;
+
+	.adp {
+		max-height: 700px;
+		overflow-y: auto;
+	}
+
+	.adp-placemark {
+		@include bg-brand;
+		display: block;
+		padding: 5px 10px;
+		margin: 0;
+		font-size: 0.85rem;
+		font-weight: $font-weight-bold;
+		// background-color: $bg-brand-100;
+		border: none;
+		// background-image: var(--brand-color-gradient);
+		// background-position: center;
+		// background-size: cover;
+		// background-repeat: no-repeat;
+		// backface-visibility: hidden;
+		// color: var(--brand-color-inverse);
+	}
+
+	.adp-directions {
+		.adp-substep {
+			padding: 10px 8px;
+			border-color: $border-color;
+		}
+	}
+
+	.adp-distance {
+		font-weight: $font-weight-bold;
+	}
+
+	.adp-legal {
+		display: none;
+	}
+
+	.adp-summary {
+		font-size: 0.8rem;
+		background-color: $bg-gray;
+		border-radius: 8px;
+		padding: 5px 8px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.adp table {
+		width: 100%;
+	}
+}

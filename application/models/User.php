@@ -1805,12 +1805,12 @@ class User extends MyAppModel
             static::DB_TBL_UPV_PREFIX . 'phone_dcode',
             static::DB_TBL_UPV_PREFIX . 'phone',
             static::DB_TBL_UPV_PREFIX . 'expired_on',
-            static::DB_TBL_UPV_PREFIX . 'otp'
+            static::DB_TBL_UPV_PREFIX . 'otp',
+            static::DB_TBL_UPV_PREFIX . 'added_on',
         ];
         $emvSrch->addMultipleFields($attr);
         $emvSrch->doNotCalculateRecords();
-        $rs = $emvSrch->getResultSet();
-        return FatApp::getDb()->fetch($rs);
+        return FatApp::getDb()->fetch($emvSrch->getResultSet());
     }
 
     public function verifyUserPhoneOtp($otp, $doLogin = false, $returnRow = false)

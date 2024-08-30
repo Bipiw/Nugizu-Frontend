@@ -12,8 +12,7 @@ class OrderShop extends MyAppModel
 
     public static function getSearchObject()
     {
-        $srch = new SearchBase(static::DB_TBL, 'os');
-        return $srch;
+        return new SearchBase(static::DB_TBL, 'os');
     }
 
     public static function getDeliveryFeeByOrderId($orderId, $shopUserId = 0)
@@ -60,14 +59,10 @@ class OrderShop extends MyAppModel
         $srch->addCondition('order_id', '=', $orderId);
         $srch->addCondition('op.op_selprod_user_id', '=', $sellerId);
         $srch->addCondition('op_product_type', '=', Product::PRODUCT_TYPE_PHYSICAL);
-       /*  $srch->addCondition('op_status_id', '!=', FatApp::getConfig('CONF_DEFAULT_CANCEL_ORDER_STATUS', FatUtility::VAR_INT, 0)); */
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addFld('SUM(IFNULL(opShip.opcharge_amount,0)) as shippingCharges');
         $row = FatApp::getDb()->fetch($srch->getResultSet());
-        if (false == $row) {
-            return 0;
-        }
-        return $row['shippingCharges'];
+        return $row['shippingCharges'] ?? 0;
     }
 }

@@ -189,7 +189,7 @@ $plugin = new Plugin();
             <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-sales" aria-labelledby="" data-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
-                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && $action == 'sales') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'Sales'); ?>">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'sales' || $action == 'track')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'Sales'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?></span></a>
 
                     </li>

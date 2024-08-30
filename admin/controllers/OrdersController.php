@@ -3,6 +3,7 @@ class OrdersController extends ListingBaseController
 {
     protected string $pageKey = 'MANAGE_ORDERS';
     use OrdersPackage;
+    use TrackOrder;
     private int $ordersType = Orders::ORDER_PRODUCT;
 
     public function __construct($action)
@@ -46,6 +47,7 @@ class OrdersController extends ListingBaseController
         $opSrch->doNotCalculateRecords();
         $opSrch->doNotLimitRecords();
         $opSrch->addCondition('op.op_order_id', '=', $this->order['order_id']);
+        $opSrch->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'osp.os_order_id = op.op_order_id AND osp.os_shop_id = op.op_shop_id', 'osp');
 
         $opSellerId = FatApp::getPostedData('op_selprod_user_id', FatUtility::VAR_INT, 0);
         if (0 < $opSellerId) {
@@ -64,7 +66,7 @@ class OrdersController extends ListingBaseController
                 'op_shop_name', 'op_shop_owner_name', 'op_shop_owner_email', 'op_shop_owner_phone', 'op_unit_price',
                 'totCombinedOrders as totOrders', 'op_shipping_duration_name', 'op_shipping_durations',  'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'op_other_charges', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'ts.state_code', 'tc.country_code', 'op_rounding_off',
                 'op_shop_owner_phone_dcode', 'op_selprod_price', 'op_special_price', 'opshipping_by_seller_user_id', 'selprod_product_id', 'orderstatus_color_class', 'op_product_type', 'order_payment_status', 'plugin_code', 'opshipping_fulfillment_type', 'orderstatus_id', 'IFNULL(optosu.optsu_user_id, 0) as optsu_user_id', 'op_product_length',
-                'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'op_commission_charged', 'op_commission_percentage', 'op_refund_commission', 'op_tax_after_discount', 'op_comments'
+                'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'op_commission_charged', 'op_commission_percentage', 'op_refund_commission', 'op_tax_after_discount', 'op_comments', 'osp.os_id'
             )
         );
         $opSrch->addOrder('op_selprod_user_id');
@@ -559,34 +561,12 @@ class OrdersController extends ListingBaseController
         $rs = $shopSrch->getResultSet();
         $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
 
-        /* $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
-        $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
-        $rs = $srch->getResultSet();
-        $shippingUserRow = FatApp::getDb()->fetch($rs);
-        if ($shippingUserRow && $orderDetail['plugin_code'] == "CashOnDelivery") {
-            $comments = Labels::getLabel('MSG_CASH_WILL_COLLECT_AGAINST_COD_ORDER', $this->siteLangId) . ' ' . $orderDetail['op_invoice_number'];
-            $amt = CommonHelper::orderProductAmount($orderDetail);
-            $txnObj = new Transactions();
-            $txnDataArr = array(
-                'utxn_user_id' => $shippingUserRow['optsu_user_id'],
-                'utxn_comments' => $comments,
-                'utxn_status' => Transactions::STATUS_COMPLETED,
-                'utxn_debit' => $amt,
-                'utxn_op_id' => $orderDetail['op_id'],
-            );
-            if (!$txnObj->addTransaction($txnDataArr)) {
-                $db->rollbackTransaction();
-                LibHelper::exitWithError($txnObj->getError(), true);
-            }
-        } */
-
         $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
         $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);
         if (!empty($shippingUserFeeArr)) {
             $updateArray = [
-                'os_shipping_user_fee' => json_encode($shippingUserFeeArr)
+                'os_shipping_user_fee' => json_encode($shippingUserFeeArr),
+                'os_delivery_user_id' => $optsu_user_id
             ];
             $whr =  array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
             if (!$db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr)) {

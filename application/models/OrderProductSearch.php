@@ -92,11 +92,15 @@ class OrderProductSearch extends SearchBase
         $this->isOrderUserTableJoined = true;
     }
 
-    public function joinOrderShop($joinByShop = false)
+    public function joinOrderShop($joinByShop = false, $joinByOpShop = false)
     {
         $cnd = '';
         if (true == $joinByShop) {
             $cnd = ' AND sh.shop_id = oso.os_shop_id';
+        }
+
+        if ($joinByOpShop) {
+            $cnd = ' AND op.op_shop_id = oso.os_shop_id';
         }
         $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id' . $cnd, 'oso');
     }
@@ -116,7 +120,7 @@ class OrderProductSearch extends SearchBase
 
     public function joinDeliveryStaff()
     {
-        $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_parent = oso.os_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
+        $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_id = oso.os_delivery_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
     }
     public function joinDeliveryStaffConf()
     {
@@ -134,7 +138,6 @@ class OrderProductSearch extends SearchBase
             $this->joinTable(SellerProduct::DB_TBL_LANG, 'LEFT OUTER JOIN', 'sp_l.selprodlang_selprod_id = sp.selprod_id AND sp_l.selprodlang_lang_id = ' . $langId, 'sp_l');
         }
     }
-
     public function joinProduct(int $langId = 0)
     {
         $langId = FatUtility::int($langId);
@@ -146,7 +149,6 @@ class OrderProductSearch extends SearchBase
             $this->joinTable(Product::DB_TBL_LANG, 'LEFT OUTER JOIN', 'p.product_id = p_l.productlang_product_id AND p_l.productlang_lang_id = ' . $langId, 'p_l');
         }
     }
-
     public function joinSellerProductGroup($langId = 0)
     {
         $langId = FatUtility::int($langId);
@@ -159,13 +161,17 @@ class OrderProductSearch extends SearchBase
         }
     }
 
-    public function joinShop($langId = 0)
+    public function joinShop($langId = 0, bool $joinWithOrderShop = false)
     {
         $langId = FatUtility::int($langId);
         if ($this->langId) {
             $langId = $this->langId;
         }
-        $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'sh.shop_user_id = op.op_selprod_user_id', 'sh');
+        if ($joinWithOrderShop) {
+            $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'sh.shop_id = oso.os_shop_id', 'sh');
+        } else {
+            $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'sh.shop_user_id = op.op_selprod_user_id', 'sh');
+        }
         if ($langId) {
             $this->joinTable(Shop::DB_TBL_LANG, 'LEFT OUTER JOIN', 'sh_l.shoplang_shop_id = sh.shop_id AND sh_l.shoplang_lang_id = ' . $langId, 'sh_l');
         }

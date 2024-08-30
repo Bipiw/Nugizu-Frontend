@@ -7,6 +7,7 @@ class SmsTemplate extends MyAppModel
 
     public const LOGIN = 'LOGIN';
     public const COD_OTP_VERIFICATION = 'COD_OTP_VERIFICATION';
+    public const DELIVERY_OTP = 'DELIVERY_OTP';
 
     private $stplCode;
 

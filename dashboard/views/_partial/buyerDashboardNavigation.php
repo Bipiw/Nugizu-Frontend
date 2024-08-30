@@ -21,13 +21,13 @@ $action = strtolower($action); ?>
             </span>
 
             <?php if (false === $quickSearch) { ?>
-            <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
+                <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
             <?php } ?>
         </button>
         <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-orders" aria-labelledby=""
             data-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
-                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'buyer' && ($action == 'orders' || $action == 'vieworder')) ? 'active' : ''; ?>"
+                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'buyer' && ($action == 'orders' || $action == 'vieworder' || $action == 'track')) ? 'active' : ''; ?>"
                     title="<?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>"
                     href="<?php echo UrlHelper::generateUrl('Buyer', 'Orders', [], CONF_WEBROOT_DASHBOARD); ?>">
                     <span

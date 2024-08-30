@@ -60,3 +60,14 @@ if (null != $manualFld) {
 
 $formTitle = $op['op_selprod_title'];
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
+?>
+<script>
+    $('.otpFieldSectionJs').hide();
+    $('select[name="op_status_id"]').on("change", function() {
+        if ($(this).val() == "<?php echo FatApp::getConfig('CONF_DEFAULT_DEIVERED_ORDER_STATUS', FatUtility::VAR_INT, 0); ?>") {
+            $('.otpFieldSectionJs').show();
+        } else {
+            $('.otpFieldSectionJs').hide();
+        }
+    });
+</script>
