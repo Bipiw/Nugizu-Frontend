@@ -109,15 +109,14 @@ if (count($shippingCharges) > 0) {
                             <?php } ?>
                             <div class="products-price">
                                 <span class="products-price-new">
-                                    <?php echo trim(CommonHelper::displayMoneyFormat($product['actualPrice'], true, false, true, false, false, true)); ?>
+                                    <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>
+                                    <?php if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) { ?>
+                                        <div class="products-price-off">(<?php echo Labels::getLabel('LBL_WITHOUT_TAXES', $siteLangId); ?>)</div>
+                                    <?php } ?>
                                 </span>
                                 <?php if ($product['selprod_price'] > $product['actualPrice']) { ?>
-                                    <del class="products-price-old">
-                                        <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>
-                                    </del>
-                                    <div class="products-price-off">
-                                        <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId, 'actualPrice')); ?>
-                                    </div>
+                                    <del class="products-price-old"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'])); ?></del>
+                                    <div class="products-price-off"><?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?></div>
                                 <?php } ?>
                             </div>
                             <div class="options">
@@ -131,15 +130,14 @@ if (count($shippingCharges) > 0) {
                                         </span>
                                 <?php }
                                 } ?>
-
                             </div>
-
                         </div>
                     </div>
-
                     <div class="product-quantity">
                         <div class="quantity quantity-sm">
-                            <button class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>" type="button">
+                            <button
+                                class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
+                                type="button">
                                 <svg class="svg" width="16" height="16">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
                                     </use>
@@ -157,18 +155,24 @@ if (count($shippingCharges) > 0) {
                 </div>
                 <div class="block-cart-detail-middle">
                     <div class="shipping-comments">
-                        <button class="btn-dropdown dropdown-toggle-custom  collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $product['selprod_id']; ?>" aria-expanded="false" aria-controls="collapse<?php echo $product['selprod_id']; ?>">
-                            <?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?> <i class="dropdown-toggle-custom-arrow"></i>
+                        <button class="btn-dropdown dropdown-toggle-custom  collapsed" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $product['selprod_id']; ?>"
+                            aria-expanded="false" aria-controls="collapse<?php echo $product['selprod_id']; ?>">
+                            <?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?> <i
+                                class="dropdown-toggle-custom-arrow"></i>
                         </button>
                         <div class="collapse form" id="collapse<?php echo $product['selprod_id']; ?>">
-                            <textarea maxlength="250" class="form-textarea form-control opCommentsJs" placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>" name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false"></textarea>
+                            <textarea maxlength="250" class="form-textarea form-control opCommentsJs"
+                                placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>"
+                                name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false"></textarea>
                         </div>
                     </div>
                 </div>
                 <div class="block-cart-detail-bottom">
                     <ul class="cart-action">
                         <li class="cart-action-item">
-                            <button class="btn btn-link" type="button" onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
+                            <button class="btn btn-link" type="button"
+                                onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
                                 <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
                             </button>
                         </li>

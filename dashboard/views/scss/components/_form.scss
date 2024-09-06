@@ -171,8 +171,7 @@ $input-border-focus: #000;
       }
 
       [dir="rtl"] & {
-        padding-#{$end-direction}: 40px;
-        background-position: calc(100% - 13px) center;
+       background-position: calc(100% - 13px) center;
       }
     }
 
@@ -320,10 +319,8 @@ $input-border-focus: #000;
   }
 
   &[dir="ltr"] {
-    select {
-      padding-#{$start-direction}: 35px;
-      padding-#{$end-direction}: 1rem;
-      background-position: calc(100% - 12px) center;
+    select {   
+          background-position: calc(100% - 12px) center;
     }
   }
 }
