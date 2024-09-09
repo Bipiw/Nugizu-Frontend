@@ -86,6 +86,10 @@
     - Bug-086529 - Branch 1: Issue in the order calculations when price inclusive of tax setting is On
     - Bug-086389 - Dropdown options are not properly aligned for few fields on 'Inventory setup' form
     - Bug-086387 - The 'Edit' and 'Remove' buttons are not properly aligned for the added address in the 'Delivery Address' panel on the 'Checkout' page.
+    - Bug-086333 - Without option variant >> Seller is allowed to submit the request for master product.
+    - Bug-086326 - Branch 1: UI issue on the review status update drawer
+    - Bug-086310 - Branch 1: Seller is not able to mark the service order as delivered.
+    - Bug-085909 - Branch 1 RTL >> Seller is not able to add inventory of the product
 
 ## Hit URL:
     - admin/patch-update/updateProductRating  

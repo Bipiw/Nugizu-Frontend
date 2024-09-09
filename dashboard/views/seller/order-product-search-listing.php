@@ -21,7 +21,7 @@
     }
     $sr_no = 0;
     $orderObj = new Orders();
-    $notAllowedCancelStatuses = $orderObj->getNotAllowedOrderCancellationStatuses();    
+    $notAllowedCancelStatuses = $orderObj->getNotAllowedOrderCancellationStatuses();
     foreach ($orders as $sn => $order) {
         $sr_no++;
         $tr = $tbl->appendElement('tr', array('class' => ''));
@@ -47,9 +47,12 @@
                 case 'opshipping_by_seller_user_id':
                     $label = (0 == $order[$key] ? Labels::getLabel('LBL_ADMIN', $siteLangId) : Labels::getLabel('LBL_ME', $siteLangId));                    
                     $class = (0 == $order[$key] ? 'badge-warning' : 'badge-success');
-                    if (in_array($order['op_product_type'],[Product::PRODUCT_TYPE_DIGITAL,Product::PRODUCT_TYPE_SERVICE])) {
+                    if (Product::PRODUCT_TYPE_DIGITAL == $order['op_product_type']) {
                         $label = Labels::getLabel('LBL_N/A', $siteLangId);
                         $class = 'badge-danger';
+                    } else if (Product::PRODUCT_TYPE_SERVICE == $order['op_product_type']) {
+                        $label = Labels::getLabel('LBL_ME', $siteLangId);
+                        $class = 'badge-success';
                     }
                     $htm = '<span class="badge ' . $class . '">' . $label . '</span>';
 
@@ -75,7 +78,8 @@
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => $orderDetailUrl, 'class' => 'actions-link',
+                            'href' => $orderDetailUrl,
+                            'class' => '',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
                         '<svg class="svg" width="18" height="18">
@@ -84,14 +88,15 @@
                             </use>
                         </svg>',
                         true
-                    );               
+                    );
 
                     if (!in_array($order['orderstatus_id'], $notAllowedCancelStatuses) && $canEdit) {
                         $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($order['op_id'])), 'class' => 'actions-link',
+                                'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($order['op_id'])),
+                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
