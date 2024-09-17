@@ -28,8 +28,7 @@ h2,
 h3,
 h4,
 h5,
-h6 {
-}
+h6 {}
 
 p {
   margin: 0;
@@ -281,10 +280,12 @@ mark,
         dropdown-menu-move-up 0.3s ease-out 1;
     .ui-menu-item {
         border-bottom: $border;
+
         .ui-menu-item-wrapper {
             padding: 0.8rem;
             border-color: transparent !important;
         }
+
         &:last-child {
             border-bottom: none;
         }
@@ -656,6 +657,7 @@ mark,
     border-radius: 3px;
     background-color: $bg-gray;
     cursor: text;
+
     &:hover,
     &:focus-visible,
     &:focus,
@@ -665,11 +667,13 @@ mark,
         border-color: darken($bg-gray, 10);
     }
 }
+
 .click-to-edit-input {
     display: inline-block;
     white-space: nowrap;
     border: none;
     outline: solid 2px transparent;
+
     &:focus,
     &:active,
     &:hover {
@@ -677,6 +681,7 @@ mark,
         border: none;
     }
 }
+
 .edit-price {
     display: flex;
     align-items: center;
@@ -688,9 +693,11 @@ mark,
     gap: 10px;
     align-items: center;
     padding-#{$end-direction}: 80px;
+
     // padding: 10px;
     // cursor: pointer;
     &:hover {
+
         // background-color: $bg-gray;
         .actions {
             // display: block;
@@ -704,6 +711,7 @@ mark,
         text-overflow: ellipsis;
         max-width: 150px;
     }
+
     .actions {
         //display: none;
         position: absolute;
@@ -715,6 +723,7 @@ mark,
     position: relative;
     overflow: hidden;
 }
+
 .processing-wrap {
     position: relative;
 }
@@ -731,6 +740,7 @@ mark,
     display: flex;
     align-items: center;
     justify-content: center;
+
     &:after {
         position: absolute;
         content: "";
@@ -756,6 +766,7 @@ mark,
     margin: 2px 0;
     position: relative;
     overflow: hidden;
+
     &::before {
         content: "";
         display: block;
@@ -799,6 +810,7 @@ mark,
     top: 5px;
     right: 5px;
     margin: 0 auto;
+
     .checkmark__circle {
         stroke-dasharray: 166;
         stroke-dashoffset: 166;
@@ -808,6 +820,7 @@ mark,
         fill: #fff;
         animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
     }
+
     .checkmark__check {
         transform-origin: 50% 50%;
         stroke-dasharray: 48;
@@ -823,10 +836,12 @@ mark,
 }
 
 @keyframes scale {
+
     0%,
     100% {
         transform: none;
     }
+
     50% {
         transform: scale3d(1.1, 1.1, 1);
     }
@@ -842,11 +857,13 @@ mark,
     p {
         margin-left: auto;
         margin-right: auto;
+
         @include media-breakpoint-up(xl) {
             max-width: 80%;
         }
     }
 }
+
 //Order Success
 .order-completed {
     color: $txt-gray;
@@ -1624,6 +1641,11 @@ mark,
 
 /* By Satbir */
 .actions-link {
-    border:none;
+    border: none;
     background: transparent;
+}
+
+[dir="rtl"] .default-ltr {
+    direction: ltr;
+    display: inline-flex;
 }

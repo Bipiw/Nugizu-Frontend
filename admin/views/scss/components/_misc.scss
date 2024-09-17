@@ -39,6 +39,7 @@ body {
   color: $txt-gray;
   background: $bg-gray;
 }
+
 a {
   text-decoration: none;
   &:focus-visible {
@@ -46,6 +47,7 @@ a {
     box-shadow: none;
   }
 }
+
 button {
   &:focus-visible {
     outline: $focus-outline;
@@ -935,6 +937,7 @@ mark,
 .mark {
   padding: 0;
 }
+
 .todo-list {
   padding: 0;
   margin: 0;
@@ -1890,6 +1893,7 @@ mark,
 .help-data {
   padding: 1.5rem 1rem;
 }
+
 .form-edit {
   display: flex;
   flex-direction: column;
@@ -2026,6 +2030,7 @@ mark,
     border-color: darken($bg-gray, 10);
   }
 }
+
 .click-to-edit-input {
   display: inline-block;
   white-space: nowrap;
@@ -2038,7 +2043,9 @@ mark,
     border: none;
   }
 }
+
 $clipboard-size: 40px;
+
 .clipboard {
   position: relative;
   display: flex;
@@ -2456,6 +2463,7 @@ $clipboard-size: 40px;
 }
 
 $header-height: 65px;
+
 .fb-body {
   background-color: $bg-gray;
   flex: 1;
@@ -2604,8 +2612,8 @@ $header-height: 65px;
   padding: 20px 25px;
   padding-bottom: 0;
 }
-.advanced-trigger {
-}
+
+.advanced-trigger {}
 
 .empty-stats {
   display: flex;
@@ -2746,6 +2754,7 @@ $header-height: 65px;
     font-size: 0.85rem;
   }
 }
+
 //list
 .list-bullet {
   li {
@@ -3051,6 +3060,7 @@ $header-height: 65px;
     grid-template-columns: minmax(auto, 400px) 2fr;
   }
 }
+
 .edit-price {
   display: inline-flex;
   flex-direction: column;
@@ -3119,9 +3129,11 @@ $header-height: 65px;
     cursor: pointer !important;
   }
 }
+
 .custom-select2-width {
   width: 100% !important;
 }
+
 .custom-select2-single {
   &.error {
     border: 1px solid $danger-color;
@@ -3231,11 +3243,13 @@ $header-height: 65px;
   align-items: center;
   justify-content: space-between;
 }
+
 .unit-price-wrap {
   display: flex;
   grid-gap: 10px;
   font-weight: 600;
 }
+
 .offcanvas-backdrop {
   position: fixed;
   top: 0;
@@ -3329,4 +3343,9 @@ $header-height: 65px;
 
 .pac-container {
   z-index: $zindex-modal;
+}
+
+[dir="rtl"] .default-ltr {
+    direction: ltr;
+    display: inline-flex;
 }

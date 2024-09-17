@@ -93,7 +93,7 @@ $products = $orderInfo['orderProducts'];
                                             }
                                             echo '<br>' . $shippingAddress['oua_city'] . ', ' . $shippingAddress['oua_state'];
                                             echo '<br>' . $shippingAddress['oua_country'] . '(' . $shippingAddress['oua_zip'] . ')';
-                                            echo '<br>' . ValidateElement::formatDialCode($shippingAddress['oua_phone_dcode']) . $shippingAddress['oua_phone'];
+                                            echo '<br><span class="default-ltr">' . ValidateElement::formatDialCode($shippingAddress['oua_phone_dcode']) . $shippingAddress['oua_phone'] . '</span>';
                                             ?>
                                 </p>
                             </li>
@@ -143,7 +143,7 @@ $products = $orderInfo['orderProducts'];
                                                     $zip = !empty($orderAddDet['addr_zip']) ? '(' . $orderAddDet['addr_zip'] . ')' : '';
                                                     $phone = !empty($orderAddDet['addr_phone']) ? $orderAddDet['addr_phone'] : '';
                                                     if (!empty($phone) && array_key_exists('addr_phone_dcode', $orderAddDet)) {
-                                                        $phone = ValidateElement::formatDialCode($orderAddDet['addr_phone_dcode']) . $phone;
+                                                        $phone = '<span class="default-ltr">' . ValidateElement::formatDialCode($orderAddDet['addr_phone_dcode']) . $phone . '</span>';
                                                     }
                                                     $phone = '<br>' . $phone;
                                                     echo $address1 . $address2 . $city . $state . $country . $zip . $phone;
@@ -179,7 +179,7 @@ $products = $orderInfo['orderProducts'];
                                                 }
                                                 echo '<br>' . $billingAddress['oua_city'] . ', ' . $billingAddress['oua_state'];
                                                 echo '<br>' . $billingAddress['oua_country'] . '(' . $billingAddress['oua_zip'] . ')';
-                                                echo '<br>' . ValidateElement::formatDialCode($billingAddress['oua_phone_dcode']) . $billingAddress['oua_phone'];
+                                                echo '<br><span class="default-ltr">' . ValidateElement::formatDialCode($billingAddress['oua_phone_dcode']) . $billingAddress['oua_phone'] . '</span>';
                                                 ?>
                                 </p>
                             </li>

@@ -1,6 +1,11 @@
 $(function () {
-	var type = $('input[name="fulfillment_type"]:checked').val();
-	listCartProducts(type);
+	$(document).ready(function () {
+		var type = $('input[name="fulfillment_type"]:checked').val();
+		if (typeof type == undefined) {
+			type = 2;
+		}
+		listCartProducts(type);
+	});
 });
 (function () {
 	listCartProducts = function (fulfilmentType = 2) {
