@@ -1314,7 +1314,7 @@ class CheckoutController extends MyAppController
                             'oua_order_id' => $order_id,
                             'oua_op_id' => '',
                             'oua_type' => Orders::PICKUP_ADDRESS_TYPE,
-                            'oua_name' => $pickUpAddressArr['addr_name'],
+                            'oua_name' => $pickUpAddressArr['addr_name'] ?? Shop::getName($cartProduct['shop_id'], $this->siteLangId) ?? '',
                             'oua_address1' => $pickUpAddressArr['addr_address1'],
                             'oua_address2' => $pickUpAddressArr['addr_address2'],
                             'oua_city' => $pickUpAddressArr['addr_city'],

@@ -93,7 +93,11 @@
     - Bug-086853 - Error message appears when the user opens the shop reviews page
     - Bug-086840 - The error occurs when the user clicks on the save button without adding details on the tax structure setup popup
     - Bug-086940 - The seller is redirected to the inventory listing by Clicking on shop inventory link from the header menu
+    - Bug-085674 - Distance-based Delivery: Same category listing appears multiple times in the categories collection on the homepage
     - Bug-087073 - The content issue in the email change request email.
 
 ## Hit URL:
     - admin/patch-update/updateProductRating  
+    - Bug-087215 - The user's phone number is missing in the GDPR request for the user registered with a phone number only
+    - Bug-087213 - A warning appears when the user tries to place a pickup order in Arabic
+    - Bug-087210 - The phone number direction is not correct in the RTL on the seller registration page
