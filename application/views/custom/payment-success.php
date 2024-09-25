@@ -44,7 +44,7 @@ $products = $orderInfo['orderProducts'];
                             <?php if (!CommonHelper::isAppUser()) { ?>
                             <p><?php echo CommonHelper::renderHtml($textMessage); ?></p>
                             <?php } ?>
-                            <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::GIFT_CARD_TYPE) { ?>
+                            <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::ORDER_GIFT_CARD) { ?>
                                 <p>
                                     <svg class="svg" width="16" height="16">
                                         <use
@@ -189,7 +189,7 @@ $products = $orderInfo['orderProducts'];
                         <?php } ?>
                     </div>
                     <?php if (true === $showOrderDetails) {
-                        if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::GIFT_CARD_TYPE) { ?>
+                        if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::ORDER_GIFT_CARD) { ?>
                             <div class="pagebreak"> </div>
                             <div class="row justify-content-center">
                                 <div class="col-md-12">

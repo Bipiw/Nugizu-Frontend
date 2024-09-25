@@ -33,7 +33,6 @@ class Orders extends MyAppModel
     public const BILLING_ADDRESS_TYPE = 1;
     public const SHIPPING_ADDRESS_TYPE = 2;
     public const PICKUP_ADDRESS_TYPE = 3;
-    public const GIFT_CARD_TYPE = 4;
 
     public const ORDER_PAYMENT_CANCELLED = -1;
     public const ORDER_PAYMENT_PENDING = 0;
@@ -2847,6 +2846,8 @@ class Orders extends MyAppModel
             } else {
                 return sprintf(Labels::getLabel('LBL_NEW_SUBSCRIPTION_PURCHASED_%s', $langId), $formattedOrderValue);
             }
+        } else if ($orderInfo['order_type'] == Orders::ORDER_GIFT_CARD) { 
+            return sprintf(Labels::getLabel('LBL_GIFT_CARD_PURCHASED_%s', $langId), $formattedOrderValue);
         } else {
             return sprintf(Labels::getLabel('LBL_ORDER_PLACED_%s', $langId), $formattedOrderValue);
         }
@@ -3237,7 +3238,7 @@ class Orders extends MyAppModel
         $currency = Currency::getAttributesById(CommonHelper::getCurrencyId());
         $orderNumber =  $this->generateOrderNo();
         $this->assignValues([
-            'order_type' => static::GIFT_CARD_TYPE,
+            'order_type' => static::ORDER_GIFT_CARD,
             'order_user_id' => UserAuthentication::getLoggedUserId(),
             'order_date_added' => date('Y-m-d H:i:s'),
             'order_discount_value' => 0,

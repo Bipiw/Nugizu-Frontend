@@ -227,9 +227,9 @@ trait ProductSetup
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST_ID', $this->siteLangId), true);
         }
 
-        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        /* if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             $post['selprod_active'] = $productRow['product_active'] ?? 1;
-        }
+        } */
 
         if ($productRow['product_type'] == Product::PRODUCT_TYPE_DIGITAL && $post['selprod_max_download_times'] == 0) {
             if ($isDbObj) {
@@ -345,7 +345,10 @@ trait ProductSetup
         $postData = ['selprod_comments' => $post['selprod_comments']];
         if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             $postData['selprod_title'] = $post['selprod_title'];
+        } else {
+            $postData['selprod_title'] = FatApp::getPostedData('product_name', FatUtility::VAR_STRING, '');
         }
+        
         if (!$recordObj->updateLangData($langId, $postData)) {
             LibHelper::exitWithError($recordObj->getError(), true);
         }
