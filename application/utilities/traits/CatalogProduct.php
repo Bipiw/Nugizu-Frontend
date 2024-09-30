@@ -201,8 +201,15 @@ trait CatalogProduct
                     $weightUnitsArr = applicationConstants::getWeightUnitsArr($langId);
                     $frm->addSelectBox(Labels::getLabel('FRM_WEIGHT_UNIT', $langId), 'product_weight_unit', $weightUnitsArr, '', [], Labels::getLabel('FRM_SELECT', $langId))->requirements()->setRequired();
 
-            if (0 == $isRequested) {
-                $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_PROFILE', $langId), 'shipping_profile', [], '', [], Labels::getLabel('FRM_SELECT', $langId));
+                    $weightFld = $frm->addFloatField(Labels::getLabel('FRM_WEIGHT', $langId), 'product_weight', '0.00');
+                    $weightFld->requirements()->setRequired(true);
+                    $weightFld->requirements()->setFloatPositive();
+                    $weightFld->requirements()->setRange('0.01', '9999999999');
+                }
+
+                if (0 == $isRequested) {
+                    $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_PROFILE', $langId), 'shipping_profile', [], '', [], '');
+                }
             }
         }
 
