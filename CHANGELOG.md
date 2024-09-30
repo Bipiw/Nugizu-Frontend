@@ -1,15 +1,10 @@
-# Multivendor - Released Version : TV-10.0.0.20230327
+# Multivendor - Released Version : RV-10.1.0
+> IOS/Android Buyer APP version : 2.0.1
+> System API version : 2.3
 
 ## Enhancements:
     Task-116794 delivery user management.
     Task-116743 Delivery Slots & Fees Management.
-
-## Bug Fixes:N/A
-
-# Multivendor - Released Version : RV-10.0.0
-
-> IOS/Android Buyer APP version : 2.0.1
-> System API version : 2.3
 
 ## New Features : 
     - Maintain Single seller products to buyer cart.
@@ -98,9 +93,11 @@
     - Bug-087200 - partial payment is not working with wallet + stripe
     - Bug-086479 - sender email should also be visible to receiver and admin.
     - Bug-087199 - Debit entry content need to be upadated
-
-## Hit URL:
-    - admin/patch-update/updateProductRating  
     - Bug-087215 - The user's phone number is missing in the GDPR request for the user registered with a phone number only
     - Bug-087213 - A warning appears when the user tries to place a pickup order in Arabic
     - Bug-087210 - The phone number direction is not correct in the RTL on the seller registration page
+    - Bug-087591 - Missing payment info when user make payment using Wallet + bank transfer payment method
+    - Bug-087597 - Custom product request button should not appear on the seller end
+
+## Hit URL:
+    - admin/patch-update/updateProductRating  
