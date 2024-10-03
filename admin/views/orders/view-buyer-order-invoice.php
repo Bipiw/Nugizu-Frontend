@@ -231,8 +231,8 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
                                 <th width="10%" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; "><?php echo Labels::getLabel('LBL_Qty', $siteLangId); ?></th>
                                 <?php if ($col6) { ?>
                                     <th width="15%" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; ">
-                                    <?php if (FatApp::getConfig('CONF_TAX_CATEGORIES_CODE', FatUtility::VAR_INT, 1) && isset($childOrder['op_tax_code'])) {
-                                            echo ($childOrder['op_tax_code'] != '') ? $orderDetail['op_tax_code'] . ' (' . Labels::getLabel('LBL_Tax', $siteLangId) . ')' : Labels::getLabel('LBL_Tax', $siteLangId); ?>
+                                        <?php if (isset($childOrder['op_tax_code']) && FatApp::getConfig('CONF_TAX_CATEGORIES_CODE', FatUtility::VAR_INT, 1)) {
+                                            echo $childOrder['op_tax_code'] . ' (' . Labels::getLabel('LBL_Tax', $siteLangId) . ')'; ?>
                                         <?php } else {
                                             echo Labels::getLabel('LBL_Tax', $siteLangId);
                                         } ?>
@@ -323,8 +323,7 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
                                 <?php
                                 }
                             }
-
-                            if ($childOrder['op_product_type'] != Product::PRODUCT_TYPE_DIGITAL && $childOrder['opshipping_fulfillment_type'] != Shipping::FULFILMENT_PICKUP && 0 < CommonHelper::orderProductAmount($childOrder, 'shipping')) {  ?>
+                            if ($childOrder['op_product_type'] != Product::PRODUCT_TYPE_DIGITAL && $childOrder['opshipping_fulfillment_type'] == Shipping::FULFILMENT_SHIP && 0 < CommonHelper::orderProductAmount($childOrder, 'shipping')) {  ?>
                                 <tr>
                                     <td style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>;border-top:1px solid #ddd;border-left:1px solid #ddd;" colspan="2"><?php echo Labels::getLabel('LBL_Delivery_Charges', $siteLangId) ?></td>
                                     <td style="padding:10px;text-align: right;border-top:1px solid #ddd;border-left:1px solid #ddd;" colspan="1"><?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($childOrder, 'shipping'), true, false, true, false, true); ?></td>
@@ -410,26 +409,7 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
             </td>
         </tr>
         <tr>
-            <td>
-                <table width="100%" border="0" cellpadding="0" cellspacing="0">
-                    <?php $shopCodes = $childOrder['shop_invoice_codes'];
-                    $codesArr = explode("\n", $shopCodes); ?>
-                    <tbody>
-                        <?php $count = 1; ?>
-                        <tr>
-                            <?php foreach ($codesArr as $code) { ?>
-                                <td style="<?php echo ($count % 2 == 0) ? 'text-align: right;' : ''; ?> font-weight: 700;"><?php echo $code; ?></td>
-                            <?php
-                                if ($count % 2 == 0) {
-                                    echo '</tr><tr>';
-                                }
-                                $count++;
-                            } ?>
-
-                        </tr>
-                    </tbody>
-                </table>
-            </td>
+            <td><?php echo nl2br($childOrder['shop_invoice_codes']); ?></td>
         </tr>
     </tbody>
 </table>
