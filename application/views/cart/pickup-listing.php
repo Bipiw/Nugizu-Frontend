@@ -378,17 +378,19 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                         <?php } ?>
                                     </div>
                                     <div class="options">
-                                        <?php
-                                        if (isset($product['options']) && count($product['options'])) {
-                                            foreach ($product['options'] as $key => $option) {
-                                                if (0 < $key) {
-                                                    echo ' | ';
-                                                }
-                                                echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
-                                                <span
-                                                    class="text-muted"><?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?></span>
-                                        <?php }
-                                        } ?>
+                                        <p>
+                                            <?php
+                                            if (isset($product['options']) && count($product['options'])) {
+                                                foreach ($product['options'] as $key => $option) {
+                                                    if (0 < $key) {
+                                                        echo ' | ';
+                                                    }
+                                                    echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
+                                                    <span
+                                                        class="text--dark"><?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?></span>
+                                            <?php }
+                                            } ?>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
