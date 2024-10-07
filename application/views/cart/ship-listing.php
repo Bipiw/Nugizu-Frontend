@@ -190,7 +190,8 @@ $pickupItemsCount = count($pickupItems);
                                             if (0 < $key) {
                                                 echo ' | ';
                                             }
-                                            echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?> <span class="text-muted">
+                                            echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?> 
+                                            <span class="text-muted">
                                                 <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
                                             </span>
                                     <?php }
@@ -200,21 +201,35 @@ $pickupItemsCount = count($pickupItems);
                         </div>
                         <div class="product-quantity">
                             <div class="quantity quantity-sm" data-stock="<?php echo $product['selprod_stock']; ?>">
-                                <button class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>" type="button">
-                                    <svg class="svg" width="10" height="10">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
-                                        </use>
-                                    </svg>
-                                </button>
-                                <div class="qty-input-wrapper" data-stock="<?php echo $product['selprod_stock']; ?>">
-                                    <input name="qty_<?php echo md5($product['key']); ?>" data-key="<?php echo md5($product['key']); ?>" class="qty-input cartQtyTextBox productQty-js" value="<?php echo $product['quantity']; ?>" type="text" />
-                                </div>
-                                <button class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
-                                    <svg class="svg" width="10" height="10">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
-                                        </use>
-                                    </svg>
-                                </button>
+                                <?php if (isset($_SESSION['offer_checkout']) && $_SESSION['offer_checkout']['selprod_id'] == $product['selprod_id']) { ?>
+                                    <div class="selected-qty">
+                                        <strong><?php echo Labels::getLabel('LBL_QTY_:') ?></strong>
+                                        <?php echo $product['quantity']; ?>
+                                        <?php echo $_SESSION['offer_checkout']['offer_quantity_unit']; ?>
+                                    </div>
+                                <?php } else { ?>
+                                    <button
+                                        class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
+                                        type="button">
+                                        <svg class="svg" width="16" height="16">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
+                                            </use>
+                                        </svg>
+                                    </button>
+                                    <div class="qty-input-wrapper" data-stock="<?php echo $product['selprod_stock']; ?>">
+                                        <input name="qty_<?php echo md5($product['key']); ?>"
+                                            data-key="<?php echo md5($product['key']); ?>"
+                                            class="qty-input cartQtyTextBox productQty-js"
+                                            value="<?php echo $product['quantity']; ?>" type="text" />
+                                    </div>
+                                    <button
+                                        class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
+                                        <svg class="svg" width="16" height="16">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
+                                            </use>
+                                        </svg>
+                                    </button>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -225,36 +240,48 @@ $pickupItemsCount = count($pickupItems);
                                     <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
                                 </button>
                             </li>
-                            <?php if ($showAddToFavorite) { ?>
-                                <li class="cart-action-item">
-                                    <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
-                                        if (empty($product['ufp_id'])) { ?>
-                                            <button class="btn btn-link" onClick="addToFavourite( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?> );" title="<?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>">
-                                                <?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>
-                                            </button>
-                                        <?php } else { ?>
-                                            <button class="btn btn-link" title="<?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>">
-                                                <?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>
-                                            </button>
+                            <?php if (!isset($_SESSION['offer_checkout']) || $_SESSION['offer_checkout']['selprod_id'] != $product['selprod_id']) { ?>
+                                <?php if ($showAddToFavorite) { ?>
+                                    <li class="cart-action-item">
+                                        <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
+                                            if (empty($product['ufp_id'])) {  ?>
+                                                <button class="btn btn-link"
+                                                    onClick="addToFavourite( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?> );"
+                                                    title="<?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>
+                                                </button>
+                                            <?php } else { ?>
+                                                <button class="btn btn-link"
+                                                    title="<?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>
+                                                </button>
+                                            <?php }
+                                        } else {
+                                            if (empty($product['is_in_any_wishlist'])) { ?>
+                                                <button class="btn btn-link"
+                                                    onClick="moveToWishlist( <?php echo $product['selprod_id']; ?>, event, '<?php echo md5($product['key']); ?>' );"
+                                                    title="<?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>
+                                                </button>
+                                            <?php  } else { ?>
+                                                <button class="btn btn-link favourite wishListLink-Js is-active"
+                                                    data-id="<?php echo $product['selprod_id']; ?>"
+                                                    onClick="viewWishList(<?php echo $product['selprod_id']; ?>,this,event);"
+                                                    title="<?php echo Labels::getLabel('LBL_Remove_product_from_your_wishlist', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_Remove_product_from_your_wishlist', $siteLangId); ?>
+                                                </button>
                                         <?php }
-                                    } else {
-                                        if (empty($product['is_in_any_wishlist'])) { ?>
-                                            <button class="btn btn-link" onClick="moveToWishlist( <?php echo $product['selprod_id']; ?>, event, '<?php echo md5($product['key']); ?>' );" title="<?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>">
-                                                <?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>
-                                            </button>
-                                        <?php } else { ?>
-                                            <button class="btn btn-link favourite wishListLink-Js is-active" data-id="<?php echo $product['selprod_id']; ?>" onClick="viewWishList(<?php echo $product['selprod_id']; ?>,this,event);" title="<?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>">
-                                                <?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>
-                                            </button>
-                                    <?php }
-                                    } ?>
+                                        } ?>
+                                    </li>
+                                <?php } ?>
+                                <li class="cart-action-item">
+                                    <button class="btn btn-link"
+                                        onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_SHIP; ?> );"
+                                        title="<?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>">
+                                        <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
+                                    </button>
                                 </li>
                             <?php } ?>
-                            <li class="cart-action-item">
-                                <button class="btn btn-link" onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_SHIP; ?> );" title="<?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>">
-                                    <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
-                                </button>
-                            </li>
                         </ul>
                         <?php if (0 >= $product['quantity']) { ?>
                             <p class="not-available-txt out-of-stock">

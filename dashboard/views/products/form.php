@@ -106,12 +106,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                             <?php echo $fld->getHtml(); ?>
                                             <div class="input-group-append">
                                                 <button type="button"
-                                                    class="btn btn-input dropdown-toggle warrantyTypeButtonJs"
+                                                    class="btn btn-input btn-outline-gray dropdown-toggle warrantyTypeButtonJs"
                                                     data-bs-toggle="dropdown" data-bs-auto-close="outside"
                                                     aria-haspopup="true" aria-expanded="true">
                                                     <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
                                                 </button>
-                                                <div class="dropdown-menu">
+                                                <div class="dropdown-menu dropdown-menu-end">
                                                     <?php foreach ($warrantTypes as $type => $name) { ?>
                                                         <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
                                                             data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
@@ -188,6 +188,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
                                     </div>
                                 </div>

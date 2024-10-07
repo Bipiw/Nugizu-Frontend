@@ -72,22 +72,8 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                         $productName = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
                                                         $productName = CommonHelper::renderHtml($productName, true);
                                                         ?>
-                                                        <a class="title" title="<?php echo $productName; ?>" href="<?php echo $productUrl; ?>">
-                                                            <?php echo $productName; ?>
-                                                        </a>
-                                                        <div class="products-price">
-                                                            <span class="products-price-new">
-                                                                <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>
-                                                            </span>
-                                                            <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
-                                                                <del class="products-price-old">
-                                                                    <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>
-                                                                </del>
-                                                                <div class="products-price-off">
-                                                                    <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
-                                                                </div>
-                                                            <?php } ?>
-                                                        </div>
+                                                        <a class="title" title="<?php echo $productName; ?>" href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
+                                                        <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>
                                                         <div class="options">
                                                             <?php
                                                             if (isset($product['options']) && count($product['options'])) {

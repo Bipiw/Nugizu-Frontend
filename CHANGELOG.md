@@ -41,21 +41,31 @@
     - Bug-077681 - The user can download the preview files but not able to preview within the system.
     - Bug-078138 - Product setup page gets distorted when the admin tries to paste the content in CMS editor (Firefox)
     - Bug-076927 - The shipping charges get refunded to the buyer even if the admin disabled return shipping charges to the customer setting
+    - Bug-080564 - Buy now button should not be there on the Detail page after offer acceptance.
+    - Bug-080559 - Hide price setting is not working properly
+    - Bug-080573 - no option appears to purchase a product or place rfq on the detail page.
+    - Bug-080931 - Shipping address is not similar to that of the defined address in the rfq form
+    - Bug-080934 - Multiple issues in email templates in case of rfq
+    - Bug-080917 - Variant selction does not appear properly
+    - Bug-080895 - it still shows manageblity for Rfq on shop level and Inventory level on admin end.
+    - Bug-082740 - The 'Enable RFQ' toggle button continues to appear on the 'Inventory Setup' page of the seller, even though the seller has disabled the 'Enable RFQ Module' toggle button on the 'Shop Details' page.
+    - Bug-082748 - 'Available quantity' of a product decreases when RFQ order of the product is completed
+    - Bug-082754 - When the 'Available Quantity' is 0, the buyer is unable to place the RFQ order
+    - Bug-082765 - No validation message appears when buyer does not add Delivery Address on 'Request a quote' popup box.
+    - Bug-082762 - The unit of the ordered quantity should be displayed on the 'Your Shopping Bag' page of buyer
     - Bug-080244 - Error occur on the My Offers page on the buyer dashboard in Arabic language.
     - Bug-079388 - "Pay At Store" not working.
+    - Bug-082913 - Reorder functionality need to be managed properly.
+    - Bug-082875 - Shop name does not direct the user to shop detail page
+    - Bug-082874 - Price still appears for when hide price is enabled on system level
     - Bug-072665 - Product specification special character issue
+    - Bug-083140 - The same setting appears twice under the product settings
+    - Bug-083245 - Services: A warning appears when the seller/admin tries to update the media sequence using drag and drop.
     - Bug-084657 - User is unable to add inventory for services.
     - Bug-083721 - Depraction appears when the guest user tries to place a GDPRrequest
     - Bug-083863 - A fatal error occurs when the admin enables the Payout settings in the production mode.
     - Bug-084137 - Please remove the duplicity in the settings
     - Bug-084136 - Need to remove Brand parameters from Inventory Missing Info when linking brand with the catalog is not mandatory
-    - Bug-085068 - cancellation is not working properly if strpe connect is on
-    - Bug-085143 - 404 on the product details page when the new user creates a product.
-    - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
-    - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
-    - Bug-086621 - Order status update form should be refreshed once the order is marked as delivered
-
-    - Bug-085143 - 404 on the product details page when the new user creates a product.
     - Bug-085068 - cancellation is not working properly if stripe connect is on.
     - Bug-086044 - Branch 1: The image added in the review also appears in the product images gallery.
     - Bug-086039 - Branch 1: Admin sellers should not be able to add Volume discounts for services.
@@ -97,6 +107,19 @@
     - Bug-087200 - partial payment is not working with wallet + stripe
     - Bug-086479 - sender email should also be visible to receiver and admin.
     - Bug-087199 - Debit entry content need to be upadated
+    - Bug-087356 - When a seller is not a buyer rfq attachement does not get opened.
+    - Bug-087400 - Site stops working in case if multiple quantity
+    - Bug-087395 - A warning appears when the admin tries to approve the seller-added catalog
+    - Bug-087344 - Users did't get notified about the messages or attachement bound with RFQ offer
+    - Bug-087413 - <<RFQ+B1>>Download rfq copy option is not working properly
+    - Bug-087468 - There is no option to update the inventory binded, could lead to conflict.
+    - Bug-087453 - << RFQ >> Multiple sellers can not share offers with the same quantity for any RFQ
+    - Bug-087503 - Expired tag should appear on the buyer end as well.
+    - Bug-087447 - <<RFQ+B1>> email notification in case of final approval is wrong
+    - Bug-087532 - Attachment selected does not appear on chat screen for RFQ offer
+    - Bug-087529 - Calender selection does not works properly while placing an offer
+    - Bug-087579 - <<RFQ+BRanch1>>Add to cart button should not appear in More seller section.
+    - Bug-087595 - All Data should appear in the downloaded RFQ details in case of standard RFQ as well
     - Bug-087215 - The user's phone number is missing in the GDPR request for the user registered with a phone number only
     - Bug-087213 - A warning appears when the user tries to place a pickup order in Arabic
     - Bug-087210 - The phone number direction is not correct in the RTL on the seller registration page
@@ -107,8 +130,50 @@
     - Bug-087607 - Order ID missing in the email subject for the bank transaction request notification
     - Bug-087602 - Branch 1>> The Categories filters are not working on the shop details page
     - Bug-086852 - Branch 1 >> RTL >> Product description field appears on the product details page even if no details are added in the description.
+    - Bug-087615 - UI issue in the pickup slots section on the checkout page
+    - Bug-087580 - Cart only setting is not working properly in case of more sellers
     - Bug-087648 - Deprecation appears on the product details page
     - Bug-087664 - Error message appears when the buyer reports spam to any shop
     - Bug-087684 - The default comment appearing on the status change is incorrect for the service product
     - Bug-087658 - <<Branch 1>> The master product requested by any seller appears in the My Product after approval instead of the marketplace products listing
     - Bug-087657 - << Branch 1 >> UI issue on the master product request setup form
+    - Bug-087541 - Offer listing page's design should get some enhancements
+    - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
+    - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
+    - Bug-086621 - Order status update form should be refreshed once the order is marked as delivered
+    - Bug-084664 - Add inventory button is not working properly.
+    - Bug-084668 - it shows wrong information text.
+    - Bug-084662 - Offer acceptance flow is not proper in some cases
+    - Bug-084643 - it shows an invalid validation message.
+    - Bug-084638 - It shows unnecessary accept button and if clikced them creates a conflict.
+    - Bug-084644 - platform non registered product's name should not be clickable.
+    - Bug-084640 - Looking for field's options are not proeprly visible in mobile and tablet devices
+    - Bug-084639 - Category field's ui is not proper in global RFQ form
+    - Bug-084742 - All Data should appear in the downloaded RFQ details
+    - Bug-084727 - Email template is not proper in case of global RFQ.
+    - Bug-084726 - RFQ title should not appear as bold and clickable.
+    - Bug-084724 - Calender field's is not properly clickable
+    - Bug-084722 - Admin is able to assign any seller in case if Buyer had selected only one while filling form
+    - Bug-084718 - Favourite option is not coming even if a guest user have added the shop in fav
+    - Bug-084716 - Seller is unable to see that which inventory has been linked with the RFQ.
+    - Bug-084709 - Back button Redirection is not proper from GLobal RFQ offer detail page
+    - Bug-084700 - Attachment acess is not working properly
+    - Bug-084712 - There is no option to remove the atached file in the rfq form
+    - Bug-084775 - Content missing for No data found while searching Brand name.
+    - Bug-084685 - Dropdown suggestions still shows selected seller name.
+    - Bug-084686 - User is still able to activate the disabled field from console. 
+    - Bug-085023 - Global RFQ flow is not working properly
+    - Bug-085117 - Address Label Field Exceeds Character Limit in Shipping Address Form
+    - Bug-085115 - 'Duplicate offer with same quantity' error still appears when admin tries to add an offer for the same seller after deleting the previous offer.
+    - Bug-085113 - The admin can accept the buyer's offer on behalf of the seller when the seller has not linked the product's inventory
+    - Bug-085132 - issue on 'RFQ detail' page of buyer and seller account
+    - Bug-085112 - 'New' button does not appear for the RFQ sent to a particular seller.
+    - Bug-085196 - 'Reject' button should appear to buyer when seller has given the offer while the 'Buyer can negotiate the offer' toggle button is disabled.
+    - Bug-085191 - RFQ >> suggestion >> 'New' button should be replaced with 'Offer' text.
+    - Bug-085186 - RFQ >> Suggestion >> A validation message should be displayed to the seller when they attempt to accept the buyer's counteroffer without linking the inventory
+    - Bug-085183 - 'Accept' button still appears for the seller's offer to the buyer even when seller has accepted the counter offer
+    - Bug-085177 - 'Final Acceptance button does not appear to seller when buyer accepts the offer of seller
+    - Bug-085157 - 'Request for Quote' button is displayed on the bottom of the home page also
+    - Bug-085127 - Global RFQ form, "Invite To" validation workflow
+    - Bug-085820 - RFQ >> The product image and the 'By' field should not appear in emails when a global RFQ request is submitted by the buyer or received by the seller
+    - Bug-085716 - RFQ >> Previous RFQs are also displayed to the recently registered seller

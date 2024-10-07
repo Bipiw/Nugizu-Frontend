@@ -199,6 +199,8 @@ class DashboardBaseController extends FatController
                     'savePrefilledValues' => Labels::getLabel('LBL_SAVE_PREFILLED_VALUES_FIRST.', $this->siteLangId),
                     'online' => Labels::getLabel('LBL_ONLINE', $this->siteLangId),
                     'offline' => Labels::getLabel('LBL_OFFLINE', $this->siteLangId),
+                    'total' => Labels::getLabel('LBL_TOTAL', $this->siteLangId),
+                    'confirmDeleteAddress' => Labels::getLabel('LBL_ARE_YOU_SURE?_IT_CAN_AFFECT_YOUR_RFQ_ORDERS_IF_LINKED.', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);
@@ -508,8 +510,9 @@ class DashboardBaseController extends FatController
         $frm = new Form('frmAddress');
         $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $siteLangId), 'lang_id', Language::getAllNames(), $siteLangId, array(), '');
         $frm->addRequiredField(Labels::getLabel('FRM_NAME', $siteLangId), 'addr_name');
-        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LABEL', $siteLangId), 'addr_title');
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_TITLE', $siteLangId), 'addr_title');
         $fld->requirement->setRequired(true);
+        $fld->setFieldTagAttribute('maxlength', Address::ADDRESS_TITLE_LENGTH);
         $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_E.g:_My_Office_Address', $siteLangId));
         $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $siteLangId), 'addr_address1', '', ['class' => 'addrLine1Js']);
         $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LINE2', $siteLangId), 'addr_address2', '', ['class' => 'addrLine2Js']);

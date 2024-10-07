@@ -207,8 +207,6 @@
 		}
 	}
 
-	&-foot {}
-
 	&-action {
 		position: absolute;
 		top: 2rem;
@@ -1032,13 +1030,14 @@
 	gap: 2rem;
 	flex-flow: row wrap;
 
-    &-item {
-        display: flex;
-        gap: 7px;
-    }
-    span {
-        max-width: none;
-    }
+	&-item {
+		display: flex;
+		gap: 7px;
+	}
+
+	span {
+		max-width: none;
+	}
 }
 
 .payment-action {

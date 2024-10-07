@@ -64,7 +64,7 @@ if ($isWishList) {
                                 ?>
                             </div>
                             <div class="featured-item__foot">
-                                <div class="featured_footer mt-3">
+                                <div class="featured_footer">
                                     <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && round($shop['shopRating']) > 0) { ?>
                                         <div class="products__rating">
                                             <span class="rating-star"> &#9733;</span>

@@ -35,6 +35,10 @@ class SellerProduct extends MyAppModel
     public const DELIVERY_TYPE_INSTANT_ONLY = 1;
     public const DELIVERY_TYPE_INSTANT_AND_STANDARD = 2;
 
+    public const CART_TYPE_BOTH = 0;
+    public const CART_TYPE_CART_ONLY = 1;
+    public const CART_TYPE_RFQ_ONLY = 2;
+
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
@@ -353,6 +357,7 @@ class SellerProduct extends MyAppModel
                     'CASE WHEN m.splprice_selprod_id IS NULL THEN 0 ELSE 1 END AS special_price_found',
                     'IFNULL(m.splprice_price, selprod_price) AS theprice',
                     'selprod_min_order_qty',
+                    'selprod_cart_type',
                     'product_updated_on'
                 );
             }
@@ -802,7 +807,7 @@ class SellerProduct extends MyAppModel
                 $srch->addMultipleFields($criteria);
             }
         } else {
-            $srch->addMultipleFields(array('related_sellerproduct_id', 'selprod_id', 'IFNULL(product_identifier ,product_name) as product_name', 'IFNULL(selprod_title, IFNULL(product_name, product_identifier)) as selprod_title', 'product_identifier', 'selprod_price', 'product_updated_on'));
+            $srch->addMultipleFields(array('related_sellerproduct_id', 'selprod_id', 'IFNULL(product_identifier ,product_name) as product_name', 'IFNULL(selprod_title, IFNULL(product_name, product_identifier)) as selprod_title', 'product_identifier', 'selprod_price', 'product_updated_on', 'selprod_cart_type'));
         }
         return $srch;
     }
@@ -1701,6 +1706,17 @@ class SellerProduct extends MyAppModel
         }
         return $badge;
     }
+    public static function getSellerProductIdByCode(string $selprod_code)
+    {
+        $srch = SellerProduct::getSearchObject();
+        $srch->addCondition('selprod_code', 'LIKE', $selprod_code);
+        $srch->addFld('selprod_id');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return is_array($row) && isset($row['selprod_id']) ? $row['selprod_id'] : 0;
+    }
+
     public static function getSelprodIdByProductId(int $productId): int
     {
         if (1 > $productId || 1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
@@ -1712,5 +1728,15 @@ class SellerProduct extends MyAppModel
         $srch->addFld('selprod_id');
         $result = FatApp::getDb()->fetch($srch->getResultSet());
         return $result['selprod_id'] ?? 0;
+    }
+
+    public static function getCartType(int $siteLangId = 0): array
+    {
+        $siteLangId = 0 < $siteLangId ? $siteLangId : CommonHelper::getLangId();
+        return [
+            self::CART_TYPE_BOTH => Labels::getLabel('LBL_RFQ_AND_CART', $siteLangId),
+            self::CART_TYPE_CART_ONLY => Labels::getLabel('LBL_CART_ONLY', $siteLangId),
+            self::CART_TYPE_RFQ_ONLY => Labels::getLabel('LBL_RFQ_ONLY', $siteLangId),
+        ];
     }
 }

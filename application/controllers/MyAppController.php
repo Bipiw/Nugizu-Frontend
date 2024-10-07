@@ -113,7 +113,6 @@ class MyAppController extends FatController
                     'lengthOf' => Labels::getLabel('VLBL_Length_of', $this->siteLangId),
                     'valueOf' => Labels::getLabel('VLBL_Value_of', $this->siteLangId),
                     'mustBeBetween' => Labels::getLabel('VLBL_must_be_between', $this->siteLangId),
-                    'mustBeBetween' => Labels::getLabel('VLBL_must_be_between', $this->siteLangId),
                     'and' => Labels::getLabel('VLBL_and', $this->siteLangId),
                     'pleaseSelect' => Labels::getLabel('VLBL_Please_select', $this->siteLangId),
                     'to' => Labels::getLabel('VLBL_to', $this->siteLangId),
@@ -185,6 +184,7 @@ class MyAppController extends FatController
                     'dontReloadPageWhilePayment' => Labels::getLabel('FRM_PLEASE_DON`T_REFRESH/RELOAD_OR_HITTING_BACK_BUTTON_ON_THE_BROWSER._WE_ARE_PROCESSING_YOUR_TRANSACTION.', $this->siteLangId),
                     'favoriteShop' => Labels::getLabel('LBL_FAVORITE_SHOP', $this->siteLangId),
                     'unFavoriteShop' => Labels::getLabel('LBL_UNFAVORITE_SHOP', $this->siteLangId),
+                    'deliveryAddressMandatory' => Labels::getLabel('ERR_DELIVERY_ADDRESS_IS_MANDATORY', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);
@@ -499,8 +499,9 @@ class MyAppController extends FatController
         $frm->addHiddenField('', 'shipping_addr_id');
         $frm->addHiddenField('', 'addr_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'addr_lng', '', ['id' => 'lng']);
-        $fld = $frm->addTextBox(Labels::getLabel('LBL_Address_Label', $siteLangId), 'addr_title');
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_TITLE', $siteLangId), 'addr_title');
         $fld->requirement->setRequired(true);
+        $fld->setFieldTagAttribute('maxlength', Address::ADDRESS_TITLE_LENGTH);
         $fld->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_E.g:_My_Office_Address', $siteLangId));
         $frm->addRequiredField(Labels::getLabel('LBL_Name', $siteLangId), 'addr_name');
         $frm->addRequiredField(Labels::getLabel('LBL_Address_Line1', $siteLangId), 'addr_address1', '', ['class' => 'addrLine1Js']);

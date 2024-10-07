@@ -1,8 +1,6 @@
 <?php
-
 class EmailHandler extends FatModel
 {
-
     public const ADD_ADDITIONAL_ALERTS = 1;
     public const NO_ADDITIONAL_ALERT = 0;
     public const ONLY_SUPER_ADMIN = 1;
@@ -35,7 +33,7 @@ class EmailHandler extends FatModel
     }
 
     // Send mail to super Admin, Sub Admin and additonal alert emails.
-    public function sendMailToAdminAndAdditionalEmails($tpl, $arrReplacements, $additonalAlerts = 1, $onlySuperAdmin = 0, $langId = 0)
+    public function sendMailToAdminAndAdditionalEmails($tpl, $arrReplacements, $additonalAlerts = 1, $onlySuperAdmin = 0, $langId = 0, $attachmentsArr = [])
     {
         $langId = FatUtility::int($langId);
 
@@ -47,10 +45,13 @@ class EmailHandler extends FatModel
             return false;
         }
         $onlySuperAdmin = FatUtility::int($onlySuperAdmin);
+        $path = $attachmentsArr['path'] ?? '';
+        $name = $attachmentsArr['name'] ?? '';
         if (0 < $onlySuperAdmin) {
             return (new FatMailer($langId, $tpl))
                 ->setTo(FatApp::getConfig('CONF_SITE_OWNER_EMAIL'))
                 ->setVariables($arrReplacements)
+                ->addAttachment($path, $name)
                 ->send();
         }
 
@@ -94,6 +95,7 @@ class EmailHandler extends FatModel
                 $resp = (new FatMailer($langId, $tpl))
                     ->setTo($email)
                     ->setVariables($arrReplacements)
+                    ->addAttachment($path, $name)
                     ->send();
                 if (1 > $index) {
                     $superAdminResp = $resp;
@@ -3331,42 +3333,330 @@ class EmailHandler extends FatModel
         return true;
     }
 
-    public function sendTransferBankActionNotification($langId, $d)
+    public function sendNewRfqNotification($langId, $data)
     {
-        $tpl = 'BANK_TRANSFER_ORDER_PAYMENT_ACTIONS';
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        $rfqTableFormat = $tpl->render(false, false, '_partial/emails/request-for-quote.php', true);
+
         $vars = array(
-            '{USER_NAME}' => $d['user_name'],
-            '{ORDER_ID}' => $d['order_number'],
-            '{STATUS}' => $d['txn_status'],
+            '{rfq_table}' => $rfqTableFormat,
+            '{rfq_number}' => $data['rfq_number']
         );
 
-        if (!(new FatMailer($langId, $tpl))
-            ->setTo($d['credential_email'])
-            ->setVariables($vars)
-            ->send()) {
+        $attachmentsArr = [];
+        $res = AttachedFile::getAttachment(AttachedFile::FILETYPE_RFQ, $data['rfq_id']);
+        if (!empty($res) && !empty($res['afile_physical_path']) && !empty($res['afile_physical_path']) && !empty($res['afile_name'])) {
+            $attachmentsArr = [
+                'path' => CONF_UPLOADS_PATH . $res['afile_physical_path'],
+                'name' => $res['afile_name'],
+            ];
+        }
+
+        if (!$this->sendMailToAdminAndAdditionalEmails('NEW_RFQ', $vars, onlySuperAdmin: static::NOT_ONLY_SUPER_ADMIN, langId: $langId, attachmentsArr: $attachmentsArr)) {
             return false;
         }
 
-        if (!empty($d['user_phone']) && !empty($d['user_phone_dcode'])) {
-            $phone = ValidateElement::formatDialCode($d['user_phone_dcode']) . $d['user_phone'];
+        $vars = array(
+            '{rfq_title}' => $data['rfq_title'],
+            '{rfq_number}' => $data['rfq_number'],
+            '{qty}' => $data['rfq_quantity'] . ' ' . applicationConstants::getWeightUnitName($langId, $data['rfq_quantity_unit'], true),
+        );
+        $this->sendSms('NEW_RFQ', ValidateElement::formatDialCode(FatApp::getConfig('CONF_SITE_PHONE_dcode')) . FatApp::getConfig('CONF_SITE_PHONE'), $vars, $langId);
+        return true;
+    }
+
+    public function sendNewRfqAssignedNotification($langId, $data)
+    {
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        $rfqTableFormat = $tpl->render(false, false, '_partial/emails/request-for-quote.php', true);
+
+        $vars = array(
+            '{rfq_table}' => $rfqTableFormat,
+            '{rfq_number}' => $data['rfq_number'],
+            '{shop_user_name}' => $data['shop_user_name']
+        );
+
+        $path = $name = '';
+        $res = AttachedFile::getAttachment(AttachedFile::FILETYPE_RFQ, $data['rfqts_rfq_id']);
+        if (!empty($res) && !empty($res['afile_physical_path']) && !empty($res['afile_physical_path']) && !empty($res['afile_name'])) {
+            $path = CONF_UPLOADS_PATH . $res['afile_physical_path'];
+            $name = $res['afile_name'];
+        }
+
+        if (!empty($data['shop_user_email'])) {
+            if (!(new FatMailer($langId, 'NEW_RFQ_ASSIGNED'))
+                ->setTo($data['shop_user_email'])
+                ->setVariables($vars)
+                ->addAttachment($path, $name)
+                ->send()) {
+                return false;
+            }
+        }
+
+        if (!empty($data['user_phone']) && !empty($data['user_phone_dcode'])) {
+            $vars = array(
+                '{shop_user_name}' => $data['shop_user_name'],
+                '{rfq_title}' => $data['rfq_title'],
+                '{rfq_number}' => $data['rfq_number'],
+                '{qty}' => $data['rfq_quantity'] . ' ' . applicationConstants::getWeightUnitName($langId, $data['rfq_quantity_unit'], true),
+            );
+            $this->sendSms('NEW_RFQ_ASSIGNED', ValidateElement::formatDialCode($data['user_phone_dcode']) . $data['user_phone'], $vars, $langId);
+        }
+        return true;
+    }
+
+    public function sendApprovalStatusRfqNotification($langId, $data)
+    {
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        $rfqTableFormat = $tpl->render(false, false, '_partial/emails/request-for-quote.php', true);
+        $approvalStatus = RequestForQuote::getApprovalStatusArr($langId)[$data['rfq_approved']] ?? '';
+        $vars = array(
+            '{user_name}' => $data['user_name'],
+            '{rfq_table}' => $rfqTableFormat,
+            '{approval_status}' => $approvalStatus,
+            '{rfq_number}' => $data['rfq_number']
+        );
+
+        if (!empty($data['credential_email'])) {
+            if (!(new FatMailer($langId, 'RFQ_APPROVAL'))
+                ->setTo($data['credential_email'])
+                ->setVariables($vars)
+                ->send()) {
+                return false;
+            }
+        }
+
+        if (!empty($data['user_phone']) && !empty($data['user_phone_dcode'])) {
+            $vars = array(
+                '{user_name}' => $data['user_name'],
+                '{rfq_title}' => $data['rfq_title'],
+                '{rfq_number}' => $data['rfq_number'],
+                '{qty}' => $data['rfq_quantity'] . ' ' . applicationConstants::getWeightUnitName($langId, $data['rfq_quantity_unit'], true),
+                '{approval_status}' => $approvalStatus,
+            );
+            $this->sendSms('RFQ_APPROVAL', ValidateElement::formatDialCode($data['user_phone_dcode']) . $data['user_phone'], $vars, $langId);
+        }
+        return true;
+    }
+    public function sendNewRfqOfferNotification($langId, $data)
+    {
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        $offerTableFormat = $tpl->render(false, false, '_partial/emails/new-rfq-offer.php', true);
+        $vars = array(
+            '{shop_name}' => $data['shop_name'],
+            '{user_name}' => $data['buyer_user_name'],
+            '{offer_table}' => $offerTableFormat,
+            '{rfq_number}' => $data['rfq_number']
+        );
+        if (!empty($data['buyer_credential_email'])) {
+            if (!(new FatMailer($langId, 'NEW_RFQ_OFFER'))
+                ->setTo($data['buyer_credential_email'])
+                ->setVariables($vars)
+                ->send()) {
+                return false;
+            }
+        }
+
+        if (!empty($data['buyer_phone']) && !empty($data['buyer_phone_dcode'])) {
+            $vars = array(
+                '{rfq_number}' => $data['rfq_number'],
+                '{shop_name}' => $data['shop_name'],
+                '{user_name}' => $data['buyer_user_name'],
+                '{qty}' => $data['offer_quantity'],
+                '{offer_price}' => CommonHelper::displayMoneyFormat($data['offer_price']),
+            );
+            $this->sendSms('NEW_RFQ_OFFER', ValidateElement::formatDialCode($data['buyer_phone_dcode']) . $data['buyer_phone'], $vars, $langId);
+        }
+        return true;
+    }
+
+    public function sendCounterRfqOfferNotification($langId, $data)
+    {
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        if ($data['isSeller']) {
+            $offerTableFormat = $tpl->render(false, false, '_partial/emails/counter-rfq-offer-seller.php', true);
+            $tpl = 'COUNTER_RFQ_OFFER_SELLER';
+            $phone = ValidateElement::formatDialCode($data['buyer_phone_dcode']) . $data['buyer_phone'];
+        } else {
+            $offerTableFormat = $tpl->render(false, false, '_partial/emails/counter-rfq-offer-buyer.php', true);
+            $tpl = 'COUNTER_RFQ_OFFER_BUYER';
+            $phone = ValidateElement::formatDialCode(FatApp::getConfig('CONF_SITE_PHONE_dcode')) . FatApp::getConfig('CONF_SITE_PHONE');
+        }
+        $vars = array(
+            '{shop_name}' => $data['shop_name'],
+            '{user_name}' => $data['buyer_user_name'],
+            '{offer_table}' => $offerTableFormat,
+            '{rfq_number}' => $data['rfq_number']
+        );
+
+        if ($data['isSeller']) {
+            if (!empty($data['buyer_credential_email'])) {
+                if (!(new FatMailer($langId, $tpl))
+                    ->setTo($data['buyer_credential_email'])
+                    ->setVariables($vars)
+                    ->send()) {
+                    return false;
+                }
+            }
+        } else {
+            if (!empty($data['seller_email'])) {
+                if (!(new FatMailer($langId, $tpl))
+                    ->setTo($data['seller_email'])
+                    ->setVariables($vars)
+                    ->send()) {
+                    return false;
+                }
+            } else {
+                if (!$this->sendMailToAdminAndAdditionalEmails($tpl, $vars, onlySuperAdmin: static::NOT_ONLY_SUPER_ADMIN, langId: $langId)) {
+                    return false;
+                }
+            }
+        }
+
+        if (!empty($phone)) {
+            $vars = array(
+                '{rfq_number}' => $data['rfq_number'],
+                '{shop_name}' => $data['shop_name'],
+                '{user_name}' => $data['buyer_user_name'],
+                '{qty}' => ($data['isSeller']) ? $data['offer_quantity'] : $data['counter_offer_quantity'],
+                '{offer_price}' => ($data['isSeller']) ? CommonHelper::displayMoneyFormat($data['offer_price']) : CommonHelper::displayMoneyFormat($data['counter_offer_price']),
+            );
             $this->sendSms($tpl, $phone, $vars, $langId);
         }
+        return true;
+    }
 
-        /* Send Notification To Buyer about Bank Transfer transaction status.  */
-        $msg = Labels::getLabel('MSG_ORDER_#{ORDER-ID}_TXN._HAS_BEEN_{STATUS}', $langId);
-        $msg = CommonHelper::replaceStringData($msg, $vars);
-        $notificationObj = new Notifications();
-        $notificationDataArr = array(
-            'unotification_user_id' => $d["order_user_id"],
-            'unotification_body' => $msg,
-            'unotification_type' => 'BANK_TRANSFER_ORDER_PAYMENT_APPROVAL',
-            'unotification_data' => json_encode(array('orderId' => $d['order_id'])),
-        );
-        if (!$notificationObj->addNotification($notificationDataArr)) {
-            $this->error = $notificationObj->getError();
-            return false;
+    public function sendRfqOfferActionNotification($langId, $data, $acceptance = 0)
+    {
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        if ($data['isSeller']) {
+            $offerTableFormat = $tpl->render(false, false, '_partial/emails/rfq-offer-action-seller.php', true);
+            $tpl = 'RFQ_OFFER_ACTION_SELLER';
+            $phone = ValidateElement::formatDialCode($data['user_phone_dcode']) . $data['user_phone'];
+        } else {
+            $offerTableFormat = $tpl->render(false, false, '_partial/emails/rfq-offer-action-buyer.php', true);
+            $tpl = 'RFQ_OFFER_ACTION_BUYER';
+            $phone = ValidateElement::formatDialCode(FatApp::getConfig('CONF_SITE_PHONE_dcode')) . FatApp::getConfig('CONF_SITE_PHONE');
         }
-        /* Send Notification To Buyer about Bank Transfer transaction status.  */
+
+        if (0 < $acceptance) {
+            $data['offer_status'] = RfqOffers::STATUS_ACCEPTED;
+        }
+
+        $offerStatusArr = RfqOffers::getStatusArr($langId);
+        $vars = array(
+            '{shop_name}' => $data['shop_name'],
+            '{user_name}' => $data['user_name'],
+            '{offer_status}' => $offerStatusArr[$data['offer_status']],
+            '{offer_table}' => $offerTableFormat,
+            '{rfq_number}' => $data['rfq_number']
+        );
+
+        if ($data['isSeller']) {
+            if (!empty($data['credential_email'])) {
+                if (!(new FatMailer($langId, $tpl))
+                    ->setTo($data['credential_email'])
+                    ->setVariables($vars)
+                    ->send()) {
+                    return false;
+                }
+            }
+        } else {
+            if (!empty($data['seller_email'])) {
+                if (!(new FatMailer($langId, $tpl))
+                    ->setTo($data['seller_email'])
+                    ->setVariables($vars)
+                    ->send()) {
+                    return false;
+                }
+            } else {
+                if (!$this->sendMailToAdminAndAdditionalEmails($tpl, $vars, onlySuperAdmin: static::NOT_ONLY_SUPER_ADMIN, langId: $langId)) {
+                    return false;
+                }
+            }
+        }
+
+        if (isset($data['sellers']) && !empty($data['sellers'])) {
+            $acceptedTpl = $data['isSeller'] ? 'RFQ_OFFER_ACCEPTED_BY_SELLER' : 'RFQ_OFFER_ACCEPTED_BY_BUYER';
+            foreach ($data['sellers'] as $seller) {
+                if (!empty($seller['rfqts_user_id']) && $data['seller_user_id'] != $seller['rfqts_user_id'] && !empty($seller['shop_user_email'])) {
+                    $otherVars = array(
+                        '{shop_name}' => $seller['shop_name'],
+                        '{user_name}' => $data['user_name'],
+                        '{rfq_number}' => $data['rfq_number']
+                    );
+
+                    if (!(new FatMailer($langId, $acceptedTpl))
+                        ->setTo($seller['shop_user_email'])
+                        ->setVariables($otherVars)
+                        ->send()) {
+                        return false;
+                    }
+
+                    if (!empty($data['shop_phone_dcode']) && !empty($data['shop_phone'])) {
+                        $otherSellersPhone = ValidateElement::formatDialCode($data['shop_phone_dcode']) . $data['shop_phone'];
+                        $this->sendSms($acceptedTpl, $otherSellersPhone, $otherVars, $langId);
+                    }
+                }
+            }
+        }
+
+        if (!empty($phone)) {
+            $vars = array(
+                '{rfq_number}' => $data['rfq_number'],
+                '{shop_name}' => $data['shop_name'],
+                '{user_name}' => $data['user_name'],
+                '{offer_status}' => $offerStatusArr[$data['offer_status']],
+                '{qty}' => $data['offer_quantity'],
+                '{offer_price}' => CommonHelper::displayMoneyFormat($data['offer_price']),
+            );
+            $this->sendSms($tpl, $phone, $vars, $langId);
+        }
+        return true;
+    }
+
+    public function sendDeletionRfqNotification($langId, $data)
+    {
+        $tpl = new FatTemplate('', '');
+        $tpl->set('data', $data);
+        $tpl->set('siteLangId', $langId);
+        $rfqTableFormat = $tpl->render(false, false, '_partial/emails/request-for-quote.php', true);
+        $vars = array(
+            '{user_name}' => $data['user_name'],
+            '{rfq_table}' => $rfqTableFormat,
+            '{rfq_number}' => $data['rfq_number']
+        );
+
+        if (!empty($data['credential_email'])) {
+            if (!(new FatMailer($langId, 'RFQ_DELETION'))
+                ->setTo($data['credential_email'])
+                ->setVariables($vars)
+                ->send()) {
+                return false;
+            }
+        }
+
+        if (!empty($data['user_phone']) && !empty($data['user_phone_dcode'])) {
+            $vars = array(
+                '{user_name}' => $data['user_name'],
+                '{rfq_title}' => $data['rfq_title'],
+                '{rfq_number}' => $data['rfq_number'],
+                '{qty}' => $data['rfq_quantity'] . ' ' . applicationConstants::getWeightUnitName($langId, $data['rfq_quantity_unit'], true),
+            );
+            $this->sendSms('RFQ_DELETION', ValidateElement::formatDialCode($data['user_phone_dcode']) . $data['user_phone'], $vars, $langId);
+        }
         return true;
     }
 
@@ -3378,8 +3668,12 @@ class EmailHandler extends FatModel
         $srch->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'user.user_id = usercred.credential_user_id', 'usercred');
         $srch->addCondition('ogcards_order_id', '=', $orderId);
         $srch->addMultipleFields([
-            'ogcards_receiver_email', 'ogcards_receiver_name', 'ogcards_code', 'order_net_amount',
-            'user.user_name', 'usercred.credential_email'
+            'ogcards_receiver_email',
+            'ogcards_receiver_name',
+            'ogcards_code',
+            'order_net_amount',
+            'user.user_name',
+            'usercred.credential_email'
         ]);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
@@ -3444,7 +3738,6 @@ class EmailHandler extends FatModel
         return true;
     }
 
-
     public function sendRedeemGiftCardNotification(array $card)
     {
         $tpl = 'user-redeem-gift-card';
@@ -3464,10 +3757,48 @@ class EmailHandler extends FatModel
         }
 
         if (false === $sendEmail) {
-
             $this->error = Labels::getLabel("ERR_UNABLE_TO_SEND_EMAIL", $langId);
             return false;
         }
+        return true;
+    }
+
+    public function sendTransferBankActionNotification($langId, $d)
+    {
+        $tpl = 'BANK_TRANSFER_ORDER_PAYMENT_ACTIONS';
+        $vars = array(
+            '{USER_NAME}' => $d['user_name'],
+            '{ORDER_ID}' => $d['order_number'],
+            '{STATUS}' => $d['txn_status'],
+        );
+
+        if (!(new FatMailer($langId, $tpl))
+            ->setTo($d['credential_email'])
+            ->setVariables($vars)
+            ->send()) {
+            return false;
+        }
+
+        if (!empty($d['user_phone']) && !empty($d['user_phone_dcode'])) {
+            $phone = ValidateElement::formatDialCode($d['user_phone_dcode']) . $d['user_phone'];
+            $this->sendSms($tpl, $phone, $vars, $langId);
+        }
+
+        /* Send Notification To Buyer about Bank Transfer transaction status.  */
+        $msg = Labels::getLabel('MSG_ORDER_#{ORDER-ID}_TXN._HAS_BEEN_{STATUS}', $langId);
+        $msg = CommonHelper::replaceStringData($msg, $vars);
+        $notificationObj = new Notifications();
+        $notificationDataArr = array(
+            'unotification_user_id' => $d["order_user_id"],
+            'unotification_body' => $msg,
+            'unotification_type' => 'BANK_TRANSFER_ORDER_PAYMENT_APPROVAL',
+            'unotification_data' => json_encode(array('orderId' => $d['order_id'])),
+        );
+        if (!$notificationObj->addNotification($notificationDataArr)) {
+            $this->error = $notificationObj->getError();
+            return false;
+        }
+        /* Send Notification To Buyer about Bank Transfer transaction status.  */
         return true;
     }
 }

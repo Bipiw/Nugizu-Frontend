@@ -13,7 +13,7 @@
 @import "layout/footer";
 
 //components
-@import "components/site-demo";
+// @import "components/site-demo";
 @import "components/main-search";
 @import "components/carousels";
 @import "components/accordion";
@@ -102,6 +102,8 @@
 @import "components/alert";
 @import "components/misc";
 @import "components/system-messages";
+@import "components/requestquote";
+@import "components/select2";
 
 //vendors
 //@import "vendors/animate";
@@ -118,6 +120,7 @@
 //@import "vendors/tagify";
 @import "vendors/intlTelInput.min";
 @import "vendors/nouislider.min";
+@import "vendors/select2/core";
 
 //pages
 @import "pages/offline";

@@ -65,7 +65,8 @@
                         $td->appendElement('span', array('class' => 'badge badge-inline ' . $activeInactiveClassArr[$row[$key]]), $activeInactiveArr[$row[$key]] . '<br>', true);
                         break;
                     case 'product_model':
-                        $td->appendElement('plaintext', array(), $row[$key], true);
+                        $lbl = !empty($row[$key]) ? $row[$key] : Labels::getLabel('LBL_N/A', $siteLangId);
+                        $td->appendElement('plaintext', array(), $lbl, true);
                         break;
                     case 'product_shipped_by':
                         $str = Labels::getLabel('LBL_N/A', $siteLangId);
@@ -105,7 +106,7 @@
                                 );
                             }
 
-                            if ($available) {
+                            if ($available && 1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
                                 $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement(
                                     'a',
@@ -174,6 +175,22 @@
                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
                                     </use>
                                 </svg>',
+                                true
+                            );
+                        }
+
+                        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                            $li = $ul->appendElement("li");
+                            $li->appendElement(
+                                'a',
+                                array('href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_PRODUCT_MISSING_INFO', $siteLangId), "onclick" => "productMissingInfo(" . $row['selprod_id'] . ")"),
+                                '<i class="icn">
+                                    <svg class="svg" width="18" height="18">
+                                        <use
+                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#warning">
+                                        </use>
+                                    </svg>
+                                </i>',
                                 true
                             );
                         }

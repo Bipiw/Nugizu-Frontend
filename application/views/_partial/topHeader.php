@@ -106,13 +106,16 @@
                                     <span class="cart-qty">
                                         <?php
                                             $cartObj = new Cart();
-                                            echo (Cart::CART_MAX_DISPLAY_QTY < $cartObj->countProducts()) ? Cart::CART_MAX_DISPLAY_QTY . '+' : $cartObj->countProducts(); ?>
-                                    </span>
-                                    <span class="txt">
-                                        <?php echo Labels::getLabel("LBL_MY_BAG", $siteLangId); ?>
-                                    </span>
-                                </button>
-                            </li>
+                                            $qty = (Cart::CART_MAX_DISPLAY_QTY < $cartObj->countProducts()) ? Cart::CART_MAX_DISPLAY_QTY . '+' : $cartObj->countProducts();
+                                            $qty = FatUtility::int($qty) - (isset($_SESSION['offer_checkout']) ? 1 : 0);
+                                            echo (0 > $qty ? 0 : $qty);
+                                            ?>
+                                        </span>
+                                        <span class="txt">
+                                            <?php echo Labels::getLabel("LBL_MY_BAG", $siteLangId); ?>
+                                        </span>
+                                    </button>
+                                </li>
                             <?php }
 
                             if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VAR_STRING, '') && UserAuthentication::getLoggedUserId(true) > 0) {
@@ -151,7 +154,6 @@
                             </svg>
                         </button>
                     </div>
-
                 </div>
             </div>
         </div>

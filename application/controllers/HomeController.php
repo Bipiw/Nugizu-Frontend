@@ -78,8 +78,7 @@ class HomeController extends MyAppController
             $displayProductNotAvailableLable = true;
         }
 
-        $this->_template->addJs('js/slick.min.js');
-        $this->_template->addJs('js/slick-carousels.js');
+        $this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);
         $geoAddress = Address::getYkGeoData();
         $cacheKey = $this->siteLangId . '-' . CommonHelper::getCurrencyId() . '-' . serialize($geoAddress);
         $cacheKey .= FatApp::getConfig('LAST_FAV_MARK_TIME', FatUtility::VAR_INT, 0);
@@ -128,6 +127,7 @@ class HomeController extends MyAppController
                     }
                     break;
                 case Collections::TYPE_PRODUCT_LAYOUT1:
+                case Collections::TYPE_PRODUCT_LAYOUT6:
                     $homePageProdLayout1 = CacheHelper::get('homePageProdLayout1' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
                     if (!$homePageProdLayout1) {
                         $tpl = new FatTemplate('', '');
@@ -213,6 +213,7 @@ class HomeController extends MyAppController
                     $collectionTemplates[$collection['collection_id']]['html'] = $homePageCatLayout3;
                     break;
                 case Collections::TYPE_CATEGORY_LAYOUT4:
+                case Collections::TYPE_CATEGORY_LAYOUT8:
                     $homePageCatLayout4 = CacheHelper::get('homePageCatLayout4' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
                     if (!$homePageCatLayout4) {
                         $tpl = new FatTemplate('', '');
@@ -223,6 +224,18 @@ class HomeController extends MyAppController
                         CacheHelper::create('homePageCatLayout4' . $collection['collection_id'] . $cacheKey, $homePageCatLayout4, CacheHelper::TYPE_COLLECTIONS);
                     }
                     $collectionTemplates[$collection['collection_id']]['html'] = $homePageCatLayout4;
+                    break;
+                case Collections::TYPE_CATEGORY_LAYOUT7:
+                    $homePageCatLayout7 = CacheHelper::get('homePageCatLayout7' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
+                    if (!$homePageCatLayout7) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('collection', $collection);
+                        $tpl->set('`displayProductNotAvailableLable`', $displayProductNotAvailableLable);
+                        $homePageCatLayout7 = $tpl->render(false, false, '_partial/collection/category-layout-7.php', true, true);
+                        CacheHelper::create('homePageCatLayout7' . $collection['collection_id'] . $cacheKey, $homePageCatLayout7, CacheHelper::TYPE_COLLECTIONS);
+                    }
+                    $collectionTemplates[$collection['collection_id']]['html'] = $homePageCatLayout7;
                     break;
                 case Collections::TYPE_SHOP_LAYOUT1:
                     $homePageShopLayout1 = CacheHelper::get('homePageShopLayout1' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
@@ -292,17 +305,23 @@ class HomeController extends MyAppController
                     $collectionTemplates[$collection['collection_id']]['html'] = $homePageFaqLayout1;
                     break;
                 case Collections::TYPE_TESTIMONIAL_LAYOUT1:
+                case Collections::TYPE_TESTIMONIAL_LAYOUT2:
                     $homePageTestimonialLayout1 = CacheHelper::get('homePageTestimonialLayout1' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
                     if (!$homePageTestimonialLayout1) {
                         $tpl = new FatTemplate('', '');
                         $tpl->set('siteLangId', $this->siteLangId);
                         $tpl->set('collection', $collection);
-                        $homePageTestimonialLayout1 = $tpl->render(false, false, '_partial/collection/testimonial-layout-1.php', true, true);
+                        $viewFile = '_partial/collection/testimonial-layout-1.php';
+                        if (Collections::TYPE_TESTIMONIAL_LAYOUT2 == $collection['collection_layout_type']) {
+                            $viewFile = '_partial/collection/testimonial-layout-2.php';
+                        }
+                        $homePageTestimonialLayout1 = $tpl->render(false, false, $viewFile, true, true);
                         CacheHelper::create('homePageTestimonialLayout1' . $collection['collection_id'] . $cacheKey, $homePageTestimonialLayout1, CacheHelper::TYPE_COLLECTIONS);
                     }
                     $collectionTemplates[$collection['collection_id']]['html'] = $homePageTestimonialLayout1;
                     break;
                 case Collections::TYPE_CONTENT_BLOCK_LAYOUT1:
+                case Collections::TYPE_CONTENT_BLOCK_LAYOUT2:
                     $homePageContentBlockLayout1 = CacheHelper::get('homePageContentBlockLayout1' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
                     if (!$homePageContentBlockLayout1) {
                         $tpl = new FatTemplate('', '');
@@ -354,7 +373,7 @@ class HomeController extends MyAppController
         } */
 
         $productSrchObj->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
-        $productSrchObj->addMultipleFields(array('product_id', 'selprod_id', 'IFNULL(product_name, product_identifier) as product_name', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'product_updated_on', 'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'theprice', 'selprod_price', 'selprod_stock', 'selprod_condition', 'prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'selprod_sold_count', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'shop_id', 'selprod_min_order_qty'));
+        $productSrchObj->addMultipleFields(array('product_id', 'selprod_id', 'IFNULL(product_name, product_identifier) as product_name','prodcat_code', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'product_updated_on', 'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'theprice', 'selprod_price', 'selprod_stock', 'selprod_condition', 'prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'selprod_sold_count', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'shop_id', 'selprod_min_order_qty', 'selprod_cart_type'));
         return $productSrchObj;
     }
 
@@ -452,37 +471,6 @@ class HomeController extends MyAppController
         $this->set('redirectUrl', $redirectUrl);
         $this->_template->render(false, false, 'json-success.php');
     }
-
-    /*  public function setAppData()
-    {
-        if (false === MOBILE_APP_API_CALL) {
-            LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
-        }
-        $values = [];
-
-        $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, FatApp::getConfig('CONF_DEFAULT_SITE_LANG', FatUtility::VAR_INT, 1));
-        if (0 < $langId) {
-            $languages = Language::getAllNames();
-            if (array_key_exists($langId, $languages)) {
-                $values['uauth_lang_id'] = $langId;
-            }
-        }
-
-        $currencyId = FatApp::getPostedData('currencyId', FatUtility::VAR_INT, FatApp::getConfig('CONF_CURRENCY', FatUtility::VAR_INT, 1));
-        if (0 < $currencyId) {
-            $currencies = Currency::getCurrencyAssoc($this->siteLangId);
-            if (array_key_exists($currencyId, $currencies)) {
-                $values['uauth_currency_id'] = $currencyId;
-            }
-        }
-
-        $where = array('smt' => 'uauth_token = ?', 'vals' => [$this->appToken]);
-        if (FatApp::getDb()->updateFromArray(UserAuthentication::DB_TBL_USER_AUTH, $values, $where)) {
-            LibHelper::dieJsonSuccess(Labels::getLabel('MSG_UPDATED_SUCCESSFULLY', $this->siteLangId));
-        }
-        LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
-    } */
-
 
     /**
      * currencies : Used for APPs
@@ -697,7 +685,7 @@ class HomeController extends MyAppController
 
         $productCatSrchObj = ProductCategory::getSearchObject(false, $langId);
         $productCatSrchObj->addOrder('m.prodcat_active', 'DESC');
-        $productCatSrchObj->addMultipleFields(array('prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'prodcat_description'));
+        $productCatSrchObj->addMultipleFields(array('prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'prodcat_description','prodcat_code'));
 
         $collectionObj = new CollectionSearch();
         $collectionObj->joinCollectionRecords();
@@ -911,7 +899,7 @@ class HomeController extends MyAppController
                     /* ] */
                     $collections[$ind] = $collection;
                     $counter = 0;
-                    if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT2, Collections::TYPE_CATEGORY_LAYOUT3, Collections::TYPE_CATEGORY_LAYOUT5, Collections::TYPE_CATEGORY_LAYOUT6])) {
+                    if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT2, Collections::TYPE_CATEGORY_LAYOUT3, Collections::TYPE_CATEGORY_LAYOUT5, Collections::TYPE_CATEGORY_LAYOUT6, Collections::TYPE_CATEGORY_LAYOUT7])) {
                         while ($catData = $db->fetch($rs)) {
                             if (true === MOBILE_APP_API_CALL) {
                                 $imgUpdatedOn = ProductCategory::getAttributesById($catData['prodcat_id'], 'prodcat_updated_on');
@@ -926,18 +914,20 @@ class HomeController extends MyAppController
 
                                 $collections[$ind]['categories'][$counter] = $catData;
                             } else {
-                                /* fetch Sub-Categories[ */
-                                $subCategorySrch = clone $productCatSrchObj;
-                                $subCategorySrch->doNotCalculateRecords();
-                                //$subCategorySrch->joinTable('(' . $tempObj->getQuery() . ')', 'INNER JOIN', 'prodcat_id = ctr.ctr_record_id', 'ctr');
-                                //$subCategorySrch->addCondition('prodcat_id', '=', $catData['prodcat_id']);
-                                $subCategorySrch->addCondition('prodcat_parent', '=', $catData['prodcat_id']);
-                                $subCategorySrch->addCondition('prodcat_deleted', '=', applicationConstants::NO);
-                                //$subCategorySrch->addOrder('ctr.ctr_record_id', 'ASC');
-                                $subCategorySrch->setPageSize(5);
-                                $subCatRs = $subCategorySrch->getResultSet();
-                                $subCategories = $db->fetchAll($subCatRs, 'prodcat_id');
-
+                                $subCategories = [];
+                                if (Collections::TYPE_CATEGORY_LAYOUT7 != $collection['collection_layout_type']) {
+                                    /* fetch Sub-Categories[ */
+                                    $subCategorySrch = clone $productCatSrchObj;
+                                    $subCategorySrch->doNotCalculateRecords();
+                                    //$subCategorySrch->joinTable('(' . $tempObj->getQuery() . ')', 'INNER JOIN', 'prodcat_id = ctr.ctr_record_id', 'ctr');
+                                    //$subCategorySrch->addCondition('prodcat_id', '=', $catData['prodcat_id']);
+                                    $subCategorySrch->addCondition('prodcat_parent', '=', $catData['prodcat_id']);
+                                    $subCategorySrch->addCondition('prodcat_deleted', '=', applicationConstants::NO);
+                                    //$subCategorySrch->addOrder('ctr.ctr_record_id', 'ASC');
+                                    $subCategorySrch->setPageSize(5);
+                                    $subCatRs = $subCategorySrch->getResultSet();
+                                    $subCategories = $db->fetchAll($subCatRs, 'prodcat_id');
+                                }
                                 $collections[$ind]['categories'][$catData['prodcat_id']] = $catData;
                                 $collections[$ind]['categories'][$catData['prodcat_id']]['subCategories'] = $subCategories;
 
@@ -957,7 +947,7 @@ class HomeController extends MyAppController
                             /* ] */
                             $counter++;
                         }
-                    } else if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT1, Collections::TYPE_CATEGORY_LAYOUT4])) {
+                    } else if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT1, Collections::TYPE_CATEGORY_LAYOUT4, Collections::TYPE_CATEGORY_LAYOUT8])) {
                         while ($catData = $db->fetch($rs)) {
                             /* fetch Product data[ */
                             $productShopSrchTempObj = $this->getProductSearchObj($loggedUserId, ['categoryIds' => [$catData['prodcat_id']]]);
@@ -965,7 +955,13 @@ class HomeController extends MyAppController
                             $productShopSrchTempObj->addCondition('prodcat_id', '=', $catData['prodcat_id']);
                             //$productShopSrchTempObj->addOrder('in_stock', 'DESC');
                             $productShopSrchTempObj->addGroupBy('selprod_product_id');
-                            $limit = ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT1) ? Collections::LIMIT_CATEGORY_LAYOUT1_PRODUCT : Collections::LIMIT_CATEGORY_LAYOUT4;
+
+                            $limit = Collections::LIMIT_CATEGORY_LAYOUT4;
+                            if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT1) {
+                                $limit = Collections::LIMIT_CATEGORY_LAYOUT1_PRODUCT;
+                            } else if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT8) {
+                                $limit = Collections::LIMIT_CATEGORY_LAYOUT5;
+                            }
                             $productShopSrchTempObj->setPageSize($limit);
                             if (CommonHelper::demoUrl(true)) {
                                 $productShopSrchTempObj->addOrder('product_featured', 'DESC');
@@ -1370,8 +1366,8 @@ class HomeController extends MyAppController
                     break;
 
                 case Collections::COLLECTION_TYPE_REVIEWS:
-                    $collections[$i] = $collection;
-                    $collections[$i]['pendingForReviews'] = array();
+                    $collections[$ind] = $collection;
+                    $collections[$ind]['pendingForReviews'] = array();
                     $loggedUserId = UserAuthentication::getLoggedUserId(true);
                     if (0 < $loggedUserId && (FatApp::getConfig('CONF_ALLOW_REVIEWS', FatUtility::VAR_INT, 0))) {
                         $pendingForReviews = OrderProduct::pendingForReviews($loggedUserId, $this->siteLangId);
@@ -1383,9 +1379,12 @@ class HomeController extends MyAppController
                                 }
                                 $orderProduct['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($orderProduct['selprod_product_id'], ImageDimension::VIEW_THUMB, $orderProduct['op_selprod_id'], 0, $this->siteLangId));
                             }
-                            $collections[$i]['pendingForReviews'] = $pendingForReviews;
+                            $collections[$ind]['pendingForReviews'] = $pendingForReviews;
                         }
                     }
+                    break;
+                case Collections::COLLECTION_TYPE_CONTENT_BLOCK:
+                    $collections[$ind] = $collection;
                     break;
             }
             $i++;

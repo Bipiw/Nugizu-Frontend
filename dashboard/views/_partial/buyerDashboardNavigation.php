@@ -58,6 +58,11 @@ $action = strtolower($action); ?>
                         class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_Return_Requests", $siteLangId); ?></span>
                 </a>
             </li>
+            <li class="menu-sub-item navItemJs">
+                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && (($controller == 'requestforquotes' && $action == 'index') || ($controller == 'rfqoffers' && $action == 'listing'))) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_REQUEST_FOR_QUOTES", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('RequestForQuotes', '', [], CONF_WEBROOT_DASHBOARD); ?>">
+                    <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_REQUEST_FOR_QUOTES", $siteLangId); ?></span>
+                </a>
+            </li>
         </ul>
     </li>
     <?php if (User::canViewBuyerTab()) { ?>

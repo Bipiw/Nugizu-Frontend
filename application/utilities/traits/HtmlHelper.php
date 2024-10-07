@@ -1,6 +1,12 @@
 <?php
 class HtmlHelper
 {
+    public const SUCCESS = 1;
+    public const WARNING = 2;
+    public const DANGER = 3;
+    public const PRIMARY = 4;
+    public const INFO = 5;
+
     public static function addButtonHtml(string $lbl, string $type = 'button', $name = '', $class = '', $onclick = ''): string
     {
         $name = (!empty($name) ? 'name="' . $name . '"' : '');
@@ -20,7 +26,6 @@ class HtmlHelper
         $lbl = empty($lbl) ? Labels::getLabel('FRM_CLEAR', CommonHelper::getLangId()) : $lbl;
         $frm->addHtml('', 'btn_clear', self::addButtonHtml($lbl, 'button', 'btn_clear', $btnClass, 'clearSearch()'));
     }
-
 
     public static function formatFormFields(Form &$frm, $col = 12)
     {
@@ -402,20 +407,44 @@ class HtmlHelper
     public static function formatDateTime(string $dateTime, bool $showTime = false, bool $usetimezone = false, string $timezone = '')
     {
         if ('0000-00-00 00:00:00' == $dateTime || '0000-00-00' == $dateTime) {
-            return '<p class="date">0000-00-00</p>';
+            return '<date class="date">0000-00-00</date>';
         }
         $timezone = FatApp::getConfig('CONF_TIMEZONE', FatUtility::VAR_STRING, date_default_timezone_get());
         $timeFormat = FatApp::getConfig('CONF_DATE_FORMAT_TIME', FatUtility::VAR_STRING, 'H:i');
         $formattedDT = FatDate::format($dateTime, $showTime, $usetimezone, $timezone);
 
         if (false === $showTime) {
-            return '<p class="date">' . $formattedDT . '</p>';
+            return '<date class="date">' . $formattedDT . '</date>';
         }
 
         $time = date($timeFormat, strtotime($dateTime));
         $date = FatDate::format($dateTime, false, $usetimezone, $timezone);
         return '<p class="date">' . $date . '
-                    <time>' . $time . '</time>
+                    <time datetime="' . $dateTime . '">' . $time . '</time>
                 </p>';
+    }
+
+    public static function getStatusHtml(int $status, string $msg): string
+    {
+        switch ($status) {
+            case self::SUCCESS:
+                return '<span class="badge badge-success">' . $msg . '</span>';
+                break;
+            case self::WARNING:
+                return '<span class="badge badge-warning">' . $msg . '</span>';
+                break;
+            case self::DANGER:
+                return '<span class="badge badge-danger">' . $msg . '</span>';
+                break;
+            case self::PRIMARY:
+                return '<span class="badge badge-primary">' . $msg . '</span>';
+                break;
+            case self::INFO:
+                return '<span class="badge badge-info">' . $msg . '</span>';
+                break;
+            default:
+                return '<span class="badge badge-info">' . $msg . '</span>';
+                break;
+        }
     }
 }

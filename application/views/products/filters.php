@@ -46,7 +46,6 @@ if (isset($prodcat_code)) {
 <?php
 } ?>
 
-
 <?php if (isset($brandsArr) && count($brandsArr) > 1) {
     $brandsCheckedArr = (isset($brandsCheckedArr) && !empty($brandsCheckedArr)) ? $brandsCheckedArr : array(); ?>
     <div class="sidebar-widget">

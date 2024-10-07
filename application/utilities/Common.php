@@ -11,27 +11,17 @@ class Common
         $cartObj = new Cart();
         $cartObj->invalidateCheckoutType();
         $siteLangId = CommonHelper::getLangId();
-
-        /*
-        $loggedUserId = 0;
-        if (UserAuthentication::isUserLogged()) {
-            $loggedUserId = UserAuthentication::getLoggedUserId();
-        }       
-
-        $wislistPSrchObj = new UserWishListProductSearch();
-        $wislistPSrchObj->joinWishLists();
-        $wislistPSrchObj->doNotLimitRecords();
-        $wislistPSrchObj->addCondition('uwlist_user_id', '=', $loggedUserId);
-        $wislistPSrchObj->addGroupBy('uwlp_selprod_id');
-        $wislistPSrchObj->addMultipleFields(array('uwlp_uwlist_id'));
-        $rs = $wislistPSrchObj->getResultSet();
-        $totalWishListItems = $wislistPSrchObj->recordCount();
-        */
+        
         if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
             $cartObj->excludeTax();
         }
         $cartObj->validateDeliveryType(false);
-        $productsArr = $cartObj->getProducts($siteLangId, false);
+        
+        // $cartObj->excludeOfferCheckoutItems();
+        $rfqOnlyProdCount = $cartObj->countRfqOnlyProducts();
+        $prodCount = $cartObj->countProducts();
+        $cartType = $rfqOnlyProdCount == $prodCount ? SellerProduct::CART_TYPE_CART_ONLY : SellerProduct::CART_TYPE_RFQ_ONLY;
+        $productsArr = $cartObj->getProducts($siteLangId, true, $cartType);
         $cartSummary = $cartObj->getCartFinancialSummary($siteLangId);
 
         $saveForLaterProducts = [];
@@ -42,7 +32,6 @@ class Common
         $template->set('siteLangId', $siteLangId);
         $template->set('products', $productsArr);
         $template->set('cartSummary', $cartSummary);
-        //$template->set('totalWishListItems', $totalWishListItems);
         $template->set('totalCartItems', $cartObj->countProducts());
     }
 

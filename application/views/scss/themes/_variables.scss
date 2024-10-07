@@ -1,13 +1,13 @@
 :root {
-  // --brand-color: #0795e6;
-  // --brand-color-inverse: #ffffff;
-  // --brand-color-alpha: 7, 149, 230;
+	// --brand-color: #0795e6;
+	// --brand-color-inverse: #ffffff;
+	// --brand-color-alpha: 7, 149, 230;
 
-  // --secondary-color: #0795e6;
-  // --secondary-color-inverse: #ffffff;
-  // --secondary-color-alpha: 7, 149, 230;
-  --bs-gutter-x: 1rem;
-  --bs-gutter-y: 1rem;
+	// --secondary-color: #0795e6;
+	// --secondary-color-inverse: #ffffff;
+	// --secondary-color-alpha: 7, 149, 230;
+	--bs-gutter-x: 1rem;
+	--bs-gutter-y: 1rem;
 }
 
 //default colors
@@ -46,6 +46,7 @@ $txt-black: rgba(0, 0, 0, 1);
 $txt-body: rgba(0, 0, 0, 0.97);
 $txt-gray: rgba(0, 0, 0, 0.77);
 $text-muted: #888888 !default;
+$text-secondary: #696969;
 
 //Font weight
 $font-weight-light: 300;
@@ -61,6 +62,7 @@ $border-color: #dee2e6;
 $border-black: solid 1px #000;
 $border-light: solid 1px lighten($border-color, 5);
 $border-transparent: solid 1px transparent;
+$focus-outline: 1px solid #888;
 
 //outline
 $outline: solid 1px $border-color;
@@ -92,16 +94,17 @@ $shadow6: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow8: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
 $shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-  rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+	rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 $shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
-  rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
-  rgba(0, 0, 0, 0.09) 0px -3px 5px;
+	rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
+	rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
 //radius
 $card-radius: 4px;
 $common-radius: 4px;
 $radius: 4px;
+$radius4: 4px;
 $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
@@ -135,255 +138,255 @@ $avatar-ratio: 1/1 !default;
 
 //Bg brand
 @mixin bg-brand {
-  background-color: $brand-color;
-  color: $brand-color-inverse;
+	background-color: $brand-color;
+	color: $brand-color-inverse;
 }
 
 @mixin bg-brand-light {
-  background-color: $bg-brand-light;
-  color: #000;
+	background-color: $bg-brand-light;
+	color: #000;
 }
 
 @mixin bg-secondary {
-  background-color: $secondary-color;
-  color: $secondary-color-inverse;
+	background-color: $secondary-color;
+	color: $secondary-color-inverse;
 }
 
 @mixin bg-third {
-  background-color: $third-color;
-  color: $third-color-inverse;
+	background-color: $third-color;
+	color: $third-color-inverse;
 }
 
 @mixin bg-white {
-  background-color: #fff;
-  color: #000;
+	background-color: #fff;
+	color: #000;
 }
 
 @mixin bg-black {
-  background-color: #000;
-  color: #fff;
+	background-color: #000;
+	color: #fff;
 }
 
 @mixin bg-gray {
-  background-color: $bg-gray;
-  color: $txt-black;
+	background-color: $bg-gray;
+	color: $txt-black;
 }
 
 @mixin bg-gray-dark {
-  background-color: $bg-gray;
-  color: $txt-body;
+	background-color: $bg-gray;
+	color: $txt-body;
 }
 
 //blur
 @mixin bg-blur-white {
-  background-color: rgba(255, 255, 255, 0.93);
-  color: #000;
-  backdrop-filter: blur(10px);
+	background-color: rgba(255, 255, 255, 0.93);
+	color: #000;
+	backdrop-filter: blur(10px);
 }
 
 @mixin bg-blur-black {
-  background-color: rgba(0, 0, 0, 0.75);
-  color: #fff;
-  backdrop-filter: blur(10px);
+	background-color: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	backdrop-filter: blur(10px);
 }
 
 //bg messages
 @mixin bg-success {
-  background-color: lighten($color: #1dc9b7, $amount: 45);
-  color: darken($color: #1dc9b7, $amount: 10);
+	background-color: lighten($color: #1dc9b7, $amount: 45);
+	color: darken($color: #1dc9b7, $amount: 10);
 }
 
 @mixin bg-warning {
-  background-color: lighten($color: #ffb822, $amount: 45);
-  color: darken($color: #ffb822, $amount: 10);
+	background-color: lighten($color: #ffb822, $amount: 45);
+	color: darken($color: #ffb822, $amount: 10);
 }
 
 @mixin bg-info {
-  background-color: lighten($color: #5578eb, $amount: 25);
-  color: darken($color: #5578eb, $amount: 10);
+	background-color: lighten($color: #5578eb, $amount: 25);
+	color: darken($color: #5578eb, $amount: 10);
 }
 
 @mixin bg-danger {
-  background-color: lighten($color: #fd397a, $amount: 35);
-  color: darken($color: #fd397a, $amount: 10);
+	background-color: lighten($color: #fd397a, $amount: 35);
+	color: darken($color: #fd397a, $amount: 10);
 }
 
 //display
 @mixin display($flex, $center, $space-between, $gap) {
-  display: $flex;
-  align-items: $center;
-  justify-content: $space-between;
-  gap: $gap;
+	display: $flex;
+	align-items: $center;
+	justify-content: $space-between;
+	gap: $gap;
 }
 
 @mixin center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 //Push auto
 @mixin push--auto {
-  margin: {
-    left: auto;
-    right: auto;
-  }
+	margin: {
+		left: auto;
+		right: auto;
+	}
 }
 
 //Transitions
 @mixin staggered_transitions($nth: 1, $items: 2, $initial: 0, $step: 0.1) {
-  @for $i from $nth through $items {
-    &:nth-of-type(#{$i}) {
-      animation-delay: #{$initial}s;
-    }
+	@for $i from $nth through $items {
+		&:nth-of-type(#{$i}) {
+			animation-delay: #{$initial}s;
+		}
 
-    $initial: $initial + $step;
-  }
+		$initial: $initial + $step;
+	}
 }
 
 @keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+	0% {
+		opacity: 0;
+		transform: translateY(20px);
+	}
 
-  100% {
-    opacity: 1;
-    transform: translateY(0px);
-  }
+	100% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
 }
 
 //Pseudo
 @mixin pseudo($display: block, $pos: absolute, $content: "") {
-  content: $content;
-  display: $display;
-  position: $pos;
+	content: $content;
+	display: $display;
+	position: $pos;
 }
 
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
-  $padding: unquote(($y / $x) * 100 + "%");
+	$padding: unquote(($y / $x) * 100 + "%");
 
-  @if $pseudo {
-    &:before {
-      @include pseudo($pos: relative);
-      width: 100%;
-      padding-top: $padding;
-    }
-  } @else {
-    padding-top: $padding;
-  }
+	@if $pseudo {
+		&:before {
+			@include pseudo($pos: relative);
+			width: 100%;
+			padding-top: $padding;
+		}
+	}
+
+	@else {
+		padding-top: $padding;
+	}
 }
 
 // img absolute
 @mixin img-absolute {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
 //Truncate
 @mixin truncate($truncation-boundary) {
-  max-width: $truncation-boundary;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+	max-width: $truncation-boundary;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 @mixin placeholder {
-  animation: placeholderShimmer 2s linear;
-  animation-iteration-count: infinite;
-  background-color: #fff;
-  background-image: -webkit-gradient(
-    linear,
-    left top,
-    right top,
-    from(rgba(0, 0, 0, 0.08)),
-    color-stop(15%, rgba(0, 0, 0, 0.15)),
-    color-stop(30%, rgba(0, 0, 0, 0.08))
-  );
-  background-image: -webkit-linear-gradient(
-    left,
-    rgba(0, 0, 0, 0.08) 0,
-    rgba(0, 0, 0, 0.15) 15%,
-    rgba(0, 0, 0, 0.08) 30%
-  );
-  background-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.08) 0,
-    rgba(0, 0, 0, 0.15) 15%,
-    rgba(0, 0, 0, 0.08) 30%
-  );
-  background-size: 1200px 100%;
+	animation: placeholderShimmer 2s linear;
+	animation-iteration-count: infinite;
+	background-color: #fff;
+	background-image: -webkit-gradient(linear,
+			left top,
+			right top,
+			from(rgba(0, 0, 0, 0.08)),
+			color-stop(15%, rgba(0, 0, 0, 0.15)),
+			color-stop(30%, rgba(0, 0, 0, 0.08)));
+	background-image: -webkit-linear-gradient(left,
+			rgba(0, 0, 0, 0.08) 0,
+			rgba(0, 0, 0, 0.15) 15%,
+			rgba(0, 0, 0, 0.08) 30%);
+	background-image: linear-gradient(to right,
+			rgba(0, 0, 0, 0.08) 0,
+			rgba(0, 0, 0, 0.15) 15%,
+			rgba(0, 0, 0, 0.08) 30%);
+	background-size: 1200px 100%;
 }
 
 @-webkit-keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+	0% {
+		background-position: -1200px 0;
+	}
 
-  100% {
-    background-position: 1200px 0;
-  }
+	100% {
+		background-position: 1200px 0;
+	}
 }
 
 @keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+	0% {
+		background-position: -1200px 0;
+	}
 
-  100% {
-    background-position: 1200px 0;
-  }
+	100% {
+		background-position: 1200px 0;
+	}
 }
 
 @mixin underline {
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  transition: background-size 0.2s;
-  text-decoration: none;
-  background-size: 0% 1px;
-  border: none;
-  &:is(:hover, :focus, :active) {
-    color: currentColor;
-    text-decoration: none !important;
-    background-size: 100% 1px;
-  }
-}
-@mixin btn-hover {
-  background-color: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+	text-rendering: optimizeLegibility;
+	transition: color 0.3s ease-in-out;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: 50% 100%;
+	background-repeat: no-repeat;
+	background-color: transparent;
+	transition: background-size 0.2s;
+	text-decoration: none;
+	background-size: 0% 1px;
+	border: none;
 
-  &::after {
-    @include bg-brand;
-    position: absolute;
-    #{$end-direction}: 100%;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    content: "";
-    z-index: -1;
-    transition: all 0.2s ease;
-  }
-  &:is(:hover, :focus, :active, .active) {
-    color: $txt-white;
-    &::after {
-      #{$end-direction}: 0;
-      transition: all 0.2s ease;
-    }
-  }
+	&:is(:hover, :focus, :active) {
+		color: currentColor;
+		text-decoration: none !important;
+		background-size: 100% 1px;
+	}
+}
+
+@mixin btn-hover {
+	background-color: transparent;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	overflow: hidden;
+
+	&::after {
+		@include bg-brand;
+		position: absolute;
+		#{$end-direction}: 100%;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		content: "";
+		z-index: -1;
+		transition: all 0.2s ease;
+	}
+
+	&:is(:hover, :focus, :active, .active) {
+		color: $txt-white;
+
+		&::after {
+			#{$end-direction}: 0;
+			transition: all 0.2s ease;
+		}
+	}
 }

@@ -1700,11 +1700,11 @@ class SellerController extends SellerBaseController
     {
         $this->userPrivilege->canViewProducts(UserAuthentication::getLoggedUserId());
 
-        if (!$this->isShopActive($this->userParentId, 0, true)) {
+        if (!$this->isShopActive($this->userParentId)) {
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'shop'));
         }
         if (!UserPrivilege::isUserHasValidSubsription($this->userParentId)) {
-            Message::addInfo(Labels::getLabel("MSG_Please_buy_subscription", $this->siteLangId));
+            Message::addErrorMessage(Labels::getLabel("MSG_Please_buy_subscription", $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
         }
 
@@ -1725,7 +1725,7 @@ class SellerController extends SellerBaseController
     {
 
         $this->userPrivilege->canViewProducts(UserAuthentication::getLoggedUserId());
-        if (!$this->isShopActive($this->userParentId, 0, true)) {
+        if (!$this->isShopActive($this->userParentId)) {
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'shop'));
         }
 
@@ -1747,7 +1747,7 @@ class SellerController extends SellerBaseController
     public function requestedCatalog()
     {
         $this->userPrivilege->canEditProducts(UserAuthentication::getLoggedUserId());
-        if (!$this->isShopActive($this->userParentId, 0, true)) {
+        if (!$this->isShopActive($this->userParentId)) {
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'shop'));
         }
         if (!User::canRequestProduct()) {
@@ -2124,6 +2124,13 @@ class SellerController extends SellerBaseController
         $srch->joinProductShippedBySeller($this->userParentId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
         $srch->joinTable(UpcCode::DB_TBL, 'LEFT OUTER JOIN', 'upc_product_id = product_id', 'upc');
+
+
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            $srch->joinTable(SellerProduct::DB_TBL, 'LEFT JOIN', 'selprod_product_id = product_id', 'sp');
+            $srch->addGroupBy('selprod_product_id');
+            $srch->addFld('selprod_id');
+        }
 
         $srch->addDirectCondition(
             '((CASE
@@ -2970,6 +2977,7 @@ class SellerController extends SellerBaseController
         if (!$shopObj->save()) {
             FatUtility::dieJsonError($shopObj->getError());
         }
+
         $shop_id = $shopObj->getMainTableRecordId();
         $user = new User($userId);
         $user->updateShopValidUser();
@@ -4009,22 +4017,6 @@ class SellerController extends SellerBaseController
         }
         return $frm;
     }
-
-    private function isShopActive($userId, $shopId = 0, $returnResult = false)
-    {
-        $shop = new Shop($shopId, $userId);
-        if (false == $returnResult) {
-            return $shop->isActive();
-        }
-
-        if ($shop->isActive()) {
-            return $shop->getData();
-        }
-
-        return false;
-        //return Shop::isShopActive($userId, $shopId, $returnResult);
-    }
-
     private function getShopInfoForm($shopUserId, $shop_id = 0)
     {
         $frm = new Form('frmShop');
@@ -4126,6 +4118,16 @@ class SellerController extends SellerBaseController
             HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_MANUAL_SHIPPING_RATES_WERE_CONSIDERED_FOR_SELLER_SHIPPING.", $this->siteLangId));
             $fld->developerTags['noCaptionTag'] = false;
         }
+
+        if (
+            0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) &&
+            RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0) &&
+            applicationConstants::NO == FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)
+        ) {
+            $fld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_RFQ_MODULE", $this->siteLangId), 'shop_rfq_enabled', 1, array(), false, 0);
+            HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_ENABLING_THIS,_MAKES_PRODUCTS_AVAILABLE_FOR_RFQ.', $this->siteLangId));
+        }
+
         $fld = $frm->addTextarea(Labels::getLabel("FRM_GOVERNMENT_INFORMATION_ON_INVOICES", $this->siteLangId), 'shop_invoice_codes');
         $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_INFORMATION_MANDATED_BY_THE_GOVERNMENT_ON_INVOICES.", $this->siteLangId) . "</span>";
 
@@ -4854,6 +4856,7 @@ class SellerController extends SellerBaseController
     {
         /* Type is used when we called this form for custom catalog request with selprod data */
 
+        $shopDetails = Shop::getAttributesByUserId($this->userParentId, null, false);
         $defaultProductCond = '';
         $frm = new Form('frmSellerProduct');
 
@@ -4934,8 +4937,16 @@ class SellerController extends SellerBaseController
                 $fld->requirements()->setRequired();
             }
         }
+
+        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+            if (0 < $shopDetails['shop_rfq_enabled']) {
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array(), '');
+                $fld->requirements()->setRequired();
+            }
+        }
+
         $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly'))->requirements()->setRequired();
-        $frm->addSelectBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::getYesNoArr($this->siteLangId), applicationConstants::YES, array(), '');
+        $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::YES, [], true, applicationConstants::NO);
 
         $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
 
@@ -4997,7 +5008,6 @@ class SellerController extends SellerBaseController
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
 
-            $shopDetails = Shop::getAttributesByUserId($this->userParentId, null, false);
             $address = new Address(0, $this->siteLangId);
             $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
 
