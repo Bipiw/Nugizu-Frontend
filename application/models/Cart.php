@@ -607,7 +607,8 @@ class Cart extends FatModel
 
                     if (
                         Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
-                        ($deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
+                        (
+                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
                         ) &&
                         $this->validateDeliveryType
