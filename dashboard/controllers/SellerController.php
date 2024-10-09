@@ -645,6 +645,15 @@ class SellerController extends SellerBaseController
             $this->siteLangId
         );
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
+
+
+        $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('optosu.optsu_op_id', '=', $op_id);
+        $shippingUser = (array) FatApp::getDb()->fetch($srch->getResultSet());
+        $this->set('shippingUser', $shippingUser);
+        
         $this->set('canDownload', $canDownload);
         $this->set('arr', [$orderDetail]);
         $this->set('unitTypeArray', ShippingPackage::getUnitTypes($this->siteLangId));
