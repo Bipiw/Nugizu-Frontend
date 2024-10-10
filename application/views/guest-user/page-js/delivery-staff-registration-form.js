@@ -14,7 +14,7 @@
     };
 
     addDocument = function (ob) {
-        $('<div class="row gx-2"><div class="col-md-9"><div class="field-set"><div class="field-wraper"><div class="field_cover"><input class="document_upload documentUploadJs" data-field-caption="Upload Documents" data-fatreq="{&quot;required&quot;:true}" type="file" name="user_documents_upload[]" value=""></div></div></div></div><div class="col-md-3"><div class="field-set"><div class="field-wraper"><div class="field_cover"><a href="javascript:void(0)" class="remove_document btn btn-outline-brand"><svg class="svg" width="16" height="16"><use xlink:href="/images/retina/sprite.svg#minus"></use></svg></a></div></div></div></div></div>').insertAfter($(ob).closest('.row'));
+        $('<div class="row gx-2"><div class="col-md-9"><div class="field-set"><div class="field-wraper"><div class="field_cover"><input class="document_upload documentUploadJs" data-field-caption="Upload Documents" data-fatreq="{&quot;required&quot;:true}" type="file" name="user_documents_upload[]" value=""></div></div></div></div><div class="col-md-3"><div class="field-set"><div class="field-wraper"><div class="field_cover"><a href="javascript:void(0)" class="removeDocumentJs btn btn-outline-brand"><svg class="svg" width="16" height="16"><use xlink:href="/images/retina/sprite.svg#minus"></use></svg></a></div></div></div></div></div>').insertAfter($(ob).closest('.row'));
     }
     registerDeliveryStaff = function (frm) {
         if (!$(frm).validate()) return;
@@ -82,8 +82,7 @@
 })();
 
 $(document).ready(function () {
-    bindTagify();
-    $('body').on('click', '.remove_document', function () {
+    $('body').on('click', '.removeDocumentJs', function () {
         $(this).closest('.row').remove();
     });
 

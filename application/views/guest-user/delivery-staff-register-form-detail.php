@@ -319,29 +319,31 @@ echo '</form>' . $frm->getExternalJS(); ?>
     getCountryStates($('.addrCountryJs').val(), 0, '#user_state_id');
 
     <?php if (null != $dlvZipCode) { ?>
-        getItem = function (e) {
-        e.stopPropagation();
-        var keyword = e.detail.value;
-        fcom.ajax(fcom.makeUrl('GuestUser', 'getZipCode'), {
-            keyword: keyword
-        }, function (t) {
-            e.detail.tagify.settings.whitelist = JSON.parse(t);
-            e.detail.tagify.loading(false).dropdown.show.call(tagify, keyword);
-        });
-    }
-    
-    bindTagify = function () {
-        var input = document.querySelectorAll('.tagifyJs');
-        input.forEach(function (element) {
-            tagify = new Tagify(element, {
-                enforceWhitelist: true,
-                whitelist: [],
-                dropdown: {
-                    position: 'input',
-                    enabled: 0 // show suggestions dropdown after 1 typed character
-                }
-            }).on('input', getItem).on('focus', getItem);
-        });
-    };
+        getItem = function(e) {
+            e.stopPropagation();
+            var keyword = e.detail.value;
+            fcom.ajax(fcom.makeUrl('GuestUser', 'getZipCode'), {
+                keyword: keyword
+            }, function(t) {
+                e.detail.tagify.settings.whitelist = JSON.parse(t);
+                e.detail.tagify.loading(false).dropdown.show.call(tagify, keyword);
+            });
+        }
+
+        bindTagify = function() {
+            var input = document.querySelectorAll('.tagifyJs');
+            input.forEach(function(element) {
+                tagify = new Tagify(element, {
+                    enforceWhitelist: true,
+                    whitelist: [],
+                    dropdown: {
+                        position: 'input',
+                        enabled: 0 // show suggestions dropdown after 1 typed character
+                    }
+                }).on('input', getItem).on('focus', getItem);
+            });
+        };
+
+        bindTagify();
     <?php } ?>
 </script>
