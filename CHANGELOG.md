@@ -117,3 +117,4 @@
     - Bug-085573 - Distance-Based Delivery: The fulfillment type in Delivery options for the instant delivery of products is incorrect on the product details page
     - Bug-085581 - Distance-based Delivery: UI issue in the status history section on the order details page at the seller end
     - Bug-085568 - Distance-based delivery: The admin/seller can add the delivery radius value to zero
+    - Bug-085530 - Distance Base delivery: The product is not available for shipping error occurs on the checkout page for seller-added products
