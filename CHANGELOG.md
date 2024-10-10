@@ -120,3 +120,4 @@
     - Bug-085530 - Distance Base delivery: The product is not available for shipping error occurs on the checkout page for seller-added products
     - Bug-087847 - Distance base Delivery>> Nothing happens by clicking on the remove icon on the delivery staff registration page
     - Bug-087845 - <<Distance base Delivery>> Distance unit is not the same on the Settings and shipping profile setup page
+    - Bug-085517 - Distance-based delivery: Issue in the delivery speed field on inventory setup when the ship-by-shop-only setting is off.

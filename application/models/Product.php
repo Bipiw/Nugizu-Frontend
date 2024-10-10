@@ -2340,10 +2340,14 @@ END,   special_price_found ) as special_price_found'
         return true;
     }
 
-    public static function isValidForCheckout(int $shopId, int $shippingAddressId): bool
+    public static function isValidForCheckout(int $deliveryType, int $shopId, int $shippingAddressId): bool
     {
         $distanceBaseShippingEnabled = FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0);
         if (1 > $distanceBaseShippingEnabled) {
+            return true;
+        }
+
+        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
             return true;
         }
 
