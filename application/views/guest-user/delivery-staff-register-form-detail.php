@@ -117,14 +117,20 @@ if (null != $dlvZipCode) {
         </div>
         <div class="col-md-6">
             <div class="field-set">
-                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('password1')->getCaption(); ?></label></div>
+                <div class="caption-wraper">
+                    <label class="field_label">
+                        <?php echo $frm->getField('password1')->getCaption(); ?>
+                        <i title="<?php echo Labels::getLabel('LBL_LEADING_AND_TRAILING_SPACES_ARE_NOT_ALLOWED_&_WILL_BE_REMOVED_AUTOMATICALLY.', $siteLangId); ?>" data-bs-toggle="tooltip">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2" />
+                            </svg>
+                        </i>
+                    </label>
+                </div>
                 <div class="field-wraper">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHtml('password1'); ?>
                     </div>
-                    <span class="form-text text-muted">
-                        <?php echo Labels::getLabel('LBL_NOTE:_LEADING_AND_TRAILING_SPACES_ARE_NOT_ALLOWED_&_WILL_BE_REMOVED_AUTOMATICALLY.', $siteLangId); ?>
-                    </span>
                 </div>
             </div>
         </div>
@@ -202,27 +208,18 @@ if (null != $dlvZipCode) {
         </div>
     </div>
 <?php } ?>
-<div class="row gx-2">
-    <div class="col-md-9">
+<div class="row">
+    <div class="col-md-12">
         <div class="field-set">
             <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_documents_upload[]')->getCaption(); ?></label></div>
             <div class="field-wraper">
-                <div class="field_cover" id="first_document">
+                <div class="field_cover input-group" id="first_document">
                     <?php echo $frm->getFieldHtml('user_documents_upload[]'); ?>
+                    <?php echo $frm->getFieldHtml('add_remove_document'); ?>
                 </div>
                 <span class="form-text text-muted">
                     <?php echo Labels::getLabel('LBL_NOTE:_UPLOAD_YOUR_VEHICLE_REGISTRATION_AND_DRIVING_LICENSE.', $siteLangId); ?>
                 </span>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"></label></div>
-            <div class="field-wraper">
-                <div class="field_cover">
-                    <?php echo $frm->getFieldHtml('add_remove_document'); ?>
-                </div>
             </div>
         </div>
     </div>
