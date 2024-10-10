@@ -490,7 +490,7 @@ class Cart extends FatModel
 
                 $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
                 if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
-                    $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($sellerProductRow['shop_id'], self::getCartShippingAddress());
+                    $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                 }
 
                 $this->basketProducts[$key] = $sellerProductRow;
@@ -707,7 +707,7 @@ class Cart extends FatModel
                     
                     $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
                     if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
-                        $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($sellerProductRow['shop_id'], self::getCartShippingAddress());
+                        $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                     }
 
                     $this->products[$key] = $sellerProductRow;
@@ -1125,7 +1125,7 @@ class Cart extends FatModel
             $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
             $instantDeliveryType = $sellerProductRow['selprod_instant_delivery'];
 
-            if ($sellerProductRow['shop_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            if (0 < $sellerProductRow['shop_ship_by_me'] && $sellerProductRow['shop_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
                 $instantDeliveryType = $sellerProductRow['shop_instant_delivery'];
             }
             

@@ -46,7 +46,7 @@ class ShippingRate extends MyAppModel
             if (0 < $zoneId) {
                 // Add condition to display this option for order level shipping profile with rest of the world.
             }
-            $arr[self::CONDITION_TYPE_DISTANCE] = Labels::getLabel('LBL_DISTANCE_BASED_(miles)', $langId);
+            $arr[self::CONDITION_TYPE_DISTANCE] = Labels::getLabel('LBL_DISTANCE_BASED_(KMS)', $langId);
         }
         return $arr;
     }
