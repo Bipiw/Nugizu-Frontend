@@ -212,6 +212,13 @@ class OrdersController extends SellerBaseController
         $this->order['comments'] = $orderObj->getOrderComments($this->siteLangId, array("order_id" => $this->order['order_id']));
         $this->order['payments'] = $orderObj->getOrderPayments(array("order_id" => $this->order['order_id']));
 
+        $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('optosu.optsu_op_id', '=', $validOpId);
+        $shippingUser = (array) FatApp::getDb()->fetch($srch->getResultSet());
+        $this->set('shippingUser', $shippingUser);
+
         $this->set('validOpId', $validOpId);
         $this->set('unitTypeArray', ShippingPackage::getUnitTypes($this->siteLangId));
         $this->set('shippingApiObj', $shippingApiObj);

@@ -177,3 +177,10 @@
     - Bug-085127 - Global RFQ form, "Invite To" validation workflow
     - Bug-085820 - RFQ >> The product image and the 'By' field should not appear in emails when a global RFQ request is submitted by the buyer or received by the seller
     - Bug-085716 - RFQ >> Previous RFQs are also displayed to the recently registered seller
+    - Bug-085657 - Distance-Based Delivery: The buyer can order instant delivery products with the Pickup fulfillment method
+    - Bug-085610 - Distance Based Delivery: Suggestion: The assign staff button should appear disabled if the delivery user is assigned OR change the label to View assigned staff if assigned
+    - Bug-085573 - Distance-Based Delivery: The fulfillment type in Delivery options for the instant delivery of products is incorrect on the product details page
+    - Bug-085581 - Distance-based Delivery: UI issue in the status history section on the order details page at the seller end
+    - Bug-085568 - Distance-based delivery: The admin/seller can add the delivery radius value to zero
+    - Bug-085530 - Distance Base delivery: The product is not available for shipping error occurs on the checkout page for seller-added products
+    - Bug-087847 - Distance base Delivery>> Nothing happens by clicking on the remove icon on the delivery staff registration page

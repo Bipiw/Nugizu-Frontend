@@ -1587,7 +1587,7 @@ class GuestUserController extends MyAppController
         $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phoneJs'));
 
         $frm->addFileUpload(Labels::getLabel('LBL_DOCUMENTS', $this->siteLangId), 'user_documents_upload[]', array('class' => 'user_documents_upload'));
-        $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-brand" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
+        $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-gray" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
         <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#plus">
         </use></svg></button>');
 

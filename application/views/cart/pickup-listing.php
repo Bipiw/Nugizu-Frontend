@@ -6,6 +6,10 @@ if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
 
 $pickupItems = $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP] ?? [];
 $pickupItemsCount = count($pickupItems);
+if (1 > $pickupItemsCount)  {
+    $pickupItems = $fulfillmentProdArr[Shipping::FULFILMENT_SHIP_AND_PICKUP] ?? [];
+    $pickupItemsCount = count($pickupItems);
+}
 
 $shipItems = $fulfillmentProdArr[Shipping::FULFILMENT_SHIP] ?? [];
 $shipItemsCount = count($shipItems);
@@ -25,7 +29,8 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
             var productData = [];
         </script>
         <ul class="list-cart <?php echo ($pickupItemsCount != $productsCount) ? '' : 'list-cart-page'; ?>">
-            <?php if ($pickupItemsCount != $productsCount) { ?>
+            <?php 
+            if ($pickupItemsCount != $productsCount) { ?>
                 <li class="list-cart-item minus-space">
                     <div class="delivery-info">
                         <svg class="svg" width="20" height="20">
@@ -95,14 +100,15 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                             <div class="block-cart-detail-top">
                                 <div class="product-profile">
                                     <div class="product-profile-data">
-                                        <div class="item__category">
-                                            <a class="stores-link"
-                                                href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
-                                                <span
-                                                    class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'], true); ?></span>
-                                            </a>
-                                        </div>
-                                        <a class="title" href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
+                                        <a class="stores-link" href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
+                                            <span class="text--dark">
+                                                <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
+                                            </span>
+                                        </a>
+
+                                        <a class="title" href="<?php echo $productUrl; ?>">
+                                            <?php echo $productTitle; ?>
+                                        </a>
                                         <div class="options">
                                             <p class="">
                                                 <?php
@@ -112,8 +118,9 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                                             echo ' | ';
                                                         }
                                                         echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
-                                                        <span
-                                                            class="text--dark"><?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?></span>
+                                                        <span class="text--dark">
+                                                            <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
+                                                        </span>
                                                 <?php }
                                                 } ?>
                                             </p>
@@ -135,7 +142,6 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                     </li>
                                 </ul>
                             </div>
-
                         </div>
                     </li>
                 <?php } ?>
@@ -143,7 +149,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
         <ul class="list-cart">
         <?php } ?>
         <?php foreach ($products as $product) {
-            if ($product['fulfillment_type'] == Shipping::FULFILMENT_SHIP || $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+            if ($product['fulfillment_type'] == Shipping::FULFILMENT_SHIP) {
                 continue;
             }
             $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);

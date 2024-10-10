@@ -6,7 +6,7 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
 $shippingCharges = [];
 if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'])) {
     foreach ($shippedByItemArr[$shipLevel][$itemListShopId]['rates'] as $shipRates) {
-        if ($shipRates['shipprofile_user_id'] != $productInfo['psbs_user_id']) {
+        if (0 < $productInfo['shop_ship_by_me'] && $shipRates['shipprofile_user_id'] != $productInfo['psbs_user_id']) {
             continue;
         }
         $shippingCharges[$shipRates['id']] = $shipRates;
