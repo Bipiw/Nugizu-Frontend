@@ -46,10 +46,16 @@ $(document).ready(function () {
 
     updateShippingUser = function (frm) {
         var data = fcom.frmData(frm);
-        if (!$(frm).validate()) return;
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
             fcom.removeLoader();
+            $('.navTabsJs .active').click();
+            $('.itemSummaryJs').prepend(fcom.getLoader());
             fcom.displaySuccessMessage(t.msg);
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
         });
     };
 
@@ -265,17 +271,6 @@ $(document).ready(function () {
             fcom.closeProcessing();
             fcom.removeLoader();
             $.ykmodal(ans.html);
-        });
-    };
-
-    updateShippingUser = function (frm) {
-        var data = fcom.frmData(frm);
-        if (!$(frm).validate()) { return; }
-        $.ykmodal(fcom.getLoader());
-        fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
-            $('.navTabsJs .active').click();
-            fcom.removeLoader();
-            fcom.displaySuccessMessage(t.msg);
         });
     };
 })();

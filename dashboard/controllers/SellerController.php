@@ -646,7 +646,6 @@ class SellerController extends SellerBaseController
         );
         $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
 
-
         $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
@@ -4110,6 +4109,7 @@ class SellerController extends SellerBaseController
                     $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $this->siteLangId) . '.</span>';
                     $fld->requirements()->setInt();
                     $fld->requirements()->setPositive();
+                    $fld->requirements()->setRange(1, 100);
                 }
 
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);

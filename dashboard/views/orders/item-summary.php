@@ -174,11 +174,11 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'onclick' => 'getItem(' . $op['order_id'] . ',' . $op['op_id'] . ')',
                                         'title' => Labels::getLabel('MSG_VIEW_DETAIL', $siteLangId),
                                     ],
-                                    'label' => '<svg class="svg" width="18" height="18">
+                                    'label' => '<i class="icn me-2"><svg class="svg" width="18" height="18">
                                                     <use
                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
                                                     </use>
-                                                </svg>',
+                                                </svg></i>',
                                 ],
                             ];
 
@@ -189,11 +189,11 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'onclick' => $fn,
                                         'title' => Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId),
                                     ],
-                                    'label' => '<svg class="svg" width="18" height="18">
+                                    'label' => '<i class="icn me-2"><svg class="svg" width="18" height="18">
                                                     <use
                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#form">
                                                     </use>
-                                                </svg>',
+                                                </svg></i>',
                                 ];
                             }
 
@@ -203,33 +203,33 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'href' => UrlHelper::generateUrl('Seller', 'viewInvoice', [$op['op_id']]),
                                         'target' => '_blank',
                                     ],
-                                    'label' => '<svg class="svg" width="18" height="18">
+                                    'label' => '<i class="icn me-2"><svg class="svg" width="18" height="18">
                                                     <use
                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print">
                                                     </use>
-                                                </svg>' . Labels::getLabel('LBL_SELLER_ORDER_RECEIPT', $siteLangId),
+                                                </svg></i>' . Labels::getLabel('LBL_SELLER_ORDER_RECEIPT', $siteLangId),
                                 ],
                                 [
                                     'attr' => [
                                         'href' => UrlHelper::generateUrl('Account', 'viewBuyerOrderInvoice', [$op['order_id'], $op['op_id']]),
                                         'target' => '_blank',
                                     ],
-                                    'label' => '<svg class="svg" width="18" height="18">
+                                    'label' => '<i class="icn me-2"><svg class="svg" width="18" height="18">
                                                     <use
                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print">
                                                     </use>
-                                                </svg>' . Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId),
+                                                </svg></i>' . Labels::getLabel('LBL_BUYER_ORDER_RECEIPT', $siteLangId),
                                 ],
                                 [
                                     'attr' => [
                                         'href' => 'javascript:void(0)',
                                         'onclick' => 'getItemStatusHistory(' . $op['order_id'] . ',' . $op['op_id'] . ')',
                                     ],
-                                    'label' => '<svg class="svg" width="18" height="18">
+                                    'label' => '<i class="icn me-2"><svg class="svg" width="18" height="18">
                                                     <use
                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#history">
                                                     </use>
-                                                </svg>' . Labels::getLabel('MSG_STATUS_HISTORY', $siteLangId),
+                                                </svg></i>' . Labels::getLabel('MSG_STATUS_HISTORY', $siteLangId),
                                 ]
                             ];
 
@@ -255,7 +255,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                             'href' => 'javascript:void(0)',
                                             'onclick' => 'shippingRatesForm(' . $op['op_id'] . ')',
                                         ],
-                                        'label' => '<i class="icn">
+                                        'label' => '<i class="icn me-2">
                                                             <svg class="svg" width="18" height="18">
                                                                 <use
                                                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#list-paper">
@@ -271,7 +271,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     'href' => 'javascript:void(0)',
                                                     'onclick' => 'generateLabel(' . $op['op_id'] . ')',
                                                 ],
-                                                'label' => '<i class="icn">
+                                                'label' => '<i class="icn me-2">
                                                                 <svg class="svg" width="18" height="18">
                                                                     <use
                                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#print-label">
@@ -287,7 +287,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     'href' => UrlHelper::generateUrl("ShippingServices", $method, [$op['op_id']]),
                                                     'target' => "_blank",
                                                 ],
-                                                'label' => '<i class="icn">
+                                                'label' => '<i class="icn me-2">
                                                                 <svg class="svg" width="18" height="18">
                                                                     <use
                                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#export">
@@ -307,7 +307,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                     'href' => 'javascript:void(0)',
                                                     'onclick' => 'proceedToShipment(' . $op['op_id'] . ')',
                                                 ],
-                                                'label' => '<i class="icn">
+                                                'label' => '<i class="icn me-2">
                                                                 <svg class="svg" width="18" height="18">
                                                                     <use
                                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#icon-shipping-pickup">
@@ -324,7 +324,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                         'href' => 'javascript:void(0)',
                                                         'onclick' => 'getPickupForm(' . $op['op_id'] . ')',
                                                     ],
-                                                    'label' => '<i class="icn">
+                                                    'label' => '<i class="icn me-2">
                                                                     <svg class="svg" width="18" height="18">
                                                                         <use
                                                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#pickup">
@@ -338,7 +338,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                                         'href' => 'javascript:void(0)',
                                                         'onclick' => 'cancelPickup(' . $op['op_id'] . ')',
                                                     ],
-                                                    'label' => '<i class="icn">
+                                                    'label' => '<i class="icn me-2">
                                                                     <svg class="svg" width="18" height="18">
                                                                         <use
                                                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg#not-allowed">
@@ -360,7 +360,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                         'href' => 'javascript:void(0)',
                                         'onclick' => 'viewAttachments(' . $op['op_id'] . ')',
                                     ],
-                                    'label' => '<i class="icn">
+                                    'label' => '<i class="icn me-2">
                                                     <svg class="svg" width="18" height="18">
                                                         <use
                                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#link">
@@ -378,7 +378,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                     'attr' => [
                                         'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($op['op_id'])),
                                     ],
-                                    'label' => '<i class="icn">
+                                    'label' => '<i class="icn me-2">
                                                     <svg class="svg" width="18" height="18">
                                                         <use
                                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#close">
