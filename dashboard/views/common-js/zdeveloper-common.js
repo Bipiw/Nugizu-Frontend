@@ -1,7 +1,7 @@
 $(window).on("load", function () {
 	setTimeout(function () {
 		$("body").addClass("loaded");
-		stylePhoneNumberFld(".phoneJs");
+		stylePhoneNumberFld(".phone-js");
 	}, 1000);
 
 	if (
@@ -44,12 +44,12 @@ $(document).ready(function () {
 		showFormActionsBtns();
 	});
 
-	if ('function' == typeof $.fn.popover) {
+	if ("undefined" != typeof $.fn.popover) {
 		$('[data-bs-toggle="popover"]').popover({
 			html: true,
 			content: function () {
 				var content = $(this).attr("data-popover-html");
-				if ('undefined' != typeof content) {
+				if ("undefined" != typeof content) {
 					return $(content).html();
 				}
 				return $(this).attr("data-bs-content");
@@ -1248,8 +1248,7 @@ $(document).ready(function () {
 	});
 });
 $(document).ajaxComplete(function () {
-	/* Format Phone Number */
-	stylePhoneNumberFld(".phoneJs");
+	stylePhoneNumberFld(".phone-js");
 	new ScrollHint(".js-scrollable:not(.scroll-hint)", {
 		i18n: {
 			scrollable: langLbl.scrollable,
@@ -1284,12 +1283,12 @@ $(document).ajaxComplete(function () {
 	/* Bind Max Length validator. */
 	bindMaxLengthValidator();
 
-	if ('function' == typeof $.fn.popover) {
+	if ("undefined" != typeof $.fn.popover) {
 		$('[data-bs-toggle="popover"]').popover({
 			html: true,
 			content: function () {
 				var content = $(this).attr("data-popover-html");
-				if ('undefined' != typeof content) {
+				if ("undefined" != typeof content) {
 					return $(content).html();
 				}
 				return $(this).attr("data-bs-content");
@@ -1297,13 +1296,15 @@ $(document).ajaxComplete(function () {
 		});
 	}
 	/* Bind bootstrap tooltip with ajax elements. */
-	$('[data-bs-toggle="tooltip"]').tooltip({
-		trigger: 'hover'
-	}).on('click', function () {
-		setTimeout(() => {
-			$(this).tooltip('hide');
-		}, 100);
-	});
+	$('[data-bs-toggle="tooltip"]')
+		.tooltip({
+			trigger: "hover",
+		})
+		.on("click", function () {
+			setTimeout(() => {
+				$(this).tooltip("hide");
+			}, 100);
+		});
 });
 $(document).ready(function () {
 	$("body")

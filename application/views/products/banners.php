@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($banners) && isset($banners['blocation_active']) && $banners['blocation_active'] && count($banners['banners'])) { ?>
-    <section class="section" data-section="section">
-        <div class="container">
-            <div class="poster-layout-2">
-                <?php
+<section class="section" data-section="section">
+    <div class="container">
+        <div class="poster-layout">
+            <?php
                 foreach ($banners['banners'] as $val) {
                     $desktop_url = '';
                     $tablet_url = '';

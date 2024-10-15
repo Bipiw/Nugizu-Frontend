@@ -1,20 +1,21 @@
 .brand-layout-1 {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
   gap: 1rem;
   flex: 0 0 100%;
   @include media-breakpoint-down(lg) {
     overflow-x: auto;
     padding: 2px;
-    flex-flow: row;
   }
   @include media-breakpoint-up(lg) {
-    gap: 3rem;
-    flex-flow: row wrap;
-    justify-content: center;
+    gap: $gap;
   }
   .brand {
-    min-width: 200px;
+    //min-width: 180px;
     &-logo {
+      background-color: #fff;
+      border: $border;
+      border-radius: $kart;
       flex: 1 0 140px;
       @include media-breakpoint-down(lg) {
         min-width: 200px;
@@ -25,9 +26,6 @@
       justify-items: center;
       padding: 10px;
       margin: 0;
-      background-color: #fff;
-      box-shadow: $shadow4;
-      border-radius: $radius2;
       img {
         margin: 0 auto;
         // max-width: 100px;
@@ -55,9 +53,10 @@
   }
   @include media-breakpoint-up(lg) {
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    grid-gap: 2rem;
+    grid-gap: $gap;
   }
   .brand {
+    border-radius: $kart;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;

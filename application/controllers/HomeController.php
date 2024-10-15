@@ -90,6 +90,7 @@ class HomeController extends MyAppController
                     $tpl = new FatTemplate('', '');
                     $tpl->set('siteLangId', $this->siteLangId);
                     $tpl->set('slides', $collection['slides']);
+                    $tpl->set('fullWidth', $collection['collection_full_width']);
                     $sponsoredProdsLayout = $tpl->render(false, false, '_partial/homePageSlides.php', true, true);
                     $collectionTemplates[$collection['collection_id']]['html'] = $sponsoredProdsLayout;
                     break;
@@ -113,6 +114,7 @@ class HomeController extends MyAppController
                         $tpl = new FatTemplate('', '');
                         $tpl->set('siteLangId', $this->siteLangId);
                         $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('fullWidth', ($collection['collection_full_width'] ?? 1));
                         $bannerFirstLayout = $tpl->render(false, false, '_partial/banners/home-banner-first-layout.php', true, true);
                         $collectionTemplates[$collection['collection_id']]['html'] = $bannerFirstLayout;
                     }
@@ -122,7 +124,18 @@ class HomeController extends MyAppController
                         $tpl = new FatTemplate('', '');
                         $tpl->set('siteLangId', $this->siteLangId);
                         $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
                         $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-second-layout.php', true, true);
+                        $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
+                    }
+                    break;
+                case Collections::TYPE_BANNER_LAYOUT4:
+                    if (isset($collection['banners'])) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
+                        $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-fourth-layout.php', true, true);
                         $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
                     }
                     break;
@@ -237,6 +250,18 @@ class HomeController extends MyAppController
                     }
                     $collectionTemplates[$collection['collection_id']]['html'] = $homePageCatLayout7;
                     break;
+                case Collections::TYPE_CATEGORY_LAYOUT9:
+                    $homePageCatLayout9 = CacheHelper::get('homePageCatLayout9' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
+                    if (!$homePageCatLayout9) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('collection', $collection);
+                        $tpl->set('`displayProductNotAvailableLable`', $displayProductNotAvailableLable);
+                        $homePageCatLayout9 = $tpl->render(false, false, '_partial/collection/category-layout-9.php', true, true);
+                        CacheHelper::create('homePageCatLayout9' . $collection['collection_id'] . $cacheKey, $homePageCatLayout9, CacheHelper::TYPE_COLLECTIONS);
+                    }
+                    $collectionTemplates[$collection['collection_id']]['html'] = $homePageCatLayout9;
+                    break;
                 case Collections::TYPE_SHOP_LAYOUT1:
                     $homePageShopLayout1 = CacheHelper::get('homePageShopLayout1' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
                     if (!$homePageShopLayout1) {
@@ -342,6 +367,7 @@ class HomeController extends MyAppController
     public function getSlidesHtml()
     {
         $this->set('slides', $this->getSlides());
+        $this->set('fullWidth', FatApp::getPostedData('fullWidth', FatUtility::VAR_INT, 0));
         $this->set('html', $this->_template->render(false, false, '_partial/homePageSlides.php', true, true));
         $this->_template->render(false, false, 'json-success.php', false, false);
     }
@@ -373,7 +399,7 @@ class HomeController extends MyAppController
         } */
 
         $productSrchObj->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
-        $productSrchObj->addMultipleFields(array('product_id', 'selprod_id', 'IFNULL(product_name, product_identifier) as product_name','prodcat_code', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'product_updated_on', 'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'theprice', 'selprod_price', 'selprod_stock', 'selprod_condition', 'prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'selprod_sold_count', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'shop_id', 'selprod_min_order_qty', 'selprod_cart_type'));
+        $productSrchObj->addMultipleFields(array('product_id', 'selprod_id', 'IFNULL(product_name, product_identifier) as product_name', 'prodcat_code', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'product_updated_on', 'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'theprice', 'selprod_price', 'selprod_stock', 'selprod_condition', 'prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'selprod_sold_count', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'shop_id', 'selprod_min_order_qty', 'selprod_cart_type'));
         return $productSrchObj;
     }
 
@@ -441,18 +467,18 @@ class HomeController extends MyAppController
                     $redirectUrl = UrlHelper::generateFullUrl('', '', [], CONF_WEBROOT_FRONTEND, null, false, false, false);
 
                     if (false == $isDefaultLangId) {
-                        $redirectUrl .=  strtolower($langCodeArr[$langId]) . '/';
+                        $redirectUrl .= strtolower($langCodeArr[$langId]) . '/';
                     }
-                    $redirectUrl .=  $row['customurl'];
+                    $redirectUrl .= $row['customurl'];
                 }
             }
 
             if (empty($redirectUrl)) {
                 $redirectUrl = UrlHelper::generateFullUrl('', '', [], CONF_WEBROOT_FRONTEND, null, false, false, false);
                 if (false == $isDefaultLangId) {
-                    $redirectUrl .=  strtolower($langCodeArr[$langId]) . '/';
+                    $redirectUrl .= strtolower($langCodeArr[$langId]) . '/';
                 }
-                $redirectUrl .=  ltrim($pathname, '/');;
+                $redirectUrl .= ltrim($pathname, '/');;
             }
         } else {
             if (empty($redirectUrl)) {
@@ -649,7 +675,7 @@ class HomeController extends MyAppController
                 $srch->doNotLimitRecords();
             }
             $srch->addOrder('collection_display_order', 'ASC');
-            $srch->addMultipleFields(array('collection_id', 'IFNULL(collection_name,collection_identifier) as collection_name', 'IFNULL( collection_description, "" ) as collection_description', 'IFNULL(collection_link_caption, "") as collection_link_caption', 'collection_link_url', 'collection_layout_type', 'collection_type', 'collection_criteria', 'collection_child_records', 'collection_primary_records', 'collection_display_media_only', 'collection_for_app', 'collection_for_web', 'collection_display_order', 'collection_updated_on'));
+            $srch->addMultipleFields(array('collection_id', 'IFNULL(collection_name,collection_identifier) as collection_name', 'IFNULL( collection_description, "" ) as collection_description', 'IFNULL(collection_link_caption, "") as collection_link_caption', 'collection_link_url', 'collection_layout_type', 'collection_type', 'collection_criteria', 'collection_child_records', 'collection_primary_records', 'collection_display_media_only', 'collection_for_app', 'collection_for_web', 'collection_full_width', 'collection_display_order', 'collection_updated_on'));
 
             $applicableForCol = (true === MOBILE_APP_API_CALL) ? 'collection_for_app' : 'collection_for_web';
             $srch->addCondition($applicableForCol, '=', applicationConstants::YES);
@@ -685,7 +711,7 @@ class HomeController extends MyAppController
 
         $productCatSrchObj = ProductCategory::getSearchObject(false, $langId);
         $productCatSrchObj->addOrder('m.prodcat_active', 'DESC');
-        $productCatSrchObj->addMultipleFields(array('prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'prodcat_description','prodcat_code'));
+        $productCatSrchObj->addMultipleFields(array('prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'prodcat_description', 'prodcat_code'));
 
         $collectionObj = new CollectionSearch();
         $collectionObj->joinCollectionRecords();
@@ -755,7 +781,7 @@ class HomeController extends MyAppController
 
                     break;
                 case Collections::COLLECTION_TYPE_BANNER:
-                    $banners = BannerLocation::getPromotionalBanners($collection_id, $langId);
+                    $banners = BannerLocation::getPromotionalBanners($collection_id, $langId, $collection['collection_primary_records']);
                     $collections[$ind] = $collection;
 
                     if (true === MOBILE_APP_API_CALL && array_key_exists('banners', $banners) && !empty($banners['banners'])) {
@@ -821,7 +847,8 @@ class HomeController extends MyAppController
                     $productSrchTempObj->addGroupBy('selprod_id');
 
                     if (false === MOBILE_APP_API_CALL) {
-                        $productSrchTempObj->setPageSize($collection['collection_primary_records']);
+                        $pageSize = $collection['collection_primary_records'] ?? 4;
+                        $productSrchTempObj->setPageSize((0 < $pageSize ? $pageSize : 4));
                     }
 
                     $recordCount = $this->getRecordsCount(clone $productSrchTempObj, true);
@@ -855,7 +882,7 @@ class HomeController extends MyAppController
                     $collections[$ind]['products'] = (true === MOBILE_APP_API_CALL) ? array_values($products) : $products;
                     $collections[$ind]['totProducts'] = $recordCount;
 
-                    if (false  === MOBILE_APP_API_CALL) {
+                    if (false === MOBILE_APP_API_CALL) {
                         $collections[$ind]['tRightRibbons'] = $tRightRibbons;
                     }
                     /* ] */
@@ -867,7 +894,6 @@ class HomeController extends MyAppController
                     if (true === MOBILE_APP_API_CALL && Collections::TYPE_CATEGORY_LAYOUT2 == $collection['collection_layout_type']) {
                         continue 2;
                     }
-
                     $tempObj = clone $collectionObj;
                     $tempObj->addCondition('collection_id', '=', $collection_id);
                     $tempObj->doNotCalculateRecords();
@@ -884,7 +910,9 @@ class HomeController extends MyAppController
                     $productCatSrchTempObj->addCondition('prodcat_deleted', '=', applicationConstants::NO);
 
                     if (false === MOBILE_APP_API_CALL) {
-                        $productCatSrchTempObj->setPageSize($collection['collection_primary_records']);
+                        if (!in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT7, Collections::TYPE_CATEGORY_LAYOUT9])) {
+                            $productCatSrchTempObj->setPageSize($collection['collection_primary_records']);
+                        }
                     }
 
                     $recordCount = $this->getRecordsCount(clone $productCatSrchTempObj);
@@ -899,7 +927,7 @@ class HomeController extends MyAppController
                     /* ] */
                     $collections[$ind] = $collection;
                     $counter = 0;
-                    if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT2, Collections::TYPE_CATEGORY_LAYOUT3, Collections::TYPE_CATEGORY_LAYOUT5, Collections::TYPE_CATEGORY_LAYOUT6, Collections::TYPE_CATEGORY_LAYOUT7])) {
+                    if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT2, Collections::TYPE_CATEGORY_LAYOUT3, Collections::TYPE_CATEGORY_LAYOUT5, Collections::TYPE_CATEGORY_LAYOUT6, Collections::TYPE_CATEGORY_LAYOUT7, Collections::TYPE_CATEGORY_LAYOUT9])) {
                         while ($catData = $db->fetch($rs)) {
                             if (true === MOBILE_APP_API_CALL) {
                                 $imgUpdatedOn = ProductCategory::getAttributesById($catData['prodcat_id'], 'prodcat_updated_on');
@@ -915,7 +943,7 @@ class HomeController extends MyAppController
                                 $collections[$ind]['categories'][$counter] = $catData;
                             } else {
                                 $subCategories = [];
-                                if (Collections::TYPE_CATEGORY_LAYOUT7 != $collection['collection_layout_type']) {
+                                if (!in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT7, Collections::TYPE_CATEGORY_LAYOUT9])) {
                                     /* fetch Sub-Categories[ */
                                     $subCategorySrch = clone $productCatSrchObj;
                                     $subCategorySrch->doNotCalculateRecords();
@@ -960,7 +988,7 @@ class HomeController extends MyAppController
                             if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT1) {
                                 $limit = Collections::LIMIT_CATEGORY_LAYOUT1_PRODUCT;
                             } else if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT8) {
-                                $limit = Collections::LIMIT_CATEGORY_LAYOUT5;
+                                $limit = $collection['collection_primary_records'];
                             }
                             $productShopSrchTempObj->setPageSize($limit);
                             if (CommonHelper::demoUrl(true)) {
@@ -1090,7 +1118,8 @@ class HomeController extends MyAppController
                     $shopObj->joinTable('(' . $tempObj->getQuery() . ')', 'INNER JOIN', 'shop_id = ctr.ctr_record_id', 'ctr');
 
                     if (false === MOBILE_APP_API_CALL) {
-                        $shopObj->setPageSize($collection['collection_primary_records']);
+                        $pageSize = $collection['collection_primary_records'] ?? 4;
+                        $shopObj->setPageSize((0 < $pageSize ? $pageSize : 4));
                     }
 
                     $recordCount = $this->getRecordsCount(clone $shopObj);
@@ -1153,7 +1182,8 @@ class HomeController extends MyAppController
                     //$brandSearchTempObj->addCondition('brand_id', 'IN', array_keys($brandIds));
 
                     if (false === MOBILE_APP_API_CALL) {
-                        $brandSearchTempObj->setPageSize($collection['collection_primary_records']);
+                        $pageSize = $collection['collection_primary_records'];
+                        $brandSearchTempObj->setPageSize((0 < $pageSize ? $pageSize : 4));
                     }
 
                     $recordCount = $this->getRecordsCount(clone $brandSearchTempObj);
@@ -1274,7 +1304,7 @@ class HomeController extends MyAppController
 
                     $faqSearchTempObj->addOrder('ctr.ctr_display_order', 'ASC');
                     $res = $faqSearchTempObj->getResultSet();
-                    $faqsDetail = $db->fetchAll($res);
+                    $faqsDetail = $db->fetchAll($res);                    
                     /* ] */
                     $collections[$ind] = $collection;
                     $collections[$ind]['totFaqs'] = $recordCount;
@@ -1337,7 +1367,12 @@ class HomeController extends MyAppController
                     $testimonialSrchObj->joinTable('(' . $tempObj->getQuery() . ')', 'INNER JOIN', 'testimonial_id = ctr.ctr_record_id', 'ctr');
                     $testimonialSrchObj->addMultipleFields($attr);
                     $testimonialSrchObj->addGroupBy('testimonial_id');
-                    $testimonialSrchObj->setPageSize(Collections::LIMIT_TESTIMONIAL_LAYOUT1);
+                    if ($collection['collection_layout_type'] == Collections::LIMIT_TESTIMONIAL_LAYOUT1) {
+                        $testimonialSrchObj->setPageSize(Collections::LIMIT_TESTIMONIAL_LAYOUT1);
+                    } else {
+                        $pageSize = $collection['collection_primary_records'] ?? 4;
+                        $testimonialSrchObj->setPageSize((0 < $pageSize ? $pageSize : 4));
+                    }
 
                     $recordCount = $this->getRecordsCount(clone $testimonialSrchObj, true);
                     if (empty($recordCount)) {
@@ -1390,7 +1425,7 @@ class HomeController extends MyAppController
             $i++;
         }
         if ($collectionCache) {
-            return  unserialize($collectionCache);
+            return unserialize($collectionCache);
         }
 
         CacheHelper::create('collectionCache_' . $cacheKey, serialize($collections), CacheHelper::TYPE_COLLECTIONS);
@@ -1419,7 +1454,6 @@ class HomeController extends MyAppController
             $totalSlidesPageSize = FatApp::getConfig('CONF_TOTAL_SLIDES_HOME_PAGE', FatUtility::VAR_INT, 4);
             $ppcSlidesPageSize = FatApp::getConfig('CONF_PPC_SLIDES_HOME_PAGE', FatUtility::VAR_INT, 4);
         }
-
 
         $ppcSlides = array();
         $adminSlides = array();
@@ -1528,7 +1562,7 @@ class HomeController extends MyAppController
         $prodObj->doNotCalculateRecords();
         $prodObj->addMultipleFields(array('selprod_id as proSelProdId', 'promotion_id', 'promotion_record_id'));
 
-        $productSrchSponObj =  $this->getProductSearchObj($loggedUserId);
+        $productSrchSponObj = $this->getProductSearchObj($loggedUserId);
         $productSrchSponObj->joinTable('(' . $prodObj->getQuery() . ') ', 'INNER JOIN', 'selprod_id = ppr.proSelProdId ', 'ppr');
         $productSrchSponObj->addFld(array('promotion_id', 'promotion_record_id'));
         $productSrchSponObj->joinSellers();
@@ -1815,7 +1849,7 @@ class HomeController extends MyAppController
     }
 
     public function setGeoLocation()
-    {       
+    {
         $this->_template->render(false, false);
     }
 

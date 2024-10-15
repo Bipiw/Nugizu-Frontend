@@ -106,8 +106,8 @@ class CollectionsController extends ListingBaseController
         $pageSize = applicationConstants::getPageSize(FatApp::getPostedData('pageSize', FatUtility::VAR_INT));
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
-        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) +  $this->getDefaultColumns() : $this->getDefaultColumns();
-        $fields =  FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
+        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
+        $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
 
         $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, 'collection_display_order');
@@ -219,7 +219,6 @@ class CollectionsController extends ListingBaseController
         $type = FatUtility::int($type);
         $layoutType = FatUtility::int($layoutType);
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-
         $frm = $this->getForm($type, $layoutType, $recordId);
 
         if (0 < $recordId) {
@@ -283,6 +282,7 @@ class CollectionsController extends ListingBaseController
                 $limit = Collections::LIMIT_CATEGORY_LAYOUT6;
                 break;
             case Collections::TYPE_CATEGORY_LAYOUT7:
+            case Collections::TYPE_CATEGORY_LAYOUT9:
                 $limit = Collections::LIMIT_CATEGORY_LAYOUT7;
                 break;
             case Collections::TYPE_SHOP_LAYOUT1:
@@ -317,11 +317,15 @@ class CollectionsController extends ListingBaseController
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
-
         $recordId = $post['collection_id'];
+        $defaultItemsCount = $this->getLayoutLimit($post['collection_layout_type']);
+        $displayItemsCount = FatApp::getPostedData('collection_primary_records', FatUtility::VAR_INT, $defaultItemsCount);
+        if (!in_array($data['collection_layout_type'], Collections::COLLECTIONS_FOR_DISPLAY_COUNT)) {
+            $displayItemsCount = $defaultItemsCount;
+        }
 
         $post['collection_identifier'] = $post['collection_name'];
-        $post['collection_primary_records'] = $this->getLayoutLimit($post['collection_layout_type']);
+        $post['collection_primary_records'] = $displayItemsCount;
 
         $collectionForApp = $post['collection_for_app'] ?? 0;
         $post['collection_for_app'] = in_array($data['collection_layout_type'], Collections::COLLECTIONS_FOR_APP_ONLY) ? 1 : $collectionForApp;
@@ -368,23 +372,57 @@ class CollectionsController extends ListingBaseController
         $frm->addHiddenField('', 'collection_type', $type);
         // $frm->addHiddenField('', 'collection_layout_type', $layoutType);
         $productTypeLayoutArr = Collections::getTypeSpecificLayouts($this->siteLangId);
-        $frm->addSelectBox(Labels::getLabel('FRM_Collection_Layout_Type', $this->siteLangId), 'collection_layout_type', $productTypeLayoutArr[$type], $layoutType, array(), '');
+
+        $layoutTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_COLLECTION_LAYOUT_TYPE', $this->siteLangId), 'collection_layout_type', $productTypeLayoutArr[$type], $layoutType, ['class' => 'fieldsVisibilityJs'], '');
+
         $frm->addRequiredField(Labels::getLabel('FRM_NAME', $this->siteLangId), 'collection_name');
 
         if (Collections::COLLECTION_TYPE_CONTENT_BLOCK == $type) {
             $frm->addHtmlEditor(Labels::getLabel('FRM_DESCRIPTION', $this->siteLangId), 'collection_description');
         }
 
-        if ($type == Collections::COLLECTION_TYPE_BANNER) {
+        if ($type == Collections::COLLECTION_TYPE_BANNER && Collections::TYPE_BANNER_LAYOUT4 != $layoutType) {
             $frm->addTextBox(Labels::getLabel('FRM_PROMOTION_COST', $this->siteLangId), 'blocation_promotion_cost');
         }
 
-        if (!in_array($layoutType, Collections::COLLECTIONS_FOR_APP_ONLY)) {
+        $range = Collections::displayRecordsCount($layoutType);
+        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DISPLAY_ITEMS_COUNT', $this->siteLangId), 'collection_primary_records', array_combine($range, $range));
+        $fld->requirements()->setRequired();
+
+        $displayItemCountFld = new FormFieldRequirement('collection_primary_records', Labels::getLabel('FRM_DISPLAY_ITEMS_COUNT', $this->siteLangId));
+        $displayItemCountFld->setRequired(false);
+        $reqDisplayItemCountFldFld = new FormFieldRequirement('collection_primary_records', Labels::getLabel('FRM_DISPLAY_ITEMS_COUNT', $this->siteLangId));
+        $reqDisplayItemCountFldFld->setRequired(true);
+
+        foreach (Collections::COLLECTIONS_FOR_DISPLAY_COUNT as $layoutTypeVar) {
+            $layoutTypeFld->requirements()->addOnChangerequirementUpdate($layoutTypeVar, 'eq', 'collection_primary_records', $reqDisplayItemCountFldFld);
+        }
+
+        $nonDisplayCount = array_diff(array_keys(Collections::getTypeSpecificLayouts($this->siteLangId)[$type]), Collections::COLLECTIONS_FOR_DISPLAY_COUNT);
+        foreach ($nonDisplayCount as $layoutTypeVar) {
+            $layoutTypeFld->requirements()->addOnChangerequirementUpdate($layoutTypeVar, 'eq', 'collection_primary_records', $displayItemCountFld);
+        }
+
+
+        if (in_array($layoutType, Collections::COLLECTIONS_FOR_APP_ONLY)) {
+            $frm->addHiddenField('', 'collection_for_app', 1);
+        } else if (in_array($layoutType, Collections::COLLECTIONS_FOR_WEB_ONLY)) {
+            $frm->addHiddenField('', 'collection_for_web', 1);
+        } else {
+            $frm->addCheckBox(Labels::getLabel("FRM_APPLICABLE_FOR_WEB", $this->siteLangId), 'collection_for_web', 1, array(), true, 0);
+            $frm->addCheckBox(Labels::getLabel("FRM_APPLICABLE_FOR_APP", $this->siteLangId), 'collection_for_app', 1, array(), true, 0);
+        }
+
+        /* if (!in_array($layoutType, Collections::COLLECTIONS_FOR_APP_ONLY)) {
             $frm->addCheckBox(Labels::getLabel("FRM_APPLICABLE_FOR_WEB", $this->siteLangId), 'collection_for_web', 1, array(), true, 0);
         }
 
-        if (!in_array($layoutType, Collections::COLLECTIONS_NOT_FOR_APP)) {
+        if (!in_array($layoutType, Collections::COLLECTIONS_FOR_WEB_ONLY)) {
             $frm->addCheckBox(Labels::getLabel("FRM_APPLICABLE_FOR_APP", $this->siteLangId), 'collection_for_app', 1, array(), true, 0);
+        } */
+
+        if (in_array($layoutType, Collections::COLLECTIONS_FULL_WIDTH)) {
+            $frm->addCheckBox(Labels::getLabel("FRM_FULL_WIDTH", $this->siteLangId), 'collection_full_width', 1, array(), true, 0);
         }
 
         $languageArr = Language::getDropDownList(CommonHelper::getDefaultFormLangId());
@@ -528,7 +566,7 @@ class CollectionsController extends ListingBaseController
         $this->setFormTitle($collectionType, $data['collection_layout_type']);
 
         $frm = $this->getRecordsForm($recordId, $collectionType);
-        if (Collections::TYPE_CATEGORY_LAYOUT7 == $data['collection_layout_type']) {
+        if (in_array($data['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT7, Collections::TYPE_CATEGORY_LAYOUT9])) {
             $fld = $frm->getField('collection_records[]');
             $lbl = CommonHelper::replaceStringData(Labels::getLabel('LBL_BIND_ATLEAST_{LIMIT}_RECORDS_FOR_BETTER_COLLECTION_VIEW'), ['{LIMIT}' => Collections::LIMIT_CATEGORY_LAYOUT7]);
             $fld->htmlAfterField = '<span class="form-text text-muted">' . $lbl . '</span>';
@@ -675,7 +713,7 @@ class CollectionsController extends ListingBaseController
         $this->checkEditPrivilege(true);
         $languages = Language::getAllNames();
         if (count($languages) <= 1) {
-            $langId =  array_key_first($languages);
+            $langId = array_key_first($languages);
         }
 
         $recordId = FatUtility::int($recordId);
@@ -749,16 +787,18 @@ class CollectionsController extends ListingBaseController
         }
 
         $fileHandlerObj = new AttachedFile();
-        if (!$res = $fileHandlerObj->saveAttachment(
-            $_FILES['cropped_image']['tmp_name'],
-            $file_type,
-            $collection_id,
-            0,
-            $_FILES['cropped_image']['name'],
-            -1,
-            true,
-            $lang_id
-        )) {
+        if (
+            !$res = $fileHandlerObj->saveAttachment(
+                $_FILES['cropped_image']['tmp_name'],
+                $file_type,
+                $collection_id,
+                0,
+                $_FILES['cropped_image']['name'],
+                -1,
+                true,
+                $lang_id
+            )
+        ) {
             LibHelper::exitWithError($fileHandlerObj->getError(), true);
         }
 
@@ -839,7 +879,7 @@ class CollectionsController extends ListingBaseController
             'blocation_identifier' => $post['collection_name'],
             'blocation_collection_id' => $post['collection_id'],
             'blocation_banner_count' => Collections::getBannersCount()[$post['collection_layout_type']],
-            'blocation_promotion_cost' => $post['blocation_promotion_cost'],
+            'blocation_promotion_cost' => $post['blocation_promotion_cost'] ?? 0,
             'blocation_active' => applicationConstants::ACTIVE
         ];
         $bannerLoc = new BannerLocation($blocationId);
@@ -861,7 +901,7 @@ class CollectionsController extends ListingBaseController
         }
 
         $bannerDimensions = Collections::getBannersDimensions();
-        foreach ($bannerDimensions[$post['collection_layout_type']] as $key => $val) {
+        foreach (($bannerDimensions[$post['collection_layout_type']] ?? []) as $key => $val) {
             $dataToSave = [
                 'bldimension_blocation_id' => $blocationId,
                 'bldimension_device_type' => $key,
@@ -1203,18 +1243,20 @@ class CollectionsController extends ListingBaseController
         Banner::deleteImagesWithoutBannerId($file_type);
 
         $fileHandlerObj = new AttachedFile($afileId);
-        if (!$res = $fileHandlerObj->saveImage(
-            $_FILES['cropped_image']['tmp_name'],
-            $file_type,
-            $banner_id,
-            0,
-            $_FILES['cropped_image']['name'],
-            -1,
-            true,
-            $lang_id,
-            $_FILES['cropped_image']['type'],
-            $slide_screen
-        )) {
+        if (
+            !$res = $fileHandlerObj->saveImage(
+                $_FILES['cropped_image']['tmp_name'],
+                $file_type,
+                $banner_id,
+                0,
+                $_FILES['cropped_image']['name'],
+                -1,
+                true,
+                $lang_id,
+                $_FILES['cropped_image']['type'],
+                $slide_screen
+            )
+        ) {
             LibHelper::exitWithError($fileHandlerObj->getError(), true);
         }
         Banner::setLastModified($banner_id);
@@ -1238,7 +1280,7 @@ class CollectionsController extends ListingBaseController
         }
         $languages = Language::getAllNames();
         if (count($languages) <= 1) {
-            $lang_id =  array_key_first($languages);
+            $lang_id = array_key_first($languages);
         }
 
         $collectionDetails = Collections::getAttributesById($collectionId);

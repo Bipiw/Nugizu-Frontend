@@ -9,15 +9,20 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  border-radius: 0;
   position: relative;
   overflow: hidden;
+
+  border: solid 1px transparent;
   padding: 2rem 0;
 
   @include media-breakpoint-up(lg) {
     min-width: 0;
   }
 
-  &:is(:hover, :focus, :active, .active) {
+  &:hover,
+  &:focus,
+  &:active {
     background: none;
     border-color: $brand-color;
   }
@@ -50,7 +55,7 @@
     overflow: hidden;
     width: 142px;
     height: 142px;
-    aspect-ratio: $shop-thumb;
+    aspect-ratio: 1/1;
     margin: 0 auto;
     margin-bottom: 1rem;
     position: relative;
@@ -86,7 +91,7 @@
 
 .shop-layout-1 {
   display: grid;
-  grid-gap: 1rem;
+  gap: 1rem;
 
   @include media-breakpoint-down(lg) {
     grid-auto-flow: column;
@@ -94,11 +99,17 @@
   }
 
   @include media-breakpoint-up(lg) {
-    grid-gap: 3rem;
-    grid-template-columns: repeat(4, 1fr);
+    gap: $gap;
+    &[data-view="4"] {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    &[data-view="6"] {
+      grid-template-columns: repeat(6, 1fr);
+    }
   }
 
   .shop {
+    border-radius: $kart;
     transition: all 0.2s linear;
     animation: slideRight 600ms ease both;
   }
@@ -120,14 +131,15 @@
   }
 
   .shop {
+    background-color: transparent;
+    border: 0;
+    border-radius: $kart;
     display: flex;
     flex-direction: column;
     text-align: center;
     max-width: 488px;
     flex: 1 0 200px;
     min-width: 0;
-    background-color: transparent;
-    border: 0;
     padding: 0;
     overflow: unset;
 

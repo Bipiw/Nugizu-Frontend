@@ -7,7 +7,7 @@
 
   &-arrow {
     position: absolute;
-    transform: translate(-6px, 0);
+    transform: translate(-6px * $transform-direction, 0);
     top: calc(50% - 4px);
     #{$end-direction}: 0;
 
@@ -20,19 +20,22 @@
       height: 9px;
       transition: all 0.25s ease-in-out;
     }
+
     &:before {
-      transform: translate(-3px * $transform-direction, 0) rotate(-45deg);
+      transform: translate(-3px, 0) rotate(-45deg);
     }
+
     &:after {
-      transform: translate(3px * $transform-direction, 0) rotate(45deg);
+      transform: translate(3px, 0) rotate(45deg);
     }
+
     [aria-expanded="true"] & {
       &:before {
-        transform: translate(-3px * $transform-direction, 0) rotate(45deg);
+        transform: translate(-3px, 0) rotate(45deg);
       }
 
       &:after {
-        transform: translate(3px * $transform-direction, 0) rotate(-45deg);
+        transform: translate(3px, 0) rotate(-45deg);
       }
     }
   }

@@ -1,6 +1,6 @@
 .collection-shops {
   &-item {
-    background-color: #fff;
+    background: #fff;
     display: flex;
     flex-flow: row wrap;
     justify-content: space-between;
@@ -116,7 +116,7 @@
 
   @include media-breakpoint-up(lg) {
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    grid-gap: 3rem;
+    grid-gap: $gap;
   }
 
   .product-item {
@@ -170,8 +170,14 @@
 
   @include media-breakpoint-up(lg) {
     display: grid;
-    column-gap: 3rem;
-    grid-template-columns: repeat(4, 1fr);
+    column-gap: $gap;
+
+    &[data-view="3"] {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    &[data-view="5"] {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 
   .products {
@@ -188,7 +194,7 @@
     }
 
     &-foot {
-      background-color: $bg-white;
+      background: $bg-white;
       flex: 1;
       display: flex;
       justify-content: center;
@@ -216,7 +222,6 @@
 
   .grid {
     overflow: hidden;
-
     &-1 {
       grid-column-start: 1;
       grid-column-end: 3;
@@ -258,6 +263,19 @@
       grid-row-start: 2;
       grid-row-end: 3;
     }
+
+    &-4 {
+      grid-column-start: 4;
+      grid-column-end: 6;
+      grid-row-start: 2;
+      grid-row-end: 3;
+    }
+    &-4 {
+      grid-column-start: 4;
+      grid-column-end: 6;
+      grid-row-start: 2;
+      grid-row-end: 3;
+    }
   }
 }
 
@@ -267,13 +285,19 @@
   grid-template-columns: repeat(2, 1fr);
 
   @include media-breakpoint-up(lg) {
-    gap: 2rem;
-    grid-template-columns: repeat(6, 1fr);
+    gap: $gap;
+
+    &[data-view="6"] {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    &[data-view="8"] {
+      grid-template-columns: repeat(7, 1fr);
+    }
   }
 
   .products {
     &-img {
-      background-color: $bg-placeholder;
+      background: $bg-placeholder;
       display: block;
       margin: 0;
       padding: 0;
@@ -323,7 +347,7 @@
 
   .product-item {
     position: relative;
-    background-color: $bg-placeholder;
+    background: $bg-placeholder;
     overflow: hidden;
     transition: all 0.2s linear;
     //border-radius: $radius;

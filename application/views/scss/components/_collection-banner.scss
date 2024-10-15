@@ -1,13 +1,14 @@
+.section-banner {
+  padding: 0;
+}
 .banner-wrappers {
   .banner-ppc {
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     overflow: hidden;
-
     .advertise__block {
       margin-bottom: 2rem;
       display: block;
     }
-
     img {
       margin: 0 auto;
       display: inline-block;
@@ -17,34 +18,37 @@
 
 .poster-layout-1 {
   padding: 0;
-
   .poster {
-    text-align: center;
     background-color: $bg-placeholder;
+    border-radius: $kart;
+    text-align: center;
     aspect-ratio: 3/1;
-
+    overflow: hidden;
     img {
       width: 100%;
     }
   }
 }
 
-.poster-layout-2 {
+.poster-layout {
   display: grid;
-  grid-gap: 10px;
-  grid-template-columns: 1fr 1fr;
-
+  grid-gap: $gap;
   @include media-breakpoint-down(sm) {
     //display: block;
   }
-
+  &[data-view="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  &[data-view="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .poster {
+    background: $bg-placeholder;
+    border-radius: $kart;
     text-align: center;
-    background-color: $bg-placeholder;
     aspect-ratio: 4/3;
     position: relative;
     overflow: hidden;
-
     &:before {
       position: absolute;
       top: 0;
@@ -66,23 +70,19 @@
       );
       transform: skewX(-25deg);
     }
-
     &:hover::before {
       animation: shine 0.75s;
     }
-
     @-webkit-keyframes shine {
       100% {
         left: 125%;
       }
     }
-
     @keyframes shine {
       100% {
         left: 125%;
       }
     }
-
     img {
       object-fit: cover;
       height: 100%;

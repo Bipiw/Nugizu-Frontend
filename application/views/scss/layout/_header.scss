@@ -13,31 +13,63 @@ $header-height: 122px;
   @include media-breakpoint-up(lg) {
     min-height: $header-height;
   }
-
-  .container {
-    max-width: none;
-
-    @include media-breakpoint-up(lg) {
-      padding: 0 3rem;
+  &.fluid {
+    .container {
+      max-width: none;
+      @include media-breakpoint-up(lg) {
+        padding: 0 3rem;
+      }
     }
   }
 
+  // black bar
+  .black-bar {
+    display: none;
+    @include media-breakpoint-up(lg) {
+      @include bg-black;
+      display: block;
+    }
+    &-inner {
+      padding: 0.3rem 0;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1fr 1fr;
+
+      @include media-breakpoint-up(lg) {
+      }
+    }
+    &-start {
+    }
+    &-end {
+      margin-#{$start-direction}: auto;
+    }
+
+    .btn-language {
+      border: none;
+      padding: 0;
+      color: currentColor;
+      height: auto;
+      line-height: normal;
+    }
+  }
+  //top bar
   .top-bar {
-    padding: 10px 0;
     fill: currentColor;
     transition: all 300ms linear 0s;
 
     @include media-breakpoint-up(lg) {
-      border-bottom: $border;
-      padding: 0;
+      //border-bottom: $border;
+      //padding: 0;
     }
 
     &__inner {
       display: grid;
       align-items: center;
-      grid-template-columns: 1fr 2fr;
+      grid-template-columns: 1fr auto;
+      gap: $gap;
 
       @include media-breakpoint-up(lg) {
+        padding-top: 1rem;
         //grid-template-columns: auto;
       }
     }
@@ -45,6 +77,7 @@ $header-height: 122px;
     &__left {
       display: flex;
       align-items: center;
+      gap: $gap;
     }
 
     .slogan {
@@ -54,6 +87,7 @@ $header-height: 122px;
     }
   }
 
+  //main bar
   .main-bar {
     display: none;
 
@@ -76,7 +110,7 @@ $header-height: 122px;
   .logo {
     width: 120px;
     margin: 10px 0;
-    margin-#{$end-direction}: 1.5rem;
+    // margin-#{$end-direction}: 1.5rem;
     display: flex;
     justify-content: center;
 
@@ -161,6 +195,21 @@ $header-height: 122px;
     @include media-breakpoint-up(xl) {
       display: none;
     }
+  }
+}  
+
+
+.prompt-nav {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+  &-item {
+    display: flex;
+    flex-direction: row;
+  }
+  &-link {
+    font-size: 0.85rem;
+    color: currentColor;
   }
 }
 
@@ -315,6 +364,10 @@ $quick-nav-gap: 1.5rem;
   }
 }
 
+.dropdown.is-active .dropdown__target {
+  pointer-events: auto;
+}
+
 .btn-engagespot {
   .sc-jOrMOR {
     border-radius: 50% !important;
@@ -323,5 +376,18 @@ $quick-nav-gap: 1.5rem;
       fill: $secondary-color;
       stroke: $secondary-color !important;
     }
+  }
+}
+
+.main {
+  .section-banner {
+    &:first-child {
+      &[data-section="poster"] {
+        padding-top: $section-space;
+      }
+    }
+  }
+  .section-banner + .section-banner {
+    padding-top: $section-space;
   }
 }

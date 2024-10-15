@@ -4,10 +4,10 @@
     ykevents.viewContent();
 </script>
 
-<div id="body" class="main">
+<main id="main" class="main">
     <?php foreach ($collectionTemplates as $collection) {
         echo FatUtility::decodeHtmlEntities($collection['html']);
     }
     $this->includeTemplate('_partial/footerTrustBanners.php');
     ?>
-</div>
+</main>
