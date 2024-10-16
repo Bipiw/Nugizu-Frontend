@@ -19,7 +19,7 @@ $totalRecords = count($arrListing); ?>
             $shippingApiObj = (new Shipping($siteLangId))->getShippingApiObj(($shippedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0)) ?? NULL;
 
         ?>
-            <div class="timeline-v4 appendRowsJs">
+            <div class="timelines-wrap appendRowsJs">
                 <?php require_once('get-rows.php'); ?>
             </div>
         <?php
