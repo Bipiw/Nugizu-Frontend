@@ -385,283 +385,283 @@
 }
 
 .industry-carousal {
-	display: flex;
-	gap: 1rem;
-	align-items: center;
-	margin-bottom: 0 !important;
-	.slick-list {
-	  overflow: hidden;
-	  mask: linear-gradient(
-		90deg,
-		transparent,
-		white 20%,
-		white 80%,
-		transparent
-	  );
-	}
-  
-	.slick-arrow {
-	  @include bg-white;
-	  box-shadow: 0px 3px 10px #00000029;
-	  border: 1px solid #e4e4e4;
-	  border-radius: 50%;
-	  width: 3rem;
-	  min-width: 3rem;
-	  height: 3rem;
-	  aspect-ratio: 1 / 1;
-	  transition: all 0.2s ease-in-out;
-	  position: absolute;
-	  z-index: 1;
-	  text-indent: -999999px;
-	  font-size: 0;
-	  display: flex;
-	  align-items: center;
-	  justify-content: center;
-  
-	  &:before {
-		content: "";
-		display: inline-block;
-		border-#{$end-direction}: 2px solid currentColor;
-		border-bottom: 2px solid currentColor;
-		width: 12px;
-		height: 12px;
-	  }
-  
-	  &.slick-prev {
-		#{$start-direction}: 0;
-  
-		@include media-breakpoint-up(xl) {
-		  // #{$start-direction}: -10px;
-		}
-  
-		&:before {
-		  transform: rotate(136deg * $transform-direction);
-		  margin-right: -7px;
-		}
-	  }
-  
-	  &.slick-next {
-		#{$end-direction}: 0;
-  
-		@include media-breakpoint-up(xl) {
-		  // #{$end-direction}: -10px;
-		}
-  
-		&:before {
-		  margin-left: -7px;
-		  transform: rotate(-45deg * $transform-direction);
-		}
-	  }
-	  &:hover {
-		@include bg-black;
-	  }
-	}
-  
-	&-item {
-	  display: block;
-	}
-  
-	&-link {
-	  background-color: #fff;
-	  border: solid 1px rgba(0, 0, 0, 0.2);
-	  padding: 1rem;
-	  margin: 1rem auto;
-	  width: 5rem;
-	  height: 5rem;
-	  aspect-ratio: 1/1;
-	  border-radius: 100%;
-	  box-shadow: none;
-	  position: relative;
-	  display: flex;
-	  align-items: center;
-	  justify-content: center;
-	  @include media-breakpoint-up(xl) {
-		width: 8.75rem;
-		height: 8.75rem;
-	  }
-  
-	  &::before,
-	  &::after {
-		content: "";
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		top: 0;
-		left: 0;
-		border-radius: 100%;
-	  }
-  
-	  &:before {
-		border: 2px solid transparent;
-	  }
-  
-	  &::after {
-		border: 0 solid transparent;
-	  }
-  
-	  &:hover {
-		color: currentColor;
-		text-decoration: none;
-  
-		&::before {
-		  border-top-color: $brand-color;
-		  border-right-color: $brand-color;
-		  border-bottom-color: $brand-color;
-		  transition: border-top-color 0.15s linear,
-			border-right-color 0.15s linear 0.1s,
-			border-bottom-color 0.15s linear 0.2s;
-		}
-  
-		&::after {
-		  border-top: 2px solid$brand-color;
-		  border-left-width: 2px;
-		  border-right-width: 2px;
-		  transform: rotate(270deg);
-		  transition: transform 0.4s linear 0s, border-left-width 0s linear 0.35s,
-			-webkit-transform 0.4s linear 0s;
-		}
-	  }
-	}
-  
-	&-icon {
-	  width: 3rem;
-	  height: 3rem;
-	}
-  
-	&-block {
-	  display: flex;
-	  gap: 0.5rem;
-	  align-items: center;
-	  justify-content: center;
-	  flex-direction: column;
-	  text-align: center;
-	}
-  
-	&-name {
-	  text-decoration: none;
-	  font-size: 0.85rem;
-	  display: none;
-	  @include media-breakpoint-up(xl) {
-		display: block;
-	  }
-	}
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0 !important;
+  .slick-list {
+   /*  overflow: hidden;
+    mask: linear-gradient(
+      90deg,
+      transparent,
+      white 20%,
+      white 80%,
+      transparent
+    ); */
   }
-  
-  .catalog-carousal {
-	display: flex;
-	gap: 1rem;
-	align-items: center;
-	margin-bottom: 0 !important;
-	.slick-list {
-	  overflow: hidden;
-	  mask: linear-gradient(
-		90deg,
-		transparent,
-		white 20%,
-		white 80%,
-		transparent
-	  );
-	}
-  
-	.slick-arrow {
-	  @include bg-white;
-	  box-shadow: 0px 3px 10px #00000029;
-	  border: 1px solid #e4e4e4;
-	  border-radius: 50%;
-	  width: 3rem;
-	  min-width: 3rem;
-	  height: 3rem;
-	  aspect-ratio: 1 / 1;
-	  transition: all 0.2s ease-in-out;
-	  position: absolute;
-	  z-index: 1;
-	  text-indent: -999999px;
-	  font-size: 0;
-	  display: flex;
-	  align-items: center;
-	  justify-content: center;
-  
-	  &:before {
-		content: "";
-		display: inline-block;
-		border-#{$end-direction}: 2px solid currentColor;
-		border-bottom: 2px solid currentColor;
-		width: 12px;
-		height: 12px;
-	  }
-  
-	  &.slick-prev {
-		#{$start-direction}: 0;
-  
-		@include media-breakpoint-up(xl) {
-		  // #{$start-direction}: -10px;
-		}
-  
-		&:before {
-		  transform: rotate(136deg * $transform-direction);
-		  margin-right: -7px;
-		}
-	  }
-  
-	  &.slick-next {
-		#{$end-direction}: 0;
-  
-		@include media-breakpoint-up(xl) {
-		  // #{$end-direction}: -10px;
-		}
-  
-		&:before {
-		  margin-left: -7px;
-		  transform: rotate(-45deg * $transform-direction);
-		}
-	  }
-	}
-  
-	&-item {
-	  display: block;
-	}
-  
-	&-link {
-	  padding: 0;
-	  margin: 1rem auto;
-	  position: relative;
-	  display: flex;
-	  align-items: center;
-	  justify-content: center;
-	}
-  
-	&-icon {
-	  background-color: #fff;
-	  border: solid 1px rgba(0, 0, 0, 0.1);
-	  box-shadow: none;
-	  aspect-ratio: 1/1;
-	  border-radius: 100%;
-	  // width: 5rem;
-	  // height: 5rem;
-	  // @include media-breakpoint-up(xl) {
-	  //   width: 8.75rem;
-	  //   height: 8.75rem;
-	  // }
-	}
-  
-	&-block {
-	  display: flex;
-	  gap: 0.5rem;
-	  align-items: center;
-	  justify-content: center;
-	  flex-direction: column;
-	  text-align: center;
-	  min-width: 0;
-	}
-  
-	&-name {
-	  @include truncate(100%);
-	  text-decoration: none;
-	  font-size: 0.85rem;
-	  font-weight: 600;
-	  display: none;
-	  @include media-breakpoint-up(xl) {
-		display: block;
-	  }
-	}
+
+  .slick-arrow {
+    @include bg-white;
+    box-shadow: 0px 3px 10px #00000029;
+    border: 1px solid #e4e4e4;
+    border-radius: 50%;
+    width: 3rem;
+    min-width: 3rem;
+    height: 3rem;
+    aspect-ratio: 1 / 1;
+    transition: all 0.2s ease-in-out;
+    position: absolute;
+    z-index: 1;
+    text-indent: -999999px;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:before {
+      content: "";
+      display: inline-block;
+      border-#{$end-direction}: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      width: 12px;
+      height: 12px;
+    }
+
+    &.slick-prev {
+      #{$start-direction}: 0;
+
+      @include media-breakpoint-up(xl) {
+        // #{$start-direction}: -10px;
+      }
+
+      &:before {
+        transform: rotate(136deg * $transform-direction);
+        margin-right: -7px;
+      }
+    }
+
+    &.slick-next {
+      #{$end-direction}: 0;
+
+      @include media-breakpoint-up(xl) {
+        // #{$end-direction}: -10px;
+      }
+
+      &:before {
+        margin-left: -7px;
+        transform: rotate(-45deg * $transform-direction);
+      }
+    }
+    &:hover {
+      @include bg-black;
+    }
   }
+
+  &-item {
+    display: block;
+  }
+
+  &-link {
+    background-color: #fff;
+    border: solid 1px rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    margin: 1rem auto;
+    width: 5rem;
+    height: 5rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    box-shadow: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include media-breakpoint-up(xl) {
+      width: 8.75rem;
+      height: 8.75rem;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: 100%;
+    }
+
+    &:before {
+      border: 2px solid transparent;
+    }
+
+    &::after {
+      border: 0 solid transparent;
+    }
+
+    &:hover {
+      color: currentColor;
+      text-decoration: none;
+
+      &::before {
+        border-top-color: $brand-color;
+        border-right-color: $brand-color;
+        border-bottom-color: $brand-color;
+        transition: border-top-color 0.15s linear,
+          border-right-color 0.15s linear 0.1s,
+          border-bottom-color 0.15s linear 0.2s;
+      }
+
+      &::after {
+        border-top: 2px solid$brand-color;
+        border-left-width: 2px;
+        border-right-width: 2px;
+        transform: rotate(270deg);
+        transition: transform 0.4s linear 0s, border-left-width 0s linear 0.35s,
+          -webkit-transform 0.4s linear 0s;
+      }
+    }
+  }
+
+  &-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  &-block {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  &-name {
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: none;
+    @include media-breakpoint-up(xl) {
+      display: block;
+    }
+  }
+}
+
+.catalog-carousal {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0 !important;
+  .slick-list {
+    /* overflow: hidden;
+    mask: linear-gradient(
+      90deg,
+      transparent,
+      white 20%,
+      white 80%,
+      transparent
+    ); */
+  }
+
+  .slick-arrow {
+    @include bg-white;
+    box-shadow: 0px 3px 10px #00000029;
+    border: 1px solid #e4e4e4;
+    border-radius: 50%;
+    width: 3rem;
+    min-width: 3rem;
+    height: 3rem;
+    aspect-ratio: 1 / 1;
+    transition: all 0.2s ease-in-out;
+    position: absolute;
+    z-index: 1;
+    text-indent: -999999px;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:before {
+      content: "";
+      display: inline-block;
+      border-#{$end-direction}: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      width: 12px;
+      height: 12px;
+    }
+
+    &.slick-prev {
+      #{$start-direction}: 0;
+
+      @include media-breakpoint-up(xl) {
+        // #{$start-direction}: -10px;
+      }
+
+      &:before {
+        transform: rotate(136deg * $transform-direction);
+        margin-right: -7px;
+      }
+    }
+
+    &.slick-next {
+      #{$end-direction}: 0;
+
+      @include media-breakpoint-up(xl) {
+        // #{$end-direction}: -10px;
+      }
+
+      &:before {
+        margin-left: -7px;
+        transform: rotate(-45deg * $transform-direction);
+      }
+    }
+  }
+
+  &-item {
+    display: block;
+  }
+
+  &-link {
+    padding: 0;
+    margin: 1rem auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-icon {
+    background-color: #fff;
+    border: solid 1px rgba(0, 0, 0, 0.1);
+    box-shadow: none;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    // width: 5rem;
+    // height: 5rem;
+    // @include media-breakpoint-up(xl) {
+    //   width: 8.75rem;
+    //   height: 8.75rem;
+    // }
+  }
+
+  &-block {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    min-width: 0;
+  }
+
+  &-name {
+    @include truncate(100%);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: none;
+    @include media-breakpoint-up(xl) {
+      display: block;
+    }
+  }
+}
