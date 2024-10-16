@@ -187,3 +187,4 @@
     - Bug-087845 - <<Distance base Delivery>> Distance unit is not the same on the Settings and shipping profile setup page
     - Bug-085517 - Distance-based delivery: Issue in the delivery speed field on inventory setup when the ship-by-shop-only setting is off.
     - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
+    - Bug-088003 - <<Delivery>> Two buy again button used to appear on the order detail page
