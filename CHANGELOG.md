@@ -122,3 +122,4 @@
     - Bug-087845 - <<Distance base Delivery>> Distance unit is not the same on the Settings and shipping profile setup page
     - Bug-085517 - Distance-based delivery: Issue in the delivery speed field on inventory setup when the ship-by-shop-only setting is off.
     - Bug-087959 - <<Delivery>> DOB calender is not working properly on the delivery staff registeration form
+    - Bug-087987 - <<Delivery>>Shipping profile binding have an issue

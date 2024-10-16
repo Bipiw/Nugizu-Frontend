@@ -396,20 +396,32 @@ class ProductsController extends SellerBaseController
         }
 
         if (isset($post['shipping_profile']) || $isNewProduct) {
-            $shopInfo = Shop::getAttributesByUserId($post['product_seller_id'], array('shop_ship_by_me'), false);
-            $product_seller_id = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
+            if (isset($post['shipping_profile']) && 0 < $post['shipping_profile']) {
+                $shipProfId = $post['shipping_profile'];
+                $shipProfUserId = ShippingProfile::getAttributesById($shipProfId, 'shipprofile_user_id');
+                if ($post['product_seller_id'] != $shipProfUserId) {
+                    $shipProfId = ShippingProfile::getDefaultProfileId($post['product_seller_id']);
+                }
+
+                $shipProProdData = array(
+                    'shippro_shipprofile_id' => $shipProfId,
+                    'shippro_product_id' => $recordId,
+                    'shippro_user_id' => $post['product_seller_id'],
+                );
+
+                $spObj = new ShippingProfileProduct();
+                if (!$spObj->addProduct($shipProProdData)) {
+                    $db->rollbackTransaction();
+                    LibHelper::exitWithError($spObj->getError(), true);
+                }
+            }
 
             $shipProProdData = array(
-                'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($product_seller_id),
-                'shippro_product_id' => $recordId,
-                'shippro_user_id' => $product_seller_id,
-            );
-
-            $shipProProdData = array(
-                'shippro_shipprofile_id' => (isset($post['shipping_profile']) && !empty($post['shipping_profile'])) ? $post['shipping_profile'] : ShippingProfile::getDefaultProfileId($product_seller_id),
+                'shippro_shipprofile_id' => ShippingProfile::getDefaultProfileId(0),
                 'shippro_product_id' => $recordId,
                 'shippro_user_id' => 0,
             );
+
             $spObj = new ShippingProfileProduct();
             if (!$spObj->addProduct($shipProProdData)) {
                 $db->rollbackTransaction();
