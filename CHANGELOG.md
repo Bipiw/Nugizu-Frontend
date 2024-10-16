@@ -124,3 +124,4 @@
     - Bug-087959 - <<Delivery>> DOB calender is not working properly on the delivery staff registeration form
     - Bug-087987 - <<Delivery>>Shipping profile binding have an issue
     - Bug-087976 - Multiple issues on the order details page on the seller's end
+    - Bug-087966 - Pickup slots are missing on the order details page

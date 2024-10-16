@@ -274,7 +274,7 @@ foreach ($op['taxOptions'] as $key => $val) {
                 <?php
                 $pickupFromTime = $op['opshipping_time_slot_from'] ?? '';
                 $pickupToTime = $op['opshipping_time_slot_to'] ?? '';
-                if (!empty($pickupFromTime) && '00:00:00' != $pickupFromTime && !empty($pickupToTime) && '00:00:00' != $pickupToTime) { ?>
+                if (!empty($pickupFromTime) && !empty($pickupToTime) && '00:00:00' != $pickupToTime) { ?>
                     <li class="list-stats-item">
                         <span class="label"><?php echo Labels::getLabel('LBL_PICKUP_TIME', $siteLangId); ?> </span>
                         <span class="value"><?php echo date('H:i', strtotime($pickupFromTime)) . ' - ' . date('H:i', strtotime($pickupToTime)); ?></span>
