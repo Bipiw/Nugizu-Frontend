@@ -1,7 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $frm->setFormTagAttribute('class', 'form form-normal');
-$fld = $frm->getField('btn_submit');
 
 $frm->developerTags['colClassPrefix'] = 'col-lg-12 col-md-12 col-sm-';
 $frm->developerTags['fld_default_col'] = 12;
@@ -16,7 +15,7 @@ $phoneFld = $frm->getField('user_phone');
 $phoneFld->setFieldTagAttribute('id', 'user_phone');
 
 $fld = $frm->getField('btn_submit');
-$fld->setFieldTagAttribute('class', 'btn btn-brand btn-block');
+$fld->setFieldTagAttribute('class', 'btn btn-brand btn-block submitBtnJs');
 
 $countryFld = $frm->getField('user_country_id');
 $countryFld->setFieldTagAttribute('id', 'user_country_id');
@@ -26,7 +25,7 @@ $stateFld = $frm->getField('user_state_id');
 $stateFld->setFieldTagAttribute('id', 'user_state_id');
 
 $stateFld = $frm->getField('user_dob');
-$stateFld->setFieldTagAttribute('class', 'calendar');
+$stateFld->setFieldTagAttribute('class', 'calendar fldDateJs');
 
 
 $dlvZipCode = $frm->getField('user_dlv_zip_codes');
