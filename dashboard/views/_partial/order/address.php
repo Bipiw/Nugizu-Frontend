@@ -52,7 +52,7 @@
         $pickupFromTime = $childOrderDetail['opshipping_time_slot_from'] ?? '';
         $pickupToTime = $childOrderDetail['opshipping_time_slot_to'] ?? '';
         $fulfillmentType = $childOrderDetail['opshipping_fulfillment_type'] ?? Shipping::FULFILMENT_PICKUP;
-        if (!empty($pickupFromTime) && '00:00:00' != $pickupFromTime && !empty($pickupToTime) && '00:00:00' != $pickupToTime) { ?>
+        if (!empty($pickupFromTime) && !empty($pickupToTime) && '00:00:00' != $pickupToTime) { ?>
             <li class="list-stats-item">
                 <span class="label">
                     <?php 
