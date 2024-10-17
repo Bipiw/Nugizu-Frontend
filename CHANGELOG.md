@@ -127,3 +127,4 @@
     - Bug-087966 - Pickup slots are missing on the order details page
     - Bug-087973 - Default location is not getting fetched properly on the delivery registeration page and Delivery setting module.
     - Bug-087970 - Duplicate emails get triggered in case of delivery sign up
+    - Bug-087968 - Sign up as delivery staff not working as required

@@ -12,7 +12,12 @@ if (!empty($footer_navigation)) {
                         $getOrgUrl = (CONF_DEVELOPMENT_MODE) ? true : false;
                         foreach ($nav['pages'] as $link) {
                             $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id'], $link['nlink_category_id']);
-                            $OrgnavUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id'], $link['nlink_category_id'], $getOrgUrl); ?>
+                            $OrgnavUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id'], $link['nlink_category_id'], $getOrgUrl);
+                            $deliveryStaffRegisterationUrl = UrlHelper::generateUrl('GuestUser', 'deliveryStaffRegistrationForm');
+                            if (false !== strpos($deliveryStaffRegisterationUrl, $navUrl) && 1 > FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+                                continue;
+                            }
+                    ?>
                             <li class="footer-nav-item">
                                 <a class="footer-nav-link" target="<?php echo $link['nlink_target']; ?>"
                                     data-org-url="<?php echo $OrgnavUrl; ?>"
