@@ -312,8 +312,6 @@ echo '</form>' . $frm->getExternalJS(); ?>
     </div>
 </div>
 <script>
-    getCountryStates($('.addrCountryJs').val(), 0, '#user_state_id');
-
     <?php if (null != $dlvZipCode) { ?>
         getItem = function(e) {
             e.stopPropagation();

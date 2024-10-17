@@ -52,11 +52,11 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                         var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
                                         initMap(lat, lng);
                                     }
-                                    setTimeout(() => {
+                                    $(window).on('load', function(){
                                         if ('' == $('#map').html()) {
                                             loadMap();
                                         }
-                                    }, 2000);
+                                    });
                                 </script>
                             </div>
                         <?php } ?>

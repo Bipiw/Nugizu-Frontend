@@ -1594,8 +1594,10 @@ class GuestUserController extends MyAppController
         $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'user_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), array('class' => 'addrCountryJs'), Labels::getLabel('FRM_SELECT', $this->siteLangId));
         $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
-
-        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired((!MOBILE_APP_API_CALL));
+        
+        $stateObj = new States();
+        $statesArr = $stateObj->getStatesByCountryId(FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), $this->siteLangId);
+        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', $statesArr, FatApp::getConfig('CONF_STATE', FatUtility::VAR_INT, 0), ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired((!MOBILE_APP_API_CALL));
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrCityJs', 'placeholder' => Labels::getLabel('FRM_CITY', $this->siteLangId)]);
 
         $fld = $frm->addTextBox(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);

@@ -125,3 +125,4 @@
     - Bug-087987 - <<Delivery>>Shipping profile binding have an issue
     - Bug-087976 - Multiple issues on the order details page on the seller's end
     - Bug-087966 - Pickup slots are missing on the order details page
+    - Bug-087973 - Default location is not getting fetched properly on the delivery registeration page and Delivery setting module.
