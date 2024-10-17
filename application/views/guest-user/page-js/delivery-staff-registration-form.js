@@ -114,4 +114,13 @@ $(document).ready(function () {
             });
         }
     });
+
+    var date = new Date();
+    date.setFullYear(date.getFullYear() - 18);
+    $('.fldDateJs').datepicker('option', {
+        maxDate: date,
+        onClose: function() {
+            $(this).closest('form').find('.phoneJs').focus();
+        }
+    });
 }); 

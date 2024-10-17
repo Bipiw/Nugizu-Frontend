@@ -27,8 +27,8 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
 
 ?>
 <div class="product-profile">
-    <div class="product-profile__thumbnail">
-        <a href="<?php echo $imgOrgSrc; ?>" data-featherlight="image">
+    <div class="product-profile__pic">
+        <a href="<?php echo $prodUrl; ?>">
             <img <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?> src="<?php echo $imgSrc; ?>" title="<?php echo $order['op_product_name']; ?>" alt="<?php echo $order['op_product_name']; ?>">
         </a>
     </div>
@@ -40,9 +40,12 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
             </div>
         <?php } ?>
         <div class="title">
-            <span class="d-inline-block" data-html="true" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-popover-html="#options-<?php echo $order['op_selprod_id']; ?>">
-                <?php echo CommonHelper::subStringByWords($order['op_selprod_title'], 35, '...'); ?>
-            </span>
+            <?php $productTitle = html_entity_decode($order['op_selprod_title'], ENT_QUOTES, 'utf-8');?>
+            <a title="<?php echo CommonHelper::renderHtml($productTitle, true); ?>" href="<?php echo $prodUrl; ?>">
+                <span class="d-inline-block" data-html="true" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-popover-html="#options-<?php echo $order['op_selprod_id']; ?>">
+                    <?php echo CommonHelper::subStringByWords($productTitle, 35, '...'); ?>
+                </span>
+            </a>
         </div>
         <?php if (true === $includeShopName) { ?>
             <div class="sold_by">

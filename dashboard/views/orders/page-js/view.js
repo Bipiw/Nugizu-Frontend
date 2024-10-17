@@ -109,7 +109,7 @@
         fcom.updateWithAjax(fcom.makeUrl('Orders', 'orderProductsCharges', [orderId, chargeType]), '', function (t) {
             fcom.closeProcessing();
             fcom.removeLoader();
-            $.ykmodal(t.html, true, "modal-lg");
+            $.ykmodal(t.html, false, 'modal-dialog-vertical-md');
         });
     };
 

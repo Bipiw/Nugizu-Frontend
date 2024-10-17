@@ -2,7 +2,6 @@
 
 class ShippingProfile extends MyAppModel
 {
-
     const DB_TBL = 'tbl_shipping_profile';
     const DB_TBL_PREFIX = 'shipprofile_';
     public const DB_TBL_LANG = 'tbl_shipping_profile_lang';
