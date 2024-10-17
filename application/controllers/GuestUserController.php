@@ -1594,7 +1594,7 @@ class GuestUserController extends MyAppController
         $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'user_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), array('class' => 'addrCountryJs'), Labels::getLabel('FRM_SELECT', $this->siteLangId));
         $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
-        
+
         $stateObj = new States();
         $statesArr = $stateObj->getStatesByCountryId(FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), $this->siteLangId);
         $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', $statesArr, FatApp::getConfig('CONF_STATE', FatUtility::VAR_INT, 0), ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired((!MOBILE_APP_API_CALL));
@@ -1772,9 +1772,7 @@ class GuestUserController extends MyAppController
             $msg = $userObj->getError();
             LibHelper::exitWithError($msg, true);
         }
-
-        $userObj->notifyAdminRegistration($post, $this->siteLangId);
-
+        
         $userId = $userObj->getMainTableRecordId();
 
         $userZipCodes = FatApp::getPostedData('user_dlv_zip_codes', FatUtility::VAR_STRING, '');
@@ -1867,10 +1865,8 @@ class GuestUserController extends MyAppController
                 LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
             }
 
-            if (true === MOBILE_APP_API_CALL) {
-                $this->appToken = $token;
-                $this->setUserPushNotificationToken(true, $userId);
-            }
+            $this->appToken = $token;
+            $this->setUserPushNotificationToken(true, $userId);
 
             $data = [
                 'user_name' => $post['user_name'],
