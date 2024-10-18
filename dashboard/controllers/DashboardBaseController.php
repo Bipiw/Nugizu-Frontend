@@ -56,9 +56,8 @@ class DashboardBaseController extends FatController
         $this->str_setup_successful = $arr['str_setup_successful'];
 
         $this->app_user['temp_user_id'] = 0;
-        if (true === MOBILE_APP_API_CALL) {
-            $this->setApiVariables();
-        }
+
+        $this->setApiVariables();
 
         if (0 < FatApp::getPostedData('appUser', FatUtility::VAR_INT, 0)) {
             CommonHelper::setAppUser();
@@ -241,6 +240,22 @@ class DashboardBaseController extends FatController
 
     private function setApiVariables()
     {
+        if (false === MOBILE_APP_API_CALL) {
+            return;
+        }
+
+        if (
+            isset($_SERVER['HTTP_X_APP_SESSION_ID']) &&
+            !empty($_SERVER['HTTP_X_APP_SESSION_ID']) &&
+            (session_status() !== PHP_SESSION_ACTIVE ||
+                $_SERVER['HTTP_X_APP_SESSION_ID'] != session_id()
+            )
+        ) {
+            session_destroy();
+            session_id($_SERVER['HTTP_X_APP_SESSION_ID']);
+            session_start();
+        }
+
         $this->db = FatApp::getDb();
         $post = FatApp::getPostedData();
 
@@ -857,14 +872,28 @@ class DashboardBaseController extends FatController
 
     private function checkTempTokenLogin()
     {
-        if (!in_array($this->_controllerName, ['BuyerController', 'StripeConnectPayController', 'RequestForQuotesController'])) {
+        if (!in_array($this->_controllerName, ['BuyerController', 'StripeConnectPayController', 'RequestForQuotesController', 'RfqOffersController'])) {
             return;
         }
 
-        if (in_array($this->_controllerName, ['BuyerController', 'RequestForQuotesController']) && !in_array($this->_actionName, ['downloadDigitalFile', 'downloadDigitalFiles', 'downloadAttachedFileForReturn', 'downloadFile'])) {
-            return;
+        switch ($this->_controllerName) {
+            case 'BuyerController':
+                if (!in_array($this->_actionName, ['downloadDigitalFile', 'downloadDigitalFiles', 'downloadAttachedFileForReturn'])) {
+                    return;
+                }
+                break;
+            case 'RequestForQuotesController':
+                if (!in_array($this->_actionName, ['downloadFile'])) {
+                    return;
+                }
+                break;
+            case 'RfqOffersController':
+                if (!in_array($this->_actionName, ['downloadAttachmentFile'])) {
+                    return;
+                }
+                break;
         }
-
+        
         $get = FatApp::getQueryStringData();
         if (empty($get) || !array_key_exists('ttk', $get)) {
             return;
