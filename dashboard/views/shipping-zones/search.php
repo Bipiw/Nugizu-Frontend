@@ -64,6 +64,7 @@
                                 <tr>
                                     <th><?php echo Labels::getLabel("LBL_Rate_Name", $siteLangId); ?>
                                     </th>
+                                    <th><?php echo Labels::getLabel("LBL_UNIT", $siteLangId); ?>
                                     <th><?php echo Labels::getLabel("LBL_Conditions", $siteLangId); ?>
                                     </th>
                                     <th><?php echo Labels::getLabel("LBL_Cost", $siteLangId); ?>
@@ -72,9 +73,12 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($shipRates as $rate) { ?>
+                                <?php
+                                $conditionTypes = ShippingRate::getConditionTypes($siteLangId);
+                                foreach ($shipRates as $rate) { ?>
                                     <tr>
                                         <td><?php echo $rate['shiprate_rate_name']; ?>
+                                        <td><?php echo $conditionTypes[$rate['shiprate_condition_type']] ?? Labels::getLabel('LBL_N/A', $siteLangId); ?> </td>
                                         </td>
                                         <td>
                                             <?php if ($rate['shiprate_condition_type'] > 0) {
