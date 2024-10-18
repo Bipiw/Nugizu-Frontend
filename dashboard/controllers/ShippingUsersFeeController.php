@@ -173,7 +173,7 @@ class ShippingUsersFeeController extends SellerBaseController
         $frm = new Form('frmShipUserFee', array('id' => 'frmShipUserFee'));
         $frm->addHiddenField('', 'suserfee_id', $suserfee_id);
         $frm->addSelectBox(Labels::getLabel('FRM_SHIPPING_COMPANY_USERS', $this->siteLangId), 'suserfee_user_id', [], '', ['id' => 'suserfee_user_id'], Labels::getLabel('FRM_SELLER', $this->siteLangId))->requirements()->setRequired(true);
-        $frm->addRequiredField(Labels::getLabel('FRM_MIN_AMOUNT', $this->siteLangId), 'suserfee_min_amount')->requirements()->setFloatPositive();
+        $frm->addRequiredField(Labels::getLabel('FRM_MIN_AMOUNT', $this->siteLangId) . ' [' . CommonHelper::getCurrencyCode() . ']', 'suserfee_min_amount')->requirements()->setFloatPositive();
         $fld = $frm->addFloatField(Labels::getLabel('FRM_SHIPPING_USER_FEE(%)', $this->siteLangId), 'suserfee_percentage', '');
         $fld->requirements()->setPositive();
         $fld->requirements()->setRange(0, 100);

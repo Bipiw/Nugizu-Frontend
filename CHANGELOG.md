@@ -129,3 +129,4 @@
     - Bug-087970 - Duplicate emails get triggered in case of delivery sign up
     - Bug-087968 - Sign up as delivery staff not working as required
     - Bug-088050 - Suggestion: To display the unit value for which the conditions are added on the shipping profile setup page
+    - Bug-088048 - Suggestion: The currency symbol or code is missing with the amount on the delivery settings on admin and seller
