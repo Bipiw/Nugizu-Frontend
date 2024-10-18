@@ -1618,6 +1618,10 @@ class GuestUserController extends MyAppController
 
     public function deliveryStaffRegistrationForm()
     {
+        if (1 > FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            CommonHelper::redirectUserReferer();
+        }
+
         if (UserAuthentication::isUserLogged()) {
             LibHelper::exitWithError(Labels::getLabel('LBL_YOU_ARE_ALREADY_LOGGED_IN_PLEASE_LOGOUT_AND_REGISTER_FOR_DELIVERY_STAFF', $this->siteLangId), redirect: true);
             FatApp::redirectUser(CommonHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD));
@@ -1680,6 +1684,11 @@ class GuestUserController extends MyAppController
 
     public function deliveryStaffRegister()
     {
+        if (1 > FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            $msg = Labels::getLabel('ERR_DISTANCE_SHIPPING_IS_DISABLED', $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
         $post = FatApp::getPostedData();
 
         if (count($post) < 1) {
@@ -1776,7 +1785,7 @@ class GuestUserController extends MyAppController
             $msg = $userObj->getError();
             LibHelper::exitWithError($msg, true);
         }
-        
+
         $userId = $userObj->getMainTableRecordId();
 
         $userZipCodes = FatApp::getPostedData('user_dlv_zip_codes', FatUtility::VAR_STRING, '');

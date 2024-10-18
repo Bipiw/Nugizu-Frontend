@@ -436,8 +436,8 @@ class ShippingCompanyUsersController extends ListingBaseController
             $frm->addTextBox(Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $this->siteLangId), 'user_dlv_zip_codes');
         }
 
-        $frm->addHiddenField('', 'user_lat', '', ['id' => 'lat']);
-        $frm->addHiddenField('', 'user_lng', '', ['id' => 'lng']);
+        $frm->addHiddenField('', 'user_delivery_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'user_delivery_lng', '', ['id' => 'lng']);
         return $frm;
     }
 
