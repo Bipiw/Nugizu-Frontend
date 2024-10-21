@@ -37,7 +37,7 @@ trait ProductSetup
             }
             $productData['sellerProduct'] = 0;
         } else {
-            $productData = Product::getAttributesById($product_id, array('product_type', 'product_min_selling_price', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_seller_id'));
+            $productData = Product::getAttributesById($product_id, array('product_type', 'product_min_selling_price', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_seller_id', 'product_fulfillment_type'));
 
             if ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
                 $defaultProductCond = Product::CONDITION_NEW;
@@ -91,9 +91,34 @@ trait ProductSetup
             $fld1 = $frm->addIntegerField(Labels::getLabel('FRM_DOWNLOAD_VALIDITY_(days)', $this->siteLangId), 'selprod_download_validity_in_days');
             $fld1->htmlAfterField = '<small class="text--small">' . Labels::getLabel('FRM_-1_for_unlimited', $this->siteLangId) . '</small>';
             $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
+        } elseif ($productData['product_type'] != Product::PRODUCT_TYPE_PHYSICAL) {
+            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
         } else {
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), '', array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
             $fld->requirements()->setRequired();
+
+            $shopData = Shop::getAttributesByUserId($this->userParentId, ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+            if (!empty($shopData) && 0 < $shopData['shop_ship_by_me']) {
+                $shopFulfillmentType = $shopData['shop_fulfillment_type'];
+                $shopInstantDelivery = $shopData['shop_instant_delivery'];
+            } else {
+                $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
+                $shopInstantDelivery = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+            }
+            
+            if (
+                isset($productData['product_fulfillment_type']) &&
+                Shipping::FULFILMENT_PICKUP != $productData['product_fulfillment_type'] &&
+                Shipping::FULFILMENT_PICKUP != $shopFulfillmentType &&
+                0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)
+            ) {
+                $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
+                if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD != $shopInstantDelivery) {
+                    $deliveryTypeArr = [$shopInstantDelivery => $deliveryTypeArr[$shopInstantDelivery]];
+                }
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+                $fld->requirements()->setRequired();
+            }
         }
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
@@ -356,7 +381,7 @@ trait ProductSetup
         } else {
             $postData['selprod_title'] = FatApp::getPostedData('product_name', FatUtility::VAR_STRING, '');
         }
-        
+
         if (!$recordObj->updateLangData($langId, $postData)) {
             LibHelper::exitWithError($recordObj->getError(), true);
         }

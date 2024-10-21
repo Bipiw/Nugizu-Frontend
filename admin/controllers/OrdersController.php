@@ -211,7 +211,7 @@ class OrdersController extends ListingBaseController
     {
         $this->objPrivilege->canEditSellerOrders();
         $opId = FatApp::getPostedData('op_id', FatUtility::VAR_INT, 0);
-        $opRow = $this->getCommentDataSrchObj(['optsu_user_id', 'op_selprod_title', 'op_selprod_user_id', 'opshipping_by_seller_user_id']);
+        $opRow = $this->getCommentDataSrchObj(['optsu_user_id', 'op_selprod_title', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_status_id']);
         if ($opRow == false) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
@@ -229,6 +229,7 @@ class OrdersController extends ListingBaseController
         $frm = $this->getShippingUserForm($shipBySellerID);
         $frm->fill(['op_id' => $opId, 'optsu_user_id' => $opRow['optsu_user_id']]);
         $this->set('frm', $frm);
+        $this->set('opStatusId', $opRow['op_status_id']);
         $this->set('isShippingUserAssigned', (0 < count($shippingUser)));
         $this->set('orderId', $orderId);
         $this->set('recordId', $opId);
@@ -450,7 +451,7 @@ class OrdersController extends ListingBaseController
         $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
         $rs = $srch->getResultSet();
         $shippingUserRow = FatApp::getDb()->fetch($rs);
-        if ($shippingUserRow) {
+        if ($shippingUserRow && false == OrderProduct::canChangeDeliveryUser($orderDetail["op_status_id"])) {
             LibHelper::exitWithError(Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SHIPPING_COMPANY_USER', $this->siteLangId), true);
         }
 

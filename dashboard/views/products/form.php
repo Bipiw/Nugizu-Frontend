@@ -154,10 +154,15 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 4); ?>
-                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', 6, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
-                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', 6); ?>
+                                        <?php
+                                        $instantDelivery = $frm->getField('selprod_instant_delivery');
+                                        $col = $instantDelivery ? 4 : 6;
+                                        ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', $col, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', $col); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_instant_delivery', $col); ?>
 
                                         <?php
                                         $fld = $frm->getField('selprod_subtract_stock');

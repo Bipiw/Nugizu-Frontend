@@ -393,10 +393,6 @@ class ProductsController extends ListingBaseController
                 $selProdId = SellerProduct::getSelprodIdByProductId($recordId);
                 $sellerProductRow = SellerProduct::getAttributesById($selProdId, null, true, true);
                 if (is_array($sellerProductRow) && !empty($sellerProductRow)) {
-                    /*  if (!$sellerProductRow || 1 > $sellerProductRow['selprod_user_id']) {
-                        LibHelper::exitWithError($this->str_invalid_request_id, true);
-                    } */
-
                     $sellerProductLangRow = SellerProduct::getAttributesByLangId($langId, $selProdId);
                     $sellerProductLangRow = is_array($sellerProductLangRow) ? $sellerProductLangRow : [];
 
@@ -426,9 +422,9 @@ class ProductsController extends ListingBaseController
                     if ('' === $returnAge || '' === $cancellationAge) {
                         $sellerProductRow['use_shop_policy'] = 1;
                     }
+
                     $productData = array_merge($productData, $sellerProductRow, $sellerProductLangRow);
                 }
-
             }
 
             $frm->fill($productData);
@@ -651,7 +647,6 @@ class ProductsController extends ListingBaseController
                 Message::addErrorMessage($db->getError());
                 FatUtility::dieWithError(Message::getHtml());
             }
-
         }
 
         if (isset($post['shipping_profile'])) {
