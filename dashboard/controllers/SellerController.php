@@ -751,7 +751,7 @@ class SellerController extends SellerBaseController
                 'credential_email',
                 'plugin_code',
                 'opshipping_fulfillment_type',
-                'op_shop_id'
+                'op_shop_id',
             )
         );
         $srch->doNotCalculateRecords();
@@ -768,12 +768,9 @@ class SellerController extends SellerBaseController
         $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
         $rs = $srch->getResultSet();
         $shippingUserRow = FatApp::getDb()->fetch($rs);
-        if ($shippingUserRow) {
+        if ($shippingUserRow && false == OrderProduct::canChangeDeliveryUser($orderDetail["op_status_id"])) {
             LibHelper::exitWithError(Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SHIPPING_COMPANY_USER', $this->siteLangId), true);
         }
-
-        $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
-        $shipBySellerID = ($shippedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0);
 
         $frm = $this->getShippingUserForm();
         $post = $frm->getFormDataFromArray($post);
@@ -816,6 +813,8 @@ class SellerController extends SellerBaseController
             $dataArr[] = array('optsu_op_id' => $opId, 'optsu_user_id' => $post['optsu_user_id']);
         }
 
+        $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
+        $shipBySellerID = ($shippedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0);
         foreach ($dataArr as $data) {
             $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
         }
@@ -928,29 +927,6 @@ class SellerController extends SellerBaseController
         $shopSrch->setPageSize(1);
         $rs = $shopSrch->getResultSet();
         $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
-
-        /* $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
-        $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
-        $rs = $srch->getResultSet();
-        $shippingUserRow = FatApp::getDb()->fetch($rs);
-        if ($shippingUserRow && $orderDetail['plugin_code'] == "CashOnDelivery") {
-            $comments = Labels::getLabel('MSG_CASH_WILL_COLLECT_AGAINST_COD_ORDER', $this->siteLangId) . ' ' . $orderDetail['op_invoice_number'];
-            $amt = CommonHelper::orderProductAmount($orderDetail);
-            $txnObj = new Transactions();
-            $txnDataArr = array(
-                'utxn_user_id' => $shippingUserRow['optsu_user_id'],
-                'utxn_comments' => $comments,
-                'utxn_status' => Transactions::STATUS_COMPLETED,
-                'utxn_debit' => $amt,
-                'utxn_op_id' => $orderDetail['op_id'],
-            );
-            if (!$txnObj->addTransaction($txnDataArr)) {
-                $db->rollbackTransaction();
-                LibHelper::exitWithError($txnObj->getError(), true);
-            }
-        } */
 
         $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
         $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);
@@ -6737,8 +6713,10 @@ class SellerController extends SellerBaseController
         $this->displayShippingUserForm();
 
         $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
+        $srch->joinTable(OrderProduct::DB_TBL, 'INNER JOIN', 'op_id = optosu.optsu_op_id', 'op');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
+        $srch->addMultipleFields(['optsu_op_id', 'optsu_user_id', 'op_status_id']);
         $srch->addCondition('optosu.optsu_op_id', '=', $opId);
         $rs = $srch->getResultSet();
         $shippingUser = (array) FatApp::getDb()->fetch($rs);
@@ -6747,6 +6725,7 @@ class SellerController extends SellerBaseController
         $frm->fill(['op_id' => $opId, 'optsu_user_id' => $opRow['optsu_user_id']]);
         $this->set('frm', $frm);
         $this->set('isShippingUserAssigned', (0 < count($shippingUser)));
+        $this->set('opStatusId', ($shippingUser['op_status_id'] ?? -1));
         $this->set('orderId', $orderId);
         $this->set('recordId', $opId);
         $this->set('formTitle', $opRow['op_selprod_title']);

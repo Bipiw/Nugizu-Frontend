@@ -2,7 +2,7 @@
 $frm->setFormTagAttribute('onsubmit', 'updateShippingUser(this); return(false);');
 $frm->setFormTagAttribute('data-onclear', 'getShippingUsersForm(' . $orderId . ', ' . $recordId . ')');
 
-if (true === $isShippingUserAssigned) {
+if (true === $isShippingUserAssigned && false == OrderProduct::canChangeDeliveryUser($opStatusId)) {
     $fld = $frm->getField('optsu_user_id');
     $fld->setFieldTagAttribute('disabled', 'disabled');
     $displayFooterButtons = false;

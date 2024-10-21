@@ -402,4 +402,13 @@ class OrderProduct extends MyAppModel
         $class = $statusArr[$status] ?? 'badge-info';
         return '<span class="badge ' . $class . '">' . $msg . '</span>';
     }
+
+    public static function canChangeDeliveryUser(int $opStatusId)
+    {
+        if ($opStatusId >= FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
+            return ($opStatusId == FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS"));
+        }
+        
+        return true;
+    }
 }

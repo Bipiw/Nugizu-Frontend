@@ -3,7 +3,7 @@ $frm->setFormTagAttribute('class', 'form markAsShipped-js');
 $frm->setFormTagAttribute('onsubmit', 'updateShippingUser($("#' . $frm->getFormTagAttribute('id') . '")[0]); return(false);');
 $frm->setFormTagAttribute('data-onclear', 'getShippingUsersForm(' . $orderId . ', ' . $recordId . ')');
 
-if (true === $isShippingUserAssigned) {
+if (true === $isShippingUserAssigned && false == OrderProduct::canChangeDeliveryUser($opStatusId)) {
     $fld = $frm->getField('optsu_user_id');
     $fld->setFieldTagAttribute('disabled', 'disabled');
     $displayFooterButtons = false;
