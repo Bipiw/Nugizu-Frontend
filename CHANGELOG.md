@@ -132,3 +132,4 @@
     - Bug-088048 - Suggestion: The currency symbol or code is missing with the amount on the delivery settings on admin and seller
     - Bug-087964 - <<Delivery>> Map address selection is not in sync between admin and delivery staff
     - Bug-088079 - Image upload is not working on the category and brand setup form
+    - Bug-088071 - <<Delivery>> The delivery speed field is missing on the product setup form

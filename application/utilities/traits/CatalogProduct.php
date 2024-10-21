@@ -68,7 +68,6 @@ trait CatalogProduct
         $fld->requirements()->setRange('0.01', '99999999.99');
 
         if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-
             if ($productType != Product::PRODUCT_TYPE_SERVICE) {
                 $fld = $frm->addIntegerField(Labels::getLabel('FRM_STOCK', $this->siteLangId), 'selprod_stock');
                 $fld->requirements()->setPositive();
@@ -97,6 +96,35 @@ trait CatalogProduct
             } else {
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), '', array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
                 $fld->requirements()->setRequired();
+
+                $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
+                $shopInstantDelivery = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+                $fulFillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
+                if (0 < $recordId) {
+                    $selProdId = SellerProduct::getSelprodIdByProductId($recordId);
+                    if (0 < $selProdId) {
+                        $sellerProductRow = SellerProduct::getAttributesById($selProdId, ['selprod_user_id'], true, true);
+                        $shopData = Shop::getAttributesByUserId($sellerProductRow['selprod_user_id'], ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+                        if (0 < $shopData['shop_ship_by_me']) {
+                            $shopFulfillmentType = $shopData['shop_fulfillment_type'];
+                            $shopInstantDelivery = $shopData['shop_instant_delivery'];
+                        }
+                    }
+                    $fulFillmentType = Product::getAttributesById($recordId, 'product_fulfillment_type');
+                }
+
+                if (
+                    Shipping::FULFILMENT_PICKUP != $fulFillmentType &&
+                    Shipping::FULFILMENT_PICKUP != $shopFulfillmentType &&
+                    0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)
+                ) {
+                    $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
+                    if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD != $shopInstantDelivery) {
+                        $deliveryTypeArr = [$shopInstantDelivery => $deliveryTypeArr[$shopInstantDelivery]];
+                    }
+                    $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, '', array(), '');
+                    $fld->requirements()->setRequired();
+                }
             }
 
             if ($productType != Product::PRODUCT_TYPE_SERVICE) {
