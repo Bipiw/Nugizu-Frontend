@@ -7,19 +7,6 @@
                 <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>>
         </div>
         <div class="shop-information-detail">
-            <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $shopTotalReviews > 0) { ?>
-            <div class="product-ratings">
-                <span class="rating-star"> &#9733;</span>
-                <!-- <svg class="svg" width="14" height="14">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow"></use>
-                </svg> -->
-                <span class="rate">
-                    <?php echo round($shopRating, 1), ' ', Labels::getLabel('Lbl_Out_of', $siteLangId), ' ', '5'; ?>
-                    - <a class="link-underline"
-                        href="<?php echo UrlHelper::generateUrl('Reviews', 'shop', array($shop['shop_id'])); ?>"><?php echo $shopTotalReviews, ' ', Labels::getLabel('Lbl_Reviews', $siteLangId); ?></a>
-                </span>
-            </div>
-            <?php } ?>
             <h6 class="title">
                 <?php echo $shop['shop_name']; ?>
                 <?php
@@ -27,14 +14,24 @@
                     $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'siteLangId' => $siteLangId], false);
                     ?>
 
-            </h6>
-            <span class="shop-opened">
+            </h6> <span class="blk-txt">
                 <?php echo Labels::getLabel('LBL_Shop_Opened_On', $siteLangId); ?> <strong>
                     <?php $date = new DateTime($shop['user_regdate']);
                         echo $date->format('M d, Y'); ?>
                 </strong>
             </span>
-
+            <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $shopTotalReviews > 0) { ?>
+            <div class="product-ratings">
+                <svg class="svg svg-star" width="14" height="14">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow"></use>
+                </svg>
+                <span class="rate">
+                    <?php echo round($shopRating, 1), ' ', Labels::getLabel('Lbl_Out_of', $siteLangId), ' ', '5'; ?>
+                    - <a class="link-black-underline"
+                        href="<?php echo UrlHelper::generateUrl('Reviews', 'shop', array($shop['shop_id'])); ?>"><?php echo $shopTotalReviews, ' ', Labels::getLabel('Lbl_Reviews', $siteLangId); ?></a>
+                </span>
+            </div>
+            <?php } ?>
         </div>
     </div>
 
@@ -56,7 +53,7 @@
             <?php if ($showAddToFavorite) { ?>
             <li class="contact-social-item">
                 <a class="contact-social-link <?php echo ($shop['is_favorite']) ? 'active' : ''; ?>"
-                    title="<?php echo ($shop['is_favorite']) ? Labels::getLabel('LBL_UNFAVORITE_SHOP', $siteLangId) : Labels::getLabel('LBL_FAVORITE_SHOP', $siteLangId); ?>"
+                    title="<?php echo ($shop['is_favorite']) ? Labels::getLabel('Lbl_Unfavorite_Shop', $siteLangId) : Labels::getLabel('Lbl_Favorite_Shop', $siteLangId); ?>"
                     onclick="toggleShopFavorite(<?php echo $shop['shop_id']; ?>);"
                     id="shop_<?php echo $shop['shop_id']; ?>">
                     <svg class="svg" width="20" height="20">

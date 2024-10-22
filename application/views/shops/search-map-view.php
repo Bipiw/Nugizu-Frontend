@@ -1,7 +1,7 @@
 <?php
 $markers = [];
 if (!empty($allShops)) {
-?>
+    ?>
 <div class="interactive-stores-list">
     <ul class="stores" id="mapShops--js">
         <?php
@@ -21,7 +21,7 @@ if (!empty($allShops)) {
                     'lng' => $shop['shop_lng'],
                     'content' => $contentString,
                 ];
-            ?>
+                ?>
         <li class="stores-item" data-shopId="<?php echo $shop['shop_id']; ?>">
             <a class="stores-link"
                 href="<?php echo UrlHelper::generateUrl('shops', 'view', array($shop['shop_id']), '', null, false, false, true, true); ?>">
@@ -33,18 +33,18 @@ if (!empty($allShops)) {
                 <div class="stores-detail">
                     <h6 class="stores-name"><?php echo $shop['shop_name']; ?></h6>
                     <p class="stores-location">
-                        <?php echo $shop['state_name']; ?><?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?><?php echo $shop['country_name']; ?>
+                        <?php echo $shop['state_name']; ?>
+                        <?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?>
+                        <?php echo $shop['country_name']; ?>
                     </p>
                     <div class="stores-foot">
                         <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && round($shop['shopRating']) > 0) { ?>
                         <div class="product-ratings">
-                            <span class="rating-star"> &#9733;</span>
-
-                            <!-- <svg class="svg" width="14" height="14">
+                            <svg class="svg svg-star" width="14" height="14">
                                 <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                                 </use>
-                            </svg> -->
-                            <span class="rate"><?php echo  round($shop['shopRating'], 1); ?> </span>
+                            </svg>
+                            <span class="rate"><?php echo round($shop['shopRating'], 1); ?> </span>
                         </div>
                         <?php } ?>
                     </div>
