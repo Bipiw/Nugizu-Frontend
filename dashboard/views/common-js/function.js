@@ -552,6 +552,8 @@ function getGeoAddress(data) {
     address = setGeoAddress(data);
 
     displayGeoAddress(address);
+
+    geocodeAddress(geocoder, map, infowindow, { location: { lat: data.lat, lng: data.lng } });
 }
 
 var canSetCookie = false;
@@ -587,8 +589,6 @@ function displayGeoAddress(address) {
     if (0 < $("#js-curent-zip-code").length) {
         $("#js-curent-zip-code").text(address);
     }
-
-    geocodeAddress(geocoder, map, infowindow, { location: { lat: data.lat, lng: data.lng } });
 }
 
 function googleAddressAutocomplete(elementId = 'ga-autoComplete', field = 'formatted_address', saveCookie = true, callback = 'googleSelectedAddress') {
