@@ -457,7 +457,7 @@ class Cart extends FatModel
                     }
                 }
 
-                $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
+                $sellerProductRow['is_valid_for_checkout'] = in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]);
                 if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
                     $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                 }
@@ -572,6 +572,7 @@ class Cart extends FatModel
                     if (!$sellerProductRow) {
                         Message::addErrorMessage(Labels::getLabel('ERR_PRODUCT_NOT_AVAILABLE_OR_OUT_OF_STOCK_SO_REMOVED_FROM_CART_LISTING', $siteLangId));
                         $this->removeCartKey($key, $selprod_id, $quantity);
+                        echo 1;
                         continue;
                     }
 
@@ -588,9 +589,10 @@ class Cart extends FatModel
                         $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP &&
                         $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType &&
                         Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfilmentType &&
-                        $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL &&
+                        $sellerProductRow['product_type'] == Product::PRODUCT_TYPE_PHYSICAL &&
                         $checkFulfilmentType
                     ) {
+                        echo 2;
                         unset($this->products[$key]);
                         continue;
                     }
@@ -601,6 +603,7 @@ class Cart extends FatModel
                         SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType &&
                         $this->validateDeliveryType
                     ) {
+                        echo 3;
                         unset($this->products[$key]);
                         continue;
                     }
@@ -611,11 +614,14 @@ class Cart extends FatModel
                             $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
                         ) &&
-                        $this->validateDeliveryType
+                        $this->validateDeliveryType &&
+                        Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']
                     ) {
+                        echo 4;
                         unset($this->products[$key]);
                         continue;
                     }
+
 
                     $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
                     $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
@@ -660,8 +666,8 @@ class Cart extends FatModel
                             }
                         }
                     }
-                    
-                    $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
+
+                    $sellerProductRow['is_valid_for_checkout'] = in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]);
                     if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
                         $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                     }
@@ -842,12 +848,48 @@ class Cart extends FatModel
         $prodSrch->doNotLimitRecords();
         $prodSrch->addDirectCondition('selprod_id IN (' . implode(',', $selProdIds) . ')');
         $prodSrch->addMultipleFields(array(
-            'product_id', 'product_type', 'product_length', 'product_width', 'product_height', 'product_ship_free',
-            'product_dimension_unit', 'product_weight', 'product_weight_unit', 'product_fulfillment_type',
-            'selprod_id', 'selprod_code', 'selprod_stock', 'selprod_user_id', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_min_order_qty',
-            'special_price_found', 'theprice', 'shop_id', 'shop_free_ship_upto', 'shop_state_id', 'shop_country_id',
-            'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'selprod_price', 'selprod_cost', 'product_seller_id', 'product_cod_enabled', 'shop_fulfillment_type', 'selprod_fulfillment_type', 'selprod_cod_enabled', 'shippack_length', 'shippack_width', 'shippack_height', 'shippack_units',
-            'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'product_updated_on', 'selprod_instant_delivery', 'shop_instant_delivery','selprod_track_inventory', 'shop_ship_by_me'
+            'product_id',
+            'product_type',
+            'product_length',
+            'product_width',
+            'product_height',
+            'product_ship_free',
+            'product_dimension_unit',
+            'product_weight',
+            'product_weight_unit',
+            'product_fulfillment_type',
+            'selprod_id',
+            'selprod_code',
+            'selprod_stock',
+            'selprod_user_id',
+            'IF(selprod_stock > 0, 1, 0) AS in_stock',
+            'selprod_min_order_qty',
+            'special_price_found',
+            'theprice',
+            'shop_id',
+            'shop_free_ship_upto',
+            'shop_state_id',
+            'shop_country_id',
+            'splprice_display_list_price',
+            'splprice_display_dis_val',
+            'splprice_display_dis_type',
+            'selprod_price',
+            'selprod_cost',
+            'product_seller_id',
+            'product_cod_enabled',
+            'shop_fulfillment_type',
+            'selprod_fulfillment_type',
+            'selprod_cod_enabled',
+            'shippack_length',
+            'shippack_width',
+            'shippack_height',
+            'shippack_units',
+            'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name',
+            'product_updated_on',
+            'selprod_instant_delivery',
+            'shop_instant_delivery',
+            'selprod_track_inventory',
+            'shop_ship_by_me'
         ));
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $prodSrch->addFld('psbs_user_id  as psbs_user_id');
@@ -2296,16 +2338,12 @@ class Cart extends FatModel
     public function getInstantShippingOptions()
     {
         $shippedByArr = [];
-        $physicalSelProdIdArr = [];
+        $digitalSelProdIdArr = $physicalSelProdIdArr = [];
         $productInfo = [];
         $this->setCartCheckoutType(Shipping::FULFILMENT_INSTANT_DELIVERY);
         $cartProducts =  $this->getProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
-            if (1 > $val['is_physical_product']) {
-                continue;
-            }
-
-            if ($val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+            if (Product::PRODUCT_TYPE_PHYSICAL == $val['product_type'] && $val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
                 continue;
             }
 

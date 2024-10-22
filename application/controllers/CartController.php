@@ -69,6 +69,18 @@ class CartController extends MyAppController
         $pickUpProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]);
         $instantProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY]);
 
+        $defaultFulFillmentType = Shipping::FULFILMENT_SHIP;
+        if (1 == count($productsArr) && ($cartObj->hasDigitalProduct() || $cartObj->hasServiceProduct())) {
+            $currProduct = current($productsArr);
+            if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $currProduct['shop_instant_delivery']) {
+                $defaultFulFillmentType = Shipping::FULFILMENT_INSTANT_DELIVERY;
+                $cartObj->setCartCheckoutType($defaultFulFillmentType);
+            }
+        }
+
+        $this->set('defaultFulFillmentType', $defaultFulFillmentType);
+        $this->set('hasDigitalProduct', $cartObj->hasDigitalProduct());
+        $this->set('hasServiceProduct', $cartObj->hasServiceProduct());
         $this->set('shipProductsCount', $shipProductsCount);
         $this->set('pickUpProductsCount', $pickUpProductsCount);
         $this->set('instantProductsCount', $instantProductsCount);
@@ -128,6 +140,10 @@ class CartController extends MyAppController
         /* ] */
         if (0 < count($productsArr) || true === MOBILE_APP_API_CALL || 0 < count($saveForLaterProducts)) {
             foreach ($productsArr as &$product) {
+                if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
+                    $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
+                    continue;
+                }
                 $deliveryType = SellerProduct::getDeliveryType($product);
                 switch ($product['fulfillment_type']) {
                     case Shipping::FULFILMENT_SHIP:
@@ -898,11 +914,7 @@ class CartController extends MyAppController
     {
         $loggedUserId = UserAuthentication::getLoggedUserId(true);
         $cart = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
-        if (!$cart->hasPhysicalProduct()) {
-            $type = Shipping::FULFILMENT_SHIP;
-        } else {
-            $type = FatApp::getPostedData('type', FatUtility::VAR_INT, 0);
-        }
+        $type = FatApp::getPostedData('type', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP);
         $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
         $cart->setCartCheckoutType($type);
         if (true === MOBILE_APP_API_CALL) {

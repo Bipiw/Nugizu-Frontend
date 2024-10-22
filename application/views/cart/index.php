@@ -41,6 +41,8 @@
                                             </label>
                                         </li>
                                     </ul>
+                                <?php } else if ($hasDigitalProduct || $hasServiceProduct) { ?>
+                                    <input class="d-none" type="radio" id="shipping" name="fulfillment_type" value="<?php echo $defaultFulFillmentType; ?>" checked="checked">
                                 <?php } ?>
                             </div>
                             <div class="processing-wrap" id="cartList">
