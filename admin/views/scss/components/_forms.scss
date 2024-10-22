@@ -631,8 +631,7 @@ form.custom-form {
         border: 0;
         padding: 10px;
         border-radius: 10px;
-        box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px,
-            rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
+        box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
 
         .drp_top-bar {
             button {
@@ -670,13 +669,9 @@ form.custom-form {
 }
 
 $checkbox-size: 18px;
-$checkbox-hover-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
-    0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
-$checkbox-focus-shadow: inset 0px 1px 2px -1px rgba(0, 0, 0, 0.08),
-    inset 0px 4px 5px 0px rgba(0, 0, 0, 0.08),
-    inset 0px 1px 10px 0px rgba(0, 0, 0, 0.08);
-$checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
-    0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
+$checkbox-hover-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
+$checkbox-focus-shadow: inset 0px 1px 2px -1px rgba(0, 0, 0, 0.08), inset 0px 4px 5px 0px rgba(0, 0, 0, 0.08), inset 0px 1px 10px 0px rgba(0, 0, 0, 0.08);
+$checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
 
 .checkbox {
     margin: 0;

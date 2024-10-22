@@ -200,3 +200,5 @@
     - Bug-087964 - <<Delivery>> Map address selection is not in sync between admin and delivery staff
     - Bug-088079 - Image upload is not working on the category and brand setup form
     - Bug-088071 - <<Delivery>> The delivery speed field is missing on the product setup form
+    - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
+    - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
