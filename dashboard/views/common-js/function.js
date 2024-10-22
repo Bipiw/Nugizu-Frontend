@@ -505,7 +505,9 @@ function loadGeoLocation() {
     navigator.geolocation.getCurrentPosition(function (position) {
         var lat = position.coords.latitude;
         var lng = position.coords.longitude;
-        codeLatLng(lat, lng, getGeoAddress);
+        if (!isNaN(lat) && !isNaN(lng)) {
+            codeLatLng(lat, lng, getGeoAddress);
+        }
     }, function (error) {
         if (1 == error.code) {
             fcom.displayErrorMessage(error.message);
@@ -585,6 +587,8 @@ function displayGeoAddress(address) {
     if (0 < $("#js-curent-zip-code").length) {
         $("#js-curent-zip-code").text(address);
     }
+
+    geocodeAddress(geocoder, map, infowindow, { location: { lat: data.lat, lng: data.lng } });
 }
 
 function googleAddressAutocomplete(elementId = 'ga-autoComplete', field = 'formatted_address', saveCookie = true, callback = 'googleSelectedAddress') {
@@ -695,6 +699,11 @@ function loadMap() {
 function initMap(lat = 40.72, lng = -73.96, elementId = 'map') {
     var lat = parseFloat(lat);
     var lng = parseFloat(lng);
+    if (isNaN(lat) || isNaN(lng)) {
+        lat = 40.72;
+        lng = -73.96;
+    }
+
     var latlng = { lat: lat, lng: lng };
     var address = '';
     if (1 > $("#" + elementId).length) {

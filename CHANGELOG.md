@@ -134,3 +134,4 @@
     - Bug-088079 - Image upload is not working on the category and brand setup form
     - Bug-088071 - <<Delivery>> The delivery speed field is missing on the product setup form
     - Bug-087917 - <<Distance base Delivery>> The error occurs on the payment page when the delivery user tries to add money to the wallet
+    - Bug-087915 - << Distance Base Delivery>> The select current location button is not working on the Delivery settings page on the driver dashboard
