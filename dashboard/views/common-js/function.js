@@ -553,7 +553,7 @@ function getGeoAddress(data) {
 
     displayGeoAddress(address);
 
-    geocodeAddress(geocoder, map, infowindow, { location: { lat: data.lat, lng: data.lng } });
+    geocodeAddress(geocoder, map, infowindow, { location: { lat: data.lat, lng: data.lng } }, true);
 }
 
 var canSetCookie = false;
