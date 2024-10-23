@@ -202,3 +202,4 @@
     - Bug-088071 - <<Delivery>> The delivery speed field is missing on the product setup form
     - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
     - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
+    - Bug-087938 - <<RFQ+DBD>> Custom shipping is not working in case of instant shipping

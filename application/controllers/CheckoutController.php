@@ -537,7 +537,6 @@ class CheckoutController extends MyAppController
             $this->cartObj->unsetCartShippingAddress();
         }
 
-
         $template = 'checkout/shipping-summary-inner.php';
         $shippingRates = [];
         $orderShippingData = '';

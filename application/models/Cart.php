@@ -2331,7 +2331,7 @@ class Cart extends FatModel
         $productInfo = [];
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
-            if ($val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+            if (!isset($_SESSION['offer_checkout']) && $val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
                 continue;
             }
 

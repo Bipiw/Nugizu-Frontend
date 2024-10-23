@@ -19,7 +19,7 @@
                                                 </svg><?php echo Labels::getLabel('LBL_STANDARD_DELIVERY', $siteLangId); ?>
                                             </label>
                                         </li>
-                                        <?php if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) { ?>
+                                        <?php if (!isset($_SESSION['offer_checkout']) && FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) { ?>
                                             <li class="shiporpickup-item" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>)">
                                                 <label class="control-label radio instantShippingLblJs tabLabelJs tabLabelJs-<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>">
                                                     <input class="control-input" type="radio" id="instantShipping" name="fulfillment_type" value="<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>" <?php echo ($pickUpProductsCount == 0 && $shipProductsCount == 0 && $instantProductsCount > 0) ? "checked='checked'" : ''; ?>>
