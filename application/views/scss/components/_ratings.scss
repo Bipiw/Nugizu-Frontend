@@ -1,3 +1,4 @@
+//.product-ratings
 .product-ratings {
   padding: 0;
   margin: 5px 0;
@@ -13,9 +14,9 @@
     font-size: inherit;
   }
 
-  .svg {
+  .svg-star {
     // margin-#{$end-direction}: 8px;
-    fill: $secondary-color;
+    // fill: $secondary-color;
   }
 
   .rate {
@@ -34,15 +35,32 @@
     vertical-align: top;
     color: $secondary-color;
   }
-
   .totals-review {
+    color: currentColor;
     background-color: transparent;
     border: none;
-    border-#{$start-direction}: $border-black;
-    color: currentColor;
-    line-height: 1;
     text-decoration: underline;
     margin-#{$start-direction}: 10px;
-    padding-#{$start-direction}: 10px;
+  }
+}
+.rating {
+  display: flex;
+  align-items: center;
+}
+
+.products-reviews {
+  display: inline-block;
+  vertical-align: middle;
+
+  .totals-review {
+    color: $brand-color;
+    display: block;
+
+    .link {
+      &:after {
+        background: $brand-color;
+        color: $brand-color-inverse;
+      }
+    }
   }
 }

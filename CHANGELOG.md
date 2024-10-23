@@ -203,3 +203,5 @@
     - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
     - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
     - Bug-087938 - <<RFQ+DBD>> Custom shipping is not working in case of instant shipping
+    - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
+    - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection

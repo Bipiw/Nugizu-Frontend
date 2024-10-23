@@ -1,7 +1,7 @@
 <?php
 if (!empty($allShops)) {
     $i = 0;
-?>
+    ?>
 <ul class="collection-shops">
     <?php
         foreach ($allShops as $shop) { ?>
@@ -20,7 +20,9 @@ if (!empty($allShops)) {
                         href="<?php echo UrlHelper::generateUrl('shops', 'view', array($shop['shop_id'])); ?>"><?php echo $shop['shop_name']; ?></a>
                 </div>
                 <div class="shop-location">
-                    <?php echo $shop['state_name']; ?><?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?><?php echo $shop['country_name']; ?>
+                    <?php echo $shop['state_name']; ?>
+                    <?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?>
+                    <?php echo $shop['country_name']; ?>
                 </div>
             </div>
             <div class="shop-foot">
@@ -30,11 +32,10 @@ if (!empty($allShops)) {
                         ?>
                 <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && round($shop['shopRating']) > 0) { ?>
                 <div class="product-ratings">
-                    <span class="rating-star"> &#9733;</span>
-                    <!-- <svg class="svg" width="14" height="14">
+                    <svg class="svg svg-star" width="14" height="14">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow"></use>
-                    </svg> -->
-                    <span class="rate"><?php echo  round($shop['shopRating'], 1); ?> </span>
+                    </svg>
+                    <span class="rate"><?php echo round($shop['shopRating'], 1); ?> </span>
                 </div>
                 <?php } ?>
                 <a class="btn btn-outline-black btn-sm"
@@ -54,7 +55,7 @@ if (!empty($allShops)) {
                             if (array_key_exists($product['selprod_id'], $tRightRibbons)) {
                                 $selProdRibbons[] = $tRightRibbons[$product['selprod_id']];
                             }
-                        ?>
+                            ?>
                 <div class="col-6 col-lg-3 mb-3 mb-md-0">
                     <?php include(CONF_THEME_PATH . '_partial/collection/product-layout-1-list.php'); ?>
                 </div>

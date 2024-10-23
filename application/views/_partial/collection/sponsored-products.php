@@ -22,16 +22,16 @@
                         Promotion::updateImpressionData($product['promotion_id']);
                     }
                     ?>
-                    <div class="item">
+                    <div class="product-listing-item">
                         <?php
                         $displayProductNotAvailableLable = false;
                         if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
                             $displayProductNotAvailableLable = true;
                         }
-                        include ('product-layout-1-list.php'); ?>
+                        include('product-layout-1-list.php'); ?>
                     </div>
                 <?php } ?>
             </div>
         </div>
-</section>
+    </section>
 <?php }

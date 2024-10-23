@@ -2,21 +2,17 @@
 
 $pixelId = FatApp::getConfig("CONF_FACEBOOK_PIXEL_ID", FatUtility::VAR_STRING, '');
 if ('' != $pixelId) { ?>
-    <img alt="Facebook Pixel" height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=<?php echo $pixelId; ?>&ev=PageView&noscript=1" />
+<img alt="Facebook Pixel" height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=<?php echo $pixelId; ?>&ev=PageView&noscript=1" />
 <?php } ?>
 
-
-<footer class="footer no-print" id="footer">
-
-    <?php if (FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 0)) { ?>
-        <section class="section bg-newsletter no-print" data-collection="newsLetter"
-            style="background-image:url(<?php echo CONF_WEBROOT_URL; ?>images/bg/bg-newsletter.jpg) ;">
-            <?php
-            $this->includeTemplate('_partial/footerNewsLetterForm.php'); ?>
-        </section>
-    <?php } ?>
-
+<?php if (FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 0)) { ?>
+<section class="section bg-newsletter no-print">
+    <?php
+        $this->includeTemplate('_partial/footerNewsLetterForm.php'); ?>
+</section>
+<?php } ?>
+<footer class="footer section no-print" id="footer">
     <section class="footer-top">
         <div class="container">
             <div class="footer-layout">
@@ -59,16 +55,16 @@ if ('' != $pixelId) { ?>
                     $this->includeTemplate('_partial/headerLanguageArea.php');
                     if (!empty(CommonHelper::getTechPartner())) {
                         ?>
-                        <div class="payment mt-3">
-                            <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36"
-                                height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                            <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-2.svg" width="36"
-                                height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                            <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-3.svg" width="36"
-                                height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                            <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-4.svg" width="36"
-                                height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                        </div>
+                    <div class="payment mt-3">
+                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36"
+                            height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-2.svg" width="36"
+                            height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-3.svg" width="36"
+                            height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-4.svg" width="36"
+                            height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                    </div>
                     <?php } ?>
                 </div>
                 <div class="footer-layout-col">
@@ -97,21 +93,21 @@ if ('' != $pixelId) { ?>
                 </div>
                 <?php if (empty(CommonHelper::getTechPartner())) {
                     ?>
-                    <div class="payment">
-                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36" height="23"
-                            alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-2.svg" width="36" height="23"
-                            alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-3.svg" width="36" height="23"
-                            alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                        <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-4.svg" width="36" height="23"
-                            alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
-                    </div>
-                <?php } else {/*  ?>
-                    <div class="tech-partner">
-                        <?php echo CommonHelper::getTechPartner(); ?>
-                    </div>
-                <?php */ } ?>
+                <div class="payment">
+                    <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36" height="23"
+                        alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                    <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-2.svg" width="36" height="23"
+                        alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                    <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-3.svg" width="36" height="23"
+                        alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                    <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-4.svg" width="36" height="23"
+                        alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
+                </div>
+                <?php } else { ?>
+                <div class="tech-partner">
+                    <?php echo CommonHelper::getTechPartner(); ?>
+                </div>
+                <?php } ?>
             </div>
         </div>
     </section>
@@ -170,12 +166,12 @@ if ('' != $pixelId) { ?>
             </button>
         </div>
         <div class="mobile-actions-item">
-            <?php if ((!UserAuthentication::isUserLogged() && UserAuthentication::isGuestUserLogged()) ||  UserAuthentication::isUserLogged()) { ?>
+            <?php if ((!UserAuthentication::isUserLogged() && UserAuthentication::isGuestUserLogged()) || UserAuthentication::isUserLogged()) { ?>
             <button class="mobile-actions-link" type="button" data-bs-toggle="offcanvas"
                 data-bs-target="#offcanvas-account">
                 <?php } else { ?>
                 <button class="mobile-actions-link sign-in-popup-js" type="button">
-                    <?php  } ?>
+                    <?php } ?>
                     <svg class="svg" width="24" height="24">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#mbl-account">
                         </use>
@@ -299,7 +295,7 @@ $.getScript("https://cdn.engagespot.co/engagespot-client.min.js", function(data,
             var x = setInterval(function() {
                 var now = new Date($.now());
                 var diffMs = (now.getTime() - parseInt(getCookie(
-                "demoSessionStartTime"))); // milliseconds between now & stored time
+                    "demoSessionStartTime"))); // milliseconds between now & stored time
                 var diffMins = Math.round(((diffMs % 86400000) % 3600000) / 60000); // minutes
 
                 if (diffMins > 1 && getCookie("demoImgpopup1") != 1) {

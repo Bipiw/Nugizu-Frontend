@@ -6,11 +6,12 @@ foreach ($sellers as $key => $sellerDetail) {
     $isActive = array_key_exists('isActive', $sellerDetail) && true === $sellerDetail['isActive'];
     if ($count > Product::VIEW_MORE_SELLER_COUNT) { ?>
         <li class="more-sellers-item more-link">
-            <a href="<?php echo UrlHelper::generateUrl('products', 'sellers', array($sellerDetail['selprod_id'])); ?>" class="link-underline">
+            <a href="<?php echo UrlHelper::generateUrl('products', 'sellers', array($sellerDetail['selprod_id'])); ?>"
+                class="link-underline">
                 <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
             </a>
         </li>
-    <?php break;
+        <?php break;
     }
     $shopTotalReviews = $sellerDetail['shopTotalReviews'] ?? $shopTotalReviews;
     if (1 == $count && !array_key_exists('isActive', $sellerDetail)) {
@@ -24,11 +25,15 @@ foreach ($sellers as $key => $sellerDetail) {
         <div class="sold-by">
             <span class="sold-by-txt"><?php echo Labels::getLabel('LBL_SOLD_BY', $siteLangId); ?></span>
             <?php if ($displaySellerId == $sellerDetail['selprod_user_id']) { ?>
-                <a class="sold-by-name" href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($sellerDetail['shop_id'])); ?>" title="<?php echo $sellerDetail['shop_name']; ?>">
+                <a class="sold-by-name"
+                    href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($sellerDetail['shop_id'])); ?>"
+                    title="<?php echo $sellerDetail['shop_name']; ?>">
                     <?php echo $sellerDetail['shop_name']; ?>
                 </a>
             <?php } else { ?>
-                <a class="sold-by-name" href="<?php echo UrlHelper::generateFullUrl('Products', 'View', array($sellerDetail['selprod_id'])); ?>" title="<?php echo $sellerDetail['shop_name']; ?>">
+                <a class="sold-by-name"
+                    href="<?php echo UrlHelper::generateFullUrl('Products', 'View', array($sellerDetail['selprod_id'])); ?>"
+                    title="<?php echo $sellerDetail['shop_name']; ?>">
                     <?php echo $sellerDetail['shop_name']; ?>
                 </a>
             <?php } ?>
@@ -38,14 +43,13 @@ foreach ($sellers as $key => $sellerDetail) {
         $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'siteLangId' => $siteLangId], false);
         if ($shopTotalReviews > 0 && FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
             $shop_rating = SelProdRating::getSellerRating($sellerDetail['selprod_user_id'], true);
-        ?>
+            ?>
             <div class="shop-wrap">
                 <div class="product-ratings">
-                    <span class="rating-star"> &#9733;</span>
-                    <!-- <svg class="svg" width="14" height="14">
+                    <svg class="svg svg-star" width="14" height="14">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#star-yellow">
                         </use>
-                    </svg> -->
+                    </svg>
                     <?php
                     $shop_rating = 0;
                     if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
@@ -65,8 +69,10 @@ foreach ($sellers as $key => $sellerDetail) {
             </div>
         <?php }
         if (false === $isActive && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && !RequestForQuote::isCartTypeRfqOnly($sellerDetail['shop_rfq_enabled'], $sellerDetail['selprod_cart_type'])) { ?>
-            <button class="btn btn-outline-black btn-sm btnAddToCart--js" data-id='<?php echo $sellerDetail['selprod_id']; ?>' data-min-qty="<?php echo $sellerDetail['selprod_min_order_qty']; ?>" type="button" data-cart-has-product="<?php echo 0 < $cartSellerId && $sellerDetail['selprod_user_id'] != $cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0); ?>"><?php echo Labels::getLabel('BTN_ADD_TO_CART', $siteLangId); ?></button>
+            <button class="btn btn-outline-black btn-sm btnAddToCart--js" data-id='<?php echo $sellerDetail['selprod_id']; ?>'
+                data-min-qty="<?php echo $sellerDetail['selprod_min_order_qty']; ?>" type="button"
+                data-cart-has-product="<?php echo 0 < $cartSellerId && $sellerDetail['selprod_user_id'] != $cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0); ?>"><?php echo Labels::getLabel('BTN_ADD_TO_CART', $siteLangId); ?></button>
         <?php } ?>
     </li>
-<?php $count++;
+    <?php $count++;
 }
