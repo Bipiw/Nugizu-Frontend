@@ -205,3 +205,4 @@
     - Bug-087938 - <<RFQ+DBD>> Custom shipping is not working in case of instant shipping
     - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
     - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection
+    - Bug-087875 - Cart is not properly maintaing itself in case of reorder
