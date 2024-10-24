@@ -173,7 +173,7 @@ class Cart extends FatModel
         $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_user_id', 'selprod_track_inventory', 'selprod_cart_type']);
         if ($this->hasProducts() > 0 && FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) {
             $this->getBasketProducts($this->cart_lang_id);
-            $sellerUserId = $selProdData['selprod_user_id'];
+            $sellerUserId = $selProdData['selprod_user_id'] ?? 0;
             if ($this->singleCartSellerId > 0 && $sellerUserId != $this->singleCartSellerId) {
                 $this->clear();
             }
@@ -188,9 +188,11 @@ class Cart extends FatModel
             $key = base64_encode(json_encode($key));
             if (!isset($this->SYSTEM_ARR['cart'][$key])) {
                 $this->SYSTEM_ARR['cart'][$key] = FatUtility::int($qty);
-                $shopRfqEnabled = Shop::getAttributesByUserId($selProdData['selprod_user_id'], 'shop_rfq_enabled');
-                if (RequestForQuote::isCartTypeRfqOnly($shopRfqEnabled, $selProdData['selprod_cart_type'])) {
-                    $this->SYSTEM_ARR['rfqOnlyCount'] += 1;
+                if (!empty($selProdData)) {
+                    $shopRfqEnabled = Shop::getAttributesByUserId($selProdData['selprod_user_id'], 'shop_rfq_enabled');
+                    if (RequestForQuote::isCartTypeRfqOnly($shopRfqEnabled, $selProdData['selprod_cart_type'])) {
+                        $this->SYSTEM_ARR['rfqOnlyCount'] += 1;
+                    }
                 }
             } else {
                 $this->SYSTEM_ARR['cart'][$key] += FatUtility::int($qty);
@@ -350,12 +352,12 @@ class Cart extends FatModel
         $this->basketProducts = [];
         return false;
     }
-    
+
     public function hasValidStripeOnboardedSellers()
     {
         foreach ($this->getBasketProducts($this->cart_lang_id) as $product) {
             if (empty(User::getUserMeta($product['selprod_user_id'], 'stripe_account_id'))) {
-                return false; 
+                return false;
             }
         }
         return true;
@@ -2104,7 +2106,7 @@ class Cart extends FatModel
                 }
             }
         }
-        
+
         $this->products = array();
         $this->basketProducts = [];
         $this->SYSTEM_ARR['cart'] = array();
