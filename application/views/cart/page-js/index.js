@@ -20,7 +20,13 @@ $(function () {
 			fcom.removeLoader();
 			var json = $.parseJSON(res);
 			if (json.hasPhysicalProduct == false) {
-				$("#js-shiporpickup").remove();
+				$("#js-shiporpickup").hide();
+			} else {
+				if ($("#js-shiporpickup").length) {
+					$("#js-shiporpickup").show();
+				} else {
+					location.reload();
+				}
 			}
 
 			if (json.cartProductsCount == 0) {

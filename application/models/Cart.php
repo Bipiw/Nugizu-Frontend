@@ -572,7 +572,6 @@ class Cart extends FatModel
                     if (!$sellerProductRow) {
                         Message::addErrorMessage(Labels::getLabel('ERR_PRODUCT_NOT_AVAILABLE_OR_OUT_OF_STOCK_SO_REMOVED_FROM_CART_LISTING', $siteLangId));
                         $this->removeCartKey($key, $selprod_id, $quantity);
-                        echo 1;
                         continue;
                     }
 
@@ -592,7 +591,6 @@ class Cart extends FatModel
                         $sellerProductRow['product_type'] == Product::PRODUCT_TYPE_PHYSICAL &&
                         $checkFulfilmentType
                     ) {
-                        echo 2;
                         unset($this->products[$key]);
                         continue;
                     }
@@ -603,7 +601,6 @@ class Cart extends FatModel
                         SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType &&
                         $this->validateDeliveryType
                     ) {
-                        echo 3;
                         unset($this->products[$key]);
                         continue;
                     }
@@ -617,7 +614,6 @@ class Cart extends FatModel
                         $this->validateDeliveryType &&
                         Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']
                     ) {
-                        echo 4;
                         unset($this->products[$key]);
                         continue;
                     }

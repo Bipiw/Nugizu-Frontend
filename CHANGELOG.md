@@ -136,3 +136,4 @@
     - Bug-087917 - <<Distance base Delivery>> The error occurs on the payment page when the delivery user tries to add money to the wallet
     - Bug-087915 - << Distance Base Delivery>> The select current location button is not working on the Delivery settings page on the driver dashboard
     - Bug-087912 - Digital checkout is not working properly
+    - Bug-088256 - Shipping selection option not coming when user move the save later producty into the cart
