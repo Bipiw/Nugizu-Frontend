@@ -18,10 +18,10 @@ class Common
         $cartObj->validateDeliveryType(false);
         
         // $cartObj->excludeOfferCheckoutItems();
-        $rfqOnlyProdCount = $cartObj->countRfqOnlyProducts();
-        $prodCount = $cartObj->countProducts();
+        $rfqOnlyProdCount = !isset($_SESSION['offer_checkout']) ? $cartObj->countRfqOnlyProducts() : 0;
+        $prodCount = !isset($_SESSION['offer_checkout']) ? $cartObj->countProducts() : 0;
         $cartType = $rfqOnlyProdCount == $prodCount ? SellerProduct::CART_TYPE_CART_ONLY : SellerProduct::CART_TYPE_RFQ_ONLY;
-        $productsArr = $cartObj->getProducts($siteLangId, true, $cartType);
+        $productsArr = !isset($_SESSION['offer_checkout']) ? $cartObj->getProducts($siteLangId, true, $cartType) : [];
         $cartSummary = $cartObj->getCartFinancialSummary($siteLangId);
 
         $saveForLaterProducts = [];
@@ -32,7 +32,7 @@ class Common
         $template->set('siteLangId', $siteLangId);
         $template->set('products', $productsArr);
         $template->set('cartSummary', $cartSummary);
-        $template->set('totalCartItems', $cartObj->countProducts());
+        $template->set('totalCartItems', $prodCount);
     }
 
     public static function countWishList()
