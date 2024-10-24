@@ -129,7 +129,7 @@ $pickupItemsCount = count($pickupItems);
         <ul class="list-cart">
         <?php } ?>
         <?php foreach ($products as $product) {
-            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY)) {
+            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || (!isset($_SESSION['offer_checkout']) && $product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY)) {
                 continue;
             }
             $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);

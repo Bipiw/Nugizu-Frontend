@@ -2820,6 +2820,9 @@ class BuyerController extends BuyerBaseController
         unset($cartInfo['shopping_cart']);
         $outOfStock = false;
         $notAvailable = 0;
+        $orderProducts = OrderProduct::getOpArrByOrderId($orderId, false);
+        $opSelprodIdsArr = array_column($orderProducts, 'op_selprod_id');
+
         foreach ($cartInfo as $key => $quantity) {
             $keyDecoded = LibHelper::isJson($orderDetail['order_cart_data']) ? json_decode(base64_decode($key), true) : unserialize(base64_decode($key));
 
@@ -2828,6 +2831,10 @@ class BuyerController extends BuyerBaseController
                 $selprod_id = FatUtility::int(str_replace(Cart::CART_KEY_PREFIX_PRODUCT, '', $keyDecoded));
             }
             
+            if (!in_array($selprod_id, $opSelprodIdsArr)) {
+                continue;
+            }
+
             $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_cart_type'], false);
             if (SellerProduct::CART_TYPE_RFQ_ONLY == $selProdData['selprod_cart_type']) {
                 $notAvailable++;
@@ -3144,7 +3151,7 @@ class BuyerController extends BuyerBaseController
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
         } else if ($action == 'track') {
             $pageTitle = Labels::getLabel('LBL_ORDER', $this->siteLangId);
-            
+
             $url = FatApp::getQueryStringData('url');
             $urlParts = explode('/', $url);
             $title = Labels::getLabel('LBL_VIEW_ORDER', $this->siteLangId);
@@ -3221,7 +3228,7 @@ class BuyerController extends BuyerBaseController
             $cond = $srch->addCondition('ogcards_created_on', '<=', $toDate, 'and', true);
         }
 
-        $srch->addMultipleFields(array('ogcards_id', 'ogcards_order_id', 'ogcards_code', 'ogcards_sender_id', 'ogcards_receiver_name', 'ogcards_receiver_email', 'ogcards_status', 'ogcards_created_on', 'order_payment_status', 'ogcards_created_on','order_net_amount'));
+        $srch->addMultipleFields(array('ogcards_id', 'ogcards_order_id', 'ogcards_code', 'ogcards_sender_id', 'ogcards_receiver_name', 'ogcards_receiver_email', 'ogcards_status', 'ogcards_created_on', 'order_payment_status', 'ogcards_created_on', 'order_net_amount'));
 
         $srch->doNotCalculateRecords();
         $recordCountSrch = clone $srch;

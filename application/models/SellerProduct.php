@@ -1677,12 +1677,14 @@ class SellerProduct extends MyAppModel
             return SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
         }
 
-        if (isset($prodArr['shop_instant_delivery']) && isset($prodArr['shop_ship_by_me']) && 0 < $prodArr['shop_ship_by_me'] && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
-            return $prodArr['shop_instant_delivery'];
-        }
+        if (!isset($_SESSION['offer_checkout'])) {
+            if (isset($prodArr['shop_instant_delivery']) && isset($prodArr['shop_ship_by_me']) && 0 < $prodArr['shop_ship_by_me'] && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+                return $prodArr['shop_instant_delivery'];
+            }
 
-        if (isset($prodArr['selprod_instant_delivery'])) {
-            return $prodArr['selprod_instant_delivery'];
+            if (isset($prodArr['selprod_instant_delivery'])) {
+                return $prodArr['selprod_instant_delivery'];
+            }
         }
 
         return self::DELIVERY_TYPE_STANDARD_ONLY;

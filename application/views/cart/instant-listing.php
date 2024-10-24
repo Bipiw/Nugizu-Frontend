@@ -59,7 +59,7 @@ $pickupItemsCount = count($pickupItems);
                     </div>
                 </li>
                 <?php foreach ($products as $key => $product) {
-                    if ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                    if (in_array($product['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_DIGITAL]) || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
                         continue;
                     }
                     $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
@@ -130,8 +130,9 @@ $pickupItemsCount = count($pickupItems);
         </ul>
         <ul class="list-cart">
         <?php } ?>
-        <?php foreach ($products as $product) {
-            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
+        <?php 
+        foreach ($products as $product) {
+            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
                 continue;
             }
             $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);

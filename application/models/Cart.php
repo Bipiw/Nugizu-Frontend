@@ -490,7 +490,7 @@ class Cart extends FatModel
                     }
                 }
 
-                $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
+                $sellerProductRow['is_valid_for_checkout'] = in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]);
                 if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
                     $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                 }
@@ -634,7 +634,7 @@ class Cart extends FatModel
                         $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP &&
                         $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType &&
                         Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfilmentType &&
-                        $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL &&
+                        $sellerProductRow['product_type'] == Product::PRODUCT_TYPE_PHYSICAL &&
                         $checkFulfilmentType
                     ) {
                         unset($this->products[$key]);
@@ -657,11 +657,13 @@ class Cart extends FatModel
                             $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
                             $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
                         ) &&
-                        $this->validateDeliveryType
+                        $this->validateDeliveryType &&
+                        Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']
                     ) {
                         unset($this->products[$key]);
                         continue;
                     }
+
 
                     $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
                     $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
@@ -706,8 +708,8 @@ class Cart extends FatModel
                             }
                         }
                     }
-                    
-                    $sellerProductRow['is_valid_for_checkout'] = (Product::PRODUCT_TYPE_DIGITAL == $sellerProductRow['product_type']);
+
+                    $sellerProductRow['is_valid_for_checkout'] = in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]);
                     if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
                         $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                     }
@@ -2333,7 +2335,7 @@ class Cart extends FatModel
         $productInfo = [];
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
-            if ($val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+            if (!isset($_SESSION['offer_checkout']) && $val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
                 continue;
             }
 
@@ -2375,16 +2377,12 @@ class Cart extends FatModel
     public function getInstantShippingOptions()
     {
         $shippedByArr = [];
-        $physicalSelProdIdArr = [];
+        $digitalSelProdIdArr = $physicalSelProdIdArr = [];
         $productInfo = [];
         $this->setCartCheckoutType(Shipping::FULFILMENT_INSTANT_DELIVERY);
         $cartProducts =  $this->getProducts($this->cart_lang_id);
         foreach ($cartProducts as $val) {
-            if (1 > $val['is_physical_product']) {
-                continue;
-            }
-
-            if ($val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+            if (Product::PRODUCT_TYPE_PHYSICAL == $val['product_type'] && $val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
                 continue;
             }
 
