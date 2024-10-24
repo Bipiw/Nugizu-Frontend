@@ -206,3 +206,8 @@
     - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
     - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection
     - Bug-087875 - Cart is not properly maintaing itself in case of reorder
+    - Bug-087917 - <<Distance base Delivery>> The error occurs on the payment page when the delivery user tries to add money to the wallet
+    - Bug-087915 - << Distance Base Delivery>> The select current location button is not working on the Delivery settings page on the driver dashboard
+    - Bug-087912 - Digital checkout is not working properly
+    - Bug-088256 - Shipping selection option not coming when user move the save later producty into the cart
+    - Bug-087897 - << Distance Base Delivery>> A fatal error occurs when the buyer tries to place a COD order

@@ -129,10 +129,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                                             <?php echo Labels::getLabel('LBL_ITEM(S)', $siteLangId); ?>
                                         </span>
                                     </span>
-
-
                                 </h1>
-
                             </div>
                         <?php } ?>
 
