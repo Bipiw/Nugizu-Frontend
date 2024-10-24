@@ -64,7 +64,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                     </div>
                 </li>
                 <?php foreach ($products as $key => $product) {
-                    if ($product['fulfillment_type'] != Shipping::FULFILMENT_SHIP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                    if ($product['fulfillment_type'] != Shipping::FULFILMENT_SHIP) {
                         continue;
                     }
                     $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);

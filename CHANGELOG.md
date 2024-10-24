@@ -138,3 +138,4 @@
     - Bug-087912 - Digital checkout is not working properly
     - Bug-088256 - Shipping selection option not coming when user move the save later producty into the cart
     - Bug-087897 - << Distance Base Delivery>> A fatal error occurs when the buyer tries to place a COD order
+    - Bug-087874 - It creates a invalid duplicate entry in PIckup chekout
