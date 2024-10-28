@@ -216,6 +216,9 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn btn-outline-gray js-cancel-inv
                         </div>
                     <?php } ?>
                 </div>
+            <?php } ?>
+
+            <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) { ?>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="field-set">
@@ -228,16 +231,18 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn btn-outline-gray js-cancel-inv
                     </div>
                 </div>
                 <div class="row use-shop-policy <?php echo $hidden; ?>">
-                    <div class="col-md-6">
-                        <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_return_age')->getCaption(); ?></label>
-                            </div>
-                            <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_return_age'); ?>
+                    <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
+                        <div class="col-md-6">
+                            <div class="field-set">
+                                <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_return_age')->getCaption(); ?></label>
+                                </div>
+                                <div class="field-wraper">
+                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_return_age'); ?>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    <?php } ?>
                     <div class="col-md-6">
                         <div class="field-set">
                             <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
@@ -250,6 +255,7 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn btn-outline-gray js-cancel-inv
                     </div>
                 </div>
             <?php } ?>
+
             <div class="row">
                 <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                     <div class="selprod_cod_enabled_fld col-md-6">
