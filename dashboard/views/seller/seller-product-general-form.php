@@ -170,35 +170,43 @@ if ($fld != null) {
                 </div>
                 <?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
             <?php } ?>
-            <?php if (in_array($product_type, [Product::PRODUCT_TYPE_PHYSICAL, Product::PRODUCT_TYPE_SERVICE])) { ?>
+            <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
                 <div class="row">
-                    <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                        <div class="col-md-6">
-                            <div class="field-set">
-                                <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_condition')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
-                                <div class="field-wraper">
-                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
-                                    </div>
+                    <div class="col-md-6">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_condition')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
                                 </div>
                             </div>
                         </div>
-                    <?php } ?>
-
-                    <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                        <div class="col-md-<?php echo ($product_type == Product::PRODUCT_TYPE_PHYSICAL) ? 6 : 12; ?>">
-                            <div class="form-group">
-                                <div class="setting-block">
-                                    <?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
-                                </div>
-                            </div>
-                        </div>
-                    <?php } ?>
+                    </div>
                 </div>
             <?php } ?>
-            <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                <div class="row use-shop-policy <?php echo $hidden; ?>">
-                    <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                        <div class="col-md-6">
+
+            <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) { 
+                $col = $product_type != Product::PRODUCT_TYPE_SERVICE ? 4 : 6;
+                ?>
+                <div class="row">
+                    <div class="col-md-<?php echo $col; ?>">
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cancellation_age'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
+                        <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
                             <div class="field-set">
                                 <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_return_age')->getCaption(); ?></label>
                                 </div>
@@ -209,18 +217,9 @@ if ($fld != null) {
                             </div>
                         </div>
                     <?php } ?>
-                    <div class="col-md-6">
-                        <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
-                            </div>
-                            <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cancellation_age'); ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             <?php } ?>
+
             <div class="row">
                 <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                     <div class="selprod_cod_enabled_fld col-md-6">
