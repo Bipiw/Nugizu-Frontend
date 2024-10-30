@@ -190,8 +190,20 @@ trait ProductSetup
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
             $shopRfqEnabled = Shop::getAttributesByUserId($this->userParentId, 'shop_rfq_enabled', false);
             if (0 < $shopRfqEnabled) {
-                $fld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array(), '');
-                $fld->requirements()->setRequired();
+                $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
+                $cartTypeFld->requirements()->setRequired();
+                $frm->addCheckBox(Labels::getLabel("FRM_HIDE_PRICE", $this->siteLangId), 'selprod_hide_price', 1, array(), false, 0);
+
+                $hidePriceReqFld = new FormFieldRequirement('selprod_hide_price', Labels::getLabel('FRM_HIDE_PRICE', $this->siteLangId));
+                $hidePriceReqFld->setRequired(true);
+                $hidePriceReqFld->setPositive();
+
+                $hidePriceUnReqFld = new FormFieldRequirement('selprod_hide_price', Labels::getLabel('FRM_HIDE_PRICE', $this->siteLangId));
+                $hidePriceUnReqFld->setRequired(false);
+                $hidePriceUnReqFld->setPositive();
+
+                $cartTypeFld->requirements()->addOnChangerequirementUpdate(SellerProduct::CART_TYPE_RFQ_ONLY, 'eq', 'selprod_hide_price', $hidePriceReqFld);
+                $cartTypeFld->requirements()->addOnChangerequirementUpdate(SellerProduct::CART_TYPE_RFQ_ONLY, 'ne', 'selprod_hide_price', $hidePriceUnReqFld);
             }
         }
 
@@ -214,6 +226,8 @@ trait ProductSetup
         $return = ($type == 'REQUESTED_CATALOG_PRODUCT');
         $postedData = FatApp::getPostedData();
         $productId = FatApp::getPostedData('selprod_product_id', Fatutility::VAR_INT, $prodId);
+        
+        $postedData['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != $postedData['selprod_cart_type'] ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
 
         if (0 < $prodId || $return) {
             $productSellerId = $postedData['product_seller_id'] ?? $this->userParentId ?? 0;

@@ -890,12 +890,7 @@ class Cart extends FatModel
         $prodSrch->doNotLimitRecords();
         $prodSrch->addDirectCondition('selprod_id IN (' . implode(',', $selProdIds) . ')');
         $prodSrch->addMultipleFields(array(
-            'product_id', 'product_type', 'product_length', 'product_width', 'product_height', 'product_ship_free',
-            'product_dimension_unit', 'product_weight', 'product_weight_unit', 'product_fulfillment_type',
-            'selprod_id', 'selprod_code', 'selprod_stock', 'selprod_user_id', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_min_order_qty',
-            'special_price_found', 'theprice', 'shop_id', 'shop_free_ship_upto', 'shop_state_id', 'shop_country_id',
-            'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'selprod_price', 'selprod_cost', 'case when product_seller_id=0 then IFNULL(psbs_user_id,0)   else product_seller_id end  as psbs_user_id', 'product_seller_id', 'product_cod_enabled', 'shop_fulfillment_type', 'selprod_fulfillment_type', 'selprod_cod_enabled', 'shippack_length', 'shippack_width', 'shippack_height', 'shippack_units',
-            'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'product_updated_on', 'selprod_track_inventory', 'selprod_cart_type', 'shop_rfq_enabled', 'selprod_instant_delivery', 'shop_instant_delivery', 'shop_ship_by_me',
+            'product_id', 'product_type', 'product_length', 'product_width', 'product_height', 'product_ship_free', 'product_dimension_unit', 'product_weight', 'product_weight_unit', 'product_fulfillment_type', 'selprod_id', 'selprod_code', 'selprod_stock', 'selprod_user_id', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_min_order_qty', 'special_price_found', 'theprice', 'shop_id', 'shop_free_ship_upto', 'shop_state_id', 'shop_country_id', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type', 'selprod_price', 'selprod_cost', 'case when product_seller_id=0 then IFNULL(psbs_user_id,0)   else product_seller_id end  as psbs_user_id', 'product_seller_id', 'product_cod_enabled', 'shop_fulfillment_type', 'selprod_fulfillment_type', 'selprod_cod_enabled', 'shippack_length', 'shippack_width', 'shippack_height', 'shippack_units', 'COALESCE(prodcat_name, prodcat_identifier) as prodcat_name', 'product_updated_on', 'selprod_track_inventory', 'selprod_cart_type', 'shop_rfq_enabled', 'selprod_instant_delivery', 'shop_instant_delivery', 'shop_ship_by_me', 'selprod_hide_price'
         ));
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $prodSrch->addFld('psbs_user_id  as psbs_user_id');
@@ -1062,7 +1057,7 @@ class Cart extends FatModel
 
             if (FatApp::getConfig('CONF_TAX_AFTER_DISOCUNT', FatUtility::VAR_INT, 0) && FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
                 if (!empty($this->discounts) && isset($this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']])) {
-                    $discountedPrice = $this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']];
+                    $discountedPrice = $this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']]/$quantity;
                     $taxableProdPrice = $taxableProdPrice - $discountedPrice;
                 }
             }
@@ -1084,7 +1079,7 @@ class Cart extends FatModel
                 }
 
                 if (0 < $discountedPrice) {
-                    $thePriceincludingTax = $thePriceincludingTax + (($discountedPrice * $taxData['rate']) / 100);
+                    $thePriceincludingTax = $thePriceincludingTax + (($discountedPrice * $quantity * $taxData['rate']) / 100);
                 }
 
                 if ($originalTotalPrice != $thePriceincludingTax && 0 < $taxableProdPrice && 0 < $taxData['rate']) {

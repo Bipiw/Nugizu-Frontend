@@ -107,29 +107,24 @@
       grid-template-columns: repeat(6, 1fr);
     }
   }
-
   .shop {
     border-radius: $kart;
     transition: all 0.2s linear;
     animation: slideRight 600ms ease both;
   }
 }
-
 .shop-layout-2 {
   display: flex;
   gap: 1rem;
-
   @include media-breakpoint-down(lg) {
     overflow-x: auto;
     flex-flow: row;
   }
-
   @include media-breakpoint-up(lg) {
     display: grid;
     grid-gap: 4rem;
     grid-template-columns: repeat(3, 1fr);
   }
-
   .shop {
     background-color: transparent;
     border: 0;
@@ -142,25 +137,24 @@
     min-width: 0;
     padding: 0;
     overflow: unset;
-
     &:nth-child(odd) {
       @include media-breakpoint-up(lg) {
         flex-direction: column-reverse;
       }
     }
-
     &-body {
+      border-radius: $kart;
       aspect-ratio: 1/1;
+      width: 100%;
       flex: 1;
       box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-
       img {
+        border-radius: $kart;
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
     }
-
     &-foot {
       display: flex;
       align-items: center;
@@ -169,13 +163,11 @@
       text-align: center;
       padding: 2.5rem 1rem;
     }
-
     &-title {
       font-weight: $font-weight-normal;
       font-size: 1rem;
       color: $txt-body;
     }
-
     &-location {
       font-size: 0.8rem;
       font-weight: $font-weight-regular;

@@ -8,6 +8,11 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$selProdId)");
 }
 
+$fld = $frm->getField('selprod_hide_price');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+}
+
 ?>
 <div class="add-stock-column column-main">
     <div class="add-stock-column-head">
@@ -170,6 +175,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_hide_price', 6); ?>
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
                     </div>
                 </div>
@@ -360,10 +366,24 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
         <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#stock-block4"
             aria-expanded="false" aria-controls="stock-block4">
             <div class="card-head-label">
-                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); ?>
+                <h3 class="card-head-title">
+                    <?php 
+                    if (1 > $recordId || (isset($productData['product_type']) && Product::PRODUCT_TYPE_PHYSICAL == $productData['product_type'])) {
+                        echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); 
+                    } else {
+                        echo Labels::getLabel('NAV_TAX', $siteLangId); 
+                    }
+                    ?>
                 </h3>
-                <span
-                    class="text-muted"><?php echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); ?></span>
+                <span class="text-muted">
+                    <?php 
+                    if (1 > $recordId || (isset($productData['product_type']) && Product::PRODUCT_TYPE_PHYSICAL == $productData['product_type'])) {
+                        echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); 
+                    } else {
+                        echo Labels::getLabel('MSG_SETUP_TAX_INFORMATION_OF_THE_PRODUCT', $siteLangId); 
+                    }
+                    ?>
+                </span>
             </div>
             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
         </div>

@@ -1,6 +1,5 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php if ($rows) { ?>
-
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+if ($rows) { ?>
     <ul class="footer-social">
         <?php foreach ($rows as $row) {
             $img = AttachedFile::getAttachment(AttachedFile::FILETYPE_SOCIAL_PLATFORM_IMAGE, $row['splatform_id']);
@@ -13,8 +12,6 @@
                     <span class="footer-social-text"><?php echo $title; ?></span>
                 </a>
             </li>
-        <?php
-        } ?>
+        <?php } ?>
     </ul>
-
 <?php } ?>

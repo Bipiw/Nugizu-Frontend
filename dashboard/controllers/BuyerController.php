@@ -725,14 +725,45 @@ class BuyerController extends BuyerBaseController
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
             array(
-                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_net_amount', 'op_invoice_number',
-                'totCombinedOrders as totOrders', 'op_selprod_id', 'op_selprod_title', 'op_product_name', 'op_id', 'op_other_charges', 'op_unit_price',
-                'op_qty', 'op_selprod_options', 'op_brand_name', 'op_shop_name', 'op_status_id', 'op_product_type',
-                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
-                'order_pmethod_id', 'order_status', 'plugin_name', 'IFNULL(orrequest_id, 0) as return_request',
-                'IFNULL(ocrequest_id, 0) as cancel_request', 'op_selprod_return_age',
-                'op_selprod_cancellation_age', 'order_payment_status',
-                'order_deleted', 'plugin_code', 'opshipping_fulfillment_type', 'op_rounding_off', 'selprod_product_id', 'orderstatus_id', 'selprod_cart_type', 'os_id'
+
+                'order_number',
+                'order_id',
+                'order_user_id',
+                'order_date_added',
+                'order_net_amount',
+                'op_invoice_number',
+                'totCombinedOrders as totOrders',
+                'op_selprod_id',
+                'op_selprod_title',
+                'op_product_name',
+                'op_id',
+                'op_other_charges',
+                'op_unit_price',
+                'op_qty',
+                'op_selprod_options',
+                'op_brand_name',
+                'op_shop_name',
+                'op_status_id',
+                'op_product_type',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'orderstatus_color_class',
+                'order_pmethod_id',
+                'order_status',
+                'plugin_name',
+                'IFNULL(orrequest_id, 0) as return_request',
+                'IFNULL(ocrequest_id, 0) as cancel_request',
+                'op_selprod_return_age',
+                'op_selprod_cancellation_age',
+                'order_payment_status',
+                'order_deleted',
+                'plugin_code',
+                'opshipping_fulfillment_type',
+                'op_rounding_off',
+                'selprod_product_id',
+                'orderstatus_id',
+                'selprod_cart_type',
+                'selprod_hide_price',
+                'os_id'
             )
         );
 
@@ -2830,7 +2861,7 @@ class BuyerController extends BuyerBaseController
             if (strpos($keyDecoded, Cart::CART_KEY_PREFIX_PRODUCT) !== false) {
                 $selprod_id = FatUtility::int(str_replace(Cart::CART_KEY_PREFIX_PRODUCT, '', $keyDecoded));
             }
-            
+
             if (!in_array($selprod_id, $opSelprodIdsArr)) {
                 continue;
             }
@@ -2870,7 +2901,7 @@ class BuyerController extends BuyerBaseController
             }
             LibHelper::exitWithError($message, true);
         }
-        
+
         $cartObj->removeUsedRewardPoints();
         $cartObj->removeCartDiscountCoupon();
         $cartObj->removeProductShippingMethod();
@@ -3109,7 +3140,9 @@ class BuyerController extends BuyerBaseController
                 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name',
                 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name',
                 'selprod_condition',
-                'product_warranty_unit', 'selprod_cart_type'
+                'product_warranty_unit',
+                'selprod_cart_type',
+                'selprod_hide_price'
             )
         );
         $productRs = $prodSrch->getResultSet();

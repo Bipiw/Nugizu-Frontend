@@ -1,14 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php if (isset($collection['categories']) && count($collection['categories'])) {   
+<?php if (isset($collection['categories']) && count($collection['categories'])) {
     $displayIcon = (Collections::TYPE_CATEGORY_LAYOUT7 == $collection['collection_layout_type']) ? true : false;
 ?>
     <section class="section" data-collection="collection-categories">
         <div class="container">
-            <?php /*?><div class="section-head section-head-center">
-            <div class="section-heading">
-                <h2><?php echo $collection['collection_name']; ?></h2>
-            </div>
-        </div> <?php */ ?>
             <div class="section-body">
                 <div class="industry-carousal industryCarousalJs" data-view="8,4,2,2">
                     <?php

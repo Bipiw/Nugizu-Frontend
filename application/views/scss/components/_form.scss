@@ -260,18 +260,13 @@ $input-border-focus: #000;
 		@include submit;
 	}
 
+
 	button {
 
 		//@include submit;
 		i {
 			&:before {
 				opacity: 1 !important;
-			}
-		}
-
-		&:focus {
-			> :before {
-				opacity: 0.2;
 			}
 		}
 
@@ -376,36 +371,6 @@ $input-border-focus: #000;
 	text-align: center;
 }
 
-.btn--fileupload {
-	overflow: hidden;
-	position: relative;
-	cursor: pointer;
-}
-
-.btn--fileupload input {
-	opacity: 0;
-	position: absolute;
-	#{$start-direction}: 0;
-	#{$end-direction}: 0;
-	top: 0;
-	bottom: 0;
-	cursor: pointer;
-	height: auto !important;
-}
-
-.uploadedphoto {
-	margin: 25px 0;
-	display: block;
-}
-
-.uploadedphoto img {
-	display: inline-block;
-	vertical-align: top;
-	margin-#{$end-direction}: 10px;
-	max-width: 150px;
-}
-
-//
 .form-apply {
 	margin-bottom: 1rem;
 	position: relative;

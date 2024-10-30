@@ -2,7 +2,7 @@
 if (isset($collection['categories']) && count($collection['categories'])) { ?>
     <section class="section" data-section="section">
         <div class="container">
-            <div class="section-head category-product">
+            <header class="section-head category-product">
                 <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
                 <div class="section-action">
                     <ul class="nav nav-tabs" role="tablist">
@@ -17,19 +17,19 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     <?php echo $category['catData']['prodcat_name']; ?>
                                 </button>
                             </li>
-                            <?php if (4 == $x) {
+                        <?php if (4 == $x) {
                                 break;
                             }
                         } ?>
                     </ul>
                 </div>
-            </div>
+            </header>
             <div class="section-body">
                 <div class="tab-content" role="tabpanel">
                     <?php $j = 0;
                     foreach ($collection['categories'] as $key => $category) {
                         $j++;
-                        ?>
+                    ?>
                         <div class="tab-pane fade category-product-layout-1  <?php echo 1 == $j ? 'show active' : ''; ?>"
                             id="tb-<?php echo $key . "-" . $collection['collection_id']; ?>"
                             data-view="<?php echo (0 < $collection['collection_primary_records'] ? $collection['collection_primary_records'] : 4); ?>">
@@ -44,7 +44,7 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     if (array_key_exists($product['selprod_id'], $tRightRibbons)) {
                                         $selProdRibbons[] = $tRightRibbons[$product['selprod_id']];
                                     }
-                                    ?>
+                                ?>
                                     <div class="product-listing-item">
                                         <div
                                             class="products <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
@@ -99,11 +99,11 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                             </div>
                                         </div>
                                     </div>
-                                    <?php $i++;
+                                <?php $i++;
                                 } ?>
                             </div>
                         </div>
-                        <?php if (4 == $j) {
+                    <?php if (4 == $j) {
                             break;
                         }
                     } ?>

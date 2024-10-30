@@ -119,8 +119,6 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0
 		padding-right: 2rem;
 	}
 
-	&-icon {}
-
 	&-icon {
 		gap: 6px;
 		white-space: nowrap;
@@ -317,97 +315,11 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0
 	}
 }
 
-a.link {
-	color: $brand-color;
-	position: relative;
-	font-size: 0.875rem;
-	white-space: nowrap;
-	text-rendering: optimizeLegibility;
-	transition: color 0.3s ease-in-out;
-	display: flex;
-	align-items: center;
-	background-image: linear-gradient(currentColor, currentColor);
-	background-position: 50% 100%;
-	background-repeat: no-repeat;
-	background-size: 0% 1px;
-	transition: background-size 0.3s;
-
-	&:hover {
-		text-decoration: none;
-		background-size: 100% 1px;
-	}
-}
-
-.link-arrow {
-	color: $brand-color;
-	position: relative;
-	font-size: 0.875rem;
-	white-space: nowrap;
-	text-rendering: optimizeLegibility;
-	transition: color 0.3s ease-in-out;
-	display: flex;
-	align-items: center;
-
-	&:after {
-		transition: all 0.5s ease;
-		position: absolute;
-		right: -0.5rem;
-		opacity: 0;
-		content: "→";
-	}
-
-	&:hover {
-		color: $brand-color;
-		text-decoration: none;
-
-		&:after {
-			transition: all 0.5s ease;
-			right: -1rem;
-			width: auto;
-			opacity: 1;
-		}
-	}
-}
-
-.link-inline {
-	display: inline-flex;
-}
-
-.link-text {
-	display: inline-flex;
-	align-items: center;
-	color: $brand-color !important;
-	font-weight: 500;
-
-	.icn {
-		width: 12px;
-		height: 12px;
-		display: block;
-		margin-#{$end-direction}: 8px;
-
-		.svg {
-			width: 100%;
-			height: 100%;
-			display: flex;
-		}
-	}
-}
-
-.link-dotted {
-	text-decoration: dotted underline;
-	text-underline-offset: 4px;
-
-	&:hover {
-		color: $brand-color;
-	}
-}
-
 .invalid {
 	animation: moltinShake 0.4s ease-in-out 0.1s normal forwards 1 running;
 }
 
 //social login
-
 .buttons-list {
 	margin-bottom: 1.5rem;
 	display: flex;
@@ -481,23 +393,23 @@ a.link {
 
 	.btn-fb,
 	.btn-FacebookLogin {
-		background-color: #3b5a99;
+		background: #3b5a99;
 	}
 
 	.btn-gp,
 	.btn-GoogleLogin {
-		background-color: #da4a42;
+		background: #da4a42;
 	}
 
 	.btn-gm {
-		background-color: #333333;
+		background: #333333;
 	}
 
 	.btn-AppleLogin {
-		background-color: #000000;
+		background: #000000;
 	}
 
 	.btn-InstagramLogin {
-		background-color: #3f729b;
+		background: #3f729b;
 	}
 }

@@ -2,9 +2,9 @@
 if (isset($collection['categories']) && count($collection['categories'])) { ?>
     <section class="section" data-section="section">
         <div class="container">
-            <div class="section-head section-head-center">
+            <header class="section-head section-head-center">
                 <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
-            </div>
+            </header>
             <div class="section-body">
                 <div class="category-layout-2">
                     <?php foreach ($collection['categories'] as $category) { ?>
@@ -39,12 +39,11 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     <?php $i = 1;
                                     foreach ($category['subCategories'] as $subCat) { ?>
                                         <li class="category-list-item">
-                                            <a
-                                                href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>">
+                                            <a href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>">
                                                 <?php echo $subCat['prodcat_name']; ?>
                                             </a>
                                         </li>
-                                        <?php $i++;
+                                    <?php $i++;
                                         if ($i > 5) {
                                             break;
                                         }

@@ -4,13 +4,8 @@
 ?>
     <section class="section" data-collection="collection-categories">
         <div class="container">
-            <?php /*?><div class="section-head section-head-center">
-           <div class="section-heading">
-               <h2><?php echo $collection['collection_name']; ?></h2>
-           </div>
-       </div> <?php */ ?>
             <div class="section-body">
-                <div class="catalog-carousal  industryCarousalJs" data-view="8">
+                <div class="catalog-carousal industryCarousalJs" data-view="8,4,2,2">
                     <?php
                     foreach ($collection['categories'] as $category) {
                         $rootParentId = FatUtility::int(current(explode('_', $category['prodcat_code'])));
@@ -44,13 +39,13 @@
                 </div>
             </div>
             <?php /*if (count($collection['categories']) > Collections::LIMIT_CATEGORY_LAYOUT3) { ?>
-       <div class="section-foot">
-           <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
-               class="link-underline">
-               <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
-           </a>
-       </div>
-       <?php } */ ?>
+        <div class="section-foot">
+            <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                class="link-underline">
+                <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+            </a>
+        </div>
+        <?php } */ ?>
         </div>
         <script>
             $('.industryCarousalJs').not('.slick-initialized').slick({

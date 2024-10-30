@@ -1955,27 +1955,25 @@ class Importexport extends ImportexportCommon
                             break;
                         case 'product_ship_package_identifier':
                             $columnKey = 'product_ship_package';
-                            if (Product::PRODUCT_TYPE_DIGITAL == $prodType) {
-                                $colValue = '';
-                            } else {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType) {
                                 if (!array_key_exists($colValue, $shippingPackages)) {
                                     $invalid = true;
                                 } else {
                                     $colValue = $shippingPackages[$colValue];
                                 }
+                            } else {
+                                $colValue = '';
                             }
                             break;
                         case 'shipping_profile_id':
                             $columnKey = 'shippro_shipprofile_id';
-                            if (!array_key_exists($colValue, $shippingProfiles)) {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType && !array_key_exists($colValue, $shippingProfiles)) {
                                 $invalid = true;
                             }
                             break;
                         case 'shipping_profile_identifier':
                             $columnKey = 'shippro_shipprofile_id';
-                            if (Product::PRODUCT_TYPE_DIGITAL == $prodType) {
-                                $colValue = '';
-                            } else {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType) {
                                 $shipBy = $userId;
                                 if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                                     $shipBy = 0;
@@ -1986,6 +1984,8 @@ class Importexport extends ImportexportCommon
                                 } else {
                                     $colValue = isset($shippingProfiles[$colValue][$shipBy]) ? $shippingProfiles[$colValue][$shipBy] : 0;
                                 }
+                            } else {
+                                $colValue = '';
                             }
                             break;
                         case 'product_dimension_unit_identifier':
@@ -2003,9 +2003,7 @@ class Importexport extends ImportexportCommon
                             break;
                         case 'product_weight_unit_identifier':
                             $columnKey = 'product_weight_unit';
-                            if (Product::PRODUCT_TYPE_DIGITAL == $prodType) {
-                                $colValue = '';
-                            } else {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType) {
                                 if (FatApp::getConfig('CONF_PRODUCT_WEIGHT_ENABLE', FatUtility::VAR_INT, 0) && $prodType == Product::PRODUCT_TYPE_PHYSICAL) {
                                     if (!array_key_exists($colValue, $weightUnitsArr)) {
                                         $invalid = true;
@@ -2015,6 +2013,8 @@ class Importexport extends ImportexportCommon
                                 } else {
                                     $colValue = '';
                                 }
+                            } else {
+                                $colValue = '';
                             }
                             break;
                         case 'country_code':
@@ -3527,7 +3527,7 @@ class Importexport extends ImportexportCommon
                 if (in_array($columnKey, array('selprod_added_on', 'selprod_available_from'))) {
                     $colValue = $this->displayDateTime($colValue);
                 }
-                if (in_array($columnKey, array('selprod_subtract_stock', 'selprod_track_inventory', 'selprod_active', 'selprod_cod_enabled', 'selprod_deleted')) && !$this->settings['CONF_USE_O_OR_1']) {
+                if (in_array($columnKey, array('selprod_subtract_stock', 'selprod_track_inventory', 'selprod_active', 'selprod_cod_enabled', 'selprod_deleted', 'selprod_hide_price')) && !$this->settings['CONF_USE_O_OR_1']) {
                     $colValue = (FatUtility::int($colValue) == 1) ? 'YES' : 'NO';
                 }
 
@@ -3695,6 +3695,11 @@ class Importexport extends ImportexportCommon
                         case 'selprod_cart_type':
                             $cartTypeArr = array_flip(SellerProduct::getCartType($langId));
                             $colValue = $cartTypeArr[$colValue];
+                            break;
+                        case 'selprod_hide_price':
+                            if (!$this->settings['CONF_USE_O_OR_1']) {
+                                $colValue = (strtoupper($colValue) == 'YES') ? applicationConstants::YES : applicationConstants::NO;
+                            }
                             break;
                         case 'selprod_fulfillment_type':
                             // $colValue = str_replace(' ', '_', mb_strtolower($colValue));

@@ -1,25 +1,23 @@
-<?php
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['testimonials']) && count($collection['testimonials']) > 0) { ?>
     <section class="section bg-gray" data-section="section">
         <div class="container">
-            <div class="section-head section-head-center">
+            <header class="section-head section-head-center">
                 <div class="section-heading">
                     <h2>
                         <?php echo $collection['collection_name']; ?>
                     </h2>
                 </div>
-            </div>
+            </header>
             <div class="section-body">
-                <div
-                    class="<?php echo (1 < count($collection['testimonials'])) ? 'js-slider-testimonials' : ''; ?> slider-testimonials">
+                <div class="<?php echo (1 < count($collection['testimonials'])) ? 'js-slider-testimonials' : ''; ?> slider-testimonials">
                     <?php foreach ($collection['testimonials'] as $testimonial) {
                         $uploadedTime = AttachedFile::setTimeParam($testimonial['testimonial_added_on']);
                     ?>
                         <div>
                             <div class="slider-testimonials-item">
                                 <div class="slider-testimonials-image">
-                                    <img class="slider-testimonials-user"
-                                        alt="<?php echo $testimonial['testimonial_user_name']; ?>"
+                                    <img class="slider-testimonials-user" alt="<?php echo $testimonial['testimonial_user_name']; ?>"
                                         src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'testimonial', array($testimonial['testimonial_id'], $siteLangId, ImageDimension::VIEW_MEDIUM)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>">
                                 </div>
                                 <div class="slider-testimonials-data">
@@ -36,12 +34,10 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                                         <h3 class="name">
                                             <?php echo $testimonial['testimonial_user_name']; ?>
                                         </h3>
-
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     <?php } ?>
                 </div>
             </div>
@@ -61,10 +57,7 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                     dots: false,
                     arrows: true,
                     swipe: true,
-                    //  infinite: true,
                     swipeToSlide: true,
-                    //adaptiveHeight: true,
-
                     responsive: [{
                             breakpoint: 768,
                             settings: {

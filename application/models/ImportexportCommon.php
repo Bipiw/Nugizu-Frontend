@@ -404,7 +404,7 @@ class ImportexportCommon extends FatModel
             }
 
             $arr['product_warranty'] = Labels::getLabel('LBL_PRODUCT_WARRANTY_(DAYS)', $langId);
-            $arr['product_upc'] = Labels::getLabel('LBL_EAN/UPC/GTIN_CODE', $langId);
+            // $arr['product_upc'] = Labels::getLabel('LBL_EAN/UPC/GTIN_CODE', $langId);
 
             if ((0 == $userId && $shippedBy) || !$shippedBy) {
                 if ($this->settings['CONF_USE_COUNTRY_ID']) {
@@ -591,6 +591,7 @@ class ImportexportCommon extends FatModel
         if ($this->isDefaultSheetData($langId)) {
             if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
                 $arr['selprod_cart_type'] = Labels::getLabel('LBL_CART_TYPE', $langId);
+                $arr['selprod_hide_price'] = Labels::getLabel('LBL_HIDE_PRICE', $langId);
             }
             $arr['selprod_price'] = Labels::getLabel('LBL_SELLING_PRICE', $langId);
             $arr['selprod_cost'] = Labels::getLabel('LBL_COST_PRICE', $langId);

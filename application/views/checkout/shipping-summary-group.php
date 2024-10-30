@@ -114,7 +114,7 @@ if (count($shippingCharges) > 0) {
                             <?php if (false == $isValidForCheckout) { ?>
                                 <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_ADDRESS.', $siteLangId); ?></span>
                             <?php } ?>
-                            <?php if (1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) { ?>
+                            <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'])) { ?>
                                 <div class="products-price">
                                     <span class="products-price-new">
                                         <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>

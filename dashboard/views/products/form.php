@@ -12,6 +12,11 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$selProdId)");
     $fld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selProdId), CONF_WEBROOT_FRONTEND) . '</span>';
 }
+
+$fld = $frm->getField('selprod_hide_price');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+}
 ?>
 <div class="content-wrapper content-space mainJs"
     <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
@@ -185,7 +190,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         <?php
                                         $fld = $frm->getField('use_shop_policy');
                                         if (null != $fld) {
-                                            $fld->setFieldTagAttribute('class', "fieldsVisibility-js");
+                                            $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
                                             HtmlHelper::configureSwitchForCheckbox($fld);
                                             $fld->developerTags['noCaptionTag'] = true;
                                             echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
@@ -194,6 +199,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_hide_price', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
                                     </div>
                                 </div>
@@ -372,10 +378,22 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         data-bs-target="#stock-block4" aria-expanded="false" aria-controls="stock-block4">
                         <div class="card-head-label">
                             <h3 class="card-head-title">
-                                <?php echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); ?>
+                                <?php
+                                if (1 > $recordId || (isset($productData['product_type']) && Product::PRODUCT_TYPE_PHYSICAL == $productData['product_type'])) {
+                                    echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId);
+                                } else {
+                                    echo Labels::getLabel('NAV_TAX', $siteLangId);
+                                }
+                                ?>
                             </h3>
                             <span class="text-muted">
-                                <?php echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); ?>
+                                <?php
+                                if (1 > $recordId || (isset($productData['product_type']) && Product::PRODUCT_TYPE_PHYSICAL == $productData['product_type'])) {
+                                    echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId);
+                                } else {
+                                    echo Labels::getLabel('MSG_SETUP_TAX_INFORMATION_OF_THE_PRODUCT', $siteLangId);
+                                }
+                                ?>
                             </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
@@ -649,6 +667,10 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
             getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
         <?php } ?>
         upcType();
+        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+            fixTableColumnWidth();
+        })
+
     });
     $(document).ready(function() {
         $('#product_fulfillment_type').trigger('change');

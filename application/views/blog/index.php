@@ -118,53 +118,55 @@ if (!empty($postList)) { ?>
 <?php if (!empty($featuredPostList)) { ?>
     <section class="section bg-gray" data-section="Featured blogs">
         <div class="container">
-            <div class="section-head section-head-center">
+            <header class="section-head section-head-center">
                 <div class="section-heading">
                     <h2>
                         <?php echo Labels::getLabel('LBL_Featured_Blogs', $siteLangId); ?>
                     </h2>
                 </div>
-            </div>
-            <div class="collection-2">
-                <?php foreach ($featuredPostList as $blogPost) { ?>
-                    <div class="post">
-                        <div class="post-head">
-                            <figure class="post-media">
-                                <a
-                                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>">
-                                    <?php $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_BLOG_POST_IMAGE, $blogPost['post_id']);
-                                    $uploadedTime = AttachedFile::setTimeParam($fileRow['afile_updated_at']);
-                                    $pictureAttr = [
-                                        'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, "WEBP" . ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp')],
-                                        'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg')],
-                                        'ratio' => '16:9',
-                                        'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
-                                        'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $blogPost['post_title'],
-                                        'siteLangId' => $siteLangId,
-                                    ];
-                                    $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
-                                    ?></a>
-                            </figure>
+            </header>
+            <div class="section-body">
+                <div class="collection-2">
+                    <?php foreach ($featuredPostList as $blogPost) { ?>
+                        <div class="post">
+                            <div class="post-head">
+                                <figure class="post-media">
+                                    <a
+                                        href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>">
+                                        <?php $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_BLOG_POST_IMAGE, $blogPost['post_id']);
+                                        $uploadedTime = AttachedFile::setTimeParam($fileRow['afile_updated_at']);
+                                        $pictureAttr = [
+                                            'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, "WEBP" . ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp')],
+                                            'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg')],
+                                            'ratio' => '16:9',
+                                            'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
+                                            'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $blogPost['post_title'],
+                                            'siteLangId' => $siteLangId,
+                                        ];
+                                        $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
+                                        ?></a>
+                                </figure>
+                            </div>
+                            <div class="post-body">
+                                <ul class="post-category">
+                                    <?php $categoryIds = !empty($blogPost['categoryIds']) ? explode(',', $blogPost['categoryIds']) : array();
+                                    $categoryNames = !empty($blogPost['categoryNames']) ? explode('~', $blogPost['categoryNames']) : array();
+                                    $categories = array_combine($categoryIds, $categoryNames);
+                                    foreach ($categories as $id => $name) { ?>
+                                        <li class="post-category-tag"><a
+                                                href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?></a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                                <h2 class="post-title"> <a
+                                        href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo mb_substr($blogPost['post_title'], 0, 80); ?></a>
+                                </h2>
+                                <a class="post-link"
+                                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
+                            </div>
                         </div>
-                        <div class="post-body">
-                            <ul class="post-category">
-                                <?php $categoryIds = !empty($blogPost['categoryIds']) ? explode(',', $blogPost['categoryIds']) : array();
-                                $categoryNames = !empty($blogPost['categoryNames']) ? explode('~', $blogPost['categoryNames']) : array();
-                                $categories = array_combine($categoryIds, $categoryNames);
-                                foreach ($categories as $id => $name) { ?>
-                                    <li class="post-category-tag"><a
-                                            href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?></a>
-                                    </li>
-                                <?php } ?>
-                            </ul>
-                            <h2 class="post-title"> <a
-                                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo mb_substr($blogPost['post_title'], 0, 80); ?></a>
-                            </h2>
-                            <a class="post-link"
-                                href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
-                        </div>
-                    </div>
-                <?php } ?>
+                    <?php } ?>
+                </div>
             </div>
         </div>
     </section>
@@ -228,55 +230,57 @@ if (!empty($postList)) { ?>
 <?php if (!empty($popularPostList)) { ?>
     <section class="section" data-section="section" data-collection="Popular stories">
         <div class="container">
-            <div class="section-head section-head-center">
+            <header class="section-head section-head-center">
                 <div class="section-heading">
                     <h2>
                         <?php echo Labels::getLabel('LBL_Popular_Blogs', $siteLangId); ?>
                     </h2>
                 </div>
-            </div>
-            <div class="collection-2">
-                <?php foreach ($popularPostList as $blogPost) { ?>
-                    <div class="post">
-                        <div class="post-head">
-                            <figure class="post-media">
-                                <a
-                                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>">
-                                    <?php $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_BLOG_POST_IMAGE, $blogPost['post_id']);
-                                    $uploadedTime = AttachedFile::setTimeParam($fileRow['afile_updated_at']);
-                                    $pictureAttr = [
-                                        'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, "WEBP" . ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp')],
-                                        'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg')],
-                                        'ratio' => '16:9',
-                                        'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
-                                        'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $blogPost['post_title'],
-                                        'siteLangId' => $siteLangId,
-                                    ];
-                                    $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
-                                    ?></a>
-                            </figure>
+            </header>
+            <div class="section-body">
+                <div class="collection-2">
+                    <?php foreach ($popularPostList as $blogPost) { ?>
+                        <div class="post">
+                            <div class="post-head">
+                                <figure class="post-media">
+                                    <a
+                                        href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>">
+                                        <?php $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_BLOG_POST_IMAGE, $blogPost['post_id']);
+                                        $uploadedTime = AttachedFile::setTimeParam($fileRow['afile_updated_at']);
+                                        $pictureAttr = [
+                                            'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, "WEBP" . ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp')],
+                                            'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg')],
+                                            'ratio' => '16:9',
+                                            'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($blogPost['post_id'], $siteLangId, ImageDimension::VIEW_FEATURED), CONF_WEBROOT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
+                                            'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $blogPost['post_title'],
+                                            'siteLangId' => $siteLangId,
+                                        ];
+                                        $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
+                                        ?></a>
+                                </figure>
+                            </div>
+                            <div class="post-body">
+                                <ul class="post-category">
+                                    <?php $categoryIds = !empty($blogPost['categoryIds']) ? explode(',', $blogPost['categoryIds']) : array();
+                                    $categoryNames = !empty($blogPost['categoryNames']) ? explode('~', $blogPost['categoryNames']) : array();
+                                    $categories = array_combine($categoryIds, $categoryNames);
+                                    foreach ($categories as $id => $name) { ?>
+                                        <li class="post-category-tag">
+                                            <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                                <h2 class="post-title">
+                                    <a
+                                        href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo mb_substr($blogPost['post_title'], 0, 80); ?></a>
+                                </h2>
+                                <a class="post-link"
+                                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
+                            </div>
                         </div>
-                        <div class="post-body">
-                            <ul class="post-category">
-                                <?php $categoryIds = !empty($blogPost['categoryIds']) ? explode(',', $blogPost['categoryIds']) : array();
-                                $categoryNames = !empty($blogPost['categoryNames']) ? explode('~', $blogPost['categoryNames']) : array();
-                                $categories = array_combine($categoryIds, $categoryNames);
-                                foreach ($categories as $id => $name) { ?>
-                                    <li class="post-category-tag">
-                                        <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
-                                        </a>
-                                    </li>
-                                <?php } ?>
-                            </ul>
-                            <h2 class="post-title">
-                                <a
-                                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo mb_substr($blogPost['post_title'], 0, 80); ?></a>
-                            </h2>
-                            <a class="post-link"
-                                href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
-                        </div>
-                    </div>
-                <?php } ?>
+                    <?php } ?>
+                </div>
             </div>
         </div>
     </section>
