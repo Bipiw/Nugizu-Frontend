@@ -669,3 +669,6 @@ ALTER TABLE `tbl_rfq_latest_offers` CHANGE `rlo_added_on` `rlo_added_on` DATETIM
 UPDATE `tbl_rfq_latest_offers`
 INNER JOIN tbl_rfq_offers ON rlo_primary_offer_id = offer_id
 SET rlo_added_on = offer_added_on;
+-- -----------------------Woocommerce data migration---------------------------- --
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'Woocommerce', '16', 'Woocommerce', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
