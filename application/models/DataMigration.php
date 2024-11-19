@@ -43,7 +43,6 @@ class DataMigration
     {
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_DATA_MIGRATION, ['plugin_code', 'plugin_id', 'plugin_type']);
-
         if (empty($pluginData)) {
             return false;
         }
@@ -54,63 +53,66 @@ class DataMigration
             $this->error = $error;
             return false;
         }
-
         if (false === $this->pluginObj->init()) {
             $this->error = $this->pluginObj->getError();
             return false;
         }
 
         try {
+            $results = [];
 
             if ($this->syncUsers()) {
-                echo $str = 'Admin Side Users Synced';
-                return $str;
+                echo 'Admin Side Users Synced';
+                $results[] = 'Admin Side Users Synced';
             }
 
-            /* mark some users as seller and create shop*/
             if ($this->syncSellers()) {
-                echo $str = 'Admin Side Sellers Synced';
-                return $str;
+                echo 'Admin Side Sellers Synced';
+                $results[] = 'Admin Side Sellers Synced';
             }
 
             if ($this->syncCategories()) {
-                echo $str = 'Categories Synced';
-                return $str;
+                echo 'Categories Synced';
+                $results[] = 'Categories Synced';
             }
 
             if ($this->syncProducts()) {
-                echo $str = 'Admin Side Products Synced';
-                return $str;
+                echo 'Admin Side Products Synced';
+                $results[] = 'Admin Side Products Synced';
             }
 
             if ($this->syncOrders()) {
-                echo $str = 'Admin Side Orders Synced';
-                return $str;
+                echo 'Admin Side Orders Synced';
+                $results[] = 'Admin Side Orders Synced';
             }
-        } catch (Exception $e) {
+
+            $str = empty($results) ? 'No operations were successful.' : implode(', ', $results);
+            Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
+            return $str;
+        }
+         catch (Exception $e) {
             /* deactive  plugin is exception comes so that it doesnt hamper other users */
             Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
             echo 'Message: ' . $e->getMessage();
             return false;
         }
         /* deactive  plugin after sync completed  */
-        Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
     }
 
     protected function sellerSideSync()
-    {        
+    {
         $srch = Plugin::getSearchObject(0, false, false);
         $srch->joinTable(
-                Plugin::DB_TBL_PLUGIN_TO_USER,
-                'INNER JOIN',
-                'plgu.' . Plugin::DB_TBL_PLUGIN_TO_USER_PREFIX . Plugin::tblFld('id') . ' = plg.' . Plugin::tblFld('id') . ' and plg.' . Plugin::tblFld('type') . '=' . Plugin::TYPE_DATA_MIGRATION,
-                'plgu'
+            Plugin::DB_TBL_PLUGIN_TO_USER,
+            'INNER JOIN',
+            'plgu.' . Plugin::DB_TBL_PLUGIN_TO_USER_PREFIX . Plugin::tblFld('id') . ' = plg.' . Plugin::tblFld('id') . ' and plg.' . Plugin::tblFld('type') . '=' . Plugin::TYPE_DATA_MIGRATION,
+            'plgu'
         );
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'seller_user.user_id = plgu.pu_user_id AND seller_user.user_deleted = ' . applicationConstants::NO, 'seller_user');
         $srch->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'credential_user_id = seller_user.user_id and credential_active = ' . applicationConstants::ACTIVE . ' and credential_verified = ' . applicationConstants::YES, 'seller_user_cred');
         $srch->addOrder(Plugin::DB_TBL_PLUGIN_TO_USER_PREFIX . 'created_at', 'ASC');
         $srch->addFld('pu_user_id');
-        $srch->addCondition('pu_active','=',1);
+        $srch->addCondition('pu_active', '=', 1);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $rs = $srch->getResultSet();
@@ -146,6 +148,8 @@ class DataMigration
         try {
             if ($this->syncProducts()) {
                 echo 'Products Synced';
+                $sellerPluginObj = new SellerPlugin($pluginData['plugin_id'], $userId);
+                $sellerPluginObj->updateStatus(Plugin::INACTIVE);
                 return 'Products Synced';
             }
         } catch (Exception $e) {
@@ -157,8 +161,6 @@ class DataMigration
         }
 
         /* deactive user plugin after sync completed  */
-        $sellerPluginObj = new SellerPlugin($pluginData['plugin_id'], $userId);
-        $sellerPluginObj->updateStatus(Plugin::INACTIVE);
     }
 
     public function getError()
@@ -301,7 +303,7 @@ class DataMigration
             }
             /* not adding/updating data with empty values */
             $userObj->assignValues(array_filter($user));
-            if (!$userObj->save()) {                
+            if (!$userObj->save()) {
                 $this->error = $userObj->getError();
                 $db->rollbackTransaction();
                 return false;
@@ -329,7 +331,7 @@ class DataMigration
                     return false;
                 }
 
-                if (!$this->createSellerApprovalRequest($userId)) {                    
+                if (!$this->createSellerApprovalRequest($userId)) {
                     $db->rollbackTransaction();
                     return false;
                 }
@@ -352,7 +354,7 @@ class DataMigration
 
 
             if (!empty($user['id'])) {
-                if (!$userObj->updateUserMeta($pluginCode . "_seller_id", $user['id'])) {                   
+                if (!$userObj->updateUserMeta($pluginCode . "_seller_id", $user['id'])) {
                     $this->error = $userObj->getError();
                     $db->rollbackTransaction();
                     return false;
@@ -382,7 +384,7 @@ class DataMigration
             }
 
             $shopObj->assignValues($shop);
-            if (!$shopObj->save()) {            
+            if (!$shopObj->save()) {
                 $this->error = $shopObj->getError();
                 $db->rollbackTransaction();
                 return false;
@@ -774,6 +776,10 @@ class DataMigration
 
                 if (0 < $sellUserId) {
                     $sellerProduct['selprod_user_id'] = $sellUserId;
+                }
+
+                if (isset($catalog['product_seller_id'])) {
+                    $sellerProduct['selprod_user_id'] = $catalog['product_seller_id'];
                 }
 
                 $selProdOptions = [];
@@ -1551,15 +1557,36 @@ class DataMigration
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addCondition('selprod_id', '=', $selProdId);
-        $fields = array('IFNULL(product_name, product_identifier) as product_name',
+        $fields = array(
+            'IFNULL(product_name, product_identifier) as product_name',
             'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title',
-            'IFNULL(brand_name, brand_identifier) as brand_name', 'IFNULL(shop_name, shop_identifier) as shop_name',
-            'product_dimension_unit', 'product_id', 'product_type', 'product_length', 'product_width',
-            'product_height', 'product_dimension_unit', 'product_weight', 'product_weight_unit', 'product_model',
-            'selprod_user_id', 'selprod_code', 'selprod_sku', 'selprod_cost', 'selprod_condition', 'shop_id',
-            'selprod_max_download_times', 'selprod_download_validity_in_days', 'seller_user_cred.credential_email as shop_owner_email',
-            'seller_user_cred.credential_username as shop_owner_username', 'seller_user.user_name as shop_onwer_name',
-            'ps.product_warranty', 'COALESCE(sps.selprod_return_age, ss.shop_return_age) as return_age', 'COALESCE(sps.selprod_cancellation_age, ss.shop_cancellation_age) as cancellation_age', 'prodcat_id'
+            'IFNULL(brand_name, brand_identifier) as brand_name',
+            'IFNULL(shop_name, shop_identifier) as shop_name',
+            'product_dimension_unit',
+            'product_id',
+            'product_type',
+            'product_length',
+            'product_width',
+            'product_height',
+            'product_dimension_unit',
+            'product_weight',
+            'product_weight_unit',
+            'product_model',
+            'selprod_user_id',
+            'selprod_code',
+            'selprod_sku',
+            'selprod_cost',
+            'selprod_condition',
+            'shop_id',
+            'selprod_max_download_times',
+            'selprod_download_validity_in_days',
+            'seller_user_cred.credential_email as shop_owner_email',
+            'seller_user_cred.credential_username as shop_owner_username',
+            'seller_user.user_name as shop_onwer_name',
+            'ps.product_warranty',
+            'COALESCE(sps.selprod_return_age, ss.shop_return_age) as return_age',
+            'COALESCE(sps.selprod_cancellation_age, ss.shop_cancellation_age) as cancellation_age',
+            'prodcat_id'
         );
 
         $srch->addMultipleFields($fields);

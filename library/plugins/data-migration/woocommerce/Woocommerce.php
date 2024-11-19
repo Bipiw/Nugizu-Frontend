@@ -23,6 +23,10 @@ class Woocommerce extends DataMigrationBase
     public const SHOP_STATE_NAME = 'Punjab';
     public const SHOP_POSTALCODE = '160055';
     public const BRAND_ID = 1;
+    public const CUSTOMER = 'customer';
+    public const CATEGORY = 'category';
+    public const PRODUCT = 'product';
+    public const ORDERS = 'orders';
     /**
      * init
      *
@@ -63,7 +67,7 @@ class Woocommerce extends DataMigrationBase
         $this->nextLink = $paginationParam;
         $param = ['per_page' => 50, 'page' => $paginationParam];
 
-        $users = $this->fetchCustomers($param);
+        $users = $this->get(self::CUSTOMER,$param);
         $mappedUsers = [];
 
         if (1 > count($users)) {
@@ -175,7 +179,7 @@ class Woocommerce extends DataMigrationBase
         $this->nextLink = $paginationParam;
         $param = ['order' => 'asc', 'orderby' => 'id', 'per_page' => 100, 'page' => $paginationParam];
 
-        $categories = $this->fetchCategories($param);
+        $categories = $this->get(self::CATEGORY ,$param);
 
         if (1 > count($categories)) {
             $this->nextLink = [];
@@ -210,7 +214,7 @@ class Woocommerce extends DataMigrationBase
         $paginationParam = $paginationParam === null ? 1 :  $paginationParam;
         $this->nextLink = $paginationParam;
         $param = ['order' => 'asc', 'orderby' => 'id', 'per_page' => 100, 'page' => $paginationParam];
-        $products = $this->fetchSingleVendorProducts($param);
+        $products = $this->get(self::PRODUCT,$param);
         if (1 > count($products)) {
             $this->nextLink = [];
         }
@@ -228,7 +232,7 @@ class Woocommerce extends DataMigrationBase
         $paginationParam = $paginationParam === null ? 1 :  $paginationParam;
         $this->nextLink = $paginationParam;
         $param = ['per_page' => 10, 'page' => $paginationParam];
-        $orders = $this->fetchOrders($param);
+        $orders = $this->get(self::ORDERS, $param);
 
         $mappedOrders = [];
         if (1 > count($orders)) {
@@ -364,24 +368,6 @@ class Woocommerce extends DataMigrationBase
         return false;
     }
 
-    private function fetchCustomers($params = [])
-    {
-        $response = $this->sendSingleVendorGetRequest();
-        return $response->get('customers', $params);
-    }
-
-    private function fetchCategories($params = [])
-    {
-        $response = $this->sendSingleVendorGetRequest();
-        return $response->get('products/categories', $params);
-    }
-
-    private function fetchSingleVendorProducts($params = [])
-    {
-        $response = $this->sendSingleVendorGetRequest();
-        return $response->get('products', $params);
-    }
-
     private function mappedProducts($products)
     {
         $userId =  DataMigration::getUserIdFromEmail(self::SELLER_EMAIL_ID);
@@ -441,8 +427,7 @@ class Woocommerce extends DataMigrationBase
                     'meta_title' => $metaTitle,
                     'meta_description' => $metaDescription,
                     'meta_keywords' => $metaKeywords,
-                ],
-                'product_dimensions' => isset($product->dimensions) ? (array)$product->dimensions : []
+                ]
             ];
 
             $tags = [];
@@ -552,12 +537,6 @@ class Woocommerce extends DataMigrationBase
         return $mappedProducts;
     }
 
-    private function fetchOrders($params = [])
-    {
-        $response = $this->sendSingleVendorGetRequest();
-        return $response->get('orders', $params);
-    }
-
     private function sendSingleVendorGetRequest()
     {
         $woocommerce = new Client(
@@ -604,5 +583,31 @@ class Woocommerce extends DataMigrationBase
             $this->nextLink = $this->nextLink + 1;
         }
         return $this->nextLink;
+    }
+
+    /*
+    * function is used to intract with the library hence used try catch
+    */
+    private function get($type, $params = []) :array
+    {
+        try {
+            $response = $this->sendSingleVendorGetRequest();
+    
+            switch ($type) {
+                case self::CATEGORY:
+                    return $response->get('products/categories', $params);
+                case self::CUSTOMER:
+                    return $response->get('customers', $params);
+                case self::PRODUCT:
+                    return $response->get('products', $params);
+                case self::ORDERS:
+                    return $response->get('orders', $params);
+                default:
+                    throw new InvalidArgumentException("Unsupported type: {$type}");
+            }
+        } catch (Exception $e) {
+            SystemLog::system($e->getMessage(), self::KEY_NAME);
+            return [''];
+        }
     }
 }
