@@ -507,9 +507,7 @@ class CartController extends MyAppController
 
         $advanceEcommerce = FatApp::getConfig('CONF_ANALYTICS_ADVANCE_ECOMMERCE', FatUtility::VAR_INT, 0);
         $ga4 = FatApp::getConfig('CONF_GOOGLE_ANALYTICS_4', FatUtility::VAR_INT, 0);
-
         $loggedUserId = UserAuthentication::getLoggedUserId(true);
-        $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
 
         $cartItems = [];
         $shopRfqEnabledArr = [];
@@ -556,7 +554,7 @@ class CartController extends MyAppController
             $srch->joinProductToCategory();
             $srch->addCondition('pricetbl.selprod_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $srch->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
-            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice'));
+            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled'));
             $srch->doNotCalculateRecords();
             $srch->setPageSize(1);
             $rs = $srch->getResultSet();
@@ -624,6 +622,7 @@ class CartController extends MyAppController
                 }
             }
             /* ] */
+            
 
             /* cannot add quantity more than stock of the product[ */
             $selprod_stock = $sellerProductRow['selprod_stock'] - Product::tempHoldStockCount($productId);
@@ -641,6 +640,9 @@ class CartController extends MyAppController
                 }
             }
             /* ] */
+
+            $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+            
             if ($productAdd) {
                 $cObj = clone $cartObj;
                 $returnUserId = (true === MOBILE_APP_API_CALL) ? true : false;
@@ -686,7 +688,7 @@ class CartController extends MyAppController
             $this->set('msg', Labels::getLabel("MSG_ADDED_TO_CART", $this->siteLangId));
         }
 
-        $this->set('total', $cartObj->countProducts());
+        $this->set('total', (isset($cartObj) ? $cartObj->countProducts() : 0));
     }
 
     public function remove()

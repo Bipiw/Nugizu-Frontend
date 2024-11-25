@@ -89,7 +89,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
                         <?php if (false == $isValidForCheckout) { ?>
                             <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_ADDRESS.', $siteLangId); ?></span>
                         <?php } ?>
-                        <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'])) { ?>
+                        <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
                             <div class="products-price">
                                 <span class="products-price-new">
                                     <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>

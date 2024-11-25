@@ -27,6 +27,7 @@ $text-secondary: #696969;
 
 //font familty
 //$font-Noto: "Noto Sans", sans-serif;
+$txt-white: #fff;
 
 //Font weight
 $font-weight-light: 300;
@@ -60,8 +61,8 @@ $bg-light: #f3f4f5;
 $bg-gray: #f2f7ff;
 $bg-gray-light: #f3f4f5;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
-//shadow
 
+//shadow
 $shadow-rgb: var(--shadow-rgb);
 $shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1),
   0 1px 3px rgba(40, 51, 65, 0.1);
@@ -96,7 +97,7 @@ $space: 24px !default;
 $gap: 1.5rem !default;
 $gap-sm: 1rem !default;
 
-//messages
+//Messages
 $success-color: #1dc9b7;
 $warning-color: #ffb822;
 $info-color: #5578eb;
@@ -212,7 +213,6 @@ $avatar-ratio: 1/1 !default;
   display: $display;
   position: $pos;
 }
-
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
   $padding: unquote(($y / $x) * 100 + "%");
@@ -227,7 +227,7 @@ $avatar-ratio: 1/1 !default;
   }
 }
 
-// img absolute
+// Img absolute
 @mixin img-absolute {
   position: absolute;
   top: 0;
@@ -291,4 +291,67 @@ $avatar-ratio: 1/1 !default;
   100% {
     background-position: 1200px 0;
   }
+}
+
+@mixin underline {
+  text-rendering: optimizeLegibility;
+  transition: color 0.3s ease-in-out;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 50% 100%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  transition: background-size 0.2s;
+  text-decoration: none;
+  background-size: 0% 1px;
+  border: none;
+  &:is(:hover, :focus, :active) {
+    color: currentColor;
+    text-decoration: none !important;
+    background-size: 100% 1px;
+  }
+}
+@mixin btn-hover {
+  background-color: transparent;
+  position: relative;
+  overflow: hidden;
+  color: #000;
+  // border-radius: 50px;
+  &::after {
+    content: "";
+    background-color: rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
+    transition: all 0.2s ease;
+    transform: scale(0.75);
+    backface-visibility: hidden;
+  }
+  &:is(:hover, :focus, :active, .active) {
+    color: currentColor;
+    &::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+@mixin button {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+@mixin avatar {
+  @include bg-brand;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  width: 40px;
+  height: 40px;
 }

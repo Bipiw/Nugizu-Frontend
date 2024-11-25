@@ -678,6 +678,7 @@ class BuyerController extends BuyerBaseController
             'ocr'
         );
         $srch->joinSellerProducts();
+        $srch->joinShop();
 
         $srch->addCondition('order_user_id', '=', $user_id);
         $srch->joinPaymentMethod();
@@ -763,7 +764,8 @@ class BuyerController extends BuyerBaseController
                 'orderstatus_id',
                 'selprod_cart_type',
                 'selprod_hide_price',
-                'os_id'
+                'os_id',
+                'shop_rfq_enabled'
             )
         );
 
@@ -3142,7 +3144,8 @@ class BuyerController extends BuyerBaseController
                 'selprod_condition',
                 'product_warranty_unit',
                 'selprod_cart_type',
-                'selprod_hide_price'
+                'selprod_hide_price',
+                'shop_rfq_enabled'
             )
         );
         $productRs = $prodSrch->getResultSet();

@@ -161,6 +161,17 @@
 }
 
 .testimonials-layout-2 {
+	display: grid;
+	gap: 1rem;
+	overflow-x: auto;
+	grid-auto-columns: calc(100% - 4rem);
+	grid-auto-flow: column;
+
+	@include media-breakpoint-up(lg) {
+		grid-template-columns: repeat(4, 1fr);
+		overflow-x: unset;
+	}
+
 	.testimonial-card {
 		background-color: $bg-white;
 		border: $border;
@@ -176,20 +187,15 @@
 		//max-width: 400px;
 		transition: all 0.5s ease-in-out;
 		height: 100%;
+		width: 100%;
 
-		@include media-breakpoint-down(sm) {
-			border: none;
-		}
-
-		.slick-current & {
-			// opacity: 1;
-			// transform: scale(1.1);
-		}
+		@include media-breakpoint-up(lg) {}
 
 		&-head {
 			background-color: $bg-placeholder;
 			aspect-ratio: 1/1;
 			max-width: 170px;
+			width: 100%;
 			border-radius: 50%;
 			overflow: hidden;
 
@@ -215,70 +221,6 @@
 			h5 {
 				font-size: 1.1rem;
 				font-weight: $font-weight-bold;
-			}
-		}
-	}
-
-	.slick-list {
-		/* overflow: hidden;
-    mask: linear-gradient(
-      90deg,
-      transparent,
-      white 20%,
-      white 80%,
-      transparent
-    ); */
-	}
-
-	.slick-arrow {
-		width: 48px;
-		min-width: 48px;
-		height: 48px;
-		background-color: transparent;
-		border: none;
-		transition: all 0.2s ease-in-out;
-		position: absolute;
-		//top: calc(50% - 24px);
-		// transform: none;
-		z-index: 1;
-		text-indent: -999999px;
-		font-size: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-
-		&:before {
-			content: "";
-			display: inline-block;
-			border-#{$end-direction}: 2px solid black;
-			border-bottom: 2px solid black;
-			width: 24px;
-			height: 24px;
-		}
-
-		&.slick-prev {
-			#{$start-direction}: 0;
-
-			@include media-breakpoint-up(xl) {
-				// #{$start-direction}: -10px;
-			}
-
-			&:before {
-				transform: rotate(136deg * $transform-direction);
-				margin-right: -7px;
-			}
-		}
-
-		&.slick-next {
-			#{$end-direction}: 0;
-
-			@include media-breakpoint-up(xl) {
-				// #{$end-direction}: -10px;
-			}
-
-			&:before {
-				margin-left: -7px;
-				transform: rotate(-45deg * $transform-direction);
 			}
 		}
 	}

@@ -119,7 +119,10 @@ trait RfqOffersUtility
 
 
             $hasAnySellerAcceptance = RfqOffers::hasAnySellerAcceptance($rfqId, $this->userParentId);
-            if ((RequestForQuote::VISIBILITY_TYPE_OPEN == $rfqInfo['rfq_visibility_type'] && $hasAnySellerAcceptance) || ($isOpenOffered && empty($linkedSelprodId)) || (empty($linkedSelprodId) && RequestForQuote::STATUS_ACCEPTED == $rfqData['rfq_status'] && RfqOffers::hasAnyBuyerAcceptedOffer($this->userParentId, $rfqId))) {
+            $globalCanChangeInventory = (RequestForQuote::VISIBILITY_TYPE_OPEN == $rfqInfo['rfq_visibility_type'] && $hasAnySellerAcceptance);
+            $closedCanChangeInventory = (RequestForQuote::VISIBILITY_TYPE_CLOSED == $rfqInfo['rfq_visibility_type'] && empty($rfqData['rfq_selprod_id']));
+
+            if ($globalCanChangeInventory || $closedCanChangeInventory || ($isOpenOffered && empty($linkedSelprodId)) || (empty($linkedSelprodId) && RequestForQuote::STATUS_ACCEPTED == $rfqData['rfq_status'] && RfqOffers::hasAnyBuyerAcceptedOffer($this->userParentId, $rfqId))) {
                 $title = Labels::getLabel('LBL_INVENTORY_NOT_LINKED_WITH_THIS_RFQ!!', $this->siteLangId);
                 $label = Labels::getLabel('BTN_LINK_INVENTORY', $this->siteLangId);
                 if ($linkedSelprodId > 0) {
@@ -458,7 +461,6 @@ trait RfqOffersUtility
         $post['offer_user_type'] = $this->isSeller ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER;
         $post['offer_negotiable'] = $negotiable;
 
-
         $rfqOfferData = RfqOffers::getAttributesById($recordId, ['offer_status', 'offer_price', 'offer_quantity', 'offer_counter_offer_id']);
         $changeInOffer = (!empty($rfqOfferData) && ($post['offer_quantity'] != $rfqOfferData['offer_quantity'] || $post['offer_price'] != $rfqOfferData['offer_price']));
 
@@ -471,7 +473,7 @@ trait RfqOffersUtility
             $shippingcharges = FatApp::getPostedData('rlo_shipping_charges', FatUtility::VAR_FLOAT, 0);
 
             $post['offer_status'] = $rfqOfferData['offer_status'];
-            if ($changeInOffer || $oldShippingCharges != $shippingcharges) {
+            if ($changeInOffer || ($oldShippingCharges != $shippingcharges && $this->isSeller)) {
                 $post['offer_status'] = RfqOffers::STATUS_OPEN;
             }
         }
@@ -530,7 +532,7 @@ trait RfqOffersUtility
             }
 
             if (1 > $counterOfferId && 1 > $recordId) {
-                $data['rlo_added_on'] = date('Y-m-d');
+                $data['rlo_added_on'] = date('Y-m-d H:i:s');
             }
         } else {
             $data['rlo_buyer_offer_id'] = $rfq->getMainTableRecordId();
@@ -733,6 +735,7 @@ trait RfqOffersUtility
             'rfq_added_on',
             'rfq_quantity_unit',
             'rfq_visibility_type',
+            'offer_rfq_id',
             'offer_quantity',
             'offer_price',
             'offer_status',
@@ -741,6 +744,7 @@ trait RfqOffersUtility
             'bu.user_name',
             'bu.user_phone_dcode',
             'bu.user_phone',
+            'bu.user_id',
             'buc.credential_email',
             'suc.credential_email as seller_email',
             'su.user_id as seller_user_id',
@@ -1052,7 +1056,7 @@ trait RfqOffersUtility
                     $rates = $shippedByItemArr[$shipLevel]['rates'] ?? [];
                     switch ($shipLevel) {
                         case Shipping::LEVEL_PRODUCT:
-                            $rates = $rates[$selprodId];
+                            $rates = $rates[$selprodId] ?? [];
                             break;
                     }
                     foreach ($rates as $key => $shippingcharge) {
@@ -1170,8 +1174,9 @@ trait RfqOffersUtility
     public function loadMoreAttachments()
     {
         $primaryOfferId = FatApp::getPostedData('rom_primary_offer_id', FatUtility::VAR_INT, 0);
+        $onlyWithAttachments = FatApp::getPostedData('only_with_attachments', FatUtility::VAR_INT, 0);
         $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
-        $data = RfqOffers::getMessages($primaryOfferId, $page, hideForBuyer: $this->isBuyer);
+        $data = RfqOffers::getMessages($primaryOfferId, $page, hideForBuyer: $this->isBuyer, onlyWithAttachments: (0 < $onlyWithAttachments));
         if (!empty($data['data'])) {
             $msgIds = [];
             foreach ($data['data'] as $rom) {
@@ -1182,6 +1187,10 @@ trait RfqOffersUtility
         $this->set('primaryOfferId', $primaryOfferId);
         $this->set('page', $page);
         $this->set('pageCount', ($data['pageCount'] ?? 0));
+        if (MOBILE_APP_API_CALL) {
+            $this->set('messagesData', array_reverse($data['data']));
+            $this->_template->render(true, true, 'rfq-offers/attachment-form.php');
+        }
         $this->set('data', $data['data']);
         $this->set('html', $this->_template->render(false, false, 'rfq-offers/attachment-rows.php', true));
         $this->_template->render(false, false, 'json-success.php', false, false);

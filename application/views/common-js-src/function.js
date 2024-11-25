@@ -108,26 +108,26 @@ $("[ripple]").on("click", function (e) {
 
 /*Tabs*/
 $(function () {
-	$(".tabs-content-js").hide();
-	$(".tabs--flat-js li:first").addClass("is-active").show();
-	$(".section").find(".tabs-content-js:first").show();
-	$(".tabs--flat-js li").on("click", function () {
-		$(this).parent().find("li").removeClass("is-active");
-		$(this).addClass("is-active");
-		$(".tabs-content-js").hide();
-		var activeTab = $(this).find("a").attr("href");
-		$(activeTab).fadeIn();
-		return false;
-	});
+  $(".tabs-content-js").hide();
+  $(".tabs--flat-js li:first").addClass("is-active").show();
+  $(".section").find(".tabs-content-js:first").show();
+  $(".tabs--flat-js li").on("click", function () {
+    $(this).parent().find("li").removeClass("is-active");
+    $(this).addClass("is-active");
+    $(".tabs-content-js").hide();
+    var activeTab = $(this).find("a").attr("href");
+    $(activeTab).fadeIn();
+    return false;
+  });
 
-	if (
-		CONF_ENABLE_GEO_LOCATION &&
-		className != "CheckoutController" &&
-		className != "CartController"
-	) {
-		googleAddressAutocomplete("ga-autoComplete-header");
-		googleAddressAutocomplete("ga-autoComplete-mobile");
-	}
+  if (
+    CONF_ENABLE_GEO_LOCATION &&
+    className != "CheckoutController" &&
+    className != "CartController"
+  ) {
+    googleAddressAutocomplete("ga-autoComplete-header");
+    googleAddressAutocomplete("ga-autoComplete-mobile");
+  }
 });
 
 /* for search form */
@@ -159,82 +159,82 @@ $(window).on("load", function () {
 });
 
 $(function () {
-	/*common drop down function  */
-	$(".dropdown__trigger-js").each(function () {
-		$(this).on("click", function () {
-			if ($("body").hasClass("toggled_left")) {
-				$(".navs_toggle").removeClass("active");
-				$("body").removeClass("toggled_left");
-			}
-			if ($("html").hasClass("toggled-user")) {
-				$(".dropdown__trigger-js").parent(".dropdown").removeClass("is-active");
-				$("html").removeClass("toggled-user");
-			} else {
-				$(this).parent(".dropdown").toggleClass("is-active");
-				$("html").toggleClass("toggled-user");
-			}
+  /*common drop down function  */
+  $(".dropdown__trigger-js").each(function () {
+    $(this).on("click", function () {
+      if ($("body").hasClass("toggled_left")) {
+        $(".navs_toggle").removeClass("active");
+        $("body").removeClass("toggled_left");
+      }
+      if ($("html").hasClass("toggled-user")) {
+        $(".dropdown__trigger-js").parent(".dropdown").removeClass("is-active");
+        $("html").removeClass("toggled-user");
+      } else {
+        $(this).parent(".dropdown").toggleClass("is-active");
+        $("html").toggleClass("toggled-user");
+      }
 
-			return false;
-		});
-	});
-	$("html, .common_overlay").on("click", function () {
-		if ($(".dropdown").hasClass("is-active")) {
-			$(".dropdown").removeClass("is-active");
-			$("html").removeClass("toggled-user");
-		}
-	});
+      return false;
+    });
+  });
+  $("html, .common_overlay").on("click", function () {
+    if ($(".dropdown").hasClass("is-active")) {
+      $(".dropdown").removeClass("is-active");
+      $("html").removeClass("toggled-user");
+    }
+  });
 
-	$(".collections-ui").on("click", ".collection__container", function (e) {
-		e.stopPropagation();
-	});
+  $(".collections-ui").on("click", ".collection__container", function (e) {
+    e.stopPropagation();
+  });
 
-	/* for footer */
-	if ($(window).width() < 576) {
-		/* FOR FOOTER TOGGLES */
-		$(".js-footer-group-head").on("click", function () {
-			if ($(this).hasClass("is-active")) {
-				$(this).removeClass("is-active");
-				$(this).siblings(".js-footer-nav").slideUp();
-				return false;
-			}
-			$(".js-footer-group-head").removeClass("is-active");
-			$(this).addClass("is-active");
-			$(".js-footer-nav").slideUp();
-			$(this).siblings(".js-footer-nav").slideDown();
-		});
-	}
+  /* for footer */
+  if ($(window).width() < 576) {
+    /* FOR FOOTER TOGGLES */
+    $(".js-footer-group-head").on("click", function () {
+      if ($(this).hasClass("is-active")) {
+        $(this).removeClass("is-active");
+        $(this).siblings(".js-footer-nav").slideUp();
+        return false;
+      }
+      $(".js-footer-group-head").removeClass("is-active");
+      $(this).addClass("is-active");
+      $(".js-footer-nav").slideUp();
+      $(this).siblings(".js-footer-nav").slideDown();
+    });
+  }
 
-	/* for footer accordion */
-	$(function () {
-		$(".accordion_triger").on("click", function (e) {
-			e.preventDefault();
-			if ($(this).hasClass("active")) {
-				$(this).removeClass("active");
-				$(this).next().stop().slideUp(300);
-			} else {
-				$(this).addClass("active");
-				$(this).next().stop().slideDown(300);
-			}
-		});
-	});
+  /* for footer accordion */
+  $(function () {
+    $(".accordion_triger").on("click", function (e) {
+      e.preventDefault();
+      if ($(this).hasClass("active")) {
+        $(this).removeClass("active");
+        $(this).next().stop().slideUp(300);
+      } else {
+        $(this).addClass("active");
+        $(this).next().stop().slideDown(300);
+      }
+    });
+  });
 
-	/* for cart area */
-	$(".cart").on("click", function () {
-		if ($("html").hasClass("toggled-user")) {
-			$(".dropdown__trigger-js").parent(".dropdown").removeClass("is-active");
-			$("html").removeClass("toggled-user");
-		}
-	});
-	$("html").on("click", function () {
-		if ($(".collection__container").hasClass("open-menu")) {
-			$(".open-menu").parent().toggleClass("is-active");
-			$(".open-menu").toggleClass("open-menu");
-		}
-	});
+  /* for cart area */
+  $(".cart").on("click", function () {
+    if ($("html").hasClass("toggled-user")) {
+      $(".dropdown__trigger-js").parent(".dropdown").removeClass("is-active");
+      $("html").removeClass("toggled-user");
+    }
+  });
+  $("html").on("click", function () {
+    if ($(".collection__container").hasClass("open-menu")) {
+      $(".open-menu").parent().toggleClass("is-active");
+      $(".open-menu").toggleClass("open-menu");
+    }
+  });
 
-	$(".cart").on("click", function (e) {
-		e.stopPropagation();
-	});
+  $(".cart").on("click", function (e) {
+    e.stopPropagation();
+  });
 });
 
 /*back-top*/
@@ -447,9 +447,9 @@ function animation(obj) {
 
 /* scroll tab active function */
 moveToTargetDiv(
-	".tabs--scroll ul li.is-active",
-	".tabs--scroll ul",
-	langLbl.layoutDirection
+  ".tabs--scroll ul li.is-active",
+  ".tabs--scroll ul",
+  langLbl.layoutDirection
 );
 
 $(document).on("click", ".tabs--scroll ul li", function () {
@@ -506,39 +506,39 @@ function googleCaptcha(updateToken = false) {
       return;
     }
 
-		if (0 < inputObj.length && "undefined" !== typeof grecaptcha) {
-			grecaptcha.ready(function () {
-				try {
-					grecaptcha
-						.execute(langLbl.captchaSiteKey, {
-							action: inputObj.data("action"),
-						})
-						.then(function (token) {
-							inputObj.val(token);
-							submitBtn.removeAttr("disabled").attr("type", "submit");
-							clearInterval(checkToken);
-							$.ykmsg.close();
-						});
-				} catch (error) {
-					if (1 == counter) {
-						fcom.displayErrorMessage(error);
-					}
-					return;
-				}
-			});
-		}
-	}, 1000);
-	return;
+    if (0 < inputObj.length && "undefined" !== typeof grecaptcha) {
+      grecaptcha.ready(function () {
+        try {
+          grecaptcha
+            .execute(langLbl.captchaSiteKey, {
+              action: inputObj.data("action"),
+            })
+            .then(function (token) {
+              inputObj.val(token);
+              submitBtn.removeAttr("disabled").attr("type", "submit");
+              clearInterval(checkToken);
+              $.ykmsg.close();
+            });
+        } catch (error) {
+          if (1 == counter) {
+            fcom.displayErrorMessage(error);
+          }
+          return;
+        }
+      });
+    }
+  }, 1000);
+  return;
 }
 
 function getLocation() {
-	return {
-		lat: getCookie("_ykGeoLat"),
-		lng: getCookie("_ykGeoLng"),
-		countryCode: getCookie("_ykGeoCountryCode"),
-		stateCode: getCookie("_ykGeoStateCode"),
-		zip: getCookie("_ykGeoZip"),
-	};
+  return {
+    lat: getCookie("_ykGeoLat"),
+    lng: getCookie("_ykGeoLng"),
+    countryCode: getCookie("_ykGeoCountryCode"),
+    stateCode: getCookie("_ykGeoStateCode"),
+    zip: getCookie("_ykGeoZip"),
+  };
 }
 
 function loadGeoLocation() {
@@ -551,50 +551,50 @@ function loadGeoLocation() {
     return false;
   }
 
-	navigator.geolocation.getCurrentPosition(
-		function (position) {
-			var lat = position.coords.latitude;
-			var lng = position.coords.longitude;
-			codeLatLng(lat, lng, getGeoAddress);
-		},
-		function (error) {
-			if (1 == error.code) {
-				fcom.displayErrorMessage(error.message);
-			}
-		}
-	);
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      var lat = position.coords.latitude;
+      var lng = position.coords.longitude;
+      codeLatLng(lat, lng, getGeoAddress);
+    },
+    function (error) {
+      if (1 == error.code) {
+        fcom.displayErrorMessage(error.message);
+      }
+    }
+  );
 }
 
 function setGeoAddress(data) {
-	var address = "";
-	setCookie("_ykGeoLat", data.lat);
-	setCookie("_ykGeoLng", data.lng);
+  var address = "";
+  setCookie("_ykGeoLat", data.lat);
+  setCookie("_ykGeoLng", data.lng);
 
-	if ("undefined" != typeof data.postal_code) {
-		setCookie("_ykGeoZip", data.postal_code);
-		address += data.postal_code + ", ";
-	}
+  if ("undefined" != typeof data.postal_code) {
+    setCookie("_ykGeoZip", data.postal_code);
+    address += data.postal_code + ", ";
+  }
 
-	if ("undefined" != typeof data.city) {
-		address += data.city + ", ";
-	}
+  if ("undefined" != typeof data.city) {
+    address += data.city + ", ";
+  }
 
-	if ("undefined" != typeof data.state) {
-		setCookie("_ykGeoStateCode", data.state_code);
-		address += data.state + ", ";
-	}
+  if ("undefined" != typeof data.state) {
+    setCookie("_ykGeoStateCode", data.state_code);
+    address += data.state + ", ";
+  }
 
-	if ("undefined" != typeof data.country) {
-		setCookie("_ykGeoCountryCode", data.country_code);
-		address += data.country + ", ";
-	}
-	address = address.replace(/,\s*$/, "");
+  if ("undefined" != typeof data.country) {
+    setCookie("_ykGeoCountryCode", data.country_code);
+    address += data.country + ", ";
+  }
+  address = address.replace(/,\s*$/, "");
 
-	var formatedAddr =
-		"undefined" == typeof data.formatted_address ? "" : data.formatted_address;
-	address = "" == address ? formatedAddr : address;
+  var formatedAddr =
+    "undefined" == typeof data.formatted_address ? "" : data.formatted_address;
+  address = "" == address ? formatedAddr : address;
 
-	setCookie("_ykGeoAddress", address);
+  setCookie("_ykGeoAddress", address);
 
   return address;
 }
@@ -648,14 +648,14 @@ function getCookie(cname) {
 }
 
 function displayGeoAddress(address) {
-	if (0 < $("#ga-autoComplete-header").length) {
-		$("#ga-autoComplete-header").val(address);
-		$(".geo-location-selected").text(address);
-	}
+  if (0 < $("#ga-autoComplete-header").length) {
+    $("#ga-autoComplete-header").val(address);
+    $(".geo-location-selected").text(address);
+  }
 
-	if ('' != marker && 'undefined' != typeof marker) {
-		marker.setPosition(new google.maps.LatLng(address.lat, address.lng));
-	}
+  if ('' != marker && 'undefined' != typeof marker) {
+    marker.setPosition(new google.maps.LatLng(address.lat, address.lng));
+  }
 }
 
 function googleAddressAutocomplete(
@@ -666,7 +666,7 @@ function googleAddressAutocomplete(
 ) {
   if (1 > $("#" + elementId).length) {
     /* var msg = (langLbl.fieldNotFound).replace('{field}', elementId + ' Field');
-		fcom.displayErrorMessage(msg); */
+    fcom.displayErrorMessage(msg); */
     return false;
   }
   var fieldElement = document.getElementById(elementId);
@@ -734,36 +734,36 @@ function googleAddressAutocomplete(
 }
 
 function getSelectedCountry() {
-	var country = document.getElementById("shop_country_code");
-	return country[0].selectedOptions[0].innerText;
+  var country = document.getElementById("shop_country_code");
+  return country[0].selectedOptions[0].innerText;
 }
 
 function getAddressString() {
-	addressStr = "";
-	if ($(".addrLine1Js").length && "" != $(".addrLine1Js").val()) {
-		addressStr = $(".addrLine1Js").val();
-	}
+  addressStr = "";
+  if ($(".addrLine1Js").length && "" != $(".addrLine1Js").val()) {
+    addressStr = $(".addrLine1Js").val();
+  }
 
-	if ($(".addrLine2Js").length && "" != $(".addrLine2Js").val()) {
-		addressStr += ", " + $(".addrLine2Js").val();
-	}
+  if ($(".addrLine2Js").length && "" != $(".addrLine2Js").val()) {
+    addressStr += ", " + $(".addrLine2Js").val();
+  }
 
-	if ($(".addrCityJs").length && "" != $(".addrCityJs").val()) {
-		addressStr += ", " + $(".addrCityJs").val();
-	}
+  if ($(".addrCityJs").length && "" != $(".addrCityJs").val()) {
+    addressStr += ", " + $(".addrCityJs").val();
+  }
 
-	if ($(".addrStateJs").length && "" != $(".addrStateJs").val()) {
-		addressStr += ", " + $(".addrStateJs option:selected").text();
-	}
+  if ($(".addrStateJs").length && "" != $(".addrStateJs").val()) {
+    addressStr += ", " + $(".addrStateJs option:selected").text();
+  }
 
-	if ($(".addrPostCodeJs").length && "" != $(".addrPostCodeJs").val()) {
-		addressStr += ", " + $(".addrPostCodeJs").val();
-	}
+  if ($(".addrPostCodeJs").length && "" != $(".addrPostCodeJs").val()) {
+    addressStr += ", " + $(".addrPostCodeJs").val();
+  }
 
-	if ($(".addrCountryJs").length && "" != $(".addrCountryJs").val()) {
-		addressStr += ", " + $(".addrCountryJs option:selected").text();
-	}
-	return addressStr.replace(", ", "");
+  if ($(".addrCountryJs").length && "" != $(".addrCountryJs").val()) {
+    addressStr += ", " + $(".addrCountryJs option:selected").text();
+  }
+  return addressStr.replace(", ", "");
 }
 
 var map;
@@ -774,396 +774,395 @@ var radiusCircle;
 /* Initialize the map. */
 
 function loadMap() {
-	/* Not required. */
+  /* Not required. */
 }
 
 function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
-	var lat = parseFloat(lat);
-	var lng = parseFloat(lng);
-	var that = this;
+  var lat = parseFloat(lat);
+  var lng = parseFloat(lng);
 
-	var latlng = { lat: lat, lng: lng };
-	var address = "";
-	if (1 > $("#" + elementId).length) {
-		return;
-	}
+  var latlng = { lat: lat, lng: lng };
+  var address = "";
+  if (1 > $("#" + elementId).length) {
+    return;
+  }
 
-	map = new google.maps.Map(document.getElementById(elementId), {
-		zoom: 10,
-		center: latlng,
-	});
-	geocoder = new google.maps.Geocoder();
-	infowindow = new google.maps.InfoWindow();
+  map = new google.maps.Map(document.getElementById(elementId), {
+    zoom: 8,
+    center: latlng,
+  });
+  geocoder = new google.maps.Geocoder();
+  infowindow = new google.maps.InfoWindow();
 
-	marker = new google.maps.Marker({
-		position: latlng,
-		map: map,
-		title: address,
-		draggable: true,
-	});
+  marker = new google.maps.Marker({
+    position: latlng,
+    map: map,
+    title: address,
+    draggable: true,
+  });
 
-	if ('undefined' != typeof $('#' + elementId).data('autocomplete')) {
-		let autoCompleteEle = $('#' + elementId).data('autocomplete');
-		if (0 < $('#' + autoCompleteEle).length) {
-			var el = document.getElementById(autoCompleteEle);
-			var jautocomplete = new google.maps.places.Autocomplete(el);
-			jautocomplete.addListener('place_changed', function () {
-				marker.setVisible(false);
+  if ('undefined' != typeof $('#' + elementId).data('autocomplete')) {
+    let autoCompleteEle = $('#' + elementId).data('autocomplete');
+    if (0 < $('#' + autoCompleteEle).length) {
+      var el = document.getElementById(autoCompleteEle);
+      var jautocomplete = new google.maps.places.Autocomplete(el);
+      jautocomplete.addListener('place_changed', function () {
+        marker.setVisible(false);
 
-				const place = jautocomplete.getPlace();
+        const place = jautocomplete.getPlace();
 
-				if (!place.geometry || !place.geometry.location) {
-					// User entered the name of a Place that was not suggested and
-					// pressed the Enter key, or the Place Details request failed.
-					window.alert("No details available for input: '" + place.name + "'");
-					return;
-				}
+        if (!place.geometry || !place.geometry.location) {
+          // User entered the name of a Place that was not suggested and
+          // pressed the Enter key, or the Place Details request failed.
+          window.alert("No details available for input: '" + place.name + "'");
+          return;
+        }
 
-				// If the place has a geometry, then present it on a map.
-				if (place.geometry.viewport) {
-					map.fitBounds(place.geometry.viewport);
-				} else {
-					map.setCenter(place.geometry.location);
-					map.setZoom(10);
-				}
+        // If the place has a geometry, then present it on a map.
+        if (place.geometry.viewport) {
+          map.fitBounds(place.geometry.viewport);
+        } else {
+          map.setCenter(place.geometry.location);
+          map.setZoom(10);
+        }
 
-				marker.setPosition(place.geometry.location);
-				marker.setVisible(true);
-				geocoder.geocode(
-					{ latLng: marker.getPosition() },
-					function (results, status) {
-						if (status == google.maps.GeocoderStatus.OK) {
-							geocodeSetData(results);
-						}
-					}
-				);
-			});
-		}
-	}
+        marker.setPosition(place.geometry.location);
+        marker.setVisible(true);
+        geocoder.geocode(
+          { latLng: marker.getPosition() },
+          function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+              geocodeSetData(results);
+            }
+          }
+        );
+      });
+    }
+  }
 
-	google.maps.event.addListener(marker, "dragend", function () {
-		geocoder.geocode(
-			{ latLng: marker.getPosition() },
-			function (results, status) {
-				if (status == google.maps.GeocoderStatus.OK) {
-					geocodeSetData(results);
-				}
-			}
-		);
-	});
+  google.maps.event.addListener(marker, "dragend", function () {
+    geocoder.geocode(
+      { latLng: marker.getPosition() },
+      function (results, status) {
+        if (status == google.maps.GeocoderStatus.OK) {
+          geocodeSetData(results);
+        }
+      }
+    );
+  });
 
-	let radius = $('#' + elementId).data('radius');
-	if ('undefined' != typeof radius && '' != radius) {
-		google.maps.event.addListener(map, 'zoom_changed', function () {
-			radiusCircle.setMap(null);
-			radiusCircle = new google.maps.Circle({
-				strokeColor: "#FF0000",
-				strokeOpacity: 0.8,
-				strokeWeight: 2,
-				fillColor: "#FF0000",
-				fillOpacity: 0.35,
-				map,
-				center: marker.getPosition(),
-				radius: radius,
-			});
-		});
-	}
+  let radius = $('#' + elementId).data('radius');
+  if ('undefined' != typeof radius && '' != radius) {
+    google.maps.event.addListener(map, 'zoom_changed', function () {
+      radiusCircle.setMap(null);
+      radiusCircle = new google.maps.Circle({
+        strokeColor: "#FF0000",
+        strokeOpacity: 0.8,
+        strokeWeight: 2,
+        fillColor: "#FF0000",
+        fillOpacity: 0.35,
+        map,
+        center: marker.getPosition(),
+        radius: radius,
+      });
+    });
+  }
 
-	if (0 == lat && 0 == lng && '' != getAddressString()) {
-		geocodeAddress(geocoder, map, infowindow, { address: `${getAddressString()}` }, true);
-	} else {
-		geocodeAddress(geocoder, map, infowindow, { location: latlng });
-	}
+  if (0 == lat && 0 == lng && '' != getAddressString()) {
+    geocodeAddress(geocoder, map, infowindow, { address: `${getAddressString()}` }, true);
+  } else {
+    geocodeAddress(geocoder, map, infowindow, { location: latlng });
+  }
 
-	if (null != document.getElementById("postal_code")) {
-		document
-			.getElementById("postal_code")
-			.addEventListener("blur", function () {
-				var sel = document.getElementById("shop_country_code");
-				var country = sel.options[sel.selectedIndex].text;
+  if (null != document.getElementById("postal_code")) {
+    document
+      .getElementById("postal_code")
+      .addEventListener("blur", function () {
+        var sel = document.getElementById("shop_country_code");
+        var country = sel.options[sel.selectedIndex].text;
 
-				var sel = document.getElementById("shop_state");
-				var state = sel.options[sel.selectedIndex].text;
+        var sel = document.getElementById("shop_state");
+        var state = sel.options[sel.selectedIndex].text;
 
-				address = document.getElementById("postal_code").value;
-				address = country + " " + state + " " + address;
-				geocodeAddress(geocoder, map, infowindow, { address: address });
-			});
-	}
+        address = document.getElementById("postal_code").value;
+        address = country + " " + state + " " + address;
+        geocodeAddress(geocoder, map, infowindow, { address: address });
+      });
+  }
 
-	if (null != document.getElementById("shop_state")) {
-		document
-			.getElementById("shop_state")
-			.addEventListener("change", function () {
-				var sel = document.getElementById("shop_country_code");
-				var country = sel.options[sel.selectedIndex].text;
+  if (null != document.getElementById("shop_state")) {
+    document
+      .getElementById("shop_state")
+      .addEventListener("change", function () {
+        var sel = document.getElementById("shop_country_code");
+        var country = sel.options[sel.selectedIndex].text;
 
-				var sel = document.getElementById("shop_state");
-				var state = sel.options[sel.selectedIndex].text;
+        var sel = document.getElementById("shop_state");
+        var state = sel.options[sel.selectedIndex].text;
 
-				address = country + " " + state;
+        address = country + " " + state;
 
-				geocodeAddress(geocoder, map, infowindow, { address: address });
-			});
-	}
+        geocodeAddress(geocoder, map, infowindow, { address: address });
+      });
+  }
 
-	if (null != document.getElementById("shop_country_code")) {
-		document
-			.getElementById("shop_country_code")
-			.addEventListener("change", function () {
-				var sel = document.getElementById("shop_country_code");
-				var country = sel.options[sel.selectedIndex].text;
-				geocodeAddress(geocoder, map, infowindow, { address: country });
-			});
-	}
+  if (null != document.getElementById("shop_country_code")) {
+    document
+      .getElementById("shop_country_code")
+      .addEventListener("change", function () {
+        var sel = document.getElementById("shop_country_code");
+        var country = sel.options[sel.selectedIndex].text;
+        geocodeAddress(geocoder, map, infowindow, { address: country });
+      });
+  }
 
-	if ('undefined' == typeof $('#' + elementId).data('syncFormToMap') || 1 == $('#' + elementId).data('syncFormToMap')) {
-		$(document).on("change", ".addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateJs, .addrPostCodeJs, .addrCountryJs",
-			function () {
-				geocodeAddress(
-					geocoder,
-					map,
-					infowindow,
-					{ address: `${getAddressString()}` },
-					true
-				);
-			}
-		);
-	}
+  if ('undefined' == typeof $('#' + elementId).data('syncFormToMap') || 1 == $('#' + elementId).data('syncFormToMap')) {
+    $(document).on("change", ".addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateJs, .addrPostCodeJs, .addrCountryJs",
+      function () {
+        geocodeAddress(
+          geocoder,
+          map,
+          infowindow,
+          { address: `${getAddressString()}` },
+          true
+        );
+      }
+    );
+  }
 }
 
 function geocodeAddress(
-	geocoder,
-	resultsMap,
-	infowindow,
-	address,
-	setLatLngOnly = false,
-	elementId = "map"
+  geocoder,
+  resultsMap,
+  infowindow,
+  address,
+  setLatLngOnly = false,
+  elementId = "map"
 ) {
-	geocoder.geocode(address, function (results, status) {
-		if (status === google.maps.GeocoderStatus.OK) {
-			resultsMap.setCenter(results[0].geometry.location);
-			if (marker && marker.setMap) {
-				marker.setMap(null);
-			}
-			marker = new google.maps.Marker({
-				map: resultsMap,
-				position: results[0].geometry.location,
-				draggable: true,
-			});
+  geocoder.geocode(address, function (results, status) {
+    if (status === google.maps.GeocoderStatus.OK) {
+      resultsMap.setCenter(results[0].geometry.location);
+      if (marker && marker.setMap) {
+        marker.setMap(null);
+      }
+      marker = new google.maps.Marker({
+        map: resultsMap,
+        position: results[0].geometry.location,
+        draggable: true,
+      });
 
-			if (setLatLngOnly) {
-				if (
-					null != document.getElementById("lat") &&
-					null != document.getElementById("lng")
-				) {
-					document.getElementById("lat").value = marker.getPosition().lat();
-					document.getElementById("lng").value = marker.getPosition().lng();
-				}
-			}
-			let radius = $('#' + elementId).data('radius');
-			if ('undefined' != typeof radius && '' != radius) {
-				google.maps.event.addListener(marker, "dragend", function () {
-					radiusCircle.setMap(null);
-				});
-			}
+      if (setLatLngOnly) {
+        if (
+          null != document.getElementById("lat") &&
+          null != document.getElementById("lng")
+        ) {
+          document.getElementById("lat").value = marker.getPosition().lat();
+          document.getElementById("lng").value = marker.getPosition().lng();
+        }
+      }
+      let radius = $('#' + elementId).data('radius');
+      if ('undefined' != typeof radius && '' != radius) {
+        google.maps.event.addListener(marker, "dragend", function () {
+          radiusCircle.setMap(null);
+        });
+      }
 
-			google.maps.event.addListener(marker, "dragend", function () {
-				geocoder.geocode(
-					{ latLng: marker.getPosition() },
-					function (results, status) {
-						if (status == google.maps.GeocoderStatus.OK) {
-							geocodeSetData(results);
-						}
-					}
-				);
-			});
+      google.maps.event.addListener(marker, "dragend", function () {
+        geocoder.geocode(
+          { latLng: marker.getPosition() },
+          function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+              geocodeSetData(results);
+            }
+          }
+        );
+      });
 
-			if ('undefined' != typeof radius && '' != radius) {
-				radiusCircle = new google.maps.Circle({
-					strokeColor: "#FF0000",
-					strokeOpacity: 0.8,
-					strokeWeight: 2,
-					fillColor: "#FF0000",
-					fillOpacity: 0.35,
-					map,
-					center: marker.getPosition(),
-					radius: radius,
-				});
-			}
-		} else {
-			console.log(
-				"Geocode was not successful for the following reason: " + status
-			);
-		}
-	});
+      if ('undefined' != typeof radius && '' != radius) {
+        radiusCircle = new google.maps.Circle({
+          strokeColor: "#FF0000",
+          strokeOpacity: 0.8,
+          strokeWeight: 2,
+          fillColor: "#FF0000",
+          fillOpacity: 0.35,
+          map,
+          center: marker.getPosition(),
+          radius: radius,
+        });
+      }
+    } else {
+      console.log(
+        "Geocode was not successful for the following reason: " + status
+      );
+    }
+  });
 }
 
 function geocodeSetData(results, elementId = 'map') {
-	document.getElementById("lat").value = marker.getPosition().lat();
-	document.getElementById("lng").value = marker.getPosition().lng();
+  document.getElementById("lat").value = marker.getPosition().lat();
+  document.getElementById("lng").value = marker.getPosition().lng();
 
-	let radius = $('#' + elementId).data('radius');
-	if ('undefined' != typeof radius && '' != radius) {
-		radiusCircle = new google.maps.Circle({
-			strokeColor: "#FF0000",
-			strokeOpacity: 0.8,
-			strokeWeight: 2,
-			fillColor: "#FF0000",
-			fillOpacity: 0.35,
-			map,
-			center: marker.getPosition(),
-			radius: radius,
-		});
-	}
+  let radius = $('#' + elementId).data('radius');
+  if ('undefined' != typeof radius && '' != radius) {
+    radiusCircle = new google.maps.Circle({
+      strokeColor: "#FF0000",
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: "#FF0000",
+      fillOpacity: 0.35,
+      map,
+      center: marker.getPosition(),
+      radius: radius,
+    });
+  }
 
-	let syncLatLngOnly = $('#' + elementId).data('syncLatlngOnly');
-	if (results[0] && ('undefined' == typeof syncLatLngOnly || 0 == syncLatLngOnly)) {
-		infowindow.setContent(results[0].formatted_address);
-		infowindow.open(map, marker);
-		var address_components = results[0].address_components;
-		var data = {};
-		/* data['lat'] = pos.lat();
-			data['lng'] = pos.lng(); */
-		data["formatted_address"] = results[0].formatted_address;
-		if (0 < address_components.length) {
-			var addressComponents = address_components;
-			for (var i = 0; i < addressComponents.length; i++) {
-				var key = address_components[i].types[0];
-				var value = address_components[i].long_name;
-				if ("country" == key) {
-					data["country_code"] = address_components[i].short_name;
-					data["country"] = value;
-				} else if ("administrative_area_level_1" == key) {
-					data["state_code"] = address_components[i].short_name;
-					data["state"] = value;
-				} else if ("administrative_area_level_2" == key) {
-					data["city"] = value;
-				} else {
-					data[key] = value;
-				}
-			}
-		}
-		$("#postal_code").val(data.postal_code);
+  let syncLatLngOnly = $('#' + elementId).data('syncLatlngOnly');
+  if (results[0] && ('undefined' == typeof syncLatLngOnly || 0 == syncLatLngOnly)) {
+    infowindow.setContent(results[0].formatted_address);
+    infowindow.open(map, marker);
+    var address_components = results[0].address_components;
+    var data = {};
+    /* data['lat'] = pos.lat();
+      data['lng'] = pos.lng(); */
+    data["formatted_address"] = results[0].formatted_address;
+    if (0 < address_components.length) {
+      var addressComponents = address_components;
+      for (var i = 0; i < addressComponents.length; i++) {
+        var key = address_components[i].types[0];
+        var value = address_components[i].long_name;
+        if ("country" == key) {
+          data["country_code"] = address_components[i].short_name;
+          data["country"] = value;
+        } else if ("administrative_area_level_1" == key) {
+          data["state_code"] = address_components[i].short_name;
+          data["state"] = value;
+        } else if ("administrative_area_level_2" == key) {
+          data["city"] = value;
+        } else {
+          data[key] = value;
+        }
+      }
+    }
+    $("#postal_code").val(data.postal_code);
 
-		$("#shop_country_code option").each(function () {
-			if (this.text == data.country) {
-				$("#shop_country_code").val(this.value);
-				var state = 0;
-				$("#shop_state option").each(function () {
-					if (
-						this.value == data.state_code ||
-						this.text == data.state ||
-						this.text == data.locality
-					) {
-						return (state = this.value);
-					}
-				});
-				getStatesByCountryCode(this.value, state, "#shop_state", "state_code");
-				return false;
-			}
-		});
+    $("#shop_country_code option").each(function () {
+      if (this.text == data.country) {
+        $("#shop_country_code").val(this.value);
+        var state = 0;
+        $("#shop_state option").each(function () {
+          if (
+            this.value == data.state_code ||
+            this.text == data.state ||
+            this.text == data.locality
+          ) {
+            return (state = this.value);
+          }
+        });
+        getStatesByCountryCode(this.value, state, "#shop_state", "state_code");
+        return false;
+      }
+    });
 
-		if ($(".addrLine1Js").length) {
-			var line1 = "";
-			if ("undefined" != typeof data.plus_code) {
-				line1 += data.plus_code + ", ";
-			}
-			if ("undefined" != typeof data.street_number) {
-				line1 += data.street_number + ", ";
-			}
-			if ("undefined" != typeof data.route) {
-				line1 += data.route + ", ";
-			}
-			if ("undefined" != typeof data.premise) {
-				line1 += data.premise + ", ";
-			}
-			if ("undefined" != typeof data.subpremise) {
-				line1 += data.subpremise + ", ";
-			}
-			if ("undefined" != typeof data.political) {
-				line1 += data.political + ", ";
-			}
-			line1 = line1.replace(/, $/, "");
-			$(".addrLine1Js").val(line1);
-		}
+    if ($(".addrLine1Js").length) {
+      var line1 = "";
+      if ("undefined" != typeof data.plus_code) {
+        line1 += data.plus_code + ", ";
+      }
+      if ("undefined" != typeof data.street_number) {
+        line1 += data.street_number + ", ";
+      }
+      if ("undefined" != typeof data.route) {
+        line1 += data.route + ", ";
+      }
+      if ("undefined" != typeof data.premise) {
+        line1 += data.premise + ", ";
+      }
+      if ("undefined" != typeof data.subpremise) {
+        line1 += data.subpremise + ", ";
+      }
+      if ("undefined" != typeof data.political) {
+        line1 += data.political + ", ";
+      }
+      line1 = line1.replace(/, $/, "");
+      $(".addrLine1Js").val(line1);
+    }
 
-		if ($(".addrLine2Js").length) {
-			var line2 = "";
-			if ("undefined" != typeof data.locality) {
-				line2 += data.locality + ", ";
-			}
-			if ("undefined" != typeof data.neighborhood) {
-				line2 += data.neighborhood + ", ";
-			}
-			if ("undefined" != typeof data.administrative_area_level_3) {
-				line2 += data.administrative_area_level_3 + ", ";
-			}
-			line2 = line2.replace(/, $/, "");
-			$(".addrLine2Js").val(line2);
-		}
+    if ($(".addrLine2Js").length) {
+      var line2 = "";
+      if ("undefined" != typeof data.locality) {
+        line2 += data.locality + ", ";
+      }
+      if ("undefined" != typeof data.neighborhood) {
+        line2 += data.neighborhood + ", ";
+      }
+      if ("undefined" != typeof data.administrative_area_level_3) {
+        line2 += data.administrative_area_level_3 + ", ";
+      }
+      line2 = line2.replace(/, $/, "");
+      $(".addrLine2Js").val(line2);
+    }
 
-		if ($(".addrCityJs").length) {
-			var city = data.city;
-			if ("undefined" != typeof data.locality && "undefined" == typeof city) {
-				city = data.locality;
-			}
-			$(".addrCityJs").val(city);
-		}
+    if ($(".addrCityJs").length) {
+      var city = data.city;
+      if ("undefined" != typeof data.locality && "undefined" == typeof city) {
+        city = data.locality;
+      }
+      $(".addrCityJs").val(city);
+    }
 
-		if ($(".addrCountryJs").length) {
-			$(".addrCountryJs option").each(function () {
-				if (this.text.toLowerCase() == data.country.toLowerCase()) {
-					$(".addrCountryJs option:selected").removeAttr("selected");
-					$(this).attr("selected", "selected");
+    if ($(".addrCountryJs").length) {
+      $(".addrCountryJs option").each(function () {
+        if (this.text.toLowerCase() == data.country.toLowerCase()) {
+          $(".addrCountryJs option:selected").removeAttr("selected");
+          $(this).attr("selected", "selected");
 
-					if ($(".addrStateJs").length) {
-						$(".addrStateJs option:selected").removeAttr("selected");
-						var state =
-							$(".addrStateJs").val() != "" ? $(".addrStateJs").val() : 0;
-						if (undefined != data.state_code) {
-							$(".addrStateJs option").each(function () {
-								if (
-									$(this).val() == data.state_code ||
-									this.text == data.state ||
-									this.text == data.locality
-								) {
-									state = $(this).val();
-									return false;
-								}
-							});
-						}
-						getStatesByCountryCode(
-							data.country_code,
-							state,
-							".addrStateJs",
-							"state_id"
-						);
-					}
-					return false;
-				}
-			});
-		}
+          if ($(".addrStateJs").length) {
+            $(".addrStateJs option:selected").removeAttr("selected");
+            var state =
+              $(".addrStateJs").val() != "" ? $(".addrStateJs").val() : 0;
+            if (undefined != data.state_code) {
+              $(".addrStateJs option").each(function () {
+                if (
+                  $(this).val() == data.state_code ||
+                  this.text == data.state ||
+                  this.text == data.locality
+                ) {
+                  state = $(this).val();
+                  return false;
+                }
+              });
+            }
+            getStatesByCountryCode(
+              data.country_code,
+              state,
+              ".addrStateJs",
+              "state_id"
+            );
+          }
+          return false;
+        }
+      });
+    }
 
-		if ($(".addrPostCodeJs").length) {
-			$(".addrPostCodeJs").val(data.postal_code);
-		}
-	}
+    if ($(".addrPostCodeJs").length) {
+      $(".addrPostCodeJs").val(data.postal_code);
+    }
+  }
 }
 
 function loadScript(src, callback = "", params = []) {
-	if ($('script[src="' + src + '"]').length) {
-		callback.apply(this, params);
-		return;
-	}
+  if ($('script[src="' + src + '"]').length) {
+    callback.apply(this, params);
+    return;
+  }
 
-	let script = document.createElement("script");
-	script.src = src;
-	if ("" != callback) {
-		script.onload = function () {
-			callback.apply(this, params);
-		};
-	}
+  let script = document.createElement("script");
+  script.src = src;
+  if ("" != callback) {
+    script.onload = function () {
+      callback.apply(this, params);
+    };
+  }
 
   document.head.append(script);
 }
@@ -1192,59 +1191,60 @@ function initMutipleMapMarker(
   dragendCallback
 ) {
   /*  
-	 * centeredLat and centeredLng - map center point
-	 * markers object sample
-	 markers = [{ lat: 11,lng: 11,content:'<div>Bondi Beach</div>' }];
-	 */
+   * centeredLat and centeredLng - map center point
+   * markers object sample
+   markers = [{ lat: 11,lng: 11,content:'<div>Bondi Beach</div>' }];
+   */
 
   if (centeredLat == "" || centeredLng == "") {
     centeredLat = 0;
     centeredLng = 0;
   }
 
-	if (!$.isNumeric(centeredLat) || !$.isNumeric(centeredLat)) {
-		console.warn("user location not set");
-		return;
-	}
+  if (!$.isNumeric(centeredLat) || !$.isNumeric(centeredLat)) {
+    console.warn("user location not set");
+    return;
+  }
 
-	if (typeof markers != "object") {
-		console.warn("Invalid markers passed");
-		return;
-	}
-	map = new google.maps.Map(document.getElementById(elementId), {
-		zoom: 10,
-		center: new google.maps.LatLng(centeredLat, centeredLng),
-		mapTypeId: google.maps.MapTypeId.ROADMAP
-	});
+  if (typeof markers != "object") {
+    console.log(markers);
+    console.warn("Invalid markers passed");
+    return;
+  }
+  map = new google.maps.Map(document.getElementById(elementId), {
+    zoom: 6,
+    center: new google.maps.LatLng(centeredLat, centeredLng),
+    mapTypeId: google.maps.MapTypeId.ROADMAP,
+  });
 
-	new google.maps.Marker({
-		position: new google.maps.LatLng(centeredLat, centeredLng),
-		map: map,
-		title: langLbl.currentSearchLocation,
-		icon: fcom.makeUrl() + 'images/pin3.png',
-	});
-	infowindow = new google.maps.InfoWindow();
-	createMarkers(markers);
-	/* hide loader */
-	map.addListener("idle", function () {
-		$(".map-loader.is-loading").hide();
-	});
+  new google.maps.Marker({
+    position: new google.maps.LatLng(centeredLat, centeredLng),
+    map: map,
+    title: langLbl.currentSearchLocation,
+    icon: fcom.makeUrl() + 'images/pin3.png',
+  });
+  infowindow = new google.maps.InfoWindow();
+  createMarkers(markers);
+  /* hide loader */
+  map.addListener("idle", function () {
+    $(".map-loader.is-loading").hide();
+  });
 
-	if (typeof dragendCallback == "function") {
-		if (searchAsMapMove) {
-			addDragendListiner(map, dragendCallback);
-		}
+  if (typeof dragendCallback == "function") {
+    if (searchAsMapMove) {
+      addDragendListiner(map, dragendCallback);
+    }
 
-		const centerControlDiv = document.createElement("div");
-		centerControlDiv.setAttribute("class", "map-drag-input-wrapper");
-		centerControlDiv.style.clear = "both";
+    const centerControlDiv = document.createElement("div");
+    centerControlDiv.setAttribute("class", "map-drag-input-wrapper");
+    centerControlDiv.style.clear = "both";
 
-		const labelTag = document.createElement("label");
-		labelTag.setAttribute("class", "checkbox radioinputs");
+    const labelTag = document.createElement("label");
+    labelTag.setAttribute("class", "checkbox radioinputs");
 
-		const iTag = document.createElement("i");
-		iTag.setAttribute("class", "input-helper");
-		labelTag.appendChild(iTag);
+    const iTag = document.createElement("i");
+    iTag.setAttribute("class", "input-helper");
+    labelTag.appendChild(iTag);
 
     const inputHtml = document.createElement("INPUT");
     inputHtml.setAttribute("type", "checkbox");
@@ -1254,10 +1254,10 @@ function initMutipleMapMarker(
     inputHtml.id = "mapSearchAsMove";
     labelTag.appendChild(inputHtml);
 
-		const spanTag = document.createElement("span");
-		iTag.setAttribute("class", "lb-txt");
-		spanTag.appendChild(document.createTextNode(langLbl.searchAsIMoveTheMap));
-		labelTag.appendChild(spanTag);
+    const spanTag = document.createElement("span");
+    iTag.setAttribute("class", "lb-txt");
+    spanTag.appendChild(document.createTextNode(langLbl.searchAsIMoveTheMap));
+    labelTag.appendChild(spanTag);
 
     centerControlDiv.appendChild(labelTag);
 
@@ -1275,97 +1275,97 @@ function initMutipleMapMarker(
     map.controls[google.maps.ControlPosition.TOP_CENTER].push(centerControlDiv);
   }
 
-	HTMLMarker.prototype = new google.maps.OverlayView();
-	HTMLMarker.prototype.onRemove = function () {
-		this.div.parentNode.removeChild(this.div);
-	}
-	HTMLMarker.prototype.onAdd = function () {
-		this.div = document.createElement('DIV');
-		this.div.className = "float-price " + (this.isDefault == 1 ? 'float-brand' : '');
-		this.div.style.position = 'absolute';
-		this.div.innerHTML = this.pointerText;
-		var panes = this.getPanes();
-		panes.overlayImage.appendChild(this.div);
-		var me = this;
-		google.maps.event.addDomListener(this.div, 'click', function () {
-			infowindow.setContent(me.content);
-			infowindow.setPosition(new google.maps.LatLng(me.lat, me.lng));
-			infowindow.open(map);
-		});
-	};
-	HTMLMarker.prototype.draw = function () {
-		var overlayProjection = this.getProjection();
-		var position = overlayProjection.fromLatLngToDivPixel(this.pos);
-		var panes = this.getPanes();
-		this.div.style.left = position.x + 'px';
-		this.div.style.top = position.y + 'px';
-	}
+  HTMLMarker.prototype = new google.maps.OverlayView();
+  HTMLMarker.prototype.onRemove = function () {
+    this.div.parentNode.removeChild(this.div);
+  }
+  HTMLMarker.prototype.onAdd = function () {
+    this.div = document.createElement('DIV');
+    this.div.className = "float-price " + (this.isDefault == 1 ? 'float-brand' : '');
+    this.div.style.position = 'absolute';
+    this.div.innerHTML = this.pointerText;
+    var panes = this.getPanes();
+    panes.overlayImage.appendChild(this.div);
+    var me = this;
+    google.maps.event.addDomListener(this.div, 'click', function () {
+      infowindow.setContent(me.content);
+      infowindow.setPosition(new google.maps.LatLng(me.lat, me.lng));
+      infowindow.open(map);
+    });
+  };
+  HTMLMarker.prototype.draw = function () {
+    var overlayProjection = this.getProjection();
+    var position = overlayProjection.fromLatLngToDivPixel(this.pos);
+    var panes = this.getPanes();
+    this.div.style.left = position.x + 'px';
+    this.div.style.top = position.y + 'px';
+  }
 };
 
 function addDragendListiner(map, dragendCallback) {
-	if (typeof dragendCallback == 'function') {
-		dragenMapListener = map.addListener("dragend", () => {
-			dragendCallback(map);
-		});
-	}
+  if (typeof dragendCallback == 'function') {
+    dragenMapListener = map.addListener("dragend", () => {
+      dragendCallback(map);
+    });
+  }
 }
 
 function removeDragendListiner(map, dragendCallback) {
-	if (typeof dragendCallback == "function") {
-		google.maps.event.removeListener(dragenMapListener);
-	}
+  if (typeof dragendCallback == "function") {
+    google.maps.event.removeListener(dragenMapListener);
+  }
 }
 
 function createMarkers(markers) {
-	$.each(markers, function (index, marker) {
-		if (!("lat" in marker) || !("lng" in marker) || !("content" in marker)) {
-			console.warn("Invalid marker passed");
-			return;
-		}
-		if (marker["lat"] != "" || marker["lng"] != "") {
-			var newMarker = new google.maps.Marker({
-				position: new google.maps.LatLng(marker["lat"], marker["lng"]),
-				map: map,
-				//title: marker['title'],
-				icon: fcom.makeUrl() + "images/pin.png",
-				refId: index,
-			});
+  $.each(markers, function (index, marker) {
+    if (!("lat" in marker) || !("lng" in marker) || !("content" in marker)) {
+      console.warn("Invalid marker passed");
+      return;
+    }
+    if (marker["lat"] != "" || marker["lng"] != "") {
+      var newMarker = new google.maps.Marker({
+        position: new google.maps.LatLng(marker["lat"], marker["lng"]),
+        map: map,
+        //title: marker['title'],
+        icon: fcom.makeUrl() + "images/pin.png",
+        refId: index,
+      });
 
-			google.maps.event.addListener(
-				newMarker,
-				"click",
-				(function (newMarker, index) {
-					return function () {
-						infowindow.close();
-						infowindow.setContent(marker["content"]);
-						infowindow.open(map, newMarker);
-					};
-				})(newMarker, index)
-			);
-			mapMarker[index] = newMarker;
-		}
-	});
+      google.maps.event.addListener(
+        newMarker,
+        "click",
+        (function (newMarker, index) {
+          return function () {
+            infowindow.close();
+            infowindow.setContent(marker["content"]);
+            infowindow.open(map, newMarker);
+          };
+        })(newMarker, index)
+      );
+      mapMarker[index] = newMarker;
+    }
+  });
 }
 
 function clearMarkers() {
-	$.each(mapMarker, function (index, marker) {
-		if (typeof marker != "undefined") {
-			marker.setMap(null);
-		}
-	});
+  $.each(mapMarker, function (index, marker) {
+    if (typeof marker != "undefined") {
+      marker.setMap(null);
+    }
+  });
 }
 
 function createCustomMarkers(customMarkers) {
-	$.each(customMarkers, function (index, marker) {
-		customMarker[index] = new HTMLMarker(
-			marker.lat,
-			marker.lng,
-			marker.amount,
-			marker.content,
-			marker.isDefault
-		);
-		customMarker[index].setMap(map);
-	});
+  $.each(customMarkers, function (index, marker) {
+    customMarker[index] = new HTMLMarker(
+      marker.lat,
+      marker.lng,
+      marker.amount,
+      marker.content,
+      marker.isDefault
+    );
+    customMarker[index].setMap(map);
+  });
 }
 
 function clearMoreSellerMarkers() {
@@ -1376,41 +1376,41 @@ function clearMoreSellerMarkers() {
 
 let sidebarHtml = "";
 function openMobileMenu() {
-	if ("" == sidebarHtml) {
-		fcom.ajax(
-			fcom.makeUrl("Category", "sidebarCategoriesList"),
-			"",
-			function (res) {
-				sidebarHtml = res.html;
-				$(".categoriesJs").html(res.html);
-				markCatLinkActive();
-			},
-			{ fOutMode: "json" }
-		);
-	}
+  if ("" == sidebarHtml) {
+    fcom.ajax(
+      fcom.makeUrl("Category", "sidebarCategoriesList"),
+      "",
+      function (res) {
+        sidebarHtml = res.html;
+        $(".categoriesJs").html(res.html);
+        markCatLinkActive();
+      },
+      { fOutMode: "json" }
+    );
+  }
 }
 
 function markCatLinkActive() {
-	var uri = window.location.pathname.replace(/^\/|\/$/g, "");
-	$(".sidebarNavLinksJs").each(function () {
-		$(this)
-			.find(".groupingLinkJs")
-			.each(function () {
-				var attr = $(this).attr("href");
-				var href = "";
-				if (typeof attr !== "undefined" && attr !== false) {
-					var href = attr.replace(/^\/|\/$/g, "");
-				}
-				if (uri == href) {
-					$(this).parent().addClass('active');
-					$(this).siblings('.collapseBtnJs').attr('aria-expanded', 'true');
-					if (0 < $(this).siblings().length) {
-						$(this).parent().siblings('.collapseJs').addClass('show');
-					}
-					$(this).parents('.collapseJs').addClass('show');
-				}
-			});
-	});
+  var uri = window.location.pathname.replace(/^\/|\/$/g, "");
+  $(".sidebarNavLinksJs").each(function () {
+    $(this)
+      .find(".groupingLinkJs")
+      .each(function () {
+        var attr = $(this).attr("href");
+        var href = "";
+        if (typeof attr !== "undefined" && attr !== false) {
+          var href = attr.replace(/^\/|\/$/g, "");
+        }
+        if (uri == href) {
+          $(this).parent().addClass('active');
+          $(this).siblings('.collapseBtnJs').attr('aria-expanded', 'true');
+          if (0 < $(this).siblings().length) {
+            $(this).parent().siblings('.collapseJs').addClass('show');
+          }
+          $(this).parents('.collapseJs').addClass('show');
+        }
+      });
+  });
 }
 
 function requestForQuoteFn(selprodId) {
@@ -1619,8 +1619,8 @@ function saveMultipleRfq(frm) {
 }
 function addAddress(selprodId = 0) {
   /*  if (1 > selprodId) {
-		 $('#sideQuoteJs').modal('hide');
-	 } */
+     $('#sideQuoteJs').modal('hide');
+   } */
   $.ykmodal.element = "modalAddressJS";
   $.ykmodal(fcom.getLoader(), false);
   fcom.ajax(
@@ -1723,7 +1723,7 @@ $(function () {
     }
     nameEle.html(
       $(this).val() +
-        '<button type="button" class="btn-close text-reset resetAttachmentJs"></button>'
+      '<button type="button" class="btn-close text-reset resetAttachmentJs"></button>'
     );
   });
 

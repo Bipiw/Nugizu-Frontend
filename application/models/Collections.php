@@ -83,7 +83,7 @@ class Collections extends MyAppModel
     public const LIMIT_PRODUCT_LAYOUT4 = 8;
     public const LIMIT_PRODUCT_LAYOUT6 = 10;
     public const LIMIT_PRODUCT_LAYOUT7 = 10;
-    public const LIMIT_CATEGORY_LAYOUT1 = 8;
+    public const LIMIT_CATEGORY_LAYOUT1 = 3;
     public const LIMIT_CATEGORY_LAYOUT1_PRODUCT = 3;
     public const LIMIT_CATEGORY_LAYOUT2 = 4;
     public const LIMIT_CATEGORY_LAYOUT3 = 4;
@@ -180,7 +180,6 @@ class Collections extends MyAppModel
         self::TYPE_CATEGORY_LAYOUT8,
         self::TYPE_SHOP_LAYOUT1,
         self::TYPE_PRODUCT_LAYOUT1,
-        self::TYPE_TESTIMONIAL_LAYOUT2,
         self::TYPE_BRAND_LAYOUT1,
         self::TYPE_BANNER_LAYOUT2,
     ];
@@ -1128,11 +1127,8 @@ class Collections extends MyAppModel
 
     public static function displayRecordsCount(int $layoutType): array
     {
+        $range = [];
         switch ($layoutType) {
-            case self::TYPE_CATEGORY_LAYOUT7:
-            case self::TYPE_CATEGORY_LAYOUT9:
-                $range = [6, 7, 8, 12, 14, 16];
-                break;
             case self::TYPE_CATEGORY_LAYOUT8:
                 $range = range(4, 6);
                 break;
@@ -1142,20 +1138,14 @@ class Collections extends MyAppModel
             case self::TYPE_PRODUCT_LAYOUT1:
                 $range = range(4, 6);
                 break;
-                /* case self::TYPE_PRODUCT_LAYOUT3:
-                $range = [3, 5];
-                break; */
             case self::TYPE_TESTIMONIAL_LAYOUT2:
-                $range = range(4, 6);
+                $range = range(4, 4);
                 break;
             case self::TYPE_BRAND_LAYOUT1:
                 $range = range(5, 8);
                 break;
             case self::TYPE_BANNER_LAYOUT2:
                 $range = range(2, 3);
-                break;
-            default:
-                $range = range(3, 8);
                 break;
         }
         return $range;

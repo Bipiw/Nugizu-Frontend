@@ -5,7 +5,7 @@
     </a>
 <?php } ?>
 <h1 class="product-title">
-    <?php echo $product['selprod_title']; ?>
+    <?php echo !empty($product['selprod_title']) ? $product['selprod_title'] : $product['product_identifier']; ?>
 </h1>
 <?php
 $productCondArr = Product::getConditionArr($siteLangId);

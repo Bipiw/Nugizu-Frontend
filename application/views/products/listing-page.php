@@ -173,7 +173,6 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                             </ul>
                             <?php /* echo $frmProductSearch->getFieldHtml('pageSize'); */ ?>
                         </div>
-
                     </div>
                 </div>
             </div>

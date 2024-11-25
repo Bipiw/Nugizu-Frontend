@@ -224,3 +224,32 @@
     - Bug-088180 - Toggle selections are not working properly
     - Bug-087450 - << RFQ >> The content is not right aligned on the RFQ invoice in Arabic.
     - Bug-087449 - UI issue on the product setup form
+    - Bug-088469 - Collections >> The Image added previously is not visible when the admin tries to edit the category collection
+    - Bug-088467 - Collections >> A fatal error occurs on the order details page
+    - Bug-088424 - Sorting filters are not working properly on the Banners listing page on the admin end
+    - Bug-088419 - Item counts on the collections listing page are not correct
+    - Bug-088422 - Banners added by the admin are not visible on the product details page on the admin end
+    - Bug-088545 - Multiple banners list appears in the banner collection 1
+    - Bug-088548 - Issue in Banner layout 2, the media added for Tab, and mobile is not visible on the front end
+    - Bug-088543 - Multiple issue on the collections listing page on the admin end
+    - Bug-088542 - Deprecation appears in testimonials layout 2
+    - Bug-088559 - RFQ offer limit flow is not working properly.
+    - Bug-088558 - Flow conflicts due to hide price functionality on inventory level
+    - Bug-088567 - Error occurs on the payment page when the advertiser tries to add money to the wallet
+    - Bug-088568 - The listing UI is not proper when there is only single record bound with the Brand collection
+    - Bug-088571 - UI issue in the brand layout 2 on the homepage
+    - Bug-088580 - UI issue in the category layout 7 on mobile devices
+    - Bug-088605 - Testimonial content and media added by the admin are not visible on the front end
+    - Bug-088639 - The user does not get auto-verified even if email verifications are off
+    - Bug-088651 - Issue in the content in the categories collection
+    - Bug-088675 - Warning appears when the seller clicks on the save button while adding new product
+    - Bug-088667 - Error when the seller tries to downgrade or purchase the subscription package
+    - Bug-088727 - Multiple issues in the hide price on the inventory form
+    - Bug-088753 - Email template is not proper
+    - Bug-088726 - Add to cart button is appearing in case of RFQ only
+    - Bug-088716 - The seller's name is visible in the RFQ form seller's suggestion listing even if the seller disables the RFQ at the shop level
+    - Bug-088767 - RFQ >> COD is available on the front end even if it is disabled from the product setup form
+    - Bug-088768 - The volume discount and buy-together products should not appear on the product details page when the Hide Price setting is enabled
+    - Bug-088770 - The price filter option should not appear on the search listing page in case the hide price is enabled
+    - Bug-088843 - Offer should stay as Rejected when user edits the offer without making any changes
+    - Bug-088834 - Change inventory functionality is not there in case of Assigned RFQ's

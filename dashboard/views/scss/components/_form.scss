@@ -77,20 +77,20 @@ $input-border-focus: #000;
   }
 
   [dir="rtl"] & {
-   /*  padding-#{$end-direction}: 35px;
+    /*  padding-#{$end-direction}: 35px;
     padding-#{$start-direction}: 0.75rem; */
   background-position: calc(0% - -12px) center;    
   }
   .content-wrapper[dir="rtl"] & {
     padding-#{$start-direction}: 35px;
-     padding-#{$end-direction}: 0.75rem;
-   }
-   .content-wrapper[dir="ltr"] & {
+    padding-#{$end-direction}: 0.75rem;
+  }
+  .content-wrapper[dir="ltr"] & {
     color: #000;
-     padding-#{$start-direction}: 35px;
-      padding-#{$end-direction}: 0.75rem;
-      background-position: calc(100% - 12px) center;
-    }
+    padding-#{$start-direction}: 35px;
+    padding-#{$end-direction}: 0.75rem;
+    background-position: calc(100% - 12px) center;
+  }
 }
 
 @mixin submit {
@@ -176,7 +176,7 @@ $input-border-focus: #000;
       }
 
       [dir="rtl"] & {
-       background-position: calc(100% - 13px) center;
+        background-position: calc(100% - 13px) center;
       }
     }
 
@@ -324,8 +324,8 @@ $input-border-focus: #000;
   }
 
   &[dir="ltr"] {
-    select {   
-          background-position: calc(100% - 12px) center;
+    select {
+      background-position: calc(100% - 12px) center;
     }
   }
 }
@@ -445,7 +445,9 @@ $input-border-focus: #000;
   width: 100%;
 
   input,
-  .form-control {
+  .form-control,
+  .form-select,
+  .form-input {
     position: relative;
     flex: 1 1 auto;
     width: 1% !important;
@@ -454,13 +456,17 @@ $input-border-focus: #000;
     border-bottom-#{$end-direction}-radius: $input-border-radius !important;
 
     &:not(:first-child) {
-      //border-top-#{$start-direction}-radius:0;
-      //border-bottom-#{$start-direction}-radius: 0;
+      border-top-#{$end-direction}-radius: $input-border-radius !important;
+      border-bottom-#{$end-direction}-radius: $input-border-radius !important;
+      border-top-#{$start-direction}-radius: 0;
+      border-bottom-#{$start-direction}-radius: 0;
     }
 
     &:not(:last-child) {
-      //border-top-#{$end-direction}-radius: 0;
-      //border-bottom-#{$end-direction}-radius: 0;
+      border-top-#{$start-direction}-radius: $input-border-radius !important;
+      border-bottom-#{$start-direction}-radius: $input-border-radius !important;
+      border-top-#{$end-direction}-radius: 0;
+      border-bottom-#{$end-direction}-radius: 0;
     }
   }
 
@@ -503,11 +509,10 @@ $input-border-focus: #000;
 }
 
 .form-floating {
-  &__group {
+  &-group {
     position: relative;
   }
-
-  &__label {
+  &-label {
     position: absolute;
     left: 1rem;
     top: 0;
@@ -520,8 +525,7 @@ $input-border-focus: #000;
     transition: transform 0.2s ease-in-out;
     pointer-events: none;
   }
-
-  &__field {
+  &-field {
     padding-top: 16px !important;
     width: 100%;
     height: 50px !important;
@@ -532,13 +536,11 @@ $input-border-focus: #000;
     &:focus {
       outline-color: $brand-color;
       border-color: $brand-color;
-
-      + .form-floating__label {
+      + .form-floating-label {
         transform: translateY(-6px) scale(0.8);
       }
     }
-
-    &.filled + .form-floating__label {
+    &.filled + .form-floating-label {
       opacity: 0.7;
       transform: translateY(-6px) scale(0.8);
     }
@@ -584,7 +586,6 @@ $input-border-focus: #000;
     }
   }
 }
-
 .form-inline {
   display: flex;
 

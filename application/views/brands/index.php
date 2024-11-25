@@ -21,18 +21,17 @@
                                         echo "</ul></div>";
                                     }
                                     $firstCharacter = $str; ?>
-                                    <div class="item">
-                                        <h6 class="big-title">
-                                            <?php echo $firstCharacter; ?>
-                                        </h6>
+                                    <div class="cg-main-item">
+                                        <h6 class="big-title"><?php echo $firstCharacter; ?></h6>
                                         <ul>
-                                <?php } ?>
-                                            <li>
-                                                <a href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>"><?php echo $brands['brand_name']; ?></a>
-                                            </li>
-                            <?php } ?>
-                                        </ul>
-                                    </div>
+                                        <?php } ?>
+                                        <li>
+                                            <a
+                                                href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>"><?php echo $brands['brand_name']; ?></a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
                         <?php } else {
                             $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false);
                         } ?>

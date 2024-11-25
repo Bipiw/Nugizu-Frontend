@@ -498,7 +498,7 @@ class RfqOffersController extends ListingBaseController
             $data['rlo_selprod_id'] = $selprodId;
 
             if (1 > $recordId) {
-                $data['rlo_added_on'] = date('Y-m-d');
+                $data['rlo_added_on'] = date('Y-m-d H:i:s');
             }
         }
 
@@ -536,7 +536,7 @@ class RfqOffersController extends ListingBaseController
                 array_push($counterOfferFlds, 'roc.' . $fld . ' as counter_' . $fld);
             }
 
-            $dbFlds = array_merge($flds, $counterOfferFlds, ['rfq_title', 'rfq_number', 'rfq_added_on', 'rfq_approved', 'rfq_user_id', 'rfq_quantity', 'rfq_quantity_unit', 'rfq_visibility_type', 'bu.user_phone as buyer_phone', 'bu.user_phone_dcode as buyer_phone_dcode', 'bu.user_name as buyer_user_name', 'bu.user_id as buyer_user_id', 'buc.credential_email as buyer_credential_email', 'COALESCE(ous_l.shop_name, ous.shop_identifier) as shop_name', 'rlo_primary_offer_id','rlo_shipping_charges', 'selprod_id', 'selprod_product_id', 'selprod_updated_on']);
+            $dbFlds = array_merge($flds, $counterOfferFlds, ['rfq_title', 'rfq_number', 'rfq_added_on', 'rfq_approved', 'rfq_user_id', 'rfq_quantity', 'rfq_quantity_unit', 'rfq_visibility_type', 'bu.user_id as buyer_user_id', 'bu.user_phone as buyer_phone', 'bu.user_phone_dcode as buyer_phone_dcode', 'bu.user_name as buyer_user_name', 'bu.user_id as buyer_user_id', 'buc.credential_email as buyer_credential_email', 'COALESCE(ous_l.shop_name, ous.shop_identifier) as shop_name', 'rlo_primary_offer_id','rlo_shipping_charges', 'selprod_id', 'selprod_product_id', 'selprod_updated_on']);
 
             $srch = new RequestForQuoteSearch();
             $srch->doNotCalculateRecords();
@@ -660,7 +660,7 @@ class RfqOffersController extends ListingBaseController
             LibHelper::exitWithError($rfq->getError(), true);
         }
 
-        $this->sendOfferActionNotification($recordId, $rfqId, RfqOffers::getSellerIdByOfferId($recordId));
+        $this->sendOfferActionNotification($recordId, $rfqId, RfqOffers::getSellerIdByOfferId($recordId), RfqOffers::SELLER_ACCEPTANCE);
 
         $db->commitTransaction();
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS'));
@@ -693,7 +693,7 @@ class RfqOffersController extends ListingBaseController
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS'));
     }
 
-    private function sendOfferActionNotification(int $recordId, int $rfqId, int $sellerId)
+    private function sendOfferActionNotification(int $recordId, int $rfqId, int $sellerId, int $acceptance = 0)
     {
         $srch = new RequestForQuoteSearch();
         $srch->joinOffers();
@@ -710,6 +710,7 @@ class RfqOffersController extends ListingBaseController
             'rfq_added_on',
             'rfq_quantity_unit',
             'rfq_visibility_type',
+            'offer_rfq_id',
             'offer_quantity',
             'offer_price',
             'offer_status',
@@ -718,6 +719,7 @@ class RfqOffersController extends ListingBaseController
             'bu.user_name',
             'bu.user_phone_dcode',
             'bu.user_phone',
+            'bu.user_id',
             'buc.credential_email',
             'suc.credential_email as seller_email',
             'su.user_id as seller_user_id',
@@ -730,7 +732,7 @@ class RfqOffersController extends ListingBaseController
         $offerData['isSeller'] = true;
         $offerData['sellers'] = RequestForQuote::getSellersByRecordId($rfqId, true, true, $this->siteLangId);
         $emailHandler = new EmailHandler();
-        if (false === $emailHandler->sendRfqOfferActionNotification($this->siteLangId, $offerData, RfqOffers::SELLER_ACCEPTANCE)) {
+        if (false === $emailHandler->sendRfqOfferActionNotification($this->siteLangId, $offerData, $acceptance)) {
             $msg = $emailHandler->getError();
             $msg = empty($msg) ? Labels::getLabel('ERR_UNABLE_TO_NOTIFY._NOTIFICATION_LOGGED_TO_THE_SYSTEM.') : $msg;
             LibHelper::exitWithError($msg, true);

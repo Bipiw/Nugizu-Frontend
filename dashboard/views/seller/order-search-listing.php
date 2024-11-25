@@ -66,11 +66,11 @@
                     $td->appendElement('plaintext', array(), $order['orderstatus_name'], true);
                     break;
                 case 'ossubs_till_date':
-                    if(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED == $order['ossubs_frequency']) {
+                    if (SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED == $order['ossubs_frequency']) {
                         $subcriptionPeriodArr = SellerPackagePlans::getSubscriptionPeriods($siteLangId);
                         $td->appendElement('plaintext', array(), (($order['ossubs_interval'] > 0) ? $order['ossubs_interval'] . ' ' : '') . $subcriptionPeriodArr[$order['ossubs_frequency']], true);
                     } else {
-                            if ($order['ossubs_from_date'] == 0 || $order['ossubs_till_date'] == 0) {
+                        if ($order['ossubs_from_date'] == 0 || $order['ossubs_till_date'] == 0) {
                             $subscritpionValidTill = Labels::getLabel('LBL_N/A', $siteLangId);
                         } else {
                             $subscritpionValidTill = FatDate::format($order['ossubs_from_date']) . " - " . FatDate::format($order['ossubs_till_date']);
@@ -86,18 +86,20 @@
                     $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => $orderDetailUrl, 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Order', $siteLangId)),
-                        '<svg class="svg" width="18" height="18">
-                        <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
-                        </use>
-                    </svg>',
+                        array('href' => $orderDetailUrl, 'class' => '', 'title' => Labels::getLabel('LBL_View_Order', $siteLangId)),
+                        '<i class="icn">
+                            <svg class="svg" width="18" height="18">
+                                <use
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
+                                </use>
+                            </svg>
+                        </i>',
                         true
                     );
 
-                    if ($canEdit && date("Y-m-d") >= $order['ossubs_till_date'] && $order['ossubs_status_id'] == FatApp::getConfig('CONF_DEFAULT_SUBSCRIPTION_PAID_ORDER_STATUS') && $order['ossubs_type'] == SellerPackages::PAID_TYPE) {
-                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
-                        $li->appendElement('a', array('href' => UrlHelper::generateUrl('SubscriptionCheckout', 'renewSubscriptionOrder', array($order['ossubs_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Renew_Subscription', $siteLangId)), '<svg class="svg" width="18" height="18">
+                    if ($canEdit && /* date("Y-m-d") >= $order['ossubs_till_date'] && */ $order['ossubs_status_id'] == FatApp::getConfig('CONF_DEFAULT_SUBSCRIPTION_PAID_ORDER_STATUS') && $order['ossubs_type'] == SellerPackages::PAID_TYPE) {
+                        $li = $ul->appendElement("li");
+                        $li->appendElement('a', array('href' => 'javascript:void(0);', 'title' => Labels::getLabel('LBL_RENEW_SUBSCRIPTION', $siteLangId), 'onclick' => 'renewSubscription(' . $order['ossubs_id'] . ')'), '<svg class="svg" width="18" height="18">
                         <use
                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#counterclockwise">
                         </use>

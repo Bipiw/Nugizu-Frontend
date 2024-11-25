@@ -212,9 +212,9 @@
 	}
 }
 .category-layout-3 {
-	display: grid;
-	grid-gap: 1px;
-	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  display: grid;
+  grid-gap: 1px;
+  grid-template-columns: repeat(auto-fill, minmax(311px, 1fr));
 
 	@include media-breakpoint-up(xl) {
 		grid-gap: 3rem;
@@ -304,7 +304,7 @@
   &-body {
     display: grid;
     gap: $gap;
-    grid-template-columns: auto;
+    grid-template-columns: repeat(4, 1fr);
     @include media-breakpoint-up(xl) {
       grid-template-columns: repeat(4, 1fr);
     }
@@ -373,31 +373,36 @@
 		}
 	}
 
-	.item {
-		margin-bottom: 2rem;
-		padding-bottom: 2rem;
-		//border-bottom: $border;
-		display: block;
+  &-item {
+    @include bg-gray;
+    border-radius: $radius;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    //border-bottom: $border;
+    display: block;
 
 		&:last-child {
 			margin: 0;
 			border-bottom: none;
 		}
 
-		h5 {
-			font-size: 0.85rem;
-			margin-bottom: 1rem;
-		}
-	}
+    h5 {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+  }
+  .big-title-main {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-weight: $font-weight-bold;
+  }
+  .big-title {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: $font-weight-bold;
+  }
 
-	.big-title {
-		font-size: 0.9rem;
-		margin-bottom: 1rem;
-		text-transform: uppercase;
-		font-weight: $font-weight-bold;
-		color: $brand-color;
-	}
-}
 
 .categories-thumb {
 	overflow: hidden;
@@ -445,7 +450,7 @@
 		margin: 0;
 	}
 }
-
+}
 .industry-carousal {
   display: flex;
   gap: 1rem;

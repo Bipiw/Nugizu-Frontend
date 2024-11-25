@@ -15,20 +15,18 @@
                             echo "</ul></div>";
                         }
                         $firstCharacter = $str; ?>
-                        <div class="item">
-                            <h6 class="big-title">
-                                <?php echo $firstCharacter; ?>
-                            </h6>
+                        <div class="cg-main-item">
+                            <h6 class="big-title"><?php echo $firstCharacter; ?></h6>
                             <ul>
-                            <?php } ?>
+                    <?php } ?>
                             <li>
                                 <a href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>">
                                     <?php echo $brandName; ?>
                                 </a>
                             </li>
                         <?php } ?>
-                    </ul>
-                </div>
+                            </ul>
+                        </div>
             <?php }
         }
     } else {

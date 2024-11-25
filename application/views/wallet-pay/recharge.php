@@ -47,7 +47,8 @@ foreach ($paymentMethods as $key => $val) {
                                                         href="<?php echo UrlHelper::generateUrl('Checkout', 'PaymentTab', array($orderInfo['order_id'], $pmethodId)); ?>"
                                                         data-paymentmethod="<?php echo $pmethodCode; ?>" data-bs-toggle="collapse"
                                                         data-bs-target="#<?php echo $pmethodCode; ?>-section" aria-expanded="true"
-                                                        aria-controls="<?php echo $pmethodCode; ?>-section">
+                                                        aria-controls="<?php echo $pmethodCode; ?>-section"
+                                                        data-order-type="<?php echo $orderInfo['order_type']; ?>">
                                                         <?php echo $pmethodName; ?>
                                                     </a>
 
@@ -101,8 +102,7 @@ foreach ($paymentMethods as $key => $val) {
                     $("#paypal-buttons").html("");
                 }
 
-                if (0 < paymentMethodSection.find('.paymentFormSection-js').length && paymentMethodSection.find(
-                        '.paymentFormSection-js').hasClass('d-none')) {
+                if (0 < paymentMethodSection.find('.paymentFormSection-js').length && paymentMethodSection.find('.paymentFormSection-js').hasClass('d-none')) {
                     paymentMethodSection.replaceWith(res.html);
                 } else {
                     paymentMethodSection.html(res.html);

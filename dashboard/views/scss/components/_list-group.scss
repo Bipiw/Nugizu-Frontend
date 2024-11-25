@@ -53,7 +53,6 @@
       border-top: none;
       border-radius: 0;
     }
-
     &:last-child {
       padding-bottom: 0;
       border-bottom: 0;
@@ -66,15 +65,12 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-
   li {
     -webkit-transition-delay: 250ms;
     transition-delay: 250ms;
     margin-#{$end-direction}: 15px;
-
     a {
       color: $txt-body;
-
       .svg {
         fill: currentColor;
         opacity: 0.6;
@@ -82,7 +78,6 @@
         height: 1rem;
         margin: 0;
       }
-
       &:hover {
         .svg {
           fill: $brand-color;
@@ -90,11 +85,9 @@
         }
       }
     }
-
     &:last-child {
       margin-#{$end-direction}: 0;
     }
-
     &:nth-child(2) {
       transition-delay: 500ms;
     }
@@ -104,76 +97,59 @@
 //list-radio
 .list-radio {
   display: flex;
-  grid-gap: 0.5rem;
-  margin-top: 0.5rem;
-
+  grid-gap: 1.5rem;
   li {
-    background-color: $bg-gray;
-    border: none;
-    border-radius: $radius;
-    padding: 1rem 1rem;
     list-style-type: none;
   }
 }
-//list-checkboxes
+
 .list-checkboxes {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-
   li {
     flex: 0 0 30%;
     max-width: 30%;
     list-style-type: none;
     padding-#{$end-direction}: 1.5rem;
-
     &:last-child {
       padding-#{$end-direction}: 0;
     }
   }
 }
-
 .list-stats {
   word-break: break-word;
   font-size: 0.85rem;
   list-style: none;
-
   &-item {
     list-style: none;
     padding: 0.8rem 0;
     display: flex;
     flex-direction: column;
-
     .label {
       color: $txt-gray;
       padding: 0;
       margin-bottom: 0;
     }
-
     .value {
       font-weight: 500;
       color: $txt-body;
       //font-size: 1rem;
     }
-
     &:first-child {
       padding-top: 0;
     }
-
     &:last-child {
       padding-bottom: 0;
     }
-
     &-full {
       flex: 100% !important;
       max-width: 100% !important;
     }
   }
-
   .icn {
     font-size: 11px;
   }
-
   .dot {
     background-color: $bg-gray;
     display: block;
@@ -183,33 +159,27 @@
     border-radius: 2px;
     margin-#{$end-direction}: 8px;
   }
-
   &-inline {
     flex-flow: row wrap;
-
     li {
       flex-direction: row;
       justify-content: space-between;
       border-bottom: $border;
-
       &:last-child {
         border-bottom: none;
       }
     }
-
     .label {
       display: flex;
       align-items: center;
     }
   }
-
   &-double {
     display: flex;
     // flex-wrap: wrap;
     flex-flow: row wrap;
     gap: 1rem;
     justify-content: space-between;
-
     li {
       padding: 0;
       padding-bottom: 1.5rem;
@@ -217,12 +187,10 @@
       max-width: 45%;
     }
   }
-
   &-triple {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-
     li {
       padding: 0;
       padding-bottom: 1.5rem;
@@ -230,14 +198,12 @@
       max-width: 30%;
     }
   }
-
   &-popover {
     li {
       display: flex;
       justify-content: space-between;
       gap: 10px;
       flex-flow: row wrap;
-
       .value {
         font-weight: 600;
       }
