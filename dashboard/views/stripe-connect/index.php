@@ -61,7 +61,7 @@ $accountId = !empty($accountId) && true === $isSubUser ? substr($accountId, 0, 5
                                     ]);
                                     ?>
                                 </a>
-                                <?php if (!empty($accountId) && true === $initialFormSubmitted) { ?>
+                                <?php if (!empty($accountId)) { ?>
                                     <a class="btn btn-outline-gray btn-sm" onclick="updateBankDetails()" href="javascript:void(0)" title="<?php echo Labels::getLabel('LBL_UPDATE_BANK_DETAILS', $siteLangId); ?>">
                                         <?php
                                         echo Labels::getLabel('LBL_UPDATE_BANK_DETAILS', $siteLangId);
@@ -92,14 +92,7 @@ $accountId = !empty($accountId) && true === $isSubUser ? substr($accountId, 0, 5
         </div>
     </div>
     <?php if (!$isSubUser) { ?>
-        <?php if (!empty($requiredFields) && !empty($accountId)) { ?>
-            <div class="row">
-                <div class="col-md-12 requiredFieldsForm-js"></div>
-            </div>
-            <script>
-                requiredFieldsForm();
-            </script>
-            <?php } elseif (!empty($accountId) && !empty($stripeUserData) &&  true === $userAccountIsValid) {
+        <?php if (!empty($accountId) && !empty($stripeUserData) &&  true === $userAccountIsValid) {
             $payoutSchedule = $stripeUserData['settings']['payouts']['schedule'] ?? [];
             $bankData = $stripeUserData['external_accounts']['data'] ?? [];
             if (!empty($payoutSchedule) || !empty($bankData)) {
