@@ -62,11 +62,11 @@ $accountId = !empty($accountId) && true === $isSubUser ? substr($accountId, 0, 5
                                     ?>
                                 </a>
                                 <?php if (!empty($accountId)) { ?>
-                                    <a class="btn btn-outline-gray btn-sm" onclick="updateBankDetails()" href="javascript:void(0)" title="<?php echo Labels::getLabel('LBL_UPDATE_BANK_DETAILS', $siteLangId); ?>">
+                                    <!-- <a class="btn btn-outline-gray btn-sm" onclick="updateBankDetails()" href="javascript:void(0)" title="<?php echo Labels::getLabel('LBL_UPDATE_BANK_DETAILS', $siteLangId); ?>">
                                         <?php
                                         echo Labels::getLabel('LBL_UPDATE_BANK_DETAILS', $siteLangId);
                                         ?>
-                                    </a>
+                                    </a> -->
                                     <?php if (false === $userAccountIsValid) {
                                         $msg = Labels::getLabel('MSG_STRIPE_CONNECT_ACCOUNT_NOT_COMPLETE', $siteLangId);
                                         $htm = '<a href="javascript:void(0);" onclick="completeAccount(this)" data-href="' . UrlHelper::generateUrl($keyName, 'completeAccount') . '">' . Labels::getLabel('LBL_CLICK_HERE', $siteLangId) . '</a>';
