@@ -253,3 +253,25 @@
     - Bug-088770 - The price filter option should not appear on the search listing page in case the hide price is enabled
     - Bug-088843 - Offer should stay as Rejected when user edits the offer without making any changes
     - Bug-088834 - Change inventory functionality is not there in case of Assigned RFQ's
+    - Bug-088940 - task-8872- Publish inventory logic not working properly
+    - Bug-089174 - RFQ permissions are not available for seller sub-users.
+    - Bug-089024 - Fatal error occur on the front end when the product ordered in rfq is deleted.
+    - Bug-088639 - The user does not get auto-verified even if email verifications are off
+    - bug-089147 - Multiple issues with the pickup address setup form.
+    - bug-088936 - Collections: The data is not being saved in the content editor when using Arabic.
+    - bug-089018 - Issue on the brand listing pagein RTL
+    - bug-089133 - A warning appears on the inventory listing page on the seller's end
+    - bug-089138 - The product tags added by the seller for any product in Arabic are not saved
+    - bug-088968 - The listing is not sorted in Brands filters on the search listing page.
+    - Bug-089351 - it shows PHp error in email template.
+    - Bug-089345 - Product type should appear as auto selected according to the RFq requirement.
+    - bug-089337 - The banners tab appears disabled when the user tries to add the new banner collection.
+    - bug-089359 - <<RFQ>> The requests listings are not loaded when the without option variant setting is enabled.
+    - bug-089141 - auto Scrolling functionality does not works in Mobile view for seo meta tags.
+    - bug-088885 - Categories linked with the collection are not visible on the front end. 
+    - bug-089013 - The savings icon is not visible on the Order details page on the buyer's end.
+    - bug-088958 - Records linked with the category layout 7 are not visible on the front end in Arabic.
+    - bug-088963 - Category layout 9 records are visible on mobile devices in Arabic.
+    - Bug-089339 - An invalid request error occurs when the seller clicks the remove icon for any product on the badge request popup.
+    - bug-089531 - The page language data is missing for "Request for Quotes" section.
+    - bug-089479 - Ui disruption in email template for order status change.

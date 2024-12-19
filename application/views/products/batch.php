@@ -12,11 +12,9 @@
     </div>
 </div>
 <div class="container">
-
     <div class="panel clearfix">
-
         <div class="section clearfix">
-            <div class="section__body">
+            <div class="section-body">
                 <div class="box box--white box--rounded">
                     <div class="box__head">
                         <h4>
@@ -32,9 +30,9 @@
                     <div class="box__body">
                         <div class="wrap--repeated">
                             <?php if (!empty($batch)) { ?>
-                                <div class="col-lg-9 col-md-9 col-sm-12">
-                                    <ul class="slides--combo">
-                                        <?php
+                            <div class="col-lg-9 col-md-9 col-sm-12">
+                                <ul class="slides--combo">
+                                    <?php
                                         $productsTotalPrice = 0;
                                         $batchInStock = true;
                                         foreach ($pg_products as $product) {
@@ -97,6 +95,7 @@
                                         </div>
                                     </div>
                                 </div>
+                            </div>
                             <?php } else {
                                 echo Labels::getLabel('LBL_No_record_found!', $siteLangId);
                             } ?>

@@ -1,23 +1,20 @@
 .top-brand-list {
     margin-top: 1rem;
-
     ul {
 
         display: flex;
-        -webkit-box-align: flex-start;
-        -ms-flex-align: flex-start;
+        -webkit-box-align:flex-start;
+        -ms-flex-align:flex-start;
         align-items: flex-start;
         justify-content: center;
         flex-wrap: nowrap;
         overflow-x: auto;
-
         @include media-breakpoint-down(md) {
             & {
                 justify-content: flex-start;
             }
         }
     }
-
     .brands-img {
         width: 240px;
         height: 240px;
@@ -25,7 +22,6 @@
         overflow: hidden;
         position: relative;
         margin-bottom: 1rem;
-
         &:before {
             content: "";
             background: #eef3f5 url(../images/retina/image.svg) no-repeat center;
@@ -36,7 +32,6 @@
             z-index: -1;
         }
     }
-
     .brands-logo {
         width: 160px;
         height: 90px;
@@ -51,14 +46,11 @@
         background-color: #fff;
         box-shadow: 0 0.25rem 0.25rem rgba(17, 17, 17, 0.03);
         border-radius: $radius2;
-
         img {
             margin: auto;
-
             &[data-ratio="16:9"] {
                 max-width: 120px;
             }
-
             &[data-ratio="1:1"] {
                 max-width: 60px;
             }

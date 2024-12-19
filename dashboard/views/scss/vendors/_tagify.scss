@@ -260,7 +260,7 @@
 
 .tagify__tag__removeBtn:hover {
     color: #fff;
-    background-color: #c77777;
+    background: #c77777;
     background: var(--tag-remove-btn-bg--hover);
 }
 
@@ -497,7 +497,7 @@
 }
 
 .tagify__dropdown__item--active {
-    background-color: #3595f6;
+    background: #3595f6;
     background: var(--tagify-dd-color-primary);
     color: #fff;
 }

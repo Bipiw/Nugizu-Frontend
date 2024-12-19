@@ -915,7 +915,10 @@ class HomeController extends MyAppController
                     $productSrchTempObj->addGroupBy('selprod_id');
 
                     if (false === MOBILE_APP_API_CALL) {
-                        $pageSize = $collection['collection_primary_records'] ?? 4;
+                        //$pageSize = $collection['collection_primary_records'] ?? 4;
+                        $pageSize = Collections::getLayoutLimit($collection['collection_layout_type']);
+                        $pageSize = $pageSize ?? 4;
+
                         $productSrchTempObj->setPageSize((0 < $pageSize ? $pageSize : 4));
                     }
 
@@ -924,9 +927,9 @@ class HomeController extends MyAppController
                         continue 2;
                     }
                     $productSrchTempObj->doNotCalculateRecords();
-                    $productSrchTempObj->addOrder('ctr.ctr_display_order', 'ASC');                    
+                    $productSrchTempObj->addOrder('ctr.ctr_display_order', 'ASC');
                     $rs = $productSrchTempObj->getResultSet();
-                    
+
                     $products = $db->fetchAll($rs, 'selprod_id');
                     $selProdIdsArr = array_keys($products);
                     $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
@@ -975,23 +978,20 @@ class HomeController extends MyAppController
                     $productCatSrchTempObj->joinTable('(' . $tempObj->getQuery() . ')', 'INNER JOIN', 'prodcat_id = ctr.ctr_record_id', 'ctr');
 
                     $productCatSrchTempObj->addCondition('prodcat_deleted', '=', applicationConstants::NO);
+                    $basedOnItemCountArr = Collections::displayRecordsCount($collection['collection_layout_type']);
+                    if (!empty($basedOnItemCountArr)) {
+                        $pageSize =  $collection['collection_primary_records'];
+                    } else {
+                        $pageSize = Collections::getLayoutLimit($collection['collection_layout_type']);
+                    }
 
                     if (false === MOBILE_APP_API_CALL) {
                         if (!in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT7, Collections::TYPE_CATEGORY_LAYOUT9, Collections::TYPE_CATEGORY_LAYOUT11, Collections::TYPE_CATEGORY_LAYOUT12])) {
-                            $productCatSrchTempObj->setPageSize($collection['collection_primary_records']);
+                            $productCatSrchTempObj->setPageSize(($pageSize > 0) ? $pageSize : 5);
                         }
                     }
 
-                    if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT11) {
-                        $productCatSrchTempObj->setPageSize(4);
-                    } else if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT7])) {
-                        $productCatSrchTempObj->setPageSize(12);
-                    } else if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT12])) {
-                        $productCatSrchTempObj->setPageSize(6);
-                    } else if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT9])) {
-                        $productCatSrchTempObj->setPageSize(8);
-                    }
-                   
+                    $productCatSrchTempObj->setPageSize(($pageSize > 0) ? $pageSize : 5);
                     $recordCount = $this->getRecordsCount(clone $productCatSrchTempObj);
                     if (empty($recordCount)) {
                         continue 2;
@@ -1062,17 +1062,14 @@ class HomeController extends MyAppController
                             //$productShopSrchTempObj->addOrder('in_stock', 'DESC');
                             $productShopSrchTempObj->addGroupBy('selprod_product_id');
 
-                            $limit = Collections::LIMIT_CATEGORY_LAYOUT4;
-                            if (in_array($collection['collection_layout_type'], [Collections::TYPE_CATEGORY_LAYOUT10, Collections::TYPE_CATEGORY_LAYOUT1])) {
-                                $limit = Collections::LIMIT_CATEGORY_LAYOUT1_PRODUCT;
-                            } else if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT11) {
-                                $limit = Collections::LIMIT_CATEGORY_LAYOUT6;
-                            } else if ($collection['collection_layout_type'] == Collections::TYPE_CATEGORY_LAYOUT8) {
-                                $limit = $collection['collection_primary_records'];
+                            $basedOnItemCountArr = Collections::displayRecordsCount($collection['collection_layout_type']);
+                            if (!empty($basedOnItemCountArr)) {
+                                $limit =  $collection['collection_primary_records'];
+                            } else {
+                                $limit = Collections::getLayoutLimit($collection['collection_layout_type']);
                             }
+                            $productShopSrchTempObj->setPageSize($limit ?? 4);
 
-                            $productShopSrchTempObj->setPageSize($limit);
-                            
                             if (CommonHelper::demoUrl(true)) {
                                 $productShopSrchTempObj->addOrder('product_featured', 'DESC');
                             }
@@ -1330,7 +1327,7 @@ class HomeController extends MyAppController
                     $blogSearchTempObj->joinTable('(' . $tempObj->getQuery() . ')', 'INNER JOIN', 'post_id = ctr.ctr_record_id', 'ctr');
                     //$blogSearchTempObj->addCondition('post_id', 'IN', array_keys($blogPostIds));
                     if (false === MOBILE_APP_API_CALL) {
-                        $blogSearchTempObj->setPageSize($collection['collection_primary_records']);                        
+                        $blogSearchTempObj->setPageSize($collection['collection_primary_records']);
                     }
                     $blogSearchTempObj->addGroupBy('post_id');
                     $recordCount = $this->getRecordsCount(clone $blogSearchTempObj, true);

@@ -19,7 +19,7 @@
 .irs-line {
     height: 6px;
     top: 35px;
-    background-color: #e1e1e1;
+    background: #e1e1e1;
     /* background: linear-gradient(to bottom, #DDD -50%, #FFF 150%);  W3C */
     /*   border: 1px solid #CCC;*/
     border-radius: 16px;
@@ -40,7 +40,7 @@
 .irs-bar {
     height: 6px;
     top: 35px;
-    background-color: $brand-color;
+    background: $brand-color;
     color: $brand-color-inverse;
     /*  background: linear-gradient(to top, rgba(66,139,202,1) 0%,rgba(127,195,232,1) 100%);  W3C */
 }
@@ -51,7 +51,7 @@
     width: 14px;
     border: 1px solid #428bca;
     border-#{$end-direction}: 0;
-    background-color: #428bca;
+    background: #428bca;
     background: -webkit-gradient(linear, left bottom, left top, from(rgba(66, 139, 202, 1)), to(rgba(127, 195, 232, 1)));
     background: linear-gradient(to top, rgba(66, 139, 202, 1) 0%, rgba(127, 195, 232, 1) 100%);
     /* W3C */
@@ -75,7 +75,7 @@
     width: 18px;
     height: 18px;
     /* border: 1px solid #AAA;*/
-    background-color: #ddd;
+    background: #ddd;
     /*background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(220,220,220,1) 20%,rgba(255,255,255,1) 100%);  W3C */
     border-radius: 27px;
 
@@ -86,7 +86,7 @@
 /*
 
 .irs-slider.state_hover, .irs-slider:hover {
-    background-color: #FFF;
+    background-color: #fff;
 }
 */
 
@@ -104,7 +104,7 @@
 
 .lt-ie9 .irs-min,
 .lt-ie9 .irs-max {
-    background-color: #ccc;
+    background: #ccc;
 }
 
 .irs-from,
@@ -115,14 +115,14 @@
     line-height: 1.333;
     text-shadow: none;
     padding: 1px 5px;
-    background-color: #0064ca;
+    background: #0064ca;
     border-radius: $radius3;
 }
 
 .lt-ie9 .irs-from,
 .lt-ie9 .irs-to,
 .lt-ie9 .irs-single {
-    background-color: #999;
+    background: #999;
 }
 
 .irs-grid {
@@ -131,11 +131,11 @@
 
 .irs-grid-pol {
     opacity: 0.5;
-    background-color: #428bca;
+    background: #428bca;
 }
 
 .irs-grid-pol.small {
-    background-color: #999;
+    background: #999;
 }
 
 .irs-grid-text {

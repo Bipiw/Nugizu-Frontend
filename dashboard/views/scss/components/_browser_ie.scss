@@ -3,14 +3,12 @@
 }
 
 @media all and (-ms-high-contrast: none) {
-
     /* IE10 */
     *::-ms-backdrop,
     .outdated {
         display: block;
         color: red;
     }
-
     /* IE11 */
 }
 
@@ -22,7 +20,7 @@
     bottom: 0;
     #{$start-direction}: 0;
     #{$end-direction}: 0;
-    background-color: $secondary-color;
+    background: $secondary-color;
     color: $secondary-color-inverse;
     z-index: 100000;
     display: flex;
@@ -30,11 +28,9 @@
     justify-content: center;
     flex-direction: column;
     text-align: center;
-
     * {
         color: currentColor;
     }
-
     a:hover {
         color: currentColor;
     }
@@ -43,14 +39,12 @@
 .outdated-messages {
     margin: 0 auto;
     max-width: 900px;
-
     .heading {
         font-size: calc(112.5% + 1vw);
         line-height: 1.3;
         margin-bottom: 2rem;
         font-weight: 600;
     }
-
     .para {
         font-size: 14px;
     }
@@ -66,7 +60,6 @@
     flex-wrap: wrap;
     text-align: center;
     margin: 2rem auto;
-
     .icn {
         position: relative;
         width: 100px;

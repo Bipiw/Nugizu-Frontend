@@ -264,18 +264,18 @@ button.ui-button::-moz-focus-inner {
   display: inline-block;
 }
 
-.ui-controlgroup > .ui-controlgroup-item {
+.ui-controlgroup>.ui-controlgroup-item {
   float: left;
   margin-left: 0;
   margin-right: 0;
 }
 
-.ui-controlgroup > .ui-controlgroup-item:focus,
-.ui-controlgroup > .ui-controlgroup-item.ui-visual-focus {
+.ui-controlgroup>.ui-controlgroup-item:focus,
+.ui-controlgroup>.ui-controlgroup-item.ui-visual-focus {
   z-index: 9999;
 }
 
-.ui-controlgroup-vertical > .ui-controlgroup-item {
+.ui-controlgroup-vertical>.ui-controlgroup-item {
   display: block;
   float: none;
   width: 100%;
@@ -296,11 +296,11 @@ button.ui-button::-moz-focus-inner {
   font-size: 80%;
 }
 
-.ui-controlgroup-horizontal .ui-controlgroup-label + .ui-controlgroup-item {
+.ui-controlgroup-horizontal .ui-controlgroup-label+.ui-controlgroup-item {
   border-left: none;
 }
 
-.ui-controlgroup-vertical .ui-controlgroup-label + .ui-controlgroup-item {
+.ui-controlgroup-vertical .ui-controlgroup-label+.ui-controlgroup-item {
   border-top: none;
 }
 
@@ -857,27 +857,27 @@ right: 1px;
 }
 
 .ui-slider .ui-slider-handle {
-    border-radius: 100%;
-    border: none !important;
-    background-color: #c4c8cc !important;
-    position: absolute;
-    z-index: 2;
-    width: 1.2em;
-    height: 1.2em;
-    cursor: default;
-    -ms-touch-action: none;
-    touch-action: none;
+  border-radius: 100%;
+  border: none !important;
+  background: #c4c8cc !important;
+  position: absolute;
+  z-index: 2;
+  width: 1.2em;
+  height: 1.2em;
+  cursor: default;
+  -ms-touch-action: none;
+  touch-action: none;
 }
 
 .ui-slider .ui-slider-range {
-    border: none !important;
-    background-color: #0064ca !important;
-    position: absolute;
-    z-index: 1;
-    font-size: 0.7em;
-    display: block;
-    border: 0;
-    background-position: 0 0;
+  border: none !important;
+  background: #0064ca !important;
+  position: absolute;
+  z-index: 1;
+  font-size: 0.7em;
+  display: block;
+  border: 0;
+  background-position: 0 0;
 }
 
 /* support: IE8 - See #6727 */
@@ -889,8 +889,8 @@ right: 1px;
 }
 
 .ui-slider-horizontal {
-    background-color: #e9e9e9 !important;
-    height: 6px;
+  background: #e9e9e9 !important;
+  height: 6px;
 }
 
 .ui-slider-horizontal .ui-slider-handle {
@@ -1075,9 +1075,9 @@ body .ui-tooltip {
 }
 
 .ui-widget-content {
-    border: 1px solid #dddddd;
-    background-color: #ffffff;
-    color: #333333;
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #333333;
 }
 
 .ui-widget-content a {
@@ -1085,10 +1085,10 @@ body .ui-tooltip {
 }
 
 .ui-widget-header {
-    border: 1px solid #dddddd;
-    background-color: #e9e9e9;
-    color: #333333;
-    font-weight: bold;
+  border: 1px solid #dddddd;
+  background: #e9e9e9;
+  color: #333333;
+  font-weight: bold;
 }
 
 .ui-widget-header a {
@@ -1108,10 +1108,10 @@ works properly when clicked or hovered */
 
 html .ui-button.ui-state-disabled:hover,
 html .ui-button.ui-state-disabled:active {
-    border: 1px solid #c5c5c5;
-    background-color: #f6f6f6;
-    font-weight: normal;
-    color: #454545;
+  border: 1px solid #c5c5c5;
+  background: #f6f6f6;
+  font-weight: normal;
+  color: #454545;
 }
 
 .ui-state-default a,
@@ -1133,10 +1133,10 @@ a:visited.ui-button,
 .ui-widget-header .ui-state-focus,
 .ui-button:hover,
 .ui-button:focus {
-    border: 1px solid #cccccc;
-    background-color: #ededed;
-    font-weight: normal;
-    color: #2b2b2b;
+  border: 1px solid #cccccc;
+  background: #ededed;
+  font-weight: normal;
+  color: #2b2b2b;
 }
 
 .ui-state-hover a,
@@ -1164,10 +1164,10 @@ a.ui-button:focus {
 a.ui-button:active,
 .ui-button:active,
 .ui-button.ui-state-active:hover {
-    border: 1px solid #003eff;
-    background-color: #007fff;
-    font-weight: normal;
-    color: #ffffff;
+  border: 1px solid #003eff;
+  background: #007fff;
+  font-weight: normal;
+  color: #ffffff;
 }
 
 .ui-icon-background,
@@ -1189,14 +1189,14 @@ a.ui-button:active,
 .ui-state-highlight,
 .ui-widget-content .ui-state-highlight,
 .ui-widget-header .ui-state-highlight {
-    border: 1px solid #dad55e;
-    background-color: #fffa90;
-    color: #777620;
+  border: 1px solid #dad55e;
+  background: #fffa90;
+  color: #777620;
 }
 
 .ui-state-checked {
-    border: 1px solid #dad55e;
-    background-color: #fffa90;
+  border: 1px solid #dad55e;
+  background: #fffa90;
 }
 
 .ui-state-highlight a,
@@ -1208,9 +1208,9 @@ a.ui-button:active,
 .ui-state-error,
 .ui-widget-content .ui-state-error,
 .ui-widget-header .ui-state-error {
-    border: 1px solid #f1a899;
-    background-color: #fddfdf;
-    color: #5f3f3f;
+  border: 1px solid #f1a899;
+  background: #fddfdf;
+  color: #5f3f3f;
 }
 
 .ui-state-error a,
@@ -2040,10 +2040,10 @@ a.ui-button:active,
 /* Overlays */
 
 .ui-widget-overlay {
-    background-color: #aaaaaa;
-    opacity: 0.3;
-    filter: Alpha(Opacity=30);
-    /* support: IE8 */
+  background: #aaaaaa;
+  opacity: 0.3;
+  filter: Alpha(Opacity=30);
+  /* support: IE8 */
 }
 
 .ui-widget-shadow {
@@ -2109,8 +2109,8 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-current-day {
-    background-color: #333;
-    color: #fff;
+  background: #333;
+  color: #fff;
 }
 
 .ui-datepicker td.ui-datepicker-current-day a {
@@ -2118,38 +2118,38 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today {
-    background-color: $brand-color;
-    color: $brand-color-inverse;
-    font-weight: $font-weight-bold;
+  background: $brand-color;
+  color: $brand-color-inverse;
+  font-weight: $font-weight-bold;
 }
 
 .ui-datepicker td.ui-datepicker-today a {
   color: inherit;
 }
 
-/*.ui-datepicker td.ui-datepicker-current-day:before{position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background-color: #54d1f1;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
+/*.ui-datepicker td.ui-datepicker-current-day:before{position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background: #54d1f1;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
 
 .ui-datepicker td {
   position: relative;
 }
 
-.ui-datepicker td > a {
+.ui-datepicker td>a {
   position: relative;
 }
 
 .ui-datepicker td.ui-datepicker-today .ui-state-active {
-    /*background-color: #fff;*/
+  /*background-color: #fff;*/
 }
 
 .ui-datepicker td.ui-datepicker-today .ui-state-active:before {
   display: none;
 }
 
-.ui-datepicker td.ui-datepicker-today .ui-state-active > a {
+.ui-datepicker td.ui-datepicker-today .ui-state-active>a {
   color: #54d1f1;
 }
 
-.ui-datepicker td.ui-datepicker-current-day .ui-state-active > a {
+.ui-datepicker td.ui-datepicker-current-day .ui-state-active>a {
   color: #54d1f1;
 }
 
@@ -2161,8 +2161,8 @@ a.ui-button:active,
   display: none;
 }
 
-/*.ui-datepicker td.ui-datepicker-today {background-color: #333;}
-.ui-datepicker td.ui-datepicker-today:before {position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background-color: #333;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
+/*.ui-datepicker td.ui-datepicker-today {background: #333;}
+.ui-datepicker td.ui-datepicker-today:before {position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background: #333;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
 
 /*.ui-datepicker td.ui-datepicker-today a{color:$brand-color;font-weight: $font-weight-bold;background:#EEE;}*/
 

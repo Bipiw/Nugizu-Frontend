@@ -1,3 +1,5 @@
+// Variables
+
 //default colors
 $dark-color: #888;
 $blue: var(--brand-color);
@@ -23,10 +25,6 @@ $txt-black: rgba(0, 0, 0, 1);
 $txt-body: rgba(0, 0, 0, 0.97);
 $txt-gray: rgba(0, 0, 0, 0.77);
 $text-muted: #888888 !default;
-$text-secondary: #696969;
-
-//font familty
-//$font-Noto: "Noto Sans", sans-serif;
 $txt-white: #fff;
 
 //Font weight
@@ -34,12 +32,7 @@ $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-normal: 500;
 $font-weight-bold: 600;
-$font-weight-boldest: 700;
-$font-weight-extra-bold: 800;
-
-//space
-$gap: 1.5rem;
-$gap-sm: 1rem;
+$font-weight-boldest: 800;
 
 //border colors
 $border-color: #dee2e6;
@@ -48,18 +41,17 @@ $border-light: solid 1px lighten($border-color, 5);
 $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
 $border-black: solid 1px #000;
-$border-brand: solid 1px $brand-color;
 
 //backgrounds colors
 $bg-body: #f2f7ff;
-$bg-brand: $brand-color;
-$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
 $bg-white: #fff;
 $bg-white-inverse: $txt-body;
+$bg-brand: $brand-color;
+$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
 $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 $bg-light: #f3f4f5;
 $bg-gray: #f2f7ff;
-$bg-gray-light: #f3f4f5;
+$gray-light: #f3f4f5;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
 
 //shadow
@@ -82,10 +74,9 @@ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px
   rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
   rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
-//radius
-$card-radius: 4px;
+//Radius
 $common-radius: 4px;
-$radius: 4px;
+$radius4: 4px;
 $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
@@ -105,19 +96,19 @@ $danger-color: #fd397a;
 
 //Aspect ratio
 $product-ratio: 1/1 !default;
-$category-thumb: 1/1;
 $category-ratio: 1/1 !default;
 $seller-ratio: 1/1 !default;
 $category-mobile-ratio: 16/9 !default;
 $category-tablet-ratio: 16/9 !default;
 $shop-ratio: 1/1 !default;
-$shop-thumb: 1/1;
-$shop-banner: 4/1;
 $shop-banner-ratio: 4/1 !default;
 $shop-banner-mobile-ratio: 4/3 !default;
 $hero-ratio: 10/3.33 !default;
 $video-ratio: 16/9 !default;
 $avatar-ratio: 1/1 !default;
+
+
+// Mixins
 
 //Bg brand
 @mixin bg-brand {
@@ -160,45 +151,6 @@ $avatar-ratio: 1/1 !default;
   color: $txt-body;
 }
 
-@mixin bg-invert {
-  background-color: #222;
-  color: #fff;
-}
-
-//bg messages
-@mixin bg-success {
-  background-color: lighten($color: #1dc9b7, $amount: 45);
-  color: darken($color: #1dc9b7, $amount: 10);
-}
-
-@mixin bg-warning {
-  background-color: lighten($color: #ffb822, $amount: 45);
-  color: darken($color: #ffb822, $amount: 10);
-}
-
-@mixin bg-info {
-  background-color: lighten($color: #5578eb, $amount: 25);
-  color: darken($color: #5578eb, $amount: 10);
-}
-
-@mixin bg-danger {
-  background-color: lighten($color: #fd397a, $amount: 35);
-  color: darken($color: #fd397a, $amount: 10);
-}
-
-//blur
-@mixin bg-blur-white {
-  background-color: rgba(255, 255, 255, 0.93);
-  color: #000;
-  backdrop-filter: blur(10px);
-}
-
-@mixin bg-blur-black {
-  background-color: rgba(0, 0, 0, 0.75);
-  color: #fff;
-  backdrop-filter: blur(10px);
-}
-
 //Push auto
 @mixin push--auto {
   margin: {
@@ -213,16 +165,20 @@ $avatar-ratio: 1/1 !default;
   display: $display;
   position: $pos;
 }
+
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
   $padding: unquote(($y / $x) * 100 + "%");
+
   @if $pseudo {
     &:before {
       @include pseudo($pos: relative);
       width: 100%;
       padding-top: $padding;
     }
-  } @else {
+  }
+
+  @else {
     padding-top: $padding;
   }
 }
@@ -251,26 +207,20 @@ $avatar-ratio: 1/1 !default;
   animation: placeholderShimmer 2s linear;
   animation-iteration-count: infinite;
   background-color: #fff;
-  background-image: -webkit-gradient(
-    linear,
-    left top,
-    right top,
-    from(rgba(0, 0, 0, 0.08)),
-    color-stop(15%, rgba(0, 0, 0, 0.15)),
-    color-stop(30%, rgba(0, 0, 0, 0.08))
-  );
-  background-image: -webkit-linear-gradient(
-    left,
-    rgba(0, 0, 0, 0.08) 0,
-    rgba(0, 0, 0, 0.15) 15%,
-    rgba(0, 0, 0, 0.08) 30%
-  );
-  background-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.08) 0,
-    rgba(0, 0, 0, 0.15) 15%,
-    rgba(0, 0, 0, 0.08) 30%
-  );
+  background-image: -webkit-gradient(linear,
+      left top,
+      right top,
+      from(rgba(0, 0, 0, 0.08)),
+      color-stop(15%, rgba(0, 0, 0, 0.15)),
+      color-stop(30%, rgba(0, 0, 0, 0.08)));
+  background-image: -webkit-linear-gradient(left,
+      rgba(0, 0, 0, 0.08) 0,
+      rgba(0, 0, 0, 0.15) 15%,
+      rgba(0, 0, 0, 0.08) 30%);
+  background-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0.08) 0,
+      rgba(0, 0, 0, 0.15) 15%,
+      rgba(0, 0, 0, 0.08) 30%);
   background-size: 1200px 100%;
 }
 
@@ -278,6 +228,7 @@ $avatar-ratio: 1/1 !default;
   0% {
     background-position: -1200px 0;
   }
+
   100% {
     background-position: 1200px 0;
   }
@@ -304,21 +255,22 @@ $avatar-ratio: 1/1 !default;
   text-decoration: none;
   background-size: 0% 1px;
   border: none;
+
   &:is(:hover, :focus, :active) {
     color: currentColor;
     text-decoration: none !important;
     background-size: 100% 1px;
   }
 }
+
 @mixin btn-hover {
   background-color: transparent;
   position: relative;
   overflow: hidden;
-  color: #000;
-  // border-radius: 50px;
-  &::after {
+
+  &::before {
     content: "";
-    background-color: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.08);
     position: absolute;
     top: 0;
     width: 100%;
@@ -327,24 +279,27 @@ $avatar-ratio: 1/1 !default;
     right: 0;
     opacity: 0;
     transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
-    transition: all 0.2s ease;
+    //transition: all 0.2s ease;
     transform: scale(0.75);
     backface-visibility: hidden;
+    pointer-events: none;
   }
+
   &:is(:hover, :focus, :active, .active) {
-    color: currentColor;
-    &::after {
+    &::before {
       opacity: 1;
       transform: scale(1);
     }
   }
 }
+
 @mixin button {
   background-color: transparent;
   border: none;
   border-radius: 0;
   padding: 0;
 }
+
 @mixin avatar {
   @include bg-brand;
   border-radius: 50%;

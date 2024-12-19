@@ -18,7 +18,7 @@
         </div>
     </div>
     <div class="interactive-stores-list">
-        <?php       
+        <?php
         $this->includeTemplate('products/products-list.php', $productsData, false); ?>
     </div>
 </div>
@@ -67,21 +67,21 @@ foreach ($moreSellersProductsArr as $product) {
 
 foreach ($productsByShop as &$marker) {
     $contentString = '<div class="seller-card">
-                <div class="seller_logo">
-                    <img src="' . UrlHelper::generateFullUrl('image', 'shopLogo', [$product['shop_id'], $siteLangId, ImageDimension::VIEW_SMALL]) . '" '. HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_SMALL).'>
+                <div class="seller-card-thumbnail">
+                    <img class="seller-card-img" src="' . UrlHelper::generateFullUrl('image', 'shopLogo', [$product['shop_id'], $siteLangId, ImageDimension::VIEW_SMALL]) . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_SMALL) . '>
                 </div>
-                <div class="seller_detail">
-                <div class="seller_title">' . $marker['shop_name'] . '</div>                
+                <div class="seller-card-data">
+                <div class="seller-card-title">' . $marker['shop_name'] . '</div>                
                 </div> 
             </div>
             <ul class="gmap-list">';
     foreach ($marker['products'] as $product) {
         $amount = CommonHelper::displayMoneyFormat($product['theprice']);
-        $contentString .= '<li>
+        $contentString .= '<li  class="gmap-list-item">
             <figure class="product-profile">
-            <div class="product-profile-thumbnail"><img class="product-img" src="' . $product['img'] . '" alt="' . $product['name'] . '" '.HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB).'></div>
-            <div class="product-profile-data"><div class="title"><a href="' . $product['url'] . '">' . $product['name'] . '</a></div>
-                <div class="price">' . $amount . '</div>
+            <div class="product-profile-thumbnail"><img class="product-img" width="36" height="auto" src="' . $product['img'] . '" alt="' . $product['name'] . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB) . '></div>
+            <div class="product-profile-data"><div class="title"><a href="' . $product['url'] . '" title="' . $product['name'] . '">' . $product['name'] . '</a><div class="price">' . $amount . '</div></div>
+                
             </div>
             </figure>
             </li>';

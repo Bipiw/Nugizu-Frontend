@@ -1,105 +1,4 @@
-.link {
-  &-underline {
-    background-color: transparent;
-    border: none;
-    padding: 0;
-    color: $brand-color;
-    position: relative;
-    font-size: 0.875rem;
-    font-weight: 600;
-    white-space: nowrap;
-    text-rendering: optimizeLegibility;
-    transition: color 0.3s ease-in-out;
-    text-decoration: none;
-    border: none;
-    &:is(:hover, :focus, :active) {
-      color: $secondary-color;
-      text-decoration: underline;
-    }
-  }
-  &-black {
-    background-color: transparent;
-    border: none;
-    color: $black;
-    font-weight: 600;
-  }
-  &-brand {
-    background-color: transparent;
-    border: none;
-    color: $txt-brand;
-    font-weight: 600;
-  }
-  &-arrow {
-    color: $brand-color;
-    position: relative;
-    font-size: 0.875rem;
-    white-space: nowrap;
-    text-rendering: optimizeLegibility;
-    transition: color 0.3s ease-in-out;
-    display: flex;
-    align-items: center;
-    &:after {
-      transition: all 0.5s ease;
-      position: absolute;
-      right: -0.5rem;
-      opacity: 0;
-      content: "→";
-    }
-
-    &:hover {
-      color: $brand-color;
-      text-decoration: none;
-      &:after {
-        transition: all 0.5s ease;
-        right: -1rem;
-        width: auto;
-        opacity: 1;
-      }
-    }
-  }
-  &-inline {
-    display: inline-flex;
-  }
-  &-text {
-    display: inline-flex;
-    align-items: center;
-    color: $brand-color !important;
-    font-weight: 500;
-    .icn {
-      width: 12px;
-      height: 12px;
-      display: block;
-      margin-#{$end-direction}: 8px;
-      .svg {
-        width: 100%;
-        height: 100%;
-        display: flex;
-      }
-    }
-  }
-  &-dotted {
-    text-decoration: dotted underline;
-    text-underline-offset: 4px;
-    &:hover {
-      color: $brand-color;
-    }
-  }
-  &-add {
-    background-color: transparent;
-    border: none;
-    color: $txt-brand;
-    font-weight: 600;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-}
-
 a.link {
-  display: inline-flex;
-  gap: 5px;
   color: $brand-color;
   position: relative;
   font-size: 0.875rem;
@@ -155,7 +54,7 @@ a.link-arrow {
     content: "→";
   }
 
-  &:is(:hover, :focus) {
+  &:hover {
     color: $brand-color;
     text-decoration: none;
 

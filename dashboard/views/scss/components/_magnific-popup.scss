@@ -6,7 +6,7 @@
     z-index: 1042;
     overflow: hidden;
     position: fixed;
-    background-color: #0b0b0b;
+    background: #0b0b0b;
     opacity: 0.8;
     filter: alpha(opacity=80);
 }
@@ -106,7 +106,8 @@
     z-index: 1044;
 }
 
-.mfp-preloader a {}
+.mfp-preloader a {
+}
 
 .mfp-preloader a:hover {
     color: white;
@@ -165,7 +166,8 @@ button::-moz-focus-inner {
     top: 1px;
 }
 
-.mfp-close-btn-in .mfp-close {}
+.mfp-close-btn-in .mfp-close {
+}
 
 .mfp-image-holder .mfp-close,
 .mfp-iframe-holder .mfp-close {
@@ -333,7 +335,7 @@ img.mfp-img {
     z-index: -1;
     -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
-    background-color: #444444;
+    background: #444444;
 }
 
 .mfp-figure small {
@@ -367,9 +369,7 @@ img.mfp-img {
     cursor: pointer;
 }
 
-@media screen and (max-width: 800px) and (orientation: landscape),
-screen and (max-height: 300px) {
-
+@media screen and (max-width: 800px) and (orientation: landscape), screen and (max-height: 300px) {
     /**
        * Remove all paddings around the image on small screen
        */
@@ -377,25 +377,20 @@ screen and (max-height: 300px) {
         padding-#{$start-direction}: 0;
         padding-#{$end-direction}: 0;
     }
-
     .mfp-img-mobile img.mfp-img {
         padding: 0;
     }
-
     .mfp-img-mobile .mfp-figure {
         /* The shadow behind the image */
     }
-
     .mfp-img-mobile .mfp-figure:after {
         top: 0;
         bottom: 0;
     }
-
     .mfp-img-mobile .mfp-figure small {
         display: inline;
         margin-#{$start-direction}: 5px;
     }
-
     .mfp-img-mobile .mfp-bottom-bar {
         background: rgba(0, 0, 0, 0.6);
         bottom: 0;
@@ -406,16 +401,13 @@ screen and (max-height: 300px) {
 
         box-sizing: border-box;
     }
-
     .mfp-img-mobile .mfp-bottom-bar:empty {
         padding: 0;
     }
-
     .mfp-img-mobile .mfp-counter {
         #{$end-direction}: 5px;
         top: 3px;
     }
-
     .mfp-img-mobile .mfp-close {
         top: 0;
         #{$end-direction}: 0;
@@ -434,17 +426,14 @@ screen and (max-height: 300px) {
         -webkit-transform: scale(0.75);
         transform: scale(0.75);
     }
-
     .mfp-arrow-left {
         -webkit-transform-origin: 0;
         transform-origin: 0;
     }
-
     .mfp-arrow-right {
         -webkit-transform-origin: 100%;
         transform-origin: 100%;
     }
-
     .mfp-container {
         padding-#{$start-direction}: 6px;
         padding-#{$end-direction}: 6px;

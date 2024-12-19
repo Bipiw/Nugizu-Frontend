@@ -86,8 +86,15 @@ $card-bg: #fff;
         }
 
         .btn {
-            border: $border;
+            color: $txt-gray;
+            // border: solid 1px currentColor;
             border-radius: 4px;
+
+            @include media-breakpoint-down(sm) {
+                .btn-txt {
+                    display: none;
+                }
+            }
         }
 
         .btn-add~.actions {
@@ -163,7 +170,7 @@ $card-bg: #fff;
 .card-search {
     position: relative;
 
-    // background-color: $border-color;
+    // background: $border-color;
     &:before {
         // content: "";
         // position: absolute;

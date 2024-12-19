@@ -13,16 +13,20 @@ if ($recentViewedProducts) { ?>
                     </h2>
                 </div>
                 <div class="section-action">
-                    <div class="slider-controls">
-                        <button class="btn btn-prev" type="button" data-href="#product-listing-rvp"> <span class=""></span>
+                <div class="slider-controls recentlyviewed">
+                        <button class="btn btn-prev slick-arrow arrow-prev" type="button">
+                            <span></span>
                         </button>
-                        <button class="btn btn-next" type="button" data-href="#product-listing-rvp"> <span class=""></span>
+                        <button class="btn btn-next slick-arrow arrow-next" type="button">
+                            <span></span>
                         </button>
                     </div>
                 </div>
             </header>
-            <div class="section-body">
-                <div class="js-carousel recently-viewed-products" id="product-listing-rvp" data-slides="4,4,3,2"
+            <div class="section-body">            
+                <div class="js-carousel recently-viewed-products" id="product-listing-rvp" data-slides="5,4,3,2,2"
+                    data-arrows="true" data-slickdots="false" data-custom="#product-listing-rvp" data-dots="false"
+                    data-customarrow="true" data-arrowcontainer="recentlyviewed" data-dotscontainer=""
                     dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                     <?php
                     $tRightRibbons = isset($recentlyViewedRibbons['tRightRibbons']) ? $recentlyViewedRibbons['tRightRibbons'] : [];
@@ -88,4 +92,9 @@ if ($recentViewedProducts) { ?>
         </div>
     </section>
     <?php
-}
+} ?>
+<script>
+    $(document).ready(function() {        
+        loadSlickSlider();
+    });
+</script>

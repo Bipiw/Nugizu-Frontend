@@ -4,7 +4,6 @@ $grey2: #dfe3e4;
 $blue: #1dc9b7;
 $green: #1dc9b7;
 $white: #fff;
-
 // Progress Bar ------------------------------------
 .checkout-progress {
     width: 100%;
@@ -12,7 +11,6 @@ $white: #fff;
     margin: 1rem 0;
     position: relative;
     display: flex;
-
     // Background Track
     .progress-track {
         position: absolute;
@@ -24,26 +22,22 @@ $white: #fff;
         left: 0;
         right: 0;
         margin: 0 auto;
-
         @include media-breakpoint-down(sm) {
             & {
                 width: 100%;
             }
         }
     }
-
     // Each Step on the Progress Bar
     .progress-step {
         position: relative;
         width: 100%;
         font-size: 12px;
         text-align: center;
-
         // Hide the final step's progress bar
         &:last-child:after {
             display: none;
         }
-
         // Step's circle in default state
         &:before {
             content: "";
@@ -61,7 +55,6 @@ $white: #fff;
             background-position: center;
             background-size: 0.5rem;
         }
-
         // Step's progress bar in default state
         &:after {
             content: "";
@@ -71,24 +64,20 @@ $white: #fff;
             width: 0%;
             transition: width 1s ease-in;
             height: 2px;
-            background-color: $grey2;
+            background: $grey2;
             z-index: -1;
         }
-
         // Step's active state
         &.is-active {
             color: $blue;
-
             &:before {
                 border: 2px solid $grey;
                 animation: pulsex 2s infinite;
             }
         }
-
         // Step's complete state
         &.is-complete {
             color: $green;
-
             // Step's circle in complete state
             &:before {
                 font-size: 10px;
@@ -96,10 +85,9 @@ $white: #fff;
                 background-color: $green;
                 border: 2px solid transparent;
             }
-
             // Step's progress bar in complete state
             &:after {
-                background-color: $blue;
+                background: $blue;
                 animation: nextStep 1s;
                 animation-fill-mode: forwards;
             }
@@ -111,11 +99,9 @@ $white: #fff;
     0% {
         box-shadow: 0 0 0 0 rgba(29, 201, 183, 0.4);
     }
-
     70% {
         box-shadow: 0 0 0 10px rgba(29, 201, 183, 0);
     }
-
     100% {
         box-shadow: 0 0 0 0 rgba(29, 201, 183, 0);
     }
@@ -125,7 +111,6 @@ $white: #fff;
     0% {
         width: 0%;
     }
-
     100% {
         width: 100%;
     }
@@ -136,7 +121,6 @@ $white: #fff;
 
 .checkout-progress {
     display: none;
-
     @include media-breakpoint-up(lg) {
         display: flex;
         align-items: center;
@@ -160,23 +144,20 @@ $white: #fff;
         background-size: 0% 2px;
         background-color: transparent;
         transition: background-size 0.3s;
-
         &:hover {
             text-decoration: none;
             background-size: 100% 2px;
         }
-
         &.is-complete {
             color: $txt-gray;
             opacity: 0.5;
             //cursor: default;
             background: none !important;
         }
-
         &.is-active {
             background-size: 100% 2px;
         }
-
-        &.pending {}
+        &.pending {
+        }
     }
 }

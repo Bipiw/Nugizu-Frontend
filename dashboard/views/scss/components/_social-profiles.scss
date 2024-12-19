@@ -1,6 +1,5 @@
 .share-icon {
     color: $brand-color;
-
     .svg {
         width: 16px;
         height: 16px;
@@ -14,7 +13,6 @@
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-
     li {
         font-size: 0.8rem;
         display: block;
@@ -23,23 +21,20 @@
         transition: all .3s ease;
         flex: 0 0 50%;
         max-width: 50%;
-
         a {
             display: block;
-
             .icn {
                 height: inherit;
                 width: inherit;
-
-
+                
+                
                 display: flex;
-
-
+                
+                
                 align-items: center;
-
-
+                
+                
                 justify-content: center;
-
                 svg {
                     fill: #fff;
                     width: 15px;
@@ -47,21 +42,17 @@
                 }
             }
         }
-
         &.social-facebook {
-            background-color: #3b5998;
+            background: #3b5998;
         }
-
         &.social-twitter {
-            background-color: #6cdfea;
+            background: #6cdfea;
         }
-
         &.social-pintrest {
-            background-color: #c8232c;
+            background: #c8232c;
         }
-
         &.social-email {
-            background-color: #9b9a9a;
+            background: #9b9a9a;
         }
     }
 }

@@ -2613,7 +2613,8 @@ $header-height: 65px;
   padding-bottom: 0;
 }
 
-.advanced-trigger {}
+.advanced-trigger {
+}
 
 .empty-stats {
   display: flex;
@@ -3346,6 +3347,6 @@ $header-height: 65px;
 }
 
 [dir="rtl"] .default-ltr {
-    direction: ltr;
-    display: inline-flex;
+  direction: ltr;
+  display: inline-flex;
 }

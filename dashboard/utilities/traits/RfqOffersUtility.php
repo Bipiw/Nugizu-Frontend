@@ -37,7 +37,7 @@ trait RfqOffersUtility
                 CommonHelper::redirectUserReferer();
             }
 
-            if (!$this->userPrivilege->canEditRfqOffers($this->userParentId, true)) {
+            if (!$this->userPrivilege->canEditRfqOffers($this->userId, true)) {
                 LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORIZED_ACCESS'), false, true);
                 CommonHelper::redirectUserReferer();
             }
@@ -49,11 +49,11 @@ trait RfqOffersUtility
             LibHelper::exitWithError(Labels::getLabel('ERR_RFQ_IS_NOT_APPROVED_YET', $this->siteLangId), false, true);
             CommonHelper::redirectUserReferer();
         }
-
+        /* 
         if (RequestForQuote::STATUS_CLOSED == $rfqInfo['rfq_status'] && false == RequestForQuote::hasAcceptedOffers($rfqId)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_THIS_RFQ_HAS_BEEN_CLOSED_BY_THE_BUYER', $this->siteLangId), false, true);
             CommonHelper::redirectUserReferer();
-        }
+        } */
 
         $srch = new RequestForQuoteSearch();
         if ($this->isSeller) {
@@ -235,7 +235,7 @@ trait RfqOffersUtility
         if ($this->isSeller) {
             /*  $srch->joinSellers('INNER', $this->userId);
             $srch->addCondition('rfqts_user_id', '=', $this->userId); */
-            $srch->addCondition('ro.offer_user_id', '=', $this->userId);
+            $srch->addCondition('ro.offer_user_id', '=', $this->userParentId);
         }
 
         $srch->joinOfferPostedByUser();
@@ -333,7 +333,7 @@ trait RfqOffersUtility
             'rfqts_user_id as seller_id',
             'rfqts_selprod_id'
         ];
-        $rfqDataArr = $rfq->get($this->siteLangId, $attr, 'LEFT', UserAuthentication::getLoggedUserId());
+        $rfqDataArr = $rfq->get($this->siteLangId, $attr, 'LEFT', $this->userParentId);
         $selProdPrice = 0;
         if (!empty($rfqDataArr) && !empty($rfqDataArr['rfqts_selprod_id'])) {
             $selProdPrice = SellerProduct::getAttributesById($rfqDataArr['rfqts_selprod_id'], 'selprod_price');
@@ -406,6 +406,7 @@ trait RfqOffersUtility
     {
         $frm = $this->getForm();
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        $this->userPrivilege->canEditRfqOffers($this->userId);
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
@@ -440,14 +441,14 @@ trait RfqOffersUtility
         $selprodId = 0;
         if (1 > $counterOfferId && $this->isSeller) {
             if (0 < $rfqData['rfq_selprod_id'] && 0 < $rfqData['rfq_product_id']) {
-                $selprodId = RequestForQuote::getSellerProductId($post['offer_rfq_id'], UserAuthentication::getLoggedUserId());
+                $selprodId = RequestForQuote::getSellerProductId($post['offer_rfq_id'], $this->userParentId);
                 if (1 > $selprodId) {
                     LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_LINK_YOUR_INVENTORY_FIRST.', $this->siteLangId));
                 }
             }
 
             $qty = FatApp::getPostedData('offer_quantity', FatUtility::VAR_INT, 0);
-            if (1 > $recordId && false == RfqOffers::validateOfferRequest($post['offer_rfq_id'], $qty, UserAuthentication::getLoggedUserId())) {
+            if (1 > $recordId && false == RfqOffers::validateOfferRequest($post['offer_rfq_id'], $qty, $this->userParentId)) {
                 LibHelper::exitWithError(Labels::getLabel('ERR_DUPLICATE_OFFER._YOU_CANNOT_PLACE_OFFER_WITH_THIS_QTY.', $this->siteLangId));
             }
         }
@@ -457,7 +458,7 @@ trait RfqOffersUtility
             $negotiable = 1;
         }
 
-        $post['offer_user_id'] = UserAuthentication::getLoggedUserId();
+        $post['offer_user_id'] = $this->userParentId;
         $post['offer_user_type'] = $this->isSeller ? User::USER_TYPE_SELLER : User::USER_TYPE_BUYER;
         $post['offer_negotiable'] = $negotiable;
 
@@ -691,6 +692,11 @@ trait RfqOffersUtility
             LibHelper::exitWithError($msg, true);
         }
 
+        $rfqInfo = RequestForQuote::getAttributesById($rfqId, ['rfq_approved', 'rfq_selprod_id', 'rfq_product_id', 'rfq_visibility_type', 'rfq_status']);
+        if (RequestForQuote::STATUS_CLOSED == $rfqInfo['rfq_status'] && false == RequestForQuote::hasAcceptedOffers($rfqId)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_THIS_RFQ_HAS_BEEN_CLOSED_BY_THE_BUYER', $this->siteLangId), true);
+        }
+
         if ($status == $offerData['rlo_status']) {
             $statusArr = RfqOffers::getStatusArr($this->siteLangId);
             $msg = CommonHelper::replaceStringData(Labels::getLabel('LBL_THIS_OFFER_HAS_BEEN_ALREADY_{STATUS}', $this->siteLangId), [
@@ -834,6 +840,7 @@ trait RfqOffersUtility
         if (false == $rfq->updateLatestOffer($data)) {
             LibHelper::exitWithError($rfq->getError(), true);
         }
+
         $srch = new SearchBase(RfqOffers::DB_RFQ_LATEST_OFFER);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
@@ -1094,7 +1101,12 @@ trait RfqOffersUtility
 
     public function viewRfq(int $recordId)
     {
-        if (1 > $recordId) {
+        $canView = true;
+        if ($this->isSeller) {
+            $canView = $this->userPrivilege->canViewRequestForQuote($this->userId, true);
+        }
+
+        if (1 > $recordId || false == $canView) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
 
@@ -1111,7 +1123,7 @@ trait RfqOffersUtility
         $srch->addMultipleFields($dbFlds);
 
         if ($this->isSeller) {
-            $srch->addCondition('rfqts_user_id', '=', $this->userId);
+            $srch->addCondition('rfqts_user_id', '=', $this->userParentId);
         } else {
             $srch->addCondition('rfq_user_id', '=', $this->userId);
         }
@@ -1219,6 +1231,12 @@ trait RfqOffersUtility
         $primaryOfferId = FatApp::getPostedData('rom_primary_offer_id', FatUtility::VAR_INT, 0);
         if (1 > $primaryOfferId) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $rfqId = RfqOffers::getAttributesById($primaryOfferId, 'offer_rfq_id');
+        $rfqInfo = RequestForQuote::getAttributesById($rfqId, ['rfq_approved', 'rfq_selprod_id', 'rfq_product_id', 'rfq_visibility_type', 'rfq_status']);
+        if (RequestForQuote::STATUS_CLOSED == $rfqInfo['rfq_status'] && false == RequestForQuote::hasAcceptedOffers($rfqId)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_THIS_RFQ_HAS_BEEN_CLOSED_BY_THE_BUYER', $this->siteLangId), true);
         }
 
         $frm = RfqOffers::getAttachmentForm();

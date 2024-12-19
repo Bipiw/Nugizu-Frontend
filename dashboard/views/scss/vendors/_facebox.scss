@@ -89,7 +89,7 @@
     width: 100%;
     padding: 15px;
     background-color: #fff;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     margin: 0 auto;
     position: relative;
 }
@@ -190,7 +190,7 @@
 
 #facebox .close.close--white:before,
 #facebox .close.close--white:after {
-    background-color: #ffffff;
+    background: #ffffff;
 }
 
 /* #facebox .content.faceboxFixed {

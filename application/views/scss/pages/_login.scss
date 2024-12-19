@@ -52,7 +52,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         content: "";
         height: 1px;
         width: 100%;
-        background-color: $border-color;
+        background: $border-color;
         position: absolute;
         top: 50%;
         left: 0;
@@ -61,7 +61,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     span {
         position: relative;
         z-index: 1;
-        background-color: $bg-white;
+        background: $bg-white;
         padding: 0 5px;
         letter-spacing: 2px;
         margin: 0 auto;
@@ -90,7 +90,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
         input {
             &[type="submit"] {
-                background-color: $secondary-color;
+                background: $secondary-color;
                 color: $secondary-color-inverse;
                 text-transform: uppercase;
                 font-size: 1em;
@@ -132,7 +132,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         display: table-cell;
         max-width: 40%;
         flex: 0 0 40%;
-        background-color: #fff url(../images/login-with.png) no-repeat bottom center;
+        background: #fff url(../images/login-with.png) no-repeat bottom center;
     }
 }
 
@@ -153,11 +153,11 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         }
 
         &.fb {
-            background-color: #3856a0;
+            background: #3856a0;
         }
 
         &.gp {
-            background-color: #dd4330;
+            background: #dd4330;
         }
     }
 
@@ -188,7 +188,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     flex-wrap: wrap;
 
     //border: $border;
-    //border-radius: $card-radius;
+    //border-radius: $common-radius;
     // box-shadow: $shadow1;
     //padding:2.3rem;
     &_head {
@@ -269,7 +269,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     flex-flow: column wrap;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 0.5rem;
 
     &-item {
         flex: 1;
@@ -338,23 +338,23 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
     .btn-fb,
     .btn-FacebookLogin {
-        background-color: #3b5a99;
+        background: #3b5a99;
     }
 
     .btn-gp,
     .btn-GoogleLogin {
-        background-color: #da4a42;
+        background: #da4a42;
     }
 
     .btn-gm {
-        background-color: #333333;
+        background: #333333;
     }
 
     .btn-AppleLogin {
-        background-color: #000000;
+        background: #000000;
     }
 
     .btn-InstagramLogin {
-        background-color: #3f729b;
+        background: #3f729b;
     }
 }

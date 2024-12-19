@@ -11,13 +11,13 @@
 
     .featured-item {
         text-align: center;
-        background-color: $bg-gray-light;
+        background: $gray-light;
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        border-radius: $card-radius;
+        border-radius: $common-radius;
         position: relative;
         overflow: hidden;
         border: solid 1px transparent;

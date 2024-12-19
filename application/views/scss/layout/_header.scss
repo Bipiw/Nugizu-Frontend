@@ -7,7 +7,7 @@ $header-height: 122px;
   width: 100%;
   font-weight: $font-weight-regular;
   font-size: 0.875rem;
-  background-color: $bg-white;
+  background: $bg-white;
   border-bottom: $border;
 
   @include media-breakpoint-up(lg) {
@@ -201,7 +201,6 @@ $header-height: 122px;
       display: none;
     }
   }
-}  
 
   .btn-cta-outline,
   .btn-rfq {
@@ -210,6 +209,7 @@ $header-height: 122px;
     height: auto;
     line-height: normal;
   }
+}
 
 .prompt-nav {
   display: flex;
@@ -297,10 +297,6 @@ $quick-nav-gap: 1.5rem;
       bottom: 0;
       border-#{$start-direction}: $border;
     }
-  }
-
-  .svg {
-    color: $secondary-color;
   }
 
   .txt {

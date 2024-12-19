@@ -383,7 +383,40 @@
 			box-shadow: $shadow1;
 			border: solid 1px transparent;
 		}
+
+		&-nav {
+			flex-direction: column;
+
+			&-link {
+				font-size: 0.8rem;
+				padding: 0.3rem 1rem;
+				display: block;
+				font-weight: 600;
+				color: $txt-gray;
+
+				&:hover {
+					color: $txt-body;
+				}
+			}
+
+			.svg {
+				margin-#{$end-direction}: 0.5rem;
+			}
+		}
+
+		.logout-btn {
+			border: $border;
+			border-radius: 4px;
+			text-align: center;
+			width: auto;
+			line-height: 1.5;
+			height: auto;
+			padding: 0.5rem 1rem;
+			margin: 0 1rem;
+			display: block;
+		}
 	}
+
 
 	.main {
 		display: flex;
@@ -440,9 +473,6 @@
 	}
 
 	&-detail {
-		font-size: 0.8rem;
-		color: $txt-gray;
-
 		.h6 {
 			font-size: 0.85rem;
 			margin: 0;
@@ -569,7 +599,7 @@
 				display: inline-flex;
 				align-items: center;
 
-				gap: 10px;
+				gap: 0.5rem;
 			}
 
 			i {
@@ -602,7 +632,7 @@
 				line-height: 1;
 				font-weight: 500;
 				border-radius: 2.5rem;
-				background: #fff;
+				background-color: #fff;
 				border: $border;
 
 				&:hover {
@@ -654,9 +684,12 @@
 .messages-list {
 	li {
 		display: flex;
-		border-bottom: $border;
-		padding: 1rem 0;
-		margin-top: 1rem;
+
+		&+& {
+			padding: 1rem 0;
+			margin-top: 1rem;
+			border-bottom: $border;
+		}
 
 		&:last-child {
 			border-bottom: none;
@@ -767,7 +800,7 @@
 	}
 
 	.fa {
-		float: right;
+		float: #{$end-direction};
 		width: 30px;
 		height: 30px;
 		border-radius: 50%;
@@ -783,7 +816,7 @@
 }
 
 .dashboard-options {
-	background: #fff;
+	background-color: #fff;
 	border-radius: $radius2;
 	overflow: hidden;
 
@@ -827,8 +860,8 @@
 	height: 10px;
 	transform: rotate(-45deg);
 	position: absolute;
-	left: 50%;
-	margin-left: -7px;
+	#{$start-direction}: 50%;
+	margin-#{$start-direction}: -7px;
 	top: 50%;
 	margin-top: -5px;
 }
@@ -844,11 +877,11 @@
 }
 
 .slick-prev {
-	left: 0;
+	#{$start-direction}: 0;
 }
 
 .slick-next {
-	right: 0;
+	#{$end-direction}: 0;
 }
 
 .graph {
@@ -1513,15 +1546,15 @@ input.sp-input {
 			color: $txt-gray;
 
 			/*&:before {
-				content: "";
-				position: absolute;
-				width: 6px;
-				height: 6px;
-				left: 8px;
-				top: 10px;
-				border-radius: 50%;
-				background: $txt-body;
-			}*/
+                content: "";
+                position: absolute;
+                width: 6px;
+                height: 6px;
+                #{$start-direction}: 8px;
+                top: 10px;
+                border-radius: 50%;
+                background: $txt-body;
+            }*/
 			strong {
 				color: $txt-body;
 				font-size: 0.85rem;
@@ -1536,7 +1569,7 @@ input.sp-input {
 	font-size: 0.8rem;
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-	grid-gap: 10px;
+	grid-gap: 0.5rem;
 
 	.stats {
 		color: $txt-gray;
@@ -1713,9 +1746,10 @@ input.sp-input {
 	}
 
 	.tag {
-		border: solid 1px #1dc9b7;
+		margin: 0 5px;
+		border: solid 1px $success-color;
 		border-radius: 40px;
-		color: #1dc9b7;
+		color: $success-color;
 		padding: 2px 0.6rem;
 		line-height: 1;
 		font-size: 0.75rem;
@@ -1724,8 +1758,7 @@ input.sp-input {
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		max-width: -webkit-fill-available;
-		display: inline-block;
+		max-width: 120px;
 	}
 }
 
@@ -1768,7 +1801,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 			i {
 				display: inline-block;
 				position: relative;
-				right: -10px;
+				#{$end-direction}: -10px;
 				line-height: 0;
 				vertical-align: middle;
 				font-size: 10px;
@@ -1798,21 +1831,21 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
 		&_left {
 			position: sticky;
-			left: 0;
+			#{$start-direction}: 0;
 			z-index: 2;
-			background-color: rgba(220, 220, 220, 0.2) !important;
+			background-color: rgba(220, 220, 220, 0.5) !important;
 			backdrop-filter: blur(3px);
 			overflow-wrap: break-word;
 
 			&:after {
+				// content: "";
 				position: absolute;
 				top: 0;
-				right: 0;
+				#{$end-direction}: 0;
 				bottom: -1px;
 				width: 30px;
 				transform: translateX(100% * $transform-direction);
 				transition: box-shadow 0.3s;
-				content: "";
 				pointer-events: none;
 				box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.05);
 			}
@@ -1822,7 +1855,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
 		&_right {
 			position: sticky;
-			right: 0;
+			#{$end-direction}: 0;
 			z-index: 2;
 			background-color: hsla(0, 0%, 100%, 0.8);
 			backdrop-filter: blur(3px);
@@ -1832,7 +1865,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 				position: absolute;
 				top: 0;
 				bottom: -1px;
-				left: 0;
+				#{$start-direction}: 0;
 				width: 30px;
 				transform: translateX(-100% * $transform-direction);
 				transition: box-shadow 0.3s;

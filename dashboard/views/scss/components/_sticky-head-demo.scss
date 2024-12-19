@@ -94,7 +94,7 @@
             a {
                 &:before {
                     height: 2px;
-                    background-color: $brand-color;
+                    background: $brand-color;
                     color: $brand-color-inverse;
                     position: absolute;
                     bottom: 0;
@@ -163,7 +163,7 @@
 }
 
 .demo-data-inner .heading:after {
-    background-color: $secondary-color;
+    background: $secondary-color;
     color: $secondary-color-inverse;
     width: 60px;
     height: 3px;
@@ -197,7 +197,7 @@
     top: 8px;
 
     transform: rotate(45deg);
-    background-color: #4c4c4c;
+    background: #4c4c4c;
 }
 
 .demo-data-inner ul ul {
@@ -225,7 +225,7 @@
         text-overflow: ellipsis;
         text-transform: uppercase;
         color: #fff;
-        background-color: #666;
+        background: #666;
         text-decoration: none;
         font-size: 2rem;
         letter-spacing: 0.15em;

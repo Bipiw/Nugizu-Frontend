@@ -1,6 +1,6 @@
 .contact-address {
     background-color: $bg-gray;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     padding: 3rem;
 
     // border: $border;
@@ -46,7 +46,7 @@
         padding: 10px 0;
         display: flex;
         flex-direction: row;
-        gap: 10px;
+        gap: 0.5rem;
     }
 }
 
@@ -62,4 +62,3 @@
     width: 100%;
     z-index: 0;
 }
-

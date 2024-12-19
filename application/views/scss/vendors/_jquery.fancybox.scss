@@ -50,7 +50,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-bg {
-    background-color: #1e1e1e;
+    background: #1e1e1e;
     opacity: 0;
     transition-duration: inherit;
     transition-property: opacity;
@@ -281,7 +281,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-slide--map .fancybox-content {
-    background-color: #e5e3df;
+    background: #e5e3df;
 }
 
 .fancybox-slide--iframe .fancybox-content {
@@ -658,7 +658,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-share {
-    background-color: #f4f4f4;
+    background: #f4f4f4;
     border-radius: 3px;
     max-width: 90%;
     padding: 30px;
@@ -706,27 +706,27 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-share__button--fb {
-    background-color: #3b5998;
+    background: #3b5998;
 }
 
 .fancybox-share__button--fb:hover {
-    background-color: #344e86;
+    background: #344e86;
 }
 
 .fancybox-share__button--pt {
-    background-color: #bd081d;
+    background: #bd081d;
 }
 
 .fancybox-share__button--pt:hover {
-    background-color: #aa0719;
+    background: #aa0719;
 }
 
 .fancybox-share__button--tw {
-    background-color: #1da1f2;
+    background: #1da1f2;
 }
 
 .fancybox-share__button--tw:hover {
-    background-color: #0d95e8;
+    background: #0d95e8;
 }
 
 .fancybox-share__button svg {
@@ -813,7 +813,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-thumbs-y>ul::-webkit-scrollbar-thumb {
-    background-color: #2a2a2a;
+    background: #2a2a2a;
     border-radius: 10px;
 }
 

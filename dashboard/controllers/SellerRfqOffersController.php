@@ -24,6 +24,10 @@ class SellerRfqOffersController extends SellerBaseController
             LibHelper::exitWithError(Labels::getLabel('ERR_ACTION_RESTRICTED!_THIS_OFFER_HAS_BEEN_ACCEPTED/REJECTED.'), true);
         }
 
+        $rfqInfo = RequestForQuote::getAttributesById($rfqId, ['rfq_approved', 'rfq_selprod_id', 'rfq_product_id', 'rfq_visibility_type', 'rfq_status']);
+        if (RequestForQuote::STATUS_CLOSED == $rfqInfo['rfq_status'] && false == RequestForQuote::hasAcceptedOffers($rfqId)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_THIS_RFQ_HAS_BEEN_CLOSED_BY_THE_BUYER', $this->siteLangId), true);
+        }
         $this->markAsDeleted($offerId);
 
         $updateArray = array('rlo_deleted' => applicationConstants::YES);
@@ -84,7 +88,7 @@ class SellerRfqOffersController extends SellerBaseController
             $cnd->attachCondition('product_identifier', 'LIKE', '%' . $post['keyword'] . '%');
         }
 
-        $srch->addCondition('selprod_user_id', '=', $this->userId);
+        $srch->addCondition('selprod_user_id', '=', $this->userParentId);
         $srch->addOrder('selprod_active', 'DESC');
         $srch->addCondition('product_type', '=', $rfqData['rfq_product_type']);
         $srch->addCondition('product_approved', '=', applicationConstants::YES);
@@ -124,10 +128,11 @@ class SellerRfqOffersController extends SellerBaseController
         if (1 > $rfqId) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
-        $productId = RequestForQuote::getAttributesById($rfqId, 'rfq_product_id');
+        $productData = RequestForQuote::getAttributesById($rfqId, ['rfq_product_id', 'rfq_product_type']);
         $frm = $this->getLinkInventoryForm();
         $frm->fill(['rfqts_rfq_id' => $rfqId]);
-        $this->set('productId', $productId);
+        $this->set('productId', $productData['rfq_product_id']);
+        $this->set('productType', $productData['rfq_product_type']);
         $this->set('includeTabs', false);
         $this->set('rfqId', $rfqId);
         $this->set('frm', $frm);

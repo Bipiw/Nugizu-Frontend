@@ -3,28 +3,24 @@
     align-items: center;
     justify-content: center;
     margin: 2rem -1rem;
-
     // grid-gap: 1.25rem;
     li {
         margin: 0 1rem;
         color: $txt-gray;
         font-weight: 500;
         font-size: 0.8rem;
-
         .badge {
-            background-color: $bg-white;
+            background: $bg-white;
             border-radius: 50%;
             width: 10px;
             height: 10px;
             display: inline-block;
             margin-#{$end-direction}: 6px;
-
             &.yellow {
-                background-color: #ffc261;
+                background: #ffc261;
             }
-
             &.green {
-                background-color: #39b54a;
+                background: #39b54a;
             }
         }
     }
@@ -32,11 +28,9 @@
 
 .invite-box {
     max-width: 600px;
-
     @include media-breakpoint-down(md) {
         max-width: 500px;
     }
-
     margin: auto;
 }
 
@@ -44,16 +38,13 @@
     //max-width: 80%;
     margin: 1rem auto;
     text-align: center;
-
-    >img {
+    > img {
         max-width: 70%;
     }
-
     h2 {
         margin: 0;
         font-size: 1.4rem;
     }
-
     p {
         color: $txt-gray;
         font-size: 0.8rem;
@@ -68,10 +59,8 @@
     flex-wrap: wrap;
     // grid-gap: 0.4rem;
     justify-content: center;
-
     li {
         margin: 10px;
-
         a {
             padding: 7px;
             width: 34px;
@@ -86,116 +75,99 @@
             background-color: $bg-white;
             color: $txt-gray;
             transition: 0.4s all ease-in-out;
-
             //min-height: 50px;
             .icon {
                 // margin-#{$end-direction}: 5px;
                 color: currentColor;
-
                 img {
                     max-width: 26px;
                     width: 100%;
                     opacity: 0.5;
                 }
-
                 svg {
                     width: 18px;
                     height: 18px;
                     fill: currentColor;
                 }
             }
-
             &:hover {
-                background-color: $brand-color;
+                background: $brand-color;
                 color: $brand-color-inverse;
                 border-color: $brand-color;
             }
         }
-
         .share-network-facebook {
             &:hover {
                 background-color: #3b5998;
                 border-color: #3b5998;
             }
         }
-
         .share-network-twitter {
             &:hover {
                 background-color: #00acee;
                 border-color: #00acee;
             }
         }
-
         .share-network-pinterest {
             &:hover {
                 background-color: #e60023;
                 border-color: #e60023;
             }
         }
-
         .share-network-email {
             &:hover {
                 background-color: #d44638;
                 border-color: #d44638;
             }
         }
-
         .share-network-linkedin {
             &:hover {
                 background-color: #0e76a8;
                 border-color: #0e76a8;
             }
         }
-
         .share-network-reddit {
             &:hover {
                 background-color: #000;
                 border-color: #000;
             }
         }
-
         .share-network-tumblr {
             &:hover {
                 background-color: #34526f;
                 border-color: #34526f;
             }
         }
-
         .share-network-digg {
             &:hover {
                 background-color: #005be2;
                 border-color: #005be2;
             }
         }
-
         .share-network-whatsapp {
             &:hover {
                 background-color: #075e54;
                 border-color: #075e54;
             }
         }
-
         .share-network-weibo {
             &:hover {
                 background-color: #df2029;
                 border-color: #df2029;
             }
         }
-
         .share-network-wechat {
             &:hover {
                 background-color: #7bb32e;
                 border-color: #7bb32e;
             }
         }
-
         .share-network-skype {
             &:hover {
                 background-color: #00aff0;
                 border-color: #00aff0;
             }
         }
-
         .share-network-telegram {
             &:hover {
                 background-color: #0088cc;
@@ -207,23 +179,18 @@
 
 .form--fly {
     position: relative;
-
     .form-group {
         position: relative;
-
         input[type="text"] {
             border-radius: 25px;
         }
     }
-
     input[type="text"] {
         padding-#{$end-direction}: 3rem;
     }
-
     input[type="tel"] {
         border: 0;
     }
-
     .btn-fly {
         position: absolute;
         #{$end-direction}: 5px;
@@ -241,34 +208,28 @@
         z-index: 3;
         top: auto;
         bottom: 5px;
-
         .svg {
             width: 16px;
             height: 16px;
             fill: currentColor;
         }
-
         &:hover {
             box-shadow: none;
         }
-
         &[disabled],
         &.disabled {
             opacity: 0.25;
             filter: grayscale(1);
         }
     }
-
     .tagify {
         border: 0;
         border-bottom: $border;
         padding-#{$end-direction}: 50px;
         max-width: 600px;
-
         &--focus {
             border-color: $brand-color !important;
         }
-
         &__input {
             min-height: 22px;
         }
@@ -277,12 +238,10 @@
 
 .form--inline {
     display: flex;
-
     .form-group {
         margin-#{$end-direction}: 10px;
         flex: 1;
     }
-
     // .btn-fly {
     //     #{$end-direction}: 10px;
     // }

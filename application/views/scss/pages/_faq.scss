@@ -36,7 +36,7 @@
 div.faqanswer {
     margin: 0;
     line-height: 1.8em;
-    border-radius: $card-radius;
+    border-radius: $common-radius;
     /*margin-#{$start-direction}: 3rem;
 	border: $border;*/
     display: none;
@@ -67,7 +67,7 @@ div.faqanswer {
         z-index: 0;
         content: "";
         opacity: 0.6;
-        background-color: #232526;
+        background: #232526;
         /* fallback for old browsers */
         /* Chrome 10-25, Safari 5.1-6 */
         background: -webkit-gradient(linear, left top, right top, from(#414345), to(#232526));
@@ -95,7 +95,7 @@ div.faqanswer {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    grid-gap: 10px;
+    grid-gap: 0.5rem;
 
     a {
         border: $border;
@@ -119,7 +119,7 @@ div.faqanswer {
         }
 
         &.is--active {
-            background-color: $brand-color;
+            background: $brand-color;
             color: $brand-color-inverse;
             border-color: $brand-color;
         }
@@ -132,7 +132,7 @@ div.faqanswer {
     margin-bottom: 20px;
 
     &:hover {
-        background-color: #ededed;
+        background: #ededed;
     }
 
     .category-q {

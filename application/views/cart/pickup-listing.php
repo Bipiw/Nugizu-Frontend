@@ -187,7 +187,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                         <div class="product-profile">
                             <div class="product-profile-data">
                                 <div class="item__category">
-                                    <a class="stores-link"
+                                    <a class="link-brand"
                                         href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
                                         <span
                                             class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'], true); ?></span>
@@ -365,7 +365,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                             <div class="product-profile">
                                 <div class="product-profile-data">
                                     <div class="item__category">
-                                        <a class="stores-link"
+                                        <a class="link-brand"
                                             href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
                                             <span
                                                 class="text--dark"><?php echo CommonHelper::renderHtml($product['shop_name'], true); ?></span>

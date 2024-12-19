@@ -98,6 +98,7 @@ trait SellerProducts
                 'selprod_hide_price',
                 'selprod_threshold_stock_level',
                 'selprod_product_id',
+                'product_identifier',
                 'selprod_active',
                 'selprod_available_from',
                 'IFNULL(product_name, product_identifier) as product_name',
@@ -586,7 +587,7 @@ trait SellerProducts
             $keywordSlug = $keywordSlug . '-' . $shopData['shop_name'];
             $post['selprod_url_keyword'] = strtolower(CommonHelper::createSlug($keywordSlug));
         }
-
+        $post['selprod_active'] = FatApp::getPostedData('selprod_active', FatUtility::VAR_INT, 0);
         $data_to_be_save = $post;
         $sellerProdObj = new SellerProduct($selprod_id);
         $sellerProdObj->assignValues($data_to_be_save);

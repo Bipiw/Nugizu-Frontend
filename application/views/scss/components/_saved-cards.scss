@@ -4,7 +4,7 @@
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 
     >li {
-        border-radius: $card-radius;
+        border-radius: $common-radius;
         border: $border;
         background-color: #fff;
         padding: 1rem;

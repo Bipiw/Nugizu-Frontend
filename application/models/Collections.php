@@ -90,7 +90,7 @@ class Collections extends MyAppModel
     public const LIMIT_CATEGORY_LAYOUT4 = 4;
     public const LIMIT_CATEGORY_LAYOUT5 = 5;
     public const LIMIT_CATEGORY_LAYOUT6 = 4;
-    public const LIMIT_CATEGORY_LAYOUT7 = 20;
+    public const LIMIT_CATEGORY_LAYOUT7 = 15;
     public const LIMIT_SHOP_LAYOUT1 = 4;
     public const LIMIT_SHOP_LAYOUT2 = 3;
     public const LIMIT_BRAND_LAYOUT1 = 5;
@@ -390,11 +390,11 @@ class Collections extends MyAppModel
                 self::TYPE_FAQ_LAYOUT1 => Labels::getLabel('LBL_FAQ', $langId),
             ],
             /* self::COLLECTION_TYPE_FAQ_CATEGORY => [
-                        self::TYPE_FAQ_CATEGORY_LAYOUT1 => Labels::getLabel('LBL_FAQ_CATEGORY', $langId),
-                    ], 
-                    self::COLLECTION_TYPE_REVIEWS => [
-                        self::TYPE_PENDING_REVIEWS1 => Labels::getLabel('LBL_PENDING_REVIEWS1', $langId),
-                    ]*/
+                            self::TYPE_FAQ_CATEGORY_LAYOUT1 => Labels::getLabel('LBL_FAQ_CATEGORY', $langId),
+                        ], 
+                        self::COLLECTION_TYPE_REVIEWS => [
+                            self::TYPE_PENDING_REVIEWS1 => Labels::getLabel('LBL_PENDING_REVIEWS1', $langId),
+                        ]*/
             self::COLLECTION_TYPE_CONTENT_BLOCK => [
                 self::TYPE_CONTENT_BLOCK_LAYOUT1 => Labels::getLabel('LBL_Content_Block1', $langId),
                 self::TYPE_CONTENT_BLOCK_LAYOUT2 => Labels::getLabel('LBL_Content_Block2', $langId)
@@ -1130,7 +1130,7 @@ class Collections extends MyAppModel
         $range = [];
         switch ($layoutType) {
             case self::TYPE_CATEGORY_LAYOUT8:
-                $range = range(4, 6);
+                $range = [4, 6];
                 break;
             case self::TYPE_SHOP_LAYOUT1:
                 $range = [4, 5, 6];
@@ -1155,5 +1155,78 @@ class Collections extends MyAppModel
     {
         $arr = self::displayRecordsCount($layoutType);
         return min($arr) . '-' . max($arr);
+    }
+
+    public static function getLayoutLimit($collection_layout_type)
+    {
+        $limit = 0;
+        switch ($collection_layout_type) {
+            case self::TYPE_PRODUCT_LAYOUT1:
+                $limit = self::LIMIT_PRODUCT_LAYOUT1;
+                break;
+            case self::TYPE_PRODUCT_LAYOUT2:
+                $limit = self::LIMIT_PRODUCT_LAYOUT2;
+                break;
+            case self::TYPE_PRODUCT_LAYOUT3:
+                $limit = self::LIMIT_PRODUCT_LAYOUT3;
+                break;
+            case self::TYPE_PRODUCT_LAYOUT4:
+                $limit = self::LIMIT_PRODUCT_LAYOUT4;
+                break;
+            case self::TYPE_PRODUCT_LAYOUT6:
+                $limit = self::LIMIT_PRODUCT_LAYOUT6;
+                break;
+            case self::TYPE_PRODUCT_LAYOUT7:
+                $limit = self::LIMIT_PRODUCT_LAYOUT7;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT1:
+                $limit = self::LIMIT_CATEGORY_LAYOUT1;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT2:
+                $limit = self::LIMIT_CATEGORY_LAYOUT2;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT3:
+                $limit = self::LIMIT_CATEGORY_LAYOUT3;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT4:
+                $limit = self::LIMIT_CATEGORY_LAYOUT4;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT5:
+                $limit = self::LIMIT_CATEGORY_LAYOUT5;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT6:
+            case self::TYPE_CATEGORY_LAYOUT9:
+                $limit = self::LIMIT_CATEGORY_LAYOUT6;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT7:
+                $limit = self::LIMIT_CATEGORY_LAYOUT7;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT10:
+            case self::TYPE_CATEGORY_LAYOUT11:
+                $limit = 4;
+                break;
+            case self::TYPE_CATEGORY_LAYOUT12:
+                $limit = 6;
+                break;
+            case self::TYPE_SHOP_LAYOUT1:
+                $limit = self::LIMIT_SHOP_LAYOUT1;
+                break;
+            case self::TYPE_SHOP_LAYOUT2:
+                $limit = self::LIMIT_SHOP_LAYOUT2;
+                break;
+            case self::TYPE_BRAND_LAYOUT1:
+                $limit = self::LIMIT_BRAND_LAYOUT1;
+                break;
+            case self::TYPE_BRAND_LAYOUT2:
+                $limit = self::LIMIT_BRAND_LAYOUT2;
+                break;
+            case self::TYPE_BRAND_LAYOUT3:
+                $limit = self::LIMIT_BRAND_LAYOUT3;
+                break;
+            case self::TYPE_BLOG_LAYOUT1:
+                $limit = self::LIMIT_BLOG_LAYOUT1;
+                break;
+        }
+        return $limit;
     }
 }

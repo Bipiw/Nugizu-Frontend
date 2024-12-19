@@ -124,9 +124,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
       @include bg-black;
     }
   }
-  &-gray {
-    background-color: $bg-gray;
-  }
+
   &-outline-gray {
     background-color: transparent;
     border-color: $border-color;
@@ -145,6 +143,13 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   &-wide {
     padding-left: 2rem !important;
     padding-right: 2rem !important;
+  }
+  &-dropdown {
+    padding-#{$end-direction}: 3rem;
+
+    .dropdown-toggle-custom-arrow {
+      #{$end-direction}: 1rem;
+    }
   }
 
   &-sm {

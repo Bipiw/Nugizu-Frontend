@@ -1,168 +1,168 @@
 .file__upload {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: $txt-gray;
-  border: $border;
-  border-radius: $card-radius;
-  padding: 0.45rem 1rem;
-
-  //margin: .875rem 0;
-  font-size: 0.8rem;
-
-  &:hover,
-  &:focus,
-  &:active {
-    cursor: pointer;
-    color: $primary-color;
-  }
-
-  input[type="file"] {
-    position: absolute;
-    border: none;
-    opacity: 0;
-    padding: 0;
-    cursor: pointer;
-  }
-
-  span {
-    font-size: 0.875rem;
-    color: currentColor;
-
-    svg {
-      fill: currentColor;
-    }
-
-    &.upload-icon {
-      width: 1.5rem;
-      height: 1.5rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-#{$end-direction}: 0.25rem;
-    }
-  }
-}
-
-.uploaded-media {
-  margin-top: 1rem;
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-
-    li {
-      position: relative;
-    }
-  }
-
-  .uploaded-file {
-    display: flex;
-    align-items: center;
-    //width: 100px;
-    //height: 80px;
-    border: $border;
-    border-radius: $card-radius;
-    padding: 5px;
     position: relative;
-    background-color: #fff;
-  }
+    display: inline-flex;
+    align-items: center;
+    color: $txt-gray;
+    border: $border;
+    border-radius: $common-radius;
+    padding: 0.45rem 1rem;
 
-  .uploaded-file__thumb {
-    aspect-ratio: 1/1;
+    //margin: .875rem 0;
+    font-size: 0.8rem;
 
-    img {
-      width: 50px;
-      height: 50px;
-      max-width: none;
-      object-fit: cover;
+    &:hover,
+    &:focus,
+    &:active {
+        cursor: pointer;
+        color: $primary-color;
     }
-  }
 
-  .file-remove {
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0;
-  }
+    input[type="file"] {
+        position: absolute;
+        border: none;
+        opacity: 0;
+        padding: 0;
+        cursor: pointer;
+    }
 
-  .close-layer {
-    box-shadow: $shadow1;
-    background-color: #fff;
-    border-radius: 50%;
-    right: -10px;
-    top: -10px;
-  }
-}
+    span {
+        font-size: 0.875rem;
+        color: currentColor;
 
-.all-review-media {
-  padding-top: 0;
-  margin-top: 2rem;
-
-  .review-media-list {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 -0.35rem;
-
-    li {
-      margin: 0 0.35rem 1rem 0.35rem;
-      flex: 0 0 60px;
-      max-width: 60px;
-      position: relative;
-      z-index: 0;
-      border: none;
-
-      .review-media {
-        display: block;
-        position: relative;
-        border: $border;
-        width: 60px;
-        height: 60px;
-
-        &:after {
-          content: "";
-          display: block;
-          padding-bottom: 100%;
-          background-color: #f0f0f0;
+        svg {
+            fill: currentColor;
         }
 
-        img,
-        video,
-        iframe {
-          position: absolute;
-          left: 0;
-          top: 0;
-          bottom: 0;
-          right: 0;
-          margin: auto;
-        }
-
-        iframe {
-          width: 100%;
-          height: 100%;
-        }
-      }
-
-      &.more-media {
-        .review-media {
-          &:before {
-            content: attr(data-count);
-            position: absolute;
-            z-index: 2;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            right: 0;
-            background-color: rgba(0, 0, 0, 0.5);
-            color: #fff;
+        &.upload-icon {
+            width: 1.5rem;
+            height: 1.5rem;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-weight: $font-weight-boldest;
-            font-size: 1.125rem;
-          }
+            margin-#{$end-direction}: 0.25rem;
         }
-      }
     }
-  }
+}
+
+.uploaded-media {
+    margin-top: 1rem;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        li {
+            position: relative;
+        }
+    }
+
+    .uploaded-file {
+        display: flex;
+        align-items: center;
+        //width: 100px;
+        //height: 80px;
+        border: $border;
+        border-radius: $common-radius;
+        padding: 5px;
+        position: relative;
+        background-color: #fff;
+    }
+
+    .uploaded-file__thumb {
+        aspect-ratio: 1/1;
+
+        img {
+            width: 50px;
+            height: 50px;
+            max-width: none;
+            object-fit: cover;
+        }
+    }
+
+    .file-remove {
+        position: absolute;
+        top: 0;
+        #{$end-direction}: 0;
+    }
+
+    .close-layer {
+        box-shadow: $shadow1;
+        background-color: #fff;
+        border-radius: 50%;
+        right: -10px;
+        top: -10px;
+    }
+}
+
+.all-review-media {
+    padding-top: 0;
+    margin-top: 2rem;
+
+    .review-media-list {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -0.35rem;
+
+        li {
+            margin: 0 0.35rem 1rem 0.35rem;
+            flex: 0 0 60px;
+            max-width: 60px;
+            position: relative;
+            z-index: 0;
+            border: none;
+
+            .review-media {
+                display: block;
+                position: relative;
+                border: $border;
+                width: 60px;
+                height: 60px;
+
+                &:after {
+                    content: "";
+                    display: block;
+                    padding-bottom: 100%;
+                    background-color: #f0f0f0;
+                }
+
+                img,
+                video,
+                iframe {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    bottom: 0;
+                    right: 0;
+                    margin: auto;
+                }
+
+                iframe {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            &.more-media {
+                .review-media {
+                    &:before {
+                        content: attr(data-count);
+                        position: absolute;
+                        z-index: 2;
+                        left: 0;
+                        top: 0;
+                        bottom: 0;
+                        right: 0;
+                        background-color: rgba(0, 0, 0, 0.5);
+                        color: #fff;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        font-weight: $font-weight-boldest;
+                        font-size: 1.125rem;
+                    }
+                }
+            }
+        }
+    }
 }

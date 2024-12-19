@@ -145,9 +145,9 @@ mark,
 }
 
 .not-allowed {
-	background-color: #ededed;
-	color: #888;
-	cursor: not-allowed !important;
+  background: #ededed;
+  color: #888;
+  cursor: not-allowed !important;
 }
 
 .formActions-css {
@@ -183,7 +183,7 @@ mark,
 .list-inline {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.5rem;
 }
 
 .focused-div {
@@ -202,6 +202,7 @@ mark,
   margin: auto;
   color: var(--body-color);
   height: 100%;
+
   .cards-message-icon {
     display: flex;
     align-items: center;
@@ -221,13 +222,13 @@ mark,
 }
 
 .info-message {
-	background-color: #f9edbe;
-	border: 1px solid #f0c36d;
-	color: #6c6c6c;
-	font-size: 0.85em;
-	line-height: 1.2;
-	border-radius: $card-radius;
-	padding: 0.8rem;
+  background: #f9edbe;
+  border: 1px solid #f0c36d;
+  color: #6c6c6c;
+  font-size: 0.85em;
+  line-height: 1.2;
+  border-radius: $common-radius;
+  padding: 0.8rem;
 }
 
 .docs-buttons {
@@ -298,13 +299,13 @@ mark,
     transform: rotate(-45deg);
   }
 
-	&--white {
+  &--white {
 
-		&:before,
-		&:after {
-			background-color: #fff;
-		}
-	}
+    &:before,
+    &:after {
+      background-color: #fff;
+    }
+  }
 
   &-sm {
     width: 20px;
@@ -326,7 +327,8 @@ mark,
   align-items: center;
   justify-content: center;
   flex-flow: row wrap;
-  gap: 10px;
+  gap: 0.5rem;
+
   li {
     a {
       @include bg-gray;
@@ -336,6 +338,7 @@ mark,
       font-size: 0.75rem;
       font-weight: $font-weight-bold;
       display: block;
+
       &:hover,
       &:focus,
       &:active {
@@ -399,9 +402,11 @@ mark,
     display: flex;
     align-items: center;
     justify-content: center;
+
     @include media-breakpoint-up(lg) {
       //border: $border-black;
     }
+
     &-prev span {
       display: inline-block;
       border-#{$end-direction}: 2px solid currentColor;
@@ -426,8 +431,8 @@ mark,
       background-color: #000;
       color: #fff;
       box-shadow: none;
-      span {
-      }
+
+      span {}
     }
   }
 }
@@ -462,12 +467,10 @@ mark,
 }
 
 .skeleton {
-  background: linear-gradient(
-      to right,
+  background: linear-gradient(to right,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 80%
-    ),
+      rgba(255, 255, 255, 0) 80%),
     lightgray;
   border-radius: 2px;
   height: 10px;
@@ -483,12 +486,10 @@ mark,
     top: 0;
     height: 100%;
     width: 150px;
-    background: linear-gradient(
-      to right,
-      transparent 0%,
-      #e8e8e8 50%,
-      transparent 100%
-    );
+    background: linear-gradient(to right,
+        transparent 0%,
+        #e8e8e8 50%,
+        transparent 100%);
     animation: load 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 }
@@ -518,7 +519,7 @@ mark,
 .badges-list {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.5rem;
   margin-top: 5px;
 
   &-img {
@@ -541,7 +542,7 @@ mark,
   .btn-dropdown {
     border-radius: $input-border-radius;
     width: 100%;
-    gap: 10px;
+    gap: 0.5rem;
     padding-#{$start-direction}: 1rem;
   }
 
@@ -564,4 +565,55 @@ mark,
 /* Dev */
 .z-index-9999 {
   z-index: 9999 !important;
+}
+
+
+//uploaded-list
+.uploaded-list {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  margin-top: 1rem;
+
+  &-inline {
+    flex-flow: row wrap;
+  }
+
+  &-item {
+    border: $border;
+    border-radius: $input-border-radius;
+    display: flex !important;
+    gap: 1rem;
+    //align-items: center;
+    padding: 0.5rem;
+    margin: 0;
+
+    .media {
+      width: 50px;
+      height: 50px;
+      position: relative;
+
+      img {
+        border-radius: $input-border-radius;
+        position: absolute;
+        top: 0;
+        #{$end-direction}: 0;
+        bottom: 0;
+        #{$start-direction}: 0;
+        object-fit: cover;
+      }
+    }
+
+    .title {
+      flex: 1;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $txt-gray;
+      @include truncate(100%);
+    }
+
+    .btn-close {
+      margin-#{$start-direction}: auto;
+    }
+  }
 }

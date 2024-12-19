@@ -30,11 +30,6 @@
     top: calc(#{$header-height} + 30px);
     display: flex;
     flex-direction: column;
-
-    .badges-wrap {
-      #{$start-direction}: auto;
-      #{$end-direction}: 0;
-    }
   }
 }
 
@@ -230,6 +225,7 @@ $sharing-height: 50px;
 
     &.active,
     &:hover {
+
       // @include bg-brand;
       .svg {
         fill: $brand-color;
@@ -241,7 +237,7 @@ $sharing-height: 50px;
     flex: 1;
     display: flex;
     justify-content: center;
-    //grid-gap: 10px;
+    //grid-gap: 0.5rem;
     border: $border;
     border-radius: $common-radius;
     background-color: transparent;
@@ -334,7 +330,7 @@ $sharing-height: 50px;
     padding: 1rem 1.5rem;
     border-bottom: $border;
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
     justify-content: space-between;
     position: relative;
 
@@ -342,9 +338,12 @@ $sharing-height: 50px;
       border-bottom: none;
     }
   }
+
   .product-profile {
+    margin: 0;
     gap: 0.5rem;
   }
+
   .title {
     font-size: 0.875rem;
     font-weight: $font-weight-bold;
@@ -357,7 +356,9 @@ $sharing-height: 50px;
     color: $txt-body;
     font-weight: $font-weight-normal;
   }
+
   $checkbox-size: 1.5rem;
+
   .checkbox {
     input {
       height: $checkbox-size !important;
@@ -402,6 +403,7 @@ $sharing-height: 50px;
     }
 
     &:not(.collapsed) {
+
       //color: $secondary-color;
       .plus {
         transform: rotate(227deg);
@@ -416,7 +418,14 @@ $sharing-height: 50px;
 }
 
 .specification-group {
-  margin: 3rem 0;
+
+  &+& {
+    margin: 3rem 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   h6 {
     margin-bottom: 0;
@@ -429,9 +438,7 @@ $sharing-height: 50px;
     color: $txt-gray;
   }
 
-  & + & {
-    margin: 3rem 0;
-  }
+
 }
 
 .list-specification {
@@ -466,8 +473,7 @@ $sharing-height: 50px;
       text-align: #{$start-direction};
     }
 
-    .value {
-    }
+    .value {}
   }
 }
 
@@ -533,7 +539,7 @@ $sharing-height: 50px;
   align-items: center;
 
   .owner_logo {
-    background: #fff;
+    background-color: #fff;
     border-radius: 50%;
     overflow: hidden;
     width: 70px;
@@ -611,8 +617,8 @@ $sharing-height: 50px;
   border: $border;
   border-radius: $common-radius;
 
-  > ul {
-    > li {
+  >ul {
+    >li {
       border-bottom: $border;
       padding-bottom: 10px;
       margin-bottom: 10px;
@@ -627,7 +633,7 @@ $sharing-height: 50px;
 }
 
 .reviews-list {
-  background: #fff;
+  background-color: #fff;
   border-radius: $common-radius;
   border: $border;
 
@@ -652,7 +658,7 @@ $sharing-height: 50px;
     }
   }
 
-  > li {
+  >li {
     border-bottom: $border;
     padding: 1rem 1.5rem;
 
@@ -760,7 +766,7 @@ $sharing-height: 50px;
     }
   }
 
-  > a {
+  >a {
     border-radius: $radius2;
     padding: 5px 14px;
     font-weight: $font-weight-bold;
@@ -768,7 +774,7 @@ $sharing-height: 50px;
     color: #fff !important;
     text-transform: uppercase;
     white-space: nowrap;
-    background: #000;
+    background-color: #000;
     display: flex;
     align-items: center;
 
@@ -841,7 +847,7 @@ $sharing-height: 50px;
       }
 
       &__bar {
-        background-color: #ddd;
+        background: #ddd;
         height: 6px;
         flex: 1;
         display: flex;
@@ -849,7 +855,7 @@ $sharing-height: 50px;
         margin: 0 1rem;
 
         .progress__fill {
-          background-color: #616161;
+          background: #616161;
         }
       }
     }
@@ -857,7 +863,7 @@ $sharing-height: 50px;
 }
 
 .certified-bar {
-  background-color: $bg-gray;
+  background: $bg-gray;
   border-top: $border;
 
   ul {
@@ -918,7 +924,7 @@ $sharing-height: 50px;
 }
 
 .video-wrapper {
-  background-color: $bg-placeholder;
+  background: $bg-placeholder;
   @include placeholder;
   @include responsive-ratio(16, 9);
   position: relative;

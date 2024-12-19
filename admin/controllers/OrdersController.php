@@ -547,7 +547,7 @@ class OrdersController extends ListingBaseController
             LibHelper::exitWithError($db->getError(), true);
         }
 
-        $orderObj = new Orders($orderDetail['order_id']);
+       /*  $orderObj = new Orders($orderDetail['order_id']);
         $addresses = $orderObj->getOrderAddresses($orderDetail['order_id']);
         $orderDetail['billingAddress'] = $addresses[Orders::BILLING_ADDRESS_TYPE];
         $orderDetail['shippingAddress'] = (!empty($addresses[Orders::SHIPPING_ADDRESS_TYPE])) ? $addresses[Orders::SHIPPING_ADDRESS_TYPE] : $addresses[Orders::BILLING_ADDRESS_TYPE];
@@ -560,7 +560,7 @@ class OrdersController extends ListingBaseController
         $shopSrch->doNotCalculateRecords();
         $shopSrch->setPageSize(1);
         $rs = $shopSrch->getResultSet();
-        $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs);
+        $orderDetail['shopDetail'] = FatApp::getDb()->fetch($rs); */
 
         $deliveryShopId = (0 < $shipBySellerID) ? $orderDetail['op_shop_id'] : 0;
         $shippingUserFeeArr = ShippingCompanyUsersFee::getValueArr($optsu_user_id, $deliveryShopId);

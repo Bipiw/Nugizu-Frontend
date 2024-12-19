@@ -13,6 +13,7 @@ $btn->addFieldTagAttribute('class', "btn-apply");
         <?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?>
     </h5>
 </div>
+
 <div class="modal-body form-edit">
     <div class="form-edit-body loaderContainerJs">
         <?php

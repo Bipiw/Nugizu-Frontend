@@ -859,7 +859,7 @@ right: 1px;
 .ui-slider .ui-slider-handle {
     border-radius: 100%;
     border: none !important;
-    background-color: #c4c8cc !important;
+    background: #c4c8cc !important;
     position: absolute;
     z-index: 2;
     width: 1.2em;
@@ -871,7 +871,7 @@ right: 1px;
 
 .ui-slider .ui-slider-range {
     border: none !important;
-    background-color: #0064ca !important;
+    background: #0064ca !important;
     position: absolute;
     z-index: 1;
     font-size: 0.7em;
@@ -889,7 +889,7 @@ right: 1px;
 }
 
 .ui-slider-horizontal {
-    background-color: #e9e9e9 !important;
+    background: #e9e9e9 !important;
     height: 6px;
 }
 
@@ -1076,7 +1076,7 @@ body .ui-tooltip {
 
 .ui-widget-content {
     border: 1px solid #dddddd;
-    background-color: #ffffff;
+    background: #ffffff;
     color: #333333;
 }
 
@@ -1086,7 +1086,7 @@ body .ui-tooltip {
 
 .ui-widget-header {
     border: 1px solid #dddddd;
-    background-color: #e9e9e9;
+    background: #e9e9e9;
     color: #333333;
     font-weight: bold;
 }
@@ -1109,7 +1109,7 @@ works properly when clicked or hovered */
 html .ui-button.ui-state-disabled:hover,
 html .ui-button.ui-state-disabled:active {
     border: 1px solid #c5c5c5;
-    background-color: #f6f6f6;
+    background: #f6f6f6;
     font-weight: normal;
     color: #454545;
 }
@@ -1134,7 +1134,7 @@ a:visited.ui-button,
 .ui-button:hover,
 .ui-button:focus {
     border: 1px solid #cccccc;
-    background-color: #ededed;
+    background: #ededed;
     font-weight: normal;
     color: #2b2b2b;
 }
@@ -1165,7 +1165,7 @@ a.ui-button:active,
 .ui-button:active,
 .ui-button.ui-state-active:hover {
     border: 1px solid #003eff;
-    background-color: #007fff;
+    background: #007fff;
     font-weight: normal;
     color: #ffffff;
 }
@@ -1190,13 +1190,13 @@ a.ui-button:active,
 .ui-widget-content .ui-state-highlight,
 .ui-widget-header .ui-state-highlight {
     border: 1px solid #dad55e;
-    background-color: #fffa90;
+    background: #fffa90;
     color: #777620;
 }
 
 .ui-state-checked {
     border: 1px solid #dad55e;
-    background-color: #fffa90;
+    background: #fffa90;
 }
 
 .ui-state-highlight a,
@@ -1209,7 +1209,7 @@ a.ui-button:active,
 .ui-widget-content .ui-state-error,
 .ui-widget-header .ui-state-error {
     border: 1px solid #f1a899;
-    background-color: #fddfdf;
+    background: #fddfdf;
     color: #5f3f3f;
 }
 
@@ -2040,7 +2040,7 @@ a.ui-button:active,
 /* Overlays */
 
 .ui-widget-overlay {
-    background-color: #aaaaaa;
+    background: #aaaaaa;
     opacity: 0.3;
     filter: Alpha(Opacity=30);
     /* support: IE8 */
@@ -2109,7 +2109,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-current-day {
-    background-color: #333;
+    background: #333;
     color: #fff;
 }
 
@@ -2118,7 +2118,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today {
-    background-color: $brand-color;
+    background: $brand-color;
     color: $brand-color-inverse;
     font-weight: 600;
 }
@@ -2127,7 +2127,7 @@ a.ui-button:active,
     color: inherit;
 }
 
-/*.ui-datepicker td.ui-datepicker-current-day:before{position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background-color: #54d1f1;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
+/*.ui-datepicker td.ui-datepicker-current-day:before{position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background: #54d1f1;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
 
 .ui-datepicker td {
     position: relative;
@@ -2161,8 +2161,8 @@ a.ui-button:active,
     display: none;
 }
 
-/*.ui-datepicker td.ui-datepicker-today {background-color: #333;}
-.ui-datepicker td.ui-datepicker-today:before {position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background-color: #333;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
+/*.ui-datepicker td.ui-datepicker-today {background: #333;}
+.ui-datepicker td.ui-datepicker-today:before {position: absolute;left: -4px; top: -4px; right: -4px;bottom: -4px;content: "";background: #333;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/
 
 /*.ui-datepicker td.ui-datepicker-today a{color:$brand-color;font-weight: 600;background:#EEE;}*/
 
