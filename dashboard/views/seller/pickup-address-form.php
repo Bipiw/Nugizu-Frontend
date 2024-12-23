@@ -152,7 +152,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                 </ul>
                                             </td>
                                         </tr>
-                                        <?php $row++;
+                                    <?php $row++;
                                     }
                                 } else {
                                     $fromFld = $frm->getField('tslot_from_time[' . $i . '][]');
@@ -199,7 +199,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                             </ul>
                                         </td>
                                     </tr>
-                                    <?php
+                            <?php
                                     $row++;
                                 }
                             }
@@ -217,16 +217,16 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
 
 <script language="javascript">
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
-    $(document).ready(function () {
+    $(document).ready(function() {
         getCountryStates($("#addr_country_id").val(), <?php echo ($stateId) ? $stateId : 0; ?>, '#addr_state_id');
 
-        $(document).on("click", ".btn-remove-row-js", function () {
+        $(document).on("click", ".btn-remove-row-js", function() {
             var day = $(this).data('day');
             $(this).closest('.rows').remove();
             $('.jsDay-' + day + ':last').find('.addRowBtn' + day + '-js').removeClass('d-none');
         })
 
-        addRow = function (day) {
+        addRow = function(day) {
             var fromTimeHtml = $(".js-slot-from-" + day).parent().html();
             var toTimeHtml = $(".js-slot-to-" + day).parent().html();
             var count = $(".js-slot-individual .rows").length;
@@ -240,7 +240,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             rowHtml += '<li class="d-none addRowBtn' + day +
                 '-js"><a href="javascript:void(0)" onclick="addRow(' + day +
                 ')" class=""><svg class="svg" width="18" height="18"><use xlink:href="' + siteConstants
-                    .webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
+                .webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
             rowHtml += '<li class="btn-remove-row-js" data-day=' + day +
                 '><a href="javascript:void(0)" > <svg class="svg" width="18" height="18"> <use xlink:href="' +
                 siteConstants.webroot + 'images/retina/sprite-actions.svg#delete"> </use></svg></a></li>';
@@ -257,7 +257,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
 
             $(".jsDay-" + day).last().after(rowHtml);
             $('.row-' + count + " select").val('').attr('data-row', count);
-            $('.row-' + count + " select").find("option").each(function () {
+            $('.row-' + count + " select").find("option").each(function() {
                 var toVal = $(this).val();
                 if (toVal != '' && toVal <= toTime) {
                     $(this).addClass('d-none');
@@ -266,7 +266,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             });
         }
 
-        displayFields = function (day, ele) {
+        displayFields = function(day, ele) {
             if ($(ele).prop("checked") == true) {
                 $(".js-slot-from-" + day).removeAttr('disabled');
                 $(".js-slot-to-" + day).removeAttr('disabled');
@@ -279,7 +279,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             }
         }
 
-        displayAddRowValues = function (day, ele) {
+        displayAddRowValues = function(day, ele) {
             var index = $(ele).data('row');
             var rowElement = ".js-slot-individual .row-" + index;
             var frmElement = rowElement + " .js-slot-from-" + day;
@@ -294,12 +294,12 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 $(nextFrmElement + " option").prop('disabled', false);
                 var nxtFrmSelectedVal = $(nextFrmElement + ' option:selected').val();
                 if (nxtFrmSelectedVal <= toTime) {
-                    $(".js-slot-from-" + day).each(function () {
+                    $(".js-slot-from-" + day).each(function() {
                         if (index < $(this).data('row') && $(this).val() <= toTime) {
                             var nxtRow = $(this).data('row');
                             $(this).val("");
                             $(".js-slot-individual .row-" + nxtRow + " .js-slot-to-" + day).val("");
-                            $("option", this).each(function () {
+                            $("option", this).each(function() {
                                 var optVal = $(this).val();
                                 if (optVal != '' && optVal <= toTime) {
                                     $(this).addClass('d-none');
@@ -309,7 +309,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                         }
                     });
                 }
-                $(nextFrmElement + " option").each(function () {
+                $(nextFrmElement + " option").each(function() {
                     var nxtFrmVal = $(this).val();
                     if (nxtFrmVal != '' && nxtFrmVal <= toTime) {
                         $(this).addClass('d-none');
@@ -332,13 +332,9 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             }
 
             $(toElement + " option").removeClass('d-none');
-<<<<<<< HEAD
-            $(toElement + " option").each(function () {
-=======
             $(toElement + " option").prop('disabled', false);
-            
+
             $(toElement + " option").each(function() {
->>>>>>> task-120303-global-rfq-base
                 var toVal = $(this).val();
                 if (toVal != '' && toVal <= fromTime) {
                     $(this).addClass('d-none');
@@ -356,7 +352,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             }
         }
 
-        displaySlotTimings = function (ele) {
+        displaySlotTimings = function(ele) {
             var selectedVal = $(ele).val();
             var sundaySelector = '.js-slot-individual .jsDay-' + DAY_SUNDAY;
             if (selectedVal == 2) {

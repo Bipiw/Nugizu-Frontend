@@ -84,11 +84,7 @@ foreach ($attachments as $sn => $row) {
                 $dvElem = $td->appendElement('div', array('class' => 'actions-downloads'));
                 $ul = new HtmlElement("ul", array("class" => "actions"));
                 if (0 < $row['prev_afile_id']) {
-<<<<<<< HEAD
-                    $dvElem->appendElement('div', array('class' => 'file-name'), $row[$key], true);
-=======
                     $dvElem->appendElement('div', array('class' => 'text-breakxx'), $row[$key], true);
->>>>>>> task-120303-global-rfq-base
 
                     $li = $ul->appendElement('li', ['data-bs-toggle' => 'tooltip', 'data-placement' => 'top']);
                     $li->appendElement(
@@ -122,11 +118,7 @@ foreach ($attachments as $sn => $row) {
                         );
                     }
                 } else {
-<<<<<<< HEAD
-                    $dvElem->appendElement('div', array('class' => 'text-break'), Labels::getLabel('LBL_NA', $siteLangId), true);
-=======
                     $dvElem->appendElement('div', array('class' => 'text-breakxx'), Labels::getLabel('LBL_NA', $siteLangId), true);
->>>>>>> task-120303-global-rfq-base
                     if ($canDo) {
                         $li = $ul->appendElement('li', ['data-bs-toggle' => 'tooltip', 'data-placement' => 'top']);
                         $li->appendElement(

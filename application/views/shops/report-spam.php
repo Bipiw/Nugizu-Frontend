@@ -27,13 +27,7 @@ $userParentId = $userParentId ?? 0;
                         </h4>
                     </header>
                     <div class="">
-<<<<<<< HEAD
-                        <div class="bg-gray rounded p-5">
-                            <?php echo $frm->getFormHtml(); ?>
-                        </div>
-=======
                         <div class="border p-3"> <?php echo $frm->getFormHtml(); ?> </div>
->>>>>>> task-120303-global-rfq-base
                     </div>
 
                 </div>
