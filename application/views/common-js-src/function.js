@@ -1039,7 +1039,7 @@ function geocodeSetData(results, elementId = 'map') {
         var address_components = results[0].address_components;
         var data = {};
         /* data['lat'] = pos.lat();
-          data['lng'] = pos.lng(); */
+        data['lng'] = pos.lng(); */
         data["formatted_address"] = results[0].formatted_address;
         if (0 < address_components.length) {
             var addressComponents = address_components;
@@ -1344,7 +1344,7 @@ function createMarkers(markers) {
                 map: map,
                 //title: marker['title'],
                 icon: fcom.makeUrl() + "images/pin.png",
-                refId: index,
+                refId: index
             });
 
             google.maps.event.addListener(
@@ -1355,6 +1355,15 @@ function createMarkers(markers) {
                         infowindow.close();
                         infowindow.setContent(marker["content"]);
                         infowindow.open(map, newMarker);
+
+                        // Add a title after the InfoWindow DOM is ready
+                        google.maps.event.addListener(infowindow, "domready", function () {
+                            // Select the target element inside the InfoWindow
+                            const infoWindowElement = document.querySelector(".gm-style-iw-ch");
+                            if (infoWindowElement && typeof marker['title'] != 'undefined') {
+                                infoWindowElement.innerHTML = marker['title'];
+                            }
+                        });
                     };
                 })(newMarker, index)
             );

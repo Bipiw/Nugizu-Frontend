@@ -1020,5 +1020,8 @@ WHERE
     `tbl_email_templates`.`etpl_code` = 'child_order_status_change' AND `tbl_email_templates`.`etpl_lang_id` = 1;
 
 INSERT INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
-('LBL_ARE_YOU_SURE?_GLOBAL_RFQ_MODULE_WILL_BE_DISABLED', 1, 'Are you sure you want to turn it OFF? Global RFQ feature will be functional only if Main RFQ feature is ON!', 1)
+('LBL_ARE_YOU_SURE?_GLOBAL_RFQ_MODULE_WILL_BE_DISABLED', 1, 'Are you sure you want to turn it OFF? Global RFQ feature will be functional only if Main RFQ feature is ON!', 1),
+('MSG_ORDER_#{ORDER_ID}_TXN._HAS_BEEN_{STATUS}', 1, 'Order #{order_id} txn. has been {status}', 1)
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+
+DELETE FROM tbl_language_labels WHERE `label_key` = 'LBL_SHIPPING_CHARGED_WERE_NOT_DECLARED.';
