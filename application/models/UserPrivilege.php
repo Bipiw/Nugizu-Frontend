@@ -39,11 +39,8 @@ class UserPrivilege
     public const SECTION_MARKETPLACE_CHANNEL = 37;
     public const SECTION_REQUEST_FOR_QUOTE = 38;
     public const SECTION_RFQ_OFFERS = 39;
-<<<<<<< HEAD
     public const SECTION_SHIPPING_COMPANY_USERS = 89;
-=======
     public const SECTION_SUBSCRIPTION = 40;
->>>>>>> task-120303-global-rfq-base
 
     public const MODULE_SHOP = 1;
     public const MODULE_ORDERS = 2;

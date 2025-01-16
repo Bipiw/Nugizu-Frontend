@@ -17,7 +17,7 @@ $keywordFld = $frmProductSearch->getField('keyword');
 $keywordFld->overrideFldType("hidden");
 
 $sortByFld = $frmProductSearch->getField('sortBy');
-$sortByFld->addFieldTagAttribute('class', 'custom-select sorting-select page-sort-link');
+$sortByFld->addFieldTagAttribute('class', 'custom-select sorting-select');
 
 $pageSizeFld = $frmProductSearch->getField('pageSize');
 $pageSizeFld->addFieldTagAttribute('class', 'custom-select sorting-select');
@@ -26,7 +26,7 @@ $desktop_url = '';
 $tablet_url = '';
 $mobile_url = '';
 $category['banner'] = isset($category['banner']) ? (array) $category['banner'] : array();
-if (!empty($category['banner'])) {
+if (!empty($category['banner']) && $viewType != 'popup') {
     $desktop_url = UrlHelper::generateFileUrl('Category', 'Banner', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_DESKTOP, applicationConstants::SCREEN_DESKTOP));
     $tablet_url = UrlHelper::generateFileUrl('Category', 'Banner', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_TABLET, applicationConstants::SCREEN_MOBILE));
     $mobile_url = UrlHelper::generateFileUrl('Category', 'Banner', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_MOBILE, applicationConstants::SCREEN_IPAD));
@@ -98,10 +98,10 @@ if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
 <?php
 
 $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearch' => $frmProductSearch, 'siteLangId' => $siteLangId, 'recordCount' => $recordCount, 'pageTitle' => (isset($pageTitle)) ? $pageTitle : 'Products'), false); ?>
-<div class="collection-search productsAndFiltersJs">
-    <section class="section collection-search-bar">
-        <div class="container">
-            <div class="collection-search">
+<div class="section productsAndFiltersJs">
+    <div class="container">
+        <div class="collection-search">
+            <?php if ($viewType != 'popup') { ?>
                 <div class="collection-search-head">
                     <div class="collection-search-top">
                         <?php if (isset($showBreadcrumb) && $showBreadcrumb) { ?>
@@ -113,23 +113,23 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                     <div class="collection-search-bottom">
                         <?php if (isset($pageTitle)) { ?>
                             <div class="collection-search-title">
-                                <h1 class="h1">
+                                <div class="h1">
                                     <?php $keywordStr = '';
                                     if (isset($keyword) && !empty($keyword)) {
                                         $short_keyword = (mb_strlen($keyword) > 20) ? mb_substr($keyword, 0, 20) . "..." : $keyword;
-                                        $keywordStr = '<span title="' . $keyword . '" class="search-results">"' . $short_keyword . '"</span>';
+                                        $keywordStr = '<strong title="' . $keyword . '" class="search-results">"' . $short_keyword . '"</strong>';
                                     }
                                     echo $pageTitle; ?>
-
                                     <?php echo $keywordStr; ?>
-                                    <span class="total-products" id="total_records">
+                                    <span class="total-products hide_on_no_product">
                                         <?php echo isset($scollection_name) && !empty($scollection_name) ? $scollection_name : ''; ?>
-                                        <span class="hide_on_no_product">
-                                            <span id="total_records"><?php echo $recordCount; ?></span>
-                                            <?php echo Labels::getLabel('LBL_ITEM(S)', $siteLangId); ?>
-                                        </span>
+                                        <span class="record-counts" id="total_records"><?php echo $recordCount; ?></span>
+                                        <span
+                                            class="record-lbl"><?php echo Labels::getLabel('LBL_ITEM(S)', $siteLangId); ?></span>
+
                                     </span>
-                                </h1>
+                                </div>
+
                             </div>
                         <?php } ?>
 
@@ -151,9 +151,13 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                                         <button
                                             class="btn btn-outline-black btn-map-view <?php echo $vtype == 'map' ? 'active' : ''; ?>"
                                             type="button" onclick="toogleMapView();">
-                                            <?php echo Labels::getLabel('LBL_MAP_VIEW', $siteLangId); ?> <span
-                                                class="toggle-icon"></span>
-                                        </button>
+                                            <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 24 24" fill="currentColor">
+                                                <path
+                                                    d="M2 5L9 2L15 5L21.303 2.2987C21.5569 2.18992 21.8508 2.30749 21.9596 2.56131C21.9862 2.62355 22 2.69056 22 2.75827V19L15 22L9 19L2.69696 21.7013C2.44314 21.8101 2.14921 21.6925 2.04043 21.4387C2.01375 21.3765 2 21.3094 2 21.2417V5ZM16 19.3955L20 17.6812V5.03308L16 6.74736V19.3955ZM14 19.2639V6.73607L10 4.73607V17.2639L14 19.2639ZM8 17.2526V4.60451L4 6.31879V18.9669L8 17.2526Z">
+                                                </path>
+                                            </svg>
+                                            <?php echo Labels::getLabel('LBL_MAP_VIEW', $siteLangId); ?></button>
                                     </li>
                                     <?php if ($vtype == "map") { ?>
                                         <li class="page-sort-item">
@@ -173,68 +177,64 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                             </ul>
                             <?php /* echo $frmProductSearch->getFieldHtml('pageSize'); */ ?>
                         </div>
+
                     </div>
                 </div>
-            </div>
+            <?php
+            }
+            $productsData = array(
+                'products' => $products,
+                'tRightRibbons' => $tRightRibbons ?? [],
+                /*'moreSellersProductsArr' => isset($moreSellersProductsArr) ? $moreSellersProductsArr : [],*/
+                'page' => $page,
+                'pageCount' => $pageCount,
+                'postedData' => $postedData,
+                'recordCount' => $recordCount,
+                'siteLangId' => $siteLangId,
+                'pageSize' => $pageSize,
+                'pageSizeArr' => $pageSizeArr,
+                'viewType' => $viewType ?? '',
+            );
+            if ($vtype != "map") { ?>
+                <div class="collection-listing filter-left">
+                    <aside class="collection-sidebar" data-sidebar="collection-sidebar">
+                        <div class="productFiltersJs">
+                            <ul class="grouping grouping-level">
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                                <li class="skeleton grouping-item"></li>
+                            </ul>
+                        </div>
+                        <div class="otherFiltersJs"></div>
+                    </aside>
+                    <main class="collection-content">
+                        <div class="">
+                            <?php $this->includeTemplate('products/products-list.php', $productsData, false); ?>
+                        </div>
+                        <button class="btn btn-float link__filter btn--filters-control" data-bs-toggle="offcanvas"
+                            data-bs-target="#filters-right">
+                            <svg class="svg" width="18" height="18">
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#filter"></use>
+                            </svg>
+                            <span class="dot-count" id="mapFilterJs"></span>
+                        </button>
+                    </main>
+                </div>
+            <?php } ?>
         </div>
-    </section>
-    <section class="section py-0">
-        <div class="container">
-            <div class="">
-                <?php
-                $productsData = array(
-                    'products' => $products,
-                    'tRightRibbons' => $tRightRibbons ?? [],
-                    /*'moreSellersProductsArr' => isset($moreSellersProductsArr) ? $moreSellersProductsArr : [],*/
-                    'page' => $page,
-                    'pageCount' => $pageCount,
-                    'postedData' => $postedData,
-                    'recordCount' => $recordCount,
-                    'siteLangId' => $siteLangId,
-                    'pageSize' => $pageSize,
-                    'pageSizeArr' => $pageSizeArr,
-                );
-                if ($vtype != "map") { ?>
-                    <div class="collection-listing filter-left">
-                        <aside class="collection-sidebar" data-close-on-click-outside="collection-sidebar">
-                            <div class="productFiltersJs">
-                                <ul class="grouping grouping-level">
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                    <li class="skeleton grouping-item"></li>
-                                </ul>
-                            </div>
-                            <div class="otherFiltersJs"></div>
-                        </aside>
-                        <main class="collection-content">
-                            <div class="">
-                                <?php $this->includeTemplate('products/products-list.php', $productsData, false); ?>
-                            </div>
-                            <button class="btn btn-float link__filter btn--filters-control" data-bs-toggle="offcanvas"
-                                data-bs-target="#filters-right">
-                                <svg class="svg" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#filter"></use>
-                                </svg>
-                                <span class="dot-count" id="mapFilterJs"></span>
-                            </button>
-                        </main>
-                    </div>
-                <?php } ?>
-            </div>
-        </div>
-        <?php
-        if ($vtype == "map") {
-            include(CONF_THEME_PATH . 'products/products-list-map-view.php');
-        } ?>
-    </section>
+    </div>
+    <?php
+    if ($vtype == "map") {
+        include(CONF_THEME_PATH . 'products/products-list-map-view.php');
+    } ?>
 </div>
-<section class="section">
+<section>
     <div class="container">
         <div class="row">
             <div class="col-md-3 col--left col--left-adds">
@@ -246,6 +246,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
         </div>
     </div>
 </section>
+
 <script>
     $(function() {
         $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";

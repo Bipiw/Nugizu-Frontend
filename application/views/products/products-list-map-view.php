@@ -19,8 +19,20 @@
     </div>
     <div class="interactive-stores-list">
         <?php
-        $this->includeTemplate('products/products-list.php', $productsData, false); ?>
+        $this->includeTemplate('products/products-map-list-left.php', $productsData, false);
+        ?>
     </div>
+
+    <button type="button" class="btn-list" data-bs-dismiss="modal" aria-label="Close">
+        <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+                d="M8 4H21V6H8V4ZM3 3.5H6V6.5H3V3.5ZM3 10.5H6V13.5H3V10.5ZM3 17.5H6V20.5H3V17.5ZM8 11H21V13H8V11ZM8 18H21V20H8V18Z">
+            </path>
+        </svg>
+        <span class="btn-txt"><?php echo Labels::getLabel('LBL_LIST_VIEW', $siteLangId); ?></span>
+
+    </button>
 </div>
 <?php
 $productsByShop = [];
@@ -42,28 +54,6 @@ foreach ($products as $product) {
     ];
 }
 
-/*
-foreach ($moreSellersProductsArr as $product) {
-    $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
-    $productUrl = !isset($product['promotion_id']) ? UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id'])) : UrlHelper::generateFullUrl('Products', 'track', array($product['promotion_record_id']));
-    $img = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-    $productsBySelProdCode[$product['selprod_code']][] = [
-        'lat' => $product['shop_lat'],
-        'lng' => $product['shop_lng'],
-        'shop_id' => $product['shop_id'],
-        'selprod_id' => $product['selprod_id'],
-        'content' => '<ul class="gmap-list">
-                <li>
-                    <div class="product-profile">
-                        <div class="product-profile-thumbnail"><img class="product-img" src="' . $img . '" alt=""></div>
-                        <div class="product-profile-data"><div class="title"><a href="' . $productUrl . '"><strong>' . ((mb_strlen($product['selprod_title']) > 30) ? mb_substr($product['selprod_title'], 0, 50) . "..." : $product['selprod_title']) . '</strong></a></div></div>
-                    </div>
-                </li>
-            </ul>',
-        'amount' =>  CommonHelper::displayMoneyFormat($product['theprice']),
-    ];
-}
-*/
 
 foreach ($productsByShop as $shopId => &$marker) {
     $contentString = '<div class="seller-card seller-card-map">
@@ -92,32 +82,32 @@ foreach ($productsByShop as $shopId => &$marker) {
 }
 ?>
 <script>
-var markers = <?php echo json_encode($productsByShop); ?>;
-var realtedMarkers = <?php echo json_encode($productsBySelProdCode); ?>;
-$(function() {
-    if (typeof map == 'undefined') {
-        initMutipleMapMarker(markers, 'productMapJs', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'),
-            dragCallback);
-    } else {
-        clearMarkers();
-        createMarkers(markers);
+    var markers = <?php echo json_encode($productsByShop); ?>;
+    var realtedMarkers = <?php echo json_encode($productsBySelProdCode); ?>;
+    $(function() {
+        if (typeof map == 'undefined') {
+            initMutipleMapMarker(markers, 'productMapJs', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'),
+                dragCallback);
+        } else {
+            clearMarkers();
+            createMarkers(markers);
+            clearMoreSellerMarkers();
+        }
+    });
+
+    function viewMoreSeller(selprodCode, selprod_id) {
+        if (!realtedMarkers.hasOwnProperty(selprodCode)) {
+            return;
+        }
+        let relMarkers = realtedMarkers[selprodCode];
+
+        if (relMarkers.length) {
+            $.each(relMarkers, function(index, marker) {
+                relMarkers[index]['isDefault'] = (marker.selprod_id == selprod_id ? 1 : 0);
+            });
+        }
         clearMoreSellerMarkers();
+        clearMarkers();
+        createCustomMarkers(relMarkers);
     }
-});
-
-function viewMoreSeller(selprodCode, selprod_id) {
-    if (!realtedMarkers.hasOwnProperty(selprodCode)) {
-        return;
-    }
-    let relMarkers = realtedMarkers[selprodCode];
-
-    if (relMarkers.length) {
-        $.each(relMarkers, function(index, marker) {
-            relMarkers[index]['isDefault'] = (marker.selprod_id == selprod_id ? 1 : 0);
-        });
-    }
-    clearMoreSellerMarkers();
-    clearMarkers();
-    createCustomMarkers(relMarkers);
-}
 </script>
