@@ -213,7 +213,6 @@ if (false === $exculdeMainFooterElement) { ?>
         <?php } ?>
     </footer>
 <?php }
-exit;
 
 if (
     FatApp::getConfig('CONF_ENABLE_COOKIES', FatUtility::VAR_INT, 1) &&
