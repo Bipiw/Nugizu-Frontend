@@ -282,3 +282,11 @@
     - Bug-089339 - An invalid request error occurs when the seller clicks the remove icon for any product on the badge request popup.
     - Bug-089450 - Favourite functionality is not working properly in apps.
     - Bug-089415 - Notification not proper and also not direct the user anywhere.
+    - Bug-089671 - Issue while disabling RFQ,Global RFQ from admin.
+    - Bug-089589 - Sub user is also able to rebew the subscription plan.
+    - Bug-089773 - Sub user is not abel to purchase the Subscription plan.
+    - Bug-087557 - There should be a tag for product type in case of service and Digital.
+    - Bug-089142 - Enable shop does not appear on the shop level and creates a conflict in flow.
+    - Bug-089263 - it shows wrong validation related to Minimum order quantity.
+    - Bug-089818 - wrong notification in case of the transaction details sent to admin.
+    - Bug-089896 - Lable not maneged properly.

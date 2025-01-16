@@ -36,16 +36,17 @@
                             <div class="category-body">
                                 <ul class="category-list">
                                     <li class="category-list-item category-list-head">
-                                        <a href="<?php echo UrlHelper::generateUrl('Category', 'View', array($category['prodcat_id'])); ?>">
+                                        <a
+                                            href="<?php echo UrlHelper::generateUrl('Category', 'View', array($category['prodcat_id'])); ?>" title="<?php echo $category['prodcat_name']; ?>">
                                             <?php echo $category['prodcat_name']; ?>
                                         </a>
                                     </li>
                                     <?php $i = 1;
                                     foreach ($category['subCategories'] as $subCat) { ?>
                                         <li class="category-list-item">
-                                            <a href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>">
-                                                <?php echo $subCat['prodcat_name']; ?>
-                                            </a>
+                                            <a
+                                                href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>" title="<?php echo $subCat['prodcat_name']; ?>">
+                                                <?php echo $subCat['prodcat_name']; ?></a>
                                         </li>
                                     <?php $i++;
                                         if ($i > 5) {
