@@ -1,5 +1,7 @@
-# Multivendor - Released Version : RV-10.1.0
-> IOS/Android Buyer APP version : 2.0.1
+# Multivendor - Released Version : RV-10.2.0
+
+> IOS APP release :- 3.-.0
+> Android APP release :- 3.-.2
 > System API version : 2.3
 
 ## Enhancements:
@@ -7,13 +9,40 @@
     Task-116743 Delivery Slots & Fees Management.
 
 ## New Features : 
-    - Maintain Single seller products to buyer cart.
-    - Collect customer comments on order product while checkout.
-    - Hide product variants and merge product catalog and inventory form.
-    - Product type as a service is added under product type.
-    - Gift card feature added for buyers.
-    - Orders live tracking for instant delivery.
-    - Otp verification for instant delivery.
+    
+## Standard RFQ module
+    - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
+    - RFQ submission at product variants level (Buyers submitted RFQ will be assigned to each seller selling the same variant of the product catalog).
+    - RFQ submission at Individual/inventory level (Buyers submitted RFQ will be assigned to the specific seller associated with the same product inventory).
+
+## Global RFQ module
+    - Buyers can place the RFQ based on the below options:
+        - Public: Globally available to each seller.
+        - Selected: Buyers can submit RFQs to selected sellers.
+        - Favourite Suppliers: Logged users/buyers can submit RFQs to their favorite list sellers.
+    - Global RFQs will be listed separately under the seller dashboard.
+    - Sellers can pick any Global RFQ from the listing and submit their quotation/offers.
+
+## RFQ module features:
+    - RFQ module can be enabled/disabled by the admin.
+    - Admin configuration to set "Admin approval is required on new RFQ?".
+    - Sellers can set their product availability for direct buying, RFQ only, or both (direct buying + RFQ).      
+    - Sellers can hide the product prices for RFQ-only products.
+    - Buyers (LoggedIn users & Guest users) can place the RFQ.
+    - Sellers can place quotations/offers corresponding to the RFQ submitted by buyers.
+    - Global RFQ's will be listed separately & Sellers can pick and submit their quotations/offers.
+    - Sellers can place different offers based on the quantity.
+    - Buyers and Sellers can communicate via the Messages module.
+    - Buyers and Sellers can share attachments as well during the message conversation.
+    - Buyers and Sellers can counter the offers submitted by each other.
+    - Buyers and Sellers can check the offer history.        
+    - Buyer can Accept/Counter/Reject the offer submitted by the Sellers.
+    - Sellers can add custom shipping charges while submitting the quotations/offers based on the product fulfillment type (Ship). Custom shipping charges will override the existing system shipping charges during checkout flow.
+    - Sellers can restrict buyers from placing counteroffers in response to their quotations/offers.
+    - Once the buyer accepts the offer, the vendor has to submit his/her final confirmation so that the buyer will be allowed to purchase the product with the accepted offer amount and quantities.
+    - Sellers shall have to link the product inventory before sharing a final acceptance. 
+    - Buyers can proceed with either the RFQ offer checkout flow or standard buying flow.
+    - Admin can perform all the actions on behalf of vendors.
 
 ## Known Issues and Problems :
 
@@ -22,25 +51,15 @@
         - Safari and IE 11 do not support our CSS. More info can be found at https://developer.microsoft.com/en-us/microsoft-edge/platform/status/csslevel3attrfunction/
         - System does not support Zero decimal currency while checking out with stripe
 ## Enhancements:
-    - Load all categories on ajax call instead of page load.
-    - Performance optimization to handle product ratings.
-    - Geo location popup at the header section.
-    - Language and currency selection via popup.
-    - Displayed review images at the top of reviews list.
-    - Performance optimization ar admin end, product search, filters and collections list.
-    - Upgraded paypal payment library deprecated code.
+    - New collection layouts for the home page have been added to support B2B design layouts.
+    - Header width management: Admin can set header to full width or fixed width.  
+    - Hide header & footer options for CMS pages.
+    - Performance optimization.
     
 ## Hit URL:
     - admin/patch-update/updateProductRating  
 
-## Bug Fixes:
-    - Bug-074802 - Omise Payment gateway deprecated issue.
-    - Bug-076133 - Stripe payment gateway functionality upgrade
-    - Bug-076193 - The unlimited plan validity expires after 24 hours.
-    - Bug-076198 - Unable to save downloadable file on new digital product.
-    - Bug-077681 - The user can download the preview files but not able to preview within the system.
-    - Bug-078138 - Product setup page gets distorted when the admin tries to paste the content in CMS editor (Firefox)
-    - Bug-076927 - The shipping charges get refunded to the buyer even if the admin disabled return shipping charges to the customer setting
+## Bug Fixes:    
     - Bug-080564 - Buy now button should not be there on the Detail page after offer acceptance.
     - Bug-080559 - Hide price setting is not working properly
     - Bug-080573 - no option appears to purchase a product or place rfq on the detail page.
@@ -52,20 +71,49 @@
     - Bug-082748 - 'Available quantity' of a product decreases when RFQ order of the product is completed
     - Bug-082754 - When the 'Available Quantity' is 0, the buyer is unable to place the RFQ order
     - Bug-082765 - No validation message appears when buyer does not add Delivery Address on 'Request a quote' popup box.
-    - Bug-082762 - The unit of the ordered quantity should be displayed on the 'Your Shopping Bag' page of buyer
-    - Bug-080244 - Error occur on the My Offers page on the buyer dashboard in Arabic language.
-    - Bug-079388 - "Pay At Store" not working.
+    - Bug-082762 - The unit of the ordered quantity should be displayed on the 'Your Shopping Bag' page of buyer   
     - Bug-082913 - Reorder functionality need to be managed properly.
     - Bug-082875 - Shop name does not direct the user to shop detail page
-    - Bug-082874 - Price still appears for when hide price is enabled on system level
-    - Bug-072665 - Product specification special character issue
+    - Bug-082874 - Price still appears for when hide price is enabled on system level  
     - Bug-083140 - The same setting appears twice under the product settings
-    - Bug-083245 - Services: A warning appears when the seller/admin tries to update the media sequence using drag and drop.
-    - Bug-084657 - User is unable to add inventory for services.
-    - Bug-083721 - Depraction appears when the guest user tries to place a GDPRrequest
-    - Bug-083863 - A fatal error occurs when the admin enables the Payout settings in the production mode.
-    - Bug-084137 - Please remove the duplicity in the settings
-    - Bug-084136 - Need to remove Brand parameters from Inventory Missing Info when linking brand with the catalog is not mandatory
+    - Bug-083245 - Services: A warning appears when the seller/admin tries to update the media sequence using drag and drop.         
+    - Bug-084664 - Add inventory button is not working properly.
+    - Bug-084668 - it shows wrong information text.
+    - Bug-084662 - Offer acceptance flow is not proper in some cases
+    - Bug-084643 - it shows an invalid validation message.
+    - Bug-084638 - It shows unnecessary accept button and if clikced them creates a conflict.
+    - Bug-084644 - platform non registered product's name should not be clickable.
+    - Bug-084640 - Looking for field's options are not proeprly visible in mobile and tablet devices
+    - Bug-084639 - Category field's ui is not proper in global RFQ form
+    - Bug-084742 - All Data should appear in the downloaded RFQ details
+    - Bug-084727 - Email template is not proper in case of global RFQ.
+    - Bug-084726 - RFQ title should not appear as bold and clickable.
+    - Bug-084724 - Calender field's is not properly clickable
+    - Bug-084722 - Admin is able to assign any seller in case if Buyer had selected only one while filling form
+    - Bug-084718 - Favourite option is not coming even if a guest user have added the shop in fav
+    - Bug-084716 - Seller is unable to see that which inventory has been linked with the RFQ.
+    - Bug-084709 - Back button Redirection is not proper from GLobal RFQ offer detail page
+    - Bug-084700 - Attachment acess is not working properly
+    - Bug-084712 - There is no option to remove the atached file in the rfq form
+    - Bug-084775 - Content missing for No data found while searching Brand name.
+    - Bug-084685 - Dropdown suggestions still shows selected seller name.
+    - Bug-084686 - User is still able to activate the disabled field from console. 
+    - Bug-085023 - Global RFQ flow is not working properly
+    - Bug-085117 - Address Label Field Exceeds Character Limit in Shipping Address Form
+    - Bug-085115 - 'Duplicate offer with same quantity' error still appears when admin tries to add an offer for the same seller after deleting the previous offer.
+    - Bug-085113 - The admin can accept the buyer's offer on behalf of the seller when the seller has not linked the product's inventory
+    - Bug-085132 - issue on 'RFQ detail' page of buyer and seller account
+    - Bug-085112 - 'New' button does not appear for the RFQ sent to a particular seller.
+    - Bug-085196 - 'Reject' button should appear to buyer when seller has given the offer while the 'Buyer can negotiate the offer' toggle button is disabled.
+    - Bug-085191 - RFQ >> suggestion >> 'New' button should be replaced with 'Offer' text.
+    - Bug-085186 - RFQ >> Suggestion >> A validation message should be displayed to the seller when they attempt to accept the buyer's counteroffer without linking the inventory
+    - Bug-085183 - 'Accept' button still appears for the seller's offer to the buyer even when seller has accepted the counter offer
+    - Bug-085177 - 'Final Acceptance button does not appear to seller when buyer accepts the offer of seller
+    - Bug-085157 - 'Request for Quote' button is displayed on the bottom of the home page also
+    - Bug-085127 - Global RFQ form, "Invite To" validation workflow
+    - Bug-085820 - RFQ >> The product image and the 'By' field should not appear in emails when a global RFQ request is submitted by the buyer or received by the seller
+    - Bug-085716 - RFQ >> Previous RFQs are also displayed to the recently registered seller
+    - Bug-085143 - 404 on the product details page when the new user creates a product.
     - Bug-085068 - cancellation is not working properly if stripe connect is on.
     - Bug-086044 - Branch 1: The image added in the review also appears in the product images gallery.
     - Bug-086039 - Branch 1: Admin sellers should not be able to add Volume discounts for services.
@@ -270,6 +318,7 @@
     - bug-089141 - auto Scrolling functionality does not works in Mobile view for seo meta tags.
     - bug-088885 - Categories linked with the collection are not visible on the front end. 
     - bug-089013 - The savings icon is not visible on the Order details page on the buyer's end.
+    
     - bug-088958 - Records linked with the category layout 7 are not visible on the front end in Arabic.
     - bug-088963 - Category layout 9 records are visible on mobile devices in Arabic.
     - Bug-089339 - An invalid request error occurs when the seller clicks the remove icon for any product on the badge request popup.
@@ -279,9 +328,7 @@
     - Bug-089509 - Proper info does not appear when user clicks on shipping rates.
     - Bug-089356 - Users did't get notified about the messages or attachment bound with RFQ offer.
     - bug-089600 - Missing guiding/information text with "Product level for RFQ submission" setting under the Admin Dashboard > Settings > System Configuration > Request for quote (RFQ).
-    - Bug-089339 - An invalid request error occurs when the seller clicks the remove icon for any product on the badge request popup.
-    - Bug-089450 - Favourite functionality is not working properly in apps.
-    - Bug-089415 - Notification not proper and also not direct the user anywhere.
+  
     - Bug-089671 - Issue while disabling RFQ,Global RFQ from admin.
     - Bug-089589 - Sub user is also able to rebew the subscription plan.
     - Bug-089773 - Sub user is not abel to purchase the Subscription plan.

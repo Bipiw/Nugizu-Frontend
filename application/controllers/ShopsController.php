@@ -43,25 +43,18 @@ class ShopsController extends MyAppController
         $post['pageSize'] = $pageSize;
 
         /* SubQuery, Shop have products[ */
-        $prodShopSrch = new ProductSearch($this->siteLangId);
+        $prodShopSrch = new ProductSearch(0);
         $prodShopSrch->addMultipleFields(array('distinct(shop_id)'));
         $prodShopSrch->setGeoAddress();
-        $prodShopSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true]);
+        $prodShopSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true]);
         $prodShopSrch->validateAndJoinDeliveryLocation();
         $prodShopSrch->joinProductToCategory();
         $prodShopSrch->doNotCalculateRecords();
         $prodShopSrch->doNotLimitRecords();
-        $prodShopSrch->joinSellerSubscription($this->siteLangId, true);
-        $prodShopSrch->addSubscriptionValidCondition();
-        /* ] */
 
         $srch = new ShopSearch($this->siteLangId);
         $srch->setDefinedCriteria($this->siteLangId);
-        $srch->joinShopCountry();
-        $srch->joinShopState();
-        $srch->joinSellerSubscription();
         $srch->joinTable('(' . $prodShopSrch->getQuery() . ')', 'INNER JOIN', 'temp.shop_id = s.shop_id', 'temp');
-
 
         $flds = [
             's.shop_id',
@@ -103,9 +96,9 @@ class ShopsController extends MyAppController
         $productSrchObj->joinProductToCategory($this->siteLangId);
         $productSrchObj->joinProductToTax();
         $productSrchObj->doNotCalculateRecords();
-        $productSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true]);
-        $productSrchObj->joinSellerSubscription($this->siteLangId, true);
-        $productSrchObj->addSubscriptionValidCondition();
+        $productSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true]);
+        /* $productSrchObj->joinSellerSubscription($this->siteLangId, true);
+        $productSrchObj->addSubscriptionValidCondition(); */
         $productSrchObj->validateAndJoinDeliveryLocation();
 
         $productSrchObj->addCondition('selprod_deleted', '=', applicationConstants::NO);
@@ -135,15 +128,20 @@ class ShopsController extends MyAppController
             )
         );
         foreach ($allShops as $val) {
-            $productShopSrchTempObj = clone $productSrchObj;
-            $productShopSrchTempObj->addCondition('selprod_user_id', '=', $val['shop_user_id']);
-            $productShopSrchTempObj->addOrder('in_stock', 'DESC');
-            $productShopSrchTempObj->addOrder('availableInLocation', 'DESC');
-            $productShopSrchTempObj->addGroupBy('selprod_product_id');
-            $productShopSrchTempObj->setPageSize(4);
-            $Prs = $productShopSrchTempObj->getResultSet();
-            $allShops[$val['shop_id']]['products'] = $db->fetchAll($Prs);
-            $allShops[$val['shop_id']]['totalProducts'] = $productShopSrchTempObj->recordCount();
+            if (false == MOBILE_APP_API_CALL) {
+                $productShopSrchTempObj = clone $productSrchObj;
+                $productShopSrchTempObj->addCondition('selprod_user_id', '=', $val['shop_user_id']);
+                $productShopSrchTempObj->addOrder('in_stock', 'DESC');
+                $productShopSrchTempObj->addOrder('availableInLocation', 'DESC');
+                $productShopSrchTempObj->addGroupBy('selprod_product_id');
+                $productShopSrchTempObj->setPageSize(4);
+                $Prs = $productShopSrchTempObj->getResultSet();
+                $allShops[$val['shop_id']]['products'] = $db->fetchAll($Prs);
+                $allShops[$val['shop_id']]['totalProducts'] = $productShopSrchTempObj->recordCount();
+            } else {
+                $allShops[$val['shop_id']]['products'] = [];
+                $allShops[$val['shop_id']]['totalProducts'] = 0;
+            }
 
             $allShops[$val['shop_id']]['shopRating'] = 0;
             if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
@@ -174,12 +172,11 @@ class ShopsController extends MyAppController
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
         }
-        if (isset($data['viewType']) && $data['viewType']=='popup' ) {
+        if (isset($data['viewType']) && $data['viewType'] == 'popup') {
             $json['html'] = $this->_template->render(false, false, 'shops/search-map-view.php', true, false);
-        } elseif (isset($data['viewType']) && $data['viewType']=='popupShops' ) {
+        } elseif (isset($data['viewType']) && $data['viewType'] == 'popupShops') {
             $json['html'] = $this->_template->render(false, false, 'shops/search-list-map-view.php', true, false);
-        }
-        else {
+        } else {
             $json['html'] = $this->_template->render(false, false, 'shops/search.php', true, false);
             $json['loadMoreBtnHtml'] = $this->_template->render(false, false, '_partial/load-more-btn.php', true, false);
         }
@@ -276,7 +273,7 @@ class ShopsController extends MyAppController
                 $this->_template->render(false, false, 'products/listing-map-page.php');
                 exit;
             }
-    
+
 
             $this->includeProductPageJsCss();
             $this->_template->addJs(['js/slick.min.js', 'js/shop-nav.js', 'js/jquery.colourbrightness.min.js', 'js/slick-carousels.js']);
@@ -349,8 +346,7 @@ class ShopsController extends MyAppController
         }
 
         $srch = new ShopSearch($this->siteLangId);
-        $srch->setDefinedCriteria($this->siteLangId);
-        $srch->joinSellerSubscription();
+        $srch->setDefinedCriteria($this->siteLangId);        
         $srch->doNotCalculateRecords();
         $srch->joinTable('tbl_users', 'LEFT OUTER JOIN', 'tu.user_id = shop_user_id', 'tu');
         $loggedUserId = 0;
