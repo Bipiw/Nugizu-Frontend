@@ -187,12 +187,28 @@ if (null !== $fld) {
                             </div>
                         </div>
                     </div>
+                    <?php if (null != $frmSellerProduct->getField('selprod_instant_delivery')) { ?>
+                        <div class="col-md-6">
+                            <div class="field-set">
+                                <div class="caption-wraper">
+                                    <label class="field_label">
+                                        <?php echo $frmSellerProduct->getField('selprod_instant_delivery')->getCaption(); ?><span class="spn_must_field">*</span>
+                                    </label>
+                                </div>
+                                <div class="field-wraper">
+                                    <div class="field_cover">
+                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_instant_delivery'); ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php } ?>
                 </div>
             <?php } ?>
 
-            <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) { 
+            <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) {
                 $col = $product_type != Product::PRODUCT_TYPE_SERVICE ? 4 : 6;
-                ?>
+            ?>
                 <div class="row">
                     <div class="col-md-<?php echo $col; ?>">
                         <div class="form-group">

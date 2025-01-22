@@ -566,6 +566,47 @@ class SellerController extends SellerBaseController
         $taxOptions = $opChargesLog->getData($this->siteLangId);
         $orderDetail['taxOptions'] = $taxOptions;
 
+        /* $codOrder = false;
+        if (isset($orderDetail['plugin_code']) && strtolower($orderDetail['plugin_code']) == 'cashondelivery') {
+            $codOrder = true;
+        }
+
+        $pickupOrder = false;
+        if (isset($orderDetail['plugin_code']) && strtolower($orderDetail['plugin_code']) == 'payatstore') {
+            $pickupOrder = true;
+        }
+        if ($orderDetail['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+            $processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(true, $codOrder, $pickupOrder);
+        } elseif (in_array($orderDetail['op_product_type'], [Product::PRODUCT_TYPE_PHYSICAL, Product::PRODUCT_TYPE_SERVICE])) {
+            $processingStatuses = $orderObj->getVendorAllowedUpdateOrderStatuses(false, $codOrder, $pickupOrder);
+            if ($orderDetail['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
+            }
+        }
+
+        if (!CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']) && $orderDetail['op_product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+            $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
+            if ($pickupOrder) {
+                $processingStatuses = [];
+            } else {
+                $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"));
+            }
+        }
+
+        if ($orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
+            $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
+        } else {
+            $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
+        }
+        $data = array(
+            'op_id' => $op_id,
+            'op_status_id' => $orderDetail['op_status_id'],
+            'tracking_number' => $orderDetail['opship_tracking_number']
+        );
+        $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
+        $frm->fill($data);
+        $this->set('frm', $frm); */
+
         $digitalDownloads = array();
         $digitalDownloadLinks = array();
         $canAttachMoreFiles = false;
@@ -652,7 +693,7 @@ class SellerController extends SellerBaseController
         $srch->addCondition('optosu.optsu_op_id', '=', $op_id);
         $shippingUser = (array) FatApp::getDb()->fetch($srch->getResultSet());
         $this->set('shippingUser', $shippingUser);
-        
+
         $this->set('canDownload', $canDownload);
         $this->set('arr', [$orderDetail]);
         $this->set('unitTypeArray', ShippingPackage::getUnitTypes($this->siteLangId));
@@ -5143,7 +5184,7 @@ class SellerController extends SellerBaseController
 
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         $languages = Language::getAllNames();
-        unset($languages[ $this->siteLangId]);
+        unset($languages[$this->siteLangId]);
         if (!empty($translatorSubscriptionKey) && count($languages) > 0) {
             $frm->addCheckBox(Labels::getLabel('FRM_TRANSLATE_TO_OTHER_LANGUAGES', $this->siteLangId), 'auto_update_other_langs_data', 1, array(), false, 0);
         }
