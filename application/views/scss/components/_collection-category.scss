@@ -517,6 +517,7 @@
 
     .slick-dots {
         bottom: -10px;
+        display: none !important;
 
         @include media-breakpoint-up(lg) {
             display: none !important;
@@ -691,16 +692,20 @@
 
 .catalog-carousal {
     display: flex;
+    flex-flow: row nowrap;
     gap: 1rem;
     align-items: center;
     margin-bottom: 0 !important;
+    overflow-x: auto;
 
-    @include media-breakpoint-down(md) {
-        overflow-x: auto;
-    }
+    @include media-breakpoint-down(md) {}
 
     &-item {
         display: block;
+
+        @include media-breakpoint-up(lg) {
+            min-width: 0;
+        }
     }
 
     &-link {
@@ -710,6 +715,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+
     }
 
     &-icon {
@@ -719,7 +725,7 @@
         aspect-ratio: 1/1;
         border-radius: 50%;
         max-width: 150px;
-        min-width: 100px;
+        min-width: 80px;
         width: 100%;
         height: 100%;
         // width: 5rem;
@@ -738,6 +744,8 @@
         flex-direction: column;
         text-align: center;
         min-width: 0;
+
+
     }
 
     &-name {

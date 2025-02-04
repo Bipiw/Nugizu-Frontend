@@ -11,12 +11,12 @@ class Common
         $cartObj = new Cart();
         $cartObj->invalidateCheckoutType();
         $siteLangId = CommonHelper::getLangId();
-        
+
         if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
             $cartObj->excludeTax();
         }
         $cartObj->validateDeliveryType(false);
-        
+
         // $cartObj->excludeOfferCheckoutItems();
         $rfqOnlyProdCount = !isset($_SESSION['offer_checkout']) ? $cartObj->countRfqOnlyProducts() : 0;
         $prodCount = !isset($_SESSION['offer_checkout']) ? $cartObj->countProducts() : 0;
@@ -398,5 +398,18 @@ class Common
         $format = FatApp::getConfig('CONF_DATE_FORMAT');
         $d = DateTime::createFromFormat($format, $date);
         return $d && $d->format($format) === $date;
+    }
+    public static function convertDataTypeToString($data)
+    {
+        array_walk_recursive($data, function (&$val, $key) {
+            if (is_object($val) && get_class($val) == "stdClass") {
+                $val = $val;
+            } else {
+                $val = strval($val);
+            }
+        });
+        return $data;
+        /* Not used FatUtility::convertToType($data, FatUtility::VAR_STRING)
+         * Reason:: becuase internally at library level, it is throwing error "object of class stdClass could not be converted to string" */
     }
 }

@@ -15,7 +15,7 @@
             </header>
             <div class="section-body">
                 <div class="faq-layout-1">
-                    <ul class="nav nav-tabs nav-tabs-center" role="tablist">
+                    <ul class="nav nav-tabs tabs-masking nav-tabs-center" role="tablist">
                         <?php $count = 0;
                         foreach ($faqCategories as $faqCatId => $faqCat) {
                             if ($count < Collections::LIMIT_FAQ_LAYOUT1) { ?>
@@ -26,8 +26,11 @@
                                         <?php echo $faqCat['faqcat_name']; ?>
                                     </button>
                                 </li>
-                        <?php }
-                            $count++;
+                            <?php
+                            }
+                            ?>
+
+                        <?php $count++;
                         } ?>
                     </ul>
                     <div class="tab-content">
@@ -36,7 +39,8 @@
                             $x++; ?>
                             <div class="tab-pane fade <?php echo 1 == $x ? 'show active' : ''; ?>"
                                 id="faq<?php echo $faqCatId . $collection['collection_id']; ?>">
-                                <ul class="faq-list" id="faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
+                                <ul class="faq-list"
+                                    id="faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
                                     <?php
                                     $i = 0;
                                     foreach ($faqCat['faqs'] as $faqId => $faq) { ?>
@@ -49,7 +53,8 @@
                                             <div class="collapse <?php echo ($i == 0 ? 'show' : ''); ?>"
                                                 id="faqCollapse<?php echo $faqId; ?>"
                                                 data-parent="#faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
-                                                <p class="faq_data"><?php echo FatUtility::decodeHtmlEntities($faq['faq_content']); ?>
+                                                <p class="faq_data">
+                                                    <?php echo FatUtility::decodeHtmlEntities($faq['faq_content']); ?>
                                                 </p>
                                             </div>
                                         </li>
@@ -57,17 +62,18 @@
                                     } ?>
                                 </ul>
                             </div>
-                        <?php } ?>
+
+                        <?php }
+                        if (count($faqCategories) > Collections::LIMIT_FAQ_LAYOUT1) { ?>
+                    </div>
+                    <div class="section-foot">
+                        <a class="link-underline"
+                            href="<?php echo UrlHelper::generateUrl('custom', 'faq'); ?>"><?php echo Labels::getLabel('LBL_View_All', $siteLangId); ?>
+                        </a>
                     </div>
                 </div>
             </div>
-            <?php if (count($faqCategories) > Collections::LIMIT_FAQ_LAYOUT1) { ?>
-                <div class="section-foot">
-                    <a class="link-underline"
-                        href="<?php echo UrlHelper::generateUrl('custom', 'faq'); ?>"><?php echo Labels::getLabel('LBL_View_All', $siteLangId); ?>
-                    </a>
-                </div>
-            <?php } ?>
+        <?php } ?>
         </div>
     </section>
 <?php } ?>

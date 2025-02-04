@@ -1962,7 +1962,7 @@ class CommonHelper extends FatUtility
     }
 
     public static function demoUrl($includeDevDemo = false)
-    {     
+    {
         if (true == $includeDevDemo) {
             if (strpos($_SERVER['SERVER_NAME'], 'demo.yo-kart.com') !== false || strpos($_SERVER['SERVER_NAME'], 'demo.yokart.4livedemo.com') !== false) {
                 return true;
@@ -2041,8 +2041,10 @@ class CommonHelper extends FatUtility
     public static function replaceStringData($str, $replacements = array(), $stripTags = false)
     {
         foreach ($replacements as $key => $val) {
-            if (is_null($val)) {continue;}
-            
+            if (is_null($val)) {
+                continue;
+            }
+
             if ($stripTags) {
                 $val = strip_tags($val);
             }
