@@ -21,17 +21,23 @@ if (false === $exculdeMainFooterElement) { ?>
                 <div class="footer-layout">
                     <div class="footer-layout-col footer-logo-wrap">
                         <div class="footer-logo">
-                            <?php
-                            $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_FRONT_LOGO, 0, 0, $siteLangId, false);
-                            $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
-                            $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                            $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                            ?>
-                            <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?>
-                                data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
-                                src="<?php echo $siteLogo; ?>"
-                                alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
-                                title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+                            <a href="<?php echo UrlHelper::generateUrl('', '', [], CONF_WEBROOT_FRONTEND); ?>">
+                                <?php
+                                $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_FRONT_LOGO, 0, 0, $siteLangId, false);
+                                if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
+                                    $siteLogo = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']);
+                                } else {
+                                    $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
+                                    $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
+                                    $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                }
+                                ?>
+                                <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
+                                    data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                                    src="<?php echo $siteLogo; ?>"
+                                    alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                                    title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+                            </a>
                         </div>
 
                         <ul class="contact-info">

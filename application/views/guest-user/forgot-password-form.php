@@ -6,15 +6,19 @@ if (0 < $withPhone) {
 <div id="body" class="main enter-page forgotPwForm">
     <div id="otpFom" class="form-sign">
         <?php
+        $imgDataType = '';
         $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_FRONT_LOGO, 0, 0, $siteLangId, false);
-        $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
-        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-        $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+        if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
+            $siteLogo = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']);
+            $imgDataType = 'data-type="svg"';
+        } else {
+            $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
+            $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
+            $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+        }
         ?>
-        <a class="form-sign-logo" href="<?php echo UrlHelper::generateFullFileUrl(); ?>">
-            <img src="<?php echo $siteLogo; ?>"
-                alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
-                title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+        <a class="form-sign-logo" href="<?php echo UrlHelper::generateFullFileUrl(); ?>" <?php echo $imgDataType; ?>>
+            <img src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" width="180">
         </a>
         <div class="form-sign-body">
             <div class="card-sign">
