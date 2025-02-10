@@ -36,6 +36,18 @@ foreach ($arrListing as $sn => $row) {
                                 </span>';
                 $td->appendElement('plaintext', $tdAttr, $htm, true);
                 break;
+            case 'suc_online':
+                $statusClass = 'disabled';
+                $checked = applicationConstants::ACTIVE == $row[$key] ? 'checked' : '';
+
+                $htm = '<span class="switch switch-sm switch-icon">
+                                        <label>
+                                            <input type="checkbox" data-old-status="' . $row[$key] . '" value="' . $row['user_id'] . '" ' . $checked . ' ' . $statusClass . '>
+                                            <span class="input-helper"></span>
+                                        </label>
+                                    </span>';
+                $td->appendElement('plaintext', $tdAttr, $htm, true);
+                break;
 
             case 'action':
                 $data = [
