@@ -28,8 +28,8 @@ class Configurations extends FatModel
     public const FORM_USER_ACCOUNT = 21;
     public const FORM_CART_WISHLIST = 22;
     public const FORM_COMMISSION = 23;
-    public const FORM_DELIVERY_SETTINGS = 24;
-    public const FORM_RFQ = 25;
+    public const FORM_RFQ = 24;
+    public const FORM_DELIVERY_SETTINGS = 25;
 
     public const MESSAGE_AUTOCLOSE_TIME = 3;
 

@@ -7,7 +7,7 @@
                     <div class="cart-page">
                         <main class="cart-page-main">
                             <div class="cart-page-head">
-                                <h2 class="h2"><?php echo Labels::getLabel('LBL_YOUR_SHOPPING_BAG'); ?></h2>
+                                <h2 class="h2"><?php echo Labels::getLabel('LBL_ORDER_DELIVERY'); ?></h2>
                                 <?php
                                 if ($hasPhysicalProduct) { ?>
                                     <ul class="shiporpickup" data-count="<?php echo (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) ? 3 : 2; ?>" id="js-shiporpickup">
