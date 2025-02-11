@@ -1667,9 +1667,10 @@ class SellerProduct extends MyAppModel
             self::DELIVERY_TYPE_INSTANT_ONLY => Labels::getLabel('LBL_INSTANT_ONLY', $langId)
         ];
 
-        if (true == $forShop) {
+        /* if (true == $forShop) {
             $arr[self::DELIVERY_TYPE_INSTANT_AND_STANDARD] = Labels::getLabel('LBL_STANDARD_AND_INSTANT', $langId);
-        }
+        } */
+        $arr[self::DELIVERY_TYPE_INSTANT_AND_STANDARD] = Labels::getLabel('LBL_STANDARD_AND_INSTANT', $langId);
 
         return $arr;
     }
