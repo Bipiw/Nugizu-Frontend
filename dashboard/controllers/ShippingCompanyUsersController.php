@@ -65,7 +65,8 @@ class ShippingCompanyUsersController extends SellerBaseController
         $srch = $userObj->getUserSearchObj();
         $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::YES);
         $srch->addCondition('u.user_parent', '=', $userId);
-
+        $srch->joinTable(User::DB_TBL_SHIPPING_USR_CONF, 'LEFT JOIN', 'suc_user_id = user_id', 'suc');
+        $srch->addFld('suc_online');
         $keyword = FatApp::getPostedData('keyword', null, '');
         if (!empty($keyword)) {
             $srch->addCondition('u.user_name', 'LIKE', '%' . $post['keyword'] . '%')
@@ -396,7 +397,8 @@ class ShippingCompanyUsersController extends SellerBaseController
             /* 'listSerial' => Labels::getLabel('LBL_SR._NO', $this->siteLangId), */
             'credential_username' => Labels::getLabel('LBL_USERNAME', $this->siteLangId),
             'user_name' => Labels::getLabel('LBL_NAME', $this->siteLangId),
-            'credential_active' => Labels::getLabel('LBL_STATUS', $this->siteLangId),
+            'credential_active' => Labels::getLabel('LBL_ACCOUNT_STATUS', $this->siteLangId),
+            'suc_online' => Labels::getLabel('LBL_CURRENTLY_ONLINE', $this->siteLangId),
             'action' => Labels::getLabel('LBL_ACTION_BUTTONS', $this->siteLangId),
         ];
         CacheHelper::create('shippingUserTblHeadingCols' . $this->siteLangId, json_encode($arr), CacheHelper::TYPE_LABELS);
@@ -411,6 +413,7 @@ class ShippingCompanyUsersController extends SellerBaseController
             'credential_username',
             'user_name',
             'credential_active',
+            'suc_online',
             'action',
         ];
     }
