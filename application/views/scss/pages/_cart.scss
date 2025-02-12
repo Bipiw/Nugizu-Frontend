@@ -13,6 +13,7 @@
         display: flex;
         align-items: center;
         flex-direction: column;
+        gap: 1rem;
         margin-bottom: 2rem;
         padding-bottom: 1rem;
         margin-top: 1rem;
@@ -28,12 +29,16 @@
         }
 
         .shiporpickup {
+            //background-color: $bg-gray;
+            // background-color: #f3f3f4;
+            //box-shadow: $shadow2;
+            // padding: 0.75rem;
+            border-radius: 100px;
+            display: flex;
+            flex-flow: row;
+            gap: 0.5rem;
             position: relative;
-            z-index: 1;
-            display: grid;
-            grid-gap: 2rem;
-            grid-template-columns: 1fr 1fr;
-            margin-top: 1rem;
+
 
             @include media-breakpoint-up(md) {
                 margin: 0;
@@ -43,52 +48,31 @@
             &-item {
                 line-height: 1;
                 position: relative;
+            }
 
-                &::after {
-                    background-color: $border-color;
-                    width: 2px;
-                    height: 16px;
-                    position: absolute;
-                    top: 0;
-                    bottom: 0;
-                    #{$end-direction}: -14px;
-                    display: block;
-                    content: "";
-                }
-
-                &:last-child {
-                    &::after {
-                        content: normal;
-                    }
-                }
+            &-link {
+                background-color: transparent;
+                border: none;
+                border-radius: 50px;
+                box-shadow: none;
+                cursor: pointer;
+                padding: 0.5rem 1rem;
+                margin: 0;
+                font-size: 0.85rem;
+                font-weight: $font-weight-bold;
+                color: $txt-gray;
+                display: inline-flex;
+                align-items: center;
+                white-space: nowrap;
+                position: relative;
             }
 
             .control-label {
-                background-color: transparent;
-                border: none;
-                color: $txt-gray;
-                padding: 0;
-                padding-bottom: 5px;
-                margin: 0;
-                display: inline-flex;
-                align-items: center;
-                cursor: pointer;
-                font-size: 1rem;
-                font-weight: $font-weight-bold;
-                white-space: nowrap;
-                position: relative;
-                background-image: linear-gradient(currentColor, currentColor);
-                background-position: 50% 100%;
-                background-repeat: no-repeat;
-                background-size: 0% 2px;
-                background-color: transparent;
-                transition: background-size 0.3s;
 
                 &:hover,
                 &.is-active {
-                    color: $brand-color;
-                    text-decoration: none;
-                    background-size: 100% 2px;
+                    @include bg-brand;
+
                 }
             }
 
@@ -98,21 +82,7 @@
                     opacity: 0;
                     z-index: -1;
 
-                    &:checked+.control-label {
-                        color: $brand-color;
-                        border-color: $brand-color;
-                        border-width: 2px;
-
-                        &:after {
-                            // content: "";
-                            background: $brand-color;
-                            height: 2px;
-                            position: absolute;
-                            bottom: -1px;
-                            left: 0;
-                            right: 0;
-                        }
-                    }
+                    &:checked+.control-label {}
                 }
             }
 

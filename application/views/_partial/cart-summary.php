@@ -61,8 +61,8 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                             <div class="block-cart-detail-top">
                                                 <div class="product-profile">
                                                     <div class="product-profile-data">
-
-                                                        <a class="stores-link" href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
+                                                        <a class="shop-name"
+                                                            href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
                                                             <span class="text--dark">
                                                                 <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
                                                             </span>
@@ -72,18 +72,19 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                         $productName = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
                                                         $productName = CommonHelper::renderHtml($productName, true);
                                                         ?>
-                                                        <a class="title" title="<?php echo $productName; ?>" href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
+                                                        <a class="title" title="<?php echo $productName; ?>"
+                                                            href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
                                                         <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>
                                                         <div class="options">
                                                             <?php
                                                             if (isset($product['options']) && count($product['options'])) {
                                                                 $count = 0;
                                                                 foreach ($product['options'] as $option) {
-                                                            ?>
+                                                                    ?>
                                                                     <?php echo ($count > 0) ? ' | ' : '';
                                                                     echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
                                                                     <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
-                                                            <?php $count++;
+                                                                    <?php $count++;
                                                                 }
                                                                 echo ' | ';
                                                             }
@@ -96,7 +97,9 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                             <div class="block-cart-detail-bottom">
                                                 <ul class="cart-action">
                                                     <li class="cart-action-item">
-                                                        <button class="btn btn-link" type="button" onclick="cart.remove('<?php echo md5($product['key']); ?>')" title="<?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>">
+                                                        <button class="btn btn-link" type="button"
+                                                            onclick="cart.remove('<?php echo md5($product['key']); ?>')"
+                                                            title="<?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>">
                                                             <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
                                                         </button>
                                                     </li>
@@ -104,7 +107,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                             </div>
                                         </div>
                                     </li>
-                                <?php
+                                    <?php
                                 }
                             } else {
                                 echo Labels::getLabel('LBL_YOUR_CART_IS_EMPTY', $siteLangId);
@@ -112,7 +115,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                     <a class="link-underline" href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
                                         <?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_VIEW_SAVED_FOR_LATER_({ITEMS-COUNT})_ITEMS', $siteLangId), ['{ITEMS-COUNT}' => count($saveForLaterProducts)]); ?>
                                     </a>
-                            <?php }
+                                <?php }
                             } ?>
                         </ul>
                     </div>
@@ -161,7 +164,9 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                 </div>
             <?php } else { ?>
                 <div class="block-empty m-auto text-center">
-                    <img class="block__img" width="200" height="200" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/empty-cart.svg" alt="<?php echo Labels::getLabel('LBL_No_Record_Found', $siteLangId); ?>">
+                    <img class="block__img" width="200" height="200"
+                        src="<?php echo CONF_WEBROOT_URL; ?>images/retina/empty-cart.svg"
+                        alt="<?php echo Labels::getLabel('LBL_No_Record_Found', $siteLangId); ?>">
                     <h3>
                         <?php echo Labels::getLabel('LBL_YOUR_SHOPPING_BAG_IS_EMPTY', $siteLangId); ?>
                     </h3>
