@@ -338,3 +338,4 @@
     - Bug-089263 - it shows wrong validation related to Minimum order quantity.
     - Bug-089818 - wrong notification in case of the transaction details sent to admin.
     - Bug-089896 - Lable not maneged properly.
+    - Bug-087864 - delivery slot selection got remove if user updates the quantity.
