@@ -55,14 +55,18 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null]; */
 $fld = $frm->getField('shop_cod_min_wallet_balance');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_fulfillment_type');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if ($fld != null) {
+    $fld->setFieldTagAttribute('class', 'fulfillmentTypeJs');
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 $fld = $frm->getField('shop_instant_delivery');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'instantDeliveryJs');
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 $fld = $frm->getField('shop_return_age');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_cancellation_age');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-$fld = $frm->getField('shop_instant_delivery');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
 $fld = $frm->getField('shop_city');
@@ -72,6 +76,7 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
 if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
     $fld = $frm->getField('shop_ship_by_me');
+    $fld->setWrapperAttribute('class', 'shipByShopJs');
     HtmlHelper::configureSwitchForCheckbox($fld);
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
     $fld->developerTags['noCaptionTag'] = true;
@@ -79,10 +84,12 @@ if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) 
     if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
         $fld = $frm->getField('shop_delivery_radius');
         if (null != $fld) {
+            $fld->setWrapperAttribute('class', 'deliveryRadiusJs');
             $fld->developerTags['colWidthValues'] = [null, '6', null, null];
         }
 
         $fld = $frm->getField('shop_order_broadcasting');
+        $fld->setWrapperAttribute('class', 'orderBroadCastingJs');
         HtmlHelper::configureSwitchForCheckbox($fld);
         $fld->developerTags['colWidthValues'] = [null, '12', null, null];
         $fld->developerTags['noCaptionTag'] = true;
@@ -97,6 +104,11 @@ $fld->developerTags['noCaptionTag'] = true;
 $fld = $frm->getField('shop_featured');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fld->developerTags['noCaptionTag'] = true;
+
+$fld = $frm->getField('shop_use_manual_shipping_rates');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'manualShippingRatesJs');
+}
 
 $fld = $frm->getField('auto_update_other_langs_data');
 if ($fld != null) {

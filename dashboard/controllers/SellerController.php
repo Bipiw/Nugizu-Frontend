@@ -4180,12 +4180,12 @@ class SellerController extends SellerBaseController
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId, true);
-            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
             $fld->requirements()->setRequired();
 
-            $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId));
+            $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
             $instantDeliveryReqObj->setRequired(true);
-            $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId));
+            $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
             $instantDeliveryObj->setRequired(false);
 
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
@@ -4226,6 +4226,7 @@ class SellerController extends SellerBaseController
 
         if (
             0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) &&
+            RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0) &&
             applicationConstants::NO == FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)
         ) {
             $fld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_RFQ_MODULE", $this->siteLangId), 'shop_rfq_enabled', 1, array(), false, 0);
@@ -5043,7 +5044,7 @@ class SellerController extends SellerBaseController
         }
 
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
-            if (0 < $shopDetails['shop_rfq_enabled']) {
+            if (0 < $shopDetails['shop_rfq_enabled'] || RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
                 $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
                 $cartTypeFld->requirements()->setRequired();
                 $frm->addCheckBox(Labels::getLabel("FRM_HIDE_PRICE", $this->siteLangId), 'selprod_hide_price', 1, array(), false, 0);

@@ -504,7 +504,7 @@ class ShopsController extends ListingBaseController
         $fld->requirements()->setFloat();
         $fld->htmlAfterField = "<br><small>" . Labels::getLabel("MSG_SELLER_NEEDS_TO_MAINTAIN_TO_ACCEPT_COD_ORDERS._DEFAULT_IS_-1", $this->siteLangId) . "</small>";
         $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId);
-        $fulFillmentfld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO, [], Labels::getLabel('FRM_SELECT', $this->siteLangId));
+        $fulFillmentfld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO, ['class' => 'fieldsVisibilityJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId));
         $fulFillmentfld->requirements()->setRequired(true);
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
@@ -521,15 +521,18 @@ class ShopsController extends ListingBaseController
             $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
 
             if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-                if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+                if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, Shipping::DLV_HANDLING_TYPE_RADIUS)) {
                     $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
+                    $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $this->siteLangId) . '.</span>';
                     $fld->requirements()->setInt();
                     $fld->requirements()->setPositive();
                 }
 
-                $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $fld = $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('LBL_IF_ENABLED,_DELIVERIES_MANAGED_BY_THE_SHOP') . '</span>';
 
-                $frm->addCheckBox(Labels::getLabel('FRM_ENABLE_ORDER_BROADCASTING', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $fld = $frm->addCheckBox(Labels::getLabel('FRM_ENABLE_ORDER_BROADCASTING', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('LBL_ORDERS_AUTOMATICALLY_ASSIGNED_TO_DELIVERY_STAFF') . '</span>';
             } else {
                 $frm->addHiddenField('', 'shop_ship_by_me', 0);
             }
@@ -538,9 +541,9 @@ class ShopsController extends ListingBaseController
         $frm->addCheckBox(Labels::getLabel('FRM_STATUS', $this->siteLangId), 'shop_active', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
 
         $frm->addCheckBox(Labels::getLabel('FRM_FEATURED', $this->siteLangId), 'shop_featured', 1, array(), false, 0);
-      
+
         if (
-            0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 
+            0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) &&
             RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0) &&
             applicationConstants::NO == FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)
         ) {

@@ -260,7 +260,7 @@ class Shipping
                 }
             }
         }
-        
+
         if (false == $fetchInstantShip) {
             $srch->addCondition('shiprate_condition_type', '!=', ShippingRate::CONDITION_TYPE_DISTANCE);
             //$srch->addOrder('shiprate_condition_type', 'desc');       
@@ -360,7 +360,7 @@ class Shipping
         if ($row['shiploc_country_id'] == 0) {
             return [];
         }
-      
+
         $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
 
         $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
@@ -393,7 +393,7 @@ class Shipping
                 ];
             }
 
-            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {               
+            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
                 if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
                     $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
                     $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
@@ -570,7 +570,7 @@ class Shipping
             }
             /* Retrieve Selected Shipping Service Detail. */
 
-            
+
             $prodWeight = $product['product_weight'] * $product['quantity'];
             $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
             $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
@@ -850,7 +850,6 @@ class Shipping
     public function calculateInstantCharges(array $physicalSelProdIdArr, array $shippingAddressDetail, array $productInfo): array
     {
         $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo, true);
-        
         if (!empty($this->selProdShipRates)) {
             $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr, true);
         }

@@ -555,7 +555,7 @@ class CheckoutController extends MyAppController
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
                 }
                 break;
-            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:               
                 $shippingRates = $this->cartObj->getInstantShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();

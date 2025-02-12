@@ -44,13 +44,23 @@
         var slide_screen = $("#slideScreenJs").val();
         shopImages(shop_id, 'image', slide_screen, lang_id);
     });
-    shopMissingInfo = function(shopId){     
-        fcom.updateWithAjax(fcom.makeUrl('Shops', 'shopMissingInfo'), {recordId: shopId}, function(t) { 
+    shopMissingInfo = function (shopId) {
+        fcom.updateWithAjax(fcom.makeUrl('Shops', 'shopMissingInfo'), { recordId: shopId }, function (t) {
             fcom.closeProcessing();
             $.ykmodal(t.html);
             fcom.removeLoader();
-            
+
         });
     }
+
+    $(document).on("change", ".fulfillmentTypeJs", function () {
+        let shipElements = $('.shipByShopJs, .orderBroadCastingJs, .manualShippingRatesJs, .deliveryRadiusJs, .instantDeliveryJs');
+        /* Pickup only */
+        if (1 == $(this).val()) {
+            shipElements.hide();
+        } else {
+            shipElements.show();
+        }
+    });
 })();
 
