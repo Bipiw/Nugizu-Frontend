@@ -11,6 +11,8 @@ $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($
 }));
 $rates = isset($shippedByItemArr[$shipLevel]['rates']) ? $shippedByItemArr[$shipLevel]['rates'] : [];
 $priceListCount = !empty($rates) && isset($rates[$product['selprod_id']]) ? count($rates[$product['selprod_id']]) : 0;
+$slotId = '';
+$selectedDate = '';
 $dnone = $code = '';
 if ($priceListCount > 0) {
     $code = current($rates[$product['selprod_id']])['code'];
@@ -24,13 +26,19 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
             <div class="list-shippings-head">
                 <h6 class="shop-title">
                     <?php echo $product['shop_name']; ?>
-                    <span class="delivery-slot-time shopSlotJs<?php echo $code; ?>"></span>
+                    <span class="delivery-slot-time shopSlotJs<?php echo $code; ?>">
+                    <?php if(!empty($preferredDeliverySlots[$code])){
+                        $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
+                        $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
+                        <svg class="svg" width="16" height="16"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>
+                        <?php echo FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) ." ". date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time']));
+                    } ?></span>
                 </h6>
                 <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
-                    <input type="hidden" name="slot_id[<?php echo $code; ?>]" class="selectedSlotsJs js-slot-id<?php echo $code; ?>">
-                    <input type="hidden" name="slot_date[<?php echo $code; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>">
+                    <input type="hidden" name="slot_id[<?php echo $code; ?>]" class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
+                    <input type="hidden" name="slot_date[<?php echo $code; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>" value="<?php echo $selectedDate; ?>">
                     <button class="link-underline deliveryAddressBtnJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $product['shop_id']; ?>, <?php echo $code; ?>)">
-                        <?php echo Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
+                        <?php echo !empty($preferredDeliverySlots[$code]) ? Labels::getLabel('LBL_CHANGE_DELIVERY_SLOT', $siteLangId) : Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
                     </button>
                 <?php } ?>
             </div>

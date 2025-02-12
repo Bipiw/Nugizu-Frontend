@@ -32,20 +32,24 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var calendarSelectedDate = '';
 
     selectTimeSlot = function(ele, sCode) {
-        $(".js-slot-id" + sCode).val($(ele).attr('id'));
-        $(".js-slot-date" + sCode).val($('.js-datepicker').val());
+        slotId = $(ele).attr('id');
+        date = $('.js-datepicker').val();
+        $(".js-slot-id" + sCode).val(slotId);
+        $(".js-slot-date" + sCode).val(date);
         var slot_time = $(ele).next().children('.time').html();
 
         if ('' == calendarSelectedDate) {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
         }
-        
-        var html = '<svg class="svg" width="16" height="16"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time;
-        $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
-        $(".shopSlotJs" + sCode).html(html);
-        if (1 > $(".shopSlotJs" + sCode).siblings('.pipe').length) {
-            $(".shopSlotJs" + sCode).before('<span class="pipe"></span>');
-        }
+        var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + sCode;
+        fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function(rsp) {
+            var html = '<svg class="svg" width="16" height="16"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time;
+            $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
+            $(".shopSlotJs" + sCode).html(html);
+            if (1 > $(".shopSlotJs" + sCode).siblings('.pipe').length) {
+                $(".shopSlotJs" + sCode).before('<span class="pipe"></span>');
+            }
+        });
         $.ykmodal.close();
     }
 

@@ -2603,9 +2603,13 @@ class Cart extends FatModel
         return $this->SYSTEM_ARR['cart'][$key] ?? 0;
     }
     
-    public function setPreferredDeliverySlots($arr)
+    public function setPreferredDeliverySlots($arr, $selProdId = 0)
     {
-        $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] = $arr;
+        if(0 < $selProdId) {
+            $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'][$selProdId] = $arr[$selProdId];
+        } else {
+            $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] = $arr;
+        }
         $this->updateUserCart();
         return true;
     }

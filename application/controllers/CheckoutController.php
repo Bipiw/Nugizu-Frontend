@@ -573,6 +573,7 @@ class CheckoutController extends MyAppController
         $address = new Address($selected_shipping_address_id, $this->siteLangId);
         $addresses = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
 
+        $this->set('preferredDeliverySlots', $this->cartObj->getPreferredDeliverySlots());
         $this->set('cartHasPhysicalProduct', $hasPhysicalProd);
         $this->set('cartSummary', $this->cartObj->getCartFinancialSummary($this->siteLangId));
         $this->set('fulfillmentType', $fulfillmentType);
@@ -2624,6 +2625,22 @@ class CheckoutController extends MyAppController
         $this->_template->render(false, false);
     }
 
+    public function setslot()
+    {
+        $post = FatApp::getPostedData();
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj::getAttributesById($post['slotId']);
+
+        $deliverySlotArr[$post['code']] = array(
+            'time_slot_id' => $timeSlots['tslot_id'],
+            'time_slot_type' => $timeSlots['tslot_type'],
+            'time_slot_from_time' => $timeSlots['tslot_from_time'],
+            'time_slot_to_time' => $timeSlots['tslot_to_time'],
+            'time_slot_date' => $post['selectedDate'],
+        );
+        $this->cartObj->setPreferredDeliverySlots($deliverySlotArr, $post['code']);
+    }
+
     public function getShopSlots()
     {
         $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
@@ -2650,9 +2667,11 @@ class CheckoutController extends MyAppController
                 if (!in_array($value['tslot_day'], $slotDays)) {
                     $slotDays[] = $value['tslot_day'];
                 }
-
+                if($currentDay != $value['tslot_day']) {
+                    continue;
+                }
                 if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
-                    if (empty($activeDate)) {
+                    if (empty($activeDate) || $activeDate == date('Y-m-d')) {
                         $activeDate = date('Y-m-d');
                         if (isset($value['tslot_from_time'])) {
                             $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
