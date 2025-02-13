@@ -17,9 +17,9 @@ if (count($shippingCharges) > 0) {
 }
 ?>
 <ul class="list-cart list-shippings">
-    <li class="list-cart-item">
+    <li class="list-cart-item list-shippings-head">
         <div class="shop-detail shipping-select">
-            <div class="list-shippings-head">
+            <div class="">
                 <h6 class="shop-title">
                     <?php
                     if ($hasDistanceBasedShipping) {
@@ -29,19 +29,25 @@ if (count($shippingCharges) > 0) {
                     }
                     ?>
                     <span class="delivery-slot-time shopSlotJs<?php echo $code; ?>">
-                    <?php if(!empty($preferredDeliverySlots[$code])){
+                        <?php if(!empty($preferredDeliverySlots[$code])){
                         $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
                         $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
-                        <svg class="svg" width="16" height="16"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>
+                        <svg class="svg" width="16" height="16">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
+                            </use>
+                        </svg>
                         <?php echo FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) ." ". date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time']));
                     } ?></span>
                 </h6>
                 <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
-                    <input type="hidden" name="slot_id[<?php echo $code; ?>]" class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
-                    <input type="hidden" name="slot_date[<?php echo $code; ?>]" class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>" value="<?php echo $selectedDate; ?>">
-                    <button class="link-underline deliveryAddressBtnJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, '<?php echo $code; ?>')">
-                    <?php echo !empty($preferredDeliverySlots[$code]) ? Labels::getLabel('LBL_CHANGE_DELIVERY_SLOT', $siteLangId) : Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
-                    </button>
+                <input type="hidden" name="slot_id[<?php echo $code; ?>]"
+                    class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
+                <input type="hidden" name="slot_date[<?php echo $code; ?>]"
+                    class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>" value="<?php echo $selectedDate; ?>">
+                <button class="link-underline deliveryAddressBtnJs<?php echo $code; ?>"
+                    onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, '<?php echo $code; ?>')">
+                    <?php echo !empty($preferredDeliverySlots[$code]) ? Labels::getLabel ('LBL_CHANGE_DELIVERY_SLOT', $siteLangIdiv: Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
+                </button>
                 <?php } ?>
             </div>
             <div class="list-shippings-body">
@@ -81,23 +87,23 @@ if (count($shippingCharges) > 0) {
         $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.webp');
         $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
     ?>
-        <script type="text/javascript">
-            productData.push({
-                item_id: "<?php echo $product['selprod_id']; ?>",
-                item_name: "<?php echo $product['selprod_title']; ?>",
-                discount: "<?php echo ($product['selprod_price'] - $product['theprice']); ?>",
-                index: "<?php echo $product['selprod_id']; ?>",
-                item_brand: "<?php echo $product['brand_name']; ?>",
-                item_category: "<?php echo $product['prodcat_name']; ?>",
-                price: "<?php echo $product['theprice']; ?>",
-                quantity: "<?php echo $product['quantity']; ?>"
-            })
-        </script>
-        <li class="list-cart-item block-cart">
-            <div class="block-cart-img">
-                <div class="products-img">
-                    <a href="<?php echo $productUrl; ?>">
-                        <?php
+    <script type="text/javascript">
+    productData.push({
+        item_id: "<?php echo $product['selprod_id']; ?>",
+        item_name: "<?php echo $product['selprod_title']; ?>",
+        discount: "<?php echo ($product['selprod_price'] - $product['theprice']); ?>",
+        index: "<?php echo $product['selprod_id']; ?>",
+        item_brand: "<?php echo $product['brand_name']; ?>",
+        item_category: "<?php echo $product['prodcat_name']; ?>",
+        price: "<?php echo $product['theprice']; ?>",
+        quantity: "<?php echo $product['quantity']; ?>"
+    })
+    </script>
+    <li class="list-cart-item block-cart">
+        <div class="block-cart-img">
+            <div class="products-img">
+                <a href="<?php echo $productUrl; ?>">
+                    <?php
                         $pictureAttr = [
                             'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageWebpUrl],
                             'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageUrl],
@@ -108,93 +114,110 @@ if (count($shippingCharges) > 0) {
                         ];
                         $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
                         ?>
-                    </a>
-                </div>
+                </a>
             </div>
-            <div class="block-cart-detail">
-                <div class="block-cart-detail-top">
-                    <div class="product-profile">
-                        <div class="product-profile-data">
-                            <a class="title" href="<?php echo $productUrl; ?>">
-                                <?php echo ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name']; ?>
-                            </a>
-                            <?php if (false == $isValidForCheckout) { ?>
-                                <span class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_ADDRESS.', $siteLangId); ?></span>
+        </div>
+        <div class="block-cart-detail">
+            <div class="block-cart-detail-top">
+                <div class="product-profile">
+                    <div class="product-profile-data">
+                        <a class="title" href="<?php echo $productUrl; ?>">
+                            <?php echo ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name']; ?>
+                        </a>
+                        <?php if (false == $isValidForCheckout) { ?>
+                        <span
+                            class="badge badge-danger mb-2"><?php echo Labels::getLabel('LBL_NOT_DELIVERABLE_FOR_THIS_ADDRESS.', $siteLangId); ?></span>
+                        <?php } ?>
+                        <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
+                        <div class="products-price">
+                            <span class="products-price-new">
+                                <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>
+                                <?php if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) { ?>
+                                <div class="products-price-off">
+                                    (<?php echo Labels::getLabel('LBL_WITHOUT_TAXES', $siteLangId); ?>)</div>
+                                <?php } ?>
+                            </span>
+                            <?php if ($product['selprod_price'] > $product['actualPrice']) { ?>
+                            <del
+                                class="products-price-old"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'])); ?></del>
+                            <div class="products-price-off">
+                                <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
+                            </div>
                             <?php } ?>
-                            <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
-                                <div class="products-price">
-                                    <span class="products-price-new">
-                                        <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>
-                                        <?php if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) { ?>
-                                            <div class="products-price-off">(<?php echo Labels::getLabel('LBL_WITHOUT_TAXES', $siteLangId); ?>)</div>
-                                        <?php } ?>
-                                    </span>
-                                    <?php if ($product['selprod_price'] > $product['actualPrice']) { ?>
-                                        <del class="products-price-old"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'])); ?></del>
-                                        <div class="products-price-off"><?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?></div>
-                                    <?php } ?>
-                                </div>
-                            <?php } ?>
-                            <div class="options">
-                                <?php if (isset($product['options']) && count($product['options'])) {
+                        </div>
+                        <?php } ?>
+                        <div class="options">
+                            <?php if (isset($product['options']) && count($product['options'])) {
                                     foreach ($product['options'] as $key => $option) {
                                         if (0 < $key) {
                                             echo ' | ';
                                         }
                                         echo $option['option_name'] . ':'; ?> <span class="text-muted">
-                                            <?php echo $option['optionvalue_name']; ?>
-                                        </span>
-                                <?php }
+                                <?php echo $option['optionvalue_name']; ?>
+                            </span>
+                            <?php }
                                 } ?>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="product-quantity">
-                        <div class="quantity quantity-sm">
-                            <?php if (isset($_SESSION['offer_checkout']) && $_SESSION['offer_checkout']['selprod_id'] == $product['selprod_id']) { ?>
-                                <div class="selected-qty">
-                                    <strong><?php echo Labels::getLabel('LBL_QTY_:') ?></strong>
-                                    <?php echo $product['quantity']; ?>
-                                    <?php echo $_SESSION['offer_checkout']['offer_quantity_unit']; ?>
-                                </div>
-                            <?php } else { ?>
-                                <button class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>" type="button">
-                                    <svg class="svg" width="16" height="16">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
-                                        </use>
-                                    </svg>
-                                </button>
-                                <input class="qty-input no-focus cartQtyTextBox productQty-js" title="<?php echo Labels::getLabel('LBL_Quantity', $siteLangId) ?>" data-page="checkout" type="text" name="qty_<?php echo md5($product['key']); ?>" data-key="<?php echo md5($product['key']); ?>" value="<?php echo $product['quantity']; ?>">
-                                <button class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
-                                    <svg class="svg" width="16" height="16">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
-                                        </use>
-                                    </svg>
-                                </button>
-                            <?php } ?>
                         </div>
                     </div>
                 </div>
-                <div class="block-cart-detail-middle">
-                    <div class="shipping-comments">
-                        <button class="btn-dropdown dropdown-toggle-custom  collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $product['selprod_id']; ?>" aria-expanded="false" aria-controls="collapse<?php echo $product['selprod_id']; ?>">
-                            <?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?> <i class="dropdown-toggle-custom-arrow"></i>
+                <div class="product-quantity">
+                    <div class="quantity quantity-sm">
+                        <?php if (isset($_SESSION['offer_checkout']) && $_SESSION['offer_checkout']['selprod_id'] == $product['selprod_id']) { ?>
+                        <div class="selected-qty">
+                            <strong><?php echo Labels::getLabel('LBL_QTY_:') ?></strong>
+                            <?php echo $product['quantity']; ?>
+                            <?php echo $_SESSION['offer_checkout']['offer_quantity_unit']; ?>
+                        </div>
+                        <?php } else { ?>
+                        <button
+                            class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
+                            type="button">
+                            <svg class="svg" width="16" height="16">
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
+                                </use>
+                            </svg>
                         </button>
-                        <div class="collapse form" id="collapse<?php echo $product['selprod_id']; ?>">
-                            <textarea maxlength="250" class="form-textarea form-control opCommentsJs" placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>" name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false"></textarea>
-                        </div>
+                        <input class="qty-input no-focus cartQtyTextBox productQty-js"
+                            title="<?php echo Labels::getLabel('LBL_Quantity', $siteLangId) ?>" data-page="checkout"
+                            type="text" name="qty_<?php echo md5($product['key']); ?>"
+                            data-key="<?php echo md5($product['key']); ?>" value="<?php echo $product['quantity']; ?>">
+                        <button
+                            class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
+                            <svg class="svg" width="16" height="16">
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
+                                </use>
+                            </svg>
+                        </button>
+                        <?php } ?>
                     </div>
-                </div>
-                <div class="block-cart-detail-bottom">
-                    <ul class="cart-action">
-                        <li class="cart-action-item">
-                            <button class="btn btn-link" type="button" onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
-                                <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
-                            </button>
-                        </li>
-                    </ul>
                 </div>
             </div>
-        </li>
+            <div class="block-cart-detail-middle">
+                <div class="shipping-comments">
+                    <button class="btn-dropdown dropdown-toggle-custom  collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $product['selprod_id']; ?>"
+                        aria-expanded="false" aria-controls="collapse<?php echo $product['selprod_id']; ?>">
+                        <?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?> <i
+                            class="dropdown-toggle-custom-arrow"></i>
+                    </button>
+                    <div class="collapse form" id="collapse<?php echo $product['selprod_id']; ?>">
+                        <textarea maxlength="250" class="form-textarea form-control opCommentsJs"
+                            placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>"
+                            name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="block-cart-detail-bottom">
+                <ul class="cart-action">
+                    <li class="cart-action-item">
+                        <button class="btn btn-link" type="button"
+                            onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
+                            <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </li>
     <?php } ?>
 </ul>

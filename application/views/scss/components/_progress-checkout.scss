@@ -26,6 +26,7 @@
         transition: background-size 0.3s;
 
         &:hover {
+            color: currentColor;
             text-decoration: none;
             background-size: 100% 2px;
         }

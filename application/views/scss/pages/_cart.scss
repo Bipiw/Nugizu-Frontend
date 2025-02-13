@@ -479,6 +479,22 @@
         // background-color: $bg-black;
         // border-radius: 50%;
     }
+
+    .not-availables {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        &-items {
+            @include bg-white;
+            border: $border;
+            border-radius: 40px;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    }
 }
 
 //block-cart

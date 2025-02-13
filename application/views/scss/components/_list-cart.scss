@@ -107,6 +107,13 @@
             flex: 0 0 48px;
         }
     }
+
+    &-grouping {
+        @include bg-gray;
+        border: none;
+        border-radius: $radius;
+        padding: 1rem;
+    }
 }
 
 .cell {
