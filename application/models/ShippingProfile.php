@@ -211,7 +211,7 @@ class ShippingProfile extends MyAppModel
         if (true == $createDefaultRates && 0 < $shipProZoneId && 0 < $shippingProfileId) {
             self::setDefaultRates($shipProZoneId, $shippingProfileId);
         }
-        
+
         if (0 < $shippingProfileId && true == $createDefaultShipProfile) {
             $srch = new ProductSearch(CommonHelper::getLangId(), null, null, false, false);
             $srch->joinProductShippedBySeller($userId, false);
@@ -255,6 +255,21 @@ class ShippingProfile extends MyAppModel
         }
         return $row['shipprofile_id'];
     }
+/* 
+    public static function linkShipByShopProducts($userId)
+    {
+        $srch = new ProductSearch(CommonHelper::getLangId(), null, null, false, false);
+        $srch->joinProductShippedBySeller($userId, false);
+
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addGroupBy('product_id');
+        $tmpQry = $srch->getQuery();
+
+        $tmpQry = $srch->getQuery();
+        $qry = "INSERT INTO " . ShippingProfileProduct::DB_TBL . " (shippro_user_id, shippro_shipprofile_id, shippro_product_id) SELECT * FROM (" . $tmpQry . ") AS t ON DUPLICATE KEY UPDATE shippro_user_id = t.user_id, shippro_shipprofile_id = t.shipprofile_id, shippro_product_id = t.product_id";
+        FatApp::getDb()->query($qry);
+    } */
 
     public function getZones($profileIds)
     {

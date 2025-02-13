@@ -105,7 +105,7 @@ trait ProductSetup
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
                 $shopInstantDelivery = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
             }
-            
+
             if (
                 isset($productData['product_fulfillment_type']) &&
                 Shipping::FULFILMENT_PICKUP != $productData['product_fulfillment_type'] &&
@@ -186,7 +186,7 @@ trait ProductSetup
         $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
 
         $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::ACTIVE, [], false, applicationConstants::INACTIVE);
-        
+
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
             $shopRfqEnabled = Shop::getAttributesByUserId($this->userParentId, 'shop_rfq_enabled', false);
             if (0 < $shopRfqEnabled) {
@@ -227,7 +227,7 @@ trait ProductSetup
         $postedData = FatApp::getPostedData();
         $productId = FatApp::getPostedData('selprod_product_id', Fatutility::VAR_INT, $prodId);
         $cartType = FatApp::getPostedData('selprod_cart_type', Fatutility::VAR_INT, 0);
-        
+
         $postedData['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != $cartType ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
 
         if (0 < $prodId || $return) {
@@ -237,7 +237,7 @@ trait ProductSetup
             $postedData['selprod_price'] = $postedData['product_min_selling_price'];
             $postedData['selprod_title'] = $postedData['product_name'];
             $postedData['selprod_cod_enabled'] = $postedData['product_cod_enabled'] ?? 0;
-            $postedData['selprod_fulfillment_type'] = $postedData['product_fulfillment_type'] ?? -1;            
+            $postedData['selprod_fulfillment_type'] = $postedData['product_fulfillment_type'] ?? -1;
         }
 
         $frm = $this->getSellerProductForm($productId, $type);
@@ -430,6 +430,14 @@ trait ProductSetup
         }
 
         CalculativeDataRecord::updateThresholdSelprodRequestCount();
+        $shopUserId = SellerProduct::getAttributesById($selProdId, 'selprod_user_id');
+        if ($shopUserId) {
+            $shopId = Shop::getAttributesByUserId($shopUserId, 'shop_id', false);
+            if ($shopId) {
+                $shop = new Shop($shopId);
+                $shop->updateShipBy(selProdId: $selProdId);
+            }
+        }
         Product::updateMinPrices($productId);
 
         return $selProdId;

@@ -103,7 +103,8 @@ trait SellerProducts
                 'selprod_available_from',
                 'IFNULL(product_name, product_identifier) as product_name',
                 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title',
-                'product_updated_on', 'shop_rfq_enabled'
+                'product_updated_on',
+                'shop_rfq_enabled'
             )
         );
         $srch->setPageNumber($page);
@@ -576,8 +577,8 @@ trait SellerProducts
         }
         $keywordSlug =  $post['selprod_title' . $siteDefaultLangId] ?? $keywordSlug;
 
+        $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name', 'shop_id'], false, 0);
         if ($selprod_url_keyword == '') {
-            $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name'], false, $this->userParentId);
             if (0 < $selprod_id) {
                 $options = SellerProduct::getSellerProductOptions($selprod_id, true, $this->siteLangId);
                 foreach ($options as $optionValue) {
@@ -658,6 +659,8 @@ trait SellerProducts
 
         $productId = SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
         CalculativeDataRecord::updateThresholdSelprodRequestCount();
+        $shop = new Shop($shopData['shop_id']);
+        $shop->updateShipBy(selProdId: $selprod_id);
         Product::updateMinPrices($productId);
         $this->set('selprod_id', $selprod_id);
         $this->set('product_id', $productId);
