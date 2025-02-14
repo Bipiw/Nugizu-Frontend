@@ -418,7 +418,7 @@ trait ProductSetup
         /* Add Url rewriting  [  ---- */
         $recordObj->rewriteUrlProduct($post['selprod_url_keyword']);
         $recordObj->rewriteUrlReviews($post['selprod_url_keyword']);
-        $recordObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);
+        $recordObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);        
         /* --------  ] */
 
         $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
@@ -430,14 +430,7 @@ trait ProductSetup
         }
 
         CalculativeDataRecord::updateThresholdSelprodRequestCount();
-        $shopUserId = SellerProduct::getAttributesById($selProdId, 'selprod_user_id');
-        if ($shopUserId) {
-            $shopId = Shop::getAttributesByUserId($shopUserId, 'shop_id', false);
-            if ($shopId) {
-                $shop = new Shop($shopId);
-                $shop->updateShipBy(selProdId: $selProdId);
-            }
-        }
+        $recordObj->updateShipBy();
         Product::updateMinPrices($productId);
 
         return $selProdId;

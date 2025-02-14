@@ -577,7 +577,7 @@ trait SellerProducts
         }
         $keywordSlug =  $post['selprod_title' . $siteDefaultLangId] ?? $keywordSlug;
 
-        $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name', 'shop_id'], false, 0);
+        $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name', 'shop_id'], false, $siteDefaultLangId);
         if ($selprod_url_keyword == '') {
             if (0 < $selprod_id) {
                 $options = SellerProduct::getSellerProductOptions($selprod_id, true, $this->siteLangId);
@@ -658,9 +658,8 @@ trait SellerProducts
         /* ] */
 
         $productId = SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
-        CalculativeDataRecord::updateThresholdSelprodRequestCount();
-        $shop = new Shop($shopData['shop_id']);
-        $shop->updateShipBy(selProdId: $selprod_id);
+        CalculativeDataRecord::updateThresholdSelprodRequestCount();        
+        $sellerProdObj->updateShipBy();
         Product::updateMinPrices($productId);
         $this->set('selprod_id', $selprod_id);
         $this->set('product_id', $productId);
@@ -819,7 +818,7 @@ trait SellerProducts
 
         $keywordSlug =  $post['selprod_title' . $this->siteLangId] ?? $keywordSlug;
 
-        $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name'], false, $this->userParentId);
+        $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name'], false, $this->siteLangId);
 
         if (SellerProduct::INVENTORY_RESTRICT_LIMIT >= $availableOptionsCount) {
             $optionCombinations = CommonHelper::combinationOfElementsOfArr($productOptions, 'optionValues', '_');

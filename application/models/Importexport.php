@@ -3881,10 +3881,11 @@ class Importexport extends ImportexportCommon
                             $sellerProdObj = new SellerProduct($selprodId);
                             $sellerProdObj->rewriteUrlProduct($urlKeyword);
                             $sellerProdObj->rewriteUrlReviews($urlKeyword);
-                            $sellerProdObj->rewriteUrlMoreSellers($urlKeyword);
+                            $sellerProdObj->rewriteUrlMoreSellers($urlKeyword);                            
                         }
                     }
                     /* ]*/
+                    $sellerProdObj->updateShipBy();
                 }
             } else {
                 $errInSheet = true;

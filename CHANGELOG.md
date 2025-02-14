@@ -57,6 +57,7 @@
     - Performance optimization.
     - Admin can upload logo as SVG.
     - Shop level - Missing info for the shop.
+    - Users can export reports with batch size.
     
 ## Hit URL:
     - admin/patch-update/updateProductRating  
@@ -340,3 +341,6 @@
     - Bug-089818 - wrong notification in case of the transaction details sent to admin.
     - Bug-089896 - Lable not maneged properly.
     - Bug-087864 - delivery slot selection got remove if user updates the quantity.
+
+    -----------------------------------
+    - 085598 - Distance-based Delivery: Seller default order-level shipping profile should get linked with master products when the Ship By Shop Only Setting is enabled.
