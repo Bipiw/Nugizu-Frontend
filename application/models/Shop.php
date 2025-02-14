@@ -524,7 +524,7 @@ class Shop extends MyAppModel
 
     public function updateShipBy($selProdId = 0)
     {
-        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLED', FatUtility::VAR_INT, 0)) {
+        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
             return;
         }
 

@@ -1794,7 +1794,7 @@ class SellerProduct extends MyAppModel
 
     public function updateShipBy()
     {
-        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLED', FatUtility::VAR_INT, 0)) {
+        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
             return;
         }
 
@@ -1831,33 +1831,32 @@ class SellerProduct extends MyAppModel
             return;
         }
 
-        /* // link with default shipping profiles
+        // link with default shipping profiles
         $shippro_user_id = 0;
         if ($shop['shop_ship_by_me'] && 1 > FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $shippro_user_id = $shop['shop_user_id'];
         }
 
-        $defaultShippingProfileId = ShippingProfile::getDefaultProfileId(0);
+        $productId = self::getAttributesById($selProdId, 'selprod_product_id');
+
+        $srch = new SearchBase(ShippingProfileProduct::DB_TBL, 'sppro');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('shippro_product_id', '=', $productId);
+        $srch->addCondition('shippro_user_id', '=', $shippro_user_id);
+        $rs = $srch->getResultSet();
+        $row = FatApp::getDb()->fetch($rs);
+        if (!empty($row)) {
+            return;
+        }
         $shipProProdData = array(
-            'shippro_shipprofile_id' => $defaultShippingProfileId,
-            'shippro_product_id' => self::getAttributesById($selProdId, 'selprod_product_id'),
+            'shippro_shipprofile_id' => ShippingProfile::getDefaultProfileId($shippro_user_id),
+            'shippro_product_id' => $productId,
             'shippro_user_id' => $shippro_user_id,
         );
         $spObj = new ShippingProfileProduct();
         if (!$spObj->addProduct($shipProProdData)) {
             return false;
-        } */
-
-        /* if ($shop['shop_fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($shop['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $shop['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
-            return;
         }
-
-        $query = "DELETE psbs.* FROM " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " AS psbs inner join ( SELECT selprod_id,selprod_product_id,selprod_user_id,shop_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE sp.selprod_instant_delivery != " . SellerProduct::DELIVERY_TYPE_STANDARD_ONLY . " and s.shop_id = " . $this->mainTableRecordId . " group by selprod_product_id ) as temp on temp.selprod_product_id = psbs_product_id and psbs_user_id = temp.selprod_user_id where temp.shop_id = " . $this->mainTableRecordId . "";
-        FatApp::getDb()->query($query);
-
-        if ($shop['shop_ship_by_me']) {
-            $query = "INSERT INTO " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE sp.selprod_instant_delivery != " . SellerProduct::DELIVERY_TYPE_STANDARD_ONLY . " and s.shop_id = " . $this->mainTableRecordId . " group by selprod_product_id) as temp";
-            FatApp::getDb()->query($query);
-        } */
     }
 }

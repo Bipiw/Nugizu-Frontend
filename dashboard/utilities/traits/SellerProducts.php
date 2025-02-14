@@ -658,7 +658,7 @@ trait SellerProducts
         /* ] */
 
         $productId = SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
-        CalculativeDataRecord::updateThresholdSelprodRequestCount();
+        CalculativeDataRecord::updateThresholdSelprodRequestCount();        
         $sellerProdObj->updateShipBy();
         Product::updateMinPrices($productId);
         $this->set('selprod_id', $selprod_id);
