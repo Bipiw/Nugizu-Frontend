@@ -1,5 +1,19 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php require_once(CONF_THEME_PATH . 'guest-user/_partial/logo-section.php'); ?>
+<?php
+$logoUrl = UrlHelper::generateUrl();
+$imgDataType = '';
+$fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_FRONT_LOGO, 0, 0, $siteLangId, false);
+$uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
+if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
+    $siteLogo = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']) . $uploadedTime;
+    $imgDataType = 'data-type="svg"';
+} else {
+    $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
+    $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+}
+?>
+<a class="form-sign-logo" href="<?php echo $logoUrl; ?>" <?php echo $imgDataType; ?>>
+    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" width="200">
+</a>
 <div class="form-sign-body">
     <div class="card-sign">
         <div class="card-sign_head">
