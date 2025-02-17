@@ -750,6 +750,7 @@ class SellerController extends SellerBaseController
         $srch->addMultipleFields(
             array(
                 'order_id',
+                'order_number',
                 'order_pmethod_id',
                 'order_date_added',
                 'op_id',
@@ -809,10 +810,18 @@ class SellerController extends SellerBaseController
         $srch->addCondition('optosu.optsu_op_id', '=', $orderDetail['op_id']);
         $rs = $srch->getResultSet();
         $shippingUserRow = FatApp::getDb()->fetch($rs);
-        if ($shippingUserRow && false == OrderProduct::canChangeDeliveryUser($orderDetail["op_status_id"])) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SHIPPING_COMPANY_USER', $this->siteLangId), true);
+        if ($shippingUserRow && (false == OrderProduct::canChangeDeliveryUser($orderDetail["op_status_id"]) || $shippingUserRow['optsu_user_id'] == $post['optsu_user_id'])) {
+            $err = Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SHIPPING_COMPANY_USER', $this->siteLangId);
+            if($shippingUserRow['optsu_user_id'] == $post['optsu_user_id']) {
+                $err = Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SAME_SHIPPING_COMPANY_USER', $this->siteLangId);
+            }
+            LibHelper::exitWithError($err, true);
         }
 
+        $shipUserConf = User::getShippingConf($post['optsu_user_id']);
+        if(!$shipUserConf || (isset($shipUserConf['suc_online']) && !$shipUserConf['suc_online'])) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_SHIPPING_COMPANY_USER_IS_NOT_ONLINE', $this->siteLangId), true);
+        }
         $frm = $this->getShippingUserForm();
         $post = $frm->getFormDataFromArray($post);
 
@@ -856,6 +865,7 @@ class SellerController extends SellerBaseController
 
         $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
         $shipBySellerID = ($shippedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0);
+        $orderDetail['current_optsu_user_id'] = $post['optsu_user_id'];
         foreach ($dataArr as $data) {
             $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
         }
@@ -865,6 +875,15 @@ class SellerController extends SellerBaseController
         ];
         $whr =  array('smt' => 'os_order_id = ? AND os_shop_id = ?', 'vals' => array($orderDetail['op_order_id'], $orderDetail['op_shop_id']));
         FatApp::getDb()->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr);
+
+        /* sending of email notification[ */
+        
+        $emailNotificationObj = new EmailHandler();
+        if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
+            Message::addErrorMessage($emailNotificationObj->getError());
+            FatUtility::dieWithError(Message::getHtml());
+        }
+        /* ] */
 
         $this->set('msg', $this->str_update_record);
         $this->_template->render(false, false, 'json-success.php');
