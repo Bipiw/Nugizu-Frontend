@@ -4179,7 +4179,7 @@ class SellerController extends SellerBaseController
         $fulFillmentfld->requirements()->setRequired();
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-            $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId, true);
+            $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId, FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0));
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
             $fld->requirements()->setRequired();
 

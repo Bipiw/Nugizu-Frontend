@@ -104,6 +104,7 @@ foreach ($arrListing as $sn => $row) {
                         'attr' => [
                             'href' => UrlHelper::generateUrl('Users', 'login', array($row['user_id'])),
                             'onclick' => '',
+                            'target' => '_blank',
                             'title' => Labels::getLabel('LBL_LOGIN_TO_USER_PROFILE', $siteLangId)
                         ],
                         'label' => '<i class="icn">
