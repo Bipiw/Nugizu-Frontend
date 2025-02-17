@@ -30,6 +30,16 @@ if ('' === $returnAgeFld->value || '' === $cancellationAgeFld->value) {
     $hidden = 'hidden';
 }
 
+$deliveryFld = $frmSellerProduct->getField('selprod_instant_delivery');
+if($deliveryFld){
+    $deliveryFld->setFieldTagAttribute('id', "selprod_instant_delivery");
+    $deliveryFld->htmlAfterField = '<span class="form-text" id="selprod_instant_delivery_note">' . Labels::getLabel('FRM_ONLY_STANDARD_SHIPPING_WILL_WORK_WITH_RFQ_ONLY', $siteLangId) . '</span>';
+}
+$cartFld = $frmSellerProduct->getField('selprod_cart_type');
+if($cartFld){
+    $cartFld->setFieldTagAttribute('id', "selprod_cart_type");
+}
+
 $urlFld = $frmSellerProduct->getField('selprod_url_keyword');
 if ($urlFld) {
     $urlFld->setFieldTagAttribute('id', "urlrewrite_custom");
@@ -187,7 +197,7 @@ if (null !== $fld) {
                             </div>
                         </div>
                     </div>
-                    <?php if (null != $frmSellerProduct->getField('selprod_instant_delivery')) { ?>
+                    <?php if (null != $frmSellerProduct->getField('selprod_instant_delivery') && 1 != FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) { ?>
                         <div class="col-md-6">
                             <div class="field-set">
                                 <div class="caption-wraper">
@@ -629,4 +639,19 @@ if (null !== $fld) {
         $('.js-copy-btn').attr('title', langLbl.copyToClipboard);
         $('.js-copy-btn').removeClass('clicked');
     });
+
+    $(document).ready(function () {
+    function updateInstantDeliveryOptions() {
+        var selectedValue = $("#selprod_cart_type").val();
+        $("#selprod_instant_delivery option").show();
+        $("#selprod_instant_delivery_note").hide();
+        if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
+            $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
+            $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
+            $("#selprod_instant_delivery_note").show();
+        }
+    }
+    updateInstantDeliveryOptions();
+    $("#selprod_cart_type").change(updateInstantDeliveryOptions);
+});
 </script>

@@ -1660,16 +1660,15 @@ class SellerProduct extends MyAppModel
         return $validationArr;
     }
 
-    public static function getDeliveryTypeArr(int $langId, $forShop = false): array
+    public static function getDeliveryTypeArr(int $langId, $hidePrice = false): array
     {
         $arr = [
-            self::DELIVERY_TYPE_STANDARD_ONLY => Labels::getLabel('LBL_STANDARD_ONLY', $langId),
-            self::DELIVERY_TYPE_INSTANT_ONLY => Labels::getLabel('LBL_INSTANT_ONLY', $langId)
+            self::DELIVERY_TYPE_STANDARD_ONLY => Labels::getLabel('LBL_STANDARD_ONLY', $langId)
         ];
-
-        /* if (true == $forShop) {
-            $arr[self::DELIVERY_TYPE_INSTANT_AND_STANDARD] = Labels::getLabel('LBL_STANDARD_AND_INSTANT', $langId);
-        } */
+        if (true == $hidePrice) {
+            return $arr;
+        }
+        $arr[self::DELIVERY_TYPE_INSTANT_ONLY] = Labels::getLabel('LBL_INSTANT_ONLY', $langId);
         $arr[self::DELIVERY_TYPE_INSTANT_AND_STANDARD] = Labels::getLabel('LBL_STANDARD_AND_INSTANT', $langId);
 
         return $arr;
