@@ -22,7 +22,11 @@ $fulfillmentType = $cartObj->getCartCheckoutType();
                 }
                 ?>
                 <a class="logo" href="<?php echo UrlHelper::generateUrl(); ?>">
-                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>">
+                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
+                            data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                        src="<?php echo $siteLogo; ?>"
+                        alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>"
+                        title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>">
                 </a>
                 <ul class="checkout-progress">
                     <?php
@@ -31,14 +35,14 @@ $fulfillmentType = $cartObj->getCartCheckoutType();
                             <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
                         </li>
                     <?php } elseif ('checkout' == strtolower($controllerName) && 'giftCharge' == $action) {
-                    ?>
+                        ?>
                         <li id="step1" class="checkout-progress-step  payment-js">
                             <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
                         </li>
-                    <?php
+                        <?php
                     } else { ?>
                         <li id="step1" class="checkout-progress-step checkoutNav-js">
-                            <a href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
+                            <a class="checkout-progress-link" href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
                                 <?php echo Labels::getLabel('LBL_CART', $siteLangId); ?>
                             </a>
                         </li>

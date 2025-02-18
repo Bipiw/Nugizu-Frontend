@@ -28,14 +28,15 @@ if (isset($prodcat_code)) {
         echo '</form>';
         echo $searchFrm->getExternalJS(); ?>
     </div>
-<?php
+    <?php
 } ?>
 
 <div class="" id="filters_body--js">
     <div class="sidebar-widget resetFilterSectionJs" style="display: none;">
         <div class="selected-filters-head">
             <h5> <?php echo Labels::getLabel('LBL_Filtered_by_:', $siteLangId); ?></h5>
-            <button type="button" class="link-underline link-underline-brand" id="resetAllJs" onClick="resetListingFilter()" style="display:none;">
+            <button type="button" class="link-underline link-underline-brand" id="resetAllJs"
+                onClick="resetListingFilter()" style="display:none;">
                 <?php echo Labels::getLabel('LBL_Clear_All', $siteLangId); ?>
             </button>
         </div>
@@ -43,10 +44,10 @@ if (isset($prodcat_code)) {
     </div>
     <?php if (isset($categoriesArr) && $categoriesArr) { ?>
         <div class="sidebar-widget">
-            <div class="sidebar-widget_head" data-bs-toggle="collapse" data-bs-target="#category" aria-expanded="true">
+            <div class="sidebar-widget-head" data-bs-toggle="collapse" data-bs-target="#category" aria-expanded="true">
                 <?php echo Labels::getLabel('LBL_Categories', $siteLangId); ?>
             </div>
-            <div class="sidebar-widget_body collapse show" id="category">
+            <div class="sidebar-widget-body collapse show" id="category">
                 <?php if (!$shopCatFilters) { ?>
                     <ul class="grouping grouping-level sidebarNavLinksJs category-accordion" id="sidebarNavLinks">
                         <?php
@@ -66,10 +67,11 @@ if (isset($prodcat_code)) {
                             $displayCount++;
                         }
                         if ($displayCount > 50) {
-                        ?>
+                            ?>
                             <li class="grouping-item">
                                 <span class="grouping-section">
-                                    <a class="grouping-title view-all" href="<?php echo UrlHelper::generateUrl('category'); ?>"><?php echo Labels::getLabel('LBL_VIEW_ALL') ?></a>
+                                    <a class="grouping-title view-all"
+                                        href="<?php echo UrlHelper::generateUrl('category'); ?>"><?php echo Labels::getLabel('LBL_VIEW_ALL') ?></a>
                                 </span>
                             </li>
                         <?php } ?>
@@ -95,11 +97,12 @@ if (isset($prodcat_code)) {
                                 } ?>
                                 <li>
                                     <label class="checkbox brand" id="prodcat_<?php echo $cat['prodcat_id']; ?>">
-                                        <input name="category" value="<?php echo $cat['prodcat_id']; ?>" type="checkbox" data-title="<?php echo $catName; ?>" <?php echo (in_array($cat['prodcat_id'], $prodcatArr)) ? "checked" : ""; ?>>
+                                        <input name="category" value="<?php echo $cat['prodcat_id']; ?>" type="checkbox"
+                                            data-title="<?php echo $catName; ?>" <?php echo (in_array($cat['prodcat_id'], $prodcatArr)) ? "checked" : ""; ?>>
                                         <span class="label-txt"> <?php echo $productCatName; ?></span>
                                     </label>
                                 </li>
-                            <?php
+                                <?php
                             } ?>
                         </ul>
                     </div>
@@ -111,7 +114,7 @@ if (isset($prodcat_code)) {
 
 <script>
     var catCodeArr = <?php echo json_encode($catCodeArr); ?>;
-    $.each(catCodeArr, function(key, value) {
+    $.each(catCodeArr, function (key, value) {
         if ($("ul li a[data-id='" + value + "']").parent().find('span')) {
             $("ul li a[data-id='" + value + "']").parent().find('span:first').addClass(
                 'is-active');
@@ -120,7 +123,7 @@ if (isset($prodcat_code)) {
         }
     });
 
-    $("#accordian li span.acc-trigger").on('click', function() {
+    $("#accordian li span.acc-trigger").on('click', function () {
         var link = $(this);
         var closest_ul = link.siblings("ul");
 
@@ -132,7 +135,7 @@ if (isset($prodcat_code)) {
             link.addClass("is-active");
         }
     });
-    $('.dropdown-menu').on('click', function(e) {
+    $('.dropdown-menu').on('click', function (e) {
         e.stopPropagation();
     });
 </script>

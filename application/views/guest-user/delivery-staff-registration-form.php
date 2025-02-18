@@ -16,7 +16,11 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
             <div class="delivery-staff-registration">
                 <div class="delivery-staff-registration-head">
                     <a class="logo" href="<?php echo $logoUrl; ?>">
-                        <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
+                        <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?>
+                                data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                            src="<?php echo $siteLogo; ?>"
+                            alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                            title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
                     </a>
                     <h2 class="h2">
                         <?php echo Labels::getLabel('LBL_REGISTER_AS_DELIVERY_STAFF', $siteLangId); ?>
@@ -29,16 +33,21 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                 <h4 class="title">
                                     <?php echo Labels::getLabel('LBL_MARK_YOUR_DELIVERY_LOCATION', $siteLangId); ?>
                                 </h4>
-                                <div class="address-map">
-                                    <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0" data-sync-latlng-only="1" data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
+                                <div class="address-map map-locator">
+                                    <div class="delivery-map" id="map" data-autocomplete="searchmyaddress"
+                                        data-sync-form-to-map="0" data-sync-latlng-only="1"
+                                        data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
                                     </div>
                                     <div class="form-on-map">
                                         <div class="form-on-map-group">
                                             <div class="form-on-map-field">
-                                                <input class="form-on-map-input" id="searchmyaddress" type="text" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>">
-                                                <button class="icn-detect" type="button" onclick="loadGeoLocation(); return false;">
+                                                <input class="form-on-map-input" id="searchmyaddress" type="text"
+                                                    placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>">
+                                                <button class="icn-detect" type="button"
+                                                    onclick="loadGeoLocation(); return false;">
                                                     <svg class="svg" width="16" height="16">
-                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#geo-location">
+                                                        <use
+                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#geo-location">
                                                         </use>
                                                     </svg>
                                                 </button>
@@ -52,7 +61,7 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                         var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
                                         initMap(lat, lng);
                                     }
-                                    $(window).on('load', function(){
+                                    $(window).on('load', function () {
                                         if ('' == $('#map').html()) {
                                             loadMap();
                                         }

@@ -31,7 +31,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var needToSeeDaysOfWeek = '<?php echo json_encode($slotDays); ?>';
     var calendarSelectedDate = '';
 
-    selectTimeSlot = function(ele, sCode) {
+    selectTimeSlot = function (ele, sCode) {
         slotId = $(ele).attr('id');
         date = $('.js-datepicker').val();
         $(".js-slot-id" + sCode).val(slotId);
@@ -39,11 +39,14 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var slot_time = $(ele).next().children('.time').html();
 
         if ('' == calendarSelectedDate) {
-            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
+            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker')
+                .datepicker('getDate'));
         }
         var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + sCode;
-        fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function(rsp) {
-            var html = '<svg class="svg" width="16" height="16"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time;
+        fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function (rsp) {
+            var html =
+                '<svg class="svg" width="14" height="14"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' +
+                calendarSelectedDate + ' ' + slot_time;
             $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
             $(".shopSlotJs" + sCode).html(html);
             if (1 > $(".shopSlotJs" + sCode).siblings('.pipe').length) {
@@ -53,7 +56,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         $.ykmodal.close();
     }
 
-    availableDates = function(date) {
+    availableDates = function (date) {
         var day = date.getDay();
         for (var i = 0; i < needToSeeDaysOfWeek.length; i++) {
             if (day == needToSeeDaysOfWeek[i]) {
@@ -63,7 +66,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return [false];
     }
 
-    displayDateSlots = function() {
+    displayDateSlots = function () {
         $('input[name="timeSlot"]').prop("checked", false);
         var selectedDate = $('.js-datepicker').val();
         if (selectedDate != '') {
@@ -72,7 +75,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if ('' != slotId) {
                 data = data + '&slotId=' + slotId;
             }
-            fcom.ajax(fcom.makeUrl('Checkout', 'getSlots'), data, function(rsp) {
+            fcom.ajax(fcom.makeUrl('Checkout', 'getSlots'), data, function (rsp) {
                 $(".js-time-slots").html(rsp);
             });
         }
@@ -82,8 +85,9 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         minDate: '<?php echo $activeDate; ?>',
         dateFormat: 'yy-mm-dd',
         beforeShowDay: availableDates,
-        onSelect: function() {
-            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this).datepicker('getDate'));
+        onSelect: function () {
+            calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this)
+                .datepicker('getDate'));
             displayDateSlots();
         }
     });

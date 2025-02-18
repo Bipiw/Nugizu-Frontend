@@ -38,7 +38,7 @@
   }
 
   .sidebar-widget {
-    &__body {
+    &-body {
       transition: none !important;
     }
   }
@@ -80,7 +80,7 @@
     }
   }
 
-  &_head {
+  &-head {
     font-size: 1rem;
     /*text-transform: uppercase;*/
     margin: 0;
@@ -116,7 +116,11 @@
     }
   }
 
-  &_body {
+  &-body {
+    padding: 1rem 0;
+  }
+
+  &-foot {
     padding: 1rem 0;
   }
 

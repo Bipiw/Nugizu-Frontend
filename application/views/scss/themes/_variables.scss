@@ -75,6 +75,7 @@ $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 
 $bg-light: #f3f4f5;
 $bg-gray: #f3f4f5;
+$bg-gray-light: #edeff1;
 $gray-light: #f3f4f5;
 
 $bg-black: #000;
@@ -179,6 +180,27 @@ $avatar-ratio: 1/1;
   background-color: rgba(255, 255, 255, 0.75);
   color: #000;
   backdrop-filter: blur(10px);
+}
+
+//bg messages
+@mixin bg-success {
+  background-color: lighten($color: #1dc9b7, $amount: 45);
+  color: darken($color: #1dc9b7, $amount: 10);
+}
+
+@mixin bg-warning {
+  background-color: lighten($color: #ffb822, $amount: 45);
+  color: darken($color: #ffb822, $amount: 10);
+}
+
+@mixin bg-info {
+  background-color: lighten($color: #5578eb, $amount: 25);
+  color: darken($color: #5578eb, $amount: 10);
+}
+
+@mixin bg-danger {
+  background-color: lighten($color: #fd397a, $amount: 35);
+  color: darken($color: #fd397a, $amount: 10);
 }
 
 //Display
@@ -370,4 +392,42 @@ $avatar-ratio: 1/1;
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
+}
+
+@mixin shine {
+  position: relative;
+
+  &:before {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    z-index: 2;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+    background: -webkit-linear-gradient(left,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%);
+    background: linear-gradient(to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%);
+    transform: skewX(-25deg);
+  }
+
+  &:hover::before {
+    animation: shine 0.75s;
+  }
+
+  @-webkit-keyframes shine {
+    100% {
+      left: 125%;
+    }
+  }
+
+  @keyframes shine {
+    100% {
+      left: 125%;
+    }
+  }
 }

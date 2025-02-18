@@ -83,6 +83,24 @@ button.close {
   font-size: 1.5rem;
 }
 
+.btn-close {
+  background-color: darken($bg-gray, 10);
+  background-size: 40%;
+  border-radius: 50%;
+}
+
+.btn-close-start {
+  position: absolute;
+  top: 1rem;
+  #{$start-direction}: 1rem;
+}
+
+.btn-close-end {
+  position: absolute;
+  top: 1rem;
+  #{$end-direction}: 1rem;
+}
+
 .dialogue {
   .icn {
     font-size: 5rem;

@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (!empty($orderPickUpData)) {
-?>
+    ?>
     <div class="modal-header">
         <h5 class="modal-title"><?php echo Labels::getLabel('LBL_Pick_Up', $siteLangId); ?></h5>
     </div>
@@ -33,20 +33,21 @@ if (!empty($orderPickUpData)) {
                         <address class="address delivery-address">
                             <?php echo $address['oua_name']; ?>
                             <p><?php echo $address['oua_address1']; ?>
-                                <?php if (strlen((string)$address['oua_address2']) > 0) {
+                                <?php if (strlen((string) $address['oua_address2']) > 0) {
                                     echo ", " . $address['oua_address2']; ?>
                                 <?php } ?>
                             </p>
                             <p><?php echo $address['oua_city'] . ", " . $address['oua_state']; ?></p>
                             <p><?php echo $address['oua_country'] . ", " . $address['oua_zip']; ?></p>
-                            <?php if (strlen((string)$address['oua_phone']) > 0) { ?>
+                            <?php if (strlen((string) $address['oua_phone']) > 0) { ?>
                                 <ul class="phone-list">
                                     <li class="phone-list-item phone-txt">
                                         <svg class="svg" width="20" height="20">
                                             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
                                             </use>
                                         </svg>
-                                        <span class="default-ltr"><?php echo ValidateElement::formatDialCode($address['oua_phone_dcode']) . $address['oua_phone']; ?></span>
+                                        <span
+                                            class="default-ltr"><?php echo ValidateElement::formatDialCode($address['oua_phone_dcode']) . $address['oua_phone']; ?></span>
                                     </li>
                                 </ul>
                             <?php } ?>
@@ -59,7 +60,8 @@ if (!empty($orderPickUpData)) {
     </div>
     <div class="modal-footer">
         <div class="d-flex">
-            <button class="btn btn-outline-brand btn-sm mleft-auto" type="button" onClick="ShippingSummaryData();"><?php echo Labels::getLabel('LBL_Edit', $siteLangId); ?></button>
+            <button class="btn btn-outline-brand btn-sm mleft-auto" type="button"
+                onClick="ShippingSummaryData();"><?php echo Labels::getLabel('LBL_Edit', $siteLangId); ?></button>
         </div>
     </div>
 
@@ -70,7 +72,7 @@ if (!empty($orderPickUpData)) {
 <?php } ?>
 
 <script>
-    ShippingSummaryData = function() {
+    ShippingSummaryData = function () {
         $.facebox.close();
         loadShippingSummaryDiv();
     }

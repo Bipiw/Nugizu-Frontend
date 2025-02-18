@@ -145,7 +145,7 @@ $sidebar-width: 280px;
   font-size: 0.85rem;
 
   &-item {
-    overflow: hidden;
+    //overflow: hidden;
     transition: all 0.3s ease-in-out;
     color: $txt-body;
     margin-bottom: 1.5rem;
@@ -229,9 +229,9 @@ $sidebar-width: 280px;
       padding-#{$end-direction}: 15px;
       @include btn-hover;
       border-radius: 50px;
+      color: currentColor;
 
       &.active {
-
         font-weight: 500;
       }
     }
