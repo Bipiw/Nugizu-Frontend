@@ -248,7 +248,7 @@
                                         <textarea maxlength="250" class="form-textarea form-control opCommentsJs"
                                             placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>"
                                             name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false">
-                                                                                                                                                                                                                                                                            </textarea>
+                                                                                                                                                                                                                                                                                        </textarea>
 
                                     </div>
                                 </div>

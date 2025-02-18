@@ -30,7 +30,7 @@ if (count($shippingCharges) > 0) {
                     echo ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
                 }
                 ?>
-                <br>
+
                 <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>">
                     <?php if (!empty($preferredDeliverySlots[$code])) {
                         $slotId = $preferredDeliverySlots[$code]['time_slot_id'];

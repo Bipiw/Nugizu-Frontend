@@ -25,7 +25,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
         <div class="shippings-head">
             <h6 class="shop-title">
                 <?php echo $product['shop_name']; ?>
-                <br>
+
                 <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>">
                     <?php if (!empty($preferredDeliverySlots[$code])) {
                         $slotId = $preferredDeliverySlots[$code]['time_slot_id'];

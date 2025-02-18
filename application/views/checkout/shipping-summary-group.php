@@ -27,7 +27,7 @@ if (count($shippingCharges) > 0) {
                     echo ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
                 }
                 ?>
-                <br>
+
                 <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>">
                     <?php if (!empty($preferredDeliverySlots[$code])) {
                         $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
@@ -40,7 +40,7 @@ if (count($shippingCharges) > 0) {
                     } ?>
                 </date>
 
-                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                <?php if (iverFatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
                     <input type="hidden" name="slot_id[<?php echo $code; ?>]"
                         class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
                     <input type="hidden" name="slot_date[<?php echo $code; ?>]"
