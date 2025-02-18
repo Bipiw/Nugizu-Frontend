@@ -216,40 +216,42 @@ $products = $orderInfo['orderProducts'];
                                                     }
                                             ?>
                                     <li class="list-cart-item">
-                                    <div class="block-cart">     <div class="block-cart-img">
-                                            <div class="products-img">
-                                                <a href="<?php echo $productUrl; ?>">
-                                                    <img src="<?php echo $imageUrl; ?>"
-                                                        alt="<?php echo $product['op_product_name']; ?>"
-                                                        title="<?php echo $product['op_product_name']; ?>"
-                                                        <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI); ?>>
-                                                </a>
+                                        <div class="block-cart">
+                                            <div class="block-cart-img">
+                                                <div class="products-img">
+                                                    <a href="<?php echo $productUrl; ?>">
+                                                        <img src="<?php echo $imageUrl; ?>"
+                                                            alt="<?php echo $product['op_product_name']; ?>"
+                                                            title="<?php echo $product['op_product_name']; ?>"
+                                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI); ?>>
+                                                    </a>
 
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="block-cart-detail">
-                                            <div class="block-cart-detail-top">
-                                                <div class="product-profile">
-                                                    <div class="product-profile-data">
-                                                        <a class="title"
-                                                            href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
-                                                        <div class="products-price">
-                                                            <?php
+                                            <div class="block-cart-detail">
+                                                <div class="block-cart-detail-top">
+                                                    <div class="product-profile">
+                                                        <div class="product-profile-data">
+                                                            <a class="title"
+                                                                href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
+                                                            <div class="products-price">
+                                                                <?php
                                                                             $subTotal += $txnAmount = ($product["op_unit_price"] * $product["op_qty"]);
                                                                             echo CommonHelper::displayMoneyFormat($txnAmount);
                                                                             $shippingCharges += $product['op_actual_shipping_charges'];
                                                                             ?>
-                                                        </div>
-                                                        <div class="options">
-                                                            <p class="">
-                                                                <?php echo $product['op_selprod_options']; ?></p>
-                                                            <span
-                                                                class="product-qty"><?php echo Labels::getLabel("LBL_SOLD_QUANTITY", $siteLangId) . ":" . $product['op_qty']; ?></span>
+                                                            </div>
+                                                            <div class="options">
+                                                                <p class="">
+                                                                    <?php echo $product['op_selprod_options']; ?></p>
+                                                                <span
+                                                                    class="product-qty"><?php echo Labels::getLabel("LBL_SOLD_QUANTITY", $siteLangId) . ":" . $product['op_qty']; ?></span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div> </div>
+                                        </div>
 
                                         <script type="text/javascript">
                                         productData.push({

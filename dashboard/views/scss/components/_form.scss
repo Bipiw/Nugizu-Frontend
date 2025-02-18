@@ -618,12 +618,42 @@ form.custom-form {
   }
 }
 
+
+
 .form-inline {
+  position: relative;
   display: flex;
 
   .form-group {
     margin-#{$end-direction}: 10px;
     flex: 1;
+  }
+
+  input {
+    &[type="text"] {
+      width: 100%;
+    }
+  }
+
+  .btn-submit {
+    background: none;
+    position: absolute;
+    top: 0;
+    #{$end-direction}: 0;
+    color: $brand-color;
+    font-weight: $font-weight-normal;
+    border: none;
+
+    &:focus {
+      outline: none;
+      border: none;
+    }
+
+    &:hover,
+    &:focus,
+    &:active {
+      box-shadow: none;
+    }
   }
 }
 

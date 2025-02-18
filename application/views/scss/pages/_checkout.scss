@@ -97,19 +97,19 @@
   flex-direction: column;
   width: 100%;
 
-  &_section~&_section {
+  &-section~&-section {
     margin-top: 3rem;
     // &:last-child {
     //     margin: 0;
     // }
   }
 
-  &_head {
+  &-head {
     color: $txt-gray;
     display: flex;
     justify-content: space-between;
 
-    &_section~&_section {
+    &-section~&-section {
       margin-top: 3rem;
       // &:last-child {
       //     margin: 0;
@@ -120,18 +120,18 @@
     margin-bottom: 1rem;
   }
 
-  &_title {
+  &-title {
     font-size: 1.2rem;
     margin: 0;
     font-weight: $font-weight-bold;
     color: $txt-body;
   }
 
-  &_body {
+  &-body {
     flex: 1;
   }
 
-  &_foot {
+  &-foot {
     gap: 1rem;
     margin-top: 2rem;
     padding: 2rem 0;
@@ -866,11 +866,11 @@
       font-size: 0.8rem;
       font-weight: 500;
       color: $txt-gray;
+      display: flex;
+      gap: 5px;
     }
 
-    .shipping-method {
-      margin-#{$start-direction}: auto;
-    }
+
   }
 
   &-body {
@@ -909,21 +909,16 @@
     padding: 1rem;
     font-size: 0.85rem;
     flex: 1;
-
   }
 
   .shipping-method {
-
-    // position: absolute;
-    // top: auto;
-    // #{$end-direction}: 0;
-    &_messages {
-      font-size: inherit;
-    }
+    margin-#{$start-direction}: auto;
 
     .form-control {
-      height: 50px;
+      height: auto;
+      line-height: 1.5;
       border: $border;
+      border-color: transparent !important;
       font-size: inherit;
       //border-radius: 0;
       // padding: 0;
@@ -935,36 +930,6 @@
   }
 }
 
-.form-inline {
-  position: relative;
-
-  input {
-    &[type="text"] {
-      width: 100%;
-    }
-  }
-
-  .btn-submit {
-    background: none;
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0;
-    color: $brand-color;
-    font-weight: $font-weight-normal;
-    border: none;
-
-    &:focus {
-      outline: none;
-      border: none;
-    }
-
-    &:hover,
-    &:focus,
-    &:active {
-      box-shadow: none;
-    }
-  }
-}
 
 .transfer-payment-detail {
   display: flex;
@@ -1247,8 +1212,8 @@
 .shipping-comments {
   background-color: transparent;
   // border-radius: $radius;
-  // border-top: $border;
-  //  margin-top: 1rem;
+  border-top: $border;
+  margin-top: 1rem;
   padding-top: 1rem;
 
   .btn-dropdown {
