@@ -97,8 +97,8 @@
                                 } ?>
                             </div>
                             <div class="address-selected js-slot-addr_<?php echo $pickUpBy; ?>">
-                                <?php if (!empty($levelItems['pickup_address'])) {
-                                    $fromTime = date('H:i', strtotime($address["time_slot_from"]));
+                                <?php if (!empty($levelItems['pickup_address'])) { ?>
+                                    <?php $fromTime = date('H:i', strtotime($address["time_slot_from"]));
                                     $toTime = date('H:i', strtotime($address["time_slot_to"]));
                                     ?>
                                     <address class="address shop-address">
