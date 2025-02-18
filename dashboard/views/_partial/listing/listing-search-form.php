@@ -106,8 +106,9 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
                 <?php } else if (1 == $extraFldCount) { ?>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <?php if (null != $keyWordFld) {
-                                echo $frmSearch->getFieldHtml('keyword');
+                            <?php if (null != $keyWordFld) { ?>
+                                <label class="label"><?php echo $keyWordFld->getCaption(); ?></label>
+                                <?php echo $frmSearch->getFieldHtml('keyword');
                             } else {
                                 $fld = $frmSearch->getField($firstElement['name']);
 
@@ -117,8 +118,9 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
                                 $fld->setFieldtagAttribute('class', $class);
                                 if (!$fld->getFieldtagAttribute('placeholder')) {
                                     $fld->setFieldtagAttribute('placeholder', $firstElement['caption']);
-                                }
-                                echo $frmSearch->getFieldHtml($firstElement['name']);
+                                } ?>
+                                <label class="label"><?php echo $fld->getCaption(); ?></label>
+                                <?php echo $frmSearch->getFieldHtml($firstElement['name']);
                             }
                             ?>
                         </div>
@@ -135,12 +137,14 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
 
                             if (!$fld->getFieldtagAttribute('placeholder')) {
                                 $fld->setFieldtagAttribute('placeholder', $flds['caption']);
-                            }
-                            echo $frmSearch->getFieldHtml($flds['name']); ?>
+                            } ?>
+                            <label class="label"><?php echo $fld->getCaption(); ?></label>
+                            <?php echo $frmSearch->getFieldHtml($flds['name']); ?>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
+                            <label class="label"></label>
                             <?php echo $frmSearch->getFieldHtml('btn_submit'); ?>
                             <?php echo $frmSearch->getFieldHtml('btn_clear'); ?>
                         </div>
