@@ -560,6 +560,11 @@ trait SellerProducts
         $post['selprod_track_inventory'] = FatApp::getPostedData('selprod_track_inventory', FatUtility::VAR_INT, 0);
         $post['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != FatApp::getPostedData('selprod_cart_type', FatUtility::VAR_INT, 0) ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
 
+        if(1 == FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0))
+        {
+            $post['selprod_instant_delivery'] = SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
+        }
+
         $selprodStock = FatApp::getPostedData('selprod_stock', FatUtility::VAR_INT, 1);
         $post['selprod_stock'] = (0 < $selprodStock) ? $selprodStock : 1;
 
