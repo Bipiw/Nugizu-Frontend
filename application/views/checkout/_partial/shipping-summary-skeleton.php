@@ -26,15 +26,15 @@
         </div>
         <div class="step-body">
             <ul class="list-cart list-cart-checkout list-shippings">
-                <li class="list-cart-item list-shippings-head">
-
-                    <h6 class="skeleton w-25">
-                        <!-- Ship By Shop Name -->
-                    </h6>
-                    <div class="skeleton w-50">
-                        <!-- Shipping Price -->
+                <li class="list-cart-item">
+                    <div class="list-shippings-head">
+                        <h6 class="skeleton w-25">
+                            <!-- Ship By Shop Name -->
+                        </h6>
+                        <div class="skeleton w-50">
+                            <!-- Shipping Price -->
+                        </div>
                     </div>
-
                 </li>
                 <?php for ($i = 0; $i < $cartItemsCount; $i++) { ?>
                     <li class="list-cart-item">

@@ -23,7 +23,7 @@
                     </p>
                     <?php if (strlen((string) $addresses['addr_phone']) > 0) {
                         $addrPhone = ValidateElement::formatDialCode($addresses['addr_phone_dcode']) . $addresses['addr_phone'];
-                        ?>
+                    ?>
                         <ul class="phone-list">
                             <li class="phone-list-item phone-txt">
                                 <svg class="svg" width="20" height="20">
@@ -70,31 +70,33 @@
                             $seletedAddrId = $address['addr_id'];
                         } ?>
 
-                        <li class="list-cart-item list-shippings-head">
-                            <h6 class="shop-title">
-                                <?php echo 0 < $pickUpBy ? $productData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
-                            </h6>
-                            <div class="shipping-method js-slot-addr-<?php echo $pickUpBy; ?>"
-                                data-addr-id="<?php echo $seletedAddrId; ?>">
-                                <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id"
-                                    data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
-                                <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date"
-                                    data-level="<?php echo $pickUpBy; ?>"
-                                    value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
-                                <?php if (count($levelItems['pickup_options']) > 0) { ?>
-                                    <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js"
-                                        onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
-                                        <?php
-                                        if (!empty($levelItems['pickup_address'])) {
-                                            echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);
-                                        } else {
-                                            echo Labels::getLabel('LBL_SELECT_PICKUP', $siteLangId);
-                                        }
-                                        ?>
-                                    </button>
-                                <?php } else {
-                                    echo Labels::getLabel('MSG_NO_PICKUP_ADDRESS_CONFIGURED', $siteLangId);
-                                } ?>
+                        <li class="list-cart-item">
+                            <div class="list-shippings-head">
+                                <h6 class="shop-title">
+                                    <?php echo 0 < $pickUpBy ? $productData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
+                                </h6>
+                                <div class="shipping-method js-slot-addr-<?php echo $pickUpBy; ?>"
+                                    data-addr-id="<?php echo $seletedAddrId; ?>">
+                                    <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id"
+                                        data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
+                                    <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date"
+                                        data-level="<?php echo $pickUpBy; ?>"
+                                        value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
+                                    <?php if (count($levelItems['pickup_options']) > 0) { ?>
+                                        <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js"
+                                            onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
+                                            <?php
+                                            if (!empty($levelItems['pickup_address'])) {
+                                                echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);
+                                            } else {
+                                                echo Labels::getLabel('LBL_SELECT_PICKUP', $siteLangId);
+                                            }
+                                            ?>
+                                        </button>
+                                    <?php } else {
+                                        echo Labels::getLabel('MSG_NO_PICKUP_ADDRESS_CONFIGURED', $siteLangId);
+                                    } ?>
+                                </div>
                             </div>
                             <div class="address-selected js-slot-addr_<?php echo $pickUpBy; ?>">
                                 <?php if (!empty($levelItems['pickup_address'])) { ?>
@@ -112,7 +114,7 @@
                                         <ul class="phone-list">
                                             <?php if (strlen((string) $address['addr_phone']) > 0) {
                                                 $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
-                                                ?>
+                                            ?>
                                                 <li class="phone-list-item phone-txt">
                                                     <svg class="svg" width="20" height="20">
                                                         <use
@@ -181,7 +183,7 @@
                                                                 }
                                                                 echo $option['option_name'] . ':'; ?> <span
                                                                     class="text-muted"><?php echo $option['optionvalue_name']; ?></span>
-                                                            <?php }
+                                                        <?php }
                                                         } ?>
                                                     </div>
                                                 </div>
@@ -277,7 +279,7 @@
                             $productUrl = !$isAppUser ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id'])) : 'javascript:void(0)';
                             $shopUrl = !$isAppUser ? UrlHelper::generateUrl('Shops', 'View', array($product['shop_id'])) : 'javascript:void(0)';
                             $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
-                            ?>
+                        ?>
                             <li class="list-cart-item">
                                 <div class="block-cart">
 
@@ -313,7 +315,7 @@
                                                                 }
                                                                 echo $option['option_name'] . ':'; ?> <span
                                                                     class="text-muted"><?php echo $option['optionvalue_name']; ?></span>
-                                                            <?php }
+                                                        <?php }
                                                         } ?>
                                                     </div>
                                                 </div>
@@ -371,7 +373,7 @@
                         <?php } ?>
                         <!-- Items Body-->
                     </ul>
-                <?php }
+            <?php }
                 /*  Digital Products */
             } ?>
         </div>
