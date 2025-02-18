@@ -3448,7 +3448,7 @@ class EmailHandler extends FatModel
         }
 
         if (!empty($userInfo['user_phone']) && !empty($userInfo['user_phone_dcode'])) {
-            $this->sendSms($userInfo, ValidateElement::formatDialCode($userInfo['user_phone_dcode']) . $userInfo['user_phone'], $vars, $langId);
+            $this->sendSms($tpl, ValidateElement::formatDialCode($userInfo['user_phone_dcode']) . $userInfo['user_phone'], $vars, $langId);
         }
 
         // send notification to delivery staff
