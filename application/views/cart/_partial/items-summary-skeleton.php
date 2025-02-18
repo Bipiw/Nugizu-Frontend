@@ -4,8 +4,8 @@
         <div class="step-body">
             <ul class="list-cart list-cart-checkout list-shippings">
                 <?php for ($i = 0; $i < $cartItemsCount; $i++) { ?>
-                    <li class="list-cart-item list-shippings-head">
-                        <div class=" block-cart">
+                    <li class="list-cart-item">
+                        <div class="block-cart">
                             <div class="block-cart-img skeleton" style="height: 150px;">
                                 <!-- Product Image -->
                             </div>

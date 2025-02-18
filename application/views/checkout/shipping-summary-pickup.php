@@ -70,31 +70,33 @@
                             $seletedAddrId = $address['addr_id'];
                         } ?>
 
-                        <li class="list-cart-item list-shippings-head">
-                            <h6 class="shop-title">
-                                <?php echo 0 < $pickUpBy ? $productData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
-                            </h6>
-                            <div class="shipping-method js-slot-addr-<?php echo $pickUpBy; ?>"
-                                data-addr-id="<?php echo $seletedAddrId; ?>">
-                                <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id"
-                                    data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
-                                <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date"
-                                    data-level="<?php echo $pickUpBy; ?>"
-                                    value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
-                                <?php if (count($levelItems['pickup_options']) > 0) { ?>
-                                    <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js"
-                                        onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
-                                        <?php
-                                        if (!empty($levelItems['pickup_address'])) {
-                                            echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);
-                                        } else {
-                                            echo Labels::getLabel('LBL_SELECT_PICKUP', $siteLangId);
-                                        }
-                                        ?>
-                                    </button>
-                                <?php } else {
-                                    echo Labels::getLabel('MSG_NO_PICKUP_ADDRESS_CONFIGURED', $siteLangId);
-                                } ?>
+                        <li class="list-cart-item">
+                            <div class="shippings-head">
+                                <h6 class="shop-title">
+                                    <?php echo 0 < $pickUpBy ? $productData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
+                                </h6>
+                                <div class="shipping-method js-slot-addr-<?php echo $pickUpBy; ?>"
+                                    data-addr-id="<?php echo $seletedAddrId; ?>">
+                                    <input type="hidden" name="slot_id[<?php echo $pickUpBy; ?>]" class="js-slot-id"
+                                        data-level="<?php echo $pickUpBy; ?>" value="<?php echo $seletedSlotId; ?>">
+                                    <input type="hidden" name="slot_date[<?php echo $pickUpBy; ?>]" class="js-slot-date"
+                                        data-level="<?php echo $pickUpBy; ?>"
+                                        value="<?php echo isset($seletedSlotDate) ? $seletedSlotDate : ''; ?>">
+                                    <?php if (count($levelItems['pickup_options']) > 0) { ?>
+                                        <button class="link-underline pickupAddressBtn-<?php echo $pickUpBy; ?>-js"
+                                            onclick="displayPickupAddress(<?php echo $pickUpBy; ?>, <?php echo $shopId; ?>)">
+                                            <?php
+                                            if (!empty($levelItems['pickup_address'])) {
+                                                echo Labels::getLabel('LBL_CHANGE_PICKUP', $siteLangId);
+                                            } else {
+                                                echo Labels::getLabel('LBL_SELECT_PICKUP', $siteLangId);
+                                            }
+                                            ?>
+                                        </button>
+                                    <?php } else {
+                                        echo Labels::getLabel('MSG_NO_PICKUP_ADDRESS_CONFIGURED', $siteLangId);
+                                    } ?>
+                                </div>
                             </div>
                             <div class="address-selected js-slot-addr_<?php echo $pickUpBy; ?>">
                                 <?php if (!empty($levelItems['pickup_address'])) { ?>
@@ -246,7 +248,7 @@
                                         <textarea maxlength="250" class="form-textarea form-control opCommentsJs"
                                             placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>"
                                             name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false">
-                                                                                                                                                                                                                                                                </textarea>
+                                                                                                                                                                                                                                                                            </textarea>
 
                                     </div>
                                 </div>
@@ -263,7 +265,7 @@
                     $digiProductData = current($levelItems['digital_products']); ?>
                     <ul class="list-cart list-cart-checkout list-shippings shipping-pickup">
                         <!-- Header Shop Name-->
-                        <li class="list-cart-item list-shippings-head">
+                        <li class="list-cart-item shippings-head">
                             <div class="shop-detail pickup-select">
                                 <h6 class="shop-title">
                                     <?php echo (0 < $pickUpBy) ? $digiProductData['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, ''); ?>
