@@ -41,14 +41,20 @@ if (isset($frm) && null != $frm) {
                 <?php if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) { ?>
                     <div class="card-head border-0 py-4">
                         <div class="card-head-label">
-                            <h5 class="card-title"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $siteLangId); ?></h5>
-                            <p class="form-text text-muted"><?php echo Labels::getLabel('LBL_PLEASE_ENTER_ZIP_CODES', $siteLangId); ?></p>
+                            <h5 class="card-title"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $siteLangId); ?>
+                            </h5>
+                            <p class="form-text text-muted">
+                                <?php echo Labels::getLabel('LBL_PLEASE_ENTER_ZIP_CODES', $siteLangId); ?>
+                            </p>
                         </div>
                     </div>
                     <div class="card-body">
-                        <input type="text" class="tagifyJs" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_ZIP_CODE', $siteLangId); ?>" value='<?php echo json_encode($zipCodes); ?>' <?php echo empty($shopZipCodes) ? 'readonly' : '';?>>
+                        <input type="text" class="tagifyJs"
+                            placeholder="<?php echo Labels::getLabel('LBL_SEARCH_ZIP_CODE', $siteLangId); ?>"
+                            value='<?php echo json_encode($zipCodes); ?>' <?php echo empty($shopZipCodes) ? 'readonly' : ''; ?>>
                         <?php if (empty($shopZipCodes)) { ?>
-                            <span class="form-text text-muted"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES_ARE_NOT_AVAILABLE'); ?></span>
+                            <span
+                                class="form-text text-muted"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES_ARE_NOT_AVAILABLE'); ?></span>
                         <?php } ?>
                     </div>
 
@@ -68,14 +74,16 @@ if (isset($frm) && null != $frm) {
                             });
                         };
                         /* Bind Tagify */
-                        bindZipCode = function(e) {
-                                fcom.ajax(fcom.makeUrl('DeliveryStaff', "bindZipCode"), 'zip_code=' + e.detail.data.value, function(t) {}, {
-                                    fOutMode: 'json'
-                                });
+                        bindZipCode = function (e) {
+                            fcom.ajax(fcom.makeUrl('DeliveryStaff', "bindZipCode"), 'zip_code=' + e.detail.data.value,
+                                function (t) { }, {
+                                fOutMode: 'json'
+                            });
                         }
 
-                        removeZipCode = function(e) {
-                            fcom.ajax(fcom.makeUrl('DeliveryStaff', 'removeZipCode'), 'zip_code=' + e.detail.data.value, function(t) {}, {
+                        removeZipCode = function (e) {
+                            fcom.ajax(fcom.makeUrl('DeliveryStaff', 'removeZipCode'), 'zip_code=' + e.detail.data.value,
+                                function (t) { }, {
                                 fOutMode: 'json'
                             });
                         }
@@ -83,8 +91,10 @@ if (isset($frm) && null != $frm) {
                         bindTagify();
                     </script>
                 <?php } else { ?>
-                    <div class="address-map">
-                        <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0" data-sync-latlng-only="1" data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
+                    <div class="address-map map-locator">
+                        <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0"
+                            data-sync-latlng-only="1"
+                            data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
                         </div>
                         <div class="form-on-map">
                             <?php echo $frm->getFormHtml(); ?>
@@ -95,8 +105,9 @@ if (isset($frm) && null != $frm) {
                         </div>
                     </div>
                     <script>
-                        $(window).on('load', function() {
-                            initMap("<?php echo $userLatLng['user_delivery_lat']; ?>", "<?php echo $userLatLng['user_delivery_lng']; ?>");
+                        $(window).on('load', function () {
+                            initMap("<?php echo $userLatLng['user_delivery_lat']; ?>",
+                                "<?php echo $userLatLng['user_delivery_lng']; ?>");
                         });
                     </script>
                 <?php } ?>

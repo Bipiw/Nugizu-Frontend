@@ -40,70 +40,72 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                     $isDisabled = (!$product['in_stock']) ? 'disabled' : '';
                                     $productType = ($product['is_digital_product']) ? 'digital_product_tab-js' : 'physical_product_tab-js'; ?>
 
-                                    <li class="list-cart-item block-cart block-cart-sm <?php echo $isDisabled . ' ' . $productType; ?>">
-                                        <div class="block-cart-img ">
-                                            <div class="products-img">
-                                                <a href="<?php echo $productUrl; ?>">
-                                                    <?php
-                                                    $pictureAttr = [
-                                                        'siteLangId' => $siteLangId,
-                                                        'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageWebpUrl],
-                                                        'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageUrl],
-                                                        'imageUrl' => $imageUrl,
-                                                        'alt' => $product['product_name'],
-                                                    ];
-                                                    $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
-                                                    ?>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="block-cart-detail">
-                                            <div class="block-cart-detail-top">
-                                                <div class="product-profile">
-                                                    <div class="product-profile-data">
-                                                        <a class="shop-name"
-                                                            href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
-                                                            <span class="text--dark">
-                                                                <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
-                                                            </span>
-                                                        </a>
-
+                                    <li class="list-cart-item  <?php echo $isDisabled . ' ' . $productType; ?>">
+                                        <div class="block-cart block-cart-sm">
+                                            <div class="block-cart-img ">
+                                                <div class="products-img">
+                                                    <a href="<?php echo $productUrl; ?>">
                                                         <?php
-                                                        $productName = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
-                                                        $productName = CommonHelper::renderHtml($productName, true);
+                                                        $pictureAttr = [
+                                                            'siteLangId' => $siteLangId,
+                                                            'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageWebpUrl],
+                                                            'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageUrl],
+                                                            'imageUrl' => $imageUrl,
+                                                            'alt' => $product['product_name'],
+                                                        ];
+                                                        $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
                                                         ?>
-                                                        <a class="title" title="<?php echo $productName; ?>"
-                                                            href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
-                                                        <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>
-                                                        <div class="options">
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="block-cart-detail">
+                                                <div class="block-cart-detail-top">
+                                                    <div class="product-profile">
+                                                        <div class="product-profile-data">
+                                                            <a class="shop-name"
+                                                                href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
+                                                                <span class="text--dark">
+                                                                    <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
+                                                                </span>
+                                                            </a>
+
                                                             <?php
-                                                            if (isset($product['options']) && count($product['options'])) {
-                                                                $count = 0;
-                                                                foreach ($product['options'] as $option) {
-                                                                    ?>
-                                                                    <?php echo ($count > 0) ? ' | ' : '';
-                                                                    echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
-                                                                    <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
-                                                                    <?php $count++;
+                                                            $productName = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
+                                                            $productName = CommonHelper::renderHtml($productName, true);
+                                                            ?>
+                                                            <a class="title" title="<?php echo $productName; ?>"
+                                                                href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
+                                                            <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>
+                                                            <div class="options">
+                                                                <?php
+                                                                if (isset($product['options']) && count($product['options'])) {
+                                                                    $count = 0;
+                                                                    foreach ($product['options'] as $option) {
+                                                                        ?>
+                                                                        <?php echo ($count > 0) ? ' | ' : '';
+                                                                        echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
+                                                                        <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
+                                                                        <?php $count++;
+                                                                    }
+                                                                    echo ' | ';
                                                                 }
-                                                                echo ' | ';
-                                                            }
-                                                            echo Labels::getLabel('LBL_Quantity:', $siteLangId) ?>
-                                                            <?php echo $product['quantity']; ?>
+                                                                echo Labels::getLabel('LBL_Quantity:', $siteLangId) ?>
+                                                                <?php echo $product['quantity']; ?>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="block-cart-detail-bottom">
-                                                <ul class="cart-action">
-                                                    <li class="cart-action-item">
-                                                        <button class="btn btn-link" type="button"
-                                                            onclick="cart.remove('<?php echo md5($product['key']); ?>')"
-                                                            title="<?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>">
-                                                            <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
-                                                        </button>
-                                                    </li>
-                                                </ul>
+                                                <div class="block-cart-detail-bottom">
+                                                    <ul class="cart-action">
+                                                        <li class="cart-action-item">
+                                                            <button class="btn btn-link" type="button"
+                                                                onclick="cart.remove('<?php echo md5($product['key']); ?>')"
+                                                                title="<?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>">
+                                                                <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
+                                                            </button>
+                                                        </li>
+                                                    </ul>
+                                                </div>
                                             </div>
                                         </div>
                                     </li>

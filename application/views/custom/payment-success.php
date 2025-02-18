@@ -215,8 +215,8 @@ $products = $orderInfo['orderProducts'];
                                                         $selProdTotalSpecialPrice += $product['op_special_price'] * $product["op_qty"];
                                                     }
                                             ?>
-                                    <li class="list-cart-item block-cart block-cart-sm">
-                                        <div class="block-cart-img">
+                                    <li class="list-cart-item">
+                                    <div class="block-cart">     <div class="block-cart-img">
                                             <div class="products-img">
                                                 <a href="<?php echo $productUrl; ?>">
                                                     <img src="<?php echo $imageUrl; ?>"
@@ -249,7 +249,7 @@ $products = $orderInfo['orderProducts'];
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> </div>
 
                                         <script type="text/javascript">
                                         productData.push({

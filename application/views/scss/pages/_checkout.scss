@@ -299,7 +299,7 @@
 .pick-section {
   .pickup-option {
     grid-gap: 2rem;
-    padding: 3rem;
+    padding: 2rem;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -318,21 +318,23 @@
 
       li {
         .radio {
-          padding: 20px;
+          background-color: $bg-gray-light;
+          padding: 1rem;
           display: flex;
-          border-radius: $common-radius;
+          border-radius: $radius;
+          border: solid 2px $border-color;
 
-          // border: solid 2px $border-color;
           &:hover {
-            border-color: $brand-color;
-            background-color: $bg-brand-light;
+            @include bg-success;
+            border-color: $success-color;
           }
         }
 
         &.is-active {
           .radio {
-            border-color: $brand-color;
-            background-color: $bg-brand-light;
+            @include bg-success;
+            border-color: $success-color;
+
 
             .lb-txt {
               font-weight: $font-weight-normal;
@@ -830,18 +832,49 @@
   }
 }
 
+//.list-shippings
 .list-shippings {
   margin-bottom: 1.5rem;
   font-size: 0.8125rem;
 
   &+& {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
   }
 
+  //.list-shippings-head
   &-head {
-    flex-direction: column;
-    border: none;
-    padding: 0;
+    background-color: #fff;
+    //border-bottom: $border;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-flow: row wrap;
+    padding: 1rem 1rem;
+    margin: 0;
+    //    margin-bottom: 1rem;
+
+    .shop-title {
+      padding: 0;
+      margin: 0;
+      color: $txt-black;
+      font-weight: 600;
+    }
+
+    .delivery-slot-time {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: $txt-gray;
+    }
+
+    .shipping-method {
+      margin-#{$start-direction}: auto;
+    }
+  }
+
+  &-body {
+    background-color: #fff;
   }
 
   .shop-detail {
@@ -859,36 +892,10 @@
     }
   }
 
-  .shipping-method {
-    .shop-title {
-      margin: 0;
-      padding: 0;
-      font-size: 1rem;
-      color: $txt-body;
-      position: relative;
-      display: flex;
-      align-items: center;
 
-      &:after {
-        // content: "";
-        // background: $secondary-color;
-        // height: 2px;
-        // width: 1rem;
-        // position: absolute;
-        // bottom: -1px;
-        // #{$start-direction}: 0;
-      }
 
-      .svg {
-        width: 1rem;
-        height: 1rem;
-        margin-#{$end-direction}: 8px;
-        fill: $secondary-color;
-      }
-    }
-  }
-
-  .shop-selected {
+  //address-selected
+  .address-selected {
     display: flex;
     gap: 1rem;
     flex-flow: row wrap;
@@ -897,12 +904,12 @@
   }
 
   .shop-address {
-    background-color: $bg-brand-light;
-    border-radius: 2px;
-    padding: 2rem;
+    @include bg-success;
+    border-radius: $radius;
+    padding: 1rem;
     font-size: 0.85rem;
     flex: 1;
-    color: $txt-body;
+
   }
 
   .shipping-method {
@@ -1237,9 +1244,12 @@
 }
 
 //shipping-comments
-
 .shipping-comments {
-  margin-bottom: 1rem;
+  background-color: transparent;
+  // border-radius: $radius;
+  // border-top: $border;
+  //  margin-top: 1rem;
+  padding-top: 1rem;
 
   .btn-dropdown {
     background-color: transparent;
@@ -1249,6 +1259,9 @@
   }
 
   .form-textarea {
+    // background-color: #fff;
+    background-color: lighten($bg-gray-light, 0.500);
+    border: none;
     margin-top: 1rem;
   }
 }

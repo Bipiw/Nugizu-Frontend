@@ -14,7 +14,7 @@ $spackage_type = $cartSubscription['spackage_type'];
     </h3>
 </div>
 <div class="cart-total-body">
-    <ul class="list-cart list-cart-page list-shippings">
+    <ul class="list-cart list-cart-checkout list-shippings">
         <?php foreach ($subscriptions as $subscription) { ?>
             <li>
                 <div class="row">
@@ -23,7 +23,7 @@ $spackage_type = $cartSubscription['spackage_type'];
                         $spackageName = isset($subscription['spackage_name']) ? $subscription['spackage_name'] : '';
                         $spackagePrice = isset($subscription[SellerPackagePlans::DB_TBL_PREFIX . 'price']) ? $subscription[SellerPackagePlans::DB_TBL_PREFIX . 'price'] : '';
                         $interval = isset($subscription[SellerPackagePlans::DB_TBL_PREFIX . 'trial_interval']) ? $subscription[SellerPackagePlans::DB_TBL_PREFIX . 'trial_interval'] : 0;
-                        echo  $spackageName . ' / ' . SellerPackagePlans::getPlanPeriod($subscription, $spackagePrice); ?>
+                        echo $spackageName . ' / ' . SellerPackagePlans::getPlanPeriod($subscription, $spackagePrice); ?>
                     </div>
                 </div>
             </li>
@@ -39,12 +39,14 @@ $spackage_type = $cartSubscription['spackage_type'];
     <ul class="cart-summary">
         <li class="cart-summary-item">
             <span class="label"><?php echo Labels::getLabel('LBL_Sub_Total', $siteLangId); ?></span>
-            <span class="value"><?php echo CommonHelper::displayMoneyFormat($cartTotal, true, false, true, false, true); ?></span>
+            <span
+                class="value"><?php echo CommonHelper::displayMoneyFormat($cartTotal, true, false, true, false, true); ?></span>
         </li>
         <?php if ($cartAdjustableAmount > 0) { ?>
             <li class="cart-summary-item">
                 <span class="label"><?php echo Labels::getLabel('LBL_Adjusted_Amount', $siteLangId); ?></span>
-                <span class="value"><?php echo CommonHelper::displayMoneyFormat($cartAdjustableAmount, true, false, true, false, true); ?></span>
+                <span
+                    class="value"><?php echo CommonHelper::displayMoneyFormat($cartAdjustableAmount, true, false, true, false, true); ?></span>
             </li>
         <?php } ?>
         <?php if ($discountTotal > 0) { ?>

@@ -53,7 +53,7 @@ $addressFrm->removeField($fld);
     <?php require_once(CONF_THEME_PATH . '_partial/sidebar/form-edit-foot.php'); ?>
 </div>
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         getCountryStates($("#addr_country_id").val(), <?php echo $stateId; ?>, '#addr_state_id');
     });
 </script>

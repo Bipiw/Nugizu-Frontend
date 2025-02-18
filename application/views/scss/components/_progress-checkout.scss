@@ -6,7 +6,7 @@
         align-items: center;
         grid-gap: 1.5rem;
         margin-#{$start-direction}: auto;
-        //max-width: 400px;
+        //max-width: 400px; 
         width: fit-content;
     }
 
@@ -43,5 +43,17 @@
         }
 
         &.pending {}
+    }
+
+    &-link {
+        color: currentColor;
+        text-decoration: none;
+        background-size: 100% 2px;
+
+        &:hover {
+            color: currentColor;
+            text-decoration: none;
+            background-size: 100% 2px;
+        }
     }
 }

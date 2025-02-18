@@ -4,25 +4,28 @@
   align-items: center;
 
   .btn {
-    border: none;
+    background-color: transparent;
+    border: $border;
+    border-radius: 99px;
     display: flex;
     align-items: center;
-    font-weight: 600;
+    font-weight: 500;
     padding: 0;
     text-align: #{$start-direction};
+    padding: 0.5rem;
     padding-#{$end-direction}: 2rem;
 
     @include media-breakpoint-up(lg) {
       min-width: 110px;
 
       .dropdown-toggle-custom-arrow {
-        //#{$end-direction}: 12px;
+        #{$end-direction}: 12px;
       }
     }
 
     .meta {
-      $meta-size: 42px;
-      margin-#{$end-direction}: 10px;
+      $meta-size: 22px;
+      //  margin-#{$end-direction}: 10px;
       display: block;
       text-align: center;
       width: $meta-size;
@@ -32,7 +35,7 @@
       background-color: $bg-brand-light;
       color: $brand-color;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 9px;
     }
   }
 
