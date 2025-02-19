@@ -2118,8 +2118,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today {
-    background: $brand-color;
-    color: $brand-color-inverse;
+    @include bg-success;
     font-weight: 600;
 }
 
