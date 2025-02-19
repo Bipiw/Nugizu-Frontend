@@ -40,7 +40,7 @@ if (count($shippingCharges) > 0) {
                     } ?>
                 </date>
 
-                <?php if (iverFatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
                     <input type="hidden" name="slot_id[<?php echo $code; ?>]"
                         class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
                     <input type="hidden" name="slot_date[<?php echo $code; ?>]"
