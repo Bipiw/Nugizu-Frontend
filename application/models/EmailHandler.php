@@ -3467,6 +3467,46 @@ class EmailHandler extends FatModel
             'customData' => $customData,
         );
         $notificationObj->addNotification($notificationDataArr);
+
+        /* [send email, sms and notification to earlier assigned delivery user */
+        if(!empty($data['optsu_user_id']) && $data['optsu_user_id'] != $data['current_optsu_user_id']) {
+            $tpl = 'ORDER_REASSIGNED';
+            $userObj = new User($data["optsu_user_id"]);
+            $oldUserInfo = $userObj->getUserInfo(array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone'), true, false);
+            $vars = array(
+                '{delivery_user_name}' => $oldUserInfo['user_name'],
+                '{order_number}' => $data['order_number']
+            );
+            if (!empty($oldUserInfo['credential_email'])) {
+                if (!(new FatMailer($langId, $tpl))
+                    ->setTo($oldUserInfo['credential_email'])
+                    ->setVariables($vars)
+                    ->send()) {
+                    return false;
+                }
+            }
+
+            if (!empty($oldUserInfo['user_phone']) && !empty($oldUserInfo['user_phone_dcode'])) {
+                $this->sendSms($tpl, ValidateElement::formatDialCode($oldUserInfo['user_phone_dcode']) . $oldUserInfo['user_phone'], $vars, $langId);
+            }
+
+            $notificationObj = new Notifications();
+            $appNotification = CommonHelper::replaceStringData(Labels::getLabel('MSG_ORDER_({ORDER-NUMBER})_REASSIGNED_TO_ANOTHER_DELIVERY_PARTNER', $langId), ['{ORDER-NUMBER}' => $data['order_number']]);
+            $customData = array(
+                'invoiceNumber' => $data["op_invoice_number"],
+                'orderId' => $data["op_order_id"]
+            );
+
+            $notificationDataArr = array(
+                'unotification_user_id' => $data["optsu_user_id"],
+                'unotification_body' => $appNotification,
+                'unotification_type' => 'ORDER_REASSIGNED',
+                'unotification_data' => json_encode($customData),
+                'customData' => $customData,
+            );
+            $notificationObj->addNotification($notificationDataArr);
+        }
+        /* ] */
         return true;
     }
 
