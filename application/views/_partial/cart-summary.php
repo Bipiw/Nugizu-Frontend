@@ -28,7 +28,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
             <?php if ($totalCartItems > 0) { ?>
                 <div class="offcanvas-body">
                     <div class="short-detail">
-                        <ul class="list-cart">
+                        <ul class="list-cart quick-cart">
                             <?php
                             if (count($products)) {
                                 foreach ($products as $product) {
