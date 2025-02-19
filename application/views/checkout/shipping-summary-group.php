@@ -27,20 +27,21 @@ if (count($shippingCharges) > 0) {
                     echo ($shipLevel == Shipping::LEVEL_SHOP) ? $productInfo['shop_name'] : FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, null, '');
                 }
                 ?>
-
-                <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>">
-                    <?php if (!empty($preferredDeliverySlots[$code])) {
-                        $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
-                        $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
-                        <svg class="svg" width="14" height="14">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
-                            </use>
-                        </svg>
+                <?php
+                if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, '<?php echo $code; ?>')">
+                        <?php if (!empty($preferredDeliverySlots[$code])) {
+                            $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
+                            $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
+                            <svg class="svg" width="14" height="14">
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
+                                </use>
+                            </svg>
                         <?php echo FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) . " " . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time']));
-                    } ?>
-                </date>
-
-                <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
+                        } else {
+                            Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId);
+                        } ?>
+                    </date>
                     <input type="hidden" name="slot_id[<?php echo $code; ?>]"
                         class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
                     <input type="hidden" name="slot_date[<?php echo $code; ?>]"
@@ -48,16 +49,11 @@ if (count($shippingCharges) > 0) {
                 <?php } ?>
             </h6>
             <div class="shipping-method">
-                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) { ?>
-                    <button class="link-underline deliveryAddressBtnJs<?php echo $code; ?>"
-                        onclick="displayDeliverySlots(<?php echo $productInfo['shop_id']; ?>, '<?php echo $code; ?>')">
-                        <?php echo !empty($preferredDeliverySlots[$code]) ? Labels::getLabel('LBL_CHANGE_DELIVERY_SLOT', $siteLangIdiv) : Labels::getLabel('LBL_SELECT_DELIVERY_SLOT', $siteLangId); ?>
-                    </button>
-                <?php }
+                <?php
                 if (count($shippingCharges) > 0) {
                     if (1 == count($shippingCharges)) {
                         $shippingChrgs = current($shippingCharges);
-                        echo '<span class="alert alert-secondary">' . $shippingChrgs['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingChrgs['cost']) . ' ) </span>';
+                        echo '<select class="form-control custom-select"><option>' . $shippingChrgs['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingChrgs['cost']) . ' ) </option></select>';
                     }
                     echo '<select class="form-control custom-select ' . $dnone . '" name="shipping_services[' . $code . ']">';
                     foreach ($shippingCharges as $key => $shippingcharge) {
@@ -85,7 +81,7 @@ if (count($shippingCharges) > 0) {
         $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
         $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.webp');
         $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
-        ?>
+    ?>
         <li class="list-cart-item">
             <script type="text/javascript">
                 productData.push({
@@ -171,7 +167,7 @@ if (count($shippingCharges) > 0) {
                                             echo $option['option_name'] . ':'; ?> <span class="text-muted">
                                                 <?php echo $option['optionvalue_name']; ?>
                                             </span>
-                                        <?php }
+                                    <?php }
                                     } ?>
                                 </div>
                             </div>
