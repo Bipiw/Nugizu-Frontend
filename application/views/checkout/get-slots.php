@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php if (!empty($timeSlots)) {
+<?php  if (!empty($timeSlots)) {
     foreach ($timeSlots as $slot) { ?>
         <li class="time-slot-item">
             <input type="radio" class="control-input" name="timeSlot" id="<?php echo $slot['tslot_id'] ?>" onclick="selectTimeSlot(this, '<?php echo $code; ?>');" <?php echo ($slotId == $slot['tslot_id']) ? 'checked=checked' : ''; ?>>

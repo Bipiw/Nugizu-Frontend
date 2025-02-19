@@ -118,7 +118,7 @@ class TimeSlot extends MyAppModel
 
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
-        $srch->doNotCalculateRecords();
+        $srch->doNotCalculateRecords();        
         return $this->shopsTimeSlots = FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
