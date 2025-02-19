@@ -939,3 +939,13 @@ ON DUPLICATE KEY UPDATE etpl_subject = VALUES(etpl_subject), etpl_body = VALUES(
 
 INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`) VALUES ('ORDER_REASSIGNED', '1', 'Order Re-Assigned', 'Hello {delivery_user_name},\r\n\r\nWe wanted to inform you that the assignment for Order {order_number}, which was previously allocated to you, has now been reassigned to another delivery partner.\r\n\r\n{SITE_NAME} Team', '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]', '1')
 ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements);
+
+UPDATE tbl_shops AS s
+INNER JOIN (
+    select shop_id from tbl_shops s 
+    INNER join tbl_countries c on c.country_id = s.shop_country_id
+    INNER JOIN tbl_states st on st.state_id = s.shop_state_id
+    where shop_supplier_display_status = 1 and (country_active = 0 or state_active = 0)
+) t ON t.shop_id = s.shop_id
+SET s.shop_supplier_display_status = 0;
+ALTER TABLE `tbl_shops` ADD INDEX(`shop_supplier_display_status`);

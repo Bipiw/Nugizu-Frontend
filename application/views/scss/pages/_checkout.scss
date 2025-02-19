@@ -318,15 +318,25 @@
 
       li {
         .radio {
+          position: relative;
           background-color: $bg-gray-light;
           padding: 1rem;
           display: flex;
           border-radius: $radius;
           border: solid 2px $border-color;
 
+          .btn-check {
+            opacity: 0;
+            position: absolute !important;
+          }
+
           &:hover {
             @include bg-success;
             border-color: $success-color;
+
+            .lb-txt {
+              font-weight: $font-weight-normal;
+            }
           }
         }
 
@@ -334,7 +344,6 @@
           .radio {
             @include bg-success;
             border-color: $success-color;
-
 
             .lb-txt {
               font-weight: $font-weight-normal;
@@ -349,10 +358,10 @@
     }
 
     .lb-txt {
+      color: currentColor;
       line-height: 1.5;
       font-size: 0.8rem;
       margin-top: -4px;
-      color: $txt-body;
       margin-#{$start-direction}: 12px;
     }
   }
@@ -386,19 +395,20 @@
           z-index: -1;
 
           &:checked+.control-label {
-            background: $brand-color;
-            border-color: $brand-color;
-            color: $brand-color-inverse;
+            @include bg-success;
+            border-color: $success-color;
+
           }
         }
 
         .control-label {
+          cursor: pointer;
           display: block;
           background: $bg-white;
           border: $border;
           border-radius: $common-radius;
           position: relative;
-          cursor: pointer;
+
           font-size: 12px;
           text-align: center;
           transition: all 0.2s ease;
@@ -460,6 +470,7 @@
   }
 }
 
+//.payment-area 
 .payment-area {
   border: $border;
   border-radius: $common-radius;
@@ -1211,18 +1222,24 @@
   }
 
   .delivery-slot-time {
+    cursor: pointer;
+    white-space: nowrap;
+    @include bg-success;
+    //background-color: $bg-gray-light;
+    //color: $txt-gray;
+    border-radius: 99px;
+    padding: 0.6rem 1rem;
     line-height: 1.2;
     font-size: 0.8rem;
     font-weight: 500;
-    color: $txt-gray;
-    display: flex;
+    display: inline-flex;
     gap: 5px;
   }
 
   .shipping-method {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    //flex-direction: column;
+    //align-items: flex-end;
     justify-content: flex-end;
     gap: 10px;
     margin-#{$start-direction}: auto;

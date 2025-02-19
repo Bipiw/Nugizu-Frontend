@@ -19,7 +19,7 @@ if (!empty($addresses)) { ?>
                             <li
                                 class="addrListJs <?php echo (($key == 0 && $addrId == 0) || $addrId == $address['addr_id']) ? 'is-active' : ''; ?>">
                                 <label class="radio" for="<?php echo 'p-' . $address['addr_id'] ?>">
-                                    <input name="pickup_address" <?php echo (($key == 0 && $addrId == 0) || $addrId == $address['addr_id']) ? 'checked=checked' : ''; ?> onclick="displayCalendar();"
+                                    <input class="btn-check" name="pickup_address" <?php echo (($key == 0 && $addrId == 0) || $addrId == $address['addr_id']) ? 'checked=checked' : ''; ?> onclick="displayCalendar();"
                                         type="radio" value="<?php echo $address['addr_id']; ?>"
                                         id="<?php echo 'p-' . $address['addr_id'] ?>">
 
