@@ -11,6 +11,7 @@ class DataMigration
     public const TYPE_ORDER = 6;
     public const SINGLE_VENDOR = 1;
     public const MULTIVENDOR_VENDOR = 2;
+    public const TYPE_BRAND = 7;
 
     private $langId;
     private $pluginObj;
@@ -60,22 +61,28 @@ class DataMigration
 
         try {
             $results = [];
-
+            
+            if ($this->syncCategories()) {
+                echo 'Categories Synced';
+                $results[] = 'Categories Synced';
+            }
+            die;
             if ($this->syncUsers()) {
                 echo 'Admin Side Users Synced';
                 $results[] = 'Admin Side Users Synced';
             }
+            
 
             if ($this->syncSellers()) {
                 echo 'Admin Side Sellers Synced';
                 $results[] = 'Admin Side Sellers Synced';
             }
-
-            if ($this->syncCategories()) {
-                echo 'Categories Synced';
-                $results[] = 'Categories Synced';
+            
+            if ($this->syncBrands()) {
+                echo 'Brands Synced';
+                $results[] = 'Brands Synced';
             }
-
+            
             if ($this->syncProducts()) {
                 echo 'Admin Side Products Synced';
                 $results[] = 'Admin Side Products Synced';
@@ -89,8 +96,7 @@ class DataMigration
             $str = empty($results) ? 'No operations were successful.' : implode(', ', $results);
             Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
             return $str;
-        }
-         catch (Exception $e) {
+        } catch (Exception $e) {
             /* deactive  plugin is exception comes so that it doesnt hamper other users */
             Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
             echo 'Message: ' . $e->getMessage();
@@ -470,6 +476,8 @@ class DataMigration
         }
 
         $categories = $this->pluginObj->getCategories();
+ echo "<pre>";       
+        print_r($categories);die;
         if (0 < count($categories)) {
             if (!$this->saveCategoriesData($categories)) {
                 $this->logError();
@@ -479,6 +487,24 @@ class DataMigration
         $this->pluginObj->savePaginationData(DataMigration::TYPE_CATEGORY);
 
         return (0 < count($categories));
+    }
+
+    private function syncBrands()
+    {
+        if (!method_exists($this->pluginObj, 'getBrands')) {
+            return true;
+        }
+
+        $brands = $this->pluginObj->getBrands();
+        if (0 < count($brands)) {
+            if (!$this->saveBrandsData($brands)) {
+                $this->logError();
+                return true;
+            }
+        }
+        $this->pluginObj->savePaginationData(DataMigration::TYPE_CATEGORY);
+
+        return (0 < count($brands));
     }
 
     private function saveCategoriesData($categories)
@@ -527,6 +553,55 @@ class DataMigration
             }
             if (isset($cat['prodcat_url']) && !empty($cat['prodcat_url'])) {
                 $productCatObj->rewriteUrl($cat['prodcat_url'], false, $catId);
+            }
+        }
+
+        $db->commitTransaction();
+        return true;
+    }
+
+    private function saveBrandsData($brands)
+    {
+        if (!is_array($brands) || empty($brands) || !is_array($brands[0])) {
+            $this->error = Labels::getLabel('LBL_BRAND_ARRAY_SHOULD_BE_MULTI_DIMENSIONAL.');
+            return false;
+        }
+
+        $db = FatApp::getDb();
+        $db->startTransaction();
+        foreach ($brands as $brand) {
+            $brandId = Brand::getAttributesByIdentifier($brand['brand_identifier'], 'brand_id');
+            $identifier = html_entity_decode($brand['brand_identifier']);
+            $brandObj = new Brand();
+            if (!$brandId) {
+                $brandDataToSave = array_merge($brand, [
+                    'brand_active' => 1,
+                    'brand_status' => 1
+                ]);
+                $brandDataToSave['brand_identifier'] = $identifier;
+                $brandObj->assignValues($brandDataToSave);
+                if (!$brandObj->save()) {
+                    $this->error = $brandObj->getError();
+                    $db->rollbackTransaction();
+                    continue;
+                }
+                $brandId = $brandObj->getMainTableRecordId();
+
+
+                $brandLangDatatoSave = [
+                    'brand_name' => html_entity_decode($brand['brand_identifier']),
+                ];
+                if (!$brandObj->updateLangData($this->langId, $brandLangDatatoSave)) {
+                    $this->error = $brandObj->getError();
+                    $db->rollbackTransaction();
+                    continue;
+                }
+                if (isset($brand['brand_url']) && !empty($brand['brand_url'])) {
+                    $brandObj->rewriteUrl($brand['brand_url'], false, $brandId);
+                }
+                if (!empty($brand['brand_src'])) {
+                    $this->saveBrandImage($brandId, $brand['brand_src']);
+                }
             }
         }
 
@@ -748,8 +823,8 @@ class DataMigration
                     }
                 }
 
-                $this->saveProductImagePath($productId, $optionValId, $prodImage['url']);
-                //$this->saveProductImage($productId, $optionValId, $prodImage['url']);
+                // $this->saveProductImagePath($productId, $optionValId, $prodImage['url']);
+                $this->saveProductImage($productId, $optionValId, $prodImage['url']);
             }
 
             foreach ($product['tags'] as $tag) {
@@ -1502,24 +1577,20 @@ class DataMigration
         AttachedFile::getImageName($url, $fileAttr);
     }
 
-
-    private function saveProductImagePath($productId, $optionValId, $url)
+    private function saveBrandImage($brandId, $url)
     {
-        $data = array(
-            'afile_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE,
-            'afile_record_id' => $productId,
-            'afile_record_subid' => $optionValId,
-            'afile_physical_path' => str_replace('/wp-content/uploads/', '', parse_url($url, PHP_URL_PATH)),
+        $fileAttr = array(
+            'afile_type' => AttachedFile::FILETYPE_BRAND_LOGO,
+            'afile_record_id' => $brandId,
+            'afile_record_subid' => 0,
             'afile_lang_id' => $this->langId,
             'afile_screen' => 0,
             'afile_display_order' => -1,
-            'afile_name' => basename($url),
-            'afile_updated_at' => date('Y-m-d H:i:s'),
+            'afile_unique' => 0
         );
-
-        $db = FatApp::getDb();
-        $db->insertFromArray(AttachedFile::DB_TBL, $data);
+        AttachedFile::getImageName($url, $fileAttr);
     }
+
 
     protected function getUserIdFromUserMeta($pluginCode, $pluginUserId, $type = User::USER_TYPE_BUYER): int
     {

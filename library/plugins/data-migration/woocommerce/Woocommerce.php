@@ -25,6 +25,7 @@ class Woocommerce extends DataMigrationBase
     public const BRAND_ID = 1;
     public const CUSTOMER = 'customer';
     public const CATEGORY = 'category';
+    public const BRAND = 'brand';
     public const PRODUCT = 'product';
     public const ORDERS = 'orders';
     /**
@@ -67,7 +68,7 @@ class Woocommerce extends DataMigrationBase
         $this->nextLink = $paginationParam;
         $param = ['per_page' => 50, 'page' => $paginationParam];
 
-        $users = $this->get(self::CUSTOMER,$param);
+        $users = $this->get(self::CUSTOMER, $param);
         $mappedUsers = [];
 
         if (1 > count($users)) {
@@ -88,7 +89,7 @@ class Woocommerce extends DataMigrationBase
                 'user_is_supplier' => 0,
                 'user_is_advertiser' => 0,
                 'credential_username' => '',
-                'id' => $user->id /* shopify customer id */
+                'id' => $user->id 
             );
 
             $mappedAddress[] = array(
@@ -152,7 +153,7 @@ class Woocommerce extends DataMigrationBase
             'shop_postalcode' => self::SHOP_POSTALCODE,
             'shop_active' => 1,
             'shop_cod_min_wallet_balance' => 0,
-            'shop_fulfillment_type' => Shipping::FULFILMENT_ALL,
+            'shop_fulfillment_type' => Shipping::FULFILMENT_SHIP_AND_PICKUP,
             'shop_return_age' => 0,
             'shop_cancellation_age' => 0,
             'shop_seller_info' => '',
@@ -168,6 +169,40 @@ class Woocommerce extends DataMigrationBase
     }
 
 
+    public function getBrands()
+    {
+        $paginationSavedString = $this->getPaginationStringName(DataMigration::TYPE_BRAND);
+        $paginationParam = $this->getData($paginationSavedString);
+        if ($this->isSyncCompleted($paginationParam)) {
+            return [];
+        }
+        $paginationParam = $paginationParam === null ? 1 :  $paginationParam;
+        $this->nextLink = $paginationParam;
+        $param = ['order' => 'asc', 'orderby' => 'id', 'per_page' => 100, 'page' => $paginationParam];
+
+        $brands = $this->get(self::BRAND, $param);
+        if (1 > count($brands)) {
+            $this->nextLink = [];
+            return [];
+        }
+
+        $mappedBrands = [];
+        foreach ($brands as $key => $brand) {
+            $url ='';
+            if (!empty($brand->image)) {
+                $url = $brand->image->src;
+            }
+            $mappedBrands[] = array(
+                'brand_identifier' => $brand->name,
+                'brand_url' => $brand->name,
+                'brand_comments' => $brand->description,
+                'brand_src' => $url
+            );
+        }
+
+        return $mappedBrands;
+    }
+
     public function getCategories()
     {
         $paginationSavedString = $this->getPaginationStringName(DataMigration::TYPE_CATEGORY);
@@ -179,14 +214,14 @@ class Woocommerce extends DataMigrationBase
         $this->nextLink = $paginationParam;
         $param = ['order' => 'asc', 'orderby' => 'id', 'per_page' => 100, 'page' => $paginationParam];
 
-        $categories = $this->get(self::CATEGORY ,$param);
+        $categories = $this->get(self::CATEGORY, $param);
 
         if (1 > count($categories)) {
             $this->nextLink = [];
             return [];
         }
-
-
+echo "hello";
+print_r($categories);die;
         $mappedCategories = [];
         foreach ($categories as $key => $cat) {
             $mappedCategories[] = array(
@@ -214,7 +249,7 @@ class Woocommerce extends DataMigrationBase
         $paginationParam = $paginationParam === null ? 1 :  $paginationParam;
         $this->nextLink = $paginationParam;
         $param = ['order' => 'asc', 'orderby' => 'id', 'per_page' => 100, 'page' => $paginationParam];
-        $products = $this->get(self::PRODUCT,$param);
+        $products = $this->get(self::PRODUCT, $param);
         if (1 > count($products)) {
             $this->nextLink = [];
         }
@@ -573,6 +608,9 @@ class Woocommerce extends DataMigrationBase
             case DataMigration::TYPE_ORDER:
                 $stringName = 'order' . $stringName;
                 break;
+            case DataMigration::TYPE_BRAND:
+                $stringName = 'product_brand' . $stringName;
+                break;
         }
         return $stringName;
     }
@@ -588,14 +626,16 @@ class Woocommerce extends DataMigrationBase
     /*
     * function is used to intract with the library hence used try catch
     */
-    private function get($type, $params = []) :array
+    private function get($type, $params = []): array
     {
         try {
             $response = $this->sendSingleVendorGetRequest();
-    
+
             switch ($type) {
                 case self::CATEGORY:
                     return $response->get('products/categories', $params);
+                case self::BRAND:
+                    return $response->get('products/brands', $params);
                 case self::CUSTOMER:
                     return $response->get('customers', $params);
                 case self::PRODUCT:
