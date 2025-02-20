@@ -958,3 +958,6 @@ ALTER TABLE `tbl_promotions` ADD INDEX(`promotion_user_id`);
 ALTER TABLE `tbl_promotions` ADD INDEX(`promotion_active`, `promotion_deleted`);
 ALTER TABLE `tbl_order_products` ADD INDEX(`op_order_id`);
 ALTER TABLE `tbl_order_products` ADD INDEX(`op_selprod_user_id`);
+-- -----------------------Woocommerce data migration---------------------------- --
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'Woocommerce', '16', 'Woocommerce', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
