@@ -61,28 +61,27 @@ class DataMigration
 
         try {
             $results = [];
-            
-            if ($this->syncCategories()) {
-                echo 'Categories Synced';
-                $results[] = 'Categories Synced';
-            }
-            die;
             if ($this->syncUsers()) {
                 echo 'Admin Side Users Synced';
                 $results[] = 'Admin Side Users Synced';
             }
-            
+
 
             if ($this->syncSellers()) {
                 echo 'Admin Side Sellers Synced';
                 $results[] = 'Admin Side Sellers Synced';
             }
-            
+
+            if ($this->syncCategories()) {
+                echo 'Categories Synced';
+                $results[] = 'Categories Synced';
+            }
+
             if ($this->syncBrands()) {
                 echo 'Brands Synced';
                 $results[] = 'Brands Synced';
             }
-            
+
             if ($this->syncProducts()) {
                 echo 'Admin Side Products Synced';
                 $results[] = 'Admin Side Products Synced';
@@ -476,8 +475,6 @@ class DataMigration
         }
 
         $categories = $this->pluginObj->getCategories();
- echo "<pre>";       
-        print_r($categories);die;
         if (0 < count($categories)) {
             if (!$this->saveCategoriesData($categories)) {
                 $this->logError();
@@ -657,6 +654,21 @@ class DataMigration
                 $catalog['product_added_by_admin_id'] = 0;
             }
 
+            if (!empty($catalog['brand_name'])) {
+                $brandId = Brand::getAttributesByIdentifier($catalog['brand_name'], 'brand_id');
+                if (0 < $brandId) {
+                    $catalog['product_brand_id'] = $brandId;
+                } else {
+                    $brand=[
+                        'brand_identifier' => $catalog['brand_name'],
+                        'brand_slug' => $catalog['brand_slug'],
+                    ];
+                    $this->saveBrandsData($brand);
+                    $brandId = Brand::getAttributesByIdentifier($catalog['brand_name'], 'brand_id');
+                    $catalog['product_brand_id'] = $brandId;
+                }
+            }
+
             if (isset($catalog['product_dimensions']) && !empty($catalog['product_dimensions'])) {
                 $dimensions = $catalog['product_dimensions'];
                 $spackageId = 1;
@@ -741,6 +753,7 @@ class DataMigration
             }
 
             Product::updateMinPrices($productId);
+
 
             $productCategoriesArr = $catalog['product_categories_arr'] ?? [];
             if (!empty($productCategoriesArr)) {

@@ -185,7 +185,6 @@ class Woocommerce extends DataMigrationBase
             $this->nextLink = [];
             return [];
         }
-
         $mappedBrands = [];
         foreach ($brands as $key => $brand) {
             $url ='';
@@ -220,8 +219,6 @@ class Woocommerce extends DataMigrationBase
             $this->nextLink = [];
             return [];
         }
-echo "hello";
-print_r($categories);die;
         $mappedCategories = [];
         foreach ($categories as $key => $cat) {
             $mappedCategories[] = array(
@@ -242,9 +239,9 @@ print_r($categories);die;
         $paginationSavedString = $this->getPaginationStringName(DataMigration::TYPE_PRODUCT);
         $paginationParam = $this->getData($paginationSavedString);
 
-        /*  if ($this->isSyncCompleted($paginationParam)) {
+        if ($this->isSyncCompleted($paginationParam)) {
             return [];
-        } */
+        } 
 
         $paginationParam = $paginationParam === null ? 1 :  $paginationParam;
         $this->nextLink = $paginationParam;
@@ -411,9 +408,12 @@ print_r($categories);die;
             $product_type = Product::PRODUCT_TYPE_PHYSICAL;
 
             $weightUnit = 0;
-            $categoyData = [];
+            $categoryData = [];
             if (!empty($product->categories)) {
-                $categoyData = current($product->categories);
+                $categoryData = current($product->categories);
+            }
+            if (!empty($product->brands)) {
+                $brandData = current($product->brands);
             }
 
             $metaTitle = $metaDescription = '';
@@ -438,9 +438,10 @@ print_r($categories);die;
                 'product_model' => str_pad($product->id, 6, "0", STR_PAD_LEFT),
                 'product_identifier' => $product->name,
                 'product_type' => $product_type,
-                'brand_name' => '',
-                'category_name' => !empty($categoyData) ? $categoyData->name : '',
-                'category_slug' => !empty($categoyData) ? $categoyData->slug : '',
+                'brand_name' => $brandData->name ?? '',
+                'brand_slug' => $brandData->slug ?? '',
+                'category_name' => !empty($categoryData) ? $categoryData->name : '',
+                'category_slug' => !empty($categoryData) ? $categoryData->slug : '',
                 'product_min_selling_price' => (0 < $product->price ? $product->price : 1),
                 'product_approved' => 1,
                 'product_active' => ($product->status == 'publish') ? 1 : 0,
@@ -448,16 +449,16 @@ print_r($categories);die;
                 'product_name' => $product->name,
                 'product_description' => $product->description,
                 'product_short_description' => $product->short_description,
-                'product_category' => !empty($categoyData) ? $categoyData->id : '',
+                'product_category' => !empty($categoryData) ? $categoryData->id : '',
                 'user_id' => $this->userId,
                 /**Use $userId if you want to create catalog for selller**/
                 'product_weight_unit' => $weightUnit,
                 'product_weight' => $product->weight,
                 'product_youtube_video' => '',
-                'product_brand_id' => self::BRAND_ID,
+                // 'product_brand_id' => self::BRAND_ID,
                 'product_warranty' => 0,
                 'product_warranty_unit' => 0,
-                'product_categories_arr' => $product->categories,
+                // 'product_categories_arr' => $product->categories,
                 'product_meta_data' => [
                     'meta_title' => $metaTitle,
                     'meta_description' => $metaDescription,
