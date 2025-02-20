@@ -1,14 +1,16 @@
 <?php
 
+use function GuzzleHttp\Psr7\str;
+
 class TimeSlots extends MyAppModel
 {
     public const DB_TBL = 'tbl_time_slots';
     public const DB_TBL_PREFIX = 'tslot_';
-    
+
     public const TYPE_SHOP = 1;
 
     private $type = 0;
-    
+
     /**
      * __construct
      *
@@ -21,7 +23,7 @@ class TimeSlots extends MyAppModel
         $this->type = $type;
         parent::__construct(self::DB_TBL, self::DB_TBL_PREFIX . 'id', $tslotId);
     }
-    
+
     /**
      * updateRecord
      *
@@ -33,7 +35,7 @@ class TimeSlots extends MyAppModel
         $data['tslot_type'] = $this->type;
         return FatApp::getDb()->insertFromArray(self::DB_TBL, $data, false, [], $data);
     }
-    
+
     /**
      * getWeekDays
      *
@@ -51,5 +53,18 @@ class TimeSlots extends MyAppModel
             5 => Labels::getLabel('LBL_FRIDAY', $langId),
             6 => Labels::getLabel('LBL_SATRDAY', $langId),
         ];
+    }
+
+    public static function displayScheduledDateTime($scheduledDate, $fromTimeSlot, $toTimeSlot)
+    {
+        $str = '';
+        $strToTimeDate = strtotime($scheduledDate);
+        if (strtotime(date('y-m-d')) == strtotime(date('y-m-d', $strToTimeDate)) && strtotime(date('H:i', strtotime('+ 1 hour'))) >= strtotime(date('H:i', strtotime($fromTimeSlot)))) {
+            $str .= Labels::getLabel('LBL_INSTANT_DELIVERY', CommonHelper::getLangId());
+        } else {
+            $str .= FatDate::format($scheduledDate);
+            $str .= ' ' . date('H:i', strtotime($fromTimeSlot)) . "-" . date('H:i', strtotime($toTimeSlot));
+        }
+        return $str;
     }
 }
