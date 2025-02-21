@@ -7,7 +7,7 @@ if ($languages && count($languages) > 1) { ?>
         aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
         <span class="dashboard-menu-icon">
             <svg class="svg" width="18" height="18">
-                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#language">
+                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE);?>#language">
                 </use>
             </svg>
         </span>
@@ -41,7 +41,7 @@ if ($currencies && count($currencies) > 1) { ?>
         aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
         <span class="dashboard-menu-icon">
             <svg class="svg" width="18" height="18">
-                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#currency">
+                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE);?>#currency">
                 </use>
             </svg>
         </span>

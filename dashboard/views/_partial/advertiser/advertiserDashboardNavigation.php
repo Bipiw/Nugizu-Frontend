@@ -13,7 +13,7 @@ $action = strtolower($action);
             aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#my-promotions">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE);?>#my-promotions">
                     </use>
                 </svg>
             </span>
@@ -51,7 +51,7 @@ $action = strtolower($action);
             aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#my-account">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#my-account">
                     </use>
                 </svg>
             </span>

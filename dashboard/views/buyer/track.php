@@ -24,7 +24,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                     <li class="list-stats-item list-track-item">
                                         <i class="list-track-icon shop">
                                             <svg class="svg" width="18" height="18">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#shop">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#shop">
                                                 </use>
                                             </svg>
                                         </i>
@@ -57,7 +57,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                     <li class="list-stats-item  list-track-item">
                                         <i class="list-track-icon home">
                                             <svg class="svg" width="18" height="18">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#home">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#home">
                                                 </use>
                                             </svg>
                                         </i>

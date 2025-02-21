@@ -48,7 +48,7 @@ $products = $orderInfo['orderProducts'];
                             <p>
                                 <svg class="svg" width="16" height="16">
                                     <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#TimePlaced">
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#TimePlaced">
                                     </use>
                                 </svg>
                                 <?php
@@ -66,7 +66,7 @@ $products = $orderInfo['orderProducts'];
                                         href="javascript:void(0)">
                                         <svg class="svg" width="16" height="16">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#print">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#print">
                                             </use>
                                         </svg>
                                         <?php echo Labels::getLabel("LBL_PRINT", $siteLangId); ?></a>

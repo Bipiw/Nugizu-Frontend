@@ -57,7 +57,7 @@
                             array('href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
                             '<svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                 </use>
                             </svg>',
                             true
@@ -72,7 +72,7 @@
                         array('href' => 'javascript:void(0)', 'onclick' => 'customCatalogInfo(' . $row['preq_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_product_Info', $siteLangId), true),
                         '<svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                             </use>
                         </svg>',
                         true

@@ -49,7 +49,7 @@
                             'a',
                             array('href' => 'javascript:void(0)', 'onclick' => 'viewRequestedCatalog(' . $row['scatrequest_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View', $siteLangId)),
                             '<svg class="svg" width="18" height="18">
-                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view"></use>
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view"></use>
                             </svg>',
                             true
                         );
@@ -59,7 +59,7 @@
                                 'a',
                                 array('href' => 'javascript:void(0)', 'onclick' => 'deleteRequestedCatalog(' . $row['scatrequest_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Delete', $siteLangId)),
                                 '<svg class="svg" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete"></use>
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete"></use>
                                 </svg>',
                                 true
                             );
@@ -69,7 +69,7 @@
                             'a',
                             array('href' => 'javascript:void(0)', 'onclick' => 'messageForm(' . $row['scatrequest_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Messages', $siteLangId)),
                             '<svg class="svg" width="18" height="18">
-                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#icon-message"></use>
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-message"></use>
                             </svg>',
                             true
                         );

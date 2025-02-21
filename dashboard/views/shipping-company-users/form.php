@@ -25,7 +25,7 @@ if ($recordId < 1 || empty($attachedFiles)) {;
     $fldDocument->requirements()->setRequired(true);
 }
 
-$fldDocument->htmlAfterField = '<button class="btn btn-brand" onclick="addDocument(this, \'1\');" type="button"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add"></use></svg></button>';
+$fldDocument->htmlAfterField = '<button class="btn btn-brand" onclick="addDocument(this, \'1\');" type="button"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add"></use></svg></button>';
 $fldDocument->setWrapperAttribute('class', 'documentElementsJs');
 
 if (count($attachedFiles) > 0) {
@@ -57,7 +57,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         if (reqFrom == '1') {
             fileDv = 12;
         }
-        var htm = '<div class="col-md-' + fileDv + ' documentElementJs"><div class="form-group"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="btn btn-brand removeDocumentJs" type="button"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#delete"></use></svg></button></div></div></div>';
+        var htm = '<div class="col-md-' + fileDv + ' documentElementJs"><div class="form-group"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="btn btn-brand removeDocumentJs" type="button"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete"></use></svg></button></div></div></div>';
         $(htm).insertAfter('.documentElementsJs');
     };
     /* select2('user_parent', fcom.makeUrl('Users', 'autoComplete'), {

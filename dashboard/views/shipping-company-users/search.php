@@ -67,7 +67,7 @@ foreach ($arrListing as $sn => $row) {
                             'title' => Labels::getLabel('LBL_ADD_TRANSACTIONS', $siteLangId)
                         ],
                         'label' => '<svg class="svg" width="18" height="18">
-                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add">
                                         </use>
                                     </svg>'
                     ],
@@ -78,7 +78,7 @@ foreach ($arrListing as $sn => $row) {
                             'title' => Labels::getLabel('LBL_TRANSACTIONS', $siteLangId)
                         ],
                         'label' => '<svg class="svg" width="18" height="18">
-                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#history">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#history">
                                         </use>
                                     </svg>'
                     ],
@@ -89,7 +89,7 @@ foreach ($arrListing as $sn => $row) {
                             'title' => Labels::getLabel('LBL_CHANGE_PASSWORD', $siteLangId)
                         ],
                         'label' => '<svg class="svg" width="18" height="18">
-                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#password">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#password">
                                         </use>
                                     </svg>'
                     ]

@@ -18,7 +18,7 @@
                 'title' => (0 < count($slotData)) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
             ],
             'label' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#' . ((0 < count($slotData)) ? 'edit' : 'add') . '">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((0 < count($slotData)) ? 'edit' : 'add') . '">
                                     </use>
                                 </svg>' . ((0 < count($slotData)) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
         ],

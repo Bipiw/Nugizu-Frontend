@@ -135,7 +135,7 @@
                                     'a',
                                     array('href' => 'javascript:void(0)', 'onclick' => 'sellerProducts(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Inventories', $siteLangId), true),
                                     '<svg class="svg" width="18" height="18">
-                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories"></use>
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#inventories"></use>
                                     </svg>',
                                     true
                                 );
@@ -148,7 +148,7 @@
                                     array('href' => 'javascript:void(0)', 'class' => ($canAddToStore) ? 'actions-link icn-highlighted' : 'actions-link icn-highlighted disabled', 'onclick' => 'checkIfAvailableForInventory(' . $row['product_id'] . ')', 'title' => Labels::getLabel('LBL_Add_To_Store', $siteLangId), true),
                                     '<svg class="svg" width="18" height="18">
                                         <use
-                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add">
+                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add">
                                         </use>
                                     </svg>',
                                     true
@@ -162,7 +162,7 @@
                                     array('href' => 'javascript:void(0)', 'onclick' => 'fileLinkForm(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_LINK_OR_FILES', $siteLangId), true),
                                     '<svg class="svg" width="18" height="18">
                                             <use
-                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#icon-download">
+                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-download">
                                             </use>
                                         </svg>',
                                     true
@@ -173,7 +173,7 @@
                                 $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement('a', array('class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "href" => UrlHelper::generateUrl('products', 'form', array($row['product_id']))), '<svg class="svg" width="18" height="18">
                                         <use
-                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
+                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                         </use>
                                     </svg>', true);
                             }
@@ -182,7 +182,7 @@
                                 $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement("a", array('class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit_Shipping', $siteLangId), 'onclick' => 'sellerShippingForm(' . $row['product_id'] . ')', 'href' => 'javascript:void(0)'), '<svg class="svg" width="18" height="18">
                                     <use
-                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#shipping">
+                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#shipping">
                                     </use>
                                 </svg>', true);
                             }
@@ -194,7 +194,7 @@
                             array('href' => 'javascript:void(0)', 'onclick' => 'catalogInfo(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_PRODUCT_INFO', $siteLangId), true),
                             '<svg class="svg" width="18" height="18">
                                     <use
-                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
+                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                                     </use>
                                 </svg>',
                             true
@@ -207,7 +207,7 @@
                                 array('href' => 'javascript:void(0)', 'onclick' => 'deleteCatalog(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_DELETE_PRODUCT', $siteLangId), true),
                                 '<svg class="svg" width="18" height="18">
                                     <use
-                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
+                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                                     </use>
                                 </svg>',
                                 true
@@ -222,7 +222,7 @@
                                 '<i class="icn">
                                     <svg class="svg" width="18" height="18">
                                         <use
-                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#warning">
+                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                         </use>
                                     </svg>
                                 </i>',

@@ -35,7 +35,7 @@ $displayShopName = $displayShopName ?? true;
                         <li>
                             <button class="btn btn-icon btn-outline-gray btn-sm no-print" type="button" data-bs-toggle="tooltip" onclick="<?php echo $fn; ?>" title="<?php echo Labels::getLabel('MSG_UPDATE_STATUS', $siteLangId); ?>">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#form">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#form">
                                     </use>
                                 </svg>
                             </button>
@@ -45,7 +45,7 @@ $displayShopName = $displayShopName ?? true;
                         <div class="dropdown">
                             <button class="btn btn-icon btn-outline-gray btn-sm" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#three-dots">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#three-dots">
                                     </use>
                                 </svg>
                             </button>
@@ -187,7 +187,7 @@ $displayShopName = $displayShopName ?? true;
                         <td colspan="<?php echo $isShipped ? 2 : 4; ?>" class="text-start">
                             <div class="sold_by">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg#icon-store">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-store">
                                     </use>
                                 </svg> <?php echo $childOrder['op_shop_name']; ?>
                             </div>

@@ -18,7 +18,7 @@ if (count($attachedFiles) > 0) { ?>
                                     href='<?php echo UrlHelper::generateUrl('ShippingCompanyUsers', 'downloadAttachment', array($val['afile_id'])); ?>'>
                                     <svg class="svg" width="18" height="18">
                                         <use
-                                            xlink:href=" <?php echo CONF_WEBROOT_URL ?>images/retina/sprite-actions.svg#download">
+                                            xlink:href=" <?php echo CONF_WEBROOT_URL ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#download">
                                         </use>
                                     </svg>
                                 </a>

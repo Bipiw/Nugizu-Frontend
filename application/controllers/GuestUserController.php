@@ -1589,7 +1589,7 @@ class GuestUserController extends MyAppController
 
         $frm->addFileUpload(Labels::getLabel('LBL_DOCUMENTS', $this->siteLangId), 'user_documents_upload[]', array('class' => 'user_documents_upload'));
         $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-gray" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
-        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#plus">
+        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#plus">
         </use></svg></button>');
 
         $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId), 'user_address1', '', ['class' => 'addrLine1Js', 'placeholder' => Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId)]);

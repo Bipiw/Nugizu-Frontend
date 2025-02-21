@@ -45,7 +45,7 @@
                                                 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "changeTaxCategory(" . $selprod_id . ")"
                                             ),
                                             '<svg class="svg" width="18" height="18">
-                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit"></use>
+                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit"></use>
                                             </svg>',
                                             true
                                         );

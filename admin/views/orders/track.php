@@ -10,7 +10,7 @@
                             <h3 class="card-head-title">
                                 <a class="btn-back" href="<?php echo UrlHelper::generateUrl('Orders', 'view', [$row['order_id']]); ?>">
                                     <svg class="svg" width="24" height="24">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#back">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                                         </use>
                                     </svg>
                                 </a>
@@ -25,7 +25,7 @@
                                     <li class="list-stats-item list-track-item">
                                         <i class="list-track-icon shop">
                                             <svg class="svg" width="18" height="18">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#shop">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#shop">
                                                 </use>
                                             </svg>
                                         </i>
@@ -58,7 +58,7 @@
                                     <li class="list-stats-item  list-track-item">
                                         <i class="list-track-icon home">
                                             <svg class="svg" width="18" height="18">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#home">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#home">
                                                 </use>
                                             </svg>
                                         </i>

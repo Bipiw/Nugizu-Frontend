@@ -48,7 +48,7 @@
                         'a',
                         array('href' => UrlHelper::generateUrl('Seller', 'taxRules', array($row['taxcat_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Tax_Rates', $siteLangId)),
                         '<svg class="svg" width="18" height="18">
-                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view"></use>
+                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view"></use>
                         </svg>',
                         true
                     );

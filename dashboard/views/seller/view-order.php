@@ -46,7 +46,7 @@ $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderD
                     'title' => (0 < $staffUserId ? Labels::getLabel('LBL_VIEW_ASSIGNED_DELIVERY_STAFF', $siteLangId) : Labels::getLabel('LBL_ASSIGN_DELIVERY_STAFF_FOR_ALL_ORDERS', $siteLangId))
                 ],
                 'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#shipping">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#shipping">
                                 </use>
                             </svg>',
                 'label' => (0 < $staffUserId ? Labels::getLabel('LBL_VIEW_STAFF', $siteLangId) : Labels::getLabel('LBL_ASSIGN_STAFF', $siteLangId))
@@ -60,7 +60,7 @@ $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderD
                     'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                 ],
                 'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#close">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#close">
                                 </use>
                             </svg>',
                 'label' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
