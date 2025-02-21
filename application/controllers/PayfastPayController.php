@@ -68,7 +68,7 @@ class PayfastPayController extends PaymentController
         $frm = $this->getPaymentForm($orderId);
         $postOrderId = FatApp::getPostedData('orderId', FatUtility::VAR_STRING, '');
         $processRequest = false;
-        if (!empty($postOrderId) && $orderId = $postOrderId) {
+        if (!empty($postOrderId) && $orderId == $postOrderId) {
             $frm = $this->getPaymentForm($orderId, true);
             $processRequest = true;
         }
