@@ -34,6 +34,7 @@ class PluginCommon extends MyAppModel
     public const TYPE_REGULAR_PAYMENT_METHOD  = 13;
     public const TYPE_SHIPMENT_TRACKING = 14;
     public const TYPE_DATA_MIGRATION = 16;
+    public const TYPE_AI = 17;
 
     /* Define here :  if system can activate only one plugin from any group.*/
     public const EITHER_GROUP_TYPE = [
@@ -77,6 +78,7 @@ class PluginCommon extends MyAppModel
     public static function getTypeArr($langId): array
     {
         return [
+            self::TYPE_AI => Labels::getLabel('LBL_ARTIFICIAL_INTELLIGENCE_(AI)', $langId),
             self::TYPE_CURRENCY_CONVERTER => Labels::getLabel('LBL_CURRENCY_CONVERTER', $langId),
             self::TYPE_SOCIAL_LOGIN => Labels::getLabel('LBL_SOCIAL_LOGIN', $langId),
             self::TYPE_PUSH_NOTIFICATION => Labels::getLabel('LBL_PUSH_NOTIFICATION', $langId),
@@ -103,6 +105,7 @@ class PluginCommon extends MyAppModel
     public static function getDirectory(int $pluginType)
     {
         $pluginDir = [
+            self::TYPE_AI => "artificial-intelligence",
             self::TYPE_CURRENCY_CONVERTER => "currency-converter",
             self::TYPE_SOCIAL_LOGIN => "social-login",
             self::TYPE_PUSH_NOTIFICATION => "push-notification",
@@ -203,7 +206,8 @@ class PluginCommon extends MyAppModel
             self::TYPE_SPLIT_PAYMENT_METHOD,
             self::TYPE_SHIPPING_SERVICES,
             self::TYPE_SHIPMENT_TRACKING,
-            self::TYPE_DATA_MIGRATION
+            self::TYPE_DATA_MIGRATION,
+            self::TYPE_AI,
         ];
     }
 
@@ -271,7 +275,9 @@ class PluginCommon extends MyAppModel
             case self::TYPE_DATA_MIGRATION:
                 return 'plugin-data-migration';
                 break;
-
+            case self::TYPE_AI:
+                return 'plugin-ai';
+                break;
             default:
                 return 'plugin-default';
                 break;
@@ -300,6 +306,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPPING_SERVICES => "shipping-services",
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
             self::TYPE_DATA_MIGRATION => "data-migration",
+            self::TYPE_AI => "data-ai",
         ];
     }
 
@@ -325,6 +332,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('MSG_SETUP_SHIPPING_API_FOR_SHIPPING_SERVICES', $langId),
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('MSG_SETUP_AUTOMATIC_SHIPMENT_TRACKING', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('MSG_MIGRATE_DATA_FROM_THIRD-PARTIES', $langId),
+            self::TYPE_AI => Labels::getLabel('MSG_SETUP_AI_FEATURES', $langId),
         ];
 
         CacheHelper::create('pluginLabels' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);
