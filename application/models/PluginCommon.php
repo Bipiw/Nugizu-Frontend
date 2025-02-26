@@ -34,6 +34,7 @@ class PluginCommon extends MyAppModel
     public const TYPE_REGULAR_PAYMENT_METHOD  = 13;
     public const TYPE_SHIPMENT_TRACKING = 14;
     public const TYPE_DATA_MIGRATION = 16;
+    public const TYPE_AI = 17;
 
     /* Define here :  if system can activate only one plugin from any group.*/
     public const EITHER_GROUP_TYPE = [
@@ -91,6 +92,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('LBL_SHIPPING_SERVICES', $langId),
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('LBL_SHIPMENT_TRACKING', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('LBL_DATA_MIGRATION', $langId),
+            self::TYPE_AI => Labels::getLabel('LBL_ARTIFICIAL_INTELLIGENCE', $langId),
         ];
     }
 
@@ -117,6 +119,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
             self::TYPE_DATA_MIGRATION => "data-migration",
             self::TYPE_PAYOUTS => "payouts",
+            self::TYPE_AI => "ai",
         ];
 
         if (array_key_exists($pluginType, $pluginDir)) {
@@ -203,7 +206,8 @@ class PluginCommon extends MyAppModel
             self::TYPE_SPLIT_PAYMENT_METHOD,
             self::TYPE_SHIPPING_SERVICES,
             self::TYPE_SHIPMENT_TRACKING,
-            self::TYPE_DATA_MIGRATION
+            self::TYPE_DATA_MIGRATION,
+            self::TYPE_AI,
         ];
     }
 
@@ -300,6 +304,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPPING_SERVICES => "shipping-services",
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
             self::TYPE_DATA_MIGRATION => "data-migration",
+            self::TYPE_AI => "ai",
         ];
     }
 
@@ -325,6 +330,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('MSG_SETUP_SHIPPING_API_FOR_SHIPPING_SERVICES', $langId),
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('MSG_SETUP_AUTOMATIC_SHIPMENT_TRACKING', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('MSG_MIGRATE_DATA_FROM_THIRD-PARTIES', $langId),
+            self::TYPE_AI => Labels::getLabel('MSG_SETUP_ARTIFICIAL_INTELLIGENCE_FOR_META_TAGS', $langId),
         ];
 
         CacheHelper::create('pluginLabels' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);
