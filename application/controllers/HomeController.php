@@ -1952,7 +1952,6 @@ class HomeController extends MyAppController
     {
         $this->_template->render(false, false);
     }
-
     public function dummy()
     {
         $this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);

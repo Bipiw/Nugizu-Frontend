@@ -477,7 +477,7 @@ class LibHelper extends FatUtility
             $error =  Labels::getLabel('MSG_INVALID_KEY_NAME', $langId);
             return false;
         }
-
+        
         $pluginType = Plugin::getAttributesByCode($keyName, 'plugin_type');
 
         $directory = Plugin::getDirectory($pluginType);
