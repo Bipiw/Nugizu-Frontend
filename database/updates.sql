@@ -961,3 +961,14 @@ ALTER TABLE `tbl_order_products` ADD INDEX(`op_selprod_user_id`);
 -- -----------------------Woocommerce data migration---------------------------- --
 INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'Woocommerce', '16', 'Woocommerce', '0', '1')
 ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
+ALTER TABLE `tbl_promotions_charges` ADD INDEX(`pcharge_promotion_id`);
+ALTER TABLE `tbl_promotions_charges` ADD INDEX(`pcharge_end_piclick_id`);
+ALTER TABLE `tbl_promotion_item_charges` ADD INDEX(`picharge_pclick_id`);
+ALTER TABLE `tbl_promotions_clicks` ADD INDEX(`pclick_promotion_id`);
+ALTER TABLE `tbl_order_payments` ADD INDEX(`opayment_txn_status`);
+ALTER TABLE `tbl_order_prod_charges_logs` ADD INDEX(`opchargelog_op_id`);
+ALTER TABLE `tbl_badges` ADD INDEX(`badge_active`);
+ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_record_type`);
+ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_position`);
+ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_display_order`);
+ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_screen`);
