@@ -5,6 +5,11 @@ class DeepAI extends ArtificialIntelligenceBase
     private $formFieldsArr = [];
     private $env = Plugin::ENV_SANDBOX;
     private $resp;
+
+    private const TYPE_TEXT_TAGGING = 1;
+
+    private const TYPE_IMAGE_GENERATION = 2;
+    private $endPoint = 'https://api.deepai.org/api/';
     public $requiredKeys = [
         'api_key'
     ];
@@ -68,51 +73,95 @@ class DeepAI extends ArtificialIntelligenceBase
 
     public function getMetaData($textInput)
     {
+        $requestParam = ["text" => $textInput];
+        $this->doRequest(self::TYPE_TEXT_TAGGING, $requestParam);
+        if (!empty($this->resp) && isset($this->resp['output'])) {
+            return [
+                'meta_title' => $this->resp['output']['meta_title'],
+                'meta_keywords' => $this->resp['output']['meta_keywords'],
+                'meta_description' => $this->resp['output']['meta_description'],
+            ];
+        }
+        return [];
+    }
+
+    /**
+     * getImage
+     *
+     * @param  string $textInput
+     * @return array
+     */
+    public function getImage($textInput): array
+    {
+        $requestParam = ["text" => $textInput];
+        $this->doRequest(self::TYPE_IMAGE_GENERATION, $requestParam);
+        if (!empty($this->resp) && isset($this->resp['output_url'])) {
+            return [
+                'image_url' => $this->resp['share_url']
+            ];
+        }
+        return [];
+        // Output response
+        /* {
+            "id": "3f845e1d-61f5-4030-bbe7-bf3e0bc8d54e",
+            "output_url": "https://api.deepai.org/job-view-file/3f845e1d-61f5-4030-bbe7-bf3e0bc8d54e/outputs/output.jpg",
+            "share_url": "https://images.deepai.org/art-image/817eacad35544d14b72cd0f9c3750fec/catwalk-ankle-length-block-heel-women-boots.jpg",
+            "backend_request_id": "23f4fa4a-b8d2-4e80-942c-a399be0e077f"
+        } */
+    }
+
+    /**
+     * doRequest
+     *
+     * @param  int $type
+     * @param  array $requestParam
+     * @return bool
+     */
+    public function doRequest($type, $requestParam = [])
+    {
         if (Plugin::INACTIVE == $this->settings['plugin_active']) {
-            return [];
+            $this->error = Labels::getLabel('ERR_PLUGIN_NOT_ACTIVE', $this->langId);
+            return false;
         }
 
         if (empty($this->apiKey)) {
             $this->error = Labels::getLabel('ERR_API_KEY_REQUIRED_FOR_API_CALL', $this->langId);
-            return [];
+            return false;
         }
 
-        // API endpoint for Text Tagging
-        $url = "https://api.deepai.org/api/text-generator";
+        $apiKey = $this->apiKey;
+        switch ($type) {
+            case self::TYPE_TEXT_TAGGING:
+                $this->endPoint .= 'text-generator'; /* Not available*/
+                break;
+            case self::TYPE_IMAGE_GENERATION:
+                $this->endPoint .= 'text2img';
+                break;
+            default:
+                break;
+        }
 
-        // API Request Data
-        $post_data = [
-            "text" => $textInput
-        ];
+        $this->resp = [];
 
-        // Initialize cURL session
         $ch = curl_init();
-
-        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_URL, $this->endPoint);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_POST, 1);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            "api-key: $this->apiKey"
+            "api-key: $apiKey"
         ]);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $post_data);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $requestParam);
 
-        // Execute cURL request
         $response = curl_exec($ch);
         curl_close($ch);
-
-        // Decode the JSON response
-        $result = json_decode($response, true);
-
-        // Extract and display meta data
-        $this->resp = [];
-        if (isset($result['output'])) {
-            $this->resp = json_decode($result['output'], true);
-            return $this->resp;
-        } else {
-            $err = json_decode($response, true);
-            $this->error = $err['status'] ?? 'API Error';
+        $results = json_decode($response, true);
+        if (!empty($results) && isset($results['status'])) {
+            $this->error = $results['status'];
+            return false;
         }
-        return [];
+
+        $this->resp = $results;
+        return true;
     }
 
     public function testCode()
@@ -131,17 +180,21 @@ class DeepAI extends ArtificialIntelligenceBase
 
         $aiAPI = LibHelper::callPlugin($pluginKey, [$langId], $error, $langId);
         if (false === $aiAPI) {
-            echo $error . ' here';
+            echo $error . ' API call failed';
             exit;
         }
 
         if (false === $aiAPI->init()) {
-            echo $error . ' aaa';
+            echo $error . ' API initilization failed';
             exit;
         }
 
         $res = $aiAPI->getMetaData('Artificial Intelligence in Healthcare');
-        echo $aiAPI->getError();
-        CommonHelper::printArray($aiAPI);
+        if (empty($res)) {
+            echo $aiAPI->getError();
+            exit;
+        }
+
+        CommonHelper::printArray($res);
     }
 }
