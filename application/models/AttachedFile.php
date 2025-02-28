@@ -1150,6 +1150,9 @@ class AttachedFile extends MyAppModel
             case self::FILETYPE_BLOG_POST_IMAGE:
                 $path .= self::FILETYPE_BLOG_POST_IMAGE_PATH;
                 break;
+            case self::FILETYPE_PRODUCT_IMAGE_TEMP:
+                $path .= self::FILETYPE_PRODUCT_IMAGE_PATH;
+                break;
         }
         /* ] */
 
@@ -1159,7 +1162,7 @@ class AttachedFile extends MyAppModel
         $path = $path . $date_wise_path;
 
         // $saveName = time() . '-' . preg_replace('/[^a-zA-Z0-9]/', '', $name);
-        $saveName = time() . '-' . substr(preg_replace('/[^a-zA-Z0-9]/', '', $name), -12);
+        $saveName = time() . '-' . substr(preg_replace('/[^a-zA-Z0-9.]/', '', $name), -12);
         if (!file_exists($path)) {
             mkdir($path, 0777, true);
         }
@@ -1202,7 +1205,11 @@ class AttachedFile extends MyAppModel
             );
         }
 
-        $db->insertFromArray(static::DB_TBL, $data);
+        if ($fileType) {
+            $db->insertFromArray(static::DB_TBL_TEMP, $data);
+        } else {
+            $db->insertFromArray(static::DB_TBL, $data);
+        }
         return $date_wise_path . $saveName;
     }
 
