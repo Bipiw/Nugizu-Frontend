@@ -93,6 +93,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('LBL_SHIPPING_SERVICES', $langId),
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('LBL_SHIPMENT_TRACKING', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('LBL_DATA_MIGRATION', $langId),
+            self::TYPE_AI => Labels::getLabel('LBL_ARTIFICIAL_INTELLIGENCE', $langId),
         ];
     }
 
@@ -120,6 +121,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
             self::TYPE_DATA_MIGRATION => "data-migration",
             self::TYPE_PAYOUTS => "payouts",
+            self::TYPE_AI => "ai",
         ];
 
         if (array_key_exists($pluginType, $pluginDir)) {
