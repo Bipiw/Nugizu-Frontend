@@ -1,6 +1,6 @@
 <?php
 
-class DeepseekSettingsController extends PluginSettingController
+class DeepSeekSettingsController extends PluginSettingController
 {
     public static function getConfigurationKeys()
     {

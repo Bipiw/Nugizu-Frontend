@@ -1,8 +1,10 @@
 <?php
+
 use DeepSeek\DeepSeekClient;
 
-class Deepseek extends PluginBase
+class DeepSeek extends ArtificialIntelligenceBase
 {
+    public const KEY_NAME = __CLASS__;
     public const BASE_URI = 'https://api.deepseek.com/v3';
     public const CHAT = '/chat/completions';
     private $resp;
@@ -43,7 +45,7 @@ class Deepseek extends PluginBase
         }
 
         $query = static::getLangSpecificQueryForMeta($this->langId);
-        if(empty($query)) {
+        if (empty($query)) {
             return [
                 'status' => false,
                 'msg' => Labels::getLabel('ERR_LANGUAGE_SPECIFIC_QUERY_NOT_FOUND', $this->langId)
@@ -51,7 +53,7 @@ class Deepseek extends PluginBase
         }
 
         $query = CommonHelper::replaceStringData($query, ['{product_name}' => $body['product_name']]);
-        if(!$this->doRequestWithCurl($query)) {
+        if (!$this->doRequestWithCurl($query)) {
             return [
                 'status' => false,
                 'msg' => $this->error
@@ -74,7 +76,7 @@ class Deepseek extends PluginBase
     }
 
     public function doRequestFromSdk($query)
-    {    
+    {
         if (false == $this->validateSettings($this->langId)) {
             return false;
         }
@@ -86,10 +88,10 @@ class Deepseek extends PluginBase
 
         try {
             $response = DeepSeekClient::build($this->apiKey)
-                        ->query($query)
-                        ->run();
+                ->query($query)
+                ->run();
             $response = json_decode($response, true);
-        }  catch (Exception $e) {
+        } catch (Exception $e) {
             $this->error = $e->getMessage();
             return false;
         }
@@ -121,7 +123,8 @@ class Deepseek extends PluginBase
         return true;
     }
 
-    public function doRequestWithCurl($query, $model = 'deepseek-chat', $temp = 1, $tokens = 0, $topP = 1, $freqPenalty = 0.4, $presencePenalty = 0.2) {
+    public function doRequestWithCurl($query, $model = 'deepseek-chat', $temp = 1, $tokens = 0, $topP = 1, $freqPenalty = 0.4, $presencePenalty = 0.2)
+    {
 
         if (false == $this->validateSettings($this->langId)) {
             return false;
@@ -155,13 +158,13 @@ class Deepseek extends PluginBase
             'logprobs' => false,
             'top_logprobs' => null
         ];
-    
+
         // Add max_tokens only if it's explicitly set
         if (!empty($tokens)) {
             $postData['max_tokens'] = $tokens;
         }
         $this->resp = [];
-    
+
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $this->queryUrl());
         curl_setopt($ch, CURLOPT_POST, true);
@@ -171,7 +174,7 @@ class Deepseek extends PluginBase
             "Authorization: Bearer {$this->apiKey}",
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($postData));
-    
+
         $response = curl_exec($ch);
         if (curl_errno($ch)) {
             $error_msg = curl_error($ch);
@@ -180,15 +183,15 @@ class Deepseek extends PluginBase
             return false;
         }
         curl_close($ch);
-    
+
         $decodedResponse = json_decode($response, true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->error = Labels::getLabel('ERR_FAILED_TO_DECODE_JSON', $this->langId);
             return false;
         }
-    
+
         if (isset($decodedResponse['error'])) {
-            $this->error = Labels::getLabel('ERR_DEEPSEEK_API_ERROR:_', $this->langId). $decodedResponse['error']['message'];
+            $this->error = Labels::getLabel('ERR_DEEPSEEK_API_ERROR:_', $this->langId) . $decodedResponse['error']['message'];
             return false;
         }
         $this->resp = $decodedResponse;
@@ -217,19 +220,19 @@ class Deepseek extends PluginBase
         */
         return true;
     }
-    
+
     /**
      * getLangSpecificQueryForMeta
      *  For now the text is static
      * @param  mixed $langId
      */
-    public Static function getLangSpecificQueryForMeta($langId)
+    public static function getLangSpecificQueryForMeta($langId)
     {
         $langData = Language::getAttributesById(
             $langId,
             ['language_country_code', 'language_code', 'language_layout_direction']
         );
-        if(empty($langData)) {
+        if (empty($langData)) {
             return false;
         }
 
