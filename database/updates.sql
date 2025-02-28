@@ -972,3 +972,6 @@ ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_record_type`);
 ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_position`);
 ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_display_order`);
 ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_screen`);
+
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'deepseek', '17', 'Deepseek', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
