@@ -51,7 +51,7 @@ $(document).on("click", ".headerColumnJs", function (e) {
 
 $(function () {
     $("#sortable").sortable({
-		handle: ".handleJs",
+        handle: ".handleJs",
         stop: function () {
             reloadList();
         }
@@ -270,7 +270,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         document.frmRecordSearch.submit();
     };
 
-    exportForm = function (displayInPopup = false, dialogClass = ''){
+    exportForm = function (displayInPopup = false, dialogClass = '') {
         if (false === checkControllerName()) {
             return false;
         }
@@ -281,7 +281,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         });
     }
 
-    setBatch = function (frm){
+    setBatch = function (frm) {
         if ("undefined" == typeof frm) {
             return;
         }
@@ -463,7 +463,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
                 editLangData(t.recordId, t.langId, 0, extraLangTabClass);
             } else if ("openMediaForm" in t) {
                 mediaForm(t.recordId);
-            } else if("banners" in t){
+            } else if ("banners" in t) {
                 banners(t.recordId);
             } else if ("recordForm" in t) {
                 recordForm(t.recordId, frm.collection_type.value);
@@ -504,7 +504,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
 
             if (t.langId > 0) {
                 let extraLangTabClass = $('.modalDialogJs').hasClass('modal-dialog-vertical-md') ? 'modal-dialog-vertical-md' : '';
-                editLangData(t.recordId, t.langId, 0 , extraLangTabClass);
+                editLangData(t.recordId, t.langId, 0, extraLangTabClass);
             } else if ("openMediaForm" in t) {
                 mediaForm(t.recordId);
             }
@@ -649,10 +649,15 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         $.ykmodal.close();
     };
 
-    loadImageCropper = function (inputBtn) {
+    loadImageCropper = function (inputBtn, imgUrl) {
         if (false === checkControllerName()) {
             return false;
         }
+
+        if (typeof imgUrl != "undefined") {
+            var file = imgUrl;
+        }
+
         if (inputBtn.files && inputBtn.files[0]) {
             var file = inputBtn.files[0];
             if (!validateFileUpload(file)) {

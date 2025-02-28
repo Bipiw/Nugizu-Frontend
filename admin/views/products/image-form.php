@@ -5,6 +5,7 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('data-callbackfn', 'productImagesCallback');
 
 $fld = $frm->getField('prod_image');
+$fld->addFieldTagAttribute('id', "prod_image");
 $fld->addFieldTagAttribute('onChange', "loadImageCropper(this)");
 $fld->addFieldTagAttribute('accept', "image/*");
 $fld->addFieldTagAttribute('data-name', Labels::getLabel("FRM_PRODUCT_IMAGE", $siteLangId));
@@ -13,8 +14,14 @@ $fld = $frm->getField('option_id');
 $fld->addFieldTagAttribute('id', "image_option_id");
 
 $fld = $frm->getField('file_type');
-if(null != $fld){
+if (null != $fld) {
     $fld->addFieldTagAttribute('id', "image_file_type");
+}
+$fld = $frm->getField('ai_generate_image');
+if (null != $fld) {
+    $fld->addFieldTagAttribute('id', "ai_generate_image");
+    $fld->addFieldTagAttribute('class', "btn btn-secondary btn-sm");
+    $fld->addFieldTagAttribute('onClick', "generateAiImage(this)");
 }
 
 $fld = $frm->getField('lang_id');
@@ -25,7 +32,7 @@ $fld = $frm->getField('record_id');
 $fld->addFieldTagAttribute('id', "image_record_id");
 
 $fld = $frm->getField('images');
-$fld->value= '<div class="upload__files"><ul class="upload__list" id="productImagesJs"></ul></div>';
+$fld->value = '<div class="upload__files"><ul class="upload__list" id="productImagesJs"></ul></div>';
 
 $displayFooterButtons = false;
 $includeTabs = false;
