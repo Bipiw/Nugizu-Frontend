@@ -4,7 +4,7 @@ class DeepAISettingsController extends ArtificialIntelligenceSettingsController
 {
     public static function form(int $langId)
     {
-        $frm = new Form('frmEasyPost');
+        $frm = new Form('frmDeepAI');
 
         $envoirment = Plugin::getEnvArr($langId);
         $envFld = $frm->addSelectBox(Labels::getLabel('FRM_ENVOIRMENT', $langId), 'env', $envoirment, '', ['class' => 'fieldsVisibilityJs'], '');
