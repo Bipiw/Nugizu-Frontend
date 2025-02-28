@@ -17,16 +17,14 @@ $fld = $frm->getField('file_type');
 if (null != $fld) {
     $fld->addFieldTagAttribute('id', "image_file_type");
 }
-$fld = $frm->getField('ai_generate_image');
+
+$fld = $frm->getField('input_keyword');
 if (null != $fld) {
-    $fld->addFieldTagAttribute('id', "ai_generate_image");
-    $fld->addFieldTagAttribute('class', "btn btn-secondary btn-sm");
-    $fld->addFieldTagAttribute('onClick', "generateAiImage(this)");
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', [], false, true);
 }
 
 $fld = $frm->getField('lang_id');
 $fld->addFieldTagAttribute('id', "image_lang_id");
-
 
 $fld = $frm->getField('record_id');
 $fld->addFieldTagAttribute('id', "image_record_id");

@@ -1205,7 +1205,7 @@ class AttachedFile extends MyAppModel
             );
         }
 
-        if ($fileType) {
+        if ($fileType != self::FILETYPE_PRODUCT_IMAGE) {
             $db->insertFromArray(static::DB_TBL_TEMP, $data);
         } else {
             $db->insertFromArray(static::DB_TBL, $data);

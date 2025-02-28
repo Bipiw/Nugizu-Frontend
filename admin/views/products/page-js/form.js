@@ -367,28 +367,24 @@ $(document).ready(function () {
 
     };
 
-    generateAiImage = function (obj) {
-        var fileType = $('#image_file_type').val();
-        var recordId = $('#image_record_id').val();
-        var optionId = $('#image_option_id').val();
-        var langId = $('#image_lang_id').val();
-        var keyword = $.trim($("input[name=product_name]").val());
-        var min_width = $.trim($("input[name=min_width]").val());
-        var min_height = $.trim($("input[name=min_height]").val());
-        if (optionId > 0) {
-            keyword += " " + $.trim($('#image_option_id option:selected').text());
-        }
-        keyword += " with width " + min_width + " and height " + min_height;
+    generateAiImage = function () {
+        var frm = document.imageFrm;
+        var data = fcom.frmData(frm);
 
-        data = {
-            "keyword": keyword,
-            "file_type": fileType,
-            "record_id": recordId,
-            "option_id": optionId,
-            "lang_id": langId
+        var product_name = $.trim($("input[name=product_name]").val());
+        var keyword = $(frm.input_keyword).val();
+        var optionId = $(frm.option_id).val();
+
+        if (keyword.length == 0) {
+            keyword += product_name
+            if (optionId > 0) {
+                keyword += " " + $.trim($('#image_option_id option:selected').text());
+            }
         }
+
+        data += '&keyword=' + keyword;
         fcom.updateWithAjax(fcom.makeUrl('Products', 'generateImage', []), data, function (t) {
-            productImages(recordId, fileType, optionId, langId);
+            productImages(t.recordId, t.fileType, t.optionId, t.langId);
         });
     };
 

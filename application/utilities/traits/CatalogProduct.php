@@ -325,9 +325,12 @@ trait CatalogProduct
     public function generateImage()
     {
         $post = FatApp::getPostedData();
+
+        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
-        if (empty($pluginData) || empty($post['keyword'])) {
+        if (empty($pluginData) || empty($keyword)) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
 
@@ -337,7 +340,7 @@ trait CatalogProduct
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
-        $imageData = $this->pluginObj->getImage($post['keyword']);
+        $imageData = $this->pluginObj->getImage($keyword);
         if (empty($imageData)) {
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
@@ -356,6 +359,11 @@ trait CatalogProduct
         if (!$imageName || $imageName = '') {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
+
+        $this->set('recordId', $post['record_id']);
+        $this->set('fileType', $post['file_type']);
+        $this->set('optionId', $post['option_id']);
+        $this->set('langId', $post['lang_id']);
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
     private function getImageFrm()
@@ -378,7 +386,8 @@ trait CatalogProduct
         $pluginObj = new Plugin();
         $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, 'plugin_id');
         if ($pluginId) {
-            $frm->addButton('', 'ai_generate_image', Labels::getLabel('FRM_GENERATE_AI_IMAGE', $this->siteLangId));
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
+            $frm->addTextarea(Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId), 'input_keyword', '', array(), array(), '');
         }
 
         $frm->addHtml('', 'images', '');
