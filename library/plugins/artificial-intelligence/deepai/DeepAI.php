@@ -71,6 +71,12 @@ class DeepAI extends ArtificialIntelligenceBase
         return $lblArr;
     }
 
+    /**
+     * getMetaData
+     *
+     * @param  string $textInput
+     * @return array
+     */
     public function getMetaData($textInput)
     {
         $requestParam = ["text" => $textInput];
@@ -162,39 +168,5 @@ class DeepAI extends ArtificialIntelligenceBase
 
         $this->resp = $results;
         return true;
-    }
-
-    public function testCode()
-    {
-        $langId = CommonHelper::getLangId();
-        $pluginObj = new Plugin();
-        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, 'plugin_id');
-
-        $pluginKey = Plugin::getAttributesById($pluginId, 'plugin_code');
-
-        /* $error = '';
-        if (false === LibHelper::includePlugin($pluginKey, Plugin::getDirectory(Plugin::TYPE_AI), $error, $langId)) {
-            echo $error;
-            exit;
-        } */
-
-        $aiAPI = LibHelper::callPlugin($pluginKey, [$langId], $error, $langId);
-        if (false === $aiAPI) {
-            echo $error . ' API call failed';
-            exit;
-        }
-
-        if (false === $aiAPI->init()) {
-            echo $error . ' API initilization failed';
-            exit;
-        }
-
-        $res = $aiAPI->getMetaData('Artificial Intelligence in Healthcare');
-        if (empty($res)) {
-            echo $aiAPI->getError();
-            exit;
-        }
-
-        CommonHelper::printArray($res);
     }
 }
