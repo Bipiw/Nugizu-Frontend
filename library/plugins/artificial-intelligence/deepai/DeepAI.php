@@ -5,7 +5,7 @@ class DeepAI extends ArtificialIntelligenceBase
     private $formFieldsArr = [];
     private $env = Plugin::ENV_SANDBOX;
     private $resp;
-
+    private $apiKey;
     private const TYPE_TEXT_TAGGING = 1;
 
     private const TYPE_IMAGE_GENERATION = 2;
@@ -129,7 +129,6 @@ class DeepAI extends ArtificialIntelligenceBase
             return false;
         }
 
-        $apiKey = $this->apiKey;
         switch ($type) {
             case self::TYPE_TEXT_TAGGING:
                 $this->endPoint .= 'text-generator'; /* Not available*/
@@ -148,7 +147,7 @@ class DeepAI extends ArtificialIntelligenceBase
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_POST, 1);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            "api-key: $apiKey"
+            "api-key: $this->apiKey"
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $requestParam);
 
