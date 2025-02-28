@@ -94,6 +94,7 @@ class DeepAI extends ArtificialIntelligenceBase
     public function getImage($textInput): array
     {
         $requestParam = ["text" => $textInput];
+        /* return ['image_url' => 'https://images.deepai.org/art-image/817eacad35544d14b72cd0f9c3750fec/catwalk-ankle-length-block-heel-women-boots.jpg']; */
         $this->doRequest(self::TYPE_IMAGE_GENERATION, $requestParam);
         if (!empty($this->resp) && isset($this->resp['output_url'])) {
             return [

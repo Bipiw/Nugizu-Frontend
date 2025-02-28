@@ -322,7 +322,42 @@ trait CatalogProduct
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+    public function generateImage()
+    {
+        $post = FatApp::getPostedData();
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($post['keyword'])) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
 
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $imageData = $this->pluginObj->getImage($post['keyword']);
+        if (empty($imageData)) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $fileArr =  [
+            'afile_type' => $post['file_type'],
+            'afile_record_id' => $post['record_id'],
+            'afile_record_subid' => $post['option_id'],
+            'afile_lang_id' => $post['lang_id'],
+            'afile_screen' => 0,
+            'afile_display_order' => 0,
+            'afile_unique' => applicationConstants::NO,
+        ];
+
+        $imageName = AttachedFile::getImageName($imageData['image_url'], $fileArr);
+        if (!$imageName || $imageName = '') {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
     private function getImageFrm()
     {
         $frm = new Form('imageFrm');
@@ -339,6 +374,13 @@ trait CatalogProduct
             $frm->addHiddenField('', 'lang_id', $langId);
         }
         $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
+
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, 'plugin_id');
+        if ($pluginId) {
+            $frm->addButton('', 'ai_generate_image', Labels::getLabel('FRM_GENERATE_AI_IMAGE', $this->siteLangId));
+        }
+
         $frm->addHtml('', 'images', '');
         $imgDimension = ImageDimension::getProductImageData(ImageDimension::VIEW_ORIGINAL);
         $frm->addHiddenField('', 'min_width', $imgDimension[ImageDimension::WIDTH]);
