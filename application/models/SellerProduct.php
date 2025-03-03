@@ -1048,7 +1048,7 @@ class SellerProduct extends MyAppModel
             return false;
         }
 
-        $metaData = $pluginObj->generateImage($keyword);
+        $metaData = $pluginObj->generateMetaData($keyword);
         if (empty($metaData) || $metaData['status'] == false) {
             return false;
         }
