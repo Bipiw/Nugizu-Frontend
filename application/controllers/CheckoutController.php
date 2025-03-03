@@ -5,10 +5,10 @@ class CheckoutController extends MyAppController
     private $errMessage;
 
     public function __construct($action)
-    {   
+    {
         parent::__construct($action);
-        UserAuthentication::checkLogin(true, UrlHelper::generateUrl('Cart'));        
-        if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && !in_array($action, ['confirmOrder','giftCharge', 'walletGiftSelection', 'paymentTab'])) {
+        UserAuthentication::checkLogin(true, UrlHelper::generateUrl('Cart'));
+        if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && !in_array($action, ['confirmOrder', 'giftCharge', 'walletGiftSelection', 'paymentTab'])) {
             $geoAddress = Address::getYkGeoData();
             if (!array_key_exists('ykGeoLat', $geoAddress) || $geoAddress['ykGeoLat'] == '' || !array_key_exists('ykGeoLng', $geoAddress) || $geoAddress['ykGeoLng'] == '') {
                 $this->errMessage = Labels::getLabel('ERR_PLEASE_CONFIGURE_YOUR_LOCATION', $this->siteLangId);
@@ -523,7 +523,7 @@ class CheckoutController extends MyAppController
         $this->cartObj->setCartCheckoutType($fulfillmentType);
 
         $removeCartType = isset($_SESSION['offer_checkout']) ? -1 : SellerProduct::CART_TYPE_RFQ_ONLY;
-        $cartProducts = $this->cartObj->getProducts($this->siteLangId, removeCartType:$removeCartType);
+        $cartProducts = $this->cartObj->getProducts($this->siteLangId, removeCartType: $removeCartType);
         if (count($cartProducts) == 0) {
             $this->errMessage = Labels::getLabel('ERR_YOUR_CART_IS_EMPTY', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
@@ -538,11 +538,11 @@ class CheckoutController extends MyAppController
             $this->cartObj->unSetShippingAddressSameAsBilling();
             $this->cartObj->unsetCartShippingAddress();
         }
-        
+
         $template = 'checkout/shipping-summary-inner.php';
         $shippingRates = [];
         $orderShippingData = '';
-
+        $preferredDeliverySlots = $this->cartObj->getPreferredDeliverySlots();
         switch ($fulfillmentType) {
             case Shipping::FULFILMENT_PICKUP:
                 $shippingRates = $this->cartObj->getPickupOptions($cartProducts);
@@ -555,15 +555,19 @@ class CheckoutController extends MyAppController
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
                 }
                 break;
-            case Shipping::FULFILMENT_INSTANT_DELIVERY:               
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
                 $shippingRates = $this->cartObj->getInstantShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
                 }
+                if (empty($preferredDeliverySlots)) {
+                    $shopIdsBySelprod = $this->getShopIdsBySelprod($shippingRates);
+                    $this->setDeliverySlots($shopIdsBySelprod);
+                    $preferredDeliverySlots = $this->cartObj->getPreferredDeliverySlots();
+                }
                 break;
         }
-
         if (!$hasPhysicalProd) {
             $selected_shipping_address_id = $this->cartObj->getCartBillingAddress();
         } else {
@@ -572,8 +576,7 @@ class CheckoutController extends MyAppController
 
         $address = new Address($selected_shipping_address_id, $this->siteLangId);
         $addresses = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
-
-        $this->set('preferredDeliverySlots', $this->cartObj->getPreferredDeliverySlots());
+        $this->set('preferredDeliverySlots', $preferredDeliverySlots);
         $this->set('cartHasPhysicalProduct', $hasPhysicalProd);
         $this->set('cartSummary', $this->cartObj->getCartFinancialSummary($this->siteLangId));
         $this->set('fulfillmentType', $fulfillmentType);
@@ -588,6 +591,24 @@ class CheckoutController extends MyAppController
         }
 
         $this->_template->render(false, false, $template);
+    }
+
+    private function getShopIdsBySelprod($array, &$result = [])
+    {
+        foreach ($array as $key => $value) {
+            if (is_array($value)) {
+                $this->getShopIdsBySelprod($value, $result);
+            } elseif ($key === 'selprod_id' && isset($array['shop_id'])) {
+                $shopId = $array['shop_id'];
+                if (!isset($result[$shopId])) {
+                    $result[$shopId] = [];
+                }
+                if (!in_array($value, $result[$shopId])) { 
+                    $result[$shopId][] = $value;
+                }
+            }
+        }
+        return $result;
     }
 
     public function setUpShippingMethod()
@@ -2641,6 +2662,102 @@ class CheckoutController extends MyAppController
         $this->cartObj->setPreferredDeliverySlots($deliverySlotArr, $post['code']);
     }
 
+    private function setDeliverySlots(array $shopsproduct)
+    {
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+        }
+
+        if (empty($shopsproduct)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+        }
+
+        foreach ($shopsproduct as $shopId => $selprods) {
+
+            $pickupInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            if (empty($pickupInterval)) {
+                $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+            }
+
+            $currentDay = date('w', strtotime(date('Y-m-d')));
+            $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
+
+            $timeSlotObj = new TimeSlot();
+            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
+
+            $slotDays = [];
+            $activeDate = '';
+            $activeTimeSlots = [];
+            if (!empty($timeSlots)) {
+                foreach ($timeSlots as $value) {
+                    if (!in_array($value['tslot_day'], $slotDays)) {
+                        $slotDays[] = $value['tslot_day'];
+                    }
+                    if ($currentDay != $value['tslot_day']) {
+                        continue;
+                    }
+                    if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
+                        if (empty($activeDate) || $activeDate == date('Y-m-d')) {
+                            $activeDate = date('Y-m-d');
+                            if (isset($value['tslot_from_time'])) {
+                                $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
+                            }
+                            if (isset($value['tslot_to_time'])) {
+                                $value['tslot_to_time'] = date("H:i", strtotime($value['tslot_to_time']));
+                            }
+                            $activeTimeSlots[] = $value;
+                        }
+                    }
+                }
+            }
+
+            if (!empty($slotDays)) {
+                $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+                $currentDay = date('w', strtotime(date('Y-m-d')));
+
+                if (empty($activeDate)) {
+                    if (in_array($currentDay, $slotDays)) {
+                        $index = array_search($currentDay, $slotDays);
+                        if ($index < count($slotDays) - 1) {
+                            $next = $slotDays[$index + 1];
+                            $activeDate = date('Y-m-d', strtotime('+' . ($next - $currentDay) . ' days'));
+                        } else {
+                            $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
+                        }
+                    } else {
+                        foreach ($slotDays as $slotDay) {
+                            if ($slotDay > $currentDay) {
+                                $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
+                                break;
+                            }
+                        }
+                        if (empty($activeDate)) {
+                            $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
+                            $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                        }
+                    }
+                }
+            }
+            if (empty($activeTimeSlots)) {
+                $day = date('w', strtotime($activeDate));
+                $activeSlots = ($day == $currentDay && date('d', strtotime($activeDate)) == date('d', strtotime(date('Y-m-d'))));
+                $timeSlotObj = new TimeSlot();
+                $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, $activeSlots);
+            }
+            $timeSlots = current($activeTimeSlots);
+
+            $selprodCode = implode('_', array_reverse($selprods));
+            $deliverySlotArr[$selprodCode] = array(
+                'time_slot_id' => $timeSlots['tslot_id'],
+                'time_slot_type' => $timeSlots['tslot_type'],
+                'time_slot_from_time' => $timeSlots['tslot_from_time'],
+                'time_slot_to_time' => $timeSlots['tslot_to_time'],
+                'time_slot_date' => $activeDate,
+            );
+            $this->cartObj->setPreferredDeliverySlots($deliverySlotArr,$selprodCode);
+        }
+    }
+
     public function getShopSlots()
     {
         $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
@@ -2667,7 +2784,7 @@ class CheckoutController extends MyAppController
                 if (!in_array($value['tslot_day'], $slotDays)) {
                     $slotDays[] = $value['tslot_day'];
                 }
-                if($currentDay != $value['tslot_day']) {
+                if ($currentDay != $value['tslot_day']) {
                     continue;
                 }
                 if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
@@ -2742,7 +2859,6 @@ class CheckoutController extends MyAppController
             $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlots]);
             FatUtility::dieJsonSuccess($data);
         }
-
         $this->set('timeSlots', $timeSlots);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, ''));
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
