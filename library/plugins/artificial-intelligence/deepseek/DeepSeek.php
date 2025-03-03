@@ -11,15 +11,22 @@ class DeepSeek extends ArtificialIntelligenceBase
     private $apiKey;
     public const USER = 'user';
     public const SYSTEM = 'system';
-    public function __construct($langId)
+
+    /**
+     * __construct
+     *
+     * @return void
+     */
+    public function __construct(int $langId)
     {
-        $this->langId = FatUtility::int($langId);
-        if (1 > $this->langId) {
-            $this->langId = CommonHelper::getLangId();
-        }
-        $this->init();
+        $this->langId = 0 < $langId ? $langId : CommonHelper::getLangId();
     }
 
+    /**
+     * init
+     *
+     * @return bool
+     */
     public function init(): bool
     {
         if (false == $this->validateSettings($this->langId)) {
@@ -30,20 +37,24 @@ class DeepSeek extends ArtificialIntelligenceBase
         return true;
     }
 
-    public function queryUrl(): string
+    /**
+     * queryUrl
+     *
+     * @return string
+     */
+    private function queryUrl(): string
     {
         return self::BASE_URI . self::CHAT;
     }
 
-    public function getMetaData($body)
+    /**
+     * generateMetaData
+     *
+     * @param  array textInput
+     * @return array
+     */
+    public function generateMetaData($textInput): array
     {
-        if (empty($body) || empty($body['product_name'])) {
-            return [
-                'status' => false,
-                'msg' => Labels::getLabel('ERR_INVALID_REQUEST', $this->langId)
-            ];
-        }
-
         $query = static::getLangSpecificQueryForMeta($this->langId);
         if (empty($query)) {
             return [
@@ -52,13 +63,14 @@ class DeepSeek extends ArtificialIntelligenceBase
             ];
         }
 
-        $query = CommonHelper::replaceStringData($query, ['{product_name}' => $body['product_name']]);
-        if (!$this->doRequestWithCurl($query)) {
+        $query = CommonHelper::replaceStringData($query, ['{product_name}' => $textInput]);
+        if (!$this->doRequest($query)) {
             return [
                 'status' => false,
                 'msg' => $this->error
             ];
-        }  // $this->doRequestFromSdk($query);  also use from sdk
+        }
+
         if (!empty($this->resp) && isset($this->resp['choices']['message']['content'])) {
             $metaData = json_decode($this->resp['choices']['message']['content']);
             if (json_last_error() !== JSON_ERROR_NONE) {
@@ -68,62 +80,18 @@ class DeepSeek extends ArtificialIntelligenceBase
                 ];
             }
             return [
-                'meta_keywords' => $metaData['keywords'],
-                'meta_description' => $metaData['description'],
+                'status' => true,
+                'data' => [
+                    'meta_title' => '',
+                    'meta_keywords' => $metaData['keywords'],
+                    'meta_description' => $metaData['description']
+                ]
             ];
         }
         return [];
     }
 
-    public function doRequestFromSdk($query)
-    {
-        if (false == $this->validateSettings($this->langId)) {
-            return false;
-        }
-
-        if (empty($this->apiKey)) {
-            $this->error = Labels::getLabel('ERR_API_KEY_REQUIRED_FOR_API_CALL', $this->langId);
-            return false;
-        }
-
-        try {
-            $response = DeepSeekClient::build($this->apiKey)
-                ->query($query)
-                ->run();
-            $response = json_decode($response, true);
-        } catch (Exception $e) {
-            $this->error = $e->getMessage();
-            return false;
-        }
-        $this->resp = $response;
-        /* response
-            {
-                "id": "chatcmpl-12345",
-                "object": "chat.completion",
-                "created": 1698765432,
-                "model": "deepseek-v3",
-                "choices": [
-                    {
-                    "index": 0,
-                    "message": {
-                        "role": "assistant",
-                        "content": "{\n  \"keywords\": \"AELOMART Mens T Shirt, Green T Shirt for Men, Amt250105-P_Green, Mens Casual T Shirt, Stylish Mens T Shirt, Comfortable Mens T Shirt, AELOMART Green T Shirt\",\n  \"description\": \"Shop the AELOMART Mens T Shirt in Green (Amt250105-P_Green). Perfect for casual wear, this stylish and comfortable t-shirt is designed for men who value quality and fashion.\"\n}"
-                    },
-                    "finish_reason": "stop"
-                    }
-                ],
-                "usage": {
-                    "prompt_tokens": 50,
-                    "completion_tokens": 60,
-                    "total_tokens": 110
-                }
-            }
-        */
-
-        return true;
-    }
-
-    public function doRequestWithCurl($query, $model = 'deepseek-chat', $temp = 1, $tokens = 0, $topP = 1, $freqPenalty = 0.4, $presencePenalty = 0.2)
+    public function doRequest($query, $model = 'deepseek-chat', $temp = 1, $tokens = 0, $topP = 1, $freqPenalty = 0.4, $presencePenalty = 0.2)
     {
 
         if (false == $this->validateSettings($this->langId)) {
@@ -238,7 +206,7 @@ class DeepSeek extends ArtificialIntelligenceBase
 
         $queryArr = [
             "en" => `product name= {product_name}
-            please share meta tags(keywords, description) for above product in json format like below and without any apostrophe.
+            please share meta tags(title, keywords, description) for above product in json format like below and without any apostrophe.
             {
                 "meta_keywords": "",
                 "meta_description": ""

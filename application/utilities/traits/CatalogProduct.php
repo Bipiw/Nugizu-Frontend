@@ -340,8 +340,8 @@ trait CatalogProduct
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
-        $imageData = $this->pluginObj->getImage($keyword);
-        if (empty($imageData)) {
+        $imageData = $this->pluginObj->generateImage($keyword);
+        if (empty($imageData) || $imageData['status'] == false) {
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
@@ -355,7 +355,7 @@ trait CatalogProduct
             'afile_unique' => applicationConstants::NO,
         ];
 
-        $imageName = AttachedFile::getImageName($imageData['image_url'], $fileArr);
+        $imageName = AttachedFile::getImageName($imageData['data']['image_url'], $fileArr);
         if (!$imageName || $imageName = '') {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }

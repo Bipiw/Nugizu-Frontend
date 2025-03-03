@@ -1954,7 +1954,25 @@ class HomeController extends MyAppController
     }
     public function dummy()
     {
-        $this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);
+        $/* keyword = 'Sony Playstation 4 500 GB';
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $metaData = $this->pluginObj->generateMetaData($keyword);        
+        if (empty($metaData) || $metaData['status'] == false) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+        CommonHelper::printArray($metaData['data']);
+        exit; */$this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);
         $this->_template->render();
     }
     public function dummy2()

@@ -22,22 +22,6 @@ class DeepAI extends ArtificialIntelligenceBase
     public function __construct(int $langId)
     {
         $this->langId = 0 < $langId ? $langId : CommonHelper::getLangId();
-        $this->requiredKeys();
-    }
-
-    /**
-     * requiredKeys
-     *
-     * @return void
-     */
-    public function requiredKeys()
-    {
-        $this->env = FatUtility::int($this->getKey('env'));
-        if (0 < $this->env) {
-            $this->requiredKeys = [
-                'live_api_key'
-            ];
-        }
     }
 
     /**
@@ -51,7 +35,7 @@ class DeepAI extends ArtificialIntelligenceBase
             return false;
         }
 
-        $this->apiKey = Plugin::ENV_PRODUCTION == $this->settings['env'] ? $this->settings['live_api_key'] : $this->settings['api_key'];
+        $this->apiKey = $this->settings['api_key'];
 
         return true;
     }
@@ -75,39 +59,60 @@ class DeepAI extends ArtificialIntelligenceBase
      * getMetaData
      *
      * @param  string $textInput
+     * @param  string $langCode
      * @return array
      */
-    public function getMetaData($textInput)
+    public function generateMetaData($textInput, $langCode = 'EN')
     {
+        $textInput .= ' Meta Tags in ' . strtoupper($langCode) . ' language and result format in JSON like {"meta_title": "","meta_keywords": "", "meta_description": ""}';
+        /*  $requestParam = [
+            'model' => 'chat-model-name', // Specify the model name
+            'messages' => [
+                ['role' => 'user', 'content' => $textInput]
+            ]
+        ]; */
         $requestParam = ["text" => $textInput];
         $this->doRequest(self::TYPE_TEXT_TAGGING, $requestParam);
-        if (!empty($this->resp) && isset($this->resp['output'])) {
+        if (!empty($this->resp) && isset($this->resp['data']['meta_title'])) {
             return [
-                'meta_title' => $this->resp['output']['meta_title'],
-                'meta_keywords' => $this->resp['output']['meta_keywords'],
-                'meta_description' => $this->resp['output']['meta_description'],
+                'status' => true,
+                'data' => [
+                    'meta_title' => $this->resp['data']['meta_title'],
+                    'meta_keywords' => $this->resp['data']['meta_keywords'] ?? '',
+                    'meta_description' => $this->resp['data']['meta_description'] ?? ''
+                ]
             ];
         }
-        return [];
+
+        return [
+            'status' => false,
+            'msg' => $this->error
+        ];
     }
 
     /**
-     * getImage
+     * generateImage
      *
      * @param  string $textInput
      * @return array
      */
-    public function getImage($textInput): array
+    public function generateImage($textInput): array
     {
         $requestParam = ["text" => $textInput];
-        /* return ['image_url' => 'https://images.deepai.org/art-image/817eacad35544d14b72cd0f9c3750fec/catwalk-ankle-length-block-heel-women-boots.jpg']; */
         $this->doRequest(self::TYPE_IMAGE_GENERATION, $requestParam);
         if (!empty($this->resp) && isset($this->resp['output_url'])) {
             return [
-                'image_url' => $this->resp['share_url']
+                'status' => true,
+                'data' => [
+                    'image_url' => $this->resp['share_url']
+                ]
             ];
         }
-        return [];
+
+        return [
+            'status' => false,
+            'msg' => $this->error
+        ];
         // Output response
         /* {
             "id": "3f845e1d-61f5-4030-bbe7-bf3e0bc8d54e",
@@ -138,7 +143,7 @@ class DeepAI extends ArtificialIntelligenceBase
 
         switch ($type) {
             case self::TYPE_TEXT_TAGGING:
-                $this->endPoint .= 'text-generator'; /* Not available*/
+                $this->endPoint .= 'text-generate';
                 break;
             case self::TYPE_IMAGE_GENERATION:
                 $this->endPoint .= 'text2img';
@@ -148,25 +153,30 @@ class DeepAI extends ArtificialIntelligenceBase
         }
 
         $this->resp = [];
-
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $this->endPoint);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_POST, 1);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            "api-key: $this->apiKey"
+            'Api-Key: ' . $this->apiKey,
+            'Content-Type: application/json'
         ]);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $requestParam);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($requestParam));
 
         $response = curl_exec($ch);
-        curl_close($ch);
-        $results = json_decode($response, true);
-        if (!empty($results) && isset($results['status'])) {
-            $this->error = $results['status'];
+        // Check for any cURL errors
+        if (curl_errno($ch)) {
+            $this->error = curl_error($ch);
+            // Close the cURL session
+            curl_close($ch);
             return false;
+        } else {
+            // Decode the JSON response and handle accordingly
+            $this->resp = json_decode($response, true);
         }
 
-        $this->resp = $results;
+        // Close the cURL session
+        curl_close($ch);
         return true;
     }
 }
