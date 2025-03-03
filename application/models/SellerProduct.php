@@ -1031,6 +1031,46 @@ class SellerProduct extends MyAppModel
         return $this->rewriteUrl($keyword, 'moresellers');
     }
 
+    public function setSeoData($keyword, $langId)
+    {
+        if ($this->mainTableRecordId < 1) {
+            return false;
+        }
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            return false;
+        }
+        $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+
+        if (false === $pluginObj->init()) {
+            return false;
+        }
+
+        $metaData = $pluginObj->generateImage($keyword);
+        if (empty($metaData) || $metaData['status'] == false) {
+            return false;
+        }
+
+        $tabsArr = MetaTag::getTabsArr();
+        $metaType = MetaTag::META_GROUP_PRODUCT_DETAIL;
+        if ($metaType == '' || !isset($tabsArr[$metaType])) {
+            return false;
+        }
+
+        $data = [
+            'lang_id' => $langId,
+            'meta_controller' => $tabsArr[$metaType]['controller'],
+            'meta_action' => $tabsArr[$metaType]['action'],
+            'meta_record_id' => $this->mainTableRecordId ,
+            'meta_subrecord_id' => 0,
+        ]
+
+        // Store meta data in database
+        return true;
+    }
+
     public static function getActiveCount($userId, $selprodId = 0): int
     {
         $selprodId = FatUtility::int($selprodId);

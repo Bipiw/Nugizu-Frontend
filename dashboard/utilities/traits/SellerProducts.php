@@ -533,7 +533,10 @@ trait SellerProducts
         $selprod_id = FatUtility::int($post['selprod_id']);
 
         $selprod_url_keyword = '';
+        $newRecord = true;
+        $metaKeyword = '';
         if ($selprod_id > 0) {
+            $newRecord = false;
             unset($post['selprod_code']);
             $selprod_url_keyword = SellerProduct::getAttributesById($selprod_id, 'selprod_url_keyword');
             $srch = new SearchBase(SellerProductSpecialPrice::DB_TBL);
@@ -560,8 +563,7 @@ trait SellerProducts
         $post['selprod_track_inventory'] = FatApp::getPostedData('selprod_track_inventory', FatUtility::VAR_INT, 0);
         $post['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != FatApp::getPostedData('selprod_cart_type', FatUtility::VAR_INT, 0) ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
 
-        if(1 == FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0))
-        {
+        if (1 == FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
             $post['selprod_instant_delivery'] = SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
         }
 
@@ -580,7 +582,7 @@ trait SellerProducts
             $productLangRow = Product::getProductDataById($this->siteLangId, $productId, array('product_identifier', 'product_name'));
             $keywordSlug = $productLangRow['product_name'] ?? $productLangRow['product_identifier'];
         }
-        $keywordSlug =  $post['selprod_title' . $siteDefaultLangId] ?? $keywordSlug;
+        $keywordSlug = $metaKeyword =  $post['selprod_title' . $siteDefaultLangId] ?? $keywordSlug;
 
         $shopData = Shop::getAttributesByUserId($this->userParentId, ['COALESCE(shop_name,shop_identifier) as shop_name', 'shop_id'], false, $siteDefaultLangId);
         if ($selprod_url_keyword == '') {
@@ -591,6 +593,7 @@ trait SellerProducts
                 }
             }
 
+            $metaKeyword = $keywordSlug;
             $keywordSlug = $keywordSlug . '-' . $shopData['shop_name'];
             $post['selprod_url_keyword'] = strtolower(CommonHelper::createSlug($keywordSlug));
         }
@@ -623,6 +626,9 @@ trait SellerProducts
         $sellerProdObj->rewriteUrlProduct($post['selprod_url_keyword']);
         $sellerProdObj->rewriteUrlReviews($post['selprod_url_keyword']);
         $sellerProdObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);
+        if ($newRecord) {
+            $sellerProdObj->setSeoData($metaKeyword, $this->siteLangId);
+        }
 
         /* Add Meta data automatically[ */
         if (0 == FatApp::getPostedData('selprod_id', Fatutility::VAR_INT, 0)) {
@@ -663,7 +669,7 @@ trait SellerProducts
         /* ] */
 
         $productId = SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
-        CalculativeDataRecord::updateThresholdSelprodRequestCount();        
+        CalculativeDataRecord::updateThresholdSelprodRequestCount();
         $sellerProdObj->updateShipBy();
         Product::updateMinPrices($productId);
         $this->set('selprod_id', $selprod_id);
