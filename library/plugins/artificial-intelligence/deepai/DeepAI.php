@@ -3,11 +3,9 @@ class DeepAI extends ArtificialIntelligenceBase
 {
     public const KEY_NAME = __CLASS__;
     private $formFieldsArr = [];
-    private $env = Plugin::ENV_SANDBOX;
     private $resp;
     private $apiKey;
     private const TYPE_TEXT_TAGGING = 1;
-
     private const TYPE_IMAGE_GENERATION = 2;
     private $endPoint = 'https://api.deepai.org/api/';
     public $requiredKeys = [

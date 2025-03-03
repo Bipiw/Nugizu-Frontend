@@ -1954,25 +1954,46 @@ class HomeController extends MyAppController
     }
     public function dummy()
     {
-        $/* keyword = 'Sony Playstation 4 500 GB';
-        $pluginObj = new Plugin();
-        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
-        if (empty($pluginData) || empty($keyword)) {
-            LibHelper::exitWithError($this->str_invalid_request_id, true);
-        }
+        $api_key = "50566835-96c8-4201-919e-2550234e68e8";
+        $text = "generate meta tags of iphone 15 black?";
 
-        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+        $ch = curl_init("https://api.deepai.org/api/text-generator");
 
-        if (false === $this->pluginObj->init()) {
-            LibHelper::exitWithError($this->pluginObj->getError(), true);
-        }
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "api-key: $api_key"
+        ]);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, [
+            "text" => $text
+        ]);
 
-        $metaData = $this->pluginObj->generateMetaData($keyword);        
-        if (empty($metaData) || $metaData['status'] == false) {
-            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        $response = curl_exec($ch);
+        CommonHelper::printArray(attr: $response);
+        echo "-----------------";
+        // Check for any cURL errors
+        if (curl_errno($ch)) {
+            echo curl_error($ch);
+            // Close the cURL session
+            curl_close($ch);
+            return false;
+        } else {
+            // Decode the JSON response and handle accordingly
+            $response = json_decode($response, true);
         }
-        CommonHelper::printArray($metaData['data']);
-        exit; */$this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);
+        curl_close($ch);
+        CommonHelper::printArray($response);
+        /* $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+       
+        if ($http_code == 200) {
+            echo "Response: " . $response;
+        } else {
+            echo "Error: HTTP Status Code $http_code\nResponse: $response";
+        } */
+
+        exit;
+        $this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);
         $this->_template->render();
     }
     public function dummy2()
