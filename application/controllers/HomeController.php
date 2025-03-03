@@ -1954,6 +1954,44 @@ class HomeController extends MyAppController
     }
     public function dummy()
     {
+        /* $apiKey = 'sk-4b3488cac93743a0b7362e8351e83e05'; // Replace with your DeepSeek API key
+        $url = 'https://api.deepseek.com/v1/image/generate'; // DeepSeek API endpoint for image generation
+
+        $data = [
+            'model' => 'janus-pro',
+            'prompt' => 'A serene landscape with mountains and a river at sunset', // Your desired image description
+            'num_images' => 1, // Number of images to generate
+            'size' => '512x512' // Desired image size
+        ];
+
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json',
+            'Authorization: Bearer ' . $apiKey
+        ]);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+
+        $response = curl_exec($ch);
+        if (curl_errno($ch)) {
+            echo 'Error:' . curl_error($ch);
+        } else {
+            $decodedResponse = json_decode($response, true);
+            if (isset($decodedResponse['images'][0])) {
+                $imageData = $decodedResponse['images'][0];
+                // Decode the base64 image data
+                $image = base64_decode($imageData);
+                // Save the image to a file
+                file_put_contents('generated_image.png', $image);
+                echo 'Image generated and saved as generated_image.png';
+            } else {
+                echo 'Image generation failed: ' . $decodedResponse['error']['message'];
+            }
+        }
+        curl_close($ch);
+ */
+        /* echo "===========================";
         $api_key = "50566835-96c8-4201-919e-2550234e68e8";
         $text = "generate meta tags of iphone 15 black?";
 
@@ -1982,7 +2020,7 @@ class HomeController extends MyAppController
             $response = json_decode($response, true);
         }
         curl_close($ch);
-        CommonHelper::printArray($response);
+        CommonHelper::printArray($response); */
         /* $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
        
