@@ -56,7 +56,7 @@
                         'a',
                         array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Change_Password', $siteLangId), "onclick" => "userPasswordForm(" . $row['user_id'] . ")"),
                         '<svg class="svg" width="18" height="18">
-                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#password"></use>
+                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#password"></use>
                         </svg>',
                         true
                     );
@@ -66,7 +66,7 @@
                         'a',
                         array('href' => 'javascript:void(0)', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "addUserForm(" . $row['user_id'] . ")"),
                         '<svg class="svg" width="18" height="18">
-                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit"></use>
+                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit"></use>
                         </svg>',
                         true
                     );
@@ -76,7 +76,7 @@
                         'a',
                         array('class' => 'actions-link', 'href' => UrlHelper::generateUrl('Seller', 'UserPermissions', array($row['user_id'])), 'title' => Labels::getLabel('LBL_Permissions', $siteLangId)),
                         '<svg class="svg" width="18" height="18">
-                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#user-permission"></use>
+                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#user-permission"></use>
                         </svg>',
                         true
                     );

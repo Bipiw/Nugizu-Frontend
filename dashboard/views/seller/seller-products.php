@@ -88,7 +88,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                         array('class' => 'actions-link', 'href' => UrlHelper::generateUrl('seller', 'sellerProductForm', array($row['selprod_product_id'], $row['selprod_id'])), 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
                         '<svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                             </use>
                         </svg>',
                         true
@@ -100,7 +100,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                         array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "sellerProductDelete(" . $row['selprod_id'] . ")"),
                         '<svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                             </use>
                         </svg>',
                         true
@@ -114,7 +114,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                             array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Clone', $siteLangId), "onclick" => "sellerProductCloneForm(" . $row['selprod_product_id'] . "," . $row['selprod_id'] . ")"),
                             '<svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#copy">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#copy">
                                 </use>
                             </svg>',
                             true
@@ -127,7 +127,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                         array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_PRODUCT_MISSING_INFO', $siteLangId), "onclick" => "productMissingInfo(" . $row['selprod_id'] . ")"),
                         '<svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#warning">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                 </use>
                             </svg>',
                         true

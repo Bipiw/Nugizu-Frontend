@@ -24,7 +24,8 @@
         "omise/omise-php": "dev-master",
         "guzzlehttp/guzzle": "7.8.0",
         "aws/aws-sdk-php": "^3.281",
-        "phpjuice/paypal-checkout-sdk": "^3.2"
+        "phpjuice/paypal-checkout-sdk": "^3.2",
+        "automattic/woocommerce": "^3.0"
     },
     "config": {
         "platform": {

@@ -928,6 +928,17 @@ ALTER TABLE `tbl_app_release_version_logs`
 
 ALTER TABLE `tbl_attached_files`  ADD `afile_attachment_type` TINYINT(2) NOT NULL  AFTER `afile_name`;
 ALTER TABLE `tbl_attached_files_temp`  ADD `afile_attachment_type` TINYINT(2) NOT NULL  AFTER `afile_name`;
+INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `etpl_subject`, `etpl_body`, `etpl_replacements`, `etpl_priority`, `etpl_status`) VALUES ('NEW_ORDER_ASSIGNED', '1', 'New Order Assigned', 'New Order Assigned - {order_number}', '<table width=\"600px\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin: 0 auto; table-layout: fixed; background: #ffffff; border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.04)\">\r\n    <tbody>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:20px 0 10px; text-align:center;\">\r\n                <h4\r\n                    style=\"font-weight:normal; text-transform:uppercase; color:#999;margin:0; padding:10px 0; font-size:18px;\">\r\n                </h4>\r\n                <h2 style=\"margin:0; font-size:34px; padding:0;\">New Order Assigned</h2>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:0 30px; text-align:center; color:#999;vertical-align:top;\">\r\n                <table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\r\n                    <tbody>\r\n                        <tr>\r\n                            <td style=\"padding:20px 0 30px;\"><strong style=\"font-size:18px;color:#333;\">Dear {delivery_user_name}\r\n                                </strong><br />\r\n                                A new Order has been assigned to you with Order Number - {order_number}</td>\r\n                        </tr>\r\n                    </tbody>\r\n                </table>\r\n            </td>\r\n        </tr>\r\n    </tbody>\r\n</table>', '{delivery_user_name} delivery user name<br>\r\n{order_number} order number<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>\r\n', '5', '1')
+ON DUPLICATE KEY UPDATE etpl_subject = VALUES(etpl_subject), etpl_body = VALUES(etpl_body);
+
+INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`) VALUES ('NEW_ORDER_ASSIGNED', '1', 'New Order Assigned', 'Hello {delivery_user_name},\r\nA new Order is assigned for Order {order_number}.\r\n\r\n{SITE_NAME} Team', '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]', '1')
+ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements);
+
+INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `etpl_subject`, `etpl_body`, `etpl_replacements`, `etpl_priority`, `etpl_status`) VALUES ('ORDER_REASSIGNED', '1', 'Order Re-Assigned', 'Update Regarding Order Assignment - {order_number}', '\r\n<table width=\"600px\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin: 0 auto; table-layout: fixed; background: #ffffff; border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.04)\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:20px 0 10px; text-align:center;\">                \r\n				<h4 style=\"font-weight:normal; text-transform:uppercase; color:#999;margin:0; padding:10px 0; font-size:18px;\">                </h4>                \r\n				<h2 style=\"margin:0; font-size:34px; padding:0;\">Order Re-Assigned</h2>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                \r\n				<table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0 30px;\"><strong style=\"font-size:18px;color:#333;\">Dear {delivery_user_name}\r\n                                </strong><br />\r\n								We wanted to inform you that the assignment for Order {order_number}, which was previously allocated to you, has now been reassigned to another delivery partner.</br></br>\r\n								Thank you for your understanding and continued support.\r\n							</td>                        \r\n						</tr>\r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table> ', '{delivery_user_name} delivery user name<br>\r\n{order_number} order number<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>\r\n', '5', '1')
+ON DUPLICATE KEY UPDATE etpl_subject = VALUES(etpl_subject), etpl_body = VALUES(etpl_body);
+
+INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`) VALUES ('ORDER_REASSIGNED', '1', 'Order Re-Assigned', 'Hello {delivery_user_name},\r\n\r\nWe wanted to inform you that the assignment for Order {order_number}, which was previously allocated to you, has now been reassigned to another delivery partner.\r\n\r\n{SITE_NAME} Team', '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]', '1')
+ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements);
 
 UPDATE tbl_shops AS s
 INNER JOIN (
@@ -938,8 +949,30 @@ INNER JOIN (
 ) t ON t.shop_id = s.shop_id
 SET s.shop_supplier_display_status = 0;
 ALTER TABLE `tbl_shops` ADD INDEX(`shop_supplier_display_status`);
+ALTER TABLE `tbl_users` ADD INDEX(`user_deleted`);
+ALTER TABLE `tbl_users` ADD INDEX(`user_is_supplier`);
+ALTER TABLE `tbl_plugins` ADD INDEX(`plugin_type`, `plugin_active`);
+ALTER TABLE `tbl_user_withdrawal_requests` ADD INDEX(`withdrawal_status`);
+ALTER TABLE `tbl_user_withdrawal_requests` ADD INDEX(`withdrawal_user_id`);
+ALTER TABLE `tbl_promotions` ADD INDEX(`promotion_user_id`);
+ALTER TABLE `tbl_promotions` ADD INDEX(`promotion_active`, `promotion_deleted`);
+ALTER TABLE `tbl_order_products` ADD INDEX(`op_order_id`);
+ALTER TABLE `tbl_order_products` ADD INDEX(`op_selprod_user_id`);
+-- -----------------------Woocommerce data migration---------------------------- --
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'Woocommerce', '16', 'Woocommerce', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
+ALTER TABLE `tbl_promotions_charges` ADD INDEX(`pcharge_promotion_id`);
+ALTER TABLE `tbl_promotions_charges` ADD INDEX(`pcharge_end_piclick_id`);
+ALTER TABLE `tbl_promotion_item_charges` ADD INDEX(`picharge_pclick_id`);
+ALTER TABLE `tbl_promotions_clicks` ADD INDEX(`pclick_promotion_id`);
+ALTER TABLE `tbl_order_payments` ADD INDEX(`opayment_txn_status`);
+ALTER TABLE `tbl_order_prod_charges_logs` ADD INDEX(`opchargelog_op_id`);
+ALTER TABLE `tbl_badges` ADD INDEX(`badge_active`);
+ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_record_type`);
+ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_position`);
+ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_display_order`);
+ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_screen`);
 
-INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `etpl_subject`, `etpl_body`, `etpl_replacements`, `etpl_priority`, `etpl_status`) VALUES ('NEW_ORDER_ASSIGNED', '1', 'New Order Assigned', 'New Order Assigned', '<table width=\"600px\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin: 0 auto; table-layout: fixed; background: #ffffff; border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.04)\">\r\n    <tbody>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:20px 0 10px; text-align:center;\">\r\n                <h4\r\n                    style=\"font-weight:normal; text-transform:uppercase; color:#999;margin:0; padding:10px 0; font-size:18px;\">\r\n                </h4>\r\n                <h2 style=\"margin:0; font-size:34px; padding:0;\">New Order Assigned</h2>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:0 30px; text-align:center; color:#999;vertical-align:top;\">\r\n                <table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\r\n                    <tbody>\r\n                        <tr>\r\n                            <td style=\"padding:20px 0 30px;\"><strong style=\"font-size:18px;color:#333;\">Dear {delivery_user_name}\r\n                                </strong><br />\r\n                                A new Order has been assigned to you with Order Number - {order_number}</td>\r\n                        </tr>\r\n                    </tbody>\r\n                </table>\r\n            </td>\r\n        </tr>\r\n    </tbody>\r\n</table>', '{delivery_user_name} delivery user name<br>\r\n{order_number} order number<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>\r\n', '5', '1');
-INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`) VALUES ('NEW_ORDER_ASSIGNED', '1', 'New Order Assigned', 'Hello {delivery_user_name},\r\nA new Order is assigned for Order {order_number}.\r\n\r\n{SITE_NAME} Team', '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]', '1');
-
-
+ALTER TABLE tbl_user_notifications ADD unotification_sent_to_app TINYINT(4) NOT NULL AFTER `unotification_data`;
+UPDATE tbl_user_notifications set unotification_sent_to_app = 1;
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'APP Push Notifications', 'Notifications/triggerNotification', '2', 1);

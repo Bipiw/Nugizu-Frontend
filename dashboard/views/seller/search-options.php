@@ -63,7 +63,7 @@ foreach ($arrListing as $sn => $row) {
                         "onclick" => "optionForm(" . $row['option_id'] . ")"
                     ),
                     '<svg class="svg" width="18" height="18">
-                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit"></use>
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit"></use>
                     </svg>',
                     true
                 );
@@ -75,7 +75,7 @@ foreach ($arrListing as $sn => $row) {
                         'class' => 'actions-link', 'title' => Labels::getLabel('LBL_OPTION_VALUES', $siteLangId)
                     ),
                     '<svg class="svg" width="18" height="18">
-                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#menu"></use>
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#menu"></use>
                     </svg>',
                     true
                 );
@@ -88,7 +88,7 @@ foreach ($arrListing as $sn => $row) {
                         'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "deleteOptionRecord(" . $row['option_id'] . ")"
                     ),
                     '<svg class="svg" width="18" height="18">
-                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete"></use>
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete"></use>
                     </svg>',
                     true
                 );

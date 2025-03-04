@@ -82,7 +82,7 @@ class ConfigurationsController extends ListingBaseController
         if (!empty($redirection)) {
             $headerHtmlContent = '<a href="' . $redirection['link'] . '" class="btn btn-icon btn-outline-gray ms-2" title="" data-bs-toggle="tooltip" data-placement="top" data-bs-original-title="' . $redirection['title'] . '">
                                     <svg class="svg btn-icon-start" width="18" height="18">
-                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#gear">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#gear">
                                         </use>
                                     </svg>                                
                                 </a>';
@@ -825,9 +825,9 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addHtml('', 'pickup', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_PICKUP', $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DISPLAY_TIME_SLOTS_AFTER_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 2);
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_DISPLAY_TIME_SLOTS_AFTER_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 1);
                 $fld->requirements()->setInt();
-                $fld->requirements()->setRange('2', '9999999999');
+                $fld->requirements()->setRange('1', '9999999999');
                 $fld->requirements()->setRequired(true);
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SHOP_PICKUP_INTERVAL_INFO", $langId) . "</span>";
 
@@ -1708,7 +1708,7 @@ class ConfigurationsController extends ListingBaseController
 
                 $broadcastfld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_ORDER_BROADCASTING", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($broadcastfld);
-                
+
                 $dsApprovalfld = $frm->addCheckBox(Labels::getLabel("FRM_ACTIVATE_ADMIN_APPROVAL_AFTER_REGISTRATION", $langId), 'CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', 1, array(), false, 0);
 
                 HtmlHelper::configureSwitchForCheckbox($dsApprovalfld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_ADMIN_NEED_TO_APPROVE_AFTER_REGISTRATION", $langId));
@@ -1825,7 +1825,7 @@ class ConfigurationsController extends ListingBaseController
         $uploadedTime = !empty($fileData['afile_updated_at']) ? AttachedFile::setTimeParam($fileData['afile_updated_at']) : '';
 
         if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
-           $imgUrl = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']) . $uploadedTime;
+            $imgUrl = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']) . $uploadedTime;
         }
 
         $hasSvg = in_array($fileType, AttachedFile::getSvgFileType());

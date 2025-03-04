@@ -76,7 +76,7 @@ if (!$print) {
                     'title' => Labels::getLabel('LBL_UPDATE_STATUS_FOR_ALL_ORDERS', $siteLangId)
                 ],
                 'icon' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#inventories">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#inventories">
                                 </use>
                             </svg>',
                 'label' => Labels::getLabel('LBL_UPDATE_STATUS', $siteLangId)

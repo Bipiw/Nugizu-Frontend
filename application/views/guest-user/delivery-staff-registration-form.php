@@ -47,7 +47,7 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                                     onclick="loadGeoLocation(); return false;">
                                                     <svg class="svg" width="16" height="16">
                                                         <use
-                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#geo-location">
+                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#geo-location">
                                                         </use>
                                                     </svg>
                                                 </button>

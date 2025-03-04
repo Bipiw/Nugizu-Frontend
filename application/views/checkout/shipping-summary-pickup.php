@@ -27,7 +27,7 @@
                         <ul class="phone-list">
                             <li class="phone-list-item phone-txt">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                     </use>
                                 </svg>
                                 <span class="default-ltr"><?php echo $addrPhone; ?></span>
@@ -118,7 +118,7 @@
                                                 <li class="phone-list-item phone-txt">
                                                     <svg class="svg" width="20" height="20">
                                                         <use
-                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                                         </use>
                                                     </svg>
                                                     <span class="default-ltr"><?php echo $addrPhone; ?></span>
@@ -127,7 +127,7 @@
                                             <li class="phone-list-item time-txt">
                                                 <svg class="svg" width="20" height="20">
                                                     <use
-                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
+                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
                                                     </use>
                                                 </svg>
                                                 <?php echo FatDate::format($address["time_slot_date"]) . ' ' . $fromTime . ' - ' . $toTime; ?>
@@ -202,7 +202,7 @@
                                                             type="button">
                                                             <svg class="svg" width="16" height="16">
                                                                 <use
-                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                                                 </use>
                                                             </svg>
                                                         </button>
@@ -216,7 +216,7 @@
                                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                                             <svg class="svg" width="16" height="16">
                                                                 <use
-                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                                                 </use>
                                                             </svg>
                                                         </button>
@@ -334,7 +334,7 @@
                                                             type="button">
                                                             <svg class="svg" width="16" height="16">
                                                                 <use
-                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#minus">
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                                                 </use>
                                                             </svg>
                                                         </button>
@@ -348,7 +348,7 @@
                                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                                             <svg class="svg" width="16" height="16">
                                                                 <use
-                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#plus">
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                                                 </use>
                                                             </svg>
                                                         </button>

@@ -22,7 +22,7 @@
                                             <?php echo (($pickUpProductsCount == 0 && $instantProductsCount == 0) || $shipProductsCount > 0) ? "checked='checked'" : ''; ?>>
                                         <svg class="svg" width="18" height="18">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#shipping">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#shipping">
                                             </use>
                                         </svg><?php echo Labels::getLabel('LBL_STANDARD_DELIVERY', $siteLangId); ?>
                                     </label>
@@ -38,7 +38,7 @@
                                             <?php echo ($pickUpProductsCount == 0 && $shipProductsCount == 0 && $instantProductsCount > 0) ? "checked='checked'" : ''; ?>>
                                         <svg class="svg" width="18" height="18">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#shipping">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#shipping">
                                             </use>
                                         </svg><?php echo Labels::getLabel('LBL_INSTANT_DELIVERY', $siteLangId); ?>
                                     </label>
@@ -53,7 +53,7 @@
                                             <?php echo ($shipProductsCount == 0 && $instantProductsCount == 0 && $pickUpProductsCount > 0) ? "checked='checked'" : ''; ?>>
                                         <svg class="svg" width="18" height="18">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#store">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#store">
                                             </use>
                                         </svg>
                                         <?php echo Labels::getLabel('LBL_PICKUP_IN_STORE', $siteLangId); ?>

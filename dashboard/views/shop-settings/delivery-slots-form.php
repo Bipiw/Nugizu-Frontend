@@ -103,7 +103,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                         data-day="<?php echo $i; ?>">
                                         <svg class="svg" width="18" height="18">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#delete">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
                                             </use>
                                         </svg>
                                     </button>
@@ -114,7 +114,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                         onclick="addRow('<?php echo $i; ?>')">
                                         <svg class="svg" width="16" height="16">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#add">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                             </use>
                                         </svg>
                                     </button>
@@ -160,7 +160,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                         onclick="addRow('<?php echo $i; ?>')" disabled>
                                         <svg class="svg" width="16" height="16">
                                             <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#add">
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                             </use>
                                         </svg>
                                     </button>

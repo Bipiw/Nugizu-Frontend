@@ -31,7 +31,7 @@ if (null != $captchaFld) {
             if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
                 $imgUrl = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']) . $uploadedTime;
                 $imgDataType = 'data-type="svg"';
-                $logoWidth = 'width="200"';
+                $logoWidth = 'width="120"';
             } else {
                 $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
                 $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'siteAdminLogo', array($siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
@@ -46,7 +46,7 @@ if (null != $captchaFld) {
             <div class="card">
                 <div class="card-head">
                     <div class="title">
-                        <h2><?php echo Labels::getLabel('LBL_Forgot_Your_Password?', CommonHelper::getLangId()); ?></h2>
+                        <h2><?php echo Labels::getLabel('LBL_FORGOT_PASSWORD?', CommonHelper::getLangId()); ?></h2>
                         <p class="text-muted"><?php echo Labels::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account', $siteLangId) ?></p>
                     </div>
                 </div>

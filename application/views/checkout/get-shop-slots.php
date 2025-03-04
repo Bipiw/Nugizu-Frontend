@@ -45,7 +45,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + sCode;
         fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function (rsp) {
             var html =
-                '<svg class="svg" width="14" height="14"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' +
+                '<svg class="svg" width="14" height="14"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day"></use></svg>' +
                 calendarSelectedDate + ' ' + slot_time;
             $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
             $(".shopSlotJs" + sCode).html(html);
