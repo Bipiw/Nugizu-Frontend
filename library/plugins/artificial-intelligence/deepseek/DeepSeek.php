@@ -1,16 +1,14 @@
 <?php
 
-use DeepSeek\DeepSeekClient;
-
 class DeepSeek extends ArtificialIntelligenceBase
 {
     public const KEY_NAME = __CLASS__;
-    public const BASE_URI = 'https://api.deepseek.com/v3';
-    public const CHAT = '/chat/completions';
+
+    private const TYPE_TEXT_TAGGING = 1;
+    private const TYPE_IMAGE_GENERATION = 2;
+    private $endPoint = 'https://api.deepseek.com/';
     private $resp;
     private $apiKey;
-    public const USER = 'user';
-    public const SYSTEM = 'system';
 
     /**
      * __construct
@@ -38,63 +36,53 @@ class DeepSeek extends ArtificialIntelligenceBase
     }
 
     /**
-     * queryUrl
+     * getMetaData
      *
-     * @return string
-     */
-    private function queryUrl(): string
-    {
-        return self::BASE_URI . self::CHAT;
-    }
-
-    /**
-     * generateMetaData
-     *
-     * @param  array textInput
+     * @param  string $textInput
+     * @param  string $langCode
      * @return array
      */
-    public function generateMetaData($textInput): array
+    public function generateMetaData($textInput, $langCode = 'EN')
     {
-        $query = static::getLangSpecificQueryForMeta($this->langId);
-        if (empty($query)) {
-            return [
-                'status' => false,
-                'msg' => Labels::getLabel('ERR_LANGUAGE_SPECIFIC_QUERY_NOT_FOUND', $this->langId)
-            ];
-        }
+        $textInput .= ' Meta Tags in ' . strtoupper($langCode) . ' language and result format in JSON like {"meta_title": "","meta_keywords": "", "meta_description": ""}';
 
-        $query = CommonHelper::replaceStringData($query, ['{product_name}' => $textInput]);
-        if (!$this->doRequest($query)) {
-            return [
-                'status' => false,
-                'msg' => $this->error
-            ];
-        }
-
-        if (!empty($this->resp) && isset($this->resp['choices']['message']['content'])) {
-            $metaData = json_decode($this->resp['choices']['message']['content']);
-            if (json_last_error() !== JSON_ERROR_NONE) {
-                return [
-                    'status' => false,
-                    'msg' => Labels::getLabel('ERR_FAILED_TO_DECODE_JSON', $this->langId)
-                ];
-            }
+        $requestParam = [
+            'model' => 'deepseek-chat',
+            'messages' => [
+                ['role' => 'system', 'content' => 'Generate meta tags in ' . strtoupper($langCode) . ' language and result format in JSON like {"meta_title": "","meta_keywords": "", "meta_description": ""}'],
+                ['role' => 'user', 'content' => $textInput]
+            ],
+            'stream' => false
+        ];
+        $this->doRequest(self::TYPE_TEXT_TAGGING, $requestParam);
+        if (!empty($this->resp) && isset($this->resp['meta_title'])) {
             return [
                 'status' => true,
                 'data' => [
-                    'meta_title' => '',
-                    'meta_keywords' => $metaData['keywords'],
-                    'meta_description' => $metaData['description']
+                    'meta_title' => $this->resp['meta_title'],
+                    'meta_keywords' => $this->resp['meta_keywords'] ?? '',
+                    'meta_description' => $this->resp['meta_description'] ?? ''
                 ]
             ];
         }
-        return [];
+
+        return [
+            'status' => false,
+            'msg' => $this->error
+        ];
     }
 
-    public function doRequest($query, $model = 'deepseek-chat', $temp = 1, $tokens = 0, $topP = 1, $freqPenalty = 0.4, $presencePenalty = 0.2)
+    /**
+     * doRequest
+     *
+     * @param  int $type
+     * @param  array $requestParam
+     * @return bool
+     */
+    public function doRequest($type, $requestParam = [])
     {
-
-        if (false == $this->validateSettings($this->langId)) {
+        if (Plugin::INACTIVE == $this->settings['plugin_active']) {
+            $this->error = Labels::getLabel('ERR_PLUGIN_NOT_ACTIVE', $this->langId);
             return false;
         }
 
@@ -103,121 +91,49 @@ class DeepSeek extends ArtificialIntelligenceBase
             return false;
         }
 
-        $messages = [
-            'role' => self::USER,
-            'content' => $query
-        ];
-
-        $postData = [
-            'model' => $model,
-            'messages' => $messages,
-            'temperature' => $temp,
-            'top_p' => $topP,
-            'frequency_penalty' => $freqPenalty,
-            'presence_penalty' => $presencePenalty,
-            'response_format' => [
-                'type' => 'json_object'
-            ],
-            'stop' => null,
-            'stream' => false,
-            'stream_options' => null,
-            'tools' => null,
-            'tool_choice' => 'none',
-            'logprobs' => false,
-            'top_logprobs' => null
-        ];
-
-        // Add max_tokens only if it's explicitly set
-        if (!empty($tokens)) {
-            $postData['max_tokens'] = $tokens;
+        switch ($type) {
+            case self::TYPE_TEXT_TAGGING:
+                $this->endPoint .= 'chat/completions';
+                break;
+            case self::TYPE_IMAGE_GENERATION:
+                $this->endPoint .= 'images/generations';
+                break;
+            default:
+                break;
         }
         $this->resp = [];
-
         $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $this->queryUrl());
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL, $this->endPoint);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_POST, 1);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            'Content-Type: application/json',
-            "Authorization: Bearer {$this->apiKey}",
+            'Authorization: Bearer ' . $this->apiKey,
+            'Content-Type: application/json'
         ]);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($postData));
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($requestParam));
 
         $response = curl_exec($ch);
+        // Check for any cURL errors
         if (curl_errno($ch)) {
-            $error_msg = curl_error($ch);
+            $this->error = curl_error($ch);
+            // Close the cURL session
             curl_close($ch);
-            $this->error = Labels::getLabel('ERR_CURL_ERROR', $this->langId) . $error_msg;
             return false;
+        } else {
+            // Decode the JSON response and handle accordingly
+            $data = json_decode($response, true);
+
+            // Extract the content (which contains JSON inside a string)
+            $content = $data['choices'][0]['message']['content'] ?? '';
+
+            // Remove the ```json and ``` wrapper
+            $content = preg_replace('/^```json|```$/', '', trim($content));
+
+            $this->resp = json_decode($content, true);
         }
+
+        // Close the cURL session
         curl_close($ch);
-
-        $decodedResponse = json_decode($response, true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->error = Labels::getLabel('ERR_FAILED_TO_DECODE_JSON', $this->langId);
-            return false;
-        }
-
-        if (isset($decodedResponse['error'])) {
-            $this->error = Labels::getLabel('ERR_DEEPSEEK_API_ERROR:_', $this->langId) . $decodedResponse['error']['message'];
-            return false;
-        }
-        $this->resp = $decodedResponse;
-        /* Return the assistant's response content
-            {
-                "id": "chatcmpl-12345",
-                "object": "chat.completion",
-                "created": 1698765432,
-                "model": "deepseek-v3",
-                "choices": [
-                    {
-                    "index": 0,
-                    "message": {
-                        "role": "assistant",
-                        "content": "{\n  \"keywords\": \"AELOMART Mens T Shirt, Green T Shirt for Men, Amt250105-P_Green, Mens Casual T Shirt, Stylish Mens T Shirt, Comfortable Mens T Shirt, AELOMART Green T Shirt\",\n  \"description\": \"Shop the AELOMART Mens T Shirt in Green (Amt250105-P_Green). Perfect for casual wear, this stylish and comfortable t-shirt is designed for men who value quality and fashion.\"\n}"
-                    },
-                    "finish_reason": "stop"
-                    }
-                ],
-                "usage": {
-                    "prompt_tokens": 50,
-                    "completion_tokens": 60,
-                    "total_tokens": 110
-                }
-            }
-        */
         return true;
-    }
-
-    /**
-     * getLangSpecificQueryForMeta
-     *  For now the text is static
-     * @param  mixed $langId
-     */
-    public static function getLangSpecificQueryForMeta($langId)
-    {
-        $langData = Language::getAttributesById(
-            $langId,
-            ['language_country_code', 'language_code', 'language_layout_direction']
-        );
-        if (empty($langData)) {
-            return false;
-        }
-
-        $queryArr = [
-            "en" => `product name= {product_name}
-            please share meta tags(title, keywords, description) for above product in json format like below and without any apostrophe.
-            {
-                "meta_keywords": "",
-                "meta_description": ""
-            }`,
-            "ar" => `اسم المنتج{product_name}
-            يرجى مشاركة العلامات الوصفية (الكلمات الرئيسية والوصف) للمنتج أعلاه بتنسيق json كما هو موضح أدناه وبدون أي فاصلة عليا.
-            {
-                "meta_keywords": "",
-                "meta_description": ""
-            }`
-        ];
-        return array_key_exists(strtolower($langData['language_code']), $queryArr) ? $queryArr[strtolower($langData['language_code'])] : '';
     }
 }

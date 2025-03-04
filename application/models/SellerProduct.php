@@ -1063,9 +1063,9 @@ class SellerProduct extends MyAppModel
             'lang_id' => $langId,
             'meta_controller' => $tabsArr[$metaType]['controller'],
             'meta_action' => $tabsArr[$metaType]['action'],
-            'meta_record_id' => $this->mainTableRecordId ,
+            'meta_record_id' => $this->mainTableRecordId,
             'meta_subrecord_id' => 0,
-        ]
+        ];
 
         // Store meta data in database
         return true;
