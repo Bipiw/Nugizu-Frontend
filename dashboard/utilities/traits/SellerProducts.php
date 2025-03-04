@@ -627,7 +627,7 @@ trait SellerProducts
         $sellerProdObj->rewriteUrlReviews($post['selprod_url_keyword']);
         $sellerProdObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);
         if ($newRecord) {
-            $sellerProdObj->setSeoData($metaKeyword, $this->siteLangId);
+            $sellerProdObj->setMetaData($metaKeyword, $this->siteLangId);
         }
 
         /* Add Meta data automatically[ */
@@ -638,8 +638,6 @@ trait SellerProducts
             }
         }
         /* ] */
-
-
 
         /* Update seller product language data[ */
         $languages = Language::getAllNames();

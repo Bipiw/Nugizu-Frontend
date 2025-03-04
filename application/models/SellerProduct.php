@@ -1031,7 +1031,7 @@ class SellerProduct extends MyAppModel
         return $this->rewriteUrl($keyword, 'moresellers');
     }
 
-    public function setSeoData($keyword, $langId)
+    public function setMetaData($keyword, $langId)
     {
         if ($this->mainTableRecordId < 1) {
             return false;
@@ -1067,7 +1067,22 @@ class SellerProduct extends MyAppModel
             'meta_subrecord_id' => 0,
         ];
 
-        // Store meta data in database
+        $record = new MetaTag();
+        $record->assignValues($data);
+        if (!$record->save()) {
+            return false;
+        }
+        $metaId = $record->getMainTableRecordId();
+        $langData = array(
+            'metalang_lang_id' => $langId,
+            'metalang_meta_id' => $metaId,
+            'meta_title' => $metaData['data']['meta_title'] ?? $keyword,
+            'meta_keywords' => $metaData['data']['meta_keywords'] ?? '',
+            'meta_description' => $metaData['data']['meta_description'] ?? ''
+        );
+        if (!$record->updateLangData($langId, $langData)) {
+            return false;
+        }
         return true;
     }
 
