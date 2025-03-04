@@ -329,7 +329,7 @@ trait CatalogProduct
         $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
 
         $pluginObj = new Plugin();
-        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);        
         if (empty($pluginData) || empty($keyword)) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
@@ -384,7 +384,7 @@ trait CatalogProduct
         $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
 
         $pluginObj = new Plugin();
-        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, 'plugin_id');
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
         if ($pluginId) {
             $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
             $frm->addTextarea(Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId), 'input_keyword', '', array(), array(), '');

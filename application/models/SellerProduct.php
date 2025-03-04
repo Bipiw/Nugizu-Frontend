@@ -1038,7 +1038,7 @@ class SellerProduct extends MyAppModel
         }
 
         $pluginObj = new Plugin();
-        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_AI, ['plugin_code', 'plugin_id', 'plugin_type']);
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_META_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
         if (empty($pluginData) || empty($keyword)) {
             return false;
         }
