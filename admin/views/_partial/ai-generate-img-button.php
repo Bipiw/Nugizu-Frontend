@@ -1,4 +1,4 @@
-<button class="sparkle-button mt-4" onClick="generateAiImage()">
+<button type="button" class="sparkle-button mt-4" onClick="generateAiImage(this)">
     <div class="dots_border"></div>
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="sparkle">
         <path class="path" stroke-linejoin="round" stroke-linecap="round" stroke="black" fill="black"

@@ -386,6 +386,7 @@ $(document).ready(function () {
         fcom.updateWithAjax(fcom.makeUrl('Products', 'generateImage', []), data, function (t) {
             productImages(t.recordId, t.fileType, t.optionId, t.langId);
         });
+        return;
     };
 
     productImages = function (product_id, file_type, option_id = 0, lang_id = 0) {
