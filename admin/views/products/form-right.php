@@ -81,7 +81,7 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                    ?>
+                ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
@@ -113,7 +113,15 @@ if (null != $fld) {
                 echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 12);
                 echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
-                echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
+
+                $pluginObj = new Plugin();
+                $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, 'plugin_id');
+                if ($pluginId) {
+                    echo HtmlHelper::getFieldHtml($frm, 'product_description', 12, ['id' => 'product_description'], '', '', ['label' => Labels::getLabel('FRM_GENERATE_DESCRIPTION', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'getDescription()', 'class' => 'link']]);
+                } else {
+                    echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
+                }
+
                 echo HtmlHelper::getFieldHtml($frm, 'record_id', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'selprod_id', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'temp_product_id', 6, ['id' => 'temp_product_id']);
@@ -565,7 +573,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-            ?>
+        ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">

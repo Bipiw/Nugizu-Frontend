@@ -7,6 +7,7 @@ class DeepAI extends ArtificialIntelligenceBase
     private $apiKey;
     private const TYPE_TEXT_TAGGING = 1;
     private const TYPE_IMAGE_GENERATION = 2;
+    private const TYPE_BG_REMOVER = 3;
     private $endPoint = 'https://api.deepai.org/api/';
     public $requiredKeys = [
         'api_key'
@@ -120,6 +121,31 @@ class DeepAI extends ArtificialIntelligenceBase
         } */
     }
 
+    public function removeBg($imagePath)
+    {
+        $requestParam = ["image" => $imagePath];
+        $this->doRequest(self::TYPE_BG_REMOVER, $requestParam);
+        if (!empty($this->resp) && isset($this->resp['output_url'])) {
+            return [
+                'status' => true,
+                'data' => [
+                    'image_url' => $this->resp['output_url']
+                ]
+            ];
+        }
+
+        return [
+            'status' => false,
+            'msg' => $this->error
+        ];
+        // Output response
+        /* {
+            "id": "3f845e1d-61f5-4030-bbe7-bf3e0bc8d54e",
+            "output_url": "https://api.deepai.org/job-view-file/affb150c-80d2-47ef-b997-ea30737d13b5/outputs/output.png",           
+            "backend_request_id": "23f4fa4a-b8d2-4e80-942c-a399be0e077f"
+        } */
+    }
+
     /**
      * doRequest
      *
@@ -145,6 +171,9 @@ class DeepAI extends ArtificialIntelligenceBase
                 break;
             case self::TYPE_IMAGE_GENERATION:
                 $this->endPoint .= 'text2img';
+                break;
+            case self::TYPE_BG_REMOVER:
+                $this->endPoint .= 'background-remover';
                 break;
             default:
                 break;

@@ -73,6 +73,41 @@ class DeepSeek extends ArtificialIntelligenceBase
     }
 
     /**
+     * generateDescription
+     *
+     * @param  string $textInput
+     * @param  string $langCode
+     * @return array
+     */
+    public function generateDescription($textInput, $langCode = 'EN')
+    {
+        $textInput .= ' description in ' . strtoupper($langCode) . ' language and result format in JSON like {"description": ""}';
+
+        $requestParam = [
+            'model' => 'deepseek-chat',
+            'messages' => [
+                ['role' => 'system', 'content' => 'Generate description in ' . strtoupper($langCode) . ' language and result format in JSON like {"description": ""}'],
+                ['role' => 'user', 'content' => $textInput]
+            ],
+            'stream' => false
+        ];
+        $this->doRequest(self::TYPE_TEXT_TAGGING, $requestParam);
+        if (!empty($this->resp) && isset($this->resp['description'])) {
+            return [
+                'status' => true,
+                'data' => [
+                    'description' => $this->resp['description']
+                ]
+            ];
+        }
+
+        return [
+            'status' => false,
+            'msg' => $this->error
+        ];
+    }
+
+    /**
      * doRequest
      *
      * @param  int $type

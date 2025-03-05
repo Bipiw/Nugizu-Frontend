@@ -322,6 +322,53 @@ trait CatalogProduct
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+    public function generateDescription()
+    {
+        $post = FatApp::getPostedData();
+        $keyword = $post['keyword'];
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $langArr =  Language::getAllCodesAssoc();
+        $langId = $post['lang_id'] ?? CommonHelper::getLangId();
+        $content = $this->pluginObj->generateDescription($keyword, $langArr[$langId]);
+        if (empty($content) || false == $content['status']) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $this->set('langId', $post['lang_id']);
+        $this->set('content', $content['data']['description']);
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function getDescriptionForm()
+    {
+        $post = FatApp::getPostedData();
+        $frm = $this->generateDescriptionFrm();
+        $frm->fill($post);
+
+        $this->set('frm', $frm);
+        $this->set('html', $this->_template->render(false, false, '_partial/listing/ai_generate_content_form.php', true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    private function generateDescriptionFrm()
+    {
+        $frm = new Form('descrFrm');
+        $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+        $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_PRODUCT_DESCRIPTION', $this->siteLangId));
+        return $frm;
+    }
     public function generateImage()
     {
         $post = FatApp::getPostedData();
@@ -329,7 +376,7 @@ trait CatalogProduct
         $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
 
         $pluginObj = new Plugin();
-        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);        
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
         if (empty($pluginData) || empty($keyword)) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }

@@ -62,6 +62,33 @@ $(document).ready(function () {
         });
     };
 
+    getDescription = function () {
+        fcom.resetEditorInstance();
+        var productName = $("#addProductfrm [name='product_name']").val();
+        var data = 'input_keyword=' + productName;
+        fcom.updateWithAjax(fcom.makeUrl('Products', "getDescriptionForm"), data, function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html);
+            fcom.removeLoader();
+        });
+    };
+
+    generateDescription = function () {
+        var frm = document.descrFrm;
+        var data = fcom.frmData(frm);
+        var keyword = $(frm.input_keyword).val();
+        if (keyword.length == 0) {
+            keyword = $.trim($("input[name=product_name]").val())
+        }
+        var lang_id = $('select[name="lang_id"]').find(":selected").val();
+        data += '&keyword=' + keyword + '&lang_id=' + lang_id;
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'generateDescription', []), data, function (t) {
+            oUtil.obj.putHTML(t.content);
+            fcom.closeProcessing();
+            fcom.removeLoader();
+        });
+    }
+
     addBrand = function () {
         fcom.resetEditorInstance();
         fcom.updateWithAjax(fcom.makeUrl('Brands', "form"), "", function (t) {

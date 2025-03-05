@@ -20,7 +20,9 @@ if (null != $fld) {
 
 $fld = $frm->getField('input_keyword');
 if (null != $fld) {
-    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', [], false, true);
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
 }
 
 $fld = $frm->getField('lang_id');
