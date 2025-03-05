@@ -1048,7 +1048,9 @@ class SellerProduct extends MyAppModel
             return false;
         }
 
-        $metaData = $pluginObj->generateMetaData($keyword);
+        $langArr =  Language::getAllCodesAssoc();
+
+        $metaData = $pluginObj->generateMetaData($keyword, $langArr[$langId]);
         if (empty($metaData) || $metaData['status'] == false) {
             return false;
         }
@@ -1710,7 +1712,7 @@ class SellerProduct extends MyAppModel
                     }
                 }
             }
-            if(empty($selProd['selprod_code'])) {
+            if (empty($selProd['selprod_code'])) {
                 $validationArr['selprod_code'] = ['title' => Labels::getLabel('LBL_OPTION_BINDED', $langId), 'currentStatus' => '', 'valid' => false];
                 $validationArr['selprod_code']['code'] = 'selprod_code';
                 $validationArr['selprod_code']['valid']  = false;
