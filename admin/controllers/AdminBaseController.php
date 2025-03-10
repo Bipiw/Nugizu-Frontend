@@ -717,7 +717,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         }
 
         $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
-        
+
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
             $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
             $cartTypeFld->requirements()->setRequired();
@@ -833,6 +833,63 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+    public function removeBg()
+    {
+        if (!is_uploaded_file($_FILES['image']['tmp_name'])) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_SELECT_A_FILE", $this->siteLangId), true);
+        }
+
+        if (getimagesize($_FILES['image']['tmp_name']) === false) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_UNRECOGNISED_IMAGE_FILE", $this->siteLangId), true);
+        }
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(PluginCommon::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+
+        if (empty($pluginData)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        /* $path = CONF_UPLOADS_PATH;
+        $fileType = AttachedFile::FILETYPE_TEMP_IMAGE
+
+        $path = $this->fileLocToSave($fileType, $path);
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        if (!move_uploaded_file($_FILES['image']['tmp_name'], $path . $saveName)) {
+            $this->error = Labels::getLabel('ERR_COULD_NOT_SAVE_FILE', $defaultLangIdForErrors);
+            return false;
+        }
+
+        $uploadDir = "uploads/";
+        $filePath = $uploadDir . basename($_FILES["file"]["name"]); */
+
+        $imageFile = new CURLFile($_FILES["image"]["tmp_name"]);
+        $imageData = $this->pluginObj->removeBg($imageFile);
+
+        if (empty($imageData) || $imageData['status'] == false) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        /* $recordId = microtime();
+        $fileHandlerObj = new AttachedFile();
+        if (!$res = $fileHandlerObj->saveImage($_FILES['image']['tmp_name'], AttachedFile::FILETYPE_TEMP_IMAGE, $recordId, 0, $_FILES['image']['name'], -1, $unique_record = false, 0)) {
+            FatUtility::dieJsonError($fileHandlerObj->getError());
+        } */
+
+        //$this->set('imgUrl', 'http://yokart.local.4livedemo.com/image/slide/38/1/1/DESKTOP?t=1660907045');
+        $this->set('imgUrl', $imageData['data']['image_url'] ?? '');
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
     public function recordInfoSection()
     {
         $this->_template->render(false, false, '_partial/record-info-section.php');

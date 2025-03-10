@@ -121,9 +121,15 @@ class DeepAI extends ArtificialIntelligenceBase
         } */
     }
 
-    public function removeBg($imagePath)
+    public function removeBg($imagePath, $absolutePath = true)
     {
-        $requestParam = ["image" => $imagePath];
+        if (false == $absolutePath) {
+            $imagePath = '@' . $imagePath;
+            $requestParam = ["image" => $imagePath];
+        } else {
+            $requestParam = ["image" => $imagePath];
+        }
+
         $this->doRequest(self::TYPE_BG_REMOVER, $requestParam);
         if (!empty($this->resp) && isset($this->resp['output_url'])) {
             return [

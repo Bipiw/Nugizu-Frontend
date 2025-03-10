@@ -428,10 +428,16 @@ trait CatalogProduct
             $langId = array_key_first($languagesAssocArr);
             $frm->addHiddenField('', 'lang_id', $langId);
         }
-        $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
 
         $pluginObj = new Plugin();
         $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
+
+        if ($pluginId) {
+            $frm->addCheckBox(Labels::getLabel('FRM_REMOVE_IMAGE_BACKGROUND', $this->siteLangId), 'remove_bg', applicationConstants::YES, array(), false, 0);
+        }
+
+        $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
+
         if ($pluginId) {
             $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
             $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');

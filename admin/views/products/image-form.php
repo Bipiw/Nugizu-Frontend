@@ -18,6 +18,11 @@ if (null != $fld) {
     $fld->addFieldTagAttribute('id', "image_file_type");
 }
 
+$fld = $frm->getField('remove_bg');
+if (null != $fld) {
+    $fld->addFieldTagAttribute('id', "remove_bg");
+}
+
 $fld = $frm->getField('input_keyword');
 if (null != $fld) {
     $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);

@@ -82,6 +82,8 @@ class AttachedFile extends MyAppModel
     public const FILETYPE_RFQ_OFFER_FILE = 68;
     public const FILETYPE_SHIPPING_COMPANY_USER_DOCUMENT = 69;
 
+    public const FILETYPE_TEMP_IMAGE = 70;
+
     public const APP_IMAGE_WIDTH = 640;
     public const APP_IMAGE_HEIGHT = 480;
 
@@ -1535,5 +1537,28 @@ class AttachedFile extends MyAppModel
 
         CacheHelper::create('fileAttachmentTypeArr' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);
         return $arr;
+    }
+
+    public static function removeBg($imagePath)
+    {
+        $langId = CommonHelper::getLangId();
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            return false;
+        }
+        $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+
+        if (false === $pluginObj->init()) {
+            return false;
+        }
+
+        $imageData = $pluginObj->removeBg($imagePath);
+        if (empty($imageData) || $imageData['status'] == false) {
+            return false;
+        }
+
+        return $imagePath;
     }
 }

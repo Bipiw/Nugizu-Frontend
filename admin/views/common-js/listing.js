@@ -649,7 +649,53 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         $.ykmodal.close();
     };
 
-    loadImageCropper = function (inputBtn, imgUrl) {
+    async function loadImageToFileInput(imageUrl) {
+        try {
+            // Fetch the image from URL
+            const response = await fetch(imageUrl);
+            console.log(response);
+            const blob = await response.blob(); // Convert to Blob
+            const mimeType = blob.type; // Get MIME type
+
+            // Create a File object
+            const file = new File([blob], "image-from-url." + mimeType.split('/')[1], { type: mimeType });
+            return file;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    async function getRemovedBgurl(file) {
+        try {
+            /* const formData = new FormData();
+            formData.append('image', file);
+
+            const resp = await fetch('https://api.deepai.org/api/background-remover', {
+                method: 'POST',
+                headers: {
+                    'api-key': 'api-key'
+                },
+                body: formData
+            });
+            const data = await resp.json();
+            return data?.output_url; */
+            const data = await resp.json();
+            const formData = new FormData();
+            formData.append("image", file); // Append file
+            formData.append("fIsAjax", 1);
+
+            let result = await fetch(fcom.makeUrl(controllerName, "removeBg"), {
+                method: 'POST',
+                body: formData
+            })
+            data = await result.json();
+            return data?.imgUrl;
+        } catch {
+            return false;
+        }
+    }
+
+    loadImageCropper = async function (inputBtn, imgUrl) {
         if (false === checkControllerName()) {
             return false;
         }
@@ -662,6 +708,16 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
             var file = inputBtn.files[0];
             if (!validateFileUpload(file)) {
                 return;
+            }
+
+            if ($('#remove_bg').is(":checked")) {
+                removedBgImgUrl = await getRemovedBgurl(file);
+                if (removedBgImgUrl) {
+                    var fileData = await loadImageToFileInput(removedBgImgUrl);
+                    if (false != fileData) {
+                        var file = fileData;
+                    }
+                }
             }
             loadCropperSkeleton();
             $("#modalBoxJs .modal-title").text($(inputBtn).attr('data-name'));
