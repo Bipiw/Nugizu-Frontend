@@ -9,6 +9,8 @@
     Task-116743 Delivery Slots & Fees Management.
 
 ## New Features : 
+    Task-131489- added video upload funcionality in slider.
+    Task-131489- added Youtube video link in advance media for product.
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).

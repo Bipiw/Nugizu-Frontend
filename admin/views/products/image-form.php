@@ -2,6 +2,8 @@
 
 HtmlHelper::formatFormFields($frm);
 $frm->setFormTagAttribute('class', 'form');
+$frm->setFormTagAttribute('onsubmit', 'setupUrl($("#' . $frm->getFormTagAttribute('id') . '")[0]); return(false);');
+$frm->setFormTagAttribute('data-onclear', 'imageForm();');
 $frm->setFormTagAttribute('data-callbackfn', 'productImagesCallback');
 
 $fld = $frm->getField('prod_image');
@@ -39,7 +41,7 @@ $fld->addFieldTagAttribute('id', "image_record_id");
 $fld = $frm->getField('images');
 $fld->value = '<div class="upload__files"><ul class="upload__list" id="productImagesJs"></ul></div>';
 
-$displayFooterButtons = false;
+// $displayFooterButtons = false;
 $includeTabs = false;
 $formTitle = Labels::getLabel('LBL_MEDIA_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');

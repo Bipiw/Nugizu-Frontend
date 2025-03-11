@@ -640,6 +640,25 @@ class ImageController extends FatController
         }
     }
 
+    public function slideThumbnail($slide_id, $screen = 0, $lang_id = 0, $sizeType = '', $displayUniversalImage = true)
+    {
+        $default_image = 'hero_deafult_image.jpg';
+        $slide_id = FatUtility::int($slide_id);
+
+        $file_row = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $slide_id, 0, $lang_id, $displayUniversalImage, $screen);
+        $image_name = (isset($file_row['afile_attachment_thumbnail']) && 0 < $file_row['afile_id']) ? $file_row['afile_attachment_thumbnail'] : '';
+        $image_name = AttachedFile::setNamePrefix($image_name, $sizeType);
+
+        $imageDimensions = ImageDimension::getSlideData($sizeType);
+
+        if ($sizeType) {
+            AttachedFile::displayImage($image_name, $imageDimensions['width'], $imageDimensions['height'], $default_image, '', ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, false, true, false);
+        } else {
+            AttachedFile::displayOriginalImage($image_name, $default_image);
+        }
+        exit;
+    }
+
     public function slide($slide_id, $screen = 0, $lang_id = 0, $sizeType = '', $displayUniversalImage = true)
     {
         $default_image = 'hero_deafult_image.jpg';

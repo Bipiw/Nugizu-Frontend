@@ -388,19 +388,56 @@ class SlidesController extends ListingBaseController
         $recordId = FatApp::getPostedData('slide_id', FatUtility::VAR_INT, 0);
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
         $slideScreen = FatApp::getPostedData('slide_screen', FatUtility::VAR_INT, 0);
-        if (!$fileType || !$recordId) {
+        if (1 > $fileType || 1 > $recordId) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
 
-        $file = $_FILES['cropped_image'];
+        $afileAttachmentType = FatApp::getPostedData('afile_attachment_type', FatUtility::VAR_INT, 0);
+
+        if (0 < $recordId) {
+            $slideImage = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $recordId, 0, $langId, true, applicationConstants::SCREEN_DESKTOP);
+            if (0 < $slideImage['afile_id']) {
+                if (0 < $afileAttachmentType && $afileAttachmentType != $slideImage['afile_attachment_type']) {
+                    LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_ATTACHMENT_TYPE', $this->siteLangId), true);
+                } else {
+                    $afileAttachmentType = $slideImage['afile_attachment_type'];
+                }
+            }
+        }
+
+        $afileAttachmentThumbnail = $_FILES['cropped_image'] ?? [];
+        $hasThumbnailAttachment = (AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO == $afileAttachmentType && !empty($afileAttachmentThumbnail) && isset($afileAttachmentThumbnail['name']) && !empty($afileAttachmentThumbnail['name']));
+        if ($hasThumbnailAttachment) {
+            if (getimagesize($afileAttachmentThumbnail['tmp_name']) === false) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_THUMBNAIL_SHOULD_BE_VALID_IMAGE_FILE', $this->siteLangId), true);
+            }
+        }
+
+        if (AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO == $afileAttachmentType) {
+            $file = $_FILES['afile_video_attachment'];
+            if (false == AttachedFile::isValidVedioType($file)) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_A_VALID_VIDEO_FILE', $this->siteLangId), true);
+            }
+        } else {
+            $file = $_FILES['cropped_image'];
+        }
+
         if (!is_uploaded_file($file['tmp_name'])) {
             LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_A_FILE', $this->siteLangId), true);
         }
 
         $fileHandlerObj = new AttachedFile();
+        $fileHandlerObj->setAttachmentType($afileAttachmentType);
         if (!$fileHandlerObj->saveImage($file['tmp_name'], $fileType, $recordId, 0, $file['name'], -1, true, $langId, $file['type'], $slideScreen)) {
             LibHelper::exitWithError($fileHandlerObj->getError(), true);
         }
+
+        if ($hasThumbnailAttachment) {
+            if (!$fileHandlerObj->saveThumbnailImage($afileAttachmentThumbnail['tmp_name'], $fileType, $recordId, 0, $afileAttachmentThumbnail['name'], -1, true, $langId, $afileAttachmentThumbnail['type'], $slideScreen)) {
+                LibHelper::exitWithError($fileHandlerObj->getError(), true);
+            }
+        }
+
         $languages = Language::getAllNames();
         if (count($languages) > 1) {
             $universalImage = true;
@@ -502,7 +539,8 @@ class SlidesController extends ListingBaseController
             $langId = array_key_first($languages);
         }
 
-        $slideImage = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $recordId, 0, $langId, false, applicationConstants::SCREEN_DESKTOP);
+        $slideImage = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $recordId, 0, $langId, (count($languages) == 1), applicationConstants::SCREEN_DESKTOP);
+        $imageFrm->fill(['afile_attachment_type' => $slideImage['afile_attachment_type']]);
         $slideDimensions = ImageDimension::getSlideData();
 
         $this->set('image', $slideImage);
@@ -528,14 +566,81 @@ class SlidesController extends ListingBaseController
             $lang_id = array_key_first($languagesAssocArr);
             $frm->addHiddenField('', 'lang_id', $lang_id);
         }
+
+        $fileTypeArr = Slides::fileTypeArr($this->siteLangId);
+        $fileTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_FILE_TYPE", $this->siteLangId), 'afile_attachment_type', $fileTypeArr, '', array(), '');
+
         $screenArr = applicationConstants::getDisplaysArr($this->siteLangId);
         $frm->addSelectBox(Labels::getLabel("FRM_DISPLAY_FOR", $this->siteLangId), 'slide_screen', $screenArr, '', array(), '');
+
+        $screenTypeUnReqObj = new FormFieldRequirement('slide_screen', Labels::getLabel('FRM_DISPLAY_FOR', $this->siteLangId));
+        $screenTypeUnReqObj->setRequired(false);
+        $screenTypeReqObj = new FormFieldRequirement('slide_screen', Labels::getLabel('FRM_DISPLAY_FOR', $this->siteLangId));
+        $screenTypeReqObj->setRequired(true);
+
+        $fld = $frm->addFileUpload(Labels::getLabel('LBL_VIDEO_FILE', $this->siteLangId), 'afile_video_attachment');
+        $fld->requirements()->setRequired(true);
+
+        $videoUnReqObj = new FormFieldRequirement('afile_video_attachment', Labels::getLabel('LBL_VIDEO_FILE', $this->siteLangId));
+        $videoUnReqObj->setRequired(false);
+        $videoReqObj = new FormFieldRequirement('afile_video_attachment', Labels::getLabel('LBL_VIDEO_FILE', $this->siteLangId));
+        $videoReqObj->setRequired(true);
+
+        $fileTypeFld->requirements()->addOnChangerequirementUpdate(AttachedFile::FILE_ATTACHMENT_TYPE_OTHER, 'eq', 'afile_video_attachment', $videoUnReqObj);
+        $fileTypeFld->requirements()->addOnChangerequirementUpdate(AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO, 'eq', 'afile_video_attachment', $videoReqObj);
+
+        $fileTypeFld->requirements()->addOnChangerequirementUpdate(AttachedFile::FILE_ATTACHMENT_TYPE_OTHER, 'eq', 'slide_screen', $screenTypeReqObj);
+        $fileTypeFld->requirements()->addOnChangerequirementUpdate(AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO, 'eq', 'slide_screen', $screenTypeUnReqObj);
+
         $frm->addHiddenField('', 'file_type', AttachedFile::FILETYPE_HOME_PAGE_BANNER);
         $frm->addHiddenField('', 'min_width', 2000);
         $frm->addHiddenField('', 'min_height', 666);
         $frm->addHTML('', 'slide_image', '');
         return $frm;
     }
+
+    public function autoComplete()
+    {
+        $pagesize = FatApp::getConfig('CONF_PAGE_SIZE');
+        $post = FatApp::getPostedData();
+
+        $srch = Slides::getSearchObject($this->siteLangId, false);
+        $srch->addMultipleFields(array('slide_id', 'IFNULL(slide_title, slide_identifier) as slide_title'));
+
+        if (isset($post['keyword']) && '' != $post['keyword']) {
+            $cond = $srch->addCondition('slide_title', 'LIKE', '%' . $post['keyword'] . '%');
+            $cond->attachCondition('slide_identifier', 'LIKE', '%' . $post['keyword'] . '%', 'OR');
+        }
+
+        $excludeRecords = FatApp::getPostedData('excludeRecords', FatUtility::VAR_INT);
+        if (!empty($excludeRecords) && is_array($excludeRecords)) {
+            $srch->addCondition('slide_id', 'NOT IN', $excludeRecords);
+        }
+
+        $collectionId = FatApp::getPostedData('collection_id', FatUtility::VAR_INT, 0);
+        $alreadyAdded = Collections::getRecords($collectionId);
+        if (!empty($alreadyAdded) && 0 < count($alreadyAdded)) {
+            $srch->addCondition('slide_id', 'NOT IN', array_keys($alreadyAdded));
+        }
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 :  FatUtility::int($post['page']);
+        $srch->setPageNumber($page);
+        $srch->setPageSize($pagesize);
+        $rs = $srch->getResultSet();
+        $db = FatApp::getDb();
+        $posts = $db->fetchAll($rs, 'slide_id');
+        $json = array(
+            'pageCount' => $srch->pages(),
+            'results' => []
+        );
+        foreach ($posts as $key => $post) {
+            $json['results'][] = array(
+                'id' => $key,
+                'text' => strip_tags(html_entity_decode($post['slide_title'], ENT_QUOTES, 'UTF-8'))
+            );
+        }
+        die(json_encode($json));
+    }
+
     /**
      * Undocumented function
      *

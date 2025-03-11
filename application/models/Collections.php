@@ -986,6 +986,35 @@ class Collections extends MyAppModel
         return (array) FatApp::getDb()->fetchAllAssoc($rs);
     }
 
+    // this function will be used if clinet will require multiple hero slider.
+    /**
+     * getSlides
+     *
+     * @param  int $collectionId
+     * @param  int $langId
+     * @return array
+     */
+    // public static function getSlides(int $collectionId, int $langId): array
+    // {
+    //     if (!$collectionId || !$langId) {
+    //         trigger_error(Labels::getLabel("ERR_ARGUMENTS_NOT_SPECIFIED.", $langId), E_USER_ERROR);
+    //         return false;
+    //     }
+
+    //     $srch = new SearchBase(static::DB_TBL_COLLECTION_TO_RECORDS);
+    //     $srch->doNotLimitRecords();
+    //     $srch->doNotCalculateRecords();
+    //     $srch->addCondition(static::DB_TBL_COLLECTION_TO_RECORDS_PREFIX . 'collection_id', '=', $collectionId);
+
+    //     $srch->joinTable(Slides::DB_TBL, 'INNER JOIN', Slides::DB_TBL_PREFIX . 'id = ' . static::DB_TBL_COLLECTION_TO_RECORDS_PREFIX . 'record_id');
+
+    //     $srch->joinTable(Slides::DB_TBL_LANG, 'LEFT JOIN', 'lang.slidelang_slide_id = ' . Slides::DB_TBL_PREFIX . 'id AND slidelang_lang_id = ' . $langId, 'lang');
+    //     $srch->addMultipleFields(array('slide_id as id', 'IFNULL(slide_title, slide_identifier) as text'));
+    //     $srch->addOrder('ctr_display_order', 'ASC');
+    //     $rs = $srch->getResultSet();
+    //     return (array) FatApp::getDb()->fetchAllAssoc($rs);
+    // }
+
     /**
      * saveLangData
      *
