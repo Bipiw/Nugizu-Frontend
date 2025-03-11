@@ -119,6 +119,37 @@
         }).on('add', addTagData).on('input', getTagsAutoComplete).on('focus', getTagsAutoComplete);
     };
 
+    setupUrl = function (frm) {
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        var data = fcom.frmData(frm);
+        $("." + $.ykmodal.element + ' .submitBtnJs').attr('disabled', 'disabled');
+        fcom.ajax(fcom.makeUrl('CustomProducts', 'setupUrl'), data, function (t) {
+            $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading').removeAttr('disabled');
+            fcom.removeLoader();
+            if (0 == t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return;
+            }
+
+            if ('undefined' != typeof t.msg) {
+                fcom.displaySuccessMessage(t.msg);
+            }
+            imageForm();
+            productDefaultImages();
+        }, { fOutMode: 'json' });
+    };
+
+    $(document).on('change', '#prod_upload_type', function () {
+        if ($(this).val() == 2) {
+            // $('.upload__files').parent().parent().addClass('hide');
+            $('.form-edit-foot').removeClass('hide');
+        } else {
+            // $('.upload__files').parent().parent().removeClass('hide');
+            $('.form-edit-foot').addClass('hide');
+        }
+    });
+
     addSpecification = function () {
         let appendEle = $('#specificationsListJs');
 

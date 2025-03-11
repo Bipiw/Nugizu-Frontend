@@ -195,6 +195,34 @@ var advanceMedia = false; /* open via advance media*/
         return validate;
     };
 
+    setupUrl = function (frm, callback = '') {
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        var data = fcom.frmData(frm);
+        $("." + $.ykmodal.element + ' .submitBtnJs').attr('disabled', 'disabled');
+        fcom.ajax(fcom.makeUrl('Products', 'setupUrl'), data, function (t) {
+            $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading').removeAttr('disabled');
+            fcom.removeLoader();
+            if (0 == t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return;
+            }
+            if ('undefined' != typeof t.msg) {
+                fcom.displaySuccessMessage(t.msg);
+            }
+            imageForm();
+            productDefaultImages();
+        }, { fOutMode: 'json' });
+    };
+
+    $(document).on('change', '#prod_upload_type', function () {
+        if ($(this).val() == 1) {
+            $('.form-edit-foot').addClass('hidden');
+        } else {
+            $('.form-edit-foot').removeClass('hidden');
+        }
+    });
+
     prodSpecifications = function() {
         var recordId = getCurrentFrmRecordId();
         var langId = $("#addProductfrm [name='lang_id']").val();

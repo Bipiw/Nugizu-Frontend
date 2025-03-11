@@ -487,7 +487,8 @@ class TestimonialsController extends ListingBaseController
         if (!empty($alreadyAdded) && 0 < count($alreadyAdded)) {
             $srch->addCondition('testimonial_id', 'NOT IN', array_keys($alreadyAdded));
         }
-
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 :  FatUtility::int($post['page']);
+        $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
         $rs = $srch->getResultSet();
         $db = FatApp::getDb();

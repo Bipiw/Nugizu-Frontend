@@ -2312,6 +2312,8 @@ END,   special_price_found ) as special_price_found'
             afile_name,
             afile_attribute_title,
             afile_attribute_alt,
+            afile_url,
+            afile_url_type,
             afile_aspect_ratio,
             afile_display_order,
             afile_updated_at
@@ -2327,6 +2329,8 @@ END,   special_price_found ) as special_price_found'
             afile_attribute_title,
             afile_attribute_alt,
             afile_aspect_ratio,
+            afile_url,
+            afile_url_type,
             afile_display_order,
             afile_updated_at
         FROM

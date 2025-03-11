@@ -611,6 +611,8 @@ class ShopsController extends ListingBaseController
         if (!empty($excludeRecords) && is_array($excludeRecords)) {
             $srch->addCondition('shop_id', 'NOT IN', $excludeRecords);
         }
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 :  FatUtility::int($post['page']);
+        $srch->setPageNumber($page);
         $srch->setPageSize(FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10));
         $srch->addMultipleFields(array('shop_id', 'IFNULL(shop_name,shop_identifier) as shop_name'));
 

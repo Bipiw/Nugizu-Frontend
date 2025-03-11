@@ -326,11 +326,7 @@ trait CatalogProduct
     private function getImageFrm()
     {
         $frm = new Form('imageFrm');
-        if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-            $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FILE_TYPE', $this->siteLangId), 'option_id', [], '', array(), Labels::getLabel('FRM_FOR_ALL_OPTIONS', $this->siteLangId));
-        } else {
-            $frm->addHiddenField('', 'option_id', 0);
-        }
+        $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FOR_OPTIONS', $this->siteLangId), 'option_id', [], '', array(), Labels::getLabel('FRM_FOR_ALL_OPTIONS', $this->siteLangId));
         $languagesAssocArr = Language::getAllNames();
         if (count($languagesAssocArr) > 1) {
             $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', array(0 => Labels::getLabel('LBL_All_Languages', $this->siteLangId)) + $languagesAssocArr, '', array(), '');
@@ -338,13 +334,35 @@ trait CatalogProduct
             $langId = array_key_first($languagesAssocArr);
             $frm->addHiddenField('', 'lang_id', $langId);
         }
+        $uploadType = $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FILE_TYPE', $this->siteLangId), 'prod_upload_type', AttachedFile::getAttachmentTypeArr($this->siteLangId), '', ['class' => 'fieldsVisibilityJs', 'id' => 'prod_upload_type'], '');
+
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId), 'prod_youtube_url');
+        $fld->requirements()->setRequired();
+
+        $youtubeLink = new FormFieldRequirement('prod_youtube_url', Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId));
+        $youtubeLink->setRequired(false);
+        $reqYoutubeLink = new FormFieldRequirement('prod_youtube_url', Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId));
+        $reqYoutubeLink->setRequired(true);
+
         $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
+        $prodImg = new FormFieldRequirement('prod_image', Labels::getLabel('FRM_UPLOAD', $this->siteLangId));
+        $prodImg->setRequired(false);
+        $reqProdImg = new FormFieldRequirement('prod_image', Labels::getLabel('FRM_UPLOAD', $this->siteLangId));
+        $reqProdImg->setRequired(true);
+
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_PRODUCT_IMAGE, 'eq', 'prod_image', $reqProdImg);
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_PRODUCT_IMAGE, 'eq', 'prod_youtube_url', $youtubeLink);
+
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK, 'eq', 'prod_youtube_url', $reqYoutubeLink);
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK, 'eq', 'prod_image', $prodImg);
+
         $frm->addHtml('', 'images', '');
         $imgDimension = ImageDimension::getProductImageData(ImageDimension::VIEW_ORIGINAL);
         $frm->addHiddenField('', 'min_width', $imgDimension[ImageDimension::WIDTH]);
         $frm->addHiddenField('', 'min_height', $imgDimension[ImageDimension::HEIGHT]);
         $frm->addHiddenField('', 'record_id');
         $frm->addHiddenField('', 'file_type');
+        $frm->addHiddenField('', 'is_clone');
 
         return $frm;
     }
@@ -490,5 +508,50 @@ trait CatalogProduct
                 FatUtility::dieJsonError(Labels::getLabel("ERE_CANT_UPLOAD_MORE_THAN_ALLOWED_IMAGES", $this->siteLangId));
             }
         }
+    }
+
+    public function setupUrl()
+    {
+        $this->checkEditPrivilege();
+        $frm = $this->getImageFrm();
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        if (empty($post)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
+        $uploadType = $post['prod_upload_type'];
+
+        if (AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $uploadType) {
+            if (empty($post['prod_youtube_url'])) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST_OR_YOUTUBE_LINK_EMPTY', $this->siteLangId), true);
+            }
+            $url = $post['prod_youtube_url'];
+        }
+        $urlArr = array_slice(explode(',', $url), 0, 2, true);
+        $productId = (int)Product::getAttributesById($post['record_id'], 'product_id');
+
+        $val = [
+            'afile_type' => $post['file_type'],
+            'afile_record_id' => $post['record_id'],
+            'afile_lang_id' => $post['lang_id'],
+            'afile_record_subid' => FatApp::getPostedData('option_id', FatUtility::VAR_INT, 0),
+            'afile_unique' => applicationConstants::NO,
+            'afile_screen' => applicationConstants::NO,
+            'afile_display_order' => applicationConstants::NO,
+        ];
+
+        foreach ($urlArr as $key => $value) {
+            $value = str_replace(' ', '', $value);
+            $code = UrlHelper::parseYoutubeUrl($value);
+            $videoThumbImg = !empty($code) ? 'https://img.youtube.com/vi/' . $code . '/hqdefault.jpg' : '';
+            $val['afile_url'] = $code;
+            $val['afile_url_type'] = $uploadType;
+            if (empty(AttachedFile::getImageName($videoThumbImg, $val, (1 > $productId)))) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_IMAGE_OR_INVALID_URL', $this->siteLangId), true);
+            }
+        }
+
+        $this->set("msg", Labels::getLabel('MSG_URL_ADDED_SUCCESSFULLY', $this->siteLangId));
+        $this->_template->render(false, false, 'json-success.php');
     }
 }

@@ -814,7 +814,7 @@ class HomeController extends MyAppController
             switch ($collection['collection_type']) {
                 case Collections::COLLECTION_TYPE_HERO_SLIDES:
                     $collections[$ind] = $collection;
-                    $slides = $this->getSlides();
+                    $slides = $this->getSlides(1);
                     if (true === MOBILE_APP_API_CALL) {
                         $appScreenType = CommonHelper::getAppScreenType();
                         $resType = $appScreenType == applicationConstants::SCREEN_IPAD ? ImageDimension::VIEW_TABLET : ImageDimension::VIEW_MOBILE;
@@ -1519,7 +1519,6 @@ class HomeController extends MyAppController
             }
             $i++;
         }
-
         if ($collectionCache) {
             return unserialize($collectionCache);
         }
@@ -1541,6 +1540,9 @@ class HomeController extends MyAppController
         $srchSlide->addSkipExpiredPromotionAndSlideCondition();
         $srchSlide->joinBudget();
         $srchSlide->joinAttachedFile();
+        // if ($collectionId > 0) {
+        //     $srchSlide->joincollectionslide($collectionId);
+        // }
         $srchSlide->addMultipleFields(array('slide_id', 'slide_record_id', 'slide_type', 'IFNULL(promotion_name, promotion_identifier) as promotion_name,IFNULL(slide_title, slide_identifier) as slide_title', 'slide_target', 'slide_url', 'promotion_id', 'daily_cost', 'weekly_cost', 'monthly_cost', 'total_cost', 'slide_img_updated_on'));
 
         if ($recordLimit == 1) {
