@@ -412,6 +412,7 @@ $(document).ready(function () {
         data += '&keyword=' + keyword;
         fcom.updateWithAjax(fcom.makeUrl('Products', 'generateImage', []), data, function (t) {
             productImages(t.recordId, t.fileType, t.optionId, t.langId);
+            productDefaultImages();
         });
         return;
     };

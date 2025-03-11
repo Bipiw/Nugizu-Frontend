@@ -1153,6 +1153,8 @@ class AttachedFile extends MyAppModel
                 $path .= self::FILETYPE_BLOG_POST_IMAGE_PATH;
                 break;
             case self::FILETYPE_PRODUCT_IMAGE_TEMP:
+            case self::FILETYPE_CUSTOM_PRODUCT_IMAGE:
+            case self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP:
                 $path .= self::FILETYPE_PRODUCT_IMAGE_PATH;
                 break;
         }
@@ -1207,7 +1209,7 @@ class AttachedFile extends MyAppModel
             );
         }
 
-        if ($fileType != self::FILETYPE_PRODUCT_IMAGE) {
+        if ($fileType == AttachedFile::FILETYPE_PRODUCT_IMAGE_TEMP || $fileType == AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP) {
             $db->insertFromArray(static::DB_TBL_TEMP, $data);
         } else {
             $db->insertFromArray(static::DB_TBL, $data);
