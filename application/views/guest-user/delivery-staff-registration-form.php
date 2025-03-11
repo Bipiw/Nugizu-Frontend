@@ -1,23 +1,30 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 $logoUrl = UrlHelper::generateUrl();
+$imgDataType = '';
+$logoWidth = '';
 $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_FRONT_LOGO, 0, 0, $siteLangId, false);
-$aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
 $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-$siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
+    $siteLogo = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']) . $uploadedTime;
+    $imgDataType = 'data-type="svg"';
+    $logoWidth = 'width="120"';
+} else {
+    $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
+    $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+}
 
 $distanceShippingModule = FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0);
-
 $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE'));
 ?>
 
-<div id="body" class="main">
+<div id="body" class="main enter-page">
     <section class="section">
         <div class="container">
             <div class="delivery-staff-registration">
                 <div class="delivery-staff-registration-head">
                     <a class="logo" href="<?php echo $logoUrl; ?>">
                         <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?>
-                                data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                            data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
                             src="<?php echo $siteLogo; ?>"
                             alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
                             title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
@@ -61,7 +68,7 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                         var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
                                         initMap(lat, lng);
                                     }
-                                    $(window).on('load', function () {
+                                    $(window).on('load', function() {
                                         if ('' == $('#map').html()) {
                                             loadMap();
                                         }
