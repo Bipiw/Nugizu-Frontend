@@ -21,6 +21,12 @@ if(null != $fld){
 $fld = $frm->getField('lang_id');
 $fld->addFieldTagAttribute('id', "image_lang_id");
 
+$fld = $frm->getField('input_keyword');
+if (null != $fld) {
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
 
 $fld = $frm->getField('record_id');
 $fld->addFieldTagAttribute('id', "image_record_id");

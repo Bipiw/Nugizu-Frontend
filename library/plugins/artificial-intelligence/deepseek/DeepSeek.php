@@ -155,6 +155,28 @@ class DeepSeek extends ArtificialIntelligenceBase
             curl_close($ch);
             return false;
         } else {
+            /* $response =  
+            '{
+                "id": "chatcmpl-12345",
+                "object": "chat.completion",
+                "created": 1698765432,
+                "model": "deepseek-v3",
+                "choices": [
+                    {
+                    "index": 0,
+                    "message": {
+                        "role": "assistant",
+                        "content": "{\n  \"description\": \"Shop the AELOMART Mens T Shirt in Green (Amt250105-P_Green). Perfect for casual wear, this stylish and comfortable t-shirt is designed for men who value quality and fashion.\"\n}"
+                    },
+                    "finish_reason": "stop"
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 50,
+                    "completion_tokens": 60,
+                    "total_tokens": 110
+                }
+            }'; */
             // Decode the JSON response and handle accordingly
             $data = json_decode($response, true);
 

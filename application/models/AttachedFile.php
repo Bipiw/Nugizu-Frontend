@@ -1181,6 +1181,8 @@ class AttachedFile extends MyAppModel
                 $path .= self::FILETYPE_BLOG_POST_IMAGE_PATH;
                 break;
             case self::FILETYPE_PRODUCT_IMAGE_TEMP:
+            case self::FILETYPE_CUSTOM_PRODUCT_IMAGE:
+            case self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP:
                 $path .= self::FILETYPE_PRODUCT_IMAGE_PATH;
                 break;
         }
@@ -1226,7 +1228,8 @@ class AttachedFile extends MyAppModel
             'afile_url_type' => $arr['afile_url_type'] ?? 0
         );
 
-        $tableName = ($tempImage || $fileType != self::FILETYPE_PRODUCT_IMAGE) ? static::DB_TBL_TEMP : static::DB_TBL;
+        $tempUpdateArr = [self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP,AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP];
+        $tableName = ($tempImage || in_array($fileType, $tempUpdateArr)) ? static::DB_TBL_TEMP : static::DB_TBL;
         $db = FatApp::getDb();
         if ($arr['afile_unique'] == applicationConstants::YES) {
             $db->deleteRecords(
