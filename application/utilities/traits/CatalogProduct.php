@@ -425,20 +425,6 @@ trait CatalogProduct
             $frm->addHiddenField('', 'lang_id', $langId);
         }
 
-        $pluginObj = new Plugin();
-        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
-
-        if ($pluginId) {
-            $frm->addCheckBox(Labels::getLabel('FRM_REMOVE_IMAGE_BACKGROUND', $this->siteLangId), 'remove_bg', applicationConstants::YES, array(), false, 0);
-        }
-
-        $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
-
-        if ($pluginId) {
-            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
-            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
-            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
-        }
         $uploadType = $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FILE_TYPE', $this->siteLangId), 'prod_upload_type', AttachedFile::getAttachmentTypeArr($this->siteLangId), '', ['class' => 'fieldsVisibilityJs', 'id' => 'prod_upload_type'], '');
 
         $fld = $frm->addTextBox(Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId), 'prod_youtube_url');
@@ -460,6 +446,19 @@ trait CatalogProduct
 
         $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK, 'eq', 'prod_youtube_url', $reqYoutubeLink);
         $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK, 'eq', 'prod_image', $prodImg);
+
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
+
+        /* if ($pluginId) {
+            $frm->addCheckBox(Labels::getLabel('FRM_REMOVE_IMAGE_BACKGROUND', $this->siteLangId), 'remove_bg', applicationConstants::YES, array(), false, 0);
+        } */
+
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+        }
 
         $frm->addHtml('', 'images', '');
         $imgDimension = ImageDimension::getProductImageData(ImageDimension::VIEW_ORIGINAL);
