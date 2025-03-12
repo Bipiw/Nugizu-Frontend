@@ -136,8 +136,8 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                         </h5>
                         <div class="action">
                             <?php if (count($orders) > 0) { ?>
-                            <a href="<?php echo UrlHelper::generateUrl('buyer', 'orders'); ?>"
-                                class="link"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
+                                <a href="<?php echo UrlHelper::generateUrl('buyer', 'orders'); ?>"
+                                    class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
                             <?php } ?>
                         </div>
                     </div>
@@ -162,81 +162,82 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                     <?php if (count($orders) > 0) {
                                         $canCancelOrder = true;
                                         $canReturnRefund = true;
-                                       
+
                                         foreach ($orders as $orderId => $row) {
                                             $orderDetailUrl = UrlHelper::generateUrl('Buyer', 'viewOrder', array($row['order_id'], $row['op_id']));
-                                            $canReturnRefund = (in_array($row["op_status_id"], (array)Orders::getBuyerAllowedOrderReturnStatuses($row['op_product_type'])));
+                                            $canReturnRefund = (in_array($row["op_status_id"], (array) Orders::getBuyerAllowedOrderReturnStatuses($row['op_product_type'])));
                                             if ($row['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
-                                                $canCancelOrder = (in_array($row["op_status_id"], (array)Orders::getBuyerAllowedOrderCancellationStatuses(true)));                                                
+                                                $canCancelOrder = (in_array($row["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses(true)));
                                             } else {
-                                                $canCancelOrder = (in_array($row["op_status_id"], (array)Orders::getBuyerAllowedOrderCancellationStatuses()));                                                         
+                                                $canCancelOrder = (in_array($row["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses()));
                                                 $datediff = time() - strtotime($row['order_date_added']);
                                                 $daysSpent = $datediff / (60 * 60 * 24);
-                                                $returnAge = $row['op_selprod_return_age'];  
-                                                $canReturnRefund =  $canReturnRefund && $returnAge > $daysSpent;
+                                                $returnAge = $row['op_selprod_return_age'];
+                                                $canReturnRefund = $canReturnRefund && $returnAge > $daysSpent;
                                                 $canCancelOrder = $canCancelOrder && $row['op_selprod_cancellation_age'] > $daysSpent;
-                                            
+
                                             }
                                             $isValidForReview = false;
                                             if (in_array($row["op_status_id"], SelProdReview::getBuyerAllowedOrderReviewStatuses())) {
                                                 $isValidForReview = true;
                                             }
                                             $canSubmitFeedback = Orders::canSubmitFeedback($row['order_user_id'], $row['order_id'], $row['op_selprod_id']); ?>
-                                    <tr>
-                                        <td>
-                                            <?php
+                                            <tr>
+                                                <td>
+                                                    <?php
                                                     echo $this->includeTemplate('_partial/product/product-info-html.php', ['order' => $row, 'siteLangId' => $siteLangId, 'showDate' => true], false, true); ?>
-                                        </td>
-                                        <td>
-                                            <?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($row)); ?>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="badge badge-inline <?php echo $classArr[$row['orderstatus_color_class']]; ?>">
-                                                <?php echo $row['orderstatus_name']; ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <ul class="actions">
-                                                <li><a title="<?php echo Labels::getLabel('LBL_View_Order', $siteLangId); ?>"
-                                                        href="<?php echo $orderDetailUrl; ?>"><svg class="svg"
-                                                            width="18" height="18">
-                                                            <use
-                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#view">
-                                                            </use>
-                                                        </svg></a></li>
-                                                <?php if ($canCancelOrder) { ?> <li><a
-                                                        href="<?php echo UrlHelper::generateUrl('buyer', 'orderCancellationRequest', array($row['op_id'])); ?>"
-                                                        title="<?php echo Labels::getLabel('LBL_Cancel_Order', $siteLangId); ?>"><svg
-                                                            class="svg btn-icon-start" width="18" height="18">
-                                                            <use
-                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#close">
-                                                            </use>
-                                                        </svg></a></li> <?php } ?>
-                                                <?php if ($canSubmitFeedback && $isValidForReview) { ?> <li><a
-                                                        href="<?php echo UrlHelper::generateUrl('Buyer', 'orderFeedback', array($row['op_id'])); ?>"
-                                                        title="<?php echo Labels::getLabel('LBL_Feedback', $siteLangId); ?>">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#comment">
-                                                            </use>
-                                                        </svg></a>
-                                                </li> <?php } ?> <?php if ($canReturnRefund) { ?> <li><a
-                                                        href="<?php echo UrlHelper::generateUrl('Buyer', 'orderReturnRequest', array($row['op_id'])); ?>"
-                                                        title="<?php echo Labels::getLabel('LBL_Refund', $siteLangId); ?>"><svg
-                                                            class="svg btn-icon-start" width="18" height="18">
-                                                            <use
-                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#order-return">
-                                                            </use>
-                                                        </svg></a></li> <?php } ?>
-                                            </ul>
-                                        </td>
-                                    </tr> <?php }
-                                            } else { ?> <tr>
-                                        <td colspan="4">
-                                            <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
-                                        </td>
-                                    </tr> <?php } ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($row)); ?>
+                                                </td>
+                                                <td>
+                                                    <span
+                                                        class="badge badge-inline <?php echo $classArr[$row['orderstatus_color_class']]; ?>">
+                                                        <?php echo $row['orderstatus_name']; ?>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <ul class="actions">
+                                                        <li><a title="<?php echo Labels::getLabel('LBL_View_Order', $siteLangId); ?>"
+                                                                href="<?php echo $orderDetailUrl; ?>"><svg class="svg"
+                                                                    width="18" height="18">
+                                                                    <use
+                                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#view">
+                                                                    </use>
+                                                                </svg></a></li>
+                                                        <?php if ($canCancelOrder) { ?>
+                                                            <li><a href="<?php echo UrlHelper::generateUrl('buyer', 'orderCancellationRequest', array($row['op_id'])); ?>"
+                                                                    title="<?php echo Labels::getLabel('LBL_Cancel_Order', $siteLangId); ?>"><svg
+                                                                        class="svg btn-icon-start" width="18" height="18">
+                                                                        <use
+                                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#close">
+                                                                        </use>
+                                                                    </svg></a></li> <?php } ?>
+                                                        <?php if ($canSubmitFeedback && $isValidForReview) { ?>
+                                                            <li><a href="<?php echo UrlHelper::generateUrl('Buyer', 'orderFeedback', array($row['op_id'])); ?>"
+                                                                    title="<?php echo Labels::getLabel('LBL_Feedback', $siteLangId); ?>">
+                                                                    <svg class="svg" width="18" height="18">
+                                                                        <use
+                                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#comment">
+                                                                        </use>
+                                                                    </svg></a>
+                                                            </li> <?php } ?>         <?php if ($canReturnRefund) { ?>
+                                                            <li><a href="<?php echo UrlHelper::generateUrl('Buyer', 'orderReturnRequest', array($row['op_id'])); ?>"
+                                                                    title="<?php echo Labels::getLabel('LBL_Refund', $siteLangId); ?>"><svg
+                                                                        class="svg btn-icon-start" width="18" height="18">
+                                                                        <use
+                                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#order-return">
+                                                                        </use>
+                                                                    </svg></a></li> <?php } ?>
+                                                    </ul>
+                                                </td>
+                                            </tr> <?php }
+                                    } else { ?>
+                                        <tr>
+                                            <td colspan="4">
+                                                <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
+                                            </td>
+                                        </tr> <?php } ?>
                                 </tbody>
 
                             </table>
@@ -250,8 +251,8 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                         <h5 class="card-title "><?php echo Labels::getLabel('LBL_Latest_Offers', $siteLangId); ?>
                         </h5>
                         <div class="action"> <?php if (count($offers) > 0) { ?> <a
-                                href="<?php echo UrlHelper::generateUrl('buyer', 'offers'); ?>"
-                                class="link"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
+                                    href="<?php echo UrlHelper::generateUrl('buyer', 'offers'); ?>"
+                                    class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
                             <?php } ?> </div>
                     </div>
                     <div class="card-table">
@@ -263,9 +264,11 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                             <?php echo Labels::getLabel('LBL_Offer_Particulars', $siteLangId); ?>
                                         </th>
                                         <th width="20%">
-                                            <?php echo Labels::getLabel('LBL_Expires_On', $siteLangId); ?></th>
+                                            <?php echo Labels::getLabel('LBL_Expires_On', $siteLangId); ?>
+                                        </th>
                                         <th width="20%">
-                                            <?php echo Labels::getLabel('LBL_Min_order', $siteLangId); ?></th>
+                                            <?php echo Labels::getLabel('LBL_Min_order', $siteLangId); ?>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -275,36 +278,38 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                             $discountValue = ($row['coupon_discount_in_percent'] == applicationConstants::PERCENTAGE) ? $row['coupon_discount_value'] . ' %' : CommonHelper::displayMoneyFormat($row['coupon_discount_value']);
                                             $title = ($row['coupon_title'] == '') ? $row['coupon_identifier'] : $row['coupon_title'];
                                             $uploadedTime = AttachedFile::setTimeParam($row['coupon_updated_on']);
-                                            $imgUrl =  UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'coupon', array($row['coupon_id'], $siteLangId, ImageDimension::VIEW_NORMAL), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                            $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'coupon', array($row['coupon_id'], $siteLangId, ImageDimension::VIEW_NORMAL), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                                             $imageCouponDimensions = ImageDimension::getData(ImageDimension::TYPE_COUPON, ImageDimension::VIEW_NORMAL);
 
-                                    ?>
-                                    <tr>
-                                        <td>
-                                            <figure class="product-profile__pic"><img src="<?php echo $imgUrl; ?>"
-                                                    data-aspect-ratio="<?php echo $imageCouponDimensions[ImageDimension::VIEW_NORMAL]['aspectRatio']; ?>"
-                                                    alt="<?php echo $title; ?>">
-                                            </figure>
-                                        </td>
-                                        <td>
-                                            <div class="product-profile__description">
-                                                <div class="product-profile__title"><?php echo $discountValue; ?>
-                                                    <?php echo Labels::getLabel('LBL_OFF', $siteLangId); ?></div>
-                                                <div class="product-profile__title">
-                                                    <?php echo ($row['coupon_title'] == '') ? $row['coupon_identifier'] : $row['coupon_title']; ?>
-                                                </div>
-                                                <span class="coupon-code"><?php echo $row['coupon_code']; ?></span>
-                                            </div>
-                                        </td>
-                                        <td><?php echo FatDate::format($row['coupon_end_date']); ?></td>
-                                        <td> <?php echo CommonHelper::displayMoneyFormat($row['coupon_min_order_value']); ?>
-                                        </td>
-                                    </tr> <?php }
-                                            } else { ?> <tr>
-                                        <td colspan="4">
-                                            <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
-                                        </td>
-                                    </tr> <?php } ?>
+                                            ?>
+                                            <tr>
+                                                <td>
+                                                    <figure class="product-profile__pic"><img src="<?php echo $imgUrl; ?>"
+                                                            data-aspect-ratio="<?php echo $imageCouponDimensions[ImageDimension::VIEW_NORMAL]['aspectRatio']; ?>"
+                                                            alt="<?php echo $title; ?>">
+                                                    </figure>
+                                                </td>
+                                                <td>
+                                                    <div class="product-profile__description">
+                                                        <div class="product-profile__title"><?php echo $discountValue; ?>
+                                                            <?php echo Labels::getLabel('LBL_OFF', $siteLangId); ?>
+                                                        </div>
+                                                        <div class="product-profile__title">
+                                                            <?php echo ($row['coupon_title'] == '') ? $row['coupon_identifier'] : $row['coupon_title']; ?>
+                                                        </div>
+                                                        <span class="coupon-code"><?php echo $row['coupon_code']; ?></span>
+                                                    </div>
+                                                </td>
+                                                <td><?php echo FatDate::format($row['coupon_end_date']); ?></td>
+                                                <td> <?php echo CommonHelper::displayMoneyFormat($row['coupon_min_order_value']); ?>
+                                                </td>
+                                            </tr> <?php }
+                                    } else { ?>
+                                        <tr>
+                                            <td colspan="4">
+                                                <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
+                                            </td>
+                                        </tr> <?php } ?>
                                 </tbody>
 
                             </table>
@@ -320,10 +325,11 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                 <div class="card">
                     <div class="card-head border-0">
                         <h5 class="card-title "><?php echo Labels::getLabel('LBL_Return_requests', $siteLangId); ?>
-                        </h5> <?php if (count($returnRequests) > 0) { ?> <div class="action">
-                            <a href="<?php echo UrlHelper::generateUrl('buyer', 'orderReturnRequests'); ?>"
-                                class="link"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
-                        </div> <?php } ?>
+                        </h5> <?php if (count($returnRequests) > 0) { ?>
+                            <div class="action">
+                                <a href="<?php echo UrlHelper::generateUrl('buyer', 'orderReturnRequests'); ?>"
+                                    class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
+                            </div> <?php } ?>
                     </div>
                     <div class="card-table">
                         <div class="js-scrollable table-wrap table-responsive">
@@ -352,57 +358,60 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                                 if (Product::verifyProductIsValid($row['op_selprod_id']) == true) {
                                                     $prodOrBatchUrl = UrlHelper::generateUrl('Products', 'view', array($row['op_selprod_id']), CONF_WEBROOT_FRONTEND);
                                                 }
-                                            } ?> <tr>
-                                        <td>
-                                            <div class="product-profile__description">
-                                                <div class="request__date">
-                                                    <?php echo FatDate::format($row['orrequest_date']); ?></div>
-                                                <div class="product-profile__title">
-                                                    <a title="<?php echo Labels::getLabel('LBL_Invoice_number', $siteLangId); ?>"
-                                                        href="<?php echo UrlHelper::generateUrl('Buyer', 'viewOrder', array($row['order_id'], $row['op_id'])); ?>"
-                                                        href="<?php echo $orderDetailUrl; ?>"><?php echo $row['op_invoice_number']; ?></a>
-                                                </div>
-                                                <div class="product-profile__sub_title">
-                                                    <?php if ($row['op_selprod_title'] != '') { ?> <a
-                                                        title="<?php echo $row['op_selprod_title']; ?>"
-                                                        href="<?php echo $prodOrBatchUrl; ?>">
-                                                        <?php echo $row['op_selprod_title']; ?>
-                                                    </a> <?php } else { ?> <a
-                                                        title="<?php echo $row['op_product_name']; ?>"
-                                                        href="<?php echo $prodOrBatchUrl; ?>">
-                                                        <?php echo $row['op_product_name']; ?> </a> <?php } ?>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="request__qty"> <?php echo $row['orrequest_qty']; ?> </div>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="badge badge-inline <?php echo $OrderRetReqStatusClassArr[$row['orrequest_status']]; ?>">
-                                                <?php echo $OrderReturnRequestStatusArr[$row['orrequest_status']]; ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <ul class="actions">
-                                                <li>
-                                                    <a title="<?php echo Labels::getLabel('LBL_View_Request', $siteLangId); ?>"
-                                                        href="<?php echo UrlHelper::generateUrl('Buyer', 'ViewOrderReturnRequest', array($row['orrequest_id'])); ?>">
-                                                        <svg class="svg" width="18" height="18">
-                                                            <use
-                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#view">
-                                                            </use>
-                                                        </svg>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </td>
-                                    </tr> <?php }
-                                            } else { ?> <tr>
-                                        <td colspan="4">
-                                            <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
-                                        </td>
-                                    </tr> <?php } ?>
+                                            } ?>
+                                            <tr>
+                                                <td>
+                                                    <div class="product-profile__description">
+                                                        <div class="request__date">
+                                                            <?php echo FatDate::format($row['orrequest_date']); ?>
+                                                        </div>
+                                                        <div class="product-profile__title">
+                                                            <a title="<?php echo Labels::getLabel('LBL_Invoice_number', $siteLangId); ?>"
+                                                                href="<?php echo UrlHelper::generateUrl('Buyer', 'viewOrder', array($row['order_id'], $row['op_id'])); ?>"
+                                                                href="<?php echo $orderDetailUrl; ?>"><?php echo $row['op_invoice_number']; ?></a>
+                                                        </div>
+                                                        <div class="product-profile__sub_title">
+                                                            <?php if ($row['op_selprod_title'] != '') { ?> <a
+                                                                    title="<?php echo $row['op_selprod_title']; ?>"
+                                                                    href="<?php echo $prodOrBatchUrl; ?>">
+                                                                    <?php echo $row['op_selprod_title']; ?>
+                                                                </a> <?php } else { ?> <a
+                                                                    title="<?php echo $row['op_product_name']; ?>"
+                                                                    href="<?php echo $prodOrBatchUrl; ?>">
+                                                                    <?php echo $row['op_product_name']; ?> </a> <?php } ?>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="request__qty"> <?php echo $row['orrequest_qty']; ?> </div>
+                                                </td>
+                                                <td>
+                                                    <span
+                                                        class="badge badge-inline <?php echo $OrderRetReqStatusClassArr[$row['orrequest_status']]; ?>">
+                                                        <?php echo $OrderReturnRequestStatusArr[$row['orrequest_status']]; ?>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <ul class="actions">
+                                                        <li>
+                                                            <a title="<?php echo Labels::getLabel('LBL_View_Request', $siteLangId); ?>"
+                                                                href="<?php echo UrlHelper::generateUrl('Buyer', 'ViewOrderReturnRequest', array($row['orrequest_id'])); ?>">
+                                                                <svg class="svg" width="18" height="18">
+                                                                    <use
+                                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#view">
+                                                                    </use>
+                                                                </svg>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </td>
+                                            </tr> <?php }
+                                    } else { ?>
+                                        <tr>
+                                            <td colspan="4">
+                                                <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
+                                            </td>
+                                        </tr> <?php } ?>
                                 </tbody>
 
                             </table>
@@ -417,11 +426,13 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                 <div class="card">
                     <div class="card-head border-0">
                         <h5 class="card-title">
-                            <?php echo Labels::getLabel('LBL_Cancellation_requests', $siteLangId); ?></h5>
-                        <?php if (count($cancellationRequests) > 0) { ?> <div class="action">
-                            <a href="<?php echo UrlHelper::generateUrl('buyer', 'orderCancellationRequests'); ?>"
-                                class="link"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
-                        </div> <?php } ?>
+                            <?php echo Labels::getLabel('LBL_Cancellation_requests', $siteLangId); ?>
+                        </h5>
+                        <?php if (count($cancellationRequests) > 0) { ?>
+                            <div class="action">
+                                <a href="<?php echo UrlHelper::generateUrl('buyer', 'orderCancellationRequests'); ?>"
+                                    class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
+                            </div> <?php } ?>
                     </div>
                     <div class="card-table">
                         <div class="js-scrollable table-wrap table-responsive">
@@ -448,68 +459,71 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                                 if (Product::verifyProductIsValid($row['op_selprod_id']) == true) {
                                                     $prodOrBatchUrl = UrlHelper::generateUrl('Products', 'view', array($row['op_selprod_id']), CONF_WEBROOT_FRONTEND);
                                                 }
-                                            } ?> <tr>
-                                        <td>
-                                            <div class="product-profile__description">
-                                                <div class="request__date">
-                                                    <?php echo FatDate::format($row['ocrequest_date']); ?></div>
-                                                <div class="product-profile__title">
-                                                    <a title="<?php echo Labels::getLabel('Lbl_Invoice_number', $siteLangId) ?>"
-                                                        href="<?php echo $orderDetailUrl; ?>">
-                                                        <?php echo $row['op_invoice_number']; ?> </a>
-                                                </div>
-                                                <div class="product-profile__sub_title">
-                                                    <?php if ($row['op_selprod_title'] != '') { ?> <a
-                                                        title="<?php echo $row['op_selprod_title']; ?>"
-                                                        href="<?php echo $prodOrBatchUrl; ?>">
-                                                        <?php echo $row['op_selprod_title']; ?>
-                                                    </a> <?php } else { ?> <a
-                                                        title="<?php echo $row['op_product_name']; ?>"
-                                                        href="<?php echo $prodOrBatchUrl; ?>">
-                                                        <?php echo $row['op_product_name']; ?> </a> <?php } ?>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="request__reason">
-                                                <?php echo Labels::getLabel('Lbl_Reason', $siteLangId) ?>:
-                                                <?php echo $row['ocreason_title']; ?>
-                                            </div>
-                                            <div class="request__comments">
-                                                <?php echo Labels::getLabel('Lbl_Comments', $siteLangId) ?>:
-                                                <?php
+                                            } ?>
+                                            <tr>
+                                                <td>
+                                                    <div class="product-profile__description">
+                                                        <div class="request__date">
+                                                            <?php echo FatDate::format($row['ocrequest_date']); ?>
+                                                        </div>
+                                                        <div class="product-profile__title">
+                                                            <a title="<?php echo Labels::getLabel('Lbl_Invoice_number', $siteLangId) ?>"
+                                                                href="<?php echo $orderDetailUrl; ?>">
+                                                                <?php echo $row['op_invoice_number']; ?> </a>
+                                                        </div>
+                                                        <div class="product-profile__sub_title">
+                                                            <?php if ($row['op_selprod_title'] != '') { ?> <a
+                                                                    title="<?php echo $row['op_selprod_title']; ?>"
+                                                                    href="<?php echo $prodOrBatchUrl; ?>">
+                                                                    <?php echo $row['op_selprod_title']; ?>
+                                                                </a> <?php } else { ?> <a
+                                                                    title="<?php echo $row['op_product_name']; ?>"
+                                                                    href="<?php echo $prodOrBatchUrl; ?>">
+                                                                    <?php echo $row['op_product_name']; ?> </a> <?php } ?>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="request__reason">
+                                                        <?php echo Labels::getLabel('Lbl_Reason', $siteLangId) ?>:
+                                                        <?php echo $row['ocreason_title']; ?>
+                                                    </div>
+                                                    <div class="request__comments">
+                                                        <?php echo Labels::getLabel('Lbl_Comments', $siteLangId) ?>:
+                                                        <?php
                                                         $comentDetail = $row['ocrequest_message'];
-                                                        if (strlen((string)$comentDetail) > 25) {
-                                                            echo  $newDetail = strlen((string)$comentDetail) > 25 ? substr($comentDetail, 0, 25) . "..." : $comentDetail;
-                                                        ?>
-                                                <button class="btn btn-view" data-bs-toggle="tooltip"
-                                                    data-placement="top"
-                                                    data-bs-original-title="<?php echo Labels::getLabel('LBL_VIEW_MORE', $siteLangId); ?>"
-                                                    onclick='getCancellationRequestComment(<?php echo $row['ocrequest_id']; ?>)'>
-                                                    <svg class="svg" width="10" height="10">
-                                                        <use
-                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#more">
-                                                        </use>
-                                                    </svg>
-                                                </button>
-                                                <?php } else {
+                                                        if (strlen((string) $comentDetail) > 25) {
+                                                            echo $newDetail = strlen((string) $comentDetail) > 25 ? substr($comentDetail, 0, 25) . "..." : $comentDetail;
+                                                            ?>
+                                                            <button class="btn btn-view" data-bs-toggle="tooltip"
+                                                                data-placement="top"
+                                                                data-bs-original-title="<?php echo Labels::getLabel('LBL_VIEW_MORE', $siteLangId); ?>"
+                                                                onclick='getCancellationRequestComment(<?php echo $row['ocrequest_id']; ?>)'>
+                                                                <svg class="svg" width="10" height="10">
+                                                                    <use
+                                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#more">
+                                                                    </use>
+                                                                </svg>
+                                                            </button>
+                                                        <?php } else {
                                                             echo $row['ocrequest_message'];
                                                         }
                                                         ?>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="badge badge-inline <?php echo $cancelReqStatusClassArr[$row['ocrequest_status']]; ?>">
-                                                <?php echo $OrderCancelRequestStatusArr[$row['ocrequest_status']]; ?>
-                                            </span>
-                                        </td>
-                                    </tr> <?php }
-                                            } else { ?> <tr>
-                                        <td colspan="3">
-                                            <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
-                                        </td>
-                                    </tr> <?php } ?>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span
+                                                        class="badge badge-inline <?php echo $cancelReqStatusClassArr[$row['ocrequest_status']]; ?>">
+                                                        <?php echo $OrderCancelRequestStatusArr[$row['ocrequest_status']]; ?>
+                                                    </span>
+                                                </td>
+                                            </tr> <?php }
+                                    } else { ?>
+                                        <tr>
+                                            <td colspan="3">
+                                                <?php $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
+                                            </td>
+                                        </tr> <?php } ?>
                                 </tbody>
 
                             </table>

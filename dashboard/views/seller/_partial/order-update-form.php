@@ -39,7 +39,7 @@ if ($canEdit && $displayForm && !$print) { ?>
                 $fld->setWrapperAttribute('class', 'trackingUrlBlk--js');
                 $fld->setFieldTagAttribute('class', 'trackingUrlFld--js');
                 if (null != $courierFld) {
-                    $fld->htmlAfterField = '<a href="javascript:void(0)" onclick="courierFld()" class="link"><small>' . Labels::getLabel(
+                    $fld->htmlAfterField = '<a href="javascript:void(0)" onclick="courierFld()" class="link-underline"><small>' . Labels::getLabel(
                         'LBL_OR_SELECT_COURIER_?',
                         $siteLangId
                     ) . '</small></a>';
@@ -50,7 +50,7 @@ if ($canEdit && $displayForm && !$print) { ?>
                 $courierFld->developerTags['col'] = 4;
                 $courierFld->setWrapperAttribute('class', 'courierBlk--js d-none');
                 $courierFld->setFieldTagAttribute('class', 'courierFld--js');
-                $courierFld->htmlAfterField = '<a href="javascript:void(0)" onclick="trackingUrlFld()" class="link"><small>' . Labels::getLabel(
+                $courierFld->htmlAfterField = '<a href="javascript:void(0)" onclick="trackingUrlFld()" class="link-underline"><small>' . Labels::getLabel(
                     'LBL_OR_TRACK_THROUGH_URL_?',
                     $siteLangId
                 ) . '</small></a>';
@@ -132,7 +132,7 @@ if ($canEdit && $displayForm && !$print) { ?>
                             <ul class="actions"><?php echo ($canEdit) ? $downloads : ''; ?></ul>
                         </td>
                     </tr>
-                <?php $sr_no++;
+                    <?php $sr_no++;
                 } ?>
             </tbody>
         </table>
@@ -164,13 +164,15 @@ if ($canEdit && $displayForm && !$print) { ?>
                     <tr>
                         <td><?php echo $sr_no; ?></td>
                         <td>
-                            <div class="text-break"><a target="_blank" href="<?php echo $row['opddl_downloadable_link']; ?>" title="<?php echo Labels::getLabel('LBL_Click_to_download', $siteLangId); ?>"><?php echo $row['opddl_downloadable_link']; ?></a></div>
+                            <div class="text-break"><a target="_blank" href="<?php echo $row['opddl_downloadable_link']; ?>"
+                                    title="<?php echo Labels::getLabel('LBL_Click_to_download', $siteLangId); ?>"><?php echo $row['opddl_downloadable_link']; ?></a>
+                            </div>
                         </td>
                         <td><?php echo $downloadableCount; ?></td>
                         <td><?php echo $row['opddl_downloaded_times']; ?></td>
                         <td><?php echo $expiry; ?></td>
                     </tr>
-                <?php $sr_no++;
+                    <?php $sr_no++;
                 } ?>
             </tbody>
         </table>

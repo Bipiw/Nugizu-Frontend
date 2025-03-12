@@ -431,3 +431,27 @@ $avatar-ratio: 1/1;
     }
   }
 }
+
+@mixin center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin zoom {
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+
+  img {
+    transition: all .4s;
+
+  }
+
+  &:hover {
+    img {
+      transform: scale(1.03);
+    }
+  }
+}
