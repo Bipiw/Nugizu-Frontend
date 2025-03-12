@@ -6,13 +6,20 @@ $langFrm->setFormTagAttribute('class', 'modal-body form form-edit modalFormJs la
 $langFrm->setFormTagAttribute('dir', $formLayout);
 $langFrm->setFormTagAttribute('onsubmit', 'setupLangMetaTag(this, "' . $metaType . '"); return(false);');
 
+$fld = $langFrm->getField('input_keyword');
+if (null != $fld) {
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_META_TAGS', $siteLangId);
+    $onClickAction = 'generateAiMeta(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
+
 $langFld = $langFrm->getField('lang_id');
 $langFld->setfieldTagAttribute('onChange', "editMetaTagLangForm(" . $metaId . ", this.value, '" . $metaType . "', " . $metaTagRecordId . ");");
 $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
 if (!empty($translatorSubscriptionKey) && $lang_id != CommonHelper::getDefaultFormLangId()) {
     $langFld->developerTags['fldWidthValues'] = ['d-flex', '', '', ''];
     $onclick = "editMetaTagLangForm(" . $metaId . ", " . $lang_id . ", '" . $metaType . "', " . $metaTagRecordId . ", 1)";
-    $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="'. $onclick .'" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $siteLangId) . '">
+    $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="' . $onclick . '" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $siteLangId) . '">
                                 <svg class="svg" width="18" height="18">
                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-translate">
                                     </use>
@@ -30,8 +37,8 @@ if ($fld != null) {
 
 $formTitle = Labels::getLabel('LBL_META_TAG_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . 'meta-tags/_partials/form-head.php'); ?>
-    <div class="form-edit-body loaderContainerJs">
-        <?php echo $langFrm->getFormHtml(); ?>
-    </div>
-    <?php require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
+<div class="form-edit-body loaderContainerJs">
+    <?php echo $langFrm->getFormHtml(); ?>
+</div>
+<?php require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 </div> <!-- Close </div> This must be placed. Opening tag is inside form-head.php file. -->
