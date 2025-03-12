@@ -38,38 +38,7 @@ class MetaTagsController extends ListingBaseController
 
     private function getResults($metaType, $page, $sortBy, $sortOrder, $pageSize)
     {
-        switch ($metaType) {
-            case MetaTag::META_GROUP_DEFAULT:
-                $srch = $this->renderTemplateForDefaultMetaTag();
-                break;
-            case MetaTag::META_GROUP_PRODUCT_DETAIL:
-                $srch = $this->renderTemplateForProductDetail();
-                break;
-            case MetaTag::META_GROUP_SHOP_DETAIL:
-                $srch = $this->renderTemplateForShopDetail();
-                break;
-            case MetaTag::META_GROUP_ADVANCED:
-                $srch = $this->renderTemplateForAdvanced();
-                break;
-            case MetaTag::META_GROUP_CMS_PAGE:
-                $srch = $this->renderTemplateForCMSPage();
-                break;
-            case MetaTag::META_GROUP_BRAND_DETAIL:
-                $srch = $this->renderTemplateForBrandDetail();
-                break;
-            case MetaTag::META_GROUP_CATEGORY_DETAIL:
-                $srch = $this->renderTemplateForCategoryDetail();
-                break;
-            case MetaTag::META_GROUP_BLOG_CATEGORY:
-                $srch = $this->renderTemplateForBlogCategory();
-                break;
-            case MetaTag::META_GROUP_BLOG_POST:
-                $srch = $this->renderTemplateForBlogPost();
-                break;
-            default:
-                $srch = $this->renderTemplateForMetaType();
-                break;
-        }
+        $srch = $this->getSearchListingObj($metaType);
 
         if (!array_key_exists($sortOrder, applicationConstants::sortOrder($this->siteLangId))) {
             $sortOrder = applicationConstants::SORT_ASC;
@@ -80,6 +49,64 @@ class MetaTagsController extends ListingBaseController
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);
         return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    private function getSearchListingObj($metaType, $recordId = 0)
+    {
+        switch ($metaType) {
+            case MetaTag::META_GROUP_DEFAULT:
+                $srch = $this->renderTemplateForDefaultMetaTag();
+                break;
+            case MetaTag::META_GROUP_PRODUCT_DETAIL:
+                $srch = $this->renderTemplateForProductDetail();
+                if ($recordId) {
+                    $srch->addCondition('selprod_id', '=', $recordId);
+                }
+                break;
+            case MetaTag::META_GROUP_SHOP_DETAIL:
+                $srch = $this->renderTemplateForShopDetail();
+                if ($recordId) {
+                    $srch->addCondition('shop_id', '=', $recordId);
+                }
+                break;
+            case MetaTag::META_GROUP_ADVANCED:
+                $srch = $this->renderTemplateForAdvanced();
+                break;
+            case MetaTag::META_GROUP_CMS_PAGE:
+                $srch = $this->renderTemplateForCMSPage();
+                if ($recordId) {
+                    $srch->addCondition('cpage_id', '=', $recordId);
+                }
+                break;
+            case MetaTag::META_GROUP_BRAND_DETAIL:
+                $srch = $this->renderTemplateForBrandDetail();
+                if ($recordId) {
+                    $srch->addCondition('brand_id', '=', $recordId);
+                }
+                break;
+            case MetaTag::META_GROUP_CATEGORY_DETAIL:
+                $srch = $this->renderTemplateForCategoryDetail();
+                if ($recordId) {
+                    $srch->addCondition('prodcat_id', '=', $recordId);
+                }
+                break;
+            case MetaTag::META_GROUP_BLOG_CATEGORY:
+                $srch = $this->renderTemplateForBlogCategory();
+                if ($recordId) {
+                    $srch->addCondition('bpcategory_id', '=', $recordId);
+                }
+                break;
+            case MetaTag::META_GROUP_BLOG_POST:
+                $srch = $this->renderTemplateForBlogPost();
+                if ($recordId) {
+                    $srch->addCondition('post_id', '=', $recordId);
+                }
+                break;
+            default:
+                $srch = $this->renderTemplateForMetaType();
+                break;
+        }
+        return $srch;
     }
 
     private function getListingData()
@@ -120,7 +147,7 @@ class MetaTagsController extends ListingBaseController
         $this->action = FatUtility::convertToType($this->tabsArr[$metaType]['action'], FatUtility::VAR_STRING);
 
         $arrListing = $this->getResults($metaType, $page, $sortBy, $sortOrder, $pageSize);
-        
+
         if (empty($arrListing)) {
             switch ($metaType) {
                 case MetaTag::META_GROUP_DEFAULT:
@@ -664,6 +691,67 @@ class MetaTagsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php');
     }
 
+    public function generateContent()
+    {
+        $keyword = FatApp::getPostedData('input_keyword', FatUtility::VAR_STRING, '');
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $post = FatApp::getPostedData();
+        $metaId = $post['meta_id'];
+
+        $metaType = FatApp::getPostedData('meta_type', FatUtility::VAR_STRING, MetaTag::META_GROUP_ADVANCED);
+        $metaType = FatApp::getPostedData('meta_type', FatUtility::VAR_STRING, MetaTag::META_GROUP_ADVANCED);
+        $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, $this->siteLangId);
+        $metaTagRecordId = FatApp::getPostedData('meta_record_id', FatUtility::VAR_INT, 0);
+
+        $langFrm = $this->getLangForm($metaId, $langId, $metaType, $metaTagRecordId);
+
+        $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+
+        if (false === $pluginObj->init()) {
+            LibHelper::exitWithError($pluginObj->getError(), true);
+        }
+
+        $langArr =  Language::getAllCodesAssoc();
+        $metaData = $pluginObj->generateMetaData($keyword, $langArr[$langId]);
+        if (empty($metaData) || $metaData['status'] == false) {
+            LibHelper::exitWithError($pluginObj->getError(), true);
+        }
+
+        /* 
+        $this->tabsArr = MetaTag::getTabsArr();
+        $this->controller = FatUtility::convertToType($this->tabsArr[$metaType]['controller'], FatUtility::VAR_STRING);
+        $this->action = FatUtility::convertToType($this->tabsArr[$metaType]['action'], FatUtility::VAR_STRING); */
+
+        $langData = array(
+            'lang_id' => $langId,
+            'meta_id' => $metaId,
+            'meta_type' => $metaType,
+            'meta_record_id' => $metaTagRecordId,
+            'meta_title' => $metaData['data']['meta_title'] ?? $keyword,
+            'meta_keywords' => $metaData['data']['meta_keywords'] ?? '',
+            'meta_description' => $metaData['data']['meta_description'] ?? ''
+        );
+
+        if ($langData) {
+            $langFrm->fill($langData);
+        }
+        $this->set('languages', Language::getAllNames());
+        $this->set('metaId', $metaId);
+        $this->set('metaTagRecordId', $metaTagRecordId);
+        $this->set('metaType', $metaType);
+        $this->set('lang_id', $langId);
+        $this->set('langFrm', $langFrm);
+        $this->set('formLayout', Language::getLayoutDirection($langId));
+        $this->set('html', $this->_template->render(false, false, 'meta-tags/lang-form.php', true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
     public function deleteRecord()
     {
         $this->objPrivilege->canEditMetaTags();
@@ -723,6 +811,13 @@ class MetaTagsController extends ListingBaseController
             if ($metaId != 0 && ($metaType == '' || !isset($tabsArr[$metaType]))) {
                 LibHelper::exitWithError($this->str_invalid_request, true);
             }
+        }
+
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, 'plugin_id');
+        if ($pluginId) {
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_PRODUCT_META_CONTENT', $this->siteLangId));
         }
 
         $languages = Language::getAllNames();
