@@ -101,6 +101,7 @@
         background-color: $bg-gray;
         border-radius: $kart;
         @include shine;
+        @include zoom;
 
         img {
             // border: solid 1px lighten($border-color, 8);
