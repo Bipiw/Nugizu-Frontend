@@ -135,7 +135,8 @@ if (isset($options) && $options) { ?>
                     //$liData.= "<li>".$optionRow['optionvalue_name']."</li>";
                         ?>
                 <li class="list-options-item">
-                    <label class="checkbox list-options-color-checkbox optionvalue"
+                    <label
+                        class="checkbox <?php echo ($optionRow['option_is_color'] == 1) ?'list-options-color-checkbox':'list-options-checkbox';?> optionvalue"
                         id="optionvalue_<?php echo $optionRow['optionvalue_id']; ?>">
                         <input class="color-checkbox" name="optionvalues" value="<?php echo $optionValueId; ?>"
                             type="checkbox"
