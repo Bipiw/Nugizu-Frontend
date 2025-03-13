@@ -995,11 +995,29 @@ class UserPrivilege
 
     public function canViewRequestForQuote($sellerId = 0, $returnResult = false)
     {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
+        $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
+        if (1 > $shopRfqEnabled) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
         return $this->checkPermission($sellerId, static::SECTION_REQUEST_FOR_QUOTE, static::PRIVILEGE_READ, $returnResult);
     }
 
     public function canEditRequestForQuote($sellerId = 0, $returnResult = false)
     {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
+        $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
+        if (1 > $shopRfqEnabled) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
         return $this->checkPermission($sellerId, static::SECTION_REQUEST_FOR_QUOTE, static::PRIVILEGE_WRITE, $returnResult);
     }
 

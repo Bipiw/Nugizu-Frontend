@@ -1800,7 +1800,7 @@ class SellerProduct extends MyAppModel
         return $result['selprod_id'] ?? 0;
     }
 
-    public static function getCartType(int $siteLangId = 0): array
+    public static function getCartType(int $siteLangId = 0, $unsetKeyArr = []): array
     {
         $siteLangId = 0 < $siteLangId ? $siteLangId : CommonHelper::getLangId();
         $arr = [
@@ -1808,9 +1808,16 @@ class SellerProduct extends MyAppModel
             self::CART_TYPE_CART_ONLY => Labels::getLabel('LBL_CART_ONLY', $siteLangId),
             self::CART_TYPE_RFQ_ONLY => Labels::getLabel('LBL_RFQ_ONLY', $siteLangId),
         ];
-        if (RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
-            unset($arr[self::CART_TYPE_CART_ONLY]);
+
+        if (!empty($unsetKeyArr)) {
+            foreach ($unsetKeyArr as $key) {
+                unset($arr[$key]);
+            }
         }
+
+        /* if (RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
+            unset($arr[self::CART_TYPE_CART_ONLY]);
+        } */
         return $arr;
     }
 

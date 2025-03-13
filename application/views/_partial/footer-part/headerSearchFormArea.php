@@ -22,7 +22,7 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
          <option value="">Select</option>
      </select>  */ ?>
         <?php echo $headerSrchFrm->getFieldHTML('keyword'); ?>
-        <button class="open-search-btn">
+        <button type="submit" class="open-search-btn">
             <svg class="svg" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                 fill="currentColor">
                 <path
