@@ -212,7 +212,7 @@ $plugin = new Plugin();
                     </li>
                 <?php } ?>
 
-                <?php if ($userPrivilege->canViewRequestForQuote(UserAuthentication::getLoggedUserId(), true) && 0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
+                <?php if ($userPrivilege->canViewRequestForQuote(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && ($controller == 'sellerrequestforquotes' || $controller == 'sellerrfqoffers') && ($action == 'index' || $action == 'listing') && $action != 'global') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('NAV_REQUEST_FOR_QUOTES', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('SellerRequestForQuotes'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_REQUEST_FOR_QUOTES", $siteLangId); ?></span>

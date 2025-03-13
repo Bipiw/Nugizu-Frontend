@@ -290,7 +290,7 @@ class SellerController extends SellerBaseController
         $shippedById = FatApp::getPostedData('opshipping_by_seller_user_id');
         if ('' != $shippedById) {
             $srch->addCondition('opshipping_by_seller_user_id', '=', $shippedById);
-        }        
+        }
         $this->setRecordCount(clone $srch, $pagesize, $page, $post);
         $srch->doNotCalculateRecords();
         $srch->addOrder("op_id", "DESC");
@@ -811,14 +811,14 @@ class SellerController extends SellerBaseController
         $shippingUserRow = FatApp::getDb()->fetch($rs);
         if ($shippingUserRow && (false == OrderProduct::canChangeDeliveryUser($orderDetail["op_status_id"]) || $shippingUserRow['optsu_user_id'] == $post['optsu_user_id'])) {
             $err = Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SHIPPING_COMPANY_USER', $this->siteLangId);
-            if($shippingUserRow['optsu_user_id'] == $post['optsu_user_id']) {
+            if ($shippingUserRow['optsu_user_id'] == $post['optsu_user_id']) {
                 $err = Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SAME_SHIPPING_COMPANY_USER', $this->siteLangId);
             }
             LibHelper::exitWithError($err, true);
         }
 
         $shipUserConf = User::getShippingConf($post['optsu_user_id']);
-        if(!$shipUserConf || (isset($shipUserConf['suc_online']) && !$shipUserConf['suc_online'])) {
+        if (!$shipUserConf || (isset($shipUserConf['suc_online']) && !$shipUserConf['suc_online'])) {
             LibHelper::exitWithError(Labels::getLabel('ERR_SHIPPING_COMPANY_USER_IS_NOT_ONLINE', $this->siteLangId), true);
         }
         $frm = $this->getShippingUserForm();
@@ -876,7 +876,7 @@ class SellerController extends SellerBaseController
         FatApp::getDb()->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr);
 
         /* sending of email notification[ */
-        
+
         $emailNotificationObj = new EmailHandler();
         if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
             Message::addErrorMessage($emailNotificationObj->getError());
@@ -4192,24 +4192,27 @@ class SellerController extends SellerBaseController
 
         $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : Shipping::FULFILMENT_SHIP_AND_PICKUP;
 
-        $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
-        $fulFillmentfld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO, ['class' => 'fieldsVisibilityJs']);
-        $fulFillmentfld->requirements()->setRequired();
+        if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
+            $fulFillmentfld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'shop_fulfillment_type', $fulFillmentArr, applicationConstants::NO, ['class' => 'fieldsVisibilityJs']);
+            $fulFillmentfld->requirements()->setRequired();
+        }
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId, FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0));
-            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
-            $fld->requirements()->setRequired();
-
-            $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
-            $instantDeliveryReqObj->setRequired(true);
-            $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
-            $instantDeliveryObj->setRequired(false);
-
-            $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
-            $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
 
             if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'shop_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+                $fld->requirements()->setRequired();
+
+                $instantDeliveryReqObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
+                $instantDeliveryReqObj->setRequired(true);
+                $instantDeliveryObj = new FormFieldRequirement('shop_instant_delivery', Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId));
+                $instantDeliveryObj->setRequired(false);
+
+                $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'eq', 'shop_instant_delivery', $instantDeliveryObj);
+                $fulFillmentfld->requirements()->addOnChangerequirementUpdate(Shipping::FULFILMENT_PICKUP, 'ne', 'shop_instant_delivery', $instantDeliveryReqObj);
+
                 if (Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, Shipping::DLV_HANDLING_TYPE_RADIUS)) {
                     $fld = $frm->addTextBox(Labels::getLabel('FRM_DELIVERY_RADIUS', $this->siteLangId), 'shop_delivery_radius', 10);
                     $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $this->siteLangId) . '.</span>';
@@ -5062,9 +5065,16 @@ class SellerController extends SellerBaseController
         }
 
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
-            if (0 < $shopDetails['shop_rfq_enabled'] || RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
-                $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
-                $cartTypeFld->requirements()->setRequired();
+
+            $unsetKeyArr = array();
+            if (1 > $shopDetails['shop_rfq_enabled']) {
+                $unsetKeyArr = [SellerProduct::CART_TYPE_BOTH, SellerProduct::CART_TYPE_RFQ_ONLY];
+            }
+
+            $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType($this->siteLangId,  $unsetKeyArr), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
+            $cartTypeFld->requirements()->setRequired();
+
+            if (0 < $shopDetails['shop_rfq_enabled']) {
                 $frm->addCheckBox(Labels::getLabel("FRM_HIDE_PRICE", $this->siteLangId), 'selprod_hide_price', 1, array(), false, 0);
 
                 $hidePriceReqFld = new FormFieldRequirement('selprod_hide_price', Labels::getLabel('FRM_HIDE_PRICE', $this->siteLangId));
