@@ -117,15 +117,21 @@
 
     //.list-cart-checkout
     &-checkout {
-        background-color: $bg-gray-light;
-        border-radius: $radius * 2;
+        border: $border;
+        // background-color: $bg-gray-light;
+        border-radius: $radius;
         //  border: solid 10px $bg-gray-light;
-        padding: 10px 10px;
+        padding: 0;
 
         .list-cart-item {
-            border-radius: 5px;
+            border-bottom: $border;
+            border-radius: $radius;
             padding: 1rem;
-            margin-bottom: 5px;
+            margin-bottom: 0;
+
+            &:last-child {
+                border-bottom: none;
+            }
         }
     }
 
