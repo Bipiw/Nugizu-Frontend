@@ -43,7 +43,6 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                                     </div>
                                     <?php } ?>
                                 </div>
-                            <?php } ?>
                             </div>
                         </div>
                     </div>
