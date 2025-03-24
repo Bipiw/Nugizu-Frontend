@@ -1718,7 +1718,7 @@ class ConfigurationsController extends ListingBaseController
                 $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
                 $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>';
 
-                $fld = $frm->addRequiredField(Labels::getLabel('FRM_DELIVERY_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
+                $fld = $frm->addRequiredField(Labels::getLabel('FRM_ORDER_BROADCASTING_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
                 $fld->requirements()->setInt();
 
