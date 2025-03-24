@@ -39,7 +39,8 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_name'); ?>
@@ -49,7 +50,8 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_username')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_username')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_username'); ?>
@@ -62,7 +64,8 @@ if (null != $dlvZipCode) {
     <div class="row gx-2 ">
         <div class="col-md-12">
             <div class="field-set">
-                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_email')->getCaption(); ?></label></div>
+                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_email')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span></div>
                 <div class="field-wraper">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHtml('user_email'); ?>
@@ -75,7 +78,8 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-5">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_dob')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_dob')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_dob'); ?>
@@ -90,7 +94,8 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-7">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_phone')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_phone')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_phone'); ?>
@@ -103,7 +108,8 @@ if (null != $dlvZipCode) {
     <div class="row gx-2">
         <div class="col-md-6">
             <div class="field-set">
-                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_password')->getCaption(); ?></label></div>
+                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_password')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span></div>
                 <div class="field-wraper">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHtml('user_password'); ?>
@@ -125,6 +131,7 @@ if (null != $dlvZipCode) {
                             </svg>
                         </i>
                     </label>
+                    <span class="spn_must_field">*</span>
                 </div>
                 <div class="field-wraper">
                     <div class="field_cover">
@@ -138,7 +145,8 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
             </div>
@@ -148,7 +156,8 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_country_id')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_country_id')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_country_id'); ?>
@@ -158,7 +167,8 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_state_id')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_state_id')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_state_id'); ?>
@@ -180,7 +190,8 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_zip')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_zip')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_zip'); ?>
@@ -210,7 +221,8 @@ if (null != $dlvZipCode) {
 <div class="row">
     <div class="col-md-12">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_documents_upload[]')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_documents_upload[]')->getCaption(); ?></label>
+            <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover input-group" id="first_document">
                     <?php echo $frm->getFieldHtml('user_documents_upload[]'); ?>
