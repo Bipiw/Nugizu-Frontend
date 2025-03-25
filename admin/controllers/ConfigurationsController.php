@@ -1711,9 +1711,9 @@ class ConfigurationsController extends ListingBaseController
                 $broadcastfld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_ORDER_BROADCASTING", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($broadcastfld);
 
-                $dsApprovalfld = $frm->addCheckBox(Labels::getLabel("FRM_ACTIVATE_ADMIN_APPROVAL_AFTER_REGISTRATION", $langId), 'CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', 1, array(), false, 0);
-
-                HtmlHelper::configureSwitchForCheckbox($dsApprovalfld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_ADMIN_NEED_TO_APPROVE_AFTER_REGISTRATION", $langId));
+                $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
+                $fld =  $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $langId), 'CONF_DELIVERY_TYPE', $deliveryTypeArr, applicationConstants::NO, array(), '');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_WHEN_DELIVERY_HANDLED_BY_ADMIN", $langId) . '</span>';
 
                 $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
                 $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>';
@@ -1735,6 +1735,10 @@ class ConfigurationsController extends ListingBaseController
 
                 $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
                 $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
+
+                $dsApprovalfld = $frm->addCheckBox(Labels::getLabel("FRM_ACTIVATE_ADMIN_APPROVAL_AFTER_REGISTRATION", $langId), 'CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', 1, array(), false, 0);
+
+                HtmlHelper::configureSwitchForCheckbox($dsApprovalfld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_ADMIN_NEED_TO_APPROVE_AFTER_REGISTRATION", $langId));
 
                 break;
 

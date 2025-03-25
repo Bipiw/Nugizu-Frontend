@@ -31,12 +31,12 @@ if ('' === $returnAgeFld->value || '' === $cancellationAgeFld->value) {
 }
 
 $deliveryFld = $frmSellerProduct->getField('selprod_instant_delivery');
-if($deliveryFld){
+if ($deliveryFld) {
     $deliveryFld->setFieldTagAttribute('id', "selprod_instant_delivery");
     $deliveryFld->htmlAfterField = '<span class="form-text" id="selprod_instant_delivery_note">' . Labels::getLabel('FRM_ONLY_STANDARD_SHIPPING_WILL_WORK_WITH_RFQ_ONLY', $siteLangId) . '</span>';
 }
 $cartFld = $frmSellerProduct->getField('selprod_cart_type');
-if($cartFld){
+if ($cartFld) {
     $cartFld->setFieldTagAttribute('id', "selprod_cart_type");
 }
 
@@ -640,18 +640,18 @@ if (null !== $fld) {
         $('.js-copy-btn').removeClass('clicked');
     });
 
-    $(document).ready(function () {
-    function updateInstantDeliveryOptions() {
-        var selectedValue = $("#selprod_cart_type").val();
-        $("#selprod_instant_delivery option").show();
-        $("#selprod_instant_delivery_note").hide();
-        if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
-            $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
-            $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
-            $("#selprod_instant_delivery_note").show();
+   /* $(document).ready(function() {
+        function updateInstantDeliveryOptions() {
+            var selectedValue = $("#selprod_cart_type").val();
+            $("#selprod_instant_delivery option").show();
+            $("#selprod_instant_delivery_note").hide();
+            if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
+                $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
+                $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
+                $("#selprod_instant_delivery_note").show();
+            }
         }
-    }
-    updateInstantDeliveryOptions();
-    $("#selprod_cart_type").change(updateInstantDeliveryOptions);
-});
+        updateInstantDeliveryOptions();
+        $("#selprod_cart_type").change(updateInstantDeliveryOptions);
+    });*/
 </script>

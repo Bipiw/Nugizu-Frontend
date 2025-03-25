@@ -658,7 +658,8 @@ class ProductsController extends MyAppController
                 'product_warranty_unit',
                 'shop_rfq_enabled',
                 'selprod_cart_type',
-                'selprod_hide_price'
+                'selprod_hide_price',
+                'selprod_instant_delivery'
             )
         );
         $productRs = $prodSrch->getResultSet();

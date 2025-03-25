@@ -595,7 +595,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         return $frm;
     }
 
-    protected function getSellerProductForm($product_id, $type = 'SELLER_PRODUCT')
+    protected function getSellerProductForm($product_id, $selProdUserId = 0, $type = 'SELLER_PRODUCT')
     {
         $frm = new Form('frmSellerProduct');
         $defaultProductCond = '';
@@ -647,7 +647,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $frm->addRequiredField(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title');
         }
 
-        $fulfillmentType = applicationConstants::NO;
+        /* $fulfillmentType = applicationConstants::NO;
         if ($productData['sellerProduct'] > 0) {
             $fulfillmentType = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_fulfillment_type');
             if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
@@ -655,8 +655,9 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             }
         } else {
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
-        }
-
+        } */
+        $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $selProdUserId);
+        $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
         $frm->addHiddenField('', 'selprod_user_id');
         $frm->addTextBox(Labels::getLabel('FRM_URL_KEYWORD', $this->siteLangId), 'selprod_url_keyword');
 
