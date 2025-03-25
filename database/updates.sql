@@ -994,3 +994,6 @@ ALTER TABLE `tbl_attached_files` ADD `afile_url` VARCHAR(255) NOT NULL AFTER `af
 ALTER TABLE `tbl_attached_files_temp` ADD `afile_url` VARCHAR(255) NOT NULL AFTER `afile_aspect_ratio`, ADD `afile_url_type` TINYINT(4) NOT NULL AFTER `afile_url`;
 ALTER TABLE `tbl_attached_files_temp` ADD `afile_attachment_thumbnail` VARCHAR(255) NOT NULL AFTER `afile_screen`;
 ALTER TABLE `tbl_attached_files` ADD `afile_attachment_thumbnail` VARCHAR(255) NOT NULL AFTER `afile_screen`;
+
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'MANAGE_DELIVERY_SLOTS', '-1', 'Delivery Slots', 'Setup delivery slots for customers. ', 'Add slots of available time', '', '', '\r\n')
+ON DUPLICATE KEY UPDATE plang_key = VALUES(plang_key), plang_lang_id = VALUES(plang_lang_id), plang_title = VALUES(plang_title);
