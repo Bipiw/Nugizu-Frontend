@@ -1,4 +1,6 @@
 <?php
+
+use SebastianBergmann\Type\TrueType;
 class CheckoutController extends MyAppController
 {
     private $cartObj;
@@ -2760,8 +2762,8 @@ class CheckoutController extends MyAppController
 
     public function getShopSlots()
     {
-        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
-        if (1 > $shopId || 1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, 0);
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
         }
 
@@ -2828,6 +2830,9 @@ class CheckoutController extends MyAppController
                     }
                 }
             }
+            /* $day = date('w', strtotime($activeDate));
+            $timeSlotObj = new TimeSlot();
+            $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day); */
         }
 
         $this->set('pickupInterval', $pickupInterval);
@@ -2843,8 +2848,8 @@ class CheckoutController extends MyAppController
 
     public function getSlots()
     {
-        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, '');
-        if (1 > $shopId || 1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, 0);
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
         }
 
