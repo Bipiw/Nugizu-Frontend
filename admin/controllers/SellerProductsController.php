@@ -263,7 +263,7 @@ class SellerProductsController extends ListingBaseController
             $sellerProductRow = array_merge($sellerProductRow, $sellerProductLangRow);
         }
 
-        $frmSellerProduct = $this->getSellerProductForm($sellerProductRow['selprod_product_id']);
+        $frmSellerProduct = $this->getSellerProductForm($sellerProductRow['selprod_product_id'], $sellerProductRow['selprod_user_id']);
 
         $urlSrch = UrlRewrite::getSearchObject();
         $urlSrch->doNotCalculateRecords();

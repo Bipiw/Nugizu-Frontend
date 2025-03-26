@@ -5142,7 +5142,7 @@ class SellerController extends SellerBaseController
             $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $this->userParentId);
             // $shipBySeller = SellerProduct::prodShipByseller($product_id);
 
-            $fulfillmentType = -1;
+            /* $fulfillmentType = -1;
             if ($productData['sellerProduct'] > 0 || $shipBySeller) {
                 $sellerId = ($shipBySeller > 0) ? $this->userParentId : $productData['product_seller_id'];
                 $fulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
@@ -5151,8 +5151,8 @@ class SellerController extends SellerBaseController
                 }
             } else {
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
-            }
-
+            } */
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
             $address = new Address(0, $this->siteLangId);
             $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
 

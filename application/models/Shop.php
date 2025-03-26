@@ -532,7 +532,7 @@ class Shop extends MyAppModel
             return;
         }
 
-        $shop = Shop::getAttributesById($this->mainTableRecordId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me', 'shop_id','shop_user_id']);
+        $shop = Shop::getAttributesById($this->mainTableRecordId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me', 'shop_id', 'shop_user_id']);
 
         return SellerProduct::updateShipBySeller($shop);
     }
@@ -747,8 +747,8 @@ class Shop extends MyAppModel
         return $validationArr;
     }
 
-    
-        /**
+
+    /**
      * updateShopsDisplayStatus
      * disable shop_supplier_display_status when an country or state marked disabled
      * 
@@ -781,5 +781,35 @@ class Shop extends MyAppModel
             }
         }
         return true;
+    }
+
+    public static function getAllowedDeliveryTypeArr($langId, $shipByShop = 0, $shopDeliveryType = 0)
+    {
+        $hidePrice = FatApp::getConfig('CONF_HIDE_SHOP_PRICE', FatUtility::VAR_INT, 0);
+        $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId, $hidePrice);
+        if ($shipByShop && 1 > $shopDeliveryType) {
+            return $deliveryTypeArr;
+        }
+
+        if ($shipByShop && $shopDeliveryType) {
+            foreach ($deliveryTypeArr as $key => $deliveryType) {
+                if ($key != $shopDeliveryType) {
+                    unset($deliveryTypeArr[$key]);
+                }
+            }
+            return $deliveryTypeArr;
+        }
+
+        $adminDeliveryType = FatApp::getConfig('CONF_DELIVERY_TYPE', FatUtility::VAR_INT, SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD);
+
+        if ($adminDeliveryType != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            foreach ($deliveryTypeArr as $key => $deliveryType) {
+                if ($key != $adminDeliveryType) {
+                    unset($deliveryTypeArr[$key]);
+                }
+            }
+        }
+
+        return $deliveryTypeArr;
     }
 }

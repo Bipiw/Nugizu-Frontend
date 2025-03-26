@@ -2245,9 +2245,9 @@ class CommonHelper extends FatUtility
         if (empty(array_filter($userEmail))) {
             return;
         }
-        $emailFirstPart = substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1);
-        $emailSecondPart = str_repeat('*', strlen($userEmail[1]));
-        $emailThirdPart = $userEmail[2];
+        $emailFirstPart = isset($userEmail[0]) ? substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1) : '';
+        $emailSecondPart = isset($userEmail[1]) ? str_repeat('*', strlen($userEmail[1])) : '';
+        $emailThirdPart = $userEmail[2] ?? '';
         return $emailFirstPart . '@' . $emailSecondPart . '.' . $emailThirdPart;
     }
 

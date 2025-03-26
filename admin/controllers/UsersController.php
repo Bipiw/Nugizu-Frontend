@@ -288,7 +288,7 @@ class UsersController extends ListingBaseController
             $db->rollbackTransaction();
             LibHelper::exitWithError($userObj->getError(), true);
         }
-                /* [ new user    */
+        /* [ new user    */
         if (1 > $recordId) {
             if (!$userObj->setLoginCredentials($post['credential_username'], $post['credential_email'], null, applicationConstants::ACTIVE, $post['user_verify'])) {
                 $db->rollbackTransaction();
@@ -394,6 +394,7 @@ class UsersController extends ListingBaseController
 
         if (1 > $recordId) {
             $userTypesArr = User::getUserTypesArr($this->siteLangId);
+            unset($userTypesArr[User::USER_TYPE_DELIVERY_STAFF]);
             $userTypefld = $frm->addSelectBox(Labels::getLabel('FRM_USER_TYPE', $this->siteLangId), 'user_type', $userTypesArr, '', ['class' => 'fieldsVisibilityJs'], Labels::getLabel('FRM_Select', $this->siteLangId));
             $userTypefld->requirement->setRequired(true);
         }
