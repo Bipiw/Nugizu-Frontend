@@ -346,3 +346,4 @@
 
     -----------------------------------
     - 085598 - Distance-based Delivery: Seller default order-level shipping profile should get linked with master products when the Ship By Shop Only Setting is enabled.
+    - Bug-091929 - Slots are not appearing in a case.

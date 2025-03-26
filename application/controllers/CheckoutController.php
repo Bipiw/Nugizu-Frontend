@@ -2829,10 +2829,10 @@ class CheckoutController extends MyAppController
                         $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
                     }
                 }
+                $day = date('w', strtotime($activeDate));
+                $timeSlotObj = new TimeSlot();
+                $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day);
             }
-            /* $day = date('w', strtotime($activeDate));
-            $timeSlotObj = new TimeSlot();
-            $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day); */
         }
 
         $this->set('pickupInterval', $pickupInterval);

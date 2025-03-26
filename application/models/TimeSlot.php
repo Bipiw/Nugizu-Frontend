@@ -110,7 +110,10 @@ class TimeSlot extends MyAppModel
         }
 
         if ($activeSlots) {
-            $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            $slotInterval = 0;
+            if(0 != $shopId) {
+                $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            }
             if (empty($slotInterval)) {
                 $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
             }
