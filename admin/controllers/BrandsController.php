@@ -452,6 +452,16 @@ class BrandsController extends ListingBaseController
         $frm->addHiddenField('', 'min_height');
         //$frm->addFileUpload(Labels::getLabel('FRM_BRAND_LOGO', $this->siteLangId), 'logo', array('accept' => 'image/*', 'data-frm' => 'frmBrandLogo'));
         $frm->addHTML('', 'logo', '');
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
+
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+            $fld->requirements()->setRequired();
+        }
+
         return $frm;
     }
 
@@ -473,6 +483,15 @@ class BrandsController extends ListingBaseController
         $frm->addHiddenField('', 'min_width');
         $frm->addHiddenField('', 'min_height');
         $frm->addHTML('', 'banner', '');
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
+
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+            $fld->requirements()->setRequired();
+        }
         return $frm;
     }
 
@@ -746,5 +765,62 @@ class BrandsController extends ListingBaseController
     protected function excludeKeysForSort($fields = []): array
     {
         return array_diff($fields, ['brand_logo', 'seo_url'], Common::excludeKeysForSort());
+    }
+
+    public function generateImage()
+    {
+        $post = FatApp::getPostedData();
+        $file_type = FatApp::getPostedData('file_type', FatUtility::VAR_INT, 0);
+        $slide_screen = FatApp::getPostedData('slide_screen', FatUtility::VAR_INT, 0);
+        $aspectRatio = FatApp::getPostedData('ratio_type', FatUtility::VAR_INT, 0);
+        $brand_id = FatApp::getPostedData('brand_id', FatUtility::VAR_INT, 0);
+        $languages = Language::getAllNames();
+        if (count($languages) > 1) {
+            $lang_id = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
+        } else {
+            $lang_id = array_key_first($languages);
+        }
+
+        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $imageData = $this->pluginObj->generateImage($keyword);
+
+        if (empty($imageData) || $imageData['status'] == false) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $fileArr =  [
+            'afile_type' => $file_type,
+            'afile_record_id' => $brand_id,
+            'afile_record_subid' => 0,
+            'afile_lang_id' => $lang_id,
+            'afile_screen' => $slide_screen,
+            'afile_display_order' => 0,
+            'afile_aspect_ratio' => $aspectRatio,
+            'afile_unique' => applicationConstants::YES,
+        ];
+
+        $imageName = AttachedFile::getImageName($imageData['data']['image_url'], $fileArr);
+        if (!$imageName || $imageName = '') {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->set('recordId', $brand_id);
+        $this->set('fileType', $file_type);
+        $this->set('slideScreen', $slide_screen);
+        $this->set('langId', $lang_id);
+        $this->_template->render(false, false, 'json-success.php', true, false);
     }
 }
