@@ -83,9 +83,9 @@ $formTitle = Labels::getLabel('LBL_BRAND_SETUP', $siteLangId); ?>
 <div class="form-edit-body loaderContainerJs">
     <?php echo $logoFrm->getFormHtml(); ?>
     <div class="separator separator-dashed my-4"></div>
+    <?php echo $imageFrm->getFormHtml(); ?>
 </div>
 </div> <!-- Close </div> This must be placed. Opening tag is inside form-head.php file. -->
-<?php echo $imageFrm->getFormHtml(); ?>
 
 <script>
     var minWidthLogoEle = $('#<?php echo $logoFrm->getFormTagAttribute('id'); ?> input[name=min_width]');
