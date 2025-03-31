@@ -19,6 +19,13 @@ $screenFld->addFieldTagAttribute('id', 'slideScreenJs');
 
 $isVideoAttachment = AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO == $image['afile_attachment_type'];
 
+$fld = $imageFrm->getField('input_keyword');
+if (null != $fld) {
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
+
 $fld = $imageFrm->getField('afile_video_attachment');
 if ($fld) {
     $fld->addFieldTagAttribute('accept', 'video/mp4,video/webm');
