@@ -235,7 +235,22 @@ trait CatalogProduct
         } else {
             if ($productType != Product::PRODUCT_TYPE_SERVICE) {
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_AVAILABLE_FOR_CASH_ON_DELIVERY_(COD)', $langId), 'product_cod_enabled', 1, array(), false, 0);
-                $fulFillmentArr = Shipping::getFulFillmentArr($langId, FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1));
+
+                $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+                if ($recordId) {
+                    $productData = Product::getAttributesById($recordId, array('product_seller_id', 'product_min_selling_price', 'product_cod_enabled', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_fulfillment_type'));
+                    $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $productData['product_seller_id']);
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
+
+                    $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
+
+                    $address = new Address(0, $this->siteLangId);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
+
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+                }
+                
+                $fulFillmentArr = Shipping::getFulFillmentArr($langId, $fulfillmentType);
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $langId), 'product_fulfillment_type', $fulFillmentArr, applicationConstants::NO, [], Labels::getLabel('FRM_SELECT', $langId));
                 $fld->requirements()->setRequired();
 

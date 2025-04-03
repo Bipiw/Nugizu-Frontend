@@ -1172,7 +1172,7 @@ class Shipping
         $sellerId = $productInfo['product_seller_id'] ?? 0;
 
         if (0 < $sellerId || $shipBySellerId) {
-            if ($shipBySellerId) {
+            if ($shipBySellerId) { 
                 $shopFulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
             } else {
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
@@ -1183,7 +1183,7 @@ class Shipping
             if (!array_key_exists($fulfillmentType, $allowedFulfillmentTypes)) {
                 $fulfillmentType = $shopFulfillmentType;
             }
-        } else {
+        } else {           
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
         }
 

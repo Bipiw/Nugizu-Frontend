@@ -711,7 +711,8 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $fld->requirement->setRequired(true);
 
             if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-                $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
+                $shopData = Shop::getAttributesByUserId($productData['product_seller_id'], ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($this->siteLangId, $shopData['shop_ship_by_me']);
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
                 $fld->requirements()->setRequired();
             }
