@@ -800,16 +800,14 @@ class Shop extends MyAppModel
             return $deliveryTypeArr;
         }
 
-        $adminDeliveryType = FatApp::getConfig('CONF_DELIVERY_TYPE', FatUtility::VAR_INT, SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD);
-
+        $adminDeliveryType = FatApp::getConfig('CONF_DELIVERY_TYPE', FatUtility::VAR_INT, SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD);       
         if ($adminDeliveryType != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
             foreach ($deliveryTypeArr as $key => $deliveryType) {
                 if ($key != $adminDeliveryType) {
                     unset($deliveryTypeArr[$key]);
                 }
             }
-        }
-
+        }        
         return $deliveryTypeArr;
     }
 }
