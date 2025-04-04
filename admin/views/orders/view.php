@@ -11,7 +11,7 @@
                             <h3 class="card-head-title">
                                 <a class="btn-back" href="<?php echo UrlHelper::generateUrl('Orders'); ?>">
                                     <svg class="svg" width="24" height="24">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#back">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                                         </use>
                                     </svg>
                                 </a>
@@ -89,7 +89,7 @@
                                 <?php if (!empty($order['buyer_phone'])) { ?>
                                     <li class="list-stats-item">
                                         <span class="lable"><?php echo Labels::getLabel('LBL_Phone', $siteLangId); ?>:</span>
-                                        <span class="value"><?php echo ValidateElement::formatDialCode($order['buyer_phone_dcode']) . $order['buyer_phone']; ?></span>
+                                        <span class="value"><span class="default-ltr"><?php echo ValidateElement::formatDialCode($order['buyer_phone_dcode']) . $order['buyer_phone']; ?></span></span>
                                     </li>
                                 <?php } ?>
                             </ul>

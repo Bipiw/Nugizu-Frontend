@@ -16,7 +16,7 @@ if ($canEdit && $displayForm && !$print) { ?>
         }
 
         $statusFld = $frm->getField('op_status_id');
-        $statusFld->setFieldTagAttribute('class', 'status-js fieldsVisibility-js');
+        $statusFld->setFieldTagAttribute('class', 'status-js fieldsVisibilityJs');
 
         $fld1 = $frm->getField('customer_notified');
         $fld1->setFieldTagAttribute('class', 'notifyCustomer-js');
@@ -24,7 +24,7 @@ if ($canEdit && $displayForm && !$print) { ?>
 
 
         if (null != $manualFld) {
-            $manualFld->setFieldTagAttribute('class', 'manualShippingJs fieldsVisibility-js');
+            $manualFld->setFieldTagAttribute('class', 'manualShippingJs fieldsVisibilityJs');
             $manualFld->developerTags['col'] = 4;
             HtmlHelper::configureSwitchForCheckbox($manualFld);
             $manualFld->developerTags['noCaptionTag'] = false;
@@ -108,7 +108,7 @@ if ($canEdit && $displayForm && !$print) { ?>
                         $fileName = '<a href="' . UrlHelper::generateUrl('Seller', 'downloadOpAttachment', array($row['afile_id'], $row['afile_record_id'], AttachedFile::FILETYPE_ORDER_PRODUCT_DIGITAL_DOWNLOAD)) . '">' . $row['afile_name'] . '</a>';
                         $downloads = '<li><a href="' . UrlHelper::generateUrl('Seller', 'downloadOpAttachment', array($row['afile_id'], $row['afile_record_id'], AttachedFile::FILETYPE_ORDER_PRODUCT_DIGITAL_DOWNLOAD)) . '"><svg class="svg" width="18" height="18">
                                         <use
-                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#download">
+                                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#download">
                                         </use>
                                     </svg></a></li>';
                     }

@@ -52,7 +52,7 @@ class SubscriptionOrdersController extends ListingBaseController
             array(
                 'ossubs_id', 'ossubs_invoice_number', 'ossubs_price', 'ossubs_type', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'orderstatus_color_class',
                 'ossubs_frequency', 'ossubs_subscription_name,ossubs_interval', 'ossubs_status_id', 'ossubs_till_date', 'ossubs_from_date', 'ossubs_products_allowed', 'ossubs_inventory_allowed',
-                'ossubs_images_allowed', 'ossubs_commission'
+                'ossubs_images_allowed', 'ossubs_commission', 'ossubs_rfq_offers_allowed'
             )
         );
 
@@ -127,5 +127,15 @@ class SubscriptionOrdersController extends ListingBaseController
 
         $this->set('msg', Labels::getLabel('MSG_ORDER_CANCELLED', $this->siteLangId));
         $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function viewPaymemntGatewayResponse()
+    {
+        $orderId = FatApp::getPostedData('order_id', FatUtility::VAR_INT, 0);
+        $oPayment = new OrderPayment($orderId);
+        $response = $oPayment->getPaymentGatewayResponse();
+        $this->set('response', $response);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
     }
 }

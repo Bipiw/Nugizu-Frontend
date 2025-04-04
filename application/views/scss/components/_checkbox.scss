@@ -1,45 +1,65 @@
-$checkbox-size: 16px;
-$checkbox-hover-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
-$checkbox-focus-shadow: inset 0px 1px 2px -1px rgba(0, 0, 0, 0.08), inset 0px 4px 5px 0px rgba(0, 0, 0, 0.08), inset 0px 1px 10px 0px rgba(0, 0, 0, 0.08);
-$checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
+$checkbox-bg: #000;
+$checkbox-bg-light: #000;
+$checkbox-bg-inverse: #fff;
+$checkbox-size: 14px;
+$checkbox-font-size: 0.9rem;
+$checkbox-radius: 3px;
+$switch-radius: 30px;
+$checkbox-line-height: 1.5;
+$checkbox-hover-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
+$checkbox-focus-shadow: inset 0px 1px 2px -1px rgba(0, 0, 0, 0.08),
+    inset 0px 4px 5px 0px rgba(0, 0, 0, 0.08),
+    inset 0px 1px 10px 0px rgba(0, 0, 0, 0.08);
+$checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
 
 .checkbox {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: $checkbox-font-size;
     font-weight: $font-weight-regular;
-    line-height: 1rem;
+    line-height: $checkbox-line-height;
     cursor: pointer;
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
 
     a {
-        color: $brand-color;
+        color: $txt-brand;
         text-decoration: underline;
     }
 
     input {
+        background-color: rgba($color: #fff, $alpha: 0.8);
         appearance: none;
         position: relative;
-        top: -1px;
+        top: 0;
         #{$end-direction}: 0;
         bottom: 0;
         #{$start-direction}: 0;
-        height: $checkbox-size !important;
-        width: $checkbox-size !important;
+        height: $checkbox-size;
+        width: $checkbox-size;
         flex: 0 0 $checkbox-size;
         max-width: $checkbox-size;
         transition: all 0.15s ease-out 0s;
         border: solid 1px darken($border-color, 10);
-        border-radius: 2px;
-        background-color: transparent;
+        border-radius: $checkbox-radius;
         cursor: pointer;
         display: inline-block;
-
         padding: 0 !important;
         outline: none;
         position: relative;
         z-index: 1;
         vertical-align: middle;
+        --size: 20px;
+        max-width: var(--size);
+        flex: 0 0 var(--size);
+        width: var(--size);
+        height: var(--size);
+        margin-top: 0;
+
+        &[type="checkbox"] {
+            border-radius: $checkbox-radius;
+        }
 
         &[disabled] {
             opacity: 0.6;
@@ -47,7 +67,9 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         }
 
         &:hover {
-            border-color: darken($border-color, 30);
+            border-width: 2px;
+            //border-color: darken($border-color, 30);
+            border-color: $checkbox-bg;
             text-decoration: none !important;
             box-shadow: $checkbox-hover-shadow;
         }
@@ -62,11 +84,9 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         }
 
         &:checked {
-            // background: $brand-color;
-            // color: $brand-color-inverse;
-            background: #000;
-            border-color: #000;
-            color: #fff;
+            background-color: $checkbox-bg;
+            color: $checkbox-bg-inverse;
+            border-color: $checkbox-bg;
 
             &:before {
                 height: 10px;
@@ -77,8 +97,8 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 font-size: 1rem;
                 text-align: center;
                 line-height: 1rem;
-                border-right: 2px solid #fff;
-                border-bottom: 2px solid #fff;
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
                 transform: rotate(45deg);
                 left: 50%;
                 top: 50%;
@@ -86,7 +106,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
             }
 
             &:after {
-                background: #000;
+                background-color: #000;
                 color: #fff;
                 content: "";
                 display: block;
@@ -94,6 +114,14 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 z-index: 100;
             }
         }
+    }
+
+    .label-txt {
+        line-height: 1.5;
+    }
+
+    .link {
+        font-size: inherit;
     }
 }
 
@@ -113,7 +141,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
 .switch {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.5rem;
     font-size: 0.85rem;
     cursor: pointer;
 
@@ -131,7 +159,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
             margin: 2px 0;
             height: 30px;
             width: 54px;
-            border-radius: 16px;
+            border-radius: 1rem;
 
             &:before {
                 position: absolute;
@@ -142,8 +170,8 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 content: " ";
                 transition: all 100ms ease-in;
                 width: 54px;
-                border-radius: 16px;
-                background-color: #666;
+                border-radius: 1rem;
+                background-color: #ddd;
             }
 
             &:after {
@@ -155,7 +183,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 content: " ";
                 transition: all 100ms ease-in;
                 width: 54px;
-                border-radius: 16px;
+                border-radius: 1rem;
                 height: 24px;
                 width: 24px;
                 line-height: 26px;
@@ -176,7 +204,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
             }
 
             &:before {
-                background-color: $secondary-color;
+                background-color: $checkbox-bg;
             }
         }
 
@@ -230,15 +258,15 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 margin: 2px 0;
                 height: 20px;
                 width: 40px;
-                border-radius: 12px;
+                border-radius: $switch-radius;
 
                 &:before {
                     width: 38px;
-                    border-radius: 12px;
+                    border-radius: $switch-radius;
                 }
 
                 &:after {
-                    border-radius: 12px;
+                    border-radius: $switch-radius;
                     height: 16px;
                     width: 16px;
                     line-height: 16px;
@@ -257,5 +285,97 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 }
             }
         }
+    }
+}
+
+.radio-list,
+.checkbox-list {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1rem;
+
+    &:hover {
+        background-color: $checkbox-bg-light;
+        color: #fff;
+        border-color: currentColor;
+    }
+}
+
+//Checkbox-group-list
+.checkbox-group {
+    border: $border;
+    border-width: 2px;
+    border-radius: $radius;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    &:hover {
+        cursor: pointer;
+    }
+
+    &-text {
+        font-size: 0.8rem;
+        font-weight: 600;
+        position: relative;
+        padding-#{$start-direction}: 1.6rem;
+
+        &::after {
+            position: absolute;
+            content: "";
+            left: 0;
+            width: 1rem;
+            height: 1rem;
+            border: $border;
+            border-width: 2px;
+            border-radius: 50%;
+            top: 0;
+
+            transition: border 0.2s ease;
+        }
+    }
+
+    &-element {
+        margin-bottom: 0.5rem;
+        display: block;
+
+        .img-fluid {
+            border-radius: $radius * 2;
+        }
+    }
+
+    &-data {
+        // padding: 1.5rem;
+    }
+}
+
+.btn-check {
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+    pointer-events: none;
+
+    &:checked {
+        &+.checkbox-group {
+            border-color: $form-bg;
+
+            .checkbox-group-text {
+                &:after {
+                    border-width: 4px;
+                    border-color: $form-bg;
+                }
+            }
+        }
+    }
+}
+
+.checkbox-group-list {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1rem;
+
+    .checkbox-group-item {
+        width: 100%;
+        // max-width: 160px;
     }
 }

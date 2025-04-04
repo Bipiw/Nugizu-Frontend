@@ -53,10 +53,14 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                     break;
                 case 'selprod_price':
                     $defaultCurrencyValue = '';
-                    if ($currency_id != $selectedCurrency) {
-                        $defaultCurrencyValue = '<br><span class="form-text text-muted" data-bs-toggle="tooltip" title="' . Labels::getLabel('LBL_SYSTEM_DEFAULT_CURRENCY.') . '">(' . CommonHelper::displayMoneyFormat($row[$key], true, true) . ')</span>';
+                    $price = '<span class="form-text text-muted"><i>' . Labels::getLabel('LBL_N/A', $siteLangId) . '</i></span>';
+                    if (false === SellerProduct::isPriceHidden($row['selprod_hide_price'], $row['shop_rfq_enabled'])) {
+                        if ($currency_id != $selectedCurrency) {
+                            $defaultCurrencyValue = '<br><span class="form-text text-muted" data-bs-toggle="tooltip" title="' . Labels::getLabel('LBL_SYSTEM_DEFAULT_CURRENCY.') . '">(' . CommonHelper::displayMoneyFormat($row[$key], true, true) . ')</span>';
+                        }
+                        $price = '<span>' . CommonHelper::displayMoneyFormat($row[$key]) . '</span>' . $defaultCurrencyValue;
                     }
-                    $td->appendElement('plaintext', array(), '<span>'. CommonHelper::displayMoneyFormat($row[$key]) . '</span>' . $defaultCurrencyValue , true);
+                    $td->appendElement('plaintext', array(), $price, true);
                     break;
                 case 'selprod_stock':
                     $td->appendElement('plaintext', array(), $row[$key], true);
@@ -85,7 +89,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                         '<i class="icn">
                         <svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                             </use>
                         </svg>
                     </i>',
@@ -99,7 +103,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                         '<i class="icn">
                         <svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                             </use>
                         </svg>
                     </i>',
@@ -115,7 +119,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                             '<i class="icn">
                             <svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#copy">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#copy">
                                 </use>
                             </svg>
                         </i>',
@@ -130,7 +134,7 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                         '<i class="icn">
                             <svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#warning">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                 </use>
                             </svg>
                         </i>',

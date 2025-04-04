@@ -143,7 +143,8 @@ class User extends MyAppModel
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $userId);
         $this->objMainTableRecord->setSensitiveFields(
             array(
-                'user_regdate', 'user_id'
+                'user_regdate',
+                'user_id'
             )
         );
 
@@ -918,7 +919,7 @@ class User extends MyAppModel
             $srch->joinTable(static::DB_TBL_USR_RETURN_ADDR_LANG, 'LEFT OUTER JOIN', 'tura_l.uralang_user_id = tura.ura_user_id and tura_l.uralang_lang_id = ' . $langId, 'tura_l');
             $srch->joinTable(Countries::DB_TBL_LANG, 'LEFT OUTER JOIN', 'c_l.countrylang_country_id = tura.ura_country_id and c_l.countrylang_lang_id = ' . $langId, 'c_l');
             $srch->joinTable(States::DB_TBL_LANG, 'LEFT OUTER JOIN', 's_l.statelang_state_id = tura.ura_state_id and s_l.statelang_lang_id = ' . $langId, 's_l');
-            $srch->addMultipleFields(array('tura_l.*', 'IFNULL(country_name,country_code) as country_name', 'country_code', 'IFNULL(state_name,state_identifier) as state_name'));
+            $srch->addMultipleFields(array('tura_l.*', 'IFNULL(country_name,country_code) as country_name', 'country_code', 'IFNULL(state_name,state_identifier) as state_name', 'state_code'));
         }
 
         $srch->addMultipleFields(array('tura.*'));
@@ -1492,6 +1493,13 @@ class User extends MyAppModel
             return false;
         }
 
+        if (UserAuthentication::isGuestUserLogged()) {
+            $user = new self($userId);
+            $userdata = $user->getUserInfo('credential_email', false, false, true);
+            $authentication = new UserAuthentication();
+            $authentication->login($userdata['credential_email'], $password, $_SERVER['REMOTE_ADDR'], true, 0, 0, User::USER_TYPE_BUYER);
+        }
+
         return true;
     }
 
@@ -1886,6 +1894,7 @@ class User extends MyAppModel
         $data = array(
             'user_name' => $data['user_name'],
             'user_email' => $data['user_email'],
+            'account_type' => User::getUserTypesArr($langId)[$data['user_type']],
             'link' => $link,
         );
 
@@ -2349,7 +2358,7 @@ class User extends MyAppModel
         $srch->addCondition('uttr_expiry', '>=', date('Y-m-d H:i:s'));
         $srch->addMultipleFields(array('uttr_user_id', 'uttr_token'));
         $srch->doNotCalculateRecords();
-        $srch->setPagesize(1);       
+        $srch->setPagesize(1);
         $rs = $srch->getResultSet();
         if ((!$row = FatApp::getDb()->fetch($rs)) || ($row['uttr_token'] !== $token)) {
             return false;
@@ -2379,7 +2388,7 @@ class User extends MyAppModel
         return isset($row['uauth_user_id']) ? $row['uauth_user_id'] : '';
     }
 
-    public static function getUserAuthFcmFormattedData(int $userType, string $fcmToken, int $deviceOs = null, int $mainTableRecordId = null, string $appToken = '')
+    public static function getUserAuthFcmFormattedData(int $userType, string $fcmToken, mixed $deviceOs = null, mixed $mainTableRecordId = null, string $appToken = '')
     {
         $expiry = strtotime("+7 DAYS");
         $userType = 1 > $userType ? User::USER_TYPE_BUYER : $userType;
@@ -2393,11 +2402,11 @@ class User extends MyAppModel
             'uauth_last_ip' => CommonHelper::getClientIp(),
         ];
 
-        if (null !== $deviceOs) {
+        if (null !== $deviceOs && is_int($deviceOs)) {
             $data['uauth_device_os'] = $deviceOs;
         }
 
-        if (null !== $mainTableRecordId) {
+        if (null !== $mainTableRecordId && is_int($mainTableRecordId)) {
             $data['uauth_user_id'] = $mainTableRecordId;
         }
 
@@ -2462,8 +2471,9 @@ class User extends MyAppModel
         $srch->addCondition('uc.' . static::DB_TBL_CRED_PREFIX . 'active', '=', 1);
         $srch->addCondition('uc.' . static::DB_TBL_CRED_PREFIX . 'verified', '=', 1);
         $srch->addCondition('uauth_fcm_id', '!=', '');
-        $srch->addCondition('uauth_last_access', '>=', date('Y-m-d H:i:s', strtotime("-7 DAYS")));
-        $srch->addFld('uauth_fcm_id');
+        // $srch->addCondition('uauth_last_access', '>=', date('Y-m-d H:i:s', strtotime("-7 DAYS")));
+        $srch->addMultipleFields(['uauth_fcm_id', 'uauth_device_os']);
+        $srch->addOrder('uauth_last_access', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $rs = $srch->getResultSet();
@@ -2507,7 +2517,7 @@ class User extends MyAppModel
 
         $email = isset($postedData['user_email']) && !empty($postedData['user_email']) ? $postedData['user_email'] : '';
 
-        if (!$this->validateUserForRegistration($postedData['user_username'], $email, $userPhone)) {
+        if (!$this->validateUserForRegistration(strtolower($postedData['user_username']), $email, $userPhone)) {
             return false;
         }
 
@@ -2604,6 +2614,14 @@ class User extends MyAppModel
                         $affiliateReferrerCodeSignup = $referral;
                     }
                 }
+            }
+        }
+
+        if (!empty($email)) {
+            if (!$this->assignGiftCard($email)) {
+                $db->rollbackTransaction();
+                $this->error = Labels::getLabel('MSG_USER_COULD_NOT_BE_SET');
+                return false;
             }
         }
 
@@ -2746,7 +2764,7 @@ class User extends MyAppModel
         $srch = $this->getUserSearchObj($attr);
         $srch->joinTable(static::DB_TBL_META, 'LEFT OUTER JOIN', 't_um.' . static::DB_TBL_META_PREFIX . 'user_id = u.user_id', 't_um');
 
-        $srch->addDirectCondition('(credential_email = "' . $email .'" OR (usermeta_key = "' . strtolower($keyName) . '_account_id" AND usermeta_value = "' . $socialAccountId . '"))');
+        $srch->addDirectCondition('(credential_email = "' . $email . '" OR (usermeta_key = "' . strtolower($keyName) . '_account_id" AND usermeta_value = "' . $socialAccountId . '"))');
 
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
@@ -3241,5 +3259,66 @@ class User extends MyAppModel
             return $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['credential_username'] = $result['credential_username'];
         }
         return '';
+    }
+
+    public function updateShopValidUser()
+    {
+        if (1 > $this->mainTableRecordId) {
+            return;
+        }
+        FatApp::getDb()->query("UPDATE tbl_shops SET shop_user_valid = 1 WHERE shop_user_id = ( SELECT u.user_id FROM tbl_users u INNER JOIN tbl_user_credentials c ON u.user_id = c.credential_user_id WHERE u.user_id = " . $this->mainTableRecordId . " AND u.user_is_supplier = 1 AND u.user_deleted = 0 AND c.credential_active = 1 AND c.credential_verified = 1 LIMIT 1 )");
+    }
+    
+    /* Get By Email
+     * 
+     * @param string $email
+     * @return null|array
+     */
+    public static function getByEmail(string $email)
+    {
+        $srch = new SearchBase(User::DB_TBL, 'u');
+        $srch->joinTable(static::DB_TBL_CRED, 'LEFT OUTER JOIN', 'uc.' . static::DB_TBL_CRED_PREFIX . 'user_id = u.user_id', 'uc');
+        $srch->addMultipleFields([
+            'u.user_id as user_id',
+            'user_name',
+            'credential_email',
+            'user_deleted'
+        ]);
+        $srch->addCondition('credential_email', '=', $email);
+        //  $srch->addCondition('user_deleted', '=', applicationConstants::NO);
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    public function assignGiftCard(string $email): bool
+    {
+        if (!FatApp::getDb()->updateFromArray(GiftCards::DB_TBL, ['ogcards_receiver_id' => $this->getMainTableRecordId()], ['smt' => 'ogcards_receiver_email = ?', 'vals' => [$email]])) {
+            $this->error = FatApp::getDb()->getError();
+            return false;
+        }
+        return true;
+    }
+    
+    /**
+     * getUserParentId //if parent id is zero it will give the current user id.
+     *
+     * @param  mixed $userId
+     * @param  mixed $active
+     * @return void
+     */
+    public static function getUserParentId(int $userId, $active = true)
+    {
+        $userId = FatUtility::int($userId);
+        $srch = new SearchBase(User::DB_TBL, 'u');
+        $srch->addCondition('user_id', '=', $userId);
+
+        if (true == $active) {
+            $srch->joinTable(static::DB_TBL_CRED, 'LEFT OUTER JOIN', 'uc.' . static::DB_TBL_CRED_PREFIX . 'user_id = u.user_id', 'uc');
+            $srch->addCondition('uc.' . static::DB_TBL_CRED_PREFIX . 'active', '=', applicationConstants::ACTIVE);
+            $srch->addCondition('uc.' . static::DB_TBL_CRED_PREFIX . 'verified', '=', applicationConstants::YES);
+        }
+        $srch->addFld('if(u.user_parent > 0, u.user_parent, u.user_id) as user_parent');
+        $record = FatApp::getDb()->fetch($srch->getResultSet());
+        return $record['user_parent'] ?? 0;
     }
 }

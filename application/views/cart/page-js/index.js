@@ -1,9 +1,14 @@
 $(function () {
-	var type = $('input[name="fulfillment_type"]:checked').val();
-	listCartProducts(type);
+	$(document).ready(function () {
+		var type = $('input[name="fulfillment_type"]:checked').val();
+		if ('undefined' == typeof type) {
+			type = 2;
+		}
+		listCartProducts(type);
+	});
 });
 (function () {
-	listCartProducts = function (fulfilmentType = 2) {
+	listCartProducts = function (fulfilmentType = 2) {		
 		if (true === isAjaxRunning) { return; }
 		if (fulfilmentType == 2) {
 			$("#shipping").prop("checked", true);
@@ -123,7 +128,7 @@ $(function () {
 	};
 
 	removeFromWishlist = function (selprod_id, wish_list_id, event) {
-		if (!confirm(langLbl.confirmDelete)) { return false; };		
+		if (!confirm(langLbl.confirmDelete)) { return false; };
 		addRemoveWishListProduct(selprod_id, wish_list_id, event);
 	};
 

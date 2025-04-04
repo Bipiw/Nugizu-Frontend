@@ -18,7 +18,7 @@ class ReviewsController extends MyAppController
         $prodSrch->doNotCalculateRecords();
         $prodSrch->setPageSize(1);
         $prodSrch->addCondition('selprod_id', '=', $selprod_id);
-        $prodSrch->addMultipleFields(['product_id', 'selprod_sku', 'product_identifier', 'COALESCE(product_name,product_identifier) as product_name', 'product_seller_id', 'product_model', 'product_type', 'prodcat_id', 'COALESCE(prodcat_name,prodcat_identifier) as prodcat_name', 'product_upc', 'product_isbn', 'product_short_description', 'product_description', 'selprod_id', 'selprod_user_id', 'selprod_code', 'selprod_condition', 'selprod_price', 'special_price_found', 'splprice_start_date', 'splprice_end_date', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'selprod_warranty', 'selprod_return_policy', 'selprodComments', 'theprice', 'selprod_stock', 'selprod_threshold_stock_level', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'brand_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'brand_short_description', 'user_name', 'shop_id', 'COALESCE(shop_name, shop_identifier) as shop_name', 'splprice_display_dis_type', 'splprice_display_dis_val', 'splprice_display_list_price', 'product_attrgrp_id', 'product_youtube_video', 'product_cod_enabled', 'selprod_cod_enabled', 'selprod_available_from', 'selprod_min_order_qty', 'product_updated_on', 'selprod_fulfillment_type', 'shop_fulfillment_type', 'product_fulfillment_type', 'product_attachements_with_inventory', 'selprod_product_id', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'selprod_condition']);
+        $prodSrch->addMultipleFields(['product_id', 'selprod_sku', 'product_identifier', 'COALESCE(product_name,product_identifier) as product_name', 'product_seller_id', 'product_model', 'product_type', 'prodcat_id', 'COALESCE(prodcat_name,prodcat_identifier) as prodcat_name', 'product_upc', 'product_isbn', 'product_short_description', 'product_description', 'selprod_id', 'selprod_user_id', 'selprod_code', 'selprod_condition', 'selprod_price', 'special_price_found', 'splprice_start_date', 'splprice_end_date', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'selprod_warranty', 'selprod_return_policy', 'selprodComments', 'theprice', 'selprod_stock', 'selprod_threshold_stock_level', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'brand_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'brand_short_description', 'user_name', 'shop_id', 'COALESCE(shop_name, shop_identifier) as shop_name', 'splprice_display_dis_type', 'splprice_display_dis_val', 'splprice_display_list_price', 'product_attrgrp_id', 'product_youtube_video', 'product_cod_enabled', 'selprod_cod_enabled', 'selprod_available_from', 'selprod_min_order_qty', 'product_updated_on', 'selprod_fulfillment_type', 'shop_fulfillment_type', 'product_fulfillment_type', 'product_attachements_with_inventory', 'selprod_product_id', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'selprod_condition', 'selprod_cart_type', 'selprod_hide_price', 'shop_rfq_enabled']);
         $productRs = $prodSrch->getResultSet();
         $product = FatApp::getDb()->fetch($productRs);
         if (!$product) {
@@ -70,6 +70,7 @@ class ReviewsController extends MyAppController
 
         $withImagesOnly = FatApp::getPostedData('withImages', FatUtility::VAR_INT, 0);
         $withoutImages = FatApp::getPostedData('withoutImages', FatUtility::VAR_INT, 0);
+        $noGroupBy = FatApp::getPostedData('noGroupBy', FatUtility::VAR_INT, 0);
 
         $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
         $orderBy = FatApp::getPostedData('orderBy', FatUtility::VAR_STRING, 'most_recent');
@@ -84,7 +85,9 @@ class ReviewsController extends MyAppController
         $srch->addCondition('spr.spreview_product_id', '=', $productId);
         $srch->addCondition('spr.spreview_status', '=', SelProdReview::STATUS_APPROVED);
         $srch->addMultipleFields(array('spreview_id', 'spreview_selprod_id', 'spreview_title', 'spreview_description', 'spreview_posted_on', 'spreview_postedby_user_id', 'user_name', 'group_concat(case when sprh_helpful = 1 then concat(sprh_user_id,"~",1) else concat(sprh_user_id,"~",0) end ) usersMarked', 'sum(if(sprh_helpful = 1 , 1 ,0)) as helpful', 'sum(if(sprh_helpful = 0 , 1 ,0)) as notHelpful', 'count(sprh_spreview_id) as countUsersMarked', 'user_updated_on'));
-        $srch->addGroupBy('spr.spreview_id');
+        if (1 > $noGroupBy) {
+            $srch->addGroupBy('spr.spreview_id');
+        }
 
         if (0 < $withImagesOnly || 0 < $withoutImages) {
             $join = 0 < $withImagesOnly ? 'INNER' : 'LEFT';
@@ -114,6 +117,7 @@ class ReviewsController extends MyAppController
                 $srch->addOrder('spr.spreview_posted_on', 'desc');
                 break;
         }
+        // echo $srch->getQuery();
         $records = (array) FatApp::getDb()->fetchAll($srch->getResultSet(), 'spreview_id');
 
         $recordRatings = [];
@@ -142,7 +146,7 @@ class ReviewsController extends MyAppController
         }
 
         $prodSrch = new ProductSearch($this->siteLangId);
-        $prodSrch->setDefinedCriteria();
+        $prodSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true]);
         $prodSrch->joinSellerSubscription();
         $prodSrch->addSubscriptionValidCondition();
         $prodSrch->joinProductToCategory();
@@ -177,14 +181,46 @@ class ReviewsController extends MyAppController
         FatUtility::dieJsonSuccess($json);
     }
 
+    public function getReviewsImages()
+    {
+        $selProdId = FatApp::getPostedData('selprod_id');
+        $pageSize = FatApp::getPostedData('pageSize', FatUtility::VAR_INT, 10);
+        $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
+        if ($page < 2) {
+            $page = 1;
+        }
+
+        $srch = AttachedFile::getSearchObject();
+        $srch->joinTable(SelProdReview::DB_TBL, 'LEFT OUTER JOIN', 'spreview_id = afile_record_id');
+        $srch->addCondition('afile_type', '=', AttachedFile::FILETYPE_ORDER_FEEDBACK);
+        $srch->addCondition('spreview_status', '=', SelProdReview::STATUS_APPROVED);
+        $srch->addCondition('spreview_selprod_id', '=', $selProdId);
+        $srch->setPageNumber($page);
+        $srch->setPageSize($pageSize);
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $totalRecords = $srch->recordCount();
+        $this->set('reviewsImages', $records);
+        $this->set('totalRecords', $totalRecords);
+        $this->set('pageSize', $pageSize);
+        $this->set('page', $page);
+        $this->set('pageCount', $srch->pages());
+        $this->set('selProdId', $selProdId);
+        $json['page'] = $page;
+        $json['html'] = $this->_template->render(false, false, 'reviews/reviews-with-images.php', true, false);
+        $json['total_records'] = $totalRecords;
+        FatUtility::dieJsonSuccess($json);
+    }
+
     public function shop($shop_id = 0, $reviewId = 0)
     {
         $shop_id = FatUtility::int($shop_id);
 
         if (1 > $shop_id) {
-            FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Shop'));
+            CommonHelper::redirectUserReferer();
+        } else if (1 > FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
+            FatApp::redirectUser(UrlHelper::generateUrl('Shops', 'view', [$shop_id]));
         }
-
+        
         $srch = new ShopSearch($this->siteLangId);
         $srch->setDefinedCriteria($this->siteLangId);
         $srch->joinSellerSubscription();
@@ -273,6 +309,7 @@ class ReviewsController extends MyAppController
         }
 
         $this->includeFeatherLight();
+        $this->_template->addJs(['js/jquery.fancybox.min.js']);
         if (1 > $reviewId) {
             $this->_template->render();
         }
@@ -353,7 +390,6 @@ class ReviewsController extends MyAppController
         $json['startRecord'] = $startRecord;
         $json['recordsToDisplay'] = count($records);
         $json['totalRecords'] = $recordCount;
-
         $json['html'] = $this->_template->render(false, false, 'reviews/search-for-shop.php', true, false);
         $json['loadMoreBtnHtml'] = $this->_template->render(false, false, 'reviews/load-more-shop-reviews-btn.php', true, false);
         FatUtility::dieJsonSuccess($json);
@@ -441,7 +477,7 @@ class ReviewsController extends MyAppController
             CommonHelper::redirectUserReferer();
         }
         $opId = $orderProduct['op_id'];
-        FatApp::redirectUser(UrlHelper::generateUrl('Buyer', 'orderFeedback', array($opId), CONF_WEBROOT_DASHBOARD));
+        FatApp::redirectUser(UrlHelper::generateUrl('Buyer', 'orderFeedback', array($opId), CONF_WEBROOT_DASHBOARD, null, false, false, false));
     }
 
     public function reviewAbuse($reviewId)

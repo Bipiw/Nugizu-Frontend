@@ -1,19 +1,20 @@
 <div id="body" class="body">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_SITEMAP'), 'includeBreadcrumb' => true]); ?>
-    <section class="section">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 ">
                     <div class="cg-main">
                         <?php if (!empty($contentPages)) { ?>
-                            <h6 class="big-title">
+                            <h5 class="big-title-main">
                                 <?php echo Labels::getLabel('LBL_CONTENT_PAGES', $siteLangId); ?>
-                            </h6>
-                            <div class="item">
+                            </h5>
+                            <div class="cg-main-item">
                                 <ul>
                                     <?php
                                     foreach ($contentPages as $contentId => $contentPageName) {
-                                    ?> <li>
+                                        ?>
+                                        <li>
                                             <a href="<?php echo UrlHelper::generateUrl('cms', 'view', array($contentId)); ?>">
                                                 <?php echo $contentPageName; ?>
                                             </a>
@@ -21,53 +22,55 @@
                                     <?php } ?>
                                 </ul>
                             </div>
-                        <?php
+                            <?php
                         }
                         if ($categoriesArr) { ?>
-                            <h6 class="big-title">
+                            <h5 class="big-title-main">
                                 <?php echo Labels::getLabel('LBL_Categories', $siteLangId); ?>
-                            </h6>
-                            <div class="item">
-                                <?php $this->includeTemplate('_partial/custom/categories-list.php', array('categoriesArr' => $categoriesArr), false); ?>
-                            </div>
-                        <?php
+                            </h5>
+
+                            <?php $this->includeTemplate('_partial/custom/categories-list.php', array('categoriesArr' => $categoriesArr), false); ?>
+
+                            <?php
                         }
                         if (!empty($allShops)) { ?>
-                            <h6 class="big-title">
+                            <h5 class="big-title-main">
                                 <?php echo Labels::getLabel('LBL_Shops', $siteLangId); ?>
-                            </h6>
-                            <div class="item ">
+                            </h5>
+                            <div class="cg-main-item">
                                 <ul>
                                     <?php foreach ($allShops as $shop) {
-                                    ?>
+                                        ?>
                                         <li>
-                                            <a href="<?php echo UrlHelper::generateUrl('Shops', 'view', array($shop['shop_id'])); ?>">
-                                                <?php echo $shop['shop_name']; ?>
+                                            <a
+                                                href="<?php echo UrlHelper::generateUrl('Shops', 'view', array($shop['shop_id'])); ?>">
+                                                <?php echo $shop['shop_name'] ?? $shop['shop_identifier']; ?>
                                             </a>
                                         </li>
                                     <?php } ?>
                                 </ul>
                             </div>
-                        <?php
+                            <?php
                         }
 
                         if (!empty($allBrands)) { ?>
-                            <h6 class="big-title">
+                            <h5 class="big-title-main">
                                 <?php echo Labels::getLabel('LBL_Brands', $siteLangId); ?>
-                            </h6>
-                            <div class="item ">
+                            </h5>
+                            <div class="cg-main-item">
                                 <ul>
                                     <?php foreach ($allBrands as $brands) {
-                                    ?>
+                                        ?>
                                         <li>
-                                            <a href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>">
+                                            <a
+                                                href="<?php echo UrlHelper::generateUrl('Brands', 'view', array($brands['brand_id'])); ?>">
                                                 <?php echo $brands['brand_name']; ?>
                                             </a>
                                         </li>
                                     <?php } ?>
                                 </ul>
                             </div>
-                        <?php
+                            <?php
                         }
                         ?>
                     </div>

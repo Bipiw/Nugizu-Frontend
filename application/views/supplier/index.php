@@ -8,14 +8,14 @@ $bgImageUrl = '';
 $pageContent = '';
 if (!empty($slogan)) {
     $haveBgImage = AttachedFile::getAttachment(AttachedFile::FILETYPE_SELLER_PAGE_SLOGAN_BG_IMAGE, $slogan['epage_id'], 0, $siteLangId);
-    $bgImageUrl = ($haveBgImage) ? "background-image:url(" . UrlHelper::generateFileUrl('Image', 'cblockBackgroundImage', array($slogan['epage_id'], $siteLangId, ImageDimension::VIEW_DEFAULT, AttachedFile::FILETYPE_SELLER_PAGE_SLOGAN_BG_IMAGE)) . ");" : "background-image:url(" . CONF_WEBROOT_URL . "images/seller-bg.png);";
+    $bgImageUrl = ($haveBgImage) ? "background:url(" . UrlHelper::generateFileUrl('Image', 'cblockBackgroundImage', array($slogan['epage_id'], $siteLangId, ImageDimension::VIEW_DEFAULT, AttachedFile::FILETYPE_SELLER_PAGE_SLOGAN_BG_IMAGE)) . ");" : "background:url(" . CONF_WEBROOT_URL . "images/seller-bg.png);";
     $imageRepeatType = $slogan['epage_extra_info'] && array_key_exists(Extrapage::TYPE_BKGROUND_IMAGE_REPEAT, $slogan['epage_extra_info']) ? $slogan['epage_extra_info'][Extrapage::TYPE_BKGROUND_IMAGE_REPEAT] : 'repeat';
     $bgImageUrl .= "background-repeat: $imageRepeatType;";
     $imageSizeType = $slogan['epage_extra_info'] && array_key_exists(Extrapage::TYPE_BKGROUND_IMAGE_SIZE, $slogan['epage_extra_info']) ? $slogan['epage_extra_info'][Extrapage::TYPE_BKGROUND_IMAGE_SIZE] : 'auto';
     $bgImageUrl .= "background-size: $imageSizeType;";
     if ((isset($slogan['epage_content']) && !empty($slogan['epage_content']))) {
         $pageContent = FatUtility::decodeHtmlEntities(nl2br($slogan['epage_content']));
-    }    
+    }
 }
 ?>
 
@@ -48,36 +48,39 @@ if (!empty($slogan)) {
         </div>
     </div>
     <?php if (!empty($block1)) { ?>
-        <section class="section">
+        <section class="section" data-section="section">
             <div class="container"><?php echo FatUtility::decodeHtmlEntities($block1['epage_content']); ?></div>
         </section>
     <?php }
     if (!empty($block2)) { ?>
-        <section class="section bg-gray">
+        <section class="section bg-gray" data-section="section">
             <div class="container"> <?php echo FatUtility::decodeHtmlEntities($block2['epage_content']); ?> </div>
         </section>
     <?php }
     if (!empty($block3)) { ?>
-        <section class="section">
+        <section class="section" data-section="section">
             <div class="container"> <?php echo FatUtility::decodeHtmlEntities($block3['epage_content']); ?> </div>
         </section>
     <?php } ?>
-
     <?php if ($faqCount > 0) { ?>
         <div class="divider"></div>
-        <section class="section">
+        <section class="section" data-section="section">
             <div class="container">
                 <div class="row align-items-center justify-content-center">
                     <div class="col-lg-8">
-                        <div class="section-head section-head-center mb-0">
+                        <header class="section-head section-head-center">
                             <div class="section-heading">
                                 <h2><?php echo Labels::getLabel('LBL_Frequently_Asked_Questions', $siteLangId); ?></h2>
                             </div>
-                        </div>
-                        <div class="faqsearch">
-                            <form name="frmSearchFaqs" method="post" onsubmit="searchFaqsListing(this); return(false);" class="form" action="javascript:void(0);">
-                                <input placeholder="<?php echo Labels::getLabel('FRM_SEARCH', $siteLangId); ?>" class="faq-input no-focus" id="faqQuestionJs" type="search" name="question" value="">
-                            </form>
+                        </header>
+                        <div class="section-body">
+                            <div class="faqsearch">
+                                <form name="frmSearchFaqs" method="post" onsubmit="searchFaqsListing(this); return(false);"
+                                    class="form" action="javascript:void(0);">
+                                    <input placeholder="<?php echo Labels::getLabel('FRM_SEARCH', $siteLangId); ?>"
+                                        class="faq-input no-focus" id="faqQuestionJs" type="search" name="question" value="">
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -98,21 +101,20 @@ if (!empty($slogan)) {
         </section>
         <div class="divider"></div>
     <?php } ?>
-    <section class="section">
+    <section class="section" data-section="section">
         <div class="container">
             <div class="align-center">
-                <div class="section-head section-head-center">
+                <header class="section-head section-head-center">
                     <div class="section-heading">
                         <h2><?php echo Labels::getLabel('LBL_Still_need_help?', $siteLangId) ?> </h2>
                     </div>
-
-                </div> <a href="<?php echo UrlHelper::generateUrl('custom', 'contact-us'); ?>" class="btn btn-secondary"><?php echo Labels::getLabel('LBL_Contact_Customer_Care', $siteLangId) ?> </a>
+                </header>
+                <a href="<?php echo UrlHelper::generateUrl('custom', 'contact-us'); ?>"
+                    class="btn btn-secondary"><?php echo Labels::getLabel('LBL_Contact_Customer_Care', $siteLangId) ?>
+                </a>
             </div>
         </div>
-
     </section>
-
-
 </div>
 <script>
     var faqsSearchStringLength = '<?php echo Faq::FAQS_SEARCH_STRING_LENGTH; ?>';

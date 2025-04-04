@@ -20,7 +20,7 @@ if (!empty($orderPickUpData)) {
                             <ul class="phone-list">
                                 <li class="phone-list-item time-txt">
                                     <svg class="svg" width="20" height="20">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
                                         </use>
                                     </svg>
                                     <?php echo FatDate::format($address["opshipping_date"]) . ' ' . $fromTime . ' - ' . $toTime; ?>
@@ -33,20 +33,20 @@ if (!empty($orderPickUpData)) {
                         <address class="address delivery-address">
                             <?php echo $address['oua_name']; ?>
                             <p><?php echo $address['oua_address1']; ?>
-                                <?php if (strlen($address['oua_address2']) > 0) {
+                                <?php if (strlen((string)$address['oua_address2']) > 0) {
                                     echo ", " . $address['oua_address2']; ?>
                                 <?php } ?>
                             </p>
                             <p><?php echo $address['oua_city'] . ", " . $address['oua_state']; ?></p>
                             <p><?php echo $address['oua_country'] . ", " . $address['oua_zip']; ?></p>
-                            <?php if (strlen($address['oua_phone']) > 0) { ?>
+                            <?php if (strlen((string)$address['oua_phone']) > 0) { ?>
                                 <ul class="phone-list">
                                     <li class="phone-list-item phone-txt">
                                         <svg class="svg" width="20" height="20">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                             </use>
                                         </svg>
-                                        <?php echo ValidateElement::formatDialCode($address['oua_phone_dcode']) . $address['oua_phone']; ?>
+                                        <span class="default-ltr"><?php echo ValidateElement::formatDialCode($address['oua_phone_dcode']) . $address['oua_phone']; ?></span>
                                     </li>
                                 </ul>
                             <?php } ?>

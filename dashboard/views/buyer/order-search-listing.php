@@ -19,20 +19,20 @@
     }
 
     $sr_no = 0;
-    $canCancelOrder = true;
-    $canReturnRefund = true;
+
     foreach ($orders as $sn => $order) {
         $sr_no++;
         $tr = $tbl->appendElement('tr', array('class' => ''));
         $orderDetailUrl = UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'], $order['op_id']));
 
         if ($order['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
-            $canCancelOrder = (in_array($order["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses(true)));
-            $canReturnRefund = (in_array($order["op_status_id"], (array) Orders::getBuyerAllowedOrderReturnStatuses(true)));
+            $canCancelOrder = true;
         } else {
-            $canCancelOrder = (in_array($order["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses()));
-            $canReturnRefund = (in_array($order["op_status_id"], (array) Orders::getBuyerAllowedOrderReturnStatuses()));
+            $canCancelOrder = false;
         }
+        $canCancelOrder = (in_array($order["op_status_id"], (array) Orders::getBuyerAllowedOrderCancellationStatuses($canCancelOrder)));
+        $canReturnRefund = (in_array($order["op_status_id"], (array) Orders::getBuyerAllowedOrderReturnStatuses($order['op_product_type'])));
+
         $isValidForReview = false;
         if (in_array($order["op_status_id"], SelProdReview::getBuyerAllowedOrderReviewStatuses())) {
             $isValidForReview = true;
@@ -71,7 +71,7 @@
                                 $orderStatus .= " - " . $order['plugin_name'];
                             }
                         }
-                        
+
                         $labelClass = isset($classArr[$order['orderstatus_color_class']]) ? $classArr[$order['orderstatus_color_class']] : 'badge-info';
                     }
 
@@ -80,20 +80,21 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
 
-                    $opCancelUrl = UrlHelper::generateUrl('Buyer', 'orderCancellationRequest', array($order['op_id']));                          
+                    $opCancelUrl = UrlHelper::generateUrl('Buyer', 'orderCancellationRequest', array($order['op_id']));
                     $datediff = time() - strtotime($order['order_date_added']);
                     $daysSpent = $datediff / (60 * 60 * 24);
-                    $returnAge = $order['op_selprod_return_age'];           
+                    $returnAge = $order['op_selprod_return_age'];
                     $li = $ul->appendElement("li");
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => $orderDetailUrl, 'class' => '',
+                            'href' => $orderDetailUrl,
+                            'class' => '',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
                         '<svg class="svg" width="18" height="18">
                         <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
+                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                         </use>
                     </svg>',
                         true
@@ -104,12 +105,13 @@
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => $opCancelUrl, 'class' => '',
+                                'href' => $opCancelUrl,
+                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#close">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#close">
                             </use>
                         </svg>',
                             true
@@ -122,12 +124,13 @@
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => $opFeedBackUrl, 'class' => '',
+                                'href' => $opFeedBackUrl,
+                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Feedback', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#comment">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#comment">
                             </use>
                         </svg>',
                             true
@@ -140,32 +143,35 @@
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => $opRefundRequestUrl, 'class' => '',
+                                'href' => $opRefundRequestUrl,
+                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Refund', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#order-return">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#order-return">
                             </use>
                         </svg>',
                             true
                         );
                     }
-
-                    $li = $ul->appendElement("li");
-                    $li->appendElement(
-                        'a',
-                        array(
-                            'href' => 'javascript:void(0)', 'onclick' => 'return addItemsToCart("' . $order['order_id'] . '");',
-                            'title' => Labels::getLabel('LBL_Re-Order', $siteLangId)
-                        ),
-                        '<svg class="svg" width="18" height="18">
-                        <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#cart">
-                        </use>
-                    </svg>',
-                        true
-                    );
+                    
+                    if (SellerProduct::CART_TYPE_RFQ_ONLY != $order['selprod_cart_type'] && (is_null($order['selprod_hide_price']) || false == SellerProduct::isPriceHidden($order['selprod_hide_price'], $order['shop_rfq_enabled']))) {
+                        $li = $ul->appendElement("li");
+                        $li->appendElement(
+                            'a',
+                            array(
+                                'href' => 'javascript:void(0)', 'onclick' => 'return addItemsToCart("' . $order['order_id'] . '");',
+                                'title' => Labels::getLabel('LBL_Re-Order', $siteLangId)
+                            ),
+                            '<svg class="svg" width="18" height="18">
+                                <use
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#cart">
+                                </use>
+                            </svg>',
+                            true
+                        );
+                    }
 
                     if (!$order['order_deleted'] && !$order["order_payment_status"] && 'TransferBank' == $order['plugin_code']) {
                         $li = $ul->appendElement("li");

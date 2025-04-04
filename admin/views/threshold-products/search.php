@@ -1,7 +1,8 @@
 <?php
-
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $printData = false;
+$page = $page ?? 0;
+$pageSize = $pageSize ?? 0;
 if (!isset($tbody)) {
     $printData = true;
     $tbody = new HtmlElement('tbody', ['class' => 'listingRecordJs']);
@@ -41,7 +42,7 @@ foreach ($arrListing as $sn => $row) {
                         ],
                         'label' => '<i class="icn">
                                             <svg class="svg" width="18" height="18">
-                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#send-email">
+                                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#send-email">
                                                 </use>
                                             </svg>
                                         </i>'

@@ -32,6 +32,10 @@ class SellerProduct extends MyAppModel
     public const MULTIPLE_OPTION_SEPARATOR = ' | ';
     public const MAX_RANGE_OF_AVAILBLE_QTY = 999999999;
 
+    public const CART_TYPE_BOTH = 0;
+    public const CART_TYPE_CART_ONLY = 1;
+    public const CART_TYPE_RFQ_ONLY = 2;
+
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
@@ -307,6 +311,7 @@ class SellerProduct extends MyAppModel
         $srch->joinTable(Product::DB_TBL . '_lang', 'LEFT JOIN', 'lang.productlang_product_id = ' . static::DB_TBL_LANG_PREFIX . 'selprod_id AND productlang_lang_id = ' . $lang_id, 'lang');
 
         if (true === $forFrontend) {
+            $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'selprod_user_id = shop.shop_user_id', 'shop');
             $srch->joinTable(Product::DB_TBL_PRODUCT_TO_CATEGORY, 'LEFT OUTER JOIN', 'ptc.ptc_product_id = product_id', 'ptc');
             $srch->joinTable(ProductCategory::DB_TBL, 'LEFT OUTER JOIN', 'c.prodcat_id = ptc.ptc_prodcat_id', 'c');
 
@@ -337,14 +342,36 @@ class SellerProduct extends MyAppModel
 
             if (empty($attr)) {
                 $attr = array(
-                    'upsell_sellerproduct_id', 'upsell_recommend_sellerproduct_id', 'selprod_id', 'product_id', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'selprod_price', 'selprod_stock', 'IFNULL(product_identifier ,product_name) as product_name', 'product_identifier', 'selprod_product_id', 'CASE WHEN m.splprice_selprod_id IS NULL THEN 0 ELSE 1 END AS special_price_found',
-                    'IFNULL(m.splprice_price, selprod_price) AS theprice', 'selprod_min_order_qty', 'product_updated_on'
+                    'upsell_sellerproduct_id',
+                    'upsell_recommend_sellerproduct_id',
+                    'selprod_id',
+                    'product_id',
+                    'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title',
+                    'selprod_price',
+                    'selprod_stock',
+                    'IFNULL(product_identifier ,product_name) as product_name',
+                    'product_identifier',
+                    'selprod_product_id',
+                    'CASE WHEN m.splprice_selprod_id IS NULL THEN 0 ELSE 1 END AS special_price_found',
+                    'IFNULL(m.splprice_price, selprod_price) AS theprice',
+                    'selprod_min_order_qty',
+                    'selprod_cart_type',
+                    'product_updated_on',
+                    'selprod_hide_price',
+                    'shop_rfq_enabled'
                 );
             }
         } else {
             if (empty($attr)) {
                 $attr = array(
-                    'upsell_sellerproduct_id', 'upsell_recommend_sellerproduct_id', 'selprod_id', 'product_id', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'IFNULL(product_identifier ,product_name) as product_name', 'product_identifier', 'selprod_product_id',
+                    'upsell_sellerproduct_id',
+                    'upsell_recommend_sellerproduct_id',
+                    'selprod_id',
+                    'product_id',
+                    'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title',
+                    'IFNULL(product_identifier ,product_name) as product_name',
+                    'product_identifier',
+                    'selprod_product_id',
                     'product_updated_on'
                 );
             }
@@ -765,13 +792,14 @@ class SellerProduct extends MyAppModel
         return true;
     }
 
-    public static function searchRelatedProducts($lang_id, $criteria = array())
+    public static function searchRelatedProducts($lang_id = 0, $criteria = array())
     {
         $srch = new SearchBase(static::DB_TBL_RELATED_PRODUCTS);
         $srch->joinTable(static::DB_TBL, 'INNER JOIN', static::DB_TBL_PREFIX . 'id = ' . static::DB_TBL_RELATED_PRODUCTS_PREFIX . 'recommend_sellerproduct_id');
         $srch->joinTable(static::DB_TBL . '_lang', 'LEFT JOIN', 'slang.' . static::DB_TBL_LANG_PREFIX . 'selprod_id = ' . static::DB_TBL_RELATED_PRODUCTS_PREFIX . 'recommend_sellerproduct_id AND ' . static::DB_TBL_LANG_PREFIX . 'lang_id = ' . $lang_id, 'slang');
         $srch->joinTable(Product::DB_TBL, 'LEFT JOIN', Product::DB_TBL_PREFIX . 'id = ' . static::DB_TBL_PREFIX . 'product_id');
         $srch->joinTable(Product::DB_TBL . '_lang', 'LEFT JOIN', 'lang.productlang_product_id = ' . static::DB_TBL_LANG_PREFIX . 'selprod_id AND productlang_lang_id = ' . $lang_id, 'lang');
+        $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'selprod_user_id = shop.shop_user_id', 'shop');
         if (!empty($criteria)) {
             if (is_string($criteria)) {
                 $srch->addFld($criteria);
@@ -779,7 +807,7 @@ class SellerProduct extends MyAppModel
                 $srch->addMultipleFields($criteria);
             }
         } else {
-            $srch->addMultipleFields(array('related_sellerproduct_id', 'selprod_id', 'IFNULL(product_identifier ,product_name) as product_name', 'IFNULL(selprod_title, IFNULL(product_name, product_identifier)) as selprod_title', 'product_identifier', 'selprod_price', 'product_updated_on'));
+            $srch->addMultipleFields(array('related_sellerproduct_id', 'selprod_id', 'IFNULL(product_identifier ,product_name) as product_name', 'IFNULL(selprod_title, IFNULL(product_name, product_identifier)) as selprod_title', 'product_identifier', 'selprod_price', 'product_updated_on', 'selprod_cart_type', 'selprod_hide_price', 'shop_rfq_enabled'));
         }
         return $srch;
     }
@@ -1296,7 +1324,7 @@ class SellerProduct extends MyAppModel
         $prodSrchObj = new ProductSearch($langId);
 
         $optionSrchObj = clone $prodSrchObj;
-        $optionSrchObj->setDefinedCriteria();
+        $optionSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true]);
         $optionSrchObj->joinTable(SellerProduct::DB_TBL_SELLER_PROD_OPTIONS, 'LEFT OUTER JOIN', 'selprod_id = tspo.selprodoption_selprod_id', 'tspo');
         $optionSrchObj->joinTable(OptionValue::DB_TBL, 'LEFT OUTER JOIN', 'tspo.selprodoption_optionvalue_id = opval.optionvalue_id', 'opval');
         $optionSrchObj->joinTable(Option::DB_TBL, 'LEFT OUTER JOIN', 'opval.optionvalue_option_id = op.option_id', 'op');
@@ -1522,7 +1550,7 @@ class SellerProduct extends MyAppModel
             $validationArr['subscription'] = ['title' => Labels::getLabel('LBL_SELLER_SUBSCRIPTION_ACTIVE', $langId), 'currentStatus' => '', 'valid' => false];
         }
 
-        $selProd = SellerProduct::getAttributesById($selProdId, ['selprod_deleted', 'selprod_product_id', 'selprod_user_id']);
+        $selProd = SellerProduct::getAttributesById($selProdId, ['selprod_deleted', 'selprod_product_id', 'selprod_user_id', 'selprod_code']);
 
         if ($selProd) {
             if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
@@ -1578,12 +1606,16 @@ class SellerProduct extends MyAppModel
                     }
                 }
 
-                $brand = Brand::getAttributesById($product['product_brand_id'], ['brand_active', 'brand_deleted']);
-                if ($brand) {
-                    $validationArr['brand_active']['valid'] = $brand['brand_active'] === applicationConstants::YES;
-                    $validationArr['brand_active']['currentStatus'] = $brand['brand_active'];
-                    $validationArr['brand_deleted']['valid'] = $brand['brand_deleted'] === applicationConstants::NO;
-                    $validationArr['brand_deleted']['currentStatus'] = $brand['brand_deleted'];
+                if (1 > FatApp::getConfig('CONF_PRODUCT_BRAND_MANDATORY', FatUtility::VAR_INT, 1)) {
+                    unset($validationArr['brand_active'],  $validationArr['brand_deleted']);
+                } else {
+                    $brand = Brand::getAttributesById($product['product_brand_id'], ['brand_active', 'brand_deleted']);
+                    if ($brand) {
+                        $validationArr['brand_active']['valid'] = $brand['brand_active'] === applicationConstants::YES;
+                        $validationArr['brand_active']['currentStatus'] = $brand['brand_active'];
+                        $validationArr['brand_deleted']['valid'] = $brand['brand_deleted'] === applicationConstants::NO;
+                        $validationArr['brand_deleted']['currentStatus'] = $brand['brand_deleted'];
+                    }
                 }
 
                 $userObj = User::getSearchObject(true, 0, false);
@@ -1620,8 +1652,96 @@ class SellerProduct extends MyAppModel
                     }
                 }
             }
+            if(empty($selProd['selprod_code'])) {
+                $validationArr['selprod_code'] = ['title' => Labels::getLabel('LBL_OPTION_BINDED', $langId), 'currentStatus' => '', 'valid' => false];
+                $validationArr['selprod_code']['code'] = 'selprod_code';
+                $validationArr['selprod_code']['valid']  = false;
+                $validationArr['selprod_code']['currentStatus']  = 0;
+                $validationArr['selprod_code']['valid'] = empty($selProd['selprod_code']) ? false : true;
+                $validationArr['selprod_code']['currentStatus']  = empty($selProd['selprod_code']) ? false : true;
+            }
         }
 
         return $validationArr;
+    }
+
+    public static function getSellerProductIdByCode(string $selprod_code)
+    {
+        $srch = SellerProduct::getSearchObject();
+        $srch->addCondition('selprod_code', 'LIKE', $selprod_code);
+        $srch->addFld('selprod_id');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return is_array($row) && isset($row['selprod_id']) ? $row['selprod_id'] : 0;
+    }
+
+    public static function getSelprodIdByProductId(int $productId): int
+    {
+        if (1 > $productId || 1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            return 0;
+        }
+        $srch = new SearchBase(static::DB_TBL, 'sp');
+        $srch->addCondition('selprod_product_id', '=', $productId);
+        $srch->doNotCalculateRecords();
+        $srch->addFld('selprod_id');
+        $result = FatApp::getDb()->fetch($srch->getResultSet());
+        return $result['selprod_id'] ?? 0;
+    }
+
+    public static function getCartType(int $siteLangId = 0): array
+    {
+        $siteLangId = 0 < $siteLangId ? $siteLangId : CommonHelper::getLangId();
+        $arr = [
+            self::CART_TYPE_BOTH => Labels::getLabel('LBL_RFQ_AND_CART', $siteLangId),
+            self::CART_TYPE_CART_ONLY => Labels::getLabel('LBL_CART_ONLY', $siteLangId),
+            self::CART_TYPE_RFQ_ONLY => Labels::getLabel('LBL_RFQ_ONLY', $siteLangId),
+        ];
+        if (RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
+            unset($arr[self::CART_TYPE_CART_ONLY]);
+        }
+        return $arr;
+    }
+
+    public static function isPriceHidden(int $selprodHidePrice, int $shopRfqEnabled)
+    {
+        if (1 > FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return false;
+        }
+
+        if (0 < FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+            return true;
+        }
+
+        $moduleType = FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0);
+
+        if ($moduleType == RequestForQuote::TYPE_INDIVIDUAL && 1 > $shopRfqEnabled) {
+            return false;
+        }
+
+        return (0 < $selprodHidePrice);
+    }
+
+    public static function isCartType($shopRfqEnabled, $selProdCartType)
+    {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return true;
+        }
+
+        $moduleType = FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0);
+
+        if ($moduleType != RequestForQuote::TYPE_INDIVIDUAL && SellerProduct::CART_TYPE_RFQ_ONLY != $selProdCartType) {
+            return true;
+        }
+
+        if (SellerProduct::CART_TYPE_RFQ_ONLY != $selProdCartType) {
+            return true;
+        }
+
+        if (!RequestForQuote::isEnabled($shopRfqEnabled, $selProdCartType)) {
+            return true;
+        }
+
+        return false;
     }
 }

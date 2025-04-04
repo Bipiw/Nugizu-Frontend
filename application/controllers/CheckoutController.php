@@ -5,11 +5,10 @@ class CheckoutController extends MyAppController
     private $errMessage;
 
     public function __construct($action)
-    {
+    {   
         parent::__construct($action);
-        UserAuthentication::checkLogin(true, UrlHelper::generateUrl('Cart'));
-
-        if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+        UserAuthentication::checkLogin(true, UrlHelper::generateUrl('Cart'));        
+        if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && !in_array($action, ['confirmOrder','giftCharge', 'walletGiftSelection', 'paymentTab'])) {
             $geoAddress = Address::getYkGeoData();
             if (!array_key_exists('ykGeoLat', $geoAddress) || $geoAddress['ykGeoLat'] == '' || !array_key_exists('ykGeoLng', $geoAddress) || $geoAddress['ykGeoLng'] == '') {
                 $this->errMessage = Labels::getLabel('ERR_PLEASE_CONFIGURE_YOUR_LOCATION', $this->siteLangId);
@@ -62,6 +61,17 @@ class CheckoutController extends MyAppController
             $this->cartObj->setShippingAddressSameAsBilling();
         }
 
+        $orderType = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
+
+        $user_is_buyer = User::getAttributesById(UserAuthentication::getLoggedUserId(), 'user_is_buyer');
+        if (!$user_is_buyer && Orders::ORDER_PRODUCT == $orderType) {
+            $this->cartObj->clear(true);
+            $this->cartObj->updateUserCart();
+            $errMsg = Labels::getLabel('ERR_PLEASE_LOGIN_WITH_BUYER_ACCOUNT_TO_PROCEED_AHEAD', $this->siteLangId);
+            LibHelper::exitWithError($errMsg, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+
         $this->set('exculdeMainHeaderDiv', true);
     }
 
@@ -100,10 +110,9 @@ class CheckoutController extends MyAppController
 
                     /* ] */
 
-                    $cartProducts = $this->cartObj->getProducts($this->siteLangId);
-                    //CommonHelper::printArray($cartProducts); exit;
+                    $cartProducts = $this->cartObj->getBasketProducts($this->siteLangId);
                     foreach ($cartProducts as $product) {
-                        if (!$product['in_stock']) {
+                        if (!$product['in_stock'] && !isset($_SESSION['offer_checkout'])) {
                             $stock = false;
                             $key = false;
                             $this->errMessage = Labels::getLabel('ERR_PRODUCTS_ARE_OUT_OF_STOCK.', $this->siteLangId);
@@ -121,7 +130,7 @@ class CheckoutController extends MyAppController
                                 $userTempHoldStock = Product::tempHoldStockCount($pgproduct['selprod_id'], $cart_user_id, $product['prodgroup_id'], true);
                                 if ($availableStock < ($product['quantity'] - $userTempHoldStock)) {
                                     $key = false;
-                                    $productName = (isset($pgproduct['selprod_title']) && $pgproduct['selprod_title'] != '') ? $pgproduct['selprod_title'] : $pgproduct['name'];
+                                    $productName = (isset($pgproduct['selprod_title']) && $pgproduct['selprod_title'] != '') ? $pgproduct['selprod_title'] : $pgproduct['product_name'];
 
                                     $this->errMessage = str_replace('{product-name}', $productName, Labels::getLabel('ERR_{product-name}_IS_TEMPORARY_OUT_OF_STOCK_OR_HOLD_BY_OTHER_CUSTOMER', $this->siteLangId));
                                     if (true === $addErrorMessage) {
@@ -131,17 +140,27 @@ class CheckoutController extends MyAppController
                                 }
                             }
                         } else {
-                            $tempHoldStock = Product::tempHoldStockCount($product['selprod_id']);
-                            $availableStock = $product['selprod_stock'] - $tempHoldStock;
-                            $userTempHoldStock = Product::tempHoldStockCount($product['selprod_id'], $cart_user_id, 0, true);
-                            $productName = (isset($product['selprod_title']) && $product['selprod_title'] != '') ? $product['selprod_title'] : $product['name'];
-                            if ($availableStock < ($product['quantity'] - $userTempHoldStock)) {
-                                $key = false;
-                                $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_IS_TEMPORARY_OUT_OF_STOCK_OR_HOLD_BY_OTHER_CUSTOMER', $this->siteLangId);
-                            } elseif ($product['selprod_min_order_qty'] > ($availableStock + $userTempHoldStock)) {
-                                $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_ITS_MIN_PURCHASE_QUANTITY_IS_HIGHER_THAN_AVAILABLE_STOCK_LIMIT._SO_UNABLE_TO_PROCEED_FURTHER.', $this->siteLangId);
-                            } elseif ($product['selprod_min_order_qty'] > $userTempHoldStock) {
-                                $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_ITS_PURCHASE_QUANTITY_IS_LESS_THAN_MIN_PURCHASE_QUANTITY._SO_UNABLE_TO_PROCEED_FURTHER.', $this->siteLangId);
+                            if (FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+                                $tempHoldStock = 0;
+                                $availableStock = $product['quantity'];
+                            } else {
+                                $tempHoldStock = (0 < $product['selprod_track_inventory']) ? Product::tempHoldStockCount($product['selprod_id']) : 0;
+                                $availableStock = $product['selprod_stock'] - $tempHoldStock;
+                            }
+                            $userTempHoldStock = 0;
+                            if (0 < $product['selprod_track_inventory']) {
+                                $userTempHoldStock = Product::tempHoldStockCount($product['selprod_id'], $cart_user_id, 0, true);
+                            }
+                            $productName = (isset($product['selprod_title']) && $product['selprod_title'] != '') ? $product['selprod_title'] : $product['product_name'];
+                            if (!isset($_SESSION['offer_checkout'])) {
+                                if ($availableStock < ($product['quantity'] - $userTempHoldStock)) {
+                                    $key = false;
+                                    $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_IS_TEMPORARY_OUT_OF_STOCK_OR_HOLD_BY_OTHER_CUSTOMER', $this->siteLangId);
+                                } elseif ($product['selprod_min_order_qty'] > ($availableStock + $userTempHoldStock)) {
+                                    $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_ITS_MIN_PURCHASE_QUANTITY_IS_HIGHER_THAN_AVAILABLE_STOCK_LIMIT._SO_UNABLE_TO_PROCEED_FURTHER.', $this->siteLangId);
+                                } elseif ($product['selprod_min_order_qty'] > $product['quantity']) {
+                                    $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_ITS_PURCHASE_QUANTITY_IS_LESS_THAN_MIN_PURCHASE_QUANTITY._SO_UNABLE_TO_PROCEED_FURTHER.', $this->siteLangId);
+                                }
                             }
 
                             if (!empty($this->errMessage)) {
@@ -201,6 +220,14 @@ class CheckoutController extends MyAppController
 
     public function index($appParam = '', $appLang = '1', $appCurrency = '1')
     {
+        if (!isset($_SESSION['offer_checkout']) && FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+            $cartObj = new Cart();
+            $cartObj->clear();
+            $cartObj->updateUserCart();
+            LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_CHECKOUT_WITH_ACCEPTED_OFFER_ONLY.'), redirect: true);
+            CommonHelper::redirectUserReferer();
+        }
+
         if ($appParam == 'api') {
             $langId = FatUtility::int($appLang);
             if (0 < $langId) {
@@ -237,7 +264,9 @@ class CheckoutController extends MyAppController
         $addresses = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
         $this->set('cartHasPhysicalProduct', $cartHasPhysicalProduct);
 
-        $cart_products = $this->cartObj->getProducts($this->siteLangId);
+        $removeCartType = !isset($_SESSION['offer_checkout']) ? SellerProduct::CART_TYPE_RFQ_ONLY : -1;
+        $cart_products = $this->cartObj->getProducts($this->siteLangId, removeCartType: $removeCartType);
+
         if (0 < count($cart_products) && FatApp::getConfig('CONF_ANALYTICS_ADVANCE_ECOMMERCE', FatUtility::VAR_INT, 0)) {
             $et = new EcommerceTracking(Labels::getLabel('MSG_CHECKOUT', $this->siteLangId), UserAuthentication::getLoggedUserId(true));
             $et->addProductAction(EcommerceTracking::PROD_ACTION_TYPE_CHECKOUT);
@@ -493,7 +522,8 @@ class CheckoutController extends MyAppController
 
         $this->cartObj->setCartCheckoutType($fulfillmentType);
 
-        $cartProducts = $this->cartObj->getProducts($this->siteLangId);
+        $removeCartType = isset($_SESSION['offer_checkout']) ? -1 : SellerProduct::CART_TYPE_RFQ_ONLY;
+        $cartProducts = $this->cartObj->getProducts($this->siteLangId, removeCartType:$removeCartType);
         if (count($cartProducts) == 0) {
             $this->errMessage = Labels::getLabel('ERR_YOUR_CART_IS_EMPTY', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
@@ -823,14 +853,42 @@ class CheckoutController extends MyAppController
         $prodSrch->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
         $prodSrch->addDirectCondition('selprod_id IN (' . implode(',', $selprodIds) . ')');
         $fields = array(
-            'product_id', 'product_type', 'product_length', 'product_width', 'product_height',
-            'product_dimension_unit', 'product_weight', 'product_weight_unit', 'product_model',
-            'selprod_id', 'selprod_user_id', 'selprod_stock', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_sku',
-            'selprod_condition', 'selprod_code',
-            'special_price_found', 'theprice', 'shop_id', 'IFNULL(product_name, product_identifier) as product_name', 'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'IFNULL(brand_name, brand_identifier) as brand_name', 'shop_name',
-            'seller_user.user_name as shop_onwer_name', 'seller_user_cred.credential_username as shop_owner_username',
-            'seller_user.user_phone_dcode as shop_owner_phone_dcode', 'seller_user.user_phone as shop_owner_phone', 'seller_user_cred.credential_email as shop_owner_email', 'selprod_download_validity_in_days', 'selprod_max_download_times', 'ps.product_warranty', 'COALESCE(sps.selprod_return_age, ss.shop_return_age) as return_age', 'COALESCE(sps.selprod_cancellation_age, ss.shop_cancellation_age) as cancellation_age',
-            'prodcat_id', 'product_attachements_with_inventory', 'selprod_product_id'
+            'product_id',
+            'product_type',
+            'product_length',
+            'product_width',
+            'product_height',
+            'product_dimension_unit',
+            'product_weight',
+            'product_weight_unit',
+            'product_model',
+            'selprod_id',
+            'selprod_user_id',
+            'selprod_stock',
+            'IF(selprod_stock > 0, 1, 0) AS in_stock',
+            'selprod_sku',
+            'selprod_condition',
+            'selprod_code',
+            'special_price_found',
+            'theprice',
+            'shop_id',
+            'IFNULL(product_name, product_identifier) as product_name',
+            'IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title',
+            'IFNULL(brand_name, brand_identifier) as brand_name',
+            'shop_name',
+            'seller_user.user_name as shop_onwer_name',
+            'seller_user_cred.credential_username as shop_owner_username',
+            'seller_user.user_phone_dcode as shop_owner_phone_dcode',
+            'seller_user.user_phone as shop_owner_phone',
+            'seller_user_cred.credential_email as shop_owner_email',
+            'selprod_download_validity_in_days',
+            'selprod_max_download_times',
+            'ps.product_warranty',
+            'COALESCE(sps.selprod_return_age, ss.shop_return_age) as return_age',
+            'COALESCE(sps.selprod_cancellation_age, ss.shop_cancellation_age) as cancellation_age',
+            'prodcat_id',
+            'product_attachements_with_inventory',
+            'selprod_product_id'
         );
         $prodSrch->addMultipleFields($fields);
         return FatApp::getDb()->fetchAll($prodSrch->getResultSet(), 'selprod_id');
@@ -839,7 +897,7 @@ class CheckoutController extends MyAppController
     private function getCartProductsLangData($selprodIds, $lang_id)
     {
         $langProdSrch = new ProductSearch($lang_id);
-        $langProdSrch->setDefinedCriteria();
+        $langProdSrch->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinSpecialPrice' => true]);
         $langProdSrch->joinBrands();
         $langProdSrch->joinProductToCategory();
         $langProdSrch->joinSellerSubscription();
@@ -907,6 +965,18 @@ class CheckoutController extends MyAppController
         }
 
         $paymentMethods = array_merge($splitPaymentMethodsPlugins, $regularPaymentMethodsPlugins);
+        $cashOnDeliveryKey = array_search('CashOnDelivery', array_column($paymentMethods, 'plugin_code'));
+        if ($this->cartObj->hasServiceProduct() && false !== $cashOnDeliveryKey) {
+            unset($paymentMethods[$cashOnDeliveryKey]);
+        }
+
+        if ($cartSummary["cartWalletSelected"]) {
+            $transferBankKey = array_search('TransferBank', array_column($paymentMethods, 'plugin_code'));
+            if (false !== $transferBankKey) {
+                unset($paymentMethods[$transferBankKey]);
+            }
+        }
+
         /* ] */
 
         $opComments = FatApp::getPostedData('op_comments');
@@ -1025,6 +1095,12 @@ class CheckoutController extends MyAppController
             $orderData['order_discount_value'] = $cartSummary["cartDiscounts"]["coupon_discount_value"];
             $orderData['order_discount_total'] = $cartSummary["cartDiscounts"]["coupon_discount_total"];
             $orderData['order_discount_info'] = $cartSummary["cartDiscounts"]["coupon_info"];
+        } else {
+            $orderData['order_discount_coupon_code'] = '';
+            $orderData['order_discount_type'] = '';
+            $orderData['order_discount_value'] = '';
+            $orderData['order_discount_total'] = '';
+            $orderData['order_discount_info'] = '';
         }
 
         $orderData['order_reward_point_used'] = $cartSummary["cartRewardPoints"];
@@ -1184,23 +1260,25 @@ class CheckoutController extends MyAppController
                     $addressRecordId = Address::getAttributesById($pickUpDataRow['time_slot_addr_id'], 'addr_record_id');
                     $addr = new Address($pickUpDataRow['time_slot_addr_id'], $this->siteLangId);
                     $pickUpAddressArr = $addr->getData($pickUpDataRow['time_slot_type'], $addressRecordId);
-                    $productPickupAddress = array(
-                        'oua_order_id' => $order_id,
-                        'oua_op_id' => '',
-                        'oua_type' => Orders::PICKUP_ADDRESS_TYPE,
-                        'oua_name' => $pickUpAddressArr['addr_name'],
-                        'oua_address1' => $pickUpAddressArr['addr_address1'],
-                        'oua_address2' => $pickUpAddressArr['addr_address2'],
-                        'oua_city' => $pickUpAddressArr['addr_city'],
-                        'oua_state' => $pickUpAddressArr['state_name'],
-                        'oua_country' => $pickUpAddressArr['country_name'],
-                        'oua_country_code' => $pickUpAddressArr['country_code'],
-                        'oua_country_code_alpha3' => $pickUpAddressArr['country_code_alpha3'],
-                        'oua_state_code' => $pickUpAddressArr['state_code'],
-                        'oua_phone_dcode' => $pickUpAddressArr['addr_phone_dcode'],
-                        'oua_phone' => $pickUpAddressArr['addr_phone'],
-                        'oua_zip' => $pickUpAddressArr['addr_zip'],
-                    );
+                    if (!empty($pickUpAddressArr)) {
+                        $productPickupAddress = array(
+                            'oua_order_id' => $order_id,
+                            'oua_op_id' => '',
+                            'oua_type' => Orders::PICKUP_ADDRESS_TYPE,
+                            'oua_name' => $pickUpAddressArr['addr_name'] ?? Shop::getName($cartProduct['shop_id'], $this->siteLangId) ?? '',
+                            'oua_address1' => $pickUpAddressArr['addr_address1'],
+                            'oua_address2' => $pickUpAddressArr['addr_address2'],
+                            'oua_city' => $pickUpAddressArr['addr_city'],
+                            'oua_state' => $pickUpAddressArr['state_name'],
+                            'oua_country' => $pickUpAddressArr['country_name'],
+                            'oua_country_code' => $pickUpAddressArr['country_code'],
+                            'oua_country_code_alpha3' => $pickUpAddressArr['country_code_alpha3'],
+                            'oua_state_code' => $pickUpAddressArr['state_code'],
+                            'oua_phone_dcode' => $pickUpAddressArr['addr_phone_dcode'],
+                            'oua_phone' => $pickUpAddressArr['addr_phone'],
+                            'oua_zip' => $pickUpAddressArr['addr_zip'],
+                        );
+                    }
                 }
 
                 $productTaxOption = array();
@@ -1317,8 +1395,13 @@ class CheckoutController extends MyAppController
                     }
                 */
 
+                $ofrSelprodId = $_SESSION['offer_checkout']['selprod_id'] ?? 0;
+                $offerId = $_SESSION['offer_checkout']['offer_id'] ?? 0;
+                $offerId = ($productInfo['selprod_id'] == $ofrSelprodId) ? $offerId : 0;
+
                 $orderData['products'][CART::CART_KEY_PREFIX_PRODUCT . $productInfo['selprod_id']] = array(
                     'op_selprod_id' => $productInfo['selprod_id'],
+                    'op_offer_id' => $offerId,
                     'op_is_batch' => 0,
                     'op_selprod_user_id' => $productInfo['selprod_user_id'],
                     'op_selprod_code' => $productInfo['selprod_code'],
@@ -1484,10 +1567,10 @@ class CheckoutController extends MyAppController
         $this->set('shippingAddressArr', $shippingAddressArr);
         $this->set('orderId', $order_id);
         $this->set('opComments', $opComments);
+        $this->set('orderType', $orderData['order_type']);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->set('products', $cartProducts);
-            $this->set('orderType', $orderData['order_type']);
             if (0 < $useRewardPoints) {
                 $this->set('msg', Labels::getLabel("MSG_USED_REWARD_POINT", $this->siteLangId) . '-' . $useRewardPoints);
                 $this->_template->render(true, true, 'checkout/use-reward-points.php');
@@ -1738,11 +1821,14 @@ class CheckoutController extends MyAppController
     {
         $order_type = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
         $plugin_id = FatApp::getPostedData('plugin_id', FatUtility::VAR_INT, 0);
-
         $order_id = FatApp::getPostedData("order_id", FatUtility::VAR_STRING, "");
-
         $user_id = UserAuthentication::getLoggedUserId();
-        $cartSummary = $this->cartObj->getCartFinancialSummary($this->siteLangId);
+
+        if (Orders::ORDER_GIFT_CARD == $order_type) {
+            $cartSummary = $this->cartObj->getCartGiftFinancialSummary($this->siteLangId, $order_id);
+        } else {
+            $cartSummary = $this->cartObj->getCartFinancialSummary($this->siteLangId);
+        }
         $userWalletBalance = FatUtility::convertToType(User::getUserBalance($user_id, true), FatUtility::VAR_FLOAT);
         $orderNetAmount = isset($cartSummary['orderNetAmount']) ? FatUtility::convertToType($cartSummary['orderNetAmount'], FatUtility::VAR_FLOAT) : 0;
 
@@ -1771,7 +1857,17 @@ class CheckoutController extends MyAppController
                 $controller = $pmethodCode . 'Pay';
                 $paymentUrl = UrlHelper::generateFullUrl($controller, 'charge', array($order_id));
             }
-            if (Orders::ORDER_WALLET_RECHARGE != $order_type && $cartSummary['cartWalletSelected'] && $userWalletBalance >= $orderNetAmount) {
+            if (
+                Orders::ORDER_WALLET_RECHARGE != $order_type &&
+                (
+                    $cartSummary['cartWalletSelected'] ||
+                    (
+                        Orders::ORDER_GIFT_CARD == $order_type &&
+                        0 < $this->cartObj->isCartUserGiftWalletSelected()
+                    )
+                ) &&
+                $userWalletBalance >= $orderNetAmount
+            ) {
                 $sendToWeb = $plugin_id = 0;
                 $paymentUrl = UrlHelper::generateFullUrl('WalletPay', 'charge', array($order_id));
             }
@@ -1824,6 +1920,45 @@ class CheckoutController extends MyAppController
             $this->_template->render(false, false, 'json-success.php');
         }
         /* ] */
+
+        /* Loading GIFT CARDS[ */
+        if ($order_type == Orders::ORDER_GIFT_CARD) {
+            $criteria = array('isUserLogged' => true);
+            if (!$this->isEligibleForNextStep($criteria)) {
+                $this->errMessage = Labels::getLabel('ERR_SOMETHING_WENT_WRONG,_PLEASE_TRY_AFTER_SOME_TIME.', $this->siteLangId);
+                LibHelper::dieJsonError($this->errMessage);
+            }
+
+            $user_id = UserAuthentication::getLoggedUserId();
+
+            if ($order_id == '') {
+                $this->errMessage = Labels::getLabel("ERR_INVALID_REQUEST", $this->siteLangId);
+                LibHelper::dieJsonError($this->errMessage);
+            }
+            $orderObj = new Orders();
+
+            $srch = Orders::getSearchObject();
+            $srch->doNotCalculateRecords();
+            $srch->setPageSize(1);
+            $srch->addCondition('order_id', '=', $order_id);
+            $srch->addCondition('order_user_id', '=', 'mysql_func_' . $user_id, 'AND', true);
+            $srch->addCondition('order_payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PENDING, 'AND', true);
+            $srch->addCondition('order_type', '=', 'mysql_func_' . Orders::ORDER_GIFT_CARD, 'AND', true);
+            $rs = $srch->getResultSet();
+            $orderInfo = FatApp::getDb()->fetch($rs);
+            if (!$orderInfo) {
+                $this->errMessage = Labels::getLabel("ERR_INVALID_ORDER_PAID_CANCELLED", $this->siteLangId);
+                LibHelper::dieJsonError($this->errMessage);
+            }
+            $orderObj->updateOrderInfo($order_id, array('order_pmethod_id' => $plugin_id));
+            if (true === MOBILE_APP_API_CALL) {
+                $this->_template->render();
+            }
+            $this->_template->render(false, false, 'json-success.php');
+        }
+        /* Loading GIFT CARDS[ */
+
+
 
         /* confirmOrder function is called for both wallet payments and for paymentgateway selection as well. */
         $criteria = array('isUserLogged' => true, 'hasProducts' => true, 'hasStock' => true, 'hasBillingAddress' => true);
@@ -2189,12 +2324,12 @@ class CheckoutController extends MyAppController
 
             foreach ($pickupOptions[$pickUpBy]['products'] as $pickupProduct) {
                 foreach ($cartProducts as $cartKey => $cartval) {
-                    if ($cartval['selprod_id'] != $pickupProduct['selprod_id'] || $cartval['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+                    if ($cartval['selprod_id'] != $pickupProduct['selprod_id'] || in_array($cartval['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                         continue;
                     }
                     /* get Product Data[ */
                     $prodSrch = new ProductSearch();
-                    $prodSrch->setDefinedCriteria();
+                    $prodSrch->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinSpecialPrice' => true]);
                     $prodSrch->joinProductToCategory();
                     $prodSrch->joinProductShippedBy();
                     $prodSrch->joinProductFreeShipping();
@@ -2399,5 +2534,103 @@ class CheckoutController extends MyAppController
         }
         $this->set('orderShippingData', $shippingData);
         $this->_template->render(false, false);
+    }
+
+    public function giftCharge($order_id)
+    {
+        $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($this->siteLangId);
+        if ($isSplitPaymentMethod) {
+            Message::addErrorMessage(Labels::getLabel('LBL_INVALID_REQUEST'));
+            FatApp::redirectUser(UrlHelper::generateUrl('Buyer', 'giftCards', [], CONF_WEBROOT_DASHBOARD));
+        }
+        $criteria = array('isUserLogged' => true);
+        if (!$this->isEligibleForNextStep($criteria)) {
+            $this->errMessage = !empty($this->errMessage) ? $this->errMessage : Labels::getLabel('ERR_SOMETHING_WENT_WRONG,_PLEASE_TRY_AFTER_SOME_TIME.', $this->siteLangId);
+            LibHelper::exitWithError($this->errMessage);
+        }
+        $userId = UserAuthentication::getLoggedUserId();
+        $userWalletBalance = User::getUserBalance($userId, true);
+        /* Payment Methods[ */
+        $paymentMethods = Plugin::getDataByType(Plugin::TYPE_REGULAR_PAYMENT_METHOD, $this->siteLangId);
+        $paymentMethods = array_filter($paymentMethods, function ($pm) {
+            return !in_array($pm['plugin_code'], [
+                'CashOnDelivery',
+                'PayAtStore',
+                'TransferBank'
+            ]);
+        });
+
+        /* ] */
+        $canUseWallet = PaymentMethods::canUseWalletForPayment();
+        $orderData = Orders::getOrderPaymentStatus($order_id, Orders::ORDER_GIFT_CARD, Orders::ORDER_PAYMENT_PENDING);
+        if (empty($orderData)) {
+            Message::addErrorMessage(Labels::getLabel('ERR_INVALID_ORDER', $this->siteLangId));
+            FatApp::redirectUser(UrlHelper::generateUrl('Buyer', 'giftCards', [], CONF_WEBROOT_DASHBOARD));
+        }
+        foreach ($paymentMethods as $key => $paymeth) {
+            if (in_array($paymeth['plugin_code'], Plugin::PAY_LATER)) {
+                unset($paymentMethods[$key]);
+            }
+        }
+        if ($userWalletBalance <= 0 && empty($paymentMethods)) {
+            Message::addErrorMessage(Labels::getLabel('ERR_PAYMENT_METHOD_NOT_AVAILABLE', $this->siteLangId));
+            FatApp::redirectUser(UrlHelper::generateUrl('Buyer', 'giftCards', [], CONF_WEBROOT_DASHBOARD));
+        }
+        $walletPaymentForm = $this->getWalletPaymentForm($this->siteLangId);
+        if ((FatUtility::convertToType($userWalletBalance, FatUtility::VAR_FLOAT) > 0)  && $orderData['order_net_amount'] > 0) {
+            $walletPaymentForm->addFormTagAttribute('action', UrlHelper::generateUrl('WalletPay', 'Charge', array($order_id)));
+            $walletPaymentForm->fill(array('order_id' => $order_id));
+            $walletPaymentForm->setFormTagAttribute('onsubmit', 'confirmOrder(this); return(false);');
+            $walletPaymentForm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_PAY_NOW', $this->siteLangId));
+        }
+        $obj = new Extrapage();
+        $headerData = $obj->getContentByPageType(Extrapage::CHECKOUT_PAGE_HEADER_BLOCK, $this->siteLangId);
+        $this->set('headerData', $headerData);
+        $this->set('walletPaymentForm', $walletPaymentForm);
+        $this->set('redeemRewardFrm', $this->getRewardsForm($this->siteLangId));
+        $this->set('rewardPointBalance', UserRewardBreakup::rewardPointBalance($userId));
+        $this->set('paymentMethods', $paymentMethods);
+        $this->set('userWalletBalance', $userWalletBalance);
+        $this->set('excludePaymentGatewaysArr', applicationConstants::getExcludePaymentGatewayArr());
+        $this->set('canUseWalletForPayment', $canUseWallet);
+        $this->set('orderId', $order_id);
+        $this->set('orderData', $orderData);
+        $cartSummary = $this->cartObj->getCartGiftFinancialSummary($this->siteLangId, $order_id);
+        $updatedData['order_wallet_amount_charge'] =  $cartSummary['WalletAmountCharge'];
+        $updatedData['order_is_wallet_selected'] = $cartSummary['cartWalletSelected'];
+        $updatedData['order_type'] = Orders::ORDER_GIFT_CARD;
+        $updatedData['order_id'] = $order_id;
+        $orderObj = new Orders($order_id);
+        $orderObj->assignValues($updatedData);
+        if (!$orderObj->save($updatedData, [])) {
+            LibHelper::dieJsonError($orderObj->getError());
+        }
+        $this->set('cartSummary', $cartSummary);
+        $this->set('exculdeMainHeaderDiv', true);
+        $this->_template->render(true, true);
+    }
+
+    public function walletGiftSelection()
+    {
+        $payFromWallet = FatApp::getPostedData('payFromWallet', FatUtility::VAR_INT, 0);
+        $this->cartObj->updateCartGiftWalletOption($payFromWallet);
+        if (MOBILE_APP_API_CALL) {
+            $orderId = FatApp::getPostedData('order_id', FatUtility::VAR_INT, 0);
+            if (1 > $orderId) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_ORDER_ID', $this->siteLangId));
+            }
+            $cartSummary = $this->cartObj->getCartGiftFinancialSummary($this->siteLangId, $orderId);
+            $updatedData['order_wallet_amount_charge'] =  $cartSummary['WalletAmountCharge'];
+            $updatedData['order_is_wallet_selected'] = $cartSummary['cartWalletSelected'];
+            $updatedData['order_type'] = Orders::ORDER_GIFT_CARD;
+            $updatedData['order_id'] = $orderId;
+            $orderObj = new Orders($orderId);
+            $orderObj->assignValues($updatedData);
+            if (!$orderObj->save($updatedData, [])) {
+                LibHelper::dieJsonError($orderObj->getError());
+            }
+            $this->_template->render();
+        }
+        $this->_template->render(false, false, 'json-success.php');
     }
 }

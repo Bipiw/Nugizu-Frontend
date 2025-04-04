@@ -12,8 +12,8 @@ $additionalAttributes = (CommonHelper::getLayoutDirection() == 'rtl') ? 'directi
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo strtolower(CommonHelper::getLangCode()); ?>" data-version="<?php echo CONF_WEB_APP_VERSION; ?>" data-kit="F!YK" data-theme="light" dir="<?php echo CommonHelper::getLayoutDirection(); ?>" prefix="og: http://ogp.me/ns#" <?php echo $additionalAttributes; ?> class="<?php echo $htmlClass; ?> <?php if (FatApp::getConfig('CONF_AUTO_RESTORE_ON', FatUtility::VAR_INT, 1) && CommonHelper::demoUrl()) {
-                                                                                                                                                                                                                                                                                                            echo "sticky-demo-header";
-                                                                                                                                                                                                                                                                                                        } ?>">
+                                                                                                                                                                                                                                                                                                                            echo "sticky-demo-header";
+                                                                                                                                                                                                                                                                                                                        } ?>">
 
 <head>
     <!-- Yo!Kart -->
@@ -21,9 +21,16 @@ $additionalAttributes = (CommonHelper::getLayoutDirection() == 'rtl') ? 'directi
     <meta name="author" content="">
     <!-- Mobile Specific Metas ===================== -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <?php if (CommonHelper::demoUrl() && $controllerName != 'Home') { ?>
-        <meta name="robots" content="noindex" />
-    <?php } ?>
+    <?php if (CommonHelper::demoUrl()) {
+        if (in_array($controllerName, ['Home', 'GuestUser'])) {
+            if (($controllerName == 'Home' && $actionName != 'index') || ($controllerName == 'GuestUser' && $actionName != 'loginForm')) {
+    ?>
+                <meta name="robots" content="noindex" />
+            <?php }
+        } else { ?>
+            <meta name="robots" content="noindex" />
+    <?php }
+    } ?>
     <!-- F!YK -->
     <!-- favicon ================================================== -->
     <meta name="theme-color" content="<?php echo FatApp::getConfig('CONF_THEME_COLOR', FatUtility::VAR_STRING, "#FF3A59"); ?>">
@@ -60,7 +67,12 @@ $additionalAttributes = (CommonHelper::getLayoutDirection() == 'rtl') ? 'directi
         $description = (isset($metaData['meta_description'])) ? $metaData['meta_description'] : $title;
         $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_META_IMAGE, 0, 0, $siteLangId);
         $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'metaImage', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+        if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
+            $image = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']);
+        } else {
+            $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
+            $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'metaImage', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+        }
     ?>
         <meta property="og:type" content="website" />
         <meta property="og:title" content="<?php echo $title; ?>" />

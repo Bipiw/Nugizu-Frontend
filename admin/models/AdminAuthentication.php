@@ -6,6 +6,8 @@ class AdminAuthentication extends FatModel
     public const ADMIN_REMEMBER_ME_COOKIE_NAME = 'yokartAdmin_remember_me';
     public static $_instance;
 
+    public $siteLangId = 0;
+
     public function __construct()
     {
         $this->siteLangId = CommonHelper::getLangId();
@@ -41,7 +43,8 @@ class AdminAuthentication extends FatModel
         }
         $db = FatApp::getDb();
         $srch = new SearchBase('tbl_admin');
-        $srch->addCondition('admin_username', '=', $username);
+        $condition = $srch->addCondition('admin_username', '=', $username);
+        $condition->attachCondition('admin_email', '=', $username, 'OR');
         $rs = $srch->getResultSet();
 
         if (!$row = $db->fetch($rs)) {

@@ -234,6 +234,7 @@ class UserAuthentication extends FatModel
             'user_username' => $useremail,
             'user_email' => $useremail,
             'user_is_buyer' => 1,
+            'user_type' => User::USER_TYPE_BUYER,
             'user_preferred_dashboard' => User::USER_BUYER_DASHBOARD,
             'user_registered_initially_for' => User::USER_TYPE_BUYER,
         );
@@ -473,6 +474,8 @@ class UserAuthentication extends FatModel
         'user_ip'=>$ip
         ); */
 
+        $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['acceptedOffers'] = RfqOffers::getAllAcceptedOffers($row['credential_user_id']);
+
         /* clear failed login attempt for the user [ */
         $this->clearFailedAttempt($ip, $username);
         /* ] */
@@ -499,6 +502,8 @@ class UserAuthentication extends FatModel
             'user_email' => $data['user_email'],
             'user_is_buyer' => $data['user_is_buyer'],
             'user_is_supplier' => $data['user_is_supplier'],
+            'user_is_advertiser' => $data['user_is_advertiser'],
+            'user_is_affiliate' => $data['user_is_affiliate'],
             'user_preferred_dashboard' => $data['user_preferred_dashboard'],
             'user_is_guest' => isset($data['user_is_guest']) ? $data['user_is_guest'] : false,
             'user_phone' => (isset($data['user_phone']) ? ValidateElement::formatDialCode($data['user_phone_dcode']) . $data['user_phone'] : ''),

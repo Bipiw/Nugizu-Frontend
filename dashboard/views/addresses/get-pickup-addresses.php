@@ -22,16 +22,16 @@ if (!empty($addresses)) { ?>
 
                                     <address class="address lb-txt js-addr">
                                         <p><?php echo $addr ?></p>
-                                        <?php if (strlen($address['addr_phone']) > 0) {
+                                        <?php if (strlen((string)$address['addr_phone']) > 0) {
                                             $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
                                         ?>
                                             <ul class="phone-list">
                                                 <li class="phone-list-item phone-txt">
                                                     <svg class="svg" width="20" height="20">
-                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                                         </use>
                                                     </svg>
-                                                    <?php echo $addrPhone; ?>
+                                                    <span class="default-ltr"><?php echo $addrPhone; ?></span>
                                                 </li>
                                             </ul>
                                         <?php } ?>
@@ -60,7 +60,6 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     FatApp::getConfig('CONF_DATE_FORMAT', FatUtility::VAR_STRING, 'Y-m-d'),
     FatDate::FORMAT_JQUERY_UI
 );
-
 ?>
 
 <script>
@@ -68,6 +67,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var calendarSelectedDate = '';
     $(document).ready(function() {
         $('.js-datepicker').datepicker({
+            isRTL: false,
             minDate: new Date(),
             dateFormat: 'yy-mm-dd',
             beforeShowDay: availableDates,
@@ -145,7 +145,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         var slot_time = $(ele).next().children('.time').html();
         var addrHtml = $("input[name='pickup_address']:checked").next('.js-addr').html();
-        var html = '<address class="address shop-address">' + addrHtml + '<ul class="phone-list"><li class="phone-list-item time-txt"><svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time + '</li></ul></address>';
+        var html = '<address class="address shop-address">' + addrHtml + '<ul class="phone-list"><li class="phone-list-item time-txt"><svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day"></use></svg>' + calendarSelectedDate + ' ' + slot_time + '</li></ul></address>';
         $(".pickupAddressBtn-" + pickUpBy + "-js").text(langLbl.changePickup);
         $(".js-slot-addr_" + pickUpBy).html(html);
         $.ykmodal.close();

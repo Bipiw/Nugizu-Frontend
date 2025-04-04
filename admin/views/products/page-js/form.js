@@ -1,5 +1,18 @@
-(function () {
+$(document).on('change', '.cartTypeJs', function () {
+    $('.selprodHidePriceBlockJs').hide();
+    /* RFQ Only: 2 */
+    if (2 == $(this).val()) {
+        $('.selprodHidePriceBlockJs').show();
+    }
+});
 
+$(document).ready(function () {
+    $("#selprod_track_inventory").trigger('change');
+    $(".cartTypeJs").trigger('change');
+});
+
+
+(function () {
     getCurrentFrmLangId = function () {
         return $("#addProductfrm [name='lang_id']").val();
     };
@@ -21,6 +34,7 @@
         }
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function (t) {
+            $(".cartTypeJs").trigger('change');
             fcom.displaySuccessMessage(t.msg);
             langForm(t.langId, 0, t.recordId);
         });
@@ -33,6 +47,7 @@
         fcom.updateWithAjax(fcom.makeUrl('Products', 'form', [recordId]), { langId, autoFillLangData }, function (res) {
             fcom.closeProcessing();
             $('.mainJs').replaceWith(res.html);
+            $(".cartTypeJs").trigger('change');
         });
     };
 
@@ -278,7 +293,7 @@
             }
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteProdSpec'), { prodSpecId, prodSpecLangId}, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteProdSpec'), { prodSpecId, prodSpecLangId }, function (t) {
             fcom.displaySuccessMessage(t.msg);
             prodSpecifications();
         });
@@ -306,7 +321,7 @@
                         ${name}
                 </option>`);
             });
-            $('#product_fulfillment_type').val(prodFulfilementType).trigger('change');            
+            $('#product_fulfillment_type').val(prodFulfilementType).trigger('change');
         }, { fOutMode: 'json' });
     };
 
@@ -383,7 +398,7 @@
                         record_id,
                         file_type,
                         ids: sort
-                    });
+                    }, function () { fcom.closeProcessing(); });
                 }
             }).disableSelection();
 
@@ -620,7 +635,7 @@
                         record_id,
                         file_type,
                         ids: sort
-                    }, function (t) {fcom.displaySuccessMessage(t.msg)});
+                    }, function (t) { fcom.displaySuccessMessage(t.msg) });
                 }
             }).disableSelection();
         }, { fOutMode: 'json' });
@@ -768,6 +783,21 @@
         });
     };
 
+    getUniqueSlugUrl = function (obj, str, recordId) {
+        if (str == '') {
+            return;
+        }
+        var data = { url_keyword: str, recordId: recordId }
+        fcom.ajax(fcom.makeUrl('SellerProducts', 'isProductRewriteUrlUnique'), data, function (t) {
+            var ans = $.parseJSON(t);
+            $(obj).next().html(ans.msg);
+            if (ans.status == 0) {
+                $(obj).next().removeClass('text-muted').addClass('text-danger');
+            } else {
+                $(obj).next().addClass('text-muted').removeClass('text-danger');
+            }
+        });
+    }
 })();
 
 /** on option select/deselect */

@@ -21,6 +21,7 @@ var advanceMedia = false; /* open via advance media*/
         }
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function(res) {
+            $(".cartTypeJs").trigger('change');
             langForm(res.langId, 0, res.recordId);
         });
     };
@@ -32,6 +33,7 @@ var advanceMedia = false; /* open via advance media*/
         fcom.updateWithAjax(fcom.makeUrl('Products', 'form', [recordId]), { langId, autoFillLangData }, function(res) {
             fcom.removeLoader();
             $('.mainJs').replaceWith(res.html);
+            $(".cartTypeJs").trigger('change');
             $.ykmsg.close();
         });
     };
@@ -273,8 +275,9 @@ var advanceMedia = false; /* open via advance media*/
         }
         $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl('Products', "imageForm", [recordId, tempProductId]), '', function(t) {
+            fcom.removeLoader();
+            fcom.closeProcessing();
             $.ykmodal(t.html);
-
             loadImageOptions();
             var fileType = $('#image_file_type').val();
             var recordId = $('#image_record_id').val();
@@ -694,6 +697,22 @@ var advanceMedia = false; /* open via advance media*/
     //     $.ykmodal.close();
     // };
 
+
+	getUniqueSlugUrl = function (obj, str, recordId) {
+		if (str == '') {
+			return;
+		}
+		var data = { url_keyword: str, recordId: recordId }
+		fcom.ajax(fcom.makeUrl('Seller', 'isProductRewriteUrlUnique'), data, function (t) {
+			var ans = $.parseJSON(t);
+			$(obj).next().html(ans.msg);
+			if (ans.status == 0) {
+				$(obj).next().addClass('text-danger').removeClass('text-muted');
+			} else {
+				$(obj).next().removeClass('text-danger').addClass('text-muted');
+			}
+		});
+	};
 })();
 
 /** on option select/deselect */
@@ -860,6 +879,18 @@ $(document).on('change', '#digitalFrmOptionId', function() {
     let recordId = $('#digitalFrmRecordId').val();
     let downloadType = $('#digitalFrmdownloadType').val();
     getDigitalDownloads(downloadType, recordId, langId, optionCombi);
+});
+
+$(document).on('change', '.cartTypeJs', function() {
+    $('.selprodHidePriceBlockJs').hide();
+    /* RFQ Only: 2 */
+    if (2  == $(this).val()) {
+        $('.selprodHidePriceBlockJs').show();
+    }
+});
+
+$(document).ready(function () {
+    $(".cartTypeJs").trigger('change');
 });
 
 $('.stock-nav > ul > li a').click(function(e) {

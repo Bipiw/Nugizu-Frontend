@@ -2,7 +2,7 @@
 @import "bootstrap/bootstrap";
 @import "bootstrap/variables";
 
-//themes
+//Themes
 @import "themes/variables";
 
 //layout
@@ -10,8 +10,7 @@
 @import "layout/footer";
 @import "layout/offcanvas-menu";
 
-//components
-
+//Components
 @import "components/toaster";
 @import "components/searchbar";
 @import "components/alert";
@@ -22,20 +21,21 @@
 @import "components/auto-complete";
 @import "components/uploaded-media";
 // @import 'components/avtar';
-// @import 'components/back-to-top';
+// @import 'components/back-to-top'; 
 @import "components/breadcrumbs";
 // @import 'components/browser_ie';
 @import "components/form";
-@import "../../../application/views/scss/components/clipboard";
+@import "components/checkbox";
 @import "components/button";
+@import "components/link";
 // @import 'components/cart';
 // @import 'components/side-cart';
 // @import 'components/catalog-popup';
-@import "../../../application/views/scss/components/checkbox";
 @import "components/cms";
 @import "components/cookies";
 @import "components/data-not-found";
 @import "components/dropdown";
+@import "components/dropdown-toggle-custom";
 @import "components/featured-shop";
 // @import 'components/fetured-slider';
 // @import 'components/ftshops';
@@ -56,11 +56,22 @@
 @import "components/usercard";
 @import "components/modal";
 @import "components/offcanvas";
-@import "../../../application/views/scss/components/demo";
 @import "components/catalog-popup";
 @import "components/multi-list";
 @import "components/pagination";
-
+@import "components/form-edit";
+@import "components/card-commerce";
+@import "components/cards-message";
+@import "components/user-profile";
+@import "components/wishlist";
+@import "components/order-success";
+@import "components/coupon";
+@import "components/points-timeline";
+@import "components/dropzone";
+@import "components/iti";
+@import "components/select2-container";
+@import "components/shipping-zone";
+@import "components/profile-image";
 // @import 'components/preview';
 
 // @import 'components/pro-info';
@@ -84,7 +95,7 @@
 @import "components/progress-checkout";
 @import "components/list-group";
 // @import 'components/media-more';
-@import "../../../application/views/scss/components/bg";
+
 // @import 'components/location-permission';
 // @import 'components/quick-view';
 // @import 'components/quantity-input';
@@ -98,11 +109,16 @@
 @import "components/packages";
 @import "components/dropzone";
 @import "components/misc";
+@import "components/chat-room";
+@import "../../../application/views/scss/components/bg";
+@import "../../../application/views/scss/components/clipboard";
+@import "../../../application/views/scss/components/demo";
+@import "../../../application/views/scss/components/product-listing";
 @import "../../../application/views/scss/components/product-card";
 @import "../../../application/views/scss/components/cart-summary";
 @import "../../../application/views/scss/components/product-profile";
 
-//vendors
+//Vendors
 @import "vendors/fontawesome";
 @import "vendors/chartist";
 @import "vendors/cropper";
@@ -123,6 +139,7 @@
 @import "pages/orders";
 @import "pages/maintenance";
 @import "pages/setting";
+@import "pages/rfq-list";
 @import "../../../application/views/scss/pages/cart";
 @import "../../../application/views/scss/pages/checkout";
 //

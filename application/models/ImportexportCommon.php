@@ -392,7 +392,7 @@ class ImportexportCommon extends FatModel
             } else {
                 $arr['product_dimension_unit_identifier'] = Labels::getLabel('LBL_Dimension_Unit_Identifier', $langId);
             } */
-            
+
             if (FatApp::getConfig("CONF_PRODUCT_WEIGHT_ENABLE", FatUtility::VAR_INT, 1)) {
                 $arr['product_weight'] = Labels::getLabel('LBL_Weight', $langId);
 
@@ -404,7 +404,7 @@ class ImportexportCommon extends FatModel
             }
 
             $arr['product_warranty'] = Labels::getLabel('LBL_PRODUCT_WARRANTY_(DAYS)', $langId);
-            $arr['product_upc'] = Labels::getLabel('LBL_EAN/UPC/GTIN_CODE', $langId);
+            // $arr['product_upc'] = Labels::getLabel('LBL_EAN/UPC/GTIN_CODE', $langId);
 
             if ((0 == $userId && $shippedBy) || !$shippedBy) {
                 if ($this->settings['CONF_USE_COUNTRY_ID']) {
@@ -589,6 +589,10 @@ class ImportexportCommon extends FatModel
         }
 
         if ($this->isDefaultSheetData($langId)) {
+            if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+                $arr['selprod_cart_type'] = Labels::getLabel('LBL_CART_TYPE', $langId);
+                $arr['selprod_hide_price'] = Labels::getLabel('LBL_HIDE_PRICE', $langId);
+            }
             $arr['selprod_price'] = Labels::getLabel('LBL_SELLING_PRICE', $langId);
             $arr['selprod_cost'] = Labels::getLabel('LBL_COST_PRICE', $langId);
             $arr['selprod_stock'] = Labels::getLabel('LBL_STOCK', $langId);
@@ -994,7 +998,7 @@ class ImportexportCommon extends FatModel
 
     public function getSettingsArr($siteConfiguration = false)
     {
-        return array(
+        $arr =  array(
             'CONF_USE_BRAND_ID' => ($siteConfiguration) ? FatApp::getConfig('CONF_USE_BRAND_ID', FatUtility::VAR_INT, 0) : false,
             'CONF_USE_CATEGORY_ID' => ($siteConfiguration) ? FatApp::getConfig('CONF_USE_CATEGORY_ID', FatUtility::VAR_INT, 0) : false,
             'CONF_USE_PRODUCT_ID' => ($siteConfiguration) ? FatApp::getConfig('CONF_USE_PRODUCT_ID', FatUtility::VAR_INT, 0) : false,
@@ -1022,6 +1026,12 @@ class ImportexportCommon extends FatModel
             'CONF_PRODUCT_BRAND_MANDATORY' => ($siteConfiguration) ? FatApp::getConfig('CONF_PRODUCT_BRAND_MANDATORY', FatUtility::VAR_INT, false) : false,
             'CONF_USE_ZONE_ID' => ($siteConfiguration) ? FatApp::getConfig('CONF_USE_ZONE_ID', FatUtility::VAR_INT, 0) : false,
         );
+
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            unset($arr['CONF_USE_OPTION_ID']);
+            unset($arr['CONF_OPTION_VALUE_ID']);
+        }
+        return $arr;
     }
 
     public function getSettings($userId = 0)

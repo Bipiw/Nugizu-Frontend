@@ -1,4 +1,17 @@
-$(function () {
+$(document).ready(function () {    
+    var fullWidth = $('.jsSliderSection').attr("data-width");
+    var data = 'fullWidth=' + fullWidth;
+    fcom.ajax(
+        fcom.makeUrl("Home", "getSlidesHtml"),
+        data,
+        function (t) {
+            $('.jsSliderSection').replaceWith(t.html);
+            bindHeroSlider();
+        }, { 'fOutMode': 'json' }
+    );
+});
+
+bindHeroSlider = function () {
     $('.js-hero-slider').slick({
         rtl: ('rtl' == langLbl.layoutDirection),
         autoplay: true,
@@ -12,7 +25,8 @@ $(function () {
         cssEase: 'cubic-bezier(0.7, 0, 0.3, 1)',
         touchThreshold: 100
     });
-});
+};
+
 resendOtp = function (userId, getOtpOnly = 0) {
     fcom.displayProcessing();
     fcom.ajax(fcom.makeUrl('GuestUser', 'resendOtp', [userId, getOtpOnly]), '', function (t) {

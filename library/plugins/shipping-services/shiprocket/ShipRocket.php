@@ -483,6 +483,9 @@ class ShipRocket extends ShippingServicesBase
             $sellingPrice =  $this->orderDetail['op_unit_price'];
         }
 
+        $weightUnitArray = applicationConstants::getWeightUnitsArr($this->langId, true);
+        $productWeightInOunce = Shipping::convertWeightInOunce($this->orderDetail['op_product_weight'], $weightUnitArray[$this->orderDetail['op_product_weight_unit']]);
+
         $requestParam = [
             'order_id' => $this->orderDetail['op_invoice_number'],
             'order_date' => date('Y-m-d H:i', $orderTimestamp),
@@ -521,14 +524,14 @@ class ShipRocket extends ShippingServicesBase
                     'tax' => $taxPercentage,
                 ]
             ],
-            'payment_method' => (FatApp::getConfig("CONF_COD_ORDER_STATUS", FatUtility::VAR_INT, FatApp::getConfig("CONF_COD_ORDER_STATUS")) == $this->orderDetail['op_status_id']) ? 'COD' : 'Prepaid',
+            'payment_method' => (FatApp::getConfig("CONF_COD_ORDER_STATUS", FatUtility::VAR_INT, FatApp::getConfig("CONF_COD_ORDER_STATUS")) == $this->orderDetail['op_status_id']) || (isset($this->orderDetail['plugin_code']) && in_array(strtolower($this->orderDetail['plugin_code']), ['cashondelivery'])) ? 'COD' : 'Prepaid',
             'shipping_charges' => $shippingTotal,
             'total_discount' => $totalDiscount,
             'sub_total' => CommonHelper::orderProductAmount($this->orderDetail, 'CART_TOTAL', false, User::USER_TYPE_SELLER) + $taxCharged,
             'length' => $this->convertToCm($this->orderDetail['op_product_length'], $this->orderDetail['op_product_dimension_unit']),
             'breadth' => $this->convertToCm($this->orderDetail['op_product_width'], $this->orderDetail['op_product_dimension_unit']),
             'height' => $this->convertToCm($this->orderDetail['op_product_height'], $this->orderDetail['op_product_dimension_unit']),
-            'weight' => $this->convertToKg($this->orderDetail['op_product_weight'])
+            'weight' => $this->convertToKg($productWeightInOunce)
         ];
 
 
@@ -545,7 +548,7 @@ class ShipRocket extends ShippingServicesBase
         $requestParam = [
             'shipmentIdsArr' => [$orderShipment['shipment_id']],
             'courierId' => $this->orderDetail['opshipping_service_code'],
-            'weight' => $this->convertToKg($this->orderDetail['op_product_weight']),
+            'weight' => $this->convertToKg($productWeightInOunce),
         ];
 
         if (false === $this->doRequest(self::REQUEST_ASSIGN_AWB, $requestParam)) {

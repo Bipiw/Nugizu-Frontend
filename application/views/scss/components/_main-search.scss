@@ -1,3 +1,141 @@
+.search-wrap {
+    display: none;
+    flex: 1;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 0;
+    position: relative;
+    flex-flow: row wrap;
+
+    @include media-breakpoint-up(md) {
+        display: flex;
+    }
+}
+
+.open-search {
+    $height: 2.2rem;
+    position: relative;
+    flex: 1;
+    width: 100%;
+    margin: 0 2rem;
+    display: none;
+
+    @include media-breakpoint-up(lg) {
+        display: block;
+    }
+
+    &-form {
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        position: relative;
+        background-color: transparent;
+        border: solid 2px #191919;
+        border-radius: 40px;
+        margin: 0;
+        padding: 0;
+        flex: 1;
+        padding-#{$end-direction}: 70px;
+    }
+
+    &-select {
+        background-color: transparent;
+        border: none;
+        border-#{$end-direction}: solid 2px $brand-color;
+        min-width: 112px;
+        padding: 0 1rem;
+        margin: 0;
+        height: $height;
+    }
+
+    &-input {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0 1rem;
+        font-size: 0.85rem;
+        // background-color: $bg-secondary-light !important;
+        // background-color: $bg-secondary !important;
+        background-color: transparent !important;
+        // background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
+        background-repeat: no-repeat;
+        // background-position: calc(100% - 15px) center;
+        background-size: 16px;
+        height: $height;
+        width: 100%;
+        margin: 0;
+        transition: all 0.2s ease;
+        -webkit-appearance: search-cancel-button;
+
+        &:focus {
+            box-shadow: none;
+            background-color: lighten($bg-gray, 10) !important;
+            border-color: darken($border-color, 10);
+        }
+
+        &::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            height: 1.25em;
+            width: 1.25em;
+            border-radius: 50em;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath d='M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+            background-size: contain;
+
+            &:hover {
+                cursor: pointer;
+                border-color: #000;
+            }
+        }
+
+        &:hover {
+            border-color: #000;
+        }
+    }
+
+    &-btn {
+        //@include bg-brand;
+        background-color: #191919;
+        color: #fff;
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        #{$end-direction}: 5px;
+        border: none;
+        border-radius: 30px;
+        padding: 0 0.6rem;
+        width: 3rem;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+            @include bg-black;
+        }
+    }
+
+    .search-suggestions {
+        @include bg-white;
+        box-shadow: $shadow;
+        border-radius: 12px;
+        position: absolute;
+        z-index: 1000;
+        width: 100%;
+        max-height: 350px;
+        overflow-y: auto;
+        font-size: 0.8rem;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 0;
+        text-align: #{$start-direction};
+    }
+}
+
 .main-search {
     padding: 10px 0;
     margin-#{$start-direction}: auto;
@@ -77,6 +215,10 @@
         transition: all 0.2s ease;
         -webkit-appearance: search-cancel-button;
 
+        [dir="rtl"] & {
+            background-position: calc(100% - 15px) center;
+        }
+
         &:focus {
             background-color: darken($bg-gray, 10) !important;
         }
@@ -92,11 +234,6 @@
             &:hover {
                 cursor: pointer;
             }
-        }
-
-        [dir="rtl"] & {
-            padding-#{$end-direction}: 40px;
-            background-position: calc(-15px) center;
         }
     }
 
@@ -120,12 +257,6 @@
 
 .btn-mega-search {
     background-color: transparent;
-
-    @include media-breakpoint-up(lg) {
-        background-color: $secondary-color;
-    }
-
-    color: $secondary-color-inverse;
     border-radius: 50%;
     width: 2.625rem;
     height: 2.625rem;
@@ -133,6 +264,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    @include media-breakpoint-up(lg) {}
 }
 
 .search-suggestions {
@@ -163,6 +296,7 @@
         display: flex;
         flex-direction: column;
         font-size: 0.75rem;
+        padding: 1.5rem;
 
         &-item {
             padding-bottom: 8px;
@@ -175,11 +309,11 @@
             position: relative;
 
             &:after {
-                transition: all 0.5s ease;
-                position: absolute;
-                right: -0.5rem;
-                opacity: 0;
-                content: "→";
+                // transition: all 0.5s ease;
+                // position: absolute;
+                // right: -0.5rem;
+                // opacity: 0;
+                // content: "→";
             }
 
             &:hover {
@@ -212,7 +346,7 @@
         }
 
         .recent-search {
-            margin: 8px 0;
+            margin: 0.5rem 0;
 
             &:last-child {
                 margin: 0;
@@ -251,7 +385,13 @@
     }
 
     .matched {
+        @include bg-gray;
+        padding: 1.5rem;
         display: block;
+
+        .text-suggestions {
+            padding: 0;
+        }
 
         .matched-brands {
             margin-bottom: 2rem;

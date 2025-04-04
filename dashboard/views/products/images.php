@@ -13,7 +13,7 @@ foreach ($images as $image) {
                             <li>
                                 <a href="javascript:void(0)" onclick="deleteImage(<?php echo $image['afile_record_id']; ?>, <?php echo $image['afile_id']; ?>, <?php echo $image['afile_type']; ?>);">
                                     <svg class="svg" width="18" height="18">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#delete">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
                                         </use>
                                     </svg>
                                 </a>
@@ -69,12 +69,12 @@ if ($isDefaultLayout  == applicationConstants::NO && count($images)) {
 
                     var sort = mysortarr.join('-');
                     var lang_id = $('.language-js').val();
-                    var product_id = $('#image_record_id').val();
+                    var record_id = $('#image_record_id').val();
                     var option_id = $('#image_option_id').val();
                     var option_id = $('#image_option_id').val();
                     var file_type = $('#image_file_type').val();
                     fcom.updateWithAjax(fcom.makeUrl('products', 'setImageOrder'), {
-                        product_id,
+                        record_id,
                         file_type,
                         ids: sort
                     }, function (t) {fcom.displaySuccessMessage(t.msg)});

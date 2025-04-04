@@ -69,13 +69,29 @@ class AddressesController extends LoggedUserController
             $this->markAsDefault($addr_id);
         }
 
+        $getHtml = FatApp::getPostedData('getHtml', FatUtility::VAR_INT, 0);
+        if (0 < $getHtml && false === MOBILE_APP_API_CALL) {
+            $address = new Address();
+            $addresses = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
+            $this->set('addresses', $addresses);
+            $defaultAddress = [];
+            foreach ($addresses as $address) {
+                if ($addr_id == $address['addr_id']) {
+                    $defaultAddress = $address;
+                    break;
+                }
+            }
+            $this->set('defaultAddress', $defaultAddress);
+            $this->set('html', $this->_template->render(false, false, 'addresses/address-element.php', true));
+        }
+
         $this->set('msg', Labels::getLabel('MSG_UPDATED_SUCCESSFULLY', $this->siteLangId));
         if (true === MOBILE_APP_API_CALL) {
             $this->set('data', array('addr_id' => $addr_id));
             $this->_template->render();
         }
         $this->set('addr_id', $addr_id);
-        $this->_template->render(false, false, 'json-success.php');
+        $this->_template->render(false, false, 'json-success.php', false, false);
     }
 
     public function setDefault()
@@ -304,9 +320,17 @@ class AddressesController extends LoggedUserController
         $activeDate = '';
         if (!empty($slotDays)) {
             $daysArr = TimeSlot::getDaysArr($this->siteLangId);
-            $currentDay = date('w', strtotime(date('Y-m-d')));
+            $addressArr = Address::getAttributesById($addrId, ['addr_record_id', 'addr_type']);
+            $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+            if ($addressArr['addr_type'] == Address::TYPE_SHOP_PICKUP) {
+                $pickupInterval = ShopSpecifics::getAttributesById($addressArr['addr_record_id'], 'shop_pickup_interval');
+            }
+
+            $displayTime = date("Y-m-d H:i:s", strtotime('+' . $pickupInterval . ' hour'));
+            $currentDay = date('w', strtotime($displayTime));
+            $displayDate = date("Y-m-d", strtotime($displayTime));
+
             if (in_array($currentDay, $slotDays)) {
-                $addressArr = Address::getAttributesById($addrId, ['addr_record_id', 'addr_type']);
                 if (!$addressArr) {
                     $message = Labels::getLabel('MSG_Invalid_Access', $this->siteLangId);
                     if (true === MOBILE_APP_API_CALL) {
@@ -315,17 +339,11 @@ class AddressesController extends LoggedUserController
                     Message::addErrorMessage($message);
                     LibHelper::dieJsonError(Message::getHtml());
                 }
-                $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
-                if ($addressArr['addr_type'] == Address::TYPE_SHOP_PICKUP) {
-                    $pickupInterval = ShopSpecifics::getAttributesById($addressArr['addr_record_id'], 'shop_pickup_interval');
-                }
-
-                $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
-
                 $currentDateSlots = $timeSlot->timeSlotsByAddrIdAndDay($addrId, $currentDay);
                 foreach ($currentDateSlots as $data) {
-                    if (strtotime($data['tslot_from_time']) > strtotime($displayTime)) {
-                        $activeDate = date('Y-m-d');
+                    $timestamp = strtotime($displayDate . ' ' . $data['tslot_from_time']);
+                    if ($timestamp > strtotime($displayTime)) {
+                        $activeDate = $displayDate;
                         break;
                     }
                 }
@@ -333,9 +351,9 @@ class AddressesController extends LoggedUserController
                     $index = array_search($currentDay, $slotDays);
                     if ($index < count($slotDays) - 1) {
                         $next = $slotDays[$index + 1];
-                        $activeDate = date('Y-m-d', strtotime('+' . ($next - $currentDay) . ' days'));
+                        $activeDate = date('Y-m-d', strtotime($displayTime.'+' . ($next - $currentDay) . ' days'));
                     } else {
-                        $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
+                        $activeDate = date('Y-m-d', strtotime($displayTime.'+' . (count($daysArr) - $currentDay) . ' days'));
                     }
                 }
             }
@@ -343,13 +361,13 @@ class AddressesController extends LoggedUserController
             if (!in_array($currentDay, $slotDays)) {
                 foreach ($slotDays as $slotDay) {
                     if ($slotDay > $currentDay) {
-                        $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
+                        $activeDate = date('Y-m-d', strtotime($displayTime.'+' . ($slotDay - $currentDay) . ' days'));
                         break;
                     }
                 }
                 if (empty($activeDate)) {
                     $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
-                    $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                    $activeDate = date('Y-m-d', strtotime($displayTime.'+' . $needToAddDays . ' days'));
                 }
             }
         }

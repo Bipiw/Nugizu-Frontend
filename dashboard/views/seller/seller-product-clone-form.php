@@ -3,20 +3,34 @@
 HtmlHelper::formatFormFields($frm);
 $returnAgeFld = $frm->getField('selprod_return_age');
 $cancellationAgeFld = $frm->getField('selprod_cancellation_age');
-$returnAge = FatUtility::int($returnAgeFld->value);
-$hidden = '';
-if ('' === $returnAgeFld->value || '' === $cancellationAgeFld->value) {
-    $hidden = 'hidden';
+if (null != $returnAgeFld) {
+    $returnAge = FatUtility::int($returnAgeFld->value);
+    $hidden = '';
+    if ('' === $returnAgeFld->value || '' === $cancellationAgeFld->value) {
+        $hidden = 'hidden';
+    }
+    $returnAgeFld->setWrapperAttribute('class', 'use-shop-policy ' . $hidden);
 }
-$returnAgeFld->setWrapperAttribute('class', 'use-shop-policy ' . $hidden);
-$cancellationAgeFld->setWrapperAttribute('class', 'use-shop-policy ' . $hidden);
+
+if (null != $returnAgeFld) {
+    $hidden = '';
+    if ('' === $cancellationAgeFld->value) {
+        $hidden = 'hidden';
+    }
+    $cancellationAgeFld->setWrapperAttribute('class', 'use-shop-policy ' . $hidden);
+}
+
+$fld = $frm->getField('selprod_hide_price');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+}
 
 $fld = $frm->getField('use_shop_policy');
-HtmlHelper::configureSwitchForCheckbox($fld);
-$fld->developerTags['noCaptionTag'] = true;
-$fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-?>
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['noCaptionTag'] = true;
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+} ?>
 <div class="modal-header">
     <h5 class="modal-title"><?php echo Labels::getLabel('LBL_Clone_Inventory', $siteLangId); ?></h5>
 </div>

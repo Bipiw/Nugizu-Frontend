@@ -6,7 +6,7 @@
 $products = $orderInfo['orderProducts'];
 ?>
 <div id="body" class="body">
-    <section class="section">
+    <section class="section"  data-section="section">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9">
@@ -44,10 +44,10 @@ $products = $orderInfo['orderProducts'];
                             <?php if (!CommonHelper::isAppUser()) { ?>
                                 <p><?php echo CommonHelper::renderHtml($textMessage); ?></p>
                             <?php } ?>
-                            <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE) { ?>
+                            <?php if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::ORDER_GIFT_CARD) { ?>
                                 <p>
                                     <svg class="svg" width="22px" height="22px">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#TimePlaced" href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#TimePlaced">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#TimePlaced" href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#TimePlaced">
                                         </use>
                                     </svg>
                                     <?php
@@ -63,7 +63,7 @@ $products = $orderInfo['orderProducts'];
                                     <span class="no-print">
                                         <a class="btn btn-link btn-icon" onclick="window.print();" href="javascript:void(0)">
                                             <svg class="svg" width="16" height="16">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#print">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#print">
                                                 </use>
                                             </svg>
                                             <?php echo Labels::getLabel("LBL_PRINT", $siteLangId); ?></a>
@@ -90,7 +90,7 @@ $products = $orderInfo['orderProducts'];
                                             }
                                             echo '<br>' . $shippingAddress['oua_city'] . ', ' . $shippingAddress['oua_state'];
                                             echo '<br>' . $shippingAddress['oua_country'] . '(' . $shippingAddress['oua_zip'] . ')';
-                                            echo '<br>' . ValidateElement::formatDialCode($shippingAddress['oua_phone_dcode']) . $shippingAddress['oua_phone'];
+                                            echo '<br><span class="default-ltr">' . ValidateElement::formatDialCode($shippingAddress['oua_phone_dcode']) . $shippingAddress['oua_phone'] . '</span>';
                                             ?>
                                         </p>
                                     </li>
@@ -141,7 +141,7 @@ $products = $orderInfo['orderProducts'];
                                                     $zip = !empty($orderAddDet['addr_zip']) ? '(' . $orderAddDet['addr_zip'] . ')' : '';
                                                     $phone = !empty($orderAddDet['addr_phone']) ? $orderAddDet['addr_phone'] : '';
                                                     if (!empty($phone) && array_key_exists('addr_phone_dcode', $orderAddDet)) {
-                                                        $phone = ValidateElement::formatDialCode($orderAddDet['addr_phone_dcode']) . $phone;
+                                                        $phone = '<span class="default-ltr">' . ValidateElement::formatDialCode($orderAddDet['addr_phone_dcode']) . $phone . '</span>';
                                                     }
                                                     $phone = '<br>' . $phone;
                                                     echo $address1 . $address2 . $city . $state . $country . $zip . $phone;
@@ -177,7 +177,7 @@ $products = $orderInfo['orderProducts'];
                                                 }
                                                 echo '<br>' . $billingAddress['oua_city'] . ', ' . $billingAddress['oua_state'];
                                                 echo '<br>' . $billingAddress['oua_country'] . '(' . $billingAddress['oua_zip'] . ')';
-                                                echo '<br>' . ValidateElement::formatDialCode($billingAddress['oua_phone_dcode']) . $billingAddress['oua_phone'];
+                                                echo '<br><span class="default-ltr">' . ValidateElement::formatDialCode($billingAddress['oua_phone_dcode']) . $billingAddress['oua_phone'] . '</span>';
                                                 ?>
                                             </p>
                                         </li>
@@ -187,7 +187,7 @@ $products = $orderInfo['orderProducts'];
                         <?php } ?>
                     </div>
                     <?php if (true === $showOrderDetails) {
-                        if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE) { ?>
+                        if ($orderInfo['order_type'] != Orders::ORDER_WALLET_RECHARGE && $orderInfo['order_type'] != Orders::ORDER_GIFT_CARD) { ?>
                             <div class="pagebreak"> </div>
                             <div class="row justify-content-center">
                                 <div class="col-md-12">
@@ -276,6 +276,7 @@ $products = $orderInfo['orderProducts'];
                                                         <li class="list-cart-item"><?php echo Labels::getLabel("LBL_ACTIVE_PRODUCTS", $siteLangId); ?> <span><?php echo $subscription['ossubs_products_allowed']; ?></span></li>
                                                         <li class="list-cart-item"><?php echo Labels::getLabel("LBL_PRODUCT_INVENTORY", $siteLangId); ?> <span><?php echo $subscription['ossubs_inventory_allowed']; ?></span></li>
                                                         <li class="list-cart-item"><?php echo Labels::getLabel("LBL_IMAGES_PER_PRODUCT", $siteLangId); ?> <span><?php echo $subscription['ossubs_images_allowed']; ?></span></li>
+                                                        <li class="list-cart-item"><?php echo Labels::getLabel("LBL_RFQ_OFFERS", $siteLangId); ?> <span><?php echo $subscription['ossubs_rfq_offers_allowed']; ?></span></li>
                                                 <?php }
                                                 } ?>
                                             </ul>

@@ -53,24 +53,24 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                     <div class="review-block-body" role="cell">
                         <address class="address delivery-address">
                             <p><?php echo $billingAddressArr['addr_name'] . ', ' . $billingAddressArr['addr_address1']; ?>
-                                <?php if (strlen($billingAddressArr['addr_address2']) > 0) {
+                                <?php if (strlen((string)$billingAddressArr['addr_address2']) > 0) {
                                     echo ", " . $billingAddressArr['addr_address2']; ?>
                                 <?php } ?>
                             </p>
                             <p><?php echo $billingAddressArr['addr_city'] . ", " . $billingAddressArr['state_name'] . ", " . $billingAddressArr['country_name'] . ", " . $billingAddressArr['addr_zip']; ?>
                             </p>
 
-                            <?php if (strlen($billingAddressArr['addr_phone']) > 0) {
+                            <?php if (strlen((string)$billingAddressArr['addr_phone']) > 0) {
                                 $addrPhone = ValidateElement::formatDialCode($billingAddressArr['addr_phone_dcode']) . $billingAddressArr['addr_phone'];
                             ?>
                                 <ul class="phone-list">
                                     <li class="phone-list-item phone-txt">
                                         <svg class="svg" width="20" height="20">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                             </use>
                                         </svg>
-                                        <?php echo $addrPhone; ?>
-                                        </p>
+                                        <span class="default-ltr"><?php echo $addrPhone; ?></span>
+                                    </li>
                                 </ul>
                             <?php } ?>
                         </address>
@@ -111,7 +111,7 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                         <div class="info">
                             <span>
                                 <svg class="svg">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#reward-points">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#reward-points">
                                     </use>
                                 </svg> <?php echo Labels::getLabel('LBL_REWARD_POINTS', $siteLangId); ?>
                                 <strong><?php echo $cartSummary['cartRewardPoints']; ?>
@@ -119,7 +119,6 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                                 <?php echo Labels::getLabel('LBL_SUCCESSFULLY_USED', $siteLangId); ?>
                             </span>
                             <button type="button" class="btn-close text-reset" onclick="removeRewardPoints()" aria-label="Close"></button>
-
                         </div>
                     <?php } ?>
                 </div>
@@ -163,7 +162,7 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                                 <div class="wallet-payment">
                                     <div>
                                         <label class="checkbox wallet-credits">
-                                            <?php if ($canUseWalletOrRewards) { ?>
+                                            <?php if ($cartSummary["cartWalletSelected"] || $canUseWalletOrRewards) { ?>
                                                 <input onchange="walletSelection(this)" type="checkbox" <?php echo ($cartSummary["cartWalletSelected"]) ? 'checked="checked"' : ''; ?> name="pay_from_wallet" id="pay_from_wallet" value="1">
                                             <?php } ?>
                                             <?php echo Labels::getLabel('LBL_WALLET_CREDITS:', $siteLangId); ?>&nbsp;
@@ -229,7 +228,7 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                                             $i++;
                                         } ?>
                                         <li class="payments-nav-item">
-                                            <a class="payments-nav-link" aria-selected="true" href="<?php echo UrlHelper::generateUrl('Checkout', 'PaymentTab', array($orderId, $pmethodId)); ?>" data-paymentmethod="<?php echo $pmethodCode; ?>" data-bs-toggle="collapse" data-bs-target="#<?php echo $pmethodCode; ?>-section" aria-expanded="true" aria-controls="<?php echo $pmethodCode; ?>-section">
+                                            <a class="payments-nav-link" aria-selected="true" href="<?php echo UrlHelper::generateUrl('Checkout', 'PaymentTab', array($orderId, $pmethodId)); ?>" data-order-type="<?php echo $orderType;?>" data-paymentmethod="<?php echo $pmethodCode; ?>" data-bs-toggle="collapse" data-bs-target="#<?php echo $pmethodCode; ?>-section" aria-expanded="true" aria-controls="<?php echo $pmethodCode; ?>-section">
                                                 <?php echo $pmethodName; ?>
                                             </a>
 
@@ -292,7 +291,7 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                 var paymentMethod = tabObj.data('paymentmethod');
                 var paymentMethodSection = $('.' + paymentMethod + '-js');
                 paymentMethodSection.prepend(fcom.getLoader());
-                fcom.ajax(tabObj.attr('href'), '', function(res) {
+                fcom.ajax(tabObj.attr('href'), 'order_type=' + tabObj.data('orderType'), function(res) {
                     if ('undefined' != res.status && 0 == res.status) {
                         paymentMethodSection.html(res.msg);
                         fcom.displayErrorMessage(res.msg);

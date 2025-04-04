@@ -20,7 +20,7 @@ if (isset($statusButtons) && true === $statusButtons && $canEdit) {
         ],
         '<svg class="svg btn-icon-start" width="18" height="18">
             <use
-                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#active">
+                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#active">
             </use>
         </svg><span>' . Labels::getLabel('BTN_ACTIVATE', $siteLangId) . '</span>',
         true
@@ -36,7 +36,7 @@ if (isset($statusButtons) && true === $statusButtons && $canEdit) {
         ],
         '<svg class="svg btn-icon-start" width="18" height="18">
             <use
-                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#in-active">
+                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#in-active">
             </use>
         </svg><span>' . Labels::getLabel('BTN_DEACTIVATE', $siteLangId) . '</span>',
         true
@@ -54,11 +54,35 @@ if (isset($deleteButton) && true === $deleteButton && $canEdit) {
         ],
         '<svg class="svg btn-icon-start" width="18" height="18">
             <use
-                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
+                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
             </use>
         </svg><span>' . Labels::getLabel('BTN_DELETE', $siteLangId) . '</span>',
         true
     );
+}
+
+
+if (!empty($columnButtons)) {
+    $li = $ul->appendElement('li', ['class' => 'dropdown custom-drag-drop']);
+    $li->appendElement(
+        'a',
+        [
+            'href' => 'javascript:void(0)',
+            'class' => 'btn btn-icon btn-link',
+            'title' => Labels::getLabel('LBL_COLUMNS', $siteLangId),
+            'data-bs-toggle' => 'dropdown',
+            'data-bs-display' => 'static',
+            'aria-expanded' => false
+        ],
+        '<svg class="svg" width="18" height="18">
+            <use
+                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#columns">
+            </use>
+        </svg>' . Labels::getLabel('LBL_COLUMNS', $siteLangId),
+        true
+    );
+
+    $li->appendElement('div', ['class' => 'dropdown-menu dropdown-menu-right dropdown-menu-anim dropdown-menu-fit dropdown-menu-anim scroll scroll-y'], $columnButtons, true);
 }
 
 if (isset($otherButtons) && is_array($otherButtons)) {
@@ -73,27 +97,6 @@ if (isset($otherButtons) && is_array($otherButtons)) {
     }
 }
 
-if (!empty($columnButtons)) {
-    $li = $ul->appendElement('li', ['class' => 'dropdown custom-drag-drop']);
-    $li->appendElement(
-        'a',
-        [
-            'href' => 'javascript:void(0)',
-            'class' => 'btn btn-icon btn-link',
-            'title' => Labels::getLabel('LBL_COLUMNS', $siteLangId),
-            'data-bs-toggle' => 'dropdown',
-            'aria-expanded' => false
-        ],
-        '<svg class="svg" width="18" height="18">
-            <use
-                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#columns">
-            </use>
-        </svg>' . Labels::getLabel('LBL_COLUMNS', $siteLangId),
-        true
-    );
-
-    $li->appendElement('div', ['class' => 'dropdown-menu dropdown-menu-right dropdown-menu-anim dropdown-menu-fit dropdown-menu-anim scroll scroll-y'], $columnButtons, true);
-}
 if (!empty($htmlContent) || !empty($statusButtons) || !empty($deleteButton) || !empty($otherButtons) || !empty($columnButtons)) {
     echo '<div class="card-toolbar">';
     echo $ul->getHtml();

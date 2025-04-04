@@ -67,13 +67,17 @@ class Importexport extends ImportexportCommon
         switch (strtoupper($type)) {
             case 'EXPORT':
                 $arr[static::TYPE_CATEGORIES] = Labels::getLabel('NAV_CATEGORIES', $langId);
-                $arr[static::TYPE_PRODUCTS] = Labels::getLabel('NAV_MASTER_PRODUCTS', $langId);
+                if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                    $arr[static::TYPE_PRODUCTS] = Labels::getLabel('NAV_MASTER_PRODUCTS', $langId);
+                }
                 $arr[static::TYPE_SELLER_PRODUCTS] = Labels::getLabel('NAV_SELLER_PRODUCTS', $langId);
                 $arr[static::TYPE_INVENTORIES] = Labels::getLabel('NAV_PRODUCT_INVENTORIES', $langId);
                 // $arr[static::TYPE_INVENTORY_UPDATE] = Labels::getLabel('NAV_INVENTORY_UPDATE', $langId);
                 $arr[static::TYPE_BRANDS] = Labels::getLabel('NAV_BRANDS', $langId);
-                $arr[static::TYPE_OPTIONS] = Labels::getLabel('NAV_OPTIONS', $langId);
-                $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('NAV_OPTION_VALUES', $langId);
+                if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                    $arr[static::TYPE_OPTIONS] = Labels::getLabel('NAV_OPTIONS', $langId);
+                    $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('NAV_OPTION_VALUES', $langId);
+                }
                 //$arr[static::TYPE_TAG] = Labels::getLabel('NAV_TAGS', $langId);
                 $arr[static::TYPE_ZONES] = Labels::getLabel('NAV_ZONES', $langId);
                 $arr[static::TYPE_COUNTRY] = Labels::getLabel('NAV_COUNTRIES', $langId);
@@ -88,15 +92,19 @@ class Importexport extends ImportexportCommon
                 }
                 break;
             case 'IMPORT':
-                $arr[static::TYPE_PRODUCTS] = Labels::getLabel('NAV_MASTER_PRODUCTS', $langId);
+                if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                    $arr[static::TYPE_PRODUCTS] = Labels::getLabel('NAV_MASTER_PRODUCTS', $langId);
+                }
                 $arr[static::TYPE_SELLER_PRODUCTS] = Labels::getLabel('NAV_SELLER_PRODUCTS', $langId);
                 $arr[static::TYPE_INVENTORIES] = Labels::getLabel('NAV_PRODUCT_INVENTORIES', $langId);
                 // $arr[static::TYPE_INVENTORY_UPDATE] = Labels::getLabel('NAV_INVENTORY_UPDATE', $langId);
                 if (!$sellerDashboard) {
                     $arr[static::TYPE_CATEGORIES] = Labels::getLabel('NAV_CATEGORIES', $langId);
                     $arr[static::TYPE_BRANDS] = Labels::getLabel('NAV_BRANDS', $langId);
-                    $arr[static::TYPE_OPTIONS] = Labels::getLabel('NAV_OPTIONS', $langId);
-                    $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('NAV_OPTION_VALUES', $langId);
+                    if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                        $arr[static::TYPE_OPTIONS] = Labels::getLabel('NAV_OPTIONS', $langId);
+                        $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('NAV_OPTION_VALUES', $langId);
+                    }
                     //$arr[static::TYPE_TAG] = Labels::getLabel('NAV_TAGS', $langId);
                     $arr[static::TYPE_ZONES] = Labels::getLabel('NAV_ZONES', $langId);
                     $arr[static::TYPE_COUNTRY] = Labels::getLabel('NAV_COUNTRIES', $langId);
@@ -129,8 +137,10 @@ class Importexport extends ImportexportCommon
                 $arr[static::TYPE_INVENTORIES] = Labels::getLabel('MSG_EXPORT_PRODUCT_INVENTORIES_DATA_THROUGH_CSV_FILE', $langId);
                 // $arr[static::TYPE_INVENTORY_UPDATE] = Labels::getLabel('NAV_INVENTORY_UPDATE', $langId);
                 $arr[static::TYPE_BRANDS] = Labels::getLabel('MSG_EXPORT_PRODUCT_BRANDS_DATA_THROUGH_CSV_FILE', $langId);
-                $arr[static::TYPE_OPTIONS] = Labels::getLabel('MSG_EXPORT_PRODUCT_OPTIONS_DATA_THROUGH_CSV_FILE', $langId);
-                $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('MSG_EXPORT_PRODUCT_OPTION_VALUES_THROUGH_CSV_FILE', $langId);
+                if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                    $arr[static::TYPE_OPTIONS] = Labels::getLabel('MSG_EXPORT_PRODUCT_OPTIONS_DATA_THROUGH_CSV_FILE', $langId);
+                    $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('MSG_EXPORT_PRODUCT_OPTION_VALUES_THROUGH_CSV_FILE', $langId);
+                }
                 //$arr[static::TYPE_TAG] = Labels::getLabel('NAV_TAGS', $langId);
                 $arr[static::TYPE_ZONES] = Labels::getLabel('MSG_EXPORT_ZONES_DATA_THROUGH_CSV_FILE', $langId);
                 $arr[static::TYPE_COUNTRY] = Labels::getLabel('MSG_EXPORT_COUNTRIES_DATA_THROUGH_CSV_FILE', $langId);
@@ -153,8 +163,10 @@ class Importexport extends ImportexportCommon
                 if (!$sellerDashboard) {
                     $arr[static::TYPE_CATEGORIES] = Labels::getLabel('MSG_IMPORT_CATEGORIES_THROUGH_CSV_FILE', $langId);
                     $arr[static::TYPE_BRANDS] = Labels::getLabel('MSG_IMPORT_BRAND_THROUGH_CSV_FILE', $langId);
-                    $arr[static::TYPE_OPTIONS] = Labels::getLabel('MSG_IMPORT_PRODUCT_OPTIONS_THROUGH_CSV_FILE', $langId);
-                    $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('MSG_IMPORT_PRODUCT_OPTION_VALUES_THROUGH_CSV_FILE', $langId);
+                    if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                        $arr[static::TYPE_OPTIONS] = Labels::getLabel('MSG_IMPORT_PRODUCT_OPTIONS_THROUGH_CSV_FILE', $langId);
+                        $arr[static::TYPE_OPTION_VALUES] = Labels::getLabel('MSG_IMPORT_PRODUCT_OPTION_VALUES_THROUGH_CSV_FILE', $langId);
+                    }
                     //$arr[static::TYPE_TAG] = Labels::getLabel('NAV_TAGS', $langId);
                     $arr[static::TYPE_ZONES] = Labels::getLabel('MSG_IMPORT_ZONES_DATA_THROUGH_CSV_FILE', $langId);
                     $arr[static::TYPE_COUNTRY] = Labels::getLabel('MSG_IMPORT_COUNTRIES_DATA_THROUGH_CSV_FILE', $langId);
@@ -192,6 +204,10 @@ class Importexport extends ImportexportCommon
             static::PRODUCT_SPECIFICATION => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $langId),
             // static::PRODUCT_SHIPPING => Labels::getLabel('LBL_PRODUCT_SHIPPING', $langId),
         );
+
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            unset($arr[static::PRODUCT_OPTION]);
+        }
         return $arr;
     }
 
@@ -207,6 +223,10 @@ class Importexport extends ImportexportCommon
             static::SELLER_PROD_RELATED_PRODUCT => Labels::getLabel('LBL_RELATED_PRODUCTS', $langId),
             //static::SELLER_PROD_POLICY => Labels::getLabel('LBL_SELLER_PRODUCT_POLICY', $langId),
         );
+
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            unset($arr[static::SELLER_PROD_OPTION]);
+        }
         return $arr;
     }
 
@@ -981,6 +1001,7 @@ class Importexport extends ImportexportCommon
         $ProductCategory = new ProductCategory();
         $ProductCategory->updateCatCode();
         FatApp::getDb()->query('CALL updateCategoryRelations(0)');
+        ProductCategory::UpdateHasChildCategoryFlag(0);
         // Close File
         CommonHelper::writeToCSVFile($this->CSVfileObj, array(), true);
 
@@ -1935,27 +1956,25 @@ class Importexport extends ImportexportCommon
                             break;
                         case 'product_ship_package_identifier':
                             $columnKey = 'product_ship_package';
-                            if (Product::PRODUCT_TYPE_DIGITAL == $prodType) {
-                                $colValue = '';
-                            } else {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType) {
                                 if (!array_key_exists($colValue, $shippingPackages)) {
                                     $invalid = true;
                                 } else {
                                     $colValue = $shippingPackages[$colValue];
                                 }
+                            } else {
+                                $colValue = '';
                             }
                             break;
                         case 'shipping_profile_id':
                             $columnKey = 'shippro_shipprofile_id';
-                            if (!array_key_exists($colValue, $shippingProfiles)) {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType && !array_key_exists($colValue, $shippingProfiles)) {
                                 $invalid = true;
                             }
                             break;
                         case 'shipping_profile_identifier':
                             $columnKey = 'shippro_shipprofile_id';
-                            if (Product::PRODUCT_TYPE_DIGITAL == $prodType) {
-                                $colValue = '';
-                            } else {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType) {
                                 $shipBy = $userId;
                                 if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                                     $shipBy = 0;
@@ -1966,6 +1985,8 @@ class Importexport extends ImportexportCommon
                                 } else {
                                     $colValue = isset($shippingProfiles[$colValue][$shipBy]) ? $shippingProfiles[$colValue][$shipBy] : 0;
                                 }
+                            } else {
+                                $colValue = '';
                             }
                             break;
                         case 'product_dimension_unit_identifier':
@@ -1983,9 +2004,7 @@ class Importexport extends ImportexportCommon
                             break;
                         case 'product_weight_unit_identifier':
                             $columnKey = 'product_weight_unit';
-                            if (Product::PRODUCT_TYPE_DIGITAL == $prodType) {
-                                $colValue = '';
-                            } else {
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $prodType) {
                                 if (FatApp::getConfig('CONF_PRODUCT_WEIGHT_ENABLE', FatUtility::VAR_INT, 0) && $prodType == Product::PRODUCT_TYPE_PHYSICAL) {
                                     if (!array_key_exists($colValue, $weightUnitsArr)) {
                                         $invalid = true;
@@ -1995,6 +2014,8 @@ class Importexport extends ImportexportCommon
                                 } else {
                                     $colValue = '';
                                 }
+                            } else {
+                                $colValue = '';
                             }
                             break;
                         case 'country_code':
@@ -3506,8 +3527,13 @@ class Importexport extends ImportexportCommon
                 if (in_array($columnKey, array('selprod_added_on', 'selprod_available_from'))) {
                     $colValue = $this->displayDateTime($colValue);
                 }
-                if (in_array($columnKey, array('selprod_subtract_stock', 'selprod_track_inventory', 'selprod_active', 'selprod_cod_enabled', 'selprod_deleted')) && !$this->settings['CONF_USE_O_OR_1']) {
+                if (in_array($columnKey, array('selprod_subtract_stock', 'selprod_track_inventory', 'selprod_active', 'selprod_cod_enabled', 'selprod_deleted', 'selprod_hide_price')) && !$this->settings['CONF_USE_O_OR_1']) {
                     $colValue = (FatUtility::int($colValue) == 1) ? 'YES' : 'NO';
+                }
+
+                if ('selprod_cart_type' == $columnKey) {
+                    $cartTypeArr = SellerProduct::getCartType($langId);
+                    $colValue = $cartTypeArr[$row['selprod_cart_type']];
                 }
 
                 if ('selprod_fulfillment_type' == $columnKey) {
@@ -3655,6 +3681,15 @@ class Importexport extends ImportexportCommon
                                 $invalid = true;
                             }
                             break;
+                        case 'selprod_cart_type':
+                            $cartTypeArr = array_flip(SellerProduct::getCartType($langId));
+                            $colValue = $cartTypeArr[$colValue];
+                            break;
+                        case 'selprod_hide_price':
+                            if (!$this->settings['CONF_USE_O_OR_1']) {
+                                $colValue = (strtoupper($colValue) == 'YES') ? applicationConstants::YES : applicationConstants::NO;
+                            }
+                            break;
                         case 'selprod_fulfillment_type':
                             // $colValue = str_replace(' ', '_', mb_strtolower($colValue));
                             switch ($colValue) {
@@ -3781,7 +3816,24 @@ class Importexport extends ImportexportCommon
                         $this->db->insertFromArray(Importexport::DB_TBL_TEMP_SELPROD_IDS, $tempData, false, array(), $tempData);
                     }
                 } else {
-                    $selProdGenArr['selprod_code'] = $productId . '_';
+                    $productOptions = Product::getProductOptions($productId, $langId, true);
+                    if(empty($productOptions)){
+                        $selProdGenArr['selprod_code'] = $productId . '_';
+                    } else {
+                        $availableOptionsCount = 1;
+                        array_walk($productOptions, function ($val) use (&$availableOptionsCount) {
+                            $availableOptionsCount *= count($val['optionValues']);
+                        });
+                        $srch = SellerProduct::searchSellerProducts($langId, $userId);
+                        $srch->addCondition('selprod_product_id', '=', 'mysql_func_' . $productId, 'AND', true);
+                        $srch->doNotCalculateRecords();
+                        $srch->addMultipleFields(['selprod_id', 'IFNULL(selprod_title, IFNULL(product_name, product_identifier)) as selprod_title']);
+                        $arrListing = FatApp::getDb()->fetchAll($srch->getResultSet());
+                        if(count($arrListing) >= $availableOptionsCount) {
+                            continue;
+                        }
+
+                    }
                     if ($sellerId) {
                         unset($selProdGenArr['selprod_id']);
                         unset($selProdGenArr['selprod_sold_count']);
@@ -5675,6 +5727,14 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
+                if(!$countryArr['country_active']){
+                    if(!Shop::updateShopsDisplayStatus(countryId: $countryId)){
+                        $errInSheet = true;
+                        $err = array($rowIndex, 'NA', $this->db->getError());
+                        CommonHelper::writeToCSVFile(Labels::getLabel('LBL_UNABLE_TO_UPDATE_DISPLAY_STATUS_OF_SHOP', $langId), $err);
+                    }
+                }
+
                 if ($countryId) {
                     /* Lang Data [*/
                     $langData = array(
@@ -5842,6 +5902,14 @@ class Importexport extends ImportexportCommon
                         $stateId = $this->db->getInsertId();
                     }
                 }
+
+                if(!$statesArr['state_active']) {
+                    if(!Shop::updateShopsDisplayStatus(stateId: $stateId)){
+                        $errInSheet = true;
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, 0, Labels::getLabel('LBL_UNABLE_TO_UPDATE_DISPLAY_STATUS_OF_SHOP', $langId)));
+                    }
+                }
+                
                 if ($stateId) {
                     /* Lang Data [*/
                     $langData = array(

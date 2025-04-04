@@ -2,7 +2,9 @@
 
 $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php'); ?>
 
-<div class="offcanvas offcanvas-start categories-menu categoriesJs" tabindex="-1" aria-labelledby="categories-menuLabel" id="categories-menu">
+<div class="offcanvas offcanvas-start categories-menu categoriesJs" tabindex="-1" aria-labelledby="categories-menuLabel"
+    id="categories-menu">
+
     <ul class="grouping grouping-level">
         <li class="skeleton grouping-item"></li>
         <li class="skeleton grouping-item"></li>
@@ -14,6 +16,7 @@ $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php'); ?>
         <li class="skeleton grouping-item"></li>
         <li class="skeleton grouping-item"></li>
     </ul>
+
 </div>
 
 <?php if (!in_array($controllerName, ['Cart', 'Checkout'])) { ?>
@@ -24,10 +27,12 @@ $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php'); ?>
     <div class="offcanvas-header">
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body productFiltersJs">
+    <div class="offcanvas-body">
+        <div class="productFiltersJs"></div>
+        <div class="otherFiltersJs"></div>
     </div>
 </div>
-<?php if ((!UserAuthentication::isUserLogged() && UserAuthentication::isGuestUserLogged()) ||  UserAuthentication::isUserLogged()) {
+<?php if ((!UserAuthentication::isUserLogged() && UserAuthentication::isGuestUserLogged()) || UserAuthentication::isUserLogged()) {
     $this->includeTemplate('_partial/headerUserArea.php', ['layoutType' => applicationConstants::SCREEN_MOBILE]);
 }
 
@@ -51,14 +56,21 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                     if (empty($geoAddress)) {
                         $geoAddress = Labels::getLabel("LBL_Location", $siteLangId);
                     }
-                    $geoAddress =  isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $geoAddress;
+                    $geoAddress = isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $geoAddress;
                     ?>
                     <div class="geo-location_dropdown-menu">
-                        <div class="geo-location_body"> <input autocomplete="no" id="ga-autoComplete-mobile" class="geo-location_input pac-target-input" title="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>" placeholder="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>" type="text" name="location" value="<?php echo $geoAddress; ?>">
+                        <div class="geo-location_body">
+                            <input autocomplete="no" id="ga-autoComplete-mobile" class="geo-location_input pac-target-input"
+                                title="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>"
+                                placeholder="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>"
+                                type="text" name="location" value="<?php echo $geoAddress; ?>">
+                            <div class="or">
+                                <span><?php echo Labels::getLabel("LBL_OR", $siteLangId); ?></span>
+                            </div>
                             <button onclick="loadGeoLocation()" class="btn btn-brand btn-block btn-detect">
 
                                 <svg class="svg" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#gps">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#gps">
                                     </use>
                                 </svg>
 

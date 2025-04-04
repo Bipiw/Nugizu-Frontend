@@ -316,14 +316,28 @@ class CommonHelper extends FatUtility
         if (!$sortKeys) {
             return $tempArr;
         }
+
+        // Custom sorting to maintain the order of the input array
+        $sortedTempArr = array();
         foreach ($tempArr as $key => $val) {
             $codeArr = explode($separater, $key);
-            sort($codeArr);
+            // Sort the codeArr based on the order of the input array
+            usort($codeArr, function ($a, $b) use ($arr, $useKey) {
+                $aIndex = $bIndex = -1;
+                foreach ($arr as $index => $item) {
+                    if (array_key_exists($a, $item[$useKey])) {
+                        $aIndex = $index;
+                    }
+                    if (array_key_exists($b, $item[$useKey])) {
+                        $bIndex = $index;
+                    }
+                }
+                return $aIndex - $bIndex;
+            });
             $selProdCode = implode($separater, $codeArr);
-            unset($tempArr[$key]);
-            $tempArr[$selProdCode] = $val;
+            $sortedTempArr[$selProdCode] = $val;
         }
-        return $tempArr;
+        return $sortedTempArr;
     }
 
     public static function rewardPointDiscount($orderNetAmount, $rewardPoints)
@@ -1335,7 +1349,8 @@ class CommonHelper extends FatUtility
 
     public static function subStringByWords($str, $maxlength, $trailingString = '')
     {
-        if (strlen($str) < $maxlength) {
+        $str = (string) $str;
+        if (!empty($str) && strlen($str) < $maxlength) {
             return $str;
         }
         $str = substr($str, 0, $maxlength);
@@ -1358,7 +1373,7 @@ class CommonHelper extends FatUtility
                 $weight = $val * 453.592;
                 break;
 
-                /* case 'OU':
+            /* case 'OU':
             case 'OUNCE':
                 $weight = $val * 28.3495;
             break; */
@@ -1948,6 +1963,7 @@ class CommonHelper extends FatUtility
 
     public static function cleanArray($obj)
     {
+        ini_set('memory_limit', '100M');
         $orig_obj = $obj;
 
         // We want to preserve the object name to the array
@@ -2004,6 +2020,10 @@ class CommonHelper extends FatUtility
     public static function replaceStringData($str, $replacements = array(), $stripTags = false)
     {
         foreach ($replacements as $key => $val) {
+            if (is_null($val)) {
+                continue;
+            }
+
             if ($stripTags) {
                 $val = strip_tags($val);
             }
@@ -2264,8 +2284,8 @@ class CommonHelper extends FatUtility
         if (self::demoUrl()) {
             $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/">FATbit Technologies</a>';
         } else {
-            if ((FatApp::getController() == 'HomeController' || true == $backEnd) && false == WHITE_LABELED) {
-                $str = 'Technology Partner: <a href="https://www.fatbit.com/" target="_blank" rel="nofollow">FATbit</a>';
+            if ((FatApp::getController() == 'HomeController' || FatApp::getAction() == 'loginForm' || true == $backEnd) && false == WHITE_LABELED) {
+                $str = 'Technology Partner: <a class="link-underline" href="https://www.fatbit.com/" target="_blank" rel="nofollow">FATbit</a>';
             }
         }
         return $str;

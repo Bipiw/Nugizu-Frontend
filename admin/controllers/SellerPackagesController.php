@@ -37,6 +37,7 @@ class SellerPackagesController extends ListingBaseController
         $this->checkEditPrivilege();
         $this->setModel($constructorArgs);
         $this->formLangFields = [$this->modelObj::tblFld('name')];
+        $this->formLangFields = [$this->modelObj::tblFld('text')];
         $this->set('formTitle', Labels::getLabel('LBL_SUBSCRIPTION_PACKAGES_SETUP', $this->siteLangId));
     }
 
@@ -170,6 +171,9 @@ class SellerPackagesController extends ListingBaseController
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
 
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            $post['spackage_inventory_allowed'] = $post['spackage_products_allowed'];
+        }
         $recordObj = new SellerPackages($recordId);
         $post['spackage_identifier'] = $post['spackage_name'];
         $recordObj->assignValues($post);
@@ -206,11 +210,17 @@ class SellerPackagesController extends ListingBaseController
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_PRODUCTS_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'products_allowed');
         $fld->requirements()->setIntPositive();
 
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_INVENTORY_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'inventory_allowed');
-        $fld->requirements()->setIntPositive();
+        if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_INVENTORY_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'inventory_allowed');
+            $fld->requirements()->setIntPositive();
+        }
 
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_IMAGES_PER_CATALOG', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'images_per_product');
         $fld->requirements()->setIntPositive();
+        
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_RFQ_OFFERS_LIMIT', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'rfq_offers_allowed');
+        $fld->requirements()->setIntPositive();
+        $fld->requirements()->setRange('1', '9999999');
 
         $fld = $frm->addRequiredField(Labels::getLabel('FRM_PACKAGE_DISPLAY_ORDER', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'display_order');
         $fld->requirements()->setIntPositive();
@@ -368,7 +378,7 @@ class SellerPackagesController extends ListingBaseController
 
         $this->set('tableHeadAttrArr', $arr);
     }
-    
+
     public function getBreadcrumbNodes($action)
     {
         switch ($action) {

@@ -32,7 +32,7 @@
 
     if ($headerHtmlContent && $newRecordBtn) {
         echo '<div class="btn-group">';
-    } 
+    }
 
 
     if ($headerHtmlContent && !$newRecordBtn) {
@@ -45,7 +45,7 @@
         $onclick = "addNew()";
         $title = Labels::getLabel('BTN_NEW_RECORD', $siteLangId);
         $icon = '<svg class="svg btn-icon-start" width="18" height="18">
-                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#add">
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add">
                         </use>
                     </svg>';
         $label =  $icon . '<span>' . Labels::getLabel('BTN_NEW', $siteLangId) . '</span>';
@@ -67,6 +67,6 @@
     }
     if ($headerHtmlContent && $newRecordBtn) {
         echo '</div>';
-    } 
+    }
     ?>
 </div>

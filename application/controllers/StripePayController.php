@@ -58,6 +58,7 @@ class StripePayController extends PaymentController
 
     public function charge($orderId)
     {
+
         if (empty(trim($orderId))) {
             $message = Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId);
             $this->setErrorAndRedirect($message, FatUtility::isAjaxCall());
@@ -73,6 +74,7 @@ class StripePayController extends PaymentController
             $message = Labels::getLabel('STRIPE_INVALID_PAYMENT_GATEWAY_SETUP_ERROR', $this->siteLangId);
             $this->setErrorAndRedirect($message, FatUtility::isAjaxCall());
         }
+
 
         if (strlen(trim($this->settings['privateKey'])) > 0 && strlen(trim($this->settings['publishableKey'])) > 0) {
             if (strpos($this->settings['privateKey'], 'test') !== false || strpos($this->settings['publishableKey'], 'test') !== false) {
@@ -92,6 +94,7 @@ class StripePayController extends PaymentController
                 $this->error = CommonHelper::replaceStringData(Labels::getLabel('ERR_MINIMUM_STRIPE_CHARGE_AMOUNT_IS_{MIN-AMOUNT}', $this->siteLangId), ['{MIN-AMOUNT}' => $stripeMinAmount]);
             }
         }
+
         $processRequest = false;
         if (!$this->orderInfo['id']) {
             $message = Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId);
@@ -103,6 +106,7 @@ class StripePayController extends PaymentController
 
             if (!empty($postOrderId) && $orderId = $postOrderId) {
                 $charge = $this->stripeCreateSession($orderId);
+
                 if (isset($charge['id']) && !empty($charge['id'])) {
                     $json['redirectUrl'] = $charge['url'];
                     FatUtility::dieJsonSuccess($json);
@@ -113,6 +117,7 @@ class StripePayController extends PaymentController
             } else if (strtolower($_SERVER['REQUEST_METHOD']) == 'post' && !FatUtility::isAjaxCall()) {
                 $charge = $this->stripeCreateSession($orderId);
                 if (isset($charge['id']) && !empty($charge['id'])) {
+
                     FatApp::redirectUser($charge['url']);
                 } else {
                     $this->error = Labels::getLabel('MSG_UNABLE_TO_INITIALIZE_PAYMENT_REQUEST._PAYMENT_CANNOT_BE_COMPLETED.', $this->siteLangId);
@@ -174,6 +179,7 @@ class StripePayController extends PaymentController
 
     private function stripeCreateSession($orderId)
     {
+
         if (!$this->settings) {
             $this->error = Labels::getLabel('STRIPE_INVALID_PAYMENT_GATEWAY_SETUP_ERROR', $this->siteLangId);
         }
@@ -207,7 +213,7 @@ class StripePayController extends PaymentController
                 ];
 
                 // Create a new checkout session
-                $charge = \Stripe\Checkout\Session::create([
+                $sessionData = [
                     'payment_method_types' => ['card'],
                     'line_items' => [
                         [
@@ -221,7 +227,6 @@ class StripePayController extends PaymentController
                             'quantity' => 1,
                         ],
                     ],
-                    'customer_email' => $this->orderInfo['customer_email'],
                     'metadata' => $orderDetails,
                     'expires_at' => time() + 3600,
                     'payment_intent_data' => [
@@ -232,16 +237,23 @@ class StripePayController extends PaymentController
                     'currency' => strtolower($this->systemCurrencyCode),
                     'success_url' => CommonHelper::generateFullUrl('StripePay', 'callback') . '?session_id={CHECKOUT_SESSION_ID}',
                     'cancel_url' => CommonHelper::generateFullUrl('StripePay', 'callback') . '?session_id={CHECKOUT_SESSION_ID}',
-                ]);
+                ];
+
+                if (!empty($this->orderInfo['customer_email'])) {
+                    $sessionData['customer_email'] = $this->orderInfo['customer_email'];
+                }
+
+                $charge = \Stripe\Checkout\Session::create($sessionData);
 
                 return $charge->toArray();
             }
         } catch (Exception $e) {
+
             $this->error = $e->getMessage();
         }
 
         if ($this->error) {
-            $this->setErrorAndRedirect($this->error, FatUtility::isAjaxCall());
+            $this->setErrorAndRedirect(addslashes($this->error), FatUtility::isAjaxCall());
         }
     }
 
@@ -291,7 +303,7 @@ class StripePayController extends PaymentController
                     $message = "\n\n StripePay_NOTE :: TOTAL PAID MISMATCH! " . strtolower($payment_amount) . "\n\n";
                     $orderPaymentObj->addOrderPaymentComments($message);
                     if (false === MOBILE_APP_API_CALL) {
-                        FatApp::redirectUser(CommonHelper::generateUrl('custom', 'paymentFailed'));
+                        FatApp::redirectUser(urlHelper::generateUrl('custom', 'paymentFailed'));
                     }
                 } else if ($orderInfo['order_payment_status'] == Orders::ORDER_PAYMENT_PENDING) {
                     /* Recording Payment in DB */
@@ -299,12 +311,12 @@ class StripePayController extends PaymentController
                 }
 
                 if (false === MOBILE_APP_API_CALL) {
-                    FatApp::redirectUser(CommonHelper::generateUrl('custom', 'paymentSuccess', array($orderInfo['order_number'])));
+                    FatApp::redirectUser(urlHelper::generateUrl('custom', 'paymentSuccess', array($orderInfo['order_number'])));
                 }
             } else {
                 $orderPaymentObj->addOrderPaymentComments($message);
                 if (false === MOBILE_APP_API_CALL) {
-                    FatApp::redirectUser(CommonHelper::generateUrl('custom', 'paymentFailed'));
+                    FatApp::redirectUser(urlHelper::generateUrl('custom', 'paymentFailed'));
                 }
             }
         }

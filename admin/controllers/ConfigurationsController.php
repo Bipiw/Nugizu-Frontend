@@ -82,7 +82,7 @@ class ConfigurationsController extends ListingBaseController
         if (!empty($redirection)) {
             $headerHtmlContent = '<a href="' . $redirection['link'] . '" class="btn btn-icon btn-outline-gray ms-2" title="" data-bs-toggle="tooltip" data-placement="top" data-bs-original-title="' . $redirection['title'] . '">
                                     <svg class="svg btn-icon-start" width="18" height="18">
-                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#gear">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#gear">
                                         </use>
                                     </svg>                                
                                 </a>';
@@ -143,6 +143,15 @@ class ConfigurationsController extends ListingBaseController
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
+
+        if (isset($post['CONF_RFQ_MODULE']) || isset($post['CONF_HIDE_PRICES'])) {
+            $rfqModule = isset($post['CONF_RFQ_MODULE']) ? $post['CONF_RFQ_MODULE'] : FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0);
+            $hidePrice = isset($post['CONF_HIDE_PRICES']) ? $post['CONF_HIDE_PRICES'] : FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0);
+            if (applicationConstants::INACTIVE == $rfqModule && applicationConstants::ACTIVE == $hidePrice) {
+                LibHelper::exitWithError(Labels::getLabel('LBL_RFQ_MODULE_SHOULD_BE_ENABLED_ALONG_WITH_HIDE_PRICE_SETTING.', $this->siteLangId), true);
+            }
+        }
+
         unset($post['form_type']);
         unset($post['btn_submit']);
         foreach ($this->serializeArrayValues as $val) {
@@ -213,10 +222,28 @@ class ConfigurationsController extends ListingBaseController
             }
         }
 
-        if (isset($post['CONF_PRODUCT_INCLUSIVE_TAX']) && 1 == $post['CONF_PRODUCT_INCLUSIVE_TAX']) {
+        /* if (isset($post['CONF_PRODUCT_INCLUSIVE_TAX']) && 1 == $post['CONF_PRODUCT_INCLUSIVE_TAX']) {
             $post['CONF_TAX_AFTER_DISOCUNT'] = 0;
         } elseif (!isset($post['CONF_PRODUCT_INCLUSIVE_TAX']) && 1 == FatApp::getConfig('CONF_PRODUCT_INCLUSIVE_TAX', FatUtility::VAR_INT, 0)) {
             $post['CONF_TAX_AFTER_DISOCUNT'] = 0;
+        } */
+
+
+        if (isset($post['CONF_WITHOUT_PROD_VARIANTS']) && FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) != $post['CONF_WITHOUT_PROD_VARIANTS']) {
+            $srch = new ProductSearch(0, '', '', false, false, false);
+            $srch->joinProductVariant('INNER JOIN');
+            $srch->addFld(1);
+            $srch->doNotCalculateRecords();
+            $srch->setPageSize(1);
+            $rs = $srch->getResultSet();
+            $row = FatApp::getDb()->fetch($rs);
+            if (!empty($row)) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_REMOVE_PRODUCTS_DATA_TO_CHANGE_THIS_SETTINGS', $this->siteLangId), true);
+            }
+        }
+
+        if (false == CONF_DEVELOPMENT_MODE) {
+            unset($post['CONF_DEFAULT_SITE_LANG']); /* Restrict to update default site language. */
         }
 
         if (!$record->update($post)) {
@@ -284,6 +311,13 @@ class ConfigurationsController extends ListingBaseController
         $file_type = FatApp::getPostedData('file_type', FatUtility::VAR_INT, 0);
         $lang_id = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
         $aspectRatio = FatApp::getPostedData('ratio_type', FatUtility::VAR_INT, 0);
+        $afileIsSvg = FatApp::getPostedData('afile_attachment_type', FatUtility::VAR_INT, 0);
+
+        if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $afileIsSvg) {
+            if (false == AttachedFile::isSvgType($_FILES['cropped_image'])) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_SVG_FILE', $this->siteLangId), true);
+            }
+        }
 
         if (!$file_type) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -317,7 +351,8 @@ class ConfigurationsController extends ListingBaseController
         }
 
         $fileHandlerObj = new AttachedFile();
-        if (!$res = $fileHandlerObj->saveImage($_FILES['cropped_image']['tmp_name'], $file_type, 0, 0, $_FILES['cropped_image']['name'], -1, true, $lang_id, '', 0, $aspectRatio)) {
+        $fileHandlerObj->setAttachmentType($afileIsSvg);
+        if (!$res = $fileHandlerObj->saveImage($_FILES['cropped_image']['tmp_name'], $file_type, 0, 0, $_FILES['cropped_image']['name'], -1, true, $lang_id, $_FILES['cropped_image']['type'], 0, $aspectRatio)) {
             LibHelper::exitWithError($fileHandlerObj->getError(), true);
         }
 
@@ -511,7 +546,31 @@ class ConfigurationsController extends ListingBaseController
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_DEFAULT_SCHEMA_MSG", $langId) . "</span>";
 
                 break;
+            case Configurations::FORM_RFQ:
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_MAIN_RFQ_MODULE", $langId), 'CONF_RFQ_MODULE', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_ENABLING_THIS,_BUYER_CAN_REQUEST_FOR_QUOTATION', $langId));
 
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_GLOBAL_RFQ_MODULE", $langId), 'CONF_GLOBAL_RFQ_MODULE', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_ENABLING_THIS,_BUYER_CAN_REQUEST_GLOBALLY_FOR_QUOTATION', $langId));
+
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_HIDE_PRODUCT_PRICES", $langId), 'CONF_HIDE_PRICES', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_ENABLING_THIS,_PRODUCT_PRICE_WILL_NOT_DISPLAY', $langId));
+
+                $typeArr = RequestForQuote::getTypeArr($langId);
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_RFQ_MODULE_TYPE', $langId), 'CONF_RFQ_MODULE_TYPE', $typeArr, '', array(), '');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_TEXT_FOR_RFQ_MODULE_TYPE_1.', $langId) . '</span>';
+
+                $fld = $frm->addCheckBox(
+                    Labels::getLabel("FRM_ENABLE_ADMIN_APPROVAL_ON_NEW_RFQ", $langId),
+                    'CONF_ENABLE_ADMIN_APPROVAL_ON_NEW_RFQ',
+                    1,
+                    array(),
+                    true,
+                    0
+                );
+                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_ENABLING_THIS,_ADMIN_APPROVAL_IS_REQUIRED_FOR_NEW_RFQ.', $langId));
+
+                break;
             case Configurations::FORM_PRODUCT:
                 // $frm->addHtml('', 'Product', '<h3 class="form-section-head">' . Labels::getLabel('FRM_PRODUCT', $langId) . '</h3>');
 
@@ -557,15 +616,11 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_THIS_SETTING_TO_ADD_WEIGHT_AND_WEIGHT_UNIT", $langId), 'CONF_PRODUCT_WEIGHT_ENABLE', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_YOU_CAN_ADD_WEIGHT_AND_WEIGHT_UNIT_TO_PRODUCT_IF_THIS_SETTING_IS_ENABLED.", $langId));
 
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_THIS_SETTING_TO_ADD_WEIGHT_AND_WEIGHT_UNIT", $langId), 'CONF_PRODUCT_WEIGHT_ENABLE', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_YOU_CAN_ADD_WEIGHT_AND_WEIGHT_UNIT_TO_PRODUCT_IF_THIS_SETTING_IS_ENABLED.", $langId));
-
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_BRANDS_REQUESTED_BY_SELLERS_WILL_REQUIRE_APPROVAL", $langId), 'CONF_BRAND_REQUEST_APPROVAL', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_Admin_Need_To_Approve_the_brand_requests_(User_Cannot_link_the_requested_brand_with_any_product_until_it_gets_approved_by_Admin)", $langId));
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_CATEGORIES_REQUESTED_BY_SELLERS_WILL_REQUIRE_APPROVAL", $langId), 'CONF_PRODUCT_CATEGORY_REQUEST_APPROVAL', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_Admin_Need_To_Approve_the_Product_category_requests_(User_Cannot_link_the_requested_category_with_any_product_until_it_gets_approved_by_Admin)", $langId));
-
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_BRAND_WILL_BE_MANDATORY_FOR_PRODUCTS", $langId), 'CONF_PRODUCT_BRAND_MANDATORY', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld);
@@ -741,6 +796,9 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addIntegerField(Labels::getLabel("FRM_MAX_SELLER_REQUEST_ATTEMPTS", $langId), 'CONF_MAX_SUPPLIER_REQUEST_ATTEMPT', '');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_MAXIMUM_SELLER_REQUEST_ATTEMPTS_ALLOWED", $langId) . "</span>";
 
+                $fld = $frm->addIntegerField(Labels::getLabel("FRM_MINIMUM_GIFT_CARD_AMOUNT", $langId), 'CONF_MINIMUM_GIFT_CARD_AMOUNT', '');
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_MINIMUM_AMOUNT_FOR_GIFT_CARDS", $langId) . "</span>";
+
                 $fld = $frm->addHtml('', 'Withdrawal', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel("FRM_WITHDRAWAL", $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
@@ -802,9 +860,9 @@ class ConfigurationsController extends ListingBaseController
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_seller_will_be_able_to_collect_tax.", $langId));
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_TAX_AFTER_DISCOUNTS", $langId), 'CONF_TAX_AFTER_DISOCUNT', 1, array(), false, 0);
-                if (FatApp::getConfig('CONF_PRODUCT_INCLUSIVE_TAX', FatUtility::VAR_INT, 0)) {
+                /* if (FatApp::getConfig('CONF_PRODUCT_INCLUSIVE_TAX', FatUtility::VAR_INT, 0)) {
                     $fld->setFieldTagAttribute('disabled', 'disabled');
-                }
+                } */
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_tax_will_be_applicable_after_discounts", $langId));
 
 
@@ -1257,10 +1315,15 @@ class ConfigurationsController extends ListingBaseController
             case Configurations::FORM_THIRD_PARTY_API:
                 $frm->addHtml('', 'GooglePushNotification', '<h3 class="form-section-head">' . Labels::getLabel("FRM_GOOGLE_PUSH_NOTIFICATION", $langId) . '</h3>');
 
-                $frm->addHtml('', 'FaceBookPixel', '<h3 class="form-section-head">' . Labels::getLabel("FRM_FACEBOOK_PIXEL", $langId) . '</h3>');
+                $fld = $frm->addTextarea(Labels::getLabel('FRM_FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY_JSON_FILE'), 'CONF_FIREBASE_SERVICE_ACCOUNT_JSON_KEY');
+                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+                $link = '<a href="javascript:void(0)" title="' . Labels::getLabel('FRM_FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY_JSON_FILE_STEPS') . '" data-bs-toggle="modal" data-bs-target="#firebaseServiceAccountStepsJs">' . Labels::getLabel('LBL_STEPS', $this->siteLangId) . '</a>';
+                $link .= HtmlHelper::getModalStructure('firebaseServiceAccountStepsJs', Labels::getLabel('LBL_FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY_JSON', $this->siteLangId), Extrapage::getFirebaseServiceAccountSteps($this->siteLangId));
+                $lbl = CommonHelper::replaceStringData(Labels::getLabel("LBL_PLEASE_FOLLOW_{STEPS}_TO_GET_FIREBASE_SERVICE_ACCOUNT_JSON_KEY", $this->siteLangId), ['{STEPS}' => $link]);
+                $fld->htmlAfterField = "<small class='form-text text-muted'>" . $lbl . "</small>";
 
-                $fld = $frm->addTextBox(Labels::getLabel("FRM_GOOGLE_PUSH_NOTIFICATION_API_KEY", $langId), 'CONF_GOOGLE_PUSH_NOTIFICATION_API_KEY');
-                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_THIS_IS_THE_API_KEY_USED_IN_PUSH_NOTIFICATIONS.", $langId) . "</span>";
+                $fld = $frm->addHtml('', 'FaceBookPixel', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel("FRM_FACEBOOK_PIXEL", $langId) . '</h3>');
+                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_FACEBOOK_PIXEL_ID", $langId), 'CONF_FACEBOOK_PIXEL_ID');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_THIS_IS_THE_FACEBOOK_PIXEL_ID_USED_IN_TRACK_EVENTS.", $langId) . "</span>";
@@ -1320,10 +1383,9 @@ class ConfigurationsController extends ListingBaseController
                 $ga4Fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 HtmlHelper::configureSwitchForCheckbox($ga4Fld, Labels::getLabel("LBL_WHEN_DISABLED_CODE_WILL_BE_IN_SYNC_WITH_THE_OLDER_GOOGLE_ANALYTICS_VERSION.", $this->siteLangId));
 
-
-                $fld = $frm->addRadioButtons(Labels::getLabel("FRM_ADVANCE_ECOMMERCE_TRACKING", $langId), 'CONF_ANALYTICS_ADVANCE_ECOMMERCE', applicationConstants::getYesNoArr($langId), applicationConstants::NO, array('class' => 'list-radio'));
+                /* $fld = $frm->addRadioButtons(Labels::getLabel("FRM_ADVANCE_ECOMMERCE_TRACKING", $langId), 'CONF_ANALYTICS_ADVANCE_ECOMMERCE', applicationConstants::getYesNoArr($langId), applicationConstants::NO, array('class' => 'list-radio'));
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_INCASE_OF_GOOGLE_ANALYTICS_4_YOU_NEED_TO_UPDATE_JS_TRACKING_CODE_IN_SEO_TAB.", $langId) . "</span>";
-                HtmlHelper::configureSwitchForRadio($fld);
+                HtmlHelper::configureSwitchForRadio($fld); */
 
 
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_CLIENT_ID", $langId), 'CONF_ANALYTICS_CLIENT_ID');
@@ -1435,24 +1497,26 @@ class ConfigurationsController extends ListingBaseController
                 $fld =  $frm->addHtml('', 'Translatorseperator', '<div class="separator separator-dashed my-2"></div>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
-                $frm->addHtml('', 'Microsoft Translator Text API', '<h3 class="form-section-head">' . Labels::getLabel("FRM_MICROSOFT_TRANSLATOR_TEXT_API", $langId) . '</h3>');
-
-                $frm->addHtml('', 'GoogleFontsAPI', '<h3 class="form-section-head">' . Labels::getLabel("FRM_GOOGLE_FONTS_API", $langId) . '</h3>');
+                $fld = $frm->addHtml('', 'Microsoft Translator Text API', '<h3 class="form-section-head">' . Labels::getLabel("FRM_MICROSOFT_TRANSLATOR_TEXT_API", $langId) . '</h3>');
+                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_SUBSCRIPTION_KEY", $langId), 'CONF_TRANSLATOR_SUBSCRIPTION_KEY');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_MICROSOFT_TRANSLATOR_TEXT_API_3.0_SUBSCRIPTION_KEY.", $langId) . "</span>";
 
+                $fld = $frm->addTextBox(Labels::getLabel("FRM_SUBSCRIPTION_KEY_REGION", $langId), 'CONF_TRANSLATOR_SUBSCRIPTION_KEY_REGION');
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_MICROSOFT_TRANSLATOR_TEXT_API_3.0_SUBSCRIPTION_KEY_REGION_(OPTIONAL).", $langId) . "</span>";
 
-                $fld = $frm->addTextBox(Labels::getLabel("FRM_API_KEY", $langId), 'CONF_GOOGLE_FONTS_API_KEY');
                 $fld =  $frm->addHtml('', 'JWPlayerseperator', '<div class="separator separator-dashed my-2"></div>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 /* JW player Settings */
                 $frm->addHtml('', 'JWPlayerSettings', '<h3 class="form-section-head">' . Labels::getLabel("FRM_JW_PLAYER_SETTINGS", $langId) . '</h3>');
+                $frm->addHtml('', 'GoogleFontsAPI', '<h3 class="form-section-head">' . Labels::getLabel("FRM_GOOGLE_FONTS_API", $langId) . '</h3>');
 
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_JW_PLAYER_KEY", $langId), 'CONF_JW_PLAYER_KEY');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_THIS_IS_THE_KEY_PROVIDED_BY_JW_PLAYER", $langId) . "</span>";
                 /* JW player Settings */
+
+                $fld = $frm->addTextBox(Labels::getLabel("FRM_API_KEY", $langId), 'CONF_GOOGLE_FONTS_API_KEY');
                 break;
             case Configurations::FORM_REFERAL:
                 $fld = $frm->addRadioButtons(
@@ -1582,14 +1646,15 @@ class ConfigurationsController extends ListingBaseController
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_NOTE:_To_use_SSL,_check_with_your_host_if_a_SSL_certificate_is_installed_and_enable_it_from_here.", $langId));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
-                $frm->addSelectBox(
+                $fld = $frm->addSelectBox(
                     Labels::getLabel('FRM_DEFAULT_SITE_LAGUAGE', $langId),
                     'CONF_DEFAULT_SITE_LANG',
                     Language::getAllNames(),
                     false,
-                    array(),
+                    array('disabled' => 'disabled', 'title' => Labels::getLabel('ERR_YOU_CANNOT_CHANGE_SITE_DEFAULT_LANGUAGE', $langId), 'data-bs-toggle' => 'tooltip'),
                     ''
                 );
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_CHANGING_DEFAULT_SITE_LANGUAGE,_MAKE_SURE_ALL_THE_INFORMATION_IS_UPDATED_WITH_THIS_LANGUAGE", $langId) . '</span>';
 
                 $currencyArr = Currency::getCurrencyNameWithCode($langId);
                 $frm->addSelectBox(Labels::getLabel('FRM_DEFAULT_SYSTEM_CURRENCY', $langId), 'CONF_CURRENCY', $currencyArr, false, array(), '');
@@ -1616,7 +1681,14 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_HEADER_MEGA_MENU", $langId), 'CONF_LAYOUT_MEGA_MENU', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld);
 
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_HEADER_FULL_WIDTH", $langId), 'CONF_HEADER_FULL_WIDTH', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_SINGLE_SELLER_CART", $langId), 'CONF_SINGLE_SELLER_CART', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_WITHOUT_PRODUCT_VARIANTS", $langId), 'CONF_WITHOUT_PROD_VARIANTS', 1, array(), false, 0);
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_IT_WILL_MERGE_PROD_ADD_FORM_&_REMOVE_PROD_VARIANTS", $langId) . '.</span><span class="form-text text-muted">' . Labels::getLabel('ERR_PLEASE_REMOVE_PRODUCTS_DATA_TO_CHANGE_THIS_SETTINGS', $this->siteLangId) . '.</span>';
                 HtmlHelper::configureSwitchForCheckbox($fld);
 
                 $fld = $frm->addHtmlEditor(Labels::getLabel('FRM_MAINTENANCE_TEXT', $this->siteLangId), 'CONF_MAINTENANCE_TEXT_' . $langId);
@@ -1658,295 +1730,22 @@ class ConfigurationsController extends ListingBaseController
                 break;
             case Configurations::FORM_MEDIA:
                 $ratioArr = AttachedFile::getRatioTypeArray($langId);
-                /* block start */
 
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_ADMIN_LOGO", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel("LBL_ADMIN_LOGO_IMAGE_DISCLAIMER", $langId) . '</span>');
-
-                $fileType = AttachedFile::FILETYPE_ADMIN_LOGO;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteAdminLogo', array($langId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
+                $fileTypeArr = [
+                    AttachedFile::FILETYPE_ADMIN_LOGO,
+                    AttachedFile::FILETYPE_FRONT_LOGO,
+                    AttachedFile::FILETYPE_FAVICON,
+                    AttachedFile::FILETYPE_SOCIAL_FEED_IMAGE,
+                    AttachedFile::FILETYPE_PAYMENT_PAGE_LOGO,
+                    AttachedFile::FILETYPE_WATERMARK_IMAGE,
+                    AttachedFile::FILETYPE_APPLE_TOUCH_ICON,
+                    AttachedFile::FILETYPE_MOBILE_LOGO,
+                    AttachedFile::FILETYPE_FIRST_PURCHASE_DISCOUNT_IMAGE,
+                    AttachedFile::FILETYPE_META_IMAGE,
+                ];
+                foreach ($fileTypeArr as $fileType) {
+                    $this->getUploadMediaStructure($frm, $fileType, $langId, $ratioArr);
                 }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)', 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_ADMIN_LOGO", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-
-                $fld = $frm->addHtml('', 'spacer', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_DESKTOP_LOGO", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong>  ' . Labels::getLabel("LBL_DESKTOP_LOGO_IMAGE_DISCLAIMER", $langId) . '</span>');
-
-                $fileType = AttachedFile::FILETYPE_FRONT_LOGO;
-                $imageArr = [];
-                $selectedRadio = array_key_first($ratioArr);
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($langId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)', 'data-frm' => 'frmShopLogo', 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_DESKTOP_LOGO", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld =  $frm->addHtml('', 'spacer1', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_WEBSITE_FAVICON", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel("LBL_WEBSITE_FAVICON_IMAGE_DISCLAIMER", $langId) . '</span>');
-
-                $fileType = AttachedFile::FILETYPE_FAVICON;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'favicon', array($langId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)', 'data-min_width' => 16, 'data-min_height' => 16, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_WEBSITE_FAVICON", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld = $frm->addHtml('', 'spacer2', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_SOCIAL_FEED_IMAGE", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel('LBL_SOCIAL_FEED_IMAGE_DISCLAIMER', $langId) . ' 160*240</span>');
-
-                $fileType = AttachedFile::FILETYPE_SOCIAL_FEED_IMAGE;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'socialFeed', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)', 'data-min_width' => 160, 'data-min_height' => 240, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_SOCIAL_FEED_IMAGE", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld = $frm->addHtml('', 'spacer3', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_PAYMENT_PAGE_LOGO", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel("LBL_PAYMENT_PAGE_LOGO_IMAGE_DISCLAIMER", $langId) . ' </span>');
-
-                $fileType = AttachedFile::FILETYPE_PAYMENT_PAGE_LOGO;
-                $imageArr = [];
-                $selectedRadio = array_key_first($ratioArr);
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'paymentPageLogo', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)', 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_PAYMENT_PAGE_LOGO", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld = $frm->addHtml('', 'spacer4', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_WATERMARK_IMAGE", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel('LBL_WATERMARK_IMAGE_DISCLAIMER', $langId) . ' 120*90</span></span>');
-
-                $fileType = AttachedFile::FILETYPE_WATERMARK_IMAGE;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'watermarkImage', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)', 'data-min_width' => 120, 'data-min_height' => 90, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_WATERMARK_IMAGE", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld = $frm->addHtml('', 'spacer5', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_APPLE_TOUCH_ICON", $langId) . ' </h6>
-                     <span class="form-text text-muted">
-                         <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel("LBL_APPLE_TOUCH_ICON_IMAGE_DISCLAIMER", $langId) . '</span>');
-
-                $fileType = AttachedFile::FILETYPE_APPLE_TOUCH_ICON;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'appleTouchIcon', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)',  'data-min_width' => 152, 'data-min_height' => 152, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_MOBILE_APPS_SHORTCUT_ICON", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-
-                $fld = $frm->addHtml('', 'spacer6', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                /* block start */
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_MOBILE_LOGO", $langId) . ' </h6>
-                      <span class="form-text text-muted">
-                          <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel('LBL_MOBILE_LOGO_IMAGE_DISCLAIMER', $langId) . ' 168*37</span>');
-
-                $fileType = AttachedFile::FILETYPE_MOBILE_LOGO;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'mobileLogo', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)',  'data-min_width' => 168, 'data-min_height' => 37, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_MOBILE_LOGO", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld = $frm->addHtml('', 'spacer7', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_FIRST_PURCHASE_DISCOUNT_IMAGE", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel('LBL_FIRST_PURCHASE_DISCOUNT_IMAGE_DISCLAIMER', $langId) . ' 120*120</span>');
-
-                $fileType = AttachedFile::FILETYPE_FIRST_PURCHASE_DISCOUNT_IMAGE;
-
-                $imageArr = [];
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'firstPurchaseCoupon', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                    }
-                }
-
-                $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)',  'data-min_width' => 120, 'data-min_height' => 120, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_FIRST_PURCHASE_DISCOUNT_IMAGE", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld = $frm->addHtml('', 'spacer9', '<div class="separator separator-dashed my-5"></div>');
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
-                /* block start */
-
-                $fld = $frm->addHtml('', 'main_heading', '<h6>' . Labels::getLabel("FRM_META_IMAGE", $langId) . ' </h6>
-                    <span class="form-text text-muted">
-                       <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . Labels::getLabel("LBL_META_IMAGE_DISCLAIMER", $langId) . '</span>');
-
-                $fileType = AttachedFile::FILETYPE_META_IMAGE;
-                $imageArr = [];
-                $selectedRadio = array_key_first($ratioArr);
-                if ($fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId)) {
-                    if (0 < $fileData['afile_id']) {
-                        $uploadedTime = AttachedFile::setTimeParam($fileData['afile_updated_at']);
-                        $image = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'metaImage', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                        $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $image];
-                        $selectedRadio = $fileData['afile_aspect_ratio'];
-                    }
-                }
-
-                $fld = $frm->addRadioButtons(
-                    Labels::getLabel("FRM_ASPECT_RATIO", $langId),
-                    'ratio_type_' . $fileType,
-                    $ratioArr,
-                    $selectedRadio,
-                    [],
-                    ['class' => 'prefRatio-js']
-                );
-
-                $fld = HtmlHelper::configureRadioAsButton($frm, 'ratio_type_' . $fileType);
-
-                $fld1 = $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
-                    ['onChange' => 'popupImage(this)',  'data-min_width' => 150, 'data-min_height' => 150, 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => Labels::getLabel("FRM_META_IMAGE", $langId)],
-                    $langId,
-                    'removeMediaImage(' . $fileType . ',' . $langId . ')',
-                    'editDropZoneImages(this)',
-                    $imageArr,
-                    'mt-3 dropzoneContainerJs'
-                ));
-                $fld->attachField($fld1);
-                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 break;
             case Configurations::FORM_SHARING:
                 $fld =  $frm->addHtml('', 'ShareAndEarn', '<h3 class="form-section-head">' . Labels::getLabel('FRM_SHARE_AND_EARN_SETTINGS', $langId) . '</h3>');
@@ -1975,6 +1774,201 @@ class ConfigurationsController extends ListingBaseController
         $frm->addHiddenField('', 'form_type', $type);
         $frm->addHiddenField('', 'lang_id', $langId);
         return $frm;
+    }
+
+    private function getUploadMediaStructure(Form $frm, int $fileType, int $langId, array $ratioArr)
+    {
+        $width = $height = '';
+        $hasRatio = false;
+        $imageArr = [];
+        $fileData = AttachedFile::getAttachment($fileType, 0, 0, $langId);
+        $uploadedTime = !empty($fileData['afile_updated_at']) ? AttachedFile::setTimeParam($fileData['afile_updated_at']) : '';
+
+        if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']) {
+           $imgUrl = UrlHelper::getStaticImageUrl($fileData['afile_physical_path']) . $uploadedTime;
+        }
+
+        $hasSvg = in_array($fileType, AttachedFile::getSvgFileType());
+
+        switch ($fileType) {
+            case AttachedFile::FILETYPE_ADMIN_LOGO:
+                $title = Labels::getLabel("FRM_ADMIN_LOGO", $langId);
+                $imageDisclaimer = Labels::getLabel("LBL_ADMIN_LOGO_IMAGE_DISCLAIMER", $langId);
+                if (0 < $fileData['afile_id']) {
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
+                        $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteAdminLogo', array($langId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    }
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                break;
+            case AttachedFile::FILETYPE_FRONT_LOGO:
+                $title = Labels::getLabel("FRM_DESKTOP_LOGO", $langId);
+                $imageDisclaimer = Labels::getLabel("LBL_DESKTOP_LOGO_IMAGE_DISCLAIMER", $langId);
+                if (0 < $fileData['afile_id']) {
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
+                        $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($langId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    }
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                break;
+            case AttachedFile::FILETYPE_FAVICON:
+                $title = Labels::getLabel("FRM_WEBSITE_FAVICON", $langId);
+                $imageDisclaimer = Labels::getLabel("LBL_WEBSITE_FAVICON_IMAGE_DISCLAIMER", $langId);
+                if (0 < $fileData['afile_id']) {
+                    $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'favicon', array($langId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                $width = $height = 16;
+                break;
+            case AttachedFile::FILETYPE_SOCIAL_FEED_IMAGE:
+                $title = Labels::getLabel("FRM_SOCIAL_FEED_IMAGE", $langId);
+                $imageDisclaimer = Labels::getLabel('LBL_SOCIAL_FEED_IMAGE_DISCLAIMER', $langId);
+                if (0 < $fileData['afile_id']) {
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
+                        $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'socialFeed', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    }
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                $width = 160;
+                $height = 240;
+                break;
+            case AttachedFile::FILETYPE_PAYMENT_PAGE_LOGO:
+                $title = Labels::getLabel("FRM_PAYMENT_PAGE_LOGO", $langId);
+                $imageDisclaimer = Labels::getLabel("LBL_PAYMENT_PAGE_LOGO_IMAGE_DISCLAIMER", $langId);
+                if (0 < $fileData['afile_id']) {
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
+                        $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'paymentPageLogo', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    }
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                break;
+            case AttachedFile::FILETYPE_WATERMARK_IMAGE:
+                $title = Labels::getLabel("FRM_WATERMARK_IMAGE", $langId);
+                $imageDisclaimer = Labels::getLabel('LBL_WATERMARK_IMAGE_DISCLAIMER', $langId);
+                if (0 < $fileData['afile_id']) {
+                    $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'watermarkImage', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                $width = 120;
+                $height = 90;
+                break;
+            case AttachedFile::FILETYPE_APPLE_TOUCH_ICON:
+                $title = Labels::getLabel("FRM_APPLE_TOUCH_ICON", $langId);
+                $imageDisclaimer = Labels::getLabel("LBL_APPLE_TOUCH_ICON_IMAGE_DISCLAIMER", $langId);
+                if (0 < $fileData['afile_id']) {
+                    $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'appleTouchIcon', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                $width = $height = 152;
+                break;
+            case AttachedFile::FILETYPE_MOBILE_LOGO:
+                $title = Labels::getLabel("FRM_MOBILE_LOGO", $langId);
+                $imageDisclaimer = Labels::getLabel('LBL_MOBILE_LOGO_IMAGE_DISCLAIMER', $langId);
+                if (0 < $fileData['afile_id']) {
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
+                        $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'mobileLogo', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    }
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                $width = 168;
+                $height = 37;
+                break;
+            case AttachedFile::FILETYPE_FIRST_PURCHASE_DISCOUNT_IMAGE:
+                $title = Labels::getLabel("FRM_FIRST_PURCHASE_DISCOUNT_IMAGE", $langId);
+                $imageDisclaimer = Labels::getLabel('LBL_FIRST_PURCHASE_DISCOUNT_IMAGE_DISCLAIMER', $langId);
+                if (0 < $fileData['afile_id']) {
+                    $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'firstPurchaseCoupon', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                }
+                $width = $height = 120;
+                break;
+            case AttachedFile::FILETYPE_META_IMAGE:
+                $title = Labels::getLabel("FRM_META_IMAGE", $langId);
+                $imageDisclaimer = Labels::getLabel("LBL_META_IMAGE_DISCLAIMER", $langId);
+                if (0 < $fileData['afile_id']) {
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
+                        $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'metaImage', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    }
+                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl, 'ratio_type' => $fileData['afile_aspect_ratio']];
+                }
+                $width = $height = 150;
+                $hasRatio = true;
+                break;
+
+            default:
+                trigger_error(Labels::getLabel('ERR_INVALID_TYPE', $this->siteLangId), E_USER_ERROR);
+                break;
+        }
+
+        $headingFld = $frm->addHtml('', 'main_heading', '<h6>' . $title . ' </h6>
+                    <span class="form-text text-muted">
+                        <strong> ' . Labels::getLabel("MSG_IMAGE_DISCLAIMER", $langId) . ':</strong> ' . $imageDisclaimer . '</span>');
+
+        $ratioFld = $svgFld = '';
+        if ($hasSvg) {
+            $logoImageType = AttachedFile::getLogoImageTypeArr($langId);
+            $fileSvgType = $fileData['afile_attachment_type'] ?? array_key_first($logoImageType);
+            $svgFld = $frm->addRadioButtons(
+                Labels::getLabel("FRM_FILE_TYPE", $langId),
+                'afile_attachment_type_' . $fileType,
+                $logoImageType,
+                $fileSvgType,
+                [
+                    'class' => 'list-radio svgFileTypeSectionJs',
+                    'data-logo-type' => $fileType
+                ]
+            );
+            $svgFld->addFieldTagAttribute('class', 'svgFileTypeJs');
+            HtmlHelper::configureSwitchForRadio($svgFld);
+        }
+
+        if ($hasRatio) {
+            $selectedRadio = $imageArr['ratio_type'] ?? array_key_first($ratioArr);
+            $frm->addRadioButtons(
+                Labels::getLabel("FRM_ASPECT_RATIO", $langId),
+                'ratio_type_' . $fileType,
+                $ratioArr,
+                $selectedRadio,
+                [],
+                ['class' => 'prefRatio-js']
+            );
+
+            $ratioFld = HtmlHelper::configureRadioAsButton($frm, 'ratio_type_' . $fileType);
+            $ratioFld->setWrapperAttribute('class', 'prefRatioSectionJs' . $fileType);
+            if ($fileData['afile_attachment_type']) {
+                $ratioFld->setWrapperAttribute('style', 'display:none');
+            }
+        }
+
+        $fileInputAttr = ['onChange' => 'popupImage(this)', 'data-file_type' => $fileType, 'accept' => 'image/*', 'data-name' => $title];
+        if (0 < $width && 0 < $height) {
+            $fileInputAttr['data-min_width'] = $width;
+            $fileInputAttr['data-min_height'] = $height;
+        }
+
+        $fld = $frm->addHtml('', 'file_input', HtmlHelper::getfileInputHtml(
+            $fileInputAttr,
+            $langId,
+            'removeMediaImage(' . $fileType . ',' . $langId . ')',
+            'editDropZoneImages(this)',
+            $imageArr,
+            'mt-3 dropzoneContainerJs'
+        ));
+
+        if ($hasRatio && !empty($ratioFld)) {
+            if (false == $hasSvg) {
+                $ratioFld->attachField($fld);
+            }
+        }
+
+        if ($hasSvg && !empty($svgFld)) {
+            if (!empty($hasRatio)) {
+                $headingFld->developerTags['colWidthValues'] = [null, '12', null, null];
+                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+            } else {
+                $svgFld->attachField($fld);
+            }
+        }
     }
 
     public function testEmail()

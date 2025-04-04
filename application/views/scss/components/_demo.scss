@@ -122,11 +122,10 @@ $right-space: 3rem;
             box-shadow: $shadow2;
             border-radius: 30px;
             border: 0;
-            gap: 8px;
+            gap: 0.5rem;
             padding: 0.6rem 1rem;
             display: flex;
             min-width: 130px;
-
         }
 
         &-title {
@@ -187,7 +186,7 @@ $right-space: 3rem;
             flex-direction: row;
             align-items: center;
             font-weight: $font-weight-bold;
-            gap: 10px;
+            gap: 0.5rem;
 
             &:hover,
             &:focus,
@@ -240,4 +239,56 @@ $right-space: 3rem;
     max-width: 80%;
     margin: 0 auto;
     width: 100%;
+}
+
+.fixed-right-btn {
+    @include bg-black;
+    position: fixed;
+    z-index: 999;
+    right: 0;
+    top: calc(60% - 44px);
+    transform-origin: bottom right;
+    transform: rotate(-90deg) translateX(100%);
+    border-right: none;
+    border-radius: 5px 5px 0 0;
+    border-bottom: none;
+
+    //overflow: hidden;
+    @media (max-width: 992px) and (min-width: 768px) and (orientation: landscape) {
+        top: 65%;
+    }
+
+    @media only screen and (max-width: 767px) {
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        display: block;
+        bottom: 0px;
+        top: auto;
+        left: 0;
+        right: 0;
+        text-align: center;
+        transform: none;
+        margin: 0 auto;
+        padding: 0px;
+
+        a {
+            width: 100%;
+            padding: 18px ​15px;
+        }
+    }
+
+    .sticker-Btn {
+        background-color: transparent;
+        border: none;
+        color: #fff;
+        font-size: 14px;
+        display: inline-block;
+        padding: 11px 15px;
+        line-height: 1;
+        font-weight: $font-weight-bold;
+        white-space: pre;
+
+        @media (max-width: 767px) {
+            padding: 20px 15px;
+        }
+    }
 }

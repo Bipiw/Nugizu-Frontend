@@ -23,10 +23,15 @@
         $e = $th->appendElement('th', array(), $val);
     }
 
+    $found = 0;
     $sr_no = ($page > 1) ? $recordCount - (($page - 1) * $pageSize) : $recordCount;
     foreach ($arrListing as $sn => $row) {
         $tr = $tbl->appendElement('tr', array('class' => ''));
 
+        if (BadgeLinkCondition::RECORD_TYPE_SELLER_PRODUCT == $row['breq_record_type'] && FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            continue;
+        }
+        $found++;
         foreach ($arr_flds as $key => $val) {
             $td = $tr->appendElement('td');
             switch ($key) {
@@ -45,7 +50,7 @@
                     $td->appendElement('plaintext', [], $txt, true);
                     break;
                 case 'breq_status':
-                    $class = (BadgeRequest::REQUEST_PENDING == $row[$key]) ? 'label-info' : ((BadgeRequest::REQUEST_APPROVED == $row[$key]) ? 'label-success' : 'label-danger');
+                    $class = (BadgeRequest::REQUEST_PENDING == $row[$key]) ? 'label-info' : ((BadgeRequest::REQUEST_APPROVED == $row[$key]) ? 'badge-success' : 'label-danger');
 
                     $td->appendElement('span', array('class' => 'badge-inline ' . $class), $statusArr[$row[$key]] . '<br>', true);
                     $td->appendElement('small', array('class' => 'ml-1'), (isset($row['breq_status_updated_on']) && $row['breq_status_updated_on'] != '0000-00-00 00:00:00') ? FatDate::Format($row['breq_status_updated_on']) : '', true);
@@ -63,7 +68,7 @@
                             '<i class="icn">
                             <svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#edit">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                 </use>
                             </svg>
                         </i>',
@@ -76,7 +81,7 @@
                             '<i class="icn">
                             <svg class="svg" width="18" height="18">
                                 <use
-                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#delete">
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                                 </use>
                             </svg>
                         </i>',
@@ -93,7 +98,7 @@
     }
 
     echo $tbl->getHtml();
-    if (count($arrListing) == 0) {
+    if (count($arrListing) == 0 || 0 == $found) {
         $message = Labels::getLabel('LBL_NO_RECORDS_FOUND', $siteLangId);
         $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message));
     } ?>

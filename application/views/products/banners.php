@@ -1,8 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($banners) && isset($banners['blocation_active']) && $banners['blocation_active'] && count($banners['banners'])) { ?>
-    <section class="section">
+    <section class="section" data-section="section">
         <div class="container">
-            <div class="poster-layout-2">
+            <div class="poster-layout" data-view="2">
                 <?php
                 foreach ($banners['banners'] as $val) {
                     $desktop_url = '';
@@ -17,7 +17,8 @@
                 ?>
 
                     <div class="poster">
-                        <a href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>" target="<?php echo $val['banner_target']; ?>" title="<?php echo $val['banner_title']; ?>">
+                        <a href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>"
+                            target="<?php echo $val['banner_target']; ?>" title="<?php echo $val['banner_title']; ?>">
                             <?php
                             $pictureAttr = [
                                 'siteLangId' => $siteLangId,

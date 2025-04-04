@@ -38,7 +38,7 @@ class WalletPayController extends MyAppController
             CommonHelper::redirectUserReferer();
         }
 
-        $user_id = UserAuthentication::getLoggedUserId();
+        $user_id = User::getUserParentId(UserAuthentication::getLoggedUserId(true));
 
         $orderObj = new Orders();
         $srch = Orders::getSearchObject();
@@ -50,8 +50,10 @@ class WalletPayController extends MyAppController
         if (!empty($subsSessionOrderId)) {
             $srch->addCondition('order_type', '=', Orders::ORDER_SUBSCRIPTION);
         } else {
-            $srch->addCondition('order_type', '=', Orders::ORDER_PRODUCT);
+            $cond =   $srch->addCondition('order_type', '=', Orders::ORDER_PRODUCT);
+            $cond->attachCondition('order_type', '=', Orders::ORDER_GIFT_CARD);
         }
+       
         $rs = $srch->getResultSet();
         $orderInfo = FatApp::getDb()->fetch($rs);
         if (!$orderInfo) {
@@ -69,7 +71,7 @@ class WalletPayController extends MyAppController
 
         if ($orderPaymentFinancials["order_credits_charge"] > 0) {
             $orderPaymentObj = new OrderPayment($orderId);
-            $orderPaymentObj->chargeUserWallet($orderPaymentFinancials["order_credits_charge"]);            
+            $orderPaymentObj->chargeUserWallet($orderPaymentFinancials["order_credits_charge"]);
         }
 
         if (!empty($subsSessionOrderId)) {
@@ -145,7 +147,7 @@ class WalletPayController extends MyAppController
         }
 
         $loggedUserId = UserAuthentication::getLoggedUserId();
-        $orderObj = new Orders();
+        
         $srch = Orders::getSearchObject();
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();

@@ -101,6 +101,7 @@ class HomeController extends ListingBaseController
             $conversionChatData = rtrim($conversionChatData, ',');
             $dashboardInfo['conversionChatData'] = $conversionChatData;
             $dashboardInfo['conversionStats'] = $conversionStats;
+
             /* ] */
 
             /* Statistics [*/
@@ -335,7 +336,7 @@ class HomeController extends ListingBaseController
         $srch->addMultipleFields(array('op_selprod_title', 'order_id', 'op_product_name as product_name', 'op_selprod_options', 'op_brand_name', 'SUM(op_qty - op_refund_qty) as totSoldQty', 'op.op_selprod_id', 'op_selprod_sku', 'op_shop_name', 'op_selprod_id', 'shop_id', 'SUBSTRING( op.op_selprod_code, 1, (LOCATE( "_", op.op_selprod_code ) - 1 ) ) as product_id'));
         $srch->addGroupBy('op.op_selprod_id');
         $srch->addHaving('totSoldQty', '>', 0);
-        $srch->doNotCalculateRecords();
+        $srch->doNotCalculateRecords();       
         $rs = $srch->getResultSet();
         $productsList = FatApp::getDb()->fetchAll($rs);
 
@@ -444,12 +445,12 @@ class HomeController extends ListingBaseController
         if (file_exists($cacheKey)) {
             unlink($cacheKey);
         } */
-
-        Product::updateMinPrices();
+        
         if (CommonHelper::demoUrl()) {
             $str = file_get_contents('https://' . $_SERVER['SERVER_NAME'] . '/admin/admin-users/createProcedures');
-        }
-
+        }        
+        ProductCategory::UpdateHasChildCategoryFlag(0);
+        Product::updateMinPrices();
         FatUtility::dieJsonSuccess(Labels::getLabel('MSG_CACHE_HAS_BEEN_CLEARED', $this->siteLangId));
         //FatApp::redirectUser(UrlHelper::generateUrl("home"));
     }

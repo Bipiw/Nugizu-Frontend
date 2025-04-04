@@ -88,27 +88,57 @@ class ProductSearch extends SearchBase
         } else {
             $this->joinSellerProducts($bySeller, '', $criteria, $checkAvailableFrom);
         }
-        $this->joinSellers();
+
+        $joinSellers = true;
+        if (isset($criteria['doNotJoinSellers']) && true == $criteria['doNotJoinSellers']) {
+            $joinSellers = false;
+        }
+
+        if ($joinSellers) {
+            $this->joinSellers();
+        }
 
         $shopId = 0;
         if (isset($criteria['shop_id']) && 0 < $criteria['shop_id']) {
             $shopId = FatUtility::int($criteria['shop_id']);
         }
-        $this->joinShops(0, true, true, $shopId);
+        $this->joinShops(0, true, true, $shopId, true);
 
-        $countryId = 0;
-        if (isset($criteria['country_id']) && 0 < $criteria['country_id']) {
-            $countryId = FatUtility::int($criteria['country_id']);
+        $joinShopCountry = true;
+        if (isset($criteria['doNotJoinShopCountry']) && true == $criteria['doNotJoinShopCountry']) {
+            $joinShopCountry = false;
         }
-        $this->joinShopCountry(0, true, $countryId);
 
-        $stateId = 0;
-        if (isset($criteria['state_id']) && 0 < $criteria['state_id']) {
-            $stateId = FatUtility::int($criteria['state_id']);
+        if ($joinShopCountry) {
+            $countryId = 0;
+            if (isset($criteria['country_id']) && 0 < $criteria['country_id']) {
+                $countryId = FatUtility::int($criteria['country_id']);
+            }
+            $this->joinShopCountry(0, true, $countryId);
         }
-        $this->joinShopState(0, true, $stateId);
+
+        $joinShopState = true;
+        if (isset($criteria['doNotJoinShopState']) && true == $criteria['doNotJoinShopState']) {
+            $joinShopState = false;
+        }
+
+        if ($joinShopState) {
+            $stateId = 0;
+            if (isset($criteria['state_id']) && 0 < $criteria['state_id']) {
+                $stateId = FatUtility::int($criteria['state_id']);
+            }
+            $this->joinShopState(0, true, $stateId);
+        }
         $this->joinBrands(0, true, true, true, $criteria);
-        $this->joinShippingPackages();
+
+        $joinShippingPkg = true;
+        if (isset($criteria['doNotJoinShippingPkg']) && true == $criteria['doNotJoinShippingPkg']) {
+            $joinShippingPkg = false;
+        }
+
+        if ($joinShippingPkg) {
+            $this->joinShippingPackages();
+        }
     }
 
     public function setBatchProductsCriteria($splPriceForDate = '')
@@ -256,11 +286,11 @@ class ProductSearch extends SearchBase
         }
 
         $srch->joinTable(Product::DB_TBL, 'INNER JOIN', 'tp.product_id = sprods.selprod_product_id AND tp.product_active = ' . applicationConstants::ACTIVE . ' and tp.product_deleted = ' . applicationConstants::NO . ' and tp.product_approved = ' . Product::APPROVED . $productCondition, 'tp');
-        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'tu.user_id = sprods.selprod_user_id AND tu.user_is_supplier = ' . applicationConstants::YES, 'tu');
-        $srch->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'tuc.credential_user_id = tu.user_id and tuc.credential_active = ' . applicationConstants::ACTIVE . ' and tuc.credential_verified = ' . applicationConstants::YES, 'tuc');
-        $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'ts.shop_user_id = sprods.selprod_user_id and ts.shop_active = ' . applicationConstants::YES . ' AND ts.shop_supplier_display_status = ' . applicationConstants::YES . $shopCondition, 'ts');
-        $srch->joinTable(Countries::DB_TBL, 'INNER JOIN', 'tcn.country_id = ts.shop_country_id and tcn.country_active = ' . applicationConstants::YES, 'tcn');
-        $srch->joinTable(States::DB_TBL, 'INNER JOIN', 'tst.state_id = ts.shop_state_id and tst.state_active = ' . applicationConstants::YES, 'tst');
+        /* $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'tu.user_id = sprods.selprod_user_id AND tu.user_is_supplier = ' . applicationConstants::YES, 'tu');
+        $srch->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'tuc.credential_user_id = tu.user_id and tuc.credential_active = ' . applicationConstants::ACTIVE . ' and tuc.credential_verified = ' . applicationConstants::YES, 'tuc'); */
+        $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'ts.shop_user_id = sprods.selprod_user_id and ts.shop_user_valid = 1 and ts.shop_active = ' . applicationConstants::YES . ' AND ts.shop_supplier_display_status = ' . applicationConstants::YES . $shopCondition, 'ts');
+        // $srch->joinTable(Countries::DB_TBL, 'INNER JOIN', 'tcn.country_id = ts.shop_country_id and tcn.country_active = ' . applicationConstants::YES, 'tcn');
+        //$srch->joinTable(States::DB_TBL, 'INNER JOIN', 'tst.state_id = ts.shop_state_id and tst.state_active = ' . applicationConstants::YES, 'tst');
 
         if (FatApp::getConfig("CONF_PRODUCT_BRAND_MANDATORY", FatUtility::VAR_INT, 1)) {
             $srch->joinTable(Brand::DB_TBL, 'INNER JOIN', 'tb.brand_id = tp.product_brand_id and tb.brand_active = ' . applicationConstants::YES . ' and tb.brand_deleted = ' . applicationConstants::NO, 'tb');
@@ -370,6 +400,11 @@ class ProductSearch extends SearchBase
             $joinSpecialPrice = false;
         }
 
+        $excludeProdForRfqOnly = false;
+        if (array_key_exists('excludeProdForRfqOnly', $criteria) && $criteria['excludeProdForRfqOnly'] == true) {
+            $excludeProdForRfqOnly = true;
+        }
+
         if ($joinSpecialPrice == true) {
             $now = FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d');
             if ('' == $splPriceForDate) {
@@ -400,6 +435,10 @@ class ProductSearch extends SearchBase
             );
 
             $srch->addCondition('s.splprice_selprod_id', 'IS', 'mysql_func_NULL', 'AND', true);
+            if ($excludeProdForRfqOnly) {
+                $srch->addCondition('selprod_cart_type', '!=', SellerProduct::CART_TYPE_RFQ_ONLY, 'AND', true);
+                $srch->addCondition('selprod_hide_price', '!=', applicationConstants::YES, 'AND', true);
+            }
             if ($isProductActive == true) {
                 $srch->addCondition('selprod_active', '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
             }
@@ -409,7 +448,8 @@ class ProductSearch extends SearchBase
             }
 
             $fields1 = array(
-                'sprods.*', 'm.*',
+                'sprods.*',
+                'm.*',
                 'if(m.splprice_selprod_id IS NULL,0,1) AS special_price_found',
                 'COALESCE(m.splprice_price, selprod_price) AS theprice'
             );
@@ -444,6 +484,11 @@ class ProductSearch extends SearchBase
                 $joinCondition = ' and sprods.selprod_product_id IN (' . implode(",", $criteria['prodIds']) . ')';
             }
 
+            if ($excludeProdForRfqOnly) {
+                $this->addCondition('sprods.selprod_cart_type', '!=', SellerProduct::CART_TYPE_RFQ_ONLY, 'AND', true);
+                $this->addCondition('sprods.selprod_hide_price', '!=', applicationConstants::YES, 'AND', true);
+            }
+
             $this->joinTable(SellerProduct::DB_TBL, 'INNER JOIN', 'p.product_id = sprods.selprod_product_id ' . $joinCondition . ' and selprod_active = ' . applicationConstants::ACTIVE . ' and selprod_deleted = ' . applicationConstants::NO, 'sprods');
             if ($this->langId) {
                 $this->joinTable(SellerProduct::DB_TBL_LANG, 'LEFT OUTER JOIN', 'sprods.selprod_id = sprods_l.selprodlang_selprod_id AND sprods_l.selprodlang_lang_id = ' . $this->langId, 'sprods_l');
@@ -454,6 +499,11 @@ class ProductSearch extends SearchBase
         } else {
             $this->addCondition('selprod_user_id', '>',  'mysql_func_0', 'AND', true);
         }
+    }
+
+    public function joinProductVariant($joinType = 'LEFT OUTER JOIN')
+    {
+        $this->joinTable(Product::DB_PRODUCT_TO_OPTION, $joinType, 'tpv.prodoption_product_id = p.product_id', 'tpv');
     }
 
     /* public function joinProductVariantOptions(){
@@ -514,11 +564,11 @@ class ProductSearch extends SearchBase
         $this->locationBasedInnerJoin = $innerJoin;
     }
 
-    public function joinShops($langId = 0, $isActive = true, $isDisplayStatus = true, $shopId = 0)
+    public function joinShops($langId = 0, $isActive = true, $isDisplayStatus = true, $shopId = 0, $validUser = null)
     {
-        if (!$this->sellerUserJoined) {
+        /* if (!$this->sellerUserJoined) {
             trigger_error(Labels::getLabel('ERR_JOINSHOPS_CANNOT_BE_JOINED,_UNLESS_JOINSELLERS_IS_NOT_APPLIED.', $this->commonLangId), E_USER_ERROR);
-        }
+        } */
 
         $langId = FatUtility::int($langId);
         if ($this->langId && 1 > $langId) {
@@ -526,6 +576,11 @@ class ProductSearch extends SearchBase
         }
 
         $shopCondition = '';
+        if ($validUser != null) {
+            $shopCondition .= ' and shop.shop_user_valid = ' . applicationConstants::ACTIVE;
+            $this->addCondition('shop.shop_user_valid', '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+        }
+
         if ($isActive) {
             $shopCondition .= ' and shop.shop_active = ' . applicationConstants::ACTIVE;
             $this->addCondition('shop.shop_active', '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
@@ -541,6 +596,10 @@ class ProductSearch extends SearchBase
             $shopCondition .= ' and shop.shop_id = ' . $shopId;
         }
 
+        if ($isActive && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            $shopCondition .= ' and shop_has_valid_subscription = ' . applicationConstants::YES;
+        }
+
         $joinShopWithSubQuery = false;
         if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
             $prodGeoCondition = FatApp::getConfig('CONF_PRODUCT_GEO_LOCATION', FatUtility::VAR_INT, 0);
@@ -551,9 +610,14 @@ class ProductSearch extends SearchBase
                         $shopSearch->doNotCalculateRecords();
                         $shopSearch->doNotLimitRecords();
                         $shopSearch->addCondition('shop.shop_supplier_display_status', '=', 'mysql_func_' . applicationConstants::ON, 'AND', true);
-                        $shopSearch->addCondition(Shop::tblFld('active'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                        $shopSearch->addCondition('shop.' . Shop::tblFld('active'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                        $shopSearch->addCondition('shop.' . Shop::tblFld('user_valid'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
                         $shopSearch->addFld('*');
-                        $shopSearch->addFld('( 6371 * acos( cos( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * cos( radians( shop.`shop_lat` ) ) * cos( radians( shop.`shop_lng` ) - radians(' . $this->geoAddress['ykGeoLng'] . ') ) + sin( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * sin( radians( shop.`shop_lat` ) ) ) ) AS distance');
+                        if ($isActive && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                            $shopSearch->addCondition('shop' . Shop::tblFld('has_valid_subscription'), '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+                        }
+                        /*  $shopSearch->addFld('( 6371 * acos( cos( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * cos( radians( shop.`shop_lat` ) ) * cos( radians( shop.`shop_lng` ) - radians(' . $this->geoAddress['ykGeoLng'] . ') ) + sin( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * sin( radians( shop.`shop_lat` ) ) ) ) AS distance'); */
+                        $shopSearch->addFld('(ST_Distance_Sphere(point(' . $this->geoAddress['ykGeoLng'] . ', ' . $this->geoAddress['ykGeoLat'] . '), point(shop.`shop_lng`, shop.`shop_lat`)) / 1000) AS distance');
                         $shopSearch->addHaving('distance', '<=', FatApp::getConfig('CONF_RADIUS_DISTANCE_IN_MILES', FatUtility::VAR_INT, 10));
                         if (false == $this->locationBasedInnerJoin) {
                             $shopSubQuery = $shopSearch->getQuery();
@@ -562,6 +626,10 @@ class ProductSearch extends SearchBase
                             $shopSearch->doNotLimitRecords();
                             $shopSearch->addCondition('sshop.shop_supplier_display_status', '=', 'mysql_func_' . applicationConstants::ON, 'AND', true);
                             $shopSearch->addCondition('sshop.' . Shop::tblFld('active'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                            $shopSearch->addCondition('sshop.' . Shop::tblFld('user_valid'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                            if ($isActive && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                                $shopSearch->addCondition('sshop.' . Shop::tblFld('has_valid_subscription'), '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+                            }
                             $shopSearch->addMultipleFields(array('sshop.*', 'shop.distance'));
                             $shopSearch->joinTable('(' . $shopSubQuery . ')', 'LEFT OUTER JOIN', 'shop.shop_id = sshop.shop_id', 'shop');
                         }
@@ -579,7 +647,7 @@ class ProductSearch extends SearchBase
                         $countryBased = $stateBased = $zipBased = true;
                     }
 
-                    $locCondition = '';
+                    $locCondition = ' and shop_user_valid = 1';
                     if ($countryBased && array_key_exists('ykGeoCountryId', $this->geoAddress) && $this->geoAddress['ykGeoCountryId'] > 0) {
                         $locCondition .= ' and shop.shop_country_id = ' . $this->geoAddress['ykGeoCountryId'];
                     }
@@ -589,7 +657,7 @@ class ProductSearch extends SearchBase
                     }
 
                     if ($zipBased && array_key_exists('ykGeoZip', $this->geoAddress) && $this->geoAddress['ykGeoZip'] > 0) {
-                        $locCondition .= ' and shop.shop_postalcode = "' . $this->geoAddress['ykGeoZip'].'"';
+                        $locCondition .= ' and shop.shop_postalcode = "' . $this->geoAddress['ykGeoZip'] . '"';
                     }
 
                     if (true == $this->locationBasedInnerJoin) {
@@ -608,10 +676,10 @@ class ProductSearch extends SearchBase
 
         $locationBasedInnerJoin = (true == $this->locationBasedInnerJoin) ? 'INNER JOIN' : 'LEFT OUTER JOIN';
         if ($joinShopWithSubQuery) {
-            $this->joinTable('(' . $shopSearch->getQuery() . ')', $locationBasedInnerJoin, 'seller_user.user_id = shop.shop_user_id  ' . $shopCondition, 'shop');
+            $this->joinTable('(' . $shopSearch->getQuery() . ')', $locationBasedInnerJoin, 'selprod_user_id = shop.shop_user_id  ' . $shopCondition, 'shop');
         } else {
 
-            $this->joinTable(Shop::DB_TBL, 'INNER JOIN', 'seller_user.user_id = shop.shop_user_id ' . $shopCondition, 'shop');
+            $this->joinTable(Shop::DB_TBL, 'INNER JOIN', 'selprod_user_id = shop.shop_user_id ' . $shopCondition, 'shop');
         }
 
         $this->shopsJoined = true;
@@ -733,14 +801,20 @@ class ProductSearch extends SearchBase
         $this->joinTable(Brand::DB_TBL_LANG, $joinBy, 'brand.brand_id = tb_l.brandlang_brand_id AND brandlang_lang_id = ' . $langId . $joinCondition, 'tb_l');
     }
 
-    public function joinProductToCategory($langId = 0, $isActive = true, $isDeleted = true, $useInnerJoin = true, $useRelationTable = false)
+    public function joinProductToCategory($langId = 0, $isActive = true, $isDeleted = true, $useInnerJoin = true, $useRelationTable = false, $criteria = [])
     {
         $langId = FatUtility::int($langId);
         if ($this->langId && 1 > $langId) {
             $langId = $this->langId;
         }
         $join = ($useInnerJoin) ? 'INNER JOIN' : 'LEFT OUTER JOIN';
-        $this->joinTable(Product::DB_TBL_PRODUCT_TO_CATEGORY, $join, 'ptc.ptc_product_id = p.product_id', 'ptc');
+
+        $catCondition = '';
+        if ($useInnerJoin) {
+            $catCondition .= (isset($criteria['categoryIds']) && count($criteria['categoryIds']) > 0) ? ' and ptc_prodcat_id IN (' . implode(",", $criteria['categoryIds']) . ')' : '';
+        }
+
+        $this->joinTable(Product::DB_TBL_PRODUCT_TO_CATEGORY, $join, 'ptc.ptc_product_id = p.product_id' . $catCondition, 'ptc');
 
         $categoryActiveCondition = '';
         if ($isActive) {
@@ -872,7 +946,7 @@ class ProductSearch extends SearchBase
             if (empty($category)) {
                 return;
             }
-
+            $categoryArr = $category;
             if (!is_array($category)) {
                 $categoryArr = explode(",", $category);
             }
@@ -945,7 +1019,7 @@ class ProductSearch extends SearchBase
 
         $keywordLength = mb_strlen($keyword);
         $cnd = $obj->addCondition('product_isbn', 'LIKE', '%' . $keyword . '%');
-        /* $cnd->attachCondition('product_upc', 'LIKE', '%' . $keyword . '%'); */
+        $cnd->attachCondition('selprod_title', 'LIKE', '%' . $keyword . '%'); 
 
         $arr = explode(' ', $keyword);
         $arr_keywords = array();
@@ -1151,8 +1225,8 @@ class ProductSearch extends SearchBase
 
         //$this->setDefinedCriteria();
         $this->joinSellerProducts();
-        $this->joinSellers();
-        $this->joinShops();
+        //$this->joinSellers();
+        $this->joinShops(0, true, true, 0, true);
         $this->joinShopCountry();
         $this->joinShopState();
         $this->joinBrands();
@@ -1246,7 +1320,7 @@ class ProductSearch extends SearchBase
             $langId = $this->langId;
         }
 
-        if ($joinSeller) {
+        if ($joinSeller && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
             $this->joinSellers();
         }
 
