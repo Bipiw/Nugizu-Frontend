@@ -545,7 +545,7 @@ class ProductsController extends ListingBaseController
         }
 
         if (Product::PRODUCT_TYPE_PHYSICAL == $productType) {
-            $fulfillmentType = -1;
+            /* $fulfillmentType = -1;
             if ($post['product_seller_id'] && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $fulfillmentType = Shop::getAttributesByUserId($post['product_seller_id'], 'shop_fulfillment_type');
                 $shopDetails = Shop::getAttributesByUserId($post['product_seller_id'], null, false);
@@ -554,9 +554,35 @@ class ProductsController extends ListingBaseController
                 $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
             } else {
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+            } */
+            $post['product_fulfillment_type'] = FatApp::getPostedData('product_fulfillment_type', FatUtility::VAR_INT, 0);
+
+            $userId = $post['product_seller_id'] ?? 0;
+            $fulfillmentType = -1;
+            if ($recordId) {
+                $productData = Product::getAttributesById($recordId, array('product_seller_id', 'product_min_selling_price', 'product_cod_enabled', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_fulfillment_type'));
+                $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $userId);
+                $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
+                $shopId = 0;
+                if ($productData['product_seller_id']) {
+                    $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
+                    $shopId = $shopDetails['shop_id'] ?? 0;
+                }
+
+                $address = new Address(0, $this->siteLangId);
+                $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
+
+                $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+            } else if ($userId && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+                $fulfillmentType = Shop::getAttributesByUserId($userId, 'shop_fulfillment_type');
+                $shopDetails = Shop::getAttributesByUserId($userId, null, false);
+                $address = new Address(0, $this->siteLangId);
+                $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
+                $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+            } else {
+                $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
 
-            $post['product_fulfillment_type'] = FatApp::getPostedData('product_fulfillment_type', FatUtility::VAR_INT, 0);
             $fullfilmentOptions = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
             if (!array_key_exists($post['product_fulfillment_type'], $fullfilmentOptions)) {
                 LibHelper::exitWithError($this->str_invalid_request, true);
@@ -1600,17 +1626,19 @@ class ProductsController extends ListingBaseController
         }
 
         $fulfillmentType = -1;
+
         if ($recordId) {
             $productData = Product::getAttributesById($recordId, array('product_seller_id', 'product_min_selling_price', 'product_cod_enabled', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_fulfillment_type'));
             $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $userId);
             $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
-
-            $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
-
+            /* $shopId = 0;
+            if($productData['product_seller_id']){
+                $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
+                $shopId = $shopDetails['shop_id'] ?? 0;
+            }  
             $address = new Address(0, $this->siteLangId);
-            $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
-
-            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+            $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);            
+            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
         } else if ($userId && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $fulfillmentType = Shop::getAttributesByUserId($userId, 'shop_fulfillment_type');
             $shopDetails = Shop::getAttributesByUserId($userId, null, false);

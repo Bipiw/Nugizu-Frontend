@@ -5044,10 +5044,19 @@ class SellerController extends SellerBaseController
             $shopData = Shop::getAttributesByUserId($this->userParentId, ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
 
             if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($this->siteLangId, $shopData['shop_ship_by_me']);
+                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($this->siteLangId, $shopData['shop_ship_by_me'], $shopData['shop_instant_delivery']);
                 if (!empty($deliveryTypeArr)) {
-                    $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
-                    $fld->requirements()->setRequired();
+                    $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $this->userParentId);
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
+                    $address = new Address(0, $this->siteLangId);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
+
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+
+                    if ($fulfillmentType != Shipping::FULFILMENT_PICKUP) {
+                        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+                        $fld->requirements()->setRequired();
+                    }
                 }
             }
             /* 

@@ -242,14 +242,18 @@ trait CatalogProduct
                     $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $productData['product_seller_id']);
                     $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
 
-                    $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
+                    $shopId = 0;
+                    if ($productData['product_seller_id']) {
+                        $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
+                        $shopId = $shopDetails['shop_id'] ?? 0;
+                    }
 
                     $address = new Address(0, $this->siteLangId);
-                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
 
                     $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
                 }
-                
+
                 $fulFillmentArr = Shipping::getFulFillmentArr($langId, $fulfillmentType);
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $langId), 'product_fulfillment_type', $fulFillmentArr, applicationConstants::NO, [], Labels::getLabel('FRM_SELECT', $langId));
                 $fld->requirements()->setRequired();

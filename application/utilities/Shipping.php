@@ -1186,10 +1186,10 @@ class Shipping
         } else {           
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
         }
-
+       
         if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             $fulfillmentType = -1;
-        }
+        }       
         return $fulfillmentType;
     }
 }
