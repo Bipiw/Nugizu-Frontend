@@ -5048,10 +5048,10 @@ class SellerController extends SellerBaseController
                 if (!empty($deliveryTypeArr)) {
                     $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $this->userParentId);
                     $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
-                    $address = new Address(0, $this->siteLangId);
+                    /* $address = new Address(0, $this->siteLangId);
                     $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
 
-                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
 
                     if ($fulfillmentType != Shipping::FULFILMENT_PICKUP) {
                         $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
@@ -5171,10 +5171,10 @@ class SellerController extends SellerBaseController
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             } */
             $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
-            $address = new Address(0, $this->siteLangId);
+            /* $address = new Address(0, $this->siteLangId);
             $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
 
-            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
 
             $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
             if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL && true == $shipBySeller) {
