@@ -562,17 +562,7 @@ class ProductsController extends ListingBaseController
             if ($recordId) {
                 $productData = Product::getAttributesById($recordId, array('product_seller_id', 'product_min_selling_price', 'product_cod_enabled', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_fulfillment_type'));
                 $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $userId);
-                $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
-                $shopId = 0;
-                if ($productData['product_seller_id']) {
-                    $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
-                    $shopId = $shopDetails['shop_id'] ?? 0;
-                }
-
-                $address = new Address(0, $this->siteLangId);
-                $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
-
-                $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+                $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);                
             } else if ($userId && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $fulfillmentType = Shop::getAttributesByUserId($userId, 'shop_fulfillment_type');
                 $shopDetails = Shop::getAttributesByUserId($userId, null, false);
