@@ -722,10 +722,10 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
 
                 if (!empty($deliveryTypeArr)) {
                     $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
-                    $address = new Address(0, $this->siteLangId);
+                    /* $address = new Address(0, $this->siteLangId);
                     $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
 
-                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
 
                     if ($fulfillmentType != Shipping::FULFILMENT_PICKUP) {
                         $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
