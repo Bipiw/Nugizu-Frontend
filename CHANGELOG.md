@@ -349,3 +349,4 @@
     - Bug-091929 - Slots are not appearing in a case.
     - Bug-091941 - Multiple issues on the checkout page.
     - Bug-092015 - The tracking number added by the seller is not visible on the order details page on the buyer's end.
+    - Bug-092470 - wrong pickcup details are appearing on the Buyer order receipt.
