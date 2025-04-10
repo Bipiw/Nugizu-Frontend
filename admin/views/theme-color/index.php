@@ -31,13 +31,332 @@ if (!empty($googleFontFamilyUrl)) {
     $googleFontFamily = str_replace("+", " ", explode('-', $googleFontFamily)[0]);
 
 ?>
-    <link href="<?php echo $googleFontFamilyUrl; ?>" rel="stylesheet">
+<link href="<?php echo $googleFontFamilyUrl; ?>" rel="stylesheet">
 <?php
 }
 ?>
 <main class="main">
     <div class="container">
         <?php $this->includeTemplate('_partial/header/header-breadcrumb.php', [], false); ?>
+        <div class="form card">
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="color-block">
+                            <div class="title">
+                                <h6 class="h6">Brand Color</h6>
+                                <p class="form-text text-muted">Lorem ipsum dolor sit amet
+                                    consectetur,
+                                    Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                                    Dignissimos obcaecati quos quasi rerum esse sed illo earum
+                                    enim
+                                    itaque architecto </p>
+                            </div>
+                            <div class="contrast-checker" data-rating="4">
+                                <div class="contrast-checker-info">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group custom-select-wrap ">
+                                                <label class="form-label">Font family</label>
+                                                <select class="form-select" name="">
+                                                    <option style="font-family: arial">Arial</option>
+                                                    <option style="font-family: 'Times New Roman'">Times New Roman
+                                                    </option>
+                                                    <option style="font-family: Verdana">Verdana</option>
+                                                    <option style="font-family: 'Comic Sans Serif'">Comic Sans Serif
+                                                    </option>
+                                                    <option style="font-family: 'Trebuchet MS'">Trebuchet MS</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label class="form-label">Font weight</label>
+                                                <input class="form-control form-input" type="text">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="contrast-checker-text-input">Text
+                                                    color</label>
+                                                <div class="input-color has-color-inspector is-filled">
+                                                    <input type="text" class="form-input" value="#FFFFFF"
+                                                        spellcheck="false" placeholder="#326E3F">
+
+                                                    <div class="input-color-preview" data-tooltip="Pick color"
+                                                        style="background: rgb(255, 255, 255);">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                    for="contrast-checker-background-input">Background
+                                                    color</label>
+                                                <div class="input-color has-color-inspector is-filled">
+                                                    <input type="text" class="form-input" value="#FFFFFF"
+                                                        spellcheck="false" placeholder="#360A0A">
+                                                    <div class="input-color-preview" data-tooltip="Pick color"
+                                                        style="background: rgb(0, 47, 255);">
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <label class="form-label">Contrast</label>
+                                            <div class="contrast-checker-contrast">
+                                                <div class="cc-top">
+                                                    <div class="contrast-checker-contrast-value">
+                                                        7.37</div>
+                                                    <div class="contrast-checker-contrast-rating">
+                                                        <div class="contrast-checker-contrast-rating-text">
+                                                            Very good</div>
+                                                        <div class="contrast-checker-contrast-rating-stars">
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="cc-bottom">
+                                                    <div class="contrast-checker-small-text" data-rating="3">
+                                                        <div>Small text</div>
+                                                        <div>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="contrast-checker-large-text" data-rating="3">
+                                                        <div>Large text</div>
+                                                        <div>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-muted form-text pt-4">
+                                        <span>Good contrast for small text (below 18pt) and
+                                            great contrast
+                                            for large text (above 18pt or bold above
+                                            14pt).</span>
+                                    </div>
+                                </div>
+                                <div class="contrast-checker-preview"
+                                    style="background-color: rgb(0, 47, 255); color: rgb(255, 255, 255);">
+                                    <span class="contrast-checker-preview-txt">Preview:</span>
+                                    <h1 class="contrast-checker-title" style="font-weight: 700;">
+                                        <span class="hint">Bold 700</span>
+                                        This text is considered
+                                        “large text”
+                                    </h1>
+                                    <h2 class="contrast-checker-title" style="font-weight: 600;">
+                                        <span class="hint">SemiBold 600</span>This text is considered
+                                        Medium text”
+                                    </h2>
+                                    <h3 class="contrast-checker-title" style="font-weight: 500;">
+                                        <span class="hint">Medium 500</span>This text is considered
+                                        Medium text”
+                                    </h3>
+                                    <p class="contrast-checker-title" style="font-weight: 400;">
+                                        <span class="hint">Regular 400</span> This text is considered
+                                        “Normal text”
+                                    </p>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="color-block">
+                            <div class="title">
+                                <h6 class="h6">Secondary color</h6>
+                                <p class="form-text text-muted">Lorem ipsum dolor sit amet
+                                    consectetur,
+                                    Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                                    Dignissimos obcaecati quos quasi rerum esse sed illo earum
+                                    enim
+                                    itaque architecto </p>
+                            </div>
+                            <div class="form contrast-checker" data-rating="4">
+                                <div class="contrast-checker-info">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label class="form-label" for="contrast-checker-text-input">Text
+                                                    color</label>
+                                                <div class="input-color has-color-inspector is-filled">
+                                                    <input type="text" class="form-input" value="#FFFFFF"
+                                                        spellcheck="false" placeholder="#326E3F">
+
+                                                    <div class="input-color-preview" data-tooltip="Pick color"
+                                                        style="background: rgb(255, 255, 255);">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                    for="contrast-checker-background-input">Background
+                                                    color</label>
+                                                <div class="input-color has-color-inspector is-filled">
+                                                    <input type="text" class="form-input" value="#FFFFFF"
+                                                        spellcheck="false" placeholder="#360A0A">
+                                                    <div class="input-color-preview" data-tooltip="Pick color"
+                                                        style="background: rgb(0, 47, 255);">
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <label class="form-label">Contrast</label>
+                                            <div class="contrast-checker-contrast">
+                                                <div class="cc-top">
+                                                    <div class="contrast-checker-contrast-value">
+                                                        7.37</div>
+                                                    <div class="contrast-checker-contrast-rating">
+                                                        <div class="contrast-checker-contrast-rating-text">
+                                                            Very good</div>
+                                                        <div class="contrast-checker-contrast-rating-stars">
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="16" height="16"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="cc-bottom">
+                                                    <div class="contrast-checker-small-text" data-rating="3">
+                                                        <div>Small text</div>
+                                                        <div>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="contrast-checker-large-text" data-rating="3">
+                                                        <div>Large text</div>
+                                                        <div>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                            <i class="icon icon-shape-star-filled-24px">
+                                                                <img width="11" height="11"
+                                                                    src="images/retina/star-fill.svg" alt=""></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-muted form-text pt-4">
+                                        <span>Good contrast for small text (below 18pt) and
+                                            great contrast
+                                            for large text (above 18pt or bold above
+                                            14pt).</span>
+                                    </div>
+                                </div>
+                                <div class="contrast-checker-preview"
+                                    style="background-color: rgb(0, 47, 255); color: rgb(255, 255, 255);">
+                                    <span class="contrast-checker-preview-txt">Preview:</span>
+                                    <h1 class="contrast-checker-title" style="font-weight: 700;">
+                                        <span class="hint">Bold 700</span>
+                                        This text is considered
+                                        “large text”
+                                    </h1>
+                                    <h2 class="contrast-checker-title" style="font-weight: 600;">
+                                        <span class="hint">SemiBold 600</span>This text is considered
+                                        Medium text”
+                                    </h2>
+                                    <h3 class="contrast-checker-title" style="font-weight: 500;">
+                                        <span class="hint">Medium 500</span>This text is considered
+                                        Medium text”
+                                    </h3>
+                                    <p class="contrast-checker-title" style="font-weight: 400;">
+                                        <span class="hint">Regular 400</span> This text is considered
+                                        “Normal text”
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="mt-2">How does it work?</h5>
+                <p class="text">
+                    This tool follows the Web Content Accessibility Guidelines (WCAG), which are a series of
+                    recommendations for making the web more accessible.<br>Regarding colors, the standard defines two
+                    levels of contrast ratio: AA (minimum contrast) and AAA (enhanced contrast).<br>The level AA
+                    requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text (at least 18pt)
+                    or bold text.<br>The level AAA requires a contrast ratio of at least 7:1 for normal text and 4.5:1
+                    for large text or bold text.
+                </p>
+
+            </div>
+        </div>
         <div class="grid-layout theme-layout">
             <div class="grid-layout-left">
                 <div class="card">
@@ -49,22 +368,28 @@ if (!empty($googleFontFamilyUrl)) {
                         ?>
 
                         <?php if (!empty($apiKey)) { ?>
-                            <div class="form-group">
+                        <div class="form-group">
 
-                                <label class="label"><?php echo Labels::getLabel('LBL_FONT_FAMILY', $siteLangId); ?>*</label>
-                                <input type="search" name="CONF_THEME_FONT_FAMILY" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_FONTS', $siteLangId); ?>" value="<?php echo $googleFontFamily; ?>">
+                            <label
+                                class="label"><?php echo Labels::getLabel('LBL_FONT_FAMILY', $siteLangId); ?>*</label>
+                            <input type="search" name="CONF_THEME_FONT_FAMILY"
+                                placeholder="<?php echo Labels::getLabel('LBL_SEARCH_FONTS', $siteLangId); ?>"
+                                value="<?php echo $googleFontFamily; ?>">
 
-                            </div>
+                        </div>
 
-                            <div class="form-group">
-                                <label class="label">
-                                    <?php echo Labels::getLabel('LBL_SELECT_FONT_WEIGHT', $siteLangId); ?>*
-                                </label>
-                                <input name='CONF_THEME_FONT_WEIGHT' class='form-control tagify--outside tagifyWeightJs' placeholder='<?php echo Labels::getLabel('LBL_SELECT_WEIGHT', $siteLangId); ?>' <?php echo $disabled; ?> value="<?php echo htmlentities($fontWeight); ?>">
-                            </div>
+                        <div class="form-group">
+                            <label class="label">
+                                <?php echo Labels::getLabel('LBL_SELECT_FONT_WEIGHT', $siteLangId); ?>*
+                            </label>
+                            <input name='CONF_THEME_FONT_WEIGHT' class='form-control tagify--outside tagifyWeightJs'
+                                placeholder='<?php echo Labels::getLabel('LBL_SELECT_WEIGHT', $siteLangId); ?>'
+                                <?php echo $disabled; ?> value="<?php echo htmlentities($fontWeight); ?>">
+                        </div>
                         <?php } ?>
                         <div class="form-group">
-                            <label class="label"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR', $siteLangId); ?></label>
+                            <label
+                                class="label"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR', $siteLangId); ?></label>
                             <div class="color-data colorBlockJs">
                                 <?php
                                 $fld = $frm->getField('CONF_THEME_COLOR_RGB');
@@ -77,7 +402,8 @@ if (!empty($googleFontFamilyUrl)) {
                                 echo $frm->getFieldHtml('CONF_THEME_COLOR_HSL');
                                 ?>
                                 <div class="color-swatch" title="Selected color">
-                                    <input type="color" value="<?php echo $themeColor; ?>" class="themeColorJs colorPickerJs" name="CONF_THEME_COLOR">
+                                    <input type="color" value="<?php echo $themeColor; ?>"
+                                        class="themeColorJs colorPickerJs" name="CONF_THEME_COLOR">
                                 </div>
                                 <div class="color-label color-hex">
                                     <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
@@ -94,7 +420,8 @@ if (!empty($googleFontFamilyUrl)) {
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="label"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR_INVERSE', $siteLangId); ?></label>
+                            <label
+                                class="label"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR_INVERSE', $siteLangId); ?></label>
                             <div class="color-data colorBlockJs">
                                 <?php
                                 $fld = $frm->getField('CONF_THEME_COLOR_INVERSE_RGB');
@@ -107,7 +434,8 @@ if (!empty($googleFontFamilyUrl)) {
                                 echo $frm->getFieldHtml('CONF_THEME_COLOR_INVERSE_HSL');
                                 ?>
                                 <div class="color-swatch" title="Selected color">
-                                    <input type="color" value="<?php echo $themeColorInverse; ?>" class="themeColorInverseJs colorPickerJs" name="CONF_THEME_COLOR_INVERSE">
+                                    <input type="color" value="<?php echo $themeColorInverse; ?>"
+                                        class="themeColorInverseJs colorPickerJs" name="CONF_THEME_COLOR_INVERSE">
                                 </div>
                                 <div class="color-label color-hex">
                                     <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
@@ -124,7 +452,8 @@ if (!empty($googleFontFamilyUrl)) {
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="label"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR', $siteLangId); ?></label>
+                            <label
+                                class="label"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR', $siteLangId); ?></label>
                             <div class="color-data colorBlockJs">
                                 <?php
                                 $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_RGB');
@@ -137,7 +466,8 @@ if (!empty($googleFontFamilyUrl)) {
                                 echo $frm->getFieldHtml('CONF_SECONDARY_THEME_COLOR_HSL');
                                 ?>
                                 <div class="color-swatch" title="Selected color">
-                                    <input type="color" value="<?php echo $secondaryThemeColor; ?>" class="themeColorJs colorPickerSecondaryJs" name="CONF_SECONDARY_THEME_COLOR">
+                                    <input type="color" value="<?php echo $secondaryThemeColor; ?>"
+                                        class="themeColorJs colorPickerSecondaryJs" name="CONF_SECONDARY_THEME_COLOR">
                                 </div>
                                 <div class="color-label color-hex">
                                     <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
@@ -154,7 +484,8 @@ if (!empty($googleFontFamilyUrl)) {
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="label"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR_INVERSE', $siteLangId); ?></label>
+                            <label
+                                class="label"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR_INVERSE', $siteLangId); ?></label>
                             <div class="color-data colorBlockJs">
                                 <?php
                                 $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_INVERSE_RGB');
@@ -167,7 +498,9 @@ if (!empty($googleFontFamilyUrl)) {
                                 echo $frm->getFieldHtml('CONF_SECONDARY_THEME_COLOR_INVERSE_HSL');
                                 ?>
                                 <div class="color-swatch" title="Selected color">
-                                    <input type="color" value="<?php echo $secondaryThemeColorInverse; ?>" class="themeColorInverseJs colorPickerSecondaryJs" name="CONF_SECONDARY_THEME_COLOR_INVERSE">
+                                    <input type="color" value="<?php echo $secondaryThemeColorInverse; ?>"
+                                        class="themeColorInverseJs colorPickerSecondaryJs"
+                                        name="CONF_SECONDARY_THEME_COLOR_INVERSE">
                                 </div>
                                 <div class="color-label color-hex">
                                     <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
@@ -186,7 +519,8 @@ if (!empty($googleFontFamilyUrl)) {
                         <div class="alert alert-solid-brand " role="alert">
                             <div class="alert-icon">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#warning">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#warning">
                                     </use>
                                 </svg>
                             </div>
