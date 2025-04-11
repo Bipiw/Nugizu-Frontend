@@ -7,7 +7,7 @@ $fld->addFieldTagAttribute('onclick', 'resetToDefault();');
 
 $googleFontFamily = "Montserrat";
 $fontWeight = FatApp::getConfig('CONF_THEME_FONT_WEIGHT', FatUtility::VAR_STRING, "");
-$disabled  = empty($fontWeight) ? 'disabled="disabled"' : '';
+$disabled = empty($fontWeight) ? 'disabled="disabled"' : '';
 
 $googleFontFamilyUrl = FatApp::getConfig('CONF_THEME_FONT_FAMILY_URL', FatUtility::VAR_STRING, '');
 $themeColor = FatApp::getConfig('CONF_THEME_COLOR', FatUtility::VAR_STRING, "#FF3A59");
@@ -30,9 +30,9 @@ if (!empty($googleFontFamilyUrl)) {
     $googleFontFamily = FatApp::getConfig('CONF_THEME_FONT_FAMILY', FatUtility::VAR_STRING, '');
     $googleFontFamily = str_replace("+", " ", explode('-', $googleFontFamily)[0]);
 
-?>
+    ?>
     <link href="<?php echo $googleFontFamilyUrl; ?>" rel="stylesheet">
-<?php
+    <?php
 }
 ?>
 <main class="main">
@@ -74,7 +74,8 @@ if (!empty($googleFontFamilyUrl)) {
                         <div class="color-block">
                             <div class="title">
                                 <h6 class="h6">Brand Color</h6>
-                                <p class="form-text text-muted">Configure the contrast ratio of text and background colors. </p>
+                                <p class="form-text text-muted">Configure the contrast ratio of text and background
+                                    colors. </p>
                             </div>
                             <div class="contrast-checker primaryThemeRating" data-rating="3">
                                 <div class="contrast-checker-info">
@@ -82,8 +83,10 @@ if (!empty($googleFontFamilyUrl)) {
                                         <div class="row">
                                             <div class="col-lg-12">
                                                 <div class="form-group custom-select-wrap ">
-                                                    <label class="form-label"><?php echo Labels::getLabel('LBL_FONT_FAMILY', $siteLangId); ?>*</label>
-                                                    <input class="form-control form-input" type="search" name="CONF_THEME_FONT_FAMILY"
+                                                    <label
+                                                        class="form-label"><?php echo Labels::getLabel('LBL_FONT_FAMILY', $siteLangId); ?>*</label>
+                                                    <input class="form-control form-input" type="search"
+                                                        name="CONF_THEME_FONT_FAMILY"
                                                         placeholder="<?php echo Labels::getLabel('LBL_SEARCH_FONTS', $siteLangId); ?>"
                                                         value="<?php echo $googleFontFamily; ?>">
                                                 </div>
@@ -93,10 +96,13 @@ if (!empty($googleFontFamilyUrl)) {
                                         <div class="row">
                                             <div class="col-lg-12">
                                                 <div class="form-group">
-                                                    <label class="form-label"><?php echo Labels::getLabel('LBL_SELECT_FONT_WEIGHT', $siteLangId); ?>*</label>
-                                                    <input class="form-control form-input" name='CONF_THEME_FONT_WEIGHT' class='form-control tagify--outside tagifyWeightJs'
+                                                    <label
+                                                        class="form-label"><?php echo Labels::getLabel('LBL_SELECT_FONT_WEIGHT', $siteLangId); ?>*</label>
+                                                    <input class="form-control form-input" name='CONF_THEME_FONT_WEIGHT'
+                                                        class='form-control tagify--outside tagifyWeightJs'
                                                         placeholder='<?php echo Labels::getLabel('LBL_SELECT_WEIGHT', $siteLangId); ?>'
-                                                        <?php echo $disabled; ?> value="<?php echo htmlentities($fontWeight); ?>">
+                                                        <?php echo $disabled; ?>
+                                                        value="<?php echo htmlentities($fontWeight); ?>">
                                                 </div>
                                             </div>
                                         </div>
@@ -105,7 +111,8 @@ if (!empty($googleFontFamilyUrl)) {
                                         <div class="col-lg-12">
 
                                             <div class="form-group">
-                                                <label class="form-label" for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR', $siteLangId); ?></label>
+                                                <label class="form-label"
+                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_THEME_COLOR_RGB');
@@ -118,7 +125,8 @@ if (!empty($googleFontFamilyUrl)) {
                                                     echo $frm->getFieldHtml('CONF_THEME_COLOR_HSL');
                                                     ?>
                                                     <div class="color-swatch" title="Selected color">
-                                                        <input id="primaryThemeColor" type="color" value="<?php echo $themeColor; ?>"
+                                                        <input id="primaryThemeColor" type="color"
+                                                            value="<?php echo $themeColor; ?>"
                                                             class="themeColorJs colorPickerJs" name="CONF_THEME_COLOR">
                                                     </div>
                                                     <div class="color-label color-hex">
@@ -152,8 +160,10 @@ if (!empty($googleFontFamilyUrl)) {
                                                     echo $frm->getFieldHtml('CONF_THEME_COLOR_INVERSE_HSL');
                                                     ?>
                                                     <div class="color-swatch" title="Selected color">
-                                                        <input id="primaryThemeColorInverse" type="color" value="<?php echo $themeColorInverse; ?>"
-                                                            class="themeColorInverseJs colorPickerJs" name="CONF_THEME_COLOR_INVERSE">
+                                                        <input id="primaryThemeColorInverse" type="color"
+                                                            value="<?php echo $themeColorInverse; ?>"
+                                                            class="themeColorInverseJs colorPickerJs"
+                                                            name="CONF_THEME_COLOR_INVERSE">
                                                     </div>
                                                     <div class="color-label color-hex">
                                                         <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
@@ -161,11 +171,13 @@ if (!empty($googleFontFamilyUrl)) {
                                                     </div>
                                                     <div class="color-label color-rgb">
                                                         <h5><?php echo Labels::getLabel('LBL_RGB', $siteLangId); ?></h5>
-                                                        <span class="rgb rgbJs"><?php echo $themeColorInverseRgb; ?></span>
+                                                        <span
+                                                            class="rgb rgbJs"><?php echo $themeColorInverseRgb; ?></span>
                                                     </div>
                                                     <div class="color-label color-hsl">
                                                         <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span class="hsl hslJs"><?php echo $themeColorInverseHsl; ?></span>
+                                                        <span
+                                                            class="hsl hslJs"><?php echo $themeColorInverseHsl; ?></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -199,14 +211,16 @@ if (!empty($googleFontFamilyUrl)) {
                         <div class="color-block">
                             <div class="title">
                                 <h6 class="h6">Secondary color</h6>
-                                <p class="form-text text-muted">Configure the contrast ratio of text and background colors. </p>
+                                <p class="form-text text-muted">Configure the contrast ratio of text and background
+                                    colors. </p>
                             </div>
                             <div class="form contrast-checker secondaryThemeRating" data-rating="4">
                                 <div class="contrast-checker-info">
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <div class="form-group">
-                                                <label class="form-label" for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR', $siteLangId); ?></label>
+                                                <label class="form-label"
+                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_RGB');
@@ -219,20 +233,25 @@ if (!empty($googleFontFamilyUrl)) {
                                                     echo $frm->getFieldHtml('CONF_SECONDARY_THEME_COLOR_HSL');
                                                     ?>
                                                     <div class="color-swatch" title="Selected color">
-                                                        <input id="secondaryThemeColor" type="color" value="<?php echo $secondaryThemeColor; ?>"
-                                                            class="themeColorJs colorPickerSecondaryJs" name="CONF_SECONDARY_THEME_COLOR">
+                                                        <input id="secondaryThemeColor" type="color"
+                                                            value="<?php echo $secondaryThemeColor; ?>"
+                                                            class="themeColorJs colorPickerSecondaryJs"
+                                                            name="CONF_SECONDARY_THEME_COLOR">
                                                     </div>
                                                     <div class="color-label color-hex">
                                                         <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
-                                                        <span class="hex hexJs"><?php echo $secondaryThemeColor; ?></span>
+                                                        <span
+                                                            class="hex hexJs"><?php echo $secondaryThemeColor; ?></span>
                                                     </div>
                                                     <div class="color-label color-rgb">
                                                         <h5><?php echo Labels::getLabel('LBL_RGB', $siteLangId); ?></h5>
-                                                        <span class="rgb rgbJs"><?php echo $secondaryThemeColorRgb; ?></span>
+                                                        <span
+                                                            class="rgb rgbJs"><?php echo $secondaryThemeColorRgb; ?></span>
                                                     </div>
                                                     <div class="color-label color-hsl">
                                                         <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span class="hsl hslJs"><?php echo $secondaryThemeColorHsl; ?></span>
+                                                        <span
+                                                            class="hsl hslJs"><?php echo $secondaryThemeColorHsl; ?></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -253,21 +272,25 @@ if (!empty($googleFontFamilyUrl)) {
                                                     echo $frm->getFieldHtml('CONF_SECONDARY_THEME_COLOR_INVERSE_HSL');
                                                     ?>
                                                     <div class="color-swatch" title="Selected color">
-                                                        <input id="secondaryThemeColorInverse" type="color" value="<?php echo $secondaryThemeColorInverse; ?>"
+                                                        <input id="secondaryThemeColorInverse" type="color"
+                                                            value="<?php echo $secondaryThemeColorInverse; ?>"
                                                             class="themeColorInverseJs colorPickerSecondaryJs"
                                                             name="CONF_SECONDARY_THEME_COLOR_INVERSE">
                                                     </div>
                                                     <div class="color-label color-hex">
                                                         <h5><?php echo Labels::getLabel('LBL_HEX', $siteLangId); ?></h5>
-                                                        <span class="hex hexJs"><?php echo $secondaryThemeColorInverse; ?></span>
+                                                        <span
+                                                            class="hex hexJs"><?php echo $secondaryThemeColorInverse; ?></span>
                                                     </div>
                                                     <div class="color-label color-rgb">
                                                         <h5><?php echo Labels::getLabel('LBL_RGB', $siteLangId); ?></h5>
-                                                        <span class="rgb rgbJs"><?php echo $secondaryThemeColorInverseRgb; ?></span>
+                                                        <span
+                                                            class="rgb rgbJs"><?php echo $secondaryThemeColorInverseRgb; ?></span>
                                                     </div>
                                                     <div class="color-label color-hsl">
                                                         <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span class="hsl hslJs"><?php echo $secondaryThemeColorInverseHsl; ?></span>
+                                                        <span
+                                                            class="hsl hslJs"><?php echo $secondaryThemeColorInverseHsl; ?></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -276,16 +299,26 @@ if (!empty($googleFontFamilyUrl)) {
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <label class="form-label">Contrast</label>
-                                            <div class="contrast-checker-contrast secondaryThemeContrast">
-
-                                            </div>
+                                            <div class="contrast-checker-contrast secondaryThemeContrast"> </div>
                                         </div>
                                     </div>
+
+                                    <button class="btn btn-link dropdown-toggle" type="button" role="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        Click to fix
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Adjust text color</a></li>
+                                        <li><a class="dropdown-item" href="#">Adjust background color</a></li>
+                                        <li><a class="dropdown-item" href="#">Adjust both colors</a></li>
+                                    </ul>
+
                                     <div class="text-muted form-text pt-4 secondaryThemeText">
                                         <span>Good contrast for small text (below 18pt) and
                                             great contrast
                                             for large text (above 18pt or bold above
                                             14pt).</span>
+
                                     </div>
                                 </div>
                                 <div class="contrast-checker-preview"
