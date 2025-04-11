@@ -30,9 +30,9 @@ if (!empty($googleFontFamilyUrl)) {
     $googleFontFamily = FatApp::getConfig('CONF_THEME_FONT_FAMILY', FatUtility::VAR_STRING, '');
     $googleFontFamily = str_replace("+", " ", explode('-', $googleFontFamily)[0]);
 
-    ?>
+?>
     <link href="<?php echo $googleFontFamilyUrl; ?>" rel="stylesheet">
-    <?php
+<?php
 }
 ?>
 <main class="main">
@@ -112,7 +112,7 @@ if (!empty($googleFontFamilyUrl)) {
 
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR', $siteLangId); ?></label>
+                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_FOREGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_THEME_COLOR_RGB');
@@ -147,7 +147,7 @@ if (!empty($googleFontFamilyUrl)) {
                                         <div class="col-lg-12">
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_PRIMARY_THEME_COLOR_INVERSE', $siteLangId); ?></label>
+                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_BACKGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_THEME_COLOR_INVERSE_RGB');
@@ -197,8 +197,7 @@ if (!empty($googleFontFamilyUrl)) {
                                             14pt).</span>
                                     </div>
                                 </div>
-                                <div class="contrast-checker-preview"
-                                    style="background-color: rgb(0, 47, 255); color: rgb(255, 255, 255);">
+                                <div class="contrast-checker-preview lblTextThemeColor">
                                     <span class="contrast-checker-preview-txt">Preview:</span>
                                     <div class="lblText"></div>
 
@@ -220,7 +219,7 @@ if (!empty($googleFontFamilyUrl)) {
                                         <div class="col-lg-12">
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR', $siteLangId); ?></label>
+                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_FOREGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_RGB');
@@ -259,7 +258,7 @@ if (!empty($googleFontFamilyUrl)) {
                                         <div class="col-lg-12">
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_SECONDARY_THEME_COLOR_INVERSE', $siteLangId); ?></label>
+                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_BACKGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_INVERSE_RGB');
@@ -303,16 +302,6 @@ if (!empty($googleFontFamilyUrl)) {
                                         </div>
                                     </div>
 
-                                    <button class="btn btn-link dropdown-toggle" type="button" role="button"
-                                        data-bs-toggle="dropdown" aria-expanded="false">
-                                        Click to fix
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="#">Adjust text color</a></li>
-                                        <li><a class="dropdown-item" href="#">Adjust background color</a></li>
-                                        <li><a class="dropdown-item" href="#">Adjust both colors</a></li>
-                                    </ul>
-
                                     <div class="text-muted form-text pt-4 secondaryThemeText">
                                         <span>Good contrast for small text (below 18pt) and
                                             great contrast
@@ -321,8 +310,7 @@ if (!empty($googleFontFamilyUrl)) {
 
                                     </div>
                                 </div>
-                                <div class="contrast-checker-preview"
-                                    style="background-color: rgb(0, 47, 255); color: rgb(255, 255, 255);">
+                                <div class="contrast-checker-preview lblTextSecondaryColor">
                                     <span class="contrast-checker-preview-txt">Preview:</span>
                                     <div class="lblText"></div>
                                 </div>

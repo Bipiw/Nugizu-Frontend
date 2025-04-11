@@ -117,6 +117,7 @@ $(document).ready(function () {
         let largeTextRating = 1;
         let rating = 1;
         let lblText = 'Poor contrast for all text sizes.';
+        let lblTextOption = '';
 
         if (ratio >= 7) {
             smallTextRating = 3;
@@ -128,10 +129,17 @@ $(document).ready(function () {
             largeTextRating = 3;
             rating = 3;
             lblText = 'Good contrast for all text sizes.';
+            lblTextOption += `<li><a class="dropdown-item" href="javascript:void(0);" onClick="adjustForegroundColor('${labelClass}')">Adjust text color</a></li>`;
         } else if (ratio >= 3) {
             largeTextRating = 2;
             rating = 2;
             lblText = 'Poor contrast for small text and good contrast for large text .';
+            lblTextOption += `<li><a class="dropdown-item" href="javascript:void(0);" onClick="adjustForegroundColor('${labelClass}')">Adjust text color</a></li>                             
+                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="adjustColor('${labelClass}')">Adjust both colors</a></li>`;
+        } else {
+            lblTextOption += `<li><a class="dropdown-item" href="javascript:void(0);" onClick="adjustForegroundColor('${labelClass}')">Adjust text color</a></li>
+                             <li> <a class="dropdown-item" href="javascript:void(0);" onClick="adjustBackgroundColor('${labelClass}')">Adjust background color</a></li >
+                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="adjustColor('${labelClass}')">Adjust both colors</a></li>`;
         }
 
         const output = `<div class="cc-top">
@@ -176,9 +184,20 @@ $(document).ready(function () {
                     </div>
                 </div>
             </div>`;
+
+        if (lblTextOption.trim()) {
+            lblText += `<button class="btn btn-link dropdown-toggle" type="button" role="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        Click to fix
+                                    </button>
+                                    <ul class="dropdown-menu">`;
+            lblText += lblTextOption;
+            lblText += `</ul>`;
+        }
         $('.' + labelClass + 'Contrast').html(output);
         $('.' + labelClass + 'Text').html(lblText);
         $('.' + labelClass + 'Rating').attr('data-rating', rating);
+        updatePreviewColor();
     }
 
     displayText = function (rating) {
@@ -204,6 +223,70 @@ $(document).ready(function () {
             </div>`;
         });
         $('.lblText').html(htm);
+        updatePreviewColor();
+    }
+
+    updatePreviewColor = function () {
+        $('.lblTextThemeColor').css('background-color', $('#primaryThemeColor').val());
+        $('.lblTextThemeColor').css('color', $('#primaryThemeColorInverse').val());
+        $('.lblTextSecondaryColor').css('background-color', $('#secondaryThemeColor').val());
+        $('.lblTextSecondaryColor').css('color', $('#secondaryThemeColorInverse').val());
+    }
+
+    adjustForegroundColor = function (labelClass) {
+        $('#' + labelClass + 'Color').val(getContrastColor($('#' + labelClass + 'ColorInverse').val()));
+        setColorPickerContrastChecker(labelClass);
+    }
+
+    adjustBackgroundColor = function (labelClass) {
+        $('#' + labelClass + 'ColorInverse').val(getContrastColor($('#' + labelClass + 'Color').val()));
+        setColorPickerContrastChecker(labelClass);
+    }
+
+    adjustColor = function (labelClass) {
+        fgHex = $('#' + labelClass + 'Color').val();
+        bgHex = $('#' + labelClass + 'ColorInverse').val();
+        const colorPairs = [
+            { fg: fgHex, bg: bgHex },
+            { fg: fgHex, bg: '#000000' },
+            { fg: fgHex, bg: '#FFFFFF' },
+            { fg: '#FFFFFF', bg: bgHex },
+            /* { fg: '#000000', bg: bgHex },
+            { fg: '#000000', bg: '#FFFFFF' },
+            { fg: '#FFFFFF', bg: '#000000' } */
+        ];
+
+        let best = { fg: fgHex, bg: bgHex };
+        let bestContrast = 0;
+
+        $.each(colorPairs, function (i, pair) {
+            const fgRgb = hexToRgbColor(pair.fg);
+            const bgRgb = hexToRgbColor(pair.bg);
+            const contrast = getContrast(fgRgb, bgRgb);
+            if (contrast > bestContrast) {
+                bestContrast = contrast;
+                best = pair;
+            }
+        });
+
+        $('#' + labelClass + 'Color').val(best.fg);
+        $('#' + labelClass + 'ColorInverse').val(best.bg);
+        /* $('#' + labelClass + 'Color').val('#000000');
+        $('#' + labelClass + 'ColorInverse').val('#ffffff'); */
+        setColorPickerContrastChecker(labelClass);
+    }
+
+    getContrastColor = function (hex) {
+        hex = hex.replace("#", "");
+        var r = parseInt(hex.substr(0, 2), 16);
+        var g = parseInt(hex.substr(2, 2), 16);
+        var b = parseInt(hex.substr(4, 2), 16);
+
+        // YIQ value (brightness)
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+
+        // If text is dark, return light bg; if text is light, return dark bg
+        return (yiq >= 128) ? '#000000' : '#ffffff';
     }
 
     hexToLuminance = function (hex) {
@@ -390,5 +473,32 @@ $(document).ready(function () {
         h = Math.round(360 * h);
 
         return [h, s + '%', l + '%'];
+    }
+
+    getLuminance = function (r, g, b) {
+        const a = [r, g, b].map(function (v) {
+            v = v / 255;
+            return (v <= 0.03928)
+                ? v / 12.92
+                : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+    }
+
+    hexToRgbColor = function (hex) {
+        hex = hex.replace('#', '');
+        return {
+            r: parseInt(hex.substr(0, 2), 16),
+            g: parseInt(hex.substr(2, 2), 16),
+            b: parseInt(hex.substr(4, 2), 16)
+        };
+    }
+
+    getContrast = function (rgb1, rgb2) {
+        let lum1 = getLuminance(rgb1.r, rgb1.g, rgb1.b);
+        let lum2 = getLuminance(rgb2.r, rgb2.g, rgb2.b);
+        let brightest = Math.max(lum1, lum2);
+        let darkest = Math.min(lum1, lum2);
+        return (brightest + 0.05) / (darkest + 0.05);
     }
 })();
