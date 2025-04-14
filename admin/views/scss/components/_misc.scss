@@ -2941,32 +2941,7 @@ $header-height: 65px;
   // padding-bottom: 0;
 }
 
-.color-data {
-  display: flex;
-  align-items: center;
-  font-size: 0.8rem;
 
-  .color-swatch {
-    input {
-      padding: 0;
-      outline: none;
-      border: none;
-      background: none;
-      height: 40px;
-      border-radius: 4px;
-    }
-  }
-
-  .color-label {
-    min-width: 110px;
-    padding: 0 1rem;
-  }
-
-  h5 {
-    margin: 0;
-    font-size: 0.85rem;
-  }
-}
 
 //list
 .list-bullet {

@@ -30,9 +30,9 @@ if (!empty($googleFontFamilyUrl)) {
     $googleFontFamily = FatApp::getConfig('CONF_THEME_FONT_FAMILY', FatUtility::VAR_STRING, '');
     $googleFontFamily = str_replace("+", " ", explode('-', $googleFontFamily)[0]);
 
-?>
+    ?>
     <link href="<?php echo $googleFontFamilyUrl; ?>" rel="stylesheet">
-<?php
+    <?php
 }
 ?>
 <main class="main">
@@ -77,7 +77,7 @@ if (!empty($googleFontFamilyUrl)) {
                                 <p class="form-text text-muted">Configure the contrast ratio of text and background
                                     colors. </p>
                             </div>
-                            <div class="contrast-checker primaryThemeRating" data-rating="3">
+                            <div class="contrast-checker primaryThemeRating">
                                 <div class="contrast-checker-info">
                                     <?php if (!empty($apiKey)) { ?>
                                         <div class="row">
@@ -98,7 +98,7 @@ if (!empty($googleFontFamilyUrl)) {
                                                 <div class="form-group">
                                                     <label
                                                         class="form-label"><?php echo Labels::getLabel('LBL_SELECT_FONT_WEIGHT', $siteLangId); ?>*</label>
-                                                    <input class="form-control form-input" name='CONF_THEME_FONT_WEIGHT'
+                                                    <input class="tagify-white" name='CONF_THEME_FONT_WEIGHT'
                                                         class='form-control tagify--outside tagifyWeightJs'
                                                         placeholder='<?php echo Labels::getLabel('LBL_SELECT_WEIGHT', $siteLangId); ?>'
                                                         <?php echo $disabled; ?>
@@ -108,11 +108,11 @@ if (!empty($googleFontFamilyUrl)) {
                                         </div>
                                     <?php } ?>
                                     <div class="row">
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
 
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_FOREGROUND_COLOR', $siteLangId); ?></label>
+                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_BACKGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_THEME_COLOR_RGB');
@@ -137,17 +137,14 @@ if (!empty($googleFontFamilyUrl)) {
                                                         <h5><?php echo Labels::getLabel('LBL_RGB', $siteLangId); ?></h5>
                                                         <span class="rgb rgbJs"><?php echo $themeColorRgb; ?></span>
                                                     </div>
-                                                    <div class="color-label color-hsl">
-                                                        <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span class="hsl hslJs"><?php echo $themeColorHsl; ?></span>
-                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_BACKGROUND_COLOR', $siteLangId); ?></label>
+                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_FOREGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_THEME_COLOR_INVERSE_RGB');
@@ -174,11 +171,7 @@ if (!empty($googleFontFamilyUrl)) {
                                                         <span
                                                             class="rgb rgbJs"><?php echo $themeColorInverseRgb; ?></span>
                                                     </div>
-                                                    <div class="color-label color-hsl">
-                                                        <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span
-                                                            class="hsl hslJs"><?php echo $themeColorInverseHsl; ?></span>
-                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -190,7 +183,7 @@ if (!empty($googleFontFamilyUrl)) {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="text-muted form-text pt-4 primaryThemeText">
+                                    <div class="text-muted form-text pt-2 primaryThemeText">
                                         <span>Good contrast for small text (below 18pt) and
                                             great contrast
                                             for large text (above 18pt or bold above
@@ -216,10 +209,10 @@ if (!empty($googleFontFamilyUrl)) {
                             <div class="form contrast-checker secondaryThemeRating" data-rating="4">
                                 <div class="contrast-checker-info">
                                     <div class="row">
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_FOREGROUND_COLOR', $siteLangId); ?></label>
+                                                    for="contrast-checker-text-input"><?php echo Labels::getLabel('FRM_BACKGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_RGB');
@@ -247,18 +240,14 @@ if (!empty($googleFontFamilyUrl)) {
                                                         <span
                                                             class="rgb rgbJs"><?php echo $secondaryThemeColorRgb; ?></span>
                                                     </div>
-                                                    <div class="color-label color-hsl">
-                                                        <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span
-                                                            class="hsl hslJs"><?php echo $secondaryThemeColorHsl; ?></span>
-                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label class="form-label"
-                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_BACKGROUND_COLOR', $siteLangId); ?></label>
+                                                    for="contrast-checker-background-input"><?php echo Labels::getLabel('FRM_FOREGROUND_COLOR', $siteLangId); ?></label>
                                                 <div class="color-data colorBlockJs">
                                                     <?php
                                                     $fld = $frm->getField('CONF_SECONDARY_THEME_COLOR_INVERSE_RGB');
@@ -286,11 +275,7 @@ if (!empty($googleFontFamilyUrl)) {
                                                         <span
                                                             class="rgb rgbJs"><?php echo $secondaryThemeColorInverseRgb; ?></span>
                                                     </div>
-                                                    <div class="color-label color-hsl">
-                                                        <h5><?php echo Labels::getLabel('LBL_HSL', $siteLangId); ?></h5>
-                                                        <span
-                                                            class="hsl hslJs"><?php echo $secondaryThemeColorInverseHsl; ?></span>
-                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -302,7 +287,7 @@ if (!empty($googleFontFamilyUrl)) {
                                         </div>
                                     </div>
 
-                                    <div class="text-muted form-text pt-4 secondaryThemeText">
+                                    <div class="text-muted form-text pt-2 secondaryThemeText">
                                         <span>Good contrast for small text (below 18pt) and
                                             great contrast
                                             for large text (above 18pt or bold above

@@ -1,3 +1,42 @@
+.color-data {
+  background-color: transparent;
+  border: $border;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+
+  .color-swatch {
+    input {
+      //border: none !important;
+      border: $border !important;
+      background-color: transparent;
+      //box-shadow: $shadow1;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+      height: 40px;
+      width: 40px;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+    }
+  }
+
+  .color-label {
+    min-width: 110px;
+    padding: 0 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  h5 {
+    font-size: 0.75rem;
+    margin: 0;
+    padding: 0;
+
+  }
+}
+
 //color-block
 .color-block {
   // max-width: 350px;
@@ -33,7 +72,7 @@
   }
 
   &-contrast {
-    border-radius: 10px;
+    border-radius: $card-radius;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -231,4 +270,8 @@
     margin-bottom: 2px;
   }
 
+}
+
+.tagify-white {
+  padding: 0.5rem !important;
 }
