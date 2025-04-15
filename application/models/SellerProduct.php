@@ -1741,6 +1741,17 @@ class SellerProduct extends MyAppModel
 
     public static function getDeliveryType(array $prodArr): int
     {
+        /* return $prodArr['selprod_instant_delivery']; */
+
+        /* $instantDeliveryType = $prodArr['selprod_instant_delivery'] ?? self::DELIVERY_TYPE_STANDARD_ONLY;
+        $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(CommonHelper::getLangId(), $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
+        if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+            $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+            if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                $instantDeliveryType = array_key_first($deliveryTypeArr);
+            }
+        }
+        return $instantDeliveryType; */
         if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             return SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
         }

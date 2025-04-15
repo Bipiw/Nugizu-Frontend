@@ -790,6 +790,16 @@ class Shop extends MyAppModel
         }
         $hidePrice = FatApp::getConfig('CONF_HIDE_SHOP_PRICE', FatUtility::VAR_INT, 0);
         $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId, $hidePrice);
+
+        if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            foreach ($deliveryTypeArr as $key => $deliveryType) {
+                if ($key != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                    unset($deliveryTypeArr[$key]);
+                }
+            }
+            return $deliveryTypeArr;
+        }
+
         if ($shipByShop && SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $shopDeliveryType) {
             return $deliveryTypeArr;
         }
