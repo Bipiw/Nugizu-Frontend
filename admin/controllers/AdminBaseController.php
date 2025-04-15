@@ -657,7 +657,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
         } */
         $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $selProdUserId);
-        $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
+        $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $selProdUserId);
         $frm->addHiddenField('', 'selprod_user_id');
         $frm->addTextBox(Labels::getLabel('FRM_URL_KEYWORD', $this->siteLangId), 'selprod_url_keyword');
 
@@ -721,7 +721,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
                 }
 
                 if (!empty($deliveryTypeArr)) {
-                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller);
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $selProdUserId);
                     /* $address = new Address(0, $this->siteLangId);
                     $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
 

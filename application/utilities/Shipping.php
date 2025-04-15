@@ -1152,12 +1152,12 @@ class Shipping
      * getSelProdFulFillmentType
      *
      * @param  int $langId
-     * @param  int $sellerProductId
-     * @param  int $shipBySellerId
+     * @param  int $productId
+     * @param  int $shipBySeller
      * @param  int $fulfillmentType
      * @return int
      */
-    public static function getSelProdFulFillmentType(int $langId, int $sellerProductId = 0, int $shipBySellerId = 0, $fulfillmentType = -1): int
+    public static function getSelProdFulFillmentType(int $langId, int $productId = 0, int $shipBySeller = 0, $sellerId = 0, $fulfillmentType = -1): int
     {
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
@@ -1167,17 +1167,17 @@ class Shipping
             return $fulfillmentType;
         }
 
-        $productInfo = Product::getAttributesById($sellerProductId, ['product_seller_id', 'product_fulfillment_type']);
+        $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
 
-        $sellerId = $productInfo['product_seller_id'] ?? 0;
-
-        if (0 < $sellerId || $shipBySellerId) {
-            if ($shipBySellerId) { 
+        $prodSellerId = $productInfo['product_seller_id'] ?? 0;        
+        if (0 < $prodSellerId || $shipBySeller) {
+            if ($shipBySeller) { 
+                $sellerId = (0 < $prodSellerId)? $prodSellerId:$sellerId;
                 $shopFulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
             } else {
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
-
+            
             $allowedFulfillmentTypes = Shipping::getFulFillmentArr($langId, $shopFulfillmentType);
             $fulfillmentType = $productInfo['product_fulfillment_type'];
             if (!array_key_exists($fulfillmentType, $allowedFulfillmentTypes)) {
