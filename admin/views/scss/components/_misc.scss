@@ -73,6 +73,10 @@ ul {
   padding: 0;
 }
 
+.text {
+  font-size: 0.85rem;
+}
+
 .hidden,
 .hide {
   display: none !important;
@@ -2403,9 +2407,7 @@ $clipboard-size: 40px;
   height: 350px;
 }
 
-.palette {
-  direction: ltr;
-}
+
 
 .shipping-zone {
   border-bottom: $border;
@@ -2929,38 +2931,17 @@ $header-height: 65px;
 }
 
 .palette {
+  direction: ltr;
+}
+
+.palette {
   // background-color: $bg-gray;
   // border-radius: $common-radius;
   // padding: 10px 0;
   // padding-bottom: 0;
 }
 
-.color-data {
-  display: flex;
-  align-items: center;
-  font-size: 0.8rem;
 
-  .color-swatch {
-    input {
-      padding: 0;
-      outline: none;
-      border: none;
-      background: none;
-      height: 40px;
-      border-radius: 4px;
-    }
-  }
-
-  .color-label {
-    min-width: 110px;
-    padding: 0 1rem;
-  }
-
-  h5 {
-    margin: 0;
-    font-size: 0.85rem;
-  }
-}
 
 //list
 .list-bullet {
