@@ -6,11 +6,15 @@
 
 ## Enhancements:
     Task-116794 delivery user management.
-    Task-116743 Delivery Slots & Fees Management.
+    Task-116743 Delivery Slots & Fees Management.    
+    Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
+    Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
 
 ## New Features : 
     Task-131489- added video upload funcionality in slider.
-    Task-131489- added Youtube video link in advance media for product.
+    Task-131489- added Youtube video link in advance media for product.    
+    Task-130927- AI integration
+    - WooCommerce plugin to sync product data from WooCommerce.
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
