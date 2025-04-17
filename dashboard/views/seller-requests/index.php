@@ -178,10 +178,10 @@ $canRequestCustomProducts = (0 < FatApp::getConfig('CONF_SELLER_CAN_REQUEST_CUST
 </div>
 <script>
     var ratioTypeSquare = <?php echo AttachedFile::RATIO_TYPE_SQUARE; ?>;
-    var canRequestCustomProduct = <?php echo $canRequestCustomProducts; ?>;
+    var canRequestCustomProduct = <?php echo $canRequestCustomProducts ? 1 : 0; ?>;
     var withoutVariants = <?php echo FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0); ?>;
     $(document).ready(function() {
-        if (canRequestCustomProduct && 1 > withoutVariants) {
+        if (0 < canRequestCustomProduct && 1 > withoutVariants) {
             searchCustomCatalogProducts();
         } else {
             searchBrandRequests();

@@ -225,7 +225,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         }
     }
 
-    .link {
+    .link-underline {
         font-size: 0.8rem;
 
         &:after {
@@ -360,7 +360,149 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 }
 
-.form-sign-copyright{
+
+//delivery-staff-registration
+.delivery-staff-registration {
+    &-head {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+
+        .logo {
+            //display: inline-block;
+        }
+
+        .h2 {
+            font-size: 1.6rem;
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    .map-wrap {
+        &:has(.map-start) {
+            border: $border;
+            border-radius: $radius;
+            display: grid;
+
+            @include media-breakpoint-up(lg) {
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .map-end {
+                max-width: none;
+                margin: 0;
+
+                @include media-breakpoint-up(lg) {
+                    border-#{$start-direction}: $border;
+                }
+            }
+        }
+
+        .title {
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .map-start {
+            display: flex;
+            flex-direction: column;
+
+            .title {
+                padding-#{$start-direction}: 1.5rem;
+            }
+
+            .address-map {
+                background-color: $bg-gray;
+                position: relative;
+                flex: 1;
+                min-height: 320px;
+
+                .delivery-map {
+                    position: absolute;
+                    inset: 0;
+                }
+            }
+        }
+
+        .map-end {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+
+            &-foot {
+                text-align: center;
+            }
+        }
+    }
+}
+
+
+.form-on-map {
+    $height: 52px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    z-index: 1;
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+
+    @include media-breakpoint-up(lg) {
+        // flex-flow: row wrap;
+        top: 4rem;
+    }
+
+    &-group {
+        display: flex;
+        gap: 1rem;
+        flex: 1 1 100%;
+        position: relative;
+    }
+
+    &-field {
+        flex: 1;
+        position: relative;
+        // max-width: 350px;
+    }
+
+    &-input {
+        background-color: #fff;
+        border-radius: $radius;
+        border: $border;
+        box-shadow: $shadow1;
+        font-size: 0.85rem;
+        font-weight: $font-weight-normal;
+        height: $height;
+        line-height: $height;
+        width: 100%;
+        padding: 0.5rem 1rem;
+        padding-#{$end-direction}: 4rem;
+    }
+
+    .icn-detect {
+        background-color: transparent;
+        border: none;
+        color: $brand-color;
+        position: absolute;
+        top: 12px;
+        #{$end-direction}: 1rem;
+    }
+
+    .btn-locate {
+        height: $height;
+        line-height: $height;
+    }
+}
+
+.form-sign-copyright {
     position: sticky;
     bottom: 0;
     display: flex;

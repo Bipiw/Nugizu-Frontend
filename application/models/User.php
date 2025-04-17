@@ -51,6 +51,8 @@ class User extends MyAppModel
     public const DB_TBL_USR_COOKIES_PREFERENCES = 'tbl_user_cookies_preferences';
     public const DB_TBL_USR_COOKIES_PREFERENCES_PREFIX = 'ucp_';
 
+    public const DB_TBL_SHIPPING_USR_CONF = 'tbl_shipping_users_conf';
+
     public const USER_FIELD_TYPE_TEXT = 1;
     public const USER_FIELD_TYPE_TEXTAREA = 2;
     public const USER_FIELD_TYPE_FILE = 3;
@@ -67,12 +69,13 @@ class User extends MyAppModel
     public const USER_SELLER_DASHBOARD = 2;
     public const USER_AFFILIATE_DASHBOARD = 3;
     public const USER_ADVERTISER_DASHBOARD = 4;
+    public const USER_DELIVERY_STAFF_DASHBOARD = 5;
 
     public const USER_TYPE_BUYER = 1;
     public const USER_TYPE_SELLER = 2;
     public const USER_TYPE_AFFILIATE = 3;
     public const USER_TYPE_ADVERTISER = 4;
-    public const USER_TYPE_SHIPPING_COMPANY = 5;
+    public const USER_TYPE_DELIVERY_STAFF = 5;
     public const USER_TYPE_BUYER_SELLER = 6;
     public const USER_TYPE_SUB_USER = 7;
 
@@ -101,6 +104,8 @@ class User extends MyAppModel
     public const OTP_FOR_NEW_PHONE_NO = 2;
     public const OTP_FOR_EMAIL = 3;
 
+    public const MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION = 18;
+    /** In years */
 
     public const USER_INFO_ATTR = [
         'user_id',
@@ -163,7 +168,8 @@ class User extends MyAppModel
             static::USER_TYPE_BUYER => Labels::getLabel('LBL_Buyer', $langId),
             static::USER_TYPE_SELLER => Labels::getLabel('LBL_Seller', $langId),
             static::USER_TYPE_ADVERTISER => Labels::getLabel('LBL_Advertiser', $langId),
-            static::USER_TYPE_AFFILIATE => Labels::getLabel('LBL_Affiliate', $langId)
+            static::USER_TYPE_AFFILIATE => Labels::getLabel('LBL_Affiliate', $langId),
+            static::USER_TYPE_DELIVERY_STAFF => Labels::getLabel('LBL_DELIVERY_STAFF', $langId)
         );
     }
 
@@ -266,6 +272,11 @@ class User extends MyAppModel
         return (1 == UserAuthentication::getLoggedUserAttribute('user_is_affiliate', $returnNullIfNotLogged));
     }
 
+    public static function isDeliveryStaff($returnNullIfNotLogged = false)
+    {
+        return (1 == UserAuthentication::getLoggedUserAttribute('user_is_shipping_company', $returnNullIfNotLogged));
+    }
+
     public static function isSigningUpForSeller()
     {
         return (static::USER_TYPE_SELLER == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
@@ -284,6 +295,11 @@ class User extends MyAppModel
     public static function isSigningUpAffiliate()
     {
         return (static::USER_TYPE_AFFILIATE == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
+    }
+
+    public static function isSigningUpDeliveryStaff()
+    {
+        return (static::USER_TYPE_DELIVERY_STAFF == UserAuthentication::getLoggedUserAttribute('user_registered_initially_for'));
     }
 
     public static function getUserMeta($userId, $key = '')
@@ -347,6 +363,14 @@ class User extends MyAppModel
         return false;
     }
 
+    public static function canAccessDeliveryStaffDashboard()
+    {
+        if (static::isDeliveryStaff()) {
+            return true;
+        }
+        return false;
+    }
+
     public static function isRequestedForSeller($userId)
     {
         $userId = FatUtility::int($userId);
@@ -373,6 +397,10 @@ class User extends MyAppModel
         }
 
         if (self::isAffiliate()) {
+            return false;
+        }
+
+        if (static::isDeliveryStaff()) {
             return false;
         }
 
@@ -427,6 +455,15 @@ class User extends MyAppModel
         return false;
     }
 
+    public static function canViewDeliveryStaffTab()
+    {
+        if (self::isDeliveryStaff()) {
+            return true;
+        }
+
+        return false;
+    }
+
     public static function canAddCustomProduct()
     {
         return (1 == FatApp::getConfig('CONF_ENABLED_SELLER_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0));
@@ -472,6 +509,7 @@ class User extends MyAppModel
             static::USER_SELLER_DASHBOARD => Labels::getLabel('LBL_Seller', $langId),
             static::USER_ADVERTISER_DASHBOARD => Labels::getLabel('LBL_Advertiser', $langId),
             static::USER_AFFILIATE_DASHBOARD => Labels::getLabel('LBL_Affiliate', $langId),
+            static::USER_DELIVERY_STAFF_DASHBOARD => Labels::getLabel('LBL_DELIVERY_STAFF', $langId),
         );
         return $arr;
     }
@@ -490,6 +528,9 @@ class User extends MyAppModel
                 break;
             case User::USER_AFFILIATE_DASHBOARD:
                 return UrlHelper::generateFullUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
+                break;
+            case User::USER_DELIVERY_STAFF_DASHBOARD:
+                return UrlHelper::generateFullUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD);
                 break;
         }
         return UrlHelper::generateFullUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
@@ -558,6 +599,7 @@ class User extends MyAppModel
                     'u.' . static::DB_TBL_PREFIX . 'preferred_dashboard',
                     'u.' . static::DB_TBL_PREFIX . 'registered_initially_for',
                     'u.' . static::DB_TBL_PREFIX . 'parent',
+                    'u.' . static::DB_TBL_PREFIX . 'updated_on',
                     'uc.' . static::DB_TBL_CRED_PREFIX . 'username',
                     'uc.' . static::DB_TBL_CRED_PREFIX . 'email',
                     'uc.' . static::DB_TBL_CRED_PREFIX . 'active',
@@ -566,6 +608,29 @@ class User extends MyAppModel
             );
         }
         return $srch;
+    }
+
+    public function getShippingUserReqDocuments(int $langId)
+    {
+        $userId = $this->getMainTableRecordId();
+        if (1 > $userId) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $langId);
+            return false;
+        }
+        $srch = AttachedFile::getSearchObject();
+        $srch->doNotCalculateRecords();
+        $srch->addCondition('afile_record_id', '=', $userId);
+        $srch->addCondition('afile_type', '=', AttachedFile::FILETYPE_SHIPPING_COMPANY_USER_DOCUMENT);
+        $srch->addMultipleFields(
+            [
+                'afile_id',
+                'afile_physical_path',
+                'afile_name',
+                'afile_record_subid'
+            ]
+        );
+
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
     public function getUserInfo($attr = null, $isActive = true, $isVerified = true, $joinUserCredentials = false)
@@ -786,6 +851,8 @@ class User extends MyAppModel
         $newEmail = '';
         if (!empty($userData['user_email'])) {
             $newEmail = 'xxxxxxx-' . $this->mainTableRecordId . substr($userData['user_email'], strpos($userData['user_email'], "@"));
+        } else {
+            $newEmail = 'xxxxxxx-' . $this->mainTableRecordId .'@'.  $this->mainTableRecordId .'com';
         }
 
         $data = array(
@@ -1451,6 +1518,22 @@ class User extends MyAppModel
         return true;
     }
 
+    public function uploadDocuments($userId, $documents)
+    {
+        if (1 > $userId) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST_USER_NOT_INITIALIZED', $this->commonLangId);
+            return false;
+        }
+
+        for ($i = 0; $i < count($documents['user_documents_upload']['name']); $i++) {
+            $fileHandlerObj = new AttachedFile();
+            if (!$res = $fileHandlerObj->saveAttachment($documents['user_documents_upload']['tmp_name'][$i], AttachedFile::FILETYPE_SHIPPING_COMPANY_USER_DOCUMENT, $userId, substr(time(), 0, 5) . $i, $documents['user_documents_upload']['name'][$i])) {
+                $this->error = $fileHandlerObj->getError();
+                return false;
+            }
+        }
+        return true;
+    }
     public function setUserInfo($data = array())
     {
         if (empty($data)) {
@@ -1731,12 +1814,12 @@ class User extends MyAppModel
             static::DB_TBL_UPV_PREFIX . 'phone_dcode',
             static::DB_TBL_UPV_PREFIX . 'phone',
             static::DB_TBL_UPV_PREFIX . 'expired_on',
-            static::DB_TBL_UPV_PREFIX . 'otp'
+            static::DB_TBL_UPV_PREFIX . 'otp',
+            static::DB_TBL_UPV_PREFIX . 'added_on',
         ];
         $emvSrch->addMultipleFields($attr);
         $emvSrch->doNotCalculateRecords();
-        $rs = $emvSrch->getResultSet();
-        return FatApp::getDb()->fetch($rs);
+        return FatApp::getDb()->fetch($emvSrch->getResultSet());
     }
 
     public function verifyUserPhoneOtp($otp, $doLogin = false, $returnRow = false)
@@ -1812,6 +1895,7 @@ class User extends MyAppModel
             'user_phone' => $phone,
             'user_type' => $userType,
         );
+
         $email = new EmailHandler();
         if (!$email->sendNewRegistrationNotification($langId, $data)) {
             $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_NOTIFICATION_EMAIL_TO_ADMIN", $langId);
@@ -2302,11 +2386,22 @@ class User extends MyAppModel
         return false;
     }
 
-    public function setMobileAppToken(int $expirationAge = 7)
+    public function setMobileAppToken(int $expirationAge = 7, bool $clearAll = false)
     {
         if (($this->mainTableRecordId < 1)) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST_USER_NOT_INITIALIZED', $this->commonLangId);
             return false;
+        }
+
+        if ($clearAll) {
+            $db = FatApp::getDb();
+            $db->deleteRecords(
+                UserAuthentication::DB_TBL_USER_AUTH,
+                array(
+                    'smt' => 'uauth_user_id = ?',
+                    'vals' => array($this->getMainTableRecordId())
+                )
+            );
         }
 
         $generatedToken = substr(md5(rand(1, 99999) . microtime()), 0, UserAuthentication::TOKEN_LENGTH);
@@ -2509,6 +2604,7 @@ class User extends MyAppModel
         $db->startTransaction();
 
         $userPhone = array_key_exists('user_phone', $postedData) ? $postedData['user_phone_dcode'] . $postedData['user_phone'] : '';
+        $verifyPhone = array_key_exists('verify_phone', $postedData) ? $postedData['verify_phone'] : true;
 
         if (empty($userPhone) && !filter_var($postedData['user_email'], FILTER_VALIDATE_EMAIL)) {
             $this->error = Labels::getLabel("ERR_Invalid_email_address", $this->commonLangId);
@@ -2519,6 +2615,12 @@ class User extends MyAppModel
 
         if (!$this->validateUserForRegistration(strtolower($postedData['user_username']), $email, $userPhone)) {
             return false;
+        }
+
+        $files = array();
+        if (isset($postedData['files'])) {
+            $files = $postedData['files'];
+            unset($postedData['files']);
         }
 
         $this->assignValues($postedData);
@@ -2532,6 +2634,19 @@ class User extends MyAppModel
         if (!$this->setLoginCredentials($postedData['user_username'], $email, $password, $postedData['user_active'], $postedData['user_verify'])) {
             $db->rollbackTransaction();
             return false;
+        }
+
+        $userId = $this->getMainTableRecordId();
+
+        $isDeliveryStaffRegisteration = (isset($postedData['user_is_shipping_company']) && $postedData['user_is_shipping_company'] == 1);
+        if ($isDeliveryStaffRegisteration) {
+            if (count($files) > 0) {
+                if ($this->uploadDocuments($userId, $files) === false) {
+                    $db->rollbackTransaction();
+                    $this->error = $this->getError();
+                    return false;
+                }
+            }
         }
 
         if (empty($userPhone) && isset($postedData['user_newsletter_signup']) && $postedData['user_newsletter_signup'] == 1) {
@@ -2550,13 +2665,13 @@ class User extends MyAppModel
             }
         }
 
-        if (empty($userPhone) && FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1) && $socialUser == false) {
+        if ((empty($userPhone) || (isset($postedData['user_email']) && !empty($postedData['user_email']))) && FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1) && $socialUser == false) {
             if (!$this->userEmailVerification($postedData, $this->commonLangId)) {
                 $db->rollbackTransaction();
                 $this->error = Labels::getLabel("ERR_ERROR_IN_SENDING_VERIFICATION_EMAIL", $this->commonLangId);
                 return false;
             }
-        } elseif (!empty($userPhone)) {
+        } elseif (!empty($userPhone) && $verifyPhone) {
             if (!$this->userPhoneVerification($postedData, $this->commonLangId)) {
                 $db->rollbackTransaction();
                 $this->error = !empty($this->error) ? $this->error : Labels::getLabel("ERR_ERROR_IN_SENDING_VERIFICATION_SMS", $this->commonLangId);
@@ -2568,7 +2683,7 @@ class User extends MyAppModel
                 $link = UrlHelper::generateFullUrl('GuestUser', 'loginForm');
                 if (!$this->userWelcomeEmailRegistration($postedData, $link, $this->commonLangId)) {
                     $db->rollbackTransaction();
-                    $message = Labels::getLabel("ERR_ERROR_IN_SENDING_WELCOME_EMAIL", $this->siteLangId);
+                    $message = Labels::getLabel("ERR_ERROR_IN_SENDING_WELCOME_EMAIL", $this->commonLangId);
                     return false;
                 }
             }
@@ -3259,6 +3374,47 @@ class User extends MyAppModel
             return $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['credential_username'] = $result['credential_username'];
         }
         return '';
+    }
+
+    public static function setUserActiveTab($userPreferedDashboardType)
+    {
+        switch ($userPreferedDashboardType) {
+            case User::USER_TYPE_BUYER:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
+                break;
+            case User::USER_TYPE_SELLER:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'S';
+                break;
+            case User::USER_TYPE_AFFILIATE:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
+                break;
+            case User::USER_TYPE_ADVERTISER:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
+                break;
+            case User::USER_TYPE_DELIVERY_STAFF:
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
+                break;
+        }
+    }
+
+    public static function getShippingConf(int $userId): array
+    {
+        $srch = new SearchBase(self::DB_TBL_SHIPPING_USR_CONF, 'suc');
+        $srch->doNotCalculateRecords();
+        $srch->addMultipleFields(['suc_delivery_radius', 'suc_online', 'suc_current_lat', 'suc_current_lng']);
+        $srch->addCondition('suc_user_id', '=', $userId);
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return is_array($row) ? $row : [];
+    }
+
+    public static function canAcceptCODOrder(int $userId, float $totalOrderAmountOfShopOrder)
+    {
+        $userWalletBalance = self::getUserBalance($userId);
+        $availableBalanceToAcceptCOD = $userWalletBalance + FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_INT, 0);
+        if ($totalOrderAmountOfShopOrder <= $availableBalanceToAcceptCOD) {
+            return true;
+        }
+        return false;
     }
 
     public function updateShopValidUser()

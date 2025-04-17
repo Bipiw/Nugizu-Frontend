@@ -1,8 +1,6 @@
 <?php
-
 class MyAppModel extends FatModel
 {
-
     /**
      *
      * @var TableRecord
@@ -242,7 +240,7 @@ class MyAppModel extends FatModel
         $prefix = substr(static::DB_TBL_PREFIX, 0, -1);
 
         $db = FatApp::getDb();
-
+        
         if (NULL !== $primaryTableJoinType) {
             $srch = new SearchBase(static::DB_TBL, 'm');
             $primaryTableJoinType = ($primaryTableJoinType == applicationConstants::JOIN_INNER) ? applicationConstants::JOIN_INNER : applicationConstants::JOIN_LEFT;

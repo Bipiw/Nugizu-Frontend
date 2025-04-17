@@ -1,0 +1,66 @@
+.dashboard-user {
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+  .btn {
+    background-color: transparent;
+    border: $border;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    padding: 0;
+    text-align: #{$start-direction};
+    padding: 0.5rem;
+    padding-#{$end-direction}: 2rem;
+
+    @include media-breakpoint-up(lg) {
+      min-width: 110px;
+
+      .dropdown-toggle-custom-arrow {
+        #{$end-direction}: 12px;
+      }
+    }
+
+    .meta {
+      $meta-size: 22px;
+      //  margin-#{$end-direction}: 10px;
+      display: block;
+      text-align: center;
+      width: $meta-size;
+      height: $meta-size;
+      line-height: $meta-size;
+      border-radius: 50%;
+      background-color: $bg-brand-light;
+      color: $brand-color;
+      font-weight: 600;
+      font-size: 9px;
+    }
+  }
+
+  .meta-block {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+
+    .meta-img {
+      $meta-size: 30px;
+      margin-#{$end-direction}: 6px;
+      display: block;
+      text-align: center;
+      width: $meta-size;
+      height: $meta-size;
+      line-height: $meta-size;
+      border-radius: 50%;
+      background-color: $bg-brand-light;
+      color: $brand-color;
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+  }
+
+  .is-active {
+    color: $brand-color;
+  }
+}

@@ -14,7 +14,7 @@ class SelProdRating extends MyAppModel
         return new SearchBase(static::DB_TBL, 'sprating');
     }
 
-    public static function getRatingAspectsArr($langId, $fulfillmentType = Shipping::FULFILMENT_ALL, $isActive = 1, $ratingType = RatingType::TYPE_PRODUCT)
+    public static function getRatingAspectsArr($langId, $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP, $isActive = 1, $ratingType = RatingType::TYPE_PRODUCT)
     {
         $langId = FatUtility::int($langId);
         if ($langId < 1) {
@@ -42,7 +42,7 @@ class SelProdRating extends MyAppModel
             $langId = FatApp::getConfig('CONF_ADMIN_DEFAULT_LANG');
         }
 
-        return self::getRatingAspectsArr($langId, Shipping::FULFILMENT_ALL, applicationConstants::ACTIVE, RatingType::TYPE_SHOP);
+        return self::getRatingAspectsArr($langId, Shipping::FULFILMENT_SHIP_AND_PICKUP, applicationConstants::ACTIVE, RatingType::TYPE_SHOP);
     }
 
     public static function getDeliveryRatingTypeArr($langId): array
@@ -52,7 +52,7 @@ class SelProdRating extends MyAppModel
             $langId = FatApp::getConfig('CONF_ADMIN_DEFAULT_LANG');
         }
 
-        return self::getRatingAspectsArr($langId, Shipping::FULFILMENT_ALL, applicationConstants::ACTIVE, RatingType::TYPE_DELIVERY);
+        return self::getRatingAspectsArr($langId, Shipping::FULFILMENT_SHIP_AND_PICKUP, applicationConstants::ACTIVE, RatingType::TYPE_DELIVERY);
     }
 
     public static function getReviewsAndRatings($recordId, $langId, $isSeller = true, $type = [])

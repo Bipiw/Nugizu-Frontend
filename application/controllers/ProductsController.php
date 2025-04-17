@@ -374,6 +374,31 @@ class ProductsController extends MyAppController
         $conditionsArr = array_filter($conditionsArr);
         /* ] */
 
+        /* Condition filters data[ */
+        /* $shopTypesArr = array();
+        $shopType = CacheHelper::get('shopType' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
+        if (!$shopType) {
+            $shopTypeArr = Shop::getTypes($this->siteLangId);
+            $shopType = array();
+            foreach ($shopTypeArr as $key => $val) {
+                $shopTypeSrch = clone $prodSrchObj;
+                $shopTypeSrch->setPageSize(1);
+                $shopTypeSrch->doNotCalculateRecords();
+                $shopTypeSrch->addMultipleFields(array('shop_type'));
+                $shopTypeSrch->addCondition('shop_type', '=', $key);              
+                $shopTypeRs = $shopTypeSrch->getResultSet();
+                $row = $db->fetch($shopTypeRs);
+                if (!empty($row)) {
+                    $shopTypesArr[] = $row;
+                }
+            }
+            CacheHelper::create('shopType' . $cacheKey, serialize($shopTypesArr));
+        } else {
+            $shopTypesArr = unserialize($shopType);
+        }
+        $shopTypesArr = array_filter($shopTypesArr);  */       
+        /* ] */
+
         /* Price Filters[ */
         $priceArr = FilterHelper::getPrice($headerFormParamsAssocArr, $this->siteLangId);
 
@@ -434,6 +459,11 @@ class ProductsController extends MyAppController
             $conditionsCheckedArr = $headerFormParamsAssocArr['condition'];
         }
 
+        $shopTypesCheckedArr = array();
+        if (array_key_exists('stype', $headerFormParamsAssocArr)) {
+            $shopTypesCheckedArr = $headerFormParamsAssocArr['stype'];
+        }
+
         $availability = 0;
         if (array_key_exists('out_of_stock', $headerFormParamsAssocArr)) {
             $availability = $headerFormParamsAssocArr['out_of_stock'];
@@ -458,7 +488,9 @@ class ProductsController extends MyAppController
         $this->set('brandsCheckedArr', $brandsCheckedArr);
         $this->set('optionValueCheckedArr', $optionValueCheckedArr);
         $this->set('conditionsArr', $conditionsArr);
+      /*   $this->set('shopTypesArr', $shopTypesArr); */
         $this->set('conditionsCheckedArr', $conditionsCheckedArr);
+        $this->set('shopTypesCheckedArr', $shopTypesCheckedArr);
         $this->set('options', $options);
         $this->set('priceArr', $priceArr);
         $this->set('priceInFilter', $priceInFilter);
@@ -636,7 +668,8 @@ class ProductsController extends MyAppController
                 'product_warranty_unit',
                 'shop_rfq_enabled',
                 'selprod_cart_type',
-                'selprod_hide_price'
+                'selprod_hide_price',
+                'selprod_instant_delivery'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -818,21 +851,21 @@ class ProductsController extends MyAppController
 
             $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
-                if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_ALL) {
+                if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $product['shop_fulfillment_type'];
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             } else {
                 $fulfillmentType = isset($product['product_fulfillment_type']) ? $product['product_fulfillment_type'] : Shipping::FULFILMENT_SHIP;
                 $product['selprod_fulfillment_type'] = $fulfillmentType;
-                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_ALL) {
+                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             }
 
-            if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
-                $fulfillmentType = Shipping::FULFILMENT_ALL;
+             if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
             $this->set('fulfillmentType', $fulfillmentType);

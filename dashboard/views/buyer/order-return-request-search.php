@@ -52,20 +52,18 @@
                     if ($sellerPage) {
                         $url = UrlHelper::generateUrl('Seller', 'ViewOrderReturnRequest', array($row['orrequest_id']));
                     }
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => $url, 'class' => '',
+                            'href' => $url, 'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_View_Return_Order_Request', $siteLangId)
                         ),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
                     break;

@@ -66,7 +66,7 @@
                     $td->appendElement('plaintext', array(), $order['orderstatus_name'], true);
                     break;
                 case 'ossubs_till_date':
-                    if(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED == $order['ossubs_frequency']) {
+                    if (SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED == $order['ossubs_frequency']) {
                         $subcriptionPeriodArr = SellerPackagePlans::getSubscriptionPeriods($siteLangId);
                         $td->appendElement('plaintext', array(), (($order['ossubs_interval'] > 0) ? $order['ossubs_interval'] . ' ' : '') . $subcriptionPeriodArr[$order['ossubs_frequency']], true);
                     } else {
@@ -83,7 +83,7 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array('href' => $orderDetailUrl, 'class' => '', 'title' => Labels::getLabel('LBL_View_Order', $siteLangId)),

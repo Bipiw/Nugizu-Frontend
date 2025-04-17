@@ -21,7 +21,7 @@ $fld->developerTags['col'] = 12;
 <script>
     ykevents.contactUs();
 </script>
-<div id="body" class="body">
+<div id="body" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_GET_IN_TOUCH', $siteLangId), 'subHeadLabel' => Labels::getLabel('LBL_GET_IN_TOUCH_TXT', $siteLangId)]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -44,7 +44,8 @@ $fld->developerTags['col'] = 12;
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
-                                        </label> <?php echo $contactFrm->getFieldHtml('name'); ?>
+                                        </label>
+                                        <?php echo $contactFrm->getFieldHtml('name'); ?>
 
                                     </div>
                                 </div>
@@ -131,7 +132,8 @@ $fld->developerTags['col'] = 12;
                                 <?php
                                 ?>
                                 <div class="contact-address-item">
-                                    <h6><?php echo Labels::getLabel('LBL_GENERAL_INQUIRY', $siteLangId); ?>
+                                    <h6>
+                                        <?php echo Labels::getLabel('LBL_GENERAL_INQUIRY', $siteLangId); ?>
                                     </h6>
                                     <ul class="list-contact">
                                         <?php
@@ -183,7 +185,8 @@ $fld->developerTags['col'] = 12;
                                 </div>
                                 <?php if (!empty(FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRING, ''))) { ?>
                                     <div class="contact-address-item">
-                                        <h6><?php echo Labels::getLabel('LBL_Address', $siteLangId); ?>
+                                        <h6>
+                                            <?php echo Labels::getLabel('LBL_Address', $siteLangId); ?>
                                         </h6>
                                         <p>
                                             <?php echo nl2br(FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRING, '')); ?>

@@ -58,14 +58,22 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                     echo HtmlHelper::getFieldHtml($frm, 'tslot_availability', 12);
                     ?>
                 </div>
-                <div class="row js-slot-individual">
+                <div class="js-slot-individual">
                     <table class="table table-slots">
                         <thead>
                             <tr>
-                                <th width="25%"><?php echo Labels::getLabel('LBL_DAYS', $langId); ?></th>
-                                <th width="30%"><?php echo Labels::getLabel('LBL_FROM', $langId); ?></th>
-                                <th width="30%"><?php echo Labels::getLabel('LBL_TO', $langId); ?></th>
-                                <th width="15%" class="align-right"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId); ?></th>
+                                <th width="25%">
+                                    <?php echo Labels::getLabel('LBL_DAYS', $langId); ?>
+                                </th>
+                                <th width="30%">
+                                    <?php echo Labels::getLabel('LBL_FROM', $langId); ?>
+                                </th>
+                                <th width="30%">
+                                    <?php echo Labels::getLabel('LBL_TO', $langId); ?>
+                                </th>
+                                <th width="15%" class="align-right">
+                                    <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId); ?>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -93,20 +101,23 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                         $fromFld->value = $fromTime;
 
                                         $toFld = $frm->getField('tslot_to_time[' . $i . '][]');
-                                        $toFld->setFieldTagAttribute('class', 'js-slot-to-' . $i. ' toTime-js');
+                                        $toFld->setFieldTagAttribute('class', 'js-slot-to-' . $i . ' toTime-js');
                                         $toFld->addFieldTagAttribute('style', 'min-width:70px;');
                                         $toFld->setFieldTagAttribute('data-row', $row);
                                         $toFld->setFieldTagAttribute('onChange', 'displayAddRowValues(' . $i . ', this)');
                                         $toFld->value = $toTime;
                                         $class = ($key > 0) ? ' js-added-rows-' . $i : ''; ?>
-                                        <tr data-count="<?php echo $row; ?>" class="rows timeSlotJs jsDay-<?php echo $i; ?> row-<?php echo $row . $class; ?>">
+                                        <tr data-count="<?php echo $row; ?>"
+                                            class="rows timeSlotJs jsDay-<?php echo $i; ?> row-<?php echo $row . $class; ?>">
                                             <td class="align-middle jsWeekDay">
                                                 <?php if ($key == 0) { ?>
                                                     <div class="align-middle weekDaysJs">
                                                         <?php echo $frm->getFieldHtml('tslot_day[' . $i . ']'); ?>
                                                         <span class="input-helper"></span>
                                                     </div>
-                                                    <div class="allDaysJs d-none"><?php echo Labels::getLabel('LBL_ALL', $langId); ?></div>
+                                                    <div class="allDaysJs d-none">
+                                                        <?php echo Labels::getLabel('LBL_ALL', $langId); ?>
+                                                    </div>
                                                 <?php }
                                                 ?>
                                             </td>
@@ -122,7 +133,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                         <li class="btn-remove-row-js" data-day="<?php echo $i; ?>">
                                                             <a href="javascript:void(0)" class="">
                                                                 <svg class="svg" width="18" height="18">
-                                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
+                                                                    <use
+                                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
                                                                     </use>
                                                                 </svg>
                                                             </a>
@@ -131,7 +143,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                     <li class="addRowBtn<?php echo $i; ?>-js d-none">
                                                         <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')" class="">
                                                             <svg class="svg" width="18" height="18">
-                                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                                                <use
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                                 </use>
                                                             </svg>
                                                         </a>
@@ -152,16 +165,19 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                     $toFld = $frm->getField('tslot_to_time[' . $i . '][]');
                                     $toFld->setFieldTagAttribute('disabled', 'true');
                                     $toFld->setFieldTagAttribute('data-row', $row);
-                                    $toFld->setFieldTagAttribute('class', 'js-slot-to-' . $i. ' toTime-js');
+                                    $toFld->setFieldTagAttribute('class', 'js-slot-to-' . $i . ' toTime-js');
                                     $toFld->addFieldTagAttribute('style', 'min-width:70px;');
                                     $toFld->setFieldTagAttribute('onChange', 'displayAddRowValues(' . $i . ', this)'); ?>
-                                    <tr data-count="<?php echo $i; ?>" class="rows timeSlotJs jsDay-<?php echo $i; ?> row-<?php echo $row; ?>">
+                                    <tr data-count="<?php echo $i; ?>"
+                                        class="rows timeSlotJs jsDay-<?php echo $i; ?> row-<?php echo $row; ?>">
                                         <td class="align-middle jsWeekDay">
                                             <div class="weekDaysJs">
                                                 <?php echo $frm->getFieldHtml('tslot_day[' . $i . ']'); ?>
                                                 <span class="input-helper"></span>
                                             </div>
-                                            <div class="allDaysJs d-none"><?php echo Labels::getLabel('LBL_ALL', $langId); ?></div>
+                                            <div class="allDaysJs d-none">
+                                                <?php echo Labels::getLabel('LBL_ALL', $langId); ?>
+                                            </div>
                                         </td>
                                         <td>
                                             <?php echo $frm->getFieldHtml('tslot_from_time[' . $i . '][]'); ?>
@@ -172,8 +188,10 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                         <td class="align-right">
                                             <ul class="actions">
                                                 <li class="addRowBtn<?php echo $i; ?>-js d-none">
-                                                    <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')" class=""><svg class="svg" width="18" height="18">
-                                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                                    <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')"
+                                                        class=""><svg class="svg" width="18" height="18">
+                                                            <use
+                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                             </use>
                                                         </svg>
                                                     </a>
@@ -214,12 +232,18 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             var count = $(".js-slot-individual .rows").length;
             var toTime = $(".js-slot-to-" + day + ":last").val();
 
-            var rowHtml = '<tr class="rows jsDay-' + day + ' row-' + count + '" data-count=' + count + '><td></td>';
+            var rowHtml = '<tr class="rows jsDay-' + day + ' row-' + count + '" data-count=' + count +
+                '><td></td>';
             rowHtml += '<td>' + fromTimeHtml + '</td>';
             rowHtml += '<td>' + toTimeHtml + '</td>';
             rowHtml += '<td class="align-right"><ul class="actions">';
-            rowHtml += '<li class="d-none addRowBtn' + day + '-js"><a href="javascript:void(0)" onclick="addRow(' + day + ')" class=""><svg class="svg" width="18" height="18"><use xlink:href="' + siteConstants.webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
-            rowHtml += '<li class="btn-remove-row-js" data-day=' + day + '><a href="javascript:void(0)" > <svg class="svg" width="18" height="18"> <use xlink:href="' + siteConstants.webroot + 'images/retina/sprite-actions.svg#delete"> </use></svg></a></li>';
+            rowHtml += '<li class="d-none addRowBtn' + day +
+                '-js"><a href="javascript:void(0)" onclick="addRow(' + day +
+                ')" class=""><svg class="svg" width="18" height="18"><use xlink:href="' + siteConstants
+                .webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
+            rowHtml += '<li class="btn-remove-row-js" data-day=' + day +
+                '><a href="javascript:void(0)" > <svg class="svg" width="18" height="18"> <use xlink:href="' +
+                siteConstants.webroot + 'images/retina/sprite-actions.svg#delete"> </use></svg></a></li>';
             rowHtml += '</td>';
 
             var addRowBtn = $('.addRowBtn' + day + '-js');
@@ -309,7 +333,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
 
             $(toElement + " option").removeClass('d-none');
             $(toElement + " option").prop('disabled', false);
-            
+
             $(toElement + " option").each(function() {
                 var toVal = $(this).val();
                 if (toVal != '' && toVal <= fromTime) {

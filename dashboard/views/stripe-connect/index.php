@@ -7,22 +7,38 @@ $accountId = !empty($accountId) && true === $isSubUser ? substr($accountId, 0, 5
             <?php if (empty($accountId)) { ?>
                 <div class="features-block">
                     <div class="features-block_head">
-                        <h4><?php echo Labels::getLabel('LBL_FEATURES', $siteLangId); ?></h4>
-                        <p><?php echo Labels::getLabel('API_CONNECT_FLEXIBLE_SET_OF_FEATURES_INCLUDES', $siteLangId); ?></p>
+                        <h4>
+                            <?php echo Labels::getLabel('LBL_FEATURES', $siteLangId); ?>
+                        </h4>
+                        <p>
+                            <?php echo Labels::getLabel('API_CONNECT_FLEXIBLE_SET_OF_FEATURES_INCLUDES', $siteLangId); ?>
+                        </p>
                     </div>
                     <ul class="features-block_list">
                         <li>
-                            <p><strong><?php echo Labels::getLabel('LBL_PAYOUTS', $siteLangId); ?></strong>:</p>
-                            <p><?php echo Labels::getLabel('API_ROUTE_FUNDS_TO_YOUR_RECIPIENTS', $siteLangId); ?></p>
+                            <p><strong>
+                                    <?php echo Labels::getLabel('LBL_PAYOUTS', $siteLangId); ?>
+                                </strong>:</p>
+                            <p>
+                                <?php echo Labels::getLabel('API_ROUTE_FUNDS_TO_YOUR_RECIPIENTS', $siteLangId); ?>
+                            </p>
                         </li>
 
                         <li>
-                            <p> <strong><?php echo Labels::getLabel('LBL_FEE_COLLECTION', $siteLangId); ?></strong>: </p>
-                            <p> <?php echo Labels::getLabel('API_DRIVE_REVENUE_FOR_YOUR_BUSINESS', $siteLangId); ?> </p>
+                            <p> <strong>
+                                    <?php echo Labels::getLabel('LBL_FEE_COLLECTION', $siteLangId); ?>
+                                </strong>: </p>
+                            <p>
+                                <?php echo Labels::getLabel('API_DRIVE_REVENUE_FOR_YOUR_BUSINESS', $siteLangId); ?>
+                            </p>
                         </li>
                         <li>
-                            <p> <strong><?php echo Labels::getLabel('API_ONBOARDING', $siteLangId); ?></strong>:</p>
-                            <p> <?php echo Labels::getLabel('API_MOBILE_FRIENDLY_AND_CONVERSION_OPTIMIZED_UI', $siteLangId); ?> </p>
+                            <p> <strong>
+                                    <?php echo Labels::getLabel('API_ONBOARDING', $siteLangId); ?>
+                                </strong>:</p>
+                            <p>
+                                <?php echo Labels::getLabel('API_MOBILE_FRIENDLY_AND_CONVERSION_OPTIMIZED_UI', $siteLangId); ?>
+                            </p>
                         </li>
                     </ul>
                     <div class="text-center">
@@ -37,7 +53,10 @@ $accountId = !empty($accountId) && true === $isSubUser ? substr($accountId, 0, 5
                 </div>
             <?php } else { ?>
                 <div class="text-center">
-                    <h5><?php echo Labels::getLabel('LBL_ACCOUNT_ID', $siteLangId); ?> : <?php echo $accountId; ?></h5>
+                    <h5>
+                        <?php echo Labels::getLabel('LBL_ACCOUNT_ID', $siteLangId); ?> :
+                        <?php echo $accountId; ?>
+                    </h5>
                     <div class="row">
                         <div class="col-md-12">
                             <?php if ($isSubUser) {

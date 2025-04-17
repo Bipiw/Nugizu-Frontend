@@ -12,16 +12,22 @@ $splitPaymentMethodsPlugins = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_M
         <?php echo Labels::getLabel('LBL_Language_Data', $siteLangId); ?>
     </a>
 
+    <a class="nav-link" href="javascript:void(0)" onclick="shopMediaForm()">
+        <?php echo Labels::getLabel('LBL_Media', $siteLangId); ?>
+    </a>
+
+    <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+        <a class="nav-link" href="javascript:void(0);" onclick="deliverySlots()">
+            <?php echo Labels::getLabel('LBL_DELIVERY_SLOTS', $siteLangId); ?>
+        </a>
+    <?php } ?>
+
     <a class="nav-link" href="javascript:void(0);" onclick="getReturnAddress()">
         <?php echo Labels::getLabel('LBL_Return_Address', $siteLangId); ?>
     </a>
 
     <a class="nav-link" href="javascript:void(0);" onclick="pickupAddress()">
         <?php echo Labels::getLabel('LBL_Pickup_Address', $siteLangId); ?>
-    </a>
-
-    <a class="nav-link" href="javascript:void(0)" onclick="shopMediaForm()">
-        <?php echo Labels::getLabel('LBL_Media', $siteLangId); ?>
     </a>
 
     <a class="nav-link" href="javascript:void(0)" onclick="shopCollections()">
@@ -31,6 +37,12 @@ $splitPaymentMethodsPlugins = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_M
     <a class="nav-link" href="javascript:void(0)" onclick="socialPlatforms()">
         <?php echo Labels::getLabel('LBL_SOCIAL_PLATFORMS', $siteLangId); ?>
     </a>
+
+    <?php if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) { ?>
+        <a class="nav-link" href="javascript:void(0)" onclick="deliveryZipCodes()">
+            <?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $siteLangId); ?>
+        </a>
+    <?php } ?>
 
     <?php foreach ($splitPaymentMethodsPlugins as $plugin) { ?>
         <a class="nav-link pluginPlatform-js <?php echo $plugin['plugin_code']; ?>" href="javascript:void(0)" onclick="pluginPlatform(this)" data-platformurl="<?php echo UrlHelper::generateUrl($plugin['plugin_code']) ?>">

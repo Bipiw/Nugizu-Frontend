@@ -132,4 +132,12 @@ class Slides extends MyAppModel
         }
         return 1;
     }
+
+    public static function fileTypeArr(int $langId): array
+    {
+        return [
+            AttachedFile::FILE_ATTACHMENT_TYPE_OTHER => Labels::getLabel('LBL_IMAGE', $langId),
+            AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO => Labels::getLabel('LBL_VIDEO', $langId),
+        ];
+    }
 }

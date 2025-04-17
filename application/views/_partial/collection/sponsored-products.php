@@ -1,5 +1,5 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php if (isset($collection['products']) && count($collection['products']) > 0) { ?>
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+if (isset($collection['products']) && count($collection['products']) > 0) { ?>
     <section class="section" data-section="section">
         <div class="container">
             <header class="section-head">

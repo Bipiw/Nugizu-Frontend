@@ -25,7 +25,7 @@ $(document).ready(function () {
 	addAddressForm = function (id, langId = 0) {
 		fcom.ajax(fcom.makeUrl('Account', 'addAddressForm', [id, langId]), '', function (t) {
 			fcom.removeLoader();
-			$.ykmodal(t);
+			$.ykmodal(t, false, 'modal-dialog-vertical-md');
 		});
 	};
 

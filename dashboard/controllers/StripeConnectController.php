@@ -423,7 +423,7 @@ class StripeConnectController extends PaymentMethodBaseController
                 $placeholder = Labels::getLabel('FRM_SEARCH...', $this->siteLangId);
                 $fld = $frm->addSelectBox($labelStr, 'merchantCatCode', [], '', ['class' => 'mcc--js', 'data-valfld' => 'mccValue-js' . $j, 'placeholder' => $placeholder], $placeholder);
             } elseif (false !== strpos($field, 'phone')) {
-                $fld = $frm->addTextBox($labelStr, $name, '', ['class' => 'phone-js onlyFlag--js']);
+                $fld = $frm->addTextBox($labelStr, $name, '', ['class' => 'phoneJs onlyFlag--js']);
             } elseif (false !== strpos($field, 'email')) {
                 $fld = $frm->addTextBox($labelStr, $name, $userEmail);
             } else {

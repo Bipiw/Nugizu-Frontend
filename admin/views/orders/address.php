@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<ul class="list-stats list-stats-double">
+<ul class="list-stats">
     <li class="list-stats-item">
         <span class="label"><?php echo Labels::getLabel('LBL_CONTACT_NAME', $siteLangId); ?> </span>
         <span class="value"><?php echo $address['oua_name']; ?></span>

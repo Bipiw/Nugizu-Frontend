@@ -6,6 +6,7 @@ if (CommonHelper::getLayoutDirection() != $formLayout) {
     $addressFrm->addFormTagAttribute('class', "layout--" . $formLayout);
     $addressFrm->setFormTagAttribute('dir', $formLayout);
 }
+
 $addressFrm->setFormTagAttribute('id', 'addressFrm');
 $addressFrm->setFormTagAttribute('onsubmit', 'setupAddress(this); return(false);');
 $addressFrm->setFormTagAttribute('data-onclear', "addAddressForm(" . $addr_id . ");");
@@ -35,6 +36,18 @@ $addrLabelFld->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_E.G:_MY
                 <?php echo $addressFrm->getFormHtml(); ?>
             </div>
         </div>
+        <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="g-map" id="map" style="height:500px"></div>
+                </div>
+            </div>
+            <script>
+                var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
+                var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
+                initMap(lat, lng);
+            </script>
+        <?php } ?>
     </div>
 
     <?php require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>

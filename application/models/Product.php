@@ -83,6 +83,7 @@ class Product extends MyAppModel
     public const FILTER_TYPE_PRICE = 5;
     public const FILTER_TYPE_CONDITION = 6;
     public const FILTER_TYPE_AVAILABILITY = 7;
+    public const FILTER_TYPE_SHOP_TYPE = 8;
 
     /* Used in products/view API response */
     public const CONTENT_TYPE_PRODUCT = 1;
@@ -1228,8 +1229,13 @@ class Product extends MyAppModel
         return $records;
     }
 
-    public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId)
+    public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId, $fulfilmentType = null)
     {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            return false;
+        }
+
+        $productId = FatUtility::int($productId);
         $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
         if (0 < FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             return false;
@@ -1237,6 +1243,19 @@ class Product extends MyAppModel
 
         $productId = FatUtility::int($productId);
         $selProdSellerId = FatUtility::int($selProdSellerId);
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);
+            return (isset($shopInfo['shop_ship_by_me']) && $shopInfo['shop_ship_by_me']) ? true : false;
+            /*  if (isset($shopInfo['shop_fulfillment_type']) && $shopInfo['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
+                if ($shopInfo['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                    return ($shopInfo['shop_ship_by_me']) ? true : false;
+                } else if ($fulfilmentType != null && $fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                    return ($shopInfo['shop_ship_by_me']) ? true : false;
+                }
+            } */
+        }
+
         if ($productAddedBySellerId && $productAddedBySellerId == $selProdSellerId) {
             return true;
         }
@@ -1709,8 +1728,16 @@ END,   special_price_found ) as special_price_found'
             if (true === MOBILE_APP_API_CALL) {
                 $criteria['condition'] = json_decode($criteria['condition'], true);
             }
-            $condition = is_array($criteria['condition']) ? array_filter($criteria['condition']) : $criteria['condition'];
+            $condition = is_array($criteria['condition']) ? array_filter($criteria['condition'], 'is_numeric') : $criteria['condition'];
             $srch->addConditionCondition($condition);
+        }
+
+        if (array_key_exists('stype', $criteria)) {
+            if (true === MOBILE_APP_API_CALL) {
+                $criteria['stype'] = json_decode($criteria['stype'], true);
+            }
+            $condition = is_array($criteria['stype']) ? array_filter($criteria['stype'], 'is_numeric') : $criteria['stype'];
+            $srch->addShopTypeCondition($condition);
         }
 
         if (array_key_exists('out_of_stock', $criteria)) {
@@ -1769,7 +1796,6 @@ END,   special_price_found ) as special_price_found'
             $srch->addGroupBy('keywordmatched');
             // $srch->addOrder('keywordmatched', 'desc');
         }
-
         return $srch;
     }
 
@@ -1869,12 +1895,18 @@ END,   special_price_found ) as special_price_found'
         return $srch->recordCount();
     }
 
-    public static function isShippedBySeller($selprodUserId = 0, $productSellerId = 0, $shippedBySellerId = false)
+    public static function getShippedByUserId($selprodUserId = 0, $productSellerId = 0, $shippedBySellerId = 0): int
     {
         $productSellerId = FatUtility::int($productSellerId);
         $selprodUserId = FatUtility::int($selprodUserId);
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-            return false;
+            return 0;
+        }
+
+        if (0 < $productSellerId && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $sellerId = (0 < $productSellerId) ? $productSellerId : $shippedBySellerId;
+            $shopInfo = Shop::getAttributesByUserId($sellerId, ['shop_ship_by_me']);
+            return ($shopInfo['shop_ship_by_me']) ? $sellerId : 0;
         }
 
         if ($productSellerId > 0 && $selprodUserId == $productSellerId) {
@@ -1886,7 +1918,7 @@ END,   special_price_found ) as special_price_found'
                 return $shippedBySellerId;
             }
         }
-        return false;
+        return 0;
     }
 
     public static function updateMinPrices($productId = 0, $shopId = 0, $brandId = 0, $countryId = 0, $stateId = 0)
@@ -1935,12 +1967,12 @@ END,   special_price_found ) as special_price_found'
             $srch->addCondition('shop_id', '=', $shopId);
         }
 
-        if (0 < $countryId) {
+        /*  if (0 < $countryId) {
             $srch->addCondition('country_id', '=', $countryId);
         }
         if (0 < $stateId) {
             $srch->addCondition('state_id', '=', $stateId);
-        }
+        } */
 
         $tmpQry = $srch->getQuery();
 
@@ -2327,6 +2359,8 @@ END,   special_price_found ) as special_price_found'
             afile_name,
             afile_attribute_title,
             afile_attribute_alt,
+            afile_url,
+            afile_url_type,
             afile_aspect_ratio,
             afile_display_order,
             afile_updated_at
@@ -2342,6 +2376,8 @@ END,   special_price_found ) as special_price_found'
             afile_attribute_title,
             afile_attribute_alt,
             afile_aspect_ratio,
+            afile_url,
+            afile_url_type,
             afile_display_order,
             afile_updated_at
         FROM
@@ -2387,7 +2423,7 @@ END,   special_price_found ) as special_price_found'
         /* if (empty($infoAttributes) && empty($textualAttributes)) {
             $groupedArr = [];
         } */
-         
+
         if (!empty($numericAttributes)) {
             foreach ($numericAttributes as $numericAttribute) {
                 $catalogId = $numericAttribute['prodnumattr_product_id'];
@@ -2412,7 +2448,7 @@ END,   special_price_found ) as special_price_found'
         }
         //print_r($infoAttributes);
         //print_r($groupedArr);
-        $groupedArr = array_merge($infoAttributes , $groupedArr);
+        $groupedArr = array_merge($infoAttributes, $groupedArr);
         //print_r($groupedArr);
         return $groupedArr;
     }
@@ -2512,7 +2548,7 @@ END,   special_price_found ) as special_price_found'
                         }
 
                         $arr_options = array_filter($arr_options);
-                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type' ), array('data-field-caption' => $caption));
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type'), array('data-field-caption' => $caption));
                         if ($attr[$langId]['attr_display_in_filter']) {
                             $fld->setFieldTagAttribute('class', 'checkbox-required');
                             $fld->setFieldTagAttribute('onclick', 'validateCheckbox(this)');
@@ -2549,5 +2585,45 @@ END,   special_price_found ) as special_price_found'
         $frm->addHiddenField('', 'product_id', $attrList['product_id']);
         $frm->addHiddenField('', 'preq_id', $attrList['product_id']);
         return $frm;
+    }
+    public static function isValidForCheckout(int $deliveryType, int $shopId, int $shippingAddressId): bool
+    {
+        $distanceBaseShippingEnabled = FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0);
+        if (1 > $distanceBaseShippingEnabled) {
+            return true;
+        }
+
+        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
+            return true;
+        }
+
+        $addressData = Address::getAttributesById($shippingAddressId, ['addr_zip', 'addr_lat', 'addr_lng']);
+        if (empty($addressData)) {
+            return false;
+        }
+        $handlingType = FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0);
+        if (Shipping::DLV_HANDLING_TYPE_ZIP == $handlingType) {
+            $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+            $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+            $srch->addCondition('dz_record_id', '=', $shopId);
+            $srch->addCondition('dz_zip_code', '=', $addressData['addr_zip']);
+            $srch->addFld('dz_id');
+            $srch->setPageSize(1);
+            $srch->doNotCalculateRecords();
+            $zipCodes = FatApp::getDb()->fetch($srch->getResultSet());
+            return !empty($zipCodes);
+        }
+
+        $shopData = Shop::getAttributesById($shopId, ['shop_lat', 'shop_lng', 'shop_delivery_radius']);
+        if (empty($shopData)) {
+            return false;
+        }
+
+        $deliveryRadius = $shopData['shop_delivery_radius'];
+        if (empty($deliveryRadius)) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
+        $distance = (new Shipping(CommonHelper::getLangId()))->calculateDistance($shopData['shop_lat'], $shopData['shop_lng'], $addressData['addr_lat'], $addressData['addr_lng'], 'K');
+        return ($deliveryRadius >= ceil($distance));
     }
 }

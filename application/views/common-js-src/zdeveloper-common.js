@@ -1,8 +1,8 @@
 $(window).on("load", function () {
-	setTimeout(function () {
-		$("body").addClass("loaded");
-		stylePhoneNumberFld(".phone-js");
-	}, 1000);
+    setTimeout(function () {
+        $("body").addClass("loaded");
+        stylePhoneNumberFld(".phoneJs");
+    }, 1000);
 
 	if (
 		0 < $("#scrollElement-js").length &&
@@ -129,38 +129,34 @@ startOtpInterval = function (parent = "", callback = "", params = []) {
 	}, 1000);
 };
 loginPopupOtp = function (userId, getOtpOnly = 0) {
-	fcom.displayProcessing();
-	fcom.ajax(
-		fcom.makeUrl("GuestUser", "resendOtp", [userId, getOtpOnly]),
-		"",
-		function (t) {
-			t = $.parseJSON(t);
-			if (1 > t.status) {
-				fcom.displayErrorMessage(t.msg);
-				return false;
-			}
-			$.ykmsg.close();
-			var parent = "";
-			fcom.updateFaceboxContent(t.html);
-			$(".contentBody--js .modal-header").addClass("border-0");
-			$("#logoOtp").hide();
-			if (0 < $(".loginpopup--js").length) {
-				var parent = ".loginpopup--js";
-			}
-			var formClass = "";
-			if ($(".contentBody--js form").hasClass("loginpopup--js")) {
-				formClass = "form.loginpopup--js";
-			}
-			$(formClass + " .countdownFld--js, " + formClass + " .resendOtp-js")
-				.parent()
-				.removeClass("d-none");
-			$(
-				formClass + ".otpFieldBlock--js," + formClass + " .countdownFld--js"
-			).removeClass("d-none");
-			startOtpInterval(parent);
-		}
-	);
-	return false;
+    fcom.displayProcessing();
+    fcom.ajax(
+        fcom.makeUrl("GuestUser", "resendOtp", [userId, getOtpOnly]),
+        "",
+        function (t) {
+            t = $.parseJSON(t);
+            if (1 > t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return false;
+            }
+            $.ykmsg.close();
+            var parent = "";
+            fcom.updateFaceboxContent(t.html);
+            $(".contentBody--js .modal-header").addClass('border-0');
+            $('#logoOtp').hide();
+            if (0 < $(".loginpopup--js").length) {
+                var parent = ".loginpopup--js";
+            }
+            var formClass = "";
+            if ($(".contentBody--js form").hasClass("loginpopup--js")) {
+                formClass = "form.loginpopup--js";
+            }
+            $(formClass + " .countdownFld--js, " + formClass + " .resendOtp-js").parent().removeClass("d-none");
+            $(formClass + ".otpFieldBlock--js," + formClass + " .countdownFld--js").removeClass("d-none");
+            startOtpInterval(parent);
+        }
+    );
+    return false;
 };
 
 function setCurrDateFordatePicker() {
@@ -352,30 +348,29 @@ viewWishList = function (selprod_id, dv, event, excludeWishList = 0) {
 	return false;
 };
 toggleShopFavorite = function (shop_id) {
-	fcom.displayProcessing();
-	var data = "shop_id=" + shop_id;
-	fcom.updateWithAjax(
-		fcom.makeUrl(
-			"Account",
-			"toggleShopFavorite",
-			[],
-			siteConstants.webroot_dashboard
-		),
-		data,
-		function (ans) {
-			fcom.removeLoader();
-			fcom.displaySuccessMessage(ans.msg);
-			if (ans.status) {
-				if (ans.action == "A") {
-					$("#shop_" + shop_id).addClass("active");
-					$("#shop_" + shop_id).prop("title", "Unfavorite Shop");
-				} else if (ans.action == "R") {
-					$("#shop_" + shop_id).removeClass("active");
-					$("#shop_" + shop_id).prop("title", "Favorite Shop");
-				}
-			}
-		}
-	);
+    fcom.displayProcessing();
+    var data = "shop_id=" + shop_id;
+    fcom.updateWithAjax(
+        fcom.makeUrl(
+            "Account",
+            "toggleShopFavorite", [],
+            siteConstants.webroot_dashboard
+        ),
+        data,
+        function (ans) {
+            fcom.removeLoader();
+            fcom.displaySuccessMessage(ans.msg);
+            if (ans.status) {
+                if (ans.action == "A") {
+                    $("#shop_" + shop_id).addClass("active");
+                    $("#shop_" + shop_id).prop("title", langLbl.unFavoriteShop);
+                } else if (ans.action == "R") {
+                    $("#shop_" + shop_id).removeClass("active");
+                    $("#shop_" + shop_id).prop("title", langLbl.favoriteShop);
+                }
+            }
+        }
+    );
 };
 setupWishList = function (frm, event) {
 	if (!$(frm).validate()) return false;
@@ -1798,23 +1793,23 @@ $(function () {
 });
 
 $(document).ajaxComplete(function () {
-	stylePhoneNumberFld(".phone-js");
-	if (0 < $("#facebox").length) {
-		if ($("#facebox").is(":visible")) {
-			$("html").addClass("pop-on");
-		} else {
-			$("html").removeClass("pop-on");
-		}
-		$("#facebox .close.close--white").on("click", function () {
-			$("html").removeClass("pop-on");
-		});
-	}
-	$("body").on("click", function () {
-		if ($("html").hasClass("pop-on")) {
-			$("html").removeClass("pop-on");
-		}
-	});
-	installJsColor();
+    stylePhoneNumberFld(".phoneJs");
+    if (0 < $("#facebox").length) {
+        if ($("#facebox").is(":visible")) {
+            $("html").addClass("pop-on");
+        } else {
+            $("html").removeClass("pop-on");
+        }
+        $("#facebox .close.close--white").on("click", function () {
+            $("html").removeClass("pop-on");
+        });
+    }
+    $("body").on('click', function () {
+        if ($("html").hasClass("pop-on")) {
+            $("html").removeClass("pop-on");
+        }
+    });
+    installJsColor();
 
 	/* Binding Feather Light gallery */
 	bindFeatherLight();

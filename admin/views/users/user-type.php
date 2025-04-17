@@ -23,4 +23,10 @@
             <?php echo Labels::getLabel('LBL_AFFILIATE', $siteLangId); ?>
         </li>
     <?php } ?>
+    
+    <?php if (isset($row['user_is_shipping_company'])) { ?>
+        <li class="chip affiliate">
+            <?php echo Labels::getLabel('LBL_DELIVERY', $siteLangId); ?>
+        </li>
+    <?php } ?>
 </ul>

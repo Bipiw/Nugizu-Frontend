@@ -82,62 +82,54 @@ $tableClass = (0 < count($arrListing)) ? "table-justified" : ''; ?>
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => UrlHelper::generateUrl('seller', 'sellerProductForm', array($row['selprod_product_id'], $row['selprod_id'])), 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        array('class' => 'actions-link', 'href' => UrlHelper::generateUrl('seller', 'sellerProductForm', array($row['selprod_product_id'], $row['selprod_id'])), 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "sellerProductDelete(" . $row['selprod_id'] . ")"),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "sellerProductDelete(" . $row['selprod_id'] . ")"),
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
                     //$productOptions = Product::getProductOptions($row['selprod_product_id'], $siteLangId);
                     $available = Product::availableForAddToStore($row['selprod_product_id'], $userParentId);
                     if ($available) {
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Clone', $siteLangId), "onclick" => "sellerProductCloneForm(" . $row['selprod_product_id'] . "," . $row['selprod_id'] . ")"),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_Clone', $siteLangId), "onclick" => "sellerProductCloneForm(" . $row['selprod_product_id'] . "," . $row['selprod_id'] . ")"),
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#copy">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
                     }
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_PRODUCT_MISSING_INFO', $siteLangId), "onclick" => "productMissingInfo(" . $row['selprod_id'] . ")"),
-                        '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                        array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_PRODUCT_MISSING_INFO', $siteLangId), "onclick" => "productMissingInfo(" . $row['selprod_id'] . ")"),
+                        '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                         true
                     );
 

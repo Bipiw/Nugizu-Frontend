@@ -452,33 +452,46 @@ class ProductsController extends SellerBaseController
             LibHelper::exitWithError($prodObj->getError(), true);
         }
 
-        if (isset($post['shipping_profile'])) {
-            $sellerShippingProfile = false;
-            if (1 > FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && 0 < $post['product_seller_id']) {
-                $defaultShippingProfileId = ShippingProfile::getDefaultProfileId($post['product_seller_id']);
+        if (isset($post['shipping_profile']) || $isNewProduct) {
+            if (isset($post['shipping_profile']) && 0 < $post['shipping_profile']) {
+                $shipProfId = $post['shipping_profile'];
+                $shipProfUserId = ShippingProfile::getAttributesById($shipProfId, 'shipprofile_user_id');
+                if ($post['product_seller_id'] != $shipProfUserId) {
+                    $shipProfId = ShippingProfile::getDefaultProfileId($post['product_seller_id']);
+                }
+
                 $shipProProdData = array(
-                    'shippro_shipprofile_id' => !empty($post['shipping_profile']) ? $post['shipping_profile'] : $defaultShippingProfileId,
+                    'shippro_shipprofile_id' => $shipProfId,
                     'shippro_product_id' => $recordId,
                     'shippro_user_id' => $post['product_seller_id'],
                 );
+
                 $spObj = new ShippingProfileProduct();
                 if (!$spObj->addProduct($shipProProdData)) {
                     $db->rollbackTransaction();
                     LibHelper::exitWithError($spObj->getError(), true);
                 }
-                $sellerShippingProfile = true;
             }
 
-            $defaultShippingProfileId = ShippingProfile::getDefaultProfileId(0);
             $shipProProdData = array(
-                'shippro_shipprofile_id' => !empty($post['shipping_profile']) && false == $sellerShippingProfile ? $post['shipping_profile'] : $defaultShippingProfileId,
+                'shippro_shipprofile_id' => ShippingProfile::getDefaultProfileId(0),
                 'shippro_product_id' => $recordId,
                 'shippro_user_id' => 0,
             );
+
             $spObj = new ShippingProfileProduct();
             if (!$spObj->addProduct($shipProProdData)) {
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($spObj->getError(), true);
+            }
+        }
+
+        if ($isNewProduct) {
+            $data = array('psbs_product_id' => $recordId, 'psbs_user_id' => 0);
+            if (!$db->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {
+                $db->rollbackTransaction();
+                Message::addErrorMessage($db->getError());
+                FatUtility::dieWithError(Message::getHtml());
             }
         }
 
@@ -936,7 +949,8 @@ class ProductsController extends SellerBaseController
         $shippingObj = new Shipping($this->userParentId);
         $profileFld = $frm->getField('shipping_profile');
         if (null != $profileFld) {
-            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !Shop::getAttributesByUserId($this->userParentId, 'shop_use_manual_shipping_rates'))) {
+            $shopInfo = Shop::getAttributesByUserId($this->userParentId, array('shop_ship_by_me', 'shop_use_manual_shipping_rates'), false);
+            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates'] && !FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) || (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'])) {
                 $frm->removeField($profileFld);
             } else {
                 $profileFld->options = ShippingProfile::getProfileArr($langId, $this->userParentId, true, true);
@@ -953,14 +967,14 @@ class ProductsController extends SellerBaseController
 
             if ($shipBySeller && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $fulfillmentType = Shop::getAttributesByUserId($this->userParentId, 'shop_fulfillment_type');
+                $shopDetails = Shop::getAttributesByUserId($this->userParentId, null, false);
+                $address = new Address(0, $langId);
+                $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
+                $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
             } else {
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
 
-            $shopDetails = Shop::getAttributesByUserId($this->userParentId, null, false);
-            $address = new Address(0, $langId);
-            $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
-            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
 
             $productFulfillmentType = $frm->getField('product_fulfillment_type');
             $productFulfillmentType->options = Shipping::getFulFillmentArr($langId, $fulfillmentType);

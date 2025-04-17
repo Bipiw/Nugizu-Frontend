@@ -35,6 +35,11 @@
         align-items: flex-start;
         position: relative;
 
+        .shop-name {
+            color: $txt-gray;
+            font-size: 0.8rem;
+        }
+
         .title {
             color: $txt-body;
             font-weight: $font-weight-normal;
@@ -46,7 +51,7 @@
         }
 
         .products-price {
-            margin-bottom: 1rem;
+            // margin-bottom: 1rem;
         }
 
         .options {

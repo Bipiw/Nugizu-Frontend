@@ -1,4 +1,4 @@
-<?php
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['shops']) && count($collection['shops'])) { ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -19,4 +19,3 @@ if (isset($collection['shops']) && count($collection['shops'])) { ?>
         </div>
     </section>
 <?php }
-/* ] */

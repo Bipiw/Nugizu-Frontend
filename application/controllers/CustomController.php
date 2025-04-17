@@ -685,7 +685,7 @@ class CustomController extends MyAppController
         $frm->addEmailField(Labels::getLabel('FRM_YOUR_EMAIL', $this->siteLangId), 'email', '');
 
         $frm->addHiddenField('', 'phone_dcode');
-        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_YOUR_PHONE', $this->siteLangId), 'phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_YOUR_PHONE', $this->siteLangId), 'phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $fld_phn->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $fld_phn->requirements()->setCustomErrorMessage(Labels::getLabel('ERR_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
 

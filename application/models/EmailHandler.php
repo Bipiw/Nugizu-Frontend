@@ -225,8 +225,12 @@ class EmailHandler extends FatModel
         if (isset($d['user_is_affiliate']) && $d['user_is_affiliate']) {
             $tpl = 'new_affiliate_registration_admin';
         }
-
-        $userType = !empty($d['user_type']) ? User::getUserTypesArr($langId)[$d['user_type']] : '';
+        $userType = $d['user_type'] ?? '';
+        if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
+            $userType = Labels::getLabel('LBL_DELIVERY_STAFF', $langId);
+        } else {
+            $userType = User::getUserTypesArr($langId)[$userType] ?? '';
+        }
         $vars = array(
             '{name}' => $d['user_name'],
             '{email}' => $d['user_email'],
@@ -327,8 +331,8 @@ class EmailHandler extends FatModel
                 ->send();
         }
 
-        $sendSms = $this->sendSms($tpl, ValidateElement::formatDialCode($d['user_phone_dcode']) . $d['user_phone'], $vars, $langId);
-        if (false === $sendEmail && false === $sendSms) {
+        $this->sendSms($tpl, ValidateElement::formatDialCode($d['user_phone_dcode']) . $d['user_phone'], $vars, $langId);
+        if (false === $sendEmail) {
             return false;
         }
         return true;
@@ -339,6 +343,8 @@ class EmailHandler extends FatModel
         $tpl = 'admin_new_user_creation_email';
 
         $vars = array(
+            '{name}' => $d['user_name'],
+            '{username}' => $d['user_name'],
             '{user_full_name}' => $d['user_name'],
             '{user_email}' => $d['user_email'],
             '{reset_url}' => $d['link'],
@@ -920,7 +926,7 @@ class EmailHandler extends FatModel
         $userInfo = $userObj->getUserInfo(array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone'), true, false);
         // $payementStatusArr = Orders::getOrderPaymentStatusArr($langId);
 
-        if ($orderDetail) {
+        if ($orderDetail && !empty($userInfo)) {
             $arrReplacements = array(
                 '{user_full_name}' => trim($userInfo['user_name']),
                 '{invoice_number}' => $orderDetail['order_number'],
@@ -1086,7 +1092,7 @@ class EmailHandler extends FatModel
                     '{vendor_name}' => trim($val['op_shop_owner_name']),
                     '{order_items_table_format}' => $orderItemsTableFormatHtml,
                     '{order_shipping_information}' => '',
-                    '{order_user_email}' => $userInfo['credential_email'],
+                    '{order_user_email}' => $userInfo['credential_email'] ?? $userInfo['user_name'],
                     '{order_id}' => $orderDetail['order_number'],
                 );
 
@@ -3137,7 +3143,7 @@ class EmailHandler extends FatModel
                 ->setVariables($vars)
                 ->send();
         }
-
+        $sendSms = false;
         if (!empty($userInfo['user_phone'])) {
             $phone = !empty($userInfo['user_phone']) ? ValidateElement::formatDialCode($userInfo['user_phone_dcode']) . $userInfo['user_phone'] : '';
             $sendSms = $this->sendSms($tpl, $phone, $vars, $langId);
@@ -3418,6 +3424,89 @@ class EmailHandler extends FatModel
             $this->sendSms('NEW_RFQ_ASSIGNED', ValidateElement::formatDialCode($data['user_phone_dcode']) . $data['user_phone'], $vars, $langId);
         }
 
+        return true;
+    }
+
+    public function sendNewOrderAssignedNotification($langId, $data)
+    {
+        $tpl = 'NEW_ORDER_ASSIGNED';
+        $userObj = new User($data["current_optsu_user_id"]);
+        $userInfo = $userObj->getUserInfo(array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone'), true, false);
+
+        $vars = array(
+            '{delivery_user_name}' => $userInfo['user_name'],
+            '{order_number}' => $data['order_number']
+        );
+
+        if (!empty($userInfo['credential_email'])) {
+            if (!(new FatMailer($langId, $tpl))
+                ->setTo($userInfo['credential_email'])
+                ->setVariables($vars)
+                ->send()) {
+                return false;
+            }
+        }
+
+        if (!empty($userInfo['user_phone']) && !empty($userInfo['user_phone_dcode'])) {
+            $this->sendSms($tpl, ValidateElement::formatDialCode($userInfo['user_phone_dcode']) . $userInfo['user_phone'], $vars, $langId);
+        }
+
+        // send notification to delivery staff
+        $notificationObj = new Notifications();
+        $appNotification = CommonHelper::replaceStringData(Labels::getLabel('MSG_NEW_ORDER_({ORDER-NUMBER})_HAS_BEEN_ASSIGNED', $langId), ['{ORDER-NUMBER}' => $data['order_number']]);
+        $customData = array(
+            'invoiceNumber' => $data["op_invoice_number"],
+            'orderId' => $data["op_order_id"]
+        );
+
+        $notificationDataArr = array(
+            'unotification_user_id' => $data["current_optsu_user_id"],
+            'unotification_body' => $appNotification,
+            'unotification_type' => 'NEW_ORDER_ASSIGNED',
+            'unotification_data' => json_encode($customData),
+            'customData' => $customData,
+        );
+        $notificationObj->addNotification($notificationDataArr);
+
+        /* [send email, sms and notification to earlier assigned delivery user */
+        if(!empty($data['optsu_user_id']) && $data['optsu_user_id'] != $data['current_optsu_user_id']) {
+            $tpl = 'ORDER_REASSIGNED';
+            $userObj = new User($data["optsu_user_id"]);
+            $oldUserInfo = $userObj->getUserInfo(array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone'), true, false);
+            $vars = array(
+                '{delivery_user_name}' => $oldUserInfo['user_name'],
+                '{order_number}' => $data['order_number']
+            );
+            if (!empty($oldUserInfo['credential_email'])) {
+                if (!(new FatMailer($langId, $tpl))
+                    ->setTo($oldUserInfo['credential_email'])
+                    ->setVariables($vars)
+                    ->send()) {
+                    return false;
+                }
+            }
+
+            if (!empty($oldUserInfo['user_phone']) && !empty($oldUserInfo['user_phone_dcode'])) {
+                $this->sendSms($tpl, ValidateElement::formatDialCode($oldUserInfo['user_phone_dcode']) . $oldUserInfo['user_phone'], $vars, $langId);
+            }
+
+            $notificationObj = new Notifications();
+            $appNotification = CommonHelper::replaceStringData(Labels::getLabel('MSG_ORDER_({ORDER-NUMBER})_REASSIGNED_TO_ANOTHER_DELIVERY_PARTNER', $langId), ['{ORDER-NUMBER}' => $data['order_number']]);
+            $customData = array(
+                'invoiceNumber' => $data["op_invoice_number"],
+                'orderId' => $data["op_order_id"]
+            );
+
+            $notificationDataArr = array(
+                'unotification_user_id' => $data["optsu_user_id"],
+                'unotification_body' => $appNotification,
+                'unotification_type' => 'ORDER_REASSIGNED',
+                'unotification_data' => json_encode($customData),
+                'customData' => $customData,
+            );
+            $notificationObj->addNotification($notificationDataArr);
+        }
+        /* ] */
         return true;
     }
 

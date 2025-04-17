@@ -830,3 +830,28 @@ mark,
     font-weight: 600;
   }
 }
+
+
+//AI
+
+.sparkle {
+  @include bg-brand;
+  border-radius: 50px !important;
+  gap: 6px;
+  @include shine;
+
+  &:is(:hover, :focus, :active) {
+    @include bg-brand;
+  }
+
+  &:active {
+    transform: scale(1);
+  }
+
+  &-svg {
+    fill: currentColor;
+  }
+
+  &-txt {}
+
+}

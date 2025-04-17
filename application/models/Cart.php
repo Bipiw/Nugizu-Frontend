@@ -9,6 +9,7 @@ class Cart extends FatModel
     private $shippingService;
     private $cartCache;
     private $valdateCheckoutType;
+    private bool $validateDeliveryType = true;
     private $fulfilmentType = 0;
     private $includeTax = true;
     private $pageType = 0;
@@ -424,11 +425,17 @@ class Cart extends FatModel
                     $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                 }
 
-                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && !in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
-                    unset($this->basketProducts[$key]);
-                    continue;
+                if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
+                    if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        if (SellerProduct::getDeliveryType($sellerProductRow) == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                            unset($this->basketProducts[$key]);
+                            continue;
+                        }
+                    } else if ($sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType) {
+                        unset($this->basketProducts[$key]);
+                        continue;
+                    }
                 }
-
                 $this->basketProducts[$key] = [
                     'shipping_cost' => 0,
                     'opshipping_rate_id' => 0,
@@ -481,6 +488,11 @@ class Cart extends FatModel
                             $this->hasPhysicalProduct = true;
                         }
                     }
+                }
+
+                $sellerProductRow['is_valid_for_checkout'] = in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]);
+                if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
+                    $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                 }
 
                 $this->basketProducts[$key] = $sellerProductRow;
@@ -615,10 +627,43 @@ class Cart extends FatModel
                         $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
                     }
 
-                    if ($this->valdateCheckoutType && isset($fulfilmentType) && $fulfilmentType > 0 && $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType && !in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]) && $checkFulfilmentType) {
+                    if (
+                        $this->valdateCheckoutType &&
+                        isset($fulfilmentType) &&
+                        $fulfilmentType > 0 &&
+                        $sellerProductRow['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP &&
+                        $sellerProductRow['selprod_fulfillment_type'] != $fulfilmentType &&
+                        Shipping::FULFILMENT_INSTANT_DELIVERY != $fulfilmentType &&
+                        $sellerProductRow['product_type'] == Product::PRODUCT_TYPE_PHYSICAL &&
+                        $checkFulfilmentType
+                    ) {
                         unset($this->products[$key]);
                         continue;
                     }
+
+                    $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
+                    if (
+                        Shipping::FULFILMENT_SHIP == $fulfilmentType &&
+                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType &&
+                        $this->validateDeliveryType
+                    ) {
+                        unset($this->products[$key]);
+                        continue;
+                    }
+
+                    if (
+                        Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
+                        (
+                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
+                            $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
+                        ) &&
+                        $this->validateDeliveryType &&
+                        Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']
+                    ) {
+                        unset($this->products[$key]);
+                        continue;
+                    }
+
 
                     $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
                     $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
@@ -662,6 +707,11 @@ class Cart extends FatModel
                                 $this->hasPhysicalProduct = true;
                             }
                         }
+                    }
+
+                    $sellerProductRow['is_valid_for_checkout'] = in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]);
+                    if (Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
+                        $sellerProductRow['is_valid_for_checkout'] = Product::isValidForCheckout($this->getCartCheckoutType(), $sellerProductRow['shop_id'], self::getCartShippingAddress());
                     }
 
                     $this->products[$key] = $sellerProductRow;
@@ -827,7 +877,6 @@ class Cart extends FatModel
     public function getSellerProductsData($cartData, $siteLangId, $loggedUserId = 0)
     {
         $selProdIds = array_keys($cartData);
-
         $prodSrch = new ProductSearch($siteLangId);
         $prodSrch->setDefinedCriteria(0, 0, ['selProdIds' => $selProdIds, 'doNotJoinSellers' => true]);
         $prodSrch->joinShops(0, true, true, 0, true);
@@ -883,8 +932,17 @@ class Cart extends FatModel
             'selprod_track_inventory',
             'selprod_cart_type',
             'shop_rfq_enabled',
+            'selprod_instant_delivery',
+            'shop_instant_delivery',
+            'shop_ship_by_me',
             'selprod_hide_price'
         ));
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $prodSrch->addFld('psbs_user_id  as psbs_user_id');
+        } else {
+            $prodSrch->addFld('case when product_seller_id=0 then IFNULL(psbs_user_id,0)   else product_seller_id end  as psbs_user_id');
+        }
+
 
         if ($siteLangId) {
             $prodSrch->joinBrands();
@@ -956,8 +1014,12 @@ class Cart extends FatModel
                     $shippingCost = ROUND(($shippingDurationRow['mshipapi_cost']), 2);
                 }
 
-                $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id']);
+                $fulfilmentType = $this->fulfilmentType;
+                if (isset($this->SYSTEM_ARR['shopping_cart']['checkout_type'])) {
+                    $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
+                }
 
+                $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id'], $fulfilmentType);
                 if (!$isProductShippedBySeller) {
                     $shipFromCountryId = FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 0);
                     $shipFromStateId = FatApp::getConfig('CONF_STATE', FatUtility::VAR_INT, 0);
@@ -1040,7 +1102,7 @@ class Cart extends FatModel
 
             if (FatApp::getConfig('CONF_TAX_AFTER_DISOCUNT', FatUtility::VAR_INT, 0) && FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
                 if (!empty($this->discounts) && isset($this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']])) {
-                    $discountedPrice = $this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']]/$quantity;
+                    $discountedPrice = $this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']] / $quantity;
                     $taxableProdPrice = $taxableProdPrice - $discountedPrice;
                 }
             }
@@ -1096,28 +1158,61 @@ class Cart extends FatModel
                 $sellerProductRows[$key]['options'] = SellerProduct::getSellerProductOptions($sellerProductRow['selprod_id'], false);
             }
 
-            $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id']);
+            $fulfilmentType = $this->fulfilmentType;
+            if (isset($this->SYSTEM_ARR['shopping_cart']['checkout_type'])) {
+                $fulfilmentType =  $this->SYSTEM_ARR['shopping_cart']['checkout_type'];
+            }
+
+            $isProductShippedBySeller = Product::isProductShippedBySeller($sellerProductRow['product_id'], $sellerProductRow['product_seller_id'], $sellerProductRow['selprod_user_id'], $fulfilmentType);
             $sellerProductRows[$key]['isProductShippedBySeller'] = $isProductShippedBySeller;
 
-            $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
+            $sellerProductRows[$key]['selprod_fulfillment_type'] = $sellerProductRow['selprod_fulfillment_type'];
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($siteLangId, $sellerProductRow['product_id'], $isProductShippedBySeller, $sellerProductRow['selprod_user_id']);
+            $fulFillmentArr = Shipping::getFulFillmentArr($siteLangId, $fulfillmentType);
+            if (!array_key_exists($sellerProductRow['selprod_fulfillment_type'], $fulFillmentArr)) {
+                $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
+            }
+
+            $instantDeliveryType = $sellerProductRow['selprod_instant_delivery'];
+            if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($siteLangId, $sellerProductRow['shop_ship_by_me'], $sellerProductRow['shop_instant_delivery']);
+                if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                    $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+                    if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                        $instantDeliveryType = array_key_first($deliveryTypeArr);
+                    }
+                }
+            }
+            /* $fulfillmentType = $sellerProductRow['selprod_fulfillment_type'];
+            $instantDeliveryType = $sellerProductRow['selprod_instant_delivery'];
+
+            if (0 < $sellerProductRow['shop_ship_by_me'] && $sellerProductRow['shop_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+                $instantDeliveryType = $sellerProductRow['shop_instant_delivery'];
+            }
 
             if (true == $isProductShippedBySeller) {
-                if ($sellerProductRow['shop_fulfillment_type'] != Shipping::FULFILMENT_ALL) {
+                if ($sellerProductRow['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $sellerProductRow['shop_fulfillment_type'];
                     $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             } else {
                 $fulfillmentType = isset($sellerProductRow['product_fulfillment_type']) ? $sellerProductRow['product_fulfillment_type'] : Shipping::FULFILMENT_SHIP;
                 $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
-                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_ALL) {
+                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
                     $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             }
-
+            */
             if (in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
-                $fulfillmentType = Shipping::FULFILMENT_ALL;
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
+
+            if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                $instantDeliveryType = SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
+            }
+
+            $sellerProductRows[$key]['selprod_instant_delivery'] = $instantDeliveryType;
             $sellerProductRows[$key]['fulfillment_type'] = $fulfillmentType;
             $sellerProductRows[$key]['quantity'] = $quantity;
         }
@@ -1131,7 +1226,7 @@ class Cart extends FatModel
         }
 
         $selProdData = SellerProduct::getAttributesById($selProdId, ['selprod_cart_type', 'selprod_user_id']);
-        if(!empty($selProdData)){
+        if (!empty($selProdData)) {
             $shopRfqEnabled = Shop::getAttributesByUserId($selProdData['selprod_user_id'], 'shop_rfq_enabled');
             if (RequestForQuote::isCartTypeRfqOnly($shopRfqEnabled, $selProdData['selprod_cart_type']) && isset($this->SYSTEM_ARR['rfqOnlyCount'])) {
                 $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;
@@ -1503,6 +1598,8 @@ class Cart extends FatModel
         $roundingOff = 0;
         $originalTotalPrice = 0;
         $selProdTotalPrice = 0;
+        $hasInstantShipProduct = 0;
+
         $productSelectedShippingMethodsArr = $this->getProductShippingMethod();
         if (is_array($products) && count($products)) {
             foreach ($products as $product) {
@@ -1530,9 +1627,13 @@ class Cart extends FatModel
                 $isProductShippedBySeller = Product::isProductShippedBySeller($product['product_id'], $product['product_seller_id'], $product['selprod_user_id']);
 
                 $shippingCost = 0;
+
                 if (!empty($productSelectedShippingMethodsArr['product']) && isset($productSelectedShippingMethodsArr['product'][$product['selprod_id']])) {
                     $shippingDurationRow = $productSelectedShippingMethodsArr['product'][$product['selprod_id']];
                     $shippingCost = ROUND(($shippingDurationRow['mshipapi_cost']), 2);
+                    if (isset($shippingDurationRow['mshipapi_condition_type']) && ($shippingDurationRow['mshipapi_condition_type'] == ShippingRate::CONDITION_TYPE_DISTANCE)) {
+                        $hasInstantShipProduct =  true;
+                    }
                 }
 
                 $taxObj = new Tax();
@@ -1625,6 +1726,7 @@ class Cart extends FatModel
             'taxOptions' => $taxOptions,
             'prodTaxOptions' => $prodTaxOptions,
             'roundingOff' => $roundingOff,
+            'hasInstantShipProduct' => $hasInstantShipProduct,
             'totalSaving' => ($selProdTotalPrice - $originalTotalPrice) /* special price */ + $cartVolumeDiscount + ($cartDiscounts['coupon_discount_total'] ?? 0),
         );
         return $cartSummary;
@@ -2177,9 +2279,13 @@ class Cart extends FatModel
         $this->selectedShippingService = $selectedShippingService; /* Selected Shipping Service */
     }
 
-    public function getShippingRates()
+    public function getShippingRates($fulFillmentType = Shipping::FULFILMENT_SHIP)
     {
-        $shippingOptions = $this->getShippingOptions();
+        if ($fulFillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $shippingOptions = $this->getInstantShippingOptions();
+        } else {
+            $shippingOptions = $this->getShippingOptions();
+        }
         if (false == $shippingOptions) {
             return false;
         }
@@ -2188,20 +2294,44 @@ class Cart extends FatModel
         $shippingRates = [];
         foreach ($shippedByArr as $shippedBy) {
             foreach ($shippingOptions[$shippedBy] as $level => $levelItems) {
-                $rates = isset($levelItems['rates']) ? $levelItems['rates'] : [];
-                if (count($rates) <= 0) {
-                    continue;
-                }
-                if ($level != Shipping::LEVEL_PRODUCT) {
-                    $name = current($rates)['code'];
-                    $shippingRates[$name] =  $rates;
-                } else if (isset($levelItems['products'])) {
-                    foreach ($levelItems['products'] as $product) {
-                        if (!array_key_exists($product['selprod_id'], $rates) || count($rates[$product['selprod_id']]) <= 0) {
+
+                if ($level == Shipping::LEVEL_SHOP) {
+                    foreach ($levelItems as $itemShopId => $items) {
+                        $rates = isset($items['rates']) ? $items['rates'] : [];
+                        if (count($rates) <= 0) {
                             continue;
                         }
-                        $name = current($rates[$product['selprod_id']])['code'];
-                        $shippingRates[$name] =  $rates[$product['selprod_id']];
+
+                        if ($level != Shipping::LEVEL_PRODUCT) {
+                            $name = current($rates)['code'];
+                            $shippingRates[$name] =  $rates;
+                        } else if (isset($items['products'])) {
+                            foreach ($items['products'] as $product) {
+                                if (!array_key_exists($product['selprod_id'], $rates) || count($rates[$product['selprod_id']]) <= 0) {
+                                    continue;
+                                }
+                                $name = current($rates[$product['selprod_id']])['code'];
+                                $shippingRates[$name] =  $rates[$product['selprod_id']];
+                            }
+                        }
+                    }
+                } else {
+                    $rates = isset($levelItems['rates']) ? $levelItems['rates'] : [];
+                    if (count($rates) <= 0) {
+                        continue;
+                    }
+
+                    if ($level != Shipping::LEVEL_PRODUCT) {
+                        $name = current($rates)['code'];
+                        $shippingRates[$name] =  $rates;
+                    } else if (isset($levelItems['products'])) {
+                        foreach ($levelItems['products'] as $product) {
+                            if (!array_key_exists($product['selprod_id'], $rates) || count($rates[$product['selprod_id']]) <= 0) {
+                                continue;
+                            }
+                            $name = current($rates[$product['selprod_id']])['code'];
+                            $shippingRates[$name] =  $rates[$product['selprod_id']];
+                        }
                     }
                 }
             }
@@ -2263,9 +2393,12 @@ class Cart extends FatModel
         $digitalSelProdIdArr = [];
         $productInfo = [];
         $cartProducts = $this->getBasketProducts($this->cart_lang_id);
-
         foreach ($cartProducts as $val) {
-            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_ALL && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
+            if (!isset($_SESSION['offer_checkout']) && $val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                continue;
+            }
+
+            if (0 < $val['is_physical_product'] && isset($this->SYSTEM_ARR['shopping_cart']['checkout_type']) && $val['selprod_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP && $val['selprod_fulfillment_type'] != $this->SYSTEM_ARR['shopping_cart']['checkout_type']) {
                 continue;
             }
 
@@ -2297,6 +2430,51 @@ class Cart extends FatModel
                 $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['rates'][$selProdId] = [];
             }
         }
+        return $shippedByArr;
+    }
+
+    public function getInstantShippingOptions()
+    {
+        $shippedByArr = [];
+        $digitalSelProdIdArr = $physicalSelProdIdArr = [];
+        $productInfo = [];
+        $this->setCartCheckoutType(Shipping::FULFILMENT_INSTANT_DELIVERY);
+        $cartProducts =  $this->getProducts($this->cart_lang_id);
+        foreach ($cartProducts as $val) {
+            if (Product::PRODUCT_TYPE_PHYSICAL == $val['product_type'] && $val['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                continue;
+            }
+
+            $productInfo[$val['selprod_id']] = $val;
+            if (0 < $val['is_physical_product']) {
+                $physicalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            } else {
+                $digitalSelProdIdArr[$val['selprod_id']] = $val['selprod_id'];
+            }
+        }
+
+        if (!empty($physicalSelProdIdArr)) {
+            $address = new Address($this->getCartShippingAddress(), $this->cart_lang_id);
+            $shippingAddressDetail =  $address->getData(Address::TYPE_USER, $this->cart_user_id);
+            $shipping = new Shipping($this->cart_lang_id);
+
+            if (is_array($this->selectedShippingService) && 0 < count($this->selectedShippingService)) {
+                $shipping->setSelectedShipping($this->selectedShippingService);
+            }
+
+            $response =  $shipping->calculateInstantCharges($physicalSelProdIdArr, $shippingAddressDetail, $productInfo);
+            $shippedByArr = $response['data'];
+        }
+
+        /*Include digital products */
+        if (!empty($digitalSelProdIdArr)) {
+            foreach ($digitalSelProdIdArr as $selProdId) {
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['digital_products'][$selProdId] = $productInfo[$selProdId];
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['shipping_options'][$selProdId] = [];
+                $shippedByArr[$productInfo[$selProdId]['shop_id']][Shipping::LEVEL_PRODUCT]['rates'][$selProdId] = [];
+            }
+        }
+
         return $shippedByArr;
     }
 
@@ -2354,34 +2532,31 @@ class Cart extends FatModel
         $this->cartCache = false;
     }
 
-    public function removePickupOnlyProducts()
+    public function removeNotAvailableProducts($currentFulfillmentType)
     {
-        $cartProducts = $this->getProducts($this->cart_lang_id, false);
-        foreach ($cartProducts as $cartKey => $product) {
-            if ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
-                continue;
-            }
-
-            if (RequestForQuote::isCartTypeRfqOnly($product['shop_rfq_enabled'], $product['selprod_cart_type']) && isset($this->SYSTEM_ARR['rfqOnlyCount'])) {
-                $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;
-            }
-
-            unset($this->SYSTEM_ARR['cart'][$cartKey]);
-            $this->updateTempStockHold($product['selprod_id'], 0, 0);
-            if (is_numeric($this->cart_user_id) && $this->cart_user_id > 0) {
-                AbandonedCart::saveAbandonedCart($this->cart_user_id, $product['selprod_id'], $product['quantity'], AbandonedCart::ACTION_DELETED);
-            }
-        }
-        $this->updateUserCart();
-        return true;
-    }
-
-    public function removeShippedOnlyProducts()
-    {
+        $this->unsetCartCheckoutType();
         $this->invalidateCheckoutType();
         $cartProducts = $this->getProducts($this->cart_lang_id, false);
         foreach ($cartProducts as $cartKey => $product) {
-            if ($product['fulfillment_type'] != Shipping::FULFILMENT_SHIP) {
+            $deliveryType = SellerProduct::getDeliveryType($product);
+            if (Shipping::FULFILMENT_INSTANT_DELIVERY == $currentFulfillmentType) {
+                if (
+                    Shipping::FULFILMENT_PICKUP != $product['fulfillment_type'] &&
+                    (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType ||
+                        SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $deliveryType
+                    )
+                ) {
+                    continue;
+                }
+            } else if (Shipping::FULFILMENT_SHIP == $currentFulfillmentType) {
+                if (
+                    Shipping::FULFILMENT_SHIP == $product['fulfillment_type'] &&
+                    SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType
+                ) {
+
+                    continue;
+                }
+            } else if ($product['fulfillment_type'] == $currentFulfillmentType) {
                 continue;
             }
 
@@ -2468,6 +2643,11 @@ class Cart extends FatModel
         $this->valdateCheckoutType = false;
     }
 
+    public function validateDeliveryType(bool $flag = true)
+    {
+        $this->validateDeliveryType = $flag;
+    }
+
     public function excludeTax()
     {
         $this->includeTax = false;
@@ -2483,6 +2663,29 @@ class Cart extends FatModel
         $key = static::CART_KEY_PREFIX_PRODUCT . $selprod_id;
         $key = base64_encode(json_encode($key));
         return $this->SYSTEM_ARR['cart'][$key] ?? 0;
+    }
+
+    public function setPreferredDeliverySlots($arr, $selProdId = 0)
+    {
+        if (0 < $selProdId) {
+            $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'][$selProdId] = $arr[$selProdId];
+        } else {
+            $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] = $arr;
+        }
+        $this->updateUserCart();
+        return true;
+    }
+
+    public function getPreferredDeliverySlots()
+    {
+        return isset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']) ? $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] : array();
+    }
+
+    public function removePreferredDeliverySlots()
+    {
+        unset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']);
+        $this->updateUserCart();
+        return true;
     }
 
     public function excludeOfferCheckoutItems()

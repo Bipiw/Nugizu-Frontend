@@ -36,3 +36,16 @@
   background-color: #f6f5f4;
   color: #000;
 }
+
+.bg-dots {
+  --black: #0b1012;
+  --accent-transparent: #8ac0ff44;
+  --dot-size: 1px;
+  --offset: 20px;
+  --gap-size: 20px;
+  background-image: linear-gradient(var(--black) 60%, transparent 100%), radial-gradient(var(--accent-transparent) var(--dot-size), transparent var(--dot-size)), radial-gradient(var(--accent-transparent) var(--dot-size), transparent var(--dot-size));
+  background-position: 0 0, 0 0, var(--offset) var(--offset);
+  background-size: 100% 100%, var(--gap-size) var(--gap-size), var(--gap-size) var(--gap-size);
+  background-color: var(--black);
+
+}

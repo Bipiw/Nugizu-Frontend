@@ -1,0 +1,31 @@
+.stats-number {
+  ul {
+    display: flex;
+    grid-gap: 2rem;
+
+    li {
+      flex: 1;
+      // border-top: $border;
+      //border-color: lighten($border-color, 05);
+      display: flex;
+      justify-content: space-between;
+      flex-direction: column;
+      padding: 0.5rem 0;
+
+      &:nth-child(2) {
+        text-align: #{$end-direction};
+      }
+    }
+  }
+
+  .total {
+    font-size: 0.8rem;
+    color: $txt-gray;
+  }
+
+  .total-numbers {
+    color: $txt-body;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}

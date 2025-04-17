@@ -99,11 +99,11 @@ foreach ($arrListing as $sn => $row) {
                                     </svg>';
                             $title = Labels::getLabel('LBL_VIEW', $siteLangId);
                         }
-                        $li = $ul->appendElement("li");
-                        $li->appendElement('a', array('href' => $href, 'title' => $title), $icon, true);
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement('a', array('class' => 'actions-link', 'href' => $href, 'title' => $title), $icon, true);
                         if ($row[Badge::DB_TBL_PREFIX . 'required_approval'] == Badge::APPROVAL_OPEN) {
-                            $li = $ul->appendElement("li");
-                            $li->appendElement('a', array('href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_DELETE', $siteLangId), "onclick" => "unlink(event, " . $row[BadgeLinkCondition::DB_TBL_PREFIX . 'id'] . ")"), '<svg class="svg" width="18" height="18">
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                            $li->appendElement('a', array('class' => 'actions-link', 'href' => 'javascript:void(0)', 'title' => Labels::getLabel('LBL_DELETE', $siteLangId), "onclick" => "unlink(event, " . $row[BadgeLinkCondition::DB_TBL_PREFIX . 'id'] . ")"), '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                             </use>
@@ -111,7 +111,7 @@ foreach ($arrListing as $sn => $row) {
                         }
                     } else if (in_array($row['blinkcond_condition_type'], BadgeLinkCondition::SHOP_BADGES_COND_TYPES)) {
                         $lbl = Labels::getLabel('LBL_N/A', $siteLangId);
-                        $class = 'label-danger';
+                        $class = 'badge-danger';
                         if (in_array($row['blinkcond_id'], $autoSatisfiedBadgesArr)) {
                             $lbl = Labels::getLabel('LBL_TRUE', $siteLangId);
                             $class = 'badge-success';
@@ -128,8 +128,8 @@ foreach ($arrListing as $sn => $row) {
                                     </use>
                                 </svg>';
                         $title = Labels::getLabel('LBL_VIEW', $siteLangId);
-                        $li = $ul->appendElement("li");
-                        $li->appendElement('a', array('href' => $href, 'title' => $title), $icon, true);
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement('a', array('class' => 'actions-link', 'href' => $href, 'title' => $title), $icon, true);
                     }
                 } else {
                     $td->appendElement('plaintext', [], Labels::getLabel('LBL_N/A', $siteLangId), true);

@@ -17,20 +17,26 @@ if (!empty($bannerSlogan)) {
 
 ?>
 
-<div id="body" class="body">
+<div id="body" class="main">
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
                 <div class="seller-slogan">
                     <div class="seller-slogan-txt">
                         <?php if (isset($bannerSlogan['epage_label'])) { ?>
-                            <h3><?php echo $bannerSlogan['epage_label']; ?></h3>
+                            <h3>
+                                <?php echo $bannerSlogan['epage_label']; ?>
+                            </h3>
                         <?php } ?>
-                        <p><?php echo $pageContent; ?></p>
+                        <p>
+                            <?php echo $pageContent; ?>
+                        </p>
                     </div>
                 </div>
                 <div class="seller-register-form">
-                    <h2><?php echo Labels::getLabel('LBL_Affiliate_Registration', $siteLangId); ?></h2>
+                    <h2>
+                        <?php echo Labels::getLabel('LBL_Affiliate_Registration', $siteLangId); ?>
+                    </h2>
                     <div id="register-form-div"></div>
                 </div>
             </div>
@@ -38,7 +44,7 @@ if (!empty($bannerSlogan)) {
     </div>
 </div>
 <script>
-    $("document").ready(function() {
+    $("document").ready(function () {
         callAffilitiateRegisterStep(<?php echo $affiliate_register_step_number; ?>);
     });
 </script>

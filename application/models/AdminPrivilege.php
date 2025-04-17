@@ -136,6 +136,7 @@ class AdminPrivilege
     public const SECTION_REQUEST_FOR_QUOTE = 128;
     public const SECTION_RFQ_OFFERS = 129;
     public const SECTION_APP_RELEASE = 130;
+    public const SECTION_DELIVERY_SLOTS = 131;
 
     public const PRIVILEGE_NONE = 0;
     public const PRIVILEGE_READ = 1;
@@ -306,6 +307,7 @@ class AdminPrivilege
                 static::SECTION_PAGES_LANGUAGE_DATA => Labels::getLabel('NAV_PAGES_LANGUAGE_DATA_SETTINGS', $langId),
                 static::SECTION_GETTING_STARTED => Labels::getLabel('NAV_GETTING_STARTED', $langId),
                 static::SECTION_REQUEST_FOR_QUOTE => Labels::getLabel('NAV_REQUEST_FOR_QUOTES', $langId),
+                static::SECTION_DELIVERY_SLOTS => Labels::getLabel('NAV_DELIVERY_REQUEST', $langId),
 
                 /* static::SECTION_Languages => Labels::getLabel('NAV_LANGUAGES',$langId),
                 static::SECTION_Languages => Labels::getLabel('NAV_ORDER_STATUS',$langId), */
@@ -1398,6 +1400,22 @@ class AdminPrivilege
         return $this->checkPermission($adminId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
     }
 
+    public function canViewShippingCompanyUsersFee($adminId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($adminId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canEditShippingCompanyUsersFee($adminId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($adminId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
     public function canViewRewardsOnPurchase($adminId = 0, $returnResult = false)
     {
         return $this->checkPermission($adminId, static::SECTION_REWARDS_ON_PURCHASE, static::PRIVILEGE_READ, $returnResult);
@@ -1608,6 +1626,16 @@ class AdminPrivilege
     public function canEditPickupAddresses($adminId = 0, $returnResult = false)
     {
         return $this->checkPermission($adminId, static::SECTION_PICKUP_ADDRESSES, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
+    public function canViewDeliverySlots($adminId = 0, $returnResult = false)
+    {
+        return $this->checkPermission($adminId, static::SECTION_DELIVERY_SLOTS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canEditDeliverySlots($adminId = 0, $returnResult = false)
+    {
+        return $this->checkPermission($adminId, static::SECTION_DELIVERY_SLOTS, static::PRIVILEGE_WRITE, $returnResult);
     }
 
     public function canViewShippedProducts($adminId = 0, $returnResult = false)

@@ -163,8 +163,9 @@ $(document).on('change', '.downloadTypeJs', function () {
         } else if (0 < $("select.manualShippingJs").length) {
             manualShipping = $("select.manualShippingJs").val();
         }
+
         $.ykmodal(fcom.getLoader());
-        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId) {
+        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId && 1 != instantDeliveryOrder) {
             proceedToShipment(op_id);
         } else {
             fcom.updateWithAjax(fcom.makeUrl(controllerName, 'changeOrderStatus'), data, function (t) {

@@ -173,11 +173,11 @@ $("document").ready(function () {
             address_type = 0;
         }
 
-        $.ykmodal(fcom.getLoader());
+        $.ykmodal(fcom.getLoader(), false, 'modal-dialog-vertical-md');
         var data = "address_id=" + address_id + "&address_type=" + address_type;
         fcom.ajax(fcom.makeUrl("Checkout", "editAddress"), data, function (ans) {
             fcom.removeLoader();
-            $.ykmodal(ans);
+            $.ykmodal(ans, false, 'modal-dialog-vertical-md');
             if ($(".payment-js").hasClass("is-active") == false) {
                 setCheckoutFlow("BILLING");
             }
@@ -302,6 +302,13 @@ $("document").ready(function () {
         $(shippingSummaryDiv).prepend(fcom.getLoader());
         $(financialSummary).prepend(fcom.getLoader(true));
         var data = $("#shipping-summary select").serialize();
+        if (0 < $(".selectedSlotsJs").length) {
+            data += '&' + $(".selectedSlotsJs").serialize();
+        }
+        if (0 < $(".selectedSlotsDateJs").length) {
+            data += '&' + $(".selectedSlotsDateJs").serialize();
+        }
+        
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpShippingMethod"),
             data,
@@ -605,21 +612,9 @@ $("document").ready(function () {
         var addrId = $(".js-slot-addr-" + pickUpBy).attr("data-addr-id");
         var slotId = $("input[name='slot_id[" + pickUpBy + "]']").val();
         var slotDate = $("input[name='slot_date[" + pickUpBy + "]']").val();
-        var data =
-            "pickUpBy=" +
-            pickUpBy +
-            "&recordId=" +
-            recordId +
-            "&addrId=" +
-            addrId +
-            "&slotId=" +
-            slotId +
-            "&slotDate=" +
-            slotDate;
+        var data = "pickUpBy=" + pickUpBy + "&recordId=" + recordId + "&addrId=" + addrId + "&slotId=" + slotId + "&slotDate=" + slotDate;
         fcom.ajax(
-            fcom.makeUrl(
-                "Addresses",
-                "getPickupAddresses",
+            fcom.makeUrl("Addresses", "getPickupAddresses",
                 [],
                 siteConstants.webroot_dashboard
             ),
@@ -628,6 +623,19 @@ $("document").ready(function () {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true, 'modal-dialog-vertical-md');
                 $("input[name='coupon_code']").focus();
+            }
+        );
+    };
+
+    displayDeliverySlots = function (shopId, code) {
+        fcom.displayProcessing();
+        var slotId = $(".js-slot-id" + code).val();
+        var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code;
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "getShopSlots"), data,
+            function (rsp) {
+                $.ykmsg.close();
+                $.ykmodal(rsp, true);
             }
         );
     };

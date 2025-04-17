@@ -4,7 +4,17 @@
 > Android APP release :- 3.-.2
 > System API version : 2.3
 
+## Enhancements:
+    Task-116794 delivery user management.
+    Task-116743 Delivery Slots & Fees Management.    
+    Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
+    Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
+
 ## New Features : 
+    Task-131489- added video upload funcionality in slider.
+    Task-131489- added Youtube video link in advance media for product.    
+    Task-130927- AI integration
+    - WooCommerce plugin to sync product data from WooCommerce.
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
@@ -185,11 +195,84 @@
     - Bug-087658 - <<Branch 1>> The master product requested by any seller appears in the My Product after approval instead of the marketplace products listing
     - Bug-087657 - << Branch 1 >> UI issue on the master product request setup form
     - Bug-087541 - Offer listing page's design should get some enhancements
+    - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
+    - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
+    - Bug-086621 - Order status update form should be refreshed once the order is marked as delivered
+    - Bug-084664 - Add inventory button is not working properly.
+    - Bug-084668 - it shows wrong information text.
+    - Bug-084662 - Offer acceptance flow is not proper in some cases
+    - Bug-084643 - it shows an invalid validation message.
+    - Bug-084638 - It shows unnecessary accept button and if clikced them creates a conflict.
+    - Bug-084644 - platform non registered product's name should not be clickable.
+    - Bug-084640 - Looking for field's options are not proeprly visible in mobile and tablet devices
+    - Bug-084639 - Category field's ui is not proper in global RFQ form
+    - Bug-084742 - All Data should appear in the downloaded RFQ details
+    - Bug-084727 - Email template is not proper in case of global RFQ.
+    - Bug-084726 - RFQ title should not appear as bold and clickable.
+    - Bug-084724 - Calender field's is not properly clickable
+    - Bug-084722 - Admin is able to assign any seller in case if Buyer had selected only one while filling form
+    - Bug-084718 - Favourite option is not coming even if a guest user have added the shop in fav
+    - Bug-084716 - Seller is unable to see that which inventory has been linked with the RFQ.
+    - Bug-084709 - Back button Redirection is not proper from GLobal RFQ offer detail page
+    - Bug-084700 - Attachment acess is not working properly
+    - Bug-084712 - There is no option to remove the atached file in the rfq form
+    - Bug-084775 - Content missing for No data found while searching Brand name.
+    - Bug-084685 - Dropdown suggestions still shows selected seller name.
+    - Bug-084686 - User is still able to activate the disabled field from console. 
+    - Bug-085023 - Global RFQ flow is not working properly
+    - Bug-085117 - Address Label Field Exceeds Character Limit in Shipping Address Form
+    - Bug-085115 - 'Duplicate offer with same quantity' error still appears when admin tries to add an offer for the same seller after deleting the previous offer.
+    - Bug-085113 - The admin can accept the buyer's offer on behalf of the seller when the seller has not linked the product's inventory
+    - Bug-085132 - issue on 'RFQ detail' page of buyer and seller account
+    - Bug-085112 - 'New' button does not appear for the RFQ sent to a particular seller.
+    - Bug-085196 - 'Reject' button should appear to buyer when seller has given the offer while the 'Buyer can negotiate the offer' toggle button is disabled.
+    - Bug-085191 - RFQ >> suggestion >> 'New' button should be replaced with 'Offer' text.
+    - Bug-085186 - RFQ >> Suggestion >> A validation message should be displayed to the seller when they attempt to accept the buyer's counteroffer without linking the inventory
+    - Bug-085183 - 'Accept' button still appears for the seller's offer to the buyer even when seller has accepted the counter offer
+    - Bug-085177 - 'Final Acceptance button does not appear to seller when buyer accepts the offer of seller
+    - Bug-085157 - 'Request for Quote' button is displayed on the bottom of the home page also
+    - Bug-085127 - Global RFQ form, "Invite To" validation workflow
+    - Bug-085820 - RFQ >> The product image and the 'By' field should not appear in emails when a global RFQ request is submitted by the buyer or received by the seller
+    - Bug-085716 - RFQ >> Previous RFQs are also displayed to the recently registered seller
+    - Bug-085657 - Distance-Based Delivery: The buyer can order instant delivery products with the Pickup fulfillment method
+    - Bug-085610 - Distance Based Delivery: Suggestion: The assign staff button should appear disabled if the delivery user is assigned OR change the label to View assigned staff if assigned
+    - Bug-085573 - Distance-Based Delivery: The fulfillment type in Delivery options for the instant delivery of products is incorrect on the product details page
+    - Bug-085581 - Distance-based Delivery: UI issue in the status history section on the order details page at the seller end
+    - Bug-085568 - Distance-based delivery: The admin/seller can add the delivery radius value to zero
+    - Bug-085530 - Distance Base delivery: The product is not available for shipping error occurs on the checkout page for seller-added products
+    - Bug-087847 - Distance base Delivery>> Nothing happens by clicking on the remove icon on the delivery staff registration page
+    - Bug-087845 - <<Distance base Delivery>> Distance unit is not the same on the Settings and shipping profile setup page
+    - Bug-085517 - Distance-based delivery: Issue in the delivery speed field on inventory setup when the ship-by-shop-only setting is off.
+    - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
+    - Bug-088003 - <<Delivery>> Two buy again button used to appear on the order detail page
+    - Bug-087959 - <<Delivery>> DOB calender is not working properly on the delivery staff registeration form
+    - Bug-087987 - <<Delivery>>Shipping profile binding have an issue
+    - Bug-087976 - Multiple issues on the order details page on the seller's end
+    - Bug-087966 - Pickup slots are missing on the order details page
+    - Bug-087973 - Default location is not getting fetched properly on the delivery registeration page and Delivery setting module.
+    - Bug-087970 - Duplicate emails get triggered in case of delivery sign up
+    - Bug-087968 - Sign up as delivery staff not working as required
+    - Bug-088050 - Suggestion: To display the unit value for which the conditions are added on the shipping profile setup page
+    - Bug-088048 - Suggestion: The currency symbol or code is missing with the amount on the delivery settings on admin and seller
+    - Bug-087964 - <<Delivery>> Map address selection is not in sync between admin and delivery staff
+    - Bug-088079 - Image upload is not working on the category and brand setup form
+    - Bug-088071 - <<Delivery>> The delivery speed field is missing on the product setup form
     - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
     - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
+    - Bug-087938 - <<RFQ+DBD>> Custom shipping is not working in case of instant shipping
+    - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
+    - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection
     - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection
     - Bug-088212 - <<RFQ>> link inventory icon does not appear in a condition
     - Bug-088131 - << RFQ Collections >> Extra spacing appears in the category banner on the category collection 2 layout
+    - Bug-087875 - Cart is not properly maintaing itself in case of reorder
+    - Bug-087917 - <<Distance base Delivery>> The error occurs on the payment page when the delivery user tries to add money to the wallet
+    - Bug-087915 - << Distance Base Delivery>> The select current location button is not working on the Delivery settings page on the driver dashboard
+    - Bug-087912 - Digital checkout is not working properly
+    - Bug-088256 - Shipping selection option not coming when user move the save later producty into the cart
+    - Bug-087897 - << Distance Base Delivery>> A fatal error occurs when the buyer tries to place a COD order
+    - Bug-087874 - It creates a invalid duplicate entry in PIckup chekout
+    - Bug-087924 - << Distance base Delivery>> The cancellation age field is missing on the inventory setup form for the service product
     - Bug-088263 - UI issue on the subscription order details page on the admin end.
     - Bug-088262 - The discount coupon appears applied on the order details page even if the seller has not applied any discount on the subscription order.
     - Bug-088170 - << Branch 1>> Deprecation appears on the special price listing page on the seller's end.
@@ -263,3 +346,13 @@
     - Bug-089263 - it shows wrong validation related to Minimum order quantity.
     - Bug-089818 - wrong notification in case of the transaction details sent to admin.
     - Bug-089896 - Lable not maneged properly.
+    - Bug-087864 - delivery slot selection got remove if user updates the quantity.
+
+    -----------------------------------
+    - 085598 - Distance-based Delivery: Seller default order-level shipping profile should get linked with master products when the Ship By Shop Only Setting is enabled.
+    - Bug-091929 - Slots are not appearing in a case.
+    - Bug-091941 - Multiple issues on the checkout page.
+    - Bug-092015 - The tracking number added by the seller is not visible on the order details page on the buyer's end.
+    - Bug-092470 - wrong pickcup details are appearing on the Buyer order receipt.
+    - Bug-092716 - Fulfillment Type Options Not Reflecting Admin Settings on Seller Product Setup Form.
+    - Bug-092731 - It shows duplicate record found while creating a product inventory.

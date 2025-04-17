@@ -30,6 +30,16 @@ if ('' === $returnAgeFld->value || '' === $cancellationAgeFld->value) {
     $hidden = 'hidden';
 }
 
+$deliveryFld = $frmSellerProduct->getField('selprod_instant_delivery');
+if ($deliveryFld) {
+    $deliveryFld->setFieldTagAttribute('id', "selprod_instant_delivery");
+    $deliveryFld->htmlAfterField = '<span class="form-text" id="selprod_instant_delivery_note">' . Labels::getLabel('FRM_ONLY_STANDARD_SHIPPING_WILL_WORK_WITH_RFQ_ONLY', $siteLangId) . '</span>';
+}
+$cartFld = $frmSellerProduct->getField('selprod_cart_type');
+if ($cartFld) {
+    $cartFld->setFieldTagAttribute('id', "selprod_cart_type");
+}
+
 $urlFld = $frmSellerProduct->getField('selprod_url_keyword');
 if ($urlFld) {
     $urlFld->setFieldTagAttribute('id', "urlrewrite_custom");
@@ -176,35 +186,59 @@ if (null !== $fld) {
                 </div>
                 <?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
             <?php } ?>
-            <?php if (in_array($product_type, [Product::PRODUCT_TYPE_PHYSICAL, Product::PRODUCT_TYPE_SERVICE])) { ?>
+            <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
                 <div class="row">
-                    <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                        <div class="col-md-6">
-                            <div class="field-set">
-                                <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_condition')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
-                                <div class="field-wraper">
-                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
-                                    </div>
+                    <div class="col-md-6">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_condition')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
                                 </div>
                             </div>
                         </div>
-                    <?php } ?>
-
-                    <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                        <div class="col-md-<?php echo ($product_type == Product::PRODUCT_TYPE_PHYSICAL) ? 6 : 12; ?>">
-                            <div class="form-group">
-                                <div class="setting-block">
-                                    <?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
+                    </div>
+                    <?php if (null != $frmSellerProduct->getField('selprod_instant_delivery') && 1 != FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) { ?>
+                        <div class="col-md-6">
+                            <div class="field-set">
+                                <div class="caption-wraper">
+                                    <label class="field_label">
+                                        <?php echo $frmSellerProduct->getField('selprod_instant_delivery')->getCaption(); ?><span class="spn_must_field">*</span>
+                                    </label>
+                                </div>
+                                <div class="field-wraper">
+                                    <div class="field_cover">
+                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_instant_delivery'); ?>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     <?php } ?>
                 </div>
             <?php } ?>
-            <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                <div class="row use-shop-policy <?php echo $hidden; ?>">
-                    <?php if ($product_type == Product::PRODUCT_TYPE_PHYSICAL) { ?>
-                        <div class="col-md-6">
+
+            <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) {
+                $col = $product_type != Product::PRODUCT_TYPE_SERVICE ? 4 : 6;
+            ?>
+                <div class="row">
+                    <div class="col-md-<?php echo $col; ?>">
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cancellation_age'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
+                        <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
                             <div class="field-set">
                                 <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_return_age')->getCaption(); ?></label>
                                 </div>
@@ -215,18 +249,9 @@ if (null !== $fld) {
                             </div>
                         </div>
                     <?php } ?>
-                    <div class="col-md-6">
-                        <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
-                            </div>
-                            <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cancellation_age'); ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             <?php } ?>
+
             <div class="row">
                 <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                     <div class="selprod_cod_enabled_fld col-md-6">
@@ -614,4 +639,19 @@ if (null !== $fld) {
         $('.js-copy-btn').attr('title', langLbl.copyToClipboard);
         $('.js-copy-btn').removeClass('clicked');
     });
+
+   /* $(document).ready(function() {
+        function updateInstantDeliveryOptions() {
+            var selectedValue = $("#selprod_cart_type").val();
+            $("#selprod_instant_delivery option").show();
+            $("#selprod_instant_delivery_note").hide();
+            if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
+                $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
+                $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
+                $("#selprod_instant_delivery_note").show();
+            }
+        }
+        updateInstantDeliveryOptions();
+        $("#selprod_cart_type").change(updateInstantDeliveryOptions);
+    });*/
 </script>

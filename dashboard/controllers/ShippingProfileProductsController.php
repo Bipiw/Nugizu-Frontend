@@ -1,19 +1,23 @@
 <?php
 
-class ShippingProfileProductsController extends SellerBaseController {
+class ShippingProfileProductsController extends SellerBaseController
+{
 
-    public function __construct($action) {
+    public function __construct($action)
+    {
         parent::__construct($action);
         $this->userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId());
     }
 
-    public function index($profileId) {
+    public function index($profileId)
+    {
         $frm = $this->getForm($profileId);
         $this->set("frm", $frm);
         $this->_template->render(false, false);
     }
 
-    public function search($profileId) {
+    public function search($profileId)
+    {
         $pageSize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
         $post = FatApp::getPostedData();
         $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
@@ -26,7 +30,7 @@ class ShippingProfileProductsController extends SellerBaseController {
         $srch->doNotCalculateRecords();
         $srch->addOrder('product_name', 'ASC');
         $srch->setPageNumber($page);
-        $srch->setPageSize($pageSize);   
+        $srch->setPageSize($pageSize);
         $this->set('productsData', FatApp::getDb()->fetchAll($srch->getResultSet()));
         $this->set('profileId', $profileId);
         $this->set('profileData', ShippingProfile::getAttributesById($profileId));
@@ -35,7 +39,8 @@ class ShippingProfileProductsController extends SellerBaseController {
         $this->_template->render(false, false);
     }
 
-    public function setup() {
+    public function setup()
+    {
         $this->userPrivilege->canEditShippingProfiles(UserAuthentication::getLoggedUserId());
         $frm = $this->getForm();
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
@@ -64,7 +69,7 @@ class ShippingProfileProductsController extends SellerBaseController {
     }
 
     public function removeProduct($productId)
-    {      
+    {
         $this->userPrivilege->canEditShippingProfiles(UserAuthentication::getLoggedUserId());
         $profSrch = ShippingProfileProduct::getSearchObject();
         $profSrch->addCondition('shippro_product_id', '=', $productId);
@@ -92,7 +97,8 @@ class ShippingProfileProductsController extends SellerBaseController {
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    private function getForm($profileId = 0) {
+    private function getForm($profileId = 0)
+    {
         $profileId = FatUtility::int($profileId);
         $frm = new Form('frmProfileProducts');
         $frm->addHiddenField('', 'shippro_shipprofile_id', $profileId);
@@ -102,7 +108,8 @@ class ShippingProfileProductsController extends SellerBaseController {
         return $frm;
     }
 
-    public function autoCompleteProducts(int $excludeAdmin = 0) {
+    public function autoCompleteProducts(int $excludeAdmin = 0)
+    {
         $pagesize = FatApp::getConfig('CONF_PAGE_SIZE', FatUtility::VAR_INT, 10);
         $post = FatApp::getPostedData();
         $shipProfileId = FatApp::getPostedData('shipProfileId', FatUtility::VAR_INT, 0);
@@ -143,10 +150,12 @@ class ShippingProfileProductsController extends SellerBaseController {
         }
         $srch->doNotCalculateRecords();
         $srch->addGroupBy('product_id');
-        //echo $srch->getQuery();
         $srch->addMultipleFields(
-                array(
-                    'product_id as id', 'IFNULL(product_name, product_identifier) as product_name', 'product_identifier')
+            array(
+                'product_id as id',
+                'IFNULL(product_name, product_identifier) as product_name',
+                'product_identifier'
+            )
         );
 
         $srch->setPageSize($pagesize);
@@ -165,5 +174,4 @@ class ShippingProfileProductsController extends SellerBaseController {
         }
         die(json_encode($json));
     }
-
 }

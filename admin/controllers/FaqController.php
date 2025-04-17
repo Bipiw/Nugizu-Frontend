@@ -464,7 +464,8 @@ class FaqController extends ListingBaseController
         $srch->joinTable(FaqCategory::DB_TBL, 'LEFT OUTER JOIN', 'fc.faqcat_id = f.faq_faqcat_id', 'fc');
         $srch->addCondition('fc.faqcat_deleted', '=', applicationConstants::NO);
         $srch->addCondition('fc.faqcat_active', '=', applicationConstants::ACTIVE);
-
+        $page = (empty($post['page']) || $post['page'] <= 0) ? 1 :  FatUtility::int($post['page']);
+        $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
         $rs = $srch->getResultSet();
         $posts = FatApp::getDb()->fetchAll($rs, 'faq_id');

@@ -107,7 +107,7 @@ if ($canEdit) { ?>
                                     <?php echo $icon . $label; ?>
                                 </a>
                             </li>
-            <?php }
+                    <?php }
                     }
                 }
             } ?>

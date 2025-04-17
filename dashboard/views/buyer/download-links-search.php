@@ -83,9 +83,9 @@ if (null != $fld) {
                     } else {
                         $linkOnClick = ($row['downloadable'] != 1) ? '' : 'return increaseDownloadedCount(' . $row['opddl_link_id'] . ',' . $row['op_id'] . ')';
                         $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
 
-                        $li->appendElement('a', array('href' => $row['opddl_downloadable_link'], 'target' => '_blank', 'onclick' => $linkOnClick, 'class' => '', 'title' => Labels::getLabel('LBL_Click_to_download', $siteLangId)), '<svg class="svg" width="18" height="18">
+                        $li->appendElement('a', array('href' => $row['opddl_downloadable_link'], 'target' => '_blank', 'onclick' => $linkOnClick, 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Click_to_download', $siteLangId)), '<svg class="svg" width="18" height="18">
                         <use
                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#download">
                         </use>
@@ -110,8 +110,8 @@ if (null != $fld) {
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
                     if ($row['downloadable']) {
                         if (1 > $opId) {
-                            $li = $ul->appendElement("li");
-                            $li->appendElement('a', array('href' => UrlHelper::generateUrl('Buyer', 'downloadDigitalLinksFile', array($row['op_id'])), 'class' => '', 'title' => Labels::getLabel('LBL_DOWNLOAD_LINKS', $siteLangId)), '<svg class="svg" width="18" height="18">
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                            $li->appendElement('a', array('href' => UrlHelper::generateUrl('Buyer', 'downloadDigitalLinksFile', array($row['op_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_DOWNLOAD_LINKS', $siteLangId)), '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#download">
                             </use>

@@ -34,12 +34,14 @@ class PluginCommon extends MyAppModel
     public const TYPE_REGULAR_PAYMENT_METHOD  = 13;
     public const TYPE_SHIPMENT_TRACKING = 14;
     public const TYPE_DATA_MIGRATION = 16;
+    public const TYPE_IMAGE_GENERATION = 17;
+    public const TYPE_CONTENT_GENERATION = 18;
 
     /* Define here :  if system can activate only one plugin from any group.*/
     public const EITHER_GROUP_TYPE = [
         [
             self::TYPE_SPLIT_PAYMENT_METHOD,
-            self::TYPE_REGULAR_PAYMENT_METHOD
+            self::TYPE_REGULAR_PAYMENT_METHOD,
         ],
     ];
 
@@ -90,6 +92,8 @@ class PluginCommon extends MyAppModel
             // self::TYPE_MARKETPLACE_CHANNELS => Labels::getLabel('LBL_MARKEPLACE_CHANNELS', $langId),
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('LBL_SHIPPING_SERVICES', $langId),
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('LBL_SHIPMENT_TRACKING', $langId),
+            self::TYPE_IMAGE_GENERATION => Labels::getLabel('LBL_GENERATE_IMAGE', $langId),
+            self::TYPE_CONTENT_GENERATION => Labels::getLabel('LBL_GENERATE_META_DATA', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('LBL_DATA_MIGRATION', $langId),
         ];
     }
@@ -115,6 +119,8 @@ class PluginCommon extends MyAppModel
             self::TYPE_REGULAR_PAYMENT_METHOD => "payment-methods",
             self::TYPE_SHIPPING_SERVICES => "shipping-services",
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
+            self::TYPE_IMAGE_GENERATION => "artificial-intelligence",
+            self::TYPE_CONTENT_GENERATION => "artificial-intelligence",
             self::TYPE_DATA_MIGRATION => "data-migration",
             self::TYPE_PAYOUTS => "payouts",
         ];
@@ -203,7 +209,9 @@ class PluginCommon extends MyAppModel
             self::TYPE_SPLIT_PAYMENT_METHOD,
             self::TYPE_SHIPPING_SERVICES,
             self::TYPE_SHIPMENT_TRACKING,
-            self::TYPE_DATA_MIGRATION
+            self::TYPE_DATA_MIGRATION,
+            self::TYPE_IMAGE_GENERATION,
+            self::TYPE_CONTENT_GENERATION,
         ];
     }
 
@@ -271,7 +279,12 @@ class PluginCommon extends MyAppModel
             case self::TYPE_DATA_MIGRATION:
                 return 'plugin-data-migration';
                 break;
-
+            case self::TYPE_IMAGE_GENERATION:
+                return 'plugin-image-generation';
+                break;
+            case self::TYPE_CONTENT_GENERATION:
+                return 'plugin-meta-generation';;
+                break;
             default:
                 return 'plugin-default';
                 break;
@@ -299,7 +312,9 @@ class PluginCommon extends MyAppModel
             self::TYPE_REGULAR_PAYMENT_METHOD => "payment-methods",
             self::TYPE_SHIPPING_SERVICES => "shipping-services",
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
-            self::TYPE_DATA_MIGRATION => "data-migration",
+            self::TYPE_IMAGE_GENERATION => "generate-image",
+            self::TYPE_CONTENT_GENERATION => "generate-meta-data",
+            self::TYPE_DATA_MIGRATION => "data-migration"
         ];
     }
 
@@ -324,7 +339,9 @@ class PluginCommon extends MyAppModel
             self::TYPE_REGULAR_PAYMENT_METHOD => Labels::getLabel('MSG_SETUP_REGULAR_PAYMENT_METHODS', $langId),
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('MSG_SETUP_SHIPPING_API_FOR_SHIPPING_SERVICES', $langId),
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('MSG_SETUP_AUTOMATIC_SHIPMENT_TRACKING', $langId),
-            self::TYPE_DATA_MIGRATION => Labels::getLabel('MSG_MIGRATE_DATA_FROM_THIRD-PARTIES', $langId),
+            self::TYPE_IMAGE_GENERATION => Labels::getLabel('MSG_GENERATE_IMAGE_USING_AI', $langId),
+            self::TYPE_CONTENT_GENERATION => Labels::getLabel('MSG_GENERATE_META_TAGS_USING_AI', $langId),
+            self::TYPE_DATA_MIGRATION => Labels::getLabel('MSG_MIGRATE_DATA_FROM_THIRD-PARTIES', $langId)
         ];
 
         CacheHelper::create('pluginLabels' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);

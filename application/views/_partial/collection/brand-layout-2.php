@@ -31,7 +31,7 @@
                         ];
                     ?>
                         <div class="brand">
-                            <a href="<?php echo $productUrl; ?>">
+                            <a href="<?php echo $productUrl; ?>" aria-label="<?php echo (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $prodcatName; ?>">
                                 <div class="brand-thumb">
                                     <?php $this->includeTemplate('_partial/picture-tag.php', $pictureAttr); ?>
                                 </div>
@@ -53,7 +53,8 @@
                 <div class="section-foot">
                     <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
                         class="link-underline">
-                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
+                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+                    </a>
                 </div>
             <?php } ?>
         </div>

@@ -6,6 +6,10 @@ class CommonHelper extends FatUtility
     private static $_langData = [];
     private static $_currencyData = [];
 
+    public const IN_MILES = 1;
+    public const IN_METERS = 2;
+    public const IN_KILOMETERS = 3;
+
     public static function initCommonVariables($isAdmin = false)
     {
         self::setClassVariables($isAdmin);
@@ -35,6 +39,38 @@ class CommonHelper extends FatUtility
 
         self::$_langData = $langData;
         self::$_currencyData = $currencyData;
+    }
+
+    public static function getMaxfileUploadSize()
+    {
+        static $maxSize = -1;
+
+        if ($maxSize < 0) {
+            // Start with post_max_size.
+            $postMaxSize = self::parseSize(ini_get('post_max_size'));
+            if ($postMaxSize > 0) {
+                $maxSize = $postMaxSize;
+            }
+
+            // If upload_max_size is less, then reduce. Except if upload_max_size is zero, which indicates no limit.
+            $uploadMaxFilesize = self::parseSize(ini_get('upload_max_filesize'));
+            if ($uploadMaxFilesize > 0 && $uploadMaxFilesize < $maxSize) {
+                $maxSize = $uploadMaxFilesize;
+            }
+        }
+        return $maxSize;
+    }
+
+    public static function parseSize($size)
+    {
+        $unit = preg_replace('/[^bkmgtpezy]/i', '', $size); // Remove the non-unit characters from the size.
+        $size = preg_replace('/[^0-9\.]/', '', $size); // Remove the non-numeric characters from the size.
+        if ($unit) {
+            // Find the position of the unit in the ordered string which is the power of magnitude to multiply a kilobyte by.
+            return round($size * pow(1024, stripos('bkmgtpezy', $unit[0])));
+        } else {
+            return round($size);
+        }
     }
 
     private static function setClassVariables($isAdmin = false)
@@ -2209,9 +2245,9 @@ class CommonHelper extends FatUtility
         if (empty(array_filter($userEmail))) {
             return;
         }
-        $emailFirstPart = substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1);
-        $emailSecondPart = str_repeat('*', strlen($userEmail[1]));
-        $emailThirdPart = $userEmail[2];
+        $emailFirstPart = isset($userEmail[0]) ? substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1) : '';
+        $emailSecondPart = isset($userEmail[1]) ? str_repeat('*', strlen($userEmail[1])) : '';
+        $emailThirdPart = $userEmail[2] ?? '';
         return $emailFirstPart . '@' . $emailSecondPart . '.' . $emailThirdPart;
     }
 
@@ -2259,7 +2295,7 @@ class CommonHelper extends FatUtility
     public static function getCopyRight($siteLangId, $backEnd = false, $includeVersion = false)
     {
         if (self::demoUrl()) {
-            $str = 'Copyright &copy; ' . date('Y') . ' <a target="_blank" href="https://yo-kart.com">Yo!Kart</a></a>';
+            $str = 'Copyright &copy; ' . date('Y') . ' <a target="_blank" href="https://yo-kart.com" aria-label="Yo!Kart open in new tab">Yo!Kart</a></a>';
         } else {
             if ((FatApp::getController() == 'HomeController' || true == $backEnd) && false == WHITE_LABELED) {
                 $str = 'Copyright &copy; ' . date('Y') . ' ' . FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId, FatUtility::VAR_STRING, '');
@@ -2282,12 +2318,83 @@ class CommonHelper extends FatUtility
     {
         $str = '';
         if (self::demoUrl()) {
-            $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/">FATbit Technologies</a>';
+            $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/" aria-label="FATbit Technologies Opens in new tab">FATbit Technologies</a>';
         } else {
             if ((FatApp::getController() == 'HomeController' || FatApp::getAction() == 'loginForm' || true == $backEnd) && false == WHITE_LABELED) {
-                $str = 'Technology Partner: <a class="link-underline" href="https://www.fatbit.com/" target="_blank" rel="nofollow">FATbit</a>';
+                $str = 'Technology Partner: <a class="link-underline" href="https://www.fatbit.com/" target="_blank" rel="nofollow" aria-label="FATbit opens in new tab">FATbit</a>';
             }
         }
         return $str;
+    }
+
+    public static function hoursRange($lower = 0, $upper = 86400, $step = 3600, $format = 'H:i')
+    {
+        $times = array();
+        if (empty($format)) {
+            $format = 'H:i';
+        }
+
+        foreach (range($lower, $upper, $step) as $increment) {
+            $increment = gmdate('H:i', $increment);
+            $times[] = $increment;
+        }
+
+        return $times;
+    }
+
+    public static function validateDob($dob, $minAgeRestriction = 0, &$errorMessageKey = '')
+    {
+        if (!FatDate::validateDateString($dob)) {
+            $errorMessageKey = 'LBL_INVALID_DATE';
+            return false;
+        }
+
+        if (0 < $minAgeRestriction) {
+            $curDateObj = new DateTime(date('Y-m-d'));
+            $dobObj = new DateTime($dob);
+            $interval = $curDateObj->diff($dobObj);
+
+            if ($minAgeRestriction > $interval->y) {
+                $errorMessageKey = 'MSG_AGE_SHOULD_BE_MORE_THAN_' . $minAgeRestriction . '_YEARS';
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * getDeliveryRadius
+     *
+     * @param  int $term //Default in KMS
+     * @return float
+     */
+    public static function getDeliveryRadius(int $term = self::IN_KILOMETERS, bool $parentRadiusOnly = false): float
+    {
+        $deliveryRadius = 0;
+        if (UserAuthentication::isUserLogged()) {
+            if ($parentRadiusOnly) {
+                $parentId = User::getAttributesById(UserAuthentication::getLoggedUserId(), 'user_parent');
+                if (0 < $parentId) {
+                    $deliveryRadius = Shop::getAttributesByUserId($parentId, 'shop_delivery_radius');
+                }
+            } else {
+                $shippingUserConf = User::getShippingConf(UserAuthentication::getLoggedUserId());
+                $deliveryRadius = $shippingUserConf['suc_delivery_radius'] ?? 0;
+            }
+        }
+
+        if (0 == $deliveryRadius) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
+
+        switch ($term) {
+            case self::IN_METERS:
+                $deliveryRadius *= 1000;
+                break;
+            case self::IN_MILES:
+                $deliveryRadius *= 0.621371;
+                break;
+        }
+        return $deliveryRadius;
     }
 }

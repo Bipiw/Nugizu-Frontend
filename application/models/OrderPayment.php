@@ -50,7 +50,7 @@ class OrderPayment extends Orders
         $checkActiveAndVerified = (false == $this->userIsGuest);
         $attr = array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone');
         $userInfo = $userObj->getUserInfo($attr, $checkActiveAndVerified, $checkActiveAndVerified);
-        
+
         $addresses = $this->getOrderAddresses($orderInfo["order_id"]);
         $currencyArr = Currency::getCurrencyAssoc($this->orderLangId);
 

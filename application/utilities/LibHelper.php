@@ -313,6 +313,10 @@ class LibHelper extends FatUtility
 
     public static function emailAddressMasking(string $email): string
     {
+        if (empty($email)) {
+            return '';
+        }
+        
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             list($first, $last) = explode('@', $email);
             $first = str_replace(substr($first, 1), str_repeat('*', strlen($first) - 2), $first) . substr($first, -1);
@@ -473,7 +477,7 @@ class LibHelper extends FatUtility
             $error =  Labels::getLabel('MSG_INVALID_KEY_NAME', $langId);
             return false;
         }
-
+        
         $pluginType = Plugin::getAttributesByCode($keyName, 'plugin_type');
 
         $directory = Plugin::getDirectory($pluginType);

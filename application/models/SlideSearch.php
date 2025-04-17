@@ -59,6 +59,12 @@ class SlideSearch extends SearchBase
         }
     }
 
+    public function joincollectionslide($collectionId)
+    {
+        $this->joinTable(Collections::DB_TBL_COLLECTION_TO_RECORDS, 'LEFT JOIN', 'sl.slide_id = ctr_record_id', 'ctr');
+        $this->addCondition(Collections::DB_TBL_COLLECTION_TO_RECORDS_PREFIX . 'collection_id', '=', $collectionId);
+    }
+
     public function joinActiveUser($isActive = true)
     {
         $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'pr.promotion_user_id = u.user_id', 'u');

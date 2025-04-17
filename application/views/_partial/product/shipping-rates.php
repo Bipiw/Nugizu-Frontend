@@ -51,7 +51,11 @@
                 $lbl = Labels::getLabel('LBL_PICKUP_ONLY', $siteLangId);
                 break;
             default:
-                $lbl = Labels::getLabel('LBL_SHIPPMENT_AND_PICKUP', $siteLangId);
+                if ($product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                    $lbl = Labels::getLabel('LBL_INSTANT_DELIVERY_AND_PICKUP', $siteLangId);
+                } else {
+                    $lbl = Labels::getLabel('LBL_STANDARD_DELIVERY_AND_PICKUP', $siteLangId);
+                }
                 break;
         }
         ?>

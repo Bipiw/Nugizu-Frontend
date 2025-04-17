@@ -54,34 +54,28 @@
                         break;
                     case 'action':
                         $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
 
                         if ($canEdit) {
-                            $li->appendElement('a', array('href' => UrlHelper::generateUrl('shippingProfile', 'form', array($row['shipprofile_id'])),  'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)), '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            $li->appendElement('a', array('href' => UrlHelper::generateUrl('shippingProfile', 'form', array($row['shipprofile_id'])),  'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)), '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                 </use>
-                            </svg>
-                        </i>', true);
+                            </svg>', true);
                             if ($row['shipprofile_default'] != applicationConstants::YES) {
-                                $li = $ul->appendElement("li");
-                                $li->appendElement('a', array('href' => 'javascript::void(0)',  'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "deleteRecord(" . $row['shipprofile_id'] . ")"), '<i class="icn">
-                                <svg class="svg" width="18" height="18">
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                                $li->appendElement('a', array('href' => 'javascript::void(0)',  'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "onclick" => "deleteRecord(" . $row['shipprofile_id'] . ")"), '<svg class="svg" width="18" height="18">
                                     <use
                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                                     </use>
-                                </svg>
-                            </i>', true);
+                                </svg>', true);
                             }
                         } else {
-                            $li->appendElement('a', array('href' => UrlHelper::generateUrl('shippingProfile', 'form', array($row['shipprofile_id'])),  'class' => '', 'title' => Labels::getLabel('LBL_View', $siteLangId)), '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            $li->appendElement('a', array('href' => UrlHelper::generateUrl('shippingProfile', 'form', array($row['shipprofile_id'])),  'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View', $siteLangId)), '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                                 </use>
-                            </svg>
-                        </i>', true);
+                            </svg>', true);
                         }
 
                         break;

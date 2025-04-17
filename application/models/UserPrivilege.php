@@ -39,6 +39,7 @@ class UserPrivilege
     public const SECTION_MARKETPLACE_CHANNEL = 37;
     public const SECTION_REQUEST_FOR_QUOTE = 38;
     public const SECTION_RFQ_OFFERS = 39;
+    public const SECTION_SHIPPING_COMPANY_USERS = 89;
     public const SECTION_SUBSCRIPTION = 40;
 
     public const MODULE_SHOP = 1;
@@ -758,6 +759,22 @@ class UserPrivilege
         return $this->checkPermission($sellerId, static::SECTION_SHIPPING_PROFILE, static::PRIVILEGE_READ, $returnResult);
     }
 
+    public function canViewShippingCompanyUsers($sellerId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($sellerId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canEditShippingCompanyUsers($sellerId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($sellerId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
     public function canEditShippingProfiles($sellerId = 0, $returnResult = false)
     {
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) == applicationConstants::YES) {
@@ -978,11 +995,29 @@ class UserPrivilege
 
     public function canViewRequestForQuote($sellerId = 0, $returnResult = false)
     {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
+        $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
+        if (1 > $shopRfqEnabled) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
         return $this->checkPermission($sellerId, static::SECTION_REQUEST_FOR_QUOTE, static::PRIVILEGE_READ, $returnResult);
     }
 
     public function canEditRequestForQuote($sellerId = 0, $returnResult = false)
     {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
+        $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
+        if (1 > $shopRfqEnabled) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
         return $this->checkPermission($sellerId, static::SECTION_REQUEST_FOR_QUOTE, static::PRIVILEGE_WRITE, $returnResult);
     }
 

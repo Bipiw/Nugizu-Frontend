@@ -3,7 +3,7 @@ if (0 < $withPhone) {
     $frm->setFormTagAttribute('onsubmit', 'getOtpForm(this); return(false);');
 }
 ?>
-<div id="body" class="body enter-page forgotPwForm">
+<div id="body" class="main enter-page forgotPwForm">
     <div id="otpFom" class="form-sign">
         <?php
         $imgDataType = '';
@@ -36,11 +36,13 @@ if (0 < $withPhone) {
                         } ?>
                         <?php if (isset($smsPluginStatus) && true === $smsPluginStatus) {
                             if (isset($withPhone) && 1 > $withPhone) { ?>
-                                <a class="link-underline" href="javaScript:void(0)" onClick="forgotPwdForm(<?php echo applicationConstants::YES; ?>)">
+                                <a class="link-underline" href="javaScript:void(0)"
+                                    onClick="forgotPwdForm(<?php echo applicationConstants::YES; ?>)">
                                     <?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD', $siteLangId); ?>
                                 </a>
                             <?php } else { ?>
-                                <a class="link-underline" href="javaScript:void(0)" onClick="forgotPwdForm(<?php echo applicationConstants::NO; ?>)">
+                                <a class="link-underline" href="javaScript:void(0)"
+                                    onClick="forgotPwdForm(<?php echo applicationConstants::NO; ?>)">
                                     <?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD', $siteLangId); ?>
                                 </a>
                             <?php } ?>

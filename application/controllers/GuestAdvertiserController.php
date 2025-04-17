@@ -257,7 +257,7 @@ class GuestAdvertiserController extends MyAppController
 
         $frm->addRequiredField(Labels::getLabel('FRM_NAME', $this->siteLangId), 'user_name');
         $frm->addHiddenField('', 'user_phone_dcode');
-        $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $phnFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $phnFld->setUnique('tbl_users', 'user_phone', 'user_id', 'user_id', 'user_id');
 

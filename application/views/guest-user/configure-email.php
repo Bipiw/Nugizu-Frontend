@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<div id="body" class="body enter-page forgotPwForm">
+<div id="body" class="main enter-page forgotPwForm">
     <div id="otpFom" class="form-sign">
         <?php
         $imgDataType = '';
@@ -26,7 +26,9 @@
                     <h1 class="title">
                         <?php echo Labels::getLabel('LBL_CONFIGURE_YOUR_EMAIL', $siteLangId); ?>
                     </h1>
-                    <p class="text-muted"><?php echo Labels::getLabel('MSG_YOUR_EMAIL_WILL_NOT_UPDATE_UNTIL_YOU_VERIFY_YOUR_EMAIL_ADDRESS', $siteLangId) ?></p>
+                    <p class="text-muted">
+                        <?php echo Labels::getLabel('MSG_YOUR_EMAIL_WILL_NOT_UPDATE_UNTIL_YOU_VERIFY_YOUR_EMAIL_ADDRESS', $siteLangId) ?>
+                    </p>
                 </div>
             </div>
             <div class="card-sign_body">

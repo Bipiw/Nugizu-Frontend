@@ -15,7 +15,7 @@ $plugin = new Plugin();
         $userPrivilege->canViewSellerRequests(UserAuthentication::getLoggedUserId(), true)
     ) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-shop" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-shop" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#manage-shop">
@@ -91,10 +91,24 @@ $plugin = new Plugin();
             </ul>
         </li>
     <?php }
-
     $shippingObj = new Shipping($siteLangId);
-    $shippingProfileEnabled = $userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) && (!$shippingObj->getShippingApiObj($userParentId) || Shop::getAttributesByUserId($userParentId, 'shop_use_manual_shipping_rates'));
+
+    $shippingProfileEnabled = ($userPrivilege->canViewShippingProfiles(UserAuthentication::getLoggedUserId(), true) &&
+        !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) &&
+        ((isset($shopDetails['shop_ship_by_me']) &&
+            $shopDetails['shop_ship_by_me'] &&
+            FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) || !FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)
+        ) &&
+        (!$shippingObj->getShippingApiObj($userParentId) ||
+            (isset($shopDetails['shop_use_manual_shipping_rates']) &&
+                $shopDetails['shop_use_manual_shipping_rates']
+            ) ||
+            FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)
+        )
+    );
+
     $shippingPackagesEnabled = $userPrivilege->canViewShippingPackages(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_PRODUCT_DIMENSIONS_ENABLE", FatUtility::VAR_INT, 1) && FatApp::getConfig('CONF_ENABLED_SELLER_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0);
+    $distanceShippingEnabled = $userPrivilege->canViewShippingCompanyUsers(UserAuthentication::getLoggedUserId(), true) && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1) && isset($shopDetails['shop_ship_by_me']) && $shopDetails['shop_ship_by_me'];
 
     if (
         $shippingProfileEnabled ||
@@ -102,7 +116,7 @@ $plugin = new Plugin();
     ) {
     ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-shipping" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-shipping" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#shipping-profile">
@@ -134,6 +148,20 @@ $plugin = new Plugin();
                                 <?php echo Labels::getLabel('LBL_Shipping_Packages', $siteLangId); ?></span>
                         </a>
                     </li>
+                <?php }
+                if ($distanceShippingEnabled) { ?>
+                    <li class="menu-sub-item navItemJs">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingCompanyUsers') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_Company_Users', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingCompanyUsers'); ?>">
+                            <span class="menu-sub-title navTextJs">
+                                <?php echo Labels::getLabel('LBL_Shipping_Company_users', $siteLangId); ?></span>
+                        </a>
+                    </li>
+                    <li class="menu-sub-item navItemJs">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'shippingCompanyUsers') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shipping_users_Fee)', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('shippingUsersFee'); ?>">
+                            <span class="menu-sub-title navTextJs">
+                                <?php echo Labels::getLabel('LBL_Shipping_users_Fee', $siteLangId); ?></span>
+                        </a>
+                    </li>
                 <?php } ?>
             </ul>
         </li>
@@ -146,7 +174,7 @@ $plugin = new Plugin();
 
     ) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-sales" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-sales" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#order-sales">
@@ -163,7 +191,7 @@ $plugin = new Plugin();
             <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-sales" aria-labelledby="" data-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
-                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && $action == 'sales') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'Sales'); ?>">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'sales' || $action == 'track')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'Sales'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?></span></a>
 
                     </li>
@@ -184,7 +212,7 @@ $plugin = new Plugin();
                     </li>
                 <?php } ?>
 
-                <?php if ($userPrivilege->canViewRequestForQuote(UserAuthentication::getLoggedUserId(), true) && 0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
+                <?php if ($userPrivilege->canViewRequestForQuote(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && ($controller == 'sellerrequestforquotes' || $controller == 'sellerrfqoffers') && ($action == 'index' || $action == 'listing') && $action != 'global') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('NAV_REQUEST_FOR_QUOTES', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('SellerRequestForQuotes'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_REQUEST_FOR_QUOTES", $siteLangId); ?></span>
@@ -211,7 +239,7 @@ $plugin = new Plugin();
         $userPrivilege->canViewBadgeLinks(UserAuthentication::getLoggedUserId(), true)
     ) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-promotions" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-promotions" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#my-promotions">
@@ -287,7 +315,7 @@ $plugin = new Plugin();
     $marketPlaceChannels = (array) Plugin::getDataByType(Plugin::TYPE_MARKETPLACE_CHANNELS, $siteLangId);
     if ($userPrivilege->canViewMarketplaceChannel(UserAuthentication::getLoggedUserId(), true) && 0 < count($marketPlaceChannels)) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-channel" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-channel" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#manage-shop">
@@ -327,7 +355,7 @@ $plugin = new Plugin();
         $userPrivilege->canViewUrlRewriting(UserAuthentication::getLoggedUserId(), true)
     ) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-seo" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-seo" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#URL-rewriting">
@@ -362,7 +390,7 @@ $plugin = new Plugin();
 
     <?php if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE') && $userPrivilege->canViewSubscription(UserAuthentication::getLoggedUserId(), true)) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-subscription" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-subscription" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#subscription-packages">
@@ -402,7 +430,7 @@ $plugin = new Plugin();
         $userPrivilege->canViewInventoryReport(UserAuthentication::getLoggedUserId(), true)
     ) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-sales-report" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-sales-report" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#products-inventory">
@@ -436,7 +464,7 @@ $plugin = new Plugin();
 
         <?php if ($userPrivilege->canViewFinancialReport(UserAuthentication::getLoggedUserId(), true)) { ?>
             <li class="dashboard-menu-item dropdownJs">
-                <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-financial-report" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+                <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-financial-report" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                     <span class="dashboard-menu-icon">
                         <svg class="svg" width="18" height="18">
                             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-profit">
@@ -470,7 +498,7 @@ $plugin = new Plugin();
         <?php } ?>
 
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-inventory-report" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-inventory-report" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-performance-report">
@@ -510,7 +538,7 @@ $plugin = new Plugin();
     <?php } ?>
 
     <li class="dashboard-menu-item dropdownJs">
-        <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-profile" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+        <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-profile" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
                 <svg class="svg" width="18" height="18">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#my-account">
@@ -586,7 +614,7 @@ $plugin = new Plugin();
     </li>
     <?php if ($userPrivilege->canViewSellerPlugins(UserAuthentication::getLoggedUserId(), true)) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-plugins" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-plugins" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plugin-data-migration">
@@ -602,6 +630,9 @@ $plugin = new Plugin();
             </button>
             <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-plugins" aria-labelledby="" data-parent="#dashboard-menu">
                 <?php foreach (SellerPlugin::getAllowedTypeArr($siteLangId) as $type => $name) {
+                    if (SellerPlugin::TYPE_SHIPPING_SERVICES == $type && false == Shop::canAccessShippingPlugins(UserAuthentication::getLoggedUserId())) {
+                        continue;
+                    }
                     $canUseShippingApi = Shipping::canUseShippingApi(UserAuthentication::getLoggedUserId(0));
                     if (false === $canUseShippingApi && Plugin::TYPE_SHIPPING_SERVICES == $type) {
                         continue;
@@ -619,7 +650,7 @@ $plugin = new Plugin();
     <?php } ?>
     <?php if ($userPrivilege->canViewImportExport(UserAuthentication::getLoggedUserId(), true)) { ?>
         <li class="dashboard-menu-item dropdownJs">
-            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-import-export" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+            <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-import-export" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#import-export">

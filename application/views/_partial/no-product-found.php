@@ -17,7 +17,8 @@ $keywordFld->setFieldTagAttribute('onkeyup', 'animation(this)'); ?>
                 src="<?php echo CONF_WEBROOT_URL; ?>images/retina/empty-cart.svg"
                 alt="<?php echo Labels::getLabel('LBL_No_Product_found', $siteLangId); ?>">
             <h3><?php echo Labels::getLabel('LBL_WE_COULD_NOT_FIND_ANY_MATCHES!', $siteLangId); ?></h3>
-            <h6><?php echo Labels::getLabel('LBL_Please_check_if_you_misspelt_something_or_try_searching_again_with_fewer_keywords.', $siteLangId); ?>
+            <h6>
+                <?php echo Labels::getLabel('LBL_Please_check_if_you_misspelt_something_or_try_searching_again_with_fewer_keywords.', $siteLangId); ?>
             </h6>
             <br>
             <div class="row justify-content-center">
@@ -34,7 +35,9 @@ $keywordFld->setFieldTagAttribute('onkeyup', 'animation(this)'); ?>
             $top_searched_keywords = SearchItem::getTopSearchedKeywords();
             if (count($top_searched_keywords) > 0): ?>
                 <div class="popular-searches my-5">
-                    <h3 class=""><?php echo Labels::getLabel('L_Popular_Searches', $siteLangId) ?> </h3>
+                    <h3 class="">
+                        <?php echo Labels::getLabel('L_Popular_Searches', $siteLangId) ?>
+                    </h3>
                     <ul class="browse-more">
                         <?php $inc = 0;
                         foreach ($top_searched_keywords as $record) {

@@ -325,6 +325,7 @@ class PaymentMethods
             $this->error = $db->getError();
             return false;
         }
+
         return $records;
     }
 

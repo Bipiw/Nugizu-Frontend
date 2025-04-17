@@ -29,6 +29,7 @@ $additionalAttributes = (CommonHelper::getLayoutDirection() == 'rtl') ? 'style="
 			CONF_TIME_AUTO_CLOSE_SYSTEM_MESSAGES = 3;
 		}
         var controllerName = "' . LibHelper::getControllerName() . '";
+        var CONF_ENABLE_GEO_LOCATION = ' . (FatApp::getConfig("CONF_ENABLE_GEO_LOCATION", FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) ? 1 : 0) . ';
 		</script>' . "\r\n";
 
 

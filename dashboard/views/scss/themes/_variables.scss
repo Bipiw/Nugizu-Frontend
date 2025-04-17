@@ -1,3 +1,17 @@
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+	body {
+		//background-color: #121212;
+		//color: #e0e0e0;
+	}
+}
+
+[data-theme="dark"] {
+	body {
+		//	background: var(--bg-gray);
+	}
+}
+
 // Variables
 
 //default colors
@@ -52,12 +66,13 @@ $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 $bg-light: #f3f4f5;
 $bg-gray: #f2f7ff;
 $gray-light: #f3f4f5;
+$bg-gray-light: #edeff1;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
 
 //shadow
 $shadow-rgb: var(--shadow-rgb);
 $shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1),
-  0 1px 3px rgba(40, 51, 65, 0.1);
+	0 1px 3px rgba(40, 51, 65, 0.1);
 $shadow0: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 $shadow1: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 $shadow2: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
@@ -68,11 +83,11 @@ $shadow6: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow8: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
 $shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-  rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+	rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 $shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
-  rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
-  rgba(0, 0, 0, 0.09) 0px -3px 5px;
+	rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
+	rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
 //Radius
 $common-radius: 4px;
@@ -112,201 +127,284 @@ $avatar-ratio: 1/1 !default;
 
 //Bg brand
 @mixin bg-brand {
-  background-color: $brand-color;
-  color: $brand-color-inverse;
+	background-color: $brand-color;
+	color: $brand-color-inverse;
 }
 
 @mixin bg-brand-light {
-  background-color: $bg-brand-light;
-  color: #000;
+	background-color: $bg-brand-light;
+	color: #000;
 }
 
 @mixin bg-secondary {
-  background-color: $secondary-color;
-  color: $secondary-color-inverse;
+	background-color: $secondary-color;
+	color: $secondary-color-inverse;
 }
 
 @mixin bg-third {
-  background-color: $third-color;
-  color: $third-color-inverse;
+	background-color: $third-color;
+	color: $third-color-inverse;
 }
 
 @mixin bg-white {
-  background-color: #fff;
-  color: #000;
+	background-color: #fff;
+	color: #000;
 }
 
 @mixin bg-black {
-  background-color: #000;
-  color: #fff;
+	background-color: #000;
+	color: #fff;
 }
 
 @mixin bg-gray {
-  background-color: $bg-gray;
-  color: $txt-body;
+	background-color: $bg-gray;
+	color: $txt-body;
 }
 
 @mixin bg-gray-dark {
-  background-color: $bg-gray;
-  color: $txt-body;
+	background-color: $bg-gray;
+	color: $txt-body;
+}
+
+//bg messages
+@mixin bg-success {
+	background-color: lighten($color: #1dc9b7, $amount: 45);
+	color: darken($color: #1dc9b7, $amount: 10);
+}
+
+@mixin bg-warning {
+	background-color: lighten($color: #ffb822, $amount: 45);
+	color: darken($color: #ffb822, $amount: 10);
+}
+
+@mixin bg-info {
+	background-color: lighten($color: #5578eb, $amount: 25);
+	color: darken($color: #5578eb, $amount: 10);
+}
+
+@mixin bg-danger {
+	background-color: lighten($color: #fd397a, $amount: 35);
+	color: darken($color: #fd397a, $amount: 10);
 }
 
 //Push auto
 @mixin push--auto {
-  margin: {
-    left: auto;
-    right: auto;
-  }
+	margin: {
+		left: auto;
+		right: auto;
+	}
 }
 
 //Pseudo
 @mixin pseudo($display: block, $pos: absolute, $content: "") {
-  content: $content;
-  display: $display;
-  position: $pos;
+	content: $content;
+	display: $display;
+	position: $pos;
 }
 
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
-  $padding: unquote(($y / $x) * 100 + "%");
+	$padding: unquote(($y / $x) * 100 + "%");
 
-  @if $pseudo {
-    &:before {
-      @include pseudo($pos: relative);
-      width: 100%;
-      padding-top: $padding;
-    }
-  }
+	@if $pseudo {
+		&:before {
+			@include pseudo($pos: relative);
+			width: 100%;
+			padding-top: $padding;
+		}
+	}
 
-  @else {
-    padding-top: $padding;
-  }
+	@else {
+		padding-top: $padding;
+	}
 }
 
 // Img absolute
 @mixin img-absolute {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
 //Truncate
 @mixin truncate($truncation-boundary) {
-  max-width: $truncation-boundary;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+	max-width: $truncation-boundary;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 @mixin placeholder {
-  animation: placeholderShimmer 2s linear;
-  animation-iteration-count: infinite;
-  background-color: #fff;
-  background-image: -webkit-gradient(linear,
-      left top,
-      right top,
-      from(rgba(0, 0, 0, 0.08)),
-      color-stop(15%, rgba(0, 0, 0, 0.15)),
-      color-stop(30%, rgba(0, 0, 0, 0.08)));
-  background-image: -webkit-linear-gradient(left,
-      rgba(0, 0, 0, 0.08) 0,
-      rgba(0, 0, 0, 0.15) 15%,
-      rgba(0, 0, 0, 0.08) 30%);
-  background-image: linear-gradient(to right,
-      rgba(0, 0, 0, 0.08) 0,
-      rgba(0, 0, 0, 0.15) 15%,
-      rgba(0, 0, 0, 0.08) 30%);
-  background-size: 1200px 100%;
+	animation: placeholderShimmer 2s linear;
+	animation-iteration-count: infinite;
+	background-color: #fff;
+	background-image: -webkit-gradient(linear,
+			left top,
+			right top,
+			from(rgba(0, 0, 0, 0.08)),
+			color-stop(15%, rgba(0, 0, 0, 0.15)),
+			color-stop(30%, rgba(0, 0, 0, 0.08)));
+	background-image: -webkit-linear-gradient(left,
+			rgba(0, 0, 0, 0.08) 0,
+			rgba(0, 0, 0, 0.15) 15%,
+			rgba(0, 0, 0, 0.08) 30%);
+	background-image: linear-gradient(to right,
+			rgba(0, 0, 0, 0.08) 0,
+			rgba(0, 0, 0, 0.15) 15%,
+			rgba(0, 0, 0, 0.08) 30%);
+	background-size: 1200px 100%;
 }
 
 @-webkit-keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+	0% {
+		background-position: -1200px 0;
+	}
 
-  100% {
-    background-position: 1200px 0;
-  }
+	100% {
+		background-position: 1200px 0;
+	}
 }
 
 @keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+	0% {
+		background-position: -1200px 0;
+	}
 
-  100% {
-    background-position: 1200px 0;
-  }
+	100% {
+		background-position: 1200px 0;
+	}
 }
 
 @mixin underline {
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  transition: background-size 0.2s;
-  text-decoration: none;
-  background-size: 0% 1px;
-  border: none;
+	text-rendering: optimizeLegibility;
+	transition: color 0.3s ease-in-out;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: 50% 100%;
+	background-repeat: no-repeat;
+	background-color: transparent;
+	transition: background-size 0.2s;
+	text-decoration: none;
+	background-size: 0% 1px;
+	border: none;
 
-  &:is(:hover, :focus, :active) {
-    color: currentColor;
-    text-decoration: none !important;
-    background-size: 100% 1px;
-  }
+	&:is(:hover, :focus, :active) {
+		color: currentColor;
+		text-decoration: none !important;
+		background-size: 100% 1px;
+	}
 }
 
 @mixin btn-hover {
-  background-color: transparent;
-  position: relative;
-  overflow: hidden;
+	background-color: transparent;
+	position: relative;
+	overflow: hidden;
 
-  &::before {
-    content: "";
-    background: rgba(0, 0, 0, 0.08);
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    right: 0;
-    opacity: 0;
-    transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
-    //transition: all 0.2s ease;
-    transform: scale(0.75);
-    backface-visibility: hidden;
-    pointer-events: none;
-  }
+	&::before {
+		content: "";
+		background: rgba(0, 0, 0, 0.08);
+		position: absolute;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		left: 0;
+		right: 0;
+		opacity: 0;
+		transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
+		//transition: all 0.2s ease;
+		transform: scale(0.75);
+		backface-visibility: hidden;
+		pointer-events: none;
+	}
 
-  &:is(:hover, :focus, :active, .active) {
-    &::before {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
+	&:is(:hover, :focus, :active, .active) {
+		&::before {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
 }
 
 @mixin button {
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	padding: 0;
 }
 
 @mixin avatar {
-  @include bg-brand;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  width: 40px;
-  height: 40px;
+	@include bg-brand;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1rem;
+	width: 40px;
+	height: 40px;
+}
+
+@mixin shine {
+	position: relative;
+
+	&:before {
+		position: absolute;
+		top: 0;
+		left: -75%;
+		z-index: 2;
+		display: block;
+		content: "";
+		width: 50%;
+		height: 100%;
+		background: -webkit-linear-gradient(left,
+				rgba(255, 255, 255, 0) 0%,
+				rgba(255, 255, 255, 0.3) 100%);
+		background: linear-gradient(to right,
+				rgba(255, 255, 255, 0) 0%,
+				rgba(255, 255, 255, 0.3) 100%);
+		transform: skewX(-25deg);
+	}
+
+	&:hover::before {
+		animation: shine 0.75s;
+	}
+
+	@-webkit-keyframes shine {
+		100% {
+			left: 125%;
+		}
+	}
+
+	@keyframes shine {
+		100% {
+			left: 125%;
+		}
+	}
+}
+
+@mixin center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+@mixin zoom {
+	line-height: 1;
+	position: relative;
+	overflow: hidden;
+	will-change: transform;
+
+	img {
+		transition: all .4s;
+
+	}
+
+	&:hover {
+		img {
+			transform: scale(1.03);
+		}
+	}
 }

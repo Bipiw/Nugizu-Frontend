@@ -40,6 +40,16 @@ $(document).on("change", ".state", function () {
     $(this).removeAttr("disabled");
 });
 
+$(document).on("change", ".fulfillmentTypeJs", function () {
+    let shipElements = $('.shipByShopJs, .orderBroadCastingJs, .manualShippingRatesJs, .deliveryRadiusJs, .instantDeliveryJs');
+    /* Pickup only */
+    if (1 == $(this).val()) {
+        shipElements.hide();
+    } else {
+        shipElements.show();
+    }
+});
+
 (function () {
     var runningAjaxReq = false;
     var dv = '#shopFormBlock';
@@ -506,7 +516,7 @@ $(document).on("change", ".state", function () {
                 $.ykmsg.error(langLbl.selectTimeslotDay);
                 return false;
             }
-        }else {
+        } else {
             if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
                 $.ykmsg.error(langLbl.invalidTimeSlot);
                 return false;
@@ -839,7 +849,7 @@ $(document).on("change", ".state", function () {
         if (typeof attr !== typeof undefined && attr !== false) {
             $(frm).attr('action', fcom.makeUrl(keyName, 'setupRequiredFields')).removeAttr("onsubmit").submit();
             return false;
-        }        
+        }
         $(dv).prepend(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl(keyName, 'setupRequiredFields'), data, function (t) {
             fcom.removeLoader();
@@ -925,6 +935,61 @@ $(document).on("change", ".state", function () {
             fcom.removeLoader();
             t = $.parseJSON(res);
             $.ykmodal(t.html);
+        });
+    };
+
+    deliverySlots = function () {
+        markMainTabActive();
+        $(dv).prepend(fcom.getLoader());
+        fcom.ajax(fcom.makeUrl('ShopSettings', 'deliverySlots'), '', function (t) {
+            fcom.removeLoader();
+            $(dv).html(t);
+        });
+    };
+
+    searchDeliverySlots = function () {
+        $('#shopSettingsBlock').prepend(fcom.getLoader());
+        fcom.ajax(fcom.makeUrl('ShopSettings', 'searchDeliverySlots'), '', function (t) {
+            fcom.removeLoader();
+            $('#shopSettingsBlock').html(t);
+        });
+    };
+
+    deliverySlotsForm = function (deliverySlotId) {
+        fcom.displayProcessing();
+        fcom.ajax(fcom.makeUrl('ShopSettings', 'deliverySlotsForm'), deliverySlotId, function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t, false, "modal-dialog-vertical-md");
+        });
+    };
+
+    setupDeliverySlots = function (frm) {
+        if (!$(frm).validate()) {
+            return;
+        }
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl('ShopSettings', 'setupDeliverySlots'), data, function (t) {
+            deliverySlots();
+            $.ykmodal.close();
+        });
+    };
+
+    deleteDeliverySlot = function (deliverySlotId) {
+        var agree = confirm(langLbl.confirmDelete);
+        if (!agree) {
+            return false;
+        }
+        fcom.updateWithAjax(fcom.makeUrl('ShopSettings', 'deleteDeliverySlot'), 'deliverySlotId=' + deliverySlotId, function (t) {
+            deliverySlots();
+        });
+    };
+
+    deliveryZipCodes = function () {
+        markMainTabActive();
+        $(dv).prepend(fcom.getLoader());
+        fcom.ajax(fcom.makeUrl('ShopSettings', 'deliveryZipCodes'), '', function (t) {
+            fcom.removeLoader();
+            $(dv).html(t);
         });
     };
 })();

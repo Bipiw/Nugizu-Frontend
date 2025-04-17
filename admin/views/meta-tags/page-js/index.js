@@ -121,4 +121,14 @@ $(document).on('blur', '.metaUrlJs', function () {
             }
         });
     };
+
+    generateAiMeta = function () {
+        var frm = document.frmMetaTagLang;
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'generateContent'), data, function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html);
+            fcom.removeLoader();
+        });
+    }
 })();

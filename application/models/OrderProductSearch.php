@@ -92,6 +92,41 @@ class OrderProductSearch extends SearchBase
         $this->isOrderUserTableJoined = true;
     }
 
+    public function joinOrderShop($joinByShop = false, $joinByOpShop = false)
+    {
+        $cnd = '';
+        if (true == $joinByShop) {
+            $cnd = ' AND sh.shop_id = oso.os_shop_id';
+        }
+
+        if ($joinByOpShop) {
+            $cnd = ' AND op.op_shop_id = oso.os_shop_id';
+        }
+        $this->joinTable(OrderShop::DB_TBL, 'LEFT JOIN', 'oso.os_order_id = o.order_id' . $cnd, 'oso');
+    }
+
+    public function joinOrderShopShop($langId = 0)
+    {
+        $langId = FatUtility::int($langId);
+        if ($this->langId) {
+            $langId = $this->langId;
+        }
+        $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'osh.shop_id = oso.os_shop_id', 'osh');
+        if ($langId) {
+            $this->joinTable(Shop::DB_TBL_LANG, 'LEFT OUTER JOIN', 'osh_l.shoplang_shop_id = osh.shop_id AND osh_l.shoplang_lang_id = ' . $langId, 'osh_l');
+        }
+        $this->isShopJoined = true;
+    }
+
+    public function joinDeliveryStaff()
+    {
+        $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'du.user_id = oso.os_delivery_user_id AND du.user_registered_initially_for = ' . User::USER_TYPE_DELIVERY_STAFF, 'du');
+    }
+    public function joinDeliveryStaffConf()
+    {
+        $this->joinTable(User::DB_TBL_SHIPPING_USR_CONF, 'LEFT JOIN', 'suc.suc_user_id = du.user_id', 'suc');
+    }
+
     public function joinSellerProducts($langId = 0)
     {
         $langId = FatUtility::int($langId);
@@ -103,7 +138,6 @@ class OrderProductSearch extends SearchBase
             $this->joinTable(SellerProduct::DB_TBL_LANG, 'LEFT OUTER JOIN', 'sp_l.selprodlang_selprod_id = sp.selprod_id AND sp_l.selprodlang_lang_id = ' . $langId, 'sp_l');
         }
     }
-
     public function joinProduct(int $langId = 0)
     {
         $langId = FatUtility::int($langId);
@@ -115,7 +149,6 @@ class OrderProductSearch extends SearchBase
             $this->joinTable(Product::DB_TBL_LANG, 'LEFT OUTER JOIN', 'p.product_id = p_l.productlang_product_id AND p_l.productlang_lang_id = ' . $langId, 'p_l');
         }
     }
-
     public function joinSellerProductGroup($langId = 0)
     {
         $langId = FatUtility::int($langId);
@@ -128,13 +161,17 @@ class OrderProductSearch extends SearchBase
         }
     }
 
-    public function joinShop($langId = 0)
+    public function joinShop($langId = 0, bool $joinWithOrderShop = false)
     {
         $langId = FatUtility::int($langId);
         if ($this->langId) {
             $langId = $this->langId;
         }
-        $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'sh.shop_user_id = op.op_selprod_user_id', 'sh');
+        if ($joinWithOrderShop) {
+            $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'sh.shop_id = oso.os_shop_id', 'sh');
+        } else {
+            $this->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'sh.shop_user_id = op.op_selprod_user_id', 'sh');
+        }
         if ($langId) {
             $this->joinTable(Shop::DB_TBL_LANG, 'LEFT OUTER JOIN', 'sh_l.shoplang_shop_id = sh.shop_id AND sh_l.shoplang_lang_id = ' . $langId, 'sh_l');
         }
@@ -203,6 +240,16 @@ class OrderProductSearch extends SearchBase
     public function joinShippingUsers()
     {
         $this->joinTable(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'LEFT OUTER JOIN', 'optosu.optsu_op_id = op.op_id', 'optosu');
+    }
+
+    public function joinOrderAddress($addressType = Orders::SHIPPING_ADDRESS_TYPE)
+    {
+        $this->joinTable(
+            Orders::DB_TBL_ORDER_USER_ADDRESS,
+            'INNER JOIN',
+            'oua.oua_order_id = order_id AND oua.oua_type = ' . $addressType,
+            'oua'
+        );
     }
 
     public function joinShippingCharges(bool $joinShippingUser = false)
@@ -279,6 +326,18 @@ class OrderProductSearch extends SearchBase
         $srch->addMultipleFields(array('temp_op.op_order_id', "count(temp_op.op_order_id) as totCombinedOrders"));
         $qryCombinedOrders = $srch->getQuery();
         $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id', 'co');
+    }
+
+    public function addCountsOfOrderedShopProducts()
+    {
+        $srch = new SearchBase(Orders::DB_TBL_ORDER_PRODUCTS, 'temp_op');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addGroupBy('temp_op.op_order_id');
+        $srch->addGroupBy('temp_op.op_shop_id');
+        $srch->addMultipleFields(array('temp_op.op_order_id', 'temp_op.op_shop_id', "count(temp_op.op_order_id) as totCombinedOrders"));
+        $qryCombinedOrders = $srch->getQuery();
+        $this->joinTable('(' . $qryCombinedOrders . ')', 'LEFT OUTER JOIN', 'op.op_order_id = co.op_order_id and op.op_shop_id = co.op_shop_id', 'co');
     }
 
     public function addBuyerOrdersCounts($startDate = false, $endDate = false, $alias = 'buyerOrder')

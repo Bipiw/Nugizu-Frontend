@@ -137,4 +137,9 @@ class OrderSearch extends SearchBase
     {
         $this->joinTable(SellerProduct::DB_TBL, 'LEFT OUTER JOIN', 'sp.selprod_id = op.op_selprod_id and op.op_is_batch = 0', 'sp');
     }
+    
+    public function joinOrderShop()
+    {
+        $this->joinTable(OrderShop::DB_TBL, 'LEFT OUTER JOIN', 'os.os_order_id = o.order_id', 'os');
+    }
 }

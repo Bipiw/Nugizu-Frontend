@@ -32,6 +32,10 @@ class Shop extends MyAppModel
     public const USE_SHOP_POLICY = 1;
     public const SHOP_PRODUCTS_COUNT_AT_HOMEPAGE = 2;
 
+    public const TYPE_GENERAL = 0;
+    public const TYPE_PHARMA = 1;
+    public const TYPE_RESTAURANT = 2;
+
     public const GOVT_INFO_LEN = 255;
 
     private $userId = 0;
@@ -518,7 +522,41 @@ class Shop extends MyAppModel
         return 0;
     }
 
-    public static function setSellerListingForRfq(bool $flag = false) {
+    public function updateShipBy($selProdId = 0)
+    {
+        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            return;
+        }
+
+        if (1 > $this->mainTableRecordId) {
+            return;
+        }
+
+        $shop = Shop::getAttributesById($this->mainTableRecordId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me', 'shop_id', 'shop_user_id']);
+
+        return SellerProduct::updateShipBySeller($shop);
+    }
+
+    public static function canAccessShippingPlugins(int $userId)
+    {
+        $shipByShop = Shop::getAttributesByUserId($userId, 'shop_ship_by_me', false);
+        if (1 > $shipByShop && 1 == FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static function getTypes($langId)
+    {
+        return array(
+            static::TYPE_GENERAL => Labels::getLabel('LBL_GENRERAL', $langId),
+            static::TYPE_PHARMA => Labels::getLabel('LBL_PHARMA', $langId),
+            static::TYPE_RESTAURANT => Labels::getLabel('LBL_RESTAURANT', $langId),
+        );
+    }
+
+    public static function setSellerListingForRfq(bool $flag = false)
+    {
         self::$sellerListingForRfq = $flag;
     }
 
@@ -709,8 +747,8 @@ class Shop extends MyAppModel
         return $validationArr;
     }
 
-    
-        /**
+
+    /**
      * updateShopsDisplayStatus
      * disable shop_supplier_display_status when an country or state marked disabled
      * 
@@ -743,5 +781,46 @@ class Shop extends MyAppModel
             }
         }
         return true;
+    }
+
+    public static function getAllowedDeliveryTypeArr($langId, $shipByShop = 0, $shopDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD)
+    {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $shipByShop = 0;
+        }
+        $hidePrice = FatApp::getConfig('CONF_HIDE_SHOP_PRICE', FatUtility::VAR_INT, 0);
+        $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId, $hidePrice);
+
+        if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            foreach ($deliveryTypeArr as $key => $deliveryType) {
+                if ($key != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY) {
+                    unset($deliveryTypeArr[$key]);
+                }
+            }
+            return $deliveryTypeArr;
+        }
+
+        if ($shipByShop && SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $shopDeliveryType) {
+            return $deliveryTypeArr;
+        }
+
+        if ($shipByShop && $shopDeliveryType != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            foreach ($deliveryTypeArr as $key => $deliveryType) {
+                if ($key != $shopDeliveryType) {
+                    unset($deliveryTypeArr[$key]);
+                }
+            }
+            return $deliveryTypeArr;
+        }
+
+        $adminDeliveryType = FatApp::getConfig('CONF_DELIVERY_TYPE', FatUtility::VAR_INT, SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD);
+        if ($adminDeliveryType != SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            foreach ($deliveryTypeArr as $key => $deliveryType) {
+                if ($key != $adminDeliveryType) {
+                    unset($deliveryTypeArr[$key]);
+                }
+            }
+        }
+        return $deliveryTypeArr;
     }
 }

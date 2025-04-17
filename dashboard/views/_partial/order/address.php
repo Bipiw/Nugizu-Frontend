@@ -51,10 +51,26 @@
         <?php
         $pickupFromTime = $childOrderDetail['opshipping_time_slot_from'] ?? '';
         $pickupToTime = $childOrderDetail['opshipping_time_slot_to'] ?? '';
-        if (!empty($pickupFromTime) && '00:00:00' != $pickupFromTime && !empty($pickupToTime) && '00:00:00' != $pickupToTime) { ?>
+        $fulfillmentType = $childOrderDetail['opshipping_fulfillment_type'] ?? Shipping::FULFILMENT_PICKUP;
+        if (!empty($pickupFromTime) && !empty($pickupToTime) && '00:00:00' != $pickupToTime) { ?>
             <li class="list-stats-item">
-                <span class="label"><?php echo Labels::getLabel('LBL_PICKUP_TIME', $siteLangId); ?> </span>
-                <span class="value"><?php echo date('H:i', strtotime($pickupFromTime)) . ' - ' . date('H:i', strtotime($pickupToTime)); ?></span>
+                <span class="label">
+                    <?php 
+                        if (Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfillmentType) {
+                            echo Labels::getLabel('LBL_DELIVERY_SLOT', $siteLangId);
+                        } else {
+                            echo Labels::getLabel('LBL_PICKUP_TIME', $siteLangId);
+                        }
+                    ?>
+                </span>
+                <span class="value">
+                    <?php 
+                    if (Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfillmentType) {
+                        echo FatDate::format($childOrderDetail['opshipping_date']) . ' ';
+                    }
+                    echo date('H:i', strtotime($pickupFromTime)) . ' - ' . date('H:i', strtotime($pickupToTime)); 
+                    ?>
+                </span>
             </li>
         <?php } ?>
     </ul>

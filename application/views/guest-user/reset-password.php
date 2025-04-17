@@ -23,7 +23,7 @@ $fld = $frm->getField('user_name');
 $fld->setFieldTagAttribute('disabled', 'disabled');
 $fld->value = $credential_username;
 ?>
-<div id="body" class="body enter-page">
+<div id="body" class="main enter-page">
     <div class="form-sign">
         <?php
         $logoUrl = UrlHelper::generateUrl();
@@ -55,7 +55,8 @@ $fld->value = $credential_username;
                 </div>
                 <div class="card-sign_foot">
                     <div class="more-links">
-                        <a href="<?php echo UrlHelper::generateUrl('GuestUser', 'loginForm'); ?>" class="link-underline">
+                        <a href="<?php echo UrlHelper::generateUrl('GuestUser', 'loginForm'); ?>"
+                            class="link-underline">
                             <?php echo Labels::getLabel('LBL_BACK_TO_LOGIN', $siteLangId); ?>
                         </a>
                     </div>

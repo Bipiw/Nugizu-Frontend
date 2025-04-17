@@ -348,12 +348,14 @@ class UserAuthentication extends FatModel
                 case User::USER_TYPE_AFFILIATE:
                     $srch->addCondition('user_is_affiliate', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
                     break;
+                case User::USER_TYPE_DELIVERY_STAFF:
+                    $srch->addCondition('user_is_shipping_company', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+                    break;
                 default:
                     $srch->addCondition('user_registered_initially_for', '=', $userType);
                     break;
             }
         }
-
         if (!$row = $db->fetch($srch->getResultSet())) {
             $this->error = Labels::getLabel('ERR_INVALID_USER_NAME_OR_PASSWORD', $this->commonLangId);
             if ($withPhone) {
@@ -402,11 +404,11 @@ class UserAuthentication extends FatModel
             return false;
         }
 
-        if ($row['user_is_shipping_company'] == applicationConstants::YES) {
+        /* if ($row['user_is_shipping_company'] == applicationConstants::YES) {
             $this->logFailedAttempt($ip, $username);
             $this->error = Labels::getLabel('ERR_Shipping_user_are_not_allowed_to_login', $this->commonLangId);
             return false;
-        }
+        } */
 
         if (!$isAdmin) {
             if ($row['credential_verified'] != applicationConstants::YES) {
@@ -544,11 +546,7 @@ class UserAuthentication extends FatModel
 
     public static function updateFcmDeviceToken(&$values, $where)
     {
-        $db = FatApp::getDb();
-        if ($db->updateFromArray(static::DB_TBL_USER_AUTH, $values, $where)) {
-            return true;
-        }
-        return false;
+        return (FatApp::getDb()->updateFromArray(static::DB_TBL_USER_AUTH, $values, $where));
     }
 
     public static function saveLoginToken(&$values)
@@ -587,7 +585,7 @@ class UserAuthentication extends FatModel
                 )
             );
         }
-        setcookie($_COOKIE[static::SYSTEMUSER_COOKIE_NAME], '', time() - 3600, CONF_WEBROOT_URL);       
+        setcookie($_COOKIE[static::SYSTEMUSER_COOKIE_NAME], '', time() - 3600, CONF_WEBROOT_URL);
         return true;
     }
 
@@ -932,6 +930,11 @@ class UserAuthentication extends FatModel
         }
 
         $message = Labels::getLabel('MSG_SESSION_SEEMS_TO_BE_EXPIRED', CommonHelper::getLangId());
+        if (true === MOBILE_APP_API_CALL) {
+            $arr = array('status' => -1, 'msg' => $message);
+            die(json_encode($arr));
+        }
+        
         LibHelper::exitWithError($message, false, $redirect, ['displayLoginForm' => 1]);
 
         $_SESSION['referer_page_url'] = UrlHelper::getCurrUrl();

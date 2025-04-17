@@ -33,20 +33,20 @@ $fulfillmentType = $cartObj->getCartCheckoutType();
                             <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
                         </li>
                     <?php } elseif ('checkout' == strtolower($controllerName) && 'giftCharge' == $action) {
-                    ?>
+                        ?>
                         <li id="step1" class="checkout-progress-step  payment-js">
                             <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
                         </li>
-                    <?php
+                        <?php
                     } else { ?>
                         <li id="step1" class="checkout-progress-step checkoutNav-js">
-                            <a href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
+                            <a class="checkout-progress-link" href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
                                 <?php echo Labels::getLabel('LBL_CART', $siteLangId); ?>
                             </a>
                         </li>
                         <li id="step2" class="checkout-progress-step checkoutNav-js shipping-js">
                             <?php
-                            if ($fulfillmentType == Shipping::FULFILMENT_SHIP && $cartObj->hasPhysicalProduct()) {
+                            if ($fulfillmentType != Shipping::FULFILMENT_PICKUP && $cartObj->hasPhysicalProduct()) {
                                 echo Labels::getLabel('LBL_Shipping', $siteLangId);
                             } else if ($cartObj->hasPhysicalProduct()) {
                                 echo Labels::getLabel('LBL_PICKUP', $siteLangId);

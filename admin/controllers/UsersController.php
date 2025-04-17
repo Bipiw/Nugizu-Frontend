@@ -48,6 +48,8 @@ class UsersController extends ListingBaseController
 
     private function getListingData()
     {
+        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, -1);
+
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
         $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) +  $this->getDefaultColumns() : $this->getDefaultColumns();
@@ -76,7 +78,6 @@ class UsersController extends ListingBaseController
         $srch->joinTable(Shop::DB_TBL, 'LEFT OUTER JOIN', 'user_id = shop.shop_user_id OR user_parent = shop.shop_user_id', 'shop');
         $srch->joinTable(Shop::DB_TBL_LANG, 'LEFT OUTER JOIN', 'shop.shop_id = s_l.shoplang_shop_id AND shoplang_lang_id = ' . $this->siteLangId, 's_l');
 
-        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, -1);
         $userId = FatApp::getPostedData('user_id', FatUtility::VAR_INT, $recordId);
         if (0 < $userId) {
             $srch->addCondition('user_id', '=', $userId);
@@ -116,9 +117,12 @@ class UsersController extends ListingBaseController
                 $srch->addCondition('u.user_is_supplier', '=', applicationConstants::YES);
                 $srch->addCondition('u.user_is_buyer', '=', applicationConstants::YES);
                 break;
+            case User::USER_TYPE_DELIVERY_STAFF:
+                $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::YES);
+                break;
         }
 
-        $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
+        // $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
 
         $user_regdate_from = FatApp::getPostedData('user_regdate_from', FatUtility::VAR_DATE, '');
         if (!empty($user_regdate_from)) {
@@ -133,10 +137,11 @@ class UsersController extends ListingBaseController
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
 
-        $srch->addMultipleFields(array('user_id', 'user_name', 'user_phone_dcode', 'user_phone', 'user_profile_info', 'user_regdate', 'user_is_buyer', 'user_parent', 'credential_username', 'credential_email', 'credential_active', 'credential_verified', 'shop_id', 'shop_user_id', 'IFNULL(shop_name, shop_identifier) as shop_name', 'user_is_buyer', 'user_is_supplier', 'user_is_advertiser', 'user_is_affiliate', 'user_registered_initially_for', 'user_updated_on', 'shop_updated_on'));
+        $srch->addMultipleFields(array('user_id', 'user_name', 'user_phone_dcode', 'user_phone', 'user_profile_info', 'user_regdate', 'user_is_buyer', 'user_parent', 'credential_username', 'credential_email', 'credential_active', 'credential_verified', 'shop_id', 'shop_user_id', 'IFNULL(shop_name, shop_identifier) as shop_name', 'user_is_buyer', 'user_is_supplier', 'user_is_advertiser', 'user_is_affiliate', 'user_registered_initially_for', 'user_updated_on', 'shop_updated_on', 'user_is_shipping_company'));
         $srch->addOrder($sortBy, $sortOrder);
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);
+        $data = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", FatApp::getDb()->fetchAll($srch->getResultSet()));
         $paginationArr = empty($postedData) ? $post : $postedData;
         $this->set('postedData', $paginationArr);
@@ -256,9 +261,25 @@ class UsersController extends ListingBaseController
                 $post['user_is_advertiser'] = 1;
                 $post['user_registered_initially_for'] = User::USER_TYPE_ADVERTISER;
                 $post['user_preferred_dashboard'] = User::USER_ADVERTISER_DASHBOARD;
+            } elseif ($post['user_type'] == User::USER_TYPE_DELIVERY_STAFF) {
+                $post['user_is_shipping_company'] = 1;
+                $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
+                $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
             }
         }
         /* new user ]   */
+
+        $userType = $post['user_type'] ?? 0;
+        if (0 < $recordId && 1 > $userType) {
+            $userType = User::getAttributesById($recordId, 'user_registered_initially_for');
+        }
+
+        $errorMsgKey = '';
+        if ($userType == User::USER_TYPE_DELIVERY_STAFF && false === CommonHelper::validateDob($post['user_dob'], User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION, $errorMsgKey)) {
+            $msg = Labels::getLabel($errorMsgKey, $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
         $db = FatApp::getDb();
         $db->startTransaction();
         $userObj = new User($recordId);
@@ -267,7 +288,7 @@ class UsersController extends ListingBaseController
             $db->rollbackTransaction();
             LibHelper::exitWithError($userObj->getError(), true);
         }
-                /* [ new user    */
+        /* [ new user    */
         if (1 > $recordId) {
             if (!$userObj->setLoginCredentials($post['credential_username'], $post['credential_email'], null, applicationConstants::ACTIVE, $post['user_verify'])) {
                 $db->rollbackTransaction();
@@ -373,6 +394,7 @@ class UsersController extends ListingBaseController
 
         if (1 > $recordId) {
             $userTypesArr = User::getUserTypesArr($this->siteLangId);
+            unset($userTypesArr[User::USER_TYPE_DELIVERY_STAFF]);
             $userTypefld = $frm->addSelectBox(Labels::getLabel('FRM_USER_TYPE', $this->siteLangId), 'user_type', $userTypesArr, '', ['class' => 'fieldsVisibilityJs'], Labels::getLabel('FRM_Select', $this->siteLangId));
             $userTypefld->requirement->setRequired(true);
         }
@@ -679,6 +701,16 @@ class UsersController extends ListingBaseController
         if (isset($post['user_is_affiliate'])) {
             $user_is_affiliate = FatUtility::int($post['user_is_affiliate']);
             $srch->addCondition('u.user_is_affiliate', '=', $user_is_affiliate);
+        }
+
+        if (isset($post['user_is_shipping_company'])) {
+            $user_is_shipping_company = FatUtility::int($post['user_is_shipping_company']);
+            $srch->addCondition('u.user_is_shipping_company', '=', $user_is_shipping_company);
+        }
+
+        if (isset($post['user_parent'])) {
+            $user_parent_id = FatUtility::int($post['user_parent']);
+            $srch->addCondition('u.user_parent', '=', $user_parent_id);
         }
 
         if (isset($post['credential_active'])) {

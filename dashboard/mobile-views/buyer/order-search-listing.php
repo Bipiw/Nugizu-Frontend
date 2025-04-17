@@ -9,7 +9,6 @@ $data = array(
     'orders' => $orders,
     'page' => $page,
     'pageCount' => $pageCount,
-    'pageCount' => $pageCount,
     'recordCount' => $recordCount,
     'orderStatuses' => $orderStatuses
 );

@@ -203,7 +203,7 @@ mark,
   color: var(--body-color);
   height: 100%;
 
-  .cards-message-icon {
+  &-icon {
     display: flex;
     align-items: center;
     padding: 1.25rem 0;
@@ -267,7 +267,6 @@ mark,
   width: 32px;
   height: 32px;
   opacity: 0.3;
-
   transition: all 300ms;
   display: flex;
   align-items: center;
@@ -350,36 +349,7 @@ mark,
   }
 }
 
-.form-edit {
-  display: flex;
-  flex-direction: column;
-  //height: 100%;
-  padding: 0;
 
-  &-head {
-    padding: 0 2rem;
-    border-bottom: $border;
-  }
-
-  &-body {
-    flex: 1 1 auto;
-    padding: 1.5rem 2rem;
-
-    .h3 {
-      font-size: 1rem;
-      color: $txt-body;
-    }
-  }
-
-  &-foot {
-    border-top: $border;
-    position: sticky;
-    bottom: 0;
-    z-index: 1020;
-    background-color: $bg-white;
-    padding: 1.5rem 2rem;
-  }
-}
 
 //.slider-controls
 .slider-controls {

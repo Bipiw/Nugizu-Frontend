@@ -298,6 +298,15 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addHiddenField('', 'logo_min_height');
         //$frm->addFileUpload(Labels::getLabel('FRM_CATEGORY_ICON', $this->siteLangId), 'cat_icon', array('accept' => 'image/*', 'data-frm' => 'frmCategoryIcon'));
         $frm->addHtml('', 'cat_icon', '');
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
+
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span></div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword_icon', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+            $fld->requirements()->setRequired();
+        }
         $frm->addHtml('', 'seperator', '');
 
         /* if ($isParent) { */
@@ -313,6 +322,12 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addHiddenField('', 'thumb_min_height');
 
         $frm->addHtml('', 'cat_thumb', '');
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span></div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword_thumb', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+            $fld->requirements()->setRequired();
+        }
         $frm->addHtml('', 'seperatorthumb', '');
         /*  } */
 
@@ -331,9 +346,12 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addHiddenField('', 'banner_min_height');
         //$frm->addFileUpload(Labels::getLabel('FRM_CATEGORY_BANNER', $this->siteLangId), 'cat_banner', array('accept' => 'image/*', 'data-frm' => 'frmCategoryBanner'));
         $frm->addHtml('', 'cat_banner', '');
-
-
-
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span></div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword_banner', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+            $fld->requirements()->setRequired();
+        }
 
         return $frm;
     }
@@ -476,6 +494,73 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('languages', Language::getAllNames());
         $this->set('canEdit', $canEdit);
         $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function generateImage()
+    {
+
+        $this->checkEditPrivilege();
+        $post = FatApp::getPostedData();
+        $file_type = FatApp::getPostedData('file_type', FatUtility::VAR_INT, 0);
+
+        $prodcat_id = FatApp::getPostedData('prodcat_id', FatUtility::VAR_INT, 0);
+        $languages = Language::getAllNames();
+        if (count($languages) > 1) {
+            $lang_id = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
+        } else {
+            $lang_id = array_key_first($languages);
+        }
+        $slide_screen = FatApp::getPostedData('slide_screen', FatUtility::VAR_INT, 0);
+        $afileId = FatApp::getPostedData('afile_id', FatUtility::VAR_INT, 0);
+        if (!$file_type) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
+        $allowedFileTypeArr = array(AttachedFile::FILETYPE_CATEGORY_IMAGE, AttachedFile::FILETYPE_CATEGORY_ICON, AttachedFile::FILETYPE_CATEGORY_BANNER, AttachedFile::FILETYPE_CATEGORY_THUMB);
+
+        if (!in_array($file_type, $allowedFileTypeArr)) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
+        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $imageData = $this->pluginObj->generateImage($keyword);
+
+        if (empty($imageData) || $imageData['status'] == false) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+        ProductCategory::deleteImagesWithOutCategoryId($file_type);
+        $fileArr =  [
+            'afile_type' => $file_type,
+            'afile_record_id' => $prodcat_id,
+            'afile_record_subid' => 0,
+            'afile_lang_id' => $lang_id,
+            'afile_screen' => $slide_screen,
+            'afile_display_order' => 0,
+            'afile_unique' => applicationConstants::YES,
+        ];
+
+        $imageName = AttachedFile::getImageName($imageData['data']['image_url'], $fileArr);
+        if (!$imageName || $imageName = '') {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+        ProductCategory::setImageUpdatedOn($prodcat_id);
+        $this->set('recordId', $prodcat_id);
+        $this->set('fileType', $file_type);
+        $this->set('langId', $lang_id);
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 

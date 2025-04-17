@@ -1,4 +1,4 @@
-<?php
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['testimonials']) && count($collection['testimonials']) > 0) { ?>
     <section class="section bg-gray" data-section="section">
         <div class="container">
@@ -10,8 +10,7 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                 </div>
             </header>
             <div class="section-body">
-                <div
-                    class="<?php echo (1 < count($collection['testimonials'])) ? 'js-slider-testimonials' : ''; ?> slider-testimonials">
+                <div class="<?php echo (1 < count($collection['testimonials'])) ? 'js-slider-testimonials' : ''; ?> slider-testimonials">
                     <?php foreach ($collection['testimonials'] as $testimonial) {
                         $uploadedTime = AttachedFile::setTimeParam($testimonial['testimonial_added_on']);
                     ?>
@@ -35,18 +34,16 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                                         <h3 class="name">
                                             <?php echo $testimonial['testimonial_user_name']; ?>
                                         </h3>
-
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     <?php } ?>
                 </div>
             </div>
             <div class="section-foot">
-                <a class="link-underline"
-                    href="<?php echo UrlHelper::generateUrl('Testimonials'); ?>"><?php echo Labels::getLabel('LBL_View_all', $siteLangId); ?>
+                <a class="link-underline" href="<?php echo UrlHelper::generateUrl('Testimonials'); ?>">
+                    <?php echo Labels::getLabel('LBL_View_all', $siteLangId); ?>
                 </a>
             </div>
         </div>
@@ -54,16 +51,13 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
     <?php if (1 < count($collection['testimonials'])) { ?>
         <script>
             $(function() {
-                $(".js-slider-testimonials").not('.slick-initialized').slick({
+                $(".js-slider-testimonials").slick({
                     rtl: ('rtl' == langLbl.layoutDirection),
                     slidesToShow: 1,
                     dots: false,
                     arrows: true,
                     swipe: true,
-                    //  infinite: true,
                     swipeToSlide: true,
-                    //adaptiveHeight: true,
-
                     responsive: [{
                             breakpoint: 768,
                             settings: {

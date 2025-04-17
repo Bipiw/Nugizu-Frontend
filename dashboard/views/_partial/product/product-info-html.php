@@ -1,7 +1,8 @@
-<?php
-defined('SYSTEM_INIT') or die('Invalid Usage.');
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
-$shopName = $options = $otherInfo = $date = '';
+$displayShopName = $displayShopName ?? true;
+$otherInfo = $otherInfo ?? '';
+$shopName = $options = $date = '';
 if (isset($order)) {
     $prodUrl = 'javascript:fcom.displayErrorMessage(\'' . Labels::getLabel('ERR_THIS_PRODUCT_IS_NOT_AVAILABLE.') . '\')';
     if (isset($order['op_is_batch']) && $order['op_is_batch']) {
@@ -28,7 +29,13 @@ if (isset($order)) {
 
     $shopName = $order['op_shop_name'] ?? '';
     if (isset($order['totOrders']) && $order['totOrders'] > 1) {
-        $otherInfo = Labels::getLabel('LBL_Part_combined_order', $siteLangId) . ' <a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+        $otherInfo = Labels::getLabel('LBL_Part_combined_order', $siteLangId);
+
+        if ('B' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+            $otherInfo .= ' <a  class="text-link" title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('Buyer', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+        } elseif ('D' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+            $otherInfo .= ' <a class="text-link" title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . UrlHelper::generateUrl('DeliveryStaff', 'viewOrder', array($order['order_id'])) . '">' . $order['order_number'] . "</a>";
+        }
     }
 
     $date = isset($showDate) && $order['order_date_added']   ? FatDate::format($order['order_date_added']) : '';
@@ -55,7 +62,6 @@ if (isset($order)) {
         }
     }
 }
-
 ?>
 <div class="product-profile">
     <figure class="product-profile__pic">
@@ -97,17 +103,30 @@ if (isset($order)) {
             </div>
         <?php } ?>
 
-        <?php if ('B' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) { ?>
-            <?php if (!empty($shopName)) { ?>
+        <?php if (in_array($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'], ['B', 'D'])) { ?>
+            <?php if (!empty($shopName) && $displayShopName) { ?>
                 <div class="product-profile__sold_by">
                     <?php echo Labels::getLabel('LBL_Sold_By', $siteLangId) . ': ' . $shopName; ?>
                 </div>
             <?php } ?>
-            <?php if (!empty($otherInfo)) { ?>
+            <?php 
+            if (!empty($otherInfo)) { ?>
                 <div class="product-profile__specification">
                     <?php echo $otherInfo ?>
                 </div>
             <?php } ?>
+        <?php } else if (
+            'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
+            !empty($order['os_invoice_number']) &&
+            $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
+            1 < $order['totOrders']
+        ) { ?>
+            <div class="product-profile__specification">
+                <?php echo Labels::getLabel('LBL_PART_COMBINED_ORDER', $siteLangId); ?>
+                <a class="text-link" href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
+                    <?php echo $order['os_invoice_number']; ?>
+                </a>
+            </div>
         <?php } ?>
     </div>
 </div>

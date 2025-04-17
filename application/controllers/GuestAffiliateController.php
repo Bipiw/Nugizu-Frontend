@@ -325,7 +325,7 @@ class GuestAffiliateController extends MyAppController
 
                 $frm->addRequiredField(Labels::getLabel('FRM_NAME', $siteLangId), 'user_name');
                 $frm->addHiddenField('', 'user_phone_dcode');
-                $phoneFld = $frm->addRequiredField(Labels::getLabel('FRM_Phone', $siteLangId), 'user_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+                $phoneFld = $frm->addRequiredField(Labels::getLabel('FRM_Phone', $siteLangId), 'user_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
                 $phoneFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
 
                 $fld = $frm->addPasswordField(Labels::getLabel('FRM_PASSWORD', $siteLangId), 'user_password');

@@ -37,5 +37,14 @@ if (isset($collection['products']) && count($collection['products']) > 0) { ?>
                 </div>
             </div>
         </div>
-    </section>
+        <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
+        <div class="section-foot">
+            <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                class="link-underline">
+                <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+            </a>
+        </div>
+        <?php } ?>
+    </div>
+</section>
 <?php }

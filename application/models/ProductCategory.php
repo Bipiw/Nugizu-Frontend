@@ -267,7 +267,7 @@ class ProductCategory extends MyAppModel
             $srch->addOrder('prodcat_name');
             $srch->addOrder('prodcat_identifier');
         } else {
-            $srch->addOrder('prodcat_ordercode');
+            $srch->addOrder('prodcat_display_order');
         }
 
         if (!empty($keywords)) {
@@ -1607,9 +1607,11 @@ class ProductCategory extends MyAppModel
         $catId = $this->getMainTableRecordId();
         $srch = new SearchBase(ProductCategory::DB_TBL_PROD_CAT_RELATIONS, 'cr');
         $srch->addCondition('pcr_parent_id', '=', 'mysql_func_' . $catId, 'AND', true);
+        $srch->joinTable(static::DB_TBL, 'INNER JOIN', 'cr.pcr_prodcat_id = pccr.prodcat_id', 'pccr');
         if ($skipDeleted) {
-            $srch->joinTable(static::DB_TBL, 'INNER JOIN', 'cr.pcr_prodcat_id = pccr.prodcat_id AND pccr.prodcat_deleted = 0', 'pccr');
+            $srch->addCondition('pccr.prodcat_deleted', '=', 0);
         }
+        $srch->addCondition('pccr.prodcat_status', '!=', self::REQUEST_CANCELLED);        
         $srch->addOrder('pcr_level', 'DESC');
         if (!empty($attr)) {
             $attr = in_array('pcr_prodcat_id', $attr) ? $attr : array_merge($attr, ['pcr_prodcat_id']);

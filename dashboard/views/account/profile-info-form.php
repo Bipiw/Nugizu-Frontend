@@ -86,57 +86,65 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
 
                 $profileImg = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'user', array($userId, ImageDimension::VIEW_THUMB, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                 ?>
-                <img src="<?php echo $profileImg; ?>" alt="<?php echo Labels::getLabel('LBL_Profile_Image', $siteLangId); ?>">
+                <img src="<?php echo $profileImg; ?>"
+                    alt="<?php echo Labels::getLabel('LBL_Profile_Image', $siteLangId); ?>">
                 <?php echo $imgFrm->getFormTag(); ?>
                 <?php if ($mode == 'Edit') { ?>
-                    <label class="btn btn-delete" title="<?php echo Labels::getLabel('LBL_REMOVE_IMAGE', $siteLangId); ?>" onclick="removeProfileImage()">                       
-                        <svg class="svg" width="14" height="14">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
-                            </use>
-                        </svg>
-                    </label>  
-                    <?php } ?>
-                    <label class="btn btn-edit" title="<?php echo Labels::getLabel('LBL_UPLOAD_IMAGE_FILE', $siteLangId); ?>">
-                        <input type="file" class="sr-only" id="profileInputImage" name="file" accept="image/*" onChange="popupImage(this)">
-                        <svg class="svg" width="14" height="14">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#edit">
-                            </use>
-                        </svg>
-                    </label>
-                
+                <label class="btn btn-delete" title="<?php echo Labels::getLabel('LBL_REMOVE_IMAGE', $siteLangId); ?>"
+                    onclick="removeProfileImage()">
+                    <svg class="svg" width="14" height="14">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
+                        </use>
+                    </svg>
+                </label>
+                <?php } ?>
+                <label class="btn btn-edit"
+                    title="<?php echo Labels::getLabel('LBL_UPLOAD_IMAGE_FILE', $siteLangId); ?>">
+                    <input type="file" class="sr-only" id="profileInputImage" name="file" accept="image/*"
+                        onChange="popupImage(this)">
+                    <svg class="svg" width="14" height="14">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#edit">
+                        </use>
+                    </svg>
+                </label>
+
                 </form>
                 <?php echo $imgFrm->getExternalJS(); ?>
                 <div id="dispMessage"></div>
             </div>
         </div>
         <?php if (User::isBuyer() && User::isSeller()) { ?>
-            <div class="my-5">
-                <h6> <?php echo Labels::getLabel('LBL_Preferred_Dashboard', $siteLangId); ?> </h6>
-                <ul class="user-type setactive-js">
-                    <?php if (User::canViewBuyerTab() && (User::canViewSupplierTab() || User::canViewAdvertiserTab() || User::canViewAffiliateTab())) { ?>
-                        <li <?php echo (User::USER_BUYER_DASHBOARD == $data['user_preferred_dashboard']) ? 'class="is-active"' : '' ?>>
-                            <button class="user-type-link" type="button" href="javascript:void(0)" onclick="setPreferredDashboad(<?php echo User::USER_BUYER_DASHBOARD; ?>)">
-                                <svg class="svg" width="14" height="14">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick">
-                                    </use>
-                                </svg>
-                                <?php echo Labels::getLabel('LBL_Buyer', $siteLangId); ?>
-                            </button>
-                        </li>
-                    <?php } ?>
-                    <?php if (User::canViewSupplierTab() && (User::canViewBuyerTab() || User::canViewAdvertiserTab() || User::canViewAffiliateTab())) { ?>
-                        <li <?php echo (User::USER_SELLER_DASHBOARD == $data['user_preferred_dashboard']) ? 'class="is-active"' : '' ?>>
-                            <button class="user-type-link" type="button" href="javascript:void(0)" onclick="setPreferredDashboad(<?php echo User::USER_SELLER_DASHBOARD; ?>)">
-                                <svg class="svg" width="14" height="14">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick">
-                                    </use>
-                                </svg>
-                                <?php echo Labels::getLabel('LBL_Seller', $siteLangId); ?></button>
-                        </li>
-                    <?php } ?>
-                </ul>
+        <div class="my-5">
+            <h6> <?php echo Labels::getLabel('LBL_Preferred_Dashboard', $siteLangId); ?> </h6>
+            <ul class="user-type setactive-js">
+                <?php if (User::canViewBuyerTab() && (User::canViewSupplierTab() || User::canViewAdvertiserTab() || User::canViewAffiliateTab())) { ?>
+                <li
+                    <?php echo (User::USER_BUYER_DASHBOARD == $data['user_preferred_dashboard']) ? 'class="is-active"' : '' ?>>
+                    <button class="user-type-link" type="button" href="javascript:void(0)"
+                        onclick="setPreferredDashboad(<?php echo User::USER_BUYER_DASHBOARD; ?>)">
+                        <svg class="svg" width="14" height="14">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick">
+                            </use>
+                        </svg>
+                        <?php echo Labels::getLabel('LBL_Buyer', $siteLangId); ?>
+                    </button>
+                </li>
+                <?php } ?>
+                <?php if (User::canViewSupplierTab() && (User::canViewBuyerTab() || User::canViewAdvertiserTab() || User::canViewAffiliateTab())) { ?>
+                <li
+                    <?php echo (User::USER_SELLER_DASHBOARD == $data['user_preferred_dashboard']) ? 'class="is-active"' : '' ?>>
+                    <button class="user-type-link" type="button" href="javascript:void(0)"
+                        onclick="setPreferredDashboad(<?php echo User::USER_SELLER_DASHBOARD; ?>)">
+                        <svg class="svg" width="14" height="14">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick">
+                            </use>
+                        </svg>
+                        <?php echo Labels::getLabel('LBL_Seller', $siteLangId); ?></button>
+                </li>
+                <?php } ?>
+            </ul>
 
-            </div>
+        </div>
 
         <?php }
 
@@ -155,43 +163,43 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
     </div>
 </div>
 <script language="javascript">
-    var cropperHeading = '<?php echo Labels::getLabel('LBL_PROFILE_IMAGE', $siteLangId); ?>';
-    $(document).ready(function() {
-        getCountryStates($("#user_country_id").val(), <?php echo $stateId; ?>, '#user_state_id');
-        $('.user_dob_js').datepicker('option', {
-            maxDate: new Date()
-        });
+var cropperHeading = '<?php echo Labels::getLabel('LBL_PROFILE_IMAGE', $siteLangId); ?>';
+$(document).ready(function() {
+    getCountryStates($("#user_country_id").val(), <?php echo $stateId; ?>, '#user_state_id');
+    $('.user_dob_js').datepicker('option', {
+        maxDate: new Date()
+    });
 
-        toggleEncryptedFields = function(element, handleDisabled = 0, handleValidations = 0) {
-            $(element).toggleClass("fa-eye fa-eye-slash");
-            var input = $($(element).attr("toggle"));
-            if ($(element).hasClass('fa-eye')) {
-                input.val(input.attr('data-value'));
-                if (handleDisabled == 1) {
-                    input.removeAttr('disabled');
-                }
-                if (handleValidations == 1) {
-                    input.attr('data-fatreq', input.attr('data-validations'));
-                }
-            } else {
-                input.val(input.attr('data-encrypted-value'));
-                if (handleDisabled == 1) {
-                    input.attr('disabled', 'disabled');
-                }
-                if (handleValidations == 1) {
-                    var validations = input.attr('data-fatreq');
-                    input.attr('data-validations', validations);
-                    input.attr('data-fatreq', '');
-                }
+    toggleEncryptedFields = function(element, handleDisabled = 0, handleValidations = 0) {
+        $(element).toggleClass("fa-eye fa-eye-slash");
+        var input = $($(element).attr("toggle"));
+        if ($(element).hasClass('fa-eye')) {
+            input.val(input.attr('data-value'));
+            if (handleDisabled == 1) {
+                input.removeAttr('disabled');
+            }
+            if (handleValidations == 1) {
+                input.attr('data-fatreq', input.attr('data-validations'));
+            }
+        } else {
+            input.val(input.attr('data-encrypted-value'));
+            if (handleDisabled == 1) {
+                input.attr('disabled', 'disabled');
+            }
+            if (handleValidations == 1) {
+                var validations = input.attr('data-fatreq');
+                input.attr('data-validations', validations);
+                input.attr('data-fatreq', '');
             }
         }
+    }
 
-        $('.js-toggle-data').trigger('click');
-    });
+    $('.js-toggle-data').trigger('click');
+});
 </script>
 <?php
 if (isset($countryIso) && !empty($countryIso)) { ?>
-    <script>
-        langLbl.defaultCountryCode = '<?php echo $countryIso; ?>';
-    </script>
+<script>
+langLbl.defaultCountryCode = '<?php echo $countryIso; ?>';
+</script>
 <?php } ?>

@@ -97,19 +97,19 @@
   flex-direction: column;
   width: 100%;
 
-  &_section~&_section {
+  &-section~&-section {
     margin-top: 3rem;
     // &:last-child {
     //     margin: 0;
     // }
   }
 
-  &_head {
+  &-head {
     color: $txt-gray;
     display: flex;
     justify-content: space-between;
 
-    &_section~&_section {
+    &-section~&-section {
       margin-top: 3rem;
       // &:last-child {
       //     margin: 0;
@@ -120,18 +120,18 @@
     margin-bottom: 1rem;
   }
 
-  &_title {
+  &-title {
     font-size: 1.2rem;
     margin: 0;
     font-weight: $font-weight-bold;
     color: $txt-body;
   }
 
-  &_body {
+  &-body {
     flex: 1;
   }
 
-  &_foot {
+  &-foot {
     gap: 1rem;
     margin-top: 2rem;
     padding: 2rem 0;
@@ -299,7 +299,7 @@
 .pick-section {
   .pickup-option {
     grid-gap: 2rem;
-    padding: 3rem;
+    padding: 2rem;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -318,21 +318,32 @@
 
       li {
         .radio {
-          padding: 20px;
+          position: relative;
+          background-color: $bg-gray-light;
+          padding: 1rem;
           display: flex;
-          border-radius: $common-radius;
+          border-radius: $radius;
+          border: solid 2px $border-color;
 
-          // border: solid 2px $border-color;
+          .btn-check {
+            opacity: 0;
+            position: absolute !important;
+          }
+
           &:hover {
-            border-color: $brand-color;
-            background-color: $bg-brand-light;
+            @include bg-success;
+            border-color: $success-color;
+
+            .lb-txt {
+              font-weight: $font-weight-normal;
+            }
           }
         }
 
         &.is-active {
           .radio {
-            border-color: $brand-color;
-            background-color: $bg-brand-light;
+            @include bg-success;
+            border-color: $success-color;
 
             .lb-txt {
               font-weight: $font-weight-normal;
@@ -347,11 +358,10 @@
     }
 
     .lb-txt {
+      color: currentColor;
       line-height: 1.5;
       font-size: 0.8rem;
-      margin-top: -4px;
-      color: $txt-body;
-      margin-#{$start-direction}: 12px;
+
     }
   }
 
@@ -384,19 +394,20 @@
           z-index: -1;
 
           &:checked+.control-label {
-            background: $brand-color;
-            border-color: $brand-color;
-            color: $brand-color-inverse;
+            @include bg-success;
+            border-color: $success-color;
+
           }
         }
 
         .control-label {
+          cursor: pointer;
           display: block;
           background: $bg-white;
           border: $border;
           border-radius: $common-radius;
           position: relative;
-          cursor: pointer;
+
           font-size: 12px;
           text-align: center;
           transition: all 0.2s ease;
@@ -458,6 +469,7 @@
   }
 }
 
+//.payment-area 
 .payment-area {
   border: $border;
   border-radius: $common-radius;
@@ -830,18 +842,19 @@
   }
 }
 
+//.list-shippings
 .list-shippings {
   margin-bottom: 1.5rem;
   font-size: 0.8125rem;
 
   &+& {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
   }
 
-  &-head {
-    flex-direction: column;
-    border: none;
-    padding: 0;
+
+
+  &-body {
+    background-color: #fff;
   }
 
   .shop-detail {
@@ -859,36 +872,10 @@
     }
   }
 
-  .shipping-method {
-    .shop-title {
-      margin: 0;
-      padding: 0;
-      font-size: 1rem;
-      color: $txt-body;
-      position: relative;
-      display: flex;
-      align-items: center;
 
-      &:after {
-        // content: "";
-        // background: $secondary-color;
-        // height: 2px;
-        // width: 1rem;
-        // position: absolute;
-        // bottom: -1px;
-        // #{$start-direction}: 0;
-      }
 
-      .svg {
-        width: 1rem;
-        height: 1rem;
-        margin-#{$end-direction}: 8px;
-        fill: $secondary-color;
-      }
-    }
-  }
-
-  .shop-selected {
+  //address-selected
+  .address-selected {
     display: flex;
     gap: 1rem;
     flex-flow: row wrap;
@@ -897,67 +884,16 @@
   }
 
   .shop-address {
-    background-color: $bg-brand-light;
-    border-radius: 2px;
-    padding: 2rem;
+    @include bg-success;
+    border-radius: $radius;
+    padding: 1rem;
     font-size: 0.85rem;
     flex: 1;
-    color: $txt-body;
   }
 
-  .shipping-method {
 
-    // position: absolute;
-    // top: auto;
-    // #{$end-direction}: 0;
-    &_messages {
-      font-size: inherit;
-    }
-
-    .form-control {
-      height: 50px;
-      border: $border;
-      font-size: inherit;
-      //border-radius: 0;
-      // padding: 0;
-      // padding-#{$start-direction}: 10px;
-      // padding-#{$end-direction}: 2rem;
-      //height: auto;
-      // background-color: transparent;
-    }
-  }
 }
 
-.form-inline {
-  position: relative;
-
-  input {
-    &[type="text"] {
-      width: 100%;
-    }
-  }
-
-  .btn-submit {
-    background: none;
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0;
-    color: $brand-color;
-    font-weight: $font-weight-normal;
-    border: none;
-
-    &:focus {
-      outline: none;
-      border: none;
-    }
-
-    &:hover,
-    &:focus,
-    &:active {
-      box-shadow: none;
-    }
-  }
-}
 
 .transfer-payment-detail {
   display: flex;
@@ -1237,9 +1173,12 @@
 }
 
 //shipping-comments
-
 .shipping-comments {
-  margin-bottom: 1rem;
+  background-color: transparent;
+  // border-radius: $radius;
+  border-top: $border;
+  margin-top: 1rem;
+  padding-top: 1rem;
 
   .btn-dropdown {
     background-color: transparent;
@@ -1249,6 +1188,77 @@
   }
 
   .form-textarea {
+    // background-color: #fff;
+    background-color: lighten($bg-gray-light, 0.500);
+    border: none;
     margin-top: 1rem;
   }
+}
+
+
+//.shippings-head
+.shippings-head {
+  background-color: #fff;
+  //border-bottom: $border;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-flow: row wrap;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  //    margin-bottom: 1rem;
+
+  .shop-title {
+    flex: 1;
+    padding: 0;
+    margin: 0;
+    color: $txt-black;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .delivery-slot-time {
+    cursor: pointer;
+    white-space: nowrap;
+    @include bg-success;
+    //background-color: $bg-gray-light;
+    //color: $txt-gray;
+    border-radius: 99px;
+    padding: 0.6rem 1rem;
+    line-height: 1.2;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .shipping-method {
+    display: flex;
+    //flex-direction: column;
+    //align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-#{$start-direction}: auto;
+
+    .form-control {
+      background-color: $bg-gray;
+      border: $border;
+      border-color: transparent !important;
+      height: auto;
+      line-height: 2;
+      font-size: inherit;
+      max-width: 200px;
+      //border-radius: 0;
+      // padding: 0;
+      // padding-#{$start-direction}: 10px;
+      // padding-#{$end-direction}: 2rem;
+      //height: auto;
+      // background-color: transparent;
+    }
+  }
+
+
 }

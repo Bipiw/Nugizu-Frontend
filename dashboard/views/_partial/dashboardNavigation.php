@@ -9,6 +9,8 @@
                 $this->includeTemplate('_partial/advertiser/advertiserDashboardNavigation.php');
             } elseif (User::canViewAffiliateTab() && isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) && $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] == 'AFFILIATE') {
                 $this->includeTemplate('_partial/affiliate/affiliateDashboardNavigation.php');
+            } elseif (User::canViewDeliveryStaffTab() && isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) && $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] == 'D') {
+                $this->includeTemplate('_partial/delivery-staff/deliveryStaffDashboardNavigation.php');
             } else {
                 $this->includeTemplate('_partial/buyerDashboardNavigation.php');
             } ?>

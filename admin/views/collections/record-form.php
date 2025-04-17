@@ -42,6 +42,10 @@ switch ($collection_type) {
         $controllerName = 'Testimonials';
         $hideSelectField = '';
         break;
+    case Collections::COLLECTION_TYPE_HERO_SLIDES:
+        $controllerName = 'Slides';
+        $hideSelectField = '';
+        break;
     default:
         $controllerName = '';
         $actionName = '';

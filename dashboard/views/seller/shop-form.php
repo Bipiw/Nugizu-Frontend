@@ -6,10 +6,10 @@ $shopFrm->setFormTagAttribute('class', 'form form--horizontal');
 $countryFld = $shopFrm->getField('shop_country_code');
 $countryFld->setFieldTagAttribute('id', 'shop_country_code');
 $countryFld->setFieldTagAttribute('onChange', 'getStatesByCountryCode(this.value,' . $stateId . ',\'#shop_state\', \'state_code\')');
-$countryFld->setFieldTagAttribute('class', 'addressSelection-js');
+$countryFld->setFieldTagAttribute('class', 'addrCountryJs');
 $stateFld = $shopFrm->getField('shop_state');
 $stateFld->setFieldTagAttribute('id', 'shop_state');
-$stateFld->setFieldTagAttribute('class', 'addressSelection-js');
+$stateFld->setFieldTagAttribute('class', 'addrStateCodeJs');
 $urlFld = $shopFrm->getField('urlrewrite_custom');
 $urlFld->setFieldTagAttribute('id', "urlrewrite_custom");
 $urlFld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$shop_id)");
@@ -21,6 +21,7 @@ $identiFierFld->setFieldTagAttribute('onkeyup', "Slugify(this.value,'urlrewrite_
 $variables = array('language' => $language, 'siteLangId' => $siteLangId, 'shop_id' => $shop_id, 'action' => $action);
 $postalCode = $shopFrm->getField('shop_postalcode');
 $postalCode->setFieldTagAttribute('id', "postal_code");
+$postalCode->setFieldTagAttribute('class', 'addrPostCodeJs');
 
 $latFld = $shopFrm->getField('shop_lat');
 $latFld->setFieldTagAttribute('id', "lat");
@@ -36,19 +37,56 @@ $btnSubmit->setFieldTagAttribute('class', "btn btn-brand btn-wide");
 $fld = $shopFrm->getField('shop_invoice_codes');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fld->addFieldTagAttribute('maxlength', Shop::GOVT_INFO_LEN);
+
+$fld = $shopFrm->getField('shop_ship_by_me');
+if ($fld != null) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    // $fld->setWrapperAttribute('class', 'shipByShopJs');
+    $fld->developerTags['noCaptionTag'] = true;
+    $fld->developerTags['colWidthValues'] = [null, '4', null, null];
+}
+$fld = $shopFrm->getField('shop_order_broadcasting');
+if ($fld != null) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->setWrapperAttribute('class', 'orderBroadCastingJs');
+    $fld->developerTags['noCaptionTag'] = true;
+    $fld->developerTags['colWidthValues'] = [null, '4', null, null];
+}
+
+$fld = $shopFrm->getField('shop_use_manual_shipping_rates');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'manualShippingRatesJs');
+}
+
+$fld = $shopFrm->getField('shop_fulfillment_type');
+if ($fld != null) {
+    $fld->setFieldTagAttribute('class', 'fulfillmentTypeJs');
+}
+
+$fld = $shopFrm->getField('shop_delivery_radius');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'deliveryRadiusJs');
+}
+$fld = $shopFrm->getField('shop_instant_delivery');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'instantDeliveryJs');
+}
 ?>
 <div class="card-body ">
-    <?php echo $shopFrm->getFormHtml(); ?> 
-    <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0)  && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))  ) { ?>
-        <div class="g-map" id="map" style="height:500px"></div>
+    <?php echo $shopFrm->getFormHtml(); ?>
+    <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+        <div class="g-map" id="map" style="height:500px;display:none;"></div>
+        <script>
+            var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
+            var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
+            initMap(lat, lng);
+            setTimeout(() => {
+                if ('' == $('#map').html()) {
+                    $('#map').remove();
+                } else {
+                    $('#map').fadeIn();
+                }
+            }, 1500);
+        </script>
     <?php } ?>
 </div>
-<?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) ) { ?>
-    <script>
-        var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
-        var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
-        $.getScript( "https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>", function( data, textStatus, jqxhr ) {
-            initMap(lat, lng);          
-        });      
-    </script>
-<?php } ?>

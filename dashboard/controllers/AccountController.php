@@ -14,6 +14,8 @@ class AccountController extends LoggedUserController
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
             } elseif (User::isAffiliate() || User::isSigningUpAffiliate()) {
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
+            } elseif (User::isDeliveryStaff() || User::isSigningUpDeliveryStaff()) {
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
             }
         }
     }
@@ -36,6 +38,9 @@ class AccountController extends LoggedUserController
                 break;
             case 'AFFILIATE':
                 FatApp::redirectUser(UrlHelper::generateUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD));
+                break;
+            case 'D':
+                FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD));
                 break;
             default:
                 FatApp::redirectUser(UrlHelper::generateUrl('', '', [], CONF_WEBROOT_DASHBOARD));
@@ -931,6 +936,16 @@ class AccountController extends LoggedUserController
             $splitPaymentMethods = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_METHOD, $this->siteLangId);
             $this->loadBankInfoForm();
             $personalInfo = $this->personalInfo();
+            $deliveryLat = $personalInfo['user_delivery_lat'] ?? '';
+            $deliveryLng = $personalInfo['user_delivery_lng'] ?? '';
+            $personalInfo['user_delivery_formatted_address'] = '';
+            if (!empty($deliveryLat) && !empty($deliveryLng)) {
+                $address = new Address();
+                $geoData = $address->getGeoData($deliveryLat, $deliveryLng);
+                if ($geoData['status']) {
+                    $personalInfo['user_delivery_formatted_address'] = $geoData['data']['formatted_address'];
+                }
+            }
             $personalInfo['userImage'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'user', array($this->userId, ImageDimension::VIEW_SMALL, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             $this->set('personalInfo', empty($personalInfo) ? (object) array() : $personalInfo);
             $this->set('privacyPolicyLink', FatApp::getConfig('CONF_PRIVACY_POLICY_PAGE', FatUtility::VAR_STRING, ''));
@@ -1463,6 +1478,7 @@ class AccountController extends LoggedUserController
 
         $cartObj = new Cart($this->userId, $this->siteLangId, $this->app_user['temp_user_id']);
         $key = md5(base64_encode(json_encode(Cart::CART_KEY_PREFIX_PRODUCT . $selProdId)));
+        $cartObj->validateDeliveryType(false);
         if (!$cartObj->remove($key)) {
             LibHelper::dieJsonError($cartObj->getError());
         }
@@ -2924,7 +2940,7 @@ class AccountController extends LoggedUserController
         $frm->addRequiredField(Labels::getLabel('FRM_CUSTOMER_NAME', $this->siteLangId), 'user_name');
         $frm->addDateField(Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'user_dob', '', array('readonly' => 'readonly'));
         $frm->addHiddenField('', 'user_phone_dcode');
-        $phoneFld = $frm->addTextBox(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $phoneFld = $frm->addTextBox(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $phoneFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $phoneFld->requirements()->setCustomErrorMessage(Labels::getLabel('FRM_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
 
@@ -3080,7 +3096,7 @@ class AccountController extends LoggedUserController
 
                 case User::USER_FIELD_TYPE_PHONE:
                     $frm->addHiddenField('', $fieldName . '_dcode');
-                    $fld = $frm->addTextBox($field['sformfield_caption'], $fieldName, '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+                    $fld = $frm->addTextBox($field['sformfield_caption'], $fieldName, '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
                     $fld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
                     break;
             }
@@ -3857,16 +3873,14 @@ class AccountController extends LoggedUserController
             $opChargesLog = new OrderProductChargeLog($op_id);
             $taxOptions = $opChargesLog->getData($this->siteLangId);
             $childOrderDetail[$op_id]['taxOptions'] = $taxOptions;
+
+            $pickUpAddress = $orderObj->getOrderAddresses($orderDetail['order_id'], $op_id);
+            $orderDetail[$op_id]['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
         }
 
         $address = $orderObj->getOrderAddresses($orderDetail['order_id']);
         $orderDetail['billingAddress'] = $address[Orders::BILLING_ADDRESS_TYPE];
         $orderDetail['shippingAddress'] = (!empty($address[Orders::SHIPPING_ADDRESS_TYPE])) ? $address[Orders::SHIPPING_ADDRESS_TYPE] : array();
-
-        $pickUpAddress = $orderObj->getOrderAddresses($orderDetail['order_id'], $opId);
-        $orderDetail['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
-
-        // CommonHelper::printArray($childOrderDetail, true);
 
         $template = new FatTemplate('', '');
         $template->set('siteLangId', $this->siteLangId);

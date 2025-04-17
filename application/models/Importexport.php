@@ -1643,7 +1643,7 @@ class Importexport extends ImportexportCommon
                         case Shipping::FULFILMENT_PICKUP:
                             $colValue = Labels::getLabel('LBL_PICKUP_ONLY', $langId);
                             break;
-                        case Shipping::FULFILMENT_ALL:
+                        case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                             $colValue = Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId);
                             break;
                         default:
@@ -2047,7 +2047,7 @@ class Importexport extends ImportexportCommon
                                     $colValue = Shipping::FULFILMENT_PICKUP;
                                     break;
                                 case Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId):
-                                    $colValue = Shipping::FULFILMENT_ALL;
+                                    $colValue = Shipping::FULFILMENT_SHIP_AND_PICKUP;
                                     break;
                                 default:
                                     $colValue = Shipping::FULFILMENT_SHIP;
@@ -3512,6 +3512,7 @@ class Importexport extends ImportexportCommon
         /* ] */
 
         $conditionArr = Product::getConditionArr($langId);
+        $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
 
         while ($row = $this->db->fetch($rs)) {
             $sheetData = array();
@@ -3544,13 +3545,17 @@ class Importexport extends ImportexportCommon
                         case Shipping::FULFILMENT_PICKUP:
                             $colValue = Labels::getLabel('LBL_PICKUP_ONLY', $langId);
                             break;
-                        case Shipping::FULFILMENT_ALL:
+                        case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                             $colValue = Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId);
                             break;
                         default:
                             $colValue = Labels::getLabel('LBL_SHIPPED_ONLY', $langId);
                             break;
                     }
+                }
+
+                if ('selprod_instant_delivery' == $columnKey) {
+                    $colValue = array_key_exists($row['selprod_instant_delivery'], $deliveryTypeArr) ? $deliveryTypeArr[$row['selprod_instant_delivery']] : $deliveryTypeArr[SellerProduct::DELIVERY_TYPE_STANDARD_ONLY];
                 }
 
                 $sheetData[] = $this->parseContentForExport($colValue);
@@ -3572,6 +3577,8 @@ class Importexport extends ImportexportCommon
         $prodTypeArr = array();
         $userProdUploadLimit = array();
 
+        $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
+        $deliveryTypeArr = array_flip($deliveryTypeArr);
         $prodConditionArr = Product::getConditionArr($langId);
         $prodConditionArr = array_flip($prodConditionArr);
         $userId = $sellerId;
@@ -3661,6 +3668,11 @@ class Importexport extends ImportexportCommon
                             }
                             $columnKey = 'selprod_condition';
                             break;
+                        case 'selprod_instant_delivery':
+                            $colValue = mb_strtolower($colValue);
+                            $deliveryTypes = $this->array_change_key_case_unicode($deliveryTypeArr, CASE_LOWER);
+                            $colValue = array_key_exists($colValue, $deliveryTypes) ? $deliveryTypes[$colValue] : 0;
+                            break;
                         case 'selprod_available_from':
                             $colValue = $this->getDateTime($colValue);
                             break;
@@ -3700,7 +3712,7 @@ class Importexport extends ImportexportCommon
                                     $colValue = Shipping::FULFILMENT_PICKUP;
                                     break;
                                 case Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId):
-                                    $colValue = Shipping::FULFILMENT_ALL;
+                                    $colValue = Shipping::FULFILMENT_SHIP_AND_PICKUP;
                                     break;
                                 default:
                                     $colValue = Shipping::FULFILMENT_SHIP;
@@ -3708,6 +3720,16 @@ class Importexport extends ImportexportCommon
                             }
                             $colValue = SellerProduct::setSellerProdFulfillmentType($colValue);
                             break;
+                    }
+
+                    if (in_array($columnKey, array('selprod_deleted'))) {
+                        if($colValue == applicationConstants::YES) {
+                            $selprodObj = new SellerProduct($selprodId);
+                            if (!$selprodObj->deleteSellerProduct($selprodId)) {
+                                $inavlid = true;
+                            }
+                            continue 2;
+                        }
                     }
                     /* Check if inventory already added for the product without option [ */
                     if (0 < $productId && true === $checkOption) {
@@ -3886,10 +3908,11 @@ class Importexport extends ImportexportCommon
                             $sellerProdObj = new SellerProduct($selprodId);
                             $sellerProdObj->rewriteUrlProduct($urlKeyword);
                             $sellerProdObj->rewriteUrlReviews($urlKeyword);
-                            $sellerProdObj->rewriteUrlMoreSellers($urlKeyword);
+                            $sellerProdObj->rewriteUrlMoreSellers($urlKeyword);                            
                         }
                     }
                     /* ]*/
+                    $sellerProdObj->updateShipBy();
                 }
             } else {
                 $errInSheet = true;

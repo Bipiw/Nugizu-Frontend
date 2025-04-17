@@ -43,17 +43,13 @@
                     break;
                 case 'tax_rates':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => UrlHelper::generateUrl('Seller', 'taxRules', array($row['taxcat_id'])), 'class' => '', 'title' => Labels::getLabel('LBL_View_Tax_Rates', $siteLangId)),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
-                            <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
-                            </use>
-                        </svg>
-                    </i>',
+                        array('href' => UrlHelper::generateUrl('Seller', 'taxRules', array($row['taxcat_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Tax_Rates', $siteLangId)),
+                        '<svg class="svg" width="18" height="18">
+                            <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view"></use>
+                        </svg>',
                         true
                     );
                     break;

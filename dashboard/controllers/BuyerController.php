@@ -1,7 +1,7 @@
 <?php
 class BuyerController extends BuyerBaseController
 {
-
+    use TrackOrder;
     private const DIGITAL_FILES_ZIP = 1;
     private const DIGITAL_LINKS_FILE = 2;
 
@@ -214,7 +214,8 @@ class BuyerController extends BuyerBaseController
         $srch->joinPaymentMethod();
         $srch->joinSellerProducts();
         $srch->joinOrderUser();
-        //$srch->joinShippingUsers();
+        $srch->joinOrderShop(false, true);
+        $srch->joinShippingUsers();
         $srch->addOrderProductCharges();
         $srch->joinShippingCharges();
         $srch->joinAddress();
@@ -246,7 +247,7 @@ class BuyerController extends BuyerBaseController
                 'ocr.ocrequest_op_id = op.op_id',
                 'ocr'
             );
-            $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
+            $srch->addFld(array('*', 'IFNULL(orrequest_id, 0) as return_request', 'IFNULL(ocrequest_id, 0) as cancel_request', 'COALESCE(orderstatus_name, orderstatus_identifier) as orderstatus_name'));
         }
         $childOrderDetail = FatApp::getDb()->fetchAll($srch->getResultSet(), 'op_id');
 
@@ -264,7 +265,12 @@ class BuyerController extends BuyerBaseController
 
             $opChargesLog = new OrderProductChargeLog($op_id);
             $childOrderDetail[$op_id]['taxOptions'] = $opChargesLog->getData($this->siteLangId);
+
+            if (isset($val['optsu_user_id']) && !empty($val['optsu_user_id'])) {
+                $childOrderDetail[$op_id]['shippingUserDetail'] = User::getAttributesById($val['optsu_user_id'], ['user_name', 'user_phone', 'user_phone_dcode']);
+            }
         }
+        // CommonHelper::printArray($childOrderDetail);
 
         $shippingApiObj = NULL;
         if ($opId > 0) {
@@ -324,7 +330,7 @@ class BuyerController extends BuyerBaseController
 
             if ($childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
                 $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
-            } else {
+            } else if ($childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
             }
 
@@ -396,7 +402,6 @@ class BuyerController extends BuyerBaseController
         $this->set('yesNoArr', applicationConstants::getYesNoArr($this->siteLangId));
         $this->set('shippingApiObj', $shippingApiObj);
         $this->set('orderColorClasses', $orderColorClasses);
-
         $urlParts = array($orderId, $opId);
         $this->set('urlParts', $urlParts);
         $print = ($print !== false);
@@ -657,6 +662,7 @@ class BuyerController extends BuyerBaseController
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->addCountsOfOrderedProducts();
         $srch->joinShippingCharges();
+        $srch->joinOrderShop(false, true);
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
         $srch->joinTable(
@@ -720,6 +726,7 @@ class BuyerController extends BuyerBaseController
         $srch->setPageSize($pagesize);
         $srch->addMultipleFields(
             array(
+
                 'order_number',
                 'order_id',
                 'order_user_id',
@@ -756,7 +763,9 @@ class BuyerController extends BuyerBaseController
                 'selprod_product_id',
                 'orderstatus_id',
                 'selprod_cart_type',
-                'selprod_hide_price', 'shop_rfq_enabled'
+                'selprod_hide_price',
+                'os_id',
+                'shop_rfq_enabled'
             )
         );
 
@@ -1328,6 +1337,7 @@ class BuyerController extends BuyerBaseController
             $ocrequest_status = FatUtility::int($ocrequest_status);
             $srch->addCondition('ocrequest_status', '=', $ocrequest_status);
         }
+        $srch->addDirectCondition('op_invoice_number is not null');
         $this->setRecordCount(clone $srch, $pagesize, $page, $post);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(array('ocrequest_id', 'ocrequest_date', 'ocrequest_status', 'order_id', 'order_number', 'op_invoice_number', 'IFNULL(ocreason_title, ocreason_identifier) as ocreason_title', 'ocrequest_message', 'op_id', 'op_is_batch', 'op_selprod_id', 'op_selprod_title'));
@@ -2844,6 +2854,9 @@ class BuyerController extends BuyerBaseController
         unset($cartInfo['shopping_cart']);
         $outOfStock = false;
         $notAvailable = 0;
+        $orderProducts = OrderProduct::getOpArrByOrderId($orderId, false);
+        $opSelprodIdsArr = array_column($orderProducts, 'op_selprod_id');
+
         foreach ($cartInfo as $key => $quantity) {
             $keyDecoded = LibHelper::isJson($orderDetail['order_cart_data']) ? json_decode(base64_decode($key), true) : unserialize(base64_decode($key));
 
@@ -2851,7 +2864,11 @@ class BuyerController extends BuyerBaseController
             if (strpos($keyDecoded, Cart::CART_KEY_PREFIX_PRODUCT) !== false) {
                 $selprod_id = FatUtility::int(str_replace(Cart::CART_KEY_PREFIX_PRODUCT, '', $keyDecoded));
             }
-            
+
+            if (!in_array($selprod_id, $opSelprodIdsArr)) {
+                continue;
+            }
+
             $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_cart_type'], false);
             if (SellerProduct::CART_TYPE_RFQ_ONLY == $selProdData['selprod_cart_type']) {
                 $notAvailable++;
@@ -2867,8 +2884,9 @@ class BuyerController extends BuyerBaseController
             $product = $this->getProductDetail($selprod_id);
             if (!$product) {
                 $notAvailable++;
+            } else {
+                $cartObj->add($selprod_id, $quantity);
             }
-            $cartObj->add($selprod_id, $quantity);
         }
 
         if ($outOfStock) {
@@ -2886,7 +2904,7 @@ class BuyerController extends BuyerBaseController
             }
             LibHelper::exitWithError($message, true);
         }
-        
+
         $cartObj->removeUsedRewardPoints();
         $cartObj->removeCartDiscountCoupon();
         $cartObj->removeProductShippingMethod();
@@ -3125,7 +3143,10 @@ class BuyerController extends BuyerBaseController
                 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name',
                 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name',
                 'selprod_condition',
-                'product_warranty_unit', 'selprod_cart_type', 'selprod_hide_price', 'shop_rfq_enabled'
+                'product_warranty_unit',
+                'selprod_cart_type',
+                'selprod_hide_price',
+                'shop_rfq_enabled'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -3165,6 +3186,23 @@ class BuyerController extends BuyerBaseController
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
             $this->nodes[] = array('title' => Labels::getLabel('LBL_ORDERS'), 'href' => UrlHelper::generateUrl("Buyer", "orders"));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
+        } else if ($action == 'track') {
+            $pageTitle = Labels::getLabel('LBL_ORDER', $this->siteLangId);
+
+            $url = FatApp::getQueryStringData('url');
+            $urlParts = explode('/', $url);
+            $title = Labels::getLabel('LBL_VIEW_ORDER', $this->siteLangId);
+            $pageUrl = UrlHelper::generateUrl('Buyer', 'orders');
+            if (isset($urlParts[2])) {
+                $data = OrderShop::getAttributesById($urlParts[2], ['os_invoice_number', 'os_order_id']);
+                $title = $data['os_invoice_number'];
+                $pageUrl = UrlHelper::generateUrl('Buyer', 'viewOrder', [$data['os_order_id']]);
+            }
+
+            $this->nodes = [
+                ['title' => $pageTitle, 'href' => $pageUrl],
+                ['title' => $title]
+            ];
         } else {
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
@@ -3227,7 +3265,7 @@ class BuyerController extends BuyerBaseController
             $cond = $srch->addCondition('ogcards_created_on', '<=', $toDate, 'and', true);
         }
 
-        $srch->addMultipleFields(array('ogcards_id', 'ogcards_order_id', 'ogcards_code', 'ogcards_sender_id', 'ogcards_receiver_name', 'ogcards_receiver_email', 'ogcards_status', 'ogcards_created_on', 'order_payment_status', 'ogcards_created_on','order_net_amount'));
+        $srch->addMultipleFields(array('ogcards_id', 'ogcards_order_id', 'ogcards_code', 'ogcards_sender_id', 'ogcards_receiver_name', 'ogcards_receiver_email', 'ogcards_status', 'ogcards_created_on', 'order_payment_status', 'ogcards_created_on', 'order_net_amount'));
 
         $srch->doNotCalculateRecords();
         $recordCountSrch = clone $srch;

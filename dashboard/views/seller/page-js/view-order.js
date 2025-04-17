@@ -27,7 +27,7 @@ $(document).ready(function () {
         }
 
         var data = fcom.frmData(frm);
-        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId) {
+        if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId && 1 != instantDeliveryOrder) {
             proceedToShipment(op_id);
         } else {
             fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {
@@ -41,6 +41,21 @@ $(document).ready(function () {
         fcom.ajax(fcom.makeUrl('Seller', 'orderTrackingInfo', [trackingNumber, courier, orderNumber]), '', function (res) {
             $.ykmsg.close();
             $.ykmodal(res);
+        });
+    };
+
+    updateShippingUser = function (frm) {
+        var data = fcom.frmData(frm);
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader());
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'updateShippingUser'), data, function (t) {
+            fcom.removeLoader();
+            $('.navTabsJs .active').click();
+            $('.itemSummaryJs').prepend(fcom.getLoader());
+            fcom.displaySuccessMessage(t.msg);
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
         });
     };
 
@@ -65,27 +80,11 @@ $(document).ready(function () {
                 return;
             }
 
-            var form = "form.markAsShipped-js";
-            if (0 < $(form).length) {
-                $(form + " .status-js").val(orderShippedStatus).change();
-                $(form + " .notifyCustomer-js").val(1);
-                $(form + " #shippedByPluginJs").val(1);
-                $(form + " input[name='tracking_number']").val(t.tracking_number);
-                canShipByPlugin = 0;
-                if ('' != t.tracking_number) {
-                    $(form + ' .manualShippingJs').attr('data-fatreq', '{"required":false}');
-                }
-                if (orderShippedStatus == $(form + " .status-js").val()) {
-                    console.log("Updating local shipment status.");
-                    fcom.displayProcessing();
-                    setTimeout(() => {
-                        updateStatus($(form)[0]);
-                    }, 1000);
-                }
-            } else {
-                console.error("'form.markAsShipped-js' Form Not Found");
-                window.location.reload();
-            }
+            data = 'op_status_id=' + orderShippedStatus + '&op_id=' + opId + '&shipped_by_plugin=1&customer_notified=1&tracking_number=' + t.tracking_number;
+
+            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {
+                setTimeout("pageRedirect(" + opId + ")", 1000);
+            });
         });
     }
     /* ShippingServices */
@@ -257,5 +256,21 @@ $(document).ready(function () {
                 $.ykmodal(ans, false, 'modal-dialog-vertical-md opTaxChargesJs');
             });
         }
+    };
+
+    getShippingUsersForm = function (orderId, opId) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'shippingUsersForm', [orderId]), 'op_id=' + opId, function (ans) {
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal(ans.html);
+        });
+    };
+
+    getOrderCommentForm = function (orderId, opId) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', 'orderCommentsForm', [orderId]), 'op_id=' + opId, function (ans) {
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal(ans.html);
+        });
     };
 })();

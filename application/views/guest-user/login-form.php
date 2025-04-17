@@ -13,7 +13,7 @@ if (0 < $signinpopup) { ?>
         </div>
     </div>
 <?php } else { ?>
-    <div id="body" class="body enter-page loginFormJs">
+    <div id="body" class="main enter-page loginFormJs">
         <div class="form-sign">
             <?php
             $imgDataType = '';

@@ -10,7 +10,9 @@
                     </svg>
                     <header class="section-head  section-head-center mt-2">
                         <div class="section-heading">
-                            <h2><?php echo Labels::getLabel('LBL_Payment_Failed', $siteLangId); ?></h2>
+                            <h2>
+                                <?php echo Labels::getLabel('LBL_Payment_Failed', $siteLangId); ?>
+                            </h2>
                         </div>
                     </header>
                     <p>

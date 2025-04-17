@@ -16,7 +16,10 @@ class TimeSlot extends MyAppModel
     public const DAY_FRIDAY = 5;
     public const DAY_SATURDAY = 6;
 
+    public const TIME_DIFF = 4;
 
+    public array $shopsTimeSlots = [];
+    public int $shopId = 0;
 
     /**
      * __contruct
@@ -40,34 +43,33 @@ class TimeSlot extends MyAppModel
     public static function getDaysArr(int $langId): array
     {
         return [
+            self::DAY_SUNDAY => Labels::getLabel('LBL_SUNDAY', $langId),
             self::DAY_MONDAY => Labels::getLabel('LBL_MONDAY', $langId),
             self::DAY_TUESDAY => Labels::getLabel('LBL_TUESDAY', $langId),
             self::DAY_WEDNESDAY => Labels::getLabel('LBL_WEDNESDAY', $langId),
             self::DAY_THURSDAY => Labels::getLabel('LBL_THURSDAY', $langId),
             self::DAY_FRIDAY => Labels::getLabel('LBL_FRIDAY', $langId),
             self::DAY_SATURDAY => Labels::getLabel('LBL_SATURDAY', $langId),
-            self::DAY_SUNDAY => Labels::getLabel('LBL_SUNDAY', $langId),
         ];
     }
 
-    public static function getTimeSlotsArr(): array
+    public static function getTimeSlotsArr($frequency = 30): array
     {
         $timeSlots = [];
         $startTime          = "00:00";
         $endTime            = "24:00";
-        $frequency           = 30;
         for ($i = strtotime($startTime); $i <= strtotime($endTime); $i = $i + $frequency * 60) {
             $timeSlots[date("H:i", $i)] = date("H:i", $i);
         }
         return $timeSlots;
     }
 
-
     public function timeSlotsByAddrId(int $addressId): array
     {
         $addressId = FatUtility::int($addressId);
         $srch = new SearchBase(static::DB_TBL, 'ts');
         $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $addressId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '!=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
         $srch->doNotCalculateRecords();
@@ -80,9 +82,121 @@ class TimeSlot extends MyAppModel
         $addressId = FatUtility::int($addressId);
         $srch = new SearchBase(static::DB_TBL, 'ts');
         $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $addressId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '!=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
         $srch->addCondition(self::tblFld('day'), '=', $day);
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         return  FatApp::getDb()->fetchAll($rs);
+    }
+
+    public function timeSlotsByShopId(int $shopId, int $day = null, bool $activeSlots = false, bool $isAdmin = false): array
+    {
+        if(!$isAdmin) {
+            if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
+                return $this->shopsTimeSlots;
+            }
+            $this->shopId = $shopId;
+        }
+        
+
+        $srch = new SearchBase(static::DB_TBL, 'ts');
+        if ($this->getMainTableRecordId() > 0) {
+            $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
+        }
+        $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $shopId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
+        if (!is_null($day)) {
+            $srch->addCondition(self::tblFld('day'), '=', $day);
+        }
+
+        if ($activeSlots) {
+            $slotInterval = 0;
+            if(0 != $shopId) {
+                $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            }
+            if (empty($slotInterval)) {
+                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+            }
+            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
+            $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
+        }
+
+        $srch->addOrder(self::tblFld('day'), 'ASC');
+        $srch->addOrder(self::tblFld('from_time'), 'ASC');
+        $srch->doNotCalculateRecords();        
+        return $this->shopsTimeSlots = FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public static function shopHasTimeSlots(int $shopId): bool
+    {
+        if (1 > $shopId) {
+            return false;
+        }
+        $srch = new SearchBase(static::DB_TBL, 'ts');
+        $srch->addFld(self::DB_TBL_PREFIX . "id");
+        $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $shopId, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_SHOP_DELIVERY, 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $slot = FatApp::getDb()->fetch($srch->getResultSet());
+        return (is_array($slot) && !empty($slot));
+    }
+
+    public function validateDeliverySlots(string $startTime, string $endTime, int $recordId, int $slotType): bool
+    {
+        if ($startTime == '' || $endTime == '') {
+            $this->error = Labels::getLabel("ERR_EMPTY_TIMINGS_ARE_NOT_ACCEPTED", $this->commonLangId);
+            return false;
+        }
+
+        $hoursRange = array_unique(CommonHelper::hoursRange(0, 86400, 60 * 30));
+        if (!in_array($startTime, $hoursRange) || !in_array($endTime, $hoursRange)) {
+            $this->error = Labels::getLabel("ERR_TIMINGS_SHOULD_BE_IN_HALF_HOURS_RANGE", $this->commonLangId);
+            return false;
+        }
+
+        if (strtotime($startTime) >= strtotime($endTime)) {
+            $this->error = Labels::getLabel('ERR_SLOT_START_TIMING_CAN_NOT_BE_GREATER_THAN_OR_EQUAL_TO_END_TIMING.', $this->commonLangId);
+            return false;
+        }
+
+        $time1 = new DateTime($startTime);
+        $time2 = new DateTime($endTime);
+        $diff = $time1->diff($time2);
+
+        if ((self::TIME_DIFF * 60) < (($diff->h * 60) + ($diff->i))) {
+            $msg = Labels::getLabel('ERR_SLOT_INTERVAL_SHOULD_BE_LESS_THAN_EQUAL_TO_{INTERVAL}_HOURS.', $this->commonLangId);
+            $this->error = CommonHelper::replaceStringData($msg, ['{INTERVAL}' => self::TIME_DIFF]);
+            return false;
+        }
+
+        $srch = new SearchBase(self::DB_TBL);
+        $srch->addCondition('tslot_record_id', '=', $recordId);
+        $srch->addCondition('tslot_from_time', '=', $startTime);
+        $srch->addCondition('tslot_to_time', '=', $endTime);
+        $srch->addCondition('tslot_type', '=', $slotType);
+        if ($this->getMainTableRecordId() > 0) {
+            $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
+        }
+        $srch->doNotCalculateRecords();
+        $slotsData = FatApp::getDb()->fetchAll($srch->getResultSet());
+
+        if (count($slotsData) > 0) {
+            $this->error = Labels::getLabel('ERR_SAME_SLOT_CAN_NOT_BE_ADDED_AGAIN', $this->commonLangId);
+            return false;
+        }
+        return true;
+    }
+
+    public function delete(int $slotType, int $recordId)
+    {
+        $whr = array('smt' => 'tslot_id = ? AND tslot_type = ? AND tslot_record_id = ?', 'vals' => array($this->getMainTableRecordId(), $slotType, $recordId));
+
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(static::DB_TBL, $whr)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        return true;
     }
 }

@@ -113,7 +113,15 @@ if (null != $fld) {
                 echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 12);
                 echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
-                echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
+
+                $pluginObj = new Plugin();
+                $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, 'plugin_id');
+                if ($pluginId) {
+                    echo HtmlHelper::getFieldHtml($frm, 'product_description', 12, ['id' => 'product_description'], '', '', ['label' => Labels::getLabel('FRM_GENERATE_DESCRIPTION', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'getDescription()', 'class' => 'link']]);
+                } else {
+                    echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
+                }
+
                 echo HtmlHelper::getFieldHtml($frm, 'record_id', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'selprod_id', 6);
                 echo HtmlHelper::getFieldHtml($frm, 'temp_product_id', 6, ['id' => 'temp_product_id']);
@@ -144,6 +152,7 @@ if (null != $fld) {
                             <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
                             <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
                             <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', 6); ?>
+                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_instant_delivery', 6); ?>
 
                             <?php
                             $fld = $frm->getField('selprod_subtract_stock');
@@ -175,7 +184,7 @@ if (null != $fld) {
                             <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
                             <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
                             <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
-                            
+
                             <?php
                             $fld = $frm->getField('selprod_hide_price');
                             if (null != $fld) {
@@ -256,7 +265,8 @@ if (null != $fld) {
                             <a class="btn btn-icon btn-outline-brand" href="<?php echo UrlHelper::generateUrl('options') ?>"
                                 target="_blank">
                                 <svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                     </use>
                                 </svg>
                                 <span><?php echo Labels::getLabel('NAV_ADD_PRODUCT_OPTION', $langId); ?></span>
@@ -446,7 +456,8 @@ if (null != $fld) {
                             <a class="btn btn-icon btn-outline-brand" href="javascript:void(0)"
                                 onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>);">
                                 <svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                     </use>
                                 </svg>
                                 <span><?php echo Labels::getLabel('BTN_DIGITAL_FILES', $langId); ?></span>
@@ -494,7 +505,8 @@ if (null != $fld) {
                             <a class="btn btn-icon btn-outline-brand" href="javascript:void(0)"
                                 onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>);">
                                 <svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                     </use>
                                 </svg>
                                 <span><?php echo Labels::getLabel('BTN_DIGITAL_LINKS', $langId); ?></span>

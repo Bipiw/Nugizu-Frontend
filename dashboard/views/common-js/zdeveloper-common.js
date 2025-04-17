@@ -1354,6 +1354,16 @@ $(document).ready(function () {
 				$(this).tooltip("hide");
 			}, 100);
 		});
+
+	$(document).on('change', '.onlineStatusJs', function () {
+		let isOnline = $(this).is(':checked') ? 1 : 0;
+		if (isOnline) {
+			$('.onlineLblJs').text(langLbl.online);
+		} else {
+			$('.onlineLblJs').text(langLbl.offline);
+		}
+		fcom.ajax(fcom.makeUrl("DeliveryStaff", "updateOnlineStaus"), "suc_online=" + isOnline, function () { });
+	});
 });
 $(document).on("change", "input[type='file']", fileSizeValidation);
 
@@ -1602,3 +1612,20 @@ function getImageTemplate(fileName, src) {
                 </div>
             </li>`;
 }
+
+redirectWithValues = async function (url, hiddenfields = {}, nid = 0, newTab = false) {
+	newTab = typeof newTab != "undefined" ? newTab : true;
+	if (nid > 0) {
+		await $.ajax({
+			url: fcom.makeUrl('Notifications', 'updateReadStatus'),
+			type: 'POST',
+			data: { recordId: nid, status: 1, fOutMode: 'json', fIsAjax: 1 },
+		});
+	}
+	var target = newTab ? ' target="_blank" ' : " ";
+	let inputs = "";
+	$.each(hiddenfields, function (index, value) {
+		inputs += '<input type="hidden" name="' + index + '" value="' + value + '">';
+	});
+	$("<form" + target + 'action="' + url + '" method="POST">' + inputs + "</form>").appendTo($(document.body)).submit();
+};

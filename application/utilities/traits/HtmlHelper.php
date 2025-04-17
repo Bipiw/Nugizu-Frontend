@@ -99,7 +99,7 @@ class HtmlHelper
      * @param  bool $doNotAddFieldWrapper
      * @return string
      */
-    public static function getFieldHtml(Form $frm, string $fldName, int $col = 6, array $setFieldTagAttrs = [],  string $fieldInfoText = '', string $labelInfoText = '', array $labelExtraArr = [], bool $doNotAddFieldWrapper = false): string
+    public static function getFieldHtml(Form $frm, string $fldName, int $col = 6, array $setFieldTagAttrs = [], string $fieldInfoText = '', string $labelInfoText = '', array $labelExtraArr = [], bool $doNotAddFieldWrapper = false): string
     {
 
         $fld = $frm->getField($fldName);
@@ -133,7 +133,7 @@ class HtmlHelper
                 ], $caption);
             } else {
 
-                $mainDiv = $div = $label =  new HtmlElement('label', [
+                $mainDiv = $div = $label = new HtmlElement('label', [
                     'class' => 'label',
                 ], $caption);
             }
@@ -142,12 +142,12 @@ class HtmlHelper
                 'class' => 'col-md-' . $col,
             ]);
 
-            $div1 =  $div = $mainDiv->appendElement('div', [
+            $div1 = $div = $mainDiv->appendElement('div', [
                 'class' => 'form-group',
             ]);
 
             if (!empty($labelExtraArr)) {
-                $div =  $div->appendElement('div', [
+                $div = $div->appendElement('div', [
                     'class' => 'd-flex justify-content-between',
                 ]);
             }
@@ -243,7 +243,7 @@ class HtmlHelper
 
     public static function getfileInputHtml(array $fileInputAttributes, int $langId, string $removeFn, string $editFn = '', $imageArr = [], $headerClass = '')
     {
-        $str =  '<div class="dropzone ' . $headerClass . '">';
+        $str = '<div class="dropzone ' . $headerClass . '">';
         if (1 > count($imageArr)) {
             $str .= ' 
                             <div class="dropzone-upload dropzoneUploadJs">                 
@@ -294,7 +294,7 @@ class HtmlHelper
 
 
         $str .= '</div>';
-        return   $str;
+        return $str;
     }
 
     public static function configureRadioAsButton(&$frm, $fldName)
@@ -327,7 +327,7 @@ class HtmlHelper
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && $langId != CommonHelper::getDefaultFormLangId()) {
             $langFld->developerTags['fldWidthValues'] = ['d-flex', '', '', ''];
-            $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="' . $onclickFn . '" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
+            $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="' . $onclickFn . '" class="btn" title="' . Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
                                 <svg class="svg" width="18" height="18">
                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-translate">
                                     </use>
@@ -376,7 +376,7 @@ class HtmlHelper
         $icon = empty($icon) ? '<svg class="svg" height="18" width="18">
                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                     </use>
-                                </svg>' :  $icon;
+                                </svg>' : $icon;
         return '<div class="alert alert-danger" role="alert">
                     <div class="alert-icon">' . $icon . '</div>
                     <div class="alert-text">' . $message . '</div>
@@ -406,15 +406,15 @@ class HtmlHelper
      */
     public static function formatDateTime(string $dateTime, bool $showTime = false, bool $usetimezone = false, string $timezone = '')
     {
-        if ('0000-00-00 00:00:00' ==  $dateTime || '0000-00-00' ==  $dateTime) {
-            return '<date>0000-00-00</date>';
+        if ('0000-00-00 00:00:00' == $dateTime || '0000-00-00' == $dateTime) {
+            return '<date class="date">0000-00-00</date>';
         }
         $timezone = FatApp::getConfig('CONF_TIMEZONE', FatUtility::VAR_STRING, date_default_timezone_get());
         $timeFormat = FatApp::getConfig('CONF_DATE_FORMAT_TIME', FatUtility::VAR_STRING, 'H:i');
         $formattedDT = FatDate::format($dateTime, $showTime, $usetimezone, $timezone);
 
         if (false === $showTime) {
-            return '<date>' . $formattedDT . '</date>';
+            return '<date class="date">' . $formattedDT . '</date>';
         }
 
         $time = date($timeFormat, strtotime($dateTime));

@@ -7,7 +7,7 @@
 class Payfast extends PaymentMethodBase
 {
     public const KEY_NAME = __CLASS__;
-    public const PRODUCTION_HOST = 'https://payfast.co.za';
+    public const PRODUCTION_HOST = 'https://www.payfast.co.za';
     public const PRODUCTION_URL = self::PRODUCTION_HOST . '/eng/process';
 
     public const SANDBOX_HOST = 'https://sandbox.payfast.co.za';

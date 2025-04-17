@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage');
 ?>
-<div id="body" class="body">
+<div id="body" class="main">
     <?php if ($cPage['cpage_layout'] == Contentpage::CONTENT_PAGE_LAYOUT1_TYPE) { ?>
         <div class="page-banner"
             style="background-repeat: no-repeat;background-position:<?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left') ?>;background-image:url(<?php echo UrlHelper::generateFileUrl('image', 'cpageBackgroundImage', array($cPage['cpage_id'], $siteLangId, '', 0, false), CONF_WEBROOT_URL); ?>);">
@@ -67,7 +67,9 @@
             <div class="container">
                 <header class="section-head section-head-center">
                     <div class="section-heading">
-                        <h2><?php echo $cPage['cpage_title']; ?></h2>
+                        <h2>
+                            <?php echo $cPage['cpage_title']; ?>
+                        </h2>
                         <?php if (!$isAppUser) { ?>
                             <div class="breadcrumb  breadcrumb-center">
                                 <?php $this->includeTemplate('_partial/custom/header-breadcrumb.php'); ?>

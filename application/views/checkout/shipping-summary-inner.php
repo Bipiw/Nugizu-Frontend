@@ -29,7 +29,8 @@
                             echo ", " . $addresses['addr_address2']; ?>
                         <?php } ?>
                     </p>
-                    <p><?php echo $addresses['addr_city'] . ", " . $addresses['state_name'] . ", " . $addresses['country_name'] . ", " . $addresses['addr_zip']; ?>
+                    <p>
+                        <?php echo $addresses['addr_city'] . ", " . $addresses['state_name'] . ", " . $addresses['country_name'] . ", " . $addresses['addr_zip']; ?>
                     </p>
 
                     <?php if (strlen((string)$addresses['addr_phone']) > 0) {
@@ -49,10 +50,9 @@
             </div>
         </li>
     </ul>
-
-    <div class="step_section">
-        <div class="step_head">
-            <h5 class="step_title">
+    <div class="step-section">
+        <div class="step-head">
+            <h5 class="step-title">
                 <?php
                 $cartObj = new Cart();
                 if ($cartObj->hasPhysicalProduct()) {
@@ -66,18 +66,26 @@
         <script>
             var productData = [];
         </script>
-        <div class="step_body">
+        <div class="step-body">
             <?php ksort($shippingRates);
             foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                 ksort($shippedByItemArr);
                 foreach ($shippedByItemArr as $shipLevel => $items) {
                     switch ($shipLevel) {
                         case Shipping::LEVEL_ORDER:
-                        case Shipping::LEVEL_SHOP:
                             if (isset($items['products']) && !empty($items['products'])) {
                                 $productData = $items['products'];
                                 $productInfo = current($productData);
                                 require('shipping-summary-group.php');
+                            }
+                            break;
+                        case Shipping::LEVEL_SHOP:
+                            foreach ($items as $itemListShopId => $itemList) {
+                                if (isset($itemList['products']) && !empty($itemList['products'])) {
+                                    $productData = $itemList['products'];
+                                    $productInfo = current($productData);
+                                    require('shipping-summary-shop.php');
+                                }
                             }
                             break;
                         case Shipping::LEVEL_PRODUCT:
@@ -114,7 +122,7 @@
                                             quantity: "<?php echo $product['quantity']; ?>"
                                         })
                                     </script>
-                            <?php
+            <?php
                                 }
                             }
                             break;

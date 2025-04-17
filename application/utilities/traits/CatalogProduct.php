@@ -96,6 +96,35 @@ trait CatalogProduct
             } else {
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), '', array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
                 $fld->requirements()->setRequired();
+
+                $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
+                $shopInstantDelivery = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+                $fulFillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
+                if (0 < $recordId) {
+                    $selProdId = SellerProduct::getSelprodIdByProductId($recordId);
+                    if (0 < $selProdId) {
+                        $sellerProductRow = SellerProduct::getAttributesById($selProdId, ['selprod_user_id'], true, true);
+                        $shopData = Shop::getAttributesByUserId($sellerProductRow['selprod_user_id'], ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+                        if (0 < $shopData['shop_ship_by_me']) {
+                            $shopFulfillmentType = $shopData['shop_fulfillment_type'];
+                            $shopInstantDelivery = $shopData['shop_instant_delivery'];
+                        }
+                    }
+                    $fulFillmentType = Product::getAttributesById($recordId, 'product_fulfillment_type');
+                }
+
+                if (
+                    Shipping::FULFILMENT_PICKUP != $fulFillmentType &&
+                    Shipping::FULFILMENT_PICKUP != $shopFulfillmentType &&
+                    0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)
+                ) {
+                    $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
+                    if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD != $shopInstantDelivery) {
+                        $deliveryTypeArr = [$shopInstantDelivery => $deliveryTypeArr[$shopInstantDelivery]];
+                    }
+                    $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, '', array(), '');
+                    $fld->requirements()->setRequired();
+                }
             }
 
             if ($productType != Product::PRODUCT_TYPE_SERVICE) {
@@ -206,7 +235,26 @@ trait CatalogProduct
         } else {
             if ($productType != Product::PRODUCT_TYPE_SERVICE) {
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_AVAILABLE_FOR_CASH_ON_DELIVERY_(COD)', $langId), 'product_cod_enabled', 1, array(), false, 0);
-                $fulFillmentArr = Shipping::getFulFillmentArr($langId, FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1));
+
+                $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+                if ($recordId) {
+                    $productData = Product::getAttributesById($recordId, array('product_seller_id', 'product_min_selling_price', 'product_cod_enabled', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_fulfillment_type'));
+                    $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $productData['product_seller_id']);
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
+
+                    /* $shopId = 0;
+                    if ($productData['product_seller_id']) {
+                        $shopDetails = Shop::getAttributesByUserId($productData['product_seller_id'], null, false);
+                        $shopId = $shopDetails['shop_id'] ?? 0;
+                    }
+
+                    $address = new Address(0, $this->siteLangId);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
+ */
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+                }
+
+                $fulFillmentArr = Shipping::getFulFillmentArr($langId, $fulfillmentType);
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $langId), 'product_fulfillment_type', $fulFillmentArr, applicationConstants::NO, [], Labels::getLabel('FRM_SELECT', $langId));
                 $fld->requirements()->setRequired();
 
@@ -295,15 +343,101 @@ trait CatalogProduct
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+    public function generateDescription()
+    {
+        $post = FatApp::getPostedData();
+        $keyword = $post['keyword'];
 
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $langArr =  Language::getAllCodesAssoc();
+        $langId = $post['lang_id'] ?? CommonHelper::getLangId();
+        $content = $this->pluginObj->generateDescription($keyword, $langArr[$langId]);
+        if (empty($content) || false == $content['status']) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $this->set('langId', $post['lang_id']);
+        $this->set('content', $content['data']['description']);
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function getDescriptionForm()
+    {
+        $post = FatApp::getPostedData();
+        $frm = $this->generateDescriptionFrm();
+        $frm->fill($post);
+
+        $this->set('frm', $frm);
+        $this->set('html', $this->_template->render(false, false, '_partial/listing/ai_generate_content_form.php', true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    private function generateDescriptionFrm()
+    {
+        $frm = new Form('descrFrm');
+        $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+        $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_PRODUCT_DESCRIPTION', $this->siteLangId));
+        return $frm;
+    }
+    public function generateImage()
+    {
+        $post = FatApp::getPostedData();
+
+        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $imageData = $this->pluginObj->generateImage($keyword);
+        if (empty($imageData) || $imageData['status'] == false) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        $fileArr =  [
+            'afile_type' => $post['file_type'],
+            'afile_record_id' => $post['record_id'],
+            'afile_record_subid' => $post['option_id'],
+            'afile_lang_id' => $post['lang_id'],
+            'afile_screen' => 0,
+            'afile_display_order' => 0,
+            'afile_unique' => applicationConstants::NO,
+        ];
+
+        $imageName = AttachedFile::getImageName($imageData['data']['image_url'], $fileArr);
+        if (!$imageName || $imageName = '') {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->set('recordId', $post['record_id']);
+        $this->set('fileType', $post['file_type']);
+        $this->set('optionId', $post['option_id']);
+        $this->set('langId', $post['lang_id']);
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
     private function getImageFrm()
     {
         $frm = new Form('imageFrm');
-        if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-            $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FILE_TYPE', $this->siteLangId), 'option_id', [], '', array(), Labels::getLabel('FRM_FOR_ALL_OPTIONS', $this->siteLangId));
-        } else {
-            $frm->addHiddenField('', 'option_id', 0);
-        }
+        $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FOR_OPTIONS', $this->siteLangId), 'option_id', [], '', array(), Labels::getLabel('FRM_FOR_ALL_OPTIONS', $this->siteLangId));
         $languagesAssocArr = Language::getAllNames();
         if (count($languagesAssocArr) > 1) {
             $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', array(0 => Labels::getLabel('LBL_All_Languages', $this->siteLangId)) + $languagesAssocArr, '', array(), '');
@@ -311,13 +445,49 @@ trait CatalogProduct
             $langId = array_key_first($languagesAssocArr);
             $frm->addHiddenField('', 'lang_id', $langId);
         }
+
+        $uploadType = $frm->addSelectBox(Labels::getLabel('FRM_IMAGE_FILE_TYPE', $this->siteLangId), 'prod_upload_type', AttachedFile::getAttachmentTypeArr($this->siteLangId), '', ['class' => 'fieldsVisibilityJs', 'id' => 'prod_upload_type'], '');
+
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId), 'prod_youtube_url');
+        $fld->requirements()->setRequired();
+
+        $youtubeLink = new FormFieldRequirement('prod_youtube_url', Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId));
+        $youtubeLink->setRequired(false);
+        $reqYoutubeLink = new FormFieldRequirement('prod_youtube_url', Labels::getLabel('FRM_YOUTUBE_LINK', $this->siteLangId));
+        $reqYoutubeLink->setRequired(true);
+
         $frm->addFileUpload(Labels::getLabel('FRM_UPLOAD', $this->siteLangId), 'prod_image');
+        $prodImg = new FormFieldRequirement('prod_image', Labels::getLabel('FRM_UPLOAD', $this->siteLangId));
+        $prodImg->setRequired(false);
+        $reqProdImg = new FormFieldRequirement('prod_image', Labels::getLabel('FRM_UPLOAD', $this->siteLangId));
+        $reqProdImg->setRequired(true);
+
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_PRODUCT_IMAGE, 'eq', 'prod_image', $reqProdImg);
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_PRODUCT_IMAGE, 'eq', 'prod_youtube_url', $youtubeLink);
+
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK, 'eq', 'prod_youtube_url', $reqYoutubeLink);
+        $uploadType->requirements()->addOnChangerequirementUpdate(AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK, 'eq', 'prod_image', $prodImg);
+
+        $pluginObj = new Plugin();
+        $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
+
+        /* if ($pluginId) {
+            $frm->addCheckBox(Labels::getLabel('FRM_REMOVE_IMAGE_BACKGROUND', $this->siteLangId), 'remove_bg', applicationConstants::YES, array(), false, 0);
+        } */
+
+        if ($pluginId) {
+            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span><div>');
+            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword', '', array(), array(), '');
+            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+        }
+
         $frm->addHtml('', 'images', '');
         $imgDimension = ImageDimension::getProductImageData(ImageDimension::VIEW_ORIGINAL);
         $frm->addHiddenField('', 'min_width', $imgDimension[ImageDimension::WIDTH]);
         $frm->addHiddenField('', 'min_height', $imgDimension[ImageDimension::HEIGHT]);
         $frm->addHiddenField('', 'record_id');
         $frm->addHiddenField('', 'file_type');
+        $frm->addHiddenField('', 'is_clone');
 
         return $frm;
     }
@@ -463,5 +633,50 @@ trait CatalogProduct
                 FatUtility::dieJsonError(Labels::getLabel("ERE_CANT_UPLOAD_MORE_THAN_ALLOWED_IMAGES", $this->siteLangId));
             }
         }
+    }
+
+    public function setupUrl()
+    {
+        $this->checkEditPrivilege();
+        $frm = $this->getImageFrm();
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+        if (empty($post)) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
+        $uploadType = $post['prod_upload_type'];
+
+        if (AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $uploadType) {
+            if (empty($post['prod_youtube_url'])) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST_OR_YOUTUBE_LINK_EMPTY', $this->siteLangId), true);
+            }
+            $url = $post['prod_youtube_url'];
+        }
+        $urlArr = array_slice(explode(',', $url), 0, 2, true);
+        $productId = (int)Product::getAttributesById($post['record_id'], 'product_id');
+
+        $val = [
+            'afile_type' => $post['file_type'],
+            'afile_record_id' => $post['record_id'],
+            'afile_lang_id' => $post['lang_id'],
+            'afile_record_subid' => FatApp::getPostedData('option_id', FatUtility::VAR_INT, 0),
+            'afile_unique' => applicationConstants::NO,
+            'afile_screen' => applicationConstants::NO,
+            'afile_display_order' => applicationConstants::NO,
+        ];
+
+        foreach ($urlArr as $key => $value) {
+            $value = str_replace(' ', '', $value);
+            $code = UrlHelper::parseYoutubeUrl($value);
+            $videoThumbImg = !empty($code) ? 'https://img.youtube.com/vi/' . $code . '/hqdefault.jpg' : '';
+            $val['afile_url'] = $code;
+            $val['afile_url_type'] = $uploadType;
+            if (empty(AttachedFile::getImageName($videoThumbImg, $val, (1 > $productId)))) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_IMAGE_OR_INVALID_URL', $this->siteLangId), true);
+            }
+        }
+
+        $this->set("msg", Labels::getLabel('MSG_URL_ADDED_SUCCESSFULLY', $this->siteLangId));
+        $this->_template->render(false, false, 'json-success.php');
     }
 }

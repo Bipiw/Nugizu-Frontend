@@ -1,11 +1,11 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <script>
-    ykevents.initiateCheckout();
+ykevents.initiateCheckout();
 </script>
 <section class="section" data-section="section" data-content="">
     <div class="container">
         <div class="checkout-page checkoutPageJs">
-            <main class="checkout-page_main checkout-content-js">
+            <main class="checkout-page-main checkout-content-js">
                 <?php if (empty($addresses) || 0 == count($addresses)) { ?>
                     <ul class="review-block">
                         <li class="review-block-item">
@@ -27,7 +27,7 @@
                     include (CONF_THEME_PATH . 'checkout/_partial/shipping-summary-skeleton.php');
                 } ?>
             </main>
-            <aside class="checkout-page_aside">
+            <aside class="checkout-page-aside">
                 <div class="sticky-summary">
                     <div class="cart-total summary-listing-js">
                         <?php include (CONF_THEME_PATH . 'checkout/_partial/price-summary-skeleton.php'); ?>
@@ -47,11 +47,11 @@
 <?php include (CONF_THEME_PATH . '_partial/footer-part/fonts.php'); ?>
 <input id="hasAddress" class="d-none" value="<?php echo (empty($addresses) || count($addresses) == 0) ? 0 : 1 ?>">
 <script type="text/javascript">
-    <?php if (isset($defaultAddress)) { ?>
-        $defaultAddress = 1;
-    <?php } else { ?>
-        $defaultAddress = 0;
-    <?php } ?>
+<?php if (isset($defaultAddress)) { ?>
+$defaultAddress = 1;
+<?php } else { ?>
+$defaultAddress = 0;
+<?php } ?>
 
     $(function () {
         <?php if (empty($addresses) || count($addresses) == 0) { ?>
@@ -67,3 +67,9 @@
 <?php if (FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '') /* && User::checkStatisticalCookiesEnabled() == true */) {
     echo FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '');
 }
+
+$mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
+if (!empty($mapApiKey)) { ?>
+<script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places&callback=loadMap">
+</script>
+<?php }

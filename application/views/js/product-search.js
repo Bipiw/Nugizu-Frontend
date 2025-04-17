@@ -117,7 +117,20 @@ $(function () {
         reloadProductListing(frm);
     });
 
-    $(document).on("change", "input[name=free_shipping]", function () {
+    $(document).on('change', 'input[name=stype]', function () {
+        var id = $(this).parent().parent().find('label').attr('id');
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, false);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+
+    });
+
+    $(document).on('change', 'input[name=free_shipping]', function () {
         alert("Pending...");
     });
 

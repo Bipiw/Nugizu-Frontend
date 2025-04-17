@@ -7,7 +7,9 @@
                 <div class="col-md-6">
                     <header class="section-head section-head-center mb-2">
                         <div class="section-heading">
-                            <h1><?php echo Labels::getLabel('LBL_Frequently_Asked_Questions', $siteLangId); ?></h1>
+                            <h1>
+                                <?php echo Labels::getLabel('LBL_Frequently_Asked_Questions', $siteLangId); ?>
+                            </h1>
                         </div>
                     </header>
                     <div class="section-body">

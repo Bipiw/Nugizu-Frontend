@@ -19,8 +19,8 @@ if (!empty($excludeLocations)) {
 }
 ?>
 <?php if (!empty($states)) { ?>
-	<ul class="child-checkbox-ul country_<?php echo $countryId;?>">
-	<?php foreach ($states as $key => $state) { 
+<ul class="child-checkbox-ul country_<?php echo $countryId;?>">
+    <?php foreach ($states as $key => $state) { 
 	$checked = '';
 	$disabled = '';
 	$countryStates = [];
@@ -39,14 +39,18 @@ if (!empty($excludeLocations)) {
 	if (!empty($exCountryStates) && (in_array('-1', $exCountryStates) || in_array($key, $exCountryStates))) {
 		$disabled = 'disabled';
 	}
-	?>	
-		<li>
-			<div class="field-wraper">
-			<div class="field_cover">
-				<label><span class="checkbox <?php echo $disabled;?>" data-stateid="<?php echo $key;?>"><input type="checkbox" name="shiploc_state_ids[]" value="<?php echo $zoneId;?>-<?php echo $countryId;?>-<?php echo $key;?>" class="state--js" <?php echo $checked; ?> <?php echo $disabled;?>><i class="input-helper"></i></span><?php echo $state;?></label>
-			</div>
-			</div>
-		</li>
-	<?php } ?>
-	</ul>
+	?>
+    <li>
+        <div class="field-wraper">
+            <div class="field_cover">
+                <label><span class="checkbox <?php echo $disabled;?>" data-stateid="<?php echo $key;?>"><input
+                            type="checkbox" name="shiploc_state_ids[]"
+                            value="<?php echo $zoneId;?>-<?php echo $countryId;?>-<?php echo $key;?>" class="state--js"
+                            <?php echo $checked; ?> <?php echo $disabled;?>><i
+                            class="input-helper"></i></span><?php echo $state;?></label>
+            </div>
+        </div>
+    </li>
+    <?php } ?>
+</ul>
 <?php } ?>

@@ -18,19 +18,19 @@
                     <ul class="nav nav-tabs tabs-masking nav-tabs-center" role="tablist">
                         <?php $count = 0;
                         foreach ($faqCategories as $faqCatId => $faqCat) {
-                            if ($count < Collections::LIMIT_FAQ_LAYOUT1) {
-                                ?>
+                            if ($count < Collections::LIMIT_FAQ_LAYOUT1) { ?>
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link <?php echo 0 == $count ? 'active' : ''; ?>" data-bs-toggle="tab"
                                         data-bs-target="#faq<?php echo $faqCatId . $collection['collection_id']; ?>" type="button"
                                         role="tab" aria-selected="true">
-                                        <?php echo $faqCat['faqcat_name']; ?></button>
+                                        <?php echo $faqCat['faqcat_name']; ?>
+                                    </button>
                                 </li>
-                                <?php
+                            <?php
                             }
                             ?>
 
-                            <?php $count++;
+                        <?php $count++;
                         } ?>
                     </ul>
                     <div class="tab-content">
@@ -58,22 +58,22 @@
                                                 </p>
                                             </div>
                                         </li>
-                                        <?php $i++;
+                                    <?php $i++;
                                     } ?>
                                 </ul>
                             </div>
 
                         <?php }
                         if (count($faqCategories) > Collections::LIMIT_FAQ_LAYOUT1) { ?>
-                        </div>
-                        <div class="section-foot">
-                            <a class="link-underline"
-                                href="<?php echo UrlHelper::generateUrl('custom', 'faq'); ?>"><?php echo Labels::getLabel('LBL_View_All', $siteLangId); ?>
-                            </a>
-                        </div>
+                    </div>
+                    <div class="section-foot">
+                        <a class="link-underline"
+                            href="<?php echo UrlHelper::generateUrl('custom', 'faq'); ?>"><?php echo Labels::getLabel('LBL_View_All', $siteLangId); ?>
+                        </a>
                     </div>
                 </div>
-            <?php } ?>
+            </div>
+        <?php } ?>
         </div>
     </section>
 <?php } ?>

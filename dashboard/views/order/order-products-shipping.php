@@ -43,12 +43,9 @@
                         <tr>
                             <td><?php echo $k; ?></td>
                             <td>
-                                <?php $this->includeTemplate('_partial/product/product-info-html.php', $this->variables + ['order' => $orderProd], false); ?>
+                                <?php $this->includeTemplate('_partial/product/order-product-info-card.php', ['order' => $orderProd, 'siteLangId' => $siteLangId, 'horizontalAlignOptions' => 'list-options--horizontal'], false); ?>
                             </td>
                             <td>
-                                <strong>
-                                    <?php echo Labels::getLabel('LBL_Shipping_Class', $siteLangId); ?>:
-                                </strong>
                                 <?php echo CommonHelper::displayNotApplicable($siteLangId, $op["opshipping_label"]); ?>
                                 <br>
                                 <?php if (!empty($op["opshipping_service_code"])) { ?>

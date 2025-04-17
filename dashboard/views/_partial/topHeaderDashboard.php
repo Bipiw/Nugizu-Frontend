@@ -17,7 +17,9 @@
                     'AFFILIATE' => Labels::getLabel('NAV_AFFILIATE_DASHBOARD', $siteLangId),
                 ];
                 ?>
-                <span class="meta"><?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr[$activeTab]); ?></span>
+                <span class="meta">
+                    <?php echo HtmlHelper::displayWordsFirstLetter($dashboardArr[$activeTab]); ?>
+                </span>
                 <?php echo $dashboardArr[$activeTab]; ?>
                 <i class="dropdown-toggle-custom-arrow"></i>
             </button>
@@ -72,8 +74,23 @@
             </ul>
         </div>
     <?php } ?>
-    <div class="header-icons-group">
 
+    <?php if (User::canViewDeliveryStaffTab()) { ?>
+        <label class="switch switch-sm switch-green" title="">
+            <input type="checkbox" class="onlineStatusJs" value="<?php echo $isOnline; ?>" <?php echo $isOnline ? 'checked' : ''; ?>>
+            <span class="onlineLblJs">
+                <?php
+                if ($isOnline) {
+                    echo Labels::getLabel('LBL_ONLINE', $siteLangId);
+                } else {
+                    echo Labels::getLabel('LBL_OFFLINE', $siteLangId);
+                }
+                ?>
+            </span>
+        </label>
+    <?php } ?>
+
+    <div class="header-icons-group">
         <button class="c-header-icon quick-search" data-bs-toggle="modal" data-bs-target="#search-main">
             <svg class="svg" width="20" height="20">
                 <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-search">

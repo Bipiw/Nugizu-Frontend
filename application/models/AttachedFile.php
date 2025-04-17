@@ -82,6 +82,8 @@ class AttachedFile extends MyAppModel
     public const FILETYPE_RFQ_OFFER_FILE = 68;
     public const FILETYPE_SHIPPING_COMPANY_USER_DOCUMENT = 69;
 
+    public const FILETYPE_TEMP_IMAGE = 70;
+
     public const APP_IMAGE_WIDTH = 640;
     public const APP_IMAGE_HEIGHT = 480;
 
@@ -102,6 +104,9 @@ class AttachedFile extends MyAppModel
     public const FILE_ATTACHMENT_TYPE_SVG = 1;
     public const FILE_ATTACHMENT_TYPE_VIDEO = 2;
     private $attachmentType = self::FILE_ATTACHMENT_TYPE_OTHER;
+
+    public const ATTACHMENT_TYPE_PRODUCT_IMAGE = 1;
+    public const ATTACHMENT_TYPE_YOUTUBE_LINK = 2;
 
     private bool $isThumbnailImage = false;
 
@@ -164,6 +169,14 @@ class AttachedFile extends MyAppModel
             static::FILETYPE_CATEGORY_BANNER_SELLER => Labels::getLabel('LBL_CATEGORY_BANNER_SELLER', $langId),
         );
         return $arr;
+    }
+
+    public static function getAttachmentTypeArr(int $langId): array
+    {
+        return [
+            self::ATTACHMENT_TYPE_PRODUCT_IMAGE => Labels::getLabel('LBL_PRODUCT_IMAGE', $langId),
+            self::ATTACHMENT_TYPE_YOUTUBE_LINK => Labels::getLabel('LBL_YOUTUBE_LINK', $langId)
+        ];
     }
 
     public static function getImgAttrTypeArray($langId)
@@ -240,7 +253,7 @@ class AttachedFile extends MyAppModel
         $srch->addCondition('afile_type', '=', 'mysql_func_' . $fileType, 'AND', true);
         $srch->addCondition('afile_record_id', '=', 'mysql_func_' . $recordId, 'AND', true);
 
-        $attr = ['afile_id', 'afile_type', 'afile_record_id', 'afile_record_subid', 'afile_lang_id', 'afile_screen', 'afile_physical_path', 'afile_name', 'afile_attachment_type', 'afile_attribute_title', 'afile_attribute_alt', 'afile_aspect_ratio', 'afile_display_order', 'afile_updated_at'];
+        $attr = ['afile_id', 'afile_type', 'afile_record_id', 'afile_record_subid', 'afile_lang_id', 'afile_screen', 'afile_physical_path', 'afile_name', 'afile_attachment_type', 'afile_attribute_title', 'afile_attribute_alt', 'afile_aspect_ratio', 'afile_display_order', 'afile_updated_at', 'afile_url', 'afile_url_type', 'afile_attachment_thumbnail'];
 
         if ($fileType != AttachedFile::FILETYPE_PRODUCT_IMAGE_TEMP && $fileType != AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP) {
             $attr[] = 'afile_downloaded_times';
@@ -319,6 +332,7 @@ class AttachedFile extends MyAppModel
             'afile_name' => '',
             'afile_attachment_type' => '',
             'afile_attribute_title' => '',
+            'afile_attachment_thumbnail' => '',
             'afile_attribute_alt' => '',
             'afile_aspect_ratio' => 0,
             'afile_display_order' => 0,
@@ -483,19 +497,24 @@ class AttachedFile extends MyAppModel
     protected function updateFileToDb($fileType, $recordId, $recordSubid, $fileLoc, $name, $langId, $screen, $displayOrder, $uniqueRecord, $aspectRatio = 0)
     {
         $defaultLangIdForErrors = ($langId == 0) ? $this->commonLangId : $langId;
-        $this->assignValues(
-            array(
-                'afile_type' => $fileType,
-                'afile_record_id' => $recordId,
-                'afile_record_subid' => $recordSubid,
-                'afile_physical_path' => $fileLoc,
-                'afile_name' => $name,
-                'afile_attachment_type' => $this->attachmentType,
-                'afile_lang_id' => $langId,
-                'afile_screen' => $screen,
-                'afile_aspect_ratio' => $aspectRatio
-            )
+        $cols = array(
+            'afile_type' => $fileType,
+            'afile_record_id' => $recordId,
+            'afile_record_subid' => $recordSubid,
+            'afile_physical_path' => $fileLoc,
+            'afile_name' => $name,
+            'afile_lang_id' => $langId,
+            'afile_screen' => $screen,
+            'afile_aspect_ratio' => $aspectRatio,
+            'afile_attachment_type' => $this->attachmentType
         );
+        if ($this->isThumbnailImage) {
+            $cols = [
+                'afile_attachment_thumbnail' => $fileLoc
+            ];
+        }
+
+        $this->assignValues($cols);
 
         $db = FatApp::getDb();
 
@@ -578,10 +597,20 @@ class AttachedFile extends MyAppModel
         $this->attachmentType = $attachmentType;
     }
 
+    public function saveThumbnailImage($fl, $fileType, $recordId, $recordSubid, $name, $displayOrder = 0, $uniqueRecord = false, $lang_id = 0, $mimeType = '', $screen = 0, $aspectRatio = 0)
+    {
+        $this->isThumbnailImage = true;
+        if (getimagesize($fl) === false && !in_array($mimeType, ['image/svg+xml', 'video/mp4', 'video/webm'])) {
+            $this->error = Labels::getLabel('ERR_UNRECOGNISED_IMAGE_FILE', $this->commonLangId);
+            return false;
+        }
+        return $this->saveAttachment($fl, $fileType, $recordId, $recordSubid, $name, $displayOrder, $uniqueRecord, $lang_id, $screen, $aspectRatio);
+    }
+
     public function saveImage($fl, $fileType, $recordId, $recordSubid, $name, $displayOrder = 0, $uniqueRecord = false, $lang_id = 0, $mimeType = '', $screen = 0, $aspectRatio = 0)
     {
-        if (getimagesize($fl) === false && !in_array($mimeType, ['image/svg+xml'])) {
-            $this->error = Labels::getLabel('ERR_UNRECOGNISED_IMAGE_FILE', $this->commonLangId);
+        if (getimagesize($fl) === false && !in_array($mimeType, ['image/svg+xml', 'video/mp4', 'video/webm'])) {
+            $this->error = Labels::getLabel('ERR_UNRECOGNISED_FILE_FORMAT', $this->commonLangId);
             return false;
         }
         return $this->saveAttachment($fl, $fileType, $recordId, $recordSubid, $name, $displayOrder, $uniqueRecord, $lang_id, $screen, $aspectRatio);
@@ -1109,7 +1138,7 @@ class AttachedFile extends MyAppModel
         }
     }
 
-    public static function getImageName($url, $arr = array())
+    public static function getImageName($url, $arr = array(), $tempImage = false)
     {
         if (empty($arr)) {
             return;
@@ -1121,7 +1150,7 @@ class AttachedFile extends MyAppModel
             if (static::isValidImageUrl($url)) {
                 $imgFileContent = static::getRemoteFileContent($url);
                 if ($imgFileContent) {
-                    $imageName = static::uploadTempImage($imgFileContent, $url, $arr);
+                    $imageName = static::uploadTempImage($imgFileContent, $url, $arr, $tempImage);
                 }
             }
         } else {
@@ -1130,7 +1159,8 @@ class AttachedFile extends MyAppModel
         return $imageName;
     }
 
-    public static function uploadTempImage($imgFileContent, $url, $arr = array())
+
+    public static function uploadTempImage($imgFileContent, $url, $arr = array(), $tempImage = false)
     {
         if (empty($arr)) {
             return;
@@ -1150,6 +1180,11 @@ class AttachedFile extends MyAppModel
             case self::FILETYPE_BLOG_POST_IMAGE:
                 $path .= self::FILETYPE_BLOG_POST_IMAGE_PATH;
                 break;
+            case self::FILETYPE_PRODUCT_IMAGE_TEMP:
+            case self::FILETYPE_CUSTOM_PRODUCT_IMAGE:
+            case self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP:
+                $path .= self::FILETYPE_PRODUCT_IMAGE_PATH;
+                break;
         }
         /* ] */
 
@@ -1159,7 +1194,7 @@ class AttachedFile extends MyAppModel
         $path = $path . $date_wise_path;
 
         // $saveName = time() . '-' . preg_replace('/[^a-zA-Z0-9]/', '', $name);
-        $saveName = time() . '-' . substr(preg_replace('/[^a-zA-Z0-9]/', '', $name), -12);
+        $saveName = time() . '-' . substr(preg_replace('/[^a-zA-Z0-9.]/', '', $name), -12);
         if (!file_exists($path)) {
             mkdir($path, 0777, true);
         }
@@ -1189,12 +1224,16 @@ class AttachedFile extends MyAppModel
             'afile_display_order' => $arr['afile_display_order'],
             'afile_name' => $name,
             'afile_updated_at' => date('Y-m-d H:i:s'),
+            'afile_url' => (isset($arr['afile_url']) && !empty($arr['afile_url'])) ? $arr['afile_url'] : '',
+            'afile_url_type' => $arr['afile_url_type'] ?? 0
         );
 
+        $tempUpdateArr = [self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP,AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP];
+        $tableName = ($tempImage || in_array($fileType, $tempUpdateArr)) ? static::DB_TBL_TEMP : static::DB_TBL;
         $db = FatApp::getDb();
         if ($arr['afile_unique'] == applicationConstants::YES) {
             $db->deleteRecords(
-                static::DB_TBL,
+                $tableName,
                 array(
                     'smt' => 'afile_type = ? AND afile_record_id = ? AND afile_record_subid = ? AND afile_lang_id = ?  AND afile_screen = ?',
                     'vals' => array($fileType, $recordId, $recordSubid, $langId, $screen)
@@ -1202,7 +1241,7 @@ class AttachedFile extends MyAppModel
             );
         }
 
-        $db->insertFromArray(static::DB_TBL, $data);
+        $db->insertFromArray($tableName, $data);
         return $date_wise_path . $saveName;
     }
 
@@ -1528,5 +1567,35 @@ class AttachedFile extends MyAppModel
 
         CacheHelper::create('fileAttachmentTypeArr' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);
         return $arr;
+    }
+
+    public static function removeBg($imagePath)
+    {
+        $langId = CommonHelper::getLangId();
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            return false;
+        }
+        $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+
+        if (false === $pluginObj->init()) {
+            return false;
+        }
+
+        $imageData = $pluginObj->removeBg($imagePath);
+        if (empty($imageData) || $imageData['status'] == false) {
+            return false;
+        }
+
+        return $imagePath;
+    }
+    public static function isValidVedioType(array $file): bool
+    {
+        return (
+            in_array($file['type'], applicationConstants::allowedVideoMimeTypes()) &&
+            in_array(pathinfo($file['name'], PATHINFO_EXTENSION), applicationConstants::allowedVideoFileExtensions())
+        );
     }
 }

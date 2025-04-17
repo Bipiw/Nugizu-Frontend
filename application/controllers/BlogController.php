@@ -563,7 +563,7 @@ class BlogController extends MyAppController
         $frm->addRequiredField(Labels::getLabel('FRN_Last_Name', $this->siteLangId), 'bcontributions_author_last_name', '');
         $frm->addEmailField(Labels::getLabel('FRM_Email_Address', $this->siteLangId), 'bcontributions_author_email', '');
         $frm->addHiddenField('', 'bcontributions_author_phone_dcode');
-        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_Phone', $this->siteLangId), 'bcontributions_author_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_Phone', $this->siteLangId), 'bcontributions_author_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $fld_phn->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $fld_phn->requirements()->setCustomErrorMessage(Labels::getLabel('FRM_Please_enter_valid_phone_number_format.', $this->siteLangId));
 
