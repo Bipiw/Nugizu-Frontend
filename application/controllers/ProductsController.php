@@ -396,7 +396,7 @@ class ProductsController extends MyAppController
         } else {
             $shopTypesArr = unserialize($shopType);
         }
-        $shopTypesArr = array_filter($shopTypesArr);  */       
+        $shopTypesArr = array_filter($shopTypesArr);  */
         /* ] */
 
         /* Price Filters[ */
@@ -488,7 +488,7 @@ class ProductsController extends MyAppController
         $this->set('brandsCheckedArr', $brandsCheckedArr);
         $this->set('optionValueCheckedArr', $optionValueCheckedArr);
         $this->set('conditionsArr', $conditionsArr);
-      /*   $this->set('shopTypesArr', $shopTypesArr); */
+        /*   $this->set('shopTypesArr', $shopTypesArr); */
         $this->set('conditionsCheckedArr', $conditionsCheckedArr);
         $this->set('shopTypesCheckedArr', $shopTypesCheckedArr);
         $this->set('options', $options);
@@ -669,7 +669,8 @@ class ProductsController extends MyAppController
                 'shop_rfq_enabled',
                 'selprod_cart_type',
                 'selprod_hide_price',
-                'selprod_instant_delivery'
+                'selprod_instant_delivery',
+                'ptc_prodcat_id'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -864,7 +865,7 @@ class ProductsController extends MyAppController
                 }
             }
 
-             if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
+            if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
