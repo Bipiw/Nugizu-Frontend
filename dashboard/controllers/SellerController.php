@@ -2239,6 +2239,7 @@ class SellerController extends SellerBaseController
         $srch = new ProductSearch($this->siteLangId, null, null, false, false);
         $srch->joinProductShippedBySeller($this->userParentId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
         $srch->joinTable(UpcCode::DB_TBL, 'LEFT OUTER JOIN', 'upc_product_id = product_id', 'upc');
 
 
@@ -2351,6 +2352,7 @@ class SellerController extends SellerBaseController
         $srch = new ProductSearch($langId, null, null, true, true, true);
         $srch->joinProductShippedBySeller($this->userParentId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
         $srch->joinTable(UpcCode::DB_TBL, 'LEFT OUTER JOIN', 'upc_product_id = product_id', 'upc');
         $srch->addCondition('product_seller_id', '=', $this->userParentId);
         $srch->addDirectCondition(
@@ -5042,6 +5044,24 @@ class SellerController extends SellerBaseController
             $fld->requirements()->setRequired();
 
             $shopData = Shop::getAttributesByUserId($this->userParentId, ['shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+
+            if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($this->siteLangId, $shopData['shop_ship_by_me'], $shopData['shop_instant_delivery']);
+                if (!empty($deliveryTypeArr)) {
+                    $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $this->userParentId);
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $this->userParentId);
+                    /* $address = new Address(0, $this->siteLangId);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
+
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
+
+                    if ($fulfillmentType != Shipping::FULFILMENT_PICKUP) {
+                        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+                        $fld->requirements()->setRequired();
+                    }
+                }
+            }
+            /* 
             if (0 == $shopData['shop_ship_by_me']) {
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
                 $shopInstantDelivery = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
@@ -5061,7 +5081,7 @@ class SellerController extends SellerBaseController
                 }
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_SPEED', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
                 $fld->requirements()->setRequired();
-            }
+            } */
         }
 
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
@@ -5142,7 +5162,7 @@ class SellerController extends SellerBaseController
             $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $this->userParentId);
             // $shipBySeller = SellerProduct::prodShipByseller($product_id);
 
-            $fulfillmentType = -1;
+            /* $fulfillmentType = -1;
             if ($productData['sellerProduct'] > 0 || $shipBySeller) {
                 $sellerId = ($shipBySeller > 0) ? $this->userParentId : $productData['product_seller_id'];
                 $fulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
@@ -5151,12 +5171,12 @@ class SellerController extends SellerBaseController
                 }
             } else {
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
-            }
-
-            $address = new Address(0, $this->siteLangId);
+            } */
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $this->userParentId);
+            /* $address = new Address(0, $this->siteLangId);
             $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopDetails['shop_id']);
 
-            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType;
+            $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
 
             $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
             if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL && true == $shipBySeller) {

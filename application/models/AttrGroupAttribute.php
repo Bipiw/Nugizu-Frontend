@@ -4,11 +4,14 @@ class AttrGroupAttribute extends MyAppModel
 {
     public const DB_TBL = 'tbl_attribute_group_attributes';
     public const DB_TBL_PREFIX = 'attr_';
+    public const DB_TBL_LANG = 'tbl_attribute_group_attributes_lang';
+    public const DB_TBL_LANG_PREFIX = 'attrlang_';
 
     public const ATTRTYPE_NUMBER = 1;
     public const ATTRTYPE_DECIMAL = 2;
     public const ATTRTYPE_SELECT_BOX = 3;
     public const ATTRTYPE_TEXT = 4;
+    public const ATTRTYPE_CHECKBOXES = 5;
 
     public const MAX_NUMERIC_ATTRIBUTE_ROWS = 30; /*Do not play with value of this variable, unless you have not known about this */
     public const MAX_TEXTUAL_ATTRIBUTE_ROWS = 40; /*Do not play with value of this variable, unless you have not known about this */
@@ -109,5 +112,53 @@ class AttrGroupAttribute extends MyAppModel
             $records = $this->db->fetchAll($rs);
         }
         return $records;
+    }
+
+    public static function getNumericTypeArr(int $langId): array
+    {
+        if ($langId == 0) {
+            trigger_error(Labels::getLabel('MSG_Language_Id_not_specified.', $langId), E_USER_ERROR);
+        }
+        return array(
+            static::ATTRTYPE_NUMBER => Labels::getLabel('LBL_Number', $langId),
+            static::ATTRTYPE_DECIMAL => Labels::getLabel('LBL_Decimal', $langId),
+            static::ATTRTYPE_SELECT_BOX => Labels::getLabel('LBL_(Drop_Down)_Select_Box', $langId),
+            static::ATTRTYPE_CHECKBOXES => Labels::getLabel('LBL_Checkboxes', $langId),
+        );
+    }
+
+    public static function getTextualTypeArr(int $langId): array
+    {
+        if ($langId == 0) {
+            trigger_error(Labels::getLabel('MSG_Language_Id_not_specified.', $langId), E_USER_ERROR);
+        }
+        return array(
+            static::ATTRTYPE_TEXT => Labels::getLabel('LBL_Text', $langId),
+        );
+    }
+
+    public static function getAllAttributeTypeArr(int $langId): array
+    {
+        return SELF::getNumericTypeArr($langId) + SELF::getTextualTypeArr($langId);
+    }
+
+    public function getDetail(): array
+    {
+        $srch = self::getSearchObject();
+        $srch->addMultipleFields(array('attr_id', 'attr_name', 'attr_attrgrp_id', 'attr_prodcat_id', 'attr_type', 'attrgrp_name', 'attr_postfix', 'attrlang_lang_id', 'attr_options', 'attr_display_in_filter', 'attr_display_in_listing'));
+        $srch->joinTable(static::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
+        $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'attrgrp.attr_attrgrp_id = attrgrp_id');
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = attrlang_lang_id');
+        $srch->addCondition(self::DB_TBL_PREFIX . 'id', '=', $this->mainTableRecordId);
+        $rs = $srch->getResultSet();
+        return $this->db->fetchAll($rs, 'attrlang_lang_id');
+    }
+
+    public function resetLangData(): bool
+    {
+        if (!$this->db->updateFromArray(SELF::DB_TBL . '_lang', array('attr_options' => ''), array('smt' => 'attrlang_attr_id=?', 'vals' => array($this->mainTableRecordId)))) {
+            return false;
+        }
+        return true;
     }
 }

@@ -268,6 +268,18 @@ $(function () {
             });
         }
     }
+
+    $(document).on('change', 'input[name=attributes]', function () {
+        var id = $(this).parent().parent().find('label').attr('id');
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, this);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+    });
 });
 
 $(document).on("mouseover mouseout", ".productsListItemsJs", function (e) {
@@ -739,7 +751,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         }
         var data = fcom.frmData(frm);
         var currUrl = getSearchQueryUrl(true);
-
+        
         fcom.ajax(currUrl, data, function (res) {
             fcom.removeLoader();
             $("#productsList").replaceWith(res);

@@ -1024,6 +1024,33 @@ class ProductSearch extends SearchBase
         }
     }
 
+    public function joinAttributes(array $attributes)
+    {
+        if (!empty($attributes)) {
+            foreach ($attributes as $group => $attribute) {
+                $attrData = unserialize($attribute);
+                $this->joinTable(Product::DB_NUMERIC_ATTRIBUTES_TBL, 'INNER JOIN', 'pna_' . $group . '.prodnumattr_product_id = p.product_id AND pna_' . $group . '.prodnumattr_attrgrp_id = ' . $group, 'pna_' . $group);
+
+                if (!empty($attrData)) {
+                    foreach ($attrData as $key => $attr) {
+                        /* $this->addCondition('pna_'. $group .'.'. $key, 'IN',  $attr); */
+                        $findInSetQry = " (";
+                        $i = 1;
+                        foreach ($attr as $val) {
+                            $findInSetQry .= " FIND_IN_SET('" . $val . "', pna_" . $group . "." . $key . ")";
+                            if ($i < count($attr)) {
+                                $findInSetQry .= ' OR ';
+                            }
+                            $i++;
+                        }
+                        $findInSetQry .= " )";
+                        $this->addDirectCondition($findInSetQry);
+                    }
+                }
+            }
+        }
+    }
+
     public function addProductShippedBySellerCondition($sellerId = 0)
     {
         $sellerId = FatUtility::int($sellerId);
@@ -1042,7 +1069,7 @@ class ProductSearch extends SearchBase
 
         $keywordLength = mb_strlen($keyword);
         $cnd = $obj->addCondition('product_isbn', 'LIKE', '%' . $keyword . '%');
-        /* $cnd->attachCondition('product_upc', 'LIKE', '%' . $keyword . '%'); */
+        $cnd->attachCondition('selprod_title', 'LIKE', '%' . $keyword . '%');
 
         $arr = explode(' ', $keyword);
         $arr_keywords = array();
@@ -1054,24 +1081,70 @@ class ProductSearch extends SearchBase
             $arr_keywords[] = $value;
         }
 
-        if (count($arr_keywords) > 0) {
+        $totalKeywordCount = count($arr_keywords);
+        $keywordRelevancyFldCond = '';
+        if ($totalKeywordCount > 0) {
             if ($keywordLength <= 80) {
+                $loopCount = 1;
                 foreach ($arr_keywords as $value) {
                     $cnd->attachCondition('product_tags_string', 'LIKE', '%' . $value . '%');
                     $cnd->attachCondition('selprod_title', 'LIKE', '%' . $value . '%');
                     /*  $cnd->attachCondition('product_name', 'LIKE', '%' . $value . '%'); */
                     $cnd->attachCondition('brand_name', 'LIKE', '%' . $value . '%');
                     $cnd->attachCondition('prodcat_name', 'LIKE', '%' . $value . '%');
+
+                    if ($useRelevancy === true && $loopCount <= 2) {
+                        $strvalue = FatApp::getDb()->quoteVariable('%' . $value . '%');
+                        /* $obj->addFld(
+                            "IF(selprod_title LIKE $strvalue, " . 4 - $loopCount . ", 0)
+                            + IF(product_tags_string LIKE $strvalue, " . 4 - $loopCount . ", 0)
+                        AS keyword_relevancy"
+                        ); */
+                        if (!empty($keywordRelevancyFldCond)) {
+                            $keywordRelevancyFldCond .= " + ";
+                        }
+                        $keywordRelevancyFldCond .= "IF(selprod_title LIKE $strvalue, " . 4 - $loopCount . ", 0)
+                            + IF(product_tags_string LIKE $strvalue, " . 4 - $loopCount . ", 0)";
+                    }
+                    $loopCount++;
                 }
             }
             $strKeyword = FatApp::getDb()->quoteVariable('%' . $keyword . '%');
             if ($useRelevancy === true) {
-                $obj->addFld(
+                /* $obj->addFld(
                     "IF(product_isbn LIKE $strKeyword, 15, 0)
-                + IF(selprod_title LIKE $strKeyword, 4, 0)                
-                + IF(product_tags_string LIKE $strKeyword, 4, 0)
+                + IF(selprod_title LIKE $strKeyword, 5, 0)                
+                + IF(product_tags_string LIKE $strKeyword, 5, 0)
                 AS keyword_relevancy"
-                );
+                ); */
+                if (!empty($keywordRelevancyFldCond)) {
+                    $keywordRelevancyFldCond .= " + ";
+                }
+                $keywordRelevancyFldCond .= "IF(product_isbn LIKE $strKeyword, 15, 0)
+                + IF(selprod_title LIKE $strKeyword, 5, 0)                
+                + IF(product_tags_string LIKE $strKeyword, 5, 0)";
+
+                if ($totalKeywordCount > 1) {
+                    $cond = '';
+                    foreach ($arr_keywords as $value) {
+                        $strvalue = FatApp::getDb()->quoteVariable('%' . $value . '%');
+                        if (!empty($cond)) {
+                            $cond .= ' and ';
+                        }
+                        $cond .= 'selprod_title LIKE' . $strvalue;
+                    }
+
+                    if (!empty($cond)) {
+                        /* $obj->addFld("IF($cond, 4, 0) AS keyword_relevancy"); */
+                        if (!empty($keywordRelevancyFldCond)) {
+                            $keywordRelevancyFldCond .= " + ";
+                        }
+                        $keywordRelevancyFldCond .= "IF($cond, 4, 0)";
+                    }
+                }
+                if (!empty($keywordRelevancyFldCond)) {
+                    $obj->addFld("$keywordRelevancyFldCond AS keyword_relevancy");
+                }
             } else {
                 $obj->addFld('0 AS keyword_relevancy');
             }

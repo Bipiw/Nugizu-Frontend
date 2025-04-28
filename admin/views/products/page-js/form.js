@@ -268,6 +268,16 @@ $(document).ready(function () {
             fixTableColumnWidth();
         }, { fOutMode: 'json' });
     };
+    
+    loadCustomFields = function (catId) {
+        var recordId = getCurrentFrmRecordId();
+        var langId = $("#addProductfrm [name='lang_id']").val();
+        
+        fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
+            $('#customFieldsListJs').html(res);
+            fixTableColumnWidth();
+        }, { fOutMode: 'html' });
+    };
 
     editProdSpec = function (el) {
         let trEle = $(el).closest('tr');
@@ -318,7 +328,8 @@ $(document).ready(function () {
 
     getShippingProfileOptions = function (userId) {
         let langId = getCurrentFrmLangId();
-        fcom.ajax(fcom.makeUrl('Products', 'getShippingProfileOptions'), { userId, langId }, function (t) {
+        let recordId = getCurrentFrmRecordId();
+        fcom.ajax(fcom.makeUrl('Products', 'getShippingProfileOptions'), { userId, langId, recordId }, function (t) {
             if (t.showShippingProfile == 0) {
                 $('#shipping_profile').data('showShippingProfile', t.showShippingProfile);
                 $('#shipping_profile').html('').parent().parent().addClass('hide');

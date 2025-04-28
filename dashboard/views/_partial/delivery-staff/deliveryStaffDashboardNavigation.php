@@ -63,6 +63,15 @@ $action = strtolower($action);
                     <span class="menu-item__title navTextJs"><?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></span>
                 </a>
             </li>
+            <li class="menu-sub-item navItemJs">
+                <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'account' && ($action == 'bankInfoForm')) ? 'active' : ''; ?>"
+                    title="<?php echo Labels::getLabel('LBL_BANK_ACCOUNT', $siteLangId); ?>"
+                    href="<?php echo UrlHelper::generateUrl('account', 'bankInfoForm', [], CONF_WEBROOT_DASHBOARD); ?>">
+                    <span
+                        class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_BANK_ACCOUNT", $siteLangId); ?></span>
+                </a>
+            </li>
+
             <?php if (FatApp::getConfig('CONF_ENABLE_COOKIES', FatUtility::VAR_INT, 1)) { ?>
                 <li class="menu-sub-item navItemJs">
                     <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'account' && ($action == 'cookiesPreferencesForm')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_COOKIE_PREFERENCES', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('account', 'cookiesPreferencesForm'); ?>">

@@ -137,7 +137,7 @@ $productView = $productView ?? false;
                     <?php } else { ?>
                         <div class="no-reviews">
                             <h6><?php echo Labels::getLabel('MSG_BE_THE_FIRST_ONE_TO_WRITE_A_REVIEW!', $siteLangId); ?></h6>
-                            <img width="320" src="<?php echo CONF_WEBROOT_URL . 'images/retina/no-reviews.svg' ?>">
+                            <img width="320" src="<?php echo CONF_WEBROOT_URL . 'images/retina/no-reviews.svg' ?>" alt="<?php echo Labels::getLabel('MSG_NO_REVIEWS_FOUND', $siteLangId); ?>">
                         </div>
                     <?php } ?>
                 </div>
@@ -153,7 +153,7 @@ $productView = $productView ?? false;
         'clip': 'rect(0px, <?php echo $pixelToFillRight; ?>px, 160px, 0px)'
     });
 
-    $(function () {
+    $(function() {
         function DropDown(el) {
             this.dd = el;
             this.placeholder = this.dd.children('span');
@@ -164,14 +164,14 @@ $productView = $productView ?? false;
         }
 
         DropDown.prototype = {
-            initEvents: function () {
+            initEvents: function() {
                 var obj = this;
-                obj.dd.on('click', function (e) {
+                obj.dd.on('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
                     $(this).toggleClass('active');
                 });
-                obj.opts.on('click', function () {
+                obj.opts.on('click', function() {
                     var opt = $(this);
                     obj.val = opt.text();
                     obj.index = opt.index();
@@ -180,17 +180,17 @@ $productView = $productView ?? false;
                     opt.filter(':contains("' + obj.val + '")').addClass('selected');
                 }).change();
             },
-            getValue: function () {
+            getValue: function() {
                 return this.val;
             },
-            getIndex: function () {
+            getIndex: function() {
                 return this.index;
             }
         };
 
         // create new variable for each menu
         var dd1 = new DropDown($('.js-wrap-drop-reviews'));
-        $(document).on('click', function () {
+        $(document).on('click', function() {
             // close menu on document click
             $('.wrap-drop').removeClass('active');
         });

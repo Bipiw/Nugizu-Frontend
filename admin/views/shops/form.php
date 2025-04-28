@@ -76,7 +76,7 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
 if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
     $fld = $frm->getField('shop_ship_by_me');
-    $fld->setWrapperAttribute('class', 'shipByShopJs');
+    // $fld->setWrapperAttribute('class', 'shipByShopJs');
     HtmlHelper::configureSwitchForCheckbox($fld);
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
     $fld->developerTags['noCaptionTag'] = true;

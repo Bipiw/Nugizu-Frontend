@@ -6,11 +6,15 @@
 
 ## Enhancements:
     Task-116794 delivery user management.
-    Task-116743 Delivery Slots & Fees Management.
+    Task-116743 Delivery Slots & Fees Management.    
+    Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
+    Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
 
 ## New Features : 
     Task-131489- added video upload funcionality in slider.
-    Task-131489- added Youtube video link in advance media for product.
+    Task-131489- added Youtube video link in advance media for product.    
+    Task-130927- AI integration
+    - WooCommerce plugin to sync product data from WooCommerce.
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
@@ -346,3 +350,9 @@
 
     -----------------------------------
     - 085598 - Distance-based Delivery: Seller default order-level shipping profile should get linked with master products when the Ship By Shop Only Setting is enabled.
+    - Bug-091929 - Slots are not appearing in a case.
+    - Bug-091941 - Multiple issues on the checkout page.
+    - Bug-092015 - The tracking number added by the seller is not visible on the order details page on the buyer's end.
+    - Bug-092470 - wrong pickcup details are appearing on the Buyer order receipt.
+    - Bug-092716 - Fulfillment Type Options Not Reflecting Admin Settings on Seller Product Setup Form.
+    - Bug-092731 - It shows duplicate record found while creating a product inventory.

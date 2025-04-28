@@ -236,5 +236,38 @@
 		$('#sorting-categories').sortableLists(optionsPlus);
 	}
 
+    editRecord = function (recordId, displayInPopup = false, dialogClass = 'modal-dialog-vertical-md') {
+        if (false === checkControllerName()) {
+            return false;
+        }
+        fcom.resetEditorInstance();
+        data = "recordId=" + recordId;
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, "form"), data, function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, displayInPopup, dialogClass);
+            fcom.removeLoader();
+        });
+    };
+
+    editLangData = function (recordId, langId, autoFillLangData = 0, dialogClass = 'modal-dialog-vertical-md') {
+        if (false === checkControllerName()) {
+            return false;
+        }
+        fcom.resetEditorInstance();
+        data = "recordId=" + recordId + "&langId=" + langId;
+        var isPopupView = ($.ykmodal.isAdded() && !$.ykmodal.isSideBarView());
+
+        $.ykmodal(fcom.getLoader(), isPopupView);
+        fcom.updateWithAjax(
+            fcom.makeUrl(controllerName, "langForm", [autoFillLangData]),
+            data,
+            function (t) {
+                fcom.closeProcessing();
+                $.ykmodal(t.html, isPopupView, dialogClass);
+                fcom.removeLoader();
+            }
+        );
+    };
+
 })();
 

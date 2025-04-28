@@ -2,6 +2,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $buyQuantity = $frmBuyProduct->getField('quantity');
 $buyQuantity->addFieldTagAttribute('class', 'qty-input cartQtyTextBox productQty-js');
+$buyQuantity->addFieldTagAttribute('aria-label', 'product quantity');
 $buyQuantity->addFieldTagAttribute('data-page', 'product-view'); ?>
 <main id="main" class="main detail-page">
     <section class="">

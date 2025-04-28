@@ -2781,7 +2781,7 @@ class Orders extends MyAppModel
     {
         $orderNo = 'O' . mt_rand(1000000000, 9999999999);
 
-        if (empty(self::getOrderByOrderNo($orderNo, attr: ['order_id']))) {
+        if (empty(self::getOrderByOrderNo($orderNo, 0, ['order_id']))) {
             return $orderNo;
         }
         $this->generateOrderNo();

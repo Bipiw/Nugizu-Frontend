@@ -84,7 +84,7 @@ $(document).ready(function () {
 	prodCatRequestForm = function (id) {
 		fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'form', [id, 1]), '', function (t) {
             fcom.closeProcessing();
-			$.ykmodal(t.html);
+			$.ykmodal(t.html, '', 'modal-dialog-vertical-md');
 			fcom.removeLoader();
 			if (id > 0) {
 				categoryImages(id, 'icon');

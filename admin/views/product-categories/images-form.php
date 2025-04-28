@@ -20,6 +20,30 @@ $fld->value = '<h3 class="h3">' . Labels::getLabel('LBL_ICON', $siteLangId) . '<
 $fld = $frm->getField('heading_banner');
 $fld->value = '<h3 class="h3">' . Labels::getLabel('LBL_BANNER', $siteLangId) . '</h3>';
 
+$fld = $frm->getField('input_keyword_icon');
+if (null != $fld) {
+    $fld->setWrapperAttribute('class', 'textarea-wrapper');
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
+
+$fld = $frm->getField('input_keyword_thumb');
+if (null != $fld) {
+    $fld->setWrapperAttribute('class', 'textarea-wrapper');
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
+
+$fld = $frm->getField('input_keyword_banner');
+if (null != $fld) {
+    $fld->setWrapperAttribute('class', 'textarea-wrapper');
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
+
 $iconFld = $frm->getField('cat_icon');
 $iconFld->value = '<div id="icon-imageListingJs"></div>';
 $iconFld->htmlAfterField = '<span class="form-text text-muted">' . sprintf(Labels::getLabel('LBL_This_will_be_displayed_in_%s_on_your_store', $siteLangId), ' ' . $getProdCatLogoDimensions['width'] . '*' . $getProdCatLogoDimensions['height'] . '') . '</span>';
@@ -67,6 +91,15 @@ $otherButtons = [
         ],
         'label' => Labels::getLabel('LBL_MEDIA', $siteLangId),
         'isActive' => true
+    ],
+    [
+        'attr' => [
+            'href' => 'javascript:void(0)',
+            'onclick' => 'catCustomFieldForm(' . $recordId . ')',
+            'title' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
+        ],
+        'label' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
+        'isActive' => false
     ]
 ];
 

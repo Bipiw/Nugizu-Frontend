@@ -80,6 +80,20 @@
                             </a>
                         </li>
                         <li class="stock-nav-item">
+                            <a class="stock-nav-link" href="#customFields">
+                                <i class="stock-nav-icn">
+                                    <svg class="svg" width="20" height="20">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-add-product.svg#icn-specifications">
+                                        </use>
+                                    </svg>
+                                </i>
+                                <div class="">
+                                    <h6 class="stock-nav-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $siteLangId); ?></h6>
+                                    <span class="stock-nav-desc"> <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_CUSTOM_FIELDS', $siteLangId); ?> </span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="stock-nav-item">
                             <a class="stock-nav-link" href="#tax-shipping">
                                 <i class="stock-nav-icn">
                                     <svg class="svg" width="20" height="20">

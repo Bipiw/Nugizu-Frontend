@@ -53,12 +53,11 @@ class TimeSlot extends MyAppModel
         ];
     }
 
-    public static function getTimeSlotsArr(): array
+    public static function getTimeSlotsArr($frequency = 30): array
     {
         $timeSlots = [];
         $startTime          = "00:00";
         $endTime            = "24:00";
-        $frequency           = 30;
         for ($i = strtotime($startTime); $i <= strtotime($endTime); $i = $i + $frequency * 60) {
             $timeSlots[date("H:i", $i)] = date("H:i", $i);
         }
@@ -90,12 +89,15 @@ class TimeSlot extends MyAppModel
         return  FatApp::getDb()->fetchAll($rs);
     }
 
-    public function timeSlotsByShopId(int $shopId, int $day = null, bool $activeSlots = false): array
+    public function timeSlotsByShopId(int $shopId, int $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
-        if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
-            return $this->shopsTimeSlots;
+        if(!$isAdmin) {
+            if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
+                return $this->shopsTimeSlots;
+            }
+            $this->shopId = $shopId;
         }
-        $this->shopId = $shopId;
+        
 
         $srch = new SearchBase(static::DB_TBL, 'ts');
         if ($this->getMainTableRecordId() > 0) {
@@ -108,7 +110,10 @@ class TimeSlot extends MyAppModel
         }
 
         if ($activeSlots) {
-            $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            $slotInterval = 0;
+            if(0 != $shopId) {
+                $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            }
             if (empty($slotInterval)) {
                 $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
             }

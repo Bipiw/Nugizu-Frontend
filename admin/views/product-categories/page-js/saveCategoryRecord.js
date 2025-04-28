@@ -3,7 +3,7 @@
     saveCategoryRecord = function (frm) {
         if (!$(frm).validate()) { return; }
 
-        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView(), 'modal-dialog-vertical-md');
         var oldParentId = frm.prodcat_parent.dataset.oldParentId;
         var newParendId = frm.prodcat_parent.value;
         var recordId = frm.prodcat_id.value;
@@ -95,7 +95,7 @@
         if (!$(frm).validate()) {
             return;
         }
-        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView(), 'modal-dialog-vertical-md');
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl(controllerName, "langSetup"), data, function (t) {
             fcom.displaySuccessMessage(t.msg);

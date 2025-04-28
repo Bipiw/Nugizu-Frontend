@@ -14,14 +14,15 @@ if (CommonHelper::demoUrl()) {
 ?>
 
 <body class="<?php echo $bodyClass; ?> ">
+
     <script>
         <?php
         if (Message::getInfoCount() > 0 || Message::getDialogCount() > 0) { ?>
             $.ykmsg.info('<?php echo html_entity_decode(Message::getHtml()); ?>');
         <?php } else if (Message::getErrorCount() > 0) { ?>
-            $.ykmsg.error('<?php echo html_entity_decode(Message::getHtml()); ?>');
+                $.ykmsg.error('<?php echo html_entity_decode(Message::getHtml()); ?>');
         <?php } else if (Message::getMessageCount() > 0) { ?>
-            $.ykmsg.success('<?php echo html_entity_decode(Message::getHtml()); ?>');
+                    $.ykmsg.success('<?php echo html_entity_decode(Message::getHtml()); ?>');
         <?php } ?>
     </script>
 

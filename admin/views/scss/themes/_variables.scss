@@ -7,32 +7,29 @@
   --third-color-inverse: #ffffff;
 }
 
-
-
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
   body {
     // background-color: #121212;
     // color: #e0e0e0;
   }
-}
 
-[data-theme="dark"] {
-  body {
-    // background: var(--bg-gray);
+  [data-theme="dark"] {
+    body {
+      // background: var(--bg-gray);
+    }
   }
-}
 
-&:root {
-  --txt-body: #fff;
-  --txt-gray: #888;
-  --bg-white: #000;
-  --bg-white-inverse: #fff;
-  --bg-black: #fff;
-  --bg-black-inverse: #000;
-  --bg-gray: #1d1d1d;
-  --border-color: #232323;
-}
+  &:root {
+    --txt-body: #fff;
+    --txt-gray: #888;
+    --bg-white: #000;
+    --bg-white-inverse: #fff;
+    --bg-black: #fff;
+    --bg-black-inverse: #000;
+    --bg-gray: #1d1d1d;
+    --border-color: #232323;
+  }
 }
 
 //default colors
@@ -339,3 +336,14 @@ $danger-color: #fd397a;
     }
   }
 }
+
+@mixin no-button {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+
+$form-bg: #1770ca;
+$form-bg-inverse: #fff;

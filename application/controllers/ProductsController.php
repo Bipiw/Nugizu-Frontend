@@ -396,7 +396,7 @@ class ProductsController extends MyAppController
         } else {
             $shopTypesArr = unserialize($shopType);
         }
-        $shopTypesArr = array_filter($shopTypesArr);  */       
+        $shopTypesArr = array_filter($shopTypesArr);  */
         /* ] */
 
         /* Price Filters[ */
@@ -469,6 +469,16 @@ class ProductsController extends MyAppController
             $availability = $headerFormParamsAssocArr['out_of_stock'];
         }
 
+        $attrList = array();
+        $attrCheckedArr = array();
+        if (empty($keyword) && $categoryId) {
+            $attrCheckedArr = FilterHelper::selectedAttributes($headerFormParamsAssocArr);
+            $prodCatObj = new ProductCategory($categoryId);
+            $attrList = $prodCatObj->getAttrDetail($this->siteLangId, [AttrGroupAttribute::ATTRTYPE_SELECT_BOX, AttrGroupAttribute::ATTRTYPE_CHECKBOXES]);
+        }
+        $this->set('attrList', $attrList);
+        $this->set('attrCheckedArr', $attrCheckedArr);
+
         $productFiltersArr = array('count_for_view_more' => FatApp::getConfig('CONF_COUNT_FOR_VIEW_MORE', FatUtility::VAR_INT, 5));
 
         $this->set('productFiltersArr', $productFiltersArr);
@@ -478,7 +488,7 @@ class ProductsController extends MyAppController
         $this->set('brandsCheckedArr', $brandsCheckedArr);
         $this->set('optionValueCheckedArr', $optionValueCheckedArr);
         $this->set('conditionsArr', $conditionsArr);
-      /*   $this->set('shopTypesArr', $shopTypesArr); */
+        /*   $this->set('shopTypesArr', $shopTypesArr); */
         $this->set('conditionsCheckedArr', $conditionsCheckedArr);
         $this->set('shopTypesCheckedArr', $shopTypesCheckedArr);
         $this->set('options', $options);
@@ -658,7 +668,9 @@ class ProductsController extends MyAppController
                 'product_warranty_unit',
                 'shop_rfq_enabled',
                 'selprod_cart_type',
-                'selprod_hide_price'
+                'selprod_hide_price',
+                'selprod_instant_delivery',
+                'ptc_prodcat_id'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -853,7 +865,7 @@ class ProductsController extends MyAppController
                 }
             }
 
-             if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
+            if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
@@ -984,6 +996,16 @@ class ProductsController extends MyAppController
             $displayProductNotAvailableLable = true;
         }
 
+        /* Get Product Custom Fields */
+        $prodCatAttributes = $prodCustomFldsData = array();
+        if (isset($product['ptc_prodcat_id']) && 0 < $product['ptc_prodcat_id']) {
+            $prodCatObj = new ProductCategory($product['ptc_prodcat_id']);
+            $prodCatAttr = $prodCatObj->getAttrDetail($this->siteLangId, 0, 'attr_attrgrp_id');
+            $prodCatAttributes = $this->formatAttributes($prodCatAttr);
+            $prodCustomFldsData = $this->getCustomFields($product['product_id']);
+        }
+        //print_r($prodCustomFldsData);
+        //print_r($prodCatAttributes);
         $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, [$selprod_id]);
         $selProdRibbons = [];
         if (array_key_exists($selprod_id, $tRightRibbons)) {
@@ -997,6 +1019,8 @@ class ProductsController extends MyAppController
         $this->set('productView', true);
         $this->set('displayProductNotAvailableLable', $displayProductNotAvailableLable);
         $this->set('sellers', [$product]);
+        $this->set('productCustomFields', $prodCustomFldsData);
+        $this->set('attributes', $prodCatAttributes);
 
         $this->set('currSelprodId', $selprod_id);
         $this->set('canSubmitFeedback', $canSubmitFeedback);
@@ -1202,6 +1226,43 @@ class ProductsController extends MyAppController
             $this->_template->addJs(['js/popper.min.js', 'js/slick.min.js', 'js/jquery.fancybox.min.js']);
         }
         $this->_template->render();
+    }
+
+    private function formatAttributes(array $prodCatAttr): array
+    {
+        $response = array();
+        foreach ($prodCatAttr as $attr) {
+            $response[$attr['attr_attrgrp_id']]['attr_group_name'] = $attr['attrgrp_name'];
+            $response[$attr['attr_attrgrp_id']]['attributes'][] = $attr;
+        }
+
+        $formattedArr = $response;
+        if (isset($response[0]) && !empty($response[0])) {
+            $othersArr[] = $response[0];
+            unset($response[0]);
+            $formattedArr = $response + $othersArr;
+        }
+        return $formattedArr;
+    }
+
+    private function getCustomFields(int $catalogId): array
+    {
+        $infoAttributes = Product::getProductNumericAttributes($catalogId, true);
+        $textualAttributes = Product::getProductTextualAttributes($catalogId, $this->siteLangId);
+
+        if (empty($infoAttributes)) {
+            $infoAttributes = $textualAttributes;
+        } else {
+            foreach ($textualAttributes as $textualAttribute) {
+                $key = $textualAttribute['prodtxtattr_attrgrp_id'];
+                if (!empty($infoAttributes[$key])) {
+                    $infoAttributes[$key] = $infoAttributes[$key] + $textualAttribute;
+                } else {
+                    $infoAttributes[$key] = $textualAttribute;
+                }
+            }
+        }
+        return $infoAttributes;
     }
 
     public function moreSellersRows(string $selprodCode, int $sellerId)

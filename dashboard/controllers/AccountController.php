@@ -949,6 +949,7 @@ class AccountController extends LoggedUserController
             $personalInfo['userImage'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'user', array($this->userId, ImageDimension::VIEW_SMALL, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             $this->set('personalInfo', empty($personalInfo) ? (object) array() : $personalInfo);
             $this->set('privacyPolicyLink', FatApp::getConfig('CONF_PRIVACY_POLICY_PAGE', FatUtility::VAR_STRING, ''));
+            $this->set('gdprPolicyLink', FatApp::getConfig('CONF_GDPR_POLICY_PAGE', FatUtility::VAR_STRING, ''));
             $this->set('hasDigitalProducts', $hasDigitalProducts);
             $this->set('splitPaymentMethods', $splitPaymentMethods);
             $this->_template->render();
@@ -1779,6 +1780,7 @@ class AccountController extends LoggedUserController
 
     public function wishlist()
     {
+        $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
         $this->_template->addJs('js/slick.js');
         $this->_template->render();
     }
@@ -3871,16 +3873,14 @@ class AccountController extends LoggedUserController
             $opChargesLog = new OrderProductChargeLog($op_id);
             $taxOptions = $opChargesLog->getData($this->siteLangId);
             $childOrderDetail[$op_id]['taxOptions'] = $taxOptions;
+
+            $pickUpAddress = $orderObj->getOrderAddresses($orderDetail['order_id'], $op_id);
+            $orderDetail[$op_id]['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
         }
 
         $address = $orderObj->getOrderAddresses($orderDetail['order_id']);
         $orderDetail['billingAddress'] = $address[Orders::BILLING_ADDRESS_TYPE];
         $orderDetail['shippingAddress'] = (!empty($address[Orders::SHIPPING_ADDRESS_TYPE])) ? $address[Orders::SHIPPING_ADDRESS_TYPE] : array();
-
-        $pickUpAddress = $orderObj->getOrderAddresses($orderDetail['order_id'], $opId);
-        $orderDetail['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
-
-        // CommonHelper::printArray($childOrderDetail, true);
 
         $template = new FatTemplate('', '');
         $template->set('siteLangId', $this->siteLangId);

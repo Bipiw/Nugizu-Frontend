@@ -30,11 +30,11 @@ class AttributesController extends ListingBaseController
         $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
         $post = $searchForm->getFormDataFromArray($data);
 
-        $srch = AttributeGroup::getSearchObject();
+        $srch = AttributeGroup::getSearchObject($this->siteLangId);
         $srch->addFld('ag.*');
 
         if (isset($post['keyword']) && '' != $post['keyword']) {
-            $srch->addCondition('ag.attrgrp_name', 'like', '%' . $post['keyword'] . '%');
+            $srch->addCondition('attrgrp_name', 'like', '%' . $post['keyword'] . '%');
         }
 
         $page = (empty($page) || $page <= 0) ? 1 : $page;

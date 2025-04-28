@@ -851,6 +851,8 @@ class User extends MyAppModel
         $newEmail = '';
         if (!empty($userData['user_email'])) {
             $newEmail = 'xxxxxxx-' . $this->mainTableRecordId . substr($userData['user_email'], strpos($userData['user_email'], "@"));
+        } else {
+            $newEmail = 'xxxxxxx-' . $this->mainTableRecordId .'@'.  $this->mainTableRecordId .'com';
         }
 
         $data = array(
@@ -2681,7 +2683,7 @@ class User extends MyAppModel
                 $link = UrlHelper::generateFullUrl('GuestUser', 'loginForm');
                 if (!$this->userWelcomeEmailRegistration($postedData, $link, $this->commonLangId)) {
                     $db->rollbackTransaction();
-                    $message = Labels::getLabel("ERR_ERROR_IN_SENDING_WELCOME_EMAIL", $this->siteLangId);
+                    $message = Labels::getLabel("ERR_ERROR_IN_SENDING_WELCOME_EMAIL", $this->commonLangId);
                     return false;
                 }
             }
@@ -3473,6 +3475,6 @@ class User extends MyAppModel
         }
         $srch->addFld('if(u.user_parent > 0, u.user_parent, u.user_id) as user_parent');
         $record = FatApp::getDb()->fetch($srch->getResultSet());
-        return $record['user_parent'];
+        return $record['user_parent'] ?? 0;
     }
 }

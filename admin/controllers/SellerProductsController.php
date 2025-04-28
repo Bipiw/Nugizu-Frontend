@@ -263,7 +263,7 @@ class SellerProductsController extends ListingBaseController
             $sellerProductRow = array_merge($sellerProductRow, $sellerProductLangRow);
         }
 
-        $frmSellerProduct = $this->getSellerProductForm($sellerProductRow['selprod_product_id']);
+        $frmSellerProduct = $this->getSellerProductForm($sellerProductRow['selprod_product_id'], $sellerProductRow['selprod_user_id']);
 
         $urlSrch = UrlRewrite::getSearchObject();
         $urlSrch->doNotCalculateRecords();
@@ -1532,6 +1532,7 @@ class SellerProductsController extends ListingBaseController
 
         $srch = Product::getSearchObject($this->siteLangId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
         //$cnd = $srch->addCondition( 'product_seller_id', '=',0);
         /* if( User::canAddCustomProduct() ){
           $cnd->attachCondition( 'product_seller_id', '=',UserAuthentication::getLoggedUserId(),'OR');

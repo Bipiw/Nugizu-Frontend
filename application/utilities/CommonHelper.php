@@ -358,7 +358,7 @@ class CommonHelper extends FatUtility
         foreach ($tempArr as $key => $val) {
             $codeArr = explode($separater, $key);
             // Sort the codeArr based on the order of the input array
-            usort($codeArr, function($a, $b) use ($arr, $useKey) {
+            usort($codeArr, function ($a, $b) use ($arr, $useKey) {
                 $aIndex = $bIndex = -1;
                 foreach ($arr as $index => $item) {
                     if (array_key_exists($a, $item[$useKey])) {
@@ -1409,7 +1409,7 @@ class CommonHelper extends FatUtility
                 $weight = $val * 453.592;
                 break;
 
-                /* case 'OU':
+            /* case 'OU':
             case 'OUNCE':
                 $weight = $val * 28.3495;
             break; */
@@ -1998,7 +1998,7 @@ class CommonHelper extends FatUtility
     }
 
     public static function cleanArray($obj)
-    {        
+    {
         ini_set('memory_limit', '100M');
         $orig_obj = $obj;
 
@@ -2245,9 +2245,9 @@ class CommonHelper extends FatUtility
         if (empty(array_filter($userEmail))) {
             return;
         }
-        $emailFirstPart = substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1);
-        $emailSecondPart = str_repeat('*', strlen($userEmail[1]));
-        $emailThirdPart = $userEmail[2];
+        $emailFirstPart = isset($userEmail[0]) ? substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1) : '';
+        $emailSecondPart = isset($userEmail[1]) ? str_repeat('*', strlen($userEmail[1])) : '';
+        $emailThirdPart = $userEmail[2] ?? '';
         return $emailFirstPart . '@' . $emailSecondPart . '.' . $emailThirdPart;
     }
 
@@ -2295,7 +2295,7 @@ class CommonHelper extends FatUtility
     public static function getCopyRight($siteLangId, $backEnd = false, $includeVersion = false)
     {
         if (self::demoUrl()) {
-            $str = 'Copyright &copy; ' . date('Y') . ' <a target="_blank" href="https://yo-kart.com">Yo!Kart</a></a>';
+            $str = 'Copyright &copy; ' . date('Y') . ' <a target="_blank" href="https://yo-kart.com" aria-label="Yo!Kart open in new tab">Yo!Kart</a></a>';
         } else {
             if ((FatApp::getController() == 'HomeController' || true == $backEnd) && false == WHITE_LABELED) {
                 $str = 'Copyright &copy; ' . date('Y') . ' ' . FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId, FatUtility::VAR_STRING, '');
@@ -2318,10 +2318,10 @@ class CommonHelper extends FatUtility
     {
         $str = '';
         if (self::demoUrl()) {
-            $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/">FATbit Technologies</a>';
+            $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/" aria-label="FATbit Technologies Opens in new tab">FATbit Technologies</a>';
         } else {
-            if ((FatApp::getController() == 'HomeController' || true == $backEnd) && false == WHITE_LABELED) {
-                $str = 'Technology Partner: <a href="https://www.fatbit.com/" target="_blank" rel="nofollow">FATbit</a>';
+            if ((FatApp::getController() == 'HomeController' || FatApp::getAction() == 'loginForm' || true == $backEnd) && false == WHITE_LABELED) {
+                $str = 'Technology Partner: <a class="link-underline" href="https://www.fatbit.com/" target="_blank" rel="nofollow" aria-label="FATbit opens in new tab">FATbit</a>';
             }
         }
         return $str;

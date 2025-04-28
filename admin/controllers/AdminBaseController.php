@@ -595,7 +595,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         return $frm;
     }
 
-    protected function getSellerProductForm($product_id, $type = 'SELLER_PRODUCT')
+    protected function getSellerProductForm($product_id, $selProdUserId = 0, $type = 'SELLER_PRODUCT')
     {
         $frm = new Form('frmSellerProduct');
         $defaultProductCond = '';
@@ -647,7 +647,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $frm->addRequiredField(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title');
         }
 
-        $fulfillmentType = applicationConstants::NO;
+        /* $fulfillmentType = applicationConstants::NO;
         if ($productData['sellerProduct'] > 0) {
             $fulfillmentType = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_fulfillment_type');
             if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
@@ -655,8 +655,9 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             }
         } else {
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
-        }
-
+        } */
+        $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $selProdUserId);
+        $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $selProdUserId);
         $frm->addHiddenField('', 'selprod_user_id');
         $frm->addTextBox(Labels::getLabel('FRM_URL_KEYWORD', $this->siteLangId), 'selprod_url_keyword');
 
@@ -710,9 +711,27 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $fld->requirement->setRequired(true);
 
             if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-                $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($this->siteLangId);
-                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
-                $fld->requirements()->setRequired();
+                $shopId = 0;
+                if ($productData['product_seller_id']) {
+                    $shopData = Shop::getAttributesByUserId($productData['product_seller_id'], ['shop_id', 'shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+                    $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($this->siteLangId, $shopData['shop_ship_by_me'], $shopData['shop_instant_delivery']);
+                    $shopId = $shopData['shop_id'] ?? 0;
+                } else {
+                    $deliveryTypeArr =  SellerProduct::getDeliveryTypeArr($this->siteLangId);
+                }
+
+                if (!empty($deliveryTypeArr)) {
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $selProdUserId);
+                    /* $address = new Address(0, $this->siteLangId);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
+
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
+
+                    if ($fulfillmentType != Shipping::FULFILMENT_PICKUP) {
+                        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+                        $fld->requirements()->setRequired();
+                    }
+                }
             }
         }
 

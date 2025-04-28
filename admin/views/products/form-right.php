@@ -76,7 +76,7 @@ if (null != $fld) {
                 echo HtmlHelper::getFieldHtml($frm, 'selprod_url_keyword', 12);
 
                 echo HtmlHelper::getFieldHtml($frm, 'product_brand_id', 6, ['id' => 'product_brand_id'], '', '', ['label' => Labels::getLabel('FRM_ADD_BRAND', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addBrand()', 'class' => 'link']]);
-                echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id'], '', '', ['label' => Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategory()', 'class' => 'link']]);
+                echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id', 'onChange' => 'loadCustomFields(this.value)'], '', '', ['label' => Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategory()', 'class' => 'link']]);
                 echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
 
                 $fld = $frm->getField('product_warranty');
@@ -374,6 +374,21 @@ if (null != $fld) {
             </div>
             <div id="specificationsListSeprJs" class="separator separator-dashed my-4 hide"></div>
             <div id="specificationsListJs">
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-toggle" id="customFields">
+        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#custom-fields-block" aria-expanded="false" aria-controls="custom-fields-block">
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
+                </h3>
+                <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_CUSTOM_FIELDS', $langId); ?></span>
+            </div>
+            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+        </div>
+        <div class="card-body p-0 show" id="custom-fields-block">
+            <div class="p-4" id="customFieldsListJs">
             </div>
         </div>
     </div>

@@ -109,6 +109,21 @@ class SearchItem extends MyAppModel
                             array_push($arr_url_params[$keyString], $id);
                         }
                         break;
+                    case 'num':
+                        $attrVal = explode('-', $val);
+                        $arrKey = 'prodnumattr_' . $attrVal[0] . '_' . $attrVal[1];
+                        if (!empty($arr_url_params['attributes'][$attrVal[2]])) {
+                            $availableArr = unserialize($arr_url_params['attributes'][$attrVal[2]]);
+                            $newValue = array($attrVal[3]);
+                            if (array_key_exists($arrKey, $availableArr)) {
+                                $newValue = array_merge($availableArr[$arrKey], $newValue);
+                            }
+                            $availableArr[$arrKey] = $newValue;
+                        } else {
+                            $availableArr = array($arrKey => array($attrVal[3]));
+                        }
+                        $arr_url_params['attributes'][$attrVal[2]] = serialize($availableArr);
+                        break;
                     case 'prodcat':
                     case 'optionvalue':
                     case 'condition':

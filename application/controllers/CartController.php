@@ -151,7 +151,8 @@ class CartController extends MyAppController
                     $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
                     continue;
                 }
-                $deliveryType = SellerProduct::getDeliveryType($product);
+                
+                $deliveryType = SellerProduct::getDeliveryType($product);                
                 switch ($product['fulfillment_type']) {
                     case Shipping::FULFILMENT_SHIP:
                         if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
@@ -622,7 +623,7 @@ class CartController extends MyAppController
                 }
             }
             /* ] */
-            
+
 
             /* cannot add quantity more than stock of the product[ */
             $selprod_stock = $sellerProductRow['selprod_stock'] - Product::tempHoldStockCount($productId);
@@ -642,7 +643,7 @@ class CartController extends MyAppController
             /* ] */
 
             $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
-            
+
             if ($productAdd) {
                 $cObj = clone $cartObj;
                 $returnUserId = (true === MOBILE_APP_API_CALL) ? true : false;

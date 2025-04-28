@@ -112,13 +112,14 @@
             $qtyField->value = $product['selprod_min_order_qty'];
             $qtyField->addFieldTagAttribute('data-min-qty', $product['selprod_min_order_qty']);
             $qtyFieldName =  $qtyField->getCaption();
+            
             if (strtotime($product['selprod_available_from']) <= strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
                 <div class="options-block">
                     <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
                         <div class="options-block-head">
                             <h6 class="h6"><?php echo $qtyFieldName; ?></h6>
                             <div class="quantity" data-stock="<?php echo $product['selprod_stock']; ?>">
-                                <button class="decrease decrease-js disabled" type="button">
+                                <button class="decrease decrease-js disabled" type="button" aria-label="Decrease Quantity">
                                     <svg class="svg" width="16" height="16">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                         </use>
@@ -128,7 +129,7 @@
                                     <?php echo $frmBuyProduct->getFieldHtml('quantity'); ?>
                                 </div>
                                 <button
-                                    class="increase increase-js <?php echo $product['selprod_stock'] <= $product['selprod_min_order_qty'] ? 'disabled' : ''; ?>">
+                                    class="increase increase-js <?php echo $product['selprod_stock'] <= $product['selprod_min_order_qty'] ? 'disabled' : ''; ?>" aria-label="Increase Quantity">
                                     <svg class="svg" width="16" height="16">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                         </use>
@@ -303,7 +304,7 @@
                                             <?php echo CommonHelper::displayMoneyFormat($usproduct['theprice'], true, false, true, false, false, true); ?>
                                         </div>
                                         <div class="quantity quantity-2" data-stock="<?php echo $usproduct['selprod_stock']; ?>">
-                                            <button class="decrease decrease-js disabled" type="button">
+                                            <button class="decrease decrease-js disabled" type="button" aria-label="Decrease Quantity">
                                                 <svg class="svg" width="16" height="16">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                                     </use>
@@ -318,7 +319,7 @@
                                                     name="addons[<?php echo $usproduct['selprod_id'] ?>]">
                                             </div>
                                             <button
-                                                class="increase increase-js <?php echo $usproduct['selprod_stock'] <= $usproduct['selprod_min_order_qty'] ? 'disabled' : ''; ?>">
+                                                class="increase increase-js <?php echo $usproduct['selprod_stock'] <= $usproduct['selprod_min_order_qty'] ? 'disabled' : ''; ?>" aria-label="Increase Quantity">
                                                 <svg class="svg" width="16" height="16">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                                     </use>
