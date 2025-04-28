@@ -25,7 +25,7 @@ $form-bg-inverse: #fff;
     line-height: $input-line-height;
     // border-radius: 4px;
     border-radius: $input-border-radius;
-    outline: none;
+    //outline: none;
     font-family: inherit;
     transition: 0.3s all ease-in-out;
     appearance: none;
@@ -103,7 +103,7 @@ $form-bg-inverse: #fff;
     line-height: $input-line-height;
     border-radius: $input-border-radius;
     overflow: hidden;
-    outline: none;
+    // outline: none;
     cursor: pointer;
     //border-color: transparent;
     width: auto;
@@ -505,7 +505,7 @@ $form-bg-inverse: #fff;
         transition: all 0.35s ease-in-out;
 
         &:focus {
-            outline-color: $brand-color;
+            // outline-color: $brand-color;
             border-color: $brand-color;
 
             +.form-floating-label {

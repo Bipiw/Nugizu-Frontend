@@ -42,7 +42,11 @@ $confirmPwd->setRequiredStarWith('none');
             ?>
             <div class="logo" <?php echo $imgDataType; ?>>
                 <a href="<?php echo UrlHelper::generateUrl(); ?>">
-                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> title="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>" src="<?php echo $imgUrl; ?>" alt="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>" <?php $logoWidth; ?>>
+                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
+                            data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                        title="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>"
+                        src="<?php echo $imgUrl; ?>"
+                        alt="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>" <?php $logoWidth; ?>>
                 </a>
             </div>
 
@@ -50,7 +54,9 @@ $confirmPwd->setRequiredStarWith('none');
                 <div class="card-head">
                     <div class="title">
                         <h2><?php echo Labels::getLabel('LBL_RESET_PASSWORD', CommonHelper::getLangId()); ?></h2>
-                        <p class="text-muted"><?php echo Labels::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account', $siteLangId) ?></p>
+                        <p class="text-muted">
+                            <?php echo Labels::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account', $siteLangId) ?>
+                        </p>
                     </div>
                 </div>
                 <div class="card-body">
@@ -60,7 +66,7 @@ $confirmPwd->setRequiredStarWith('none');
                         <div class="input-group passwordSectionJs">
                             <?php echo $newPwd->getHTML('new_pwd'); ?>
                             <div class="input-group-append">
-                                <span class="input-group-text field-password showPassJs"></span>
+                                <button type="button" class="input-group-text field-password showPassJs"></button>
                             </div>
                         </div>
                     </div>
@@ -69,7 +75,7 @@ $confirmPwd->setRequiredStarWith('none');
                         <div class="input-group passwordSectionJs">
                             <?php echo $confirmPwd->getHTML('confirm_pwd'); ?>
                             <div class="input-group-append">
-                                <span class="input-group-text field-password showPassJs"></span>
+                                <button type="button" class="input-group-text field-password showPassJs"></button>
                             </div>
                         </div>
                     </div>
@@ -87,12 +93,14 @@ $confirmPwd->setRequiredStarWith('none');
                 <div class="card-foot">
                     <ul class="other-links">
                         <li>
-                            <a href="<?php echo UrlHelper::generateUrl('adminGuest', 'loginForm'); ?>" class="link"><?php echo Labels::getLabel('LBL_Back_to_Login', $siteLangId); ?></a>
+                            <a href="<?php echo UrlHelper::generateUrl('adminGuest', 'loginForm'); ?>"
+                                class="link"><?php echo Labels::getLabel('LBL_Back_to_Login', $siteLangId); ?></a>
                         </li>
                     </ul>
                 </div>
             </div>
-            <p class="version"><?php $this->includeTemplate('_partial/footer/copyright-text.php', $this->variables, false); ?></p>
+            <p class="version">
+                <?php $this->includeTemplate('_partial/footer/copyright-text.php', $this->variables, false); ?></p>
         </div>
     </div>
 </div>

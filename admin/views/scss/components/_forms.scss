@@ -724,7 +724,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         }
 
         &:focus {
-            outline: none !important;
+            // outline: none !important;
             //box-shadow: $checkbox-focus-shadow;
         }
 
@@ -799,7 +799,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         &:hover,
         &:focus,
         &:focus-visible {
-            outline: none !important;
+            // outline: none !important;
             border: none !important;
         }
     }

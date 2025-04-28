@@ -347,3 +347,9 @@ $danger-color: #fd397a;
 
 $form-bg: #1770ca;
 $form-bg-inverse: #fff;
+
+@mixin focus-visible {
+  outline: rgb(19, 110, 248) solid 2px;
+  outline-offset: 3px;
+
+}

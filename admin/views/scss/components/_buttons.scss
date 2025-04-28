@@ -16,7 +16,7 @@ $btn-padding: 0 1.25rem;
     }
 
     &:hover {
-        outline: none !important;
+        // outline: none !important;
     }
 
     //versions
@@ -203,17 +203,17 @@ $btn-padding: 0 1.25rem;
         border-radius: 0.2rem;
     }
 
-	.dot {
-		background-color: #0d6efd;
-		border-radius: 50%;
-		width: 9px;
-		height: 9px;
-		display: block;
-		aspect-ratio: 1/1;
-		position: absolute;
-		top: 7px;
-		#{$end-direction}: 7px;
-	}
+    .dot {
+        background-color: #0d6efd;
+        border-radius: 50%;
+        width: 9px;
+        height: 9px;
+        display: block;
+        aspect-ratio: 1/1;
+        position: absolute;
+        top: 7px;
+        #{$end-direction}: 7px;
+    }
 }
 
 .btn-back {

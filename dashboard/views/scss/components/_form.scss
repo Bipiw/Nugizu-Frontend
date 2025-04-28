@@ -327,7 +327,7 @@ $form-bg-inverse: #fff;
 
   .no-focus {
     &:focus {
-      outline: none !important;
+      // outline: none !important;
       border-color: inherit !important;
     }
   }

@@ -248,6 +248,7 @@ $sharing-height: 50px;
     }
 
     &-link {
+      @include button;
       padding: 0.6rem 0.75rem;
       display: block;
     }

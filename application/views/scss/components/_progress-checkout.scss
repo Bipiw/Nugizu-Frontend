@@ -46,6 +46,7 @@
     }
 
     &-link {
+        @include button;
         color: currentColor;
         text-decoration: none;
         background-size: 100% 2px;

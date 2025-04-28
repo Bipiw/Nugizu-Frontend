@@ -76,6 +76,7 @@
     }
   }
 }
+
 .custom-select2 {
   .select2-selection__clear {
     font-size: 1rem !important;
@@ -99,8 +100,8 @@
     &:focus,
     &:hover,
     &:focus-visible {
-      outline: none !important;
-      border: none !important;
+      // outline: none !important;
+      //  border: none !important;
     }
 
     .main[dir="rtl"] & {
@@ -148,6 +149,7 @@
     padding: 0;
   }
 }
+
 [dir="rtl"] .default-ltr {
   direction: ltr;
   display: inline-flex;
@@ -184,6 +186,7 @@
     font-weight: $font-weight-bold;
   }
 }
+
 //phone code
 .iti {
   // width: 100%;

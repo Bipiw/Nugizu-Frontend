@@ -17,7 +17,7 @@ if (!empty($bannerSlogan)) {
 
 ?>
 
-<div id="body" class="main">
+<div id="main" class="main">
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">

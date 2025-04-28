@@ -19,7 +19,7 @@ if (!empty($slogan)) {
 }
 ?>
 
-<div id="body" class="main">
+<div id="main" class="main">
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
@@ -86,7 +86,8 @@ if (!empty($slogan)) {
                                 <form name="frmSearchFaqs" method="post" onsubmit="searchFaqsListing(this); return(false);"
                                     class="form" action="javascript:void(0);">
                                     <input placeholder="<?php echo Labels::getLabel('FRM_SEARCH', $siteLangId); ?>"
-                                        class="faq-input no-focus" id="faqQuestionJs" type="search" name="question" value="">
+                                        class="faq-input no-focus" id="faqQuestionJs" type="search" name="question"
+                                        value="">
                                 </form>
                             </div>
                         </div>

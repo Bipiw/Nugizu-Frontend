@@ -29,6 +29,59 @@ html {
   }
 }
 
+html,
+body {
+  :focus-visible {
+    @include focus-visible;
+  }
+}
+
+.skip-link {
+  min-width: 200px;
+  position: fixed;
+  top: 50px;
+  left: 20px;
+  text-align: center;
+  padding: 13px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  background-color: #fff;
+  color: #000;
+  font-size: 16px;
+  text-shadow: 0 0 #27272d;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  direction: ltr;
+  border: solid 3px rgb(19, 110, 248);
+  transition: top .22s ease;
+
+  .enter {
+    @include bg-brand;
+    display: inline-flex;
+    margin-inline-start: 30px;
+    font-size: 10px;
+    text-transform: uppercase;
+    justify-content: center;
+    align-items: center;
+    border-radius: inherit;
+    padding: 5px 10px;
+
+    .icn {
+      font-size: 0.85rem;
+      margin-inline-end: 3px;
+      line-height: 1;
+    }
+  }
+
+  &:focus {
+    top: 20px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+}
+
 body,
 html {
   height: 100%;
@@ -3340,7 +3393,7 @@ $header-height: 65px;
     &:focus,
     &:hover,
     &:focus-visible {
-      outline: none !important;
+      //  outline: none !important;
       border: none !important;
     }
 

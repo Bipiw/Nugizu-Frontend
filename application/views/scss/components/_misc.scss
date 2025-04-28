@@ -22,6 +22,13 @@ html {
   }
 }
 
+html,
+body {
+  :focus-visible {
+    @include focus-visible;
+  }
+}
+
 @media (min-width: 1600px) {
   .container {
     max-width: 1440px;
@@ -47,7 +54,7 @@ html {
 
 :focus {
   //box-shadow: none !important;
-  outline: 0 !important;
+  //outline: 0 !important;
 }
 
 h1,
@@ -618,7 +625,7 @@ mark,
   pointer-events: none;
   z-index: 2147483647;
   direction: ltr;
-  border: solid 3px var(--color-primary);
+  border: solid 3px rgb(19, 110, 248);
   transition: top .22s ease;
 
   .enter {

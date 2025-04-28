@@ -408,3 +408,9 @@ $avatar-ratio: 1/1 !default;
 		}
 	}
 }
+
+@mixin focus-visible {
+	outline: rgb(19, 110, 248) solid 2px;
+	outline-offset: 3px;
+
+}

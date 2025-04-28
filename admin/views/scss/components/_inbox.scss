@@ -2,9 +2,8 @@
     #{&}__icon {
         border: 0;
         background: none;
-        outline: none !important;
         box-shadow: none;
-        outline: none !important;
+        // outline: none !important;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -16,38 +15,48 @@
         margin: 0;
         border-radius: 0;
         border-radius: 4px;
+
         i {
             font-size: 1.1rem;
         }
+
         &.inbox__icon--sm {
             height: 26px;
             width: 26px;
+
             i {
                 font-size: 0.8rem;
             }
         }
+
         &.inbox__icon--md {
             height: 30px;
             width: 30px;
+
             i {
                 font-size: 1rem;
             }
         }
+
         &.inbox__icon--light {
             background-color: transparent;
+
             i {
                 color: #8e96b8;
             }
         }
+
         g [fill] {
             transition: fill 0.3s ease;
             fill: #8e96b8;
         }
+
         &:hover {
             g [fill] {
                 transition: fill 0.3s ease;
             }
         }
+
         &.inbox__icon--active,
         &:hover {
             transition: all 0.3s ease;
@@ -60,20 +69,24 @@
     .inbox__icon.inbox__icon--active.inbox__icon--light {
         background-color: transparent;
     }
+
     .inbox__icon {
         &:hover.inbox__icon--light {
             background-color: transparent;
         }
+
         &:hover {
             i {
                 color: $brand-color;
             }
+
             g {
                 [fill] {
                     transition: fill 0.3s ease;
                     fill: $brand-color;
                 }
             }
+
             &:hover {
                 g {
                     [fill] {
@@ -83,16 +96,19 @@
             }
         }
     }
+
     .inbox__icon.inbox__icon--active {
         i {
             color: $brand-color;
         }
+
         g {
             [fill] {
                 transition: fill 0.3s ease;
                 fill: $brand-color;
             }
         }
+
         &:hover {
             g {
                 [fill] {
@@ -101,18 +117,22 @@
             }
         }
     }
+
     .inbox__icon.inbox__icon--back {
         background-color: transparent;
+
         i {
             color: #8e96b8;
             font-size: 1.5rem;
         }
+
         g {
             [fill] {
                 transition: fill 0.3s ease;
                 fill: #8e96b8;
             }
         }
+
         &:hover {
             g {
                 [fill] {
@@ -121,10 +141,13 @@
                     fill: $brand-color;
                 }
             }
+
             background-color: transparent;
+
             i {
                 color: $brand-color;
             }
+
             &:hover {
                 g {
                     [fill] {
@@ -133,35 +156,44 @@
                 }
             }
         }
+
         svg {
             height: 32px;
             width: 32px;
         }
     }
+
     .inbox__aside {
         padding: 40px 20px;
         width: 275px;
+
         .inbox__compose {
             margin: 0 20px;
             padding: 0.9rem 0;
         }
+
         .inbox__nav {
             margin-top: 1.2rem;
+
             .nav {
                 .nav__item {
                     margin-bottom: 0.5rem;
+
                     .nav__link {
                         padding: 0.75rem 20px;
                         border-radius: 4px;
+
                         i {
                             color: #8e96b8;
                         }
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: #8e96b8;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -169,17 +201,21 @@
                                 }
                             }
                         }
+
                         .nav__link-icon {
                             text-align: center;
                             margin: 0 0.7rem 0 -0.23rem;
                         }
+
                         .nav__link-text {
                             font-weight: 500;
                             color: $txt-gray;
                         }
                     }
+
                     &:last-child {
                         margin-bottom: 0;
+
                         .nav__link {
                             .nav__link-icon {
                                 font-size: 0.9rem;
@@ -187,19 +223,23 @@
                         }
                     }
                 }
+
                 .nav__item.hover {
                     .nav__link {
                         background-color: #f7f8fa;
                         border-radius: 4px;
+
                         i {
                             color: $brand-color;
                         }
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: $brand-color;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -207,24 +247,29 @@
                                 }
                             }
                         }
+
                         .nav__link-text {
                             color: $brand-color;
                         }
                     }
                 }
+
                 .nav__item.nav__item--selected {
                     .nav__link {
                         background-color: #f7f8fa;
                         border-radius: 4px;
+
                         i {
                             color: $brand-color;
                         }
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: $brand-color;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -232,24 +277,29 @@
                                 }
                             }
                         }
+
                         .nav__link-text {
                             color: $brand-color;
                         }
                     }
                 }
+
                 .nav__item.nav__item--active {
                     .nav__link {
                         background-color: #f7f8fa;
                         border-radius: 4px;
+
                         i {
                             color: $brand-color;
                         }
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: $brand-color;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -257,6 +307,7 @@
                                 }
                             }
                         }
+
                         .nav__link-text {
                             color: $brand-color;
                         }
@@ -265,6 +316,7 @@
             }
         }
     }
+
     .inbox__list {
         display: none;
         padding: 0;
@@ -283,57 +335,70 @@
     .inbox__list.inbox__list--shown {
         display: flex;
     }
+
     .inbox__list {
         .inbox__items {
             padding: 0;
+
             .inbox__item {
                 display: none;
                 align-items: flex-start;
                 padding: 12px 25px;
                 transition: all 0.3s ease;
                 cursor: pointer;
+
                 .inbox__info {
                     display: flex;
+
                     .inbox__actions {
                         display: flex;
                         margin-#{$end-direction}: 10px;
                         align-items: center;
+
                         .checkbox {
                             margin: 0;
                             padding: 0;
                             margin-#{$end-direction}: 10px;
                         }
+
                         .inbox__icon {
                             height: 22px;
                             width: 22px;
+
                             i {
                                 font-size: 1rem;
                                 color: #ebedf2;
                             }
+
                             &:hover {
                                 i {
                                     color: rgba(255, 184, 34, 0.5) !important;
                                 }
                             }
                         }
+
                         .inbox__icon.inbox__icon--on {
                             i {
                                 color: $warning-color !important;
                             }
                         }
                     }
+
                     .inbox__sender {
                         display: flex;
                         align-items: center;
                         margin-#{$end-direction}: 30px;
                         width: 175px;
+
                         .media {
                             margin-#{$end-direction}: 10px;
                             min-width: 30px !important;
+
                             span {
                                 min-width: 30px !important;
                             }
                         }
+
                         .inbox__author {
                             font-size: 1rem;
                             color: #595d6e;
@@ -356,9 +421,11 @@
                             display: block;
                             width: 70px;
                             margin-#{$end-direction}: 10px;
+
                             .inbox__author {
                                 display: block;
                             }
+
                             .media {
                                 margin-bottom: 5px;
                             }
@@ -377,12 +444,14 @@
                 .inbox__details {
                     flex-grow: 1;
                     margin-top: 5px;
+
                     .inbox__message {
                         .inbox__subject {
                             font-size: 1rem;
                             color: #48465b;
                             font-weight: 400;
                         }
+
                         .inbox__summary {
                             font-size: 1rem;
                             color: #a2a5b9;
@@ -390,14 +459,17 @@
                             text-overflow: ellipsis;
                         }
                     }
+
                     .inbox__labels {
                         display: flex;
                         margin-top: 5px;
+
                         .inbox__label {
                             margin-#{$end-direction}: 5px;
                         }
                     }
                 }
+
                 .inbox__datetime {
                     font-size: 1rem;
                     color: #a2a5b9;
@@ -433,6 +505,7 @@
                 &:hover {
                     transition: all 0.3s ease;
                     background-color: #f2f3f7;
+
                     .inbox__info {
                         .inbox__actions {
                             .inbox__icon {
@@ -445,9 +518,11 @@
                     }
                 }
             }
+
             .inbox__item.inbox__item--selected {
                 transition: all 0.3s ease;
                 background-color: #f2f3f7;
+
                 .inbox__info {
                     .inbox__actions {
                         .inbox__icon {
@@ -459,6 +534,7 @@
                     }
                 }
             }
+
             .inbox__item.inbox__item--unread {
                 .inbox__sender {
                     .inbox__author {
@@ -466,6 +542,7 @@
                         font-weight: 600;
                     }
                 }
+
                 .inbox__details {
                     .inbox__message {
                         .inbox__subject {
@@ -474,6 +551,7 @@
                         }
                     }
                 }
+
                 .inbox__datetime {
                     color: #48465b;
                     font-weight: 600;
@@ -490,21 +568,25 @@
                 display: flex;
             }
         }
+
         .inbox__items[data-type="marked"] {
             .inbox__item[data-type="marked"] {
                 display: flex;
             }
         }
+
         .inbox__items[data-type="draft"] {
             .inbox__item[data-type="draft"] {
                 display: flex;
             }
         }
+
         .inbox__items[data-type="sent"] {
             .inbox__item[data-type="sent"] {
                 display: flex;
             }
         }
+
         .inbox__items[data-type="trash"] {
             .inbox__item[data-type="trash"] {
                 display: flex;
@@ -522,49 +604,62 @@
         justify-content: space-between;
         -ms-flex-wrap: wrap;
         flex-wrap: wrap;
+
         .inbox__actions {
             display: flex;
             align-items: center;
             margin-#{$end-direction}: 1rem;
+
             .inbox__check {
                 display: flex;
                 align-items: center;
+
                 .checkbox {
                     margin: 0;
                     padding-#{$start-direction}: 0;
                 }
+
                 .inbox__icon {
                     margin-#{$start-direction}: 0;
                 }
             }
+
             .inbox__panel {
                 display: none;
                 flex-wrap: wrap;
             }
+
             .inbox__icon {
                 margin-#{$end-direction}: 0.5rem;
             }
+
             .inbox__icon.inbox__icon--back {
                 margin-#{$end-direction}: 2.5rem;
             }
         }
+
         .inbox__actions.inbox__actions--expanded {
             .inbox__panel {
                 display: flex;
             }
         }
+
         .inbox__controls {
             display: flex;
             align-items: center;
             margin-#{$start-direction}: 1rem;
+
             .inbox__icon {
                 margin-#{$start-direction}: 0.5rem;
             }
+
             .inbox__sort {
                 margin-#{$start-direction}: 0.5rem;
             }
+
             .inbox__pages {
                 margin-#{$start-direction}: 0.5rem;
+
                 .inbox__perpage {
                     color: $txt-gray;
                     font-size: 1rem;
@@ -573,6 +668,7 @@
                     cursor: pointer;
                     transition: all 0.3s ease;
                     padding: 0.5rem 0;
+
                     &:hover {
                         transition: all 0.3s ease;
                         color: $brand-color;
@@ -580,6 +676,7 @@
                 }
             }
         }
+
         .inbox__search {
             width: 300px;
         }
@@ -627,14 +724,17 @@
                     border: none;
                     background-color: #f2f3f7;
                     padding: 0 0.65rem 0 1rem;
+
                     .svg-icon {
                         height: 22px;
                         width: 22px;
                     }
+
                     i {
                         font-size: 1.1rem;
                     }
                 }
+
                 .form-control {
                     height: 44px;
                     border: none;
@@ -673,6 +773,7 @@
     .inbox {
         .inbox__toolbar {
             position: static;
+
             .inbox__search {
                 order: 1;
                 margin-top: 25px;
@@ -680,21 +781,25 @@
                 flex-grow: 1;
                 width: 100%;
             }
+
             .inbox__actions {
                 margin-top: 10px;
                 margin-bottom: 10px;
             }
+
             .inbox__controls {
                 margin-top: 10px;
                 margin-bottom: 10px;
             }
         }
+
         .inbox__toolbar.inbox__toolbar--extended {
             .inbox__actions {
                 order: 2;
                 margin-bottom: 10px;
                 justify-content: flex-first;
             }
+
             .inbox__controls {
                 order: 2;
                 margin-bottom: 10px;
@@ -719,6 +824,7 @@
     .inbox__view.inbox__view--shown {
         display: flex;
     }
+
     .inbox__view {
         .inbox__subject {
             display: flex;
@@ -726,10 +832,12 @@
             justify-content: space-between;
             flex-wrap: wrap;
             padding: 0 25px;
+
             .inbox__title {
                 margin-#{$end-direction}: 1rem;
                 display: flex;
                 align-items: center;
+
                 .inbox__text {
                     margin: 0;
                     padding: 0;
@@ -737,63 +845,79 @@
                     font-size: 1.4rem;
                     font-weight: 500;
                 }
+
                 .inbox__label {
                     margin-#{$start-direction}: 0.75rem;
                 }
             }
+
             .inbox__actions {
                 display: flex;
                 align-items: center;
                 margin: 10px 0;
+
                 .inbox__icon {
                     margin-#{$start-direction}: 0.5rem;
+
                     &:first-child {
                         margin-#{$start-direction}: 0;
                     }
                 }
             }
         }
+
         .inbox__reply {
             margin-top: 30px;
             margin-bottom: 10px;
             display: flex;
             flex-direction: column;
             padding: 0 25px;
+
             .inbox__actions {
                 display: flex;
+
                 .btn {
                     margin-#{$end-direction}: 1rem;
                 }
             }
+
             .inbox__form {
                 display: none;
             }
         }
+
         .inbox__reply.inbox__reply--on {
             .inbox__actions {
                 display: none;
             }
+
             .inbox__form {
                 display: flex;
             }
         }
+
         .inbox__messages {
             margin-top: 15px;
+
             .inbox__message {
                 padding: 0 25px 15px 25px;
                 margin-bottom: 15px;
                 border-radius: 4px;
                 box-shadow: 0px 3px 7px 0px rgba(0, 0, 0, 0.05);
+
                 &:last-child {
                     margin-bottom: 0;
                 }
+
                 .inbox__head {
                     display: flex;
                     align-items: center;
                     cursor: pointer;
+
                     .media {
                         margin-#{$end-direction}: 1.2rem;
                     }
+
                     .inbox__info {
                         display: flex;
                         flex-direction: column;
@@ -817,38 +941,48 @@
                             display: flex;
                             align-items: center;
                             flex-wrap: wrap;
+
                             .inbox__name {
                                 color: #48465b;
                                 font-weight: 600;
                                 font-size: 1.1rem;
                                 margin-#{$end-direction}: 0.5rem;
                             }
+
                             .inbox__status {
                                 color: #a2a5b9;
                                 font-weight: 500;
+
                                 a {
                                     font-size: 0.9rem;
                                 }
+
                                 .badge {
                                     margin-#{$end-direction}: 0.4rem;
                                     margin-bottom: 0.1rem;
                                 }
                             }
                         }
+
                         .inbox__details {
                             display: flex;
+
                             .inbox__tome {
                                 display: none;
+
                                 .inbox__details {
                                     padding: 20px 0;
+
                                     td {
                                         padding: 5px 10px;
                                         vertical-align: top;
+
                                         &:nth-child(1) {
                                             width: 30px;
                                             text-align: right;
                                             color: #a2a5b9;
                                         }
+
                                         &:nth-child(2) {
                                             text-align: left;
                                             color: #595d6e;
@@ -856,10 +990,12 @@
                                         }
                                     }
                                 }
+
                                 .inbox__label {
                                     color: $txt-gray;
                                     font-weight: 400;
                                     font-size: 1rem;
+
                                     i {
                                         margin-#{$start-direction}: 0.5rem;
                                         font-size: 0.7rem;
@@ -867,6 +1003,7 @@
                                     }
                                 }
                             }
+
                             .inbox__desc {
                                 color: $txt-gray;
                                 font-weight: 400;
@@ -874,18 +1011,22 @@
                             }
                         }
                     }
+
                     .inbox__actions {
                         display: flex;
                         align-items: center;
+
                         .inbox__datetime {
                             color: #a2a5b9;
                             font-weight: 500;
                             font-size: 1rem;
                             margin-#{$end-direction}: 1.5rem;
                         }
+
                         .inbox__group {
                             display: flex;
                         }
+
                         .inbox__icon.inbox__icon--label {
                             &:hover {
                                 i {
@@ -893,6 +1034,7 @@
                                 }
                             }
                         }
+
                         .inbox__icon.inbox__icon--label.inbox__icon--on {
                             i {
                                 color: $warning-color !important;
@@ -900,11 +1042,13 @@
                         }
                     }
                 }
+
                 .inbox__body {
                     display: none;
                     padding: 1rem 0;
                 }
             }
+
             .inbox__message.inbox__message--expanded {
                 .inbox__head {
                     .inbox__info {
@@ -912,21 +1056,25 @@
                             .inbox__tome {
                                 display: flex;
                             }
+
                             .inbox__desc {
                                 display: none;
                             }
                         }
                     }
                 }
+
                 .inbox__body {
                     display: block;
                 }
             }
+
             .inbox__message.inbox__message--reply {
                 .inbox__reply {
                     display: flex;
                 }
             }
+
             .inbox__reply {
                 margin-bottom: 30px;
             }
@@ -940,6 +1088,7 @@
         flex-direction: column;
 
         box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.1);
+
         .inbox__head {
             display: flex;
             flex-wrap: wrap;
@@ -947,42 +1096,52 @@
             justify-content: space-between;
             padding: 20px 15px 20px 25px;
             border-bottom: $border;
+
             .inbox__title {
                 margin-#{$end-direction}: 10px;
                 font-size: 1.2rem;
                 font-weight: 500;
                 color: #595d6e;
             }
+
             .inbox__actions {
                 display: flex;
+
                 .inbox__icon {
                     margin-#{$start-direction}: 5px;
                 }
             }
         }
+
         .inbox__body {
             padding: 0 0 10px 0;
+
             .inbox__to {
                 display: flex;
                 min-height: 50px;
                 align-items: center;
                 padding: 10px 25px;
+
                 .inbox__wrapper {
                     display: flex;
                     flex-direction: column;
                     flex-grow: 1;
                 }
+
                 .tagify {
                     border: 0 !important;
+
                     .tagify__input {
                         border: 0 !important;
                     }
                 }
+
                 .inbox__field {
                     display: flex;
                     align-items: center;
                     width: 100%;
                     padding: 0;
+
                     .inbox__label {
                         font-weight: 400;
                         font-size: 1rem;
@@ -990,38 +1149,46 @@
                         min-width: 40px;
                         color: $txt-gray;
                     }
+
                     .inbox__input {
                         flex-grow: 1;
+
                         input {
                             border: 0 !important;
                             box-shadow: none !important;
                             -moz-appearance: none !important;
                             -webkit-appearance: none !important;
                         }
+
                         .form-control {
                             border: 0;
                             border-radius: 0;
                             padding-#{$start-direction}: 0;
                             padding-#{$end-direction}: 0;
                             color: $txt-gray;
+
                             &::-moz-placeholder {
                                 color: $txt-gray;
                                 opacity: 0.5;
                             }
+
                             &:-ms-input-placeholder {
                                 color: $txt-gray;
                                 opacity: 0.5;
                             }
+
                             &::-webkit-input-placeholder {
                                 color: $txt-gray;
                                 opacity: 0.5;
                             }
                         }
                     }
+
                     .inbox__tools {
                         display: flex;
                         align-items: center;
                         margin-#{$start-direction}: 1rem;
+
                         .inbox__tool {
                             font-size: 1rem;
                             color: #a2a5b9;
@@ -1031,15 +1198,18 @@
                         }
                     }
                 }
+
                 .inbox__field.inbox__field--cc {
                     display: none;
                     margin-top: 5px;
                 }
+
                 .inbox__field.inbox__field--bcc {
                     display: none;
                     margin-top: 5px;
                 }
             }
+
             .inbox__to.inbox__to--cc {
                 .inbox__tools {
                     .inbox__tool {
@@ -1048,10 +1218,12 @@
                         }
                     }
                 }
+
                 .inbox__field.inbox__field--cc {
                     display: flex;
                 }
             }
+
             .inbox__to.inbox__to--bcc {
                 .inbox__tools {
                     .inbox__tool {
@@ -1060,6 +1232,7 @@
                         }
                     }
                 }
+
                 .inbox__field.inbox__field--bcc {
                     display: flex;
                 }
@@ -1077,6 +1250,7 @@
                 align-items: center;
                 padding: 0 25px;
                 border-top: $border;
+
                 .form-control {
                     border: 0;
                     border-radius: 0;
@@ -1085,18 +1259,22 @@
                     font-weight: 400;
                     font-size: 1rem;
                     color: $txt-gray;
+
                     &::-moz-placeholder {
                         color: $txt-gray;
                         opacity: 1;
                     }
+
                     &:-ms-input-placeholder {
                         color: $txt-gray;
                     }
+
                     &::-webkit-input-placeholder {
                         color: $txt-gray;
                     }
                 }
             }
+
             .inbox__text {
                 padding: 10px 25px;
                 padding-bottom: 0;
@@ -1104,10 +1282,12 @@
                 font-size: 1rem;
                 color: $txt-gray;
             }
+
             .ql-container.ql-snow {
                 border: 0;
                 padding: 0;
                 border-radius: 0;
+
                 .ql-editor {
                     font-weight: 400;
                     font-size: 1rem;
@@ -1115,6 +1295,7 @@
                     padding: 15px 25px;
                     font-family: "Poppins";
                 }
+
                 .ql-editor.ql-blank {
                     &:before {
                         left: 25px;
@@ -1124,6 +1305,7 @@
                     }
                 }
             }
+
             .ql-toolbar.ql-snow {
                 display: flex;
                 height: 50px;
@@ -1133,11 +1315,13 @@
                 border-top: $border;
                 border-bottom: $border;
                 padding-#{$start-direction}: 18px;
+
                 .ql-picker-label {
                     font-weight: 400;
                     font-size: 1rem;
                     color: $txt-gray;
                     font-family: "Poppins";
+
                     &:before {
                         font-weight: 400;
                         font-size: 1rem;
@@ -1146,12 +1330,14 @@
                     }
                 }
             }
+
             .inbox__attachments {
                 min-width: 500px;
                 display: inline-block;
                 padding: 0 25px;
             }
         }
+
         .inbox__foot {
             display: flex;
             flex-wrap: wrap;
@@ -1159,28 +1345,33 @@
             width: 100%;
             padding: 20px 15px 20px 25px;
             border-top: $border;
+
             .inbox__primary {
                 display: flex;
                 flex-grow: 1;
                 align-items: center;
+
                 .btn-group {
                     .btn {
                         &:nth-child(1) {
                             padding-#{$start-direction}: 20px;
                             padding-#{$end-direction}: 20px;
                         }
+
                         &:nth-child(2) {
                             padding-#{$start-direction}: 6px;
                             padding-#{$end-direction}: 9px;
                         }
                     }
                 }
+
                 .inbox__panel {
                     display: flex;
                     align-items: center;
                     margin-#{$start-direction}: 1rem;
                 }
             }
+
             .inbox__secondary {
                 display: flex;
                 align-items: center;
@@ -1199,12 +1390,15 @@
     .inbox {
         display: flex;
         flex-wrap: wrap;
+
         .inbox__aside {
             background: #fff;
             margin: 0;
+
             .inbox__compose {
                 margin: 0;
             }
+
             .inbox__nav {
                 .nav {
                     .nav__item {
@@ -1215,47 +1409,60 @@
                 }
             }
         }
+
         .inbox__toolbar {
             position: static;
+
             .inbox__search {
                 margin: 10px 0;
             }
+
             .inbox__actions {
                 margin: 10px 0;
             }
+
             .inbox__controls {
                 margin: 10px 0;
             }
         }
+
         .inbox__list {
             .inbox__items {
                 overflow: auto;
+
                 .inbox__item {
                     min-width: 500px;
                     padding: 10px 15px;
                     margin-bottom: 15px;
                 }
             }
+
             .card__head {
                 min-height: 60px !important;
                 padding: 10px 15px;
             }
         }
+
         .inbox__view {
             .inbox__subject {
                 padding: 10px 15px;
+
                 .inbox__title {
                     display: block;
+
                     .inbox__text {
                         display: inline;
                     }
                 }
             }
+
             .inbox__messages {
                 padding: 10px 15px;
+
                 .inbox__message {
                     padding: 0 10px 5px 10px;
                     margin-bottom: 15px;
+
                     .inbox__head {
                         .media {
                             span {
@@ -1263,6 +1470,7 @@
                                 height: 26px;
                             }
                         }
+
                         .inbox__info {
                             .inbox__details {
                                 .inbox__desc {
@@ -1273,39 +1481,48 @@
                     }
                 }
             }
+
             .inbox__reply {
                 padding: 10px 15px;
                 overflow: auto;
             }
         }
+
         .inbox__form {
             min-width: 400px;
+
             .inbox__body {
                 .inbox__to {
                     padding: 10px 15px;
                 }
+
                 .inbox__subject {
                     padding: 10px 15px;
                 }
+
                 .inbox__text {
                     padding: 10px 15px;
                 }
+
                 .ql-container.ql-snow {
                     .ql-editor {
                         padding: 15px 15px;
                     }
+
                     .ql-editor.ql-blank {
                         &:before {
                             left: 15px;
                         }
                     }
                 }
+
                 .inbox__attachments {
                     min-width: auto;
                     padding: 0 15px;
                 }
             }
         }
+
         .card__head {
             min-height: 60px !important;
             padding: 10px 15px;
@@ -1320,6 +1537,7 @@
                 .inbox__message {
                     .inbox__head {
                         flex-wrap: wrap;
+
                         .inbox__actions {
                             flex-grow: 1;
                             justify-content: space-between;
@@ -1327,6 +1545,7 @@
                     }
                 }
             }
+
             .inbox__reply {
                 padding: 10px 15px;
             }
@@ -1353,6 +1572,7 @@
         -webkit-transition: left 0.3s ease, right 0.3s ease;
         transition: left 0.3s ease, right 0.3s ease;
         left: -320px;
+
         &.inbox__aside--on {
             -webkit-transition: left 0.3s ease, right 0.3s ease;
             transition: left 0.3s ease, right 0.3s ease;
@@ -1374,12 +1594,14 @@
             right: -320px;
             left: auto;
         }
+
         .inbox__aside.inbox__aside--on {
             transition: left 0.3s ease, right 0.3s ease;
             #{$end-direction}: 0;
             left: auto;
         }
     }
+
     .inbox__aside-close {
         width: 25px;
         height: 25px;
@@ -1407,38 +1629,45 @@
 
 @media (max-width: 1024px) {
     .inbox__aside-close {
-        > i {
+        >i {
             line-height: 0;
             font-size: 1.4rem;
             color: $txt-gray;
         }
+
         &:hover {
             text-decoration: none;
             background-color: transparent;
-            > i {
+
+            >i {
                 color: $brand-color;
             }
         }
+
         background-color: #f7f8fa;
     }
+
     .inbox__aside--right {
         .inbox__aside-close {
             left: auto;
             right: -25px;
         }
     }
+
     .inbox__aside--on {
         .inbox__aside-close {
             transition: left 0.3s ease, right 0.3s ease;
             left: 274px;
         }
     }
+
     .inbox__aside--on.inbox__aside--right {
         .inbox__aside-close {
             left: auto;
             right: 274px;
         }
     }
+
     .inbox__aside-overlay {
         position: fixed;
         top: 0;

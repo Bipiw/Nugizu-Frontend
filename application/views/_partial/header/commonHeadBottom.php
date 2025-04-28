@@ -14,6 +14,11 @@ if (CommonHelper::demoUrl()) {
 ?>
 
 <body class="<?php echo $bodyClass; ?> ">
+    <!-- static -->
+    <a class="skip-link" href="#main">
+        Skip To Content <div class="enter" aria-hidden="true"><span class="icn">↵</span>
+            Enter</div>
+    </a>
 
     <script>
         <?php

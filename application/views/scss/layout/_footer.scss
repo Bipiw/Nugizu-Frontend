@@ -228,6 +228,7 @@
         overflow: auto;
         max-height: 200px;
         display: flex;
+        flex-flow: row wrap;
         flex-wrap: wrap;
         gap: 0.5rem;
 

@@ -14,6 +14,13 @@ html {
   }
 }
 
+html,
+body {
+  :focus-visible {
+    @include focus-visible;
+  }
+}
+
 body {
   height: auto;
 }
@@ -874,7 +881,7 @@ mark,
   pointer-events: none;
   z-index: 2147483647;
   direction: ltr;
-  border: solid 3px var(--color-primary);
+  border: solid 3px rgb(19, 110, 248);
   transition: top .22s ease;
 
   .enter {
@@ -883,9 +890,7 @@ mark,
     margin-inline-start: 30px;
     font-size: 10px;
     text-transform: uppercase;
-
     justify-content: center;
-
     align-items: center;
     border-radius: inherit;
     padding: 5px 10px;

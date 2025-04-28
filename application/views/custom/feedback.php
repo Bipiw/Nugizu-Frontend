@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="body" class="main">
+<div id="main" class="main">
     <section class="section bg-white">
         <div class="container">
             <div class="typeform-widget" data-url="https://dildeep1.typeform.com/to/NP9oQm"

@@ -4,7 +4,7 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
     $displayProductNotAvailableLable = true;
 }
 ?>
-<div id="body" class="main">
+<div id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel("LBL_PRODUCT'S_SELLERS")]); ?>
     <section class="section" data-collection="collection-name">
         <div class="container">

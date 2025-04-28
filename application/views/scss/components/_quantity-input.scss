@@ -6,6 +6,7 @@ $quantity-size: 26px;
   align-items: center;
   padding: 0;
   font-size: 0.7rem;
+
   .decrease,
   .increase {
     background-color: $bg-white;
@@ -30,25 +31,30 @@ $quantity-size: 26px;
       color: $secondary-color-inverse;
       border-color: currentColor;
     }
+
     &:focus {
       color: #fff;
-      outline: none !important;
+      // outline: none !important;
       box-shadow: $btn-focus-shadow;
     }
+
     &:active {
       box-shadow: $btn-active-shadow;
     }
+
     &.disabled {
       color: $txt-gray;
       pointer-events: none;
       background-color: transparent;
       opacity: 0.5;
     }
+
     .svg {
       width: 10px;
       height: 10px;
     }
   }
+
   .qty-input {
     background-color: transparent;
     border: none;
@@ -59,19 +65,23 @@ $quantity-size: 26px;
     max-width: 50px;
     font-size: 0.85rem;
   }
+
   &-sm {
     max-width: 100px;
     height: $quantity-height - 10px;
+
     .svg {
       width: 10px;
       height: 10px;
     }
   }
+
   &-2 {
     max-width: 90px;
     //height: 24px;
     padding: 0;
     border: none;
+
     span {
       width: 24px;
       height: 24px;
