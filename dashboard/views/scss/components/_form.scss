@@ -39,8 +39,9 @@ $form-bg-inverse: #fff;
   }
 
   &:focus-visible {
+    @include focus-visible;
     // outline: $focus-outline;
-    outline: none;
+
     box-shadow: none;
   }
 
@@ -563,7 +564,7 @@ form.custom-form {
     transition: all 0.35s ease-in-out;
 
     &:focus {
-      outline-color: $brand-color;
+      // outline-color: $brand-color;
       border-color: $brand-color;
 
       +.form-floating-label {
@@ -645,7 +646,7 @@ form.custom-form {
     border: none;
 
     &:focus {
-      outline: none;
+      // outline: none;
       border: none;
     }
 
