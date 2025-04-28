@@ -1,6 +1,7 @@
 <?php
 
 use SebastianBergmann\Type\TrueType;
+
 class CheckoutController extends MyAppController
 {
     private $cartObj;
@@ -605,7 +606,7 @@ class CheckoutController extends MyAppController
                 if (!isset($result[$shopId])) {
                     $result[$shopId] = [];
                 }
-                if (!in_array($value, $result[$shopId])) { 
+                if (!in_array($value, $result[$shopId])) {
                     $result[$shopId][] = $value;
                 }
             }
@@ -701,6 +702,8 @@ class CheckoutController extends MyAppController
                     );
                 }
                 $this->cartObj->setPreferredDeliverySlots($deliverySlotArr);
+            } else {
+                $this->cartObj->removePreferredDeliverySlots();
             }
 
             $amt = 0;
@@ -2756,7 +2759,7 @@ class CheckoutController extends MyAppController
                 'time_slot_to_time' => $timeSlots['tslot_to_time'],
                 'time_slot_date' => $activeDate,
             );
-            $this->cartObj->setPreferredDeliverySlots($deliverySlotArr,$selprodCode);
+            $this->cartObj->setPreferredDeliverySlots($deliverySlotArr, $selprodCode);
         }
     }
 

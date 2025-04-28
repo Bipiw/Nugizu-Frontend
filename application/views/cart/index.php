@@ -13,11 +13,10 @@
                             <ul class="shiporpickup"
                                 data-count="<?php echo (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) ? 3 : 2; ?>"
                                 id="js-shiporpickup">
-                                <li class="shiporpickup-item"
-                                    onclick="listCartProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>)" tabindex="0">
+                                <li class="shiporpickup-item" tabindex="0">
                                     <label
                                         class="shiporpickup-link control-label radio is-active shippingLblJs tabLabelJs tabLabelJs-<?php echo Shipping::FULFILMENT_SHIP; ?>"
-                                        for="shipping">
+                                        for="shipping" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>)">
                                         <input class="control-input" type="radio" id="shipping" name="fulfillment_type"
                                             value="<?php echo Shipping::FULFILMENT_SHIP; ?>"
                                             <?php echo (($pickUpProductsCount == 0 && $instantProductsCount == 0) || $shipProductsCount > 0) ? "checked='checked'" : ''; ?>>
@@ -29,12 +28,10 @@
                                     </label>
                                 </li>
                                 <?php if (!isset($_SESSION['offer_checkout']) && FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) { ?>
-                                <li class="shiporpickup-item"
-                                    onclick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>)"
-                                    tabindex="0">
+                                <li class="shiporpickup-item" tabindex="0">
                                     <label
                                         class="shiporpickup-link control-label radio instantShippingLblJs tabLabelJs tabLabelJs-<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>"
-                                        for="instantShipping">
+                                        for="instantShipping" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>)">
                                         <input class="control-input" type="radio" id="instantShipping"
                                             name="fulfillment_type"
                                             value="<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>"
@@ -47,11 +44,10 @@
                                     </label>
                                 </li>
                                 <?php } ?>
-                                <li class="shiporpickup-item"
-                                    onclick="listCartProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>)" tabindex="0">
+                                <li class="shiporpickup-item" tabindex="0">
                                     <label
                                         class="shiporpickup-link control-label radio pickupLblJs tabLabelJs tabLabelJs-<?php echo Shipping::FULFILMENT_PICKUP; ?>"
-                                        for="pickup">
+                                        for="pickup" onclick="listCartProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>)">
                                         <input class="control-input" type="radio" id="pickup" name="fulfillment_type"
                                             value="<?php echo Shipping::FULFILMENT_PICKUP; ?>"
                                             <?php echo ($shipProductsCount == 0 && $instantProductsCount == 0 && $pickUpProductsCount > 0) ? "checked='checked'" : ''; ?>>

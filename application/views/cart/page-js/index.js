@@ -8,7 +8,7 @@ $(function () {
 	});
 });
 (function () {
-	listCartProducts = function (fulfilmentType = 2) {		
+	listCartProducts = function (fulfilmentType = 2) {
 		if (true === isAjaxRunning) { return; }
 		$('input[name="fulfillment_type"]:checked').prop('checked', false);
 		$('input[name="fulfillment_type"][value="' + fulfilmentType + '"]').prop('checked', true);
