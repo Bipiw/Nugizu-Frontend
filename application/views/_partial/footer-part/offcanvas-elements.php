@@ -3,7 +3,7 @@
 $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php'); ?>
 
 <div class="offcanvas offcanvas-start categories-menu categoriesJs" tabindex="-1" aria-labelledby="categories-menuLabel"
-    id="categories-menu">
+    id="categories-menu" aria-label="Categories menu">
 
     <ul class="grouping grouping-level">
         <li class="skeleton grouping-item"></li>

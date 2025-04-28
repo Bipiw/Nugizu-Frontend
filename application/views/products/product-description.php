@@ -112,6 +112,8 @@
             $qtyField->value = $product['selprod_min_order_qty'];
             $qtyField->addFieldTagAttribute('data-min-qty', $product['selprod_min_order_qty']);
             $qtyFieldName =  $qtyField->getCaption();
+            echo $product['selprod_available_from'].'||'.strtotime($product['selprod_available_from']).'||'.FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d').'--'.date('Y-m-d H:i:s').'||'.strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
+
             if (strtotime($product['selprod_available_from']) <= strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
                 <div class="options-block">
                     <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
