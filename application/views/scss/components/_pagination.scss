@@ -17,7 +17,7 @@
   &-item {}
 
   .selected {
-    .pagination-link{
+    .pagination-link {
       @include bg-black;
       border-color: #000;
     }

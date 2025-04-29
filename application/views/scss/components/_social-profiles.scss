@@ -36,11 +36,13 @@
         border-radius: 40px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 
-        a {
+        .social-link {
+            @include button;
+            width: 100%;
             color: #fff;
             cursor: pointer;
             display: block;
-            padding: 1rem 0.5rem;
+            padding: 0.5rem 1rem;
 
             .svg {
                 width: 1.5rem;

@@ -5,7 +5,7 @@ var productData = [];
 <?php
 $products = $orderInfo['orderProducts'];
 ?>
-<div id="body" class="body">
+<div id="main" class="main">
     <section class="section" data-section="section">
         <div class="container">
             <div class="row justify-content-center">

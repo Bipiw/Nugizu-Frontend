@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="body" class="body">
+<div id="main" class="main">
     <section class="section bg-faqs"
         style="background-image:url(<?php echo CONF_WEBROOT_URL; ?>images/bg/bg-faqs-4.jpg);">
         <div class="container">
@@ -16,7 +16,8 @@
                         <form name="frmSearchFaqs" method="post" onsubmit="searchFaqsListing(this); return(false);"
                             class="form form-faqs">
                             <input placeholder="<?php echo Labels::getLabel('FRM_SEARCH', $siteLangId); ?>"
-                                class="form-faqs-input no-focus" id="faqQuestionJs" type="search" name="question" value="">
+                                class="form-faqs-input no-focus" id="faqQuestionJs" type="search" name="question"
+                                value="">
                         </form>
                     </div>
                 </div>

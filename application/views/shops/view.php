@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage');
 ?>
-<div id="body" class="main template-<?php echo $template_id; ?>">
+<div id="main" class="main template-<?php echo $template_id; ?>">
     <?php
     $this->includeTemplate('shops/_breadcrumb.php');
     $userParentId = (isset($userParentId)) ? $userParentId : 0;
@@ -27,7 +27,8 @@
                 </header>
                 <div class="section-body">
                     <div class="js-carousel shop-slider" id="shop-collection-listing" data-slides="3,3,2,2,2"
-                        data-arrows="true" data-slickdots="false" data-custom="#shop-collection-listing"             data-arrowcontainer="shopprod" data-dotscontainer="" data-customarrow="true"
+                        data-arrows="true" data-slickdots="false" data-custom="#shop-collection-listing"
+                        data-arrowcontainer="shopprod" data-dotscontainer="" data-customarrow="true"
                         dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                         <?php foreach ($collectionData as $collection) { ?>
                             <div class="js-carousel-item">

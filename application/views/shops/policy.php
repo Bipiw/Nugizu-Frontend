@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage'); ?>
 
-<div id="body" class="main template-<?php echo $template_id; ?>">
+<div id="main" class="main template-<?php echo $template_id; ?>">
     <?php
     $this->includeTemplate('shops/_breadcrumb.php');
     $userParentId = (isset($userParentId)) ? $userParentId : 0;
