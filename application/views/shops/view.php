@@ -34,7 +34,7 @@
                                 <div class="shop-slider-item">
                                     <img class=""
                                         src="<?php echo UrlHelper::generateFileUrl('Image', 'shopCollectionImage', array($collection['scollection_id'], $siteLangId, ImageDimension::VIEW_SHOP)); ?>"
-                                        <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_COLLECTION_IMAGE, ImageDimension::VIEW_SHOP); ?>>
+                                        <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_COLLECTION_IMAGE, ImageDimension::VIEW_SHOP); ?> alt="<?php echo $collection['scollection_name']; ?>">
                                     <div class="overlay-content">
                                         <h4><?php echo $collection['scollection_name']; ?></h4>
                                         <!--<p>From the runway to your wardrobe</p>-->

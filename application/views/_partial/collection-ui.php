@@ -121,8 +121,7 @@ if ($showAddToFavorite) {
     <div class="modal fade" id="shareIcon" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
-                <div class="modal-header border-bottom-0">
-                    <h5 class="modal-title"></h5>
+                <div class="modal-header border-bottom-0">                    
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                     </button>
                 </div>
@@ -177,7 +176,7 @@ if ($showAddToFavorite) {
                                 class="copy-input clipboardTextJs"><?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?></span>
                             <button class="copy-btn clipboardTextJs" type="button" onclick="copyText(this, true)"
                                 data-bs-toggle="tooltip" data-placement="top"
-                                title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
+                                title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>" aria-label="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
                                 <svg class="svg" width="18" height="18">
                                     <use
                                         xlink:href="<?php echo CONF_WEBROOT_FRONTEND; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#copy-to-all">

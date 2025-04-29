@@ -42,22 +42,22 @@ $pagination .= FatUtility::getPageString(
     '<li class="pagination-item"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '">xxpagexx</button></li>',
     $pageCount,
     $pageNumber,
-    ' <li class="pagination-item selected"><button class="pagination-link" type="button">xxpagexx</button></li>',
-    ' <li class="pagination-item dotted"><button class="pagination-link" type="button">...</button></li> ',
+    ' <li class="pagination-item selected"><button class="pagination-link" type="button" aria-label="Selected page">xxpagexx</button></li>',
+    ' <li class="pagination-item dotted"><button class="pagination-link" type="button" aria-label="Dotted">...</button></li> ',
     $linksToDisp,
-    ' <li class="pagination-item rewind"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '"><svg class="svg" width="20" height="20">
+    ' <li class="pagination-item rewind"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '" aria-label="Rewind"><svg class="svg" width="20" height="20">
     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#double-arrow-left">
     </use>
 </svg></button></li>',
-    ' <li class="pagination-item forward"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '"><svg class="svg" width="20" height="20">
+    ' <li class="pagination-item forward"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '" aria-label="Forward"><svg class="svg" width="20" height="20">
     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#double-arrow-right">
     </use>
 </svg></button></li>',
-    ' <li class="pagination-item prev"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '"><svg class="svg" width="20" height="20">
+    ' <li class="pagination-item prev"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '" aria-label="Previous page"><svg class="svg" width="20" height="20">
     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#arrow-left">
     </use>
 </svg></button></li>',
-    ' <li class="pagination-item next"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '"><svg class="svg" width="20" height="20">
+    ' <li class="pagination-item next"><button class="pagination-link" type="button" onclick="' . $callBackJsFunc . '" aria-label="Next page"><svg class="svg" width="20" height="20">
     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#arrow-right">
     </use>
 </svg></button></li>'
