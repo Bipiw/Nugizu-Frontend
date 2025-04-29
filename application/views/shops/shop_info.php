@@ -96,7 +96,7 @@
                     foreach ($socialPlatforms as $row) { ?>
                         <li class="contact-social-item">
                             <a class="contact-social-link" <?php if ($row['splatform_url'] != '') { ?> target="_blank" <?php } ?>
-                                href="<?php echo ($row['splatform_url'] != '') ? $row['splatform_url'] : 'javascript:void(0)'; ?>">
+                                href="<?php echo ($row['splatform_url'] != '') ? $row['splatform_url'] : 'javascript:void(0)'; ?>" title="<?php echo $row['splatform_icon_class']; ?>">
                                 <svg class="svg" width="20" height="20">
                                     <use
                                         xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#<?php echo $row['splatform_icon_class']; ?>">
@@ -122,7 +122,7 @@
                     <ul class="social-sharing">
                         <li class="social-facebook">
                             <button type="button" class="social-link st-custom-button" data-network="facebook"
-                                data-url="<?php echo UrlHelper::generateFullUrl('Shops', 'view', array($shop['shop_id'])); ?>/">
+                                data-url="<?php echo UrlHelper::generateFullUrl('Shops', 'view', array($shop['shop_id'])); ?>/" aria-label="Facebook">
                                 <svg class="svg" width="20" height="20">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#facebook">
                                     </use>
@@ -130,7 +130,7 @@
                             </button>
                         </li>
                         <li class="social-twitter">
-                            <button type="button" class="social-link st-custom-button" data-network="twitter">
+                            <button type="button" class="social-link st-custom-button" data-network="twitter" aria-label="Twitter">
                                 <svg class="svg" width="20" height="20">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#twitter">
                                     </use>
@@ -138,7 +138,7 @@
                             </button>
                         </li>
                         <li class="social-pintrest">
-                            <button type="button" class="social-link st-custom-button" data-network="pinterest">
+                            <button type="button" class="social-link st-custom-button" data-network="pinterest" aria-label="pinterest">
                                 <svg class="svg" width="20" height="20">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.#pinterest">
                                     </use>
@@ -146,7 +146,7 @@
                             </button>
                         </li>
                         <li class="social-email">
-                            <button type="button" class="social-link st-custom-button" data-network="email">
+                            <button type="button" class="social-link st-custom-button" data-network="email" aria-label="Email">
                                 <svg class="svg" width="20" height="20">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#envelope">
                                     </use>
