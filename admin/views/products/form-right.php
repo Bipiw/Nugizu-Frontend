@@ -130,74 +130,74 @@ if (null != $fld) {
             </div>
         </div>
     </div>
-    <?php if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
-        <div class="card card-toggle" id="inventory">
-            <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#inventory-block1"
-                aria-expanded="false" aria-controls="inventory-block1">
-                <div class="card-head-label">
-                    <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_INVENTORY', $langId); ?>
-                    </h3>
-                    <span class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
-                </div>
-                <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+    <div class="card card-toggle inventorySectionJs" id="inventory">
+        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#inventory-block1"
+            aria-expanded="false" aria-controls="inventory-block1">
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_INVENTORY', $langId); ?>
+                </h3>
+                <span class="text-muted"><?php echo Labels::getLabel('MSG_SET_UP_NEW_INVENTORY', $langId); ?></span>
             </div>
-            <div class="show" id="inventory-block1">
-                <div class="card-body p-0">
-                    <div class="px-4">
-                        <div class="row justify-content-between">
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 4); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', 6, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', 6); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_instant_delivery', 6); ?>
+            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+        </div>
+        <div class="show" id="inventory-block1">
+            <div class="card-body p-0">
+                <div class="px-4">
+                    <div class="row justify-content-between">
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 4); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', 6, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', 6); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_instant_delivery', 6); ?>
 
-                            <?php
-                            $fld = $frm->getField('selprod_subtract_stock');
-                            if (null != $fld) {
-                                HtmlHelper::configureSwitchForCheckbox($fld);
-                                $fld->developerTags['noCaptionTag'] = true;
-                                echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
-                            }
-                            ?>
-                            <?php
-                            $fld = $frm->getField('selprod_track_inventory');
-                            if (null != $fld) {
-                                HtmlHelper::configureSwitchForCheckbox($fld);
-                                $fld->developerTags['noCaptionTag'] = true;
-                                $fld->addFieldtagAttribute('id', 'selprod_track_inventory');
-                                echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
-                            }
-                            ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_threshold_stock_level', 6); ?>
-                            <?php
-                            $fld = $frm->getField('use_shop_policy');
-                            if (null != $fld) {
-                                $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
-                                HtmlHelper::configureSwitchForCheckbox($fld);
-                                $fld->developerTags['noCaptionTag'] = true;
-                                echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
-                            }
-                            ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
+                        <?php
+                        $fld = $frm->getField('selprod_subtract_stock');
+                        if (null != $fld) {
+                            HtmlHelper::configureSwitchForCheckbox($fld);
+                            $fld->developerTags['noCaptionTag'] = true;
+                            echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                        }
+                        ?>
+                        <?php
+                        $fld = $frm->getField('selprod_track_inventory');
+                        if (null != $fld) {
+                            HtmlHelper::configureSwitchForCheckbox($fld);
+                            $fld->developerTags['noCaptionTag'] = true;
+                            $fld->addFieldtagAttribute('id', 'selprod_track_inventory');
+                            echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                        }
+                        ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_threshold_stock_level', 6); ?>
+                        <?php
+                        $fld = $frm->getField('use_shop_policy');
+                        if (null != $fld) {
+                            $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
+                            HtmlHelper::configureSwitchForCheckbox($fld);
+                            $fld->developerTags['noCaptionTag'] = true;
+                            echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                        }
+                        ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
 
-                            <?php
-                            $fld = $frm->getField('selprod_hide_price');
-                            if (null != $fld) {
-                                echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
-                            } ?>
-                            <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
-                        </div>
+                        <?php
+                        $fld = $frm->getField('selprod_hide_price');
+                        if (null != $fld) {
+                            echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                        } ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
                     </div>
                 </div>
             </div>
         </div>
-    <?php } else { ?>
-        <div class="card card-toggle" id="variants-options">
+    </div>
+    <?php
+    if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
+        <div class="card card-toggle variantsSectionJs" id="variants-options">
             <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#stock-block1"
                 aria-expanded="false" aria-controls="stock-block1">
                 <div class="card-head-label">
@@ -392,7 +392,7 @@ if (null != $fld) {
             </div>
         </div>
     </div>
-    <div class="card card-toggle" id="tax-shipping">
+    <div class="card card-toggle taxShipSectionJS" id="tax-shipping">
         <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#stock-block4"
             aria-expanded="false" aria-controls="stock-block4">
             <div class="card-head-label">

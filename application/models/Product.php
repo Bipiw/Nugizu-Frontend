@@ -51,6 +51,7 @@ class Product extends MyAppModel
     public const PRODUCT_TYPE_PHYSICAL = 1;
     public const PRODUCT_TYPE_DIGITAL = 2;
     public const PRODUCT_TYPE_SERVICE = 3;
+    public const PRODUCT_TYPE_CLASSIFIED = 4;
 
     public const APPROVED = 1;
     public const UNAPPROVED = 0;
@@ -318,6 +319,7 @@ class Product extends MyAppModel
             self::PRODUCT_TYPE_PHYSICAL => Labels::getLabel('LBL_PHYSICAL', $langId),
             self::PRODUCT_TYPE_DIGITAL => Labels::getLabel('LBL_DIGITAL', $langId),
             self::PRODUCT_TYPE_SERVICE => Labels::getLabel('LBL_SERVICE', $langId),
+            self::PRODUCT_TYPE_CLASSIFIED => Labels::getLabel('LBL_CLASSIFIED', $langId),
         );
     }
 
@@ -2099,11 +2101,11 @@ END,   special_price_found ) as special_price_found'
     public function saveProductTax($taxId, $userId = 0)
     {
         $taxId = FatUtility::int($taxId);
-        if ($this->mainTableRecordId < 1 || $taxId < 1) {
+        if ($this->mainTableRecordId < 1 || $taxId == 0) { 
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->commonLangId);
             return false;
         }
-
+        
         $data = array(
             'ptt_product_id' => $this->mainTableRecordId,
             'ptt_taxcat_id' => $taxId,

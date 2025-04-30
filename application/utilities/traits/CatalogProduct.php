@@ -33,42 +33,50 @@ trait CatalogProduct
 
         if (0 == $isRequested) {
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_USER', $langId), 'product_seller_id', [], '', [], Labels::getLabel('FRM_ADMIN', $langId));
+            if (isset($this->admin_id) && $this->admin_id && $productType == Product::PRODUCT_TYPE_CLASSIFIED) {
+                $fld->requirements()->setRequired();
+            }
         }
         $frm->addRequiredField(Labels::getLabel('FRM_PRODUCT_IDENTIFIER', $langId), 'product_identifier');
         $frm->addRequiredField(Labels::getLabel('FRM_PRODUCT_NAME', $langId), 'product_name');
+
         if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             $frm->addTextBox(Labels::getLabel('FRM_URL_KEYWORD', $this->siteLangId), 'selprod_url_keyword');
         }
+
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_BRAND', $langId), 'product_brand_id', []);
         if (FatApp::getConfig("CONF_PRODUCT_BRAND_MANDATORY", FatUtility::VAR_INT, 1)) {
             $fld->requirements()->setRequired();
+            $fld->htmlAfterField = '<small class="form-text text-muted">' . Labels::getLabel('FRM_NO_RECORD_FOUND!_CHOOSE_(OTHER)', $this->siteLangId) . '</small>';
         }
+
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_CATEGORY', $langId), 'ptc_prodcat_id', []);
         $fld->requirements()->setRequired();
 
-        if ($productType != Product::PRODUCT_TYPE_SERVICE) {
+        if (!in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fld = $frm->addTextBox(Labels::getLabel('FRM_MODEL', $langId), 'product_model');
             if (FatApp::getConfig("CONF_PRODUCT_MODEL_MANDATORY", FatUtility::VAR_INT, 1)) {
                 $fld->requirements()->setRequired();
             }
         }
 
-        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && $productType != Product::PRODUCT_TYPE_CLASSIFIED) {
             $costPrice = $frm->addFloatField(Labels::getLabel('FRM_COST_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_cost');
             $costPrice->requirements()->setPositive();
         }
 
-
-        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-            $lbl = Labels::getLabel('FRM_SELLING_PRICE', $langId);
-        } else {
-            $lbl = Labels::getLabel('FRM_MINIMUM_SELLING_PRICE', $langId);
+        if (!in_array($productType, [Product::PRODUCT_TYPE_CLASSIFIED])) {
+            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+                $lbl = Labels::getLabel('FRM_SELLING_PRICE', $langId);
+            } else {
+                $lbl = Labels::getLabel('FRM_MINIMUM_SELLING_PRICE', $langId);
+            }
+            $fld = $frm->addFloatField($lbl . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'product_min_selling_price', '');
+            $fld->requirements()->setRange('0.01', '99999999.99');
         }
-        $fld = $frm->addFloatField($lbl . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'product_min_selling_price', '');
-        $fld->requirements()->setRange('0.01', '99999999.99');
 
-        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-            if ($productType != Product::PRODUCT_TYPE_SERVICE) {
+        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) {
+            if (!in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 $fld = $frm->addIntegerField(Labels::getLabel('FRM_STOCK', $this->siteLangId), 'selprod_stock');
                 $fld->requirements()->setPositive();
                 $fld_sku = $frm->addTextBox(Labels::getLabel('FRM_PRODUCT_SKU', $this->siteLangId), 'selprod_sku');
@@ -91,7 +99,7 @@ trait CatalogProduct
                 $fld1 = $frm->addIntegerField(Labels::getLabel('FRM_DOWNLOAD_VALIDITY_(days)', $this->siteLangId), 'selprod_download_validity_in_days');
                 $fld1->htmlAfterField = '<small class="text--small">' . Labels::getLabel('FRM_-1_for_unlimited', $this->siteLangId) . '</small>';
                 $frm->addHiddenField('', 'selprod_condition', Product::CONDITION_NEW);
-            } elseif ($productType == Product::PRODUCT_TYPE_SERVICE) {
+            } elseif (in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 $frm->addHiddenField('', 'selprod_condition', Product::CONDITION_NEW);
             } else {
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), '', array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
@@ -127,7 +135,7 @@ trait CatalogProduct
                 }
             }
 
-            if ($productType != Product::PRODUCT_TYPE_SERVICE) {
+            if (!in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 if (false === Plugin::isActive('EasyEcom')) {
                     $frm->addCheckBox(Labels::getLabel('FRM_SYSTEM_SHOULD_MAINTAIN_STOCK_LEVELS', $this->siteLangId), 'selprod_subtract_stock', applicationConstants::YES, array(), false, 0);
                     $fld = $frm->addCheckBox(Labels::getLabel('FRM_SYSTEM_SHOULD_TRACK_PRODUCT_INVENTORY', $this->siteLangId), 'selprod_track_inventory', Product::INVENTORY_TRACK, ['class' => 'fieldsVisibilityJs'], false, 0);
@@ -146,7 +154,10 @@ trait CatalogProduct
             } else {
                 $frm->addHiddenField(Labels::getLabel('FRM_MINIMUM_PURCHASE_QUANTITY', $this->siteLangId), 'selprod_min_order_qty', 1);
             }
-            $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+
+            if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
+                $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+            }
 
             if ($productType == Product::PRODUCT_TYPE_PHYSICAL) {
                 $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId), 'selprod_return_age');
@@ -163,29 +174,31 @@ trait CatalogProduct
             } else {
                 $frm->addHiddenField('', 'selprod_return_age', 0);
             }
-            $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
-            $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_PERIOD_IN_DAYS', $this->siteLangId) . ' </span>';
 
-            $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
-            $orderCancellationAgeReqFld->setRequired(true);
-            $orderCancellationAgeReqFld->setPositive();
+            if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
+                $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_PERIOD_IN_DAYS', $this->siteLangId) . ' </span>';
 
-            $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
-            $orderCancellationAgeUnReqFld->setRequired(false);
-            $orderCancellationAgeUnReqFld->setPositive();
+                $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
+                $orderCancellationAgeReqFld->setRequired(true);
+                $orderCancellationAgeReqFld->setPositive();
 
-            if ($productType == Product::PRODUCT_TYPE_PHYSICAL) {
-                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
-                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
+                $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
+                $orderCancellationAgeUnReqFld->setRequired(false);
+                $orderCancellationAgeUnReqFld->setPositive();
+
+                if ($productType == Product::PRODUCT_TYPE_PHYSICAL) {
+                    $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
+                    $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
+                }
+
+                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
+                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
             }
-
-            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
-            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
-
 
             $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::ACTIVE, [], false, applicationConstants::INACTIVE);
 
-            if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+            if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && $productType != Product::PRODUCT_TYPE_CLASSIFIED) {
                 if (isset($this->admin_id)) {
                     $shopRfqEnabled = 1;
                     if (0 < $recordId) {
@@ -207,7 +220,7 @@ trait CatalogProduct
             $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
         }
 
-        if ($productType != Product::PRODUCT_TYPE_DIGITAL) {
+        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fld = $frm->addRequiredField(Labels::getLabel('FRM_PRODUCT_WARRANTY', $langId), 'product_warranty');
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();
@@ -219,12 +232,16 @@ trait CatalogProduct
         $frm->addCheckBox(Labels::getLabel("FRM_ACTIVE", $langId), 'product_active', applicationConstants::YES, array(), true, 0);
 
         $frm->addTextBox(Labels::getLabel('FRM_PRODUCT_TAGS', $langId), 'product_tags');
-        $fld = $frm->addSelectBox(Labels::getLabel('FRM_TAX_CATEGORY', $langId), 'ptt_taxcat_id', []);
-        $fld->requirements()->setRequired();
 
-        if (0 == $isRequested && $productType != Product::PRODUCT_TYPE_SERVICE) {
+        if (!in_array($productType, [Product::PRODUCT_TYPE_CLASSIFIED])) {
+            $fld = $frm->addSelectBox(Labels::getLabel('FRM_TAX_CATEGORY', $langId), 'ptt_taxcat_id', []);
+            $fld->requirements()->setRequired();
+        }
+
+        if (0 == $isRequested && !in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY_OF_ORIGIN', $langId), 'ps_from_country_id', []);
         }
+
         if ($productType == Product::PRODUCT_TYPE_DIGITAL) {
             if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
                 $fld = $frm->addRadioButtons(Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL', $this->siteLangId), 'product_attachements_with_inventory', applicationConstants::getYesNoArr($langId), applicationConstants::NO);
@@ -233,7 +250,7 @@ trait CatalogProduct
                 $frm->addHiddenField('', 'product_attachements_with_inventory', 0);
             }
         } else {
-            if ($productType != Product::PRODUCT_TYPE_SERVICE) {
+            if (!in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_AVAILABLE_FOR_CASH_ON_DELIVERY_(COD)', $langId), 'product_cod_enabled', 1, array(), false, 0);
 
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);

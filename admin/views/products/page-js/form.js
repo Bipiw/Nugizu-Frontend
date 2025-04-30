@@ -26,12 +26,12 @@ $(document).ready(function () {
     };
 
     setup = function (frm) {
-        if (!$(frm).validate()) {
+        /* if (!$(frm).validate()) {
             $('html,body').stop().animate({
                 scrollTop: $('.error:first').offset().top - ($('.mainHeaderJs').height() + 50),
             });
             return;
-        }
+        } */
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function (t) {
             $(".cartTypeJs").trigger('change');

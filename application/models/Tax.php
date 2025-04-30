@@ -138,7 +138,7 @@ class Tax extends MyAppModel
      */
     public function addUpdateProductTaxCat(array $data): bool
     {
-        if (0 >= Fatutility::int($data['ptt_product_id']) || 0 >= Fatutility::int($data['ptt_taxcat_id'])) {
+        if (0 >= Fatutility::int($data['ptt_product_id']) || 0 == Fatutility::int($data['ptt_taxcat_id'])) {
             return false;
         }
         if (!FatApp::getDb()->insertFromArray(static::DB_TBL_PRODUCT_TO_TAX, $data, false, array(), $data)) {

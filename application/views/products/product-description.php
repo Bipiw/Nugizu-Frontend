@@ -112,7 +112,7 @@
             $qtyField->value = $product['selprod_min_order_qty'];
             $qtyField->addFieldTagAttribute('data-min-qty', $product['selprod_min_order_qty']);
             $qtyFieldName =  $qtyField->getCaption();
-            
+
             if (strtotime($product['selprod_available_from']) <= strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
                 <div class="options-block">
                     <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
@@ -179,6 +179,13 @@
                         </button>
                     <?php //}
                     } ?>
+
+                    <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+                        <button class="btn btn-outline-brand btn-block btn-rfq" name="inquiry" type="button"
+                            onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
+                            <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
+                        </button>
+                    <?php } ?>
                 </div>
             <?php } ?>
         <?php echo '</form>' . $frmBuyProduct->getExternalJs();
@@ -215,9 +222,15 @@
                 </span>
             <?php //}
             } ?>
+
+            <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+                <button class="btn btn-outline-brand btn-block btn-rfq" name="inquiry" type="button"
+                    onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
+                    <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
+                </button>
+            <?php } ?>
         </div>
     <?php } ?>
-
     <?php if (strtotime($product['selprod_available_from']) > strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
         <button type="button" disabled="disabled" class="btn btn-brand btn-block mt-3">
             <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>

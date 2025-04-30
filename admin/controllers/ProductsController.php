@@ -390,7 +390,7 @@ class ProductsController extends ListingBaseController
                 $productData['product_type'] = $productType;
             }
 
-            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || $productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
                 $selProdId = SellerProduct::getSelprodIdByProductId($recordId);
                 $sellerProductRow = SellerProduct::getAttributesById($selProdId, null, true, true);
                 if (is_array($sellerProductRow) && !empty($sellerProductRow)) {
@@ -489,7 +489,7 @@ class ProductsController extends ListingBaseController
         }
 
         $frm = $this->getForm($langId, $productType, $recordId);
-        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) {
             $fld = $frm->getField('product_seller_id');
             $fld->requirements()->setRequired();
         }
@@ -507,7 +507,6 @@ class ProductsController extends ListingBaseController
         /* select2 data ] */
 
         $post['shipping_profile'] = FatApp::getPostedData('shipping_profile', FatUtility::VAR_INT, 0);
-
         $this->validateGetForm($post);
 
         $recordId = $post['record_id'];
@@ -563,7 +562,7 @@ class ProductsController extends ListingBaseController
             if ($recordId) {
                 $productData = Product::getAttributesById($recordId, array('product_seller_id', 'product_min_selling_price', 'product_cod_enabled', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_fulfillment_type'));
                 $shipBySeller = Product::isProductShippedBySeller($recordId, $productData['product_seller_id'], $userId);
-                $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);                
+                $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $recordId, $shipBySeller);
             } else if ($userId && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $fulfillmentType = Shop::getAttributesByUserId($userId, 'shop_fulfillment_type');
                 $shopDetails = Shop::getAttributesByUserId($userId, null, false);
@@ -601,7 +600,7 @@ class ProductsController extends ListingBaseController
             $prodObj::tblFld('youtube_video') => $post[$prodObj::tblFld('youtube_video')]
         ], $langId);
 
-        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || Product::PRODUCT_TYPE_CLASSIFIED == $productType) {
             $selProdId = $this->setupInventory($recordId, $db);
             if (1 > $selProdId) {
                 $db->rollbackTransaction();
@@ -614,7 +613,11 @@ class ProductsController extends ListingBaseController
             LibHelper::exitWithError($prodObj->getError(), true);
         }
 
-        if (!$prodObj->saveProductTax($post['ptt_taxcat_id'], $post['product_seller_id'])) {
+        $ptt_taxcat_id = $post['ptt_taxcat_id'];
+        if (Product::PRODUCT_TYPE_CLASSIFIED == $productType) {
+            $ptt_taxcat_id = -1;
+        }
+        if (!$prodObj->saveProductTax($ptt_taxcat_id, $post['product_seller_id'])) {
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
         }
@@ -683,7 +686,7 @@ class ProductsController extends ListingBaseController
                 /* ] */
             }
         }
-        
+
         if (!empty($post['text_attributes'])) {
             foreach ($post['text_attributes'] as $key => $textAttributes) {
                 foreach ($textAttributes as $langId => $attributes) {
@@ -702,7 +705,7 @@ class ProductsController extends ListingBaseController
         }
         /* ] */
 
-        $psFree = isset($post['ps_free']) ? $post['ps_free'] : 0;
+        $psFree = $post['ps_free'] ?? 0;
         if (!$prodObj->saveProductSellerShipping($post['product_seller_id'], $psFree, $post['ps_from_country_id'])) {
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
@@ -1191,9 +1194,9 @@ class ProductsController extends ListingBaseController
     public function prodCustomFields()
     {
         $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
-		$prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
-		$langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
-        
+        $prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
+
         $prod = new Product();
         $prodCatAttr = array();
         if (!empty($prodCat)) {
@@ -1210,7 +1213,7 @@ class ProductsController extends ListingBaseController
                     $attrData['num_attributes'][$attrGrpId] = $numericAttribute;
                 }
             }
-            
+
             if (!empty($textualAttributes)) {
                 foreach ($textualAttributes as $textualAttribute) {
                     $attrGrpId = $textualAttribute['prodtxtattr_attrgrp_id'];
@@ -1221,7 +1224,7 @@ class ProductsController extends ListingBaseController
                     $attrData['text_attributes'][$attrGrpId][$langId] = $textualAttribute;
                 }
             }
-            
+
             $prodCatObj = new ProductCategory($prodCat);
             $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
             $updatedProdCatAttr = array();
@@ -1232,7 +1235,7 @@ class ProductsController extends ListingBaseController
             $frm = $prod->getProdCatCustomFieldsForm($prodCatAttr, $langId, false, $attrData);
             $this->set('frm', $frm);
         }
-        
+
         $languages = Language::getAllNames();
         unset($languages[$langId]);
         $this->set('updatedProdCatAttr', $updatedProdCatAttr);
