@@ -632,7 +632,7 @@ class ShopsController extends MyAppController
         $this->_template->render(true, true, 'shops/view.php');
     }
 
-    public function sendMessage($shop_id, $selprod_id = 0)
+    public function sendMessage($shop_id, $selprod_id = 0, $productEnquiry = false)
     {
         UserAuthentication::checkLogin();
         $shop_id = FatUtility::int($shop_id);
@@ -670,8 +670,13 @@ class ShopsController extends MyAppController
         $frm->fill($frmData);
         $this->set('frm', $frm);
         $this->set('loggedUserData', $loggedUserData);
-        //$this->set('shop', $shop);
-        $this->_template->render();
+        if($productEnquiry){
+            $this->_template->render(false, false,'shops/send-message-enquiry.php');
+        } else{
+
+            //$this->set('shop', $shop);
+            $this->_template->render();
+        }
     }
 
     public function setUpSendMessage()
@@ -991,7 +996,7 @@ class ShopsController extends MyAppController
         $fld = $frm->addTextArea(Labels::getLabel('FRM_YOUR_MESSAGE', $langId), 'message_text');
         $fld->requirements()->setRequired();
         $frm->addHiddenField('', 'product_id');
-        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SEND', $langId));
+        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SEND', $langId),['type' => 'button']);
         return $frm;
     }
 

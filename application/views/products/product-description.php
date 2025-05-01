@@ -115,7 +115,7 @@
 
             if (strtotime($product['selprod_available_from']) <= strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
                 <div class="options-block">
-                    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
+                    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
                         <div class="options-block-head">
                             <h6 class="h6"><?php echo $qtyFieldName; ?></h6>
                             <div class="quantity" data-stock="<?php echo $product['selprod_stock']; ?>">
@@ -153,7 +153,7 @@
                         false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
                         (
                             SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
-                        )
+                        ) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
                     ) {
                         echo $frmBuyProduct->getFieldHtml('btnAddToCart');
                     }
@@ -171,7 +171,7 @@
         </a>
         <?php } else { */
                     if (
-                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
                     ) { ?>
                         <button class="btn btn-outline-brand btn-block btn-rfq" name="requestForQuote" type="button"
                             onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
@@ -212,7 +212,7 @@
         </a>
         <?php } else { */
             echo $frmBuyProduct->getFieldHtml('selprod_id');
-            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])) { ?>
+            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
                 <button class="btn btn-outline-brand btn-block btn-rfq" name="requestForQuote" type="button"
                     onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
                     <?php echo Labels::getLabel('BTN_REQUEST_FOR_QUOTE'); ?>
@@ -245,7 +245,10 @@
     <!-- Social Sharing -->
 
     <!-- More Sellers -->
-    <?php include('more-sellers.php');  ?>
+    <?php
+    if($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED){
+        include('more-sellers.php');  
+    } ?>
     <!-- More Sellers -->
 
     <?php if ($product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) { ?>

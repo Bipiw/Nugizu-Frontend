@@ -227,7 +227,7 @@ trait ProductSetup
         return $frm;
     }
 
-    public function setupInventory(int $prodId = 0, object $db = null, string $type = 'SELLER_PRODUCT')
+    public function setupInventory(int $prodId = 0, mixed $db = null, string $type = 'SELLER_PRODUCT')
     {
         $isDbObj = ($db instanceof Database);
         $return = ($type == 'REQUESTED_CATALOG_PRODUCT');
@@ -382,7 +382,7 @@ trait ProductSetup
         return $selProdId;
     }
 
-    public function saveInventoryRecord(array $post, int $productId, int $selProdId = 0, object $db = null)
+    public function saveInventoryRecord(array $post, int $productId, int $selProdId = 0, mixed $db = null)
     {
         $isDbObj = ($db instanceof Database);
         $recordObj = new SellerProduct($selProdId);
@@ -393,9 +393,9 @@ trait ProductSetup
             }
             LibHelper::exitWithError($recordObj->getError(), true);
         }
-
+        
         $selProdId = $recordObj->getMainTableRecordId();
-
+        
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, CommonHelper::getDefaultFormLangId());
         $postData = ['selprod_comments' => $post['selprod_comments']];
         if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
@@ -403,7 +403,7 @@ trait ProductSetup
         } else {
             $postData['selprod_title'] = FatApp::getPostedData('product_name', FatUtility::VAR_STRING, '');
         }
-
+        
         if (!$recordObj->updateLangData($langId, $postData)) {
             LibHelper::exitWithError($recordObj->getError(), true);
         }
@@ -421,13 +421,13 @@ trait ProductSetup
                 LibHelper::exitWithError($selProdSpecificsObj->getError(), true);
             }
         }
-
+        
         /* Add Url rewriting  [  ---- */
         $recordObj->rewriteUrlProduct($post['selprod_url_keyword']);
         $recordObj->rewriteUrlReviews($post['selprod_url_keyword']);
         $recordObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);
         /* --------  ] */
-
+        
         $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
         if (0 < $autoUpdateOtherLangsData) {
             $updateLangDataobj = new TranslateLangData($recordObj::DB_TBL_LANG);
@@ -435,7 +435,7 @@ trait ProductSetup
                 LibHelper::exitWithError($updateLangDataobj->getError(), true);
             }
         }
-
+        
         CalculativeDataRecord::updateThresholdSelprodRequestCount();
         $recordObj->updateShipBy();
         Product::updateMinPrices($productId);

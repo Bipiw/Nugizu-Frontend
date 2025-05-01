@@ -607,12 +607,11 @@ class ProductsController extends ListingBaseController
                 LibHelper::exitWithError($this->str_invalid_request, true);
             }
         }
-
         if (!$prodObj->saveProductCategory($post['ptc_prodcat_id'])) {
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
         }
-
+        
         $ptt_taxcat_id = $post['ptt_taxcat_id'];
         if (Product::PRODUCT_TYPE_CLASSIFIED == $productType) {
             $ptt_taxcat_id = -1;
@@ -621,14 +620,14 @@ class ProductsController extends ListingBaseController
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
         }
-
+        
         if (isset($post['specifications']) && is_array($post['specifications'])) {
             foreach ($post['specifications'] as $specification) {
                 if (!$prodObj->saveProductSpecifications($specification['id'], $langId, $specification['name'], $specification['value'], $specification['group'])) {
                     $db->rollbackTransaction();
                     LibHelper::exitWithError($prodObj->getError(), true);
                 }
-
+                
                 $specId = $prodObj->prodSpecId;
                 $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
                 if (0 < $autoUpdateOtherLangsData && 0 < $specId && empty($post['record_id'])) {
@@ -648,7 +647,7 @@ class ProductsController extends ListingBaseController
                 }
             }
         }
-
+        
         /* Save Custom Fields [ */
         if (!empty($post['num_attributes'])) {
             for ($i = 1; $i <= 30; $i++) {
@@ -686,7 +685,7 @@ class ProductsController extends ListingBaseController
                 /* ] */
             }
         }
-
+        
         if (!empty($post['text_attributes'])) {
             foreach ($post['text_attributes'] as $key => $textAttributes) {
                 foreach ($textAttributes as $langId => $attributes) {
@@ -704,19 +703,19 @@ class ProductsController extends ListingBaseController
             }
         }
         /* ] */
-
+        
         $psFree = $post['ps_free'] ?? 0;
         if (!$prodObj->saveProductSellerShipping($post['product_seller_id'], $psFree, $post['ps_from_country_id'])) {
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
         }
-
+        
         $shopInfo = Shop::getAttributesByUserId($post['product_seller_id'], array('shop_ship_by_me'), false);
         $profileUser = (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'] && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) ? 0 : $post['product_seller_id'];
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $profileUser = 0;
         }
-
+        
         if ($isNewProduct) {
             $data = array('psbs_product_id' => $recordId, 'psbs_user_id' => 0);
             if (!$db->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {

@@ -311,6 +311,42 @@ function setupReviewAbuse(frm) {
         reviews(frm, 1);
     };
 
+    contactSeller = function(shopId,selprod_id){
+        if (typeof selprod_id == undefined || selprod_id == null || selprod_id < 1) {
+           return;
+        }
+        if (typeof shopId == undefined || shopId == null || shopId < 1) {
+           return;
+        }
+        fcom.displayProcessing();
+        fcom.ajax(fcom.makeUrl('Shops', 'sendMessage', [shopId, selprod_id, true]), '', function (t) {
+            $.ykmodal(t, true, "modal-lg");
+            $.ykmsg.close();
+            fcom.removeLoader();
+        });
+    }
+
+    var runningAjaxReq = false;
+	setUpSendMessage = function (frm) {
+		if (!$(frm).validate()) return;
+		if (runningAjaxReq == true) {
+			console.log(langLbl.requestProcessing);
+			return;
+		}
+		runningAjaxReq = true;
+		var data = fcom.frmData(frm);
+		fcom.updateWithAjax(fcom.makeUrl('Shops', 'setUpSendMessage'), data, function (t) {
+			fcom.closeProcessing();
+			fcom.removeLoader();
+			runningAjaxReq = false;
+			if (t.status) {
+				document.frmSendMessage.reset();
+			}
+            $.ykmodal.close();
+		});
+		return false;
+	}
+
     /*] */
 
     markReviewHelpful = function (reviewId, isHelpful) {
