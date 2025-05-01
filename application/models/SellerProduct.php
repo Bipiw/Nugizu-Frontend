@@ -1800,7 +1800,7 @@ class SellerProduct extends MyAppModel
 
     public static function getSelprodIdByProductId(int $productId): int
     {
-        if (1 > $productId || 1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        if (1 > $productId ) {
             return 0;
         }
         $srch = new SearchBase(static::DB_TBL, 'sp');
