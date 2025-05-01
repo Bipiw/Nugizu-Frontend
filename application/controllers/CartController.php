@@ -555,7 +555,7 @@ class CartController extends MyAppController
             $srch->joinProductToCategory();
             $srch->addCondition('pricetbl.selprod_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $srch->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
-            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled'));
+            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled','product_type'));
             $srch->doNotCalculateRecords();
             $srch->setPageSize(1);
             $rs = $srch->getResultSet();
@@ -574,6 +574,20 @@ class CartController extends MyAppController
                 }
             }
             $productId = $sellerProductRow['selprod_id'];
+
+            if($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED){
+                $productAdd = false;
+                $message = Labels::getLabel('MSG_CLASSIFIED_PRODUCTS_CANNOT_BE_ADDED_TO_CART_{PRODUCT-NAME}', $this->siteLangId);
+                $message = CommonHelper::replaceStringData($message, ['{PRODUCT-NAME}' => FatUtility::decodeHtmlEntities($sellerProductRow['product_name'])]);
+                /* if (true === MOBILE_APP_API_CALL) {
+                    FatUtility::dieJsonError($message);
+                } */
+                if ($productId != $selprod_id) {
+                    $productErr['addon'][$productId] = $message;
+                } else {
+                    $productErr['product'] = $message;
+                }
+            }
             /* cannot add, out of stock products in cart[ */
             if ($sellerProductRow['selprod_stock'] <= 0) {
                 $productAdd = false;
