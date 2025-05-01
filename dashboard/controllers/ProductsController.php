@@ -186,7 +186,7 @@ class ProductsController extends SellerBaseController
                 $productData['product_type'] = $productType;
             }
 
-            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || Product::PRODUCT_TYPE_CLASSIFIED == $productData['product_type']) {
                 $selProdId = SellerProduct::getSelprodIdByProductId($recordId);
                 $sellerProductRow = SellerProduct::getAttributesById($selProdId, null, true, true);
                 if (is_array($sellerProductRow) && !empty($sellerProductRow)) {
@@ -271,10 +271,10 @@ class ProductsController extends SellerBaseController
         if (1 > $langId || !array_key_exists($productType, Product::getProductTypes($langId))) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
-
+        
         $frm = $this->getForm($langId, $productType, $recordId);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
-
+        
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
@@ -284,29 +284,29 @@ class ProductsController extends SellerBaseController
         $post['ptt_taxcat_id'] = FatApp::getPostedData('ptt_taxcat_id', FatUtility::VAR_INT, 0);
         $post['ps_from_country_id'] = FatApp::getPostedData('ps_from_country_id', FatUtility::VAR_INT, 0);
         /* select2 data ] */
-
+        
         $this->validateGetForm($post);
-
+        
         $recordId = $post['record_id'];
         $langId = $post['lang_id'];
-
+        
         $isNewProduct = true;
         if (0 < $recordId) {
             $isNewProduct = false;
         }
-
+        
         $post['product_seller_id'] = $this->userParentId;
         $post['product_added_by_admin_id'] = 0;
-
+        
         if ($isNewProduct) {
             $prodRequireAdminApproval = FatApp::getConfig("CONF_CUSTOM_PRODUCT_REQUIRE_ADMIN_APPROVAL", FatUtility::VAR_INT, 1);
             $post['product_approved'] = ($prodRequireAdminApproval == 1) ? 0 : 1;
         }
-
+        
         if (Product::PRODUCT_TYPE_PHYSICAL == $productType) {
             $fulfillmentType = -1;
             $shipBySeller = Product::isProductShippedBySeller($recordId, $this->userParentId, $this->userParentId);
-
+            
             if ($shipBySeller && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $fulfillmentType = Shop::getAttributesByUserId($this->userParentId, 'shop_fulfillment_type');
                 $shopDetails = Shop::getAttributesByUserId($this->userParentId, null, false);
@@ -316,18 +316,18 @@ class ProductsController extends SellerBaseController
             } else {
                 $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
-
+            
             $post['product_fulfillment_type'] = FatApp::getPostedData('product_fulfillment_type', FatUtility::VAR_INT, 0);
             $fullfilmentOptions = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
             if (!array_key_exists($post['product_fulfillment_type'], $fullfilmentOptions)) {
                 LibHelper::exitWithError($this->str_invalid_request, true);
             }
         }
-
+        
         $prodObj = new Product($recordId);
         $db = FatApp::getDb();
         $db->startTransaction();
-
+        
         if (!$prodObj->saveProductData($post)) {
             $db->rollbackTransaction();
             $message = $prodObj->getError();
@@ -337,28 +337,32 @@ class ProductsController extends SellerBaseController
             LibHelper::exitWithError($message, true);
         }
         $recordId = $prodObj->getMainTableRecordId();
-
+        
         $this->setLangData($prodObj, [
             $prodObj::tblFld('name') => $post[$prodObj::tblFld('name')],
             $prodObj::tblFld('description') => $post[$prodObj::tblFld('description')],
             $prodObj::tblFld('youtube_video') => $post[$prodObj::tblFld('youtube_video')]
         ], $langId);
-
-
-        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        
+        
+        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || Product::PRODUCT_TYPE_CLASSIFIED == $productType) {
             $selProdId = $this->setupInventory($recordId, $db);
             if (1 > $selProdId) {
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($this->str_invalid_request, true);
             }
         }
-
+        
         if (!$prodObj->saveProductCategory($post['ptc_prodcat_id'])) {
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
         }
+        $ptt_taxcat_id = $post['ptt_taxcat_id'];
+        if (Product::PRODUCT_TYPE_CLASSIFIED == $productType) {
+            $ptt_taxcat_id = -1;
+        }
 
-        if (!$prodObj->saveProductTax($post['ptt_taxcat_id'], $post['product_seller_id'])) {
+        if (!$prodObj->saveProductTax($ptt_taxcat_id, $post['product_seller_id'])) {
             $db->rollbackTransaction();
             LibHelper::exitWithError($prodObj->getError(), true);
         }
@@ -488,7 +492,7 @@ class ProductsController extends SellerBaseController
 
         if ($isNewProduct) {
             $data = array('psbs_product_id' => $recordId, 'psbs_user_id' => 0);
-            if (!$db->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data)) {
+            if (!$db->insertFromArray(Product::DB_PRODUCT_SHIPPED_BY_SELLER, $data, false, [], $data)) {
                 $db->rollbackTransaction();
                 Message::addErrorMessage($db->getError());
                 FatUtility::dieWithError(Message::getHtml());
@@ -961,7 +965,7 @@ class ProductsController extends SellerBaseController
             $frm->removeField($fld);
         }
 
-        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
+        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fulfillmentType = -1;
             $shipBySeller = Product::isProductShippedBySeller($recordId, $this->userParentId, $this->userParentId);
 
