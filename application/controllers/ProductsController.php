@@ -1984,6 +1984,7 @@ class ProductsController extends MyAppController
         $prodSrch->addMultipleFields(
             array(
                 'product_id',
+                'product_type',
                 'COALESCE(product_name,product_identifier ) as product_name',
                 'product_seller_id',
                 'product_model',

@@ -26,11 +26,21 @@ echo $registerFrm->getFormTag();
 <div class="row gx-2">
     <div class="col-lg-6">
         <div class="form-group">
+            <label class="form-label">
+                <?php $fld = $registerFrm->getField('user_name');
+                echo $fld->getCaption();
+                ?>
+            </label>
             <?php echo $registerFrm->getFieldHtml('user_name'); ?>
         </div>
     </div>
     <div class="col-lg-6">
         <div class="form-group">
+            <label class="form-label">
+                <?php $fld = $registerFrm->getField('user_username');
+                echo $fld->getCaption();
+                ?>
+            </label>
             <?php echo $registerFrm->getFieldHtml('user_username'); ?>
         </div>
 
@@ -40,6 +50,11 @@ echo $registerFrm->getFormTag();
     <div class="row gx-2">
         <div class="col-lg-12">
             <div class="form-group">
+                <label class="form-label">
+                    <?php $fld = $registerFrm->getField('user_phone');
+                    echo $fld->getCaption();
+                    ?>
+                </label>
                 <?php
                 echo $registerFrm->getFieldHtml('user_phone');
                 echo $registerFrm->getFieldHtml('user_phone_dcode');
@@ -51,18 +66,34 @@ echo $registerFrm->getFormTag();
     <div class="row gx-2">
         <div class="col-lg-12">
             <div class="form-group">
-                <?php echo $registerFrm->getFieldHtml('user_email'); ?></div>
+                <label class="form-label">
+                    <?php $fld = $registerFrm->getField('user_email');
+                    echo $fld->getCaption();
+                    ?>
+                </label>
+                <?php echo $registerFrm->getFieldHtml('user_email'); ?>
+            </div>
         </div>
     </div>
     <div class="row gx-2">
         <div class="col-lg-6">
             <div class="form-group">
+                <label class="form-label">
+                    <?php $fld = $registerFrm->getField('user_password');
+                    echo $fld->getCaption();
+                    ?>
+                </label>
                 <?php echo $registerFrm->getFieldHtml('user_password'); ?>
                 <span class="text-muted form-text"><?php echo sprintf(Labels::getLabel('LBL_EXAMPLE_PASSWORD', $siteLangId), 'User@123') ?></span>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
+                <label class="form-label">
+                    <?php $fld = $registerFrm->getField('password1');
+                    echo $fld->getCaption();
+                    ?>
+                </label>
                 <?php echo $registerFrm->getFieldHtml('password1'); ?>
             </div>
 
@@ -80,7 +111,8 @@ echo $registerFrm->getFormTag();
                 echo $fld;
                 ?>
                 <span class="label-txt">
-                    <?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_I_AGREE_TO_THE_{TERMS-CONDITIONS}_AND_{PRIVACY-POLICY}', $siteLangId),
+                    <?php echo CommonHelper::replaceStringData(
+                        Labels::getLabel('LBL_I_AGREE_TO_THE_{TERMS-CONDITIONS}_AND_{PRIVACY-POLICY}', $siteLangId),
                         [
                             '{TERMS-CONDITIONS}' => "<a target='_blank' href='$termsAndConditionsLinkHref'>" . Labels::getLabel('LBL_TERMS_CONDITIONS', $siteLangId) . '</a>',
                             '{PRIVACY-POLICY}' => "<a target='_blank' href='$privacyPolicyLinkHref'>" . Labels::getLabel('LBL_PRIVACY_POLICY', $siteLangId) . '</a>'

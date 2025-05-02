@@ -50,11 +50,13 @@ class HtmlHelper
         /* Group Label and Input field. */
     }
 
-    public static function configureSwitchForCheckbox($fld, $msg = '')
+    public static function configureSwitchForCheckbox($fld, $msg = '', $fldId = '')
     {
+        $fldId = !empty($fldId) ? $fldId : 'frm-fld-' . $fld->getName();
         $fld->developerTags['fldWidthValues'] = ['setting-block', null, null, null];
-        $fld->developerTags['cbLabelAttributes'] = ['class' => 'switch switch-sm switch-icon'];
+        $fld->developerTags['cbLabelAttributes'] = ['class' => 'switch switch-sm switch-icon', 'for' => $fldId];
         $fld->developerTags['cbHtmlAfterCheckbox'] = '<span class="input-helper"></span>';
+        $fld->setFieldTagAttribute('id', $fldId);
         if (!empty($msg)) {
             $fld->htmlAfterField = '<span class="form-text text-muted">' . $msg . '</span>';
         }

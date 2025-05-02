@@ -68,7 +68,7 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                                 <span class="location">
                                     <?php echo $moresellers['shop_state_name'] . "," . $moresellers['shop_country_name']; ?>
                                 </span>
-                                <?php if (false === SellerProduct::isPriceHidden($moresellers['selprod_hide_price'], $moresellers['shop_rfq_enabled'])) { ?>
+                                <?php if (false === SellerProduct::isPriceHidden($moresellers['selprod_hide_price'], $moresellers['shop_rfq_enabled']) && $moresellers['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
                                 <span class="price">
                                     <?php echo CommonHelper::displayMoneyFormat($moresellers['theprice']);
                                             if ($moresellers['selprod_price'] > $moresellers['theprice']) { ?>
