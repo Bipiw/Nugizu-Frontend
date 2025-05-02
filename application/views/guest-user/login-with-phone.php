@@ -10,11 +10,21 @@ echo $loginFrm->getFormTag(); ?>
 <div class="row">
     <div class="col-md-12">
         <div class="form-group">
+            <label class="form-label">
+                <?php $fld = $loginFrm->getField('username');
+                echo $fld->getCaption();
+                ?>
+            </label>
             <?php echo $loginFrm->getFieldHtml('username'); ?>
         </div>
     </div>
 </div>
 <div class="otp-row otpFieldBlock--js" style="display: none;">
+    <label class="form-label">
+        <?php $fld = $loginFrm->getField('loginWithOtp');
+        echo $fld->getCaption();
+        ?>
+    </label>
     <?php for ($i = 0; $i < User::OTP_LENGTH; $i++) { ?>
         <div class="otp-col otpCol-js">
             <?php

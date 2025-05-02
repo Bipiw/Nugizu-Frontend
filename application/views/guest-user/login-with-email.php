@@ -20,12 +20,22 @@ echo $loginFrm->getFormTag(); ?>
 <div class="row">
     <div class="col-md-12">
         <div class="form-group">
+            <label class="form-label">
+                <?php $fld = $loginFrm->getField('username');
+                echo $fld->getCaption();
+                ?>
+            </label>
             <?php echo $loginFrm->getFieldHtml('username'); ?>
         </div>
     </div>
 </div>
 <div class="row pwdField--js">
     <div class="col-md-12">
+        <label class="form-label">
+            <?php $fld = $loginFrm->getField('password');
+            echo $fld->getCaption();
+            ?>
+        </label>
         <div class="form-group form-group-relative">
             <?php echo $loginFrm->getFieldHtml('password'); ?>
             <button type="button" class="input-group-text field-password" id="showPass"></button>

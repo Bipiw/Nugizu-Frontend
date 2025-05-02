@@ -304,6 +304,10 @@ trait ProductSetup
             $post['selprod_stock'] = (isset($post['selprod_stock']) && 0 <  $post['selprod_stock']) ? $post['selprod_stock'] : 1;
             $post['selprod_min_order_qty'] = (isset($post['selprod_min_order_qty']) && 0 <  $post['selprod_min_order_qty']) ? $post['selprod_min_order_qty'] : 1;
         }
+        
+        if($postedData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED){
+            $post['selprod_url_keyword'] =  $postedData['product_name'];
+        }
 
         $selprod_stock =  $post['selprod_stock'];
         $selprod_min_order_qty = $post['selprod_min_order_qty'];

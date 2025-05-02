@@ -2290,6 +2290,7 @@ END,   special_price_found ) as special_price_found'
         $moreSellerSrch->addMultipleFields(
             array(
                 'selprod_id',
+                'product_type',
                 'selprod_user_id',
                 'selprod_price',
                 'special_price_found',
