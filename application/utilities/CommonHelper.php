@@ -1559,8 +1559,19 @@ class CommonHelper extends FatUtility
 
     public static function seoUrl($string)
     {
+        // Ensure UTF-8 encoding
+        $string = mb_convert_encoding($string, 'UTF-8', mb_list_encodings());
+
         //Lower case everything
-        $string = ltrim(strtolower($string), '/');
+        $string = ltrim(mb_strtolower($string), '/');
+
+        // Replace all characters that are NOT:
+        // - Unicode letters (\p{L})
+        // - Unicode numbers (\p{N})
+        // - Dash (-)
+        // With a dash
+        $string = preg_replace('/[^\p{L}\p{N}-]+/u', '-', $string);
+
         //Make alphanumeric (removes all other characters)
         //$string = preg_replace("/[^a-z0-9,&_\s-\/]/", "", $string);
         //covert / to -
@@ -1570,8 +1581,9 @@ class CommonHelper extends FatUtility
         //Convert whitespaces and underscore to dash
         $string = preg_replace("/[\s_]/", "-", $string);
         $string = str_replace('"', "", $string);
-        $keyword = strtolower($string);
-        $keyword = ucfirst(FatUtility::dashed2Camel($keyword));
+        // Remove multiple dashes
+        $string = preg_replace('/-+/', '-', $string);
+        $keyword = ucfirst(FatUtility::dashed2Camel($string));
 
         if (file_exists(CONF_INSTALLATION_PATH . 'application/controllers/' . $keyword . 'Controller' . '.php')) {
             return $string . '-' . rand(1, 100);
