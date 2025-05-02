@@ -456,7 +456,8 @@ class PatchUpdateController extends ListingBaseController
             ('custom/contact-us', 'contact-us', 1),
             ('custom/sitemap', 'sitemap', 1),
             ('custom/faq', 'faqs', 1)");
-            FatApp::getDb()->query("INSERT INTO `tbl_shipping_profile`(`shipprofile_user_id`, `shipprofile_identifier`, `shipprofile_active`, `shipprofile_default`) VALUES (0, 'Order Leval Shipping', 1, 1)");
+            FatApp::getDb()->query("INSERT INTO `tbl_shipping_profile`(`shipprofile_user_id`, `shipprofile_identifier`, `shipprofile_active`, `shipprofile_default`) VALUES (0, 'Order Level Shipping', 1, 1)");
+            FatApp::getDb()->query("INSERT INTO `tbl_tax_categories` (`taxcat_id`, `taxcat_identifier`, `taxcat_code`, `taxcat_parent`, `taxcat_plugin_id`, `taxcat_active`, `taxcat_deleted`) VALUES ('-1', 'Default', '-1', '0', '', '1', '0')");
         }
     }
 

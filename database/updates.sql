@@ -1023,3 +1023,5 @@ INSERT INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
 -- -----------------End Custom Fields----------------------
+
+INSERT INTO `tbl_tax_categories` (`taxcat_id`, `taxcat_identifier`, `taxcat_code`, `taxcat_parent`, `taxcat_plugin_id`, `taxcat_active`, `taxcat_deleted`) VALUES ('-1', 'Default', '-1', '0', '', '1', '0') ON DUPLICATE KEY UPDATE taxcat_id = VALUES(taxcat_id), taxcat_identifier = VALUES(taxcat_identifier), taxcat_code = VALUES(taxcat_code), taxcat_parent = VALUES(taxcat_parent), taxcat_plugin_id = VALUES(taxcat_plugin_id), taxcat_active = VALUES(taxcat_active), taxcat_deleted = VALUES(taxcat_deleted);

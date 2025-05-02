@@ -19,6 +19,9 @@ trait CatalogProduct
     {
         $frm = new Form('frmProduct');
         $productTypeArr = Product::getProductTypes($langId);
+        if(LibHelper::getControllerName() =='CustomProducts'){
+            unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED]);
+        }
         $productType = $productType == 0 ? array_key_first($productTypeArr) : $productType;
 
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $langId), 'lang_id', Language::getDropDownList(), $langId, [], '');
