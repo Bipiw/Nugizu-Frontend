@@ -313,10 +313,14 @@ function setupReviewAbuse(frm) {
 
     contactSeller = function(shopId,selprod_id){
         if (typeof selprod_id == undefined || selprod_id == null || selprod_id < 1) {
-           return;
+           return false;
         }
         if (typeof shopId == undefined || shopId == null || shopId < 1) {
-           return;
+           return false;
+        }
+        if (isUserLogged() == 0) {
+            loginPopUpBox(true);
+            return false;
         }
         fcom.displayProcessing();
         fcom.ajax(fcom.makeUrl('Shops', 'sendMessage', [shopId, selprod_id, true]), '', function (t) {
