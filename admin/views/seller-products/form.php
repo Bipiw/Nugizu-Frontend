@@ -2,7 +2,9 @@
 
 HtmlHelper::formatFormFields($frm);
 $fld = $frm->getField('use_shop_policy');
-$fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
+if($fld){
+    $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
+}
 
 if ($productOptions) {
     $colVal = 12;
@@ -29,8 +31,9 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('selprod_cost');
+if($fld){
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
-
+}
 $fld = $frm->getField('selprod_price');
 
 $selPriceTitle = (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) ? Labels::getLabel('LBL_THIS_PRICE_IS_INCLUDING_THE_TAX_RATES.', $siteLangId) : Labels::getLabel('LBL_THIS_PRICE_IS_EXCLUDING_THE_TAX_RATES.', $siteLangId);
