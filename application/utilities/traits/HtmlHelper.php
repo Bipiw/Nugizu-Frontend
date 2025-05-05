@@ -52,7 +52,7 @@ class HtmlHelper
 
     public static function configureSwitchForCheckbox($fld, $msg = '', $fldId = '')
     {
-        $fldId = !empty($fldId) ? $fldId : 'frm-fld-' . $fld->getName();
+        $fldId = !empty($fldId) ? $fldId : $fld->getName().'_'.rand(1,99);
         $fld->developerTags['fldWidthValues'] = ['setting-block', null, null, null];
         $fld->developerTags['cbLabelAttributes'] = ['class' => 'switch switch-sm switch-icon', 'for' => $fldId];
         $fld->developerTags['cbHtmlAfterCheckbox'] = '<span class="input-helper"></span>';
@@ -81,6 +81,7 @@ class HtmlHelper
             $fld->htmlAfterField = '<span class="form-text text-muted">' . $msg . '</span>';
         }
     }
+    
     /**
      * getFieldHtml
      *

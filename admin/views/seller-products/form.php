@@ -2,7 +2,7 @@
 
 HtmlHelper::formatFormFields($frm);
 $fld = $frm->getField('use_shop_policy');
-if($fld){
+if ($fld) {
     $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
 }
 
@@ -31,15 +31,19 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('selprod_cost');
-if($fld){
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if ($fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 }
-$fld = $frm->getField('selprod_price');
 
-$selPriceTitle = (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) ? Labels::getLabel('LBL_THIS_PRICE_IS_INCLUDING_THE_TAX_RATES.', $siteLangId) : Labels::getLabel('LBL_THIS_PRICE_IS_EXCLUDING_THE_TAX_RATES.', $siteLangId);
-$selPriceTitle .= ' ' . Labels::getLabel('LBL_MIN_SELLING_PRICE', $siteLangId) . ' ' . CommonHelper::displayMoneyFormat($productMinSellingPrice, true, true);
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-HtmlHelper::addFieldLabelInfo($frm, 'selprod_price', $selPriceTitle);
+$fld = $frm->getField('selprod_price');
+if (null != $fld) {
+    $selPriceTitle = (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) ? Labels::getLabel('LBL_THIS_PRICE_IS_INCLUDING_THE_TAX_RATES.', $siteLangId) : Labels::getLabel('LBL_THIS_PRICE_IS_EXCLUDING_THE_TAX_RATES.', $siteLangId);
+    $selPriceTitle .= ' ' . Labels::getLabel('LBL_MIN_SELLING_PRICE', $siteLangId) . ' ' . CommonHelper::displayMoneyFormat($productMinSellingPrice, true, true);
+
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+    HtmlHelper::addFieldLabelInfo($frm, 'selprod_price', $selPriceTitle);
+}
+
 
 $fld = $frm->getField('selprod_stock');
 if (null != $fld) {
@@ -53,11 +57,13 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('selprod_available_from');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 
 $fld = $frm->getField('selprod_active');
-HtmlHelper::configureSwitchForCheckbox($fld);
 if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
     $fld->developerTags['noCaptionTag'] = true;
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 }

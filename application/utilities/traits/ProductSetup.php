@@ -304,9 +304,9 @@ trait ProductSetup
             $post['selprod_stock'] = (isset($post['selprod_stock']) && 0 <  $post['selprod_stock']) ? $post['selprod_stock'] : 1;
             $post['selprod_min_order_qty'] = (isset($post['selprod_min_order_qty']) && 0 <  $post['selprod_min_order_qty']) ? $post['selprod_min_order_qty'] : 1;
         }
-        
-        if($postedData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED){
-            $post['selprod_url_keyword'] =  $postedData['product_name'];
+
+        if ($productRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $post['selprod_url_keyword'] =  $postedData['product_name'] ?? $postedData['selprod_title'];
         }
 
         $selprod_stock =  $post['selprod_stock'];
@@ -337,7 +337,7 @@ trait ProductSetup
         if (0 < $selProdId) {
             $srch = new SearchBase(SellerProductSpecialPrice::DB_TBL);
             $srch->addCondition('splprice_selprod_id', '=', $selProdId);
-            $srch->addCondition('splprice_price', '>=', $post['selprod_price']);
+            $srch->addCondition('splprice_price', '>=', $post['selprod_price'] ?? 0);
             $srch->addCondition('splprice_end_date', '>=', date('Y-m-d H:i:s'));
             $srch->addFld('splprice_price');
             $srch->addOrder('splprice_price', 'DESC');
@@ -397,9 +397,9 @@ trait ProductSetup
             }
             LibHelper::exitWithError($recordObj->getError(), true);
         }
-        
+
         $selProdId = $recordObj->getMainTableRecordId();
-        
+
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, CommonHelper::getDefaultFormLangId());
         $postData = ['selprod_comments' => $post['selprod_comments']];
         if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
@@ -407,7 +407,7 @@ trait ProductSetup
         } else {
             $postData['selprod_title'] = FatApp::getPostedData('product_name', FatUtility::VAR_STRING, '');
         }
-        
+
         if (!$recordObj->updateLangData($langId, $postData)) {
             LibHelper::exitWithError($recordObj->getError(), true);
         }
@@ -425,13 +425,13 @@ trait ProductSetup
                 LibHelper::exitWithError($selProdSpecificsObj->getError(), true);
             }
         }
-        
+
         /* Add Url rewriting  [  ---- */
         $recordObj->rewriteUrlProduct($post['selprod_url_keyword']);
         $recordObj->rewriteUrlReviews($post['selprod_url_keyword']);
         $recordObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);
         /* --------  ] */
-        
+
         $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
         if (0 < $autoUpdateOtherLangsData) {
             $updateLangDataobj = new TranslateLangData($recordObj::DB_TBL_LANG);
@@ -439,7 +439,7 @@ trait ProductSetup
                 LibHelper::exitWithError($updateLangDataobj->getError(), true);
             }
         }
-        
+
         CalculativeDataRecord::updateThresholdSelprodRequestCount();
         $recordObj->updateShipBy();
         Product::updateMinPrices($productId);

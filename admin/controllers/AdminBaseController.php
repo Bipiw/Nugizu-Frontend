@@ -664,15 +664,15 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
             $costPrice = $frm->addFloatField(Labels::getLabel('FRM_COST_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_cost');
             $costPrice->requirements()->setPositive();
+
+            $fld = $frm->addFloatField(Labels::getLabel('FRM_SELLING_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_price');
+            $fld->requirements()->setRange('0.01', '99999999.99');
+            if (isset($productData['product_min_selling_price'])) {
+                $fld->requirements()->setRange($productData['product_min_selling_price'], 99999999.99);
+            }
         }
 
-        $fld = $frm->addFloatField(Labels::getLabel('FRM_SELLING_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_price');
-        $fld->requirements()->setRange('0.01', '99999999.99');
-        if (isset($productData['product_min_selling_price'])) {
-            $fld->requirements()->setRange($productData['product_min_selling_price'], 99999999.99);
-        }
-
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_AVAILABLE_QUANTITY', $this->siteLangId), 'selprod_stock');
             $fld->requirements()->setPositive();
 
@@ -700,8 +700,9 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         } */
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_PHYSICAL) {
-            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
+            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);            
         }
+        $frm->addHiddenField('', 'product_type', $productData['product_type']);
 
         if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
             $codFld = $frm->addSelectBox(Labels::getLabel('FRM_AVAILABLE_FOR_COD', $this->siteLangId), 'selprod_cod_enabled', applicationConstants::getYesNoArr($this->siteLangId), '0', array(), '');
