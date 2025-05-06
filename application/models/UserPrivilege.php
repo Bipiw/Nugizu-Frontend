@@ -564,10 +564,14 @@ class UserPrivilege
         if (1 > $userId || $spPlanId < 1) {
             return false;
         }
-        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $userId, array(OrderSubscription::DB_TBL_PREFIX . 'id'));
-        $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'] : 0;
 
         $allowedLimit = SellerPackagePlans::getSubscriptionPlanDataByPlanId($spPlanId, $langId);
+        if ($allowedLimit['spackage_type'] == SellerPackages::ADDON_TYPE) {
+            return true;
+        }
+
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $userId, array(OrderSubscription::DB_TBL_PREFIX . 'id'));
+        $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'] : 0;
 
         $totalActiveInventories = SellerProduct::getActiveCount($userId);
         if (!$currentActivePlanId) {

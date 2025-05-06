@@ -134,6 +134,7 @@ class SellerPackagesController extends ListingBaseController
         $this->set('sortBy', $sortBy);
         $this->set('sortOrder', $sortOrder);
         $this->set('fields', $fields);
+        $this->set('packageTypes', SellerPackages::getPackageTypes());
         $this->set('allowedKeysForSorting', $allowedKeysForSorting);
         $this->set('canEdit', $this->objPrivilege->canEditSellerPackages($this->admin_id, true));
     }
@@ -217,10 +218,10 @@ class SellerPackagesController extends ListingBaseController
 
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_IMAGES_PER_CATALOG', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'images_per_product');
         $fld->requirements()->setIntPositive();
-        
+
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_RFQ_OFFERS_LIMIT', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'rfq_offers_allowed');
         $fld->requirements()->setIntPositive();
-        $fld->requirements()->setRange('1', '9999999');
+        $fld->requirements()->setRange('0', '9999999');
 
         $fld = $frm->addRequiredField(Labels::getLabel('FRM_PACKAGE_DISPLAY_ORDER', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'display_order');
         $fld->requirements()->setIntPositive();
@@ -324,6 +325,7 @@ class SellerPackagesController extends ListingBaseController
             'select_all' => Labels::getLabel('LBL_SELECT_ALL', $this->siteLangId),
             'spackage_display_order' => Labels::getLabel('LBL_DISPLAY_ORDER', $this->siteLangId),
             'spackage_name' => Labels::getLabel('LBL_PACKAGE_NAME', $this->siteLangId),
+            'spackage_type' => Labels::getLabel('LBL_TYPE', $this->siteLangId),
             'spackage_active' => Labels::getLabel('LBL_STATUS', $this->siteLangId),
             'action' => Labels::getLabel('LBL_ACTION_BUTTONS', $this->siteLangId),
         ];
@@ -338,6 +340,7 @@ class SellerPackagesController extends ListingBaseController
             'select_all',
             'spackage_display_order',
             'spackage_name',
+            'spackage_type',
             'spackage_active',
             'action',
         ];
@@ -366,10 +369,13 @@ class SellerPackagesController extends ListingBaseController
                 'width' => '10%'
             ],
             'spackage_name' => [
-                'width' => '45%'
+                'width' => '30%'
+            ],
+            'spackage_type' => [
+                'width' => '20%'
             ],
             'spackage_active' => [
-                'width' => '15%'
+                'width' => '10%'
             ],
             'action' => [
                 'width' => '20%'

@@ -26,8 +26,9 @@ echo $registerFrm->getFormTag();
 <div class="row gx-2">
     <div class="col-lg-6">
         <div class="form-group">
-            <label class="form-label">
-                <?php $fld = $registerFrm->getField('user_name');
+            <?php $fld = $registerFrm->getField('user_name');?>
+            <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                <?php 
                 echo $fld->getCaption();
                 ?>
             </label>
@@ -36,8 +37,9 @@ echo $registerFrm->getFormTag();
     </div>
     <div class="col-lg-6">
         <div class="form-group">
-            <label class="form-label">
-                <?php $fld = $registerFrm->getField('user_username');
+            <?php $fld = $registerFrm->getField('user_username'); ?>
+            <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                <?php
                 echo $fld->getCaption();
                 ?>
             </label>
@@ -50,8 +52,9 @@ echo $registerFrm->getFormTag();
     <div class="row gx-2">
         <div class="col-lg-12">
             <div class="form-group">
-                <label class="form-label">
-                    <?php $fld = $registerFrm->getField('user_phone');
+                <?php $fld = $registerFrm->getField('user_phone'); ?>
+                <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                    <?php
                     echo $fld->getCaption();
                     ?>
                 </label>
@@ -66,8 +69,9 @@ echo $registerFrm->getFormTag();
     <div class="row gx-2">
         <div class="col-lg-12">
             <div class="form-group">
-                <label class="form-label">
-                    <?php $fld = $registerFrm->getField('user_email');
+                <?php $fld = $registerFrm->getField('user_email'); ?>
+                <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                    <?php
                     echo $fld->getCaption();
                     ?>
                 </label>
@@ -78,8 +82,9 @@ echo $registerFrm->getFormTag();
     <div class="row gx-2">
         <div class="col-lg-6">
             <div class="form-group">
-                <label class="form-label">
-                    <?php $fld = $registerFrm->getField('user_password');
+                <?php $fld = $registerFrm->getField('user_password'); ?>
+                <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                    <?php
                     echo $fld->getCaption();
                     ?>
                 </label>
@@ -89,8 +94,9 @@ echo $registerFrm->getFormTag();
         </div>
         <div class="col-lg-6">
             <div class="form-group">
-                <label class="form-label">
-                    <?php $fld = $registerFrm->getField('password1');
+                <?php $fld = $registerFrm->getField('password1'); ?>
+                <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                    <?php
                     echo $fld->getCaption();
                     ?>
                 </label>

@@ -291,7 +291,7 @@ class Orders extends MyAppModel
 
         $discountInfo = [];
         if (array_key_exists('order_discount_info', $data)) {
-            $discountInfo = !empty($data['order_discount_info']) ? json_decode($data['order_discount_info'], true): [];
+            $discountInfo = !empty($data['order_discount_info']) ? json_decode($data['order_discount_info'], true) : [];
         }
 
         $products = [];
@@ -873,9 +873,24 @@ class Orders extends MyAppModel
         if (!empty($subscriptions)) {
             $opRecordObj = new TableRecord(OrderSubscription::DB_TBL);
             $opLangRecordObj = new TableRecord(OrderSubscription::DB_TBL_LANG);
-
             $counter = 1;
             foreach ($subscriptions as $spPlanId => $subscription) {
+                if ($subscription['ossubs_type'] == SellerPackages::ADDON_TYPE) {
+                    $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails(0, $data['order_user_id'], ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date']);
+
+                    $subscription['ossubs_products_allowed'] = $subscription['ossubs_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
+                    $subscription['ossubs_inventory_allowed'] = $subscription['ossubs_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
+                    $subscription['ossubs_images_allowed'] = $subscription['ossubs_images_allowed'] + $currentPlanData['ossubs_images_allowed'];
+                    $subscription['ossubs_rfq_offers_allowed'] = $subscription['ossubs_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
+                    $subscription['ossubs_from_date'] = $currentPlanData['ossubs_from_date'];
+                    $subscription['ossubs_till_date'] = $currentPlanData['ossubs_till_date'];
+                    $subscription['ossubs_frequency'] = $currentPlanData['ossubs_frequency'];
+                    $subscription['ossubs_interval'] = $currentPlanData['ossubs_interval'];
+                    $subscription['ossubs_addon_plan_id'] = $subscription['ossubs_plan_id'];
+                    $subscription['ossubs_plan_id'] = $currentPlanData['ossubs_plan_id'];
+                    $subscription['ossubs_commission'] = ($subscription['ossubs_commission'] > 0) ? $subscription['ossubs_commission'] : $currentPlanData['ossubs_commission'];
+                }
+
                 $op_invoice_number = $this->getOrderNo() . '-S' . str_pad($counter, 4, '0', STR_PAD_LEFT);
                 $subscription[OrderSubscription::DB_TBL_PREFIX . 'order_id'] = $this->getOrderId();
                 $subscription[OrderSubscription::DB_TBL_PREFIX . 'invoice_number'] = $op_invoice_number;
@@ -1948,7 +1963,7 @@ class Orders extends MyAppModel
             );
         }
         /* ] */
-        
+
         /* If current order status is not delivered but new Status is delivered and the order is of COD, then, check if delivered by seller then debiting transaction entry from seller wallet [ */
         if (!in_array($childOrderInfo['op_status_id'], (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS")) && in_array($opStatusId, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"))) {
             $shipBySeller = CommonHelper::canAvailShippingChargesBySeller($childOrderInfo['op_selprod_user_id'], $childOrderInfo['opshipping_by_seller_user_id']);
@@ -2006,7 +2021,7 @@ class Orders extends MyAppModel
                     }
                 }
             }
-            
+
             /* Deduct amount from delivery user wallet*/
             if (isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery'])) {
                 $formattedInvoiceNumber = "#" . $childOrderInfo["op_invoice_number"];
@@ -2023,7 +2038,7 @@ class Orders extends MyAppModel
                     $emailNotificationObj->sendTxnNotification($txnId, $langId);
                 }
             }
-            
+
             /* add payment in tbl_order_payments in case of cod and paystore order*/
             $db->updateFromArray(
                 Orders::DB_TBL_ORDER_PAYMENTS,
@@ -2467,7 +2482,7 @@ class Orders extends MyAppModel
         $srch->addMultipleFields(array(OrderProduct::DB_TBL_CHARGES_PREFIX . 'type', OrderProduct::DB_TBL_CHARGES_PREFIX . 'amount'));
         $srch->addCondition(OrderProduct::DB_TBL_CHARGES_PREFIX . 'op_id', '=', $op_id);
         $srch->addCondition(OrderProduct::DB_TBL_CHARGES_PREFIX . 'order_type', '=', Orders::ORDER_PRODUCT);
-        $rs = $srch->getResultSet();       
+        $rs = $srch->getResultSet();
         if (true === $mobileApiCall) {
             return FatApp::getDb()->fetchAll($rs);
         } else {
@@ -2850,7 +2865,7 @@ class Orders extends MyAppModel
             } else {
                 return sprintf(Labels::getLabel('LBL_NEW_SUBSCRIPTION_PURCHASED_%s', $langId), $formattedOrderValue);
             }
-        } else if ($orderInfo['order_type'] == Orders::ORDER_GIFT_CARD) { 
+        } else if ($orderInfo['order_type'] == Orders::ORDER_GIFT_CARD) {
             return sprintf(Labels::getLabel('LBL_GIFT_CARD_PURCHASED_%s', $langId), $formattedOrderValue);
         } else {
             return sprintf(Labels::getLabel('LBL_ORDER_PLACED_%s', $langId), $formattedOrderValue);

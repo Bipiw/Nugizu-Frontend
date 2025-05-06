@@ -39,8 +39,9 @@ $fld->developerTags['col'] = 12;
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('name');
+                                        <?php $fld = $contactFrm->getField('name'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -51,8 +52,9 @@ $fld->developerTags['col'] = 12;
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('email');
+                                        <?php $fld = $contactFrm->getField('email'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -65,9 +67,9 @@ $fld->developerTags['col'] = 12;
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('phone');
+                                        <?php $fld = $contactFrm->getField('phone'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -82,8 +84,9 @@ $fld->developerTags['col'] = 12;
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('message');
+                                        <?php $fld = $contactFrm->getField('message'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -139,7 +142,7 @@ $fld->developerTags['col'] = 12;
                                         <?php
                                         $phone = FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, '');
                                         if (!empty($phone)) {
-                                            ?>
+                                        ?>
                                             <li>
                                                 <span class="icon">
                                                     <svg class="svg" width="18" height="18">
@@ -151,14 +154,14 @@ $fld->developerTags['col'] = 12;
                                                 <span class="label">
                                                     <span
                                                         class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_PHONE_DCODE', FatUtility::VAR_STRING, '');
-                                                        echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, ''); ?></span>
+                                                                            echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, ''); ?></span>
                                                 </span>
                                             </li>
                                         <?php } ?>
                                         <?php
                                         $fax = FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_INT, '');
                                         if (!empty($fax)) {
-                                            ?>
+                                        ?>
                                             <li>
                                                 <span class="icon"><svg class="svg" width="18" height="18">
                                                         <use
@@ -169,7 +172,7 @@ $fld->developerTags['col'] = 12;
                                                 <span class="label">
                                                     <span
                                                         class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_FAX_DCODE', FatUtility::VAR_STRING, '');
-                                                        echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_STRING, ''); ?></span>
+                                                                            echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_STRING, ''); ?></span>
                                                 </span>
                                             </li>
                                         <?php } ?>

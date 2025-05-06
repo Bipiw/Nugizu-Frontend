@@ -5,6 +5,8 @@ class SubscriptionCart extends FatModel
     private $subscriptions = array();
     private $SYSTEM_ARR = array();
     private $warning;
+    private $scart_lang_id = 0;
+    private $scart_user_id = 0;
 
     public const SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT = 'SSP_'; /* SPP stands for Seller Package Plan */
     /* SPP stands for Seller Package Plan */
@@ -86,7 +88,7 @@ class SubscriptionCart extends FatModel
     {
         /* $spplan_id = FatApp::getPostedData('spplan_id');
         $spackageId = FatApp::getPostedData('spackage_id'); */
-        $this->subscription = array();
+        $this->subscriptions = array();
         $spplan_id = FatUtility::int($spplan_id);
 
         $this->SYSTEM_ARR['subscription_cart'] = array();
@@ -116,6 +118,7 @@ class SubscriptionCart extends FatModel
                     SellerPackages::DB_TBL_PREFIX . 'type'
                 )
             );
+
             $adjustedAmount = 0;
             if ($currentActivePlanDetails) {
                 $adjustedAmount = OrderSubscription::getAdjustedAmount($currentActivePlanDetails, $userId);
@@ -137,9 +140,7 @@ class SubscriptionCart extends FatModel
         return count($this->SYSTEM_ARR['subscription_cart']);
     }
 
-    public function getSellerSubscriptionData($spplan_id, $siteLangId)
-    {
-    }
+    public function getSellerSubscriptionData($spplan_id, $siteLangId) {}
 
     public function remove($key)
     {
@@ -239,9 +240,9 @@ class SubscriptionCart extends FatModel
             return false;
         }
 
-        $orderId = isset($_SESSION['subscription_shopping_cart']["order_id"]) ? $_SESSION['subscription_shopping_cart']["order_id"] : false;       
-        $couponInfo = DiscountCoupons:: getValidSubscriptionCoupons($this->scart_user_id, $this->scart_lang_id, $this->getSubscriptionCartDiscountCoupon(), $orderId);
-     
+        $orderId = isset($_SESSION['subscription_shopping_cart']["order_id"]) ? $_SESSION['subscription_shopping_cart']["order_id"] : false;
+        $couponInfo = DiscountCoupons::getValidSubscriptionCoupons($this->scart_user_id, $this->scart_lang_id, $this->getSubscriptionCartDiscountCoupon(), $orderId);
+
         $cartSubTotal = $this->getSubTotal();
 
         if (!empty($couponInfo)) {
@@ -454,7 +455,7 @@ class SubscriptionCart extends FatModel
 
     public function clear()
     {
-        $this->subscription = array();
+        $this->subscriptions = array();
 
         $this->SYSTEM_ARR['subscription_shopping_cart'] = array();
         unset($_SESSION['subscription_shopping_cart']["order_id"]);
@@ -524,13 +525,23 @@ class SubscriptionCart extends FatModel
                         $this->removeCartKey($key);
                         continue;
                     }
+
+                    /* if ($sellerPlanRow['spackage_type'] == SellerPackages::ADDON_TYPE) {
+                        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails(0, $this->scart_user_id, ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date']);
+
+                        $sellerPlanRow['spackage_products_allowed'] = $sellerPlanRow['spackage_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
+                        $sellerPlanRow['spackage_inventory_allowed'] = $sellerPlanRow['spackage_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
+                        $sellerPlanRow['spackage_images_per_product'] = $sellerPlanRow['spackage_images_per_product'] + $currentPlanData['ossubs_images_allowed'];
+                        $sellerPlanRow['spackage_rfq_offers_allowed'] = $sellerPlanRow['spackage_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
+                    } */
+
                     $this->subscriptions[$key] = $sellerPlanRow;
                 }
                 /* ] */
                 $this->subscriptions[$key]['key'] = $key;
                 $this->subscriptions[$key]['spplan_id'] = $spplan_id;
             }
-        }
+        }        
         return $this->subscriptions;
     }
 }

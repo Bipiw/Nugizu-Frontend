@@ -8,6 +8,7 @@ class SellerPackages extends MyAppModel
     public const DB_TBL_LANG_PREFIX = 'spackagelang_';
     public const FREE_TYPE = 1;
     public const PAID_TYPE = 2;
+    public const ADDON_TYPE = 3;
 
     public const CLASS_ONE = '';
     public const CLASS_TWO = 'two';
@@ -65,14 +66,23 @@ class SellerPackages extends MyAppModel
         $srch->joinTable(SellerPackagePlans::DB_TBL, 'INNER JOIN', 'sp.spackage_id =spp.spplan_spackage_id', 'spp');
         $srch->addMultipleFields(
             array(
-                "sp.spackage_id", "IFNULL( spl.spackage_name, sp.spackage_identifier ) as spackage_name", "spackage_text", "spackage_products_allowed", "spackage_inventory_allowed", "spackage_images_per_product", "spackage_commission_rate", "spackage_type", "spackage_rfq_offers_allowed"
+                "sp.spackage_id",
+                "IFNULL( spl.spackage_name, sp.spackage_identifier ) as spackage_name",
+                "spackage_text",
+                "spackage_products_allowed",
+                "spackage_inventory_allowed",
+                "spackage_images_per_product",
+                "spackage_commission_rate",
+                "spackage_type",
+                "spackage_rfq_offers_allowed"
             )
         );
         $srch->addGroupBy('sp.spackage_id');
         $srch->addCondition('sp.spackage_active', '=', applicationConstants::YES);
+        $srch->addCondition('spp.spplan_active', '=', applicationConstants::YES);
         $srch->addOrder('sp.spackage_display_order');
         if (!$includeFreePackages) {
-            $srch->addCondition('sp.spackage_type', '=', SellerPackages::PAID_TYPE);
+            $srch->addCondition('sp.spackage_type', '!=', SellerPackages::FREE_TYPE);
         }
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -84,6 +94,7 @@ class SellerPackages extends MyAppModel
             '' => Labels::getLabel('LBL_SELECT_PLAN', CommonHelper::getLangId()),
             SellerPackages::FREE_TYPE => Labels::getLabel('LBL_FREE_PLAN', CommonHelper::getLangId()),
             SellerPackages::PAID_TYPE => Labels::getLabel('LBL_PAID_PLAN', CommonHelper::getLangId()),
+            SellerPackages::ADDON_TYPE => Labels::getLabel('LBL_ADDON_PLAN', CommonHelper::getLangId()),
         );
     }
     public static function getAllowedLimit($userId, $langId, $key = '')

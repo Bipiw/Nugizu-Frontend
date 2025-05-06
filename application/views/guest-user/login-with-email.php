@@ -20,8 +20,9 @@ echo $loginFrm->getFormTag(); ?>
 <div class="row">
     <div class="col-md-12">
         <div class="form-group">
-            <label class="form-label">
-                <?php $fld = $loginFrm->getField('username');
+            <?php $fld = $loginFrm->getField('username'); ?>
+            <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                <?php
                 echo $fld->getCaption();
                 ?>
             </label>
@@ -31,8 +32,9 @@ echo $loginFrm->getFormTag(); ?>
 </div>
 <div class="row pwdField--js">
     <div class="col-md-12">
-        <label class="form-label">
-            <?php $fld = $loginFrm->getField('password');
+        <?php $fld = $loginFrm->getField('password'); ?>
+        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+            <?php
             echo $fld->getCaption();
             ?>
         </label>

@@ -70,10 +70,7 @@ if (0 < $withPhone) {
                 } else {
                     $frmFld = $frm->getField('user_phone');
                 }
-                $frmFld->developerTags['noCaptionTag'] = true;
-
                 $frmFld = $frm->getField('btn_submit');
-                $frmFld->developerTags['noCaptionTag'] = true;
                 echo $frm->getFormHtml(); ?>
             </div>
             <div class="card-sign_foot">
