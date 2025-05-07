@@ -2291,4 +2291,12 @@ class CommonHelper extends FatUtility
         }
         return $str;
     }
+
+    public static function sortArray($data, $key)
+    {
+        usort($data, function ($a, $b) use ($key) {
+            return $a[$key] <=> $b[$key];
+        });
+        return $data;
+    }
 }
