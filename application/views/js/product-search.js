@@ -116,6 +116,18 @@ $(function () {
         removePaginationFromLink();
         reloadProductListing(frm);
     });
+   
+    $(document).on("change", "input[name=types]", function () {
+        var id = $(this).parent().parent().find("label").attr("id");
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, false);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+    });
 
     $(document).on('change', 'input[name=stype]', function () {
         var id = $(this).parent().parent().find('label').attr('id');
@@ -927,6 +939,16 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         });
         if (conditions.length) {
             data = data + "&condition=" + [conditions];
+        }
+        var types = [];
+        $("input:checkbox[name=types]:checked").each(function () {
+            var id = $(this).parent().parent().find("label").attr("id");
+            addToSearchQueryString(id, this);
+            addFilter(id, this);
+            types.push($(this).val());
+        });
+        if (types.length) {
+            data = data + "&type=" + [types];
         }
         /* ] */
 

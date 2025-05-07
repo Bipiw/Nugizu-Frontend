@@ -225,6 +225,38 @@ if (isset($options) && $options) { ?>
                     </div>
                 <?php } ?>
 
+                <?php if (isset($productTypeArr) && count($productTypeArr) > 1) {
+                    $typesCheckedArr = (isset($typesCheckedArr) && !empty($typesCheckedArr)) ? $typesCheckedArr : array(); ?>
+
+                    <div class="sidebar-widget">
+                        <div class="sidebar-widget-head" data-bs-toggle="collapse" data-bs-target="#prodtype"
+                            aria-expanded="true">
+                            <?php echo Labels::getLabel('LBL_PRODUCT_TYPE', $siteLangId); ?>
+                        </div>
+                        <div class="sidebar-widget-body collapse show" id="prodtype">
+                            <ul class="list-options list-options-condition">
+                                <?php foreach ($productTypeArr as $productType) {
+                                    if (empty($productType) || $productType['product_type'] == 0) {
+                                        continue;
+                                    } ?>
+                                    <li class="list-options-item">
+                                        <label class="checkbox prodtype"
+                                            id="type_<?php echo $productType['product_type']; ?>">
+                                            <input value="<?php echo $productType['product_type']; ?>"
+                                                data-id="type_<?php echo $productType['product_type']; ?>"
+                                                name="types" type="checkbox"
+                                                <?php if (in_array($productType['product_type'], $typesCheckedArr)) {
+                                                    echo "checked='true'";
+                                                } ?>>
+                                            <?php echo Product::getProductTypes($siteLangId)[$productType['product_type']]; ?>
+                                        </label>
+                                    </li>
+                                <?php } ?>
+                            </ul>
+                        </div>
+                    </div>
+                <?php } ?>
+
 
 
                 <?php if (isset($availabilityArr) && count($availabilityArr) > 1) {

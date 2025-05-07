@@ -373,7 +373,28 @@ class ProductsController extends MyAppController
         }
         $conditionsArr = array_filter($conditionsArr);
         /* ] */
-
+        $productTypeArr = array();
+        $productTypes = CacheHelper::get('prodtypes' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
+        if (!$productTypes) {
+            $typeArr = Product::getProductTypes($this->siteLangId);
+            $types = array();
+            foreach ($typeArr as $key => $val) {
+                $typesrch = clone $prodSrchObj;
+                $typesrch->setPageSize(1);
+                $typesrch->doNotCalculateRecords();
+                $typesrch->addMultipleFields(array('product_type'));
+                $typesrch->addCondition('product_type', '=', $key);
+                $typers = $typesrch->getResultSet();
+                $row = $db->fetch($typers);
+                if (!empty($row)) {
+                    $productTypeArr[] = $row;
+                }
+            }
+            CacheHelper::create('prodtypes' . $cacheKey, serialize($productTypeArr));
+        } else {
+            $productTypeArr = unserialize($productTypes);
+        }
+        $productTypeArr = array_filter($productTypeArr);
         /* Condition filters data[ */
         /* $shopTypesArr = array();
         $shopType = CacheHelper::get('shopType' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
@@ -458,6 +479,10 @@ class ProductsController extends MyAppController
         if (array_key_exists('condition', $headerFormParamsAssocArr)) {
             $conditionsCheckedArr = $headerFormParamsAssocArr['condition'];
         }
+        $typesCheckedArr = array();
+        if (array_key_exists('type', $headerFormParamsAssocArr)) {
+            $typesCheckedArr = $headerFormParamsAssocArr['type'];
+        }
 
         $shopTypesCheckedArr = array();
         if (array_key_exists('stype', $headerFormParamsAssocArr)) {
@@ -488,8 +513,10 @@ class ProductsController extends MyAppController
         $this->set('brandsCheckedArr', $brandsCheckedArr);
         $this->set('optionValueCheckedArr', $optionValueCheckedArr);
         $this->set('conditionsArr', $conditionsArr);
+        $this->set('productTypeArr', $productTypeArr);
         /*   $this->set('shopTypesArr', $shopTypesArr); */
         $this->set('conditionsCheckedArr', $conditionsCheckedArr);
+        $this->set('typesCheckedArr', $typesCheckedArr);
         $this->set('shopTypesCheckedArr', $shopTypesCheckedArr);
         $this->set('options', $options);
         $this->set('priceArr', $priceArr);

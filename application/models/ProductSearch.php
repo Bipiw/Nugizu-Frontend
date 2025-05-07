@@ -1311,6 +1311,25 @@ class ProductSearch extends SearchBase
             $obj->addDirectCondition('selprod_condition IN (' . implode(',', $condition) . ')');
         }
     }
+    public function addTypeCondition($type, $obj = false)
+    {
+        if ($obj === false) {
+            $obj = $this;
+        }
+
+        if (is_numeric($type)) {
+            $type = FatUtility::int($type);
+            $obj->addCondition('product_type', '=', 'mysql_func_' . $type, 'AND', true);
+        } elseif (is_array($type)) {
+            $type = array_filter(array_unique($type));
+            $obj->addDirectCondition('product_type IN (' . implode(',', $type) . ')');
+        } else {
+            $type = explode(",", $type);
+            $type = FatUtility::int($type);
+            $type = array_filter(array_unique($type));
+            $obj->addDirectCondition('product_type IN (' . implode(',', $type) . ')');
+        }
+    }
 
     public function addShopTypeCondition($condition, $obj = false)
     {
