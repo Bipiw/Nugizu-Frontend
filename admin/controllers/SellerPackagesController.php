@@ -218,10 +218,11 @@ class SellerPackagesController extends ListingBaseController
 
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_IMAGES_PER_CATALOG', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'images_per_product');
         $fld->requirements()->setIntPositive();
-
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_RFQ_OFFERS_LIMIT', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'rfq_offers_allowed');
-        $fld->requirements()->setIntPositive();
-        $fld->requirements()->setRange('0', '9999999');
+        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $fld = $frm->addIntegerField(Labels::getLabel('FRM_RFQ_OFFERS_LIMIT', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'rfq_offers_allowed');
+            $fld->requirements()->setIntPositive();
+            $fld->requirements()->setRange('0', '9999999');
+        }
 
         $fld = $frm->addRequiredField(Labels::getLabel('FRM_PACKAGE_DISPLAY_ORDER', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'display_order');
         $fld->requirements()->setIntPositive();
