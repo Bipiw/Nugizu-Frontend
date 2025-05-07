@@ -1734,6 +1734,14 @@ END,   special_price_found ) as special_price_found'
             $srch->addConditionCondition($condition);
         }
 
+        if (array_key_exists('type', $criteria)) {
+            if (true === MOBILE_APP_API_CALL) {
+                $criteria['type'] = json_decode($criteria['type'], true);
+            }
+            $type = is_array($criteria['type']) ? array_filter($criteria['type'], 'is_numeric') : $criteria['type'];
+            $srch->addTypeCondition($type);
+        }
+
         if (array_key_exists('stype', $criteria)) {
             if (true === MOBILE_APP_API_CALL) {
                 $criteria['stype'] = json_decode($criteria['stype'], true);
