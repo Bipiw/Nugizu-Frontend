@@ -1650,8 +1650,6 @@ class Orders extends MyAppModel
         $langId = FatUtility::int($langId);
         $opStatusId = FatUtility::int($opStatusId);
 
-        $this->langId = $langId;
-
         $childOrderInfo = $this->getOrderProductsByOpId($op_id, $langId);
         if (empty($childOrderInfo)) {
             $this->error = Labels::getLabel("ERR_INVALID_ACCESS", $langId);
@@ -1659,7 +1657,6 @@ class Orders extends MyAppModel
         }
 
         $this->orderId = $childOrderInfo['op_order_id'];
-        $this->opId = $op_id;
 
         $db = FatApp::getDb();
         $emailNotificationObj = new EmailHandler();

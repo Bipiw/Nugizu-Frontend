@@ -885,7 +885,9 @@ class PromotionsController extends ListingBaseController
             $selectedValue = $promotion['promotion_record_id'];
             if (Promotion::TYPE_PRODUCT == $promotion['promotion_type']) {
                 $product = $this->autoCompleteSelprods($promotion['promotion_user_id'], $promotion['promotion_record_id'], true);
-                $selectedProductRow[$product['id']] = $product['text'];
+                if(!empty($product)){
+                    $selectedProductRow[$product['id']] = $product['text'];
+                }
             }
         } else {
             $promotioTypeArr = Promotion::getTypeArr($this->siteLangId);
