@@ -155,3 +155,47 @@ VALUES ('DELIVERY_OTP',1,'Delivery OTP','Hello {USER_NAME},\r\n{OTP} is the OTP 
 ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements), stpl_status = VALUES(stpl_status);
 
 ALTER TABLE `tbl_user_phone_verification`  ADD `upv_added_on` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP  AFTER `upv_expired_on`;
+
+
+ALTER TABLE `tbl_attached_files` ADD `afile_url` VARCHAR(255) NOT NULL AFTER `afile_aspect_ratio`, ADD `afile_url_type` TINYINT(4) NOT NULL AFTER `afile_url`;
+ALTER TABLE `tbl_attached_files_temp` ADD `afile_url` VARCHAR(255) NOT NULL AFTER `afile_aspect_ratio`, ADD `afile_url_type` TINYINT(4) NOT NULL AFTER `afile_url`;
+ALTER TABLE `tbl_attached_files_temp` ADD `afile_attachment_thumbnail` VARCHAR(255) NOT NULL AFTER `afile_screen`;
+ALTER TABLE `tbl_attached_files` ADD `afile_attachment_thumbnail` VARCHAR(255) NOT NULL AFTER `afile_screen`;
+
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'MANAGE_DELIVERY_SLOTS', '-1', 'Delivery Slots', 'Setup delivery slots for customers. ', 'Add slots of available time', '', '', '\r\n')
+ON DUPLICATE KEY UPDATE plang_key = VALUES(plang_key), plang_lang_id = VALUES(plang_lang_id), plang_title = VALUES(plang_title);
+
+-- -----------------Custom Fields----------------------
+ALTER TABLE `tbl_attribute_groups` CHANGE `attrgrp_name` `attrgrp_identifier` VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL;
+
+CREATE TABLE `tbl_attribute_groups_lang` (
+  `attrgrplang_attrgrp_id` int(10) NOT NULL,
+  `attrgrplang_lang_id` int(10) NOT NULL,
+  `attrgrp_name` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+ALTER TABLE `tbl_attribute_groups_lang`
+  ADD PRIMARY KEY (`attrgrplang_attrgrp_id`,`attrgrplang_lang_id`);
+
+ALTER TABLE `tbl_attribute_group_attributes` ADD `attr_prodcat_id` INT(11) NOT NULL AFTER `attr_id`, ADD `attr_active` INT NOT NULL DEFAULT '1' AFTER `attr_fld_name`, ADD `attr_display_in_filter` INT NOT NULL DEFAULT '0' AFTER `attr_active`, ADD `attr_display_in_listing` TINYINT(4) NOT NULL AFTER `attr_display_in_filter`;
+
+
+ALTER TABLE `tbl_product_numeric_attributes` ADD `prodnumattr_attrgrp_id` INT(11) NOT NULL AFTER `prodnumattr_product_id`;
+ALTER TABLE `tbl_product_text_attributes` ADD `prodtxtattr_attrgrp_id` INT(11) NOT NULL AFTER `prodtxtattr_product_id`;
+
+ALTER TABLE `tbl_product_numeric_attributes` DROP PRIMARY KEY, ADD PRIMARY KEY(`prodnumattr_product_id`, `prodnumattr_attrgrp_id`);
+
+ALTER TABLE `tbl_product_text_attributes` DROP PRIMARY KEY, ADD PRIMARY KEY(`prodtxtattr_product_id`, `prodtxtattr_attrgrp_id`, `prodtxtattr_lang_id`);
+
+ALTER TABLE `tbl_product_numeric_attributes` CHANGE `prodnumattr_num_1` `prodnumattr_num_1` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_2` `prodnumattr_num_2` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_3` `prodnumattr_num_3` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_4` `prodnumattr_num_4` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_5` `prodnumattr_num_5` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_6` `prodnumattr_num_6` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_7` `prodnumattr_num_7` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_8` `prodnumattr_num_8` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_9` `prodnumattr_num_9` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_10` `prodnumattr_num_10` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_11` `prodnumattr_num_11` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_12` `prodnumattr_num_12` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_13` `prodnumattr_num_13` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_14` `prodnumattr_num_14` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_15` `prodnumattr_num_15` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_16` `prodnumattr_num_16` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_17` `prodnumattr_num_17` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_18` `prodnumattr_num_18` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_19` `prodnumattr_num_19` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_20` `prodnumattr_num_20` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_21` `prodnumattr_num_21` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_22` `prodnumattr_num_22` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_23` `prodnumattr_num_23` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_24` `prodnumattr_num_24` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_25` `prodnumattr_num_25` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_26` `prodnumattr_num_26` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_27` `prodnumattr_num_27` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_28` `prodnumattr_num_28` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_29` `prodnumattr_num_29` VARCHAR(255) NOT NULL, CHANGE `prodnumattr_num_30` `prodnumattr_num_30` VARCHAR(255) NOT NULL;
+INSERT INTO `tbl_language_labels` ( `label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES 
+('LBL_GENERATE_IMAGE', 1, 'Generate Image (AI)', 1),
+('LBL_GENERATE_META_DATA', 1, 'Generate Meta Tags (AI)', 1),
+('MSG_GENERATE_IMAGE_USING_AI', 1, 'Generate an image using AI', 1),
+('MSG_GENERATE_META_TAGS_USING_AI', 1, 'Generate meta tags using AI', 1)
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+
+-- -----------------End Custom Fields----------------------
+
+INSERT INTO `tbl_tax_categories` (`taxcat_id`, `taxcat_identifier`, `taxcat_code`, `taxcat_parent`, `taxcat_plugin_id`, `taxcat_active`, `taxcat_deleted`) VALUES ('-1', 'Default', '-1', '0', '', '1', '0') ON DUPLICATE KEY UPDATE taxcat_id = VALUES(taxcat_id), taxcat_identifier = VALUES(taxcat_identifier), taxcat_code = VALUES(taxcat_code), taxcat_parent = VALUES(taxcat_parent), taxcat_plugin_id = VALUES(taxcat_plugin_id), taxcat_active = VALUES(taxcat_active), taxcat_deleted = VALUES(taxcat_deleted);
+ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_addon_plan_id` int NOT NULL AFTER `ossubs_price`;
