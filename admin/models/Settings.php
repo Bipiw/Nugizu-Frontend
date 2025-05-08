@@ -2,10 +2,6 @@
 
 class Settings
 {
-    public function __construct()
-    {
-        $this->db = FatApp::getDb();
-    }
     
     public function restoreDatabase($backupFile, $concate_path = true)
     {
@@ -19,10 +15,10 @@ class Settings
         }
         /* die($backupFile); */
         $sql = "SHOW TABLES FROM $db_databasename";
-        if ($rs = $this->db->query($sql)) {
-            while ($row = $this->db->fetch($rs)) {
+        if ($rs = FatApp::getDb()->query($sql)) {
+            while ($row = FatApp::getDb()->fetch($rs)) {
                 $table_name = $row["Tables_in_" . $db_databasename];
-                $this->db->query("DROP TABLE $db_databasename.$table_name");
+                FatApp::getDb()->query("DROP TABLE $db_databasename.$table_name");
             }
         }
         $cmd = "mysql --user=" . $db_user . " --password='" . $db_password . "' " . $db_databasename . " < " . $backupFile;

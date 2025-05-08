@@ -390,6 +390,35 @@ class CustomProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+
+    public function viewSubscriptionLog($userId){
+        $products = new Product();
+        $orderDetail = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $userId, array('ossubs_id', 'ossubs_inventory_allowed', 'ossubs_subscription_name','ossubs_rfq_offers_allowed','ossubs_images_allowed','ossubs_products_allowed','ossubs_interval','ossubs_till_date','ossubs_price','ossubs_frequency','ossubs_type','ossubs_status_id','ossubs_from_date','order_date_added','order_number'));
+        $totalinventoryProducts = $products->getTotalProductsAddedByUser($userId);
+        $orderStatuses = Orders::getOrderSubscriptionStatusArr($this->siteLangId);
+        $prodSrch = Product::getSearchObject();
+        $prodSrch->addCondition('product_active','=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+        $prodSrch->addCondition('product_seller_id','=', 'mysql_func_' .$userId, 'AND', true);
+        $prodSrch->addMultipleFields(
+            array(
+                'count(product_id) as totProducts'
+            )
+        );
+        $prodSrch->addOrder('product_active', 'DESC');
+        $prodSrch->doNotCalculateRecords();
+
+        $db = FatApp::getDb();
+        $rs = $prodSrch->getResultSet();
+        $produtcCountList = $db->fetch($rs);
+        $totalProduct = $produtcCountList['totProducts'];
+        $this->set('orderStatuses', $orderStatuses);
+        $this->set('orderDetail', $orderDetail);
+        $this->set('totalinventoryProducts', $totalinventoryProducts);
+        $this->set('totalProduct', $totalProduct);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
     public function changeRequestStatus()
     {
         $this->checkEditPrivilege();

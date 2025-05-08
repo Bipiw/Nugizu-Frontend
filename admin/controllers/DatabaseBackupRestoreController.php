@@ -105,7 +105,7 @@ class DatabaseBackupRestoreController extends ListingBaseController
         $frm = new Form('frmdatabaseUpload', array('id' => 'frmdatabaseUpload'));
         $fld = $frm->addFileUpload(Labels::getLabel('FRM_DB_UPLOAD', $this->siteLangId), 'file', array('autocomplete' => 'off'));
         $fld->html_before_field = '<div class="filefield"><span class="filename"></span>';
-        $fld->html_after_field = '<label class="filelabel">' . Labels::getLabel('FRM_DOWNLOAD_FILE', $this->siteLangId) . '</label></div>';
+        $fld->htmlAfterField = '<label class="filelabel">' . Labels::getLabel('FRM_DOWNLOAD_FILE', $this->siteLangId) . '</label></div>';
         $fld->requirements()->setRequired();
         $frm->addSubmitButton('', 'submit_upload', Labels::getLabel('FRM_UPLOAD_ON_SERVER', $this->siteLangId));
         return $frm;
