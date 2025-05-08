@@ -10,6 +10,10 @@ class SellerPackages extends MyAppModel
     public const PAID_TYPE = 2;
     public const ADDON_TYPE = 3;
 
+    public const LISTING_STANDARD = 0;
+    public const LISTING_ABOVE_FREE = 1;
+    public const LISTING_HIGH = 2;
+
     public const CLASS_ONE = '';
     public const CLASS_TWO = 'two';
     public const CLASS_THREE = 'three';
@@ -95,6 +99,16 @@ class SellerPackages extends MyAppModel
             SellerPackages::FREE_TYPE => Labels::getLabel('LBL_FREE_PLAN', CommonHelper::getLangId()),
             SellerPackages::PAID_TYPE => Labels::getLabel('LBL_PAID_PLAN', CommonHelper::getLangId()),
             SellerPackages::ADDON_TYPE => Labels::getLabel('LBL_ADDON_PLAN', CommonHelper::getLangId()),
+        );
+    }
+
+    public static function getListingVisibility($langId = 0)
+    {
+        $langId = (1 > $langId) ? $langId : CommonHelper::getLangId();
+        return array(
+            self::LISTING_STANDARD => Labels::getLabel('LBL_STANDARD', $langId),
+            self::LISTING_ABOVE_FREE => Labels::getLabel('LBL_ABOVE_FREE_LISTING', $langId),
+            self::LISTING_HIGH => Labels::getLabel('LBL_HIGH', $langId),
         );
     }
     public static function getAllowedLimit($userId, $langId, $key = '')

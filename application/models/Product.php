@@ -1877,6 +1877,10 @@ END,   special_price_found ) as special_price_found'
         if (array_key_exists('keyword', $get) && !empty($get['keyword'])) {
             $srch->addOrder('keywordmatched', 'desc');
         }
+
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            $srch->addOrder('shop_listing_priority', 'DESC');
+        }
         $srch->addOrder('selprod_id', 'DESC');
         return $srch;
     }
@@ -2109,11 +2113,11 @@ END,   special_price_found ) as special_price_found'
     public function saveProductTax($taxId, $userId = 0)
     {
         $taxId = FatUtility::int($taxId);
-        if ($this->mainTableRecordId < 1 || $taxId == 0) { 
+        if ($this->mainTableRecordId < 1 || $taxId == 0) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->commonLangId);
             return false;
         }
-        
+
         $data = array(
             'ptt_product_id' => $this->mainTableRecordId,
             'ptt_taxcat_id' => $taxId,

@@ -23,7 +23,7 @@
                     <li class="list-stats-item">
                         <span class="label"><?php echo Labels::getLabel('LBL_Subscription_Period', $siteLangId); ?>: </span>
                         <span class="value">
-                            <?php if(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED == $orderDetail['ossubs_frequency']) {
+                            <?php if (SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED == $orderDetail['ossubs_frequency']) {
                                 echo $subcriptionPeriodArr[$orderDetail['ossubs_frequency']];
                             } else {
                                 if ($orderDetail['ossubs_from_date'] == 0 || $orderDetail['ossubs_till_date'] == 0) {
@@ -58,13 +58,18 @@
                             <?php echo Labels::getLabel('LBL_Inventory_Upload_Limit', $siteLangId); ?>:</span>
                         <span class="value"><?php echo $orderDetail['ossubs_inventory_allowed']; ?></span>
                     </li>
-                    <?php  if(0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {?>
+                    <li class="list-stats-item">
+                        <span class="label">
+                            <?php echo Labels::getLabel('LBL_LISTING_PRIORITY', $siteLangId); ?>:</span>
+                        <span class="value"><?php echo $orderDetail['ossubs_listing_priority']; ?></span>
+                    </li>
+                    <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
                         <li class="list-stats-item">
                             <span class="label">
                                 <?php echo Labels::getLabel('LBL_RFQ_OFFERS_LIMIT', $siteLangId); ?>:</span>
                             <span class="value"><?php echo $orderDetail['ossubs_rfq_offers_allowed']; ?></span>
                         </li>
-                    <?php }?>
+                    <?php } ?>
                     <li class="list-stats-item">
                         <span class="label">
                             <?php echo Labels::getLabel('LBL_Images_Limit', $siteLangId); ?>:</span>

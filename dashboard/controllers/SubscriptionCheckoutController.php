@@ -533,7 +533,7 @@ class SubscriptionCheckoutController extends LoggedUserController
     {
         $orderId = $_SESSION['subscription_shopping_cart']["order_id"] ?? '';
         $this->set('couponsList', DiscountCoupons::getValidSubscriptionCoupons($this->userParentId, $this->siteLangId, '', $orderId));
-        
+
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
@@ -622,10 +622,10 @@ class SubscriptionCheckoutController extends LoggedUserController
         // $srch->addCondition('ossubs_till_date', '<=', $endDate);
         $srch->addCondition('ossubs_till_date', '!=', '0000-00-00');
         //$srch->addCondition('user_autorenew_subscription', '!=', 1);
-        $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_plan_id', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission'));  
+        $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_plan_id', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission', 'ossubs_listing_priority'));
         $srch->addOrder('ossubs_id', 'desc');
         $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);     
+        $srch->setPageSize(1);
         $activeSub = (array) FatApp::getDb()->fetch($srch->getResultSet(), 'ossubs_id');
 
         if (empty($activeSub) && count($activeSub) == 0) {
@@ -702,7 +702,7 @@ class SubscriptionCheckoutController extends LoggedUserController
         // Discussin Required
         $orderData['order_cart_data'] = '';
 
-        $allLanguages = Language::getAllNames();   
+        $allLanguages = Language::getAllNames();
 
         $orderLangData = array();
         $orderData['orderLangData'] = $orderLangData;
@@ -723,6 +723,7 @@ class SubscriptionCheckoutController extends LoggedUserController
             OrderSubscription::DB_TBL_PREFIX . 'products_allowed' => $activeSub['ossubs_products_allowed'],
             OrderSubscription::DB_TBL_PREFIX . 'inventory_allowed' => $activeSub['ossubs_inventory_allowed'],
             OrderSubscription::DB_TBL_PREFIX . 'rfq_offers_allowed' => $activeSub['ossubs_rfq_offers_allowed'],
+            OrderSubscription::DB_TBL_PREFIX . 'listing_priority' => $activeSub['ossubs_listing_priority'],
             OrderSubscription::DB_TBL_PREFIX . 'plan_id' => $activeSub['ossubs_plan_id'],
             OrderSubscription::DB_TBL_PREFIX . 'type' => $activeSub['ossubs_type'],
             OrderSubscription::DB_TBL_PREFIX . 'interval' => $activeSub['ossubs_interval'],
@@ -731,7 +732,7 @@ class SubscriptionCheckoutController extends LoggedUserController
             OrderSubscription::DB_TBL_PREFIX . 'status_id' => FatApp::getConfig("CONF_DEFAULT_ORDER_STATUS"),
             'subscriptionsLangData' => $subscriptionLangData,
         );
-       
+
         $orderData['subscrCharges'][SubscriptionCart::SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT . $activeSub['ossubs_plan_id']] = array(
 
             OrderProduct::CHARGE_TYPE_DISCOUNT => array(
@@ -748,7 +749,7 @@ class SubscriptionCheckoutController extends LoggedUserController
         /* [ Add order Type[ */
         $orderData['order_type'] = Orders::ORDER_SUBSCRIPTION;
         $orderData['order_renew'] = 1;
-   
+
         $orderObj = new Orders();
         if ($orderObj->addUpdateOrder($orderData, $this->siteLangId)) {
             $order_id = $orderObj->getOrderId();

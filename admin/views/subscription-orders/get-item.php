@@ -54,6 +54,10 @@ $op = current($order['items']); ?>
                 <span class="value"><?php echo $op['ossubs_rfq_offers_allowed']; ?></span>
             </li>
             <li class="list-stats-item">
+                <span class="lable"><?php echo Labels::getLabel('LBL_LISTING_PRIORITY', $siteLangId); ?>:</span>
+                <span class="value"><?php echo $op['ossubs_listing_priority']; ?></span>
+            </li>
+            <li class="list-stats-item">
                 <span class="lable"><?php echo Labels::getLabel('LBL_Commision_rate', $siteLangId); ?>:</span>
                 <span class="value"><?php echo $op['ossubs_commission'] . "%"; ?></span>
             </li>

@@ -876,12 +876,13 @@ class Orders extends MyAppModel
             $counter = 1;
             foreach ($subscriptions as $spPlanId => $subscription) {
                 if ($subscription['ossubs_type'] == SellerPackages::ADDON_TYPE) {
-                    $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails(0, $data['order_user_id'], ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date']);
+                    $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails(0, $data['order_user_id'], ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date', 'ossubs_listing_priority']);
 
                     $subscription['ossubs_products_allowed'] = $subscription['ossubs_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
                     $subscription['ossubs_inventory_allowed'] = $subscription['ossubs_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
                     $subscription['ossubs_images_allowed'] = $subscription['ossubs_images_allowed'] + $currentPlanData['ossubs_images_allowed'];
                     $subscription['ossubs_rfq_offers_allowed'] = $subscription['ossubs_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
+                    $subscription['ossubs_listing_priority'] = max($subscription['ossubs_listing_priority'], values: $currentPlanData['ossubs_listing_priority']);
                     $subscription['ossubs_from_date'] = $currentPlanData['ossubs_from_date'];
                     $subscription['ossubs_till_date'] = $currentPlanData['ossubs_till_date'];
                     $subscription['ossubs_frequency'] = $currentPlanData['ossubs_frequency'];
