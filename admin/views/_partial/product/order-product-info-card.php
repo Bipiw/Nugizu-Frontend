@@ -42,7 +42,7 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
         <?php } ?>
         <?php if (!empty($order['op_selprod_title'])) { ?>
             <div class="title">
-                <span class="d-inline-block" data-html="true" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-popover-html="#options-<?php echo $order['op_selprod_id']; ?>">
+                <span class="" data-html="true" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-popover-html="#options-<?php echo $order['op_selprod_id']; ?>">
                     <?php echo CommonHelper::subStringByWords($order['op_selprod_title'], 35, '...'); ?>
                 </span>
             </div>

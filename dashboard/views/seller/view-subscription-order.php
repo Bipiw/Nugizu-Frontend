@@ -61,7 +61,7 @@
                     <li class="list-stats-item">
                         <span class="label">
                             <?php echo Labels::getLabel('LBL_LISTING_PRIORITY', $siteLangId); ?>:</span>
-                        <span class="value"><?php echo $orderDetail['ossubs_listing_priority']; ?></span>
+                        <span class="value"><?php echo $listingVisibility[$orderDetail['ossubs_listing_priority']]; ?></span>
                     </li>
                     <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
                         <li class="list-stats-item">

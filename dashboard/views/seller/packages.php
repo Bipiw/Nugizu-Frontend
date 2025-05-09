@@ -65,6 +65,9 @@ $totalPackages = count($packagesArr);
                                         <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'images_per_product']; ?></span>
                                         <?php echo ($package[SellerPackages::DB_TBL_PREFIX . 'images_per_product'] == 1) ? Labels::getlabel('LBL_image_per_product', $siteLangId) : Labels::getlabel('LBL_images_per_product', $siteLangId); ?>
                                     </li>
+                                    <li class="features-item">
+                                    <span> <?php echo  Labels::getlabel('LBL_Product_LISTING', $siteLangId) .' '. $listingVisibility[$package[SellerPackages::DB_TBL_PREFIX . 'listing_priority']]; ?></span>
+                                    </li>
                                     <?php  if(0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {?>
                                         <li class="features-item">
                                             <span><?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_{LIMIT}_RFQ_OFFERS', $siteLangId), ['{LIMIT}' => $package[SellerPackages::DB_TBL_PREFIX . 'rfq_offers_allowed']]); ?></span>

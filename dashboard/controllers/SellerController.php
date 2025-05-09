@@ -1136,8 +1136,10 @@ class SellerController extends SellerBaseController
         $oSubObj = new OrderSubscription();
         $orderDetail['charges'] = $oSubObj->getOrderSubscriptionChargesArr($op_id);
         $subcriptionPeriodArr = SellerPackagePlans::getSubscriptionPeriods($this->siteLangId);
+        $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
 
         $this->set('subcriptionPeriodArr', $subcriptionPeriodArr);
+        $this->set('listingVisibility', $listingVisibility);
         $this->set('orderDetail', $orderDetail);
         $this->set('orderStatuses', $orderStatuses);
         $this->set('yesNoArr', applicationConstants::getYesNoArr($this->siteLangId));
@@ -4557,6 +4559,7 @@ class SellerController extends SellerBaseController
         }
         $includeFreeSubscription = OrderSubscription::canUserBuyFreeSubscription($this->siteLangId, $this->userParentId);
         $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, $includeFreeSubscription);
+        $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
 
         $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id'));
         $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
@@ -4568,6 +4571,7 @@ class SellerController extends SellerBaseController
         $obj = new Extrapage();
         $pageData = $obj->getContentByPageType(Extrapage::SUBSCRIPTION_PAGE_BLOCK, $this->siteLangId);
         $this->set('pageData', $pageData);
+        $this->set('listingVisibility', $listingVisibility);
         $this->set('canEdit', $this->userPrivilege->canEditSubscription(UserAuthentication::getLoggedUserId(), true));
         $this->set('includeFreeSubscription', $includeFreeSubscription);
         $this->set('currentPlanData', $currentPlanData);

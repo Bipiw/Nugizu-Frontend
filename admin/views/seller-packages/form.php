@@ -17,6 +17,9 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('spackage_type');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
+$fld = $frm->getField('spackage_listing_priority');
+$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+
 $fld = $frm->getField('spackage_active');
 HtmlHelper::configureSwitchForCheckbox($fld);
 $fld->developerTags['noCaptionTag'] = true;

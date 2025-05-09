@@ -53,8 +53,7 @@ foreach ($arrListing as $sn => $row) {
                     'siteLangId' => $siteLangId,
                     'recordId' => $row['preq_id']
                 ];
-                if ($canEdit && $row['preq_status'] == ProductRequest::STATUS_PENDING) {
-                    if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
                     $data['otherButtons'][] = [
                         'attr' => [
                             'href' => 'javascript:void(0)',
@@ -68,6 +67,8 @@ foreach ($arrListing as $sn => $row) {
                         </svg>'
                     ];
                 }
+                if ($canEdit && $row['preq_status'] == ProductRequest::STATUS_PENDING) {
+                   
                     $data['otherButtons'][] = [
                         'attr' => [
                             'href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])),

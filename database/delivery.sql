@@ -199,7 +199,7 @@ ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
 INSERT INTO `tbl_tax_categories` (`taxcat_id`, `taxcat_identifier`, `taxcat_code`, `taxcat_parent`, `taxcat_plugin_id`, `taxcat_active`, `taxcat_deleted`) VALUES ('-1', 'Default', '-1', '0', '', '1', '0') ON DUPLICATE KEY UPDATE taxcat_id = VALUES(taxcat_id), taxcat_identifier = VALUES(taxcat_identifier), taxcat_code = VALUES(taxcat_code), taxcat_parent = VALUES(taxcat_parent), taxcat_plugin_id = VALUES(taxcat_plugin_id), taxcat_active = VALUES(taxcat_active), taxcat_deleted = VALUES(taxcat_deleted);
 ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_addon_plan_id` int NOT NULL AFTER `ossubs_price`;
-ALTER TABLE `tbl_seller_packages` ADD `spackage_listing_priority` int NOT NULL AFTER `	spackage_rfq_offers_allowed`;
+ALTER TABLE `tbl_seller_packages` ADD `spackage_listing_priority` int NOT NULL AFTER `spackage_rfq_offers_allowed`;
 ALTER TABLE `tbl_shops` ADD `shop_listing_priority` int NOT NULL AFTER `shop_rfq_enabled`;
 ALTER TABLE `tbl_shops` ADD INDEX(`shop_listing_priority`);
 ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_listing_priority` int NOT NULL AFTER `ossubs_rfq_offers_allowed`;

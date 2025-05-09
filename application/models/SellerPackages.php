@@ -78,7 +78,8 @@ class SellerPackages extends MyAppModel
                 "spackage_images_per_product",
                 "spackage_commission_rate",
                 "spackage_type",
-                "spackage_rfq_offers_allowed"
+                "spackage_rfq_offers_allowed",
+                "spackage_listing_priority"
             )
         );
         $srch->addGroupBy('sp.spackage_id');

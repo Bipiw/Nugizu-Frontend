@@ -393,9 +393,10 @@ class CustomProductsController extends ListingBaseController
 
     public function viewSubscriptionLog($userId){
         $products = new Product();
-        $orderDetail = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $userId, array('ossubs_id', 'ossubs_inventory_allowed', 'ossubs_subscription_name','ossubs_rfq_offers_allowed','ossubs_images_allowed','ossubs_products_allowed','ossubs_interval','ossubs_till_date','ossubs_price','ossubs_frequency','ossubs_type','ossubs_status_id','ossubs_from_date','order_date_added','order_number'));
+        $orderDetail = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $userId, array('ossubs_id', 'ossubs_inventory_allowed', 'ossubs_subscription_name','ossubs_rfq_offers_allowed','ossubs_images_allowed','ossubs_products_allowed','ossubs_interval','ossubs_till_date','ossubs_price','ossubs_frequency','ossubs_type','ossubs_status_id','ossubs_from_date','order_date_added','order_number','ossubs_listing_priority'));
         $totalinventoryProducts = $products->getTotalProductsAddedByUser($userId);
         $orderStatuses = Orders::getOrderSubscriptionStatusArr($this->siteLangId);
+        $listigPriority = SellerPackages::getListingVisibility($this->siteLangId);
         $prodSrch = Product::getSearchObject();
         $prodSrch->addCondition('product_active','=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
         $prodSrch->addCondition('product_seller_id','=', 'mysql_func_' .$userId, 'AND', true);
@@ -412,6 +413,7 @@ class CustomProductsController extends ListingBaseController
         $produtcCountList = $db->fetch($rs);
         $totalProduct = $produtcCountList['totProducts'];
         $this->set('orderStatuses', $orderStatuses);
+        $this->set('listigPriority', $listigPriority);
         $this->set('orderDetail', $orderDetail);
         $this->set('totalinventoryProducts', $totalinventoryProducts);
         $this->set('totalProduct', $totalProduct);
