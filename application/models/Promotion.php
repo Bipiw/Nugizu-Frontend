@@ -209,7 +209,7 @@ class Promotion extends MyAppModel
                 $emailNotificationObj->sendTxnNotification($txnId, $langId);
             }
         } else {
-            $this->error = $this->db->getError();
+            $this->error = FatApp::getDb()->getError();
             return false;
         }
         return $this->charge_log_id;

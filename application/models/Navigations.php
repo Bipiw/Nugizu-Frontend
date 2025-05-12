@@ -88,7 +88,7 @@ class Navigations extends MyAppModel
             $assignValues,
             array('smt' => static::DB_TBL_PREFIX . 'id = ? ', 'vals' => array((int)$nav_id))
         )) {
-            $this->error = $this->db->getError();
+            $this->error = FatApp::getDb()->getError();
             return false;
         }
         return true;
