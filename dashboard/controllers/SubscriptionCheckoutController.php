@@ -247,8 +247,6 @@ class SubscriptionCheckoutController extends LoggedUserController
         }
         /* ] */
         /* ] */
-        // echo "<pre>";
-        // print_r($orderData);die;
         $orderObj = new Orders();
         if ($orderObj->addUpdateOrder($orderData, $this->siteLangId)) {
             $order_id = $orderObj->getOrderId();

@@ -88,6 +88,32 @@ class OrderSubscription extends MyAppModel
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
+    public static function getUserAllCurrentActivePlanDetails($langId = 0, $userId = 0, $flds = array(OrderSubscription::DB_TBL_PREFIX . 'id'), $includeAddon = false)
+    {
+        $srch = new OrderSearch($langId);
+        $srch->joinTableOrderSellerSubscription($langId);
+        $srch->joinTableSubscriptionPlan();
+        $srch->joinPackage($langId);
+
+        //$srch->addSubscriptionValidCondition();
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'type', '=', 'mysql_func_' . Orders::ORDER_SUBSCRIPTION, 'AND', true);
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'user_id', '=', 'mysql_func_' . $userId, 'AND', true);
+        if (0 < self::$subscriptionId) {
+            $srch->addCondition('ossubs_id', '= ', self::$subscriptionId);
+        } else {
+            $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());
+        }
+        if($includeAddon == false){
+             $srch->addCondition('ossubs_type', '!=', SellerPackages::ADDON_TYPE);
+        }
+        $srch->addMultipleFields($flds);
+        $srch->doNotCalculateRecords(true);
+        $srch->addGroupBy(OrderSubscription::DB_TBL_PREFIX . 'id');
+        $srch->addOrder(Orders::DB_TBL_PREFIX . 'id', 'desc');
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
     public static function getOSSubIdArrByOrderId($orderId)
     {
         $opSrch = static::getSearchObject();
@@ -187,7 +213,7 @@ class OrderSubscription extends MyAppModel
         if ($pendingDaysForCurrentPlan < 0) {
             $pendingDaysForCurrentPlan = 0;
         }
-        
+
         $totalPlanDays = FatDate::diff($currentPlanDetails[OrderSubscription::DB_TBL_PREFIX . 'from_date'], $currentPlanDetails[OrderSubscription::DB_TBL_PREFIX . 'till_date']);
         $perDayPrice = $currentPlanDetails[OrderSubscription::DB_TBL_PREFIX . 'price'] / $totalPlanDays;
         $adjustableAmount = $perDayPrice * $pendingDaysForCurrentPlan;

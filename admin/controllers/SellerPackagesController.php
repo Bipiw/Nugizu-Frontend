@@ -226,8 +226,10 @@ class SellerPackagesController extends ListingBaseController
         $fld = $frm->addRequiredField(Labels::getLabel('FRM_PACKAGE_DISPLAY_ORDER', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'display_order');
         $fld->requirements()->setIntPositive();
 
-        $packageTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_PACKAGE_LISTING_PRORITY', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'listing_priority', SellerPackages::getListingVisibility(), '',[], '');
+        $packageTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_PACKAGE_LISTING_PRORITY', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'listing_priority', SellerPackages::getListingVisibility(), '', [], '');
         $packageTypeFld->requirements()->setRequired();
+
+        $frm->addCheckBox(Labels::getLabel('FRM_PACKAGE_OVERRIDE', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'override', applicationConstants::YES, [], true, applicationConstants::NO);
 
         $frm->addCheckBox(Labels::getLabel('FRM_PACKAGE_STATUS', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'active', applicationConstants::ACTIVE, [], true, applicationConstants::INACTIVE);
 

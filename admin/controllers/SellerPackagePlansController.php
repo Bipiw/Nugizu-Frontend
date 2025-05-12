@@ -209,7 +209,7 @@ class SellerPackagePlansController extends ListingBaseController
 
         $pkgType = SellerPackages::getAttributesById($spackageId, SellerPackages::tblFld('type'));
 
-        if ($pkgType != SellerPackages::ADDON_TYPE) {
+        // if ($pkgType != SellerPackages::ADDON_TYPE) {
             $subsPeriodOption = SellerPackagePlans::getSubscriptionPeriods($this->siteLangId);
             $subsPeriodFld = $frm->addSelectBox(Labels::getLabel('FRM_PERIOD', $this->siteLangId), 'spplan_frequency', $subsPeriodOption, '', ['class' => 'fieldsVisibilityJs'], '');
 
@@ -222,7 +222,7 @@ class SellerPackagePlansController extends ListingBaseController
 
             $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'eq', 'spplan_interval', $intervalFld);
             $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'ne', 'spplan_interval', $reqIntervalFld);
-        }
+        // }
 
         if ($pkgType  != SellerPackages::FREE_TYPE) {
             $frm->addFloatField(Labels::getLabel('FRM_PRICE', $this->siteLangId), 'spplan_price')->requirements()->setRange('0.01', '9999999999');

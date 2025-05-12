@@ -203,3 +203,4 @@ ALTER TABLE `tbl_seller_packages` ADD `spackage_listing_priority` int NOT NULL A
 ALTER TABLE `tbl_shops` ADD `shop_listing_priority` int NOT NULL AFTER `shop_rfq_enabled`;
 ALTER TABLE `tbl_shops` ADD INDEX(`shop_listing_priority`);
 ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_listing_priority` int NOT NULL AFTER `ossubs_rfq_offers_allowed`;
+ALTER TABLE `tbl_seller_packages` ADD `spackage_override` TINYINT NOT NULL AFTER `spackage_listing_priority`;

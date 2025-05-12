@@ -802,13 +802,13 @@ class Orders extends MyAppModel
         if (array_key_exists('order_discount_info', $data)) {
             $discountInfo = !empty($data['order_discount_info']) ? json_decode($data['order_discount_info'], true) : [];
         }
-        
+
         if (!empty($data['order_id'])) {
             $oldOrderData = Orders::getAttributesById($data['order_id'], ['order_payment_status', 'order_user_id', 'order_number']);
             if (false === $oldOrderData || Orders::ORDER_PAYMENT_PENDING != $oldOrderData['order_payment_status'] ||  $data['order_user_id'] != $oldOrderData['order_user_id']) {
                 $data['order_id'] = 0;
             }
-            
+
             if (!empty($oldOrderData)) {
                 $this->orderNo = $oldOrderData['order_number'];
             }
@@ -817,14 +817,14 @@ class Orders extends MyAppModel
             $this->orderNo = $this->generateOrderNo();
             $data['order_number'] = $this->getOrderNo();
         }
-        
+
         $this->orderNo = $data['order_id'];
-        
+
         $recordObj = new TableRecord(static::DB_TBL);
         $recordObj->assignValues($data);
         $flds_update_on_duplicate = $data;
         unset($flds_update_on_duplicate['order_id']);
-        
+
         $db->startTransaction();
         if (!$recordObj->addNew(array(), $flds_update_on_duplicate)) {
             $db->rollbackTransaction();
@@ -832,11 +832,11 @@ class Orders extends MyAppModel
             return false;
         }
         $this->orderId = $recordObj->getId();
-        
+
         $_SESSION['subscription_shopping_cart']["order_id"] = $this->getOrderId();
-        
+
         $this->setMainTableRecordId($this->getOrderId());
-        
+
         $db->deleteRecords(static::DB_TBL_LANG, array('smt' => 'orderlang_order_id = ?', 'vals' => [$this->getOrderId()]));
         if (!empty($ordersLangData)) {
             $recordObj = new TableRecord(static::DB_TBL_LANG);
@@ -850,47 +850,47 @@ class Orders extends MyAppModel
                 }
             }
         }
-        
+
         $row = OrderSubscription::getOSSubIdArrByOrderId($this->getOrderId());
         if (!empty($row)) {
             foreach ($row as $opId => $val) {
                 $db->deleteRecords(OrderProduct::DB_TBL_CHARGES, array('smt' => OrderProduct::DB_TBL_CHARGES_PREFIX . 'op_id = ?  and ' . OrderProduct::DB_TBL_CHARGES_PREFIX . 'order_type =?', 'vals' => array($opId, Orders::ORDER_SUBSCRIPTION)));
             }
         }
-        
+
         $qry = 'DELETE os, os_l
         FROM ' . OrderSubscription::DB_TBL . ' as os
         LEFT JOIN ' . OrderSubscription::DB_TBL_LANG . ' as os_l ON os_l.ossubslang_ossubs_id = os.ossubs_id
         WHERE os.ossubs_order_id = "' . $this->getOrderId() . '"';
-        
+
         if (!$db->query($qry)) {
             $db->rollbackTransaction();
             $this->error = $recordObj->getError();
             return false;
         };
-        
+
         if (!empty($subscriptions)) {
             $opRecordObj = new TableRecord(OrderSubscription::DB_TBL);
             $opLangRecordObj = new TableRecord(OrderSubscription::DB_TBL_LANG);
             $counter = 1;
             foreach ($subscriptions as $spPlanId => $subscription) {
                 if ($subscription['ossubs_type'] == SellerPackages::ADDON_TYPE) {
-                    $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails(0, $data['order_user_id'], ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date', 'ossubs_listing_priority','ossubs_commission','ossubs_plan_id']);
-
-                    $subscription['ossubs_products_allowed'] = $subscription['ossubs_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
-                    $subscription['ossubs_inventory_allowed'] = $subscription['ossubs_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
-                    $subscription['ossubs_images_allowed'] = $subscription['ossubs_images_allowed'] + $currentPlanData['ossubs_images_allowed'];
-                    $subscription['ossubs_rfq_offers_allowed'] = $subscription['ossubs_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
-                    $subscription['ossubs_listing_priority'] = max($subscription['ossubs_listing_priority'], $currentPlanData['ossubs_listing_priority']);
+                    $PlanData = OrderSubscription::getUserAllCurrentActivePlanDetails(0, $data['order_user_id'], ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date', 'ossubs_listing_priority', 'ossubs_commission', 'ossubs_plan_id']);
+                    $currentPlanData = current($PlanData);
+                    // $subscription['ossubs_products_allowed'] = $subscription['ossubs_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
+                    // $subscription['ossubs_inventory_allowed'] = $subscription['ossubs_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
+                    // $subscription['ossubs_images_allowed'] = $subscription['ossubs_images_allowed'] + $currentPlanData['ossubs_images_allowed'];
+                    // $subscription['ossubs_rfq_offers_allowed'] = $subscription['ossubs_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
+                    // $subscription['ossubs_listing_priority'] = max($subscription['ossubs_listing_priority'], $currentPlanData['ossubs_listing_priority']);
                     $subscription['ossubs_from_date'] = $currentPlanData['ossubs_from_date'];
                     $subscription['ossubs_till_date'] = $currentPlanData['ossubs_till_date'];
                     $subscription['ossubs_frequency'] = $currentPlanData['ossubs_frequency'];
                     $subscription['ossubs_interval'] = $currentPlanData['ossubs_interval'];
                     $subscription['ossubs_addon_plan_id'] = $subscription['ossubs_plan_id'];
                     $subscription['ossubs_plan_id'] = $currentPlanData['ossubs_plan_id'];
-                    $subscription['ossubs_commission'] = ($subscription['ossubs_commission'] > 0) ? $subscription['ossubs_commission'] : $currentPlanData['ossubs_commission'];
+                    // $subscription['ossubs_commission'] = ($subscription['ossubs_commission'] > 0) ? $subscription['ossubs_commission'] : $currentPlanData['ossubs_commission'];
                 }
-                
+
                 $op_invoice_number = $this->getOrderNo() . '-S' . str_pad($counter, 4, '0', STR_PAD_LEFT);
                 $subscription[OrderSubscription::DB_TBL_PREFIX . 'order_id'] = $this->getOrderId();
                 $subscription[OrderSubscription::DB_TBL_PREFIX . 'invoice_number'] = $op_invoice_number;
@@ -1359,7 +1359,8 @@ class Orders extends MyAppModel
             if (Orders::ORDER_PAYMENT_PAID == $orderPaymentStatus) {
                 $assignValues = ['user_has_valid_subscription' => applicationConstants::YES];
                 FatApp::getDb()->updateFromArray(User::DB_TBL, $assignValues, array('smt' => 'user_id = ? ', 'vals' => array((int) $orderInfo['order_user_id'])));
-                $assignValues = ['shop_has_valid_subscription' => applicationConstants::YES];
+                $prority = Orders::getPriority($orderId);
+                $assignValues = ['shop_has_valid_subscription' => applicationConstants::YES, 'shop_listing_priority' => $prority];
                 FatApp::getDb()->updateFromArray(Shop::DB_TBL, $assignValues, array('smt' => 'shop_user_id = ? ', 'vals' => array((int) $orderInfo['order_user_id'])));
             }
             $this->addSubscriptionOrderPayment($orderId, $orderInfo, $orderPaymentStatus, $comment, $notify);
@@ -1445,11 +1446,13 @@ class Orders extends MyAppModel
             return false;
         }
 
-        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $childOrderInfo['order_user_id'], array(OrderSubscription::DB_TBL_PREFIX . 'id'));
-        if (false != $currentPlanData) {
-            $currentActiveSubscrId = $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'];
-            if ($currentActiveSubscrId) {
-                $this->cancelCurrentActivePlan($orderId, $currentActiveSubscrId, $childOrderInfo['order_user_id'], $notify);
+        $AllPlanData = OrderSubscription::getUserAllCurrentActivePlanDetails($langId, $childOrderInfo['order_user_id'], array(OrderSubscription::DB_TBL_PREFIX . 'id'), true);
+        if (false != $AllPlanData && $childOrderInfo['ossubs_type'] != SellerPackages::ADDON_TYPE) {
+            foreach ($AllPlanData as $currentPlanData) {
+                $currentActiveSubscrId = $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'];
+                if ($currentActiveSubscrId) {
+                    $this->cancelCurrentActivePlan($orderId, $currentActiveSubscrId, $childOrderInfo['order_user_id'], $notify);
+                }
             }
         }
         $planDetails = OrderSubscription::getAttributesById($childOrderInfo['ossubs_id']);
@@ -3314,5 +3317,17 @@ class Orders extends MyAppModel
         $srch->addCondition('order_payment_status', '=', 'mysql_func_' . $orderStatus, 'AND', true);
         $rs = $srch->getResultSet();
         return  FatApp::getDb()->fetch($rs);
+    }
+
+
+    public static function getPriority($orderId = 1159)
+    {
+        $srch = new SearchBase(OrderSubscription::DB_TBL);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('ossubs_order_id', '=', $orderId);
+        $srch->addFld('ossubs_listing_priority');
+        $row = FatApp::getDb()->fetch($srch->getResultSet(), 'ossubs_listing_priority');
+        return ($row['ossubs_listing_priority']);
     }
 }
