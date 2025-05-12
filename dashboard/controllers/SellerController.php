@@ -4561,7 +4561,7 @@ class SellerController extends SellerBaseController
         $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, $includeFreeSubscription);
         $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
 
-        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id'));
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id',OrderSubscription::DB_TBL_PREFIX . 'till_date'));
         $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
 
         foreach ($packagesArr as $key => $package) {
