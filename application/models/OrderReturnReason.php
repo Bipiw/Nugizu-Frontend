@@ -11,7 +11,6 @@ class OrderReturnReason extends MyAppModel
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
         $this->objMainTableRecord->setSensitiveFields(array('orreason_id'));
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject($langId = 0)

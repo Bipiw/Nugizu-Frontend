@@ -10,13 +10,10 @@ class FaqCategory extends MyAppModel
     public const FAQ_PAGE = 0;
     public const SELLER_PAGE = 1;
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
         $this->objMainTableRecord->setSensitiveFields([static::DB_TBL_PREFIX . 'id']);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject($langId = 0, $isDeleted = true)
@@ -48,8 +45,8 @@ class FaqCategory extends MyAppModel
             $langId = FatApp::getConfig('CONF_ADMIN_DEFAULT_LANG');
         }
         return array(
-        static::FAQ_PAGE => Labels::getLabel('LBL_FAQ_PAGE', $langId),
-        static::SELLER_PAGE => Labels::getLabel('LBL_SELLER_PAGE', $langId)
+            static::FAQ_PAGE => Labels::getLabel('LBL_FAQ_PAGE', $langId),
+            static::SELLER_PAGE => Labels::getLabel('LBL_SELLER_PAGE', $langId)
         );
     }
 
