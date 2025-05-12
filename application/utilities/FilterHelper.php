@@ -34,7 +34,10 @@ class FilterHelper extends FatUtility
         $prodSrchObj->unsetDefaultLangForJoins();
         // $prodSrchObj->joinSellers();
         $prodSrchObj->setGeoAddress();
-        $prodSrchObj->joinShops($langId, true, true, 0, true);
+        
+        $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
+
+        $prodSrchObj->joinShops($langId, true, true, $shopId, true);
         /* $prodSrchObj->joinShopCountry();
         $prodSrchObj->joinShopState(); */
         $prodSrchObj->joinBrands($langId);
@@ -47,8 +50,7 @@ class FilterHelper extends FatUtility
             $joinWithRelationTableInstead = $headerFormParamsAssocArr['joinWithRelationTableInstead'] ?? false;
             $prodSrchObj->addCategoryCondition($post['category'], $joinWithRelationTableInstead);
         }
-
-        $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
+        
         if (0 < $shopId) {
             $prodSrchObj->addShopIdCondition($shopId);
         }
