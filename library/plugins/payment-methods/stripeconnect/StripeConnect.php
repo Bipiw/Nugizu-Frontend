@@ -428,7 +428,7 @@ class StripeConnect extends PaymentMethodBase
 
         $data = [
             'type' => 'custom',
-            'country' => strtoupper($this->userData['country_code']),
+            'country' => strtoupper($this->userData['country_code'] ?? ''),
             'email' => $this->userData['credential_email'],
             'requested_capabilities' => [
                 'card_payments',
