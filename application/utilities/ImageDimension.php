@@ -84,7 +84,7 @@ class ImageDimension extends FatUtility
     public const VIEW_PROD_PROMOTIONAL_BANNER = "PRODUCTBANNER";
     public const VIEW_CROPED = "CROPED";
 
-    public static function getData(int $type, $sizeType = '', $aspectRatioType = 1): array
+    public static function getData(int $type, $sizeType = '', $aspectRatioType = 1, $layout = 0): array
     {
         $sizeType = strtoupper($sizeType);
 
@@ -152,7 +152,7 @@ class ImageDimension extends FatUtility
                 $imageDimensions = self::getSocialPlatformImageData($sizeType);
                 break;
             case self::TYPE_DISPLAY_COLLECTION_IMAGE:
-                $imageDimensions = self::getDisplayCollectionImageData($sizeType);
+                $imageDimensions = self::getDisplayCollectionImageData($sizeType, $layout);
                 break;
             case self::TYPE_DISPLAY_COLLECTION_BG_IMAGE:
                 $imageDimensions = self::getDisplayCollectionBGImageData($sizeType);
@@ -365,7 +365,6 @@ class ImageDimension extends FatUtility
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
             self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 500],
         ];
-
         return self::returnData($arr, self::VIEW_DESKTOP, $sizeType);
     }
 
@@ -544,13 +543,28 @@ class ImageDimension extends FatUtility
     }
 
 
-    public static function getDisplayCollectionImageData(string $sizeType = ''): array
+    public static function getDisplayCollectionImageData(string $sizeType = '', int $layout = 0): array
     {
         $arr =  [
+            self::VIEW_DESKTOP => [self::WIDTH => 278, self::HEIGHT => 417],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 480],
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_HOME => [self::WIDTH => 76, self::HEIGHT => 92]
         ];
+        if($layout == Collections::TYPE_CATEGORY_LAYOUT12) {
+            $arr = [
+                self::VIEW_DESKTOP => [self::WIDTH => 278, self::HEIGHT => 417],
+                self::VIEW_MOBILE => [self::WIDTH => 375, self::HEIGHT => 200],
+                self::VIEW_TABLET => [self::WIDTH => 1200, self::HEIGHT => 400],
+                self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
+                self::VIEW_HOME => [self::WIDTH => 76, self::HEIGHT => 92]
+            ];
+        }
+        foreach ($arr as $key => $val) {
+            $arr[$key]['aspectRatio'] = self::getAspectRatio($arr[$key][self::WIDTH], $arr[$key][self::HEIGHT]);
+        }
+
+        $arr['aspectRatio'] = self::getAspectRatio($arr[self::VIEW_DESKTOP][self::WIDTH], $arr[self::VIEW_DESKTOP][self::HEIGHT]);
 
         return self::returnData($arr, self::VIEW_THUMB, $sizeType);
     }
@@ -720,6 +734,7 @@ class ImageDimension extends FatUtility
     {
         $arr =  [
             self::VIEW_THUMB => [self::WIDTH => 60, self::HEIGHT => 60],
+            self::VIEW_SMALL => [self::WIDTH => 128, self::HEIGHT => 128],
             self::VIEW_ICON => [self::WIDTH => 300, self::HEIGHT => 300],
             self::VIEW_DEFAULT => [self::WIDTH => 300, self::HEIGHT => 300],
         ];
@@ -742,7 +757,7 @@ class ImageDimension extends FatUtility
     {
         $arr =  [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
-            self::VIEW_MEDIUM => [self::WIDTH => 300, self::HEIGHT => 168],
+            self::VIEW_MEDIUM => [self::WIDTH => 300, self::HEIGHT => 75],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
             self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 500],
@@ -780,33 +795,48 @@ class ImageDimension extends FatUtility
     {
         $sizeType = self::formatString($sizeType);
 
-
-        if ($layout == Collections::TYPE_BANNER_LAYOUT1) {
-            $arr =  [
-                self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 666],
-                self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
-                self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
-                self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
-            ];
+        switch ($layout) {
+            case Collections::TYPE_BANNER_LAYOUT1:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 666],
+                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
+                    self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
+                    self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
+                ];
+                break;
+            case Collections::TYPE_BANNER_LAYOUT2:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 920, self::HEIGHT => 690],
+                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
+                    self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
+                    self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
+                ];
+                break;
+                /* case Collections::TYPE_BANNER_LAYOUT3:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 640, self::HEIGHT => 360],
+                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
+                    self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
+                    self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
+                ];
+                break; */
+            case Collections::TYPE_BANNER_LAYOUT4:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 1200, self::HEIGHT => 360],
+                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
+                    self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
+                    self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
+                ];
+                break;
+            case Collections::TYPE_BANNER_LAYOUT5:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 500, self::HEIGHT => 250],
+                    self::VIEW_MOBILE => [self::WIDTH => 600, self::HEIGHT => 300],
+                    self::VIEW_TABLET => [self::WIDTH => 600, self::HEIGHT => 300],
+                    self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 100],
+                ];
+                break;
         }
-
-        if ($layout == Collections::TYPE_BANNER_LAYOUT2) {
-            $arr =  [
-                self::VIEW_DESKTOP => [self::WIDTH => 920, self::HEIGHT => 690],
-                self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
-                self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
-                self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
-            ];
-        }
-
-        /* if ($layout == Collections::TYPE_BANNER_LAYOUT3) {
-            $arr =  [
-                self::VIEW_DESKTOP => [self::WIDTH => 640, self::HEIGHT => 360],
-                self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
-                self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
-                self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
-            ];
-        } */
 
         if (empty($layout)) {
             $arr =  [

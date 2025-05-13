@@ -22,28 +22,30 @@ $vtype = $postedData['vtype'] ?? false;
 
                 $tempHoldStock = Product::tempHoldStockCount($product['selprod_id']);
                 $availableStock = $product['selprod_stock'] - $tempHoldStock;
-                $isOutOfMinOrderQty = ((int)($product['selprod_min_order_qty'] > $availableStock));
-        ?>
+                $isOutOfMinOrderQty = ((int) ($product['selprod_min_order_qty'] > $availableStock));
+                ?>
 
-                <div class="items">
+                <div class="product-listing-item">
                     <div class="products">
-                        <?php $this->includeTemplate('_partial/quick-view.php', ['product' => $product,  'siteLangId' => $siteLangId], false); ?>
+                        <?php $this->includeTemplate('_partial/quick-view.php', ['product' => $product, 'siteLangId' => $siteLangId], false); ?>
                         <?php if ($product['in_stock'] == 0 || 0 < $isOutOfMinOrderQty) { ?>
                             <span class="tag--soldout"><?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?></span>
-                        <?php  } ?>
+                        <?php } ?>
                         <div class="products-body">
-                            <?php $this->includeTemplate('_partial/collection-ui.php', array('product' => $product,  'siteLangId' => $siteLangId, 'showActionBtns' => ($showActionBtns && false === $isNotServiceable), 'isWishList' => $isWishList, 'selProdRibbons' => $selProdRibbons, 'isOutOfMinOrderQty' => $isOutOfMinOrderQty), false); ?>
+                            <?php $this->includeTemplate('_partial/collection-ui.php', array('product' => $product, 'siteLangId' => $siteLangId, 'showActionBtns' => ($showActionBtns && false === $isNotServiceable), 'isWishList' => $isWishList, 'selProdRibbons' => $selProdRibbons, 'isOutOfMinOrderQty' => $isOutOfMinOrderQty), false); ?>
                             <?php if ($isNotServiceable) { ?>
                                 <div class="not-available">
                                     <svg class="svg">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#info" href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#info">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#info"
+                                            href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#info">
                                         </use>
                                     </svg> <?php echo Labels::getLabel('LBL_NOT_SERVICEABLE', $siteLangId); ?>
                                 </div>
                             <?php } ?>
                             <div class="products-img">
                                 <?php $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']); ?>
-                                <a title="<?php echo $product['selprod_title']; ?>" href="<?php echo !isset($product['promotion_id']) ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id']), CONF_WEBROOT_FRONTEND) : UrlHelper::generateUrl('Products', 'track', array($product['promotion_record_id']), CONF_WEBROOT_FRONTEND) ?>">
+                                <a title="<?php echo $product['selprod_title']; ?>"
+                                    href="<?php echo !isset($product['promotion_id']) ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id']), CONF_WEBROOT_FRONTEND) : UrlHelper::generateUrl('Products', 'track', array($product['promotion_record_id']), CONF_WEBROOT_FRONTEND) ?>">
                                     <?php $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_PRODUCT_IMAGE, $product['product_id']); ?>
                                     <?php
                                     $pictureAttr = [
@@ -60,38 +62,39 @@ $vtype = $postedData['vtype'] ?? false;
                             </div>
                         </div>
                         <div class="products-foot">
-                            <div class="products-category">
-                                <a href="<?php echo UrlHelper::generateUrl('Category', 'View', array($product['prodcat_id']), CONF_WEBROOT_FRONTEND); ?>"><?php echo html_entity_decode($product['prodcat_name'], ENT_QUOTES, 'UTF-8'); ?> </a>
-                            </div>
-                            <div class="products-title">
-                                <a title="<?php echo $product['selprod_title']; ?>" href="<?php echo UrlHelper::generateUrl('Products', 'View', array($product['selprod_id']), CONF_WEBROOT_FRONTEND); ?>"><?php echo (mb_strlen($product['selprod_title']) > 50) ? mb_substr($product['selprod_title'], 0, 50) . "..." : $product['selprod_title']; ?>
-                                </a>
-                            </div>
+
+                            <a class="products-category"
+                                href="<?php echo UrlHelper::generateUrl('Category', 'View', array($product['prodcat_id']), CONF_WEBROOT_FRONTEND); ?>" title="<?php echo html_entity_decode($product['prodcat_name'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo html_entity_decode($product['prodcat_name'], ENT_QUOTES, 'UTF-8'); ?>
+                            </a>
+
+                            <a class="products-title" title="<?php echo $product['selprod_title']; ?>"
+                                href="<?php echo UrlHelper::generateUrl('Products', 'View', array($product['selprod_id']), CONF_WEBROOT_FRONTEND); ?>"><?php echo (mb_strlen($product['selprod_title']) > 50) ? mb_substr($product['selprod_title'], 0, 50) . "..." : $product['selprod_title']; ?>
+                            </a>
+
                             <?php $this->includeTemplate('_partial/collection-product-price.php', array('product' => $product, 'siteLangId' => $siteLangId), false); ?>
-
-
                         </div>
                     </div>
                 </div>
             <?php } ?>
-    </div> <?php
-            $searchFunction = 'goToProductListingSearchPage';
-            if (isset($pagingFunc)) {
-                $searchFunction =  $pagingFunc;
-            }
+        </div> <?php
+        $searchFunction = 'goToProductListingSearchPage';
+        if (isset($pagingFunc)) {
+            $searchFunction = $pagingFunc;
+        }
 
-            $postedData['page'] = (isset($page)) ? $page : 1;
-            $postedData['recordDisplayCount'] = $recordCount;
-            echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
-            $pagingArr = array('pageCount' => $pageCount, 'page' => $postedData['page'], 'recordCount' => $recordCount, 'callBackJsFunc' => $searchFunction);
-            $this->includeTemplate('_partial/pagination.php', $pagingArr, false); ?>
-<?php } else { ?>
-</div> <?php
-            $arr['recordDisplayCount'] = $recordCount;
-            echo FatUtility::createHiddenFormFromData($arr, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
-            $message = Labels::getLabel('LBL_No_Records_Found', $siteLangId);
-            $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message)); ?>
+        $postedData['page'] = (isset($page)) ? $page : 1;
+        $postedData['recordDisplayCount'] = $recordCount;
+        echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
+        $pagingArr = array('pageCount' => $pageCount, 'page' => $postedData['page'], 'recordCount' => $recordCount, 'callBackJsFunc' => $searchFunction);
+        $this->includeTemplate('_partial/pagination.php', $pagingArr, false); ?>
+    <?php } else { ?>
+    </div>
+    <?php
+    $arr['recordDisplayCount'] = $recordCount;
+    echo FatUtility::createHiddenFormFromData($arr, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
+    $message = Labels::getLabel('LBL_No_Records_Found', $siteLangId);
+    $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message)); ?>
 <?php }
-        // } 
+// } 
 ?>
 </div>

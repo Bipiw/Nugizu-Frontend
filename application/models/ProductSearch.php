@@ -104,19 +104,41 @@ class ProductSearch extends SearchBase
         }
         $this->joinShops(0, true, true, $shopId, true);
 
-        $countryId = 0;
-        if (isset($criteria['country_id']) && 0 < $criteria['country_id']) {
-            $countryId = FatUtility::int($criteria['country_id']);
+        $joinShopCountry = true;
+        if (isset($criteria['doNotJoinShopCountry']) && true == $criteria['doNotJoinShopCountry']) {
+            $joinShopCountry = false;
         }
-        $this->joinShopCountry(0, true, $countryId);
 
-        $stateId = 0;
-        if (isset($criteria['state_id']) && 0 < $criteria['state_id']) {
-            $stateId = FatUtility::int($criteria['state_id']);
+        if ($joinShopCountry) {
+            $countryId = 0;
+            if (isset($criteria['country_id']) && 0 < $criteria['country_id']) {
+                $countryId = FatUtility::int($criteria['country_id']);
+            }
+            $this->joinShopCountry(0, true, $countryId);
         }
-        $this->joinShopState(0, true, $stateId);
+
+        $joinShopState = true;
+        if (isset($criteria['doNotJoinShopState']) && true == $criteria['doNotJoinShopState']) {
+            $joinShopState = false;
+        }
+
+        if ($joinShopState) {
+            $stateId = 0;
+            if (isset($criteria['state_id']) && 0 < $criteria['state_id']) {
+                $stateId = FatUtility::int($criteria['state_id']);
+            }
+            $this->joinShopState(0, true, $stateId);
+        }
         $this->joinBrands(0, true, true, true, $criteria);
-        $this->joinShippingPackages();
+
+        $joinShippingPkg = true;
+        if (isset($criteria['doNotJoinShippingPkg']) && true == $criteria['doNotJoinShippingPkg']) {
+            $joinShippingPkg = false;
+        }
+
+        if ($joinShippingPkg) {
+            $this->joinShippingPackages();
+        }
     }
 
     public function setBatchProductsCriteria($splPriceForDate = '')
@@ -267,8 +289,8 @@ class ProductSearch extends SearchBase
         /* $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'tu.user_id = sprods.selprod_user_id AND tu.user_is_supplier = ' . applicationConstants::YES, 'tu');
         $srch->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'tuc.credential_user_id = tu.user_id and tuc.credential_active = ' . applicationConstants::ACTIVE . ' and tuc.credential_verified = ' . applicationConstants::YES, 'tuc'); */
         $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'ts.shop_user_id = sprods.selprod_user_id and ts.shop_user_valid = 1 and ts.shop_active = ' . applicationConstants::YES . ' AND ts.shop_supplier_display_status = ' . applicationConstants::YES . $shopCondition, 'ts');
-        $srch->joinTable(Countries::DB_TBL, 'INNER JOIN', 'tcn.country_id = ts.shop_country_id and tcn.country_active = ' . applicationConstants::YES, 'tcn');
-        $srch->joinTable(States::DB_TBL, 'INNER JOIN', 'tst.state_id = ts.shop_state_id and tst.state_active = ' . applicationConstants::YES, 'tst');
+        // $srch->joinTable(Countries::DB_TBL, 'INNER JOIN', 'tcn.country_id = ts.shop_country_id and tcn.country_active = ' . applicationConstants::YES, 'tcn');
+        //$srch->joinTable(States::DB_TBL, 'INNER JOIN', 'tst.state_id = ts.shop_state_id and tst.state_active = ' . applicationConstants::YES, 'tst');
 
         if (FatApp::getConfig("CONF_PRODUCT_BRAND_MANDATORY", FatUtility::VAR_INT, 1)) {
             $srch->joinTable(Brand::DB_TBL, 'INNER JOIN', 'tb.brand_id = tp.product_brand_id and tb.brand_active = ' . applicationConstants::YES . ' and tb.brand_deleted = ' . applicationConstants::NO, 'tb');
@@ -378,6 +400,11 @@ class ProductSearch extends SearchBase
             $joinSpecialPrice = false;
         }
 
+        $excludeProdForRfqOnly = false;
+        if (array_key_exists('excludeProdForRfqOnly', $criteria) && $criteria['excludeProdForRfqOnly'] == true) {
+            $excludeProdForRfqOnly = true;
+        }
+
         if ($joinSpecialPrice == true) {
             $now = FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d');
             if ('' == $splPriceForDate) {
@@ -408,6 +435,10 @@ class ProductSearch extends SearchBase
             );
 
             $srch->addCondition('s.splprice_selprod_id', 'IS', 'mysql_func_NULL', 'AND', true);
+            if ($excludeProdForRfqOnly) {
+                $srch->addCondition('selprod_cart_type', '!=', SellerProduct::CART_TYPE_RFQ_ONLY, 'AND', true);
+                $srch->addCondition('selprod_hide_price', '!=', applicationConstants::YES, 'AND', true);
+            }
             if ($isProductActive == true) {
                 $srch->addCondition('selprod_active', '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
             }
@@ -417,7 +448,8 @@ class ProductSearch extends SearchBase
             }
 
             $fields1 = array(
-                'sprods.*', 'm.*',
+                'sprods.*',
+                'm.*',
                 'if(m.splprice_selprod_id IS NULL,0,1) AS special_price_found',
                 'COALESCE(m.splprice_price, selprod_price) AS theprice'
             );
@@ -450,6 +482,11 @@ class ProductSearch extends SearchBase
 
             if (isset($criteria['prodIds']) && 0 < count($criteria['prodIds'])) {
                 $joinCondition = ' and sprods.selprod_product_id IN (' . implode(",", $criteria['prodIds']) . ')';
+            }
+
+            if ($excludeProdForRfqOnly) {
+                $this->addCondition('sprods.selprod_cart_type', '!=', SellerProduct::CART_TYPE_RFQ_ONLY, 'AND', true);
+                $this->addCondition('sprods.selprod_hide_price', '!=', applicationConstants::YES, 'AND', true);
             }
 
             $this->joinTable(SellerProduct::DB_TBL, 'INNER JOIN', 'p.product_id = sprods.selprod_product_id ' . $joinCondition . ' and selprod_active = ' . applicationConstants::ACTIVE . ' and selprod_deleted = ' . applicationConstants::NO, 'sprods');
@@ -559,7 +596,7 @@ class ProductSearch extends SearchBase
             $shopCondition .= ' and shop.shop_id = ' . $shopId;
         }
 
-        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+        if ($isActive && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
             $shopCondition .= ' and shop_has_valid_subscription = ' . applicationConstants::YES;
         }
 
@@ -573,10 +610,14 @@ class ProductSearch extends SearchBase
                         $shopSearch->doNotCalculateRecords();
                         $shopSearch->doNotLimitRecords();
                         $shopSearch->addCondition('shop.shop_supplier_display_status', '=', 'mysql_func_' . applicationConstants::ON, 'AND', true);
-                        $shopSearch->addCondition(Shop::tblFld('active'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
-                        $shopSearch->addCondition(Shop::tblFld('user_valid'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                        $shopSearch->addCondition('shop.' . Shop::tblFld('active'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                        $shopSearch->addCondition('shop.' . Shop::tblFld('user_valid'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
                         $shopSearch->addFld('*');
-                        $shopSearch->addFld('( 6371 * acos( cos( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * cos( radians( shop.`shop_lat` ) ) * cos( radians( shop.`shop_lng` ) - radians(' . $this->geoAddress['ykGeoLng'] . ') ) + sin( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * sin( radians( shop.`shop_lat` ) ) ) ) AS distance');
+                        if ($isActive && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                            $shopSearch->addCondition('shop' . Shop::tblFld('has_valid_subscription'), '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+                        }
+                        /*  $shopSearch->addFld('( 6371 * acos( cos( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * cos( radians( shop.`shop_lat` ) ) * cos( radians( shop.`shop_lng` ) - radians(' . $this->geoAddress['ykGeoLng'] . ') ) + sin( radians(' . $this->geoAddress['ykGeoLat'] . ') ) * sin( radians( shop.`shop_lat` ) ) ) ) AS distance'); */
+                        $shopSearch->addFld('(ST_Distance_Sphere(point(' . $this->geoAddress['ykGeoLng'] . ', ' . $this->geoAddress['ykGeoLat'] . '), point(shop.`shop_lng`, shop.`shop_lat`)) / 1000) AS distance');
                         $shopSearch->addHaving('distance', '<=', FatApp::getConfig('CONF_RADIUS_DISTANCE_IN_MILES', FatUtility::VAR_INT, 10));
                         if (false == $this->locationBasedInnerJoin) {
                             $shopSubQuery = $shopSearch->getQuery();
@@ -586,6 +627,9 @@ class ProductSearch extends SearchBase
                             $shopSearch->addCondition('sshop.shop_supplier_display_status', '=', 'mysql_func_' . applicationConstants::ON, 'AND', true);
                             $shopSearch->addCondition('sshop.' . Shop::tblFld('active'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
                             $shopSearch->addCondition('sshop.' . Shop::tblFld('user_valid'), '=', 'mysql_func_' . applicationConstants::ACTIVE, 'AND', true);
+                            if ($isActive && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                                $shopSearch->addCondition('sshop.' . Shop::tblFld('has_valid_subscription'), '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+                            }
                             $shopSearch->addMultipleFields(array('sshop.*', 'shop.distance'));
                             $shopSearch->joinTable('(' . $shopSubQuery . ')', 'LEFT OUTER JOIN', 'shop.shop_id = sshop.shop_id', 'shop');
                         }
@@ -885,7 +929,7 @@ class ProductSearch extends SearchBase
         if (!empty($category) && true == $joinWithRelationTableInstead) {
             $this->joinTable(ProductCategory::DB_TBL_PROD_CAT_RELATIONS, 'INNER JOIN', 'pcr.pcr_prodcat_id = c.prodcat_id', 'pcr');
         }
-        
+
         $categoryArr = [];
         if (is_numeric($category)) {
             $category_id = FatUtility::int($category);
@@ -948,7 +992,7 @@ class ProductSearch extends SearchBase
 
         $keywordLength = mb_strlen($keyword);
         $cnd = $obj->addCondition('product_isbn', 'LIKE', '%' . $keyword . '%');
-        /* $cnd->attachCondition('product_upc', 'LIKE', '%' . $keyword . '%'); */
+        $cnd->attachCondition('selprod_title', 'LIKE', '%' . $keyword . '%');
 
         $arr = explode(' ', $keyword);
         $arr_keywords = array();
@@ -960,24 +1004,70 @@ class ProductSearch extends SearchBase
             $arr_keywords[] = $value;
         }
 
-        if (count($arr_keywords) > 0) {
+        $totalKeywordCount = count($arr_keywords);
+        $keywordRelevancyFldCond = '';
+        if ($totalKeywordCount > 0) {
             if ($keywordLength <= 80) {
+                $loopCount = 1;
                 foreach ($arr_keywords as $value) {
                     $cnd->attachCondition('product_tags_string', 'LIKE', '%' . $value . '%');
                     $cnd->attachCondition('selprod_title', 'LIKE', '%' . $value . '%');
                     /*  $cnd->attachCondition('product_name', 'LIKE', '%' . $value . '%'); */
                     $cnd->attachCondition('brand_name', 'LIKE', '%' . $value . '%');
                     $cnd->attachCondition('prodcat_name', 'LIKE', '%' . $value . '%');
+
+                    if ($useRelevancy === true && $loopCount <= 2) {
+                        $strvalue = FatApp::getDb()->quoteVariable('%' . $value . '%');
+                        /* $obj->addFld(
+                            "IF(selprod_title LIKE $strvalue, " . 4 - $loopCount . ", 0)
+                            + IF(product_tags_string LIKE $strvalue, " . 4 - $loopCount . ", 0)
+                        AS keyword_relevancy"
+                        ); */
+                        if (!empty($keywordRelevancyFldCond)) {
+                            $keywordRelevancyFldCond .= " + ";
+                        }
+                        $keywordRelevancyFldCond .= "IF(selprod_title LIKE $strvalue, " . 4 - $loopCount . ", 0)
+                            + IF(product_tags_string LIKE $strvalue, " . 4 - $loopCount . ", 0)";
+                    }
+                    $loopCount++;
                 }
             }
             $strKeyword = FatApp::getDb()->quoteVariable('%' . $keyword . '%');
             if ($useRelevancy === true) {
-                $obj->addFld(
+                /* $obj->addFld(
                     "IF(product_isbn LIKE $strKeyword, 15, 0)
-                + IF(selprod_title LIKE $strKeyword, 4, 0)                
-                + IF(product_tags_string LIKE $strKeyword, 4, 0)
+                + IF(selprod_title LIKE $strKeyword, 5, 0)                
+                + IF(product_tags_string LIKE $strKeyword, 5, 0)
                 AS keyword_relevancy"
-                );
+                ); */
+                if (!empty($keywordRelevancyFldCond)) {
+                    $keywordRelevancyFldCond .= " + ";
+                }
+                $keywordRelevancyFldCond .= "IF(product_isbn LIKE $strKeyword, 15, 0)
+                + IF(selprod_title LIKE $strKeyword, 5, 0)                
+                + IF(product_tags_string LIKE $strKeyword, 5, 0)";
+
+                if ($totalKeywordCount > 1) {
+                    $cond = '';
+                    foreach ($arr_keywords as $value) {
+                        $strvalue = FatApp::getDb()->quoteVariable('%' . $value . '%');
+                        if (!empty($cond)) {
+                            $cond .= ' and ';
+                        }
+                        $cond .= 'selprod_title LIKE' . $strvalue;
+                    }
+
+                    if (!empty($cond)) {
+                        /* $obj->addFld("IF($cond, 4, 0) AS keyword_relevancy"); */
+                        if (!empty($keywordRelevancyFldCond)) {
+                            $keywordRelevancyFldCond .= " + ";
+                        }
+                        $keywordRelevancyFldCond .= "IF($cond, 4, 0)";
+                    }
+                }
+                if (!empty($keywordRelevancyFldCond)) {
+                    $obj->addFld("$keywordRelevancyFldCond AS keyword_relevancy");
+                }
             } else {
                 $obj->addFld('0 AS keyword_relevancy');
             }

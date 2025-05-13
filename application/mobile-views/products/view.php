@@ -97,8 +97,28 @@ if (1 == $page) {
 
     $product['selprod_return_policies'] = !empty($product['selprod_return_policies']) ? $product['selprod_return_policies'] : (object) array();
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
-    $product['product_description'] = html_entity_decode($product['product_description'], ENT_QUOTES, 'utf-8');
+    $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
+
+    $product['product_cart_btn'] = 0;
+    $fromDate = strtotime($product['selprod_available_from']);
+    $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
+
+    if (
+        $fromDate <= $currentDate &&
+        false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
+        (
+            SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+        )
+    ) {
+        $product['product_cart_btn'] = 1;
+    }
+    $product['product_rfq_btn'] = 0;
+    if (
+        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+    ) {
+        $product['product_rfq_btn'] = 1;
+    }
 
     if (!empty($product['moreSellersArr']) && 0 < count($product['moreSellersArr'])) {
 
@@ -137,11 +157,19 @@ if (1 == $page) {
         }
         unset($product['moreSellersArr']);
     }
-
+    
     $product['codEnabled'] = (true === $codEnabled ? 1 : 0);
     $product['isOutOfMinOrderQty'] = $isOutOfMinOrderQty;
     $product['shippingDetails'] = empty($shippingDetails) ? (object) array() : $shippingDetails;
     $product['socialShareContent'] = empty($socialShareContent) ? (object) array() : $socialShareContent;
+
+    $defaultImage = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array(0, ImageDimension::VIEW_MEDIUM, 0)), CONF_IMG_CACHE_TIME, '.jpg');
+    $firstImage = current($productImagesArr);
+    if (isset($firstImage['product_image_url']) && !empty($firstImage['product_image_url'])) {
+        $defaultImage = $firstImage['product_image_url'];
+    }
+
+    $product['productDefaultImage'] = $defaultImage;
 
     $previewLinks = $product['preview_links'] ?? [];
     $previewAttachments = $product['preview_attachments'] ?? [];

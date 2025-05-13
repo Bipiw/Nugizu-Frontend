@@ -18,8 +18,18 @@ class DashboardBaseController extends FatController
         $this->action = $action;
 
         if ('updateUserCookies' != $action && FatApp::getConfig("CONF_MAINTENANCE", FatUtility::VAR_INT, 0) && (get_class($this) != "MaintenanceController") && (get_class($this) != ' Home' && $action != 'setLanguage')) {
-            if (true === MOBILE_APP_API_CALL || FatUtility::isAjaxCall()) {
-                FatUtility::dieJsonError(Labels::getLabel('ERR_SITE_UNDER_MAINTENANCE', CommonHelper::getLangId()));
+            $msg = Labels::getLabel('ERR_SITE_UNDER_MAINTENANCE', CommonHelper::getLangId());
+            if (true === MOBILE_APP_API_CALL) {
+                $data =  [
+                    'status' => '-2',
+                    'responseCode' => LibHelper::RC_OK,
+                    'msg' => $msg
+                ];
+                CommonHelper::jsonEncodeUnicode($data, true);
+            }
+
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError($msg);
             }
             FatApp::redirectUser(UrlHelper::generateUrl('maintenance', '', [], CONF_WEBROOT_FRONTEND));
         }
@@ -56,9 +66,8 @@ class DashboardBaseController extends FatController
         $this->str_setup_successful = $arr['str_setup_successful'];
 
         $this->app_user['temp_user_id'] = 0;
-        if (true === MOBILE_APP_API_CALL) {
-            $this->setApiVariables();
-        }
+
+        $this->setApiVariables();
 
         if (0 < FatApp::getPostedData('appUser', FatUtility::VAR_INT, 0)) {
             CommonHelper::setAppUser();
@@ -132,7 +141,6 @@ class DashboardBaseController extends FatController
                     'lengthOf' => Labels::getLabel('VLBL_Length_of', $this->siteLangId),
                     'valueOf' => Labels::getLabel('VLBL_Value_of', $this->siteLangId),
                     'mustBeBetween' => Labels::getLabel('VLBL_must_be_between', $this->siteLangId),
-                    'mustBeBetween' => Labels::getLabel('VLBL_must_be_between', $this->siteLangId),
                     'and' => Labels::getLabel('VLBL_and', $this->siteLangId),
                     'pleaseSelect' => Labels::getLabel('VLBL_Please_select', $this->siteLangId),
                     'to' => Labels::getLabel('VLBL_to', $this->siteLangId),
@@ -191,7 +199,6 @@ class DashboardBaseController extends FatController
                     'close' => Labels::getLabel('LBL_CLOSE', $this->siteLangId),
                     'copiedText' => Labels::getLabel('LBL_COPIED_TEXT', $this->siteLangId),
                     'areYouSure' => Labels::getLabel('LBL_ARE_YOU_SURE?', $this->siteLangId),
-                    'copied' => Labels::getLabel('LBL_COPIED', $this->siteLangId),
                     'notANumber' => Labels::getLabel('LBL_NOT_A_NUMBER', $this->siteLangId),
                     'off' => Labels::getLabel('LBL_OFF', $this->siteLangId),
                     'controllerNameRequired' => Labels::getLabel('MSG_CONTROLLER_NAME_MUST_BE_DECLARED', $this->siteLangId),
@@ -199,6 +206,10 @@ class DashboardBaseController extends FatController
                     'maxLengthValidator' => CommonHelper::replaceStringData(Labels::getLabel('FRM_USED_{charsTyped}_of_{charsTotal}_CHAR', $this->siteLangId), ["{charsTyped}" => "%charsTyped%", "{charsTotal}" => "%charsTotal%"]), /* Used By Maxlength bootstrap validator. */
                     'fieldNotFound' => Labels::getLabel('LBL_{field}_NOT_FOUND', $this->siteLangId),
                     'savePrefilledValues' => Labels::getLabel('LBL_SAVE_PREFILLED_VALUES_FIRST.', $this->siteLangId),
+                    'total' => Labels::getLabel('LBL_TOTAL', $this->siteLangId),
+                    'confirmDeleteAddress' => Labels::getLabel('LBL_ARE_YOU_SURE?_IT_CAN_AFFECT_YOUR_RFQ_ORDERS_IF_LINKED.', $this->siteLangId),
+                    'subscriptionRenew' => Labels::getLabel('LBL_ARE_YOU_SURE?_PLEASE_MAINTAIN_WALLET_BALANCE_TO_RENEW.', $this->siteLangId),
+                    'remove' => Labels::getLabel('LBL_REMOVE', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);
@@ -239,6 +250,22 @@ class DashboardBaseController extends FatController
 
     private function setApiVariables()
     {
+        if (false === MOBILE_APP_API_CALL) {
+            return;
+        }
+
+        if (
+            isset($_SERVER['HTTP_X_APP_SESSION_ID']) &&
+            !empty($_SERVER['HTTP_X_APP_SESSION_ID']) &&
+            (session_status() !== PHP_SESSION_ACTIVE ||
+                $_SERVER['HTTP_X_APP_SESSION_ID'] != session_id()
+            )
+        ) {
+            session_destroy();
+            session_id($_SERVER['HTTP_X_APP_SESSION_ID']);
+            session_start();
+        }
+
         $this->db = FatApp::getDb();
         $post = FatApp::getPostedData();
 
@@ -422,7 +449,7 @@ class DashboardBaseController extends FatController
             $userName = 'login@dummyid.com';
             $pass = 'kanwar@123';
         }
-        $fld = $frm->addRequiredField(Labels::getLabel('FRM_USERNAME_OR_EMAIL', $siteLangId), 'username', $userName, array('placeholder' => Labels::getLabel('FRM_USERNAME_OR_EMAIL', $siteLangId), 'data-alt-placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $siteLangId)));
+        $fld = $frm->addRequiredField(Labels::getLabel('FRM_USERNAME', $siteLangId), 'username', $userName, array('placeholder' => Labels::getLabel('FRM_USERNAME', $siteLangId), 'data-alt-placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $siteLangId)));
         $pwd = $frm->addPasswordField(Labels::getLabel('FRM_PASSWORD', $siteLangId), 'password', $pass, array('placeholder' => Labels::getLabel('FRM_PASSWORD', $siteLangId)));
         $pwd->requirements()->setRequired();
 
@@ -507,8 +534,9 @@ class DashboardBaseController extends FatController
         $siteLangId = FatUtility::int($siteLangId);
         $frm = new Form('frmAddress');
         $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $siteLangId), 'lang_id', Language::getAllNames(), $siteLangId, array(), '');
-        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LABEL', $siteLangId), 'addr_title');
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_TITLE', $siteLangId), 'addr_title');
         $fld->requirement->setRequired(true);
+        $fld->setFieldTagAttribute('maxlength', Address::ADDRESS_TITLE_LENGTH);
         $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_E.g:_My_Office_Address', $siteLangId));
         $frm->addRequiredField(Labels::getLabel('FRM_NAME', $siteLangId), 'addr_name');
         $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $siteLangId), 'addr_address1');
@@ -852,12 +880,26 @@ class DashboardBaseController extends FatController
 
     private function checkTempTokenLogin()
     {
-        if (!in_array($this->_controllerName, ['BuyerController', 'StripeConnectPayController'])) {
+        if (!in_array($this->_controllerName, ['BuyerController', 'StripeConnectPayController', 'RequestForQuotesController', 'RfqOffersController'])) {
             return;
         }
 
-        if (in_array($this->_controllerName, ['BuyerController']) && !in_array($this->_actionName, ['downloadDigitalFile', 'downloadDigitalFiles', 'downloadAttachedFileForReturn'])) {
-            return;
+        switch ($this->_controllerName) {
+            case 'BuyerController':
+                if (!in_array($this->_actionName, ['downloadDigitalFile', 'downloadDigitalFiles', 'downloadAttachedFileForReturn'])) {
+                    return;
+                }
+                break;
+            case 'RequestForQuotesController':
+                if (!in_array($this->_actionName, ['downloadFile', 'downloadRfqCopy'])) {
+                    return;
+                }
+                break;
+            case 'RfqOffersController':
+                if (!in_array($this->_actionName, ['downloadAttachmentFile'])) {
+                    return;
+                }
+                break;
         }
 
         $get = FatApp::getQueryStringData();

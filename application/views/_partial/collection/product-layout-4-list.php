@@ -5,16 +5,18 @@
                 <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
             </div>
         <?php  } ?>
-        <?php
-        if (!empty($selProdRibbons)) {
-            foreach ($selProdRibbons as $ribbRow) {
-                $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-            }
-        } ?>
+        <div class="badges-wrap">
+            <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
+            if (!empty($selProdRibbons)) {
+                foreach ($selProdRibbons as $ribbRow) {
+                    $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
+                }
+            } ?>
+        </div>
         <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
             <div class="not-available">
                 <svg class="svg">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#linkedinfo">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#linkedinfo">
                     </use>
                 </svg>
                 <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
@@ -23,7 +25,7 @@
 
         <?php $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']); ?>
         <div class="products-img">
-            <a title="<?php echo $product['selprod_title']; ?>" href="<?php echo !isset($product['promotion_id']) ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id'])) : UrlHelper::generateUrl('Products', 'track', array($product['promotion_record_id'])); ?>">
+            <a href="<?php echo !isset($product['promotion_id']) ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id'])) : UrlHelper::generateUrl('Products', 'track', array($product['promotion_record_id'])); ?>" aria-label="<?php echo $product['selprod_title']; ?>">
                 <?php
                 $pictureAttr = [
                     'webpImageUrl' => [
@@ -38,6 +40,7 @@
                     ],
                     'ratio' => '1:1',
                     'alt' => $product['prodcat_name'],
+                    'title' => $product['selprod_title'],
                     'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], (isset($prodImgSize) && isset($i) && ($i == 1)) ? $prodImgSize : ImageDimension::VIEW_CLAYOUT1, $product['selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
                     'siteLangId' => $siteLangId,
                 ];
@@ -47,12 +50,9 @@
         </div>
     </div>
     <?php $selprod_condition = true;  ?>
-    <div class="products-foot">
-        <div class="products-price">
-            <span class="products-price-new"><?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?></span>
-            <?php if ($product['selprod_price'] > $product['theprice']) { ?>
-                <del class="products-price-old"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?></del>
-            <?php } ?>
+    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
+        <div class="products-foot">
+            <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>
         </div>
-    </div>
+    <?php } ?>
 </div>

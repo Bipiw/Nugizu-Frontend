@@ -4,6 +4,7 @@ $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php'); ?>
 
 <div class="offcanvas offcanvas-start categories-menu categoriesJs" tabindex="-1" aria-labelledby="categories-menuLabel"
     id="categories-menu">
+
     <ul class="grouping grouping-level">
         <li class="skeleton grouping-item"></li>
         <li class="skeleton grouping-item"></li>
@@ -15,6 +16,7 @@ $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php'); ?>
         <li class="skeleton grouping-item"></li>
         <li class="skeleton grouping-item"></li>
     </ul>
+
 </div>
 
 <?php if (!in_array($controllerName, ['Cart', 'Checkout'])) { ?>
@@ -68,7 +70,7 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                             <button onclick="loadGeoLocation()" class="btn btn-brand btn-block btn-detect">
 
                                 <svg class="svg" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg#gps">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#gps">
                                     </use>
                                 </svg>
 

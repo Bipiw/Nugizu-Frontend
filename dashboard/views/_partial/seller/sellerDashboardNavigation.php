@@ -18,7 +18,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-shop" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#manage-shop">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#manage-shop">
                         </use>
                     </svg>
                 </span>
@@ -105,7 +105,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-shipping" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#shipping-profile">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#shipping-profile">
                         </use>
                     </svg>
                 </span>
@@ -141,13 +141,15 @@ $plugin = new Plugin();
     if (
         $userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true) ||
         $userPrivilege->canViewCancellationRequests(UserAuthentication::getLoggedUserId(), true) ||
-        $userPrivilege->canViewReturnRequests(UserAuthentication::getLoggedUserId(), true)
+        $userPrivilege->canViewReturnRequests(UserAuthentication::getLoggedUserId(), true) ||
+        $userPrivilege->canViewRequestForQuote(UserAuthentication::getLoggedUserId(), true)
+
     ) { ?>
         <li class="dashboard-menu-item dropdownJs">
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-sales" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#order-sales">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#order-sales">
                         </use>
                     </svg>
                 </span>
@@ -179,9 +181,22 @@ $plugin = new Plugin();
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'orderreturnrequests' || $action == 'vieworderreturnrequest')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Order_Return_Requests', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'orderReturnRequests'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_Order_Return_Requests", $siteLangId); ?></span></a>
-
                     </li>
+                <?php } ?>
 
+                <?php if ($userPrivilege->canViewRequestForQuote(UserAuthentication::getLoggedUserId(), true) && 0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
+                    <li class="menu-sub-item navItemJs">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && ($controller == 'sellerrequestforquotes' || $controller == 'sellerrfqoffers') && ($action == 'index' || $action == 'listing') && $action != 'global') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('NAV_REQUEST_FOR_QUOTES', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('SellerRequestForQuotes'); ?>">
+                            <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_REQUEST_FOR_QUOTES", $siteLangId); ?></span>
+                        </a>
+                    </li>
+                    <?php if (0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
+                        <li class="menu-sub-item navItemJs">
+                            <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && (($controller == 'sellerrequestforquotes' || $controller == 'sellerrfqoffers') && ($action == 'global' || $action == 'globallisting'))) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('NAV_GLOBAL_REQUEST_FOR_QUOTES', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('SellerRequestForQuotes', 'global'); ?>">
+                                <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_GLOBAL_REQUEST_FOR_QUOTES", $siteLangId); ?></span>
+                            </a>
+                        </li>
+                    <?php } ?>
                 <?php } ?>
             </ul>
         </li>
@@ -199,7 +214,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-promotions" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#my-promotions">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#my-promotions">
                         </use>
                     </svg>
                 </span>
@@ -275,7 +290,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-channel" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#manage-shop">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#manage-shop">
                         </use>
                     </svg>
                 </span>
@@ -315,7 +330,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-seo" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#URL-rewriting">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#URL-rewriting">
                         </use>
                     </svg>
                 </span>
@@ -350,7 +365,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-subscription" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#subscription-packages">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#subscription-packages">
                         </use>
                     </svg>
                 </span>
@@ -390,7 +405,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-sales-report" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#products-inventory">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#products-inventory">
                         </use>
                     </svg>
                 </span>
@@ -424,7 +439,7 @@ $plugin = new Plugin();
                 <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-financial-report" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                     <span class="dashboard-menu-icon">
                         <svg class="svg" width="18" height="18">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#product-profit">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-profit">
                             </use>
                         </svg>
                     </span>
@@ -458,7 +473,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-inventory-report" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#product-performance-report">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-performance-report">
                         </use>
                     </svg>
                 </span>
@@ -498,7 +513,7 @@ $plugin = new Plugin();
         <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-profile" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#my-account">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#my-account">
                     </use>
                 </svg>
             </span>
@@ -574,7 +589,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-plugins" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#plugin-data-migration">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plugin-data-migration">
                         </use>
                     </svg>
                 </span>
@@ -607,7 +622,7 @@ $plugin = new Plugin();
             <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?>data-bs-toggle="collapse" data-bs-target="#nav-import-export" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
                 <span class="dashboard-menu-icon">
                     <svg class="svg" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg#import-export">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#import-export">
                         </use>
                     </svg>
                 </span>

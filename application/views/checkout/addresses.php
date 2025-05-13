@@ -38,20 +38,20 @@
                                             </h5>
                                             <p>
                                                 <?php echo $address['addr_address1']; ?>
-                                                <?php if (strlen($address['addr_address2']) > 0) {
+                                                <?php if (strlen((string)$address['addr_address2']) > 0) {
                                                     echo ", " . $address['addr_address2']; ?>
                                                 <?php } ?>
                                             </p>
                                             <p>
                                                 <?php echo $address['addr_city'] . ", " . $address['state_name'] . ", " . $address['country_name'] . ", " . $address['addr_zip']; ?>
                                             </p>
-                                            <?php if (strlen($address['addr_phone']) > 0) {
+                                            <?php if (strlen((string)$address['addr_phone']) > 0) {
                                                 $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
                                             ?>
                                                 <ul class="phone-list">
                                                     <li class="phone-list-item phone-txt">
                                                         <svg class="svg" width="20" height="20">
-                                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#mobile-alt">
+                                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                                             </use>
                                                         </svg>
                                                         <span class="default-ltr"><?php echo $addrPhone; ?></span>

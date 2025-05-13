@@ -35,14 +35,13 @@ class FilterHelper extends FatUtility
         // $prodSrchObj->joinSellers();
         $prodSrchObj->setGeoAddress();
         $prodSrchObj->joinShops($langId, true, true, 0, true);
-        $prodSrchObj->joinShopCountry();
-        $prodSrchObj->joinShopState();
+        /* $prodSrchObj->joinShopCountry();
+        $prodSrchObj->joinShopState(); */
         $prodSrchObj->joinBrands($langId);
         $prodSrchObj->joinProductToCategory($langId);
-        $prodSrchObj->joinSellerSubscription(0, false, true);
-        $prodSrchObj->addSubscriptionValidCondition();
         $prodSrchObj->validateAndJoinDeliveryLocation();
         $prodSrchObj->joinProductToTax();
+        $prodSrchObj->addCondition('selprod_code', 'IS NOT', 'mysql_func_null', 'and', true);
 
         if (array_key_exists('category', $post)) {
             $joinWithRelationTableInstead = $headerFormParamsAssocArr['joinWithRelationTableInstead'] ?? false;
@@ -229,6 +228,11 @@ class FilterHelper extends FatUtility
         }
 
         unset($post['doNotJoinSpecialPrice']);
+
+        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $post['excludeProdForRfqOnly'] = true;
+        }
+
         $priceSrch = static::getSearchObj($langIdForKeywordSeach, $post);
         $priceSrch->doNotLimitRecords();
         $priceSrch->doNotCalculateRecords();

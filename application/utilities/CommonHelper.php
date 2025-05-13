@@ -316,14 +316,28 @@ class CommonHelper extends FatUtility
         if (!$sortKeys) {
             return $tempArr;
         }
+
+        // Custom sorting to maintain the order of the input array
+        $sortedTempArr = array();
         foreach ($tempArr as $key => $val) {
             $codeArr = explode($separater, $key);
-            sort($codeArr);
+            // Sort the codeArr based on the order of the input array
+            usort($codeArr, function ($a, $b) use ($arr, $useKey) {
+                $aIndex = $bIndex = -1;
+                foreach ($arr as $index => $item) {
+                    if (array_key_exists($a, $item[$useKey])) {
+                        $aIndex = $index;
+                    }
+                    if (array_key_exists($b, $item[$useKey])) {
+                        $bIndex = $index;
+                    }
+                }
+                return $aIndex - $bIndex;
+            });
             $selProdCode = implode($separater, $codeArr);
-            unset($tempArr[$key]);
-            $tempArr[$selProdCode] = $val;
+            $sortedTempArr[$selProdCode] = $val;
         }
-        return $tempArr;
+        return $sortedTempArr;
     }
 
     public static function rewardPointDiscount($orderNetAmount, $rewardPoints)
@@ -1359,7 +1373,7 @@ class CommonHelper extends FatUtility
                 $weight = $val * 453.592;
                 break;
 
-                /* case 'OU':
+            /* case 'OU':
             case 'OUNCE':
                 $weight = $val * 28.3495;
             break; */
@@ -1610,7 +1624,8 @@ class CommonHelper extends FatUtility
 
     public static function createSlug($string)
     {
-        return preg_replace('/[^A-Za-z0-9-\/]+/', '-', ltrim($string, '/'));
+        return self::seoUrl($string);
+        //return preg_replace('/[^A-Za-z0-9-\/]+/', '-', ltrim($string, '/'));
     }
 
     public static function getProdRatingInPercentage($rating, $total, $circleView)
@@ -1926,7 +1941,7 @@ class CommonHelper extends FatUtility
     }
 
     public static function demoUrl($includeDevDemo = false)
-    {     
+    {
         if (true == $includeDevDemo) {
             if (strpos($_SERVER['SERVER_NAME'], 'demo.yo-kart.com') !== false || strpos($_SERVER['SERVER_NAME'], 'demo.yokart.4livedemo.com') !== false) {
                 return true;
@@ -1949,6 +1964,7 @@ class CommonHelper extends FatUtility
 
     public static function cleanArray($obj)
     {
+        ini_set('memory_limit', '100M');
         $orig_obj = $obj;
 
         // We want to preserve the object name to the array
@@ -2005,8 +2021,10 @@ class CommonHelper extends FatUtility
     public static function replaceStringData($str, $replacements = array(), $stripTags = false)
     {
         foreach ($replacements as $key => $val) {
-            if (is_null($val)) {continue;}
-            
+            if (is_null($val)) {
+                continue;
+            }
+
             if ($stripTags) {
                 $val = strip_tags($val);
             }
@@ -2242,7 +2260,7 @@ class CommonHelper extends FatUtility
     public static function getCopyRight($siteLangId, $backEnd = false, $includeVersion = false)
     {
         if (self::demoUrl()) {
-            $str = 'Copyright &copy; ' . date('Y') . ' <a target="_blank" href="https://yo-kart.com">Yo!Kart</a></a>';
+            $str = 'Copyright &copy; ' . date('Y') . ' <a target="_blank" href="https://yo-kart.com" aria-label="Yo!Kart open in new tab">Yo!Kart</a></a>';
         } else {
             if ((FatApp::getController() == 'HomeController' || true == $backEnd) && false == WHITE_LABELED) {
                 $str = 'Copyright &copy; ' . date('Y') . ' ' . FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId, FatUtility::VAR_STRING, '');
@@ -2265,12 +2283,20 @@ class CommonHelper extends FatUtility
     {
         $str = '';
         if (self::demoUrl()) {
-            $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/">FATbit Technologies</a>';
+            $str = 'Developed by <a target="_blank" href="https://www.fatbit.com/" aria-label="FATbit Technologies Opens in new tab">FATbit Technologies</a>';
         } else {
-            if ((FatApp::getController() == 'HomeController' || true == $backEnd) && false == WHITE_LABELED) {
-                $str = 'Technology Partner: <a href="https://www.fatbit.com/" target="_blank" rel="nofollow">FATbit</a>';
+            if ((FatApp::getController() == 'HomeController' || FatApp::getAction() == 'loginForm' || true == $backEnd) && false == WHITE_LABELED) {
+                $str = 'Technology Partner: <a class="link-underline" href="https://www.fatbit.com/" target="_blank" rel="nofollow" aria-label="FATbit opens in new tab">FATbit</a>';
             }
         }
         return $str;
+    }
+
+    public static function sortArray($data, $key)
+    {
+        usort($data, function ($a, $b) use ($key) {
+            return $a[$key] <=> $b[$key];
+        });
+        return $data;
     }
 }

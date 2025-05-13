@@ -99,10 +99,10 @@ $(document).on('change', '.prefDimensionsJs', function () {
             type: 'POST',
             data: { collection_id, record_id, fIsAjax: 1 }
         });
-        
+
         try {
             response = JSON.parse(response);
-        } catch (e) {}
+        } catch (e) { }
 
         if ('undefined' != response.status && 0 == response.status) {
             fcom.displayErrorMessage(response.msg);
@@ -130,18 +130,22 @@ $(document).on('change', '.prefDimensionsJs', function () {
                 fcom.closeProcessing();
                 fcom.removeLoader();
                 $.ykmodal(t.html, false, "modal-dialog-vertical-md");
-                if (0 < $(".displayMediaOnlyJs:checked").val()) {
+                loadImages(collection_id);
+                /* if (0 < $(".displayMediaOnlyJs:checked").val()) {
                     $('.mediaElementsJs').show();
-                    loadImages(collection_id);
                 } else {
                     $('.mediaElementsJs').hide();
-                }
+                } */
             }
         );
     };
 
-    loadImages = function (recordId, langId = 0) {
-        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'images', [recordId, langId]), '', function (t) {
+    loadImages = function (recordId, langId = 0, screen = 0) {
+        if (0 == screen) {
+            screen = $("select[name='collection_screen']").val();
+            screen = 'undefined' == typeof screen ? 0 : screen;
+        }
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'images', [recordId, langId, screen]), '', function (t) {
             fcom.closeProcessing();
             fcom.removeLoader();
             var uploadedContentEle = $(".dropzoneContainerJs .dropzoneUploadedJs");
@@ -167,9 +171,9 @@ $(document).on('change', '.prefDimensionsJs', function () {
                 fcom.displayErrorMessage(ans.msg);
                 $(obj).prop('checked', false);
                 return false
-            } else {
+            } /* else {
                 (0 < value) ? $('.mediaElementsJs').show() : $('.mediaElementsJs').hide();
-            }
+            } */
         });
     };
 
@@ -284,6 +288,12 @@ $(document).on('change', '.prefDimensionsJs', function () {
         if (1 > screen || 'undefined' == typeof screen) {
             screen = $('.prefDimensionsJs').val();
         }
+
+        var screenVal = $('#slideScreenJs').val();
+        if (screen == 1 && screenVal != 1) {
+            $('#slideScreenJs').val(1);
+        }
+
         fcom.updateWithAjax(fcom.makeUrl(controllerName, 'bannerImages', [collectionId, bannerId, langId, screen]), '', function (t) {
             fcom.closeProcessing();
             fcom.removeLoader();
@@ -374,5 +384,25 @@ $(document).on('change', '.prefDimensionsJs', function () {
                 recordForm(t.recordId, frm.collection_type.value);
             }
         });
+    };
+
+    editLangData = function (recordId, langId, autoFillLangData = 0) {
+        if (false === checkControllerName()) {
+            return false;
+        }
+        fcom.resetEditorInstance();
+        data = "recordId=" + recordId + "&langId=" + langId;
+        var isPopupView = ($.ykmodal.isAdded() && !$.ykmodal.isSideBarView());
+
+        $.ykmodal(fcom.getLoader(), isPopupView);
+        fcom.updateWithAjax(
+            fcom.makeUrl(controllerName, "langForm", [autoFillLangData]),
+            data,
+            function (t) {
+                fcom.closeProcessing();
+                $.ykmodal(t.html, isPopupView, "modal-dialog-vertical-md");
+                fcom.removeLoader();
+            }
+        );
     };
 })();

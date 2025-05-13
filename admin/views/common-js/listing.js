@@ -261,12 +261,41 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         if (false === checkControllerName()) {
             return false;
         }
+        if (!$('#frmExport').validate()) { return; }
         setColumnsData(document.frmRecordSearch);
+        setBatch(document.frmRecordSearch);
         document.frmRecordSearch.action = fcom.makeUrl(controllerName, "search", [
             "export",
         ]);
         document.frmRecordSearch.submit();
     };
+
+    exportForm = function (displayInPopup = false, dialogClass = ''){
+        if (false === checkControllerName()) {
+            return false;
+        }
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, "form"), "", function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, displayInPopup, dialogClass);
+            fcom.removeLoader();
+        });
+    }
+
+    setBatch = function (frm){
+        if ("undefined" == typeof frm) {
+            return;
+        }
+        $('<input>').attr({
+            type: 'hidden',
+            name: 'batch_count',
+            value: $('#batch_count').val()
+        }).appendTo(frm);
+        $('<input>').attr({
+            type: 'hidden',
+            name: 'batch_number',
+            value: $('#batch_number').val()
+        }).appendTo(frm);
+    }
 
     clearSearch = function (loadRowsOnly = false) {
         document.frmRecordSearch.reset();
@@ -430,9 +459,14 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
 
             reloadList();
             if (t.langId > 0) {
-                editLangData(t.recordId, t.langId);
+                let extraLangTabClass = $('.modalDialogJs').hasClass('modal-dialog-vertical-md') ? 'modal-dialog-vertical-md' : '';
+                editLangData(t.recordId, t.langId, 0, extraLangTabClass);
             } else if ("openMediaForm" in t) {
                 mediaForm(t.recordId);
+            } else if("banners" in t){
+                banners(t.recordId);
+            } else if ("recordForm" in t) {
+                recordForm(t.recordId, frm.collection_type.value);
             } else if ('' != callback) {
                 window[callback](t.recordId);
             } else {
@@ -441,6 +475,10 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         });
 
         setTimeout(() => {
+            if (isAjaxRunning) {
+                $(frm).attr('onsubmit', onSubmitFn);
+                $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading').removeAttr('disabled');
+            }
             isAjaxRunning = false;
             $(frm).attr('onsubmit', onSubmitFn);
         }, 5000);
@@ -465,7 +503,8 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
             }
 
             if (t.langId > 0) {
-                editLangData(t.recordId, t.langId);
+                let extraLangTabClass = $('.modalDialogJs').hasClass('modal-dialog-vertical-md') ? 'modal-dialog-vertical-md' : '';
+                editLangData(t.recordId, t.langId, 0 , extraLangTabClass);
             } else if ("openMediaForm" in t) {
                 mediaForm(t.recordId);
             }

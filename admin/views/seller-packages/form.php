@@ -23,5 +23,9 @@ $fld->developerTags['noCaptionTag'] = true;
 
 $fld = $frm->getField('spackage_display_order');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if(0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+    $fld = $frm->getField('spackage_rfq_offers_allowed');
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');

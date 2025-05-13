@@ -12,6 +12,16 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$selProdId)");
     $fld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selProdId), CONF_WEBROOT_FRONTEND) . '</span>';
 }
+
+$fld = $frm->getField('selprod_hide_price');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+}
+
+$fld = $frm->getField('selprod_cart_type');
+if (null != $fld) {
+    $fld->setFieldTagAttribute('class', "cartTypeJs");
+}
 ?>
 <div class="content-wrapper content-space mainJs" <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
     <?php
@@ -29,7 +39,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
             <h2>
                 <a class="btn btn-back" href="<?php echo $prodUrl; ?>">
                     <svg class="svg" width="24" height="24">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#back">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                         </use>
                     </svg>
                 </a>
@@ -49,7 +59,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 $langFld->htmlAfterField = '<div class="input-group-append">
                                                             <a href="javascript:void(0);"  class="btn xxx" onclick="langForm(' . $langId . ',1)" class="btn" title="' . Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
                                                                 <svg class="svg" width="18" height="18">
-                                                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg#icon-translate">
+                                                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-translate">
                                                                     </use>
                                                                 </svg>
                                                             </a>
@@ -106,12 +116,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                             <?php echo $fld->getHtml(); ?>
                                             <div class="input-group-append">
                                                 <button type="button"
-                                                    class="btn btn-input dropdown-toggle warrantyTypeButtonJs"
+                                                    class="btn btn-input btn-outline-gray dropdown-toggle warrantyTypeButtonJs"
                                                     data-bs-toggle="dropdown" data-bs-auto-close="outside"
                                                     aria-haspopup="true" aria-expanded="true">
                                                     <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
                                                 </button>
-                                                <div class="dropdown-menu">
+                                                <div class="dropdown-menu dropdown-menu-end">
                                                     <?php foreach ($warrantTypes as $type => $name) { ?>
                                                         <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
                                                             data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
@@ -180,7 +190,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         <?php
                                         $fld = $frm->getField('use_shop_policy');
                                         if (null != $fld) {
-                                            $fld->setFieldTagAttribute('class', "fieldsVisibility-js");
+                                            $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
                                             HtmlHelper::configureSwitchForCheckbox($fld);
                                             $fld->developerTags['noCaptionTag'] = true;
                                             echo '<div class="col-md-12"><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
@@ -188,6 +198,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_return_age', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cancellation_age', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_cart_type', 6); ?>
+                                        <?php
+                                        $fld = $frm->getField('selprod_hide_price');
+                                        if (null != $fld) {
+                                            echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
+                                        } ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
                                     </div>
                                 </div>
@@ -437,7 +453,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                             onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>);">
                                             <svg class="svg btn-icon-start" width="18" height="18">
                                                 <use
-                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#add">
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                 </use>
                                             </svg>
                                             <span><?php echo Labels::getLabel('BTN_DIGITAL_FILES', $langId); ?></span>
@@ -481,7 +497,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                             onclick="digitalDownloadsForm(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>);">
                                             <svg class="svg btn-icon-start" width="18" height="18">
                                                 <use
-                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg#add">
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                 </use>
                                             </svg>
                                             <span><?php echo Labels::getLabel('BTN_DIGITAL_LINKS', $langId); ?></span>

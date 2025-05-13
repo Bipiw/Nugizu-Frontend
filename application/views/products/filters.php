@@ -9,8 +9,15 @@ if (isset($prodcat_code)) {
         $n = FatUtility::int($n);
     });
 }
+
+if (isset($priceArr) && $priceArr && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
+    if ($filterDefaultMinValue >= $filterDefaultMaxValue) {
+        $filterDefaultMinValue = $filterDefaultMinValue - 1;
+    }
+    if ($priceArr['minPrice'] >= $priceArr['maxPrice']) {
+        $priceArr['minPrice'] = $priceArr['minPrice'] - 1;
+    }
 ?>
-<?php if (isset($priceArr) && $priceArr) { ?>
     <div class="sidebar-widget">
         <div class="sidebar-widget_head" data-bs-toggle="collapse" data-bs-target="#price" aria-expanded="true">
             <?php echo Labels::getLabel('LBL_Price', $siteLangId) . ' (' . (CommonHelper::getCurrencySymbolRight() ? CommonHelper::getCurrencySymbolRight() : CommonHelper::getCurrencySymbolLeft()) . ')'; ?>
@@ -26,7 +33,7 @@ if (isset($prodcat_code)) {
                     <div class="price-input">
                         <div class="price-text-box input-group">
                             <div class="input-group-prepend"><span class="input-group-text"><?php echo $symbol; ?></span></div>
-                            <input class="input-filter form-control" value="<?php echo floor($priceArr['minPrice']); ?>" data-defaultvalue="<?php echo $filterDefaultMinValue; ?>" name="priceFilterMinValue" type="text" id="priceFilterMinValue">
+                            <input class="input-filter form-control" value="<?php echo floor($priceArr['minPrice']); ?>" data-defaultvalue="<?php echo floor($filterDefaultMinValue); ?>" name="priceFilterMinValue" type="text" id="priceFilterMinValue">
 
                         </div>
                     </div>
@@ -34,7 +41,7 @@ if (isset($prodcat_code)) {
                     <div class="price-input">
                         <div class="price-text-box input-group">
                             <div class="input-group-prepend"><span class="input-group-text"><?php echo $symbol; ?></span></div>
-                            <input class="input-filter form-control" value="<?php echo ceil($priceArr['maxPrice']); ?>" data-defaultvalue="<?php echo $filterDefaultMaxValue; ?>" name="priceFilterMaxValue" type="text" id="priceFilterMaxValue">
+                            <input class="input-filter form-control" value="<?php echo ceil($priceArr['maxPrice']); ?>" data-defaultvalue="<?php echo ceil($filterDefaultMaxValue); ?>" name="priceFilterMaxValue" type="text" id="priceFilterMaxValue">
 
                         </div>
                     </div>
@@ -45,8 +52,6 @@ if (isset($prodcat_code)) {
     </div>
 <?php
 } ?>
-
-
 
 <?php if (isset($brandsArr) && count($brandsArr) > 1) {
     $brandsCheckedArr = (isset($brandsCheckedArr) && !empty($brandsCheckedArr)) ? $brandsCheckedArr : array(); ?>

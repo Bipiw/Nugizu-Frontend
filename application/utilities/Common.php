@@ -12,25 +12,15 @@ class Common
         $cartObj->invalidateCheckoutType();
         $siteLangId = CommonHelper::getLangId();
 
-        /*
-        $loggedUserId = 0;
-        if (UserAuthentication::isUserLogged()) {
-            $loggedUserId = UserAuthentication::getLoggedUserId();
-        }       
-
-        $wislistPSrchObj = new UserWishListProductSearch();
-        $wislistPSrchObj->joinWishLists();
-        $wislistPSrchObj->doNotLimitRecords();
-        $wislistPSrchObj->addCondition('uwlist_user_id', '=', $loggedUserId);
-        $wislistPSrchObj->addGroupBy('uwlp_selprod_id');
-        $wislistPSrchObj->addMultipleFields(array('uwlp_uwlist_id'));
-        $rs = $wislistPSrchObj->getResultSet();
-        $totalWishListItems = $wislistPSrchObj->recordCount();
-        */
         if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
             $cartObj->excludeTax();
         }
-        $productsArr = $cartObj->getProducts($siteLangId);
+
+        // $cartObj->excludeOfferCheckoutItems();
+        $rfqOnlyProdCount = $cartObj->countRfqOnlyProducts();
+        $prodCount = $cartObj->countProducts();
+        $cartType = $rfqOnlyProdCount == $prodCount ? SellerProduct::CART_TYPE_CART_ONLY : SellerProduct::CART_TYPE_RFQ_ONLY;
+        $productsArr = $cartObj->getProducts($siteLangId, true, $cartType);
         $cartSummary = $cartObj->getCartFinancialSummary($siteLangId);
 
         $saveForLaterProducts = [];
@@ -41,7 +31,6 @@ class Common
         $template->set('siteLangId', $siteLangId);
         $template->set('products', $productsArr);
         $template->set('cartSummary', $cartSummary);
-        //$template->set('totalWishListItems', $totalWishListItems);
         $template->set('totalCartItems', $cartObj->countProducts());
     }
 
@@ -397,5 +386,19 @@ class Common
         $pollForm = static::getPollForm($pollQuest['polling_id'], CommonHelper::getLangId());
         $template->set('pollForm', $pollForm);
         $template->set('siteLangId', CommonHelper::getLangId());
+    }
+
+    public static function convertDataTypeToString($data)
+    {
+        array_walk_recursive($data, function (&$val, $key) {
+            if (is_object($val) && get_class($val) == "stdClass") {
+                $val = $val;
+            } else {
+                $val = strval($val);
+            }
+        });
+        return $data;
+        /* Not used FatUtility::convertToType($data, FatUtility::VAR_STRING)
+         * Reason:: becuase internally at library level, it is throwing error "object of class stdClass could not be converted to string" */
     }
 }

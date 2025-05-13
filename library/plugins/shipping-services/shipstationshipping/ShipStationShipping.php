@@ -140,6 +140,9 @@ class ShipStationShipping extends ShippingServicesBase
         }
 
         $address = $this->getShopAddress($sellerId);
+        if(empty($address['shop_name']) || empty($address['line1']) || empty($address['city']) || empty($address['state']) || empty($address['postalCode']) || empty($address['countryCode']) || empty($address['phone'])) {
+            return false;
+        }
         $this->setAddress((string) $address['shop_name'], (string) $address['line1'], (string) $address['line2'], (string) $address['city'], (string) $address['state'], (string) $address['postalCode'], (string) $address['countryCode'], (string) $address['phone']);
         $requestData = [
             'warehouseName' => $address['shop_name'],
@@ -393,6 +396,9 @@ class ShipStationShipping extends ShippingServicesBase
      */
     public function bindLabel(array $requestParam): bool
     {
+        if (!isset($requestParam['advancedOptions'])) {
+            $requestParam['advancedOptions'] = ['warehouseId' => $this->getWarehouseId()];
+        }
         if (false == $this->doRequest(self::REQUEST_CREATE_LABEL, $requestParam)) {
             return false;
         }
@@ -406,7 +412,8 @@ class ShipStationShipping extends ShippingServicesBase
                         'orderId' => $ssOrderInfo['orderId'],
                         'orderKey' => $ssOrderInfo['orderKey'],
                         'orderNumber' => $ssOrderInfo['orderNumber'],
-                        'orderStatus' => 'awaiting_shipment'
+                        'orderStatus' => 'awaiting_shipment',
+                        'advancedOptions' => ['warehouseId' => $this->getWarehouseId()]
                     ];
                     $this->doRequest(self::REQUEST_CREATE_ORDER, $updateData);
                 }

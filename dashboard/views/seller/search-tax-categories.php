@@ -36,7 +36,7 @@
                     break;
                 case 'taxcat_name':
                     $taxCatName = substr($row[$key], 0, $defaultStringLength);
-                    if ($defaultStringLength < strlen($row[$key])) {
+                    if ($defaultStringLength < strlen((string)$row[$key])) {
                         $taxCatName .= '...';
                     }
                     $td->appendElement('plaintext', array(), $taxCatName . '<br>', true);
@@ -50,7 +50,7 @@
                         '<i class="icn">
                         <svg class="svg" width="18" height="18">
                             <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg#view">
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                             </use>
                         </svg>
                     </i>',

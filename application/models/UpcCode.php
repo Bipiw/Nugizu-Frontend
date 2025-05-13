@@ -44,6 +44,8 @@ class UpcCode extends MyAppModel
     {
         $srch = self::getSearchObject();
         $srch->addCondition(self::DB_TBL_PREFIX . 'code', '=', $code);
+        $srch->joinTable(Product::DB_TBL, 'INNER JOIN', 'p.product_id=upc_code.upc_product_id  ', 'p');
+        $srch->addCondition(Product::DB_TBL_PREFIX . 'deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetch($srch->getResultSet());
     }

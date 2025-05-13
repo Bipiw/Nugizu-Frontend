@@ -10,7 +10,7 @@
                         <?php if (!empty($allBrands)) {
                             $firstCharacter = '';
                             foreach ($allBrands as $brands) {
-                                $str = substr(strtolower(trim($brands['brand_name'])), 0, 1);
+                                $str = mb_substr(strtolower(trim($brands['brand_name'])), 0, 1);
 
                                 if (is_numeric($str)) {
                                     $str = '0-9';
@@ -21,7 +21,7 @@
                                         echo "</ul></div>";
                                     }
                                     $firstCharacter = $str; ?>
-                                    <div class="item">
+                                    <div class="cg-main-item">
                                         <h6 class="big-title"><?php echo $firstCharacter; ?></h6>
                                         <ul>
                                         <?php } ?>
@@ -32,7 +32,9 @@
                                     <?php } ?>
                                 </ul>
                             </div>
-                        <?php } ?>
+                        <?php } else {
+                            $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false);
+                        } ?>
                     </div>
                 </div>
             </div>
