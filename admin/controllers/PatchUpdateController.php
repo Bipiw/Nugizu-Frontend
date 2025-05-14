@@ -460,6 +460,21 @@ class PatchUpdateController extends ListingBaseController
         }
     }
 
+    public function TruncateMetadata(){
+         if (1 != $this->admin_id || false == CONF_DEVELOPMENT_MODE) {
+            die('Invalid Access! You are not authorized.');
+        }
+         FatApp::getDb()->query("TRUNCATE TABLE `tbl_meta_tags`");
+         FatApp::getDb()->query("TRUNCATE TABLE `tbl_meta_tags_lang`");
+         FatApp::getDb()->query("INSERT INTO `tbl_meta_tags`(`meta_controller`, `meta_action`, `meta_record_id`, `meta_subrecord_id`, `meta_default`, `meta_advanced`) VALUES 
+            ('', '', 0, 0, 1, 0),
+            ('Brands', 'index', 0, 0, 1, 0),
+            ('Shops', 'index', 0, 0, 1, 0),
+            ('Blog', 'index', 0, 0, 1, 0),
+            ('Products', 'index', 0, 0, 1, 0)");
+           echo 'META DATA REMOVED';
+    }
+
     public function changeCustomUrl1()
     {
         $urlSrch = UrlRewrite::getSearchObject();

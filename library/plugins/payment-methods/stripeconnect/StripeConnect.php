@@ -425,10 +425,15 @@ class StripeConnect extends PaymentMethodBase
         if (empty($accountToken)) {
             return false;
         }
+        // print_r($this->userData);die;
+        if (empty($this->userData['credential_email']) || empty($this->userData['country_code'])) {
+            $this->error = Labels::getLabel('MSG_PLEASE_CONFIGURE_YOUR_SHOP_DETAILS_THEN_PROCEED_WITH_STRIPE_ONBOARDING.', $this->langId);
+            return false;
+        }
 
         $data = [
             'type' => 'custom',
-            'country' => strtoupper($this->userData['country_code']),
+            'country' => strtoupper($this->userData['country_code'] ?? ''),
             'email' => $this->userData['credential_email'],
             'requested_capabilities' => [
                 'card_payments',
