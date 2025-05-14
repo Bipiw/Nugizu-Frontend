@@ -1167,7 +1167,7 @@ class Cart extends FatModel
             $sellerProductRows[$key]['isProductShippedBySeller'] = $isProductShippedBySeller;
 
             $sellerProductRows[$key]['selprod_fulfillment_type'] = $sellerProductRow['selprod_fulfillment_type'];
-            $fulfillmentType = Shipping::getSelProdFulFillmentType($siteLangId, $sellerProductRow['product_id'], $isProductShippedBySeller, $sellerProductRow['selprod_user_id']);
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($siteLangId, $sellerProductRow['product_id'], $isProductShippedBySeller, $sellerProductRow['selprod_user_id'], selProdId: $sellerProductRow['selprod_id']);
             $fulFillmentArr = Shipping::getFulFillmentArr($siteLangId, $fulfillmentType);
             if (!array_key_exists($sellerProductRow['selprod_fulfillment_type'], $fulFillmentArr)) {
                 $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
