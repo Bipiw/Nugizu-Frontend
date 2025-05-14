@@ -1157,39 +1157,49 @@ class Shipping
      * @param  int $fulfillmentType
      * @return int
      */
-    public static function getSelProdFulFillmentType(int $langId, int $productId = 0, int $shipBySeller = 0, $sellerId = 0, $fulfillmentType = -1): int
+    public static function getSelProdFulFillmentType(int $langId, int $productId = 0, int $shipBySeller = 0, $sellerId = 0, $fulfillmentType = -1, $selProdId = 0): int
     {
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-            $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+            $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
+
             if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
-                $fulfillmentType = -1;
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
+
+            if ($selProdId) {
+                $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
+                $fulfillmentType = $productInfo['product_fulfillment_type'];
+                if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $fulfillmentType;
+                }
+            }
+
             return $fulfillmentType;
         }
 
         $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
 
-        $prodSellerId = $productInfo['product_seller_id'] ?? 0;        
+        $prodSellerId = $productInfo['product_seller_id'] ?? 0;
         if (0 < $prodSellerId || $shipBySeller) {
-            if ($shipBySeller) { 
-                $sellerId = (0 < $prodSellerId)? $prodSellerId:$sellerId;
+            if ($shipBySeller) {
+                $sellerId = (0 < $prodSellerId) ? $prodSellerId : $sellerId;
                 $shopFulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
             } else {
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
-            
+
             $allowedFulfillmentTypes = Shipping::getFulFillmentArr($langId, $shopFulfillmentType);
             $fulfillmentType = $productInfo['product_fulfillment_type'];
             if (!array_key_exists($fulfillmentType, $allowedFulfillmentTypes)) {
                 $fulfillmentType = $shopFulfillmentType;
             }
-        } else {           
+        } else {
             $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
         }
-       
+
         if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             $fulfillmentType = -1;
-        }       
+        }
         return $fulfillmentType;
     }
 }

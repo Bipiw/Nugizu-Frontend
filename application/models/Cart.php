@@ -1167,7 +1167,7 @@ class Cart extends FatModel
             $sellerProductRows[$key]['isProductShippedBySeller'] = $isProductShippedBySeller;
 
             $sellerProductRows[$key]['selprod_fulfillment_type'] = $sellerProductRow['selprod_fulfillment_type'];
-            $fulfillmentType = Shipping::getSelProdFulFillmentType($siteLangId, $sellerProductRow['product_id'], $isProductShippedBySeller, $sellerProductRow['selprod_user_id']);
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($siteLangId, $sellerProductRow['product_id'], $isProductShippedBySeller, $sellerProductRow['selprod_user_id'], selProdId: $sellerProductRow['selprod_id']);
             $fulFillmentArr = Shipping::getFulFillmentArr($siteLangId, $fulfillmentType);
             if (!array_key_exists($sellerProductRow['selprod_fulfillment_type'], $fulFillmentArr)) {
                 $sellerProductRows[$key]['selprod_fulfillment_type'] = $fulfillmentType;
@@ -1175,7 +1175,7 @@ class Cart extends FatModel
 
             $instantDeliveryType = $sellerProductRow['selprod_instant_delivery'];
             if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($siteLangId, $sellerProductRow['shop_ship_by_me'], $sellerProductRow['shop_instant_delivery']);               
+                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($siteLangId, $sellerProductRow['shop_ship_by_me'], $sellerProductRow['shop_instant_delivery']);
                 if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
                     $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
                     if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
