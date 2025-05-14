@@ -97,7 +97,7 @@ if (1 == $page) {
 
     $product['selprod_return_policies'] = !empty($product['selprod_return_policies']) ? $product['selprod_return_policies'] : (object) array();
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
-    $product['product_description'] = html_entity_decode($product['product_description'], ENT_QUOTES, 'utf-8');
+    $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
 
     $product['product_cart_btn'] = 0;

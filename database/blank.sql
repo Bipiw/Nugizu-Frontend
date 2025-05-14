@@ -9698,3 +9698,14 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2025-02-06 13:47:43
+
+
+TRUNCATE TABLE `tbl_meta_tags`;
+TRUNCATE TABLE `tbl_meta_tags_lang`;
+
+INSERT INTO `tbl_meta_tags`(`meta_controller`, `meta_action`, `meta_record_id`, `meta_subrecord_id`, `meta_default`, `meta_advanced`) VALUES 
+('', '', 0, 0, 1, 0),
+('Brands', 'index', 0, 0, 1, 0),
+('Shops', 'index', 0, 0, 1, 0),
+('Blog', 'index', 0, 0, 1, 0),
+('Products', 'index', 0, 0, 1, 0);
