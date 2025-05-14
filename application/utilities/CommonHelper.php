@@ -1562,6 +1562,9 @@ class CommonHelper extends FatUtility
         // Ensure UTF-8 encoding
         $string = mb_convert_encoding($string, 'UTF-8', mb_list_encodings());
 
+        // Optional: transliterate to ASCII (remove diacritics)
+        $string = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $string);
+
         //Lower case everything
         $string = ltrim(mb_strtolower($string), '/');
 
