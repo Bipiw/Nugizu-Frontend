@@ -882,10 +882,12 @@ class Orders extends MyAppModel
                     // $subscription['ossubs_images_allowed'] = $subscription['ossubs_images_allowed'] + $currentPlanData['ossubs_images_allowed'];
                     // $subscription['ossubs_rfq_offers_allowed'] = $subscription['ossubs_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
                     // $subscription['ossubs_listing_priority'] = max($subscription['ossubs_listing_priority'], $currentPlanData['ossubs_listing_priority']);
-                    $subscription['ossubs_from_date'] = $currentPlanData['ossubs_from_date'];
-                    $subscription['ossubs_till_date'] = $currentPlanData['ossubs_till_date'];
-                    $subscription['ossubs_frequency'] = $currentPlanData['ossubs_frequency'];
-                    $subscription['ossubs_interval'] = $currentPlanData['ossubs_interval'];
+                    // $subscription['ossubs_from_date'] = $subscription['ossubs_from_date'];
+                    if($currentPlanData['ossubs_till_date'] < $subscription['ossubs_till_date']){
+                        $subscription['ossubs_till_date'] = $currentPlanData['ossubs_till_date'];
+                    }
+                    // $subscription['ossubs_frequency'] = $currentPlanData['ossubs_frequency'];
+                    // $subscription['ossubs_interval'] = $currentPlanData['ossubs_interval'];
                     $subscription['ossubs_addon_plan_id'] = $subscription['ossubs_plan_id'];
                     $subscription['ossubs_plan_id'] = $currentPlanData['ossubs_plan_id'];
                     // $subscription['ossubs_commission'] = ($subscription['ossubs_commission'] > 0) ? $subscription['ossubs_commission'] : $currentPlanData['ossubs_commission'];
