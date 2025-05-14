@@ -98,9 +98,10 @@ class Thread extends MyAppModel
         return true;
     }
 
-    public function getMessageCount($userId, $type = false, $startDate = false, $endDate = false)
+        public function getMessageCount($userId, $type = false, $startDate = false, $endDate = false)
     {
         $srch = new SearchBase(static::DB_TBL_THREAD_MESSAGES, 'ttm');
+        $srch->joinTable(Thread::DB_TBL, 'LEFT OUTER JOIN', 'ttm.message_thread_id = tth.thread_id', 'tth');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addCondition('message_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
@@ -121,8 +122,15 @@ class Thread extends MyAppModel
         if ($this->mainTableRecordId > 0) {
             $srch->addCondition('message_thread_id', '=', 'mysql_func_' . $this->mainTableRecordId, 'AND', true);
         }
-
         $parentAndThierChildIds = User::getParentAndTheirChildIds($userId);
+        switch ($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+            case 'B':
+                $srch->addCondition('tth.thread_started_by', '=', UserAuthentication::getLoggedUserId());
+                break;
+            case 'S':
+                $srch->addCondition('tth.thread_started_by', '!=', UserAuthentication::getLoggedUserId());
+                break;
+        }
 
         $srch->addCondition('ttm.message_to', 'in', $parentAndThierChildIds);
         /* $cnd->attachCondition('ttm.message_to','=',$userId,'OR'); */
