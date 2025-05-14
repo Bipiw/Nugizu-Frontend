@@ -1741,29 +1741,29 @@ class SellerProduct extends MyAppModel
 
     public static function getDeliveryType(array $prodArr): int
     {
-        /* return $prodArr['selprod_instant_delivery']; */
-
-        /* $instantDeliveryType = $prodArr['selprod_instant_delivery'] ?? self::DELIVERY_TYPE_STANDARD_ONLY;
-        $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(CommonHelper::getLangId(), $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
-        if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
-            $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
-            if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
-                $instantDeliveryType = array_key_first($deliveryTypeArr);
-            }
-        }
-        return $instantDeliveryType; */
         if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
             return SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
         }
 
         if (!isset($_SESSION['offer_checkout'])) {
-            if (isset($prodArr['shop_instant_delivery']) && isset($prodArr['shop_ship_by_me']) && 0 < $prodArr['shop_ship_by_me'] && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+            /* if (isset($prodArr['shop_instant_delivery']) && isset($prodArr['shop_ship_by_me']) && 0 < $prodArr['shop_ship_by_me'] && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
                 return $prodArr['shop_instant_delivery'];
             }
 
             if (isset($prodArr['selprod_instant_delivery'])) {
                 return $prodArr['selprod_instant_delivery'];
+            } */
+            $instantDeliveryType = $prodArr['selprod_instant_delivery'];
+            if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(0, $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
+                if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                    $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+                    if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                        $instantDeliveryType = array_key_first($deliveryTypeArr);
+                    }
+                }
             }
+            return $instantDeliveryType;
         }
 
         return self::DELIVERY_TYPE_STANDARD_ONLY;
@@ -1800,7 +1800,7 @@ class SellerProduct extends MyAppModel
 
     public static function getSelprodIdByProductId(int $productId): int
     {
-        if (1 > $productId ) {
+        if (1 > $productId) {
             return 0;
         }
         $srch = new SearchBase(static::DB_TBL, 'sp');
