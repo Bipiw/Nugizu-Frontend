@@ -416,6 +416,11 @@ $plugin = new Plugin();
 
                 </li>
                 <li class="menu-sub-item navItemJs">
+                    <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'addOns')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_ADD_ON_PACKAGES', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('seller', 'addOns'); ?>">
+                        <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel('LBL_ADD_ON_PACKAGES', $siteLangId); ?></span></a>
+
+                </li>
+                <li class="menu-sub-item navItemJs">
                     <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'selleroffers')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Subscription_Offers', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('seller', 'SellerOffers'); ?>">
                         <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel('LBL_Subscription_Offers', $siteLangId); ?></span></a>
                 </li>
