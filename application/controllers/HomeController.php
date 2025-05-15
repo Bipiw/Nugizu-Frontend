@@ -1249,6 +1249,8 @@ class HomeController extends MyAppController
                             if (in_array($collection['collection_layout_type'], [Collections::TYPE_SHOP_LAYOUT2, Collections::TYPE_SHOP_LAYOUT3])) {
                                 $prodObj = $this->getProductSearchObj($loggedUserId, ['shop_id' => $shopsData['shop_id']]);
                                 $prodObj->addCondition('shop_id', '=', $shopsData['shop_id']);
+                                $prodObj->addOrder('selprod_sold_count');
+                                $prodObj->addOrder('selprod_added_on');
                                 if (CommonHelper::demoUrl(true)) {
                                     $prodObj->addCondition('product_featured', '=', applicationConstants::YES);
                                 }
