@@ -1014,9 +1014,10 @@ class Cronjob extends FatModel
         }
 
         $sSrch = new SearchBase(Orders::DB_TBL, 'o');
+        $sSrch->joinTable(OrderSubscription::DB_TBL, 'INNER JOIN', 'o.order_id = ost.ossubs_order_id and ost.ossubs_type = ' . SellerPackages::ADDON_TYPE,'ost');
         $sSrch->addMultipleFields(['max(o.order_id) as currentOrderId']);
         $sSrch->addCondition('o.order_type', '=', 'mysql_func_' . Orders::ORDER_SUBSCRIPTION, 'AND', true);
-        $sSrch->addCondition('o.order_payment_status', '=',  'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
+        $sSrch->addCondition('o.order_payment_status', '=',  'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);        
         $sSrch->addGroupBy('o.order_id');
         $sSrch->doNotCalculateRecords();
         $sSrch->doNotLimitRecords();
