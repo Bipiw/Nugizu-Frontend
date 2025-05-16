@@ -55,7 +55,7 @@ class SubscriptionCheckoutController extends LoggedUserController
         $prodSrch->joinPackage();
 
         $prodSrch->addCondition('spplan_id', '=', $spplan_id);
-        $fields = array('spplan_id', 'spplan_price', 'spackage_images_per_product', 'spackage_type', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'spplan_interval', 'spplan_frequency', 'spackage_commission_rate','spackage_listing_priority');
+        $fields = array('spplan_id', 'spplan_price', 'spackage_images_per_product', 'spackage_type', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'spplan_interval', 'spplan_frequency', 'spackage_commission_rate', 'spackage_listing_priority');
         $prodSrch->addMultipleFields($fields);
         $prodSrch->doNotCalculateRecords();
         $prodSrch->setPageSize(1);
@@ -79,20 +79,20 @@ class SubscriptionCheckoutController extends LoggedUserController
     public function paymentSummary()
     {
         $this->userPrivilege->canEditSubscription(UserAuthentication::getLoggedUserId());
-        
+
         $cartSummary = $this->scartObj->getSubscriptionCartFinancialSummary($this->siteLangId);
-        
+
         $pmSrch = PaymentMethods::getSearchObject($this->siteLangId);
         $pmSrch->doNotCalculateRecords();
         $pmSrch->doNotLimitRecords();
         $pmSrch->addMultipleFields(Plugin::ATTRS);
         $pmRs = $pmSrch->getResultSet();
         $paymentMethods = FatApp::getDb()->fetchAll($pmRs);
-        
+
         $orderData = array();
         /* add Order Data[ */
         $order_id = isset($_SESSION['subscription_shopping_cart']["order_id"]) ? $_SESSION['subscription_shopping_cart']["order_id"] : false;
-        
+
         $userId = $this->userParentId;
         $orderData['order_id'] = $order_id;
         $orderData['order_user_id'] = $userId;
@@ -100,13 +100,13 @@ class SubscriptionCheckoutController extends LoggedUserController
         $orderData['order_date_added'] = date('Y-m-d H:i:s');
         $orderData['order_type'] = Orders::ORDER_SUBSCRIPTION;
         $orderData['order_renew'] = 0;
-        
+
         /* order extras[ */
         $orderData['extra'] = array(
             'oextra_order_id' => $order_id,
             'order_ip_address' => $_SERVER['REMOTE_ADDR']
         );
-        
+
         if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
             $orderData['extra']['order_forwarded_ip'] = $_SERVER['HTTP_X_FORWARDED_FOR'];
         } elseif (!empty($_SERVER['HTTP_CLIENT_IP'])) {
@@ -114,32 +114,32 @@ class SubscriptionCheckoutController extends LoggedUserController
         } else {
             $orderData['extra']['order_forwarded_ip'] = '';
         }
-        
+
         if (isset($_SERVER['HTTP_USER_AGENT'])) {
             $orderData['extra']['order_user_agent'] = $_SERVER['HTTP_USER_AGENT'];
         } else {
             $orderData['extra']['order_user_agent'] = '';
         }
-        
+
         if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
             $orderData['extra']['order_accept_language'] = $_SERVER['HTTP_ACCEPT_LANGUAGE'];
         } else {
             $orderData['extra']['order_accept_language'] = '';
         }
         /* ] */
-        
+
         $languageRow = Language::getAttributesById($this->siteLangId);
         $orderData['order_language_id'] = $languageRow['language_id'];
         $orderData['order_language_code'] = $languageRow['language_code'];
-        
+
         $currencyRow = Currency::getAttributesById(CommonHelper::getCurrencyId());
         $orderData['order_currency_id'] = $currencyRow['currency_id'];
         $orderData['order_currency_code'] = $currencyRow['currency_code'];
         $orderData['order_currency_value'] = $currencyRow['currency_value'];
-        
+
         $orderData['order_user_comments'] = '';
         $orderData['order_admin_comments'] = '';
-        
+
         if (!empty($cartSummary["cartDiscounts"])) {
             $orderData['order_discount_coupon_code'] = $cartSummary["cartDiscounts"]["coupon_code"];
             $orderData['order_discount_type'] = $cartSummary["cartDiscounts"]["coupon_discount_type"];
@@ -153,24 +153,24 @@ class SubscriptionCheckoutController extends LoggedUserController
             $orderData['order_discount_total'] = '';
             $orderData['order_discount_info'] = '';
         }
-        
+
         $orderData['order_reward_point_used'] = $cartSummary["cartRewardPoints"];
         $orderData['order_reward_point_value'] = CommonHelper::convertRewardPointToCurrency($cartSummary["cartRewardPoints"]);
-        
+
         $orderData['order_net_amount'] = $cartSummary["orderNetAmount"];
         $orderData['order_wallet_amount_charge'] = $cartSummary["WalletAmountCharge"];
-        
+
         $orderData['order_cart_data'] = SubscriptionCart::getSubscriptionCartData();
-        
+
         $allLanguages = Language::getAllNames();
-        
+
         $orderLangData = array();
-        
+
         $orderData['orderLangData'] = $orderLangData;
-        
+
         /* order products[ */
         $cartSubscription = $this->scartObj->getSubscription($this->siteLangId);
-        
+
         $orderData['subscriptions'] = array();
         $orderData['subscrCharges'] = array();
         $subscriptionType = '';
@@ -212,27 +212,27 @@ class SubscriptionCheckoutController extends LoggedUserController
                 if (FatApp::getConfig('CONF_ENABLE_ADJUST_AMOUNT_CHANGE_PLAN')) {
                     $adjustedAmount = $cartSummary["cartAdjustableAmount"];
                 }
-                
+
                 $discount = 0;
                 if (!empty($cartSummary["cartDiscounts"]["discountedSelProdIds"])) {
                     if (array_key_exists($subscriptionInfo['spplan_id'], $cartSummary["cartDiscounts"]["discountedSelProdIds"])) {
                         $discount = $cartSummary["cartDiscounts"]["discountedSelProdIds"][$subscriptionInfo['spplan_id']];
                     }
                 }
-                
+
                 $rewardPoints = $orderData['order_reward_point_value'];
                 $usedRewardPoint = 0;
                 if ($rewardPoints > 0) {
                     $selProdAmount = ($cartSubscription['spplan_price']) - $discount - $adjustedAmount;
                     $usedRewardPoint = round((($rewardPoints * $selProdAmount) / ($orderData['order_net_amount'] + $rewardPoints)), 2);
                 }
-                
+
                 $orderData['subscrCharges'][SubscriptionCart::SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT . $subscriptionInfo['spplan_id']] = array(
-                    
+
                     OrderProduct::CHARGE_TYPE_DISCOUNT => array(
                         'amount' => -$discount /*[Should be negative value]*/
                     ),
-                    
+
                     OrderProduct::CHARGE_TYPE_REWARD_POINT_DISCOUNT => array(
                         'amount' => -$usedRewardPoint /*[Should be negative value]*/
                     ),
@@ -254,7 +254,7 @@ class SubscriptionCheckoutController extends LoggedUserController
             Message::addErrorMessage($orderObj->getError());
             FatUtility::dieWithError(Message::getHtml());
         }
-        
+
         $srch = Orders::getSearchObject();
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
@@ -618,11 +618,13 @@ class SubscriptionCheckoutController extends LoggedUserController
         $srch->addCondition('ossubs_status_id', 'in', $statusArr);
         $srch->addCondition('ossubs_id', '=', $ossubs_id);
         $srch->addCondition('ossubs_type', '=', SellerPackages::PAID_TYPE);
-        $srch->addCondition('order_user_id', '=', $this->userParentId);
+
         // $srch->addCondition('ossubs_till_date', '<=', $endDate);
         $srch->addCondition('ossubs_till_date', '!=', '0000-00-00');
         //$srch->addCondition('user_autorenew_subscription', '!=', 1);
-        $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_plan_id', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission', 'ossubs_listing_priority'));
+        $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'spackage_type', 'spackage_images_per_product', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'ossubs_plan_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission', 'ossubs_listing_priority'));
+
+        $srch->addCondition('order_user_id', '=', $this->userParentId);
         $srch->addOrder('ossubs_id', 'desc');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);

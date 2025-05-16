@@ -10,7 +10,7 @@ class OrderSubscription extends MyAppModel
 
     public const ACTIVE_SUBSCRIPTION = 11;
     public const CANCELLED_SUBSCRIPTION = 12;
-    public const INACTIVE_SUBSCRIPTION = 13;
+    public const INACTIVE_SUBSCRIPTION = 10;
     public static $subscriptionId = 0;
 
     public function __construct($id = 0)
