@@ -4553,7 +4553,7 @@ class SellerController extends SellerBaseController
     public function packages()
     {
         $this->userPrivilege->canViewSubscription(UserAuthentication::getLoggedUserId());
-        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE')) {
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
             Message::addErrorMessage(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
@@ -4585,15 +4585,19 @@ class SellerController extends SellerBaseController
 
     public function addOns()
     {
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_ADDON_MODULE', FatUtility::VAR_INT, 0)) {
+            FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'packages'));
+        }
+
         $this->userPrivilege->canViewSubscription(UserAuthentication::getLoggedUserId());
-        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE')) {
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
             Message::addErrorMessage(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
 
         $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id', OrderSubscription::DB_TBL_PREFIX . 'till_date'));
         $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
-     
+
         if (!$currentActivePlanId || strtotime($currentPlanData['ossubs_till_date']) < time()) {
             Message::addErrorMessage(Labels::getLabel('ERR_PLEASE_BUY_SUBSCRIPTION_PLAN', $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'packages'));

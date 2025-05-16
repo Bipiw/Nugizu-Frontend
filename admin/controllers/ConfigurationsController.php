@@ -1633,6 +1633,15 @@ class ConfigurationsController extends ListingBaseController
                 );
                 HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel('FRM_SUBSCRIPTION_PAYMENT_WILL_BE_ADJUSTED_WHILE_UPGRADING/downgrading_plan', $langId));
 
+                $fld = $frm->addRadioButtons(
+                    Labels::getLabel('FRM_ENABLE_SUBSCRIPTION_ADDON_MODULE', $langId),
+                    'CONF_ENABLE_SELLER_ADDON_MODULE',
+                    applicationConstants::getYesNoArr($langId),
+                    '',
+                    array('class' => 'list-radio')
+                );
+                HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel('FRM_SELLER_CAN_PURCHASE_ADDITIONAL_ADD_ON_PLANS', $langId));
+
                 $orderSubscriptionStatusArr = Orders::getOrderSubscriptionStatusArr($langId);
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_REMINDER_EMAIL_BEFORE_SUBSCRIPTION_EXPIRE_DAYS", $langId), 'CONF_BEFORE_EXIPRE_SUBSCRIPTION_REMINDER_EMAIL_DAYS');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_BEFORE_HOW_MANY_DAYS_EMAIL_NEEDS_TO_BE_SENT_TO_USER_BEFORE_ENDING_SUBSCRIPTION.", $langId) . "</span>";

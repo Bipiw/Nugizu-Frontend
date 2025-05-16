@@ -99,12 +99,16 @@ class SellerPackages extends MyAppModel
 
     public static function getPackageTypes()
     {
-        return array(
+        $arr = array(
             '' => Labels::getLabel('LBL_SELECT_PLAN', CommonHelper::getLangId()),
             SellerPackages::FREE_TYPE => Labels::getLabel('LBL_FREE_PLAN', CommonHelper::getLangId()),
             SellerPackages::PAID_TYPE => Labels::getLabel('LBL_PAID_PLAN', CommonHelper::getLangId()),
             SellerPackages::ADDON_TYPE => Labels::getLabel('LBL_ADDON_PLAN', CommonHelper::getLangId()),
         );
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_ADDON_MODULE', FatUtility::VAR_INT, 0)) {
+            unset($arr[SellerPackages::ADDON_TYPE]);
+        }
+        return $arr;
     }
 
     public static function getListingVisibility($langId = 0)

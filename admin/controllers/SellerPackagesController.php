@@ -115,6 +115,10 @@ class SellerPackagesController extends ListingBaseController
             $sortOrder = applicationConstants::SORT_ASC;
         }
 
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_ADDON_MODULE', FatUtility::VAR_INT, 0)) {
+            $srch->addCondition('spackage_type', '!=', SellerPackages::ADDON_TYPE);
+        }
+
         $srch->addOrder($sortBy, $sortOrder);
 
         $srch->setPageNumber($page);
