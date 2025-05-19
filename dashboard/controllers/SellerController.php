@@ -4599,14 +4599,14 @@ class SellerController extends SellerBaseController
 
         $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
 
-        if (!$currentActivePlanId || strtotime($currentPlanData['ossubs_till_date']) < time()) {
+        /*  if (!$currentActivePlanId || strtotime($currentPlanData['ossubs_till_date']) < time()) {
             Message::addErrorMessage(Labels::getLabel('ERR_PLEASE_BUY_SUBSCRIPTION_PLAN', $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'packages'));
-        }
+        } */
 
         $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, [SellerPackages::FREE_TYPE, SellerPackages::PAID_TYPE]);
         $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
-
+      
         foreach ($packagesArr as $key => $package) {
             $packagesArr[$key]['plans'] = SellerPackagePlans::getSellerVisiblePackagePlans($package[SellerPackages::DB_TBL_PREFIX . 'id'], [SellerPackages::ADDON_TYPE]);
             $packagesArr[$key]['cheapPlan'] = SellerPackagePlans::getCheapestPlanByPackageId($package[SellerPackages::DB_TBL_PREFIX . 'id']);

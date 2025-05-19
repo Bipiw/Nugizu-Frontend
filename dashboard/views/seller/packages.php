@@ -23,9 +23,6 @@ $totalPackages = count($packagesArr);
                 $packageArrClass = SellerPackages::getPackageClass();
                 $inc = 1;
                 foreach ($packagesArr as $package) {
-                    if ((!$currentActivePlanId || ($currentPlanData['ossubs_till_date'] < date("Y-m-d"))) && $package['spackage_type'] == SellerPackages::ADDON_TYPE) {
-                        continue;
-                    }
                     $planIds = array_column($package['plans'], SellerPackagePlans::DB_TBL_PREFIX . 'id');
                     $selectedClass = '';
                     if (in_array($currentActivePlanId, $planIds)) {
