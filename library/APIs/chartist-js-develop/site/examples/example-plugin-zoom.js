@@ -23,7 +23,7 @@ var options = {
 
 var chart = Chartist.Line('.ct-chart', data, options);
 var resetFnc;
-function onZoom(chart, reset) {
+function onZoom(__chart, reset) {
   resetFnc = reset;
 }
 
@@ -32,7 +32,6 @@ btn.id = 'reset-zoom-btn';
 btn.innerHTML = 'Reset Zoom';
 btn.style.float = 'right';
 btn.addEventListener('click', function() {
-  console.log(resetFnc);
   resetFnc && resetFnc();
 });
 var parent = document.querySelector('#example-plugin-zoom .chart');

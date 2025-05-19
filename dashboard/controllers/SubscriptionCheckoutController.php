@@ -618,7 +618,7 @@ class SubscriptionCheckoutController extends LoggedUserController
         $srch->addCondition('order_payment_status', '=', ORDERS::ORDER_PAYMENT_PAID);
         $srch->addCondition('ossubs_status_id', 'in', $statusArr);
         $srch->addCondition('ossubs_id', '=', $ossubs_id);
-        $srch->addCondition('ossubs_type', '=', SellerPackages::PAID_TYPE);
+        $srch->addCondition('ossubs_type', '!=', SellerPackages::FREE_TYPE);
         $srch->addCondition('ossubs_till_date', '!=', '0000-00-00');
         $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'spackage_type', 'spackage_images_per_product', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'spackage_commission_rate', 'spackage_listing_priority', 'ossubs_plan_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission', 'ossubs_listing_priority', 'spplan_interval', 'spplan_frequency', 'spplan_price'));
 
