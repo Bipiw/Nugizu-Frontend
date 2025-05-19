@@ -2,8 +2,7 @@
 class HomeController extends MyAppController
 {
     public function index()
-    {
-        OrderSubscription::getFeaturedData(4);
+    {        
         $loggedUserId = UserAuthentication::getLoggedUserId(true);
         $sponsoredShopsInCollection = $sponsoredProdsInCollection = [];
         $collections = $this->getCollections($loggedUserId, $sponsoredShopsInCollection, $sponsoredProdsInCollection);
