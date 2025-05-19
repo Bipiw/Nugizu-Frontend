@@ -89,7 +89,7 @@ class TimeSlot extends MyAppModel
         return  FatApp::getDb()->fetchAll($rs);
     }
 
-    public function timeSlotsByShopId(int $shopId, int $day = null, bool $activeSlots = false, bool $isAdmin = false): array
+    public function timeSlotsByShopId(int $shopId, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
         if(!$isAdmin) {
             if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
@@ -125,6 +125,37 @@ class TimeSlot extends MyAppModel
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
         $srch->doNotCalculateRecords();        
         return $this->shopsTimeSlots = FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    
+    public function timeSlotsBySelprodId(int $selprod_id, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
+    {
+        $srch = new SearchBase(static::DB_TBL, 'ts');
+        if ($this->getMainTableRecordId() > 0) {
+            $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
+        }
+        $srch->addCondition(self::tblFld('record_id'), '=', 'mysql_func_' . $selprod_id, 'AND', true);
+        $srch->addCondition(self::tblFld('type'), '=', 'mysql_func_' . Address::TYPE_PROD_AVAILABILITY, 'AND', true);
+        if (!is_null($day)) {
+            $srch->addCondition(self::tblFld('day'), '=', $day);
+        }
+
+        // if ($activeSlots) {
+        //     $slotInterval = 0;
+        //     if(0 != $selprod_id) {
+        //         $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+        //     }
+        //     if (empty($slotInterval)) {
+        //         $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+        //     }
+        //     $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
+        //     $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
+        // }
+
+        $srch->addOrder(self::tblFld('day'), 'ASC');
+        $srch->addOrder(self::tblFld('from_time'), 'ASC');
+        $srch->doNotCalculateRecords();        
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
     public static function shopHasTimeSlots(int $shopId): bool

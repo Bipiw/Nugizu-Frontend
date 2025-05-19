@@ -65,6 +65,14 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		ykevents.customizeProduct();
 		runningAjaxReq = true;
 		var data = fcom.frmData(frm);
+		if (typeof data === 'string') {
+			data = Object.fromEntries(new URLSearchParams(data));
+		}
+		if (productType === PRODUCT_TYPE_SERVICE) {
+			var slotdata = getServiceSlopsData()
+			$.extend(data, slotdata);
+		}
+		var data = jQuery.param(data);
 		fcom.updateWithAjax(fcom.makeUrl('Seller', 'setUpSellerProduct'), data, function (t) {
 			runningAjaxReq = false;
 			if (productType === PRODUCT_TYPE_DIGITAL) {
@@ -138,8 +146,11 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			var final = {};
 			$.extend(final, data, chunk);
 			final.varients = [];
+			if (productType === PRODUCT_TYPE_SERVICE) {
+				var slotdata = getServiceSlopsData()
+				$.extend(final, slotdata);
+			}
 			var data = jQuery.param(final);
-
 			$('.optionFld-js').each(function () {
 				var $this = $(this);
 				var errorInRow = false;
@@ -322,6 +333,123 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			}
 		});
 	};
+
+	serviceSlotsForm = function (selprod_id) {
+		fcom.displayProcessing();
+		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm',[selprod_id]), '', function (t) {
+			fcom.closeProcessing();
+			$.ykmodal(t, false, "modal-dialog-vertical-md");
+		});
+	};
+
+	setupServiceSlots = function (frm) {
+		if (!$(frm).validate()) {
+			return;
+		}
+		var data = fcom.frmData(frm);
+		var params = new URLSearchParams(data);
+		var availability = params.get('tslot_availability');
+		var slotData = {};
+		params.forEach(function (value, key) {
+			let cleanedKey = key.replace(/\[\]$/, '');
+			if (!slotData[cleanedKey]) {
+				slotData[cleanedKey] = [];
+			}
+			slotData[cleanedKey].push(value);
+		});
+		var html = `<input type="hidden" name="tslot_availability" id="tslot_availability" value=${availability}></input>
+		 <div class="js-scrollable table-wrap table-responsive">`;
+		let hasSlots = Object.keys(slotData).some(function (key) {
+			return key.startsWith('tslot_from_time') && slotData[key].some(v => v !== '');
+		});
+		if (!hasSlots) {
+			html += `<div class="no-records text-muted">No delivery slots found</div>`;
+		} else {
+			html += `<table class="table">
+					<thead>
+						<tr>
+							<th>Days</th>
+							<th>Timing</th>
+						</tr>
+					</thead>
+					<tbody>`;
+			var tslotDays = [];
+			$.each(slotData, function (key, value) {
+				var match = key.match(/^tslot_day\[(\d+)\]$/);
+				if (match && value[0] !== '') {
+					tslotDays.push(value[0]);
+				}
+			});
+			$.each(tslotDays, function (index, day) {
+				var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
+				var toTimes = slotData[`tslot_to_time[${day}]`] || [];
+				if (fromTimes.length === 0 || fromTimes.every(v => v === '')) {
+					return true;
+				}
+				html += `<tr>
+						<td>${availability == 2 ? ALL : daysArr[day]}</td>
+						<td><span class="chips">`;
+				$.each(fromTimes, function (i, fromTime) {
+					var toTime = toTimes[i];
+					if (fromTime && toTime) {
+						html += `<span class="chip" data-day="${day}" data-from="${fromTime}" data-to="${toTime}">
+          			 ${fromTime} - ${toTime}
+        			 </span>`;
+					}
+				});
+				html += `</span></td></tr>`;
+				if (availability == 2) {
+					return false;
+				}
+			});
+			html += `</tbody></table>`;
+		}
+		html += `</div>`;
+		$('#shopSettingsBlock').html(html);
+	};
+
+	function getServiceSlopsData() {
+		var tslotAvailability = $('#tslot_availability').val();
+
+		var result = {
+			'tslot_availability': tslotAvailability
+		};
+
+		var usedDays = [];
+
+		$('#shopSettingsBlock .chip').each(function () {
+			var $chip = $(this);
+			var day = $chip.data('day');
+			var from = $chip.data('from');
+			var to = $chip.data('to');
+
+			if (typeof day === 'undefined') return;
+
+			day = parseInt(day);
+			if (!usedDays.includes(day)) {
+				usedDays.push(day);
+				result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
+			}
+
+			if (!result[`tslot_from_time[${day}]`]) {
+				result[`tslot_from_time[${day}]`] = [];
+				result[`tslot_to_time[${day}]`] = [];
+			}
+
+			result[`tslot_from_time[${day}]`].push(from);
+			result[`tslot_to_time[${day}]`].push(to);
+		});
+
+		for (var i = 0; i < 7; i++) {
+			if (!result[`tslot_from_time[${i}]`]) {
+				result[`tslot_from_time[${i}]`] = [''];
+				result[`tslot_to_time[${i}]`] = [''];
+			}
+		}
+
+		return result;
+	}
+
 })();
 
 $(document).on('click', '.tabs_001', function () {

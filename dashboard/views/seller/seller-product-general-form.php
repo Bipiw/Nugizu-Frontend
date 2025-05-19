@@ -432,6 +432,35 @@ if (null !== $fld) {
                 </div>
             </div>
             <?php
+            if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
+                <div class="card-head border-1 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
+                    </div>
+                    <?php
+                    $btnData['listTopButtons'] = [
+                        [
+                            'attr' => [
+                                'class' => 'btn btn-outline-gray btn-icon',
+                                'onclick' => 'serviceSlotsForm('.$selprod_id.')',
+                                'title' => (0 < 1) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
+                            ],
+                            'label' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((0 < 1) ? 'edit' : 'add') . '">
+                                    </use>
+                                </svg>' . ((0 < 1) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
+                        ],
+                    ];
+                    $this->includeTemplate('_partial/listing/action-buttons.php', $btnData);
+                    ?>
+                </div>
+                <div class="card-table mb-2">
+                    <div id="shopSettingsBlock" class="table-wrap">
+                           <?php require_once 'search-service-slots.php'; ?>
+                    </div>
+                </div>
+
+            <?php }
             $languages = Language::getAllNames();
             unset($languages[$siteLangId]);
             $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
@@ -523,6 +552,8 @@ if (null !== $fld) {
 </div>
 <?php echo FatUtility::createHiddenFormFromData(array('product_id' => $product_id), array('name' => 'frmSearchSellerProducts')); ?>
 <script type="text/javascript">
+    var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
+    var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
     $('[data-bs-toggle="tooltip"]').tooltip();
     var PERCENTAGE = <?php echo applicationConstants::PERCENTAGE; ?>;
     var FLAT = <?php echo applicationConstants::FLAT; ?>;
@@ -531,6 +562,7 @@ if (null !== $fld) {
     var LBL_MANDATORY_OPTION_FIELDS =
         '<?php echo Labels::getLabel('LBL_Atleast_one_option_needs_to_be_added_before_creating_inventory_for_this_product', $siteLangId); ?>';
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
+    var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
     $("document").ready(function() {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
@@ -640,18 +672,18 @@ if (null !== $fld) {
         $('.js-copy-btn').removeClass('clicked');
     });
 
-   /* $(document).ready(function() {
-        function updateInstantDeliveryOptions() {
-            var selectedValue = $("#selprod_cart_type").val();
-            $("#selprod_instant_delivery option").show();
-            $("#selprod_instant_delivery_note").hide();
-            if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
-                $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
-                $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
-                $("#selprod_instant_delivery_note").show();
-            }
-        }
-        updateInstantDeliveryOptions();
-        $("#selprod_cart_type").change(updateInstantDeliveryOptions);
-    });*/
+    /* $(document).ready(function() {
+         function updateInstantDeliveryOptions() {
+             var selectedValue = $("#selprod_cart_type").val();
+             $("#selprod_instant_delivery option").show();
+             $("#selprod_instant_delivery_note").hide();
+             if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
+                 $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
+                 $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
+                 $("#selprod_instant_delivery_note").show();
+             }
+         }
+         updateInstantDeliveryOptions();
+         $("#selprod_cart_type").change(updateInstantDeliveryOptions);
+     });*/
 </script>

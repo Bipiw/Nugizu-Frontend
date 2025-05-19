@@ -203,8 +203,8 @@ trait SellerProducts
         }
 
         /* $this->_template->addJs(array('js/jquery.datetimepicker.js'), false); */
-        $this->_template->addJs(['js/select2.js']);
-        $this->_template->addCss(['css/select2.min.css']);
+        $this->_template->addJs(['js/select2.js', 'js/jquery.datetimepicker.js']);
+        $this->_template->addCss(['css/select2.min.css', 'css/jquery.datetimepicker.css']);
         $this->set('product_type', $productRow['product_type']);
         $this->set('product_id', $product_id);
         $this->set('selprod_id', $selprod_id);
@@ -353,7 +353,9 @@ trait SellerProducts
         $shipBySeller = Product::isProductShippedBySeller($product_id, $productRow['product_seller_id'], UserAuthentication::getLoggedUserId());
 
         $inventoryForm = $this->inventoryOptionsForm();
-
+        if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            $this->set('slotData', $this->getServiceSlotData($selprod_id));
+        }
         $this->set('inventoryForm', $inventoryForm);
         $this->set('shipBySeller', $shipBySeller);
         $this->set('optionValues', $optionValues);
@@ -531,7 +533,6 @@ trait SellerProducts
         $this->userPrivilege->canEditProducts(UserAuthentication::getLoggedUserId());
         $post = $this->validatePostedData(FatApp::getPostedData());
         $selprod_id = FatUtility::int($post['selprod_id']);
-
         $selprod_url_keyword = '';
         $newRecord = true;
         $metaKeyword = '';
@@ -622,7 +623,10 @@ trait SellerProducts
                 FatUtility::dieJsonError($selProdSpecificsObj->getError());
             }
         }
-
+        $prodInfo = Product::getAttributesById($productId, ['product_type']);
+        if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $selprod_id) {
+            $this->setupServiceSlots($post, $selprod_id);
+        }
         $sellerProdObj->rewriteUrlProduct($post['selprod_url_keyword']);
         $sellerProdObj->rewriteUrlReviews($post['selprod_url_keyword']);
         $sellerProdObj->rewriteUrlMoreSellers($post['selprod_url_keyword']);
@@ -795,7 +799,6 @@ trait SellerProducts
     {
         $this->userPrivilege->canEditProducts(UserAuthentication::getLoggedUserId());
         $post = $this->validatePostedData(FatApp::getPostedData());
-
         $productOptions = Product::getProductOptions($post['selprod_product_id'], $this->siteLangId, true);
         if (empty($productOptions)) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
@@ -927,6 +930,10 @@ trait SellerProducts
             $this->addOption($selprod_id, $data_to_be_save, $optionValue);
         }
 
+        if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $this->selProdRecordId) {
+            $this->setupServiceSlots($post, $this->selProdRecordId);
+        }
+
         Product::updateMinPrices($productId);
 
         /* Return if called in other function; */
@@ -971,6 +978,79 @@ trait SellerProducts
             FatUtility::dieJsonError(Labels::getLabel("ERR_INVENTORY_FOR_THIS_OPTION_HAVE_BEEN_ADDED", $this->siteLangId));
         }
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS'));
+    }
+
+    public function setupServiceSlots($post, $selprod_id)
+    {
+        $slotDays = $post['tslot_day'] ?? [];
+        $slotFromTime = $post['tslot_from_time'];
+        $slotToTime = $post['tslot_to_time'];
+        $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
+        if ($availability == TimeSlot::DAY_ALL_DAYS && !isset($slotFromTime[TimeSlot::DAY_SUNDAY])) {
+            LibHelper::dieJsonError($this->str_invalid_request);
+        }
+
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL, array('smt' => 'tslot_type = ? and tslot_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+            LibHelper::dieJsonError(FatApp::getDb()->getError());
+        }
+        if (!empty($slotDays) && $availability == TimeSlot::DAY_INDIVIDUAL_DAYS) {
+            foreach (array_keys($slotDays) as $day) {
+                foreach ($slotFromTime[$day] as $key => $fromTime) {
+                    if (!empty($fromTime) && !empty($slotToTime[$day][$key])) {
+                        $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                        $slotData['tslot_availability'] = $availability;
+                        $slotData['tslot_record_id'] = $selprod_id;
+                        $slotData['tslot_day'] = $day;
+                        $slotData['tslot_from_time'] = $fromTime;
+                        $slotData['tslot_to_time'] = $post['tslot_to_time'][$day][$key];
+                        $timeSlot = new TimeSlot();
+                        $timeSlot->assignValues($slotData);
+                        if (!$timeSlot->save()) {
+                            LibHelper::dieJsonError($timeSlot->getError());
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!empty($slotDays) && $availability == TimeSlot::DAY_ALL_DAYS) {
+            $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+            foreach ($daysArr as $day => $label) {
+                foreach ($slotFromTime[TimeSlot::DAY_SUNDAY] as $key => $fromTime) {
+                    if (!empty($fromTime) && !empty($slotToTime[TimeSlot::DAY_SUNDAY][$key])) {
+                        $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                        $slotData['tslot_availability'] = $availability;
+                        $slotData['tslot_record_id'] = $selprod_id;
+                        $slotData['tslot_day'] = $day;
+                        $slotData['tslot_from_time'] = $fromTime;
+                        $slotData['tslot_to_time'] = $post['tslot_to_time'][TimeSlot::DAY_SUNDAY][$key];
+                        $timeSlot = new TimeSlot();
+                        $timeSlot->assignValues($slotData);
+                        if (!$timeSlot->save()) {
+                            LibHelper::dieJsonError($timeSlot->getError());
+                        }
+                    }
+                }
+            }
+        }
+        $this->set('msg', Labels::getLabel('MSG_DELIVERY_SLOTS_DETAILS_UPDATED_SUCCESSFULLY', $this->siteLangId));
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    private function getServiceSlotData($selprod_id)
+    {
+        $deliverySlotObj = new TimeSlot();
+        $timeSlots = $deliverySlotObj->timeSlotsBySelprodId($selprod_id);
+        $slotData = [];
+        if (!empty($timeSlots)) {
+            $slotData['tslot_availability'] = current($timeSlots)['tslot_availability'] ?? TimeSlot::DAY_INDIVIDUAL_DAYS;
+            foreach ($timeSlots as $slot) {
+                $slotData['tslot_day'][$slot['tslot_day']] = $slot['tslot_day'];
+                $slotData['tslot_from_time'][$slot['tslot_day']][] = $slot['tslot_from_time'];
+                $slotData['tslot_to_time'][$slot['tslot_day']][] = $slot['tslot_to_time'];
+            }
+        }
+        return $slotData;
     }
 
     private function getSellerProductLangForm($formLangId, $selprod_id = 0)
@@ -3470,5 +3550,31 @@ trait SellerProducts
         $this->set('infoArr', SellerProduct::getProdMissingInfo($selProdId, $this->siteLangId));
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+    public function serviceSlotsForm($selprod_id)
+    {
+        $frm = $this->getServiceSlotsForm();
+        if (0 < $selprod_id) {
+            $this->set('slotData', $this->getServiceSlotData($selprod_id));
+            $frm->fill($this->getServiceSlotData($selprod_id));
+        }
+        $this->set('frm', $frm);
+        $this->_template->render(false, false);
+    }
+    private function getServiceSlotsForm()
+    {
+        $frm = new Form('frmServiceSlots');
+
+        $slotTimingsTypeArr = TimeSlot::getSlotTypeArr($this->siteLangId);
+        $frm->addRadioButtons(Labels::getLabel('FRM_SLOT_TIMINGS', $this->siteLangId), 'tslot_availability', $slotTimingsTypeArr, TimeSlot::DAY_INDIVIDUAL_DAYS);
+
+        $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+        for ($i = 0; $i < count($daysArr); $i++) {
+            $frm->addCheckBox($daysArr[$i], 'tslot_day[' . $i . ']', $i, array(), false);
+            $frm->addTextBox(Labels::getLabel('Lbl_From', $this->siteLangId), 'tslot_from_time[' . $i . '][]', '', ['readonly' => 'readonly']);
+            $frm->addTextBox(Labels::getLabel('Lbl_To', $this->siteLangId), 'tslot_to_time[' . $i . '][]', '', ['readonly' => 'readonly']);
+        }
+
+        return $frm;
     }
 }
