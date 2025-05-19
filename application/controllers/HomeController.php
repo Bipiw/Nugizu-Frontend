@@ -3,7 +3,6 @@ class HomeController extends MyAppController
 {
     public function index()
     {
-        Cronjob::autoRenewSubscription();
         $loggedUserId = UserAuthentication::getLoggedUserId(true);
         $sponsoredShopsInCollection = $sponsoredProdsInCollection = [];
         $collections = $this->getCollections($loggedUserId, $sponsoredShopsInCollection, $sponsoredProdsInCollection);
