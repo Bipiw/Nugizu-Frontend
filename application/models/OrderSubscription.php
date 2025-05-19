@@ -10,6 +10,7 @@ class OrderSubscription extends MyAppModel
 
     public const ACTIVE_SUBSCRIPTION = 11;
     public const CANCELLED_SUBSCRIPTION = 12;
+    public const INACTIVE_SUBSCRIPTION = 10;
     public static $subscriptionId = 0;
 
     public function __construct($id = 0)
@@ -65,7 +66,7 @@ class OrderSubscription extends MyAppModel
         self::$subscriptionId = $subscriptionId;
     }
 
-    public static function getUserCurrentActivePlanDetails($langId = 0, $userId = 0, $flds = array(OrderSubscription::DB_TBL_PREFIX . 'id'))
+    public static function getUserCurrentActivePlanDetails($langId = 0, $userId = 0, $flds = array(OrderSubscription::DB_TBL_PREFIX . 'id'), $includeType = [SellerPackages::FREE_TYPE, SellerPackages::PAID_TYPE])
     {
         $srch = new OrderSearch($langId);
         $srch->joinTableOrderSellerSubscription($langId);
@@ -81,6 +82,11 @@ class OrderSubscription extends MyAppModel
         } else {
             $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());
         }
+
+        if (!empty($includeType)) {
+            $srch->addCondition('ossubs_type', 'in', $includeType);
+        }
+
         $srch->addMultipleFields($flds);
         $srch->setPageSize(1);
         $srch->doNotCalculateRecords(true);
@@ -104,8 +110,8 @@ class OrderSubscription extends MyAppModel
         } else {
             $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());
         }
-        if($includeAddon == false){
-             $srch->addCondition('ossubs_type', '!=', SellerPackages::ADDON_TYPE);
+        if ($includeAddon == false) {
+            $srch->addCondition('ossubs_type', '!=', SellerPackages::ADDON_TYPE);
         }
         $srch->addMultipleFields($flds);
         $srch->doNotCalculateRecords(true);
@@ -202,6 +208,7 @@ class OrderSubscription extends MyAppModel
         if ($currentPlanDetails[SellerPackages::DB_TBL_PREFIX . 'type'] == SellerPackages::FREE_TYPE) {
             return 0;
         }
+
         $planDetails = SellerPackagePlans::getAttributesById($currentPlanDetails[OrderSubscription::DB_TBL_PREFIX . 'plan_id']);
         // $activePlanInterval = $planDetails[SellerPackagePlans::DB_TBL_PREFIX . 'interval'];
         $activePlanFrequency = $planDetails[SellerPackagePlans::DB_TBL_PREFIX . 'frequency'];

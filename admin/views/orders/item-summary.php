@@ -437,3 +437,16 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
         </table>
     </div>
 </div>
+
+<script>
+    $(function () {
+    $('[data-bs-toggle="popover"]').each(function () {
+        new bootstrap.Popover(this, {
+            html: true,
+            content: $($(this).data('popover-html')).html(),
+            placement: $(this).data('bs-placement') || 'right',
+            trigger: $(this).data('bs-trigger') || 'hover',
+        });
+    });
+});
+</script>

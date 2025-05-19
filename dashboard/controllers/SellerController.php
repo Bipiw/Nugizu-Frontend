@@ -2241,7 +2241,7 @@ class SellerController extends SellerBaseController
         $srch = new ProductSearch($this->siteLangId, null, null, false, false);
         $srch->joinProductShippedBySeller($this->userParentId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
-        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $this->siteLangId);
         $srch->joinTable(UpcCode::DB_TBL, 'LEFT OUTER JOIN', 'upc_product_id = product_id', 'upc');
 
 
@@ -2299,7 +2299,7 @@ class SellerController extends SellerBaseController
             'product_added_on',
             'product_model',
             'product_attrgrp_id',
-            'attrgrp_name',
+            'attrgrp_identifier as attrgrp_name',
             'product_seller_id ',
             'product_added_by_admin_id',
             'product_type',
@@ -2354,7 +2354,7 @@ class SellerController extends SellerBaseController
         $srch = new ProductSearch($langId, null, null, true, true, true);
         $srch->joinProductShippedBySeller($this->userParentId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
-        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $this->siteLangId);
         $srch->joinTable(UpcCode::DB_TBL, 'LEFT OUTER JOIN', 'upc_product_id = product_id', 'upc');
         $srch->addCondition('product_seller_id', '=', $this->userParentId);
         $srch->addDirectCondition(
@@ -4553,15 +4553,17 @@ class SellerController extends SellerBaseController
     public function packages()
     {
         $this->userPrivilege->canViewSubscription(UserAuthentication::getLoggedUserId());
-        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE')) {
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
             Message::addErrorMessage(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
         $includeFreeSubscription = OrderSubscription::canUserBuyFreeSubscription($this->siteLangId, $this->userParentId);
-        $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, $includeFreeSubscription);
+        $excludeTypes = (!$includeFreeSubscription) ? [SellerPackages::FREE_TYPE, SellerPackages::ADDON_TYPE] : [SellerPackages::ADDON_TYPE];
+
+        $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, $excludeTypes);
         $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
 
-        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id',OrderSubscription::DB_TBL_PREFIX . 'till_date'));
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id', OrderSubscription::DB_TBL_PREFIX . 'till_date'));
         $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
 
         foreach ($packagesArr as $key => $package) {
@@ -4579,6 +4581,47 @@ class SellerController extends SellerBaseController
         $this->set('packagesArr', $packagesArr);
         $this->set('parentUserId', $this->userParentId);
         $this->_template->render(true, true);
+    }
+
+    public function addOns()
+    {
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_ADDON_MODULE', FatUtility::VAR_INT, 0)) {
+            FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'packages'));
+        }
+
+        $this->userPrivilege->canViewSubscription(UserAuthentication::getLoggedUserId());
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            Message::addErrorMessage(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id', OrderSubscription::DB_TBL_PREFIX . 'till_date'));
+        $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
+
+        if (!$currentActivePlanId || strtotime($currentPlanData['ossubs_till_date']) < time()) {
+            Message::addErrorMessage(Labels::getLabel('ERR_PLEASE_BUY_SUBSCRIPTION_PLAN', $this->siteLangId));
+            FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'packages'));
+        }
+
+        $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, [SellerPackages::FREE_TYPE, SellerPackages::PAID_TYPE]);
+        $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
+
+        foreach ($packagesArr as $key => $package) {
+            $packagesArr[$key]['plans'] = SellerPackagePlans::getSellerVisiblePackagePlans($package[SellerPackages::DB_TBL_PREFIX . 'id'], [SellerPackages::ADDON_TYPE]);
+            $packagesArr[$key]['cheapPlan'] = SellerPackagePlans::getCheapestPlanByPackageId($package[SellerPackages::DB_TBL_PREFIX . 'id']);
+        }
+
+        $obj = new Extrapage();
+        $pageData = $obj->getContentByPageType(Extrapage::ADDON_PKG_PAGE_BLOCK, $this->siteLangId);
+        $this->set('pageData', $pageData);
+        $this->set('listingVisibility', $listingVisibility);
+        $this->set('canEdit', $this->userPrivilege->canEditSubscription(UserAuthentication::getLoggedUserId(), true));
+        $this->set('includeFreeSubscription', false);
+        $this->set('currentPlanData', $currentPlanData);
+        $this->set('currentActivePlanId', $currentActivePlanId);
+        $this->set('packagesArr', $packagesArr);
+        $this->set('parentUserId', $this->userParentId);
+        $this->_template->render(true, true, 'seller/packages.php');
     }
 
     /*  Subscription Orders */

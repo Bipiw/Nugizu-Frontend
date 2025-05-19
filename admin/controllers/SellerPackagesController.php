@@ -115,6 +115,10 @@ class SellerPackagesController extends ListingBaseController
             $sortOrder = applicationConstants::SORT_ASC;
         }
 
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_ADDON_MODULE', FatUtility::VAR_INT, 0)) {
+            $srch->addCondition('spackage_type', '!=', SellerPackages::ADDON_TYPE);
+        }
+
         $srch->addOrder($sortBy, $sortOrder);
 
         $srch->setPageNumber($page);
@@ -204,18 +208,19 @@ class SellerPackagesController extends ListingBaseController
         if (0 == $recordId) {
             $packageTypeFld->requirements()->setRequired();
         }
+
         $commissionRate = $frm->addFloatField(Labels::getLabel('FRM_PACKAGE_COMMISION_RATE', $this->siteLangId) . '[%]', SellerPackages::DB_TBL_PREFIX . 'commission_rate');
         $commissionRate->requirements()->setRange(0, 100);
 
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_PRODUCTS_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'products_allowed');
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_PRODUCTS_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'products_allowed', 0);
         $fld->requirements()->setIntPositive();
 
         if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-            $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_INVENTORY_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'inventory_allowed');
+            $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_INVENTORY_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'inventory_allowed', 0);
             $fld->requirements()->setIntPositive();
         }
 
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_IMAGES_PER_CATALOG', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'images_per_product');
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_IMAGES_PER_CATALOG', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'images_per_product', 0);
         $fld->requirements()->setIntPositive();
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_RFQ_OFFERS_LIMIT', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'rfq_offers_allowed');
@@ -223,11 +228,11 @@ class SellerPackagesController extends ListingBaseController
             $fld->requirements()->setRange('0', '9999999');
         }
 
-        $fld = $frm->addRequiredField(Labels::getLabel('FRM_PACKAGE_DISPLAY_ORDER', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'display_order');
-        $fld->requirements()->setIntPositive();
-
         $packageTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_PACKAGE_LISTING_PRORITY', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'listing_priority', SellerPackages::getListingVisibility(), '', [], '');
         $packageTypeFld->requirements()->setRequired();
+
+        $fld = $frm->addRequiredField(Labels::getLabel('FRM_PACKAGE_DISPLAY_ORDER', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'display_order');
+        $fld->requirements()->setIntPositive();
 
         $frm->addCheckBox(Labels::getLabel('FRM_PACKAGE_OVERRIDE', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'override', applicationConstants::YES, [], true, applicationConstants::NO);
 

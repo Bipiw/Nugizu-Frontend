@@ -47,11 +47,6 @@ class SellerPackagePlansController extends ListingBaseController
         $pageData = PageLanguageData::getAttributesByKey('MANAGE_SELLER_PACKAGE_PLANS', $this->siteLangId);
         $pageTitle = !empty($packageData['spackage_name']) ? $packageData['spackage_name'] : $packageData['spackage_identifier'];
 
-        $pkgPlans = [];
-        if (SellerPackages::ADDON_TYPE == $packageData['spackage_type']) {
-            $pkgPlans = SellerPackagePlans::getPlanByPackageId($spackageId);
-        }
-
         $this->setModel();
         $actionItemsData = HtmlHelper::getDefaultActionItems($fields, $this->modelObj);
         $actionItemsData['statusButtons'] = true;
@@ -61,10 +56,6 @@ class SellerPackagePlansController extends ListingBaseController
                 'onclick' => 'addNewPlan(' . $spackageId . ')',
             ]
         ];
-
-        if (!empty($pkgPlans)) {
-            $actionItemsData['newRecordBtn'] = false;
-        }
 
         $this->set('pageData', $pageData);
         $this->set("frmSearch", $frmSearch);
@@ -210,18 +201,18 @@ class SellerPackagePlansController extends ListingBaseController
         $pkgType = SellerPackages::getAttributesById($spackageId, SellerPackages::tblFld('type'));
 
         // if ($pkgType != SellerPackages::ADDON_TYPE) {
-            $subsPeriodOption = SellerPackagePlans::getSubscriptionPeriods($this->siteLangId);
-            $subsPeriodFld = $frm->addSelectBox(Labels::getLabel('FRM_PERIOD', $this->siteLangId), 'spplan_frequency', $subsPeriodOption, '', ['class' => 'fieldsVisibilityJs'], '');
+        $subsPeriodOption = SellerPackagePlans::getSubscriptionPeriods($this->siteLangId);
+        $subsPeriodFld = $frm->addSelectBox(Labels::getLabel('FRM_PERIOD', $this->siteLangId), 'spplan_frequency', $subsPeriodOption, '', ['class' => 'fieldsVisibilityJs'], '');
 
-            $fld = $frm->addTextBox(Labels::getLabel('FRM_TIME_INTERVAL_(FREQUENCY)', $this->siteLangId), 'spplan_interval');
-            $fld->requirements()->setIntPositive();
-            $intervalFld = new FormFieldRequirement('spplan_interval', Labels::getLabel('FRM_TIME_INTERVAL_(FREQUENCY)', $this->siteLangId));
-            $intervalFld->setRequired(false);
-            $reqIntervalFld = new FormFieldRequirement('spplan_interval', Labels::getLabel('FRM_TIME_INTERVAL_(FREQUENCY)', $this->siteLangId));
-            $reqIntervalFld->setRequired(true);
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_TIME_INTERVAL_(FREQUENCY)', $this->siteLangId), 'spplan_interval');
+        $fld->requirements()->setIntPositive();
+        $intervalFld = new FormFieldRequirement('spplan_interval', Labels::getLabel('FRM_TIME_INTERVAL_(FREQUENCY)', $this->siteLangId));
+        $intervalFld->setRequired(false);
+        $reqIntervalFld = new FormFieldRequirement('spplan_interval', Labels::getLabel('FRM_TIME_INTERVAL_(FREQUENCY)', $this->siteLangId));
+        $reqIntervalFld->setRequired(true);
 
-            $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'eq', 'spplan_interval', $intervalFld);
-            $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'ne', 'spplan_interval', $reqIntervalFld);
+        $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'eq', 'spplan_interval', $intervalFld);
+        $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'ne', 'spplan_interval', $reqIntervalFld);
         // }
 
         if ($pkgType  != SellerPackages::FREE_TYPE) {
@@ -262,14 +253,6 @@ class SellerPackagePlansController extends ListingBaseController
             $data[SellerPackagePlans::DB_TBL_PREFIX . 'price'] = 0;
         }
         $spplan_id = FatApp::getPostedData('spplan_id', FatUtility::VAR_INT, 0);
-
-        $pkgPlans = [];
-        if (SellerPackages::ADDON_TYPE == $packageRow[SellerPackages::DB_TBL_PREFIX . 'type'] && 0 == $spplan_id) {
-            $pkgPlans = SellerPackagePlans::getPlanByPackageId($spackageId);
-            if (!empty($pkgPlans)) {
-                LibHelper::exitWithError($this->str_invalid_request, true);
-            }
-        }
 
         $record = new SellerPackagePlans($spplan_id);
         $record->assignValues($data);

@@ -382,7 +382,13 @@ class BannersController extends ListingBaseController
         $frm = new Form('frmBannerMedia');
         $frm->addHiddenField('', 'banner_id', $recordId);
         $frm->addHiddenField('', 'blocation_id', $bannerLocationId);
-        $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', Language::getDropDownList(), $this->siteLangId, array(), '');
+        $languagesAssocArr = Language::getAllNames();
+        if (count($languagesAssocArr) > 1) {
+            $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', array(0 => Labels::getLabel('FRM_Universal', $this->siteLangId)) + $languagesAssocArr, '', array(), '');
+        } else {
+            $lang_id = array_key_first($languagesAssocArr);
+            $frm->addHiddenField('', 'lang_id', $lang_id);
+        }
         //$screenArr = applicationConstants::getDisplaysArr($this->siteLangId);
         //$displayFor = ($bannerLocationId == BannerLocation::HOME_PAGE_MOBILE_BANNER) ? applicationConstants::SCREEN_MOBILE : '';
         //$frm->addSelectBox(Labels::getLabel("FRM_DISPLAY_FOR", $this->siteLangId), 'slide_screen', $screenArr, $displayFor, array(), '');
@@ -434,7 +440,6 @@ class BannersController extends ListingBaseController
         $bannerLocationId = FatApp::getPostedData('bannerLocationId', FatUtility::VAR_INT, 0);
         $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
         $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
-        $langId = 0 == $langId ? $this->siteLangId : $langId;
         $screen = FatApp::getPostedData('screen', FatUtility::VAR_INT, applicationConstants::SCREEN_DESKTOP);
         $imageType = FatApp::getPostedData('imageType', FatUtility::VAR_STRING, ImageDimension::VIEW_THUMB);
         $bannerLocationId = FatUtility::int($bannerLocationId);

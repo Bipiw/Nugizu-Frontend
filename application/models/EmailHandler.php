@@ -1505,7 +1505,7 @@ class EmailHandler extends FatModel
             '{username}' => $message['message_from_username'],
             '{message_subject}' => $message['thread_subject'] != "" ? $message['thread_subject'] : "-NA-",
             '{message}' => nl2br($message['message_text']),
-            '{click_here}' => UrlHelper::generateFullUrl('account', 'viewMessages', array($message['thread_id'], $messageId), CONF_WEBROOT_FRONT_URL),
+            '{click_here}' => UrlHelper::generateFullUrl('account', 'messages', [], CONF_WEBROOT_DASHBOARD),
         );
 
         $sendEmail = (new FatMailer($langId, 'send_message'))

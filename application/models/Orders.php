@@ -874,25 +874,6 @@ class Orders extends MyAppModel
             $opLangRecordObj = new TableRecord(OrderSubscription::DB_TBL_LANG);
             $counter = 1;
             foreach ($subscriptions as $spPlanId => $subscription) {
-                if ($subscription['ossubs_type'] == SellerPackages::ADDON_TYPE) {
-                    $PlanData = OrderSubscription::getUserAllCurrentActivePlanDetails(0, $data['order_user_id'], ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date', 'ossubs_listing_priority', 'ossubs_commission', 'ossubs_plan_id']);
-                    $currentPlanData = current($PlanData);
-                    // $subscription['ossubs_products_allowed'] = $subscription['ossubs_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
-                    // $subscription['ossubs_inventory_allowed'] = $subscription['ossubs_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
-                    // $subscription['ossubs_images_allowed'] = $subscription['ossubs_images_allowed'] + $currentPlanData['ossubs_images_allowed'];
-                    // $subscription['ossubs_rfq_offers_allowed'] = $subscription['ossubs_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
-                    // $subscription['ossubs_listing_priority'] = max($subscription['ossubs_listing_priority'], $currentPlanData['ossubs_listing_priority']);
-                    // $subscription['ossubs_from_date'] = $subscription['ossubs_from_date'];
-                    if($currentPlanData['ossubs_till_date'] < $subscription['ossubs_till_date']){
-                        $subscription['ossubs_till_date'] = $currentPlanData['ossubs_till_date'];
-                    }
-                    // $subscription['ossubs_frequency'] = $currentPlanData['ossubs_frequency'];
-                    // $subscription['ossubs_interval'] = $currentPlanData['ossubs_interval'];
-                    $subscription['ossubs_addon_plan_id'] = $subscription['ossubs_plan_id'];
-                    $subscription['ossubs_plan_id'] = $currentPlanData['ossubs_plan_id'];
-                    // $subscription['ossubs_commission'] = ($subscription['ossubs_commission'] > 0) ? $subscription['ossubs_commission'] : $currentPlanData['ossubs_commission'];
-                }
-
                 $op_invoice_number = $this->getOrderNo() . '-S' . str_pad($counter, 4, '0', STR_PAD_LEFT);
                 $subscription[OrderSubscription::DB_TBL_PREFIX . 'order_id'] = $this->getOrderId();
                 $subscription[OrderSubscription::DB_TBL_PREFIX . 'invoice_number'] = $op_invoice_number;

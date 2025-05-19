@@ -64,7 +64,7 @@ class SellerPackages extends MyAppModel
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
-    public static function getSellerVisiblePackages($langId = 0, $includeFreePackages = true)
+    public static function getSellerVisiblePackages($langId = 0, $excludeTypes = [])
     {
         $srch = new PackagesSearch($langId);
         $srch->joinTable(SellerPackagePlans::DB_TBL, 'INNER JOIN', 'sp.spackage_id =spp.spplan_spackage_id', 'spp');
@@ -86,8 +86,12 @@ class SellerPackages extends MyAppModel
         $srch->addCondition('sp.spackage_active', '=', applicationConstants::YES);
         $srch->addCondition('spp.spplan_active', '=', applicationConstants::YES);
         $srch->addOrder('sp.spackage_display_order');
-        if (!$includeFreePackages) {
+        /* if (!$includeFreePackages) {
             $srch->addCondition('sp.spackage_type', '!=', SellerPackages::FREE_TYPE);
+        } */
+
+        if (!empty($excludeTypes)) {
+            $srch->addCondition('sp.spackage_type', 'not in', $excludeTypes);
         }
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -95,12 +99,16 @@ class SellerPackages extends MyAppModel
 
     public static function getPackageTypes()
     {
-        return array(
+        $arr = array(
             '' => Labels::getLabel('LBL_SELECT_PLAN', CommonHelper::getLangId()),
             SellerPackages::FREE_TYPE => Labels::getLabel('LBL_FREE_PLAN', CommonHelper::getLangId()),
             SellerPackages::PAID_TYPE => Labels::getLabel('LBL_PAID_PLAN', CommonHelper::getLangId()),
             SellerPackages::ADDON_TYPE => Labels::getLabel('LBL_ADDON_PLAN', CommonHelper::getLangId()),
         );
+        if (!FatApp::getConfig('CONF_ENABLE_SELLER_ADDON_MODULE', FatUtility::VAR_INT, 0)) {
+            unset($arr[SellerPackages::ADDON_TYPE]);
+        }
+        return $arr;
     }
 
     public static function getListingVisibility($langId = 0)
