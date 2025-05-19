@@ -4595,7 +4595,8 @@ class SellerController extends SellerBaseController
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
 
-        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id', OrderSubscription::DB_TBL_PREFIX . 'till_date'));
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($this->siteLangId, $this->userParentId, array('spp.*', 'ossubs_plan_id', OrderSubscription::DB_TBL_PREFIX . 'till_date'), [SellerPackages::ADDON_TYPE]);
+
         $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'plan_id'] : 0;
 
         if (!$currentActivePlanId || strtotime($currentPlanData['ossubs_till_date']) < time()) {
