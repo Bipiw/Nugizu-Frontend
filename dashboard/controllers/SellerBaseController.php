@@ -43,6 +43,15 @@ class SellerBaseController extends LoggedUserController
                 !empty($action) &&
                 !in_array(strtolower($action), ['shopform', 'shop', 'setuprequiredfields'])
             ) {
+                if (!$this->isShopActive($this->userParentId)) {
+                     if (true === MOBILE_APP_API_CALL) {
+                    $msg = Labels::getLabel('MSG_SHOP_SETUP_REQUIRED!', $this->siteLangId);
+                    FatUtility::dieJsonError($msg);
+                } else {
+                    Message::addErrorMessage(Labels::getLabel('MSG_SHOP_SETUP_IS_REQUIRED!', $this->siteLangId));
+                }
+                    FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'shop'));
+                }
                 if (true === MOBILE_APP_API_CALL) {
                     $msg = Labels::getLabel('MSG_PLEASE_CONFIGURE_STRIPE_ACCOUNT', $this->siteLangId);
                     FatUtility::dieJsonError($msg);
@@ -61,7 +70,7 @@ class SellerBaseController extends LoggedUserController
         $this->set('html', $this->_template->render(false, false, 'cropper/index.php', true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
-    
+
     protected function isShopActive($userId, $shopId = 0, $returnResult = false)
     {
         $shop = new Shop($shopId, $userId);

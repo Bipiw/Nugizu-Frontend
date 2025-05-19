@@ -58,11 +58,13 @@
                             <?php echo Labels::getLabel('LBL_Inventory_Upload_Limit', $siteLangId); ?>:</span>
                         <span class="value"><?php echo $orderDetail['ossubs_inventory_allowed']; ?></span>
                     </li>
-                    <li class="list-stats-item">
-                        <span class="label">
-                            <?php echo Labels::getLabel('LBL_RFQ_OFFERS_LIMIT', $siteLangId); ?>:</span>
-                        <span class="value"><?php echo $orderDetail['ossubs_rfq_offers_allowed']; ?></span>
-                    </li>
+                    <?php  if(0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {?>
+                        <li class="list-stats-item">
+                            <span class="label">
+                                <?php echo Labels::getLabel('LBL_RFQ_OFFERS_LIMIT', $siteLangId); ?>:</span>
+                            <span class="value"><?php echo $orderDetail['ossubs_rfq_offers_allowed']; ?></span>
+                        </li>
+                    <?php }?>
                     <li class="list-stats-item">
                         <span class="label">
                             <?php echo Labels::getLabel('LBL_Images_Limit', $siteLangId); ?>:</span>

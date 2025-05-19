@@ -29,8 +29,10 @@
 <script>
     $(document).ready(function() {
         <?php if ($tab == User::RETURN_ADDRESS_ACCOUNT_TAB && !$subTab) { ?>
+            getReturnAddress();
             returnAddressForm();
         <?php } elseif ($subTab) { ?>
+            getReturnAddress();
             returnAddressLangForm(<?php echo $subTab; ?>);
         <?php } else { ?>
             shopForm("<?php echo $tab; ?>");

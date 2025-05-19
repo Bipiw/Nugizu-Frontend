@@ -347,34 +347,6 @@ class StripeConnect extends PaymentMethodBase
     }
 
     /**
-     * initialFieldsValue
-     *
-     * @return array
-     */
-    public function initialFieldsValue(): array
-    {
-        return [
-            'email' => $this->userData['credential_email'],
-            'business_profile' => [
-                'name' => $this->userData['shop_name'],
-                'url' => UrlHelper::generateFullUrl('shops', 'view', [$this->userData['shop_id']]),
-                'support_url' => UrlHelper::generateFullUrl('shops', 'view', [$this->userData['shop_id']]),
-                'support_phone' => ValidateElement::formatDialCode($this->userData['shop_phone_dcode']) . $this->userData['shop_phone'],
-                'support_email' => $this->userData['credential_email'],
-                'support_address' => [
-                    'city' => $this->userData['shop_city'],
-                    'country' => strtoupper($this->userData['country_code']),
-                    'line1' => $this->userData['shop_address_line_1'],
-                    'line2' => $this->userData['shop_address_line_2'],
-                    'postal_code' => $this->userData['shop_postalcode'],
-                    'state' => $this->userData['state_code'],
-                ],
-                'product_description' => $this->userData['shop_description'],
-            ]
-        ];
-    }
-
-    /**
      * getPayoutSettingsArr
      *
      * @return array
@@ -425,10 +397,15 @@ class StripeConnect extends PaymentMethodBase
         if (empty($accountToken)) {
             return false;
         }
+        // print_r($this->userData);die;
+        if (empty($this->userData['credential_email']) || empty($this->userData['country_code'])) {
+            $this->error = Labels::getLabel('MSG_PLEASE_CONFIGURE_YOUR_SHOP_DETAILS_THEN_PROCEED_WITH_STRIPE_ONBOARDING.', $this->langId);
+            return false;
+        }
 
         $data = [
             'type' => 'custom',
-            'country' => strtoupper($this->userData['country_code']),
+            'country' => strtoupper($this->userData['country_code'] ?? ''),
             'email' => $this->userData['credential_email'],
             'requested_capabilities' => [
                 'card_payments',
@@ -779,47 +756,7 @@ class StripeConnect extends PaymentMethodBase
             ],
         ];
     }
-
-    /**
-     * initialFormSubmitted
-     *
-     * @return bool
-     */
-    public function initialFormSubmitted(): bool
-    {
-        return (empty($this->getUserMeta('stripe_form_submitted')));
-    }
-
-    /**
-     * loadBankForm
-     *
-     * @param  mixed $flag
-     * @return void
-     */
-    public function loadBankForm(int $flag = 0)
-    {
-        $this->loadBankForm = $flag;
-    }
-
-    /**
-     * getRequiredFields
-     *
-     * @return array
-     */
-    public function getRequiredFields(): array
-    {
-        if (empty($this->getAccountId()) || false === $this->loadRemoteUserInfo()) {
-            return [];
-        }
-        $formSubmittedFlag = $this->getUserMeta('stripe_form_submitted');
-
-        if (empty($formSubmittedFlag) || 0 < $this->loadBankForm) {
-            $this->requiredFields = $this->getBusinessTypeFields();
-        }
-
-        return $this->requiredFields;
-    }
-
+   
     /**
      * cleanRequest
      *

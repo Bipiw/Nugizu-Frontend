@@ -1901,7 +1901,7 @@ class SellerController extends SellerBaseController
             'product_added_on',
             'product_model',
             'product_attrgrp_id',
-            'attrgrp_name',
+            'attrgrp_identifier as attrgrp_name',
             'psbs_user_id',
             'product_seller_id ',
             'product_added_by_admin_id',

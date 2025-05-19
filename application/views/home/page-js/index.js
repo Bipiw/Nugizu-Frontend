@@ -1,4 +1,4 @@
-$(document).ready(function () {    
+$(document).ready(function () {
     var fullWidth = $('.jsSliderSection').attr("data-width");
     var data = 'fullWidth=' + fullWidth;
     fcom.ajax(

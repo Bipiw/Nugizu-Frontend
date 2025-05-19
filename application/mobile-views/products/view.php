@@ -97,7 +97,7 @@ if (1 == $page) {
 
     $product['selprod_return_policies'] = !empty($product['selprod_return_policies']) ? $product['selprod_return_policies'] : (object) array();
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
-    $product['product_description'] = html_entity_decode($product['product_description'], ENT_QUOTES, 'utf-8');
+    $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
 
     $product['product_cart_btn'] = 0;
@@ -157,7 +157,7 @@ if (1 == $page) {
         }
         unset($product['moreSellersArr']);
     }
-    
+
     $product['codEnabled'] = (true === $codEnabled ? 1 : 0);
     $product['isOutOfMinOrderQty'] = $isOutOfMinOrderQty;
     $product['shippingDetails'] = empty($shippingDetails) ? (object) array() : $shippingDetails;
@@ -403,37 +403,17 @@ if (1 == $page) {
     $productDetailPageBanner = [];
     if (!empty($banners) && $banners['blocation_active'] && count($banners['banners'])) {
         foreach ($banners['banners'] as &$val) {
-            $bannerImageUrl = '';
-            if (!AttachedFile::getMultipleAttachments(AttachedFile::FILETYPE_BANNER, $val['banner_id'], 0, $siteLangId)) {
-                continue;
-            } else {
-                $slideArr = AttachedFile::getMultipleAttachments(AttachedFile::FILETYPE_BANNER, $val['banner_id'], 0, $siteLangId);
-                foreach ($slideArr as $slideScreen) {
-                    switch ($slideScreen['afile_screen']) {
-                        case applicationConstants::SCREEN_MOBILE:
-                            $bannerImageUrl = UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_MOBILE, 'PRODUCTLAYOUT'));
-                            break;
-                        case applicationConstants::SCREEN_IPAD:
-                            $bannerImageUrl = UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_IPAD, 'PRODUCTLAYOUT'));
-                            break;
-                        case applicationConstants::SCREEN_DESKTOP:
-                            $bannerImageUrl = UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, 'PRODUCTLAYOUT'));
-                            break;
-                    }
-                }
-                $val['banner_image_url'] = $bannerImageUrl;
-                $urlTypeData = CommonHelper::getUrlTypeData($val['banner_url']);
-                if (false === $urlTypeData) {
-                    $urlTypeData = array(
-                        'url' => $val['banner_url'],
-                        'recordId' => 0,
-                        'urlType' => applicationConstants::URL_TYPE_EXTERNAL
-                    );
-                }
-
-                $val['banner_url'] = ($urlTypeData['urlType'] == applicationConstants::URL_TYPE_EXTERNAL ? $urlTypeData['url'] : $urlTypeData['recordId']);
-                $val['banner_url_type'] = $urlTypeData['urlType'];
+            $val['banner_image_url'] = UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, 'PRODUCTLAYOUT'));
+            $urlTypeData = CommonHelper::getUrlTypeData($val['banner_url']);
+            if (false === $urlTypeData) {
+                $urlTypeData = array(
+                    'url' => $val['banner_url'],
+                    'recordId' => 0,
+                    'urlType' => applicationConstants::URL_TYPE_EXTERNAL
+                );
             }
+            $val['banner_url'] = ($urlTypeData['urlType'] == applicationConstants::URL_TYPE_EXTERNAL ? $urlTypeData['url'] : $urlTypeData['recordId']);
+            $val['banner_url_type'] = $urlTypeData['urlType'];
         }
         $productDetailPageBanner = $banners['banners'];
     }

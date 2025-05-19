@@ -95,7 +95,11 @@ class HomeController extends MyAppController
                 case Collections::TYPE_HERO_SLIDES_LAYOUT1:
                     $tpl = new FatTemplate('', '');
                     $tpl->set('siteLangId', $this->siteLangId);
-                    $tpl->set('slides', $collection['slides']);
+                    if (true === MOBILE_APP_API_CALL) {
+                        $tpl->set('slides', $collection['slides']);
+                    } else {
+                        $tpl->set('slides', $slides);
+                    }
                     $tpl->set('fullWidth', $collection['collection_full_width']);
                     $sponsoredProdsLayout = $tpl->render(false, false, '_partial/homePageSlides.php', true, true);
                     $collectionTemplates[$collection['collection_id']]['html'] = $sponsoredProdsLayout;
@@ -1245,6 +1249,8 @@ class HomeController extends MyAppController
                             if (in_array($collection['collection_layout_type'], [Collections::TYPE_SHOP_LAYOUT2, Collections::TYPE_SHOP_LAYOUT3])) {
                                 $prodObj = $this->getProductSearchObj($loggedUserId, ['shop_id' => $shopsData['shop_id']]);
                                 $prodObj->addCondition('shop_id', '=', $shopsData['shop_id']);
+                                $prodObj->addOrder('selprod_sold_count');
+                                $prodObj->addOrder('selprod_added_on');
                                 if (CommonHelper::demoUrl(true)) {
                                     $prodObj->addCondition('product_featured', '=', applicationConstants::YES);
                                 }
@@ -1521,7 +1527,6 @@ class HomeController extends MyAppController
             }
             $i++;
         }
-
         if ($collectionCache) {
             return unserialize($collectionCache);
         }
@@ -1533,6 +1538,16 @@ class HomeController extends MyAppController
     private function getSlides($recordLimit = 0)
     {
         $langId = $this->siteLangId;
+
+        $slidesCache = CacheHelper::get('slidesCache' . $langId, 7200, '.txt');
+        if ($slidesCache) {
+            $data = unserialize($slidesCache);
+            if ($recordLimit == 1) {
+                $data = array_slice($data, 0, 1);
+            }
+            return $data;
+        }
+
         $db = FatApp::getDb();
         $srchSlide = new SlideSearch($langId);
         $srchSlide->doNotCalculateRecords();
@@ -1545,13 +1560,13 @@ class HomeController extends MyAppController
         $srchSlide->joinAttachedFile();
         $srchSlide->addMultipleFields(array('slide_id', 'slide_record_id', 'slide_type', 'IFNULL(promotion_name, promotion_identifier) as promotion_name,IFNULL(slide_title, slide_identifier) as slide_title', 'slide_target', 'slide_url', 'promotion_id', 'daily_cost', 'weekly_cost', 'monthly_cost', 'total_cost', 'slide_img_updated_on'));
 
-        if ($recordLimit == 1) {
+        /* if ($recordLimit == 1) {
             $totalSlidesPageSize = 1;
             $ppcSlidesPageSize = 1;
-        } else {
-            $totalSlidesPageSize = FatApp::getConfig('CONF_TOTAL_SLIDES_HOME_PAGE', FatUtility::VAR_INT, 4);
-            $ppcSlidesPageSize = FatApp::getConfig('CONF_PPC_SLIDES_HOME_PAGE', FatUtility::VAR_INT, 4);
-        }
+        } else { */
+        $totalSlidesPageSize = FatApp::getConfig('CONF_TOTAL_SLIDES_HOME_PAGE', FatUtility::VAR_INT, 4);
+        $ppcSlidesPageSize = FatApp::getConfig('CONF_PPC_SLIDES_HOME_PAGE', FatUtility::VAR_INT, 4);
+        /* } */
 
         $ppcSlides = array();
         $adminSlides = array();
@@ -1588,7 +1603,13 @@ class HomeController extends MyAppController
             $adminSlides = $db->fetchAll($slideRs, 'slide_id');
         }
 
-        return array_merge($ppcSlides, $adminSlides);
+        $data = array_merge($ppcSlides, $adminSlides);
+        $data = CommonHelper::sortArray($data, 'slide_id');
+        CacheHelper::create('slidesCache' . $langId, serialize($data), CacheHelper::TYPE_COLLECTIONS);
+        if ($recordLimit == 1) {
+            $data = array_slice($data, 0, 1);
+        }
+        return $data;
     }
 
     private function getSponsoredShops()
@@ -1835,7 +1856,7 @@ class HomeController extends MyAppController
         $data['siteLangId'] = $this->siteLangId;
         $data['newsletterEnabled'] = FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 1);
 
-        $data['app_session_id'] = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();
+        $data['app_session_id'] = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();        
         $data['CONF_RFQ_MODULE_TYPE'] = FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0);
         $data['CONF_GLOBAL_RFQ_MODULE'] = FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0);
         $data['CONF_RFQ_MODULE'] = FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0);
@@ -1948,7 +1969,6 @@ class HomeController extends MyAppController
     {
         $this->_template->render(false, false);
     }
-
     public function dummy()
     {
         $this->_template->addJs(['js/slick.min.js', 'js/slick-carousels.js']);

@@ -67317,3 +67317,10 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+INSERT IGNORE INTO `tbl_meta_tags`(`meta_controller`, `meta_action`, `meta_record_id`, `meta_subrecord_id`, `meta_default`, `meta_advanced`) VALUES 
+('', '', 0, 0, 1, 0),
+('Brands', 'index', 0, 0, 1, 0),
+('Shops', 'index', 0, 0, 1, 0),
+('Blog', 'index', 0, 0, 1, 0),
+('Products', 'index', 0, 0, 1, 0);

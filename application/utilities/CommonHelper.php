@@ -1624,7 +1624,8 @@ class CommonHelper extends FatUtility
 
     public static function createSlug($string)
     {
-        return preg_replace('/[^A-Za-z0-9-\/]+/', '-', ltrim($string, '/'));
+        return self::seoUrl($string);
+        //return preg_replace('/[^A-Za-z0-9-\/]+/', '-', ltrim($string, '/'));
     }
 
     public static function getProdRatingInPercentage($rating, $total, $circleView)
@@ -2289,5 +2290,13 @@ class CommonHelper extends FatUtility
             }
         }
         return $str;
+    }
+
+    public static function sortArray($data, $key)
+    {
+        usort($data, function ($a, $b) use ($key) {
+            return $a[$key] <=> $b[$key];
+        });
+        return $data;
     }
 }
