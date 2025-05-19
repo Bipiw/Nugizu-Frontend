@@ -276,9 +276,11 @@ class OrderSubscription extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addCondition('order_user_id', '=', $userId);
-        $srch->addCondition('ossubs_status_id', '=', OrderSubscription::ACTIVE_SUBSCRIPTION);
+        /* $srch->addCondition('ossubs_status_id', '=', OrderSubscription::ACTIVE_SUBSCRIPTION); */
         $srch->addCondition('ossubs_till_date', '>=', date("Y-m-d 00:00:00"));
         $srch->addMultipleFields(['max(ossubs_listing_priority) as ossubs_listing_priority', 'sum(ossubs_rfq_offers_allowed) as ossubs_rfq_offers_allowed']);
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
+        $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());     
         return (array) FatApp::getDb()->fetch($srch->getResultSet());
     }
 }
