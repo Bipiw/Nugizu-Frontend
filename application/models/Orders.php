@@ -1429,15 +1429,19 @@ class Orders extends MyAppModel
             return false;
         }
 
-        $AllPlanData = OrderSubscription::getUserAllCurrentActivePlanDetails($langId, $childOrderInfo['order_user_id'], array(OrderSubscription::DB_TBL_PREFIX . 'id'), true);
-        if (false != $AllPlanData && $childOrderInfo['ossubs_type'] != SellerPackages::ADDON_TYPE) {
-            foreach ($AllPlanData as $currentPlanData) {
-                $currentActiveSubscrId = $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'];
-                if ($currentActiveSubscrId) {
-                    $this->cancelCurrentActivePlan($orderId, $currentActiveSubscrId, $childOrderInfo['order_user_id'], $notify);
-                }
+        $includeTypeArr = [SellerPackages::FREE_TYPE, SellerPackages::PAID_TYPE];
+        if ($childOrderInfo['ossubs_type'] == SellerPackages::ADDON_TYPE) {
+            $includeTypeArr = [SellerPackages::ADDON_TYPE];
+        }
+
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $childOrderInfo['order_user_id'], array(OrderSubscription::DB_TBL_PREFIX . 'id'), $includeTypeArr);
+        if (false != $currentPlanData) {
+            $currentActiveSubscrId = $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'];
+            if ($currentActiveSubscrId) {
+                $this->cancelCurrentActivePlan($orderId, $currentActiveSubscrId, $childOrderInfo['order_user_id'], $notify);
             }
         }
+
         $planDetails = OrderSubscription::getAttributesById($childOrderInfo['ossubs_id']);
 
         $updateArr = array(
