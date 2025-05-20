@@ -52,21 +52,22 @@ class CartController extends MyAppController
                         $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                     } else {
                         $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                     }
                     break;
                 case Shipping::FULFILMENT_PICKUP:
                     $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
                     break;
+                case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                    break;
                 default:
                     if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
                         $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                    } else if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $deliveryType) {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
                     } else {
                         $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
                         $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                     }
                     break;
             }
@@ -151,32 +152,30 @@ class CartController extends MyAppController
                     $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
                     continue;
                 }
-                
-                $deliveryType = SellerProduct::getDeliveryType($product);                
+
+                $deliveryType = SellerProduct::getDeliveryType($product);
                 switch ($product['fulfillment_type']) {
                     case Shipping::FULFILMENT_SHIP:
                         if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
                             $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                         } else {
                             $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                         }
                         break;
                     case Shipping::FULFILMENT_PICKUP:
                         $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
                         break;
+                    case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                        break;
                     default:
                         if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
                             $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                            if (Shipping::FULFILMENT_SHIP_AND_PICKUP == $product['fulfillment_type']) {
-                                $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                            }
-                        } else if (SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD == $deliveryType) {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
                         } else {
                             $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
                             $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                         }
                         break;
                 }
@@ -555,7 +554,7 @@ class CartController extends MyAppController
             $srch->joinProductToCategory();
             $srch->addCondition('pricetbl.selprod_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $srch->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
-            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled','product_type'));
+            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled', 'product_type'));
             $srch->doNotCalculateRecords();
             $srch->setPageSize(1);
             $rs = $srch->getResultSet();
@@ -575,7 +574,7 @@ class CartController extends MyAppController
             }
             $productId = $sellerProductRow['selprod_id'];
 
-            if($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED){
+            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
                 $productAdd = false;
                 $message = Labels::getLabel('MSG_CLASSIFIED_PRODUCTS_CANNOT_BE_ADDED_TO_CART_{PRODUCT-NAME}', $this->siteLangId);
                 $message = CommonHelper::replaceStringData($message, ['{PRODUCT-NAME}' => FatUtility::decodeHtmlEntities($sellerProductRow['product_name'])]);

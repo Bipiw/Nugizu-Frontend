@@ -1155,6 +1155,7 @@ class Shipping
      * @param  int $productId
      * @param  int $shipBySeller
      * @param  int $fulfillmentType
+     * @param  int $selProdId  //Used for frontend checkout level restrictions
      * @return int
      */
     public static function getSelProdFulFillmentType(int $langId, int $productId = 0, int $shipBySeller = 0, $sellerId = 0, $fulfillmentType = -1, $selProdId = 0): int
@@ -1181,6 +1182,7 @@ class Shipping
 
         $prodSellerId = $productInfo['product_seller_id'] ?? 0;
         if (0 < $prodSellerId || $shipBySeller) {
+
             if ($shipBySeller) {
                 $sellerId = (0 < $prodSellerId) ? $prodSellerId : $sellerId;
                 $shopFulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
@@ -1188,8 +1190,23 @@ class Shipping
                 $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
             }
 
+            if ($selProdId) {
+                if ($shopFulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $shopFulfillmentType;
+                }
+
+                $fulfillmentType = $productInfo['product_fulfillment_type'];
+                if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $fulfillmentType;
+                }
+
+                $fulfillmentType =  SellerProduct::getAttributesById($selProdId, 'selprod_fulfillment_type');
+            } else {
+                $fulfillmentType = $productInfo['product_fulfillment_type'];
+            }
+
             $allowedFulfillmentTypes = Shipping::getFulFillmentArr($langId, $shopFulfillmentType);
-            $fulfillmentType = $productInfo['product_fulfillment_type'];
+
             if (!array_key_exists($fulfillmentType, $allowedFulfillmentTypes)) {
                 $fulfillmentType = $shopFulfillmentType;
             }

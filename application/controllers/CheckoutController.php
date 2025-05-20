@@ -1,7 +1,5 @@
 <?php
 
-use SebastianBergmann\Type\TrueType;
-
 class CheckoutController extends MyAppController
 {
     private $cartObj;
