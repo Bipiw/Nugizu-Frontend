@@ -204,3 +204,17 @@ ALTER TABLE `tbl_shops` ADD `shop_listing_priority` int NOT NULL AFTER `shop_rfq
 ALTER TABLE `tbl_shops` ADD INDEX(`shop_listing_priority`);
 ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_listing_priority` int NOT NULL AFTER `ossubs_rfq_offers_allowed`;
 ALTER TABLE `tbl_seller_packages` ADD `spackage_override` TINYINT NOT NULL AFTER `spackage_listing_priority`;
+
+-- --------------------task-134029----------------- --
+CREATE TABLE `tbl_unavilable_dates`(
+    `udate_id` INT NOT NULL AUTO_INCREMENT,
+    `udate_type` INT NOT NULL,
+    `udate_record_id` INT NOT NULL,
+    `udate_date` DATE NOT NULL,
+    PRIMARY KEY(`udate_id`),
+    UNIQUE(
+        `udate_type`,
+        `udate_date`,
+        `udate_record_id`
+    )
+) ENGINE = InnoDB;
