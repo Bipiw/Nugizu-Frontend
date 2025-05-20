@@ -69,8 +69,9 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			data = Object.fromEntries(new URLSearchParams(data));
 		}
 		if (productType === PRODUCT_TYPE_SERVICE) {
-			var slotdata = getServiceSlopsData()
-			$.extend(data, slotdata);
+			var slotdata = getServiceSlopsData();
+			var unavilableData = getUnavailableDatesData();
+			data = $.extend(data, slotdata, unavilableData);
 		}
 		var data = jQuery.param(data);
 		fcom.updateWithAjax(fcom.makeUrl('Seller', 'setUpSellerProduct'), data, function (t) {
@@ -147,8 +148,9 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			$.extend(final, data, chunk);
 			final.varients = [];
 			if (productType === PRODUCT_TYPE_SERVICE) {
-				var slotdata = getServiceSlopsData()
-				$.extend(final, slotdata);
+				var slotdata = getServiceSlopsData();
+				var unavilableData = getUnavailableDatesData();
+				final = $.extend(final, slotdata, unavilableData);
 			}
 			var data = jQuery.param(final);
 			$('.optionFld-js').each(function () {
@@ -336,7 +338,7 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 
 	serviceSlotsForm = function (selprod_id) {
 		fcom.displayProcessing();
-		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm',[selprod_id]), '', function (t) {
+		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), '', function (t) {
 			fcom.closeProcessing();
 			$.ykmodal(t, false, "modal-dialog-vertical-md");
 		});
@@ -406,6 +408,8 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		}
 		html += `</div>`;
 		$('#shopSettingsBlock').html(html);
+		$.ykmodal.close();
+
 	};
 
 	function getServiceSlopsData() {
@@ -449,6 +453,24 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 
 		return result;
 	}
+
+	function getUnavailableDatesData() {
+		var result = {};
+
+		$('#unavailable_dates_list .chip').each(function () {
+			var date = $(this).data('date');
+			console.log(date);
+			if (typeof date !== 'undefined' && date !== '') {
+				if (!result['unavailable_dates[]']) {
+					result['unavailable_dates[]'] = [];
+				}
+				result['unavailable_dates[]'].push(date);
+			}
+		});
+
+		return result;
+	}
+
 
 })();
 

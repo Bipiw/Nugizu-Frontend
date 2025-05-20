@@ -10,6 +10,7 @@ $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $
         <div class="no-records text-muted"><?php echo Labels::getLabel('LBL_NO_SERVICE_SLOTS_FOUND', $siteLangId) ?></div>
     <?php
     } else { ?>
+    <input type="hidden" name="tslot_availability" id="tslot_availability" value="<?php echo $slotData['tslot_availability'] ?>">
         <table class="table">
             <thead>
                 <tr>
@@ -38,7 +39,7 @@ $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $
                             <span class="chips">
                                 <?php $slot = $slotData['tslot_from_time'][$day];
                                 foreach ($slot as $i => $time) { ?>
-                                    <span class="chip">
+                                    <span class="chip" data-day="<?php echo $day ?>" data-from="<?php echo date('H:i', strtotime($time));?>" data-to="<?php echo date('H:i', strtotime($slotData['tslot_to_time'][$day][$i])); ?>">
                                         <?php echo date('H:i', strtotime($time)) . ' - ' . date('H:i', strtotime($slotData['tslot_to_time'][$day][$i])); ?>
                                     </span>
                                 <?php } ?>

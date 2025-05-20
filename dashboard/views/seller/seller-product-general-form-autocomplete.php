@@ -248,18 +248,19 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
 
 
             <div class="row">
-            <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
-                <div class="selprod_cod_enabled_fld col-md-6">
-                    <div class="field-set">
-                        <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cod_enabled')->getCaption(); ?></label>
-                        </div>
-                        <div class="field-wraper">
-                            <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cod_enabled'); ?>
+                <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
+                    <div class="selprod_cod_enabled_fld col-md-6">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cod_enabled')->getCaption(); ?></label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cod_enabled'); ?>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <?php } if ($product_type == Product::PRODUCT_TYPE_PHYSICAL && !empty($shipBySeller)) { ?>
+                <?php }
+                if ($product_type == Product::PRODUCT_TYPE_PHYSICAL && !empty($shipBySeller)) { ?>
                     <div class="selprod_fulfillment_type_fld col-md-6">
                         <div class="field-set">
                             <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_fulfillment_type')->getCaption(); ?></label>
@@ -286,6 +287,62 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 </div>
             </div>
             <?php
+            if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
+                <div class="card-head border-1 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
+                    </div>
+                    <?php
+                    $btnData['listTopButtons'] = [
+                        [
+                            'attr' => [
+                                'class' => 'btn btn-outline-gray btn-icon',
+                                'onclick' => 'serviceSlotsForm(' . $selprod_id . ')',
+                                'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
+                            ],
+                            'label' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((count($slotData) > 0) ? 'edit' : 'add') . '">
+                                    </use>
+                                </svg>' . ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
+                        ],
+                    ];
+                    $this->includeTemplate('_partial/listing/action-buttons.php', $btnData);
+                    ?>
+                </div>
+                <div class="card-table mb-2">
+                    <div id="shopSettingsBlock" class="table-wrap">
+                        <?php require_once 'search-service-slots.php'; ?>
+                    </div>
+                </div>
+                <div class="card-head border-1 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?></h5>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-9">
+                        <div id="unavailable_dates_list" class="chips mt-2 mb-4">
+                            <?php require_once 'search-unavilable-dates.php'; ?>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="field-set">
+                            <?php
+                            $date =  $frmSellerProduct->getField('selprod_unavilable_dates');
+                            $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
+                            $date->addFieldTagAttribute('style', "opacity:0;height:0;");
+                            ?>
+                            <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            <?php }
             $languages = Language::getAllNames();
             unset($languages[$siteDefaultLangId]);
             $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
@@ -463,11 +520,14 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
     $('[data-bs-toggle="tooltip"]').tooltip();
     var PERCENTAGE = <?php echo applicationConstants::PERCENTAGE; ?>;
     var FLAT = <?php echo applicationConstants::FLAT; ?>;
+    var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
+    var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
     var
         CONF_PRODUCT_SKU_MANDATORY = <?php echo FatApp::getConfig("CONF_PRODUCT_SKU_MANDATORY", FatUtility::VAR_INT, 1); ?>;
     var LBL_MANDATORY_OPTION_FIELDS =
         '<?php echo Labels::getLabel('LBL_Atleast_one_option_needs_to_be_added_before_creating_inventory_for_this_product', $siteLangId); ?>';
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
+    var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
     $("document").ready(function() {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
@@ -660,6 +720,11 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             }, {});
 
             postData = $.extend(invFormData, postData);
+            if (productType === PRODUCT_TYPE_SERVICE) {
+                var slotdata = getServiceSlopsData();
+                var unavilableData = getUnavailableDatesData();
+                postData = $.extend(postData, slotdata, unavilableData);
+            }
             fcom.displayProcessing();
             $.ajax({
                 url: fcom.makeUrl('Seller', 'addInvOption'),
@@ -690,6 +755,63 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                     clearInvOptionForm();
                 },
             });
+        }
+
+        function getServiceSlopsData() {
+            var tslotAvailability = $('#tslot_availability').val();
+
+            var result = {
+                'tslot_availability': tslotAvailability
+            };
+
+            var usedDays = [];
+
+            $('#shopSettingsBlock .chip').each(function() {
+                var $chip = $(this);
+                var day = $chip.data('day');
+                var from = $chip.data('from');
+                var to = $chip.data('to');
+
+                if (typeof day === 'undefined') return;
+
+                day = parseInt(day);
+                if (!usedDays.includes(day)) {
+                    usedDays.push(day);
+                    result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
+                }
+
+                if (!result[`tslot_from_time[${day}]`]) {
+                    result[`tslot_from_time[${day}]`] = [];
+                    result[`tslot_to_time[${day}]`] = [];
+                }
+
+                result[`tslot_from_time[${day}]`].push(from);
+                result[`tslot_to_time[${day}]`].push(to);
+            });
+
+            for (var i = 0; i < 7; i++) {
+                if (!result[`tslot_from_time[${i}]`]) {
+                    result[`tslot_from_time[${i}]`] = [''];
+                    result[`tslot_to_time[${i}]`] = [''];
+                }
+            }
+
+            return result;
+        }
+
+        function getUnavailableDatesData() {
+            var result = {
+                unavailable_dates: []
+            };
+
+            $('#unavailable_dates_list .chip').each(function() {
+                var date = $(this).data('date');
+                if (typeof date !== 'undefined' && date !== '') {
+                    result.unavailable_dates.push(date);
+                }
+            });
+
+            return result;
         }
 
         clearInvOptionForm = function() {
@@ -791,5 +913,30 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
         e.preventDefault();
         var pastedData = e.originalEvent.clipboardData.getData('text');
         pasteData(pastedData, this);
+    });
+
+    $(document).ready(function() {
+        const selectedDates = new Set();
+        $('#selprod_unavilable_dates').on('change', function() {
+            const selectedDate = $(this).val();
+            if (selectedDate && !selectedDates.has(selectedDate)) {
+                selectedDates.add(selectedDate);
+
+                const tag = $(`
+          <span class="chip" data-date="${selectedDate}">
+            ${selectedDate}
+            <span class="remove-date" data-date="${selectedDate}">&times;</span>
+          </span>
+        `);
+                $('#unavailable_dates_list').append(tag);
+            }
+            $(this).val('');
+        });
+
+        $('#unavailable_dates_list').on('click', '.remove-date', function() {
+            const dateToRemove = $(this).data('date');
+            selectedDates.delete(dateToRemove);
+            $(this).parent().remove();
+        });
     });
 </script>

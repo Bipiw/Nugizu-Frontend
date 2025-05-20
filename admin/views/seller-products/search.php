@@ -22,7 +22,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
             case 'selprod_title':
-                $str = $this->includeTemplate('_partial/product/product-info-card.php', ['product' => $row, 'options' => $row['options'], 'displayProductName' => true, 'canViewProducts' => $canViewProducts, 'siteLangId' => $siteLangId ,'redirectSelprod' => false], false, true);
+                $str = $this->includeTemplate('_partial/product/product-info-card.php', ['product' => $row, 'options' => $row['options'], 'displayProductName' => true, 'canViewProducts' => $canViewProducts, 'siteLangId' => $siteLangId, 'redirectSelprod' => false], false, true);
                 $td->appendElement('plaintext', array(), $str, true);
                 break;
             case 'user_name':
@@ -37,7 +37,7 @@ foreach ($arrListing as $sn => $row) {
             case 'selprod_price':
                 $td->appendElement('plaintext', array(), CommonHelper::displayMoneyFormat($row[$key], true, true), true);
                 break;
-            
+
             case 'selprod_active':
                 $statusAct = ($canEdit) ? 'updateStatus(event, this, ' . $row['selprod_id'] . ', ' . ((int) !$row[$key]) . ')' : 'return false;';
                 $statusClass = ($canEdit) ? '' : 'disabled';
@@ -77,7 +77,21 @@ foreach ($arrListing as $sn => $row) {
                     ];
                 }
 
-                $data['otherButtons'] = [
+                if ($row['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                 $data['otherButtons'][] = [
+                            'attr' => [
+                                'href' => 'javascript:void(0)',
+                                'onclick' => "serviceSlotsForm(" . $row['selprod_id'] . ")",
+                                'title' => Labels::getLabel('LBL_UPDATE_TIME_SLOTS', $siteLangId)
+                            ],
+                            'label' => '<svg class="svg" width="18" height="18">
+                                            <use
+                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#list">
+                                            </use>
+                                        </svg>'
+                        ];
+                }
+                 $data['otherButtons'][] = 
                     [
                         'attr' => [
                             'href' => 'javascript:void(0)',
@@ -89,9 +103,7 @@ foreach ($arrListing as $sn => $row) {
                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                         </use>
                                     </svg>'
-                    ]
-                ];
-
+                    ];
                 $actionItems = $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false, true);
                 $td->appendElement('plaintext', $tdAttr, $actionItems, true);
                 break;
@@ -103,7 +115,7 @@ foreach ($arrListing as $sn => $row) {
     $serialNo++;
 }
 
-include (CONF_THEME_PATH . '_partial/listing/no-record-found.php');
+include(CONF_THEME_PATH . '_partial/listing/no-record-found.php');
 
 if ($printData) {
     echo $tbody->getHtml();

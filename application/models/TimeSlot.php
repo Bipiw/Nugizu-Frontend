@@ -3,6 +3,7 @@
 class TimeSlot extends MyAppModel
 {
     public const DB_TBL = 'tbl_time_slots';
+    public const DB_TBL_UN_DATE = 'tbl_unavilable_dates';
     public const DB_TBL_PREFIX = 'tslot_';
 
     public const DAY_INDIVIDUAL_DAYS = 1;
@@ -91,13 +92,13 @@ class TimeSlot extends MyAppModel
 
     public function timeSlotsByShopId(int $shopId, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
-        if(!$isAdmin) {
+        if (!$isAdmin) {
             if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
                 return $this->shopsTimeSlots;
             }
             $this->shopId = $shopId;
         }
-        
+
 
         $srch = new SearchBase(static::DB_TBL, 'ts');
         if ($this->getMainTableRecordId() > 0) {
@@ -111,7 +112,7 @@ class TimeSlot extends MyAppModel
 
         if ($activeSlots) {
             $slotInterval = 0;
-            if(0 != $shopId) {
+            if (0 != $shopId) {
                 $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
             }
             if (empty($slotInterval)) {
@@ -123,11 +124,11 @@ class TimeSlot extends MyAppModel
 
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
-        $srch->doNotCalculateRecords();        
+        $srch->doNotCalculateRecords();
         return $this->shopsTimeSlots = FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
-    
+
     public function timeSlotsBySelprodId(int $selprod_id, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
         $srch = new SearchBase(static::DB_TBL, 'ts');
@@ -154,7 +155,18 @@ class TimeSlot extends MyAppModel
 
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
-        $srch->doNotCalculateRecords();        
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public static function unavailablDatesBySelprodId(int $selprod_id)
+    {
+        $srch = new SearchBase(static::DB_TBL_UN_DATE, 'ud');
+        $srch->addCondition('udate_record_id', '=', 'mysql_func_' . $selprod_id, 'AND', true);
+        $srch->addCondition('udate_type', '=', 'mysql_func_' . Address::TYPE_PROD_AVAILABILITY, 'AND', true);
+        $srch->addFld('udate_date');
+        $srch->addOrder('udate_date', 'ASC');
+        $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 

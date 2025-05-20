@@ -442,13 +442,13 @@ if (null !== $fld) {
                         [
                             'attr' => [
                                 'class' => 'btn btn-outline-gray btn-icon',
-                                'onclick' => 'serviceSlotsForm('.$selprod_id.')',
-                                'title' => (0 < 1) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
+                                'onclick' => 'serviceSlotsForm(' . $selprod_id . ')',
+                                'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
                             ],
                             'label' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((0 < 1) ? 'edit' : 'add') . '">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((count($slotData) > 0) ? 'edit' : 'add') . '">
                                     </use>
-                                </svg>' . ((0 < 1) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
+                                </svg>' . ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
                         ],
                     ];
                     $this->includeTemplate('_partial/listing/action-buttons.php', $btnData);
@@ -456,10 +456,37 @@ if (null !== $fld) {
                 </div>
                 <div class="card-table mb-2">
                     <div id="shopSettingsBlock" class="table-wrap">
-                           <?php require_once 'search-service-slots.php'; ?>
+                        <?php require_once 'search-service-slots.php'; ?>
+                    </div>
+                </div>
+                <div class="card-head border-1 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?></h5>
                     </div>
                 </div>
 
+                <div class="row">
+                    <div class="col-md-9">
+                        <div id="unavailable_dates_list" class="chips mt-2 mb-4">
+                            <?php require_once 'search-unavilable-dates.php'; ?>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="field-set">
+                            <?php
+                            $date =  $frmSellerProduct->getField('selprod_unavilable_dates');
+                            $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
+                            $date->addFieldTagAttribute('style', "opacity:0;height:0;");
+                            ?>
+                            <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             <?php }
             $languages = Language::getAllNames();
             unset($languages[$siteLangId]);
@@ -670,6 +697,32 @@ if (null !== $fld) {
         $(this).parent().parent().find('button').removeAttr("disabled");
         $('.js-copy-btn').attr('title', langLbl.copyToClipboard);
         $('.js-copy-btn').removeClass('clicked');
+    });
+
+
+    $(document).ready(function() {
+        const selectedDates = new Set();
+        $('#selprod_unavilable_dates').on('change', function() {
+            const selectedDate = $(this).val();
+            if (selectedDate && !selectedDates.has(selectedDate)) {
+                selectedDates.add(selectedDate);
+
+                const tag = $(`
+          <span class="chip" data-date="${selectedDate}">
+            ${selectedDate}
+            <span class="remove-date" data-date="${selectedDate}">&times;</span>
+          </span>
+        `);
+                $('#unavailable_dates_list').append(tag);
+            }
+            $(this).val('');
+        });
+
+        $('#unavailable_dates_list').on('click', '.remove-date', function() {
+            const dateToRemove = $(this).data('date');
+            selectedDates.delete(dateToRemove);
+            $(this).parent().remove();
+        });
     });
 
     /* $(document).ready(function() {

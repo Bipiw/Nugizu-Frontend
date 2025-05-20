@@ -1,5 +1,5 @@
 (function () {
-  
+
     sellerProductDownloadFrm = function (selprod_id) {
         if (false === checkControllerName()) {
             return false;
@@ -34,30 +34,106 @@
             $("#digital_download_list").html(res.html);
         });
     }
-    getUniqueSlugUrl = function(obj,str,recordId){
-        if(str == ''){
+    getUniqueSlugUrl = function (obj, str, recordId) {
+        if (str == '') {
             return;
         }
-        var data = {url_keyword:str,recordId:recordId}
-        fcom.ajax(fcom.makeUrl('SellerProducts', 'isProductRewriteUrlUnique'), data, function(t) { 
+        var data = { url_keyword: str, recordId: recordId }
+        fcom.ajax(fcom.makeUrl('SellerProducts', 'isProductRewriteUrlUnique'), data, function (t) {
             var ans = $.parseJSON(t);
             $(obj).next().html(ans.msg);
-            if(ans.status == 0){
+            if (ans.status == 0) {
                 $(obj).next().removeClass('text-muted').addClass('text-danger');
-            }else{
+            } else {
                 $(obj).next().addClass('text-muted').removeClass('text-danger');
             }
         });
     }
-    productMissingInfo = function(selProdId){     
-        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'productMissingInfo'), {recordId: selProdId}, function(t) { 
+    productMissingInfo = function (selProdId) {
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'productMissingInfo'), { recordId: selProdId }, function (t) {
             fcom.closeProcessing();
             $.ykmodal(t.html);
             fcom.removeLoader();
-            
+
         });
     }
-    
+
+    serviceSlotsForm = function (selProdId) {
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'serviceSlotsForm', [selProdId]), [], function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, false, "modal-dialog-vertical-md");
+            fcom.removeLoader();
+
+        });
+    }
+
+    unavailableDatesForm = function (selProdId) {
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'unavailableDatesForm', [selProdId]), [], function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, false, "modal-dialog-vertical-md");
+            fcom.removeLoader();
+
+        });
+    }
+
+    setupServiceSlots = function (frm) {
+        if (false === checkControllerName()) {
+            return false;
+        }
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader());
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupServiceSlots'), data, function (t) {
+            fcom.removeLoader();
+            if ('undefined' != typeof t.msg) {
+                fcom.displaySuccessMessage(t.msg);
+            }
+            $.ykmodal.close();
+        });
+    }
+
+    setupUnavailableDates = function (frm){
+         if (false === checkControllerName()) {
+            return false;
+        }
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader());
+        var data = fcom.frmData(frm);
+        var data = fcom.frmData(frm);
+		if (typeof data === 'string') {
+			data = Object.fromEntries(new URLSearchParams(data));
+		}
+        var unavilableData = getUnavailableDatesData();
+			data = $.extend(data, unavilableData);
+		var data = jQuery.param(data);
+
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupUnavailableDates'), data, function (t) {
+            fcom.removeLoader();
+            if ('undefined' != typeof t.msg) {
+                fcom.displaySuccessMessage(t.msg);
+            }
+            $.ykmodal.close();
+        });
+    }
+
+
+    function getUnavailableDatesData() {
+        var result = {};
+
+        $('#unavailable_dates_list .chip').each(function () {
+            var date = $(this).data('date');
+            console.log(date);
+            if (typeof date !== 'undefined' && date !== '') {
+                if (!result['unavailable_dates[]']) {
+                    result['unavailable_dates[]'] = [];
+                }
+                result['unavailable_dates[]'].push(date);
+            }
+        });
+
+        return result;
+    }
+
 })();
 
 $(function () {

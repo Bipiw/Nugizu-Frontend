@@ -355,6 +355,7 @@ trait SellerProducts
         $inventoryForm = $this->inventoryOptionsForm();
         if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
             $this->set('slotData', $this->getServiceSlotData($selprod_id));
+            $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprod_id));
         }
         $this->set('inventoryForm', $inventoryForm);
         $this->set('shipBySeller', $shipBySeller);
@@ -600,6 +601,8 @@ trait SellerProducts
         }
         $post['selprod_active'] = FatApp::getPostedData('selprod_active', FatUtility::VAR_INT, 0);
         $data_to_be_save = $post;
+        $db = FatApp::getDb();
+        $db->startTransaction();
         $sellerProdObj = new SellerProduct($selprod_id);
         $sellerProdObj->assignValues($data_to_be_save);
         if (!$sellerProdObj->save()) {
@@ -625,7 +628,14 @@ trait SellerProducts
         }
         $prodInfo = Product::getAttributesById($productId, ['product_type']);
         if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $selprod_id) {
-            $this->setupServiceSlots($post, $selprod_id);
+            if (!$this->setupServiceSlots($post, $selprod_id)) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
+            }
+            if (!$this->setupUnavilableDates($post['unavailable_dates'], $selprod_id)) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
+            }
         }
         $sellerProdObj->rewriteUrlProduct($post['selprod_url_keyword']);
         $sellerProdObj->rewriteUrlReviews($post['selprod_url_keyword']);
@@ -674,6 +684,7 @@ trait SellerProducts
         CalculativeDataRecord::updateThresholdSelprodRequestCount();
         $sellerProdObj->updateShipBy();
         Product::updateMinPrices($productId);
+        $db->commitTransaction();
         $this->set('selprod_id', $selprod_id);
         $this->set('product_id', $productId);
         $this->set('msg', Labels::getLabel('MSG_PRODUCT_SETUP_SUCCESSFUL', $this->siteLangId));
@@ -808,7 +819,8 @@ trait SellerProducts
         array_walk($productOptions, function ($val) use (&$availableOptionsCount) {
             $availableOptionsCount *= count($val['optionValues']);
         });
-
+        $db = FatApp::getDb();
+        $db->startTransaction();
         $productId = FatApp::getPostedData('selprod_product_id', FatUtility::VAR_INT, 0);
         $data_to_be_save = $post;
         $this->deleteSelProdWithoutOptions($productId, $this->userParentId);
@@ -931,11 +943,18 @@ trait SellerProducts
         }
 
         if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $this->selProdRecordId) {
-            $this->setupServiceSlots($post, $this->selProdRecordId);
+            if (!$this->setupServiceSlots($post, $selprod_id)) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
+            }
+            if (!$this->setupUnavilableDates($post['unavailable_dates'], $selprod_id)) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
+            }
         }
 
         Product::updateMinPrices($productId);
-
+        $db->commitTransaction();
         /* Return if called in other function; */
         if (0 < $return) {
             return;
@@ -987,11 +1006,11 @@ trait SellerProducts
         $slotToTime = $post['tslot_to_time'];
         $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
         if ($availability == TimeSlot::DAY_ALL_DAYS && !isset($slotFromTime[TimeSlot::DAY_SUNDAY])) {
-            LibHelper::dieJsonError($this->str_invalid_request);
+            return false;
         }
 
         if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL, array('smt' => 'tslot_type = ? and tslot_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
-            LibHelper::dieJsonError(FatApp::getDb()->getError());
+            return false;
         }
         if (!empty($slotDays) && $availability == TimeSlot::DAY_INDIVIDUAL_DAYS) {
             foreach (array_keys($slotDays) as $day) {
@@ -1006,7 +1025,7 @@ trait SellerProducts
                         $timeSlot = new TimeSlot();
                         $timeSlot->assignValues($slotData);
                         if (!$timeSlot->save()) {
-                            LibHelper::dieJsonError($timeSlot->getError());
+                            return false;
                         }
                     }
                 }
@@ -1027,20 +1046,39 @@ trait SellerProducts
                         $timeSlot = new TimeSlot();
                         $timeSlot->assignValues($slotData);
                         if (!$timeSlot->save()) {
-                            LibHelper::dieJsonError($timeSlot->getError());
+                            return false;
                         }
                     }
                 }
             }
         }
-        $this->set('msg', Labels::getLabel('MSG_DELIVERY_SLOTS_DETAILS_UPDATED_SUCCESSFULLY', $this->siteLangId));
-        $this->_template->render(false, false, 'json-success.php');
+        return true;
+    }
+
+    public function setupUnavilableDates($dates, $selprod_id)
+    {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+            return false;
+        }
+        if (!empty($dates)) {
+            foreach ($dates as $date) {
+                $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;
+                $dateData['udate_record_id'] = $selprod_id;
+                $dateData['udate_date'] = $date;
+                $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);
+                $record->assignValues($dateData);
+                if (!$record->addNew(array(), $dateData)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private function getServiceSlotData($selprod_id)
     {
-        $deliverySlotObj = new TimeSlot();
-        $timeSlots = $deliverySlotObj->timeSlotsBySelprodId($selprod_id);
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selprod_id);
         $slotData = [];
         if (!empty($timeSlots)) {
             $slotData['tslot_availability'] = current($timeSlots)['tslot_availability'] ?? TimeSlot::DAY_INDIVIDUAL_DAYS;
@@ -2552,7 +2590,9 @@ trait SellerProducts
         }
 
         $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly'))->requirements()->setRequired();
-
+        if (Product::PRODUCT_TYPE_SERVICE == $productData['product_type']) {
+            $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+        }
 
         if (Product::PRODUCT_TYPE_PHYSICAL == $productData['product_type']) {
             $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
@@ -3559,6 +3599,7 @@ trait SellerProducts
             $frm->fill($this->getServiceSlotData($selprod_id));
         }
         $this->set('frm', $frm);
+        $this->set('selprod_id', $selprod_id);
         $this->_template->render(false, false);
     }
     private function getServiceSlotsForm()
