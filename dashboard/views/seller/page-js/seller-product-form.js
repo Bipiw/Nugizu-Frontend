@@ -459,7 +459,6 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 
 		$('#unavailable_dates_list .chip').each(function () {
 			var date = $(this).data('date');
-			console.log(date);
 			if (typeof date !== 'undefined' && date !== '') {
 				if (!result['unavailable_dates[]']) {
 					result['unavailable_dates[]'] = [];

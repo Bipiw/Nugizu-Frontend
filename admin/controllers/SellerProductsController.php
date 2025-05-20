@@ -2779,7 +2779,7 @@ class SellerProductsController extends ListingBaseController
         if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
             LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_DELETE_OLD_RECORDS', $this->siteLangId), true);
         }
-        $dates=  $post['unavailable_dates'];
+        $dates=  $post['unavailable_dates'] ?? [];
         if (!empty($dates)) {
             foreach ($dates as $date) {
                 $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;

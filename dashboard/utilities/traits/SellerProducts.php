@@ -632,7 +632,8 @@ trait SellerProducts
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
             }
-            if (!$this->setupUnavilableDates($post['unavailable_dates'], $selprod_id)) {
+            $unavilableDates = $post['unavailable_dates'] ?? [];
+            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
             }
@@ -947,7 +948,8 @@ trait SellerProducts
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
             }
-            if (!$this->setupUnavilableDates($post['unavailable_dates'], $selprod_id)) {
+            $unavilableDates = $post['unavailable_dates'] ?? [];
+            if (!$this->setupUnavilableDates($unavilableDates , $selprod_id)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
             }

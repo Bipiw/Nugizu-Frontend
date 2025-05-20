@@ -2,7 +2,7 @@
 ?>
 <?php
 if (count($unavilableDates) == 0) { ?>
-    <div class="no-records text-muted"><?php echo Labels::getLabel('LBL_NO_UNAVAILABLE_DATES_AVILABLE', $siteLangId) ?></div>
+    <div class="no-records-dates text-muted"><?php echo Labels::getLabel('LBL_NO_UNAVAILABLE_DATES_AVILABLE', $siteLangId) ?></div>
     <?php
 } else {
     foreach ($unavilableDates as $date) { ?>

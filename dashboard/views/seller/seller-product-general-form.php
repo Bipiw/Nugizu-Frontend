@@ -716,6 +716,7 @@ if (null !== $fld) {
                 $('#unavailable_dates_list').append(tag);
             }
             $(this).val('');
+            $(".no-records-dates").addClass('d-none');
         });
 
         $('#unavailable_dates_list').on('click', '.remove-date', function() {
