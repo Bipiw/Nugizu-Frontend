@@ -1754,13 +1754,11 @@ class SellerProduct extends MyAppModel
                 return $prodArr['selprod_instant_delivery'];
             } */
             $instantDeliveryType = $prodArr['selprod_instant_delivery'];
-            if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
-                $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(0, $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
+            $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(0, $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
+            if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
                 if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
-                    $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
-                    if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
-                        $instantDeliveryType = array_key_first($deliveryTypeArr);
-                    }
+                    $instantDeliveryType = array_key_first($deliveryTypeArr);
                 }
             }
             return $instantDeliveryType;
