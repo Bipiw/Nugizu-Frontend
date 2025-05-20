@@ -669,9 +669,9 @@ class ConfigurationsController extends ListingBaseController
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel("FRM_DISPLAY_AND_SEARCH_PRODUCTS_BASED_ON_CRITERIA", $langId));
 
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_RADIUS_MAX_DISTANCE_IN_MILES', $langId), 'CONF_RADIUS_DISTANCE_IN_MILES');
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_RADIUS_MAX_DISTANCE_IN_KM', $langId), 'CONF_RADIUS_DISTANCE_IN_MILES');
                 $fld->requirements()->setInt();
-                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_RADIUS_MAX_DISTANCE_IN_MILES_INFO_TEXT.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_RADIUS_MAX_DISTANCE_IN_KM_INFO_TEXT.", $langId) . "</span>";
                 if (FatApp::getConfig('CONF_PRODUCT_GEO_LOCATION', FatUtility::VAR_INT, 0) != applicationConstants::BASED_ON_RADIUS) {
                     $fld->setFieldTagAttribute('disabled', 'disabled');
                 }

@@ -1616,9 +1616,9 @@ class ProductSearch extends SearchBase
                     break;
                 case applicationConstants::BASED_ON_RADIUS:
                     if (array_key_exists('ykGeoLat', $this->geoAddress) && $this->geoAddress['ykGeoLat'] != '' && array_key_exists('ykGeoLng', $this->geoAddress) && $this->geoAddress['ykGeoLng'] != '') {
-                        $distanceInMiles = FatApp::getConfig('CONF_RADIUS_DISTANCE_IN_MILES', FatUtility::VAR_INT, 10);
+                        $distanceInKm = FatApp::getConfig('CONF_RADIUS_DISTANCE_IN_MILES', FatUtility::VAR_INT, 10);
                         if ($addAvailableInLocation) {
-                            $this->addFld('if(shop.distance <= ' . $distanceInMiles .  ', 1, 0) as availableInLocation');
+                            $this->addFld('if(shop.distance <= ' . $distanceInKm .  ', 1, 0) as availableInLocation');
                         }
                     } else if ($addAvailableInLocation) {
                         $this->addFld('0 as availableInLocation');
