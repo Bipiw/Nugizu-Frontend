@@ -2767,19 +2767,19 @@ class SellerProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php');
     }
 
-       public function setupUnavailableDates()
+    public function setupUnavailableDates()
     {
-         $frm = $this->getUnavailableDatesForm();
+        $frm = $this->getUnavailableDatesForm();
         $post = FatApp::getPostedData();
         $postedData = $frm->getFormDataFromArray($post);
-       $selprod_id = $postedData['selprod_id'];
-       if (1 >  $selprod_id) {
+        $selprod_id = $postedData['selprod_id'];
+        if (1 >  $selprod_id) {
             LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
         }
         if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
-            LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_DELETE_OLD_RECORDS', $this->siteLangId), true);
+            LibHelper::dieJsonError(FatApp::getDb()->getError());
         }
-        $dates=  $post['unavailable_dates'] ?? [];
+        $dates =  $post['unavailable_dates'] ?? [];
         if (!empty($dates)) {
             foreach ($dates as $date) {
                 $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;
@@ -2788,11 +2788,11 @@ class SellerProductsController extends ListingBaseController
                 $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);
                 $record->assignValues($dateData);
                 if (!$record->addNew(array(), $dateData)) {
-                  LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_UPDATE_RECORDS', $this->siteLangId), true);
+                    LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_UPDATE_RECORDS', $this->siteLangId), true);
                 }
             }
         }
-       $this->set('msg', Labels::getLabel('MSG_UNAVAILABLE_DATES_UPDATED_SUCCESSFULLY', $this->siteLangId));
+        $this->set('msg', Labels::getLabel('MSG_UNAVAILABLE_DATES_UPDATED_SUCCESSFULLY', $this->siteLangId));
         $this->_template->render(false, false, 'json-success.php');
     }
 
@@ -2805,7 +2805,7 @@ class SellerProductsController extends ListingBaseController
         }
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprodId);
-         $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprodId));
+        $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprodId));
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
