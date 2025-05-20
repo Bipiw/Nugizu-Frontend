@@ -985,17 +985,3 @@ ALTER TABLE `tbl_seller_products` CHANGE `selprod_code` `selprod_code` VARCHAR(1
 -- ----------------delivery module queries in delivery.sql------------
 
 INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES ('APP_SEARCH_FOR_BRAND', '1', 'Search for brand', '2') ON DUPLICATE KEY UPDATE label_key = VALUES(label_key), label_lang_id = VALUES(label_lang_id), label_caption = VALUES(label_caption), label_type = VALUES(label_type);
-
--- --------------------task-134029----------------- --
-CREATE TABLE `tbl_unavilable_dates`(
-    `udate_id` INT NOT NULL AUTO_INCREMENT,
-    `udate_type` INT NOT NULL,
-    `udate_record_id` INT NOT NULL,
-    `udate_date` DATE NOT NULL,
-    PRIMARY KEY(`udate_id`),
-    UNIQUE(
-        `udate_type`,
-        `udate_date`,
-        `udate_record_id`
-    )
-) ENGINE = InnoDB;
