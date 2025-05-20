@@ -209,7 +209,7 @@ class SellerPackagesController extends ListingBaseController
             $packageTypeFld->requirements()->setRequired();
         }
 
-        $commissionRate = $frm->addFloatField(Labels::getLabel('FRM_PACKAGE_COMMISION_RATE', $this->siteLangId) . '[%]', SellerPackages::DB_TBL_PREFIX . 'commission_rate');
+        $commissionRate = $frm->addFloatField(Labels::getLabel('FRM_PACKAGE_COMMISION_RATE', $this->siteLangId) . '[%]', SellerPackages::DB_TBL_PREFIX . 'commission_rate', 0);
         $commissionRate->requirements()->setRange(0, 100);
 
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_PACKAGE_PRODUCTS_ALLOWED', $this->siteLangId), SellerPackages::DB_TBL_PREFIX . 'products_allowed', 0);

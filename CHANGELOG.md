@@ -5,16 +5,20 @@
 > System API version : 2.3
 
 ## Enhancements:
-    Task-116794 delivery user management.
-    Task-116743 Delivery Slots & Fees Management.    
-    Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
-    Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
+    - Task-116794 delivery user management.
+    - Task-116743 Delivery Slots & Fees Management.    
+    - Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
+    - Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
 
 ## New Features : 
-    Task-131489- added video upload funcionality in slider.
-    Task-131489- added Youtube video link in advance media for product.    
-    Task-130927- AI integration
+    - Task-131489- added video upload funcionality in slider.
+    - Task-131489- added Youtube video link in advance media for product.    
+    - Task-130927- AI integration
     - WooCommerce plugin to sync product data from WooCommerce.
+    - Task-133671- Classified product addition.
+    - Task-133671- Sellers addon subscription packages.
+    - Task-133155- Custom Field management.
+
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
@@ -357,3 +361,4 @@
     - Bug-092716 - Fulfillment Type Options Not Reflecting Admin Settings on Seller Product Setup Form.
     - Bug-092731 - It shows duplicate record found while creating a product inventory.
     - Bug-089776 - RFQ offer limit flow not handled in case of DIsabled RFQ.
+    - Bug-093530 - Inconsistnecy in label related to Mile and KM

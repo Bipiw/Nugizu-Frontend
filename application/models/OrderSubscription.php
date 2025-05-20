@@ -129,7 +129,7 @@ class OrderSubscription extends MyAppModel
         $opSrch->addCondition(OrderSubscription::DB_TBL_PREFIX . 'order_id', '=', $orderId);
 
         $rs = $opSrch->getResultSet();
-        return $row = FatApp::getDb()->fetchAll($rs, OrderSubscription::DB_TBL_PREFIX . 'id');
+        return FatApp::getDb()->fetchAll($rs, OrderSubscription::DB_TBL_PREFIX . 'id');
     }
     public static function getChargeTypeArr($langId)
     {
@@ -267,5 +267,20 @@ class OrderSubscription extends MyAppModel
 
         return $plan['ossubs_subscription_name'] . " - " . $price . $planText . " " . (($plan['ossubs_interval'] > 0) ? $plan['ossubs_interval'] : '')
             . "  " . $subcriptionPeriodArr[$plan['ossubs_frequency']];
+    }
+
+    public static function getFeaturedData(int $userId = 0): array
+    {
+        $srch = new SearchBase(OrderSubscription::DB_TBL);
+        $srch->joinTable(Orders::DB_TBL, 'INNER JOIN', 'order_id = ossubs_order_id and order_type = ' . Orders::ORDER_SUBSCRIPTION);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('order_user_id', '=', $userId);
+        /* $srch->addCondition('ossubs_status_id', '=', OrderSubscription::ACTIVE_SUBSCRIPTION); */
+        $srch->addCondition('ossubs_till_date', '>=', date("Y-m-d 00:00:00"));
+        $srch->addMultipleFields(['max(ossubs_listing_priority) as ossubs_listing_priority', 'sum(ossubs_rfq_offers_allowed) as ossubs_rfq_offers_allowed','order_date_added']);
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
+        $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());     
+        return (array) FatApp::getDb()->fetch($srch->getResultSet());
     }
 }

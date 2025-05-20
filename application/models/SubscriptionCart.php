@@ -525,16 +525,6 @@ class SubscriptionCart extends FatModel
                         $this->removeCartKey($key);
                         continue;
                     }
-
-                    /* if ($sellerPlanRow['spackage_type'] == SellerPackages::ADDON_TYPE) {
-                        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails(0, $this->scart_user_id, ['ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_from_date', 'ossubs_till_date']);
-
-                        $sellerPlanRow['spackage_products_allowed'] = $sellerPlanRow['spackage_products_allowed'] + $currentPlanData['ossubs_products_allowed'];
-                        $sellerPlanRow['spackage_inventory_allowed'] = $sellerPlanRow['spackage_inventory_allowed'] + $currentPlanData['ossubs_inventory_allowed'];
-                        $sellerPlanRow['spackage_images_per_product'] = $sellerPlanRow['spackage_images_per_product'] + $currentPlanData['ossubs_images_allowed'];
-                        $sellerPlanRow['spackage_rfq_offers_allowed'] = $sellerPlanRow['spackage_rfq_offers_allowed'] + $currentPlanData['ossubs_rfq_offers_allowed'];
-                    } */
-
                     $this->subscriptions[$key] = $sellerPlanRow;
                 }
                 /* ] */

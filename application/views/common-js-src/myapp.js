@@ -4,11 +4,7 @@ var cart = {
         isRedirectToCart = (typeof (isRedirectToCart) != 'undefined') ? true : false;
         var data = 'selprod_id=' + selprod_id + '&quantity=' + (typeof (quantity) != 'undefined' ? quantity : 1);
         if (0 < $(".list-addons--js").length && typeof mainSelprodId != 'undefined' && mainSelprodId == selprod_id) {
-            $(".list-addons--js").find("input").each(function (e) {
-                if (($(this).val() > 0) && (!$(this).closest(".addon--js").hasClass("cancelled--js"))) {
-                    data = data + '&' + $(this).attr('data-lang') + "=" + $(this).val();
-                }
-            });
+            $(".list-addons--js").find("input").each();
         }
 
         fcom.updateWithAjax(fcom.makeUrl('Cart', 'add'), data, function (ans) {
@@ -48,6 +44,9 @@ var cart = {
                 }, 300);
             } else {
                 $('span.cartQuantity').html(ans.total);
+                if (ans.success_msg == '') {
+                    return;
+                }
                 cart.loadCartSummary();
             }
 
@@ -255,7 +254,7 @@ var ykevents = {
     viewItem: function (data) {
         ykevents._validateAndTrigger(2, 'view_item', data);
     },
-    
+
     addToCart: function (data) {
         ykevents._validateAndTrigger(1, 'AddToCart');
         ykevents._validateAndTrigger(2, 'add_to_cart', data);
@@ -308,7 +307,7 @@ var ykevents = {
 };
 
 /*sidebar.js */
-$(document).on("click", ".resetModalFormJs", function (e) {
+$(document).on("click", ".resetModalFormJs", function () {
     if ($.ykmodal.isSideBarView()) {
         $.ykmodal(fcom.getLoader());
     }

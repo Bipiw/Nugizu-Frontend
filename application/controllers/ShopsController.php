@@ -86,7 +86,10 @@ class ShopsController extends MyAppController
 
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);
-        $srch->addOrder('shop_created_on');
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            $srch->addOrder('shop_listing_priority', 'DESC');
+        }
+        $srch->addOrder('shop_created_on');        
         $shopRs = $srch->getResultSet();
         $allShops = $db->fetchAll($shopRs, 'shop_id');
         $totalProdCountToDisplay = 4;
@@ -346,7 +349,7 @@ class ShopsController extends MyAppController
         }
 
         $srch = new ShopSearch($this->siteLangId);
-        $srch->setDefinedCriteria($this->siteLangId);        
+        $srch->setDefinedCriteria($this->siteLangId);
         $srch->doNotCalculateRecords();
         $srch->joinTable('tbl_users', 'LEFT OUTER JOIN', 'tu.user_id = shop_user_id', 'tu');
         $loggedUserId = 0;
@@ -670,9 +673,9 @@ class ShopsController extends MyAppController
         $frm->fill($frmData);
         $this->set('frm', $frm);
         $this->set('loggedUserData', $loggedUserData);
-        if($productEnquiry){
-            $this->_template->render(false, false,'shops/send-message-enquiry.php');
-        } else{
+        if ($productEnquiry) {
+            $this->_template->render(false, false, 'shops/send-message-enquiry.php');
+        } else {
 
             //$this->set('shop', $shop);
             $this->_template->render();
@@ -996,7 +999,7 @@ class ShopsController extends MyAppController
         $fld = $frm->addTextArea(Labels::getLabel('FRM_YOUR_MESSAGE', $langId), 'message_text');
         $fld->requirements()->setRequired();
         $frm->addHiddenField('', 'product_id');
-        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SEND', $langId),['type' => 'button']);
+        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SEND', $langId), ['type' => 'button']);
         return $frm;
     }
 

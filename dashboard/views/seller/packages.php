@@ -23,9 +23,6 @@ $totalPackages = count($packagesArr);
                 $packageArrClass = SellerPackages::getPackageClass();
                 $inc = 1;
                 foreach ($packagesArr as $package) {
-                    if ((!$currentActivePlanId || ($currentPlanData['ossubs_till_date'] < date("Y-m-d") )) && $package['spackage_type'] == SellerPackages::ADDON_TYPE) {
-                        continue;
-                    }
                     $planIds = array_column($package['plans'], SellerPackagePlans::DB_TBL_PREFIX . 'id');
                     $selectedClass = '';
                     if (in_array($currentActivePlanId, $planIds)) {
@@ -50,26 +47,28 @@ $totalPackages = count($packagesArr);
                         <div class="packages-box-body">
                             <div class="trial">
                                 <ul class="features p-0">
-                                    <li class="features-item">
-                                        <span><?php echo CommonHelper::displayComissionPercentage($package[SellerPackages::DB_TBL_PREFIX . 'commission_rate']); ?>%</span>
-                                        <?php echo Labels::getLabel('LBL_Commision_rate', $siteLangId); ?>
-                                    </li>
-                                    <li class="features-item">
-                                        <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'products_allowed']; ?></span>
-                                        <?php echo ($package[SellerPackages::DB_TBL_PREFIX . 'products_allowed'] == 1) ? Labels::getlabel('LBL_active_product', $siteLangId) : Labels::getlabel('LBL_active_products', $siteLangId); ?>
-                                    </li>
-                                    <?php if (1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
+                                    <?php if ($package['spackage_type'] != SellerPackages::ADDON_TYPE) { ?>
                                         <li class="features-item">
-                                            <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'inventory_allowed']; ?></span>
-                                            <?php echo  Labels::getlabel('LBL_Product_Inventory', $siteLangId) ?>
+                                            <span><?php echo CommonHelper::displayComissionPercentage($package[SellerPackages::DB_TBL_PREFIX . 'commission_rate']); ?>%</span>
+                                            <?php echo Labels::getLabel('LBL_Commision_rate', $siteLangId); ?>
+                                        </li>
+                                        <li class="features-item">
+                                            <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'products_allowed']; ?></span>
+                                            <?php echo ($package[SellerPackages::DB_TBL_PREFIX . 'products_allowed'] == 1) ? Labels::getlabel('LBL_active_product', $siteLangId) : Labels::getlabel('LBL_active_products', $siteLangId); ?>
+                                        </li>
+                                        <?php if (1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
+                                            <li class="features-item">
+                                                <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'inventory_allowed']; ?></span>
+                                                <?php echo Labels::getlabel('LBL_Product_Inventory', $siteLangId) ?>
+                                            </li>
+                                        <?php } ?>
+                                        <li class="features-item">
+                                            <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'images_per_product']; ?></span>
+                                            <?php echo ($package[SellerPackages::DB_TBL_PREFIX . 'images_per_product'] == 1) ? Labels::getlabel('LBL_image_per_product', $siteLangId) : Labels::getlabel('LBL_images_per_product', $siteLangId); ?>
                                         </li>
                                     <?php } ?>
                                     <li class="features-item">
-                                        <span><?php echo $package[SellerPackages::DB_TBL_PREFIX . 'images_per_product']; ?></span>
-                                        <?php echo ($package[SellerPackages::DB_TBL_PREFIX . 'images_per_product'] == 1) ? Labels::getlabel('LBL_image_per_product', $siteLangId) : Labels::getlabel('LBL_images_per_product', $siteLangId); ?>
-                                    </li>
-                                    <li class="features-item">
-                                        <span> <?php echo  Labels::getlabel('LBL_Product_LISTING', $siteLangId) . ' ' . $listingVisibility[$package[SellerPackages::DB_TBL_PREFIX . 'listing_priority']]; ?></span>
+                                        <span> <?php echo  $listingVisibility[$package[SellerPackages::DB_TBL_PREFIX . 'listing_priority']] . ' ' . Labels::getlabel('LBL_LISTING_PRIORITY', $siteLangId); ?></span>
                                     </li>
                                     <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
                                         <li class="features-item">

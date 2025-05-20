@@ -1339,14 +1339,14 @@ class Orders extends MyAppModel
         if ($orderInfo['order_type'] == ORDERS::ORDER_PRODUCT) {
             $this->addProductOrderPayment($orderId, $orderInfo, $orderPaymentStatus, $comment, $notify);
         } elseif ($orderInfo['order_type'] == ORDERS::ORDER_SUBSCRIPTION) {
+            $this->addSubscriptionOrderPayment($orderId, $orderInfo, $orderPaymentStatus, $comment, $notify);
             if (Orders::ORDER_PAYMENT_PAID == $orderPaymentStatus) {
                 $assignValues = ['user_has_valid_subscription' => applicationConstants::YES];
                 FatApp::getDb()->updateFromArray(User::DB_TBL, $assignValues, array('smt' => 'user_id = ? ', 'vals' => array((int) $orderInfo['order_user_id'])));
-                $prority = Orders::getPriority($orderId);
-                $assignValues = ['shop_has_valid_subscription' => applicationConstants::YES, 'shop_listing_priority' => $prority];
+                $featuredData = OrderSubscription::getFeaturedData($orderInfo['order_user_id']);
+                $assignValues = ['shop_has_valid_subscription' => applicationConstants::YES, 'shop_listing_priority' => $featuredData['ossubs_listing_priority'] ?? 0];
                 FatApp::getDb()->updateFromArray(Shop::DB_TBL, $assignValues, array('smt' => 'shop_user_id = ? ', 'vals' => array((int) $orderInfo['order_user_id'])));
             }
-            $this->addSubscriptionOrderPayment($orderId, $orderInfo, $orderPaymentStatus, $comment, $notify);
         }
 
         return true;
@@ -1429,15 +1429,19 @@ class Orders extends MyAppModel
             return false;
         }
 
-        $AllPlanData = OrderSubscription::getUserAllCurrentActivePlanDetails($langId, $childOrderInfo['order_user_id'], array(OrderSubscription::DB_TBL_PREFIX . 'id'), true);
-        if (false != $AllPlanData && $childOrderInfo['ossubs_type'] != SellerPackages::ADDON_TYPE) {
-            foreach ($AllPlanData as $currentPlanData) {
-                $currentActiveSubscrId = $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'];
-                if ($currentActiveSubscrId) {
-                    $this->cancelCurrentActivePlan($orderId, $currentActiveSubscrId, $childOrderInfo['order_user_id'], $notify);
-                }
+        $includeTypeArr = [SellerPackages::FREE_TYPE, SellerPackages::PAID_TYPE];
+        if ($childOrderInfo['ossubs_type'] == SellerPackages::ADDON_TYPE) {
+            $includeTypeArr = [SellerPackages::ADDON_TYPE];
+        }
+
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $childOrderInfo['order_user_id'], array(OrderSubscription::DB_TBL_PREFIX . 'id'), $includeTypeArr);
+        if (false != $currentPlanData) {
+            $currentActiveSubscrId = $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'];
+            if ($currentActiveSubscrId) {
+                $this->cancelCurrentActivePlan($orderId, $currentActiveSubscrId, $childOrderInfo['order_user_id'], $notify);
             }
         }
+
         $planDetails = OrderSubscription::getAttributesById($childOrderInfo['ossubs_id']);
 
         $updateArr = array(
@@ -3300,17 +3304,5 @@ class Orders extends MyAppModel
         $srch->addCondition('order_payment_status', '=', 'mysql_func_' . $orderStatus, 'AND', true);
         $rs = $srch->getResultSet();
         return  FatApp::getDb()->fetch($rs);
-    }
-
-
-    public static function getPriority($orderId = 1159)
-    {
-        $srch = new SearchBase(OrderSubscription::DB_TBL);
-        $srch->doNotCalculateRecords();
-        $srch->doNotLimitRecords();
-        $srch->addCondition('ossubs_order_id', '=', $orderId);
-        $srch->addFld('ossubs_listing_priority');
-        $row = FatApp::getDb()->fetch($srch->getResultSet(), 'ossubs_listing_priority');
-        return ($row['ossubs_listing_priority']);
     }
 }

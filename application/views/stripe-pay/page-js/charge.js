@@ -18,7 +18,7 @@
                     fcom.removeLoader();
                     $(dv).append(json.html);
                 }
-                console.log(json);
+                
                 if (json['redirect']) {
                     $(location).attr("href", json['redirect']);
                 }
