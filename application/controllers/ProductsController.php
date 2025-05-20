@@ -697,7 +697,9 @@ class ProductsController extends MyAppController
                 'selprod_cart_type',
                 'selprod_hide_price',
                 'selprod_instant_delivery',
-                'ptc_prodcat_id'
+                'ptc_prodcat_id',
+                'shop_ship_by_me',
+                'shop_instant_delivery'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -877,7 +879,8 @@ class ProductsController extends MyAppController
                 }
             }
 
-            $fulfillmentType = $product['selprod_fulfillment_type'];
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product['product_id'], $isProductShippedBySeller, $product['product_seller_id'], $product['selprod_fulfillment_type'], $product['selprod_id']);
+            /* $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
                 if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $product['shop_fulfillment_type'];
@@ -890,11 +893,11 @@ class ProductsController extends MyAppController
                     $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
-            }
+            } 
 
             if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
-            }
+            }*/
 
             $this->set('fulfillmentType', $fulfillmentType);
             $this->set('codEnabled', $codEnabled);
