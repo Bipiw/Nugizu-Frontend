@@ -1204,6 +1204,7 @@ class Cart extends FatModel
                 }
             }
             */
+            
             if (in_array($sellerProductRow['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
