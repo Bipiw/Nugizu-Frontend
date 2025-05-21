@@ -1167,6 +1167,10 @@ class Shipping
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
+            if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                return $fulfillmentType;
+            }
+
             if ($selProdId) {
                 $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
                 $fulfillmentType = $productInfo['product_fulfillment_type'];
@@ -1177,6 +1181,11 @@ class Shipping
 
             return $fulfillmentType;
         }
+
+        /* if (1 > $shipBySeller) {
+            // Admin catalog
+            // seller catalog
+        } */
 
         $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
 
