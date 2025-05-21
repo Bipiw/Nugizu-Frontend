@@ -60,11 +60,7 @@
                 $lbl = Labels::getLabel('LBL_SHIPPED_ONLY', $siteLangId);
                 break;
             default:
-                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
-                    $lbl = Labels::getLabel('LBL_SHIPPED_ONLY', $siteLangId);
-                } else {
-                    $lbl = Labels::getLabel('LBL_SHIP_AND_PICKUP_ONLY', $siteLangId);
-                }
+                $lbl = Labels::getLabel('LBL_SHIP_AND_PICKUP_ONLY', $siteLangId);
                 break;
         }
         ?>
