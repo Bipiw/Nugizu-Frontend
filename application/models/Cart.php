@@ -659,6 +659,10 @@ class Cart extends FatModel
                                 if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
                                     $unsetProdKey = true;
                                 }
+
+                                if ($sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP) {
+                                    $unsetProdKey = true;
+                                }
                                 break;
                             default:
 

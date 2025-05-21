@@ -59,8 +59,11 @@
             case Shipping::FULFILMENT_INSTANT_DELIVERY:
                 $lbl = Labels::getLabel('LBL_SHIPPED_ONLY', $siteLangId);
                 break;
-            default:
+            case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                 $lbl = Labels::getLabel('LBL_SHIP_AND_PICKUP_ONLY', $siteLangId);
+                break;
+            default:
+
                 break;
         }
         ?>
