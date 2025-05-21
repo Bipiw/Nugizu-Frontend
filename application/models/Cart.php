@@ -650,7 +650,7 @@ class Cart extends FatModel
                         unset($this->products[$key]);
                         continue;
                     }
-                  
+
                     if (
                         Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
                         (
@@ -1578,9 +1578,9 @@ class Cart extends FatModel
         return $cartTotal;
     }
 
-    public function getCartFinancialSummary($langId)
+    public function getCartFinancialSummary($langId, $checkFulFilmentType = true)
     {
-        $products = $this->getProducts($langId);
+        $products = $this->getProducts($langId, $checkFulFilmentType);
         $cartTotal = 0;
         $shippingTotal = 0;
         $originalShipping = 0;
