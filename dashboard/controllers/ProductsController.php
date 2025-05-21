@@ -269,7 +269,6 @@ class ProductsController extends SellerBaseController
     public function setup()
     {
         $this->checkEditPrivilege();
-
         $recordId = FatApp::getPostedData('record_id', FatUtility::VAR_INT, 0);
         $productType = FatApp::getPostedData('product_type', FatUtility::VAR_INT, 0);
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 1);

@@ -20,6 +20,15 @@ var advanceMedia = false; /* open via advance media*/
             return;
         }
         var data = fcom.frmData(frm);
+        if (typeof data === 'string') {
+            data = Object.fromEntries(new URLSearchParams(data));
+        }
+        if (product_type === PRODUCT_TYPE_SERVICE) {
+            var slotdata = getServiceSlopsData();
+            var unavilableData = getUnavailableDatesData();
+            data = $.extend(data, slotdata, unavilableData);
+        }
+        var data = jQuery.param(data);
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function (res) {
             $(".cartTypeJs").trigger('change');
             langForm(res.langId, 0, res.recordId);
@@ -49,6 +58,64 @@ var advanceMedia = false; /* open via advance media*/
             $.ykmsg.close();
         });
     };
+
+    function getServiceSlopsData() {
+        var tslotAvailability = $('#tslot_availability').val();
+
+        var result = {
+            'tslot_availability': tslotAvailability
+        };
+
+        var usedDays = [];
+
+        $('#shopSettingsBlock .chip').each(function () {
+            var $chip = $(this);
+            var day = $chip.data('day');
+            var from = $chip.data('from');
+            var to = $chip.data('to');
+
+            if (typeof day === 'undefined') return;
+
+            day = parseInt(day);
+            if (!usedDays.includes(day)) {
+                usedDays.push(day);
+                result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
+            }
+
+            if (!result[`tslot_from_time[${day}]`]) {
+                result[`tslot_from_time[${day}]`] = [];
+                result[`tslot_to_time[${day}]`] = [];
+            }
+
+            result[`tslot_from_time[${day}]`].push(from);
+            result[`tslot_to_time[${day}]`].push(to);
+        });
+
+        for (var i = 0; i < 7; i++) {
+            if (!result[`tslot_from_time[${i}]`]) {
+                result[`tslot_from_time[${i}]`] = [''];
+                result[`tslot_to_time[${i}]`] = [''];
+            }
+        }
+
+        return result;
+    }
+
+    function getUnavailableDatesData() {
+        var result = {};
+
+        $('#unavailable_dates_list .chip').each(function () {
+            var date = $(this).data('date');
+            if (typeof date !== 'undefined' && date !== '') {
+                if (!result['unavailable_dates[]']) {
+                    result['unavailable_dates[]'] = [];
+                }
+                result['unavailable_dates[]'].push(date);
+            }
+        });
+
+        return result;
+    }
 
     addCategory = function () {
         fcom.displayProcessing();
