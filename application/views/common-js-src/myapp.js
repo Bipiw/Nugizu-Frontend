@@ -44,7 +44,7 @@ var cart = {
                 }, 300);
             } else {
                 $('span.cartQuantity').html(ans.total);
-                if (ans.success_msg == '') {
+                if (ans.errror > 0) {
                     return;
                 }
                 cart.loadCartSummary();
