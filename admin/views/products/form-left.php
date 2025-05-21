@@ -1,5 +1,5 @@
 <?php
-$productType = $productData['product_type'] ?? 0;
+$productType = $productData['product_type'] ?? $productType;
 ?>
 <div class="add-stock-column column-nav">
     <div class="sticky-top">
@@ -81,6 +81,22 @@ $productType = $productData['product_type'] ?? 0;
                                 </div>
                             </a>
                         </li>
+                        <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) { ?>
+                            <li class="stock-nav-item">
+                                <a class="stock-nav-link" href="#serviceSlots">
+                                    <i class="stock-nav-icn">
+                                        <svg class="svg" width="20" height="20">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-add-product.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-specifications">
+                                            </use>
+                                        </svg>
+                                    </i>
+                                    <div class="">
+                                        <h6 class="stock-nav-title"><?php echo Labels::getLabel('NAV_SERVICE_SLOTS_&_UNAVALIABLE_DATES', $siteLangId); ?></h6>
+                                        <span class="stock-nav-desc"> <?php echo Labels::getLabel('MSG_MANAGE_SERVICE_SLOTS_&_UNAVALIABLE_DATES', $siteLangId); ?> </span>
+                                    </div>
+                                </a>
+                            </li>
+                        <?php } ?>
                         <li class="stock-nav-item">
                             <a class="stock-nav-link" href="#customFields">
                                 <i class="stock-nav-icn">

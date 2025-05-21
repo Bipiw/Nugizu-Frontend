@@ -22,16 +22,18 @@ HtmlHelper::configureSwitchForRadio($fld);
     </h5>
 </div>
 <div class="modal-body form-edit">
-    <div class="form-edit-head">
-        <nav class="nav nav-tabs navTabsJs">
-            <a class="nav-link active" href="javascript:void(0);" onclick="serviceSlotsForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>">
-                <?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>
-            </a>
-             <a class="nav-link " href="javascript:void(0);" onclick="unavailableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
-                <?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>
-            </a>
-        </nav>
-    </div>
+    <?php if (true == $isInventory) { ?>
+        <div class="form-edit-head">
+            <nav class="nav nav-tabs navTabsJs">
+                <a class="nav-link active" href="javascript:void(0);" onclick="serviceSlotsForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>">
+                    <?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>
+                </a>
+                <a class="nav-link " href="javascript:void(0);" onclick="unavailableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
+                    <?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>
+                </a>
+            </nav>
+        </div>
+    <?php } ?>
     <div class="form-edit-body loaderContainerJs">
         <?php echo $frm->getFormTag(); ?>
         <div class="row">

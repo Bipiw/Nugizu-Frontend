@@ -19,7 +19,7 @@ trait CatalogProduct
     {
         $frm = new Form('frmProduct');
         $productTypeArr = Product::getProductTypes($langId);
-        if(LibHelper::getControllerName() =='CustomProducts'){
+        if (LibHelper::getControllerName() == 'CustomProducts') {
             unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED]);
         }
         $productType = $productType == 0 ? array_key_first($productTypeArr) : $productType;
@@ -160,6 +160,9 @@ trait CatalogProduct
 
             if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
                 $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+            }
+            if ($productType == Product::PRODUCT_TYPE_SERVICE) {
+                $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
             }
 
             if ($productType == Product::PRODUCT_TYPE_PHYSICAL) {

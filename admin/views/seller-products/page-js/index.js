@@ -59,7 +59,7 @@
     }
 
     serviceSlotsForm = function (selProdId) {
-        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'serviceSlotsForm', [selProdId]), [], function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'serviceSlotsForm', [selProdId, 1]), [], function (t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false, "modal-dialog-vertical-md");
             fcom.removeLoader();
@@ -83,7 +83,7 @@
         if (!$(frm).validate()) { return; }
         $.ykmodal(fcom.getLoader());
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupServiceSlots'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupServiceSlot'), data, function (t) {
             fcom.removeLoader();
             if ('undefined' != typeof t.msg) {
                 fcom.displaySuccessMessage(t.msg);
@@ -92,20 +92,20 @@
         });
     }
 
-    setupUnavailableDates = function (frm){
-         if (false === checkControllerName()) {
+    setupUnavailableDates = function (frm) {
+        if (false === checkControllerName()) {
             return false;
         }
         if (!$(frm).validate()) { return; }
         $.ykmodal(fcom.getLoader());
         var data = fcom.frmData(frm);
         var data = fcom.frmData(frm);
-		if (typeof data === 'string') {
-			data = Object.fromEntries(new URLSearchParams(data));
-		}
+        if (typeof data === 'string') {
+            data = Object.fromEntries(new URLSearchParams(data));
+        }
         var unavilableData = getUnavailableDatesData();
-			data = $.extend(data, unavilableData);
-		var data = jQuery.param(data);
+        data = $.extend(data, unavilableData);
+        var data = jQuery.param(data);
 
         fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupUnavailableDates'), data, function (t) {
             fcom.removeLoader();

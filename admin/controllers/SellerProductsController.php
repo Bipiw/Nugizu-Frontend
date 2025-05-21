@@ -2651,7 +2651,7 @@ class SellerProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
-    public function serviceSlotsForm($selprodId)
+    public function serviceSlotsForm($selprodId, $isInventory)
     {
         $frm = $this->getServiceSlotsForm($selprodId);
         if (0 < $selprodId) {
@@ -2660,6 +2660,7 @@ class SellerProductsController extends ListingBaseController
         }
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprodId);
+        $this->set('isInventory', $isInventory);
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
@@ -2697,9 +2698,8 @@ class SellerProductsController extends ListingBaseController
         return $slotData;
     }
 
-    public function setupServiceSlots()
+    public function setupServiceSlot()
     {
-
         if (FatApp::getPostedData('tslot_type', FatUtility::VAR_INT, 0) == Address::TYPE_PROD_AVAILABILITY) {
             LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
         }
@@ -2799,10 +2799,6 @@ class SellerProductsController extends ListingBaseController
     public function unavailableDatesForm($selprodId)
     {
         $frm = $this->getUnavailableDatesForm($selprodId);
-        if (0 < $selprodId) {
-            $this->set('slotData', $this->getServiceSlotData($selprodId));
-            $frm->fill($this->getServiceSlotData($selprodId));
-        }
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprodId);
         $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprodId));

@@ -383,6 +383,18 @@ trait ProductSetup
 
         $selProdId = $this->saveInventoryRecord($post, $productId, $selProdId, $db);
 
+        if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $selProdId) {
+            if (!$this->setupServiceSlots(FatApp::getPostedData(), $selProdId)) {
+                $db->rollbackTransaction();
+                LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId), true);
+            }
+            $unavilableDates = FatApp::getPostedData('unavailable_dates', null, []);
+            if (!$this->setupUnavilableDates($unavilableDates, $selProdId)) {
+                $db->rollbackTransaction();
+                LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId), true);
+            }
+        }
+
         return $selProdId;
     }
 
@@ -445,5 +457,81 @@ trait ProductSetup
         Product::updateMinPrices($productId);
 
         return $selProdId;
+    }
+
+    protected function setupServiceSlots($post, $selprod_id)
+    {
+        $slotDays = $post['tslot_day'] ?? [];
+        $slotFromTime = $post['tslot_from_time'];
+        $slotToTime = $post['tslot_to_time'];
+        $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
+        if ($availability == TimeSlot::DAY_ALL_DAYS && !isset($slotFromTime[TimeSlot::DAY_SUNDAY])) {
+            return false;
+        }
+
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL, array('smt' => 'tslot_type = ? and tslot_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+            return false;
+        }
+        if (!empty($slotDays) && $availability == TimeSlot::DAY_INDIVIDUAL_DAYS) {
+            foreach (array_keys($slotDays) as $day) {
+                foreach ($slotFromTime[$day] as $key => $fromTime) {
+                    if (!empty($fromTime) && !empty($slotToTime[$day][$key])) {
+                        $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                        $slotData['tslot_availability'] = $availability;
+                        $slotData['tslot_record_id'] = $selprod_id;
+                        $slotData['tslot_day'] = $day;
+                        $slotData['tslot_from_time'] = $fromTime;
+                        $slotData['tslot_to_time'] = $post['tslot_to_time'][$day][$key];
+                        $timeSlot = new TimeSlot();
+                        $timeSlot->assignValues($slotData);
+                        if (!$timeSlot->save()) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!empty($slotDays) && $availability == TimeSlot::DAY_ALL_DAYS) {
+            $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+            foreach ($daysArr as $day => $label) {
+                foreach ($slotFromTime[TimeSlot::DAY_SUNDAY] as $key => $fromTime) {
+                    if (!empty($fromTime) && !empty($slotToTime[TimeSlot::DAY_SUNDAY][$key])) {
+                        $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                        $slotData['tslot_availability'] = $availability;
+                        $slotData['tslot_record_id'] = $selprod_id;
+                        $slotData['tslot_day'] = $day;
+                        $slotData['tslot_from_time'] = $fromTime;
+                        $slotData['tslot_to_time'] = $post['tslot_to_time'][TimeSlot::DAY_SUNDAY][$key];
+                        $timeSlot = new TimeSlot();
+                        $timeSlot->assignValues($slotData);
+                        if (!$timeSlot->save()) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    protected function setupUnavilableDates($dates, $selprod_id)
+    {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+            return false;
+        }
+        if (!empty($dates)) {
+            foreach ($dates as $date) {
+                $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;
+                $dateData['udate_record_id'] = $selprod_id;
+                $dateData['udate_date'] = $date;
+                $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);
+                $record->assignValues($dateData);
+                if (!$record->addNew(array(), $dateData)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

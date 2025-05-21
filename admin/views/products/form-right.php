@@ -377,7 +377,76 @@ if (null != $fld) {
             </div>
         </div>
     </div>
+    <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) { ?>
+        <div class="card card-toggle" id="serviceSlots">
+            <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse"
+                data-bs-target="#serviceSlots-block" aria-expanded="false" aria-controls="serviceSlots-block">
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_SERVICE_SLOTS_&_UNAVALIABLE_DATES', $langId); ?>
+                    </h3>
+                    <span
+                        class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_SERVICE_SLOTS_&_UNAVALIABLE_DATES', $langId); ?></span>
+                </div>
+                <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+            </div>
+            <div class="card-body p-0 show" id="serviceSlots-block">
+                <div class="card-head border-1 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
+                    </div>
+                    <?php
+                    $btns['otherButtons'] = [
+                        [
+                            'attr' => [
+                                'class' => 'btn btn-outline-gray btn-icon',
+                                'onclick' => 'serviceSlotsForm(0)',
+                                'title' => (1 > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
+                            ],
+                            'label' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((1 > 0) ? 'edit' : 'add') . '">
+                                    </use>
+                                </svg>' . ((1 > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
+                        ],
+                    ];
+                    $this->includeTemplate('_partial/listing/action-buttons.php', $btns);
+                    ?>
+                </div>
+                <div class="card-table mb-2">
+                    <div id="shopSettingsBlock" class="table-wrap">
+                        <?php require_once 'search-service-slots.php'; ?>
+                    </div>
+                </div>
+                <div class="card-head border-1 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?></h5>
+                    </div>
+                </div>
 
+                <div class="row">
+                    <div class="col-md-9">
+                        <div id="unavailable_dates_list" class="chips mt-2 mb-4">
+                            <?php require_once 'unavilable-dates.php'; ?>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="field-set">
+                            <?php
+                            $date =  $frm->getField('selprod_unavilable_dates');
+                            $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
+                            $date->addFieldTagAttribute('style', "opacity:0;height:0;");
+                            ?>
+                            <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    <?php } ?>
     <div class="card card-toggle" id="customFields">
         <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#custom-fields-block" aria-expanded="false" aria-controls="custom-fields-block">
             <div class="card-head-label">

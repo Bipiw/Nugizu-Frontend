@@ -1291,7 +1291,7 @@ class Cart extends FatModel
         return $this->removedItems;
     }
 
-    public function getSingleCartSellerId(): array
+    public function getSingleCartSellerId(): int
     {
         return $this->singleCartSellerId;
     }
