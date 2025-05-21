@@ -651,7 +651,7 @@ class Cart extends FatModel
                                 }
                                 break;
                             case Shipping::FULFILMENT_PICKUP:
-                                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                                if ($sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_SHIP) {
                                     $unsetProdKey = true;
                                 }
                                 break;
