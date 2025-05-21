@@ -964,6 +964,7 @@ class CartController extends MyAppController
             $cartObj->excludeTax();
         }
         $cartObj->invalidateCheckoutType();
+        $cartObj->validateDeliveryType(false);
         $productsArr = $cartObj->getProducts($this->siteLangId, false);
         $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId, false);
         $this->set('siteLangId', $this->siteLangId);
