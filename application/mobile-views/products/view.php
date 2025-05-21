@@ -101,6 +101,7 @@ if (1 == $page) {
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
 
     $product['product_cart_btn'] = 0;
+    $product['product_enquiry_btn'] = 0;
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
 
@@ -109,15 +110,20 @@ if (1 == $page) {
         false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
         (
             SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
-        )
+        ) && ($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED)
     ) {
         $product['product_cart_btn'] = 1;
     }
     $product['product_rfq_btn'] = 0;
     if (
-        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && ($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED))
     ) {
         $product['product_rfq_btn'] = 1;
+    }
+
+    if($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED)
+    {
+        $product['product_enquiry_btn'] = 1;
     }
 
     if (!empty($product['moreSellersArr']) && 0 < count($product['moreSellersArr'])) {
