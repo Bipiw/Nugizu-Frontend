@@ -180,6 +180,7 @@ class CartController extends MyAppController
                             $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
                         } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
                             $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
                         } else {
                             $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
                             $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
