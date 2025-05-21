@@ -1184,6 +1184,10 @@ class Shipping
         if (0 < $prodSellerId || $shipBySeller) {
 
             $sellerId = (0 < $prodSellerId) ? $prodSellerId : $sellerId;
+            if (1 > $sellerId && $shipBySeller && $selProdId) {
+                $sellerId = SellerProduct::getAttributesById($selProdId, 'selprod_user_id');
+            }
+
             if ($sellerId && $shipBySeller) {
                 $shopFulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
             } else {
