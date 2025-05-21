@@ -399,13 +399,13 @@ if (null != $fld) {
                         [
                             'attr' => [
                                 'class' => 'btn btn-outline-gray btn-icon',
-                                'onclick' => 'serviceSlotsForm(0)',
-                                'title' => (1 > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
+                                'onclick' => 'serviceSlotsForm('.$selProdId.')',
+                                'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
                             ],
                             'label' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((1 > 0) ? 'edit' : 'add') . '">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((count($slotData) > 0) ? 'edit' : 'add') . '">
                                     </use>
-                                </svg>' . ((1 > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
+                                </svg>' . ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
                         ],
                     ];
                     $this->includeTemplate('_partial/listing/action-buttons.php', $btns);

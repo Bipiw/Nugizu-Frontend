@@ -2,7 +2,7 @@
 
 HtmlHelper::formatFormFields($frm);
 
-$frm->setFormTagAttribute('onsubmit', 'setupServiceSlots(this); return false;');
+$frm->setFormTagAttribute('onsubmit', 'setupServiceSlots($("#frm_fat_id_frmServiceSlots")); return(false);');
 $frm->setFormTagAttribute('data-onclear', 'serviceSlotsForm();');
 $frm->setFormTagAttribute('class', 'form modalFormJs timeSlotsFormJs');
 

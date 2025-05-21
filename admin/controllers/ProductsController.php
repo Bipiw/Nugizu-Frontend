@@ -431,17 +431,15 @@ class ProductsController extends ListingBaseController
 
             $frm->fill($productData);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE, 'record_id' => $recordId]);
-
-            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || $productData['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-                $this->set('slotData', $this->getServiceSlotData($selProdId));
-                $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selProdId));
-            }
         } else {
             $tempProductId = time() . $this->admin_id;
             $frm->fill(['temp_product_id' => $tempProductId]);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE_TEMP, 'record_id' => $tempProductId]);
         }
-
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && ($productData['product_type'] ?? $productType) == Product::PRODUCT_TYPE_SERVICE) {
+            $this->set('slotData', $this->getServiceSlotData($selProdId));
+            $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selProdId));
+        }
         $this->set("selProdId", $selProdId);
         $this->set("frm", $frm);
         $this->set("imgFrm", $imgFrm);
@@ -834,22 +832,6 @@ class ProductsController extends ListingBaseController
         $this->set('recordId', $recordId);
         $this->set('msg', $this->str_setup_successful);
         $this->_template->render(false, false, 'json-success.php');
-    }
-
-    private function getServiceSlotData($selprod_id)
-    {
-        $timeSlotObj = new TimeSlot();
-        $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selprod_id);
-        $slotData = [];
-        if (!empty($timeSlots)) {
-            $slotData['tslot_availability'] = current($timeSlots)['tslot_availability'] ?? TimeSlot::DAY_INDIVIDUAL_DAYS;
-            foreach ($timeSlots as $slot) {
-                $slotData['tslot_day'][$slot['tslot_day']] = $slot['tslot_day'];
-                $slotData['tslot_from_time'][$slot['tslot_day']][] = $slot['tslot_from_time'];
-                $slotData['tslot_to_time'][$slot['tslot_day']][] = $slot['tslot_to_time'];
-            }
-        }
-        return $slotData;
     }
 
     public function removeProductOption()

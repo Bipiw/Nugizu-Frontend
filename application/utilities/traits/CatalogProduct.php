@@ -338,6 +338,22 @@ trait CatalogProduct
         return $frm;
     }
 
+    private function getServiceSlotData($selprod_id)
+    {
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selprod_id);
+        $slotData = [];
+        if (!empty($timeSlots)) {
+            $slotData['tslot_availability'] = current($timeSlots)['tslot_availability'] ?? TimeSlot::DAY_INDIVIDUAL_DAYS;
+            foreach ($timeSlots as $slot) {
+                $slotData['tslot_day'][$slot['tslot_day']] = $slot['tslot_day'];
+                $slotData['tslot_from_time'][$slot['tslot_day']][] = $slot['tslot_from_time'];
+                $slotData['tslot_to_time'][$slot['tslot_day']][] = $slot['tslot_to_time'];
+            }
+        }
+        return $slotData;
+    }
+
     public function imageForm(int $recordId = 0, $tempProductId = 0)
     {
         $frm = $this->getImageFrm();
