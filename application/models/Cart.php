@@ -641,29 +641,35 @@ class Cart extends FatModel
                         continue;
                     }
 
-                    $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
-                    if (
-                        Shipping::FULFILMENT_SHIP == $fulfilmentType &&
-                        SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType &&
-                        $this->validateDeliveryType
-                    ) {
-                        unset($this->products[$key]);
-                        continue;
-                    }
+                    $unsetProdKey = false;
+                    if ($this->validateDeliveryType && Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']) {
+                        $deliveryType = SellerProduct::getDeliveryType($sellerProductRow);
+                        switch ($fulfilmentType) {
+                            case Shipping::FULFILMENT_SHIP:
+                                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                                    $unsetProdKey = true;
+                                }
+                                break;
+                            case Shipping::FULFILMENT_PICKUP:
+                                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                                    $unsetProdKey = true;
+                                }
+                                break;
+                            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                                if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
+                                    $unsetProdKey = true;
+                                }
+                                break;
+                            default:
 
-                    if (
-                        Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfilmentType &&
-                        (
-                            $deliveryType == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ||
-                            $sellerProductRow['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP
-                        ) &&
-                        $this->validateDeliveryType &&
-                        Product::PRODUCT_TYPE_PHYSICAL == $sellerProductRow['product_type']
-                    ) {
-                        unset($this->products[$key]);
-                        continue;
-                    }
+                                break;
+                        }
 
+                        if ($unsetProdKey) {
+                            unset($this->products[$key]);
+                            continue;
+                        }
+                    }
 
                     $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
                     $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
