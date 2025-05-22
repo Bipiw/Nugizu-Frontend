@@ -549,8 +549,10 @@ if (null !== $fld) {
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-12" id="unavailable_dates_list">
-                                            <?php require_once 'search-unavilable-dates.php'; ?>
+                                        <div class="col-md-12">
+                                            <span class="chips" id="unavailable_dates_list">
+                                                <?php require_once 'search-unavilable-dates.php'; ?>
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
