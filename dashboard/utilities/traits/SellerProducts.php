@@ -534,6 +534,7 @@ trait SellerProducts
         $this->userPrivilege->canEditProducts(UserAuthentication::getLoggedUserId());
         $post = $this->validatePostedData(FatApp::getPostedData());
         $selprod_id = FatUtility::int($post['selprod_id']);
+        $productId = FatUtility::int($post['selprod_product_id']);
         $selprod_url_keyword = '';
         $newRecord = true;
         $metaKeyword = '';
@@ -579,7 +580,9 @@ trait SellerProducts
         $siteDefaultLangId = $this->siteLangId;
 
         $keywordSlug = '';
-        $productId = SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
+        $productId = (1 > $selprod_id) ? $productId : SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
+        $prodInfo = Product::getAttributesById($productId, ['product_type']);
+
         if (empty($post['selprod_title' . $siteDefaultLangId])) {
             $productLangRow = Product::getProductDataById($this->siteLangId, $productId, array('product_identifier', 'product_name'));
             $keywordSlug = $productLangRow['product_name'] ?? $productLangRow['product_identifier'];
@@ -626,7 +629,7 @@ trait SellerProducts
                 FatUtility::dieJsonError($selProdSpecificsObj->getError());
             }
         }
-        $prodInfo = Product::getAttributesById($productId, ['product_type']);
+        
         if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $selprod_id) {
             if (!$this->setupServiceSlots($post, $selprod_id)) {
                 $db->rollbackTransaction();
@@ -949,7 +952,7 @@ trait SellerProducts
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
             }
             $unavilableDates = $post['unavailable_dates'] ?? [];
-            if (!$this->setupUnavilableDates($unavilableDates , $selprod_id)) {
+            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
             }

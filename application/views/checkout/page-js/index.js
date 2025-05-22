@@ -158,11 +158,7 @@ $("document").ready(function () {
                 [],
                 siteConstants.webroot_dashboard
             ),
-            data,
-            function (res) {
-                loadAddressDiv(address_type);
-            }
-        );
+            data        );
     };
 
     editAddress = function (address_id, address_type) {
@@ -312,7 +308,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpShippingMethod"),
             data,
-            function (t) {
+            function () {
                 financialSummaryAjax = paymentSummaryAjax = 1;
                 loadPaymentSummary();
                 loadFinancialSummary(1);
@@ -363,7 +359,7 @@ $("document").ready(function () {
         fcom.ajax(
             fcom.makeUrl("Checkout", "removeShippingSummary"),
             "",
-            function (ans) { }
+            function () { }
         );
     };
 
@@ -492,7 +488,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "walletSelection"),
             data,
-            function (ans) {
+            function () {
                 financialSummaryAjax = paymentSummaryAjax = 1;
                 loadFinancialSummary(1);
                 loadPaymentSummary();
@@ -507,7 +503,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "useRewardPoints"),
             data,
-            function (res) {
+            function () {
                 loadFinancialSummary(1);
                 loadPaymentSummary();
             }
@@ -519,7 +515,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "removeRewardPoints"),
             "",
-            function (res) {
+            function () {
                 fcom.closeProcessing();
                 loadFinancialSummary(1);
                 loadPaymentSummary();
@@ -651,7 +647,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpPickUp"),
             data,
-            function (t) {
+            function () {
                 loadFinancialSummary(1);
                 loadPaymentSummary();
                 setCheckoutFlow("PAYMENT");
@@ -664,7 +660,7 @@ $("document").ready(function () {
         var data = "billing_address_id=" + billing_address_id + "&isShippingSameAsBilling=0";
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpBillingAddressSelection"), data,
-            function (t) {
+            function () {
                 loadFinancialSummary(1);
                 loadPaymentSummary();
                 setCheckoutFlow("PAYMENT");

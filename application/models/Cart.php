@@ -675,6 +675,11 @@ class Cart extends FatModel
                         }
                     }
 
+                    if ($this->validateDeliveryType && Product::PRODUCT_TYPE_SERVICE == $sellerProductRow['product_type'] && $fulfilmentType == Shipping::FULFILMENT_PICKUP) {
+                        unset($this->products[$key]);
+                        continue;
+                    }
+
                     $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
                     $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
                     $isOutOfMinOrderQty = ((int)($sellerProductRow['selprod_min_order_qty'] > $availableStock));

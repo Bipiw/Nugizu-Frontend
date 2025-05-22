@@ -23,7 +23,7 @@
                     </p>
                     <?php if (strlen((string) $addresses['addr_phone']) > 0) {
                         $addrPhone = ValidateElement::formatDialCode($addresses['addr_phone_dcode']) . $addresses['addr_phone'];
-                        ?>
+                    ?>
                         <ul class="phone-list">
                             <li class="phone-list-item phone-txt">
                                 <svg class="svg" width="20" height="20">
@@ -114,7 +114,7 @@
                                         <ul class="phone-list">
                                             <?php if (strlen((string) $address['addr_phone']) > 0) {
                                                 $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
-                                                ?>
+                                            ?>
                                                 <li class="phone-list-item phone-txt">
                                                     <svg class="svg" width="20" height="20">
                                                         <use
@@ -183,7 +183,7 @@
                                                                 }
                                                                 echo $option['option_name'] . ':'; ?> <span
                                                                     class="text-muted"><?php echo $option['optionvalue_name']; ?></span>
-                                                            <?php }
+                                                        <?php }
                                                         } ?>
                                                     </div>
                                                 </div>
@@ -279,7 +279,7 @@
                             $productUrl = !$isAppUser ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id'])) : 'javascript:void(0)';
                             $shopUrl = !$isAppUser ? UrlHelper::generateUrl('Shops', 'View', array($product['shop_id'])) : 'javascript:void(0)';
                             $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
-                            ?>
+                        ?>
                             <li class="list-cart-item">
                                 <div class="block-cart">
 
@@ -315,7 +315,7 @@
                                                                 }
                                                                 echo $option['option_name'] . ':'; ?> <span
                                                                     class="text-muted"><?php echo $option['optionvalue_name']; ?></span>
-                                                            <?php }
+                                                        <?php }
                                                         } ?>
                                                     </div>
                                                 </div>
@@ -369,11 +369,26 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="shipping-comments">
+                                    <button class="btn-dropdown dropdown-toggle-custom collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $product['selprod_id']; ?>"
+                                        aria-expanded="false" aria-controls="collapse<?php echo $product['selprod_id']; ?>">
+                                        <?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?>
+                                        <i class="dropdown-toggle-custom-arrow"></i>
+                                    </button>
+                                    <div class="form collapse" id="collapse<?php echo $product['selprod_id']; ?>">
+                                        <textarea maxlength="250" class="form-textarea form-control opCommentsJs"
+                                            placeholder="<?php echo Labels::getLabel('LBL_WRITE_YOUR_COMMENTS', $siteLangId); ?>"
+                                            name="op_comments[<?php echo $product['selprod_id']; ?>]" spellcheck="false">
+                                                                                                                                                                                                                                                                                                    </textarea>
+
+                                    </div>
+                                </div>
                             </li>
                         <?php } ?>
                         <!-- Items Body-->
                     </ul>
-                <?php }
+            <?php }
                 /*  Digital Products */
             } ?>
         </div>

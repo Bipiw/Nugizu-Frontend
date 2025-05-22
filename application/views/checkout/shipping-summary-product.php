@@ -18,6 +18,8 @@ if ($priceListCount > 0) {
     $code = current($rates[$product['selprod_id']])['code'];
     $dnone = (1 == $priceListCount) ? 'd-none' : '';
 }
+
+$code = !empty($code) ? $code : $product['selprod_id'];
 $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
 ?>
 <ul class="list-cart list-cart-checkout list-shippings shipping-product">
@@ -25,7 +27,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
         <div class="shippings-head">
             <h6 class="shop-title">
                 <?php echo $product['shop_name']; ?>
-                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) {
+                <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) || $product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
                     <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $shopIdForDelSlots; ?>, <?php echo $code; ?>)">
