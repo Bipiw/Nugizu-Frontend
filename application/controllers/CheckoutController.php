@@ -2763,8 +2763,11 @@ class CheckoutController extends MyAppController
 
     public function getAvailabilitySlots()
     {
-        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, 0);
-        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+        $prodType = FatApp::getPostedData('prodType', FatUtility::VAR_INT, 0);
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_INT, 0);
+        $selProdId = FatApp::getPostedData('code', FatUtility::VAR_STRING, 0);
+
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE != $prodType) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
         }
 
@@ -2777,7 +2780,11 @@ class CheckoutController extends MyAppController
         $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
 
         $timeSlotObj = new TimeSlot();
-        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType) {
+            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
+        } else {
+            $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId);
+        }
 
         $slotDays = [];
         $activeDate = '';
@@ -2837,7 +2844,6 @@ class CheckoutController extends MyAppController
         }
 
         $this->set('pickupInterval', $pickupInterval);
-
         $this->set('slotDays', $slotDays);
         $this->set('timeSlots', $activeTimeSlots);
         $this->set('activeDate', $activeDate);

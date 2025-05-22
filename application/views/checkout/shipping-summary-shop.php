@@ -15,6 +15,7 @@ if (isset($shippedByItemArr[$shipLevel][$itemListShopId]['rates'])) {
 $slotId = '';
 $selectedDate = '';
 $code = '';
+$type = '';
 if (count($shippingCharges) > 0) {
     $code = current($shippingCharges)['code'];
 }
@@ -33,7 +34,7 @@ if (count($shippingCharges) > 0) {
                 <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $productInfo['shop_ship_by_me'] ? $productInfo['shop_id'] : 0); ?>
-                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>, '<?php echo $code; ?>')">
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type'];?>,'<?php echo $code; ?>')">
                         <?php if (!empty($preferredDeliverySlots[$code])) {
                             $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
                             $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>

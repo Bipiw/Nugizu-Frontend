@@ -623,10 +623,10 @@ $("document").ready(function () {
         );
     };
 
-    displaySlots = function (shopId, code) {
+    displaySlots = function (shopId, prodType, code) {
         fcom.displayProcessing();
         var slotId = $(".js-slot-id" + code).val();
-        var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code;
+        var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code + '&prodType=' + prodType;
         fcom.ajax(
             fcom.makeUrl("Checkout", "getAvailabilitySlots"), data,
             function (rsp) {
