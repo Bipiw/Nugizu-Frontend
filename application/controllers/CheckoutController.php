@@ -2761,7 +2761,7 @@ class CheckoutController extends MyAppController
         }
     }
 
-    public function getShopSlots()
+    public function getAvailabilitySlots()
     {
         $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, 0);
         if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {

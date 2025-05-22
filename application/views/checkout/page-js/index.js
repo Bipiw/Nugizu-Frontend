@@ -158,7 +158,7 @@ $("document").ready(function () {
                 [],
                 siteConstants.webroot_dashboard
             ),
-            data        );
+            data);
     };
 
     editAddress = function (address_id, address_type) {
@@ -304,7 +304,7 @@ $("document").ready(function () {
         if (0 < $(".selectedSlotsDateJs").length) {
             data += '&' + $(".selectedSlotsDateJs").serialize();
         }
-        
+
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpShippingMethod"),
             data,
@@ -623,12 +623,12 @@ $("document").ready(function () {
         );
     };
 
-    displayDeliverySlots = function (shopId, code) {
+    displaySlots = function (shopId, code) {
         fcom.displayProcessing();
         var slotId = $(".js-slot-id" + code).val();
         var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code;
         fcom.ajax(
-            fcom.makeUrl("Checkout", "getShopSlots"), data,
+            fcom.makeUrl("Checkout", "getAvailabilitySlots"), data,
             function (rsp) {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true);
