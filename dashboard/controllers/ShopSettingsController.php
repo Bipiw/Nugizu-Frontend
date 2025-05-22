@@ -11,7 +11,8 @@ class ShopSettingsController extends SellerBaseController
             FatApp::redirectUser(CommonHelper::generateUrl('Account', 'supplierApprovalForm'));
         }
 
-        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+        $prodTypeArr = Product::getProductTypes($this->siteLangId);
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && !array_key_exists(Product::PRODUCT_TYPE_SERVICE, $prodTypeArr)) {
             LibHelper::exitWithError(Labels::getLabel("ERR_UNAUTHORIZED_ACCESS", $this->siteLangId), false, true);
             FatApp::redirectUser(CommonHelper::generateUrl('Seller', 'shop'));
         }
@@ -179,12 +180,12 @@ class ShopSettingsController extends SellerBaseController
             'dz_record_id' => $shopId
         );
         $db = FatApp::getDb();
-        if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)){
-            LibHelper::exitWithError($db->getError(), true); 
+        if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)) {
+            LibHelper::exitWithError($db->getError(), true);
         }
-        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId)); 
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
-    
+
     public function removeZipCode()
     {
         $zipCode = FatApp::getPostedData('zip_code', FatUtility::VAR_STRING, '');
@@ -194,16 +195,15 @@ class ShopSettingsController extends SellerBaseController
         $shopId = Shop::getAttributesByUserId(UserAuthentication::getLoggedUserId(), 'shop_id');
         $db = FatApp::getDb();
         if (!$db->deleteRecords(
-                Address::DB_TBL_DELIVERY_ZIP_CODES, 
-                [
-                    'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
-                    'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_SHOP, $shopId]
-                ]
-            )
-        ) {
-            LibHelper::exitWithError($db->getError(), true); 
+            Address::DB_TBL_DELIVERY_ZIP_CODES,
+            [
+                'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
+                'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_SHOP, $shopId]
+            ]
+        )) {
+            LibHelper::exitWithError($db->getError(), true);
         }
 
-        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId)); 
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
     }
 }

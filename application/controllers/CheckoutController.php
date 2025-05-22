@@ -2780,10 +2780,13 @@ class CheckoutController extends MyAppController
         $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
 
         $timeSlotObj = new TimeSlot();
-        if (Product::PRODUCT_TYPE_SERVICE != $prodType) {
-            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
-        } else {
+        $timeSlots = [];
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlots)) {
+            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
         }
 
         $slotDays = [];
@@ -2870,10 +2873,13 @@ class CheckoutController extends MyAppController
         $activeSlots = ($day == $currentDay && date('d', strtotime($selectedDate)) == date('d', strtotime(date('Y-m-d'))));
         $timeSlotObj = new TimeSlot();
 
-        if (Product::PRODUCT_TYPE_SERVICE != $prodType) {
-            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, $activeSlots);
-        } else {
+        $timeSlots = [];
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId, $day, $activeSlots);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlots)) {
+            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, $activeSlots);
         }
 
         if (MOBILE_APP_API_CALL) {

@@ -16,9 +16,11 @@ $splitPaymentMethodsPlugins = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_M
         <?php echo Labels::getLabel('LBL_Media', $siteLangId); ?>
     </a>
 
-    <?php if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+    <?php
+    $prodTypeArr = Product::getProductTypes($siteLangId);
+    if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) || array_key_exists(Product::PRODUCT_TYPE_SERVICE, $prodTypeArr)) { ?>
         <a class="nav-link" href="javascript:void(0);" onclick="deliverySlots()">
-            <?php echo Labels::getLabel('LBL_DELIVERY_SLOTS', $siteLangId); ?>
+            <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?>
         </a>
     <?php } ?>
 

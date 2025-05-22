@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="card-head border-0 py-4">
     <div class="card-head-label">
-        <h5 class="card-title"><?php echo Labels::getLabel('LBL_DELIVERY_SLOTS', $siteLangId); ?></h5>
+        <h5 class="card-title"><?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?></h5>
     </div>
     <?php
     $btnData = [
