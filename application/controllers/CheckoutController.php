@@ -2848,6 +2848,7 @@ class CheckoutController extends MyAppController
         $this->set('timeSlots', $activeTimeSlots);
         $this->set('activeDate', $activeDate);
         $this->set('shopId', $shopId);
+        $this->set('prodType', $prodType);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, 0));
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $this->_template->render(false, false);
@@ -2855,8 +2856,11 @@ class CheckoutController extends MyAppController
 
     public function getSlots()
     {
-        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_STRING, 0);
-        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_INT, 0);
+        $prodType = FatApp::getPostedData('prodType', FatUtility::VAR_INT, 0);
+        $selProdId = FatApp::getPostedData('code', FatUtility::VAR_STRING, 0);
+
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE != $prodType) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
         }
 
@@ -2865,7 +2869,12 @@ class CheckoutController extends MyAppController
         $currentDay = date('w', strtotime(date('Y-m-d')));
         $activeSlots = ($day == $currentDay && date('d', strtotime($selectedDate)) == date('d', strtotime(date('Y-m-d'))));
         $timeSlotObj = new TimeSlot();
-        $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, $activeSlots);
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType) {
+            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day, $activeSlots);
+        } else {
+            $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId, $day, $activeSlots);
+        }
 
         if (MOBILE_APP_API_CALL) {
             $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlots]);
@@ -2873,6 +2882,7 @@ class CheckoutController extends MyAppController
         }
         $this->set('timeSlots', $timeSlots);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, ''));
+        $this->set('prodType', $prodType);
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $this->_template->render(false, false);
     }
