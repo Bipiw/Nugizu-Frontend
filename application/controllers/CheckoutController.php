@@ -923,6 +923,9 @@ class CheckoutController extends MyAppController
 
     private function getCartProductsInfo($selprodIds)
     {
+        if (empty($selprodIds)) {
+            return [];
+        }
         $prodSrch = new ProductSearch($this->siteLangId);
         $prodSrch->setDefinedCriteria();
         $prodSrch->joinShopSpecifics();
@@ -1296,6 +1299,11 @@ class CheckoutController extends MyAppController
 
         $productOptionsData = [];
         $cartProductData = $this->getCartProductsInfo(array_column($cartProducts, 'selprod_id'));
+        if (empty($cartProductData)) {
+            $message = Labels::getLabel('ERR_YOUR_CART_IS_EMPTY', $this->siteLangId);
+            LibHelper::exitWithError($message, true);
+        }
+
         foreach ($allLanguages as $lang_id => $language_name) {
             $cartProductsLangData[$lang_id] = $this->getCartProductsLangData(array_column($cartProducts, 'selprod_id'), $lang_id);
             $prodOptionsData = SellerProduct::getSellerProductOptions(array_column($cartProducts, 'selprod_id'), true, $lang_id);
