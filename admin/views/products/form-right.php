@@ -422,10 +422,19 @@ if (null != $fld) {
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-9">
+                <div class="row mb-2">
+                    <div class="col-md-5">
                         <div id="unavailable_dates_list" class="chips mt-2 mb-4">
                             <?php require_once 'unavilable-dates.php'; ?>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -433,7 +442,6 @@ if (null != $fld) {
                             <?php
                             $date =  $frm->getField('selprod_unavilable_dates');
                             $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
-                            $date->addFieldTagAttribute('style', "opacity:0;height:0;");
                             ?>
                             <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
                             <div class="field-wraper">

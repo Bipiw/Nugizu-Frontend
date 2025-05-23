@@ -2781,8 +2781,10 @@ class CheckoutController extends MyAppController
 
         $timeSlotObj = new TimeSlot();
         $timeSlots = [];
+        $unavaliableDates = [];
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId);
+            $unavaliableDates = array_column(TimeSlot::unavailablDatesBySelprodId($selProdId), 'udate_date');
         }
 
         if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlots)) {
@@ -2840,17 +2842,21 @@ class CheckoutController extends MyAppController
                         $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
                     }
                 }
+
                 $day = date('w', strtotime($activeDate));
                 $timeSlotObj = new TimeSlot();
                 $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day);
             }
         }
-
+        if (in_Array($activeDate, $unavaliableDates)) {
+            $activeTimeSlots = [];
+        }
         $this->set('pickupInterval', $pickupInterval);
         $this->set('slotDays', $slotDays);
         $this->set('timeSlots', $activeTimeSlots);
         $this->set('activeDate', $activeDate);
         $this->set('shopId', $shopId);
+        $this->set('unavaliableDates', $unavaliableDates);
         $this->set('prodType', $prodType);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, 0));
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
@@ -2875,7 +2881,7 @@ class CheckoutController extends MyAppController
 
         $timeSlots = [];
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
-            $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId, $day, $activeSlots);
+            $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId, $shopId, $day, $activeSlots);
         }
 
         if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlots)) {

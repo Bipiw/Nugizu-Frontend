@@ -63,7 +63,7 @@ if (0 < $recordId) {
         var prodTypeDigital = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
         var prodTypeClassified = '<?php echo Product::PRODUCT_TYPE_CLASSIFIED; ?>';
         var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
-        var productType =  <?php echo $productData['product_type'] ?? $productType; ?>;
+        var product_type =  <?php echo $productData['product_type'] ?? $productType; ?>;
         var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
         var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
         var isWithoutVariants = '<?php echo FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0); ?>';
@@ -208,16 +208,16 @@ if (0 < $recordId) {
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="remove-date" data-date="${selectedDate}">&times;</span>
+            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
           </span>
         `);
                 $('#unavailable_dates_list').append(tag);
             }
             $(this).val('');
-            $(".no-record-dates").addClass('d-none');
+            $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.remove-date', function() {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

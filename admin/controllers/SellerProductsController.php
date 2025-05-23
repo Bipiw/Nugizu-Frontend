@@ -2782,7 +2782,7 @@ class SellerProductsController extends ListingBaseController
         $dates =  $post['unavailable_dates'] ?? [];
         if (!empty($dates)) {
             foreach ($dates as $date) {
-                $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;
+                $dateData['udate_type'] = $post['selprod_unavilable_date_type'];
                 $dateData['udate_record_id'] = $selprod_id;
                 $dateData['udate_date'] = $date;
                 $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);
@@ -2799,6 +2799,8 @@ class SellerProductsController extends ListingBaseController
     public function unavailableDatesForm($selprodId)
     {
         $frm = $this->getUnavailableDatesForm($selprodId);
+        $data['selprod_unavilable_date_type'] = TimeSlot::unavailablDateTypeBySelprodId($selprodId);
+        $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprodId);
         $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprodId));
@@ -2810,6 +2812,9 @@ class SellerProductsController extends ListingBaseController
     {
         $frm = new Form('frmUnavailableDates');
         $frm->addHiddenField('', 'selprod_id', $selprodId);
+        $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
+        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
+        $fld->requirements()->setRequired(false);
         $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
 
         return $frm;

@@ -318,6 +318,12 @@ trait SellerProducts
             $sellerProductRow['selprod_title' . $this->siteLangId] = $productRow['product_name'];
         }
 
+        if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            $this->set('slotData', $this->getServiceSlotData($selprod_id));
+            $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprod_id));
+            $sellerProductRow['selprod_unavilable_date_type'] = TimeSlot::unavailablDateTypeBySelprodId($selprod_id);
+        }
+
         $frmSellerProduct->fill($sellerProductRow);
         $shippedBySeller = 0;
         if (Product::isProductShippedBySeller($product_id, $productRow['product_seller_id'], $this->userParentId)) {
@@ -353,10 +359,7 @@ trait SellerProducts
         $shipBySeller = Product::isProductShippedBySeller($product_id, $productRow['product_seller_id'], UserAuthentication::getLoggedUserId());
 
         $inventoryForm = $this->inventoryOptionsForm();
-        if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-            $this->set('slotData', $this->getServiceSlotData($selprod_id));
-            $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprod_id));
-        }
+
         $this->set('inventoryForm', $inventoryForm);
         $this->set('shipBySeller', $shipBySeller);
         $this->set('optionValues', $optionValues);
@@ -629,14 +632,15 @@ trait SellerProducts
                 FatUtility::dieJsonError($selProdSpecificsObj->getError());
             }
         }
-        
+
         if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $selprod_id) {
             if (!$this->setupServiceSlots($post, $selprod_id)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
             }
             $unavilableDates = $post['unavailable_dates'] ?? [];
-            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id)) {
+            $dateType = FatApp::getPostedData('selprod_unavilable_date_type', FatUtility::VAR_INT, TimeSlot::AVAILABLE_DATES);
+            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id, $dateType)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
             }
@@ -952,7 +956,8 @@ trait SellerProducts
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
             }
             $unavilableDates = $post['unavailable_dates'] ?? [];
-            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id)) {
+            $dateType = FatApp::getPostedData('selprod_unavilable_date_type', FatUtility::VAR_INT, TimeSlot::AVAILABLE_DATES);
+            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id, $dateType)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
             }
@@ -1060,14 +1065,17 @@ trait SellerProducts
         return true;
     }
 
-    public function setupUnavilableDates($dates, $selprod_id)
+    public function setupUnavilableDates($dates, $selprod_id, $dateType)
     {
-        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(TimeSlot::AVAILABLE_DATES, $selprod_id)))) {
+            return false;
+        }
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(TimeSlot::UNAVAILABLE_DATES, $selprod_id)))) {
             return false;
         }
         if (!empty($dates)) {
             foreach ($dates as $date) {
-                $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;
+                $dateData['udate_type'] = $dateType;
                 $dateData['udate_record_id'] = $selprod_id;
                 $dateData['udate_date'] = $date;
                 $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);

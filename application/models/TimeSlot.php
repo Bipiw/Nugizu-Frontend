@@ -19,6 +19,9 @@ class TimeSlot extends MyAppModel
 
     public const TIME_DIFF = 4;
 
+    public const AVAILABLE_DATES = 1;
+    public const UNAVAILABLE_DATES = 2;
+
     public array $shopsTimeSlots = [];
     public int $shopId = 0;
 
@@ -38,6 +41,14 @@ class TimeSlot extends MyAppModel
         return [
             self::DAY_INDIVIDUAL_DAYS => Labels::getLabel('LBL_Individual_Days', $langId),
             self::DAY_ALL_DAYS => Labels::getLabel('LBL_All_Days', $langId)
+        ];
+    }
+
+    public static function getDateTypeArray(int $langId): array
+    {
+        return [
+            self::AVAILABLE_DATES =>  Labels::getLabel('LBL_AVAILABLE_DATES', $langId),
+            self::UNAVAILABLE_DATES =>  Labels::getLabel('LBL_UNAVAILABLE_DATES', $langId)
         ];
     }
 
@@ -129,7 +140,7 @@ class TimeSlot extends MyAppModel
     }
 
 
-    public function timeSlotsBySelprodId(int $selprod_id, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
+    public function timeSlotsBySelprodId(int $selprod_id, int $shopId = 0, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
         $srch = new SearchBase(static::DB_TBL, 'ts');
         if ($this->getMainTableRecordId() > 0) {
@@ -141,17 +152,17 @@ class TimeSlot extends MyAppModel
             $srch->addCondition(self::tblFld('day'), '=', $day);
         }
 
-        // if ($activeSlots) {
-        //     $slotInterval = 0;
-        //     if(0 != $selprod_id) {
-        //         $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
-        //     }
-        //     if (empty($slotInterval)) {
-        //         $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
-        //     }
-        //     $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
-        //     $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
-        // }
+        if ($activeSlots) {
+            $slotInterval = 0;
+            if (0 != $shopId) {
+                $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+            }
+            if (empty($slotInterval)) {
+                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+            }
+            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
+            $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
+        }
 
         $srch->addOrder(self::tblFld('day'), 'ASC');
         $srch->addOrder(self::tblFld('from_time'), 'ASC');
@@ -163,11 +174,29 @@ class TimeSlot extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL_UN_DATE, 'ud');
         $srch->addCondition('udate_record_id', '=', 'mysql_func_' . $selprod_id, 'AND', true);
-        $srch->addCondition('udate_type', '=', 'mysql_func_' . Address::TYPE_PROD_AVAILABILITY, 'AND', true);
+        $srch->addCondition('udate_type', 'IN', [TimeSlot::AVAILABLE_DATES, TimeSlot::UNAVAILABLE_DATES]);
         $srch->addFld('udate_date');
         $srch->addOrder('udate_date', 'ASC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public static function unavailablDateTypeBySelprodId(int $selprod_id)
+    {
+        if(0 == $selprod_id){
+           return self::UNAVAILABLE_DATES; 
+        }
+        $srch = new SearchBase(static::DB_TBL_UN_DATE, 'ud');
+        $srch->addCondition('udate_record_id', '=', 'mysql_func_' . $selprod_id, 'AND', true);
+        $srch->addCondition('udate_type', 'IN', [TimeSlot::AVAILABLE_DATES, TimeSlot::UNAVAILABLE_DATES]);
+        $srch->addFld('udate_type');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $row = FatApp::getDb()->fetch($srch->getResultSet(),'udate_type');
+        if($row){
+            return $row['udate_type'];
+        }
+        return self::UNAVAILABLE_DATES;
     }
 
     public static function shopHasTimeSlots(int $shopId): bool

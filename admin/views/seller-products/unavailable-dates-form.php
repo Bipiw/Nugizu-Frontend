@@ -28,17 +28,25 @@ $frm->developerTags['fld_default_col'] = 5;
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHtml('selprod_id'); ?>
         <div class="row">
-            <div class="col-md-9">
+            <div class="col-md-12">
                 <div id="unavailable_dates_list" class="chips mt-2 mb-4">
                     <?php require_once 'unavilable-dates.php'; ?>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-6">
+                <div class="field-set">
+                    <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+                    <div class="field-wraper">
+                        <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
                 <div class="field-set">
                     <?php
                     $date =  $frm->getField('selprod_unavilable_dates');
                     $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
-                    $date->addFieldTagAttribute('style', "opacity:0;height:0;");
                     ?>
                     <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
                     <div class="field-wraper">
@@ -64,16 +72,16 @@ $frm->developerTags['fld_default_col'] = 5;
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="remove-date" data-date="${selectedDate}">&times;</span>
+            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
           </span>
         `);
                 $('#unavailable_dates_list').append(tag);
             }
             $(this).val('');
-            $(".no-record-dates").addClass('d-none');
+            $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.remove-date', function() {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

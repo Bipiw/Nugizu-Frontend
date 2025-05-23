@@ -30,6 +30,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var code = "<?php echo $code; ?>";
     var prodType = "<?php echo $prodType; ?>";
     var needToSeeDaysOfWeek = '<?php echo json_encode($slotDays); ?>';
+    var unavaliableDates = '<?php echo json_encode($unavaliableDates); ?>';
     var calendarSelectedDate = '';
 
     selectTimeSlot = function(ele, sCode) {

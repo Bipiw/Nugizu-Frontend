@@ -287,62 +287,6 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 </div>
             </div>
             <?php
-            if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
-                <div class="card-head border-1 py-4">
-                    <div class="card-head-label">
-                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
-                    </div>
-                    <?php
-                    $btnData['listTopButtons'] = [
-                        [
-                            'attr' => [
-                                'class' => 'btn btn-outline-gray btn-icon',
-                                'onclick' => 'serviceSlotsForm(' . $selprod_id . ')',
-                                'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
-                            ],
-                            'label' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((count($slotData) > 0) ? 'edit' : 'add') . '">
-                                    </use>
-                                </svg>' . ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
-                        ],
-                    ];
-                    $this->includeTemplate('_partial/listing/action-buttons.php', $btnData);
-                    ?>
-                </div>
-                <div class="card-table mb-2">
-                    <div id="shopSettingsBlock" class="table-wrap">
-                        <?php require_once 'search-service-slots.php'; ?>
-                    </div>
-                </div>
-                <div class="card-head border-1 py-4">
-                    <div class="card-head-label">
-                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?></h5>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-9">
-                        <div id="unavailable_dates_list" class="chips mt-2 mb-4">
-                            <?php require_once 'search-unavilable-dates.php'; ?>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="field-set">
-                            <?php
-                            $date =  $frmSellerProduct->getField('selprod_unavilable_dates');
-                            $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
-                            $date->addFieldTagAttribute('style', "opacity:0;height:0;");
-                            ?>
-                            <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
-                            <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            <?php }
             $languages = Language::getAllNames();
             unset($languages[$siteDefaultLangId]);
             $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
@@ -400,6 +344,84 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                             </div>
                         <?php
                         } ?>
+                    </div>
+                </div>
+            <?php }
+            if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="accordion mt-4" id="available-slots">
+                            <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#availableSlots" aria-expanded="true" aria-controls="availableSlots">
+                                <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?>
+                            </h6>
+                            <div id="availableSlots" class="collapse" aria-labelledby="headingOne" data-parent="#available-slots">
+                                <div class="p-4 mb-4 bg-gray rounded">
+                                    <?php
+                                    $btnData['listTopButtons'] = [
+                                        [
+                                            'attr' => [
+                                                'class' => 'btn btn-outline-gray btn-icon',
+                                                'onclick' => 'serviceSlotsForm(' . $selprod_id . ')',
+                                                'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_UPDATE_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
+                                            ],
+                                            'label' => '<svg class="svg btn-icon-start" width="18" height="18">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((count($slotData) > 0) ? 'edit' : 'add') . '">
+                                    </use>
+                                </svg>' . ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
+                                        ],
+                                    ];
+                                    $this->includeTemplate('_partial/listing/action-buttons.php', $btnData);
+                                    ?>
+                                    <div id="shopSettingsBlock" class="table-wrap">
+                                        <?php require_once 'search-service-slots.php'; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="accordion mt-4" id="unavailable-dates">
+                            <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#unAvailableDates" aria-expanded="true" aria-controls="unAvailableDates">
+                                <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
+                            </h6>
+                            <div id="unAvailableDates" class="collapse" aria-labelledby="headingOne" data-parent="#unavailable-dates">
+                                <div class="p-4 mb-4 bg-gray rounded">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="field-set">
+                                                <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frmSellerProduct->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+                                                <div class="field-wraper">
+                                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="field-set">
+                                                <?php
+                                                $date =  $frmSellerProduct->getField('selprod_unavilable_dates');
+                                                $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
+                                                ?>
+                                                <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                                                <div class="field-wraper">
+                                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <span class="chips" id="unavailable_dates_list">
+                                                <?php require_once 'search-unavilable-dates.php'; ?>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             <?php } ?>
@@ -925,15 +947,16 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="remove-date" data-date="${selectedDate}">&times;</span>
+            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
           </span>
         `);
                 $('#unavailable_dates_list').append(tag);
             }
             $(this).val('');
+            $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.remove-date', function() {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

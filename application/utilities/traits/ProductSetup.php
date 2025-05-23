@@ -389,7 +389,8 @@ trait ProductSetup
                 LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId), true);
             }
             $unavilableDates = FatApp::getPostedData('unavailable_dates', null, []);
-            if (!$this->setupUnavilableDates($unavilableDates, $selProdId)) {
+            $dateType = FatApp::getPostedData('selprod_unavilable_date_type', FatUtility::VAR_INT, TimeSlot::AVAILABLE_DATES);
+            if (!$this->setupUnavilableDates($unavilableDates, $selProdId, $dateType)) {
                 $db->rollbackTransaction();
                 LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId), true);
             }
@@ -515,14 +516,17 @@ trait ProductSetup
         return true;
     }
 
-    protected function setupUnavilableDates($dates, $selprod_id)
+    protected function setupUnavilableDates($dates, $selprod_id, $dateType)
     {
-        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(TimeSlot::UNAVAILABLE_DATES, $selprod_id)))) {
+            return false;
+        }
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(TimeSlot::AVAILABLE_DATES, $selprod_id)))) {
             return false;
         }
         if (!empty($dates)) {
             foreach ($dates as $date) {
-                $dateData['udate_type'] = Address::TYPE_PROD_AVAILABILITY;
+                $dateData['udate_type'] = $dateType;
                 $dateData['udate_record_id'] = $selprod_id;
                 $dateData['udate_date'] = $date;
                 $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);

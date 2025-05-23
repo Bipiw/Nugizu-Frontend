@@ -223,6 +223,11 @@ class ProductsController extends SellerBaseController
                     $productData = array_merge($productData, $sellerProductRow, $sellerProductLangRow);
                 }
             }
+            if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && ($productData['product_type'] ?? $productType)  == Product::PRODUCT_TYPE_SERVICE) {
+                $this->set('slotData', $this->getServiceSlotData($selProdId));
+                $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selProdId));
+                $productData['selprod_unavilable_date_type']  = TimeSlot::unavailablDateTypeBySelprodId($selProdId);
+            }
 
             $frm->fill($productData);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE, 'record_id' => $recordId]);
@@ -230,10 +235,6 @@ class ProductsController extends SellerBaseController
             $tempProductId = time() . $userId;
             $frm->fill(['temp_product_id' => $tempProductId]);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE_TEMP, 'record_id' => $tempProductId]);
-        }
-        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && ($productData['product_type'] ?? $productType)  == Product::PRODUCT_TYPE_SERVICE) {
-            $this->set('slotData', $this->getServiceSlotData($selProdId));
-            $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selProdId));
         }
 
         $this->set("selProdId", $selProdId);

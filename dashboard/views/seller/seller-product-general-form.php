@@ -534,6 +534,15 @@ if (null !== $fld) {
                             <div id="unAvailableDates" class="collapse" aria-labelledby="headingOne" data-parent="#unavailable-dates">
                                 <div class="p-4 mb-4 bg-gray rounded">
                                     <div class="row">
+                                         <div class="col-md-4">
+                                            <div class="field-set">
+                                                <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frmSellerProduct->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+                                                <div class="field-wraper">
+                                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div class="col-md-4">
                                             <div class="field-set">
                                                 <?php
@@ -725,16 +734,16 @@ if (null !== $fld) {
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="remove-date" data-date="${selectedDate}">&times;</span>
+            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
           </span>
         `);
                 $('#unavailable_dates_list').append(tag);
             }
             $(this).val('');
-            $(".no-records-dates").addClass('d-none');
+            $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.remove-date', function() {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

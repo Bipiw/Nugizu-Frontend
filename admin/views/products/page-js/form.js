@@ -36,7 +36,7 @@ $(document).ready(function () {
         if (typeof data === 'string') {
             data = Object.fromEntries(new URLSearchParams(data));
         }
-        if (productType === PRODUCT_TYPE_SERVICE) {
+        if (product_type === PRODUCT_TYPE_SERVICE) {
             var slotdata = getServiceSlopsData();
             var unavilableData = getUnavailableDatesData();
             data = $.extend(data, slotdata, unavilableData);

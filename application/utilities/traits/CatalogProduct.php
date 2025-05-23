@@ -162,7 +162,10 @@ trait CatalogProduct
                 $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
             }
             if ($productType == Product::PRODUCT_TYPE_SERVICE) {
-                $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+                $frm->addDateField(Labels::getLabel('FRM_UNAVAILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+                $dateType = TimeSlot::getDateTypeArray($langId);
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $langId), 'selprod_unavilable_date_type', $dateType,'', [], '');
+                $fld->requirements()->setRequired(false);
             }
 
             if ($productType == Product::PRODUCT_TYPE_PHYSICAL) {

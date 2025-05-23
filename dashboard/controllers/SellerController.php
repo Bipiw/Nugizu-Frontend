@@ -4606,7 +4606,7 @@ class SellerController extends SellerBaseController
 
         $packagesArr = SellerPackages::getSellerVisiblePackages($this->siteLangId, [SellerPackages::FREE_TYPE, SellerPackages::PAID_TYPE]);
         $listingVisibility = SellerPackages::getListingVisibility($this->siteLangId);
-      
+
         foreach ($packagesArr as $key => $package) {
             $packagesArr[$key]['plans'] = SellerPackagePlans::getSellerVisiblePackagePlans($package[SellerPackages::DB_TBL_PREFIX . 'id'], [SellerPackages::ADDON_TYPE]);
             $packagesArr[$key]['cheapPlan'] = SellerPackagePlans::getCheapestPlanByPackageId($package[SellerPackages::DB_TBL_PREFIX . 'id']);
@@ -5076,6 +5076,9 @@ class SellerController extends SellerBaseController
             $fld->requirements()->setRange(1, SellerProduct::MAX_RANGE_OF_MINIMUM_PURCHANGE_QTY);
         } else {
             $frm->addHiddenField(Labels::getLabel('FRM_MINIMUM_PURCHASE_QUANTITY', $this->siteLangId), 'selprod_min_order_qty', 1);
+            $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
+            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
+            $fld->requirements()->setRequired(false);
             $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
         }
         if ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
