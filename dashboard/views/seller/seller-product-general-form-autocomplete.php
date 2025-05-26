@@ -477,11 +477,13 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                     <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_Selling_Price', $siteLangId); ?>
                                         <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="<?php echo $selPriceTitle; ?>"></i>
                                     </th>
+                                    <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                                     <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_Quantity', $siteLangId); ?>
                                     </th>
                                     <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_SKU', $siteLangId); ?>
                                         <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="<?php echo Labels::getLabel('LBL_Stock_Keeping_Unit', $siteLangId) ?>"></i>
                                     </th>
+                                    <?php } ?>
                                     <th style="min-width:100px;">
                                         <?php echo Labels::getLabel('LBL_ACTION', $siteLangId); ?>
                                     </th>
@@ -498,10 +500,12 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                         </td>
                                         <td><?php echo $frmSellerProduct->getFieldHtml('selprod_price'); ?>
                                         </td>
-                                        <td><?php echo $frmSellerProduct->getFieldHtml('selprod_stock'); ?>
-                                        </td>
-                                        <td><?php echo $frmSellerProduct->getFieldHtml('selprod_sku'); ?>
-                                        </td>
+                                        <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
+                                            <td><?php echo $frmSellerProduct->getFieldHtml('selprod_stock'); ?>
+                                            </td>
+                                            <td><?php echo $frmSellerProduct->getFieldHtml('selprod_sku'); ?>
+                                            </td>
+                                        <?php } ?>
                                     </tr>
                                 <?php } ?>
                             </tbody>
