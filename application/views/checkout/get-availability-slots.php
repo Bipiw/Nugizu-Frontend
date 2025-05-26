@@ -29,8 +29,9 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var shopId = "<?php echo $shopId; ?>";
     var code = "<?php echo $code; ?>";
     var prodType = "<?php echo $prodType; ?>";
-    var needToSeeDaysOfWeek = '<?php echo json_encode($slotDays); ?>';
-    var unavaliableDates = '<?php echo json_encode($unavaliableDates); ?>';
+    var needToSeeDaysOfWeek = <?php echo json_encode($slotDays); ?>;
+    var unavaliableDates = <?php echo json_encode($unavaliableDates); ?>;
+    var unavaliableDateType = <?php echo json_encode($unavaliableDateType); ?>;
     var calendarSelectedDate = '';
 
     selectTimeSlot = function(ele, sCode) {
@@ -59,14 +60,19 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     }
 
     availableDates = function(date) {
-        var day = date.getDay();
-        for (var i = 0; i < needToSeeDaysOfWeek.length; i++) {
-            if (day == needToSeeDaysOfWeek[i]) {
-                return [true];
-            }
+        const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
+        var day = date.getDay().toString();
+        if ((unavaliableDateType == <?php echo TimeSlot::UNAVAILABLE_DATES ?>) && unavaliableDates.includes(formattedDate)) {
+            return [false];
         }
-        return [false];
-    }
+        if (!needToSeeDaysOfWeek.includes(day)) {
+            return [false];
+        }
+        if (unavaliableDateType == <?php echo TimeSlot::AVAILABLE_DATES ?>) {
+            return [unavaliableDates.includes(formattedDate)];
+        }
+        return [true];
+    };
 
     displayDateSlots = function() {
         $('input[name="timeSlot"]').prop("checked", false);

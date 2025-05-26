@@ -2790,9 +2790,11 @@ class CheckoutController extends MyAppController
         $timeSlotObj = new TimeSlot();
         $timeSlots = [];
         $unavaliableDates = [];
+        $unavaliableDateType = '';
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
-            $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId);
+            $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId, $shopId);
             $unavaliableDates = array_column(TimeSlot::unavailablDatesBySelprodId($selProdId), 'udate_date');
+            $unavaliableDateType = TimeSlot::unavailablDateTypeBySelprodId($selProdId);
         }
 
         if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlots)) {
@@ -2802,17 +2804,24 @@ class CheckoutController extends MyAppController
         $slotDays = [];
         $activeDate = '';
         $activeTimeSlots = [];
+
         if (!empty($timeSlots)) {
             foreach ($timeSlots as $value) {
                 if (!in_array($value['tslot_day'], $slotDays)) {
                     $slotDays[] = $value['tslot_day'];
                 }
+
                 if ($currentDay != $value['tslot_day']) {
                     continue;
                 }
+
                 if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
-                    if (empty($activeDate) || $activeDate == date('Y-m-d')) {
-                        $activeDate = date('Y-m-d');
+                    $validatedDate = date('Y-m-d');
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $validatedDate = $this->validateActiveDate($validatedDate, $unavaliableDates, $unavaliableDateType);
+                    }
+                    if (!empty($validatedDate)) {
+                        $activeDate = $validatedDate;
                         if (isset($value['tslot_from_time'])) {
                             $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
                         }
@@ -2838,37 +2847,72 @@ class CheckoutController extends MyAppController
                     } else {
                         $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
                     }
-                } else {
-                    foreach ($slotDays as $slotDay) {
-                        if ($slotDay > $currentDay) {
-                            $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
-                            break;
-                        }
-                    }
-                    if (empty($activeDate)) {
-                        $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
-                        $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeDate = $this->validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
                     }
                 }
 
-                $day = date('w', strtotime($activeDate));
-                $timeSlotObj = new TimeSlot();
-                $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day);
+                if (empty($activeDate)) {
+                    foreach ($slotDays as $slotDay) {
+                        if ($slotDay > $currentDay) {
+                            $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
+                            if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                                $activeDate = $this->validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                            }
+                            if (!empty($activeDate)) break;
+                        }
+                    }
+                }
+
+                if (empty($activeDate)) {
+                    $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
+                    $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeDate = $this->validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                    }
+                }
+
+                if (!empty($activeDate)) {
+                    $day = date('w', strtotime($activeDate));
+                    $timeSlotObj = new TimeSlot();
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeTimeSlots = $timeSlotObj->timeSlotsBySelprodId($selProdId, $shopId, $day);
+                        if (!$activeTimeSlots) {
+                            $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day);
+                        }
+                    } else {
+                        $activeTimeSlots = $timeSlotObj->timeSlotsByShopId($shopId, $day);
+                    }
+                }
             }
         }
-        if (in_Array($activeDate, $unavaliableDates)) {
-            $activeTimeSlots = [];
-        }
+
         $this->set('pickupInterval', $pickupInterval);
         $this->set('slotDays', $slotDays);
         $this->set('timeSlots', $activeTimeSlots);
         $this->set('activeDate', $activeDate);
         $this->set('shopId', $shopId);
         $this->set('unavaliableDates', $unavaliableDates);
+        $this->set('unavaliableDateType', $unavaliableDateType);
         $this->set('prodType', $prodType);
         $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, 0));
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $this->_template->render(false, false);
+    }
+
+
+    private function validateActiveDate(string $date, array $unavailableDates, string $unavailableDateType): string
+    {
+        if (empty($date)) {
+            return '';
+        }
+        if (in_array($date, $unavailableDates) && $unavailableDateType == TimeSlot::UNAVAILABLE_DATES) {
+            return '';
+        }
+        if (!in_array($date, $unavailableDates) && $unavailableDateType == TimeSlot::AVAILABLE_DATES) {
+            return '';
+        }
+        return $date;
     }
 
     public function getSlots()

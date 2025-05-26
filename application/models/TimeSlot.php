@@ -142,6 +142,14 @@ class TimeSlot extends MyAppModel
 
     public function timeSlotsBySelprodId(int $selprod_id, int $shopId = 0, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
+
+        if (!$isAdmin) {
+            if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {
+                return $this->shopsTimeSlots;
+            }
+            $this->shopId = $shopId;
+        }
+
         $srch = new SearchBase(static::DB_TBL, 'ts');
         if ($this->getMainTableRecordId() > 0) {
             $srch->addCondition(self::DB_TBL_PREFIX . "id", '!=', $this->getMainTableRecordId());
@@ -183,8 +191,8 @@ class TimeSlot extends MyAppModel
 
     public static function unavailablDateTypeBySelprodId(int $selprod_id)
     {
-        if(0 == $selprod_id){
-           return self::UNAVAILABLE_DATES; 
+        if (0 == $selprod_id) {
+            return self::UNAVAILABLE_DATES;
         }
         $srch = new SearchBase(static::DB_TBL_UN_DATE, 'ud');
         $srch->addCondition('udate_record_id', '=', 'mysql_func_' . $selprod_id, 'AND', true);
@@ -192,8 +200,8 @@ class TimeSlot extends MyAppModel
         $srch->addFld('udate_type');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
-        $row = FatApp::getDb()->fetch($srch->getResultSet(),'udate_type');
-        if($row){
+        $row = FatApp::getDb()->fetch($srch->getResultSet(), 'udate_type');
+        if ($row) {
             return $row['udate_type'];
         }
         return self::UNAVAILABLE_DATES;

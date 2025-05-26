@@ -26,6 +26,8 @@ class ShipStationShipping extends ShippingServicesBase
     private $warehouseId = 0;
     private bool $updateWarehouse = false;
     public $address = [];
+    public $weight = [];
+    public $dimensions = [];
     
     public $requiredKeys = [
         'api_key',
