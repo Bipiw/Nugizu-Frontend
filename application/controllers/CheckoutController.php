@@ -1401,6 +1401,15 @@ class CheckoutController extends MyAppController
                     }
                 }
 
+                if ($productInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    $preferredDeliverySlotsRow = $preferredDeliverySlots[$productInfo['selprod_id']];
+                    $productShippingData['opshipping_fulfillment_type'] = Shipping::FULFILMENT_SERVICE;
+                    $productShippingData['opshipping_pickup_addr_id'] = 0;
+                    $productShippingData['opshipping_date'] = $preferredDeliverySlotsRow['time_slot_date'];
+                    $productShippingData['opshipping_time_slot_from'] = $preferredDeliverySlotsRow['time_slot_from_time'];
+                    $productShippingData['opshipping_time_slot_to'] = $preferredDeliverySlotsRow['time_slot_to_time'];
+                }
+
                 $productTaxOption = array();
                 if (array_key_exists($productInfo['selprod_id'], $cartSummary["prodTaxOptions"])) {
                     $productTaxOption = $cartSummary["prodTaxOptions"][$productInfo['selprod_id']];

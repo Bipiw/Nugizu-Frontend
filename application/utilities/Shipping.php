@@ -29,6 +29,7 @@ class Shipping
     public const FULFILMENT_PICKUP = 1;
     public const FULFILMENT_SHIP = 2;
     public const FULFILMENT_INSTANT_DELIVERY = 3;
+    public const FULFILMENT_SERVICE = 4;
 
     public const DLV_HANDLING_TYPE_RADIUS = 1;
     public const DLV_HANDLING_TYPE_ZIP = 2;
@@ -92,6 +93,11 @@ class Shipping
             case self::FULFILMENT_PICKUP:
                 $arr = [
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId)
+                ];
+                break;
+            case self::FULFILMENT_SERVICE:
+                $arr = [
+                    self::FULFILMENT_SERVICE => Labels::getLabel('LBL_SERVICE', $langId)
                 ];
                 break;
             default:
