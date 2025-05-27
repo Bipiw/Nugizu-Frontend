@@ -13,6 +13,9 @@ class ImportexportCommon extends FatModel
     public const VALIDATE_FLOAT = 'float';
     public const VALIDATE_NOT_NULL = 'notNull';
 
+    private $defaultLangId = 0;
+    private $settings = [];
+
     public function __construct($id = 0)
     {
         //$this->defaultLangId = FatApp::getConfig('CONF_DEFAULT_SITE_LANG',FatUtility::VAR_INT,CommonHelper::getLangId());
