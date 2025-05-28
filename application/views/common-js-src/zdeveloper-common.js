@@ -1164,13 +1164,15 @@ $(function () {
 	};
 
 	getLoginOtp = function (obj) {
-		var formClass = "";
+		var formClass = valClass = "";
 		var isPopup = $(obj).closest("form").hasClass("loginpopup--js");
 		if (isPopup) {
 			formClass = "form.loginpopup--js ";
+			valClass = "form.loginpopup--js ";
 			$.ykmodal(fcom.getLoader(), true);
 		} else {
 			$(".loginFormJs").prepend(fcom.getLoader());
+			valClass = "form.form-otp"
 		}
 
 		var phone = $(formClass + 'input[name="username"]').val();
@@ -1182,9 +1184,8 @@ $(function () {
 			"undefined" == typeof dialCode ||
 			"" == dialCode
 		) {
-			$(obj).closest("form").submit();
 			fcom.removeLoader();
-			fcom.displayErrorMessage(langLbl.requiredFields);
+			if (!$(valClass).validate()) return;
 			return false;
 		}
 
