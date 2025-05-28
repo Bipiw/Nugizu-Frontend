@@ -135,7 +135,7 @@ class Notifications extends MyAppModel
         curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
         curl_setopt($ch, CURLOPT_VERBOSE, true); // Enable verbose output for debugging
         $response = curl_exec($ch);
-        
+
         if (curl_errno($ch)) {
             if (empty($response) || false == $response) {
                 $response = Labels::getLabel('ERR_UNABLE_TO_SEND_PUSH_NOTIFICATION._ERROR_{ERROR}');
@@ -166,8 +166,8 @@ class Notifications extends MyAppModel
                 array(
                     'smt' => "unotification_id = ?",
                     'vals' => array((int)$notificationId)
-                    )
-                );
+                )
+            );
         }
         curl_close($ch);
         return true;
@@ -214,6 +214,7 @@ class Notifications extends MyAppModel
             $srch->addCondition('unotification_is_read', '=', applicationConstants::NO);
         }
         $srch->addOrder('unotification_date', 'ASC');
+        $srch->addGroupBy('unotification_id');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(50);
         $rs = $srch->getResultSet();
