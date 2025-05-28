@@ -279,4 +279,28 @@ class TimeSlot extends MyAppModel
         }
         return true;
     }
+
+    public static function convertStringToArr(string $slotString)
+    {
+        $slot = explode('|', $slotString);
+        $date = $slot[1] ?? '';
+        $slotId = $slot[0] ?? 0;
+        $slotId = FatUtility::int($slotId, FaUtility::VAR_INT, 0);
+
+        if (empty($date) || 1 > $slotId) {
+            return [];
+        }
+
+        $data = (array) TimeSlot::getAttributesById($slotId);
+        if (empty($data)) {
+            return [];
+        }
+
+        return [
+            'date' => $date,
+            'tslot_id' => $data['tslot_id'],
+            'tslot_from_time' => $data['tslot_from_time'],
+            'tslot_to_time' => $data['tslot_to_time']
+        ];
+    }
 }

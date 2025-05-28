@@ -197,6 +197,11 @@ class Cart extends FatModel
             } else {
                 $this->SYSTEM_ARR['cart'][$key] += FatUtility::int($qty);
             }
+
+            $productType = Product::getAttributesById($selProdData['selprod_product_id'], 'product_type');
+            if ($productType == Product::PRODUCT_TYPE_SERVICE) {
+                $this->setServiceSlots($key, $slotIds);
+            }
         }
 
         if ($prodgroup_id > 0) {
@@ -219,10 +224,6 @@ class Cart extends FatModel
             }
         }
 
-        $productType = Product::getAttributesById($selProdData['selprod_product_id'], 'product_type');
-        if ($productType == Product::PRODUCT_TYPE_SERVICE) {
-            $this->setServiceSlots($key, $slotIds);
-        }
         $this->removeCartDiscountCoupon();
         $this->updateUserCart();
         if (is_numeric($this->cart_user_id) && $this->cart_user_id > 0) {
@@ -512,16 +513,7 @@ class Cart extends FatModel
                     $slots = $this->getServiceSlots($key);
                     $slotsArr = [];
                     foreach ($slots as $slot) {
-                        $slotData = [];
-                        $slot = explode('|', $slot);
-                        $data = TimeSlot::getAttributesById($slot[0]);
-                        if ($data) {
-                            $slotData['date'] = $slot[1];
-                            $slotData['tslot_id'] = $slot[0];
-                            $slotData['tslot_from_time'] = $data['tslot_from_time'];
-                            $slotData['tslot_to_time'] = $data['tslot_to_time'];
-                        }
-                        $slotsArr[] = $slotData;
+                        $slotsArr[] = TimeSlot::convertStringToArr($slot);
                     }
                     $this->basketProducts[$key]['service_slots'] = $slotsArr;
                 }
@@ -908,16 +900,7 @@ class Cart extends FatModel
                     $slots = $this->getServiceSlots($key);
                     $slotsArr = [];
                     foreach ($slots as $slot) {
-                        $slotData = [];
-                        $slot = explode('|', $slot);
-                        $data = TimeSlot::getAttributesById($slot[0]);
-                        if ($data) {
-                            $slotData['date'] = $slot[1];
-                            $slotData['tslot_id'] = $slot[0];
-                            $slotData['tslot_from_time'] = $data['tslot_from_time'];
-                            $slotData['tslot_to_time'] = $data['tslot_to_time'];
-                        }
-                        $slotsArr[] = $slotData;
+                        $slotsArr[] = TimeSlot::convertStringToArr($slot);
                     }
                     $this->products[$key]['service_slots'] = $slotsArr;
                 }
@@ -2660,21 +2643,32 @@ class Cart extends FatModel
         return isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]) ? $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key] : [];
     }
 
-    public function UnsetServiceSlots($key, $slotId = '')
+    public function unsetServiceSlots(string $key, string $slotId = ''): bool
     {
-        if ('' != $slotId) {
-            if (!empty($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key])) {
-                $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
-                if ($index !== false) {
-                    unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key][$index]);
-                } else {
-                    $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
-                    return false;
-                }
-            }
-        } else {
-            unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
+        if (!array_key_exists($key, $this->SYSTEM_ARR['shopping_cart']['availability_slots'])) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+            return false;
         }
+
+        if (empty($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key])) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+            return false;
+        }
+
+        if (empty($slotId)) {
+            unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
+            $this->updateUserCart();
+            return true;
+        }
+
+        $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
+
+        if (!$index) {
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+            return false;
+        }
+
+        unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key][$index]);
         $this->updateUserCart();
         return true;
     }

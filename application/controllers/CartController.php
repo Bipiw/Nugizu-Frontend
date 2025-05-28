@@ -342,7 +342,7 @@ class CartController extends MyAppController
         }
         $productsToAdd[$selprod_id] = $quantity;
 
-        $this->addProductToCart($productsToAdd, $selprod_id, true, $slotIds);
+        $this->addProductToCart($productsToAdd, $selprod_id, $slotIds);
 
         $db = FatApp::getDb();
         $wishlistId = FatApp::getPostedData('uwlist_id', FatUtility::VAR_INT, 0);
@@ -467,7 +467,7 @@ class CartController extends MyAppController
                 }
 
                 $productsToAdd = [$selprod_id => $minQty];
-                $this->addProductToCart($productsToAdd, $selprod_id, false);
+                $this->addProductToCart($productsToAdd, $selprod_id, logMessage: false);
                 $successCount++;
             }
 
@@ -509,7 +509,7 @@ class CartController extends MyAppController
         }
     }
 
-    private function addProductToCart($productsToAdd, $selprod_id, $logMessage = true, $slotIds = [])
+    private function addProductToCart($productsToAdd, $selprod_id, $slotIds = [], $logMessage = true)
     {
         $productAdd = true;
         $selprod_id = FatUtility::int($selprod_id);
@@ -786,56 +786,34 @@ class CartController extends MyAppController
 
     public function removeSlots()
     {
-        $post = FatApp::getPostedData();
-        if (empty($post)) {
+        $key = FatApp::getPostedData('key', FatUtility::VAR_STRING, '');
+        if (empty($key)) {
             $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
-            if (true === MOBILE_APP_API_CALL) {
-                FatUtility::dieJsonError($message);
-            }
-            Message::addErrorMessage($message);
+            LibHelper::exitWithError($message, false, true);
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
+        $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
 
-        if (!isset($post['key'])) {
-            $message = Labels::getLabel('MSG_PRODUCT_KEY_REQUIRED', $this->siteLangId);
-            if (true === MOBILE_APP_API_CALL) {
-                FatUtility::dieJsonError($message);
-            }
-            Message::addErrorMessage($message);
-            FatUtility::dieWithError(Message::getHtml());
-        }
-        if (!isset($post['slotId'])) {
-            $message = Labels::getLabel('MSG_PRODUCT_SLOTS_REQUIRED', $this->siteLangId);
-            if (true === MOBILE_APP_API_CALL) {
-                FatUtility::dieJsonError($message);
-            }
-            Message::addErrorMessage($message);
-            FatUtility::dieWithError(Message::getHtml());
+        $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
+
+        if (!$cart->unsetServiceSlots($key, $slotId)) {
+            LibHelper::exitWithError($cart->getError());
         }
 
-        $cartObj = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
-        $key = $post['key'];
-        if (!$cartObj->UnsetServiceSlots($key, $post['slotId'])) {
-            if (true === MOBILE_APP_API_CALL) {
-                LibHelper::dieJsonError($cartObj->getError());
-            }
-            Message::addMessage($cartObj->getError());
-            FatUtility::dieWithError(Message::getHtml());
-        }
-        $total = $cartObj->countProducts();
-        $this->set('msg', Labels::getLabel("MSG_SLOT_REMOVED", $this->siteLangId));
-        if (true === MOBILE_APP_API_CALL) {
+        $this->set('msg', Labels::getLabel("MSG_RECORD_REMOVED_SUCCESSFULLY", $this->siteLangId));
+
+        /* if (true === MOBILE_APP_API_CALL) {
             $fulfilmentType = FatApp::getPostedData('fulfilmentType', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP);
-            $cartObj = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id'], Cart::PAGE_TYPE_CART);
-            $cartObj->setFulfilmentType($fulfilmentType);
-            $cartObj->setCartCheckoutType($fulfilmentType);
-            $productsArr = $cartObj->getProducts($this->siteLangId);
-            $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId);
+            $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id'], Cart::PAGE_TYPE_CART);
+            $cart->setFulfilmentType($fulfilmentType);
+            $cart->setCartCheckoutType($fulfilmentType);
+            $productsArr = $cart->getProducts($this->siteLangId);
+            $cartSummary = $cart->getCartFinancialSummary($this->siteLangId);
             $this->set('products', $productsArr);
             $this->set('cartSummary', $cartSummary);
             $this->_template->render();
-        }
-        $this->set('total', $total);
+        } */
+
         $this->_template->render(false, false, 'json-success.php');
     }
 
