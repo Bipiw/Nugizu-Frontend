@@ -116,7 +116,7 @@ if (1 == $page) {
     }
     $product['product_rfq_btn'] = 0;
     if (
-        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && ($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED))
+        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']))
     ) {
         $product['product_rfq_btn'] = 1;
     }
