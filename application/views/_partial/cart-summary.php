@@ -81,16 +81,32 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                 if (isset($product['options']) && count($product['options'])) {
                                                                     $count = 0;
                                                                     foreach ($product['options'] as $option) {
-                                                                        ?>
+                                                                ?>
                                                                         <?php echo ($count > 0) ? ' | ' : '';
                                                                         echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
                                                                         <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
-                                                                        <?php $count++;
+                                                                <?php $count++;
                                                                     }
                                                                     echo ' | ';
                                                                 }
                                                                 echo Labels::getLabel('LBL_Quantity:', $siteLangId) ?>
-                                                                <?php echo $product['quantity']; ?>
+                                                                <?php if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
+                                                                    echo count($product['service_slots']);
+                                                                } else {
+                                                                    echo $product['quantity'];
+                                                                } ?>
+                                                            </div>
+                                                            <div><?php
+                                                                    if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
+                                                                        echo Labels::getLabel('LBL_SLOTS:', $siteLangId).'</br>'; ?>
+                                                                        <ul>
+                                                                        <?php
+                                                                        foreach ($product['service_slots'] as $slot) {
+                                                                            echo '<li>' . $slot['date'] . ': ' . date('H:i', strtotime($slot['tslot_from_time'])) . '-' . date('H:i', strtotime($slot['tslot_to_time'])) . '<span class="btn-close" onclick="cart.removeSlot(`'. $product['key'].'`,`'.$slot['tslot_id'].'|'.$slot['date'].'`)"></span></li>';
+                                                                        }
+                                                                        ?> </ul> <?php
+                                                                    }
+                                                                    ?>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -109,7 +125,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                             </div>
                                         </div>
                                     </li>
-                                    <?php
+                                <?php
                                 }
                             } else {
                                 echo Labels::getLabel('LBL_YOUR_CART_IS_EMPTY', $siteLangId);
@@ -117,7 +133,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                     <a class="link-underline" href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
                                         <?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_VIEW_SAVED_FOR_LATER_({ITEMS-COUNT})_ITEMS', $siteLangId), ['{ITEMS-COUNT}' => count($saveForLaterProducts)]); ?>
                                     </a>
-                                <?php }
+                            <?php }
                             } ?>
                         </ul>
                     </div>

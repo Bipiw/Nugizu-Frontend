@@ -115,7 +115,7 @@
 
             if (strtotime($product['selprod_available_from']) <= strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
                 <div class="options-block">
-                    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+                    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) { ?>
                         <div class="options-block-head">
                             <h6 class="h6"><?php echo $qtyFieldName; ?></h6>
                             <div class="quantity" data-stock="<?php echo $product['selprod_stock']; ?>">
@@ -155,6 +155,20 @@
                             SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
                         ) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
                     ) {
+                        if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                            $code = $product['selprod_id'];
+                            $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+                            $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
+                            <div id="selected-slots-Js">
+                        <ul class="chips">
+                            <?php foreach($product['service_slots'] as $slot){ ?>
+                            <li class="chip" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>"> <?php echo $slot['date'].' | ' .date('H:i', strtotime($slot['tslot_from_time'])).' - '.date('H:i', strtotime($slot['tslot_to_time']));?> <span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span></li>
+                            <?php } ?>
+                        </ul>        
+                        </div>
+                            <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"> <?php echo Labels::getLabel('LBL_SCHEDULE_TIME_SLOT', $siteLangId);?>
+                            </date>
+                        <?php }
                         echo $frmBuyProduct->getFieldHtml('btnAddToCart');
                     }
                     echo $frmBuyProduct->getFieldHtml('selprod_id');
@@ -246,8 +260,8 @@
 
     <!-- More Sellers -->
     <?php
-    if($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED){
-        include('more-sellers.php');  
+    if ($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+        include('more-sellers.php');
     } ?>
     <!-- More Sellers -->
 

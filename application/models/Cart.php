@@ -155,7 +155,7 @@ class Cart extends FatModel
         return [];
     }
 
-    public function add($selprod_id, $qty = 1, $prodgroup_id = 0, $returnUserId = false)
+    public function add($selprod_id, $qty = 1, $prodgroup_id = 0, $returnUserId = false, $slotIds = [])
     {
         $this->products = array();
         $this->basketProducts = [];
@@ -170,7 +170,7 @@ class Cart extends FatModel
             $this->error = Labels::getLabel('ERR_ALREADY_ADDED_FROM_OFFER');
             return false;
         }
-        $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_user_id', 'selprod_track_inventory', 'selprod_cart_type']);
+        $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_user_id', 'selprod_track_inventory', 'selprod_cart_type', 'selprod_product_id']);
         if ($this->hasProducts() > 0 && FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) {
             $this->getBasketProducts($this->cart_lang_id);
             $sellerUserId = $selProdData['selprod_user_id'] ?? 0;
@@ -217,6 +217,11 @@ class Cart extends FatModel
             if (0 < $selProdData['selprod_track_inventory']) {
                 $this->updateTempStockHold($selprod_id, $this->SYSTEM_ARR['cart'][$key]);
             }
+        }
+
+        $productType = Product::getAttributesById($selProdData['selprod_product_id'], 'product_type');
+        if ($productType == Product::PRODUCT_TYPE_SERVICE) {
+            $this->setServiceSlots($key, $slotIds);
         }
         $this->removeCartDiscountCoupon();
         $this->updateUserCart();
@@ -503,6 +508,23 @@ class Cart extends FatModel
                 $this->basketProducts[$key]['has_physical_product'] = 0;
                 $this->basketProducts[$key]['has_digital_product'] = 0;
                 $this->basketProducts[$key]['is_cod_enabled'] = 0;
+                if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    $slots = $this->getServiceSlots($key);
+                    $slotsArr = [];
+                    foreach ($slots as $slot) {
+                        $slotData = [];
+                        $slot = explode('|', $slot);
+                        $data = TimeSlot::getAttributesById($slot[0]);
+                        if ($data) {
+                            $slotData['date'] = $slot[1];
+                            $slotData['tslot_id'] = $slot[0];
+                            $slotData['tslot_from_time'] = $data['tslot_from_time'];
+                            $slotData['tslot_to_time'] = $data['tslot_to_time'];
+                        }
+                        $slotsArr[] = $slotData;
+                    }
+                    $this->basketProducts[$key]['service_slots'] = $slotsArr;
+                }
             }
         }
 
@@ -597,7 +619,6 @@ class Cart extends FatModel
                     $this->removeCartKey($key, $selprod_id, $quantity);
                     continue;
                 }
-
                 $this->products[$key]['shipping_cost'] = 0;
                 $this->products[$key]['opshipping_rate_id'] = 0;
                 $this->products[$key]['commission_percentage'] = '';
@@ -882,6 +903,24 @@ class Cart extends FatModel
                 }
                 $this->products[$key]['fulfillment_type'] = $sellerProductRow['fulfillment_type'];
                 $this->products[$key]['rounding_off'] = $sellerProductRow['rounding_off'];
+                $this->products[$key]['product_type'] = $sellerProductRow['product_type'];
+                if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    $slots = $this->getServiceSlots($key);
+                    $slotsArr = [];
+                    foreach ($slots as $slot) {
+                        $slotData = [];
+                        $slot = explode('|', $slot);
+                        $data = TimeSlot::getAttributesById($slot[0]);
+                        if ($data) {
+                            $slotData['date'] = $slot[1];
+                            $slotData['tslot_id'] = $slot[0];
+                            $slotData['tslot_from_time'] = $data['tslot_from_time'];
+                            $slotData['tslot_to_time'] = $data['tslot_to_time'];
+                        }
+                        $slotsArr[] = $slotData;
+                    }
+                    $this->products[$key]['service_slots'] = $slotsArr;
+                }
 
                 $this->shipmentItemsCount += ($sellerProductRow['fulfillment_type'] != Shipping::FULFILMENT_PICKUP) ? 1 : 0;
             }
@@ -2601,6 +2640,43 @@ class Cart extends FatModel
     public function setFulfilmentType(int $type)
     {
         $this->fulfilmentType = $type;
+    }
+
+    public function setServiceSlots($key, $slotIds)
+    {
+        if (0 < count($slotIds)) {
+            $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key] = $slotIds;
+        }
+    }
+
+    public function getServiceSlots($key)
+    {
+        return isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]) ? $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key] : [];
+    }
+
+    public function getServiceSlotsWithSelprodId($selprod_id)
+    {
+        $key = base64_encode(json_encode(static::CART_KEY_PREFIX_PRODUCT . $selprod_id));
+        return isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]) ? $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key] : [];
+    }
+
+    public function UnsetServiceSlots($key, $slotId = '')
+    {
+        if ('' != $slotId) {
+            if (!empty($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key])) {
+                $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
+                if ($index !== false) {
+                    unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key][$index]);
+                } else {
+                    $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+                    return false;
+                }
+            }
+        } else {
+            unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
+        }
+        $this->updateUserCart();
+        return true;
     }
 
     public function getCartCheckoutType()

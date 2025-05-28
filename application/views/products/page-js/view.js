@@ -311,7 +311,20 @@ function setupReviewAbuse(frm) {
         reviews(frm, 1);
     };
 
-    contactSeller = function(shopId,selprod_id){
+    displaySlots = function (shopId, prodType, code) {
+        fcom.displayProcessing();
+        var slotId = $(".js-slot-id" + code).val();
+        var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code + '&prodType=' + prodType;
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "getAvailabilitySlots"), data,
+            function (rsp) {
+                $.ykmsg.close();
+                $.ykmodal(rsp, true);
+            }
+        );
+    };
+
+    contactSeller = function (shopId, selprod_id) {
         if (typeof selprod_id == undefined || selprod_id == null || selprod_id < 1) {
            return false;
         }
@@ -331,25 +344,25 @@ function setupReviewAbuse(frm) {
     }
 
     var runningAjaxReq = false;
-	setUpSendMessage = function (frm) {
-		if (!$(frm).validate()) return;
-		if (runningAjaxReq == true) {
-			console.log(langLbl.requestProcessing);
-			return;
-		}
-		runningAjaxReq = true;
-		var data = fcom.frmData(frm);
-		fcom.updateWithAjax(fcom.makeUrl('Shops', 'setUpSendMessage'), data, function (t) {
-			fcom.closeProcessing();
-			fcom.removeLoader();
-			runningAjaxReq = false;
-			if (t.status) {
-				document.frmSendMessage.reset();
-			}
+    setUpSendMessage = function (frm) {
+        if (!$(frm).validate()) return;
+        if (runningAjaxReq == true) {
+            console.log(langLbl.requestProcessing);
+            return;
+        }
+        runningAjaxReq = true;
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl('Shops', 'setUpSendMessage'), data, function (t) {
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            runningAjaxReq = false;
+            if (t.status) {
+                document.frmSendMessage.reset();
+            }
             $.ykmodal.close();
-		});
-		return false;
-	}
+        });
+        return false;
+    }
 
     /*] */
 

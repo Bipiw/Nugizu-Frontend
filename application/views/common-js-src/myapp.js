@@ -2,12 +2,19 @@ var isAjaxRunning = false;
 var cart = {
     add: function (selprod_id, quantity, isRedirectToCart) {
         isRedirectToCart = (typeof (isRedirectToCart) != 'undefined') ? true : false;
-        var data = 'selprod_id=' + selprod_id + '&quantity=' + (typeof (quantity) != 'undefined' ? quantity : 1);
+        var slotids = getSelectedSlotsData();
+        var data = new URLSearchParams();
+        data.append('selprod_id', selprod_id);
+        data.append('quantity', typeof quantity !== 'undefined' ? quantity : 1);
+
+        slotids.forEach(function (slot) {
+            data.append('slotid[]', slot);
+        });
         if (0 < $(".list-addons--js").length && typeof mainSelprodId != 'undefined' && mainSelprodId == selprod_id) {
             $(".list-addons--js").find("input").each();
         }
 
-        fcom.updateWithAjax(fcom.makeUrl('Cart', 'add'), data, function (ans) {
+        fcom.updateWithAjax(fcom.makeUrl('Cart', 'add'), data.toString(), function (ans) {
             fcom.closeProcessing();
             fcom.removeLoader();
             if (ans['redirect']) {
@@ -104,6 +111,36 @@ var cart = {
                 $.ykmsg.close();
             });
         }
+    },
+
+    removeSlot: function (key, slotId, page) {
+        var data = 'key=' + key + '&slotId=' + slotId;
+        fcom.updateWithAjax(fcom.makeUrl('Cart', 'removeSlots'), data, function (ans) {
+            fcom.removeLoader();
+            if (page == 'checkout') {
+                if (ans.status) {
+                    loadFinancialSummary();
+                    resetCheckoutDiv();
+                }
+                if (ans.total == 0) {
+                    window.location = fcom.makeUrl('Cart');
+                }
+            }
+            else if (page == 'cart') {
+                if (ans.status) {
+                    listCartProducts();
+                    cart.loadCartSummary();
+                }
+                if (ans.total == 0) {
+                    $('.emtyCartBtn-js').hide();
+                }
+            }
+            else {
+                cart.loadCartSummary();
+            }
+            $.ykmsg.close();
+        });
+
     },
 
     update: function (key, loadDiv, fulfilmentType = 0) {
@@ -239,6 +276,20 @@ var cart = {
     },
     addCallBackFn: null,
 };
+
+function getSelectedSlotsData() {
+    var slotStrings = [];
+
+    $('#selected-slots-Js .chip').each(function () {
+        var slotId = $(this).data('slot-id');
+        var date = $(this).data('date');
+        if (slotId && date) {
+            slotStrings.push(slotId + '|' + date);
+        }
+    });
+
+    return slotStrings;
+}
 
 var ykevents = {
     /* 1: For FB, 2: For GA4. */

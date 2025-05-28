@@ -27,10 +27,10 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
         <div class="shippings-head">
             <h6 class="shop-title">
                 <?php echo $product['shop_name']; ?>
-                <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) || $product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type'];?>,'<?php echo $code; ?>')">
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')">
                         <?php if (!empty($preferredDeliverySlots[$code])) {
                             $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
                             $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
@@ -47,7 +47,21 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
                         class="selectedSlotsJs js-slot-id<?php echo $code; ?>" value="<?php echo $slotId; ?>">
                     <input type="hidden" name="slot_date[<?php echo $code; ?>]"
                         class="selectedSlotsDateJs js-slot-date<?php echo $code; ?>" value="<?php echo $selectedDate; ?>">
-                <?php } ?>
+                <?php }
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+                    $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
+                    <div id="selected-slots-Js">
+                        <ul class="chips">
+                            <?php foreach ($product['service_slots'] as $slot) { ?>
+                                <li class="chip" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>"> <?php echo $slot['date'] . ' | ' . date('H:i', strtotime($slot['tslot_from_time'])) . ' - ' . date('H:i', strtotime($slot['tslot_to_time'])); ?> <span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span></li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"> <?php echo Labels::getLabel('LBL_SCHEDULE_TIME_SLOT', $siteLangId); ?>
+                    </date>
+                <?php  }
+                ?>
             </h6>
             <div class="shipping-method">
                 <?php

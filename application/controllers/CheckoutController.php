@@ -2904,9 +2904,15 @@ class CheckoutController extends MyAppController
         $this->set('unavaliableDates', $unavaliableDates);
         $this->set('unavaliableDateType', $unavaliableDateType);
         $this->set('prodType', $prodType);
-        $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, 0));
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
-        $this->_template->render(false, false);
+        $templete = NULL;
+        $slotId = FatApp::getPostedData('slotId', null, '');
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $slotId = explode(',', $slotId);
+            $templete = 'checkout/get-availability-slots-service.php';
+        }
+        $this->set('slotId', $slotId);
+        $this->_template->render(false, false, $templete);
     }
 
 
@@ -2953,11 +2959,17 @@ class CheckoutController extends MyAppController
             $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlots]);
             FatUtility::dieJsonSuccess($data);
         }
+        $slotId = FatApp::getPostedData('slotId', null, '');
         $this->set('timeSlots', $timeSlots);
-        $this->set('slotId', FatApp::getPostedData('slotId', FatUtility::VAR_INT, ''));
         $this->set('prodType', $prodType);
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
-        $this->_template->render(false, false);
+        $templete = NULL;
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $slotId = explode(',', $slotId);
+            $templete = 'checkout/get-slots-service.php';
+        }
+        $this->set('slotId', $slotId);
+        $this->_template->render(false, false, $templete);
     }
     public function giftCharge($order_id)
     {

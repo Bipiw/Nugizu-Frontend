@@ -432,7 +432,7 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			day = parseInt(day);
 			if (!usedDays.includes(day)) {
 				usedDays.push(day);
-				result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
+				result[`tslot_day[${day}]`] = [String(day)];
 			}
 
 			if (!result[`tslot_from_time[${day}]`]) {

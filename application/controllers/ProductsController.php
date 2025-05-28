@@ -899,6 +899,25 @@ class ProductsController extends MyAppController
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }*/
 
+            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+                $slots = $cartObj->getServiceSlotsWithSelprodId($selprod_id);
+                $slotsArr = [];
+                foreach ($slots as $slot) {
+                    $slotData = [];
+                    $slot = explode('|', $slot);
+                    $data = TimeSlot::getAttributesById($slot[0]);
+                    if ($data) {
+                        $slotData['date'] = $slot[1];
+                        $slotData['tslot_id'] = $slot[0];
+                        $slotData['tslot_from_time'] = $data['tslot_from_time'];
+                        $slotData['tslot_to_time'] = $data['tslot_to_time'];
+                    }
+                    $slotsArr[] = $slotData;
+                }
+                $product['service_slots'] = $slotsArr;
+            }
+
             $this->set('fulfillmentType', $fulfillmentType);
             $this->set('codEnabled', $codEnabled);
             /*]*/
