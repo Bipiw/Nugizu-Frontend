@@ -185,7 +185,7 @@
         </a>
         <?php } else { */
                     if (
-                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
+                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])
                     ) { ?>
                         <button class="btn btn-outline-brand btn-block btn-rfq" name="requestForQuote" type="button"
                             onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
@@ -226,7 +226,7 @@
         </a>
         <?php } else { */
             echo $frmBuyProduct->getFieldHtml('selprod_id');
-            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])) { ?>
                 <button class="btn btn-outline-brand btn-block btn-rfq" name="requestForQuote" type="button"
                     onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
                     <?php echo Labels::getLabel('BTN_REQUEST_FOR_QUOTE'); ?>

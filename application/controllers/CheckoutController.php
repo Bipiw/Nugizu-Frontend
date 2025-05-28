@@ -424,6 +424,7 @@ class CheckoutController extends MyAppController
         }
 
         $hasPhysicalProduct = $this->cartObj->hasPhysicalProduct();
+        $hasServiceProduct = $this->cartObj->hasServiceProduct();
 
         if (1 > $billing_address_id) {
             $this->errMessage = Labels::getLabel('ERR_PLEASE_SELECT_BILLING_ADDRESS.', $this->siteLangId);
@@ -434,7 +435,7 @@ class CheckoutController extends MyAppController
             FatUtility::dieWithError(Message::getHtml());
         }
 
-        if ($hasPhysicalProduct && 1 > $shipping_address_id) {
+        if (($hasPhysicalProduct || $hasServiceProduct) && 1 > $shipping_address_id) {
             $this->errMessage = Labels::getLabel('ERR_PLEASE_SELECT_SHIPPING_ADDRESS.', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
                 FatUtility::dieJsonError($this->errMessage);
@@ -460,7 +461,7 @@ class CheckoutController extends MyAppController
 
         /* ] */
 
-        if ($hasPhysicalProduct && $shipping_address_id) {
+        if (($hasPhysicalProduct || $hasServiceProduct) && $shipping_address_id) {
             if ($isShippingSameAsBilling) {
                 $this->cartObj->setShippingAddressSameAsBilling();
                 $shipping_address_id = $billing_address_id;
@@ -483,13 +484,14 @@ class CheckoutController extends MyAppController
             $this->cartObj->unSetShippingAddressSameAsBilling();
         }
 
-        if (!$hasPhysicalProduct) {
+        if (!$hasPhysicalProduct && !$hasServiceProduct) {
             $this->cartObj->unSetShippingAddressSameAsBilling();
             $this->cartObj->unsetCartShippingAddress();
         }
 
         $this->cartObj->removeProductShippingMethod();
 
+        $this->set('hasServiceProduct', $hasServiceProduct);
         $this->set('hasPhysicalProduct', $hasPhysicalProduct);
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
@@ -535,7 +537,8 @@ class CheckoutController extends MyAppController
         }
 
         $hasPhysicalProd = $this->cartObj->hasPhysicalProduct();
-        if (!$hasPhysicalProd) {
+        $hasServiceProduct = $this->cartObj->hasServiceProduct();
+        if (!$hasPhysicalProd && !$hasServiceProduct) {
             $this->cartObj->unSetShippingAddressSameAsBilling();
             $this->cartObj->unsetCartShippingAddress();
         }
@@ -569,10 +572,10 @@ class CheckoutController extends MyAppController
                 }
                 break;
         }
-        if (!$hasPhysicalProd) {
-            $selected_shipping_address_id = $this->cartObj->getCartBillingAddress();
-        } else {
+        if ($hasPhysicalProd || $hasServiceProduct) {
             $selected_shipping_address_id = $this->cartObj->getCartShippingAddress();
+        } else {
+            $selected_shipping_address_id = $this->cartObj->getCartBillingAddress();
         }
 
         $address = new Address($selected_shipping_address_id, $this->siteLangId);
@@ -585,6 +588,7 @@ class CheckoutController extends MyAppController
         $this->set('products', $cartProducts);
         $this->set('shippingRates', $shippingRates);
         $this->set('hasPhysicalProd', $hasPhysicalProd);
+        $this->set('hasServiceProduct', $hasServiceProduct);
         $this->set('orderShippingData', $orderShippingData);
 
         if (true === MOBILE_APP_API_CALL) {
@@ -870,8 +874,9 @@ class CheckoutController extends MyAppController
         }
 
         $hasPhysicalProd = $this->cartObj->hasPhysicalProduct();
+        $hasServiceProduct = $this->cartObj->hasServiceProduct();
         $cartHasDigitalProduct = $this->cartObj->hasDigitalProduct();
-        if (!$hasPhysicalProd) {
+        if (!$hasPhysicalProd && !$hasServiceProduct) {
             $this->cartObj->unSetShippingAddressSameAsBilling();
             $this->cartObj->unsetCartShippingAddress();
         }
@@ -891,7 +896,7 @@ class CheckoutController extends MyAppController
                 break;
         }
 
-        if (!$hasPhysicalProd) {
+        if (!$hasPhysicalProd && !$hasServiceProduct) {
             $selected_shipping_address_id = $this->cartObj->getCartBillingAddress();
         } else {
             $selected_shipping_address_id = $this->cartObj->getCartShippingAddress();
@@ -913,6 +918,7 @@ class CheckoutController extends MyAppController
         $this->set('isShippingAddressSameAsBilling', (int) ($selected_shipping_address_id == $billingAddressId));
         $this->set('products', $cartProducts);
         $this->set('hasPhysicalProd', $hasPhysicalProd);
+        $this->set('hasServiceProduct', $hasServiceProduct);
         $this->set('cartHasDigitalProduct', $cartHasDigitalProduct);
         $this->set('cartOrderData', $cartOrderData);
         $this->set('shippingRates', $shippingRates);

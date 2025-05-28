@@ -6,9 +6,11 @@
             <div class="review-block-head">
                 <h5 class="h5">
                     <?php if ($hasPhysicalProd) {
-                        echo Labels::getLabel('LBL_Shipping_to:', $siteLangId);
+                        echo Labels::getLabel('LBL_SHIPPING_TO:', $siteLangId);
+                    } else if ($hasServiceProduct) {
+                        echo Labels::getLabel('LBL_SERVICE_TO:', $siteLangId);
                     } else {
-                        echo Labels::getLabel('LBL_Billing_to:', $siteLangId);
+                        echo Labels::getLabel('LBL_BILLING_TO:', $siteLangId);
                     } ?>
                 </h5>
 
@@ -57,6 +59,8 @@
                 $cartObj = new Cart();
                 if ($cartObj->hasPhysicalProduct()) {
                     echo Labels::getLabel('LBL_SHIPPING_SUMMARY', $siteLangId);
+                } else if ($cartObj->hasServiceProduct()) {
+                    echo Labels::getLabel('LBL_SERVICE_SUMMARY', $siteLangId);
                 } else {
                     echo Labels::getLabel('LBL_REVIEW_CHECKOUT', $siteLangId);
                 }
