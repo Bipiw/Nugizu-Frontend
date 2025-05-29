@@ -285,7 +285,7 @@ class TimeSlot extends MyAppModel
         $slot = explode('|', $slotString);
         $date = $slot[1] ?? '';
         $slotId = $slot[0] ?? 0;
-        $slotId = FatUtility::int($slotId, FaUtility::VAR_INT, 0);
+        $slotId = FatUtility::int($slotId, FatUtility::VAR_INT, 0);
 
         if (empty($date) || 1 > $slotId) {
             return [];

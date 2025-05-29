@@ -94,7 +94,6 @@
                             break;
                         case Shipping::LEVEL_PRODUCT:
                             if (isset($items['products']) && !empty($items['products'])) {
-                                print_r($items);die;
                                 foreach ($items['products'] as $selProdid => $product) {
                                     require('shipping-summary-product.php'); ?>
                                     <script type="text/javascript">
@@ -142,5 +141,11 @@
         currency: currencyCode,
         value: "<?php echo $cartSummary['orderNetAmount']; ?>",
         items: productData
+    });
+    $(document).on('click', '.remove-chip', function() {
+        const $li = $(this).closest('li.chip');
+        const Key = $li.data('key');
+        const slotId = $li.data('slot-id')+'|'+$li.data('date');
+        cart.removeSlot(Key,slotId,'checkout')
     });
 </script>

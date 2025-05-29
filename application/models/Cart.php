@@ -2660,10 +2660,9 @@ class Cart extends FatModel
             $this->updateUserCart();
             return true;
         }
-
         $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
 
-        if (!$index) {
+        if ($index === false) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
             return false;
         }
