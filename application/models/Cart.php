@@ -2637,6 +2637,19 @@ class Cart extends FatModel
         return isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]) ? $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key] : [];
     }
 
+    public function setServiceSlot($key, $slotId)
+    {
+        if (empty($slotId)) {
+            return false;
+        }
+        $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
+        if ($index === false) {
+            $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key][] = $slotId;
+            $this->updateUserCart();
+        }
+        return true;
+    }
+
     public function getServiceSlotsWithSelprodId($selprod_id)
     {
         $key = base64_encode(json_encode(static::CART_KEY_PREFIX_PRODUCT . $selprod_id));
@@ -2646,12 +2659,12 @@ class Cart extends FatModel
     public function unsetServiceSlots(string $key, string $slotId = ''): bool
     {
         if (!array_key_exists($key, $this->SYSTEM_ARR['shopping_cart']['availability_slots'])) {
-            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST_2', $this->cart_lang_id);
             return false;
         }
 
         if (empty($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key])) {
-            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST_3', $this->cart_lang_id);
             return false;
         }
 
@@ -2663,7 +2676,7 @@ class Cart extends FatModel
         $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$key]);
 
         if ($index === false) {
-            $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
+            $this->error = Labels::getLabel('ERR_INVALID_REQUEST_4', $this->cart_lang_id);
             return false;
         }
 
