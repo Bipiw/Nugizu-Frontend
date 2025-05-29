@@ -2638,12 +2638,12 @@ class ProductsController extends MyAppController
 
         $timeSlot = new TimeSlot();
         $timeSlotArr = [];
-        $unavaliableDates = [];
-        $unavaliableDateType = '';
+        $reservedDates = [];
+        $dateType = '';
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlotArr = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId);
-            $unavaliableDates = array_column(TimeSlot::getReservedDatesBySelProdId($selProdId), 'rdate_date');
-            $unavaliableDateType = TimeSlot::getReservedTypeBySelprodId($selProdId);
+            $reservedDates = array_column(TimeSlot::getReservedDatesBySelProdId($selProdId), 'rdate_date');
+            $dateType = TimeSlot::getReservedTypeBySelprodId($selProdId);
         }
 
         if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {
@@ -2665,12 +2665,12 @@ class ProductsController extends MyAppController
                 }
 
                 if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
-                    $validatedDate = date('Y-m-d');
+                    $currentDate = date('Y-m-d');
                     if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
-                        $validatedDate = TimeSlot::validateActiveDate($validatedDate, $unavaliableDates, $unavaliableDateType);
+                        $currentDate = TimeSlot::validateActiveDate($currentDate, $reservedDates, $dateType);
                     }
-                    if (!empty($validatedDate)) {
-                        $activeDate = $validatedDate;
+                    if (!empty($currentDate)) {
+                        $activeDate = $currentDate;
                         if (isset($value['tslot_from_time'])) {
                             $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
                         }
@@ -2697,7 +2697,7 @@ class ProductsController extends MyAppController
                         $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
                     }
                     if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
-                        $activeDate = TimeSlot::validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                        $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
                     }
                 }
 
@@ -2706,7 +2706,7 @@ class ProductsController extends MyAppController
                         if ($slotDay > $currentDay) {
                             $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
                             if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
-                                $activeDate = TimeSlot::validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                                $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
                             }
                             if (!empty($activeDate)) break;
                         }
@@ -2717,7 +2717,7 @@ class ProductsController extends MyAppController
                     $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
                     $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
                     if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
-                        $activeDate = TimeSlot::validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                        $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
                     }
                 }
 
@@ -2741,8 +2741,8 @@ class ProductsController extends MyAppController
         $this->set('timeSlots', $activeTimeSlots);
         $this->set('activeDate', $activeDate);
         $this->set('shopId', $shopId);
-        $this->set('unavaliableDates', $unavaliableDates);
-        $this->set('unavaliableDateType', $unavaliableDateType);
+        $this->set('reservedDates', $reservedDates);
+        $this->set('dateType', $dateType);
         $this->set('prodType', $prodType);
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $templete = NULL;

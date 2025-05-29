@@ -30,8 +30,8 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var code = "<?php echo $code; ?>";
     var prodType = "<?php echo $prodType; ?>";
     var needToSeeDaysOfWeek = <?php echo json_encode($slotDays); ?>;
-    var unavaliableDates = <?php echo json_encode($unavaliableDates); ?>;
-    var unavaliableDateType = <?php echo json_encode($unavaliableDateType); ?>;
+    var reservedDates = <?php echo json_encode($reservedDates); ?>;
+    var dateType = <?php echo json_encode($dateType); ?>;
     var calendarSelectedDate = '';
 
     function addSlotChip(slotId, date, displayText) {
@@ -89,14 +89,14 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     availableDates = function(date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
         var day = date.getDay().toString();
-        if ((unavaliableDateType == <?php echo TimeSlot::DATES_UNAVAILABLE ?>) && unavaliableDates.includes(formattedDate)) {
+        if ((dateType == <?php echo TimeSlot::DATES_UNAVAILABLE ?>) && reservedDates.includes(formattedDate)) {
             return [false];
         }
         if (!needToSeeDaysOfWeek.includes(day)) {
             return [false];
         }
-        if (unavaliableDateType == <?php echo TimeSlot::DATES_AVAILABLE ?>) {
-            return [unavaliableDates.includes(formattedDate)];
+        if (dateType == <?php echo TimeSlot::DATES_AVAILABLE ?>) {
+            return [reservedDates.includes(formattedDate)];
         }
         return [true];
     };
