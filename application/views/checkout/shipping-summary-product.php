@@ -51,7 +51,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
                 if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                    <div id="selected-slots-Js">
+                    <div id="selected-slots-Js<?php echo $code; ?>" data-key="<?php echo $product['key']; ?>">
                         <ul class="chips">
                             <?php foreach ($product['service_slots'] as $slot) { ?>
                                 <li class="chip" data-key="<?php echo $product['key']; ?>" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>"> <?php echo $slot['date'] . ' | ' . date('H:i', strtotime($slot['tslot_from_time'])) . ' - ' . date('H:i', strtotime($slot['tslot_to_time'])); ?> <span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span></li>

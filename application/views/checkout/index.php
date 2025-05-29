@@ -53,6 +53,7 @@ $defaultAddress = 1;
 $defaultAddress = 0;
 <?php } ?>
 
+var controllerName = '<?php echo LibHelper::getControllerName(); ?>';
     $(function () {
         <?php if (empty($addresses) || count($addresses) == 0) { ?>
             showAddressFormDiv();

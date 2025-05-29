@@ -788,7 +788,7 @@ class CartController extends MyAppController
     {
         $key = FatApp::getPostedData('key', FatUtility::VAR_STRING, '');
         if (empty($key)) {
-            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            $message = Labels::getLabel('ERR_INVALID_REQUEST_1', $this->siteLangId);
             LibHelper::exitWithError($message, false, true);
             FatApp::redirectUser(UrlHelper::generateUrl());
         }

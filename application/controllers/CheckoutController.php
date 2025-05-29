@@ -2687,6 +2687,24 @@ class CheckoutController extends MyAppController
         );
         $this->cartObj->setPreferredDeliverySlots($deliverySlotArr, $post['code']);
     }
+    public function setServiceSlot()
+    {
+        $code = FatApp::getPostedData('code', FatUtility::VAR_INT, '');
+        $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
+        $date = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+
+        if (1 > $code || empty($slotId) || empty($date)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $key = Cart::CART_KEY_PREFIX_PRODUCT . $code;
+        $key = base64_encode(json_encode($key));
+        $slotIds = $slotId . "|" . $date;
+        $this->cartObj->setServiceSlot($key, $slotIds);
+    }
+
+
 
     private function setDeliverySlots(array $shopsproduct)
     {
@@ -2784,7 +2802,7 @@ class CheckoutController extends MyAppController
         }
     }
 
-    
+
     public function giftCharge($order_id)
     {
         $isSplitPaymentMethod = Plugin::isSplitPaymentEnabled($this->siteLangId);

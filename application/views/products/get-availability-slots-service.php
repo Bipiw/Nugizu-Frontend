@@ -34,9 +34,24 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var dateType = <?php echo json_encode($dateType); ?>;
     var calendarSelectedDate = '';
 
-    function addSlotChip(slotId, date, displayText) {
+    function addSlotChip(slotId, date, displayText, selprod_id = 0) {
         var container = $('#selected-slots-Js');
+        if (selprod_id > 0 && controllerName == 'Checkout') {
+            var container = $('#selected-slots-Js' + selprod_id);
+            var key = container.data('key');
+        }
+
         var existingChip = container.find('.chip[data-slot-id="' + slotId + '"][data-date="' + date + '"]');
+        if (existingChip.length > 0 && controllerName == 'Checkout') {
+            var slotId = slotId + "|" + date;
+            cart.removeSlot(key, slotId, 'checkout');
+        }
+
+        if(existingChip.length == 0 && controllerName == 'Checkout'){
+            var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
+              fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
+              });
+        }
         if (existingChip.length > 0) {
             existingChip.remove();
             return;
@@ -45,6 +60,13 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             .attr('data-slot-id', slotId)
             .attr('data-date', date)
             .text(displayText);
+        if (selprod_id > 0) {
+            var chip = $('<li class="chip"></li>')
+                .attr('data-slot-id', slotId)
+                .attr('data-date', date)
+                .attr('data-key', key)
+                .text(displayText);
+        }
         var removeBtn = $('<span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span>');
         removeBtn.on('click', function() {
             chip.remove();
@@ -63,11 +85,9 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if ('' == calendarSelectedDate) {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
         }
-        var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + sCode;
-        fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function(rsp) {
-            var displayText = date + ' | ' + slot_time;
-            addSlotChip(slotId, date, displayText);
-        });
+        var displayText = date + ' | ' + slot_time;
+        
+        addSlotChip(slotId, date, displayText, sCode);
         $.ykmodal.close();
     };
 
