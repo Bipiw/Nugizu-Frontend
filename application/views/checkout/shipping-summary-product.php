@@ -54,7 +54,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
                     <div id="selected-slots-Js<?php echo $code; ?>" data-key="<?php echo $product['key']; ?>">
                         <ul class="chips">
                             <?php foreach ($product['service_slots'] as $slot) { ?>
-                                <li class="chip" data-key="<?php echo $product['key']; ?>" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>"> <?php echo $slot['date'] . ' | ' . date('H:i', strtotime($slot['tslot_from_time'])) . ' - ' . date('H:i', strtotime($slot['tslot_to_time'])); ?> <span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span></li>
+                                <li class="chip" data-key="<?php echo $product['selprod_id']; ?>" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>"> <?php echo $slot['date'] . ' | ' . date('H:i', strtotime($slot['tslot_from_time'])) . ' - ' . date('H:i', strtotime($slot['tslot_to_time'])); ?> <span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span></li>
                             <?php } ?>
                         </ul>
                     </div>
