@@ -308,7 +308,7 @@ class TimeSlot extends MyAppModel
             return [];
         }
 
-        $data = (array) TimeSlot::getAttributesById($slotId);
+        $data = TimeSlot::getAttributesById($slotId);
         if (empty($data)) {
             return [];
         }
