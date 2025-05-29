@@ -513,7 +513,10 @@ class Cart extends FatModel
                     $slots = $this->getServiceSlots($key);
                     $slotsArr = [];
                     foreach ($slots as $slot) {
-                        $slotsArr[] = TimeSlot::convertStringToArr($slot);
+                        $resArr = TimeSlot::convertStringToArr($slot);
+                        if (!empty($resArr)) {
+                            $slotsArr[] = $resArr;
+                        }
                     }
                     $this->basketProducts[$key]['service_slots'] = $slotsArr;
                 }
@@ -900,7 +903,10 @@ class Cart extends FatModel
                     $slots = $this->getServiceSlots($key);
                     $slotsArr = [];
                     foreach ($slots as $slot) {
-                        $slotsArr[] = TimeSlot::convertStringToArr($slot);
+                        $resArr = TimeSlot::convertStringToArr($slot);
+                        if (!empty($resArr)) {
+                            $slotsArr[] = $resArr;
+                        }
                     }
                     $this->products[$key]['service_slots'] = $slotsArr;
                 }
@@ -1015,7 +1021,7 @@ class Cart extends FatModel
                 $sellerProductRows[$key]['splprice_price'] = $sellerProductRow['splprice_price'] = 0;
             }
 
-            $quantity = ($cartData[$key] > $sellerProductRow['selprod_stock']) ? $sellerProductRow['selprod_stock'] : $cartData[$key];
+            $quantity = ($cartData[$key] > $sellerProductRow['selprod_stock'] && $sellerProductRow['selprod_subtract_stock']) ? $sellerProductRow['selprod_stock'] : $cartData[$key];
             $quantity = (1 > $quantity) ? 1 : $quantity;
             $sellerProductRows[$key]['actualPrice'] = $sellerProductRow['theprice'];
 

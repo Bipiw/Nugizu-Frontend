@@ -904,9 +904,9 @@ class ProductsController extends MyAppController
                 $slots = $cartObj->getServiceSlotsWithSelprodId($selprod_id);
                 $slotsArr = [];
                 foreach ($slots as $slot) {
-                    $res = TimeSlot::convertStringToArr($slot);
-                    if (!empty($res)) {
-                        $slotsArr[] = $res;
+                    $resArr = TimeSlot::convertStringToArr($slot);
+                    if (!empty($resArr)) {
+                        $slotsArr[] = $resArr;
                     }
                 }
                 $product['service_slots'] = $slotsArr;
