@@ -2776,16 +2776,16 @@ class SellerProductsController extends ListingBaseController
         if (1 >  $selprod_id) {
             LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
         }
-        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_UN_DATE, array('smt' => 'udate_type = ? and udate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
             LibHelper::dieJsonError(FatApp::getDb()->getError());
         }
         $dates =  $post['unavailable_dates'] ?? [];
         if (!empty($dates)) {
             foreach ($dates as $date) {
-                $dateData['udate_type'] = $post['selprod_unavilable_date_type'];
-                $dateData['udate_record_id'] = $selprod_id;
-                $dateData['udate_date'] = $date;
-                $record = new TableRecord(TimeSlot::DB_TBL_UN_DATE);
+                $dateData['rdate_type'] = $post['selprod_unavilable_date_type'];
+                $dateData['rdate_record_id'] = $selprod_id;
+                $dateData['rdate_date'] = $date;
+                $record = new TableRecord(TimeSlot::DB_TBL_RES_DATE);
                 $record->assignValues($dateData);
                 if (!$record->addNew(array(), $dateData)) {
                     LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_UPDATE_RECORDS', $this->siteLangId), true);
@@ -2799,11 +2799,11 @@ class SellerProductsController extends ListingBaseController
     public function unavailableDatesForm($selprodId)
     {
         $frm = $this->getUnavailableDatesForm($selprodId);
-        $data['selprod_unavilable_date_type'] = TimeSlot::unavailablDateTypeBySelprodId($selprodId);
+        $data['selprod_unavilable_date_type'] = TimeSlot::getReservedTypeBySelprodId($selprodId);
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprodId);
-        $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selprodId));
+        $this->set('unavilableDates', TimeSlot::getReservedDatesBySelProdId($selprodId));
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }

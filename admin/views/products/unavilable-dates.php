@@ -6,9 +6,9 @@ if (count($unavilableDates) == 0) { ?>
     <?php
 } else {
     foreach ($unavilableDates as $date) { ?>
-        <span class="chip" data-date="<?php echo $date['udate_date'] ?>">
-            <?php echo $date['udate_date'] ?>
-            <span class="removeDateJs" data-date="<?php echo $date['udate_date'] ?>">&times;</span>
+        <span class="chip" data-date="<?php echo $date['rdate_date'] ?>">
+            <?php echo $date['rdate_date'] ?>
+            <span class="removeDateJs" data-date="<?php echo $date['rdate_date'] ?>">&times;</span>
         </span>
     <?php } ?>
 <?php } ?>

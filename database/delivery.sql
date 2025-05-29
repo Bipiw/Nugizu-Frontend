@@ -206,16 +206,16 @@ ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_listing_priority` int N
 ALTER TABLE `tbl_seller_packages` ADD `spackage_override` TINYINT NOT NULL AFTER `spackage_listing_priority`;
 
 -- --------------------task-134029----------------- --
-CREATE TABLE `tbl_unavilable_dates`(
-    `udate_id` INT NOT NULL AUTO_INCREMENT,
-    `udate_type` INT NOT NULL,
-    `udate_record_id` INT NOT NULL,
-    `udate_date` DATE NOT NULL,
-    PRIMARY KEY(`udate_id`),
+CREATE TABLE `tbl_reserved_dates`(
+    `rdate_id` INT NOT NULL AUTO_INCREMENT,
+    `rdate_type` INT NOT NULL,
+    `rdate_record_id` BIGINT NOT NULL,
+    `rdate_date` DATE NOT NULL,
+    PRIMARY KEY(`rdate_id`),
     UNIQUE(
-        `udate_type`,
-        `udate_date`,
-        `udate_record_id`
+        `rdate_type`,
+        `rdate_date`,
+        `rdate_record_id`
     )
 ) ENGINE = InnoDB;
 

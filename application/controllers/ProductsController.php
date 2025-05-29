@@ -1861,7 +1861,7 @@ class ProductsController extends MyAppController
         $frm = new Form('frmBuyProduct', array('id' => 'frmBuyProduct'));
         $fld = $frm->addTextBox(Labels::getLabel('FRM_QUANTITY', $formLangId), 'quantity', 1);
         $fld->requirements()->setIntPositive();
-        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-brand btn-block quickView add-to-cart add-to-cart--js" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
+        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-brand btn-block quickView add-to-cart addToCartJs" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
         $frm->addHiddenField('', 'selprod_id');
         return $frm;
     }
@@ -2642,8 +2642,8 @@ class ProductsController extends MyAppController
         $unavaliableDateType = '';
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlotArr = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId);
-            $unavaliableDates = array_column(TimeSlot::unavailablDatesBySelprodId($selProdId), 'udate_date');
-            $unavaliableDateType = TimeSlot::unavailablDateTypeBySelprodId($selProdId);
+            $unavaliableDates = array_column(TimeSlot::getReservedDatesBySelProdId($selProdId), 'rdate_date');
+            $unavaliableDateType = TimeSlot::getReservedTypeBySelprodId($selProdId);
         }
 
         if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {

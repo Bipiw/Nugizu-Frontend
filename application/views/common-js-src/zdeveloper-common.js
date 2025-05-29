@@ -203,7 +203,7 @@ function formAction(frm, callback) {
 	}
 	fcom.displayProcessing();
 	data = fcom.frmData(frm);
-	fcom.updateWithAjax(frm.action, data, function (resp) {
+	fcom.updateWithAjax(frm.action, data, function () {
 		callback();
 	});
 }
@@ -372,7 +372,7 @@ toggleShopFavorite = function (shop_id) {
         }
     );
 };
-setupWishList = function (frm, event) {
+setupWishList = function (frm) {
 	if (!$(frm).validate()) return false;
 	var data = fcom.frmData(frm);
 	var selprod_id = $(frm).find('input[name="selprod_id"]').val();
@@ -791,13 +791,12 @@ sendResetPasswordLink = function (user) {
 };
 (function ($) {
 	var screenHeight = $(window).height() - 100;
-	window.onresize = function (event) {
-		var screenHeight = $(window).height() - 100;
+	window.onresize = function () {
 	};
 	$.extend(fcom, {
 		processingCounter: 0,
 		processingClass: "processingJs",
-		getLoader: function (addAsNew = false) {
+		getLoader: function (_addAsNew = false) {
 			$(document.body).css({ cursor: "wait" });
 			return '<div class="processing loaderJs"><div class="spinner spinner--sm spinner--brand"></div></div>';
 		},
@@ -885,7 +884,7 @@ sendResetPasswordLink = function (user) {
 		getModalBody: function () {
 			return '<div class="modal fade" id="modalBoxJs"  data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="modalBoxJsLabel" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg" role="document"><div class="modal-content"><div class="modal-header"><h6 class="modal-title"></h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="table-processing loaderJs"><div class="spinner spinner--sm spinner--brand"></div></div></div><div class="modal-footer"></div></div></div></div>';
 		},
-		removeLoader: function (cls) {
+		removeLoader: function () {
 			$(document.body).css({ cursor: "default" });
 			$(".loaderJs").remove();
 			$(".submitBtnJs").removeClass("loading").removeAttr("disabled");
@@ -940,20 +939,20 @@ $(function () {
 	var typingTimer;
 	var doneTypingInterval = 400;
 	var $input = $("#header_search_keyword");
-	$input.focus(function (e) {
+	$input.focus(function () {
 		searchProductTagsAuto($input.val());
 	});
-	$input.keyup(function (e) {
+	$input.keyup(function () {
 		clearTimeout(typingTimer);
 		typingTimer = setTimeout(doneTyping, doneTypingInterval);
 	});
-	$input.keydown(function (e) {
+	$input.keydown(function () {
 		clearTimeout(typingTimer);
 	});
-	doneTyping = function (e) {
+	doneTyping = function () {
 		searchProductTagsAuto($input.val());
 	};
-	$(document).on("keyup", "input, textarea", function (event) {
+	$(document).on("keyup", "input, textarea", function () {
 		if ($(this).val().length > 0) {
 			$(this).addClass("filled");
 		} else {
@@ -1029,7 +1028,7 @@ $(function () {
 		fcom.ajax(
 			fcom.makeUrl("Products", "clearSearchKeywords"),
 			data,
-			function (t) {
+			function () {
 				if ("all" == obj) {
 					$("#search-suggestions-js").html("");
 				} else {
@@ -1481,7 +1480,6 @@ $(function () {
 			}
 		}
 		$(this).val(val);
-		var key = $(this).attr("data-key");
 		var page = $(this).attr("data-page");
 		if (page == "product-view") {
 			return false;
@@ -1503,7 +1501,7 @@ $(function () {
 			section = $("#cartList");
 		}
 		section.prepend(fcom.getLoader());
-		cart.addCallBackFn = function (results) {
+		cart.addCallBackFn = function () {
 			loadShippingSummaryDiv();
 		};
 		cart.update(key, page, fulfillmentType);
@@ -1561,7 +1559,7 @@ $(function () {
 		}
 		this.value = this.value.replace(/\s/g, "");
 	});
-	$(document).on("change", "input[name=user_username]", function (e) {
+	$(document).on("change", "input[name=user_username]", function () {
 		this.value = this.value.replace(/\s/g, "");
 	});
 	$(document).on("submit", "form", function () {
@@ -1617,11 +1615,10 @@ function setSiteDefaultLang(langId) {
 }
 
 function setSiteDefaultCurrency(currencyId) {
-	var currUrl = window.location.href;
 	fcom.ajax(
 		fcom.makeUrl("Home", "setCurrency", [currencyId]),
 		"",
-		function (res) {
+		function () {
 			document.location.reload();
 		}
 	);
@@ -1702,7 +1699,7 @@ function stylePhoneNumberFld(
 				$(input, form).val(phoneNumber);
 			}
 
-			input.addEventListener("countrychange", function (e) {
+			input.addEventListener("countrychange", function () {
 				if (typeof iti.getSelectedCountryData().dialCode !== "undefined") {
 					var dialCode = "+" + iti.getSelectedCountryData().dialCode;
 					var dialCodeWithPhone =
@@ -1735,7 +1732,7 @@ function stylePhoneNumberFld(
 					$(input, form).attr("data-before", dialCode);
 				}
 			});
-			input.addEventListener("keyup", function (e) {
+			input.addEventListener("keyup", function () {
 				if (true === hasOnlyFlag && "+" != input.value.charAt(0)) {
 					input.value = "+" + input.value;
 				}
@@ -1774,7 +1771,7 @@ $(document).on("click", "#btn-demo", function () {
 		});
 	});
 });
-$(document).on("click", ".add-to-cart--js", function (event) {
+$(document).on("click", ".addToCartJs", function (event) {
 	ykevents.addToCart();
 	event.preventDefault();
 	var selprodId = $(this).siblings('input[name="selprod_id"]').val();
@@ -1850,7 +1847,7 @@ $(function () {
 		}
 		$("body")
 			.find("*[data-close-on-click-outside]")
-			.each(function (idx, elm) {
+			.each(function (_idx, elm) {
 				var slctr = $(elm);
 				if (!slctr.is(event.target) && !$.contains(slctr[0], event.target)) {
 					$("body").removeClass(slctr.data("close-on-click-outside") + "--on");
@@ -1901,21 +1898,7 @@ function awebersignup() {
 			var myForm = $(".aweberform-js form")[0];
 			myForm.onsubmit = function () {
 				var popwidth = 500,
-					popheight = 700,
-					popleft = $(window).width() / 2 - popwidth / 2,
-					poptop = $(window).height() / 2 - popheight / 2,
-					popup = window.open(
-						"",
-						"popup",
-						"width=" +
-						popwidth +
-						", height=" +
-						popheight +
-						", top=" +
-						poptop +
-						", left=" +
-						popleft
-					);
+					popheight = 700;
 				this.target = "popup";
 				$(document).trigger("close.facebox");
 			};
@@ -2202,7 +2185,7 @@ select2 = function (
 		if ("function" == typeof callbackOnUnSelect) {
 			callbackOnUnSelect(e);
 		}
-	}).on('select2:open', function (e) {
+	}).on('select2:open', function () {
 		if (ele.attr('multiple') == undefined) {
 			$('#select2-' + elmId + '-results').closest('.select2-dropdown').addClass("custom-select2 custom-select2-single")
 		} else {

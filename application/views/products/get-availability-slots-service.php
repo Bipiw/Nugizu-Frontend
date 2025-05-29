@@ -89,13 +89,13 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     availableDates = function(date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
         var day = date.getDay().toString();
-        if ((unavaliableDateType == <?php echo TimeSlot::UNAVAILABLE_DATES ?>) && unavaliableDates.includes(formattedDate)) {
+        if ((unavaliableDateType == <?php echo TimeSlot::DATES_UNAVAILABLE ?>) && unavaliableDates.includes(formattedDate)) {
             return [false];
         }
         if (!needToSeeDaysOfWeek.includes(day)) {
             return [false];
         }
-        if (unavaliableDateType == <?php echo TimeSlot::AVAILABLE_DATES ?>) {
+        if (unavaliableDateType == <?php echo TimeSlot::DATES_AVAILABLE ?>) {
             return [unavaliableDates.includes(formattedDate)];
         }
         return [true];

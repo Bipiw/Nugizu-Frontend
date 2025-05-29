@@ -430,8 +430,8 @@ class ProductsController extends ListingBaseController
             }
             if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && ($productData['product_type'] ?? $productType) == Product::PRODUCT_TYPE_SERVICE) {
                 $this->set('slotData', $this->getServiceSlotData($selProdId));
-                $this->set('unavilableDates', TimeSlot::unavailablDatesBySelprodId($selProdId));
-                $productData['selprod_unavilable_date_type']  = TimeSlot::unavailablDateTypeBySelprodId($selProdId);
+                $this->set('unavilableDates', TimeSlot::getReservedDatesBySelProdId($selProdId));
+                $productData['selprod_unavilable_date_type']  = TimeSlot::getReservedTypeBySelprodId($selProdId);
             }
 
             $frm->fill($productData);
