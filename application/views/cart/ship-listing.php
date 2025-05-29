@@ -218,7 +218,7 @@ $pickupItemsCount = count($pickupItems);
                                     <ul>
                                         <?php
                                         foreach ($product['service_slots'] as $slot) {
-                                            echo '<li>' . $slot['date'] . ': ' . date('H:i', strtotime($slot['tslot_from_time'])) . '-' . date('H:i', strtotime($slot['tslot_to_time'])) . '<span class="btn-close" onclick="cart.removeSlot(`' . $product['key'] . '`,`' . $slot['tslot_id'] . '|' . $slot['date'] . '`,`cart`)"></span></li>';
+                                            echo '<li>' . $slot['date'] . ': ' . date('H:i', strtotime($slot['tslot_from_time'])) . '-' . date('H:i', strtotime($slot['tslot_to_time'])) . '<span class="btn-close" onclick="cart.removeSlot(`' . $product['selprod_id'] . '`,`' . $slot['tslot_id'] . '|' . $slot['date'] . '`,`cart`)"></span></li>';
                                         }
                                         ?> </ul>
                                 </div>
@@ -245,7 +245,7 @@ $pickupItemsCount = count($pickupItems);
                                             <input name="qty_<?php echo md5($product['key']); ?>"
                                                 data-key="<?php echo md5($product['key']); ?>"
                                                 class="qty-input cartQtyTextBox productQty-js"
-                                                value="<?php echo (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && 0 < count($product['service_slots'])) ? count($product['service_slots']) : $product['quantity']; ?>" type="text" />
+                                                value="<?php echo $product['quantity']; ?>" type="text" />
                                         </div>
                                         <button
                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">

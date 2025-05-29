@@ -1296,6 +1296,8 @@ class CheckoutController extends MyAppController
 
         /* order products[ */
         $cartProducts = $this->cartObj->getProducts($this->siteLangId);
+        echo "<pre>";
+        print_r($cartProducts);die;
         $orderData['products'] = array();
         $orderData['prodCharges'] = array();
 
@@ -1408,6 +1410,8 @@ class CheckoutController extends MyAppController
                 }
 
                 if ($productInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    echo "<pre>";
+                    print_r($productInfo);die;
                     $preferredDeliverySlotsRow = $preferredDeliverySlots[$productInfo['selprod_id']];
                     $productShippingData['opshipping_fulfillment_type'] = Shipping::FULFILMENT_SERVICE;
                     $productShippingData['opshipping_pickup_addr_id'] = 0;
@@ -2698,10 +2702,8 @@ class CheckoutController extends MyAppController
             LibHelper::exitWithError($message, false, true);
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
-        $key = Cart::CART_KEY_PREFIX_PRODUCT . $code;
-        $key = base64_encode(json_encode($key));
         $slotIds = $slotId . "|" . $date;
-        $this->cartObj->setServiceSlot($key, $slotIds);
+        $this->cartObj->setServiceSlot($code, $slotIds);
     }
 
 

@@ -89,12 +89,8 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                     }
                                                                     echo ' | ';
                                                                 }
-                                                                echo Labels::getLabel('LBL_Quantity:', $siteLangId) ?>
-                                                                <?php if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
-                                                                    echo count($product['service_slots']);
-                                                                } else {
-                                                                    echo $product['quantity'];
-                                                                } ?>
+                                                                echo Labels::getLabel('LBL_Quantity:', $siteLangId);
+                                                                echo $product['quantity'];?>
                                                             </div>
                                                             <div><?php
                                                                     if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
@@ -102,7 +98,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                         <ul>
                                                                         <?php
                                                                         foreach ($product['service_slots'] as $slot) {
-                                                                            echo '<li>' . $slot['date'] . ': ' . date('H:i', strtotime($slot['tslot_from_time'])) . '-' . date('H:i', strtotime($slot['tslot_to_time'])) . '<span class="btn-close" onclick="cart.removeSlot(`'. $product['key'].'`,`'.$slot['tslot_id'].'|'.$slot['date'].'`)"></span></li>';
+                                                                            echo '<li>' . $slot['date'] . ': ' . date('H:i', strtotime($slot['tslot_from_time'])) . '-' . date('H:i', strtotime($slot['tslot_to_time'])) . '<span class="btn-close" onclick="cart.removeSlot(`'. $product['selprod_id'].'`,`'.$slot['tslot_id'].'|'.$slot['date'].'`)"></span></li>';
                                                                         }
                                                                         ?> </ul> <?php
                                                                     }

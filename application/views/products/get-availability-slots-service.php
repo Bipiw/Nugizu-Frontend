@@ -38,13 +38,12 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var container = $('#selected-slots-Js');
         if (selprod_id > 0 && controllerName == 'Checkout') {
             var container = $('#selected-slots-Js' + selprod_id);
-            var key = container.data('key');
         }
 
         var existingChip = container.find('.chip[data-slot-id="' + slotId + '"][data-date="' + date + '"]');
         if (existingChip.length > 0 && controllerName == 'Checkout') {
             var slotId = slotId + "|" + date;
-            cart.removeSlot(key, slotId, 'checkout');
+            cart.removeSlot(selprod_id, slotId, 'checkout');
         }
 
         if(existingChip.length == 0 && controllerName == 'Checkout'){
@@ -64,7 +63,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             var chip = $('<li class="chip"></li>')
                 .attr('data-slot-id', slotId)
                 .attr('data-date', date)
-                .attr('data-key', key)
+                .attr('data-key', selprod_id)
                 .text(displayText);
         }
         var removeBtn = $('<span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span>');

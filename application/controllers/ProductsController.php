@@ -901,7 +901,7 @@ class ProductsController extends MyAppController
 
             if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                 $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
-                $slots = $cartObj->getServiceSlotsWithSelprodId($selprod_id);
+                $slots = $cartObj->getServiceSlots($selprod_id);
                 $slotsArr = [];
                 foreach ($slots as $slot) {
                     $slotsArr[] = TimeSlot::convertStringToArr($slot);
