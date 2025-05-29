@@ -83,7 +83,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if ('' != slotId) {
                 data = data + '&slotId=' + slotId;
             }
-            fcom.ajax(fcom.makeUrl('Checkout', 'getSlots'), data, function(rsp) {
+            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
                 $(".js-time-slots").html(rsp);
             });
         }

@@ -2617,4 +2617,183 @@ class ProductsController extends MyAppController
 
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
+
+    public function getAvailabilitySlots()
+    {
+        $prodType = FatApp::getPostedData('prodType', FatUtility::VAR_INT, 0);
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_INT, 0);
+        $selProdId = FatApp::getPostedData('code', FatUtility::VAR_STRING, 0);
+
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE != $prodType) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+        }
+
+        $pickupInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+        if (empty($pickupInterval)) {
+            $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+        }
+
+        $currentDay = date('w', strtotime(date('Y-m-d')));
+        $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
+
+        $timeSlot = new TimeSlot();
+        $timeSlotArr = [];
+        $unavaliableDates = [];
+        $unavaliableDateType = '';
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId);
+            $unavaliableDates = array_column(TimeSlot::unavailablDatesBySelprodId($selProdId), 'udate_date');
+            $unavaliableDateType = TimeSlot::unavailablDateTypeBySelprodId($selProdId);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {
+            $timeSlotArr = $timeSlot->timeSlotsByShopId($shopId);
+        }
+
+        $slotDays = [];
+        $activeDate = '';
+        $activeTimeSlots = [];
+
+        if (!empty($timeSlotArr)) {
+            foreach ($timeSlotArr as $value) {
+                if (!in_array($value['tslot_day'], $slotDays)) {
+                    $slotDays[] = $value['tslot_day'];
+                }
+
+                if ($currentDay != $value['tslot_day']) {
+                    continue;
+                }
+
+                if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
+                    $validatedDate = date('Y-m-d');
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $validatedDate = TimeSlot::validateActiveDate($validatedDate, $unavaliableDates, $unavaliableDateType);
+                    }
+                    if (!empty($validatedDate)) {
+                        $activeDate = $validatedDate;
+                        if (isset($value['tslot_from_time'])) {
+                            $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
+                        }
+                        if (isset($value['tslot_to_time'])) {
+                            $value['tslot_to_time'] = date("H:i", strtotime($value['tslot_to_time']));
+                        }
+                        $activeTimeSlots[] = $value;
+                    }
+                }
+            }
+        }
+
+        if (!empty($slotDays)) {
+            $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+            $currentDay = date('w', strtotime(date('Y-m-d')));
+
+            if (empty($activeDate)) {
+                if (in_array($currentDay, $slotDays)) {
+                    $index = array_search($currentDay, $slotDays);
+                    if ($index < count($slotDays) - 1) {
+                        $next = $slotDays[$index + 1];
+                        $activeDate = date('Y-m-d', strtotime('+' . ($next - $currentDay) . ' days'));
+                    } else {
+                        $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
+                    }
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeDate = TimeSlot::validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                    }
+                }
+
+                if (empty($activeDate)) {
+                    foreach ($slotDays as $slotDay) {
+                        if ($slotDay > $currentDay) {
+                            $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
+                            if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                                $activeDate = TimeSlot::validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                            }
+                            if (!empty($activeDate)) break;
+                        }
+                    }
+                }
+
+                if (empty($activeDate)) {
+                    $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
+                    $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeDate = TimeSlot::validateActiveDate($activeDate, $unavaliableDates, $unavaliableDateType);
+                    }
+                }
+
+                if (!empty($activeDate)) {
+                    $day = date('w', strtotime($activeDate));
+                    $timeSlot = new TimeSlot();
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeTimeSlots = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId, $day);
+                        if (!$activeTimeSlots) {
+                            $activeTimeSlots = $timeSlot->timeSlotsByShopId($shopId, $day);
+                        }
+                    } else {
+                        $activeTimeSlots = $timeSlot->timeSlotsByShopId($shopId, $day);
+                    }
+                }
+            }
+        }
+
+        $this->set('pickupInterval', $pickupInterval);
+        $this->set('slotDays', $slotDays);
+        $this->set('timeSlots', $activeTimeSlots);
+        $this->set('activeDate', $activeDate);
+        $this->set('shopId', $shopId);
+        $this->set('unavaliableDates', $unavaliableDates);
+        $this->set('unavaliableDateType', $unavaliableDateType);
+        $this->set('prodType', $prodType);
+        $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
+        $templete = NULL;
+        $slotId = FatApp::getPostedData('slotId', null, '');
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $slotId = explode(',', $slotId);
+            $templete = 'products/get-availability-slots-service.php';
+        }
+        $this->set('slotId', $slotId);
+        $this->_template->render(false, false, $templete);
+    }
+
+    public function getSlots()
+    {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_INT, 0);
+        $prodType = FatApp::getPostedData('prodType', FatUtility::VAR_INT, 0);
+        $selProdId = FatApp::getPostedData('code', FatUtility::VAR_STRING, 0);
+
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE != $prodType) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
+
+        $selectedDate = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+        $day = date('w', strtotime($selectedDate));
+        $currentDay = date('w', strtotime(date('Y-m-d')));
+        $activeSlots = ($day == $currentDay && date('d', strtotime($selectedDate)) == date('d', strtotime(date('Y-m-d'))));
+        $timeSlot = new TimeSlot();
+
+        $timeSlotArr = [];
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId, $day, $activeSlots);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {
+            $timeSlotArr = $timeSlot->timeSlotsByShopId($shopId, $day, $activeSlots);
+        }
+
+        if (MOBILE_APP_API_CALL) {
+            $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlotArr]);
+            FatUtility::dieJsonSuccess($data);
+        }
+        $slotId = FatApp::getPostedData('slotId', null, '');
+        $this->set('timeSlots', $timeSlotArr);
+        $this->set('prodType', $prodType);
+        $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
+        $templete = NULL;
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $slotId = explode(',', $slotId);
+            $templete = 'products/get-slots-service.php';
+        }
+        $this->set('slotId', $slotId);
+        $this->_template->render(false, false, $templete);
+    }
 }

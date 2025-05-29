@@ -628,7 +628,7 @@ $("document").ready(function () {
         var slotId = $(".js-slot-id" + code).val();
         var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code + '&prodType=' + prodType;
         fcom.ajax(
-            fcom.makeUrl("Checkout", "getAvailabilitySlots"), data,
+            fcom.makeUrl("Products", "getAvailabilitySlots"), data,
             function (rsp) {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true);

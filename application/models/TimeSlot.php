@@ -280,6 +280,23 @@ class TimeSlot extends MyAppModel
         return true;
     }
 
+    public static function validateActiveDate(string $date, array $datesArr, string $dateType): string
+    {
+        if (empty($date)) {
+            return '';
+        }
+
+        if (in_array($date, $datesArr) && $dateType == TimeSlot::UNAVAILABLE_DATES) {
+            return '';
+        }
+
+        if (!in_array($date, $datesArr) && $dateType == TimeSlot::AVAILABLE_DATES) {
+            return '';
+        }
+
+        return $date;
+    }
+
     public static function convertStringToArr(string $slotString)
     {
         $slot = explode('|', $slotString);

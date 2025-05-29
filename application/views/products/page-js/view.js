@@ -146,7 +146,7 @@ $(window).on('load', function () {
     });
 
     /* keeps thumbnails active when changing main image, via mouse/touch drag/swipe */
-    $(".main-img-slider").on("afterChange", function (event, slick, currentSlide, nextSlide) {
+    $(".main-img-slider").on("afterChange", function (_event, _slick, currentSlide, _nextSlide) {
         /* remove all active class */
         $(".thumb-nav .slick-slide").removeClass("slick-current");
         /* set active class for current slide */
@@ -189,7 +189,7 @@ function reviewAbuse(reviewId) {
 function setupReviewAbuse(frm) {
     if (!$(frm).validate()) return;
     var data = fcom.frmData(frm);
-    fcom.updateWithAjax(fcom.makeUrl('Reviews', 'setupReviewAbuse'), data, function (t) {
+    fcom.updateWithAjax(fcom.makeUrl('Reviews', 'setupReviewAbuse'), data, function (_t) {
         fcom.closeProcessing();
         fcom.removeLoader();
         $(document).trigger('close.facebox');
@@ -214,7 +214,7 @@ function setupReviewAbuse(frm) {
             data += '&timeSpend=true';
         }
         setProdWeightage = true;
-        fcom.ajax(fcom.makeUrl('Products', 'logWeightage'), data, function (res) { });
+        fcom.ajax(fcom.makeUrl('Products', 'logWeightage'), data, function (_res) { });
     };
 
     /* reviews section[ */
@@ -316,7 +316,7 @@ function setupReviewAbuse(frm) {
         var slotId = $(".js-slot-id" + code).val();
         var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code + '&prodType=' + prodType;
         fcom.ajax(
-            fcom.makeUrl("Checkout", "getAvailabilitySlots"), data,
+            fcom.makeUrl("Products", "getAvailabilitySlots"), data,
             function (rsp) {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true);
@@ -373,7 +373,7 @@ function setupReviewAbuse(frm) {
         }
         isHelpful = (isHelpful) ? isHelpful : 0;
         var data = 'reviewId=' + reviewId + '&isHelpful=' + isHelpful;
-        fcom.updateWithAjax(fcom.makeUrl('Reviews', 'markHelpful'), data, function (ans) {
+        fcom.updateWithAjax(fcom.makeUrl('Reviews', 'markHelpful'), data, function (_ans) {
             fcom.closeProcessing();
             fcom.removeLoader();
             reviews(document.frmReviewSearch);
@@ -438,7 +438,7 @@ $('.gallery').modaal({
     type: 'image'
 });
 
-function playVideo(videoPath, type, filename) {
+function playVideo(videoPath, _type, filename) {
     fcom.updateFaceboxContent(function () {
         $.facebox.reveal('<div class="modal-body"><div class="jwplayer--content"><div id="jwplayer-blk"></div></div></div>');
         $("." + $.facebox.element + ' .modal-header').prepend("<h4>" + filename + "</h4>");
