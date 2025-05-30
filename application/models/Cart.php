@@ -2744,6 +2744,16 @@ class Cart extends FatModel
         return true;
     }
 
+    public function isProductServiceSlotsSet()
+    {
+        foreach ($this->getProducts($this->cart_lang_id) as $product) {
+            if ((!isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$product['selprod_id']]) || (count($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$product['selprod_id']]) == 0))  && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public function validateCheckoutType()
     {
         $this->valdateCheckoutType = true;

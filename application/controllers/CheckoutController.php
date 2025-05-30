@@ -214,6 +214,16 @@ class CheckoutController extends MyAppController
                         return false;
                     }
                     break;
+                case 'isProductServiceSlotsSet':
+                    if (!$this->cartObj->isProductServiceSlotsSet()) {
+                        $key = false;
+                        $this->errMessage = Labels::getLabel('ERR_SERVICE_SLOT_IS_NOT_SELECTED_ON_PRODUCTS_IN_CART.', $this->siteLangId);
+                        if (true === $addErrorMessage) {
+                            Message::addErrorMessage($this->errMessage);
+                        }
+                        return false;
+                    }
+                    break;
             }
         }
         return true;
@@ -1019,12 +1029,16 @@ class CheckoutController extends MyAppController
         $criteria = array('isUserLogged' => true, 'hasProducts' => true, 'hasStock' => true, 'hasBillingAddress' => true);
         $fulfillmentType = $this->cartObj->getCartCheckoutType();
         $cartHasPhysicalProduct = $this->cartObj->hasPhysicalProduct();
+        $cartHasServiceProduct = $this->cartObj->hasServiceProduct();
         if ($cartHasPhysicalProduct && $fulfillmentType == Shipping::FULFILMENT_SHIP) {
             $criteria['hasShippingAddress'] = true;
             $criteria['isProductShippingMethodSet'] = true;
         }
         if ($fulfillmentType == Shipping::FULFILMENT_PICKUP) {
             $criteria['isProductPickUpAddrSet'] = true;
+        }
+        if ($cartHasServiceProduct) {
+            $criteria['isProductServiceSlotsSet'] = true;
         }
 
         if (!$this->isEligibleForNextStep($criteria)) {
