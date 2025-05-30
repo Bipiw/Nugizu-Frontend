@@ -904,7 +904,10 @@ class ProductsController extends MyAppController
                 $slots = $cartObj->getServiceSlots($selprod_id);
                 $slotsArr = [];
                 foreach ($slots as $slot) {
-                    $slotsArr[] = TimeSlot::convertStringToArr($slot);
+                    $resArr = TimeSlot::convertStringToArr($slot);
+                    if (!empty($resArr)) {
+                        $slotsArr[] = $resArr;
+                    }
                 }
                 $product['service_slots'] = $slotsArr;
             }
@@ -2778,6 +2781,10 @@ class ProductsController extends MyAppController
 
         if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {
             $timeSlotArr = $timeSlot->timeSlotsByShopId($shopId, $day, $activeSlots);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->filterValidSlots($selProdId, $selectedDate, $timeSlotArr);
         }
 
         if (MOBILE_APP_API_CALL) {

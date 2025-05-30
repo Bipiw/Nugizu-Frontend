@@ -224,8 +224,8 @@ CREATE TABLE `tbl_order_product_slots`(
     `ops_op_id` BIGINT(20) NOT NULL,
     `ops_selprod_id` INT(10) NOT NULL,
     `ops_date` DATE NOT NULL,
-    `ops_time_slot_from` TIME NOT NULL,
-    `ops_time_slot_to` TIME NOT NULL,
+    `ops_time_from` TIME NOT NULL,
+    `ops_time_to` TIME NOT NULL,
     PRIMARY KEY(`ops_id`),
     UNIQUE(`ops_op_id`, `ops_selprod_id`)
 ) ENGINE = InnoDB;

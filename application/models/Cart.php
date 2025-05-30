@@ -513,7 +513,10 @@ class Cart extends FatModel
                     $slots = $this->getServiceSlots($selprod_id);
                     $slotsArr = [];
                     foreach ($slots as $slot) {
-                        $slotsArr[] = TimeSlot::convertStringToArr($slot);
+                        $resArr = TimeSlot::convertStringToArr($slot);
+                        if (!empty($resArr)) {
+                            $slotsArr[] = $resArr;
+                        }
                     }
                     $this->basketProducts[$key]['service_slots'] = $slotsArr;
                 }
@@ -900,7 +903,10 @@ class Cart extends FatModel
                     $slots = $this->getServiceSlots($selprod_id);
                     $slotsArr = [];
                     foreach ($slots as $slot) {
-                        $slotsArr[] = TimeSlot::convertStringToArr($slot);
+                        $resArr = TimeSlot::convertStringToArr($slot);
+                        if (!empty($resArr)) {
+                            $slotsArr[] = $resArr;
+                        }
                     }
                     $this->products[$key]['service_slots'] = $slotsArr;
                 }
@@ -972,7 +978,8 @@ class Cart extends FatModel
             'selprod_instant_delivery',
             'shop_instant_delivery',
             'shop_ship_by_me',
-            'selprod_hide_price'
+            'selprod_hide_price',
+            'selprod_subtract_stock'
         ));
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             $prodSrch->addFld('psbs_user_id  as psbs_user_id');
@@ -1015,7 +1022,7 @@ class Cart extends FatModel
                 $sellerProductRows[$key]['splprice_price'] = $sellerProductRow['splprice_price'] = 0;
             }
 
-            $quantity = ($cartData[$key] > $sellerProductRow['selprod_stock']) ? $sellerProductRow['selprod_stock'] : $cartData[$key];
+            $quantity = ($cartData[$key] > $sellerProductRow['selprod_stock'] && $sellerProductRow['selprod_subtract_stock']) ? $sellerProductRow['selprod_stock'] : $cartData[$key];
             $quantity = (1 > $quantity) ? 1 : $quantity;
             $sellerProductRows[$key]['actualPrice'] = $sellerProductRow['theprice'];
 
@@ -2629,6 +2636,8 @@ class Cart extends FatModel
     {
         if (0 < count($slotIds)) {
             $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id] = $slotIds;
+            $key = $this->getSelProdIdKey($selprod_id);
+            $this->SYSTEM_ARR['cart'][$key] = count($slotIds);
         }
     }
 
@@ -2648,7 +2657,7 @@ class Cart extends FatModel
             return false;
         }
         $index = false;
-        if(isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id])){
+        if (isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id])) {
             $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]);
         }
         if ($index === false) {
@@ -2675,7 +2684,7 @@ class Cart extends FatModel
             $this->updateUserCart();
             return true;
         }
-        $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$kselprod_idey]);
+        $index = array_search($slotId, $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]);
 
         if ($index === false) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->cart_lang_id);
@@ -2683,6 +2692,8 @@ class Cart extends FatModel
         }
 
         unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id][$index]);
+        $key = $this->getSelProdIdKey($selprod_id);
+        $this->SYSTEM_ARR['cart'][$key] = count($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]);
         $this->updateUserCart();
         return true;
     }
@@ -2799,5 +2810,11 @@ class Cart extends FatModel
                 unset($this->SYSTEM_ARR['cart'][$key]);
             }
         }
+    }
+
+    private function getSelProdIdKey(int $selprod_id): string
+    {
+        $key = static::CART_KEY_PREFIX_PRODUCT . $selprod_id;
+        return base64_encode(json_encode($key));
     }
 }

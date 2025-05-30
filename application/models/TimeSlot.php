@@ -138,6 +138,28 @@ class TimeSlot extends MyAppModel
         return $this->shopsTimeSlots = FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
+    public function filterValidSlots(int $selProdId, string $date, array $timeSlotArr = [], int $validCount = 1): array
+    {
+        if (empty($timeSlotArr)) {
+            return $timeSlotArr;
+        }
+
+        foreach ($timeSlotArr as $key => $slotVal) {
+            $srch = new SearchBase(OrderProduct::DB_TBL_OP_SLOTS);
+            $cnd = $srch->addCondition('ops_time_to', '>', $slotVal['tslot_from_time'], 'AND');
+            $cnd->attachCondition('ops_time_from', '>', $slotVal['tslot_to_time'], 'OR');
+            $srch->addMultipleFields(['count(*) as recordCount']);
+            $srch->addCondition('ops_date', '=', $date);
+            $srch->addCondition('ops_selprod_id', '=', $selProdId);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $row = FatApp::getDB()->fetch($srch->getResultSet());
+            if (!empty($row) && $row['recordCount'] >= $validCount) {
+                unset($timeSlotArr[$key]);
+            }
+        }
+        return $timeSlotArr;
+    }
 
     public function timeSlotsBySelprodId(int $selprod_id, int $shopId = 0, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
@@ -308,7 +330,7 @@ class TimeSlot extends MyAppModel
             return [];
         }
 
-        $data = (array) TimeSlot::getAttributesById($slotId);
+        $data = TimeSlot::getAttributesById($slotId);
         if (empty($data)) {
             return [];
         }
