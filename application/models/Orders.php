@@ -611,22 +611,13 @@ class Orders extends MyAppModel
                 }
                 $productServiceSlotsData = $product['productServiceSlotsData'];
                 if (!empty($productServiceSlotsData)) {
-                    $db = FatApp::getDb();
-                    if (!$db->deleteRecords(static::DB_TBL_ORDER_PRODUCTS_SHIPPING, array('smt' => 'opshipping_op_id = ?', 'vals' => array($op_id)))) {
-                        $db->rollbackTransaction();
-                        $this->error = $db->getError();
-                        return false;
+                    foreach ($productServiceSlotsData as &$productSlotData) {
+                        $productSlotData['opbs_op_id'] = $op_id;
                     }
-                    foreach ($productServiceSlotsData as $productSlotData) {
-                        $productSlotData['opshipping_op_id'] = $op_id;
-                        $opShippingRecordObj = new TableRecord(static::DB_TBL_ORDER_PRODUCTS_SHIPPING);
-                        $opShippingRecordObj->assignValues($productSlotData);
-                        if (!$opShippingRecordObj->addNew()) {
-                            $db->rollbackTransaction();
-                            $this->error = $opShippingRecordObj->getError();
-                            return false;
-                        }
-                    }
+                    unset($productSlotData);
+                    $product['productSpecifics']['ops_booked_slots'] = json_encode([
+                        'booked_slots' => $productServiceSlotsData
+                    ]);
                 }
                 /*]*/
 
@@ -761,7 +752,6 @@ class Orders extends MyAppModel
                     }
                 }
                 /* ] */
-
                 $orderProdSpecificsObj = new OrderProductSpecifics($op_id);
                 $orderProdSpecificsObj->assignValues($product['productSpecifics']);
                 $orderProdSpecificsObj->setFldValue('ops_op_id', $op_id);
@@ -1556,6 +1546,9 @@ class Orders extends MyAppModel
                 $this->addChildProductOrderHistory($subval["op_id"], $orderInfo['order_language_id'], FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0), '', true);
                 if ($subval['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
                     $emailObj->newDigitalOrderBuyer($orderId, $subval["op_id"], $orderInfo['order_language_id']);
+                }
+                if ($subval['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    self::updateBookedSlots($subval["op_id"]);
                 }
             }
 
@@ -3323,5 +3316,24 @@ class Orders extends MyAppModel
         $srch->addCondition('order_payment_status', '=', 'mysql_func_' . $orderStatus, 'AND', true);
         $rs = $srch->getResultSet();
         return  FatApp::getDb()->fetch($rs);
+    }
+
+    public static function updateBookedSlots(int $op_id)
+    {
+        $srch = OrderProductSpecifics::getSearchObject();
+        $srch->addCondition('ops_op_id', '=', 'mysql_func_' . $op_id, 'AND', true);
+        $srch->addFld('ops_booked_slots');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row)) {
+            $bookedSlots = json_decode($row['ops_booked_slots'], true);
+            foreach ($bookedSlots['booked_slots'] as $slots) {
+                $bookingSlots = new TableRecord(OrderProduct::DB_TBL_OP_BOOKING_SLOTS);
+                $bookingSlots->assignValues($slots);
+                if (!$bookingSlots->addNew(array(), $bookingSlots->getFlds())) {
+                    $this->error = $bookingSlots->getError();
+                    return false;
+                }
+            }
+        }
     }
 }
