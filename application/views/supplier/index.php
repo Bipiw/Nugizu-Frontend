@@ -19,7 +19,7 @@ if (!empty($slogan)) {
 }
 ?>
 
-<div id="main" class="main">
+<div id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
