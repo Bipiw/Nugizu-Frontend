@@ -145,12 +145,12 @@ class TimeSlot extends MyAppModel
         }
 
         foreach ($timeSlotArr as $key => $slotVal) {
-            $srch = new SearchBase(OrderProduct::DB_TBL_OP_SLOTS);
-            $cnd = $srch->addCondition('ops_time_to', '>', $slotVal['tslot_from_time'], 'AND');
-            $cnd->attachCondition('ops_time_from', '>', $slotVal['tslot_to_time'], 'OR');
+            $srch = new SearchBase(OrderProduct::DB_TBL_OP_BOOKING_SLOTS);
+            $cnd = $srch->addCondition('opbs_time_to', '>', $slotVal['tslot_from_time'], 'AND');
+            $cnd->attachCondition('opbs_time_from', '>', $slotVal['tslot_to_time'], 'OR');
             $srch->addMultipleFields(['count(*) as recordCount']);
-            $srch->addCondition('ops_date', '=', $date);
-            $srch->addCondition('ops_selprod_id', '=', $selProdId);
+            $srch->addCondition('opbs_date', '=', $date);
+            $srch->addCondition('opbs_selprod_id', '=', $selProdId);
             $srch->doNotCalculateRecords();
             $srch->doNotLimitRecords();
             $row = FatApp::getDB()->fetch($srch->getResultSet());

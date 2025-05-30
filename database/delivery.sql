@@ -219,13 +219,14 @@ CREATE TABLE `tbl_reserved_dates`(
     )
 ) ENGINE = InnoDB;
 
-CREATE TABLE `tbl_order_product_slots`(
-    `ops_id` INT NOT NULL AUTO_INCREMENT,
-    `ops_op_id` BIGINT(20) NOT NULL,
-    `ops_selprod_id` INT(10) NOT NULL,
-    `ops_date` DATE NOT NULL,
-    `ops_time_from` TIME NOT NULL,
-    `ops_time_to` TIME NOT NULL,
-    PRIMARY KEY(`ops_id`),
-    UNIQUE(`ops_op_id`, `ops_selprod_id`)
+CREATE TABLE `tbl_order_product_booked_slots`(
+    `opbs_id` INT NOT NULL AUTO_INCREMENT,
+    `opbs_op_id` BIGINT(20) NOT NULL,
+    `opbs_selprod_id` INT(10) NOT NULL,
+    `opbs_date` DATE NOT NULL,
+    `opbs_time_from` TIME NOT NULL,
+    `opbs_time_to` TIME NOT NULL,
+    PRIMARY KEY(`opbs_id`)
 ) ENGINE = InnoDB;
+
+ALTER TABLE `tbl_order_product_specifics` ADD `ops_booked_slots` JSON NOT NULL AFTER `op_special_price`;
