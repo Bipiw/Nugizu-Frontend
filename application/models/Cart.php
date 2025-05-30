@@ -2637,6 +2637,11 @@ class Cart extends FatModel
         return isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]) ? $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id] : [];
     }
 
+    public function getPreferredServiceSlots()
+    {
+         return isset($this->SYSTEM_ARR['shopping_cart']['availability_slots']) ? $this->SYSTEM_ARR['shopping_cart']['availability_slots'] : [];
+    }
+
     public function setServiceSlot($selprod_id, $slotId)
     {
         if (empty($slotId)) {

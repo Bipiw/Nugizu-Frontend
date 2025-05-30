@@ -609,6 +609,25 @@ class Orders extends MyAppModel
                         return false;
                     }
                 }
+                $productServiceSlotsData = $product['productServiceSlotsData'];
+                if (!empty($productServiceSlotsData)) {
+                    $db = FatApp::getDb();
+                    if (!$db->deleteRecords(static::DB_TBL_ORDER_PRODUCTS_SHIPPING, array('smt' => 'opshipping_op_id = ?', 'vals' => array($op_id)))) {
+                        $db->rollbackTransaction();
+                        $this->error = $db->getError();
+                        return false;
+                    }
+                    foreach ($productServiceSlotsData as $productSlotData) {
+                        $productSlotData['opshipping_op_id'] = $op_id;
+                        $opShippingRecordObj = new TableRecord(static::DB_TBL_ORDER_PRODUCTS_SHIPPING);
+                        $opShippingRecordObj->assignValues($productSlotData);
+                        if (!$opShippingRecordObj->addNew()) {
+                            $db->rollbackTransaction();
+                            $this->error = $opShippingRecordObj->getError();
+                            return false;
+                        }
+                    }
+                }
                 /*]*/
 
                 /* Saving shop specific order data[ */
