@@ -2783,6 +2783,10 @@ class ProductsController extends MyAppController
             $timeSlotArr = $timeSlot->timeSlotsByShopId($shopId, $day, $activeSlots);
         }
 
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->filterValidSlots($selProdId, $selectedDate, $timeSlotArr);
+        }
+
         if (MOBILE_APP_API_CALL) {
             $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlotArr]);
             FatUtility::dieJsonSuccess($data);

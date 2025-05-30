@@ -22,6 +22,9 @@ class OrderProduct extends MyAppModel
     public const DB_TBL_PLUGIN_SPECIFICS = 'tbl_order_product_plugin_specifics';
     public const DB_TBL_PLUGIN_SPECIFICS_PREFIX = 'opps_';
 
+    public const DB_TBL_OP_SLOTS = 'tbl_order_product_slots';
+    public const DB_TBL_OP_SLOTS_PREFIX = 'ops_';
+
     public const CHARGE_TYPE_TAX = 1;
     public const CHARGE_TYPE_DISCOUNT = 2;
     public const CHARGE_TYPE_SHIPPING = 3;
