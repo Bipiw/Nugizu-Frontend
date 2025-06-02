@@ -204,20 +204,20 @@ class CheckoutController extends MyAppController
                         return false;
                     }
                     break;
-                case 'isProductPickUpAddrSet':
-                    if (!$this->cartObj->isProductPickUpAddrSet()) {
+                case 'isProductServiceSlotsSet':
+                    if (!$this->cartObj->isProductServiceSlotsSet()) {
                         $key = false;
-                        $this->errMessage = Labels::getLabel('ERR_PICKUP_METHOD_IS_NOT_SELECTED_ON_PRODUCTS_IN_CART.', $this->siteLangId);
+                        $this->errMessage = Labels::getLabel('ERR_SERVICE_SLOT_IS_NOT_SELECTED_ON_PRODUCTS_IN_CART.', $this->siteLangId);
                         if (true === $addErrorMessage) {
                             Message::addErrorMessage($this->errMessage);
                         }
                         return false;
                     }
                     break;
-                case 'isProductServiceSlotsSet':
-                    if (!$this->cartObj->isProductServiceSlotsSet()) {
+                case 'isProductPickUpAddrSet':
+                    if (!$this->cartObj->isProductPickUpAddrSet()) {
                         $key = false;
-                        $this->errMessage = Labels::getLabel('ERR_SERVICE_SLOT_IS_NOT_SELECTED_ON_PRODUCTS_IN_CART.', $this->siteLangId);
+                        $this->errMessage = Labels::getLabel('ERR_PICKUP_METHOD_IS_NOT_SELECTED_ON_PRODUCTS_IN_CART.', $this->siteLangId);
                         if (true === $addErrorMessage) {
                             Message::addErrorMessage($this->errMessage);
                         }

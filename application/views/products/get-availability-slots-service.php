@@ -87,7 +87,6 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var displayText = date + ' | ' + slot_time;
         
         addSlotChip(slotId, date, displayText, sCode);
-        $.ykmodal.close();
     };
 
     getSlotIdsByDate = function(selectedDate) {

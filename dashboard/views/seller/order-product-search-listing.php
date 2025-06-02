@@ -8,7 +8,7 @@
         'total'     =>    Labels::getLabel('LBL_Total', $siteLangId),
         'opshipping_by_seller_user_id'     =>    Labels::getLabel('LBL_FULLFILED_BY', $siteLangId),
         'status'    =>    Labels::getLabel('LBL_Status', $siteLangId),
-        'action'    =>    '',
+        'action'    =>    Labels::getLabel('LBL_ACTION', $siteLangId),
     );
     $tableClass = '';
     if (0 < count($orders)) {
@@ -45,7 +45,7 @@
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
                 case 'opshipping_by_seller_user_id':
-                    $label = (0 == $order[$key] ? Labels::getLabel('LBL_ADMIN', $siteLangId) : Labels::getLabel('LBL_ME', $siteLangId));                    
+                    $label = (0 == $order[$key] ? Labels::getLabel('LBL_ADMIN', $siteLangId) : Labels::getLabel('LBL_ME', $siteLangId));
                     $class = (0 == $order[$key] ? 'badge-warning' : 'badge-success');
                     if (Product::PRODUCT_TYPE_DIGITAL == $order['op_product_type']) {
                         $label = Labels::getLabel('LBL_N/A', $siteLangId);

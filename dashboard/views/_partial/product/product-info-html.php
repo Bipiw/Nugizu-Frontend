@@ -2,7 +2,7 @@
 
 $displayShopName = $displayShopName ?? true;
 $otherInfo = $otherInfo ?? '';
-$shopName = $options = $date = '';
+$shopName = $options = $date = $slots = '';
 if (isset($order)) {
     $prodUrl = 'javascript:fcom.displayErrorMessage(\'' . Labels::getLabel('ERR_THIS_PRODUCT_IS_NOT_AVAILABLE.') . '\')';
     if (isset($order['op_is_batch']) && $order['op_is_batch']) {
@@ -39,6 +39,31 @@ if (isset($order)) {
     }
 
     $date = isset($showDate) && $order['order_date_added']   ? FatDate::format($order['order_date_added']) : '';
+
+    if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && isset($order['ops_booked_slots'])) {
+        $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+        $bookedSlots = $data = json_decode($decodedJson, true);
+        if (!empty($bookedSlots)) {
+            foreach ($bookedSlots['booked_slots'] as $slot) {
+                $slots .= '<span class="value">' . date('d M Y', strtotime($slot['opbs_date'])) .
+                    ' (' . $slot['opbs_time_from'] . ' - ' . $slot['opbs_time_to'] . ')</span><br>';
+            }
+
+            $slots = '<span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover"
+                                data-bs-placement="left" data-bs-trigger="hover focus"
+                                data-popover-html="#quantity-' . $order['op_qty'] . '">
+                                ' . Labels::getLabel('LBL_BOOKED_SLOTS', $siteLangId) . '
+                                </span>
+                                <div class="hidden" id="quantity-' . $order['op_qty'] . '">
+                                <ul class="list-stats list-stats-popover">
+                                <li class="list-stats-item">
+                                <span class="lable">' . Labels::getLabel('LBL_SLOTS:') . '</span>
+                                ' . $slots . '
+                                </li>
+                                </ul>
+                                </div>';
+        }
+    }
 } else {
     $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
     $prodUrl = UrlHelper::generateUrl('Products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONTEND, useLangCode: true, langId: $siteLangId);
@@ -109,7 +134,7 @@ if (isset($order)) {
                     <?php echo Labels::getLabel('LBL_Sold_By', $siteLangId) . ': ' . $shopName; ?>
                 </div>
             <?php } ?>
-            <?php 
+            <?php
             if (!empty($otherInfo)) { ?>
                 <div class="product-profile__specification">
                     <?php echo $otherInfo ?>
@@ -127,6 +152,12 @@ if (isset($order)) {
                     <?php echo $order['os_invoice_number']; ?>
                 </a>
             </div>
-        <?php } ?>
+        <?php }
+        if (!empty($slots)) { ?>
+            <div class="product-profile__brand">
+                <?php echo $slots ?>
+            </div>
+        <?php }
+        ?>
     </div>
 </div>

@@ -65,7 +65,8 @@ class BuyerController extends BuyerBaseController
                 'opshipping_fulfillment_type',
                 'op_rounding_off',
                 'op_selprod_return_age',
-                'op_selprod_cancellation_age'
+                'op_selprod_cancellation_age',
+                'ops_booked_slots'
             )
         );
         $rs = $srch->getResultSet();
@@ -662,6 +663,7 @@ class BuyerController extends BuyerBaseController
         $srch = new OrderProductSearch($this->siteLangId, true, true);
         $srch->addCountsOfOrderedProducts();
         $srch->joinShippingCharges();
+        $srch->joinOrderProductSpecifics();
         $srch->joinOrderShop(false, true);
         $srch->joinOrderProductSpecifics();
         $srch->joinTable('(' . $qryOtherCharges . ')', 'LEFT OUTER JOIN', 'op.op_id = opcc.opcharge_op_id', 'opcc');
@@ -765,7 +767,8 @@ class BuyerController extends BuyerBaseController
                 'selprod_cart_type',
                 'selprod_hide_price',
                 'os_id',
-                'shop_rfq_enabled'
+                'shop_rfq_enabled',
+                'ops_booked_slots'
             )
         );
 
