@@ -280,9 +280,9 @@ class ProductsController extends ListingBaseController
 
             if (1 > $productType) {
                 $frm = $this->getForm($langId, $productData['product_type'], $recordId);
-                $prodSellerIdFld = $frm->getField('product_seller_id');
-                $prodSellerIdFld->requirements()->setRequired();
             }
+            $prodSellerIdFld = $frm->getField('product_seller_id');
+            $prodSellerIdFld->requirements()->setRequired();
 
             if ($productData['product_seller_id'] > 0) {
                 $userShopName = User::getUserShopName($productData['product_seller_id'], $langId);
@@ -325,7 +325,7 @@ class ProductsController extends ListingBaseController
             }
 
             $taxData = Tax::getTaxCatByProductId($recordId, $productData['product_seller_id'], $langId);
-            if (false != $taxData && $productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+            if (false != $taxData && ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED && $productType != Product::PRODUCT_TYPE_CLASSIFIED)) {
                 $productData['ptt_taxcat_id'] = $taxData[Tax::tblFld('id')];
                 $fld = $frm->getField('ptt_taxcat_id');
                 $fld->options = [$productData['ptt_taxcat_id'] => $taxData[Tax::tblFld('name')] ?? $taxData[Tax::tblFld('identifier')]];
