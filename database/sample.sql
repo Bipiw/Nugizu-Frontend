@@ -26133,7 +26133,6 @@ INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plu
 (3, ' Sign in with Apple', 2, 'AppleLogin', 0, 2),
 (4, ' Sign in with Facebook', 2, 'FacebookLogin', 0, 1),
 (5, ' Sign in with Google', 2, 'GoogleLogin', 0, 3),
-(6, ' Sign in with Instagram', 2, 'InstagramLogin', 0, 4),
 (7, 'FCM Push Notification', 3, 'FcmPushNotification', 0, 7),
 (8, 'Google Shopping Feed', 5, 'GoogleShoppingFeed', 0, 1),
 (9, 'PayPal Payout', 4, 'PayPalPayout', 0, 8),

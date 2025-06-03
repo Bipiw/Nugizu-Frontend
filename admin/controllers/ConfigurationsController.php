@@ -1763,7 +1763,7 @@ class ConfigurationsController extends ListingBaseController
                     AttachedFile::FILETYPE_PAYMENT_PAGE_LOGO,
                     AttachedFile::FILETYPE_WATERMARK_IMAGE,
                     AttachedFile::FILETYPE_APPLE_TOUCH_ICON,
-                    AttachedFile::FILETYPE_MOBILE_LOGO,
+                    /* AttachedFile::FILETYPE_MOBILE_LOGO, */
                     AttachedFile::FILETYPE_FIRST_PURCHASE_DISCOUNT_IMAGE,
                     AttachedFile::FILETYPE_META_IMAGE,
                 ];
