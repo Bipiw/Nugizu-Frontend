@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage');
 ?>
-<div id="body" class="body template-<?php echo $template_id; ?>">
+<div id="body" class="body template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php
     $this->includeTemplate('shops/_breadcrumb.php');
     $userParentId = (isset($userParentId)) ? $userParentId : 0;
