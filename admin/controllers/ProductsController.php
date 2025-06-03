@@ -1228,7 +1228,7 @@ class ProductsController extends ListingBaseController
             }
 
             $prodCatObj = new ProductCategory($prodCat);
-            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
+            $prodCatAttr = $prodCatObj->getAttrDetail($langId, 0);
             $updatedProdCatAttr = array();
             foreach ($prodCatAttr as $attr) {
                 $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;

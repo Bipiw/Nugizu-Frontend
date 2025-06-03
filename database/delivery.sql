@@ -230,3 +230,4 @@ CREATE TABLE `tbl_order_product_booked_slots`(
 ) ENGINE = InnoDB;
 
 ALTER TABLE `tbl_order_product_specifics` ADD `ops_booked_slots` JSON NOT NULL AFTER `op_special_price`;
+ALTER TABLE `tbl_attribute_group_attributes` ADD `attr_options_identifier` MEDIUMTEXT NOT NULL AFTER `attr_type`;

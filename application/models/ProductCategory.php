@@ -1747,10 +1747,12 @@ class ProductCategory extends MyAppModel
     {
         $srch = AttrGroupAttribute::getSearchObject();
         if (0 < $langId) {
-            $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id AND attrLang_lang_id = ' . $langId);
+            $srch->joinTable(AttrGroupAttribute::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id AND attrLang_lang_id = ' . $langId);
             $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attr_attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
+            $srch->addMultipleFields(["*","COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
         } else {
-            $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
+            $srch->joinTable(AttrGroupAttribute::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
+            $srch->addMultipleFields(["*","COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
         }
         if (!empty($catIds)) {
             $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', 'IN', $catIds);
