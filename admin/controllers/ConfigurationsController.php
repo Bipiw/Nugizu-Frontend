@@ -818,6 +818,7 @@ class ConfigurationsController extends ListingBaseController
 
                 $fld = $frm->addHtml('', 'pickup', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_PICKUP', $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CONFIGURE_THE_SETTINGS_RELATED_TO_THE_ORDER_PICKUP_SLOTS_AT_THE_CHECKOUT.", $langId) . "</span>";
 
                 $fld = $frm->addTextBox(Labels::getLabel('FRM_DISPLAY_TIME_SLOTS_AFTER_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 2);
                 $fld->requirements()->setInt();
@@ -868,6 +869,10 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_SHIPPED_BY_ADMIN_ONLY", $langId), 'CONF_SHIPPED_BY_ADMIN_ONLY', 1, array(), false, 0);
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_SHIPPING_CHARGES_MANGED_BY_ADMIN_ONLY", $langId));
 
+                $fld = $frm->addHtml('', 'cprocess', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_ORDER_STATUSES', $langId) . '</h3>');
+                $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CONFIGURE_THE_SETTINGS_RELATED_TO_THE_CART_CHECKOUT_PROCESS_IN_THE_PLATFORM.", $langId) . "</span>";
+
                 $fld = $frm->addSelectBox(
                     Labels::getLabel("FRM_DEFAULT_CHILD_ORDER_STATUS", $langId),
                     'CONF_DEFAULT_ORDER_STATUS',
@@ -876,6 +881,7 @@ class ConfigurationsController extends ListingBaseController
                     array(),
                     ''
                 );
+                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_STATUS_TO_APPLY_TO_THE_ORDER_WHEN_THE_ORDER_IS_CONFIRMED.", $langId) . "</span>";
 
                 $fld = $frm->addSelectBox(
                     Labels::getLabel("FRM_DEFAULT_PAID_ORDER_STATUS", $langId),
@@ -978,63 +984,63 @@ class ConfigurationsController extends ListingBaseController
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_IT_WILL_CONSIDERED_IF_NO_RETURN_AGE_IS_DEFINED_IN_SHOP_OR_SELLER_PRODUCT.", $langId) . "</span>";
                 */
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELLER_ORDER_STATUSES", $langId), 'CONF_VENDOR_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_AN_ORDER_WILL_BE_VISIBLE_IN_THE_SELLER_DASHBOARD", $langId), 'CONF_VENDOR_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
 
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_the_order_starts_displaying_to_Sellers.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_BUYER_ORDER_STATUSES", $langId), 'CONF_BUYER_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_AN_ORDER_WILL_BE_VISIBLE_IN_THE_BUYER’S_ORDER_SECTION", $langId), 'CONF_BUYER_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_the_order_starts_displaying_to_Buyers.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_PROCESSING_ORDER_STATUS", $langId), 'CONF_PROCESSING_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_FOR_ORDER_PROCESSING_THAT_WILL_TRIGGER_STOCK_DEDUCTION_FROM_INVENTORY", $langId), 'CONF_PROCESSING_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_the_order_starts_stock_subtraction.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_COMPLETED_ORDER_STATUS", $langId), 'CONF_COMPLETED_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_THE_ORDER_WILL_BE_COMPLETED_AND_RELATED_TRANSACTIONS_WILL_BE_PROCESSED", $langId), 'CONF_COMPLETED_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_they_are_considered_completed_and_payment_released_to_Sellers.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_FEEDBACK_READY_ORDER_STATUS", $langId), 'CONF_REVIEW_READY_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_BUYERS_CAN_LEAVE_FEEDBACK_ON_THEIR_ORDERS", $langId), 'CONF_REVIEW_READY_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_they_are_allowed_to_review_the_orders.", $langId) . "</span>";
 
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_ALLOW_ORDER_CANCELLATION_BY_BUYERS", $langId), 'CONF_ALLOW_CANCELLATION_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_BUYERS_CAN_REQUEST_ORDER_CANCELLATION", $langId), 'CONF_ALLOW_CANCELLATION_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_they_are_allowed_to_place_cancellation_request_on_orders.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_ALLOW_ORDER_CANCELLATION_BY_BUYERS_ON_DIGITAL", $langId), 'CONF_DIGITAL_ALLOW_CANCELLATION_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_BUYERS_CAN_REQUEST_CANCELLATION_FOR_DIGITAL_ORDERS", $langId), 'CONF_DIGITAL_ALLOW_CANCELLATION_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_they_are_allowed_to_place_cancellation_request_on_orders.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_ALLOW_RETURN/Exchange", $langId), 'CONF_RETURN_EXCHANGE_READY_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_BUYERS_CAN_REQUEST_A_RETURN_OR_EXCHANGE", $langId), 'CONF_RETURN_EXCHANGE_READY_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_they_are_allowed_to_place_return/exchange_request_on_orders.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_ENABLE_DIGITAL_DOWNLOAD", $langId), 'CONF_ENABLE_DIGITAL_DOWNLOADS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_BUYERS_CAN_ACCESS_DOWNLOADABLE_PRODUCTS", $langId), 'CONF_ENABLE_DIGITAL_DOWNLOADS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_they_are_allowed_to_access_their_downloadable_Products.", $langId) . "</span>";
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_ORDER_STATUSES_TO_ALLOW_TO_ATTACH_MORE_FILES_WITH_ORDER_PRODUCT", $langId), 'CONF_ALLOW_FILES_TO_ADD_WITH_ORDER_STATUSES', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_SELLERS_OR_ADMIN_CAN_UPLOAD_ADDITIONAL_FILES_TO_THE_ORDERED_DIGITAL_PRODUCT", $langId), 'CONF_ALLOW_FILES_TO_ADD_WITH_ORDER_STATUSES', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
@@ -1046,7 +1052,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_ORDER_STATUSES_TO_CALCULATE_BADGE_COUNT_FOR_SELLER_ORDERS_IN_ADMIN_LEFT_NAVIGATION_PANEL", $langId) . "</span>"; */
 
-                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_PRODUCTS_ON_ORDER_STAGE(For_Seller_Inventory_Report)", $langId), 'CONF_PRODUCT_IS_ON_ORDER_STATUSES', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_AFTER_WHICH_THE_SELLER’S_INVENTORY_STOCK_REPORT_WILL_BE_GENERATED", $langId), 'CONF_PRODUCT_IS_ON_ORDER_STATUSES', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
