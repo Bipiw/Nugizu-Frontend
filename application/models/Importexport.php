@@ -55,6 +55,7 @@ class Importexport extends ImportexportCommon
     public const ACTION_SELLER_PRODUCTS = 3;
 
     private $actionType = self::ACTION_ALL_PRODUCTS;
+    private $settings = [];
 
     public static function getImportExportTypeArr($type, $langId, $sellerDashboard = false)
     {
@@ -339,7 +340,7 @@ class Importexport extends ImportexportCommon
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
                         $this->exportProductOptions($langId, $offset, $noOfRows, $minId, $maxId, $userId);
                         break;
-                        /*    
+                    /*    
                     case Importexport::PRODUCT_TAG:
                         $sheetName = Labels::getLabel('LBL_MARKETPLACE_PRODUCT_TAGS', $langId) . $sheetName;
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
@@ -374,7 +375,7 @@ class Importexport extends ImportexportCommon
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
                         $this->exportProductOptions($langId, $offset, $noOfRows, $minId, $maxId, $userId);
                         break;
-                        /*    
+                    /*    
                     case Importexport::PRODUCT_TAG:
                         $sheetName = Labels::getLabel('LBL_SELLER_PRODUCT_TAGS', $langId) . $sheetName;
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
@@ -594,7 +595,7 @@ class Importexport extends ImportexportCommon
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId, true);
                         $this->importProductOptions($csvFilePointer, $post, $langId, $userId);
                         break;
-                        /*    
+                    /*    
                     case Importexport::PRODUCT_TAG:
                         $sheetName = Labels::getLabel('LBL_PRODUCT_TAGS_ERROR', $langId);
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId, true);
@@ -1582,7 +1583,6 @@ class Importexport extends ImportexportCommon
         //$srch->joinTable(Countries::DB_TBL,'LEFT OUTER JOIN','c.country_id = tp.product_ship_country','c');
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(['tp.*', 'tp_l.*', 'ps.ps_from_country_id', 'ps.ps_free', 'user_id', 'credential_username', 'brand_id', 'brand_identifier', 'country_id', 'country_code', 'product_warranty', 'sppro.shippro_shipprofile_id']);
-
         switch ($this->actionType) {
             case self::ACTION_ADMIN_PRODUCTS:
                 $srch->addCondition('tp.product_seller_id', '=', 0);
@@ -3723,7 +3723,7 @@ class Importexport extends ImportexportCommon
                     }
 
                     if (in_array($columnKey, array('selprod_deleted'))) {
-                        if($colValue == applicationConstants::YES) {
+                        if ($colValue == applicationConstants::YES) {
                             $selprodObj = new SellerProduct($selprodId);
                             if (!$selprodObj->deleteSellerProduct($selprodId)) {
                                 $inavlid = true;
@@ -3839,7 +3839,7 @@ class Importexport extends ImportexportCommon
                     }
                 } else {
                     $productOptions = Product::getProductOptions($productId, $langId, true);
-                    if(empty($productOptions)){
+                    if (empty($productOptions)) {
                         $selProdGenArr['selprod_code'] = $productId . '_';
                     } else {
                         $availableOptionsCount = 1;
@@ -3851,10 +3851,9 @@ class Importexport extends ImportexportCommon
                         $srch->doNotCalculateRecords();
                         $srch->addMultipleFields(['selprod_id', 'IFNULL(selprod_title, IFNULL(product_name, product_identifier)) as selprod_title']);
                         $arrListing = FatApp::getDb()->fetchAll($srch->getResultSet());
-                        if(count($arrListing) >= $availableOptionsCount) {
+                        if (count($arrListing) >= $availableOptionsCount) {
                             continue;
                         }
-
                     }
                     if ($sellerId) {
                         unset($selProdGenArr['selprod_id']);
@@ -3908,7 +3907,7 @@ class Importexport extends ImportexportCommon
                             $sellerProdObj = new SellerProduct($selprodId);
                             $sellerProdObj->rewriteUrlProduct($urlKeyword);
                             $sellerProdObj->rewriteUrlReviews($urlKeyword);
-                            $sellerProdObj->rewriteUrlMoreSellers($urlKeyword);                            
+                            $sellerProdObj->rewriteUrlMoreSellers($urlKeyword);
                         }
                     }
                     /* ]*/
@@ -5750,8 +5749,8 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
-                if(!$countryArr['country_active']){
-                    if(!Shop::updateShopsDisplayStatus(countryId: $countryId)){
+                if (!$countryArr['country_active']) {
+                    if (!Shop::updateShopsDisplayStatus(countryId: $countryId)) {
                         $errInSheet = true;
                         $err = array($rowIndex, 'NA', $this->db->getError());
                         CommonHelper::writeToCSVFile(Labels::getLabel('LBL_UNABLE_TO_UPDATE_DISPLAY_STATUS_OF_SHOP', $langId), $err);
@@ -5926,13 +5925,13 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
-                if(!$statesArr['state_active']) {
-                    if(!Shop::updateShopsDisplayStatus(stateId: $stateId)){
+                if (!$statesArr['state_active']) {
+                    if (!Shop::updateShopsDisplayStatus(stateId: $stateId)) {
                         $errInSheet = true;
                         CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, 0, Labels::getLabel('LBL_UNABLE_TO_UPDATE_DISPLAY_STATUS_OF_SHOP', $langId)));
                     }
                 }
-                
+
                 if ($stateId) {
                     /* Lang Data [*/
                     $langData = array(

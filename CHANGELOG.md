@@ -19,6 +19,8 @@
     - Task-133671- Sellers addon subscription packages.
     - Task-133155- Custom Field management.
 
+## Known issue:
+    - Import/Export with custom fields for categories and products.
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
