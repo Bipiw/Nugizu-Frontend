@@ -1098,6 +1098,7 @@ class ProductCategoriesController extends ListingBaseController
             'attr_prodcat_id' => $prodCatId,
             'attr_identifier' => $post['attr_name'][$this->siteLangId],
             'attr_type' => $post['attr_type'],
+            'attr_options_identifier'=> $post['attr_options'][$this->siteLangId],
             'attr_fld_name' => $attrFldName,
             'attr_display_in_filter' => isset($post['attr_display_in_filter']) ? $post['attr_display_in_filter'] : 0,
             'attr_display_in_listing' => isset($post['attr_display_in_listing']) ? $post['attr_display_in_listing'] : 0,
@@ -1305,12 +1306,12 @@ class ProductCategoriesController extends ListingBaseController
         
         $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', Language::getDropDownList(CommonHelper::getDefaultFormLangId()), $langId, array(), '');
 
-        $frm->addTextBox(Labels::getLabel('LBL_Field_Name', $this->siteLangId), 'attr_name[' . $langId . ']');
-        $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $langId . ']');
+        $frm->addRequiredField(Labels::getLabel('LBL_Field_Name', $this->siteLangId), 'attr_name[' . $langId . ']');
+        $fld = $frm->addRequiredField(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $langId . ']');
         $fld->htmlAfterField = "<span class='form-text text-muted'>".Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId)."</span>";
 
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $langId . ']');
-        $frm->addTextBox(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $langId . ']');
+        $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $langId . ']');
         return $frm;
     }
 
