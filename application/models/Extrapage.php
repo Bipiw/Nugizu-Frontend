@@ -47,6 +47,7 @@ class Extrapage extends MyAppModel
     public const SELLER_BADGES_INSTRUCTIONS = 47;
     public const SELLER_RIBBONS_INSTRUCTIONS = 48;
     public const ADDON_PKG_PAGE_BLOCK = 49;
+    public const CUSTOM_FIELDS_INSTRUCTIONS = 50;
 
     public const CONTENT_PAGES = 0;
     public const CONTENT_IMPORT_INSTRUCTION = 1;

@@ -23,6 +23,7 @@ class Importexport extends ImportexportCommon
     public const TYPE_SELLER_PRODUCTS = 15;
     public const TYPE_ORDER_PRODUCTS = 16;
     public const TYPE_ZONES = 17;
+    public const TYPE_CUSTOM_FIELDS = 18;
 
     public const MAX_LIMIT = 1000;
 
@@ -68,6 +69,9 @@ class Importexport extends ImportexportCommon
         switch (strtoupper($type)) {
             case 'EXPORT':
                 $arr[static::TYPE_CATEGORIES] = Labels::getLabel('NAV_CATEGORIES', $langId);
+                if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+                    $arr[static::TYPE_CUSTOM_FIELDS] = Labels::getLabel('NAV_CUSTOM_FIELDS', $langId);
+                }
                 if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
                     $arr[static::TYPE_PRODUCTS] = Labels::getLabel('NAV_MASTER_PRODUCTS', $langId);
                 }
@@ -101,6 +105,9 @@ class Importexport extends ImportexportCommon
                 // $arr[static::TYPE_INVENTORY_UPDATE] = Labels::getLabel('NAV_INVENTORY_UPDATE', $langId);
                 if (!$sellerDashboard) {
                     $arr[static::TYPE_CATEGORIES] = Labels::getLabel('NAV_CATEGORIES', $langId);
+                    if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+                        $arr[static::TYPE_CUSTOM_FIELDS] = Labels::getLabel('NAV_CUSTOM_FIELDS', $langId);
+                    }
                     $arr[static::TYPE_BRANDS] = Labels::getLabel('NAV_BRANDS', $langId);
                     if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
                         $arr[static::TYPE_OPTIONS] = Labels::getLabel('NAV_OPTIONS', $langId);
@@ -133,6 +140,9 @@ class Importexport extends ImportexportCommon
         switch (strtoupper($type)) {
             case 'EXPORT':
                 $arr[static::TYPE_CATEGORIES] = Labels::getLabel('MSG_EXPORT_PRODUCT_CATEGORIES_DATA_THROUGH_CSV_FILE', $langId);
+                if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+                    $arr[static::TYPE_CUSTOM_FIELDS] = Labels::getLabel('MSG_EXPORT_CATEGORIES_ADDITIONAL_FIELDS_THROUGH_CSV_FILE', $langId);
+                }
                 $arr[static::TYPE_PRODUCTS] = Labels::getLabel('MSG_EXPORT_MARKETPLACE_PRODUCTS_DATA_THROUGH_CSV_FILE', $langId);
                 $arr[static::TYPE_SELLER_PRODUCTS] = Labels::getLabel('MSG_EXPORT_SELLER_PRODUCTS_DATA_THROUGH_CSV_FILE', $langId);
                 $arr[static::TYPE_INVENTORIES] = Labels::getLabel('MSG_EXPORT_PRODUCT_INVENTORIES_DATA_THROUGH_CSV_FILE', $langId);
@@ -163,6 +173,9 @@ class Importexport extends ImportexportCommon
                 // $arr[static::TYPE_INVENTORY_UPDATE] = Labels::getLabel('NAV_INVENTORY_UPDATE', $langId);
                 if (!$sellerDashboard) {
                     $arr[static::TYPE_CATEGORIES] = Labels::getLabel('MSG_IMPORT_CATEGORIES_THROUGH_CSV_FILE', $langId);
+                    if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+                        $arr[static::TYPE_CUSTOM_FIELDS] = Labels::getLabel('MSG_IMPORT_CATEGORIES_ADDITIONAL_FIELDS_THROUGH_CSV_FILE', $langId);
+                    }
                     $arr[static::TYPE_BRANDS] = Labels::getLabel('MSG_IMPORT_BRAND_THROUGH_CSV_FILE', $langId);
                     if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
                         $arr[static::TYPE_OPTIONS] = Labels::getLabel('MSG_IMPORT_PRODUCT_OPTIONS_THROUGH_CSV_FILE', $langId);
@@ -326,6 +339,11 @@ class Importexport extends ImportexportCommon
                 $sheetName = Labels::getLabel('LBL_CATEGORY', $langId) . $sheetName;
                 $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
                 $this->exportCategories($langId, $userId);
+                break;
+            case Importexport::TYPE_CUSTOM_FIELDS:
+                $sheetName = Labels::getLabel('LBL_CUSTOM_FIELDS', $langId) . $sheetName;
+                $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
+                $this->exportCustomFields($langId, $userId);
                 break;
             case Importexport::TYPE_PRODUCTS:
                 $this->actionType = self::ACTION_ADMIN_PRODUCTS;
@@ -580,6 +598,11 @@ class Importexport extends ImportexportCommon
                 $this->importCategories($csvFilePointer, $post, $langId, $userId);
                 Product::updateMinPrices();
                 break;
+            case Importexport::TYPE_CUSTOM_FIELDS:
+                $sheetName = Labels::getLabel('LBL_CUSTOM_FIELDS_ERROR', $langId);
+                $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId, true);
+                $this->importCustomFields($csvFilePointer, $post, $langId);
+                break;
             case Importexport::TYPE_PRODUCTS:
             case Importexport::TYPE_SELLER_PRODUCTS:
                 $this->actionType = ($type == self::TYPE_PRODUCTS) ? self::ACTION_ADMIN_PRODUCTS : self::ACTION_SELLER_PRODUCTS;
@@ -796,6 +819,46 @@ class Importexport extends ImportexportCommon
         CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
     }
 
+    public function exportCustomFields($langId)
+    {
+        $fldTypes = AttrGroupAttribute::getAllAttributeTypeArr($langId);
+
+        /* Sheet Heading Row [ */
+        $headingsArr = $this->getCustomFieldsColoumArr($langId);
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, $headingsArr, false, '', true);
+        /* ] */
+
+        $srch = AttrGroupAttribute::getSearchObject();
+        $srch->joinTable(ProductCategory::DB_TBL, 'LEFT JOIN', 'attr_prodcat_id = ' . ProductCategory::DB_TBL_PREFIX . 'id');
+        $srch->joinTable(ProductCategory::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'catLang.prodcatlang_prodcat_id = ' . ProductCategory::DB_TBL_PREFIX . 'id AND prodcatlang_lang_id = ' . $langId, 'catLang');
+        $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT JOIN', 'lang.attrlang_attr_id = ' . AttrGroupAttribute::DB_TBL_PREFIX . 'id AND attrlang_lang_id = ' . $langId, 'lang');
+        $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT JOIN', 'attr_attrgrp_id = ' . AttributeGroup::DB_TBL_PREFIX . 'id');
+        $srch->joinTable(AttributeGroup::DB_TBL . '_lang', 'LEFT JOIN', AttributeGroup::DB_TBL_PREFIX . 'id= attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
+        $srch->addMultipleFields(array('attrgrp.*', 'attrgrp_name', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_postfix', 'attr_prefix', 'attrgrp_identifier', 'attr_options', 'prodcat_identifier', 'attr_identifier'));
+        $rs = $srch->getResultSet();
+        while ($row = $this->db->fetch($rs)) {
+            $sheetData = array();
+            foreach ($headingsArr as $columnKey => $heading) {
+                $colValue = array_key_exists($columnKey, $row) ? $row[$columnKey] : '';
+                if ($columnKey == 'attr_type') {
+                    $colValue = (isset($fldTypes[$row['attr_type']])) ? $fldTypes[$row['attr_type']] : '';
+                }
+                if ($columnKey == 'attr_display_in_filter') {
+                    if (!$this->settings['CONF_USE_O_OR_1']) {
+                        $colValue = (FatUtility::int($colValue) == 1) ? 'YES' : 'NO';
+                    }
+                }
+                if ($columnKey == 'attr_active') {
+                    if (!$this->settings['CONF_USE_O_OR_1']) {
+                        $colValue = (FatUtility::int($colValue) == 1) ? 'YES' : 'NO';
+                    }
+                }
+                $sheetData[] = $colValue;
+            }
+            CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
+        }
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
+    }
     public function exportCategoryMedia($langId)
     {
         $srch = ProductCategory::getSearchObject(false, false, false);
@@ -1021,6 +1084,264 @@ class Importexport extends ImportexportCommon
         FatUtility::dieJsonSuccess($success);
     }
 
+    public function importCustomFields($csvFilePointer, $post, int $langId)
+    {
+        $rowIndex = 1;
+        $categoryIdentifierArr = array();
+        $attrGrpArr = $this->getAllAttrGrpArr();
+        $coloumArr = $this->getCustomFieldsColoumArr($langId);
+
+        $this->validateCSVHeaders($csvFilePointer, $coloumArr, $langId);
+        $fldTypes = AttrGroupAttribute::getAllAttributeTypeArr($langId);
+        $errInSheet = false;
+        while (($row = $this->getFileRow($csvFilePointer)) !== false) {
+            $rowIndex++;
+            $customFldsArr = $customFldsLangArr = $groupLangData = array();
+            $errorInRow = false;
+            $attrGrpId = 0;
+            foreach ($coloumArr as $columnKey => $columnTitle) {
+                $colIndex = $this->headingIndexArr[$columnTitle];
+                $colValue = $this->getCell($row, $colIndex, '');
+                $invalid = false;
+                $errMsg = AttrGroupAttribute::validateFields($columnKey, $columnTitle, $colValue, $langId);
+                if (false !== $errMsg) {
+                    $errorInRow = true;
+                    $err = array($rowIndex, ($colIndex + 1), $errMsg);
+                    CommonHelper::writeToCSVFile($this->CSVfileObj, $err);
+                } else {
+                    switch ($columnKey) {
+                        case 'attr_id':
+                            if (!$this->isDefaultSheetData($langId)) {
+                                $attrId = FatUtility::int($colValue);
+                                $attrData = AttrGroupAttribute::getAttributesById($attrId, array('attr_fld_name', 'attr_identifier', 'attr_type', 'attr_attrgrp_id'));
+                                if (empty($attrData)) {
+                                    $errorInRow = true;
+                                    $errMsg = Labels::getLabel("MSG_Invalid_Field", $langId);
+                                    CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                                }
+                            }
+                            break;
+                        case 'attr_prodcat_id':
+                            $productCatId = FatUtility::int($colValue);
+                            if (!array_key_exists($productCatId, $categoryIdentifierArr)) {
+                                $res = $this->array_change_key_case_unicode($this->getAllCategoryIdentifiers(true, $productCatId), CASE_LOWER);
+                                if (!$res) {
+                                    continue 2;
+                                } else {
+                                    $categoryIdentifierArr = $categoryIdentifierArr + $res;
+                                }
+                            }
+
+                            $colValue = isset($categoryIdentifierArr[$productCatId]) ? $categoryIdentifierArr[$productCatId] : 0;
+                            break;
+                        case 'prodcat_identifier':
+                            $columnKey = 'attr_prodcat_id';
+                            $colValue = mb_strtolower($colValue);
+                            if (!array_key_exists($colValue, $categoryIdentifierArr)) {
+                                $res = $this->array_change_key_case_unicode($this->getAllCategoryIdentifiers(false, $colValue), CASE_LOWER);
+                                if (!$res) {
+                                    continue 2;
+                                } else {
+                                    $categoryIdentifierArr = $categoryIdentifierArr + $res;
+                                }
+                            }
+
+                            $colValue = isset($categoryIdentifierArr[$colValue]) ? $categoryIdentifierArr[$colValue] : 0;
+                            break;
+                        case 'attrgrp_identifier':
+                            $attrName = trim($colValue);
+                            $colValue = strtolower($colValue);
+                            if ($colValue != '') {
+                                if (array_key_exists($colValue, $attrGrpArr)) {
+                                    $attrGrpId = $attrGrpArr[$colValue];
+                                } else {
+                                    $attrGrpObj = new AttributeGroup();
+                                    if (!$attrGrpObj->setup(array($langId => $colValue), $langId)) {
+                                        $errorInRow = true;
+                                        $errMsg = Labels::getLabel("MSG_Insert_group_for_default_language_first", $langId);
+                                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                                    } else {
+                                        $attrGrpId = $attrGrpObj->getMainTableRecordId();
+                                        $attrGrpObj = new AttributeGroup($attrGrpId);
+                                        $attrGrpObj->setupLangData(array($langId => $attrName));
+                                        $attrGrpArr[$colValue] = $attrGrpId;
+                                    }
+                                }
+                                $colValue = $attrGrpId;
+                                $columnKey = 'attr_attrgrp_id';
+                            }
+                            break;
+                        case 'attrgrp_name':
+                            $groupLangData[$langId] = $colValue;
+                            break;
+                        case 'attr_display_in_filter':
+                            if ($this->settings['CONF_USE_O_OR_1']) {
+                                $colValue = (FatUtility::int($colValue) == 1) ? applicationConstants::YES : applicationConstants::NO;
+                            } else {
+                                $colValue = (strtoupper($colValue) == 'YES') ? applicationConstants::YES : applicationConstants::NO;
+                            }
+                            break;
+                        case 'attr_active':
+                            if ($this->settings['CONF_USE_O_OR_1']) {
+                                $colValue = (FatUtility::int($colValue) == 1) ? applicationConstants::YES : applicationConstants::NO;
+                            } else {
+                                $colValue = (strtoupper($colValue) == 'YES') ? applicationConstants::YES : applicationConstants::NO;
+                            }
+                            break;
+                        case 'attr_postfix':
+                            $customFldsLangArr[$columnKey] = $colValue;
+                            break;
+                        case 'attr_type':
+                            $colValue = array_search($colValue, $fldTypes);
+                            if (empty($colValue)) {
+                                $invalid = true;
+                            }
+                            break;
+                        case 'attr_name':
+                            $customFldsLangArr['attr_name'] = $colValue;
+                            if ($this->isDefaultSheetData($langId)) {
+                                $customFldsArr['attr_identifier'] = $colValue;
+                            }
+                            break;
+                        case 'attr_options':
+                            $customFldsLangArr['attr_options'] = $colValue;
+                            break;
+                    }
+                    if (true === $invalid) {
+                        $errorInRow = true;
+                        $errMsg = str_replace('{column-name}', $columnTitle, Labels::getLabel("MSG_Invalid_{column-name}.", $langId));
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                    } else {
+                        $customFldsArr[$columnKey] = $colValue;
+                        /* unset($customFldsArr['attr_identifier']); */
+                    }
+                }
+            }
+
+            if (false === $errorInRow && count($customFldsArr)) {
+                $attrId = intval($customFldsArr['attr_id']);
+                $flagToDeletOldEntry = 0;
+                $attrData = [];
+                $recheckFldName = false;
+                if ($attrId > 0) {
+                    $attrData = AttrGroupAttribute::getAttributesById($attrId, array('attr_id', 'attr_fld_name', 'attr_identifier', 'attr_type', 'attr_attrgrp_id'));
+                    if ($this->isDefaultSheetData($langId)) {
+                        if (!empty($attrData) && $attrData['attr_type'] != $customFldsArr['attr_type']) {
+                            $errorInRow = true;
+                            $errMsg = Labels::getLabel("MSG_You_Can_not_Change_Attribute_Type", $langId);
+                            CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                            continue;
+                        }
+                        $attrId = (!empty($attrData)) ? $attrData['attr_id'] : 0;
+                        $attrFldName = (!empty($attrData)) ? $attrData['attr_fld_name'] : "";
+                        if (!empty($attrData) && (($attrData['attr_attrgrp_id'] != $attrGrpId) || ((isset($attrData['attr_prodcat_id']) && $attrData['attr_prodcat_id']) != $customFldsArr['attr_prodcat_id']))) {
+                            $recheckFldName = true;
+                        }
+                    } else {
+                        if (empty($attrData)) {
+                            $errorInRow = true;
+                            $errMsg = Labels::getLabel("MSG_Invalid_Filed", $langId);
+                            CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                            continue;
+                        }
+                        if ($attrData['attr_attrgrp_id'] > 0 && !empty($groupLangData)) {
+                            $attrGrpObj = new AttributeGroup($attrData['attr_attrgrp_id']);
+                            $attrGrpObj->setupLangData($groupLangData);
+                        }
+                    }
+                }
+
+                if ((0 == $attrId || $recheckFldName) && $this->isDefaultSheetData($langId)) {
+                    $numAttributes = AttrGroupAttribute::getNumericTypeArr($langId);
+                    $attrGrpObj = new AttributeGroup($attrGrpId);
+                    $lastNumAndTxtAttr = $attrGrpObj->getLastNumAndTxtAttr($customFldsArr['attr_prodcat_id']);
+                    $nextNumAttr = intval($lastNumAndTxtAttr['num_attributes']) + 1;
+                    $nextTextAttr = intval($lastNumAndTxtAttr['text_attributes']) + 1;
+                    if ($customFldsArr['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
+                        if ($nextTextAttr > 30) {
+                            $errInSheet = true;
+                            $errMsg = Labels::getLabel('MSG_Text_Field_Limit_Error', $langId);
+                            $colIndex = isset($this->headingIndexArr[$coloumArr['attr_type']]) ? $this->headingIndexArr[$coloumArr['attr_type']] : $colIndex;
+
+                            CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                            continue;
+                        }
+                        $attrFldName = 'prodtxtattr_text_' . $nextTextAttr;
+                        $flagToDeletOldEntry = 1;
+                    } else {
+                        if ($nextNumAttr > 30) {
+                            $errInSheet = true;
+                            $errMsg = Labels::getLabel('MSG_Numeric_Field_Limit_Error', $langId);
+                            $colIndex = isset($this->headingIndexArr[$coloumArr['attr_type']]) ? $this->headingIndexArr[$coloumArr['attr_type']] : $colIndex;
+                            CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                            continue;
+                        }
+                        $attrFldName = 'prodnumattr_num_' . $nextNumAttr;
+                        $flagToDeletOldEntry = 1;
+                    }
+                }
+                if ($flagToDeletOldEntry == 1 && $attrId > 0) {
+                    $attrGrpAttrObj = new AttrGroupAttribute($attrId);
+                    if (!$attrGrpAttrObj->resetLangData()) {
+                        $errInSheet = true;
+                        $errMsg = Labels::getLabel("MSG_issue_to_save_group_language_data", $langId);
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                        continue;
+                    }
+                }
+
+                $langData = array(
+                    'attrlang_attr_id' => $attrId,
+                    'attrlang_lang_id' => $langId,
+                    'attr_name' => $customFldsArr['attr_name'],
+                    'attr_prefix' => '',
+                    'attr_postfix' => $customFldsArr['attr_postfix'],
+                    'attr_options' => $customFldsArr['attr_options'],
+                );
+
+                if ($this->isDefaultSheetData($langId)) {                   
+                    $customFldsArr['attr_fld_name'] = $attrFldName;
+                    $customFldsArr['attr_active'] = applicationConstants::YES;
+                    $customFldsArr['attr_options_identifier'] = $customFldsArr['attr_options'];                  
+                    unset($customFldsArr['attr_postfix']);
+                    unset($customFldsArr['attr_options']);
+                    unset($customFldsArr['attr_name']);
+                    unset($customFldsArr['attr_id']);
+
+                    $record = new AttrGroupAttribute($attrId);
+                    $record->assignValues($customFldsArr);
+                    if (!$record->save()) {
+                        //FatUtility::dieWithError($record->getError(). " - rowIndex". $rowIndex);
+                        $errInSheet = true;
+                        $errMsg = $record->getError();
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                        continue;
+                    }
+                    $attrId = $record->getMainTableRecordId();
+                    $langData['attrlang_attr_id'] = $attrId;
+                }
+
+                $attrGrpAttrObj = new AttrGroupAttribute($attrId);
+                if (!$attrGrpAttrObj->updateLangData($langId, $langData)) {
+                    Message::addErrorMessage($attrGrpAttrObj->getError());
+                    FatUtility::dieJsonError(Message::getHtml());
+                }
+            } else {
+                $errInSheet = true;
+            }
+        }
+        // Close File
+        CommonHelper::writeToCSVFile($this->CSVfileObj, array(), true);
+        if (CommonHelper::checkCSVFile($this->CSVfileName)) {
+            $success['CSVfileUrl'] = UrlHelper::generateFullUrl('custom', 'downloadLogFile', array($this->CSVfileName), CONF_WEBROOT_FRONTEND);
+        }
+        if ($errInSheet) {
+            $success['msg'] = Labels::getLabel('LBL_Error!_Please_check_error_log_sheet.', $langId);
+            FatUtility::dieJsonError($success);
+        }
+        $success['msg'] = Labels::getLabel('LBL_data_imported/updated_Successfully.', $langId);
+        FatUtility::dieJsonSuccess($success);
+    }
     public function importCategoryMedia($csvFilePointer, $post, $langId)
     {
         $rowIndex = 1;

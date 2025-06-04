@@ -238,6 +238,38 @@ class ImportexportCommon extends FatModel
         return $arr;
     }
 
+    public function getCustomFieldsColoumArr(int $langId): array
+    {
+        $arr = [
+            'attr_id' => Labels::getLabel('LBL_CUSTOM_FIELD_ID', $langId),
+            'attrgrp_identifier' => Labels::getLabel('LBL_FIELD_GROUP_IDENTIFIER', $langId),
+            'attrgrp_name' => Labels::getLabel('LBL_FIELD_GROUP_NAME', $langId),
+            'attr_identifier' => Labels::getLabel('LBL_FIELD_IDENTIFIER', $langId),
+            'attr_name' => Labels::getLabel('LBL_FIELD_NAME', $langId),
+            'attr_type' => Labels::getLabel('LBL_FIELD_TYPE', $langId),
+            'attr_prefix' => Labels::getLabel('LBL_PREFIX', $langId),
+            'attr_postfix' => Labels::getLabel('LBL_POSTFIX', $langId),
+            'attr_options' => Labels::getLabel('LBL_ATTRIBUTE_OPTIONS', $langId),
+        ];
+        if ($this->isDefaultSheetData($langId)) {
+            unset($arr['attr_identifier']);
+            unset($arr['attrgrp_name']);
+            $arr['attr_display_in_filter'] = Labels::getLabel('LBL_DISPLAY_IN_FILTER', $langId);
+            if ($this->settings['CONF_USE_CATEGORY_ID']) {
+                $arr['attr_prodcat_id'] = Labels::getLabel('LBL_CATEGORY_ID', $langId);
+            } else {
+                $arr['prodcat_identifier'] = Labels::getLabel('LBL_CATEGORY_IDENTIFIER', $langId);
+            }
+
+            $arr['attr_active'] = Labels::getLabel('LBL_Active', $langId);
+        } else {
+            unset($arr['attrgrp_identifier']);
+            unset($arr['attr_type']);
+        }
+
+        return $arr;
+    }
+
     public function getCategoryMediaColoumArr($langId)
     {
         $arr = array();
@@ -1468,6 +1500,16 @@ class ImportexportCommon extends FatModel
                 $srch->doNotLimitRecords();
             }
         }
+        $rs = $srch->getResultSet();
+        return $this->db->fetchAllAssoc($rs);
+    }
+
+    public function getAllAttrGrpArr(): array
+    {
+        $srch = AttributeGroup::getSearchObject();
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addMultipleFields(array('lower(attrgrp_identifier) as attrgrp_identifier', 'attrgrp_id'));
         $rs = $srch->getResultSet();
         return $this->db->fetchAllAssoc($rs);
     }

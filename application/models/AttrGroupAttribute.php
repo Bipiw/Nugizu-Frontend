@@ -30,9 +30,9 @@ class AttrGroupAttribute extends MyAppModel
             trigger_error(Labels::getLabel('ERR_LANGUAGE_ID_NOT_SPECIFIED.', $langId), E_USER_ERROR);
         }
         return array(
-        static::ATTRTYPE_NUMBER => Labels::getLabel('LBL_NUMBER', $langId),
-        static::ATTRTYPE_DECIMAL => Labels::getLabel('LBL_DECIMAL', $langId),
-        static::ATTRTYPE_SELECT_BOX => Labels::getLabel('LBL_(DROP_DOWN)_SELECT_BOX', $langId),
+            static::ATTRTYPE_NUMBER => Labels::getLabel('LBL_NUMBER', $langId),
+            static::ATTRTYPE_DECIMAL => Labels::getLabel('LBL_DECIMAL', $langId),
+            static::ATTRTYPE_SELECT_BOX => Labels::getLabel('LBL_(DROP_DOWN)_SELECT_BOX', $langId),
         );
     }
 
@@ -43,7 +43,7 @@ class AttrGroupAttribute extends MyAppModel
             trigger_error(Labels::getLabel('ERR_LANGUAGE_ID_NOT_SPECIFIED.', $langId), E_USER_ERROR);
         }
         return array(
-        static::ATTRTYPE_TEXT => Labels::getLabel('LBL_TEXT', $langId),
+            static::ATTRTYPE_TEXT => Labels::getLabel('LBL_TEXT', $langId),
         );
     }
 
@@ -71,9 +71,9 @@ class AttrGroupAttribute extends MyAppModel
         foreach ($data as $key => $val) {
             $record->assignValues($val);
             $on_duplicate_update_vals = array(
-            'attr_identifier' => $val['attr_identifier'],
-            'attr_type' => $val['attr_type'],
-            'attr_fld_name' => $val['attr_fld_name']
+                'attr_identifier' => $val['attr_identifier'],
+                'attr_type' => $val['attr_type'],
+                'attr_fld_name' => $val['attr_fld_name']
             );
             if (!$record->addNew(array(), $on_duplicate_update_vals)) {
                 $this->error = $record->getError();
@@ -85,7 +85,7 @@ class AttrGroupAttribute extends MyAppModel
         $data_to_be_delete_arr = array_diff($existed_checkboxes, $selected_posted_checboxes);
         if (count($data_to_be_delete_arr)) {
             foreach ($data_to_be_delete_arr as $val) {
-                $this->db->deleteRecords(self::DB_TBL, array( 'smt' => self::DB_TBL_PREFIX . 'attrgrp_id=? and attr_fld_name = ?', 'vals' => array($attrgrp_id, $val )));
+                $this->db->deleteRecords(self::DB_TBL, array('smt' => self::DB_TBL_PREFIX . 'attrgrp_id=? and attr_fld_name = ?', 'vals' => array($attrgrp_id, $val)));
             }
         }
         return true;
@@ -139,13 +139,13 @@ class AttrGroupAttribute extends MyAppModel
 
     public static function getAllAttributeTypeArr(int $langId): array
     {
-        return SELF::getNumericTypeArr($langId) + SELF::getTextualTypeArr($langId);
+        return self::getNumericTypeArr($langId) + self::getTextualTypeArr($langId);
     }
 
     public function getDetail(): array
     {
         $srch = self::getSearchObject();
-        $srch->addMultipleFields(array('attr_id', 'attr_name', 'attr_attrgrp_id', 'attr_prodcat_id', 'attr_type', 'attrgrp_name', 'attr_postfix', 'attrlang_lang_id', 'attr_options', 'attr_display_in_filter', 'attr_display_in_listing'));
+        $srch->addMultipleFields(array('attr_id', 'attr_name', 'attr_attrgrp_id', 'attr_prodcat_id', 'attr_type', 'attrgrp_name', 'attr_postfix', 'attrlang_lang_id', 'attr_options', 'attr_display_in_filter'));
         $srch->joinTable(static::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'attrgrp.attr_attrgrp_id = attrgrp_id');
         $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = attrlang_lang_id');
@@ -160,5 +160,45 @@ class AttrGroupAttribute extends MyAppModel
             return false;
         }
         return true;
+    }
+
+    public static function requiredFields()
+    {
+        return array(
+            ImportexportCommon::VALIDATE_POSITIVE_INT => array(
+                'attr_id',
+            ),
+            ImportexportCommon::VALIDATE_POSITIVE_INT => array(
+                /* 'attr_attrgrp_id', */
+                'attr_prodcat_id',
+            ),
+            ImportexportCommon::VALIDATE_NOT_NULL => array(
+                'attr_identifier',
+                'attr_type',
+                'prodcat_identifier',
+            ),
+        );
+    }
+
+    public static function validateFields($columnIndex, $columnTitle, $columnValue, $langId)
+    {
+        $requiredFields = static::requiredFields();
+        return ImportexportCommon::validateFields($requiredFields, $columnIndex, $columnTitle, $columnValue, $langId);
+    }
+
+    public static function validateProductCustomFieldsColumns(string $columnIndex, string $columnTitle, string $columnValue, int $langId)
+    {
+        $requiredFields = static::requiredProductCustomFieldColumns();
+        return ImportexportCommon::validateFields($requiredFields, $columnIndex, $columnTitle, $columnValue, $langId);
+    }
+
+    public static function requiredProductCustomFieldColumns(): array
+    {
+        return array(
+            ImportexportCommon::VALIDATE_POSITIVE_INT => array(
+                'product_id',
+                'attr_id',
+            )
+        );
     }
 }

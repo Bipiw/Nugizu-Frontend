@@ -1100,8 +1100,7 @@ class ProductCategoriesController extends ListingBaseController
             'attr_type' => $post['attr_type'],
             'attr_options_identifier'=> $post['attr_options'][$this->siteLangId],
             'attr_fld_name' => $attrFldName,
-            'attr_display_in_filter' => isset($post['attr_display_in_filter']) ? $post['attr_display_in_filter'] : 0,
-            'attr_display_in_listing' => isset($post['attr_display_in_listing']) ? $post['attr_display_in_listing'] : 0,
+            'attr_display_in_filter' => isset($post['attr_display_in_filter']) ? $post['attr_display_in_filter'] : 0,            
         );
 
         $record = new AttrGroupAttribute($attrId);
@@ -1282,9 +1281,7 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $this->siteLangId . ']');
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $this->siteLangId . ']');
         $frm->addSelectBox(Labels::getLabel('LBL_Display_in_filter', $this->siteLangId), 'attr_display_in_filter', $yesNoArr);
-		
-		//$frm->addSelectBox(Labels::getLabel('LBL_Display_with_Product_Listing', $this->siteLangId), 'attr_display_in_listing', $yesNoArr);
-
+				
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && 1 < count($languageArr)) {

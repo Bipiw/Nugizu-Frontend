@@ -40,6 +40,7 @@ class ImportExportController extends ListingBaseController
 
         switch ($actionType) {
             case Importexport::TYPE_CATEGORIES:
+            case Importexport::TYPE_CUSTOM_FIELDS:
                 $this->objPrivilege->canViewProductCategories();
                 break;
             case Importexport::TYPE_PRODUCTS:
@@ -134,6 +135,7 @@ class ImportExportController extends ListingBaseController
 
         switch ($actionType) {
             case Importexport::TYPE_CATEGORIES:
+            case Importexport::TYPE_CUSTOM_FIELDS:
                 $this->objPrivilege->canEditProductCategories();
                 break;
             case Importexport::TYPE_BRANDS:
@@ -277,6 +279,11 @@ class ImportExportController extends ListingBaseController
                 $this->objPrivilege->canEditProductCategories();
                 $formTitle = Labels::getLabel('LBL_IMPORT_CATEGORIES', $langId);
                 break;
+            case Importexport::TYPE_CUSTOM_FIELDS:
+                $this->objPrivilege->canEditProductCategories();
+                $displayMediaTab = false;
+                $formTitle = Labels::getLabel('LBL_IMPORT_CUSTOM_FIELDS', $langId);
+                break;
             case Importexport::TYPE_BRANDS:
                 $this->objPrivilege->canEditBrands();
                 $formTitle = Labels::getLabel('LBL_IMPORT_BRANDS', $langId);
@@ -392,6 +399,11 @@ class ImportExportController extends ListingBaseController
                 $displayMediaTab = true;
                 $pageData = $obj->getContentByPageType(Extrapage::ADMIN_PRODUCTS_CATEGORIES_INSTRUCTIONS, $langId);
                 break;
+            case Importexport::TYPE_CUSTOM_FIELDS:
+                $this->objPrivilege->canEditProductCategories();
+                $displayMediaTab = false;
+                $pageData = $obj->getContentByPageType(Extrapage::CUSTOM_FIELDS_INSTRUCTIONS, $langId);
+                break;
             case Importexport::TYPE_BRANDS:
                 $this->objPrivilege->canEditBrands();
                 $displayMediaTab = true;
@@ -458,6 +470,11 @@ class ImportExportController extends ListingBaseController
                 $formTitle = Labels::getLabel('LBL_EXPORT_CATEGORIES', $this->siteLangId);
                 $this->objPrivilege->canViewProductCategories();
                 $displayMediaTab = true;
+                break;
+            case Importexport::TYPE_CUSTOM_FIELDS:
+                $formTitle = Labels::getLabel('LBL_EXPORT_CUSTOM_FIELDS', $this->siteLangId);
+                $this->objPrivilege->canViewProductCategories();
+                $displayMediaTab = false;
                 break;
             case Importexport::TYPE_BRANDS:
                 $formTitle = Labels::getLabel('LBL_EXPORT_BRANDS', $this->siteLangId);
@@ -738,7 +755,7 @@ class ImportExportController extends ListingBaseController
     {
         $options = Importexport::getImportExportTypeArr('import', $this->siteLangId, false);
         $this->set('options', $options);
-        $optionsMessages = Importexport::getImportExportTypeMsgArr('import', $this->siteLangId, false);
+        $optionsMessages = Importexport::getImportExportTypeMsgArr('import', $this->siteLangId, sellerDashboard: false);
         $this->set('optionsMessages', $optionsMessages);
 
         $this->set('html', $this->_template->render(false, false, 'import-export/import.php', true));
