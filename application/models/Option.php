@@ -12,12 +12,9 @@ class Option extends MyAppModel
     public const OPTION_TYPE_TEXT = 3;
     public const OPTION_TYPE_TEXTAREA = 4;
 
-    private $db;
-
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
     }
 
     public static function getSearchObject($langId = 0, $isDeleted = true)

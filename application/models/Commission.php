@@ -5,12 +5,10 @@ class Commission extends MyAppModel
     public const DB_TBL = 'tbl_commission_settings';
     public const DB_TBL_PREFIX = 'commsetting_';
     public const DB_TBL_HISTORY = 'tbl_commission_setting_history';
-    private $db;
 
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
         $this->objMainTableRecord->setSensitiveFields(
             array(
                 'commsetting_is_mandatory'
@@ -41,15 +39,15 @@ class Commission extends MyAppModel
             'commsetting_user_id' => $data['commsetting_user_id'],
             'commsetting_prodcat_id' => $data['commsetting_prodcat_id'],
             'commsetting_fees' => $data['commsetting_fees'],
-            'commsetting_by_package' => isset($data['commsetting_by_package']) ? $data['commsetting_by_package'] : 0,           
+            'commsetting_by_package' => isset($data['commsetting_by_package']) ? $data['commsetting_by_package'] : 0,
         );
 
         if ($this->mainTableRecordId > 0) {
             $assignValues['commsetting_id'] = $this->mainTableRecordId;
         }
 
-        if (!$this->db->insertFromArray(static::DB_TBL, $assignValues, false, array(), $assignValues)) {
-            $this->error = $this->db->getError();
+        if (!FatApp::getDb()->insertFromArray(static::DB_TBL, $assignValues, false, array(), $assignValues)) {
+            $this->error = FatApp::getDb()->getError();
             return false;
         }
         return true;
@@ -64,14 +62,14 @@ class Commission extends MyAppModel
             'csh_commsetting_user_id' => $data['commsetting_user_id'],
             'csh_commsetting_prodcat_id' => $data['commsetting_prodcat_id'],
             'csh_commsetting_fees' => $data['commsetting_fees'],
-            'csh_commsetting_is_mandatory' => $data['commsetting_is_mandatory'],          
+            'csh_commsetting_is_mandatory' => $data['commsetting_is_mandatory'],
             'csh_added_on' => date('Y-m-d H:i:s'),
         );
-        if ($this->db->insertFromArray(static::DB_TBL_HISTORY, $assignValues)) {
+        if (FatApp::getDb()->insertFromArray(static::DB_TBL_HISTORY, $assignValues)) {
             return true;
         }
 
-        $this->error = $this->db->getError();
+        $this->error = FatApp::getDb()->getError();
         return false;
     }
 

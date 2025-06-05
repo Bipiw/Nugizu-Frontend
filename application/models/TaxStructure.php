@@ -10,12 +10,9 @@ class TaxStructure extends MyAppModel
     public const TYPE_SINGLE = 1;
     public const TYPE_COMBINED = 2;
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     /**

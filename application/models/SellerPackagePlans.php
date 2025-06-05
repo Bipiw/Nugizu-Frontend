@@ -11,12 +11,9 @@ class SellerPackagePlans extends MyAppModel
     public const SUBSCRIPTION_PERIOD_YEAR = 'Y';
     public const SUBSCRIPTION_PERIOD_UNLIMITED = 'U';
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject()
@@ -37,7 +34,7 @@ class SellerPackagePlans extends MyAppModel
         if (!empty($pkgType)) {
             $srch->addCondition('sp.spackage_type', 'in', $pkgType);
         }
-        $srch->addOrder('spp.spplan_display_order', 'ASC');       
+        $srch->addOrder('spp.spplan_display_order', 'ASC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
@@ -148,7 +145,7 @@ class SellerPackagePlans extends MyAppModel
         $srch->addCondition(SellerPackagePlans::DB_TBL_PREFIX . 'spackage_id', '=', $spackageId);
         $srch->addMultipleFields(array(SellerPackagePlans::DB_TBL_PREFIX . 'price', SellerPackagePlans::DB_TBL_PREFIX . 'interval', SellerPackagePlans::DB_TBL_PREFIX . 'frequency'));
         $srch->addOrder(SellerPackagePlans::DB_TBL_PREFIX . 'price', 'asc');
-        $srch->addCondition('spp.spplan_active', '=', applicationConstants::YES);        
+        $srch->addCondition('spp.spplan_active', '=', applicationConstants::YES);
         $srch->setPageSize(1);
         $srch->doNotCalculateRecords(true);
         $row = FatApp::getDb()->fetch($srch->getResultSet());

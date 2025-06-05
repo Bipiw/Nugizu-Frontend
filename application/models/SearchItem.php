@@ -2,12 +2,6 @@
 
 class SearchItem extends MyAppModel
 {
-    protected $db = '';
-    public function __construct()
-    {
-        $this->db = FatApp::getDb();
-    }
-
     public function addSearchResult($data = array())
     {
         $keyword = str_replace('mysql_func_', 'mysql_func ', $data['keyword']);
@@ -17,7 +11,7 @@ class SearchItem extends MyAppModel
             'searchitem_date' => date('Y-m-d'),
         );
         $onDuplicateKeyUpdate = array_merge($assign_fields, array('searchitem_count' => 'mysql_func_searchitem_count+1'));
-        $this->db->insertFromArray('tbl_search_items', $assign_fields, true, array(), $onDuplicateKeyUpdate);
+        FatApp::getDb()->insertFromArray('tbl_search_items', $assign_fields, true, array(), $onDuplicateKeyUpdate);
     }
 
     public static function getTopSearchedKeywords()

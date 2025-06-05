@@ -3,12 +3,11 @@
 class UploadBulkImages extends FatModel
 {
     public $bulkRoot;
+    private $langId = 0;
 
     public function __construct($langId = 0)
     {
         parent::__construct();
-        $this->db = FatApp::getDb();
-
         $this->langId = $langId;
         if (1 > $langId) {
             $this->langId = CommonHelper::getLangId();
@@ -119,7 +118,7 @@ class UploadBulkImages extends FatModel
     private function updateDb($dirPath)
     {
         $afile_physical_path = rtrim(str_replace($this->bulkRoot, '', $dirPath), '/');
-        $this->db->deleteRecords(AttachedFile::DB_TBL, array(
+        FatApp::getDb()->deleteRecords(AttachedFile::DB_TBL, array(
             'smt' => 'afile_type = ? AND afile_physical_path = ?',
             'vals' => array(AttachedFile::FILETYPE_BULK_IMAGES, $afile_physical_path)
         ));

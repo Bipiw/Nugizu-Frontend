@@ -9,7 +9,6 @@ class Zone extends MyAppModel
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject($isActive = true, $langId = 0)
@@ -63,7 +62,10 @@ class Zone extends MyAppModel
         $srch->addMultipleFields(
             array(
                 'zone_id',
-                'if(zone_name is null, zone_identifier, zone_name) as zone_name', 'country_id', 'if(country_name is null, country_code, country_name) as  country_identifier', '(select count(1) from ' . States::DB_TBL . ' where state_country_id = c.country_id) as state_count'
+                'if(zone_name is null, zone_identifier, zone_name) as zone_name',
+                'country_id',
+                'if(country_name is null, country_code, country_name) as  country_identifier',
+                '(select count(1) from ' . States::DB_TBL . ' where state_country_id = c.country_id) as state_count'
             )
         );
 
@@ -101,7 +103,10 @@ class Zone extends MyAppModel
         $srch->addMultipleFields(
             array(
                 'zone_id',
-                'if(zone_name is null, zone_identifier, zone_name) as zone_name', 'country_id', 'if(country_name is null, country_code, country_name) as country_name', 'if(state_name is null, state_identifier, state_name) as  state_name,state_id'
+                'if(zone_name is null, zone_identifier, zone_name) as zone_name',
+                'country_id',
+                'if(country_name is null, country_code, country_name) as country_name',
+                'if(state_name is null, state_identifier, state_name) as  state_name,state_id'
             )
         );
 

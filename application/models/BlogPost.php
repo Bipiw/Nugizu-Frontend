@@ -9,14 +9,11 @@ class BlogPost extends MyAppModel
     public const DB_POST_TO_CAT_TBL = 'tbl_blog_post_to_category';
     public const DB_POST_TO_CAT_TBL_PREFIX = 'ptc_';
     public const REWRITE_URL_PREFIX = 'blog/post-detail/';
-
-    private $db;
     public $total_records;
 
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject($langId = 0, $joinCategory = true, $post_published = false, $categoryActive = false, $addOrder = true)
@@ -106,7 +103,7 @@ class BlogPost extends MyAppModel
 
         $srch->joinTable(BlogPostCategory::DB_TBL, 'INNER JOIN', BlogPostCategory::DB_TBL_PREFIX . 'id = ptc.' . static::DB_POST_TO_CAT_TBL_PREFIX . 'bpcategory_id', 'cat');
         if (0 < $langId) {
-            $srch->joinTable(BlogPostCategory::DB_TBL_LANG, 'LEFT JOIN', BlogPostCategory::DB_TBL_PREFIX . 'id = bpc_l.' . BlogPostCategory::DB_TBL_LANG_PREFIX . BlogPostCategory::DB_TBL_PREFIX . 'id AND ' . BlogPostCategory::DB_TBL_LANG_PREFIX .'lang_id = ' . $langId, 'bpc_l');
+            $srch->joinTable(BlogPostCategory::DB_TBL_LANG, 'LEFT JOIN', BlogPostCategory::DB_TBL_PREFIX . 'id = bpc_l.' . BlogPostCategory::DB_TBL_LANG_PREFIX . BlogPostCategory::DB_TBL_PREFIX . 'id AND ' . BlogPostCategory::DB_TBL_LANG_PREFIX . 'lang_id = ' . $langId, 'bpc_l');
             $srch->addFld('COALESCE(bpcategory_name, bpcategory_identifier) as bpcategory_name');
         }
         $srch->doNotCalculateRecords();
@@ -222,14 +219,14 @@ class BlogPost extends MyAppModel
         $srch->setPageSize(1);
         $rs = $srch->getResultSet();
         $this->total_records = $srch->recordCount();
-        $result_data = $this->db->fetch($rs);
+        $result_data = FatApp::getDb()->fetch($rs);
         $record = new TableRecord(static::DB_TBL);
         $assign_field['post_view_count'] = $result_data['post_view_count'] + 1;
         $record->assignValues($assign_field);
         if ($record->update(array('smt' => '`post_id`=?', 'vals' => array($postId)))) {
             return true;
         }
-        $this->error = $this->db->getError();
+        $this->error = FatApp::getDb()->getError();
         return false;
     }
 

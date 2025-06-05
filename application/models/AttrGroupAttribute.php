@@ -15,12 +15,10 @@ class AttrGroupAttribute extends MyAppModel
 
     public const MAX_NUMERIC_ATTRIBUTE_ROWS = 30; /*Do not play with value of this variable, unless you have not known about this */
     public const MAX_TEXTUAL_ATTRIBUTE_ROWS = 40; /*Do not play with value of this variable, unless you have not known about this */
-    private $db;
 
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
     }
 
     public static function getNumericAttributeTypeArr($langId)
@@ -85,7 +83,7 @@ class AttrGroupAttribute extends MyAppModel
         $data_to_be_delete_arr = array_diff($existed_checkboxes, $selected_posted_checboxes);
         if (count($data_to_be_delete_arr)) {
             foreach ($data_to_be_delete_arr as $val) {
-                $this->db->deleteRecords(self::DB_TBL, array('smt' => self::DB_TBL_PREFIX . 'attrgrp_id=? and attr_fld_name = ?', 'vals' => array($attrgrp_id, $val)));
+                FatApp::getDb()->deleteRecords(self::DB_TBL, array('smt' => self::DB_TBL_PREFIX . 'attrgrp_id=? and attr_fld_name = ?', 'vals' => array($attrgrp_id, $val)));
             }
         }
         return true;
@@ -109,7 +107,7 @@ class AttrGroupAttribute extends MyAppModel
         $rs = $srch->getResultSet();
         $records = array();
         if ($rs) {
-            $records = $this->db->fetchAll($rs);
+            $records = FatApp::getDb()->fetchAll($rs);
         }
         return $records;
     }
@@ -151,12 +149,12 @@ class AttrGroupAttribute extends MyAppModel
         $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = attrlang_lang_id');
         $srch->addCondition(self::DB_TBL_PREFIX . 'id', '=', $this->mainTableRecordId);
         $rs = $srch->getResultSet();
-        return $this->db->fetchAll($rs, 'attrlang_lang_id');
+        return FatApp::getDb()->fetchAll($rs, 'attrlang_lang_id');
     }
 
     public function resetLangData(): bool
     {
-        if (!$this->db->updateFromArray(SELF::DB_TBL . '_lang', array('attr_options' => ''), array('smt' => 'attrlang_attr_id=?', 'vals' => array($this->mainTableRecordId)))) {
+        if (!FatApp::getDb()->updateFromArray(SELF::DB_TBL . '_lang', array('attr_options' => ''), array('smt' => 'attrlang_attr_id=?', 'vals' => array($this->mainTableRecordId)))) {
             return false;
         }
         return true;

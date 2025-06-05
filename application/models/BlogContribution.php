@@ -10,13 +10,10 @@ class BlogContribution extends MyAppModel
     public const BLOG_CONTRIBUTION_POSTED = 2;
     public const BLOG_CONTRIBUTION_REJECTED = 3;
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->objMainTableRecord->setSensitiveFields([self::DB_TBL_PREFIX . 'id']);
-        $this->db = FatApp::getDb();
+        $this->objMainTableRecord->setSensitiveFields([self::DB_TBL_PREFIX . 'id']);        
     }
 
     public static function getSearchObject()

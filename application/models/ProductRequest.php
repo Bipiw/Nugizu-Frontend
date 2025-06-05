@@ -10,12 +10,9 @@ class ProductRequest extends MyAppModel
     public const STATUS_APPROVED = 1;
     public const STATUS_CANCELLED = 2;
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getStatusArr($langId)
@@ -189,7 +186,8 @@ class ProductRequest extends MyAppModel
                 $shipCompSrch = ShippingCompanies::getListingObj(
                     $lang_id,
                     array(
-                        'ifNull(' . ShippingCompanies::DB_TBL_PREFIX . 'name', ShippingCompanies::DB_TBL_PREFIX . 'identifier) as ' . ShippingCompanies::DB_TBL_PREFIX . 'name',
+                        'ifNull(' . ShippingCompanies::DB_TBL_PREFIX . 'name',
+                        ShippingCompanies::DB_TBL_PREFIX . 'identifier) as ' . ShippingCompanies::DB_TBL_PREFIX . 'name',
                         ShippingCompanies::DB_TBL_PREFIX . 'id',
                         ShippingCompanies::DB_TBL_LANG_PREFIX . 'scompany_id'
                     )

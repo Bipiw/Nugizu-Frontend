@@ -4,8 +4,6 @@ class SmartWeightageSettings extends MyAppModel
 {
     public const DB_TBL = 'tbl_smart_weightage_settings';
     public const DB_TBL_PREFIX = 'swsetting_';
-    private $db;
-
     public const PRODUCT_VIEW = 1;
     public const PRODUCT_ORDER_PAID = 2;
     public const PRODUCT_TIME_SPENT = 3;
@@ -24,7 +22,6 @@ class SmartWeightageSettings extends MyAppModel
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'key', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject()
@@ -49,10 +46,10 @@ class SmartWeightageSettings extends MyAppModel
     public static function getWeightageKeyArr()
     {
         $arr = array(
-        static::PRODUCT_VIEW => 'products#view',
-        static::PRODUCT_ORDER_PAID => 'products#order_paid',
-        static::PRODUCT_TIME_SPENT => 'products#time_spent',
-        /* static::PRODUCT_CART => 'products#cart',
+            static::PRODUCT_VIEW => 'products#view',
+            static::PRODUCT_ORDER_PAID => 'products#order_paid',
+            static::PRODUCT_TIME_SPENT => 'products#time_spent',
+            /* static::PRODUCT_CART => 'products#cart',
         static::PRODUCT_CART_REMOVE => 'products#cart_remove',
         static::PRODUCT_FAVORITE => 'products#favorite',
         static::PRODUCT_UNFAVORITE => 'products#unfavorite',

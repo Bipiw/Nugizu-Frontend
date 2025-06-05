@@ -11,12 +11,9 @@ class AttributeGroup extends MyAppModel
     public const DB_TBL_ATTRIBUTES = 'tbl_attribute_group_attributes';
     public const DB_TBL_ATTRUTE_PREFIX = 'attr_';
 
-    private $db;
-
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
     }
     
     public static function getSearchObject(int $langId = 0): object
