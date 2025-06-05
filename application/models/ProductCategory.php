@@ -1611,7 +1611,7 @@ class ProductCategory extends MyAppModel
         if ($skipDeleted) {
             $srch->addCondition('pccr.prodcat_deleted', '=', 0);
         }
-        $srch->addCondition('pccr.prodcat_status', '!=', self::REQUEST_CANCELLED);        
+        $srch->addCondition('pccr.prodcat_status', '!=', self::REQUEST_CANCELLED);
         $srch->addOrder('pcr_level', 'DESC');
         if (!empty($attr)) {
             $attr = in_array('pcr_prodcat_id', $attr) ? $attr : array_merge($attr, ['pcr_prodcat_id']);
@@ -1749,20 +1749,19 @@ class ProductCategory extends MyAppModel
         if (0 < $langId) {
             $srch->joinTable(AttrGroupAttribute::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id AND attrLang_lang_id = ' . $langId);
             $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attr_attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
-            $srch->addMultipleFields(["*","COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
+            $srch->addMultipleFields(["*", "COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
         } else {
             $srch->joinTable(AttrGroupAttribute::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
-            $srch->addMultipleFields(["*","COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
+            $srch->addMultipleFields(["*", "COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
         }
         if (!empty($catIds)) {
             $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', 'IN', $catIds);
         } else {
             $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $this->mainTableRecordId);
         }
-        if ($forListingOnly) {
+        /* if ($forListingOnly) {
             $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'display_in_listing', '=', applicationConstants::YES);
-        }
-
+        } */
 
         $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'active', '=', applicationConstants::YES);
 
