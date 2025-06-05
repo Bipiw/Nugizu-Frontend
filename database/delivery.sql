@@ -232,3 +232,4 @@ CREATE TABLE `tbl_order_product_booked_slots`(
 ALTER TABLE `tbl_order_product_specifics` ADD `ops_booked_slots` JSON NOT NULL AFTER `op_special_price`;
 ALTER TABLE `tbl_attribute_group_attributes` ADD `attr_options_identifier` MEDIUMTEXT NOT NULL AFTER `attr_type`;
 ALTER TABLE `tbl_attribute_group_attributes` DROP `attr_display_in_listing`;
+INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_type`, `epage_content_for`, `epage_active`, `epage_default`, `epage_default_content`, `epage_extra_info`, `epage_updated_on`) VALUES (NULL, 'Import Custom Fields', '50', '1', '1', '', 'Import Custom Fields', '', now());
