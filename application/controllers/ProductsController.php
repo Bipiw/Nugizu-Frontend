@@ -16,7 +16,7 @@ class ProductsController extends MyAppController
     }
 
     public function search()
-    {
+    {        
         $post = (MOBILE_APP_API_CALL) ? FatApp::getPostedData() : [];
         $this->productsData(__FUNCTION__, true, $post);
     }
@@ -116,8 +116,8 @@ class ProductsController extends MyAppController
         $get = $data['postedData'];
         $frm->fill($get);
 
-        if (array_key_exists('keyword', $get) && count($data['products'])) {
-            $searchItemObj = new SearchItem();
+        if (array_key_exists('keyword', $get) && count($data['products'])) {            
+            $searchItemObj = new SearchItem();            
             $searchData = array('keyword' => $get['keyword']);
             $searchItemObj->addSearchResult($searchData);
         }

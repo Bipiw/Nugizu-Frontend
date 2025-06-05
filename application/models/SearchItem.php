@@ -2,6 +2,8 @@
 
 class SearchItem extends MyAppModel
 {
+    public function __construct() {}
+
     public function addSearchResult($data = array())
     {
         $keyword = str_replace('mysql_func_', 'mysql_func ', $data['keyword']);
