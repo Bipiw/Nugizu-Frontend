@@ -571,6 +571,18 @@ class ImportexportCommon extends FatModel
         return $arr;
     }
 
+    public function getProductCustomFieldsColoumArr(int $langId): array
+    {
+        $arr = [
+            'product_id' => Labels::getLabel('LBL_PRODUCT_ID', $langId),
+            'product_identifier' => Labels::getLabel('LBL_PRODUCT_NAME', $langId),
+            'attr_id' => Labels::getLabel('LBL_Field_id', $langId),
+            'attr_identifier' => Labels::getLabel('LBL_ATTRIBUTE_NAME', $langId),
+            'field_value' => Labels::getLabel('LBL_VALUE', $langId),
+        ];
+		return $arr;
+    }
+
     public function getProductMediaColoumArr($langId)
     {
         $arr = array();
