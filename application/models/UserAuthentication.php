@@ -419,14 +419,14 @@ class UserAuthentication extends FatModel
                     '{CONTINUE-BTN}' => '<a class="btn btn-outline-white" href="javascript:void(0);" onclick="loginPopupOtp(' . $row['user_id'] . ', ' . applicationConstants::NO . ')">' . Labels::getLabel('MSG_PROCEED', $this->commonLangId) . '</a>'
                 ];
                 $phoneErrorMsg = CommonHelper::replaceStringData($message, $replacements);
-
-                if (strtolower($row['credential_email']) === strtolower($username)) {
+                $email = isset($row['credential_email']) ? strtolower($row['credential_email']) : '';
+                if ($email === strtolower($username)) {
                     $this->error = $emailErrorMsg;
                 } else if ($row['user_phone'] === $username) {
                     $json['userId'] = FatUtility::convertToType($row['user_id'], FatUtility::VAR_STRING);
                     $this->error = $phoneErrorMsg;
                 } else {
-                    $this->error = !empty($row['credential_email']) ? $emailErrorMsg : $phoneErrorMsg;
+                    $this->error = !empty($email) ? $emailErrorMsg : $phoneErrorMsg;
                 }
 
                 if (true === MOBILE_APP_API_CALL) {
@@ -934,7 +934,7 @@ class UserAuthentication extends FatModel
             $arr = array('status' => -1, 'msg' => $message);
             die(json_encode($arr));
         }
-        
+
         LibHelper::exitWithError($message, false, $redirect, ['displayLoginForm' => 1]);
 
         $_SESSION['referer_page_url'] = UrlHelper::getCurrUrl();
