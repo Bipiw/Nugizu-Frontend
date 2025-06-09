@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-
 $frm->setFormTagAttribute('onsubmit', 'setupAttr($("#' . $frm->getFormTagAttribute('id') . '")[0]); return(false);');
 $frm->setFormTagAttribute('class', 'form modalFormJs');
 
@@ -23,27 +22,48 @@ if ($fld != null) {
 
 HtmlHelper::formatFormFields($frm, 6);
 
-$formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
+$displayLangTab = false;
+$generalTab = [
+    'attr' => [
+        'href' => 'javascript:void(0)',
+        'onclick' => 'catCustomFieldForm(' . $recordId . ')',
+        'title' => Labels::getLabel('LBL_LISTING', $siteLangId),
+    ],
+    'label' => Labels::getLabel('LBL_LISTING', $siteLangId),
+    'isActive' => false
+];
+
+$otherButtons[] = [
+    'attr' => [
+        'href' => 'javascript:void(0);',
+        'onclick' => 'editAttr(' . $attrId . ')',
+        'title' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId)
+    ],
+    'label' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId),
+    'isActive' => true
+];
+
+if (!empty($languages)) {
+    $otherButtons[] = [
+        'attr' => [
+            'href' => 'javascript:void(0)',
+            'onclick' => (0 < $attrId) ? 'attrLangForm(' . $attrId . ',' . array_key_first($languages) . ')' : '',
+            'title' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
+        ],
+        'label' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
+        'isActive' => false
+    ];
+}
+
+$formTitle = Labels::getLabel('LBL_CUSTOM_FIELDS_SETUP', $siteLangId);
 
 $disbled = ($attrId > 0) ? false : 'disabled';
-
+require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');
 ?>
-<div class="form-edit-head">
-    <nav class="nav nav-tabs navTabsJs">
-        <a class="nav-link active" href="javascript:void(0);" title="<?php echo Labels::getLabel('LBL_GENERAL', $siteLangId); ?>">
-            <?php echo Labels::getLabel('LBL_GENERAL', $siteLangId); ?>
-        </a>
-        <a class="nav-link <?php echo $disbled;?>" href="javascript:void(0);" onclick='attrLangForm(<?php echo $attrId ;?>, <?php echo  array_key_first($languages) ?>);' title="<?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>">
-            <?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>
-        </a>
-    </nav>
-</div>
 <div class="form-edit-body loaderContainerJs">
     <?php echo $frm->getFormHtml();
-
-    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php');?>
+    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 </div>
-
 <script>
     $('#attr-type-js').trigger('change');
 </script>

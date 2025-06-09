@@ -13,11 +13,10 @@ $fld = $langFrm->getField('attr_options[' . $langId . ']');
 if ($fld) {
     $fld->setWrapperAttribute('class', 'attr-options-js');
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-
 }
 
 $langFld = $langFrm->getField('lang_id');
-$langFld->setFieldTagAttribute('onChange', 'attrLangForm('.$attrId .', this.value)');
+$langFld->setFieldTagAttribute('onChange', 'attrLangForm(' . $attrId . ', this.value)');
 
 if (!isset($langFld->htmlAfterField) || empty($langFld->htmlAfterField)) {
     $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
@@ -34,23 +33,43 @@ if (!isset($langFld->htmlAfterField) || empty($langFld->htmlAfterField)) {
 
 HtmlHelper::formatFormFields($langFrm, 6);
 
-$formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
+$displayLangTab = false;
+$generalTab = [
+    'attr' => [
+        'href' => 'javascript:void(0)',
+        'onclick' => 'catCustomFieldForm(' . $recordId . ')',
+        'title' => Labels::getLabel('LBL_LISTING', $siteLangId),
+    ],
+    'label' => Labels::getLabel('LBL_LISTING', $siteLangId),
+    'isActive' => false
+];
 
+$otherButtons[] = [
+    'attr' => [
+        'href' => 'javascript:void(0);',
+        'onclick' => 'editAttr(' . $attrId . ')',
+        'title' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId)
+    ],
+    'label' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId),
+    'isActive' => false
+];
 
-$formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
+if (!empty($languages)) {
+    $otherButtons[] = [
+        'attr' => [
+            'href' => 'javascript:void(0)',
+            'onclick' => (0 < $attrId) ? 'attrLangForm(' . $attrId . ',' . array_key_first($languages) . ')' : '',
+            'title' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
+        ],
+        'label' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
+        'isActive' => true
+    ];
+}
+$formTitle = Labels::getLabel('LBL_CUSTOM_FIELDS_SETUP', $siteLangId);
+require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');
 ?>
-<div class="form-edit-head">
-    <nav class="nav nav-tabs navTabsJs">
-        <a class="nav-link" href="javascript:void(0);" onclick='editAttr(<?php echo $attrId ;?>);' title="<?php echo Labels::getLabel('LBL_GENERAL', $siteLangId); ?>">
-            <?php echo Labels::getLabel('LBL_GENERAL', $siteLangId); ?>
-        </a>
-        <a class="nav-link active" href="javascript:void(0);" title="<?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>">
-            <?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>
-        </a>
-    </nav>
-</div>
 <div class="form-edit-body loaderContainerJs">
     <?php echo $langFrm->getFormHtml();
 
-    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php');?>
+    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 </div>
