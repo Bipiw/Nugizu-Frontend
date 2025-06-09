@@ -2815,7 +2815,7 @@ class SellerProductsController extends ListingBaseController
         $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
         $fld->requirements()->setRequired(false);
-        $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+        $frm->addDateField(Labels::getLabel('FRM_BOOKABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
 
         return $frm;
     }
