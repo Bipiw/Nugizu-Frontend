@@ -2126,7 +2126,7 @@ class Orders extends MyAppModel
             $orderObj = new Orders();
             $payment = current($orderObj->getOrderPayments(["order_id" => $childOrderInfo['op_order_id']]));
             if (!empty($payment['opayment_gateway_txn_id'])) {
-                $orderRow = $orderObj->getOrderById($this->orderId, $this->langId);
+                $orderRow = $orderObj->getOrderById($this->orderId, $langId);
                 $paymentMethodId = $orderRow['order_pmethod_id'];
                 $pluginKey = Plugin::getAttributesById($paymentMethodId, 'plugin_code');
                 switch ($pluginKey) {
