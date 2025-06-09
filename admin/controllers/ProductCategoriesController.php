@@ -946,8 +946,8 @@ class ProductCategoriesController extends ListingBaseController
 
         $attributesArr = [];
 
-        foreach($attributes as $val) {
-            $grp = (!empty($val['attrgrp_name']))?$val['attrgrp_name']:'others';
+        foreach ($attributes as $val) {
+            $grp = (!empty($val['attrgrp_name'])) ? $val['attrgrp_name'] : 'others';
             $attributesArr[$grp][] = $val;
         }
 
@@ -957,6 +957,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('languages', Language::getAllNames());
         $this->set('adminLangId', $this->siteLangId);
         $this->set('attrTypes', AttrGroupAttribute::getAllAttributeTypeArr($this->siteLangId));
+        $this->set('formBackButtonAttr', ['onclick' => 'editRecord(' . $prodCatId . ')']);
         $this->_template->render(false, false);
     }
 
@@ -983,6 +984,8 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('languages', $languages);
         $this->set('frm', $frm);
         $this->set('attrId', $attrId);
+        $this->set('recordId', $prodCatId);
+        $this->set('formBackButtonAttr', ['onclick' => 'editRecord(' . $prodCatId . ')']);
         $this->_template->render(false, false);
     }
 
@@ -1035,7 +1038,7 @@ class ProductCategoriesController extends ListingBaseController
 
             $attrGrpObj = new AttributeGroup($attrGrpId);
             $response = $attrGrpObj->getAttrGrpByName($post['attrgrp_name'][$siteDefaultId], $siteDefaultId);
-            
+
             if (!empty($response)) {
                 $attrGrpId = $response['attrgrp_id'];
             } else {
@@ -1047,7 +1050,7 @@ class ProductCategoriesController extends ListingBaseController
                 $attrGrpObj->setupLangData($post['attrgrp_name']);
 
 
-                
+
                 if (0 < $autoUpdateOtherLangsData) {
                     $translateLangobj = new TranslateLangData(AttributeGroup::DB_TBL_LANG);
                     if (false === $translateLangobj->updateTranslatedData($attrGrpId, $siteDefaultId, 0)) {
@@ -1098,9 +1101,9 @@ class ProductCategoriesController extends ListingBaseController
             'attr_prodcat_id' => $prodCatId,
             'attr_identifier' => $post['attr_name'][$this->siteLangId],
             'attr_type' => $post['attr_type'],
-            'attr_options_identifier'=> $post['attr_options'][$this->siteLangId],
+            'attr_options_identifier' => $post['attr_options'][$this->siteLangId],
             'attr_fld_name' => $attrFldName,
-            'attr_display_in_filter' => isset($post['attr_display_in_filter']) ? $post['attr_display_in_filter'] : 0,            
+            'attr_display_in_filter' => isset($post['attr_display_in_filter']) ? $post['attr_display_in_filter'] : 0,
         );
 
         $record = new AttrGroupAttribute($attrId);
@@ -1123,6 +1126,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('attr_grp_id', $attrGrpId);
         $this->set('skipLangTab', $autoUpdateOtherLangsData);
         $this->set('lang_id', 1);
+        $this->set('prodCatId', $prodCatId);
         $this->_template->render(false, false, 'json-success.php');
     }
 
@@ -1157,11 +1161,12 @@ class ProductCategoriesController extends ListingBaseController
         }
         return true;
     }
-    
+
     public function attrLangForm($autoFillLangData = 0)
     {
         $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
         $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
+        $prodCatId = FatApp::getPostedData('prodCatId', FatUtility::VAR_INT, 0);
 
         $attrData = array('attr_id' => $attrId);
         if ($langId == 0) {
@@ -1170,11 +1175,10 @@ class ProductCategoriesController extends ListingBaseController
         }
         $attrInfo = AttrGroupAttribute::getAttributesById($attrId, ['attr_attrgrp_id', 'attr_type']);
         $frm = $this->getAttrLangForm($attrId, $langId, $attrInfo['attr_attrgrp_id']);
-        
         if ($attrInfo['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER || $attrInfo['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL || $attrInfo['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
-            $frm->removeField($frm->getField('attr_options['.$langId.']'));
+            $frm->removeField($frm->getField('attr_options[' . $langId . ']'));
         }
-        
+
         if ($attrId > 0) {
             if (0 < $autoFillLangData) {
                 $translateLangobj = new TranslateLangData(AttributeGroup::DB_TBL_LANG);
@@ -1199,6 +1203,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('langFrm', $frm);
         $this->set('attrId', $attrId);
         $this->set('langId', $langId);
+        $this->set('recordId', $prodCatId);
         $this->set('formLayout', Language::getLayoutDirection($langId));
         $this->_template->render(false, false);
     }
@@ -1208,7 +1213,7 @@ class ProductCategoriesController extends ListingBaseController
         $attrId = FatApp::getPostedData('attr_id', FatUtility::VAR_INT, 0);
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
         $attrGrpId = FatApp::getPostedData('attr_grp_id', FatUtility::VAR_INT, 0);
-        
+
         $post = FatApp::getPostedData();
 
         $data = array(
@@ -1238,7 +1243,7 @@ class ProductCategoriesController extends ListingBaseController
 
         if (1 > $attrId || 0 > $status) {
             FatUtility::dieWithError(
-                    Labels::getLabel('MSG_INVALID_REQUEST', $this->siteLangId)
+                Labels::getLabel('MSG_INVALID_REQUEST', $this->siteLangId)
             );
         }
 
@@ -1266,7 +1271,7 @@ class ProductCategoriesController extends ListingBaseController
         $fldType = $frm->addSelectBox(Labels::getLabel('LBL_Field_type', $this->siteLangId), 'attr_type', $attrTypes, '', array(), '');
 
         $fld = $frm->addTextArea(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $this->siteLangId . ']');
-        $fld->htmlAfterField = "<span class='form-text text-muted'>".Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO', $this->siteLangId)."</span>";
+        $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO', $this->siteLangId) . "</span>";
         $optionDataFldReqObj = new FormFieldRequirement('attr_options[' . $this->siteLangId . ']', Labels::getLabel('LBL_Option_Data', $this->siteLangId));
         $optionDataFldReqObj->setRequired(true);
 
@@ -1281,13 +1286,13 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $this->siteLangId . ']');
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $this->siteLangId . ']');
         $frm->addSelectBox(Labels::getLabel('LBL_Display_in_filter', $this->siteLangId), 'attr_display_in_filter', $yesNoArr);
-				
+
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && 1 < count($languageArr)) {
             $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_OTHER_LANGUAGES_DATA', $this->siteLangId), 'auto_update_other_langs_data', 1, array(), false, 0);
         }
-		
+
         $frm->addHiddenField('', 'attr_prodcat_id');
         $frm->addHiddenField('', 'attr_attrgrp_id');
         $frm->addHiddenField('', 'attr_id');
@@ -1300,12 +1305,12 @@ class ProductCategoriesController extends ListingBaseController
         $frm = new Form('frmEmptyCustomFieldLang');
         $frm->addHiddenField('', 'attr_id', $recordId);
         $frm->addHiddenField('', 'attr_grp_id', $attrGrpId);
-        
+
         $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $this->siteLangId), 'lang_id', Language::getDropDownList(CommonHelper::getDefaultFormLangId()), $langId, array(), '');
 
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Name', $this->siteLangId), 'attr_name[' . $langId . ']');
         $fld = $frm->addRequiredField(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $langId . ']');
-        $fld->htmlAfterField = "<span class='form-text text-muted'>".Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId)."</span>";
+        $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId) . "</span>";
 
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $langId . ']');
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $langId . ']');

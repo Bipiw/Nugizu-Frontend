@@ -1,26 +1,37 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-
-$otherButtons = [
-    [
-        'attr' => [
-            'href' => 'javascript:void(0)',
-            'onclick' => 'catMediaForm(' . $recordId . ')',
-            'title' => Labels::getLabel('LBL_MEDIA', $siteLangId),
-        ],
-        'label' => Labels::getLabel('LBL_MEDIA', $siteLangId),
-        'isActive' => false
+$displayLangTab = false;
+$generalTab = [
+    'attr' => [
+        'href' => 'javascript:void(0)',
+        'onclick' => 'catCustomFieldForm(' . $recordId . ')',
+        'title' => Labels::getLabel('LBL_LISTING', $siteLangId),
     ],
-    [
+    'label' => Labels::getLabel('LBL_LISTING', $siteLangId),
+    'isActive' => true
+];
+
+$otherButtons[] = [
+    'attr' => [
+        'href' => 'javascript:void(0);',
+        'onclick' => 'editAttr(0)',
+        'title' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId)
+    ],
+    'label' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId),
+    'isDisabled' => false,
+];
+
+if (!empty($languages)) {
+    $otherButtons[] = [
         'attr' => [
             'href' => 'javascript:void(0)',
-            'onclick' => 'catCustomFieldForm(' . $recordId . ')',
-            'title' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
+            'title' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
         ],
-        'label' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
-        'isActive' => true
-    ]
-];
-$formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId);
+        'label' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
+        'isActive' => false
+    ];
+}
+
+$formTitle = Labels::getLabel('LBL_CUSTOM_FIELDS_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
 <script>
     var catId = <?php echo $recordId; ?>;
@@ -32,16 +43,6 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
     </script>
 <?php } ?>
 <div class="form-edit-body" id="attr_form">
-    <div class="mt-2 mb-2 align-right">
-        <a href="javascript:void(0)" class="btn btn-icon btn-outline-brand" onclick="editAttr(0)" id="add_custom_form"
-            title="" data-bs-toggle="tooltip" data-placement="top"
-            data-bs-original-title="<?php echo Labels::getLabel('LBL_New_Record', $adminLangId); ?>">
-            <svg class="svg btn-icon-start" width="18" height="18">
-                <use xlink:href="/admin/images/retina/sprite-actions.svg#add">
-                </use>
-            </svg><span><?php echo Labels::getLabel('LBL_New', $adminLangId); ?></span>
-        </a>
-    </div>
     <div class="card-body">
         <?php foreach ($attributes as $grp => $data) { ?>
             <ul class="sorting-categories">

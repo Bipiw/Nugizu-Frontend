@@ -1,13 +1,12 @@
 (function () {
-	var dv = "#listing";
-	
-	catCustomFieldForm = function (catId) {
-		fcom.ajax(fcom.makeUrl('ProductCategories', 'getAttributes'), {'catId':catId}, function (t) {
-			fcom.closeProcessing();
+
+    catCustomFieldForm = function (catId) {
+        fcom.ajax(fcom.makeUrl('ProductCategories', 'getAttributes'), { 'catId': catId }, function (t) {
+            fcom.closeProcessing();
             $.ykmodal(t, '', 'modal-dialog-vertical-md');
-			fcom.removeLoader();
-		});
-	};
+            fcom.removeLoader();
+        });
+    };
 
     setupAttr = function (frm) {
         if (!$(frm).validate())
@@ -17,9 +16,9 @@
             if (t.skipLangTab) {
                 catCustomFieldForm(catId);
             } else {
-                attrLangForm(t.attr_id);
+                attrLangForm(t.prodCatId, t.attr_id);
             }
-            
+
             fcom.closeProcessing();
         });
     };
@@ -28,33 +27,31 @@
         var data = 'prodCategoryId=' + catId + '&attrId=' + attrId;
         fcom.ajax(fcom.makeUrl('ProductCategories', 'attr-form', []), data, function (res) {
             fcom.closeProcessing();
-            $('#attr_form').html(res);
-            $('#attr_form').animate({
-                scrollTop: $("#attr_form").offset().top
-            }, 2000);
+            $.ykmodal(res, '', 'modal-dialog-vertical-md');
+            fcom.removeLoader();
         });
     };
-    
+
     deleteAttr = function (attrId) {
         var data = 'attrId=' + attrId + '&status=0';
-        fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'changeAttrStatus'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'changeAttrStatus'), data, function () {
             catCustomFieldForm(catId);
         });
     };
 
-    attrLangForm = function (attrId, langId=0, autoFillLangData = 0) {
-        var data = 'attrId=' + attrId + '&langId='+langId;
+    attrLangForm = function (prodCatId, attrId, langId = 0, autoFillLangData = 0) {
+        var data = 'attrId=' + attrId + '&langId=' + langId + '&prodCatId=' + prodCatId;
         fcom.ajax(fcom.makeUrl('ProductCategories', 'attrLangForm', [autoFillLangData]), data, function (res) {
-            $('#attr_form').html(res);
+            $.ykmodal(res, '', 'modal-dialog-vertical-md');
             fcom.closeProcessing();
         });
     }
 
-    setupAttrLang = function(frm) {
+    setupAttrLang = function (frm) {
         if (!$(frm).validate())
             return;
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'setupattrLang'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'setupattrLang'), data, function () {
             catCustomFieldForm(catId);
             fcom.closeProcessing();
         });
@@ -71,11 +68,11 @@ $(document).on('change', '#attr-type-js', function () {
         $('.attr-options-js').hide();
         $('.display-in-filter-field-js').hide();
     }
-    
+
 });
 
 $(document).on("click", ".accordianheader", function () {
     const id = $(this).data('id');
-    $(this).find("#fields-"+id).slideToggle();
+    $(this).find("#fields-" + id).slideToggle();
 });
 
