@@ -203,8 +203,22 @@ class CartController extends MyAppController
                     $type = '';
 
                     /* Cart Page tab selection. */
-                    $deliveryType = SellerProduct::getDeliveryType($product);
-                    if ($fulfilmentType == Shipping::FULFILMENT_SHIP) {
+                    $type = 'notAvailable';
+                    if ($fulfilmentType == Shipping::FULFILMENT_PICKUP) {
+                        if ($product['fulfillment_type'] != Shipping::FULFILMENT_SHIP) {
+                            $type = 'available';
+                        }
+                    } else if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        if (in_array($product['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_DIGITAL]) || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
+                            $type = 'available';
+                        }
+                    } else {
+                        if ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                            $type = 'available';
+                        }
+                    }
+
+                    /* if ($fulfilmentType == Shipping::FULFILMENT_SHIP) {
                         $type = 'notAvailable';
                         if (in_array($product['fulfillment_type'], [Shipping::FULFILMENT_SHIP, Shipping::FULFILMENT_SHIP_AND_PICKUP]) && SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
                             $type = 'available';
@@ -216,7 +230,7 @@ class CartController extends MyAppController
                         if (in_array($product['fulfillment_type'], [Shipping::FULFILMENT_PICKUP, Shipping::FULFILMENT_SHIP_AND_PICKUP]) && SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
                             $type = 'available';
                         }
-                    }
+                    } */
 
                     $availableProductsArr[$type][] = $product;
                 }
