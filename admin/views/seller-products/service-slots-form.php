@@ -28,7 +28,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                 <a class="nav-link active" href="javascript:void(0);" onclick="serviceSlotsForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>">
                     <?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>
                 </a>
-                <a class="nav-link " href="javascript:void(0);" onclick="unavailableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
+                <a class="nav-link " href="javascript:void(0);" onclick="bookableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
                     <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                 </a>
             </nav>

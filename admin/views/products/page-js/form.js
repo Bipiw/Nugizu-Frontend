@@ -38,7 +38,7 @@ $(document).ready(function () {
         }
         if (product_type === PRODUCT_TYPE_SERVICE) {
             var slotdata = getServiceSlopsData();
-            var unavilableData = getUnavailableDatesData();
+            var unavilableData = getBookableDatesData();
             data = $.extend(data, slotdata, unavilableData);
         }
         var data = jQuery.param(data);
@@ -91,21 +91,6 @@ $(document).ready(function () {
 		return result;
 	}
 
-	function getUnavailableDatesData() {
-		var result = {};
-
-		$('#unavailable_dates_list .chip').each(function () {
-			var date = $(this).data('date');
-			if (typeof date !== 'undefined' && date !== '') {
-				if (!result['unavailable_dates[]']) {
-					result['unavailable_dates[]'] = [];
-				}
-				result['unavailable_dates[]'].push(date);
-			}
-		});
-
-		return result;
-	}
 
     langForm = function (langId = 0, autoFillLangData = 0, recordId = 0) {
         recordId = recordId || getCurrentFrmRecordId();
@@ -206,7 +191,7 @@ $(document).ready(function () {
         if (1 > product_id || '' == tag_id) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'removeProductTag'), 'product_id=' + product_id + '&tag_id=' + tag_id, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'removeProductTag'), 'product_id=' + product_id + '&tag_id=' + tag_id, function () {
             fcom.closeProcessing();
         });
         tagifyProducts();
@@ -605,7 +590,6 @@ $(document).ready(function () {
                     });
 
                     var sort = mysortarr.join('-');
-                    var lang_id = $('.language-js').val();
                     var record_id = $('#image_record_id').val();
                     var option_id = $('#image_option_id').val();
                     var option_id = $('#image_option_id').val();
@@ -639,7 +623,7 @@ $(document).ready(function () {
         });
     };
 
-    optionValuesChanges = function (e) {
+    optionValuesChanges = function () {
         upcType();
     }
 
@@ -788,7 +772,6 @@ $(document).ready(function () {
 
     mediaUpload = function (formData) {
         var frmName = formData.get("frmName");
-        var frm = document.forms[frmName];
         var other_data = $('form[name="' + frmName + '"]').serializeArray();
         $.each(other_data, function (key, input) {
             formData.append(input.name, input.value);
@@ -908,7 +891,7 @@ $(document).ready(function () {
                 })
 
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function () {
                 alert("Error Occurred.");
             }
         });
@@ -1074,7 +1057,7 @@ function optionDataCallback(ele) {
     let selectedSiblingOption = [];
     let hasSiblingWithImageOption = 0;
     ele.closest('.rowJs').siblings().find('.optionsJs')
-        .each(function (i) {
+        .each(function () {
             let data = $(this).select2('data');
             if (data.length) {
                 data = data[0];
@@ -1180,7 +1163,7 @@ $(document).on('change', '#digitalFrmOptionId', function () {
     getDigitalDownloads(downloadType, recordId, langId, optionCombi);
 });
 
-$(document).on('click', '.stockNavJs > ul > li a', function (e) {
+$(document).on('click', '.stockNavJs > ul > li a', function () {
     $(this).closest('li').siblings().removeClass('is-active');
     $(this).closest('li').addClass('is-active');
 });

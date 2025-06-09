@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 
-$frm->setFormTagAttribute('onsubmit', 'setupUnavailableDates($("#frm_fat_id_frmUnavailableDates")[0]); return(false);');
-$frm->setFormTagAttribute('data-onclear', 'unavailableDatesForm(' . $selprod_id . ');');
+$frm->setFormTagAttribute('onsubmit', 'setupBookableDates($("#frm_fat_id_frmUnavailableDates")[0]); return(false);');
+$frm->setFormTagAttribute('data-onclear', 'bookableDatesForm(' . $selprod_id . ');');
 $frm->setFormTagAttribute('class', 'form modalFormJs');
 
 $frm->developerTags['colClassPrefix'] = 'col-md-';
@@ -19,7 +19,7 @@ $frm->developerTags['fld_default_col'] = 5;
             <a class="nav-link" href="javascript:void(0);" onclick="serviceSlotsForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>">
                 <?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>
             </a>
-            <a class="nav-link active" href="javascript:void(0);" onclick="unavailableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
+            <a class="nav-link active" href="javascript:void(0);" onclick="bookableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
                 <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
             </a>
         </nav>
@@ -51,9 +51,9 @@ $frm->developerTags['fld_default_col'] = 5;
                 </div>
             </div>
             <div class="col-md-12">
-                <div id="unavailable_dates_list" class="chips mt-2 mb-4">
-                    <?php require_once 'unavilable-dates.php'; ?>
-                </div>
+                <span id="bookable_dates_list" class="chips">
+                    <?php require_once 'bookable-dates.php'; ?>
+                </span>
             </div>
         </div>
         <?php echo '</form>' . $frm->getExternalJS(); ?>
@@ -75,13 +75,13 @@ $frm->developerTags['fld_default_col'] = 5;
             <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
           </span>
         `);
-                $('#unavailable_dates_list').append(tag);
+                $('#bookable_dates_list').append(tag);
             }
             $(this).val('');
             $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
+        $('#bookable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

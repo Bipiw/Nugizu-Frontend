@@ -2767,7 +2767,7 @@ class SellerProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    public function setupUnavailableDates()
+    public function setupBookableDates()
     {
         $frm = $this->getUnavailableDatesForm();
         $post = FatApp::getPostedData();
@@ -2776,10 +2776,10 @@ class SellerProductsController extends ListingBaseController
         if (1 >  $selprod_id) {
             LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
         }
-        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array($post['selprod_unavilable_date_type'], $selprod_id)))) {
             LibHelper::dieJsonError(FatApp::getDb()->getError());
         }
-        $dates =  $post['unavailable_dates'] ?? [];
+        $dates =  $post['bookable_dates'] ?? [];
         if (!empty($dates)) {
             foreach ($dates as $date) {
                 $dateData['rdate_type'] = $post['selprod_unavilable_date_type'];
@@ -2796,7 +2796,7 @@ class SellerProductsController extends ListingBaseController
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    public function unavailableDatesForm($selprodId)
+    public function bookableDatesForm($selprodId)
     {
         $frm = $this->getUnavailableDatesForm($selprodId);
         $data['selprod_unavilable_date_type'] = TimeSlot::getReservedTypeBySelprodId($selprodId);

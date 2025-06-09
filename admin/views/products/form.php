@@ -63,7 +63,7 @@ if (0 < $recordId) {
         var prodTypeDigital = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
         var prodTypeClassified = '<?php echo Product::PRODUCT_TYPE_CLASSIFIED; ?>';
         var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
-        var product_type =  <?php echo $productData['product_type'] ?? $productType; ?>;
+        var product_type = <?php echo $productData['product_type'] ?? $productType; ?>;
         var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
         var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
         var isWithoutVariants = '<?php echo FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0); ?>';
@@ -198,30 +198,30 @@ if (0 < $recordId) {
             });
         });
 
-            $(document).ready(function() {
-        const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function() {
-            const selectedDate = $(this).val();
-            if (selectedDate && !selectedDates.has(selectedDate)) {
-                selectedDates.add(selectedDate);
+        $(document).ready(function() {
+            const selectedDates = new Set();
+            $('#selprod_unavilable_dates').on('change', function() {
+                const selectedDate = $(this).val();
+                if (selectedDate && !selectedDates.has(selectedDate)) {
+                    selectedDates.add(selectedDate);
 
-                const tag = $(`
-          <span class="chip" data-date="${selectedDate}">
-            ${selectedDate}
-            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
-          </span>
-        `);
-                $('#unavailable_dates_list').append(tag);
-            }
-            $(this).val('');
-            $(".noRecordDatesJs").addClass('d-none');
-        });
+                    const tag = $(`
+                    <span class="chip" data-date="${selectedDate}">
+                        ${selectedDate}
+                        <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
+                    </span>
+                    `);
+                    $('#bookable_dates_list').append(tag);
+                }
+                $(this).val('');
+                $(".noRecordDatesJs").addClass('d-none');
+            });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
-            const dateToRemove = $(this).data('date');
-            selectedDates.delete(dateToRemove);
-            $(this).parent().remove();
+            $('#bookable_dates_list').on('click', '.removeDateJs', function() {
+                const dateToRemove = $(this).data('date');
+                selectedDates.delete(dateToRemove);
+                $(this).parent().remove();
+            });
         });
-    });
     </script>
 </main>

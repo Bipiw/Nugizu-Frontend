@@ -67,8 +67,8 @@
         });
     }
 
-    unavailableDatesForm = function (selProdId) {
-        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'unavailableDatesForm', [selProdId]), [], function (t) {
+    bookableDatesForm = function (selProdId) {
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'bookableDatesForm', [selProdId]), [], function (t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false, "modal-dialog-vertical-md");
             fcom.removeLoader();
@@ -92,7 +92,7 @@
         });
     }
 
-    setupUnavailableDates = function (frm) {
+    setupBookableDates = function (frm) {
         if (false === checkControllerName()) {
             return false;
         }
@@ -103,11 +103,11 @@
         if (typeof data === 'string') {
             data = Object.fromEntries(new URLSearchParams(data));
         }
-        var unavilableData = getUnavailableDatesData();
+        var unavilableData = getBookableDatesData();
         data = $.extend(data, unavilableData);
         var data = jQuery.param(data);
 
-        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupUnavailableDates'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl(controllerName, 'setupBookableDates'), data, function (t) {
             fcom.removeLoader();
             if ('undefined' != typeof t.msg) {
                 fcom.displaySuccessMessage(t.msg);
@@ -117,17 +117,16 @@
     }
 
 
-    function getUnavailableDatesData() {
+    function getBookableDatesData() {
         var result = {};
 
-        $('#unavailable_dates_list .chip').each(function () {
+        $('#bookable_dates_list .chip').each(function () {
             var date = $(this).data('date');
-            console.log(date);
             if (typeof date !== 'undefined' && date !== '') {
-                if (!result['unavailable_dates[]']) {
-                    result['unavailable_dates[]'] = [];
+                if (!result['bookable_dates[]']) {
+                    result['bookable_dates[]'] = [];
                 }
-                result['unavailable_dates[]'].push(date);
+                result['bookable_dates[]'].push(date);
             }
         });
 
