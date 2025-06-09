@@ -1205,6 +1205,7 @@ class ProductCategoriesController extends ListingBaseController
         $this->set('langId', $langId);
         $this->set('recordId', $prodCatId);
         $this->set('formLayout', Language::getLayoutDirection($langId));
+        $this->set('formBackButtonAttr', ['onclick' => 'editRecord(' . $prodCatId . ')']);
         $this->_template->render(false, false);
     }
 

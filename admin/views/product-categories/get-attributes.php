@@ -13,7 +13,7 @@ $generalTab = [
 $otherButtons[] = [
     'attr' => [
         'href' => 'javascript:void(0);',
-        'onclick' => 'editAttr(0)',
+        'onclick' => 'editAttr(' . $recordId . ',0)',
         'title' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId)
     ],
     'label' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId),
@@ -39,7 +39,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
 
 <?php if (empty($attributes)) { ?>
     <script>
-        editAttr(0);
+        editAttr($recordId, 0);
     </script>
 <?php } ?>
 <div class="form-edit-body" id="attr_form">
@@ -77,17 +77,17 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
                                                 <td><?php echo (!empty($attrTypes[$val['attr_type']])) ? $attrTypes[$val['attr_type']] : 'N/A'; ?>
                                                 </td>
                                                 <td><?php if ($val['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $val['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
-                                                    $yesNoArr = applicationConstants::getYesNoArr($adminLangId);
-                                                    echo $yesNoArr[$val['attr_display_in_filter']];
-                                                } else {
-                                                    echo 'N/A';
-                                                }
-                                                ?></td>
+                                                        $yesNoArr = applicationConstants::getYesNoArr($adminLangId);
+                                                        echo $yesNoArr[$val['attr_display_in_filter']];
+                                                    } else {
+                                                        echo 'N/A';
+                                                    }
+                                                    ?></td>
                                                 <td><?php echo $val['attr_postfix']; ?></td>
                                                 <td class="text-right">
                                                     <a href="javascript:void(0)"
                                                         class="btn btn-sm btn-clean btn-icon btn-icon-md" title="Edit"
-                                                        onclick="editAttr(<?php echo $val['attr_id']; ?>)"><i
+                                                        onclick="editAttr(<?php echo $recordId; ?>, <?php echo $val['attr_id']; ?>)"><i
                                                             class="fa fa-edit"></i></a>
                                                     <a href="javascript:void(0)"
                                                         class="btn btn-sm btn-clean btn-icon btn-icon-md" title="Delete"

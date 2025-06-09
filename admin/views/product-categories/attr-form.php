@@ -36,7 +36,7 @@ $generalTab = [
 $otherButtons[] = [
     'attr' => [
         'href' => 'javascript:void(0);',
-        'onclick' => 'editAttr(' . $attrId . ')',
+        'onclick' => 'editAttr(' . $recordId . ',' . $attrId . ')',
         'title' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId)
     ],
     'label' => Labels::getLabel('LBL_ADD_FIELDS', $siteLangId),
@@ -47,7 +47,7 @@ if (!empty($languages)) {
     $otherButtons[] = [
         'attr' => [
             'href' => 'javascript:void(0)',
-            'onclick' => (0 < $attrId) ? 'attrLangForm(' . $attrId . ',' . array_key_first($languages) . ')' : '',
+            'onclick' => (0 < $attrId) ? 'attrLangForm(' . $recordId . ',' . $attrId . ',' . array_key_first($languages) . ')' : '',
             'title' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),
         ],
         'label' => Labels::getLabel('LBL_FIELDS_LANG_DATA', $siteLangId),

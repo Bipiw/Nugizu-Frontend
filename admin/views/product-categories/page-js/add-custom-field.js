@@ -23,8 +23,8 @@
         });
     };
 
-    editAttr = function (attrId) {
-        var data = 'prodCategoryId=' + catId + '&attrId=' + attrId;
+    editAttr = function (prodCategoryId, attrId) {
+        var data = 'prodCategoryId=' + prodCategoryId + '&attrId=' + attrId;
         fcom.ajax(fcom.makeUrl('ProductCategories', 'attr-form', []), data, function (res) {
             fcom.closeProcessing();
             $.ykmodal(res, '', 'modal-dialog-vertical-md');
