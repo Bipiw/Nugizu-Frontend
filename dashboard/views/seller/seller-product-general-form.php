@@ -84,9 +84,12 @@ if (null !== $fld) {
             <div class="row">
                 <div class="col-md-<?php echo ($urlFld) ? 6 : 12; ?>">
                     <div class="field-set">
-                        <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_title' . $siteLangId)->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                        <div class="caption-wraper"><label
+                                class="field_label"><?php echo $frmSellerProduct->getField('selprod_title' . $siteLangId)->getCaption(); ?><span
+                                    class="spn_must_field">*</span></label></div>
                         <div class="field-wraper">
-                            <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_title' . $siteLangId); ?>
+                            <div class="field_cover">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_title' . $siteLangId); ?>
                             </div>
                         </div>
                     </div>
@@ -94,9 +97,12 @@ if (null !== $fld) {
                 <?php if ($urlFld) { ?>
                     <div class="col-md-6">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_url_keyword')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_url_keyword')->getCaption(); ?><span
+                                        class="spn_must_field">*</span></label></div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_url_keyword'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_url_keyword'); ?>
                                 </div>
                             </div>
                         </div>
@@ -109,7 +115,8 @@ if (null !== $fld) {
                         <div class="col-md-6">
                             <div class="field-set d-flex align-items-center">
                                 <div class="field-wraper">
-                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_subtract_stock'); ?>
+                                    <div class="field_cover">
+                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_subtract_stock'); ?>
                                     </div>
                                 </div>
                             </div>
@@ -117,22 +124,25 @@ if (null !== $fld) {
                         <div class="col-md-6">
                             <div class="field-set d-flex align-items-center">
                                 <div class="field-wraper">
-                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_track_inventory'); ?>
+                                    <div class="field_cover">
+                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_track_inventory'); ?>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 <?php } ?>
-
                 <div class="row">
                     <div class="selprod_threshold_stock_level_fld col-md-6">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_threshold_stock_level')->getCaption(); ?>
-                                    <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="<?php echo Labels::getLabel('LBL_Alert_stock_level_hint_info', $siteLangId); ?>"></i></label>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_threshold_stock_level')->getCaption(); ?>
+                                    <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
+                                        title="<?php echo Labels::getLabel('LBL_Alert_stock_level_hint_info', $siteLangId); ?>"></i></label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_threshold_stock_level'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_threshold_stock_level'); ?>
                                 </div>
                             </div>
                         </div>
@@ -146,7 +156,8 @@ if (null !== $fld) {
                                 </label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_min_order_qty'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_min_order_qty'); ?>
                                 </div>
                             </div>
                         </div>
@@ -164,7 +175,8 @@ if (null !== $fld) {
                                 </label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_max_download_times'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_max_download_times'); ?>
                                 </div>
                             </div>
                         </div>
@@ -178,7 +190,8 @@ if (null !== $fld) {
                                 </label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_download_validity_in_days'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_download_validity_in_days'); ?>
                                 </div>
                             </div>
                         </div>
@@ -190,7 +203,9 @@ if (null !== $fld) {
                 <div class="row">
                     <div class="col-md-6">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_condition')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_condition')->getCaption(); ?><span
+                                        class="spn_must_field">*</span></label></div>
                             <div class="field-wraper">
                                 <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_condition'); ?>
                                 </div>
@@ -202,7 +217,8 @@ if (null !== $fld) {
                             <div class="field-set">
                                 <div class="caption-wraper">
                                     <label class="field_label">
-                                        <?php echo $frmSellerProduct->getField('selprod_instant_delivery')->getCaption(); ?><span class="spn_must_field">*</span>
+                                        <?php echo $frmSellerProduct->getField('selprod_instant_delivery')->getCaption(); ?><span
+                                            class="spn_must_field">*</span>
                                     </label>
                                 </div>
                                 <div class="field-wraper">
@@ -218,7 +234,7 @@ if (null !== $fld) {
 
             <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) {
                 $col = $product_type != Product::PRODUCT_TYPE_SERVICE ? 4 : 6;
-            ?>
+                ?>
                 <div class="row">
                     <div class="col-md-<?php echo $col; ?>">
                         <div class="form-group">
@@ -229,10 +245,12 @@ if (null !== $fld) {
                     </div>
                     <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_cancellation_age')->getCaption(); ?></label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cancellation_age'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_cancellation_age'); ?>
                                 </div>
                             </div>
                         </div>
@@ -240,10 +258,12 @@ if (null !== $fld) {
                     <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                         <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
                             <div class="field-set">
-                                <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_return_age')->getCaption(); ?></label>
+                                <div class="caption-wraper"><label
+                                        class="field_label"><?php echo $frmSellerProduct->getField('selprod_return_age')->getCaption(); ?></label>
                                 </div>
                                 <div class="field-wraper">
-                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_return_age'); ?>
+                                    <div class="field_cover">
+                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_return_age'); ?>
                                     </div>
                                 </div>
                             </div>
@@ -256,10 +276,12 @@ if (null !== $fld) {
                 <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                     <div class="selprod_cod_enabled_fld col-md-6">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cod_enabled')->getCaption(); ?></label>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_cod_enabled')->getCaption(); ?></label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cod_enabled'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_cod_enabled'); ?>
                                 </div>
                             </div>
                         </div>
@@ -268,10 +290,12 @@ if (null !== $fld) {
                 if ($product_type == Product::PRODUCT_TYPE_PHYSICAL && !empty($shipBySeller)) { ?>
                     <div class="selprod_fulfillment_type_fld col-md-6">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_fulfillment_type')->getCaption(); ?></label>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_fulfillment_type')->getCaption(); ?></label>
                             </div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_fulfillment_type'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_fulfillment_type'); ?>
                                 </div>
                             </div>
                         </div>
@@ -281,9 +305,12 @@ if (null !== $fld) {
             <div class="row">
                 <div class="col-md-6">
                     <div class="field-set">
-                        <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_available_from')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                        <div class="caption-wraper"><label
+                                class="field_label"><?php echo $frmSellerProduct->getField('selprod_available_from')->getCaption(); ?><span
+                                    class="spn_must_field">*</span></label></div>
                         <div class="field-wraper">
-                            <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_available_from'); ?>
+                            <div class="field_cover">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_available_from'); ?>
                             </div>
                         </div>
                     </div>
@@ -302,7 +329,9 @@ if (null !== $fld) {
                 <div class="row">
                     <div class="col-md-6">
                         <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_cart_type')->getCaption(); ?><span class="spn_must_field">*</span></label></div>
+                            <div class="caption-wraper"><label
+                                    class="field_label"><?php echo $frmSellerProduct->getField('selprod_cart_type')->getCaption(); ?><span
+                                        class="spn_must_field">*</span></label></div>
                             <div class="field-wraper">
                                 <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_cart_type'); ?>
                                 </div>
@@ -313,7 +342,8 @@ if (null !== $fld) {
                         <div class="field-set">
                             <div class="caption-wraper"><label class="field_label"></label></div>
                             <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_hide_price'); ?>
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_hide_price'); ?>
                                 </div>
                             </div>
                         </div>
@@ -334,25 +364,31 @@ if (null !== $fld) {
                             <thead>
                                 <tr>
                                     <?php if (($selprod_id == 0 && !empty($availableOptions)) || !empty($optionValues)) { ?>
-                                        <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_Variant/Option', $siteLangId); ?>
+                                        <th style="min-width:100px;">
+                                            <?php echo Labels::getLabel('LBL_Variant/Option', $siteLangId); ?>
                                         </th>
                                     <?php } ?>
-                                    <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_Cost_Price', $siteLangId); ?>
+                                    <th style="min-width:100px;">
+                                        <?php echo Labels::getLabel('LBL_Cost_Price', $siteLangId); ?>
                                     </th>
                                     <?php $selPriceTitle = (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) ? Labels::getLabel('LBL_This_price_is_including_the_tax_rates.', $siteLangId) : Labels::getLabel('LBL_This_price_is_excluding_the_tax_rates.', $siteLangId);
                                     $selPriceTitle .= ' ' . Labels::getLabel('LBL_Min_Selling_price', $siteLangId) . ' ' . CommonHelper::displayMoneyFormat($productMinSellingPrice, true, true);
                                     ?>
-                                    <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_Selling_Price', $siteLangId); ?>
-                                        <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="<?php echo $selPriceTitle; ?>"></i>
+                                    <th style="min-width:100px;">
+                                        <?php echo Labels::getLabel('LBL_Selling_Price', $siteLangId); ?>
+                                        <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
+                                            title="<?php echo $selPriceTitle; ?>"></i>
                                     </th>
                                     <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
                                         <th style="min-width:100px;">
                                             <?php echo Labels::getLabel('LBL_Quantity', $siteLangId); ?>
-                                            <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="<?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_MAX_QUANTITY_CAN_BE_SET_UPTO_{MAX-RANGE}.'), ['{MAX-RANGE}' => SellerProduct::MAX_RANGE_OF_AVAILBLE_QTY]); ?>"></i>
+                                            <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
+                                                title="<?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_MAX_QUANTITY_CAN_BE_SET_UPTO_{MAX-RANGE}.'), ['{MAX-RANGE}' => SellerProduct::MAX_RANGE_OF_AVAILBLE_QTY]); ?>"></i>
                                         </th>
 
                                         <th style="min-width:100px;"><?php echo Labels::getLabel('LBL_SKU', $siteLangId); ?>
-                                            <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="<?php echo Labels::getLabel('LBL_Stock_Keeping_Unit', $siteLangId) ?>"></i>
+                                            <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
+                                                title="<?php echo Labels::getLabel('LBL_Stock_Keeping_Unit', $siteLangId) ?>"></i>
                                         </th>
                                     <?php } ?>
                                     <?php if (!empty($availableOptions) && $selprod_id == 0) { ?>
@@ -373,27 +409,33 @@ if (null !== $fld) {
                                         <tr>
                                             <td><?php echo str_replace("_", " | ", $optionValue); ?>
                                             </td>
-                                            <td class="optionFld-js"><?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_cost' . $optionKey . ']'); ?>
+                                            <td class="optionFld-js">
+                                                <?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_cost' . $optionKey . ']'); ?>
                                             </td>
-                                            <td class="optionFld-js"><?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_price' . $optionKey . ']'); ?>
+                                            <td class="optionFld-js">
+                                                <?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_price' . $optionKey . ']'); ?>
                                             </td>
                                             <?php if ($product_type != Product::PRODUCT_TYPE_SERVICE) { ?>
-                                                <td class="optionFld-js"><?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_stock' . $optionKey . ']'); ?>
+                                                <td class="optionFld-js">
+                                                    <?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_stock' . $optionKey . ']'); ?>
                                                 </td>
 
-                                                <td class="optionFld-js fldSku"><?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_sku' . $optionKey . ']'); ?>
+                                                <td class="optionFld-js fldSku">
+                                                    <?php echo $frmSellerProduct->getFieldHtml('varients[' . $j . '][selprod_sku' . $optionKey . ']'); ?>
                                                 </td>
                                             <?php } ?>
                                             <td>
-                                                <button disabled="disabled" onclick="copyRowData(this)" type="button" class="js-copy-btn btn btn-secondary btn-elevate btn-icon" title="<?php echo Labels::getLabel('LBL_Copy_to_clipboard', $siteLangId) ?>">
+                                                <button disabled="disabled" onclick="copyRowData(this)" type="button"
+                                                    class="js-copy-btn btn btn-secondary btn-elevate btn-icon"
+                                                    title="<?php echo Labels::getLabel('LBL_Copy_to_clipboard', $siteLangId) ?>">
                                                     <i class="fas fa-paste"></i>
                                                 </button>
                                             </td>
                                         </tr>
-                                    <?php
+                                        <?php
                                         $i++;
                                     } ?>
-                                <?php
+                                    <?php
                                 } else { ?>
                                     <tr>
                                         <?php if (!empty($optionValues)) { ?>
@@ -425,7 +467,8 @@ if (null !== $fld) {
                                 <?php echo $frmSellerProduct->getField('selprod_comments' . $siteLangId)->getCaption(); ?></label>
                         </div>
                         <div class="field-wraper">
-                            <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_comments' . $siteLangId); ?>
+                            <div class="field_cover">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_comments' . $siteLangId); ?>
                             </div>
                         </div>
                     </div>
@@ -456,29 +499,37 @@ if (null !== $fld) {
                         <?php foreach ($languages as $langId => $langName) {
                             $layout = Language::getLayoutDirection($langId); ?>
                             <div class="accordion mt-4" id="specification-accordion">
-                                <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#collapseOne<?php echo $langId; ?>" aria-expanded="true" aria-controls="collapseOne<?php echo $langId; ?>" onclick="translateData(this, '<?php echo $siteLangId; ?>', '<?php echo $langId; ?>')">
+                                <h6 class="dropdown-toggle" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne<?php echo $langId; ?>" aria-expanded="true"
+                                    aria-controls="collapseOne<?php echo $langId; ?>"
+                                    onclick="translateData(this, '<?php echo $siteLangId; ?>', '<?php echo $langId; ?>')">
                                     <?php echo Labels::getLabel('LBL_Inventory_Data_for', $siteLangId) ?>
                                     <?php echo $langName; ?>
                                 </h6>
-                                <div id="collapseOne<?php echo $langId; ?>" class="collapse collapse-js-<?php echo $langId; ?>" aria-labelledby="headingOne" data-parent="#specification-accordion">
+                                <div id="collapseOne<?php echo $langId; ?>" class="collapse collapse-js-<?php echo $langId; ?>"
+                                    aria-labelledby="headingOne" data-parent="#specification-accordion">
                                     <div class="p-4 mb-4 bg-gray rounded" dir="<?php echo $layout; ?>">
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="field-set">
-                                                    <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_title' . $langId)->getCaption(); ?></label>
+                                                    <div class="caption-wraper"><label
+                                                            class="field_label"><?php echo $frmSellerProduct->getField('selprod_title' . $langId)->getCaption(); ?></label>
                                                     </div>
                                                     <div class="field-wraper">
-                                                        <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_title' . $langId); ?>
+                                                        <div class="field_cover">
+                                                            <?php echo $frmSellerProduct->getFieldHtml('selprod_title' . $langId); ?>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="col-md-12">
                                                 <div class="field-set">
-                                                    <div class="caption-wraper"><label class="field_label"><?php echo $frmSellerProduct->getField('selprod_comments' . $langId)->getCaption(); ?></label>
+                                                    <div class="caption-wraper"><label
+                                                            class="field_label"><?php echo $frmSellerProduct->getField('selprod_comments' . $langId)->getCaption(); ?></label>
                                                     </div>
                                                     <div class="field-wraper">
-                                                        <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_comments' . $langId); ?>
+                                                        <div class="field_cover">
+                                                            <?php echo $frmSellerProduct->getFieldHtml('selprod_comments' . $langId); ?>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -494,64 +545,65 @@ if (null !== $fld) {
             <?php
             if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
                 <div class="row">
-                    <div class="col-md-12">
-                        <div class="accordion mt-4" id="available-slots">
-                            <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#availableSlots" aria-expanded="true" aria-controls="availableSlots">
-                                <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?>
-                            </h6>
-                            <div id="availableSlots" class="collapse" aria-labelledby="headingOne" data-parent="#available-slots">
-                                <div class="p-4 mb-4 bg-gray rounded">
-                                    <?php
-                                    $btnData['listTopButtons'] = [
-                                        [
-                                            'attr' => [
-                                                'class' => 'btn btn-outline-gray btn-icon',
-                                                'onclick' => 'serviceSlotsForm(' . $selprod_id . ')',
-                                                'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_UPDATE_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
-                                            ],
-                                            'label' => '<svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#' . ((count($slotData) > 0) ? 'edit' : 'add') . '">
-                                    </use>
-                                </svg>' . ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId))
-                                        ],
-                                    ];
-                                    $this->includeTemplate('_partial/listing/action-buttons.php', $btnData);
-                                    ?>
-                                    <div id="shopSettingsBlock" class="table-wrap">
-                                        <?php require_once 'search-service-slots.php'; ?>
-                                    </div>
+                    <div class="col-md-6">
+                        <div class="card" id="available-slots">
+                            <div class="card-head">
+                                <div class="card-head-label">
+                                    <h5 class="card-title">
+                                        <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?>
+                                    </h5>
                                 </div>
+                                <div class="card-head-toolbar">
+                                    <button class="link-underline" type="button"
+                                        title=" <?php echo (count($slotData) > 0) ? Labels::getLabel('BTN_UPDATE_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId); ?>"
+                                        onclick="serviceSlotsForm(<?php echo $selprod_id; ?>)"><?php echo ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId)); ?></button>
+                                </div>
+                            </div>
+                            <div class="card-table" id="availableSlots">
+                                <div id="shopSettingsBlock" class="table-wrap">
+                                    <?php require_once 'search-service-slots.php'; ?>
+                                </div>
+
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="accordion mt-4" id="unavailable-dates">
-                            <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#unAvailableDates" aria-expanded="true" aria-controls="unAvailableDates">
-                                <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
-                            </h6>
-                            <div id="unAvailableDates" class="collapse" aria-labelledby="headingOne" data-parent="#unavailable-dates">
-                                <div class="p-4 mb-4 bg-gray rounded">
+
+                    <div class="col-md-6">
+                        <div class="card" id="unavailable-dates">
+                            <div class="card-head">
+                                <div class="card-head-label">
+                                    <h5 class="card-title">
+                                        <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
+                                    </h5>
+                                </div>
+                            </div>
+                            <div class="card-table" id="unAvailableDates">
+                                <div class="p-4 mb-4">
                                     <div class="row">
-                                         <div class="col-md-4">
+                                        <div class="col-md-6">
                                             <div class="field-set">
-                                                <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frmSellerProduct->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+                                                <div class="caption-wraper"><label class="field_label"
+                                                        for="selprod_unavilable_date_type"><?php echo $frmSellerProduct->getField('selprod_unavilable_date_type')->getCaption(); ?></label>
+                                                </div>
                                                 <div class="field-wraper">
-                                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
+                                                    <div class="field_cover">
+                                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-6">
                                             <div class="field-set">
                                                 <?php
-                                                $date =  $frmSellerProduct->getField('selprod_unavilable_dates');
+                                                $date = $frmSellerProduct->getField('selprod_unavilable_dates');
                                                 $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
                                                 ?>
-                                                <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                                                <div class="caption-wraper"><label class="field_label"
+                                                        for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label>
+                                                </div>
                                                 <div class="field-wraper">
-                                                    <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
+                                                    <div class="field_cover">
+                                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
                                                     </div>
                                                 </div>
                                             </div>
@@ -615,7 +667,7 @@ if (null !== $fld) {
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
     var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
-    $("document").ready(function() {
+    $("document").ready(function () {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
         var
             INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
@@ -624,7 +676,7 @@ if (null !== $fld) {
             $(".selprod_cod_enabled_fld").hide();
         }
 
-        $("input[name='selprod_track_inventory']").change(function() {
+        $("input[name='selprod_track_inventory']").change(function () {
             if ($(this).prop("checked") == false) {
                 $("input[name='selprod_threshold_stock_level']").val(0);
                 $("input[name='selprod_threshold_stock_level']").attr("disabled", "disabled");
@@ -635,7 +687,7 @@ if (null !== $fld) {
 
         $("input[name='selprod_track_inventory']").trigger('change');
 
-        $("input[name='use_shop_policy']").change(function() {
+        $("input[name='use_shop_policy']").change(function () {
             if ($(this).is(":checked")) {
                 $('.use-shop-policy').addClass('hidden');
             } else {
@@ -643,11 +695,11 @@ if (null !== $fld) {
             }
         });
 
-        $(document).on('keyup', ".optionFld-js input", function() {
+        $(document).on('keyup', ".optionFld-js input", function () {
             var currentObj = $(this);
             var showCopyBtn = true;
             if (currentObj.val().length > 0) {
-                currentObj.parent().parent().find('input').each(function() {
+                currentObj.parent().parent().find('input').each(function () {
                     if ($(this).parent().hasClass('fldSku') && CONF_PRODUCT_SKU_MANDATORY !=
                         1) {
                         return;
@@ -660,13 +712,13 @@ if (null !== $fld) {
                 currentObj.removeClass('error');
             } else {
                 var allEmpty = true;
-                currentObj.parent().parent().find('input').each(function() {
+                currentObj.parent().parent().find('input').each(function () {
                     if ($(this).val().length > 0) {
                         allEmpty = false;
                     }
                 });
                 if (allEmpty) {
-                    currentObj.parent().parent().find('input').each(function() {
+                    currentObj.parent().parent().find('input').each(function () {
                         $(this).removeClass('error');
                         showCopyBtn = false;
                     });
@@ -684,9 +736,9 @@ if (null !== $fld) {
 
         });
 
-        copyRowData = function(btn) {
+        copyRowData = function (btn) {
             var copiedData = '';
-            $(btn).parent().parent().find('input').each(function() {
+            $(btn).parent().parent().find('input').each(function () {
                 copiedData = copiedData + $(this).val() + '\t';
             });
 
@@ -703,13 +755,13 @@ if (null !== $fld) {
 
     });
 
-    $(document).on('paste', '.optionFld-js input', function(e) {
+    $(document).on('paste', '.optionFld-js input', function (e) {
         e.preventDefault();
         var pastedData = e.originalEvent.clipboardData.getData('text');
         var pastedDataArr = pastedData.split('\t');
         if (1 < pastedDataArr.length) {
             var count = 0;
-            $(this).parent().parent().find('input').each(function() {
+            $(this).parent().parent().find('input').each(function () {
                 $(this).val('')
                 $(this).val(pastedDataArr[count])
                 count = parseInt(count) + 1;
@@ -724,9 +776,9 @@ if (null !== $fld) {
     });
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function() {
+        $('#selprod_unavilable_dates').on('change', function () {
             const selectedDate = $(this).val();
             if (selectedDate && !selectedDates.has(selectedDate)) {
                 selectedDates.add(selectedDate);
@@ -734,7 +786,7 @@ if (null !== $fld) {
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
+            <span class="btn-close remove removeDateJs" data-date="${selectedDate}"></span>
           </span>
         `);
                 $('#unavailable_dates_list').append(tag);
@@ -743,25 +795,25 @@ if (null !== $fld) {
             $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function () {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();
         });
     });
 
-    /* $(document).ready(function() {
-         function updateInstantDeliveryOptions() {
-             var selectedValue = $("#selprod_cart_type").val();
-             $("#selprod_instant_delivery option").show();
-             $("#selprod_instant_delivery_note").hide();
-             if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
-                 $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
-                 $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
-                 $("#selprod_instant_delivery_note").show();
-             }
+/* $(document).ready(function() {
+     function updateInstantDeliveryOptions() {
+         var selectedValue = $("#selprod_cart_type").val();
+         $("#selprod_instant_delivery option").show();
+         $("#selprod_instant_delivery_note").hide();
+         if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
+    $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
+    $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
+    $("#selprod_instant_delivery_note").show();
          }
-         updateInstantDeliveryOptions();
-         $("#selprod_cart_type").change(updateInstantDeliveryOptions);
-     });*/
+     }
+    updateInstantDeliveryOptions();
+    $("#selprod_cart_type").change(updateInstantDeliveryOptions);
+ });*/
 </script>

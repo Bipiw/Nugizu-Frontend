@@ -17,5 +17,31 @@
     line-height: 1;
     display: flex;
     align-items: center;
+
+
+    &.more {
+      font-weight: $font-weight-bold;
+      padding-#{$end-direction}: 14px;
+    }
+
+    .remove {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      margin-#{$start-direction}: 5px;
+      font-size: 10px;
+      color: inherit;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: transparent;
+      }
+    }
   }
 }

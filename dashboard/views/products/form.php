@@ -24,8 +24,7 @@ if (null != $fld) {
     $fld->setFieldTagAttribute('class', "cartTypeJs");
 }
 ?>
-<div class="content-wrapper content-space mainJs"
-    <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
+<div class="content-wrapper content-space mainJs" <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
     <?php
     $prodUrl = UrlHelper::generateUrl('seller', 'products');
     if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
@@ -107,7 +106,7 @@ if (null != $fld) {
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                            ?>
+                                ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -398,10 +397,10 @@ if (null != $fld) {
                 <?php if ((FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) && $productType == Product::PRODUCT_TYPE_SERVICE) { ?>
                     <div class="card card-toggle" id="serviceslots">
                         <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#serviceslots-block" aria-expanded="false"
-                            aria-controls="serviceslots-block">
+                            data-bs-target="#serviceslots-block" aria-expanded="false" aria-controls="serviceslots-block">
                             <div class="card-head-label">
-                                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_SERVICE_SLOTS_AND_UNAVAILABLE_DATES', $langId); ?>
+                                <h3 class="card-head-title">
+                                    <?php echo Labels::getLabel('NAV_SERVICE_SLOTS_AND_UNAVAILABLE_DATES', $langId); ?>
                                 </h3>
                                 <span
                                     class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_SERVICE_SLOTS_AND_UNAVAILABLE_DATES', $langId); ?>
@@ -412,7 +411,8 @@ if (null != $fld) {
                         <div class="collapse" id="serviceslots-block">
                             <div class="card-head border-1 py-4">
                                 <div class="card-head-label">
-                                    <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
+                                    <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?>
+                                    </h5>
                                 </div>
                                 <?php
                                 $btnData['listTopButtons'] = [
@@ -433,28 +433,33 @@ if (null != $fld) {
                             </div>
                             <div class="card-table mb-2">
                                 <div id="shopSettingsBlock" class="table-wrap">
-                                    <?php require_once 'search-service-slots.php'; 
+                                    <?php require_once 'search-service-slots.php';
                                     ?>
                                 </div>
                             </div>
                             <div class="card-head border-1 py-4">
                                 <div class="card-head-label">
-                                    <h5 class="card-title"><?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?></h5>
+                                    <h5 class="card-title">
+                                        <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
+                                    </h5>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-6">
                                     <div id="unavailable_dates_list" class="chips mt-2 mb-4">
-                                        <?php require_once 'search-unavilable-dates.php'; 
+                                        <?php require_once 'search-unavilable-dates.php';
                                         ?>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="field-set">
-                                        <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+                                        <div class="caption-wraper"><label class="field_label"
+                                                for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label>
+                                        </div>
                                         <div class="field-wraper">
-                                            <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
+                                            <div class="field_cover">
+                                                <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                                             </div>
                                         </div>
                                     </div>
@@ -462,13 +467,16 @@ if (null != $fld) {
                                 <div class="col-md-3">
                                     <div class="field-set">
                                         <?php
-                                        $date =  $frm->getField('selprod_unavilable_dates');
+                                        $date = $frm->getField('selprod_unavilable_dates');
                                         $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
                                         $date->addFieldTagAttribute('style', "opacity:0;height:0;");
                                         ?>
-                                        <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                                        <div class="caption-wraper"><label class="field_label"
+                                                for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label>
+                                        </div>
                                         <div class="field-wraper">
-                                            <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
+                                            <div class="field_cover">
+                                                <?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
                                             </div>
                                         </div>
                                     </div>
@@ -479,11 +487,13 @@ if (null != $fld) {
                     </div>
                 <?php } ?>
                 <div class="card card-toggle" id="customFields">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#customFields-block" aria-expanded="false" aria-controls="customFields-block">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#customFields-block" aria-expanded="false" aria-controls="customFields-block">
                         <div class="card-head-label">
                             <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
                             </h3>
-                            <span class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_CUSTOM_FIELDS', $langId); ?>
+                            <span
+                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_CUSTOM_FIELDS', $langId); ?>
                             </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
@@ -689,7 +699,7 @@ if (null != $fld) {
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                    ?>
+                        ?>
                         <div class="card">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -742,69 +752,69 @@ if (null != $fld) {
     var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
     var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
     var product_type = <?php echo $productType; ?>;
-    $(function() {
+    $(function () {
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
         <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields('<?php echo $productData['product_prodcat_id']; ?>');
-    <?php } ?>
-    tagifyProducts();
-    productDefaultImages();
-    var langId = getCurrentFrmLangId();
-    select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
-        brand_active: 1,
-        langId: langId
-    });
-    select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
-        langId
-    });
+        <?php } ?>
+        tagifyProducts();
+        productDefaultImages();
+        var langId = getCurrentFrmLangId();
+        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
+            brand_active: 1,
+            langId: langId
+        });
+        select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
+            langId
+        });
 
-    select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
-        .webrootfront), {
-        langId
-    });
-    select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
-        langId
-    });
+        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+            .webrootfront), {
+            langId
+        });
+        select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
+            langId
+        });
 
-    $('#addProductfrm .optionsJs').each(function(index) {
-        var selectedOptionData = [];
-        if (index in productOptions) {
-            let optionName = productOptions[index]['option_name'];
-            if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                optionName += '(' + productOptions[index]['option_identifier'] + ')';
+        $('#addProductfrm .optionsJs').each(function (index) {
+            var selectedOptionData = [];
+            if (index in productOptions) {
+                let optionName = productOptions[index]['option_name'];
+                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
+                }
+                selectedOptionData = [{
+                    selected: true,
+                    id: productOptions[index]['option_id'],
+                    text: optionName,
+                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
+                }]
             }
-            selectedOptionData = [{
-                selected: true,
-                id: productOptions[index]['option_id'],
-                text: optionName,
-                option_is_separate_images: productOptions[index]['option_is_separate_images'],
-            }]
-        }
-        select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
-            resetOptionValuesTag,
-            resetOptionValuesTag,
-            '',
-            selectedOptionData
-        );
-        $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
-    });
+            select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
+                resetOptionValuesTag,
+                resetOptionValuesTag,
+                '',
+                selectedOptionData
+            );
+            $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
+        });
 
 
-    $('#addProductfrm .optionValuesJs').each(function(index) {
-        tagifyOptionValue("#" + $(this).attr('id'));
-    });
-    <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-    <?php } ?>
-    upcType();
-    document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
-        fixTableColumnWidth();
-    })
+        $('#addProductfrm .optionValuesJs').each(function (index) {
+            tagifyOptionValue("#" + $(this).attr('id'));
+        });
+        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+        <?php } ?>
+        upcType();
+        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
+            fixTableColumnWidth();
+        })
 
     });
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('#product_fulfillment_type').trigger('change');
         var attachmentWithInventory = $('.attachmentWithInventoryJs:checked').val();
         <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
@@ -825,7 +835,7 @@ if (null != $fld) {
             $('#inventory').removeClass('d-none');
         }
     });
-    $(document).on('change', '.attachmentWithInventoryJs', function() {
+    $(document).on('change', '.attachmentWithInventoryJs', function () {
         if (prodTypeDigital == $('.productTypeJs').find(":selected").val()) {
             if (1 == $(this).val()) {
                 $('.digitalDownloadSectionJS').addClass('hidden');
@@ -835,17 +845,17 @@ if (null != $fld) {
         }
     });
 
-    $(window).on('load', function() {
+    $(window).on('load', function () {
         if (null != document.getElementById('stock-block1')) {
-            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
                 fixTableColumnWidth();
             });
         }
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function() {
+        $('#selprod_unavilable_dates').on('change', function () {
             const selectedDate = $(this).val();
             if (selectedDate && !selectedDates.has(selectedDate)) {
                 selectedDates.add(selectedDate);
@@ -853,7 +863,7 @@ if (null != $fld) {
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
+            <span class="btn-close remove removeDateJs" data-date="${selectedDate}"></span>
           </span>
         `);
                 $('#unavailable_dates_list').append(tag);
@@ -862,7 +872,7 @@ if (null != $fld) {
             $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function () {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();
