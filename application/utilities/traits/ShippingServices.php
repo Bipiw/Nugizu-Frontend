@@ -309,6 +309,24 @@ trait ShippingServices
             LibHelper::dieJsonError($opObj->getError());
         }
 
+        if (in_array($this->shippingService->keyName, ['ShipRocket'])) {
+            $data_to_save_arr = array(
+                'oshistory_order_id' => $data['op_order_id'],
+                'oshistory_op_id' => $opId,
+                'oshistory_orderstatus_id' =>  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"),
+                'oshistory_order_payment_status' => 0,
+                'oshistory_date_added' => date('Y-m-d H:i:s'),
+                'oshistory_customer_notified' => true,
+                'oshistory_tracking_number' => '',
+                'oshistory_comments' =>  $orderInfo['manifest'],
+                'oshistory_comment_visiblity' => Orders::COMMENT_FOR_SELLER
+            );
+            if (!$db->insertFromArray(Orders::DB_TBL_ORDER_STATUS_HISTORY, $data_to_save_arr, true)) {
+                $this->error = $db->getError();
+                LibHelper::dieJsonError($db->getError());
+            }
+        }
+
         $json = [
             'msg' => Labels::getLabel('LBL_SUCCESS', $this->langId),
             'tracking_number' => $trackingNumber

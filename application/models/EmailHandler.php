@@ -1148,7 +1148,7 @@ class EmailHandler extends FatModel
         $buyerId = FatUtility::int($buyerId);
 
         $orderObj = new Orders();
-        $orderComment = $orderObj->getOrderComments($langId, array("id" => $commentId, "buyer_id" => $buyerId), 1); /*1 no of records*/
+        $orderComment = $orderObj->getOrderComments($langId, array("id" => $commentId, "buyer_id" => $buyerId), 1, visibility: Orders::COMMENT_FOR_SELLER); /*1 no of records*/
 
         if ($orderComment && $orderComment["oshistory_customer_notified"]) {
             $msgComments = '';
@@ -1249,7 +1249,7 @@ class EmailHandler extends FatModel
         $sellerId = FatUtility::int($sellerId);
 
         $orderObj = new Orders();
-        $orderComment = $orderObj->getOrderComments($langId, array("id" => $commentId, "seller_id" => $sellerId), 1);  //1 no of records
+        $orderComment = $orderObj->getOrderComments($langId, array("id" => $commentId, "seller_id" => $sellerId), 1, visibility: Orders::COMMENT_FOR_BUYER);  //1 no of records
 
         if ($orderComment && $orderComment["oshistory_customer_notified"]) {
             $msgComments = '';

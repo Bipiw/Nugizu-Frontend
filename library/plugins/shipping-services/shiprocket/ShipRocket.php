@@ -21,6 +21,8 @@ class ShipRocket extends ShippingServicesBase
     private const REQUEST_RETURN_ORDER = 9;
     private const REQUEST_CANCEL_ORDER = 10;
     private const REQUEST_TRACKING = 11;
+    private const REQUEST_GENERATE_PICKUP = 12;
+    private const REQUEST_GENERATE_MANIFEST = 13;
 
     private $resp;
     private $formFieldsArr = [];
@@ -37,6 +39,90 @@ class ShipRocket extends ShippingServicesBase
     public $requiredKeys = [
         'email',
         'password'
+    ];
+
+    private $courierIds = [
+        4,
+        29,
+        32,
+        134,
+        135,
+        142,
+        151,
+        152,
+        165,
+        181,
+        182,
+        187,
+        188,
+        189,
+        191,
+        192,
+        194,
+        195,
+        200,
+        203,
+        217,
+        219,
+        220,
+        233,
+        251,
+        252,
+        272,
+        288,
+        290,
+        304,
+        306,
+        311,
+        312,
+        358,
+        359,
+        360,
+        362,
+        363,
+        364,
+        373,
+        374,
+        378,
+        389,
+        396,
+        397,
+        400,
+        407,
+        412,
+        413,
+        419,
+        420,
+        421,
+        428,
+        432,
+        450,
+        455,
+        456,
+        457,
+        458,
+        460,
+        601,
+        602,
+        610,
+        617,
+        618,
+        619,
+        657,
+        658,
+        659,
+        660,
+        680,
+        681,
+        682,
+        696,
+        697,
+        698,
+        901,
+        912,
+        976,
+        977,
+        994
     ];
 
     /**
@@ -563,6 +649,13 @@ class ShipRocket extends ShippingServicesBase
             return false;
         }
 
+        if (!in_array($this->orderDetail['opshipping_service_code'], $this->courierIds, true)) {
+            if (false === $this->doRequest(self::REQUEST_GENERATE_PICKUP, $requestParam)) {
+                SystemLog::plugin(json_encode($requestParam), $this->getError(), self::KEY_NAME);
+                return false;
+            }
+        }
+
         if (false === $this->doRequest(self::REQUEST_GENERATE_LABEL, ['shipment_id' => [$orderShipment['shipment_id']]])) {
             SystemLog::plugin(json_encode(['shipment_id' => [$orderShipment['shipment_id']]]), $this->getError(), self::KEY_NAME);
             return false;
@@ -574,12 +667,25 @@ class ShipRocket extends ShippingServicesBase
             $this->error = Labels::getLabel('ERR_UNABLE_TO_BIND_LABEL', $this->langId);
             return false;
         }
+
+        if (false === $this->doRequest(self::REQUEST_GENERATE_MANIFEST, ['shipment_id' => [$orderShipment['shipment_id']]])) {
+            SystemLog::plugin(json_encode(['shipment_id' => [$orderShipment['shipment_id']]]), $this->getError(), self::KEY_NAME);
+            return false;
+        }
+        $manifestResp = $this->getResponse();
+        if (applicationConstants::SUCCESS != $manifestResp['status']) {
+            SystemLog::plugin(json_encode(['shipment_id' => [$orderShipment['shipment_id']]]), json_encode($manifestResp), self::KEY_NAME);
+            $this->error = Labels::getLabel('ERR_UNABLE_TO_GET_MANIFEST', $this->langId);
+            return false;
+        }
+
         $this->resp = [
             'shipment_response' => $orderShipment,
             'awb_response' => $awbResp,
             'label_response' => $labelResp,
             'orderNumber' => $orderShipment['order_id'],
             'tracking_code' => $orderShipment['shipment_id'],
+            'manifest' => $manifestResp['manifest_url']
         ];
         return true;
     }
@@ -808,6 +914,10 @@ class ShipRocket extends ShippingServicesBase
                 case self::REQUEST_ADD_PICKUP_LOCATION:
                     $this->resp = $this->client->createPickup($requestParam);
                     break;
+                case self::REQUEST_GENERATE_PICKUP:
+                    $shipmentIdsArr = $requestParam['shipmentIdsArr'];
+                    $this->resp = $this->client->generatePickup($shipmentIdsArr);
+                    break;
                 case self::REQUEST_ASSIGN_AWB:
                     $shipmentIdsArr = $requestParam['shipmentIdsArr'];
                     $courierId = $requestParam['courierId'];
@@ -816,6 +926,9 @@ class ShipRocket extends ShippingServicesBase
                     break;
                 case self::REQUEST_GENERATE_LABEL:
                     $this->resp = $this->client->generateLabel($requestParam);
+                    break;
+                case self::REQUEST_GENERATE_MANIFEST:
+                    $this->resp = $this->client->generateManifest($requestParam);
                     break;
                 case self::REQUEST_RETURN_ORDER:
                     $this->resp = $this->client->createReturnOrder($requestParam);

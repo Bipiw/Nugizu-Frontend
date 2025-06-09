@@ -588,7 +588,7 @@ class SellerController extends SellerBaseController
         $pickUpAddress = $orderObj->getOrderAddresses($orderDetail['op_order_id'], $orderDetail['op_id']);
         $orderDetail['pickupAddress'] = (isset($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
 
-        $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $op_id, 'seller_id' => $userId));
+        $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $op_id, 'seller_id' => $userId), visibility: Orders::COMMENT_FOR_BUYER);
 
         $opChargesLog = new OrderProductChargeLog($op_id);
         $taxOptions = $opChargesLog->getData($this->siteLangId);
@@ -1216,7 +1216,7 @@ class SellerController extends SellerBaseController
         }
 
         $orderProductStatusArr = Orders::getOrderProductStatusArr($this->siteLangId, $opTimeLineStatus);
-        $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $op_id, 'seller_id' => $userId));
+        $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $op_id, 'seller_id' => $userId), visibility: Orders::COMMENT_FOR_BUYER);
 
         $orderTimeLine = [];
         $currentStatus = Orders::ORDER_PAYMENT_PENDING == $orderDetail['order_payment_status'] ? Orders::ORDER_PAYMENT_PENDING : FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS");
@@ -1899,7 +1899,7 @@ class SellerController extends SellerBaseController
             'product_identifier',
             'IFNULL(product_name, product_identifier) as product_name',
             'product_added_on',
-            'product_model',            
+            'product_model',
             'psbs_user_id',
             'product_seller_id ',
             'product_added_by_admin_id',

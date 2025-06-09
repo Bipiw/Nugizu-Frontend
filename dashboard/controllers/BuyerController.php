@@ -283,9 +283,9 @@ class BuyerController extends BuyerBaseController
         $orderDetail['pickupAddress'] = (!empty($pickUpAddress[Orders::PICKUP_ADDRESS_TYPE])) ? $pickUpAddress[Orders::PICKUP_ADDRESS_TYPE] : array();
 
         if ($opId > 0) {
-            $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $childOrderDetail['op_id']));
+            $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("op_id" => $childOrderDetail['op_id']), visibility: Orders::COMMENT_FOR_SELLER);
         } else {
-            $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("order_id" => $orderDetail['order_id']));
+            $orderDetail['comments'] = $orderObj->getOrderComments($this->siteLangId, array("order_id" => $orderDetail['order_id']), visibility: Orders::COMMENT_FOR_SELLER);
         }
 
         $opSrchObj = Orders::searchOrderProducts(['order_id' => $orderDetail['order_id']]);

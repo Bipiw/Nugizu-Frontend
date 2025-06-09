@@ -2,7 +2,10 @@
 
 trait Manifests
 {
-
+    public function generateManifest($attributes = [])
+    {
+        return $this->request('post', 'manifests/generate', $attributes);
+    }
     /**
      * Makes a request to the Shiprocket API and returns the response.
      *
