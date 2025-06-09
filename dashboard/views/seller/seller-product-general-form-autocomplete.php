@@ -383,7 +383,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                     </div>
                                 </div>
                             </div>
-                            <?php
+                        <?php
                         } ?>
                     </div>
                 </div>
@@ -428,7 +428,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                         <div class="accordion mt-4" id="unavailable-dates">
                             <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#unAvailableDates"
                                 aria-expanded="true" aria-controls="unAvailableDates">
-                                <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
+                                <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                             </h6>
                             <div id="unAvailableDates" class="collapse" aria-labelledby="headingOne"
                                 data-parent="#unavailable-dates">
@@ -613,7 +613,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
     var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
-    $("document").ready(function () {
+    $("document").ready(function() {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
         var
             INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
@@ -622,7 +622,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             $(".selprod_cod_enabled_fld").hide();
         }
 
-        $("input[name='selprod_track_inventory']").change(function () {
+        $("input[name='selprod_track_inventory']").change(function() {
             if ($(this).prop("checked") == false) {
                 $("input[name='selprod_threshold_stock_level']").val(0);
                 $("input[name='selprod_threshold_stock_level']").attr("disabled", "disabled");
@@ -633,7 +633,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
 
         $("input[name='selprod_track_inventory']").trigger('change');
 
-        $("input[name='use_shop_policy']").change(function () {
+        $("input[name='use_shop_policy']").change(function() {
             if ($(this).is(":checked")) {
                 $('.use-shop-policy').addClass('hidden');
             } else {
@@ -641,11 +641,11 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             }
         });
 
-        $(document).on('keyup', ".optionFld-js input", function () {
+        $(document).on('keyup', ".optionFld-js input", function() {
             var currentObj = $(this);
             var showCopyBtn = true;
             if (currentObj.val().length > 0) {
-                currentObj.parent().parent().find('input').each(function () {
+                currentObj.parent().parent().find('input').each(function() {
                     if ($(this).parent().hasClass('fldSku') && CONF_PRODUCT_SKU_MANDATORY !=
                         1) {
                         return;
@@ -658,13 +658,13 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 currentObj.removeClass('error');
             } else {
                 var allEmpty = true;
-                currentObj.parent().parent().find('input').each(function () {
+                currentObj.parent().parent().find('input').each(function() {
                     if ($(this).val().length > 0) {
                         allEmpty = false;
                     }
                 });
                 if (allEmpty) {
-                    currentObj.parent().parent().find('input').each(function () {
+                    currentObj.parent().parent().find('input').each(function() {
                         $(this).removeClass('error');
                         showCopyBtn = false;
                     });
@@ -685,7 +685,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
         var productId = $("input[name='selprod_product_id']").val();
         var optionNamesHtm = '<a href="javascript:void(0);" onclick="viewProdOptions(<?php echo $product_id; ?>)" title="<?php echo Labels::getLabel('LBL_CLICK_TO_VIEW_INVENTORY_OPTIONS', $siteLangId) ?>"><i class="fa fa-info-circle" style="font-size: 15px;"></i></a>';
         var selectedOptions = [];
-        bindOptionAutoComplete = function () {
+        bindOptionAutoComplete = function() {
             if (1 > $(".optionname--js").length) {
                 return;
             }
@@ -695,71 +695,71 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             }
 
             $(".optionname--js").select2({
-                dropdownParent: $(".optionname--js").closest('form'),
-                closeOnSelect: true,
-                dir: langLbl.layoutDirection,
-                allowClear: true,
-                placeholder: $(".optionname--js").attr('placeholder'),
-                ajax: {
-                    url: fcom.makeUrl('Seller', 'getOptions', [productId]),
-                    dataType: 'json',
-                    delay: 250,
-                    method: 'post',
-                    data: function (params) {
-                        if ('undefined' != typeof params.term && '' != params.term) {
-                            fcom.displayProcessing();
-                        }
-                        return {
-                            keyword: params.term, // search term
-                            selectedOptions: JSON.stringify(selectedOptions),
-                        };
+                    dropdownParent: $(".optionname--js").closest('form'),
+                    closeOnSelect: true,
+                    dir: langLbl.layoutDirection,
+                    allowClear: true,
+                    placeholder: $(".optionname--js").attr('placeholder'),
+                    ajax: {
+                        url: fcom.makeUrl('Seller', 'getOptions', [productId]),
+                        dataType: 'json',
+                        delay: 250,
+                        method: 'post',
+                        data: function(params) {
+                            if ('undefined' != typeof params.term && '' != params.term) {
+                                fcom.displayProcessing();
+                            }
+                            return {
+                                keyword: params.term, // search term
+                                selectedOptions: JSON.stringify(selectedOptions),
+                            };
+                        },
+                        processResults: function(data, params) {
+                            if (0 < (data.options).length) {
+                                $.ykmsg.close();
+                            }
+                            return {
+                                results: data.options
+                            };
+                        },
+                        cache: false
                     },
-                    processResults: function (data, params) {
-                        if (0 < (data.options).length) {
-                            $.ykmsg.close();
-                        }
-                        return {
-                            results: data.options
-                        };
+                    minimumInputLength: 0,
+                    templateResult: function(result) {
+                        return result.name;
                     },
-                    cache: false
-                },
-                minimumInputLength: 0,
-                templateResult: function (result) {
-                    return result.name;
-                },
-                templateSelection: function (result) {
-                    return result.name || result.text;
-                },
-                language: {
-                    noResults: function (params) {
-                        return langLbl.typeToSearch + " " + optionNamesHtm;
+                    templateSelection: function(result) {
+                        return result.name || result.text;
+                    },
+                    language: {
+                        noResults: function(params) {
+                            return langLbl.typeToSearch + " " + optionNamesHtm;
+                        }
+                    },
+                    escapeMarkup: function(markup) {
+                        return markup;
                     }
-                },
-                escapeMarkup: function (markup) {
-                    return markup;
-                }
 
-            }).on('select2:selecting', function (e) {
-                var item = e.params.args.data;
-                if (0 < $('table#optionsTable-js tbody tr#' + item.id).length) {
-                    $(".optionname--js").val(null).trigger('change');
-                    fcom.displayErrorMessage(langLbl.alreadySelected);
-                    return;
-                } else {
-                    $('input[name="inv_option_name"]').val(item.name);
-                    $('input[name="inv_option_id"]').val(item.id);
-                }
+                }).on('select2:selecting', function(e) {
+                    var item = e.params.args.data;
+                    if (0 < $('table#optionsTable-js tbody tr#' + item.id).length) {
+                        $(".optionname--js").val(null).trigger('change');
+                        fcom.displayErrorMessage(langLbl.alreadySelected);
+                        return;
+                    } else {
+                        $('input[name="inv_option_name"]').val(item.name);
+                        $('input[name="inv_option_id"]').val(item.id);
+                    }
 
-            }).on('select2:unselecting', function (e) {
-                $('input[name="inv_option_id"], input[name="inv_option_name"]').val('');
-            }).on('select2:open', function (e) {
-                $(".optionname--js").data("select2").$dropdown.addClass("custom-select2 custom-select2-single");
-            })
+                }).on('select2:unselecting', function(e) {
+                    $('input[name="inv_option_id"], input[name="inv_option_name"]').val('');
+                }).on('select2:open', function(e) {
+                    $(".optionname--js").data("select2").$dropdown.addClass("custom-select2 custom-select2-single");
+                })
                 .data("select2").$container.addClass("custom-select2-width custom-select2 custom-select2-single");
         }
 
-        addInvOption = function () {
+        addInvOption = function() {
             var productId = $("input[name='selprod_product_id']").val();
             var invOptionName = $('input[name="inv_option_name"]').val();
             var invOptionId = $('input[name="inv_option_id"]').val();
@@ -798,7 +798,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             postData['selprod_stock' + invOptionId] = invOptionStock;
             postData['selprod_sku' + invOptionId] = invOptionSku;
 
-            var invFormData = invForm.serializeArray().reduce(function (obj, item) {
+            var invFormData = invForm.serializeArray().reduce(function(obj, item) {
                 obj[item.name] = item.value;
                 return obj;
             }, {});
@@ -815,7 +815,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 data: postData,
                 dataType: 'json',
                 type: 'post',
-                success: function (json) {
+                success: function(json) {
                     $.ykmsg.close();
                     if (1 > json.status) {
                         fcom.displayErrorMessage(json.msg);
@@ -850,7 +850,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
 
             var usedDays = [];
 
-            $('#shopSettingsBlock .chip').each(function () {
+            $('#shopSettingsBlock .chip').each(function() {
                 var $chip = $(this);
                 var day = $chip.data('day');
                 var from = $chip.data('from');
@@ -888,7 +888,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 unavailable_dates: []
             };
 
-            $('#unavailable_dates_list .chip').each(function () {
+            $('#unavailable_dates_list .chip').each(function() {
                 var date = $(this).data('date');
                 if (typeof date !== 'undefined' && date !== '') {
                     result.unavailable_dates.push(date);
@@ -898,7 +898,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             return result;
         }
 
-        clearInvOptionForm = function () {
+        clearInvOptionForm = function() {
             /* Reset inv option form */
             $('.clearBtn--js').show();
             $("input[name^=inv_option]").val('');
@@ -911,14 +911,14 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             bindOptionAutoComplete();
         <?php } ?>
 
-        copyRowData = function (btn, selProdId = 0) {
+        copyRowData = function(btn, selProdId = 0) {
             if ('' != $('.optionForm-js input[name="inv_option_id"]').val()) {
                 fcom.displayErrorMessage(langLbl.savePrefilledValues);
                 return false;
             }
             var copiedData = '';
             var tr = $(btn).closest('tr');
-            tr.find('[data-val]').each(function () {
+            tr.find('[data-val]').each(function() {
                 if ('' != $(this).data('val')) {
                     copiedData = copiedData + $(this).data('val') + '\t';
                 }
@@ -951,10 +951,10 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             $('.optionName-js').attr('type', 'text');
         }
 
-        pasteData = function (pastedData, selector) {
+        pasteData = function(pastedData, selector) {
             var pastedDataArr = pastedData.split('\t');
             var count = 0;
-            $(selector).closest('form').find('input[type="text"]').each(function () {
+            $(selector).closest('form').find('input[type="text"]').each(function() {
                 $(this).val('');
                 $(this).val(pastedDataArr[count]);
                 count = parseInt(count) + 1;
@@ -965,19 +965,19 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             $(selector).parent().parent().next().children().children().first().focus();
         }
 
-        viewProdOptions = function (productId) {
-            fcom.ajax(fcom.makeUrl('Seller', 'viewProdOptions', [productId]), '', function (t) {
+        viewProdOptions = function(productId) {
+            fcom.ajax(fcom.makeUrl('Seller', 'viewProdOptions', [productId]), '', function(t) {
                 var res = $.parseJSON(t);
                 $.ykmodal(res.html, true);
             });
         };
 
-        sellerProductDelete = function (btn, id) {
+        sellerProductDelete = function(btn, id) {
             if (!confirm(langLbl.confirmDelete)) {
                 return;
             }
             data = 'id=' + id;
-            fcom.updateWithAjax(fcom.makeUrl('Seller', 'sellerProductDelete'), data, function (res) {
+            fcom.updateWithAjax(fcom.makeUrl('Seller', 'sellerProductDelete'), data, function(res) {
                 var actionTr = $(btn).closest('tr');
                 var optionValuePos = selectedOptions.indexOf(actionTr.attr('id'));
 
@@ -993,15 +993,15 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
         };
     });
 
-    $(document).on('paste', '.optionFld-js input', function (e) {
+    $(document).on('paste', '.optionFld-js input', function(e) {
         e.preventDefault();
         var pastedData = e.originalEvent.clipboardData.getData('text');
         pasteData(pastedData, this);
     });
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function () {
+        $('#selprod_unavilable_dates').on('change', function() {
             const selectedDate = $(this).val();
             if (selectedDate && !selectedDates.has(selectedDate)) {
                 selectedDates.add(selectedDate);
@@ -1018,7 +1018,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function () {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

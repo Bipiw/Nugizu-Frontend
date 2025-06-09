@@ -234,7 +234,7 @@ if (null !== $fld) {
 
             <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) {
                 $col = $product_type != Product::PRODUCT_TYPE_SERVICE ? 4 : 6;
-                ?>
+            ?>
                 <div class="row">
                     <div class="col-md-<?php echo $col; ?>">
                         <div class="form-group">
@@ -432,10 +432,10 @@ if (null !== $fld) {
                                                 </button>
                                             </td>
                                         </tr>
-                                        <?php
+                                    <?php
                                         $i++;
                                     } ?>
-                                    <?php
+                                <?php
                                 } else { ?>
                                     <tr>
                                         <?php if (!empty($optionValues)) { ?>
@@ -573,7 +573,7 @@ if (null !== $fld) {
                             <div class="card-head">
                                 <div class="card-head-label">
                                     <h5 class="card-title">
-                                        <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
+                                        <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                                     </h5>
                                 </div>
                             </div>
@@ -667,7 +667,7 @@ if (null !== $fld) {
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
     var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
-    $("document").ready(function () {
+    $("document").ready(function() {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
         var
             INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
@@ -676,7 +676,7 @@ if (null !== $fld) {
             $(".selprod_cod_enabled_fld").hide();
         }
 
-        $("input[name='selprod_track_inventory']").change(function () {
+        $("input[name='selprod_track_inventory']").change(function() {
             if ($(this).prop("checked") == false) {
                 $("input[name='selprod_threshold_stock_level']").val(0);
                 $("input[name='selprod_threshold_stock_level']").attr("disabled", "disabled");
@@ -687,7 +687,7 @@ if (null !== $fld) {
 
         $("input[name='selprod_track_inventory']").trigger('change');
 
-        $("input[name='use_shop_policy']").change(function () {
+        $("input[name='use_shop_policy']").change(function() {
             if ($(this).is(":checked")) {
                 $('.use-shop-policy').addClass('hidden');
             } else {
@@ -695,11 +695,11 @@ if (null !== $fld) {
             }
         });
 
-        $(document).on('keyup', ".optionFld-js input", function () {
+        $(document).on('keyup', ".optionFld-js input", function() {
             var currentObj = $(this);
             var showCopyBtn = true;
             if (currentObj.val().length > 0) {
-                currentObj.parent().parent().find('input').each(function () {
+                currentObj.parent().parent().find('input').each(function() {
                     if ($(this).parent().hasClass('fldSku') && CONF_PRODUCT_SKU_MANDATORY !=
                         1) {
                         return;
@@ -712,13 +712,13 @@ if (null !== $fld) {
                 currentObj.removeClass('error');
             } else {
                 var allEmpty = true;
-                currentObj.parent().parent().find('input').each(function () {
+                currentObj.parent().parent().find('input').each(function() {
                     if ($(this).val().length > 0) {
                         allEmpty = false;
                     }
                 });
                 if (allEmpty) {
-                    currentObj.parent().parent().find('input').each(function () {
+                    currentObj.parent().parent().find('input').each(function() {
                         $(this).removeClass('error');
                         showCopyBtn = false;
                     });
@@ -736,9 +736,9 @@ if (null !== $fld) {
 
         });
 
-        copyRowData = function (btn) {
+        copyRowData = function(btn) {
             var copiedData = '';
-            $(btn).parent().parent().find('input').each(function () {
+            $(btn).parent().parent().find('input').each(function() {
                 copiedData = copiedData + $(this).val() + '\t';
             });
 
@@ -755,13 +755,13 @@ if (null !== $fld) {
 
     });
 
-    $(document).on('paste', '.optionFld-js input', function (e) {
+    $(document).on('paste', '.optionFld-js input', function(e) {
         e.preventDefault();
         var pastedData = e.originalEvent.clipboardData.getData('text');
         var pastedDataArr = pastedData.split('\t');
         if (1 < pastedDataArr.length) {
             var count = 0;
-            $(this).parent().parent().find('input').each(function () {
+            $(this).parent().parent().find('input').each(function() {
                 $(this).val('')
                 $(this).val(pastedDataArr[count])
                 count = parseInt(count) + 1;
@@ -776,9 +776,9 @@ if (null !== $fld) {
     });
 
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function () {
+        $('#selprod_unavilable_dates').on('change', function() {
             const selectedDate = $(this).val();
             if (selectedDate && !selectedDates.has(selectedDate)) {
                 selectedDates.add(selectedDate);
@@ -795,25 +795,25 @@ if (null !== $fld) {
             $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function () {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();
         });
     });
 
-/* $(document).ready(function() {
-     function updateInstantDeliveryOptions() {
-         var selectedValue = $("#selprod_cart_type").val();
-         $("#selprod_instant_delivery option").show();
-         $("#selprod_instant_delivery_note").hide();
-         if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
-    $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
-    $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
-    $("#selprod_instant_delivery_note").show();
+    /* $(document).ready(function() {
+         function updateInstantDeliveryOptions() {
+             var selectedValue = $("#selprod_cart_type").val();
+             $("#selprod_instant_delivery option").show();
+             $("#selprod_instant_delivery_note").hide();
+             if (selectedValue == "<?php echo SellerProduct::CART_TYPE_RFQ_ONLY ?>") {
+        $("#selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD ?>'], #selprod_instant_delivery option[value='<?php echo SellerProduct::DELIVERY_TYPE_INSTANT_ONLY ?>']").hide();
+        $("#selprod_instant_delivery").val("<?php echo SellerProduct::DELIVERY_TYPE_STANDARD_ONLY ?>");
+        $("#selprod_instant_delivery_note").show();
+             }
          }
-     }
-    updateInstantDeliveryOptions();
-    $("#selprod_cart_type").change(updateInstantDeliveryOptions);
- });*/
+        updateInstantDeliveryOptions();
+        $("#selprod_cart_type").change(updateInstantDeliveryOptions);
+     });*/
 </script>

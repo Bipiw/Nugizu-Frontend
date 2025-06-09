@@ -10,7 +10,7 @@ $frm->developerTags['fld_default_col'] = 5;
 ?>
 <div class="modal-header">
     <h5 class="modal-title">
-        <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
+        <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
     </h5>
 </div>
 <div class="modal-body form-edit">
@@ -20,7 +20,7 @@ $frm->developerTags['fld_default_col'] = 5;
                 <?php echo Labels::getLabel('LBL_SERVICE_SLOT', $siteLangId); ?>
             </a>
             <a class="nav-link active" href="javascript:void(0);" onclick="unavailableDatesForm(<?php echo $selprod_id; ?>);" title="<?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>">
-                <?php echo Labels::getLabel('LBL_UNAVILABLE_DATES', $siteLangId); ?>
+                <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
             </a>
         </nav>
     </div>
@@ -28,11 +28,6 @@ $frm->developerTags['fld_default_col'] = 5;
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHtml('selprod_id'); ?>
         <div class="row">
-            <div class="col-md-12">
-                <div id="unavailable_dates_list" class="chips mt-2 mb-4">
-                    <?php require_once 'unavilable-dates.php'; ?>
-                </div>
-            </div>
             <div class="col-md-6">
                 <div class="field-set">
                     <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
@@ -53,6 +48,11 @@ $frm->developerTags['fld_default_col'] = 5;
                         <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div id="unavailable_dates_list" class="chips mt-2 mb-4">
+                    <?php require_once 'unavilable-dates.php'; ?>
                 </div>
             </div>
         </div>

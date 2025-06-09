@@ -399,7 +399,7 @@ if (null != $fld) {
                         [
                             'attr' => [
                                 'class' => 'btn btn-outline-gray btn-icon',
-                                'onclick' => 'serviceSlotsForm('.$selProdId.')',
+                                'onclick' => 'serviceSlotsForm(' . $selProdId . ')',
                                 'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
                             ],
                             'label' => '<svg class="svg btn-icon-start" width="18" height="18">
@@ -423,12 +423,7 @@ if (null != $fld) {
                 </div>
 
                 <div class="row mb-2">
-                    <div class="col-md-5">
-                        <div id="unavailable_dates_list" class="chips mt-2 mb-4">
-                            <?php require_once 'unavilable-dates.php'; ?>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
+                    <div class="col-md-6">
                         <div class="field-set">
                             <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
                             <div class="field-wraper">
@@ -437,7 +432,7 @@ if (null != $fld) {
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-6">
                         <div class="field-set">
                             <?php
                             $date =  $frm->getField('selprod_unavilable_dates');
@@ -451,6 +446,13 @@ if (null != $fld) {
                         </div>
                     </div>
 
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="unavailable_dates_list" class="chips mt-2 mb-4">
+                            <?php require_once 'unavilable-dates.php'; ?>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
