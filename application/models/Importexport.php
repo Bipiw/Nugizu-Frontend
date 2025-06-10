@@ -45,6 +45,8 @@ class Importexport extends ImportexportCommon
     public const SELLER_PROD_BUY_TOGTHER = 11;
     public const SELLER_PROD_RELATED_PRODUCT = 12;
     public const SELLER_PROD_POLICY = 13;
+    public const SELLER_PROD_SLOTS = 20;
+    public const SELLER_PROD_BOOKABLE_DATES = 21;
 
     public const BY_ID_RANGE = 1;
     public const BY_BATCHES = 2;
@@ -237,6 +239,8 @@ class Importexport extends ImportexportCommon
             static::SELLER_PROD_VOLUME_DISCOUNT => Labels::getLabel('LBL_VOLUME_DISCOUNT', $langId),
             static::SELLER_PROD_BUY_TOGTHER => Labels::getLabel('LBL_BUY_TOGETHER', $langId),
             static::SELLER_PROD_RELATED_PRODUCT => Labels::getLabel('LBL_RELATED_PRODUCTS', $langId),
+            static::SELLER_PROD_SLOTS => Labels::getLabel('LBL_SERVICE_PRODUCT_SLOTS', $langId),
+            static::SELLER_PROD_BOOKABLE_DATES => Labels::getLabel('LBL_SERVICE_PRODUCTS_BOOKABLE_DATES', $langId),
             //static::SELLER_PROD_POLICY => Labels::getLabel('LBL_SELLER_PRODUCT_POLICY', $langId),
         );
 
@@ -468,6 +472,16 @@ class Importexport extends ImportexportCommon
                         $sheetName = Labels::getLabel('LBL_SELLER_PROD_POLICY', $langId) . $sheetName;
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
                         $this->exportSellerProdPolicy($langId, $offset, $noOfRows, $minId, $maxId, $userId);
+                        break;
+                    case Importexport::SELLER_PROD_SLOTS:
+                        $sheetName = Labels::getLabel('LBL_SELLER_PROD_SLOTS', $langId) . $sheetName;
+                        $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
+                        $this->exportSellerProdSlots($langId, $offset, $noOfRows, $minId, $maxId, $userId);
+                        break;
+                    case Importexport::SELLER_PROD_BOOKABLE_DATES:
+                        $sheetName = Labels::getLabel('LBL_SELLER_PROD_BOOKABLE_DATES', $langId) . $sheetName;
+                        $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId);
+                        $this->exportSellerProdBookableDates($langId, $offset, $noOfRows, $minId, $maxId, $userId);
                         break;
                     default:
                         $default = true;
@@ -701,6 +715,16 @@ class Importexport extends ImportexportCommon
                         $sheetName = Labels::getLabel('LBL_SELLER_PRODUCT_POLICY_ERROR', $langId);
                         $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId, true);
                         $this->importSellerProdPolicy($csvFilePointer, $post, $langId, $userId);
+                        break;
+                    case Importexport::SELLER_PROD_BOOKABLE_DATES:
+                        $sheetName = Labels::getLabel('LBL_SELLER_PRODUCT_BOOKABLE_DATES_ERROR', $langId);
+                        $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId, true);
+                        $this->importSellerProdBookableDates($csvFilePointer, $post, $langId, $userId);
+                        break;
+                    case Importexport::SELLER_PROD_SLOTS:
+                        $sheetName = Labels::getLabel('LBL_SELLER_PRODUCT_SLOTS_ERROR', $langId);
+                        $this->CSVfileObj = $this->openCSVfileToWrite($sheetName, $langId, true);
+                        $this->importSellerProdSlots($csvFilePointer, $post, $langId, $userId);
                         break;
                     default:
                         $default = true;
@@ -5471,6 +5495,304 @@ class Importexport extends ImportexportCommon
             CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
         }
         CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
+    }
+
+    public function exportSellerProdSlots($langId, $offset = null, $noOfRows = null, $minId = null, $maxId = null, $userId = null)
+    {
+        $userId = FatUtility::int($userId);
+        $srch = new SearchBase(TimeSlot::DB_TBL, 'ts');
+        $srch->joinTable(SellerProduct::DB_TBL, 'LEFT JOIN', 'ts.tslot_record_id = sp.selprod_id', 'sp');
+        $srch->joinTable(Product::DB_TBL, 'LEFT JOIN', 'sp.selprod_product_id = p.product_id', 'p');
+        $srch->addCondition('product_type', '=', 'mysql_func_' . Product::PRODUCT_TYPE_SERVICE, 'AND', true);
+        $srch->addCondition('tslot_type', '=', 'mysql_func_' . Address::TYPE_PROD_AVAILABILITY, 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->addMultipleFields(array('tslot_record_id', 'tslot_availability', 'tslot_day', 'tslot_from_time', 'tslot_to_time'));
+        if ($userId) {
+            $srch->addCondition('sp.selprod_user_id', '=', $userId);
+        }
+
+        if (isset($offset) && isset($noOfRows)) {
+            $srch->setPageNumber($offset);
+            $srch->setPageSize($noOfRows);
+        } else {
+            $srch->setPageSize(static::MAX_LIMIT);
+        }
+
+        if (isset($minId) && isset($maxId)) {
+            $srch->addCondition('selprod_id', '>=', $minId);
+            $srch->addCondition('selprod_id', '<=', $maxId);
+        }
+
+        $srch->addOrder('selprod_id', 'ASC');
+        $rs = $srch->getResultSet();
+        $sheetData = array();
+        /* Sheet Heading Row [ */
+        $headingsArr = $this->getSelProdSlotsColoumArr($langId);
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, $headingsArr, false, '', true);
+        /* ] */
+        $days = TimeSlot::getDaysArr($langId);
+        $slotType = TimeSlot::getSlotTypeArr($langId);
+        while ($row = $this->db->fetch($rs)) {
+            $sheetData = array();
+            foreach ($headingsArr as $columnKey => $heading) {
+                $colValue = array_key_exists($columnKey, $row) ? $row[$columnKey] : '';
+                if ('tslot_availability' == $columnKey) {
+                    $colValue = $slotType[$colValue];
+                }
+                if ('tslot_day' == $columnKey) {
+                    $colValue = $days[$colValue];
+                }
+                $sheetData[] = $this->parseContentForExport($colValue);
+            }
+            CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
+        }
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
+    }
+
+    public function importSellerProdSlots($csvFilePointer, $post, $langId, $userId = null)
+    {
+        $rowIndex = 1;
+        $selProdArr = array();
+        $days = TimeSlot::getDaysArr($langId);
+        $days = array_flip($days);
+        $slotType = TimeSlot::getSlotTypeArr($langId);
+        $slotType = array_flip($slotType);
+        $coloumArr = $this->getSelProdSlotsColoumArr($langId);
+        $this->validateCSVHeaders($csvFilePointer, $coloumArr, $langId);
+
+        $errInSheet = false;
+        while (($row = $this->getFileRow($csvFilePointer)) !== false) {
+            $rowIndex++;
+
+            $serviceSlots = array();
+            $errorInRow = false;
+
+            foreach ($coloumArr as $columnKey => $columnTitle) {
+                $colIndex = $this->headingIndexArr[$columnTitle];
+                $colValue = $this->getCell($row, $colIndex, '');
+                $invalid = false;
+
+                $errMsg = TimeSlot::validateServiceSlotsfields($columnKey, $columnTitle, $colValue, $langId);
+
+                if (false !== $errMsg) {
+                    $errorInRow = true;
+                    $err = array($rowIndex, ($colIndex + 1), $errMsg);
+                    CommonHelper::writeToCSVFile($this->CSVfileObj, $err);
+                } else {
+                    if ('tslot_record_id' == $columnKey) {
+                        $selProdId = $colValue;
+                        if (0 < $userId) {
+                            $selProdId = $colValue = $this->getCheckAndSetSelProdIdByTempId($colValue, $userId);
+                        }
+                        if (1 > $selProdId) {
+                            $invalid = true;
+                        } else if (!in_array($selProdId, $selProdArr)) {
+                            $product =  SellerProduct::getSelProdDataById($selProdId, 0, true, ['product_type']);
+                            if (Product::PRODUCT_TYPE_SERVICE != $product['product_type']) {
+                                $invalid = true;
+                            }
+                        }
+                    }
+
+                    if (in_array($columnKey, array('tslot_day', 'tslot_availability'))) {
+                        if ('tslot_day' == $columnKey) {
+                            if (!array_key_exists($colValue, $days)) {
+                                $invalid = true;
+                            } else {
+                                $colValue = $days[$colValue];
+                            }
+                        }
+
+                        if ('tslot_availability' == $columnKey) {
+                            if (!array_key_exists($colValue, $slotType)) {
+                                $invalid = true;
+                            } else {
+                                $colValue = $slotType[$colValue];
+                            }
+                        }
+                    }
+                }
+                if (true === $invalid) {
+                    $errMsg = str_replace('{column-name}', $columnTitle, Labels::getLabel("ERR_INVALID_{column-name}.", $langId));
+                    CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                } else {
+                    $serviceSlots[$columnKey] = $colValue;
+                }
+            }
+
+
+            if (false === $errorInRow && count($serviceSlots)) {
+                if (!in_array($selProdId, $selProdArr)) {
+                    $selProdArr[] = $selProdId;
+                    $where = array('smt' => 'tslot_record_id = ?', 'vals' => array($selProdId));
+                    $this->db->deleteRecords(TimeSlot::DB_TBL, $where);
+                }
+                $serviceSlots['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                $this->db->insertFromArray(TimeSlot::DB_TBL, $serviceSlots);
+            } else {
+                $errInSheet = true;
+            }
+        }
+        // Close File
+        CommonHelper::writeToCSVFile($this->CSVfileObj, array(), true);
+
+
+        if (CommonHelper::checkCSVFile($this->CSVfileName)) {
+            $success['CSVfileUrl'] = UrlHelper::generateFullUrl('custom', 'downloadLogFile', array($this->CSVfileName), CONF_WEBROOT_FRONTEND);
+        }
+        if ($errInSheet) {
+            $success['msg'] = Labels::getLabel('ERR_ERROR!_PLEASE_CHECK_ERROR_LOG_SHEET.', $langId);
+            FatUtility::dieJsonError($success);
+        }
+        $success['msg'] = Labels::getLabel('MSG_DATA_IMPORTED/UPDATED_SUCCESSFULLY.', $langId);
+        FatUtility::dieJsonSuccess($success);
+    }
+
+    public function exportSellerProdBookableDates($langId, $offset = null, $noOfRows = null, $minId = null, $maxId = null, $userId = null)
+    {
+        $userId = FatUtility::int($userId);
+        $srch = new SearchBase(TimeSlot::DB_TBL_RES_DATE, 'ud');
+        $srch->joinTable(SellerProduct::DB_TBL, 'LEFT JOIN', 'ud.rdate_record_id = sp.selprod_id', 'sp');
+        $srch->joinTable(Product::DB_TBL, 'LEFT JOIN', 'sp.selprod_product_id = p.product_id', 'p');
+        $srch->addCondition('product_type', '=', 'mysql_func_' . Product::PRODUCT_TYPE_SERVICE, 'AND', true);
+        $srch->addCondition('rdate_type', 'IN', [TimeSlot::DATES_AVAILABLE, TimeSlot::DATES_UNAVAILABLE]);
+        $srch->doNotCalculateRecords();
+        $srch->addMultipleFields(array('rdate_record_id', 'rdate_type', 'GROUP_CONCAT(rdate_date) AS rdate_dates'));
+        if ($userId) {
+            $srch->addCondition('sp.selprod_user_id', '=', $userId);
+        }
+
+        if (isset($offset) && isset($noOfRows)) {
+            $srch->setPageNumber($offset);
+            $srch->setPageSize($noOfRows);
+        } else {
+            $srch->setPageSize(static::MAX_LIMIT);
+        }
+
+        if (isset($minId) && isset($maxId)) {
+            $srch->addCondition('selprod_id', '>=', $minId);
+            $srch->addCondition('selprod_id', '<=', $maxId);
+        }
+
+        $srch->addOrder('selprod_id', 'ASC');
+        $srch->addGroupBy('rdate_record_id');
+        $rs = $srch->getResultSet();
+        $sheetData = array();
+        /* Sheet Heading Row [ */
+        $headingsArr = $this->getSelProdrevDatesColoumArr($langId);
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, $headingsArr, false, '', true);
+        /* ] */
+        $dateType = TimeSlot::getDateTypeArray($langId);
+        while ($row = $this->db->fetch($rs)) {
+            $sheetData = array();
+            foreach ($headingsArr as $columnKey => $heading) {
+                $colValue = array_key_exists($columnKey, $row) ? $row[$columnKey] : '';
+                if ('rdate_type' == $columnKey) {
+                    $colValue = $dateType[$colValue];
+                }
+                $sheetData[] = $this->parseContentForExport($colValue);
+            }
+            CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
+        }
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
+    }
+
+    public function importSellerProdBookableDates($csvFilePointer, $post, $langId, $userId = null)
+    {
+        $rowIndex = 1;
+        $selProdArr = array();
+        $dateType = TimeSlot::getDateTypeArray($langId);
+        $dateType = array_flip($dateType);
+        $coloumArr = $this->getSelProdrevDatesColoumArr($langId);
+        $this->validateCSVHeaders($csvFilePointer, $coloumArr, $langId);
+
+        $errInSheet = false;
+        while (($row = $this->getFileRow($csvFilePointer)) !== false) {
+            $rowIndex++;
+
+            $bookableDates = array();
+            $errorInRow = false;
+
+            foreach ($coloumArr as $columnKey => $columnTitle) {
+                $colIndex = $this->headingIndexArr[$columnTitle];
+                $colValue = $this->getCell($row, $colIndex, '');
+                $invalid = false;
+
+                $errMsg = TimeSlot::validateBookableDatefields($columnKey, $columnTitle, $colValue, $langId);
+
+                if (false !== $errMsg) {
+                    $errorInRow = true;
+                    $err = array($rowIndex, ($colIndex + 1), $errMsg);
+                    CommonHelper::writeToCSVFile($this->CSVfileObj, $err);
+                } else {
+                    if ('rdate_record_id' == $columnKey) {
+                        $selProdId = $colValue;
+                        if (0 < $userId) {
+                            $selProdId = $colValue = $this->getCheckAndSetSelProdIdByTempId($colValue, $userId);
+                        }
+                        if (1 > $selProdId) {
+                            $invalid = true;
+                        } else if (!in_array($selProdId, $selProdArr)) {
+                            $product =  SellerProduct::getSelProdDataById($selProdId, 0, true, ['product_type']);
+                            if (Product::PRODUCT_TYPE_SERVICE != $product['product_type']) {
+                                $invalid = true;
+                            }
+                        }
+                    }
+
+                    if (in_array($columnKey, array('rdate_type', 'rdate_dates'))) {
+                        if ('rdate_type' == $columnKey) {
+                            if (!array_key_exists($colValue, $dateType)) {
+                                $invalid = true;
+                            } else {
+                                $colValue = $dateType[$colValue];
+                            }
+                        }
+
+                        if ('rdate_dates' == $columnKey) {
+                            $dates = explode(',', $colValue);
+                            if (1 > count($dates)) {
+                                $invalid = true;
+                            }
+                        }
+                    }
+                    if (true === $invalid) {
+                        $errMsg = str_replace('{column-name}', $columnTitle, Labels::getLabel("ERR_INVALID_{column-name}.", $langId));
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                    } else {
+                        $bookableDates[$columnKey] = $colValue;
+                    }
+                }
+            }
+
+            if (false === $errorInRow && count($bookableDates)) {
+                if (!in_array($selProdId, $selProdArr)) {
+                    $selProdArr[] = $selProdId;
+                }
+                $where = array('smt' => 'rdate_record_id = ?', 'vals' => array($selProdId));
+                $this->db->deleteRecords(TimeSlot::DB_TBL_RES_DATE, $where);
+                unset($bookableDates['rdate_dates']);
+                foreach ($dates as $date) {
+                    $bookableDates['rdate_date'] = $date;
+                    $this->db->insertFromArray(TimeSlot::DB_TBL_RES_DATE, $bookableDates);
+                }
+            } else {
+                $errInSheet = true;
+            }
+        }
+        // Close File
+        CommonHelper::writeToCSVFile($this->CSVfileObj, array(), true);
+
+
+        if (CommonHelper::checkCSVFile($this->CSVfileName)) {
+            $success['CSVfileUrl'] = UrlHelper::generateFullUrl('custom', 'downloadLogFile', array($this->CSVfileName), CONF_WEBROOT_FRONTEND);
+        }
+        if ($errInSheet) {
+            $success['msg'] = Labels::getLabel('ERR_ERROR!_PLEASE_CHECK_ERROR_LOG_SHEET.', $langId);
+            FatUtility::dieJsonError($success);
+        }
+        $success['msg'] = Labels::getLabel('MSG_DATA_IMPORTED/UPDATED_SUCCESSFULLY.', $langId);
+        FatUtility::dieJsonSuccess($success);
     }
 
     public function importSellerProdPolicy($csvFilePointer, $post, $langId, $userId = null)

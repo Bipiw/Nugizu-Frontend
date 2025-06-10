@@ -788,6 +788,28 @@ class ImportexportCommon extends FatModel
         return $arr;
     }
 
+    public function getSelProdSlotsColoumArr($langId)
+    {
+        $arr = array();
+        $arr['tslot_record_id'] = Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId);
+        $arr['tslot_availability'] = Labels::getLabel('LBL_AVALIBILITY_TYPE', $langId);
+        $arr['tslot_day'] = Labels::getLabel('LBL_SELLER_PRODUCT_DAY', $langId);
+        $arr['tslot_from_time'] = Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_FROM', $langId);
+        $arr['tslot_to_time'] = Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_TO', $langId);
+
+        return $arr;
+    }
+
+    public function getSelProdrevDatesColoumArr($langId)
+    {
+        $arr = array();
+        $arr['rdate_record_id'] = Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId);
+        $arr['rdate_type'] = Labels::getLabel('LBL_SELLER_PRODUCT_AVALIBILITY', $langId);
+        $arr['rdate_dates'] = Labels::getLabel('LBL_SELLER_PRODUCT_BOOKABLE_DATES', $langId);
+
+        return $arr;
+    }
+
     public function getOptionsColoumArr($langId, $userId = 0)
     {
         $arr = array();
