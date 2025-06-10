@@ -64,6 +64,46 @@ class TimeSlot extends MyAppModel
         ];
     }
 
+    public static function requiredBookableDatefields()
+    {
+        return array(
+            ImportexportCommon::VALIDATE_POSITIVE_INT => array(
+                'rdate_record_id',
+            ),
+            ImportexportCommon::VALIDATE_NOT_NULL => array(
+                'rdate_type',
+                'rdate_date',
+            ),
+        );
+    }
+
+    public static function validateBookableDatefields($columnIndex, $columnTitle, $columnValue, $langId)
+    {
+        $requiredFields = static::requiredBookableDatefields();
+        return ImportexportCommon::validateFields($requiredFields, $columnIndex, $columnTitle, $columnValue, $langId);
+    }
+
+    public static function requiredServiceSlotsfields()
+    {
+        return array(
+            ImportexportCommon::VALIDATE_POSITIVE_INT => array(
+                'tslot_record_id',
+            ),
+            ImportexportCommon::VALIDATE_NOT_NULL => array(
+                'tslot_availability',
+                'tslot_day',
+                'tslot_from_time',
+                'tslot_to_time'
+            ),
+        );
+    }
+
+    public static function validateServiceSlotsfields($columnIndex, $columnTitle, $columnValue, $langId)
+    {
+        $requiredFields = static::requiredServiceSlotsfields();
+        return ImportexportCommon::validateFields($requiredFields, $columnIndex, $columnTitle, $columnValue, $langId);
+    }
+
     public static function getTimeSlotsArr($frequency = 30): array
     {
         $timeSlots = [];
