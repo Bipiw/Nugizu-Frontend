@@ -1107,22 +1107,42 @@ $sharing-height: 50px;
 
 //slots
 .slots {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  //display: grid;
+  // grid-template-columns: 1fr 1fr;
   gap: 10px;
-  flex-direction: row;
+  flex-direction: column;
 
   &-item {
-    @include bg-gray;
-    padding: 0.5rem 0.8rem;
+    // @include bg-gray;
+    background: linear-gradient(90deg, #fce8cf, #fed7d2);
+    border-radius: 3px;
+    border: none;
+    padding: 0.4rem 0.5rem;
     font-weight: 500;
     position: relative;
     font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 08px;
+    // flex-direction: column;
+  }
+
+  .date {
+    display: flex;
+    align-items: center;
+    gap: 05px;
+  }
+
+  .time {
+    color: $txt-gray;
+    font-size: 0.75rem;
+    margin-#{$start-direction}: auto;
   }
 
   &-remove {
-    top: -10px;
-    #{$end-direction}: -10px;
-    position: absolute;
+    // top: -10px;
+    // #{$end-direction}: -10px;
+    // position: absolute;
   }
 }

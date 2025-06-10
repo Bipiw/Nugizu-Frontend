@@ -111,8 +111,28 @@ $input-color: #474747;
 }
 
 .form {
-    .form-group {
+    &-group {
         margin-bottom: 1.8rem;
+    }
+
+    &-fieldset {
+        border: solid 1px #ebebeb;
+        background-color: transparent;
+        padding: 1rem;
+
+        &+& {
+            margin-top: 1rem;
+        }
+    }
+
+    &-legend {
+        font-size: 1rem;
+        color: $txt-black;
+        font-weight: 500;
+        float: none;
+        width: auto;
+        margin: 0;
+        padding: 0 5px;
     }
 
     &-label,
@@ -704,6 +724,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         border-radius: 2px;
         // background-color: transparent;
         cursor: pointer;
+        flex-shrink: 0;
 
         // display: inline-block;
         // //margin-#{$end-direction}: 0.5rem;

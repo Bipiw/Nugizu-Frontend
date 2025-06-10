@@ -48,7 +48,10 @@ $third-color-inverse: var(--third-color-inverse);
 $txt-brand: $brand-color;
 $txt-body: rgba(0, 0, 0, 0.87);
 $txt-gray: rgba(0, 0, 0, 0.67);
-$text-muted: #888888 !default;
+$txt-black: rgba(0, 0, 0, 1);
+$text-muted: #888888;
+$text-secondary: #696969;
+$txt-white: #fff;
 
 //border colors
 $border-color: #dee2e6;
