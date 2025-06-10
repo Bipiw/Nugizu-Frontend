@@ -1104,3 +1104,25 @@ $sharing-height: 50px;
   gap: 2rem;
   padding: 2rem 0;
 }
+
+//slots
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex-direction: row;
+
+  &-item {
+    @include bg-gray;
+    padding: 0.5rem 0.8rem;
+    font-weight: 500;
+    position: relative;
+    font-size: 0.8rem;
+  }
+
+  &-remove {
+    top: -10px;
+    #{$end-direction}: -10px;
+    position: absolute;
+  }
+}

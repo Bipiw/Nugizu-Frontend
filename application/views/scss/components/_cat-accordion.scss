@@ -3,11 +3,13 @@
   font-weight: $font-weight-regular;
   font-size: 0.8rem;
   margin: 0;
+
   li {
     position: relative;
     list-style-type: none;
     border: none;
   }
+
   .is-active {
     font-weight: $font-weight-normal;
   }
@@ -36,7 +38,7 @@
   display: none;
 }
 
-.cat-accordion li.active > ul {
+.cat-accordion li.active>ul {
   display: block;
 }
 
