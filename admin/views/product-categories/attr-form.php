@@ -1,6 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('onsubmit', 'setupAttr($("#' . $frm->getFormTagAttribute('id') . '")[0]); return(false);');
+$frm->setFormTagAttribute('data-onclear', 'editAttr(' . $attrId . ')');
 $frm->setFormTagAttribute('class', 'form modalFormJs');
+
 
 $fld = $frm->getField('attr_options[' . CommonHelper::getDefaultFormLangId() . ']');
 $fld->setWrapperAttribute('class', 'attr-options-js');
