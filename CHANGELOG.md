@@ -362,3 +362,6 @@
     - Bug-092731 - It shows duplicate record found while creating a product inventory.
     - Bug-089776 - RFQ offer limit flow not handled in case of DIsabled RFQ.
     - Bug-093530 - Inconsistnecy in label related to Mile and KM
+    - Bug-093808 - It shows an error message while binding an delivery partner.
+    - Bug-093781 - {site name} is not appearing in SMS template for email change. 
+    - Bug-093802 - It shows a fatal error on the checkout page.

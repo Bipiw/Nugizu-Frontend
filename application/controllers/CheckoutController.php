@@ -2758,14 +2758,16 @@ class CheckoutController extends MyAppController
             $timeSlots = current($activeTimeSlots);
 
             $selprodCode = implode('_', array_reverse($selprods));
-            $deliverySlotArr[$selprodCode] = array(
-                'time_slot_id' => $timeSlots['tslot_id'],
-                'time_slot_type' => $timeSlots['tslot_type'],
-                'time_slot_from_time' => $timeSlots['tslot_from_time'],
-                'time_slot_to_time' => $timeSlots['tslot_to_time'],
-                'time_slot_date' => $activeDate,
-            );
-            $this->cartObj->setPreferredDeliverySlots($deliverySlotArr, $selprodCode);
+            if ($timeSlots) {
+                $deliverySlotArr[$selprodCode] = array(
+                    'time_slot_id' => $timeSlots['tslot_id'],
+                    'time_slot_type' => $timeSlots['tslot_type'],
+                    'time_slot_from_time' => $timeSlots['tslot_from_time'],
+                    'time_slot_to_time' => $timeSlots['tslot_to_time'],
+                    'time_slot_date' => $activeDate,
+                );
+                $this->cartObj->setPreferredDeliverySlots($deliverySlotArr, $selprodCode);
+            }
         }
     }
 

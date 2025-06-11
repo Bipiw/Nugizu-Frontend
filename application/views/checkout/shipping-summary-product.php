@@ -19,13 +19,23 @@ if ($priceListCount > 0) {
     $dnone = (1 == $priceListCount) ? 'd-none' : '';
 }
 $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
+
+$haveslots = false;
+if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) {
+    $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+    $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $productInfo['shop_ship_by_me'] ? $productInfo['shop_id'] : 0);
+    $timeSlotObj = new TimeSlot();
+    if (0 < count($timeSlotObj->timeSlotsByShopId($shopIdForDelSlots))) {
+        $haveslots = true;
+    }
+}
 ?>
 <ul class="list-cart list-cart-checkout list-shippings shipping-product">
     <li class="list-cart-item shippings-head">
         <div class="shippings-head">
             <h6 class="shop-title">
                 <?php echo $product['shop_name']; ?>
-                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) {
+                <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping && $haveslots) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
                     <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displayDeliverySlots(<?php echo $shopIdForDelSlots; ?>, <?php echo $code; ?>)">
@@ -49,7 +59,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
             </h6>
             <div class="shipping-method">
                 <?php
-                if ($priceListCount > 0) {
+                if ($priceListCount > 0 && $haveslots) {
                     if (1 == $priceListCount) {
                         $shippingChrgs = current($rates[$product['selprod_id']]);
                         echo '<select class="form-control custom-select"><option>' . $shippingChrgs['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingChrgs['cost']) . ' ) </option></select>';
@@ -74,7 +84,7 @@ $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
         </div>
     </li>
     <li class="list-cart-item">
-        <?php if (1 > $priceListCount && $product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) { ?>
+        <?php if ((1 > $priceListCount || !$haveslots) && $product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) { ?>
             <div class="alert alert-warning">
                 <div class="alert-icon">
                     <svg class="svg btn-icon-start" xmlns="http://www.w3.org/2000/svg" width="16" height="16"

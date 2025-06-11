@@ -91,17 +91,19 @@ if (isset($frm) && null != $frm) {
                         bindTagify();
                     </script>
                 <?php } else { ?>
-                    <div class="address-map map-locator">
-                        <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0"
-                            data-sync-latlng-only="1"
-                            data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
-                        </div>
-                        <div class="form-on-map">
-                            <?php echo $frm->getFormHtml(); ?>
-                            <p class="form-text text-muted">
-                                <?php $lbl = Labels::getLabel('LBL_DEFAULT_RADIUS_{RADIUS}KM`S_WILL_BE_CONSIDERED_IF_BLANK.', $siteLangId);
-                                echo CommonHelper::replaceStringData($lbl, ['{RADIUS}' => CommonHelper::getDeliveryRadius(parentRadiusOnly: true)]); ?>
-                            </p>
+                    <div class="map-wrap">
+                        <div class="address-map map-locator">
+                            <div class="delivery-map" id="map" data-autocomplete="searchmyaddress"
+                                data-sync-form-to-map="0" data-sync-latlng-only="1"
+                                data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
+                            </div>
+                            <div class="form-on-map">
+                                <?php echo $frm->getFormHtml(); ?>
+                                <p class="form-text text-muted">
+                                    <?php $lbl = Labels::getLabel('LBL_DEFAULT_RADIUS_{RADIUS}KM`S_WILL_BE_CONSIDERED_IF_BLANK.', $siteLangId);
+                                    echo CommonHelper::replaceStringData($lbl, ['{RADIUS}' => CommonHelper::getDeliveryRadius(parentRadiusOnly: true)]); ?>
+                                </p>
+                            </div>
                         </div>
                     </div>
                     <script>

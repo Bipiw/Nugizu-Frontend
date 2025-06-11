@@ -89,7 +89,7 @@ class TimeSlot extends MyAppModel
         return  FatApp::getDb()->fetchAll($rs);
     }
 
-    public function timeSlotsByShopId(int $shopId, int $day = null, bool $activeSlots = false, bool $isAdmin = false): array
+    public function timeSlotsByShopId(int $shopId, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
     {
         if(!$isAdmin) {
             if (!empty($this->shopsTimeSlots) && $this->shopId == $shopId) {

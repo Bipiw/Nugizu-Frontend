@@ -3,6 +3,8 @@
 class ImportexportCommon extends FatModel
 {
     protected $db;
+    protected $defaultLangId;
+    protected $settings;
     public $CSVfileName;
     public $pluginId = 0;
 
