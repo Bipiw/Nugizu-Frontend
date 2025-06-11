@@ -109,8 +109,8 @@ HtmlHelper::configureSwitchForRadio($fld);
                                                     </button>
                                                 </li>
                                             <?php } ?>
-                                            <li>
-                                                <button class="btn btn-outline-gray addSlotJs<?php echo $i; ?>" type="button"
+                                            <li class="addSlotJs<?php echo $i; ?>">
+                                                <button class="btn btn-outline-gray" type="button"
                                                     onclick="addRow('<?php echo $i; ?>')">
                                                     <svg class="svg" width="16" height="16">
                                                         <use
@@ -122,7 +122,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                         </ul>
                                     </td>
                                 </tr>
-                                <?php $row++;
+                            <?php $row++;
                             }
                         } else {
                             $fromFld = $frm->getField('tslot_from_time[' . $i . '][]');
@@ -168,7 +168,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                     </ul>
                                 </td>
                             </tr>
-                            <?php
+                    <?php
                             $row++;
                         }
                     }
@@ -187,7 +187,7 @@ HtmlHelper::configureSwitchForRadio($fld);
     var DELIVERY_SLOT_TIME_DIFF = '<?php echo TimeSlot::TIME_DIFF + 1; ?>';
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
     var ALL_DAY = <?php echo TimeSlot::DAY_ALL_DAYS; ?>;
-    $(document).on('click', '.removeSlotJs', function () {
+    $(document).on('click', '.removeSlotJs', function() {
         var day = $(this).data('day');
         $(this).closest('.timeSlotJs').remove();
         var lastRow = $(".jsDay-" + day + ':last');
@@ -197,11 +197,11 @@ HtmlHelper::configureSwitchForRadio($fld);
         lastRow.find('.timepickerEndTimeJs').removeAttr('disabled');
     });
 
-    $(document).on("keypress", ".timepickerStartTimeJs, .timepickerEndTimeJs", function (event) {
+    $(document).on("keypress", ".timepickerStartTimeJs, .timepickerEndTimeJs", function(event) {
         event.preventDefault();
     });
 
-    $(document).on('focus', ".timepickerEndTimeJs", function (event) {
+    $(document).on('focus', ".timepickerEndTimeJs", function(event) {
         let startTime = $(this).closest(".timeSlotJs").find(".timepickerStartTimeJs").val();
         if ('' != startTime) {
             let today = new Date().toISOString().slice(0, 10) + 'T' + startTime;
@@ -212,7 +212,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         }
     });
 
-    $(document).on('change', ".timepickerStartTimeJs", function () {
+    $(document).on('change', ".timepickerStartTimeJs", function() {
         if ('' == $(this).val()) {
             return;
         }
@@ -220,7 +220,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         addMintimeToEndTime(this);
     });
 
-    $(document).on('change', ".timepickerEndTimeJs", function () {
+    $(document).on('change', ".timepickerEndTimeJs", function() {
         if ('' == $(this).val()) {
             return;
         }
@@ -433,7 +433,7 @@ HtmlHelper::configureSwitchForRadio($fld);
     initiateTimePicker();
     $('.availabilityType-js:checked').trigger('change');
 
-    $('.timeSlotJs').each(function () {
+    $('.timeSlotJs').each(function() {
         var day = $(this).data('day');
         var allOthers = $('.jsDay-' + day + ':not(:last)');
         if (1 < $('.jsDay-' + day).length) {
