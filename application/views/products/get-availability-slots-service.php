@@ -115,20 +115,20 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    getSlotIdsByDate = function(selectedDate) {
-        var slotIds = [];
+    const getSlotIdsByDate = function(selectedDate) {
+        const slotIds = [];
 
-        $('#selected-slots-Js .chip').each(function() {
-            var chipDate = $(this).attr('data-date');
-            var slotId = $(this).attr('data-slot-id');
+        $('#selected-slots-Js .addSlotsJS').each(function() {
+            const chipDate = String($(this).data('date'));
+            const slotId = $(this).data('slot-id');
 
-            if (chipDate === selectedDate) {
-                slotIds.push(slotId);
+            if (chipDate === String(selectedDate)) {
+                slotIds.push(String(slotId));
             }
         });
 
         return slotIds;
-    }
+    };
 
     availableDates = function(date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
