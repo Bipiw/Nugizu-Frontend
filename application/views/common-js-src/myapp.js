@@ -280,7 +280,7 @@ var cart = {
 function getSelectedSlotsData() {
     var slotStrings = [];
 
-    $('#selected-slots-Js .chip').each(function () {
+    $('#selected-slots-Js .addSlotsJS').each(function () {
         var slotId = $(this).data('slot-id');
         var date = $(this).data('date');
         if (slotId && date) {

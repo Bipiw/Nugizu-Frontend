@@ -214,14 +214,13 @@ $pickupItemsCount = count($pickupItems);
                             </div>
                             <?php
                             if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
-                                <div>
-                                    <ul>
-                                        <?php
-                                        foreach ($product['service_slots'] as $slot) {
-                                            echo '<li>' . $slot['date'] . ': ' . date('H:i', strtotime($slot['tslot_from_time'])) . '-' . date('H:i', strtotime($slot['tslot_to_time'])) . '<span class="btn-close" onclick="cart.removeSlot(`' . $product['selprod_id'] . '`,`' . $slot['tslot_id'] . '|' . $slot['date'] . '`,`cart`)"></span></li>';
-                                        }
-                                        ?> </ul>
-                                </div>
+                                
+                                    <?php
+                                       $productdata = [
+                                        'product' => $product
+                                    ];
+                                    $this->includeTemplate('_partial/service-product-slots.php', $productdata);
+                                        ?> 
                             <?php } ?>
                             <div class="product-quantity">
                                 <div class="quantity quantity-sm" data-stock="<?php echo $product['selprod_stock']; ?>">

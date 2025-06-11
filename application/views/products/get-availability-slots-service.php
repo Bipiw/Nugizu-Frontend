@@ -37,44 +37,70 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     function addSlotChip(slotId, date, displayText, selprod_id = 0) {
         var container = $('#selected-slots-Js');
         if (selprod_id > 0 && controllerName == 'Checkout') {
-            var container = $('#selected-slots-Js' + selprod_id);
+            container = $('#selected-slots-Js' + selprod_id);
         }
 
-        var existingChip = container.find('.chip[data-slot-id="' + slotId + '"][data-date="' + date + '"]');
-        if (existingChip.length > 0 && controllerName == 'Checkout') {
-            var slotId = slotId + "|" + date;
-            cart.removeSlot(selprod_id, slotId, 'checkout');
+        const slotKey = slotId + '|' + date;
+        const slotSelector = '.addSlotsJS[data-slot-id="' + slotId + '"][data-date="' + date + '"]';
+
+        var existingChip = container.find(slotSelector);
+        if (existingChip.length > 0 && controllerName === 'Checkout') {
+            cart.removeSlot(selprod_id, slotKey, 'checkout');
         }
 
-        if(existingChip.length == 0 && controllerName == 'Checkout'){
-            var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
-              fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
-              });
+        if (existingChip.length === 0 && controllerName === 'Checkout') {
+            const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
+            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {});
         }
         if (existingChip.length > 0) {
+            const timeWrap = existingChip.closest('.time-wrap');
+            const li = existingChip.closest('li.slots-item');
             existingChip.remove();
+            if (timeWrap.find('time').length === 0) {
+                li.remove();
+            }
             return;
         }
-        var chip = $('<li class="chip"></li>')
-            .attr('data-slot-id', slotId)
-            .attr('data-date', date)
-            .text(displayText);
-        if (selprod_id > 0) {
-            var chip = $('<li class="chip"></li>')
-                .attr('data-slot-id', slotId)
-                .attr('data-date', date)
-                .attr('data-key', selprod_id)
-                .text(displayText);
+
+        let ulSlots = container.find('ul.slots');
+        if (ulSlots.length === 0) {
+            ulSlots = $('<ul class="slots"></ul>');
+            container.prepend(ulSlots);
         }
-        var removeBtn = $('<span class="remove-chip btn-close" style="margin-left:8px; cursor:pointer;"></span>');
-        removeBtn.on('click', function() {
-            chip.remove();
-        });
-        chip.append(removeBtn);
-        if (container.find('ul.chips').length === 0) {
-            container.append('<ul class="chips"></ul>');
+
+        let dateItem = ulSlots.find('.slots-item[data-date="' + date + '"]');
+        if (dateItem.length === 0) {
+            dateItem = $(`
+            <li class="slots-item slotsDateJs" data-date="${date}">
+                <date class="date">
+                    <svg class="svg" width="12" height="12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
+                        <g clip-path="url(#clip0_1982_2031)">
+                            <path fill-rule="evenodd" d="M16 4H2v12h14V4ZM2 2C.895431 2 0 2.89543 0 4v12c0 1.1046.89543 2 2 2h14c1.1046 0 2-.8954 2-2V4c0-1.10457-.8954-2-2-2H2Z" clip-rule="evenodd"></path>
+                            <path fill-rule="evenodd" d="M5 0c.55228 0 1 .447715 1 1v1c0 .55228-.44772 1-1 1s-1-.44772-1-1V1C4 .447715 4.44772 0 5 0ZM13 0c.5523 0 1 .447715 1 1v1c0 .55228-.4477 1-1 1s-1-.44772-1-1V1c0-.552285.4477-1 1-1Z" clip-rule="evenodd"></path>
+                            <path d="M4 7c0-.55228.44772-1 1-1h8c.5523 0 1 .44772 1 1s-.4477 1-1 1H5c-.55228 0-1-.44772-1-1Z"></path>
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_1982_2031">
+                                <path d="M0 0h18v18H0z"></path>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                    ${date}
+                </date>
+                <div class="time-wrap"></div>
+            </li>
+        `);
+            ulSlots.append(dateItem);
         }
-        container.find('ul.chips').append(chip);
+
+        const timeTag = $(`
+        <time class="time addSlotsJS" data-slot-id="${slotId}" data-date="${date}" data-key="${selprod_id}">
+            ${displayText}
+            <button type="button" class="slots-remove btn-close btn-close-white"></button>
+        </time>
+    `);
+
+        dateItem.find('.time-wrap').append(timeTag);
     }
 
     selectTimeSlot = function(ele, sCode) {
@@ -85,8 +111,8 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker').datepicker('getDate'));
         }
         var displayText = date + ' | ' + slot_time;
-        
-        addSlotChip(slotId, date, displayText, sCode);
+
+        addSlotChip(slotId, date, slot_time, sCode);
     };
 
     getSlotIdsByDate = function(selectedDate) {
