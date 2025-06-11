@@ -236,8 +236,7 @@ class StripeConnectPayController extends PaymentController
                     'line_items' => [
                         [
                             'price' => $this->stripeConnect->getPriceId(),
-                            'quantity' => 1,
-                            'description' => CommonHelper::replaceStringData($nickname, ['{NAME}' => $packageName])
+                            'quantity' => 1
                         ],
                     ],
                     'payment_intent_data' => [
@@ -277,8 +276,7 @@ class StripeConnectPayController extends PaymentController
                     'line_items' => [
                         [
                             'price' => $this->stripeConnect->getPriceId(),
-                            'quantity' => 1,
-                            'description' => Labels::getLabel('MSG_WALLET_RECHARGE', $this->siteLangId),
+                            'quantity' => 1
                         ],
                     ],
                     'payment_intent_data' => [
