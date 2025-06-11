@@ -48,9 +48,9 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
             <div class="" id="accordionExample">
                 <div class="" data-id="<?php echo CommonHelper::createSlug(strtolower($grp)); ?>">
                     <button class="btn btn-outline-gray accordion-button" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"> <?php echo $grp; ?>
+                        data-bs-target="#collapseOne<?php echo CommonHelper::createSlug(strtolower($grp)); ?>" aria-expanded="true" aria-controls="collapseOne<?php echo CommonHelper::createSlug(strtolower($grp)); ?>"> <?php echo $grp; ?>
                     </button>
-                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample"
+                    <div id="collapseOne<?php echo CommonHelper::createSlug(strtolower($grp)); ?>" class="accordion-collapse collapse" data-bs-parent="#accordionExample"
                         id="fields-<?php echo CommonHelper::createSlug(strtolower($grp)); ?>">
                         <div class="tablewrap">
                             <table class="table">
@@ -74,21 +74,26 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
                                             <td><?php echo (!empty($attrTypes[$val['attr_type']])) ? $attrTypes[$val['attr_type']] : 'N/A'; ?>
                                             </td>
                                             <td><?php if ($val['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $val['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
-                                                $yesNoArr = applicationConstants::getYesNoArr($adminLangId);
-                                                echo $yesNoArr[$val['attr_display_in_filter']];
-                                            } else {
-                                                echo 'N/A';
-                                            }
-                                            ?></td>
+                                                    $yesNoArr = applicationConstants::getYesNoArr($adminLangId);
+                                                    echo $yesNoArr[$val['attr_display_in_filter']];
+                                                } else {
+                                                    echo 'N/A';
+                                                }
+                                                ?></td>
                                             <td><?php echo $val['attr_postfix']; ?></td>
                                             <td class="text-right">
-                                                <a href="javascript:void(0)" class="btn btn-sm btn-clean btn-icon btn-icon-md"
-                                                    title="Edit"
-                                                    onclick="editAttr(<?php echo $recordId; ?>, <?php echo $val['attr_id']; ?>)"><i
-                                                        class="fa fa-edit"></i></a>
-                                                <a href="javascript:void(0)" class="btn btn-sm btn-clean btn-icon btn-icon-md"
-                                                    title="Delete" onclick="deleteAttr(<?php echo $val['attr_id']; ?>)"><i
-                                                        class="fa fa-trash"></i></a>
+                                                <?php
+                                                $actionButtons = [
+                                                    'siteLangId' => $siteLangId
+                                                ];
+                                                $actionButtons['editButton'] = [
+                                                    'onclick' => 'editAttr(' . $recordId . ', ' . $val['attr_id'] . ')'
+                                                ];
+                                                $actionButtons['deleteButton'] = [
+                                                    'onclick' => 'deleteAttr(' . $val['attr_id'] . ')'
+                                                ];
+
+                                                echo $this->includeTemplate('_partial/listing/listing-action-buttons.php', $actionButtons, false, true); ?>
                                             </td>
                                         </tr>
                                     <?php } ?>
