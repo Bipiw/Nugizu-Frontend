@@ -821,7 +821,6 @@ class SellerController extends SellerBaseController
             }
             LibHelper::exitWithError($err, true);
         }
-
         $shipUserConf = User::getShippingConf($post['optsu_user_id']);
         if (!$shipUserConf || (isset($shipUserConf['suc_online']) && !$shipUserConf['suc_online'])) {
             LibHelper::exitWithError(Labels::getLabel('ERR_SHIPPING_COMPANY_USER_IS_NOT_ONLINE', $this->siteLangId), true);
@@ -884,6 +883,7 @@ class SellerController extends SellerBaseController
 
         $emailNotificationObj = new EmailHandler();
         if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
+            echo "here is the error";die;
             Message::addErrorMessage($emailNotificationObj->getError());
             FatUtility::dieWithError(Message::getHtml());
         }

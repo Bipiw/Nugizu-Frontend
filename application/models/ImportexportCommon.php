@@ -12,7 +12,6 @@ class ImportexportCommon extends FatModel
     public const VALIDATE_INT = 'int';
     public const VALIDATE_FLOAT = 'float';
     public const VALIDATE_NOT_NULL = 'notNull';
-
     private $defaultLangId = 0;
     private $settings = [];
 
