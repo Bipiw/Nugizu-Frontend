@@ -9,6 +9,9 @@ $input-border: none;
 $input-border-radius: 1px;
 $input-bg: $bg-gray;
 $input-color: #474747;
+$input-border-focus: #000;
+$bg-form: #1770ca;
+$bg-form-inverse: #fff;
 
 @mixin input {
     border: $input-border-style 0 $input-border-color;
@@ -27,7 +30,7 @@ $input-color: #474747;
     transition: 0.3s all ease-in-out;
     appearance: none;
 
-    &:focus,
+
     &:hover {
         outline: none;
         box-shadow: none;
@@ -35,10 +38,22 @@ $input-color: #474747;
         transition: 0.3s all ease-in-out;
     }
 
-    &:focus-visible {
-        outline: $focus-outline;
+    &:focus {
+        border-color: $input-border-focus;
         box-shadow: none;
+        transition: 0.3s all ease-in-out;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
     }
+
+    &:focus-visible {
+        outline-offset: 0px;
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
+    }
+
+
 
     &:disabled {
         opacity: 0.5;
@@ -687,6 +702,8 @@ form.custom-form {
         }
     }
 }
+
+//.checkbox
 
 $checkbox-size: 18px;
 $checkbox-hover-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);

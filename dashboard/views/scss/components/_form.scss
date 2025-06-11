@@ -10,8 +10,8 @@ $input-border-radius: 0.25rem;
 $input-bg: #fff;
 $input-color: #474747;
 $input-border-focus: #000;
-$form-bg: #1770ca;
-$form-bg-inverse: #fff;
+$bg-form: #1770ca;
+$bg-form-inverse: #fff;
 
 @mixin input {
   border: $input-border-style 1px $input-border-color;

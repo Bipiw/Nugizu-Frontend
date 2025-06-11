@@ -357,12 +357,12 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
 
     &:checked {
         &+.checkbox-group {
-            border-color: $form-bg;
+            border-color: $bg-form;
 
             .checkbox-group-text {
                 &:after {
                     border-width: 4px;
-                    border-color: $form-bg;
+                    border-color: $bg-form;
                 }
             }
         }

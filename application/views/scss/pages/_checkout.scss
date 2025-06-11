@@ -331,8 +331,8 @@
           }
 
           &:hover {
-            @include bg-success;
-            border-color: $success-color;
+            @include bg-form;
+            border-color: $bg-form;
 
             .lb-txt {
               font-weight: $font-weight-normal;
@@ -342,8 +342,8 @@
 
         &.is-active {
           .radio {
-            @include bg-success;
-            border-color: $success-color;
+            @include bg-form;
+            border-color: $bg-form;
 
             .lb-txt {
               font-weight: $font-weight-normal;
@@ -394,8 +394,8 @@
           z-index: -1;
 
           &:checked+.control-label {
-            @include bg-success;
-            border-color: $success-color;
+            @include bg-form;
+            border-color: $bg-form;
 
           }
         }
@@ -662,8 +662,8 @@
     &:hover,
     &:focus,
     &:active {
-      border-color: $secondary-color;
-      color: $secondary-color;
+      @include bg-form;
+      border-color: $bg-form;
     }
 
     .svg {
@@ -884,7 +884,7 @@
   }
 
   .shop-address {
-    @include bg-success;
+    @include bg-form;
     border-radius: $radius;
     padding: 1rem;
     font-size: 0.85rem;
@@ -1223,7 +1223,7 @@
   .delivery-slot-time {
     cursor: pointer;
     white-space: nowrap;
-    @include bg-success;
+    @include bg-form;
     //background-color: $bg-gray-light;
     //color: $txt-gray;
     border-radius: 99px;

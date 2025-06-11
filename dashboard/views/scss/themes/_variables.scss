@@ -166,6 +166,11 @@ $avatar-ratio: 1/1 !default;
 	color: $txt-body;
 }
 
+@mixin bg-form {
+	background-color: $bg-form;
+	color: $bg-form-inverse;
+}
+
 //bg messages
 @mixin bg-success {
 	background-color: lighten($color: #1dc9b7, $amount: 45);

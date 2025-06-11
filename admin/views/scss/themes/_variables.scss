@@ -70,6 +70,8 @@ $bg-light: #f3f4f5;
 $bg-gray: #f3f6f9;
 $gray-light: #f3f4f5;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
+$bg-form: #1770ca;
+$bg-form-inverse: #fff;
 //shadow
 
 $shadow-rgb: var(--shadow-rgb);
@@ -348,8 +350,7 @@ $danger-color: #fd397a;
   padding: 0;
 }
 
-$form-bg: #1770ca;
-$form-bg-inverse: #fff;
+
 
 @mixin focus-visible {
   outline: rgb(19, 110, 248) solid 2px;

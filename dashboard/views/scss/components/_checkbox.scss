@@ -70,7 +70,7 @@ $switch-radius: 20px;
     &:hover {
       border-width: 2px;
       //border-color: darken($border-color, 30);
-      border-color: $form-bg;
+      border-color: $bg-form;
       text-decoration: none !important;
       box-shadow: $checkbox-hover-shadow;
     }
@@ -85,9 +85,10 @@ $switch-radius: 20px;
     }
 
     &:checked {
-      background-color: $form-bg;
-      color: $form-bg;
-      border-color: $form-bg;
+      @include bg-form;
+      //background-color: $bg-form;
+      //color: $bg-form;
+      border-color: $bg-form;
 
       &:before {
         height: 10px;
@@ -208,7 +209,8 @@ $switch-radius: 20px;
       }
 
       &:before {
-        background-color: $form-bg;
+        @include bg-form;
+        //background-color: $bg-form;
       }
     }
 
@@ -355,12 +357,12 @@ $switch-radius: 20px;
 
   &:checked {
     &+.checkbox-group {
-      border-color: $form-bg;
+      border-color: $bg-form;
 
       .checkbox-group-text {
         &:after {
           border-width: 4px;
-          border-color: $form-bg;
+          border-color: $bg-form;
         }
       }
     }

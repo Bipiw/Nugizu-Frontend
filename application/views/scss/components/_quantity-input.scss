@@ -27,8 +27,7 @@ $quantity-size: 26px;
     &:hover,
     &:focus,
     &:active {
-      background-color: $secondary-color;
-      color: $secondary-color-inverse;
+      @include bg-form;
       border-color: currentColor;
     }
 
