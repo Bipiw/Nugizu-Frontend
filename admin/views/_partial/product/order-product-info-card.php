@@ -19,7 +19,7 @@ $options = $order['op_selprod_options'] ?? '';
 $options = !empty($options) ? explode(SellerProduct::MULTIPLE_OPTION_SEPARATOR, $options) : [];
 $slots = '';
 if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-    $decodedJson = html_entity_decode($slots, ENT_QUOTES | ENT_HTML5);
+    $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
     $bookedSlots = $data = json_decode($decodedJson, true);
     if (!empty($bookedSlots)) {
         foreach ($bookedSlots['booked_slots'] as $slot) {

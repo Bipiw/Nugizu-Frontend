@@ -1,13 +1,22 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage');
 $slots = "";
 if (!empty($product['service_slots'])) {
+    $groupedSlots = [];
+
     foreach ($product['service_slots'] as $slot) {
-        $slots .= ' <div class="booked-slotes-popover-item">
-<span class="key">' . date('d M Y', strtotime($slot['date'])) .
-            '</span>
-<span class="value"> (' . date('H:i', strtotime($slot['tslot_from_time'])) . ' - ' . date('H:i', strtotime($slot['tslot_to_time'])) . ')</span></div>';
+        $date = $slot['date'];
+        $timeRange = date('H:i', strtotime($slot['tslot_from_time'])) . ' - ' . date('H:i', strtotime($slot['tslot_to_time']));
+        $groupedSlots[$date][] = $timeRange;
     }
-    ?>
+
+    $slots = '';
+    foreach ($groupedSlots as $date => $timeRanges) {
+        $slots .= '<div class="booked-slotes-popover-item">';
+        $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
+        $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
+        $slots .= '</div>';
+    }
+?>
     <button type="button" class="link link-underline link-brand" tabindex="0" data-bs-toggle="popover"
         data-bs-placement="left" data-bs-trigger="hover focus"
         data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
@@ -32,5 +41,5 @@ if (!empty($product['service_slots'])) {
             </div>
         </div>
     </div>
-    <?php
+<?php
 } ?>

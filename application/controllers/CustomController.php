@@ -558,12 +558,13 @@ class CustomController extends MyAppController
                 $srch = new OrderProductSearch($this->siteLangId);
                 $srch->joinShippingCharges();
                 $srch->joinAddress();
+                $srch->joinOrderProductSpecifics();
                 $srch->addCondition('op_order_id', '=', $orderId);
                 $srch->doNotCalculateRecords();
                 $srch->doNotLimitRecords();
 
                 $srch->addMultipleFields(
-                    array('ops.*', 'op_product_type', 'op_invoice_number', 'addr.*', 'ts.*', 'tc.*', 'COALESCE(state_name, state_identifier) as state_name', 'COALESCE(country_name, country_code) as country_name')
+                    array('ops.*', 'op_product_type', 'op_invoice_number', 'addr.*', 'ts.*', 'tc.*', 'COALESCE(state_name, state_identifier) as state_name', 'COALESCE(country_name, country_code) as country_name','ops_booked_slots')
                 );
                 $srch->addGroupBy('opshipping_pickup_addr_id');
                 $this->set('orderFulFillmentTypeArr', FatApp::getDb()->fetchAll($srch->getResultSet()));
