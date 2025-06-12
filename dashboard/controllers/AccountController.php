@@ -3475,7 +3475,7 @@ class AccountController extends LoggedUserController
         $post['user_id'] = $this->userId;
         $emailNotificationObj = new EmailHandler();
         if (!$emailNotificationObj->sendDataRequestNotification($post, $this->siteLangId)) {
-            LibHelper::exitWithError(Labels::getLabel($emailNotificationObj->getError(), $this->siteLangId));
+            LibHelper::exitWithError(Labels::getLabel('MSG_UNABLE_TO_SEND_EMAIL', $this->siteLangId));
         }
 
         $this->set('msg', Labels::getLabel('MSG_REQUEST_SENT_SUCCESSFULLY', $this->siteLangId));

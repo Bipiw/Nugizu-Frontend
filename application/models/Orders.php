@@ -47,6 +47,9 @@ class Orders extends MyAppModel
     public const ORDER_WALLET_RECHARGE = 3;
     public const ORDER_GIFT_CARD = 4;
 
+    public const COMMENT_FOR_BUYER = 1;
+    public const COMMENT_FOR_SELLER = 2;
+
     public const REPLACE_ORDER_USER_ADDRESS = 'XXX';
 
 
@@ -1223,7 +1226,7 @@ class Orders extends MyAppModel
         return $childOrders;
     }
 
-    public function getOrderCommentsSrchObj($langId, $criteria = array())
+    public function getOrderCommentsSrchObj($langId, $criteria = array(), $visibility = 0)
     {
         if (count($criteria) == 0) {
             return array();
@@ -1234,6 +1237,9 @@ class Orders extends MyAppModel
         $srch = new SearchBase(Orders::DB_TBL_ORDER_STATUS_HISTORY, 'tosh');
         $srch->joinTable(Orders::DB_TBL_ORDERS_STATUS, 'LEFT OUTER JOIN', 'tosh.oshistory_orderstatus_id = tos.orderstatus_id', 'tos');
         $srch->addCondition('orderstatus_type', '=', Orders::ORDER_PRODUCT);
+        if ($visibility != 0) {
+            $srch->addCondition('oshistory_comment_visiblity', '!=', $visibility);
+        }
         if ($langId > 0) {
             $srch->joinTable(Orders::DB_TBL_ORDERS_STATUS_LANG, 'LEFT OUTER JOIN', 'tos_l.orderstatuslang_orderstatus_id = tos.orderstatus_id and tos_l.orderstatuslang_lang_id = ' . $langId, 'tos_l');
             $srch->addMultipleFields(array('IFNULL(orderstatus_name,orderstatus_identifier) as orderstatus_name'));
@@ -1310,9 +1316,9 @@ class Orders extends MyAppModel
         return $srch;
     }
 
-    public function getOrderComments($langId, $criteria = array(), $pagesize = 0)
+    public function getOrderComments($langId, $criteria = array(), $pagesize = 0, $visibility = 0)
     {
-        $srch = $this->getOrderCommentsSrchObj($langId, $criteria);
+        $srch = $this->getOrderCommentsSrchObj($langId, $criteria, $visibility);
 
         if (intval($pagesize) > 0) {
             $srch->setPageSize($pagesize);

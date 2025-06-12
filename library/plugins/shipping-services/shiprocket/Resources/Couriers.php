@@ -57,6 +57,18 @@ trait Couriers
 		);
 	}
 
+	public function generatePickup(
+		$shipment_ids
+	) {
+		return $this->request(
+			'post',
+			'courier/generate/pickup',
+			[
+				'shipment_id' => $shipment_ids
+			]
+		);
+	}
+
 	/**
 	 * Makes a request to the Shiprocket API and returns the response.
 	 *
