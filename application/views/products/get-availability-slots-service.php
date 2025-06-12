@@ -125,7 +125,6 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if (controllerName === 'Checkout') {
             divId = divId + code;
         }
-        console.log(divId);
         $(divId + ' .addprodSlotsJS').each(function() {
             chipDate = String($(this).data('date'));
             slotId = $(this).data('slot-id');
@@ -161,7 +160,6 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate + '&code=' + code + '&prodType=' + prodType;
             var slotIds = getSlotIdsByDate(selectedDate, code);
             if (slotIds.length > 0) {
-                console.log('here');
                 data += '&slotId=' + slotIds.join(',');
             }
             fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
