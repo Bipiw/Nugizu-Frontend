@@ -1,6 +1,11 @@
-<div id="selected-slots-Js">
+<div class="slots-block" id="selected-slots-Js">
+    <div class="slots-block-head">
+        <h6>Heading</h6>
+        <button type="button" class="link link-underline link-brand">Add more </button>
+    </div>
+
     <?php if (!empty($product['service_slots'])) { ?>
-        <ul class="slots">
+        <div class="slots">
             <?php
             $dateTimeVar = 0;
             $loopCount = 0;
@@ -8,11 +13,10 @@
                 $slotDateTime = strtotime($slot['date']);
                 if ($dateTimeVar != $slotDateTime) {
                     if (0 < $loopCount) {
-                        echo '</div></li>';
+                        echo '</div></div>';
                     }
-            ?>
-                    <li class="slots-item slotsDateJs"
-                        data-date="<?php echo $slot['date'] ?>">
+                    ?>
+                    <div class="slots-item slotsDateJs" data-date="<?php echo $slot['date'] ?>">
                         <date class="date">
                             <svg class="svg" width="12" height="12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
                                 <g clip-path="url(#clip0_1982_2031)">
@@ -35,32 +39,33 @@
                         </date>
                         <div class="time-wrap">
                         <?php }
-                    $dateTimeVar = $slotDateTime; ?>
+                $dateTimeVar = $slotDateTime; ?>
 
-                        <time class="time addSlotsJS addprodSlotsJS" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
+                        <time class="time addSlotsJS addprodSlotsJS" data-slot-id="<?php echo $slot['tslot_id'] ?>"
+                            data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
                             <span><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?></span> -
                             <span><?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?></span>
                             <button type="button" class="slots-remove btn-close btn-close-white"></button>
                         </time>
-                    <?php $loopCount++;
-                    if ($loopCount == count($product['service_slots'])) {
-                        echo '</div></li>';
-                    }
-                } ?>
-        </ul>
-    <?php } ?>
-</div>
+                        <?php $loopCount++;
+                        if ($loopCount == count($product['service_slots'])) {
+                            echo '</div></div>';
+                        }
+            } ?>
+                </div>
+            <?php } ?>
+        </div>
 
-<script>
-    $(document).on('click', 'button.slots-remove', function() {
-        const timeTag = $(this).closest('time');
-        const timeWrap = timeTag.closest('.time-wrap');
-        const li = timeTag.closest('li.slots-item');
+        <script>
+            $(document).on('click', 'button.slots-remove', function () {
+                const timeTag = $(this).closest('time');
+                const timeWrap = timeTag.closest('.time-wrap');
+                const li = timeTag.closest('li.slots-item');
 
-        timeTag.remove();
+                timeTag.remove();
 
-        if (timeWrap.find('time').length === 0) {
-            li.remove();
-        }
-    });
-</script>
+                if (timeWrap.find('time').length === 0) {
+                    li.remove();
+                }
+            });
+        </script>

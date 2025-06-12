@@ -152,6 +152,7 @@
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0);
                     include('prod-slots.php'); ?>
+
     <button type="button" class="link link-underline link-brand my-3 shopSlotJs<?php echo $product['selprod_id']; ?>"
         onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $product['selprod_id']; ?>')">
         <?php echo Labels::getLabel('LBL_CHOOSE_TIME_SLOT', $siteLangId); ?>
