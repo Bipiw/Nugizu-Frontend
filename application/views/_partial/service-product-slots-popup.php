@@ -13,10 +13,15 @@ if (!empty($product['service_slots'])) {
     foreach ($groupedSlots as $date => $timeRanges) {
         $slots .= '<div class="booked-slotes-popover-item">';
         $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
-        $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
+        $slots .= '<span class="value">';
+        foreach ($timeRanges as $val) {
+            $slots .= '<span class="aaa"> (' . $val . ')</span>';
+        }
+        $slots .= '</span>';
+        // $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
         $slots .= '</div>';
     }
-?>
+    ?>
     <button type="button" class="link link-underline link-brand" tabindex="0" data-bs-toggle="popover"
         data-bs-placement="left" data-bs-trigger="hover focus"
         data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
@@ -41,5 +46,5 @@ if (!empty($product['service_slots'])) {
             </div>
         </div>
     </div>
-<?php
+    <?php
 } ?>
