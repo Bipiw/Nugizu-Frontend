@@ -117,11 +117,16 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    getSlotIdsByDate = function(selectedDate) {
+    getSlotIdsByDate = function(selectedDate, code) {
         var slotIds = [];
         var chipDate = '';
         var slotId = '';
-        $('#selected-slots-Js .addprodSlotsJS').each(function() {
+        var divId = '#selected-slots-Js'
+        if (controllerName === 'Checkout') {
+            divId = divId + code;
+        }
+        console.log(divId);
+        $(divId + ' .addprodSlotsJS').each(function() {
             chipDate = String($(this).data('date'));
             slotId = $(this).data('slot-id');
 
@@ -154,7 +159,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         if (selectedDate != '') {
             var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate + '&code=' + code + '&prodType=' + prodType;
-            var slotIds = getSlotIdsByDate(selectedDate);
+            var slotIds = getSlotIdsByDate(selectedDate, code);
             if (slotIds.length > 0) {
                 console.log('here');
                 data += '&slotId=' + slotIds.join(',');
