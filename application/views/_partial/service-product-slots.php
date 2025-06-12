@@ -1,5 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage');
 $slotsId =  isset($controller) ? 'selected-slots-Js'.$product['selprod_id'] : 'selected-slots-Js';
+$cartClass =  isset($controller) ? 'addprodSlotsJS' : '';
 ?>
 
 <div id="<?php echo $slotsId ?>">
@@ -42,7 +43,7 @@ $slotsId =  isset($controller) ? 'selected-slots-Js'.$product['selprod_id'] : 's
                         <?php }
                     $dateTimeVar = $slotDateTime; ?>
 
-                        <time class="time addSlotsJS" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
+                        <time class="time addSlotsJS <?php echo $cartClass ?>" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
                             <span><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?></span> -
                             <span><?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?></span>
                             <button type="button" class="slots-remove btn-close btn-close-white" onclick="cart.removeSlot('<?php echo $product['selprod_id'] ?>','<?php echo $slot['tslot_id'] . '|' . $slot['date'] ?>')"></button>

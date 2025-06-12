@@ -51,6 +51,8 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if (existingChip.length === 0 && controllerName === 'Checkout') {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
             fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {});
+            loadFinancialSummary();
+            resetCheckoutDiv();
         }
         if (existingChip.length > 0) {
             const timeWrap = existingChip.closest('.time-wrap');
@@ -94,7 +96,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         }
 
         const timeTag = $(`
-        <time class="time addSlotsJS" data-slot-id="${slotId}" data-date="${date}" data-key="${selprod_id}">
+        <time class="time addSlotsJS addprodSlotsJS" data-slot-id="${slotId}" data-date="${date}" data-key="${selprod_id}">
             ${displayText}
             <button type="button" class="slots-remove btn-close btn-close-white"></button>
         </time>
@@ -115,12 +117,13 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    const getSlotIdsByDate = function(selectedDate) {
-        const slotIds = [];
-
-        $('#selected-slots-Js .addSlotsJS').each(function() {
-            const chipDate = String($(this).data('date'));
-            const slotId = $(this).data('slot-id');
+    getSlotIdsByDate = function(selectedDate) {
+        var slotIds = [];
+        var chipDate = '';
+        var slotId = '';
+        $('#selected-slots-Js .addprodSlotsJS').each(function() {
+            chipDate = String($(this).data('date'));
+            slotId = $(this).data('slot-id');
 
             if (chipDate === String(selectedDate)) {
                 slotIds.push(String(slotId));
@@ -153,6 +156,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate + '&code=' + code + '&prodType=' + prodType;
             var slotIds = getSlotIdsByDate(selectedDate);
             if (slotIds.length > 0) {
+                console.log('here');
                 data += '&slotId=' + slotIds.join(',');
             }
             fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
