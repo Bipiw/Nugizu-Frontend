@@ -616,7 +616,7 @@ class Orders extends MyAppModel
                     }
                     unset($productSlotData);
                     $product['productSpecifics']['ops_booked_slots'] = json_encode([
-                        'booked_slots' => $productServiceSlotsData
+                        "booked_slots" => $productServiceSlotsData
                     ]);
                 }
                 /*]*/
