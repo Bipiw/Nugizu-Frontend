@@ -579,7 +579,7 @@ class ImportexportCommon extends FatModel
             'attr_identifier' => Labels::getLabel('LBL_ATTRIBUTE_NAME', $langId),
             'field_value' => Labels::getLabel('LBL_VALUE', $langId),
         ];
-		return $arr;
+        return $arr;
     }
 
     public function getProductMediaColoumArr($langId)
@@ -789,24 +789,22 @@ class ImportexportCommon extends FatModel
 
     public function getSelProdSlotsColoumArr($langId)
     {
-        $arr = array();
-        $arr['tslot_record_id'] = Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId);
-        $arr['tslot_availability'] = Labels::getLabel('LBL_AVALIBILITY_TYPE', $langId);
-        $arr['tslot_day'] = Labels::getLabel('LBL_SELLER_PRODUCT_DAY', $langId);
-        $arr['tslot_from_time'] = Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_FROM', $langId);
-        $arr['tslot_to_time'] = Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_TO', $langId);
-
-        return $arr;
+        return [
+            'tslot_record_id' => Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId),
+            'tslot_availability' => Labels::getLabel('LBL_AVALIBILITY_TYPE', $langId),
+            'tslot_day' => Labels::getLabel('LBL_SELLER_PRODUCT_DAY', $langId),
+            'tslot_from_time' => Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_FROM', $langId),
+            'tslot_to_time' => Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_TO', $langId)
+        ];
     }
 
     public function getSelProdrevDatesColoumArr($langId)
     {
-        $arr = array();
-        $arr['rdate_record_id'] = Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId);
-        $arr['rdate_type'] = Labels::getLabel('LBL_SELLER_PRODUCT_AVALIBILITY', $langId);
-        $arr['rdate_dates'] = Labels::getLabel('LBL_SELLER_PRODUCT_BOOKABLE_DATES', $langId);
-
-        return $arr;
+        return [
+            'rdate_record_id' => Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId),
+            'rdate_type' => Labels::getLabel('LBL_SELLER_PRODUCT_AVALIBILITY', $langId),
+            'rdate_dates' => Labels::getLabel('LBL_SELLER_PRODUCT_BOOKABLE_DATES', $langId)
+        ];
     }
 
     public function getOptionsColoumArr($langId, $userId = 0)

@@ -45,8 +45,8 @@ class Importexport extends ImportexportCommon
     public const SELLER_PROD_BUY_TOGTHER = 11;
     public const SELLER_PROD_RELATED_PRODUCT = 12;
     public const SELLER_PROD_POLICY = 13;
-    public const SELLER_PROD_SLOTS = 20;
-    public const SELLER_PROD_BOOKABLE_DATES = 21;
+    public const SELLER_PROD_SLOTS = 14;
+    public const SELLER_PROD_BOOKABLE_DATES = 15;
 
     public const BY_ID_RANGE = 1;
     public const BY_BATCHES = 2;
