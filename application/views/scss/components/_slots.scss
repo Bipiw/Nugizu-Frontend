@@ -59,24 +59,26 @@
     }
 
     .time {
+        position: relative;
         border: $border;
         border-style: dashed;
         border-radius: 30px;
         line-height: 1;
         font-size: 0.7rem;
         padding: 8px 12px;
+
         display: flex;
         align-items: center;
         gap: 4px;
 
     }
 
-
     &-remove {
+        position: static;
         width: 6px;
         height: 6px;
         // top: -10px;
-        // #{$end-direction}: -10px;
+        //#{$end-direction}: -10px;
         // position: absolute;
     }
 }
