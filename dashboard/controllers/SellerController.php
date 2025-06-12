@@ -528,8 +528,8 @@ class SellerController extends SellerBaseController
         $srch->addCondition('op_id', '=', $op_id);
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $rs = $srch->getResultSet();
-        $orderDetails = FatApp::getDb()->fetchAll($rs);
-
+        $orderDetails = FatApp::getDb()->fetchall($rs);
+        
         if (!$orderDetails) {
             Message::addErrorMessage(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
             CommonHelper::redirectUserReferer();
