@@ -1107,48 +1107,65 @@ $sharing-height: 50px;
 
 //slots
 .slots {
+  border: $border;
+  border-radius: $radius;
   display: flex;
   //display: grid;
   // grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  // gap: 5px;
   flex-direction: column;
 
   &-item {
     // @include bg-gray;
-    background: linear-gradient(90deg, #fce8cf, #fed7d2);
-    border-radius: 3px;
+    // background: linear-gradient(90deg, #fce8cf, #fed7d2);
+    //border-radius: 3px;
     border: none;
-    padding: 0.4rem 0.5rem;
+    padding: 1rem;
     font-weight: 500;
     position: relative;
     font-size: 0.8rem;
     display: flex;
     justify-content: space-between;
-    gap: 08px;
-    // flex-direction: column;
+    gap: 8px;
+    flex-direction: column;
+
+    &+& {
+      border-top: $border;
+    }
   }
 
   .date {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 05px;
-  }
-
-  .time {
-    color: $txt-gray;
-    font-size: 0.75rem;
-
+    font-size: 0.9rem;
   }
 
   .time-wrap {
     // margin-#{$start-direction}: auto;
     display: flex;
-    gap: 3px;
+    gap: 1px;
+    column-gap: 5px;
     flex-flow: row wrap;
-    column-gap: 1rem;
   }
 
+  .time {
+    border: $border;
+    border-radius: 30px;
+    line-height: 1;
+    font-size: 0.7rem;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+  }
+
+
   &-remove {
+    width: 6px;
+    height: 6px;
     // top: -10px;
     // #{$end-direction}: -10px;
     // position: absolute;
