@@ -154,7 +154,7 @@ class CheckoutController extends MyAppController
                             }
                             $productName = (isset($product['selprod_title']) && $product['selprod_title'] != '') ? $product['selprod_title'] : $product['product_name'];
                             if (!isset($_SESSION['offer_checkout'])) {
-                                if ($availableStock < ($product['quantity'] - $userTempHoldStock)) {
+                                if ($availableStock < ($product['quantity'] - $userTempHoldStock) && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
                                     $key = false;
                                     $this->errMessage = Labels::getLabel('ERR_{PRODUCT-NAME}_IS_TEMPORARY_OUT_OF_STOCK_OR_HOLD_BY_OTHER_CUSTOMER', $this->siteLangId);
                                 } elseif ($product['selprod_min_order_qty'] > ($availableStock + $userTempHoldStock)) {
