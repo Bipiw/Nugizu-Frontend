@@ -37,16 +37,16 @@ class Importexport extends ImportexportCommon
     public const LABEL_OPTIONS = 1;
     public const LABEL_OPTIONS_VALUES = 2;
 
-    public const SELLER_PROD_GENERAL_DATA = 6;
-    public const SELLER_PROD_OPTION = 7;
-    public const SELLER_PROD_SEO = 8;
-    public const SELLER_PROD_SPECIAL_PRICE = 9;
-    public const SELLER_PROD_VOLUME_DISCOUNT = 10;
-    public const SELLER_PROD_BUY_TOGTHER = 11;
-    public const SELLER_PROD_RELATED_PRODUCT = 12;
-    public const SELLER_PROD_POLICY = 13;
-    public const SELLER_PROD_SLOTS = 14;
-    public const SELLER_PROD_BOOKABLE_DATES = 15;
+    public const SELLER_PROD_GENERAL_DATA = 1;
+    public const SELLER_PROD_OPTION = 2;
+    public const SELLER_PROD_SEO = 3;
+    public const SELLER_PROD_SPECIAL_PRICE = 4;
+    public const SELLER_PROD_VOLUME_DISCOUNT = 5;
+    public const SELLER_PROD_BUY_TOGTHER = 6;
+    public const SELLER_PROD_RELATED_PRODUCT = 7;
+    public const SELLER_PROD_POLICY = 8;
+    public const SELLER_PROD_SLOTS = 9;
+    public const SELLER_PROD_BOOKABLE_DATES = 10;
 
     public const BY_ID_RANGE = 1;
     public const BY_BATCHES = 2;

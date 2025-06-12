@@ -787,7 +787,12 @@ class ImportexportCommon extends FatModel
         return $arr;
     }
 
-    public function getSelProdSlotsColoumArr($langId)
+    /**
+     * Summary of getSelProdSlotsColoumArr
+     * @param int $langId
+     * @return array{tslot_availability: string, tslot_day: string, tslot_from_time: string, tslot_record_id: string, tslot_to_time: string}
+     */
+    public function getSelProdSlotsColoumArr(int $langId): array
     {
         return [
             'tslot_record_id' => Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId),
@@ -798,7 +803,12 @@ class ImportexportCommon extends FatModel
         ];
     }
 
-    public function getSelProdrevDatesColoumArr($langId)
+    /**
+     * Summary of getSelProdrevDatesColoumArr
+     * @param int $langId
+     * @return array{rdate_dates: string, rdate_record_id: string, rdate_type: string}
+     */
+    public function getSelProdrevDatesColoumArr(int $langId): array
     {
         return [
             'rdate_record_id' => Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId),
