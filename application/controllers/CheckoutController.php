@@ -1428,10 +1428,10 @@ class CheckoutController extends MyAppController
                     foreach ($preferredDeliverySlotsRow as $serviceSlot) {
                         $slots = [];
                         $slotData = TimeSlot::convertStringToArr($serviceSlot);
-                        $slots['opbs_selprod_id'] = $productInfo['selprod_id'];
-                        $slots['opbs_date'] = $slotData['date'];
-                        $slots['opbs_time_from'] = $slotData['tslot_from_time'];
-                        $slots['opbs_time_to'] = $slotData['tslot_to_time'];
+                        $slots["opbs_selprod_id"] = $productInfo['selprod_id'];
+                        $slots["opbs_date"] = $slotData['date'];
+                        $slots["opbs_time_from"] = $slotData['tslot_from_time'];
+                        $slots["opbs_time_to"] = $slotData['tslot_to_time'];
                         $productServiceSlotsData[] = $slots;
                     }
                 }

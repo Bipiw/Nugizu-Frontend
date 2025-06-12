@@ -41,12 +41,12 @@ if (isset($order)) {
     $date = isset($showDate) && $order['order_date_added']   ? FatDate::format($order['order_date_added']) : '';
 
     if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && isset($order['ops_booked_slots'])) {
-        $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-        $bookedSlots = $data = json_decode($decodedJson, true);
+        $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES, 'utf-8');
+        $bookedSlots = json_decode($decodedJson, true);
         if (!empty($bookedSlots)) {
             foreach ($bookedSlots['booked_slots'] as $slot) {
-                $slots .= '<span class="value">' . date('d M Y', strtotime($slot['opbs_date'])) .
-                    ' (' . $slot['opbs_time_from'] . ' - ' . $slot['opbs_time_to'] . ')</span><br>';
+                $slots .= ' <li class="list-stats-item"><span class="value">' . date('d M Y', strtotime($slot['opbs_date'])) .
+                    ' (' . $slot['opbs_time_from'] . ' - ' . $slot['opbs_time_to'] . ')</span></li>';
             }
 
             $slots = '<span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover"
@@ -55,11 +55,9 @@ if (isset($order)) {
                                 ' . Labels::getLabel('LBL_BOOKED_SLOTS', $siteLangId) . '
                                 </span>
                                 <div class="hidden" id="quantity-' . $order['op_qty'] . '">
-                                <ul class="list-stats list-stats-popover">
-                                <li class="list-stats-item">
                                 <span class="lable">' . Labels::getLabel('LBL_SLOTS:') . '</span>
+                                <ul class="list-stats list-stats-popover">
                                 ' . $slots . '
-                                </li>
                                 </ul>
                                 </div>';
         }

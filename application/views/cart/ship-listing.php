@@ -201,7 +201,7 @@ $pickupItemsCount = count($pickupItems);
                                         $productdata = [
                                             'product' => $product
                                         ];
-                                        $this->includeTemplate('_partial/service-product-slots.php', $productdata);
+                                        $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
                                     } ?>
                                     <div class="options">
                                         <?php
@@ -426,5 +426,13 @@ $netChargeAmt = $netChargeAmt - ((isset($cartSummary['cartDiscounts']['coupon_di
         currency: currencyCode,
         value: "<?php echo $netChargeAmt; ?>",
         items: productData
+    });
+
+    document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => {
+        const target = document.querySelector(el.dataset.slotTarget);
+        new bootstrap.Popover(el, {
+            html: true,
+            content: target ? target.innerHTML : ''
+        });
     });
 </script>

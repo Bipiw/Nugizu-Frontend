@@ -528,13 +528,13 @@ class SellerController extends SellerBaseController
         $srch->addCondition('op_id', '=', $op_id);
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $rs = $srch->getResultSet();
-        $orderDetail = FatApp::getDb()->fetch($rs);
+        $orderDetails = FatApp::getDb()->fetchAll($rs);
 
-        if (!$orderDetail) {
+        if (!$orderDetails) {
             Message::addErrorMessage(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
             CommonHelper::redirectUserReferer();
         }
-
+        $orderDetail = $orderDetails[0];
         $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
 
         $shippingApiObj = NULL;
@@ -883,7 +883,8 @@ class SellerController extends SellerBaseController
 
         $emailNotificationObj = new EmailHandler();
         if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
-            echo "here is the error";die;
+            echo "here is the error";
+            die;
             Message::addErrorMessage($emailNotificationObj->getError());
             FatUtility::dieWithError(Message::getHtml());
         }
