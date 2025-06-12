@@ -2304,12 +2304,8 @@ class SellerController extends SellerBaseController
             'IFNULL(product_name, product_identifier) as product_name',
             'product_added_on',
             'product_model',
-<<<<<<< HEAD
             'product_attrgrp_id',
             'attrgrp_identifier as attrgrp_name',
-=======
-            'psbs_user_id',
->>>>>>> develop
             'product_seller_id ',
             'product_added_by_admin_id',
             'product_type',
