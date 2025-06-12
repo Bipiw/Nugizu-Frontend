@@ -61,11 +61,6 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                    <?php $productdata = [
-                        'product' => $product,
-                        'controller' => 'checkout'
-                    ];
-                    $this->includeTemplate('_partial/service-product-slots.php', $productdata); ?>
                     <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"> <?php echo Labels::getLabel('LBL_SCHEDULE_TIME_SLOT', $siteLangId); ?>
                     </date>
                 <?php  }
@@ -162,7 +157,15 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         </div>
                                     <?php } ?>
                                 </div>
-                            <?php } ?>
+                            <?php }
+                            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                                $productdata = [
+                                    'product' => $product,
+                                    'controller' => 'checkout'
+                                ];
+                                $this->includeTemplate('_partial/service-product-slots.php', $productdata);
+                            } ?>
+
                             <div class="options">
                                 <?php if (isset($product['options']) && count($product['options'])) {
                                     foreach ($product['options'] as $key => $option) {

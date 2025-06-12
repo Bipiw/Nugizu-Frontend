@@ -37,7 +37,7 @@
                         <?php }
                     $dateTimeVar = $slotDateTime; ?>
 
-                        <time class="time addSlotsJS" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
+                        <time class="time addSlotsJS addprodSlotsJS" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
                             <span><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?></span> -
                             <span><?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?></span>
                             <button type="button" class="slots-remove btn-close btn-close-white"></button>

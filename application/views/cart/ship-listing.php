@@ -196,6 +196,13 @@ $pickupItemsCount = count($pickupItems);
                                             </div>
                                         <?php } ?>
                                     </div>
+                                    <?php
+                                    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                                        $productdata = [
+                                            'product' => $product
+                                        ];
+                                        $this->includeTemplate('_partial/service-product-slots.php', $productdata);
+                                    } ?>
                                     <div class="options">
                                         <?php
                                         if (isset($product['options']) && count($product['options'])) {
@@ -212,16 +219,6 @@ $pickupItemsCount = count($pickupItems);
                                     </div>
                                 </div>
                             </div>
-                            <?php
-                            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
-                                
-                                    <?php
-                                       $productdata = [
-                                        'product' => $product
-                                    ];
-                                    $this->includeTemplate('_partial/service-product-slots.php', $productdata);
-                                        ?> 
-                            <?php } ?>
                             <div class="product-quantity">
                                 <div class="quantity quantity-sm" data-stock="<?php echo $product['selprod_stock']; ?>">
                                     <?php if (isset($_SESSION['offer_checkout']) && $_SESSION['offer_checkout']['selprod_id'] == $product['selprod_id']) { ?>

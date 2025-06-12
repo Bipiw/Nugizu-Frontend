@@ -51,6 +51,8 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if (existingChip.length === 0 && controllerName === 'Checkout') {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
             fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {});
+            loadFinancialSummary();
+            resetCheckoutDiv();
         }
         if (existingChip.length > 0) {
             const timeWrap = existingChip.closest('.time-wrap');
@@ -94,7 +96,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         }
 
         const timeTag = $(`
-        <time class="time addSlotsJS" data-slot-id="${slotId}" data-date="${date}" data-key="${selprod_id}">
+        <time class="time addSlotsJS addprodSlotsJS" data-slot-id="${slotId}" data-date="${date}" data-key="${selprod_id}">
             ${displayText}
             <button type="button" class="slots-remove btn-close btn-close-white"></button>
         </time>
@@ -115,20 +117,25 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    getSlotIdsByDate = function(selectedDate) {
+    getSlotIdsByDate = function(selectedDate, code) {
         var slotIds = [];
+        var chipDate = '';
+        var slotId = '';
+        var divId = '#selected-slots-Js'
+        if (controllerName === 'Checkout') {
+            divId = divId + code;
+        }
+        $(divId + ' .addprodSlotsJS').each(function() {
+            chipDate = String($(this).data('date'));
+            slotId = $(this).data('slot-id');
 
-        $('#selected-slots-Js .chip').each(function() {
-            var chipDate = $(this).attr('data-date');
-            var slotId = $(this).attr('data-slot-id');
-
-            if (chipDate === selectedDate) {
-                slotIds.push(slotId);
+            if (chipDate === String(selectedDate)) {
+                slotIds.push(String(slotId));
             }
         });
 
         return slotIds;
-    }
+    };
 
     availableDates = function(date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
@@ -151,7 +158,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         if (selectedDate != '') {
             var data = 'shopId=' + shopId + '&selectedDate=' + selectedDate + '&code=' + code + '&prodType=' + prodType;
-            var slotIds = getSlotIdsByDate(selectedDate);
+            var slotIds = getSlotIdsByDate(selectedDate, code);
             if (slotIds.length > 0) {
                 data += '&slotId=' + slotIds.join(',');
             }
