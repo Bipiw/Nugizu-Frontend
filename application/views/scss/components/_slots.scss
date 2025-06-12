@@ -1,0 +1,84 @@
+.slots-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &-head {
+        font-size: 1rem;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    &-body {}
+}
+
+//slots
+.slots {
+    border: $border;
+    border-radius: $radius;
+    display: flex;
+    //display: grid;
+    // grid-template-columns: 1fr 1fr;
+    // gap: 5px;
+    flex-direction: column;
+
+    &-item {
+        // @include bg-gray;
+        // background: linear-gradient(90deg, #fce8cf, #fed7d2);
+        //border-radius: 3px;
+        border: none;
+        padding: 1rem;
+        font-weight: 500;
+        position: relative;
+        font-size: 0.8rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-direction: column;
+
+        &+& {
+            border-top: $border;
+        }
+    }
+
+    .date {
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 05px;
+        font-size: 0.9rem;
+    }
+
+    .time-wrap {
+        // margin-#{$start-direction}: auto;
+        display: flex;
+        gap: 1px;
+        column-gap: 5px;
+        flex-flow: row wrap;
+    }
+
+    .time {
+        position: relative;
+        border: $border;
+        border-style: dashed;
+        border-radius: 30px;
+        line-height: 1;
+        font-size: 0.7rem;
+        padding: 8px 12px;
+
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+    }
+
+    &-remove {
+        position: static;
+        width: 6px;
+        height: 6px;
+        // top: -10px;
+        //#{$end-direction}: -10px;
+        // position: absolute;
+    }
+}
