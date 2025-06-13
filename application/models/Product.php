@@ -1154,6 +1154,11 @@ class Product extends MyAppModel
         $pshold_prodgroup_id = FatUtility::int($pshold_prodgroup_id);
         $intervalInMinutes = FatApp::getConfig('cart_stock_hold_minutes', FatUtility::VAR_INT, 15);
 
+        /* delete old records[ */
+        $deleteQuery = "DELETE FROM tbl_product_stock_hold WHERE pshold_added_on < DATE_SUB(NOW(), INTERVAL " . $intervalInMinutes . " MINUTE)";
+        FatApp::getDb()->query($deleteQuery);
+        /* ] */
+        
         $srch = new SearchBase('tbl_product_stock_hold');
         $srch->doNotCalculateRecords();
         $srch->addOrder('pshold_id', 'ASC');
