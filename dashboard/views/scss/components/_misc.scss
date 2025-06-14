@@ -860,7 +860,6 @@ mark,
   }
 
   &-txt {}
-
 }
 
 
@@ -908,4 +907,14 @@ mark,
     pointer-events: auto;
   }
 
+}
+
+
+
+//#toast-container
+#toast-container>div {
+
+  border-radius: 60px !important;
+  font-weight: 400 !important;
+  font-size: 0.85rem !important;
 }

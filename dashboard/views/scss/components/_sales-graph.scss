@@ -1,0 +1,65 @@
+.sales-graph {
+  .ct-series-a {
+    .ct-area {
+      fill: $brand-color;
+    }
+
+    .ct-slice-pie {
+      fill: $brand-color;
+    }
+  }
+}
+
+.sales-graph .ct-series-a .ct-bar,
+.sales-graph .ct-series-a .ct-line,
+.sales-graph .ct-series-a .ct-point,
+.sales-graph .ct-series-a .ct-slice-donut {
+  stroke: $brand-color;
+}
+
+.sales-graph.ct-perfect-fourth:before {
+  padding-bottom: 55%;
+}
+
+.sales-graph .ct-series-b .ct-point,
+.graph--visitor .ct-series-b .ct-line {
+  stroke: $brand-color;
+}
+
+.sales-graph .ct-series-a .ct-point,
+.graph--visitor .ct-series-a .ct-line {
+  stroke: $brand-color;
+}
+
+.sales-graph .ct-series-c .ct-point,
+.graph--visitor .ct-series-c .ct-line {
+  stroke: $brand-color;
+}
+
+.sales-graph .ct-series-d .ct-point,
+.graph--visitor .ct-series-d .ct-line {
+  stroke: $brand-color;
+}
+
+.sales-graph .ct-line {
+  stroke-width: 1px;
+}
+
+.graph {
+  margin-top: 10px;
+
+  .sales-graph {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-bottom: 50%;
+
+    svg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      #{$end-direction}: 0;
+      #{$start-direction}: 0;
+    }
+  }
+}

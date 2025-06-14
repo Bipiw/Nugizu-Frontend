@@ -14,7 +14,7 @@
 
 // Variables
 
-//default colors
+//Default colors
 $dark-color: #888;
 $blue: var(--brand-color);
 $primary: #ff3a59;
@@ -48,15 +48,21 @@ $font-weight-normal: 500;
 $font-weight-bold: 600;
 $font-weight-boldest: 800;
 
-//border colors
+
+//space
+$gap: 1.5rem;
+$gap-sm: 1rem;
+
+//Border colors
 $border-color: #dee2e6;
 $border: solid 1px $border-color;
 $border-light: solid 1px lighten($border-color, 5);
 $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
 $border-black: solid 1px #000;
+$border-brand: $brand-color;
 
-//backgrounds colors
+//Backgrounds colors
 $bg-body: #f2f7ff;
 $bg-white: #fff;
 $bg-white-inverse: $txt-body;
@@ -68,8 +74,11 @@ $bg-gray: #f2f7ff;
 $gray-light: #f3f4f5;
 $bg-gray-light: #edeff1;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
+$bg-opacity: #edeff1;
+$bg-main: #eceef0;
 
-//shadow
+
+//Shadow
 $shadow-rgb: var(--shadow-rgb);
 $shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1),
 	0 1px 3px rgba(40, 51, 65, 0.1);
@@ -90,6 +99,12 @@ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px
 	rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
 //Radius
+$radius-xl: 16px;
+$radius-lg: 12px;
+$radius-md: 8px;
+$radius-sm: 4px;
+$theme-radius: 24px;
+$card-radius: 8px;
 $common-radius: 4px;
 $radius4: 4px;
 $radius3: 3px;
@@ -171,7 +186,7 @@ $avatar-ratio: 1/1 !default;
 	color: $bg-form-inverse;
 }
 
-//bg messages
+//Bg messages
 @mixin bg-success {
 	background-color: lighten($color: #1dc9b7, $amount: 45);
 	color: darken($color: #1dc9b7, $amount: 10);
@@ -190,6 +205,39 @@ $avatar-ratio: 1/1 !default;
 @mixin bg-danger {
 	background-color: lighten($color: #fd397a, $amount: 35);
 	color: darken($color: #fd397a, $amount: 10);
+}
+
+//Blur
+@mixin bg-blur-brand {
+	background-color: rgba(var(--brand-color-alpha), 0.1);
+	color: $brand-color-inverse;
+	backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-white {
+	background-color: rgba(255, 255, 255, 0.93);
+	color: #000;
+	backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-black {
+	background-color: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-gray {
+	backdrop-filter: blur(8px);
+	background-color: rgba(41, 41, 41, 0.45);
+	color: #fff;
+}
+
+//Display
+@mixin display($flex, $center, $space-between, $gap) {
+	display: $flex;
+	align-items: $center;
+	justify-content: $space-between;
+	gap: $gap;
 }
 
 //Push auto
@@ -222,6 +270,15 @@ $avatar-ratio: 1/1 !default;
 	@else {
 		padding-top: $padding;
 	}
+}
+
+// No button
+@mixin no-button {
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	margin: 0;
+	padding: 0;
 }
 
 // Img absolute

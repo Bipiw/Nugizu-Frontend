@@ -62,37 +62,8 @@
     max-width: 100%;
   }
 
-  &-brand {
-    border-color: $brand-color;
-  }
 
-  &-light {
-    border-color: #ffffff;
-  }
 
-  &-dark {
-    border-color: $dark-color;
-  }
-
-  &-primary {
-    border-color: $primary-color;
-  }
-
-  &-success {
-    border-color: $success-color;
-  }
-
-  &-info {
-    border-color: $info-color;
-  }
-
-  &-warning {
-    border-color: $warning-color;
-  }
-
-  &-danger {
-    border-color: $danger-color;
-  }
 
   &-upload {
     display: flex;
@@ -202,37 +173,6 @@
   }
 }
 
-.upload--media {
-  .form-group {
-    margin-bottom: calc(1rem + 2vw);
-
-    .dropzone-msg {
-      i {
-        font-size: 32px;
-      }
-    }
-
-    .upload__title {
-      font-weight: 600;
-      font-size: 55px;
-      color: var(--brand-color);
-      opacity: 0.1;
-    }
-
-    .upload__text {
-      margin-bottom: calc(1rem + 1vw);
-    }
-
-    .radio-block {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .dz-message {
-      margin: 0em 0;
-    }
-  }
-}
 
 .upload__list {
   margin: 1rem 0;
@@ -316,49 +256,6 @@
         border-color: $danger-color;
         box-shadow: 0 2px 8px rgb(187, 187, 187);
       }
-    }
-  }
-}
-//Dropzone
-.dropzone {
-  .dz-preview {
-    margin: 0 !important;
-    padding: 1.25rem 0.5rem;
-    min-height: 100px;
-    background: linear-gradient(to bottom, #efefef, #c9c9c9);
-    border-radius: 1rem;
-    min-width: 160px;
-    width: 160px;
-
-    .dz-progress {
-      width: 100% !important;
-      left: 0 !important;
-      right: 0;
-      margin: auto !important;
-      height: 8px !important;
-      margin-top: 8px !important;
-
-      .dz-upload {
-        background: $brand-color !important;
-      }
-    }
-
-    .dz-image {
-      display: none !important;
-    }
-
-    .dz-details {
-      padding: 1rem !important;
-    }
-
-    .dz-details,
-    .dz-progress-text,
-    .dz-progress {
-      position: relative !important;
-    }
-
-    .dz-remove {
-      margin-top: 10px;
     }
   }
 }

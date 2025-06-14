@@ -15,7 +15,7 @@ if (!empty($product['service_slots'])) {
         $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
         $slots .= '<span class="value">';
         foreach ($timeRanges as $val) {
-            $slots .= '<span class="aaa"> (' . $val . ')</span>';
+            $slots .= '<span class="time"> (' . $val . ')</span>';
         }
         $slots .= '</span>';
         // $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
@@ -23,20 +23,19 @@ if (!empty($product['service_slots'])) {
     }
     ?>
     <button type="button" class="link link-underline link-brand" tabindex="0" data-bs-toggle="popover"
-        data-bs-placement="left" data-bs-trigger="hover focus"
-        data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
-        <?php echo Labels::getLabel('LBL_BOOKED_SLOTS'); ?> <svg class="svg" width="16" height="16"
-            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path fill="none" d="M0 0h24v24H0z"></path>
-            <path
-                d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
-            </path>
+        data-bs-placement="left" data-bs-trigger="hover focus" data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
+        <?php echo Labels::getLabel('LBL_BOOKED_SLOTS'); ?> <svg class=" svg" width="16" height="16"
+        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path fill="none" d="M0 0h24v24H0z"></path>
+        <path
+            d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
+        </path>
         </svg>
     </button>
     <div class="d-none" id="quantity-<?php echo $product['selprod_id']; ?>">
-        <div class="booked-slotes">
-            <div class="booked-slotes-head">
-                <h6 class="h6"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h6>
+        <div class=" booked-slotes">
+        <div class="booked-slotes-head">
+            <h6 class="h6"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h6>
                 <button type="button" class="link link-underline link-brand">Add more </button>
             </div>
             <div class="booked-slotes-body">

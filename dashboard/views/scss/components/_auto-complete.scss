@@ -3,7 +3,6 @@
     top: 100%;
     padding: 10px;
     background-color: #fff;
-    -webkit-box-shadow: 0 10px 15px 0 rgba(0, 0, 0, 0.1);
     box-shadow: 0 10px 15px 0 rgba(0, 0, 0, 0.1);
     border-radius: 0 0 4px 4px;
     width: 100% !important;
@@ -25,19 +24,14 @@
     z-index: 10;
     top: 100%;
     background-color: #fff;
-    -webkit-box-shadow: 0 2px 14px 0 rgba(0, 0, 0, 0.1);
     box-shadow: 0 2px 14px 0 rgba(0, 0, 0, 0.1);
     position: absolute;
-
     transform: scale(0);
     opacity: 0;
     filter: alpha(opacity=0);
-
     transition: all 300ms;
-    -webkit-transform-origin: top right;
     transform-origin: top right;
     /*active*/
-
     transform: scale(1);
     opacity: 1;
     filter: alpha(opacity=100);

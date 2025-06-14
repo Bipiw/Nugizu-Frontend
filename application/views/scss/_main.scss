@@ -43,7 +43,7 @@
 //@import "components/media";
 //@import "components/message";
 @import "components/modal";
-@import "components/toaster";
+
 @import "components/offcanvas";
 @import "components/demo";
 @import "components/multi-list";
@@ -114,6 +114,7 @@
 @import "components/misc";
 
 //vendors
+@import "vendors/toasts";
 //@import "vendors/animate";
 //@import "vendors/fontawesome";
 //@import "vendors/chartist";

@@ -11,19 +11,21 @@
 @import "layout/offcanvas-menu";
 
 //Components
-@import "components/toaster";
+@import "components/card-commerce";
+@import "components/sales-graph";
 @import "components/searchbar";
 @import "components/alert";
 @import "components/tagify";
 @import "components/auto-complete";
+@import "components/auto-suggestions";
 @import "components/uploaded-media";
 @import "components/breadcrumbs";
 @import "components/form";
 @import "components/checkbox";
+@import "components/switch";
 @import "components/button";
 @import "components/link";
 @import "components/cms";
-@import "components/cookies";
 @import "components/data-not-found";
 @import "components/dropdown";
 @import "components/dropdown-toggle-custom";
@@ -32,14 +34,12 @@
 @import "components/loader";
 @import "components/spinner";
 @import "components/messages";
-@import "components/usercard";
 @import "components/modal";
 @import "components/offcanvas";
 @import "components/catalog-popup";
 @import "components/multi-list";
 @import "components/pagination";
 @import "components/form-edit";
-@import "components/card-commerce";
 @import "components/cards-message";
 @import "components/user-profile";
 @import "components/wishlist";
@@ -58,9 +58,8 @@
 @import "components/table";
 @import "components/actions";
 @import "components/tabs";
-@import "components/auto-suggestions";
+@import "components/cookies";
 @import "components/cards";
-@import "components/switch";
 @import "components/print";
 @import "components/progress-checkout";
 @import "components/list-group";
@@ -84,6 +83,7 @@
 @import "../../../application/views/scss/components/product-profile";
 
 //Vendors
+@import "vendors/toasts";
 @import "vendors/fontawesome";
 @import "vendors/chartist";
 @import "vendors/cropper";
@@ -99,6 +99,7 @@
 
 //pages
 @import "pages/dashboard";
+@import "pages/wishlists";
 @import "pages/add-stock";
 @import "pages/share-earn";
 @import "pages/orders";
