@@ -13,7 +13,12 @@ if (!empty($product['service_slots'])) {
     foreach ($groupedSlots as $date => $timeRanges) {
         $slots .= '<div class="booked-slotes-popover-item">';
         $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
-        $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
+        $slots .= '<span class="value">';
+        foreach ($timeRanges as $val) {
+            $slots .= '<span class="time"> (' . $val . ')</span>';
+        }
+        $slots .= '</span>';
+        // $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
         $slots .= '</div>';
     }
 ?>
@@ -29,9 +34,9 @@ if (!empty($product['service_slots'])) {
         </svg>
     </button>
     <div class="d-none" id="quantity-<?php echo $product['selprod_id']; ?>">
-        <div class="booked-slotes">
-            <div class="booked-slotes-head">
-                <h6 class="h6"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h6>
+        <div class=" booked-slotes">
+        <div class="booked-slotes-head">
+            <h6 class="h6"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h6>
                 <button type="button" class="link link-underline link-brand">Add more </button>
             </div>
             <div class="booked-slotes-body">
@@ -41,5 +46,5 @@ if (!empty($product['service_slots'])) {
             </div>
         </div>
     </div>
-<?php
+    <?php
 } ?>

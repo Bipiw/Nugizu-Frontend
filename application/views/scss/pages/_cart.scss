@@ -529,7 +529,6 @@
     }
 }
 
-
 //
 .booked-slotes {
     // min-width: 16rem;
@@ -556,6 +555,7 @@
             list-style: none;
             padding: 0;
             display: flex;
+            gap: 1rem;
             justify-content: space-between;
 
             .key {
@@ -565,14 +565,19 @@
                 flex: 0 0 40%;
                 max-width: 40%;
                 color: $txt-gray;
-                padding: 8px 10px;
-
+                font-weight: 500;
+                padding: 8px 8px;
             }
 
             .value {
+                text-align: end;
                 font-weight: 500;
                 color: $txt-body;
+
                 //font-size: 1rem;
+                .time {
+                    white-space: nowrap;
+                }
             }
 
             &:first-child {

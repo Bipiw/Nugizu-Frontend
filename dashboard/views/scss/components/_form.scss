@@ -30,22 +30,46 @@ $bg-form-inverse: #fff;
   transition: 0.3s all ease-in-out;
   appearance: none;
 
-  &:focus,
   &:hover {
+    border-color: $input-border-focus;
     box-shadow: none;
-    background-color: $input-bg;
+  }
+
+  &:focus {
+    border-color: $input-border-focus;
+    box-shadow: none;
     transition: 0.3s all ease-in-out;
-    border-color: darken($border-color, 10);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+    outline: 1px solid $input-border-focus;
+    transition: all 0.2s ease;
   }
 
   &:focus-visible {
-    @include focus-visible;
-    // outline: $focus-outline;
+    outline-offset: 0px;
+    outline: 1px solid $input-border-focus;
+    transition: all 0.2s ease;
+  }
 
-    box-shadow: none;
+  &:required:not(:placeholder-shown):invalid {
+    border-color: $danger-color;
+  }
+
+  &:required:not(:placeholder-shown):invalid:focus {
+    border-color: $input-border;
+    outline: none;
+  }
+
+  &:required:not(:placeholder-shown):valid {
+    border-color: $success-color;
+  }
+
+  &:required:not(:placeholder-shown):valid:focus {
+    border-color: $input-border;
+    outline: none;
   }
 
   &:disabled {
+    cursor: not-allowed;
     opacity: 0.5;
 
     &:hover {
@@ -54,6 +78,7 @@ $bg-form-inverse: #fff;
   }
 
   &.error {
+    outline-color: $danger-color ;
     border-color: $danger-color;
     background-color: transparent;
   }
@@ -116,6 +141,8 @@ $bg-form-inverse: #fff;
   //border-color: transparent;
   width: auto;
 }
+
+//form
 
 .form {
 
@@ -375,63 +402,18 @@ $bg-form-inverse: #fff;
 
 .thanks-msg {
   display: block;
-
   margin: 10px auto;
   text-align: center;
 }
 
-.btn--fileupload {
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-
-  & input {
-    opacity: 0;
-    position: absolute;
-    #{$start-direction}: 0;
-    #{$end-direction}: 0;
-    top: 0;
-    bottom: 0;
-    cursor: pointer;
-    height: auto !important;
-  }
-
-  & .uploadedphoto {
-    margin: 25px 0;
-    display: block;
-
-    img {
-      display: inline-block;
-      vertical-align: top;
-      margin-#{$end-direction}: 10px;
-      max-width: 150px;
-    }
-  }
-}
-
-form.custom-form {
-  display: table;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  input[type="text"] {
-    width: auto;
-    margin: 0;
-    margin-#{$end-direction}: 5px;
-    flex: 1;
-  }
-
-  input[type="submit"] {
-    margin: 0;
-  }
-}
-
+//form-apply
 .form-apply {
   margin-bottom: 1rem;
   position: relative;
+
+  .fly-field {
+    padding-#{$end-direction}: 3rem;
+  }
 
   .btn-apply {
     position: absolute;
@@ -448,6 +430,7 @@ form.custom-form {
   }
 }
 
+//form-otp
 .form-otp {
   .otp-row {
     display: flex;
@@ -536,177 +519,8 @@ form.custom-form {
   font-size: 0.7rem;
 }
 
-.form-floating {
-  &-group {
-    position: relative;
-  }
 
-  &-label {
-    position: absolute;
-    left: 1rem;
-    top: 0;
-    line-height: 50px;
-    margin: 0;
-    color: $txt-gray;
-    font-size: 0.85rem;
-    transform: scale(1);
-    transform-origin: left top;
-    transition: transform 0.2s ease-in-out;
-    pointer-events: none;
-  }
-
-  &-field {
-    padding-top: 16px !important;
-    width: 100%;
-    height: 50px !important;
-    line-height: normal;
-    resize: none;
-    transition: all 0.35s ease-in-out;
-
-    &:focus {
-      // outline-color: $brand-color;
-      border-color: $brand-color;
-
-      +.form-floating-label {
-        transform: translateY(-6px) scale(0.8);
-      }
-    }
-
-    &.filled+.form-floating-label {
-      opacity: 0.7;
-      transform: translateY(-6px) scale(0.8);
-    }
-  }
-}
-
-.form-fly {
-  position: relative;
-
-  .fly-field {
-    padding-#{$end-direction}: 3rem;
-  }
-
-  .fly-btn {
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0px;
-    background: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 5px;
-    border: none;
-    height: $input-height;
-    padding: $input-padding;
-    line-height: $input-line-height;
-    color: $brand-color;
-    z-index: 3;
-    width: 40px;
-
-    .svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    &:hover {
-      box-shadow: none;
-    }
-
-    &[disabled] {
-      color: $txt-gray;
-      opacity: 0.5;
-    }
-  }
-}
-
-
-
-.form-inline {
-  position: relative;
-  display: flex;
-
-  .form-group {
-    margin-#{$end-direction}: 10px;
-    flex: 1;
-  }
-
-  input {
-    &[type="text"] {
-      width: 100%;
-    }
-  }
-
-  .btn-submit {
-    background: none;
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0;
-    color: $brand-color;
-    font-weight: $font-weight-normal;
-    border: none;
-
-    &:focus {
-      // outline: none;
-      border: none;
-    }
-
-    &:hover,
-    &:focus,
-    &:active {
-      box-shadow: none;
-    }
-  }
-}
-
-.date-selector {
-  position: relative;
-
-  .date-picker-wrapper {
-    display: block;
-    position: absolute;
-    #{$end-direction}: 0;
-    background-color: #fff;
-    border: 0;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px,
-      rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
-
-    .drp_top-bar {
-      button {
-        height: auto;
-        padding: 5px;
-      }
-    }
-
-    .month-wrapper {
-      padding: 0;
-      border: 0;
-
-      table {
-        .day {
-          padding: 8px;
-        }
-      }
-    }
-
-    .apply-btn,
-    .footer {
-      display: none;
-    }
-
-    .prev,
-    .next {
-      font-size: 1.1rem;
-
-      &:hover {
-        background: none !important;
-        color: $brand-color !important;
-      }
-    }
-  }
-}
-
+//form-search
 .form-search {
   .card-head {
     align-items: inherit;

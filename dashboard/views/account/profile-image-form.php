@@ -2,7 +2,7 @@
 $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'uploadProfileImage'));
 ?>
 <div class="col-md-6">
-    <div class="avtar avtar--large">
+    <div class="avtar avtar-large">
         <?php
         $userId = UserAuthentication::getLoggedUserId();
         $userImgUpdatedOn = User::getAttributesById($userId, 'user_updated_on');
@@ -16,7 +16,7 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
 <div class="col-md-6">
     <div class="btngroup--fix">
         <?php echo $imgFrm->getFormTag(); ?>
-        <span class="btn btn-brand btn-sm btn--fileupload">
+        <span class="btn btn-brand btn-sm btn-fileupload">
             <?php echo $imgFrm->getFieldHtml('user_profile_image'); ?><?php echo ($mode == 'Edit') ? Labels::getLabel('LBL_Change', $siteLangId) : Labels::getLabel('LBL_Upload', $siteLangId); ?>
         </span>
         <?php
@@ -24,8 +24,8 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
         echo $imgFrm->getFieldHtml('action');
         ?>
         <?php if ($mode == 'Edit') { ?>
-        <a class="btn btn-brand btn-sm" href="javascript:void(0)"
-            onclick="removeProfileImage()"><?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?></a>
+            <a class="btn btn-brand btn-sm" href="javascript:void(0)"
+                onclick="removeProfileImage()"><?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?></a>
         <?php } ?>
         </form>
         <?php echo $imgFrm->getExternalJS(); ?>
