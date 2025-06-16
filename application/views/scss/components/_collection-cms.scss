@@ -36,7 +36,7 @@
     &-card {
         backdrop-filter: blur(50px);
         background: hsla(0, 0%, 100%, 0.11);
-        border-radius: 10px;
+        border-radius: $radius;
         font-size: 1rem;
         overflow: hidden;
         padding: 1.5rem;

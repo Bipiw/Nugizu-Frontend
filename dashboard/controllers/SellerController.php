@@ -529,7 +529,7 @@ class SellerController extends SellerBaseController
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $rs = $srch->getResultSet();
         $orderDetails = FatApp::getDb()->fetchall($rs);
-        
+
         if (!$orderDetails) {
             Message::addErrorMessage(Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId));
             CommonHelper::redirectUserReferer();
@@ -689,7 +689,7 @@ class SellerController extends SellerBaseController
             $this->userParentId,
             $this->siteLangId
         );
-        $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
+        $orderColorClasses = OrderStatus::getOrderStatusColorClassArray();
 
         $srch = new SearchBase(OrderProduct::DB_TBL_OP_TO_SHIPPING_USERS, 'optosu');
         $srch->doNotCalculateRecords();
@@ -876,7 +876,7 @@ class SellerController extends SellerBaseController
         $updateArray = [
             'os_delivery_user_id' => $post['optsu_user_id']
         ];
-        $whr =  array('smt' => 'os_order_id = ? AND os_shop_id = ?', 'vals' => array($orderDetail['op_order_id'], $orderDetail['op_shop_id']));
+        $whr = array('smt' => 'os_order_id = ? AND os_shop_id = ?', 'vals' => array($orderDetail['op_order_id'], $orderDetail['op_shop_id']));
         FatApp::getDb()->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr);
 
         /* sending of email notification[ */
@@ -999,7 +999,7 @@ class SellerController extends SellerBaseController
             $updateArray = [
                 'os_shipping_user_fee' => json_encode($shippingUserFeeArr)
             ];
-            $whr =  array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
+            $whr = array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
             if (!$db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr)) {
                 LibHelper::exitWithError(Labels::getLabel('ERR_Invalid_Access', $this->siteLangId), true);
             }
@@ -1440,7 +1440,7 @@ class SellerController extends SellerBaseController
             return;
         }
 
-        if (isset($orderDetail['plugin_code']) &&  in_array(strtolower($orderDetail['plugin_code']), ['cashondelivery', 'payatstore']) && (FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS") == $post["op_status_id"] || FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS") == $post["op_status_id"]) && Orders::ORDER_PAYMENT_PAID != $orderDetail['order_payment_status']) {
+        if (isset($orderDetail['plugin_code']) && in_array(strtolower($orderDetail['plugin_code']), ['cashondelivery', 'payatstore']) && (FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS") == $post["op_status_id"] || FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS") == $post["op_status_id"]) && Orders::ORDER_PAYMENT_PAID != $orderDetail['order_payment_status']) {
 
             $orderProducts = new OrderProductSearch($this->siteLangId, true, true);
             $orderProducts->joinPaymentMethod();
@@ -4958,7 +4958,8 @@ class SellerController extends SellerBaseController
         if (FatApp::getConfig("CONF_PRODUCT_WEIGHT_ENABLE", FatUtility::VAR_INT, 1)) {
             /* weight unit[ */
             $weightUnitsArr = applicationConstants::getWeightUnitsArr($langId);
-            $pWeightUnitsFld = $frm->addSelectBox(Labels::getLabel('FRM_WEIGHT_UNIT', $langId), 'product_weight_unit', $weightUnitsArr, '', array(), Labels::getLabel('FRM_SELECT', $langId))->requirements()->setRequired();;
+            $pWeightUnitsFld = $frm->addSelectBox(Labels::getLabel('FRM_WEIGHT_UNIT', $langId), 'product_weight_unit', $weightUnitsArr, '', array(), Labels::getLabel('FRM_SELECT', $langId))->requirements()->setRequired();
+            ;
 
             $pWeightUnitUnReqObj = new FormFieldRequirement('product_weight_unit', Labels::getLabel('FRM_WEIGHT_UNIT', $langId));
             $pWeightUnitUnReqObj->setRequired(false);
@@ -5148,7 +5149,7 @@ class SellerController extends SellerBaseController
                 $unsetKeyArr = [SellerProduct::CART_TYPE_BOTH, SellerProduct::CART_TYPE_RFQ_ONLY];
             }
 
-            $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType($this->siteLangId,  $unsetKeyArr), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
+            $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType($this->siteLangId, $unsetKeyArr), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
             $cartTypeFld->requirements()->setRequired();
 
             if (0 < $shopDetails['shop_rfq_enabled']) {
@@ -5393,7 +5394,7 @@ class SellerController extends SellerBaseController
             FatUtility::dieWithError(Message::getHtml());
         }
 
-        $this->set('addressData', (array)$addressData);
+        $this->set('addressData', (array) $addressData);
         $this->set('siteLangId', $this->siteLangId);
         $this->_template->render(false, false);
     }
@@ -5631,9 +5632,12 @@ class SellerController extends SellerBaseController
         $countryObj = new Countries();
         $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
 
-        $frm->addTextBox(Labels::getLabel('FRM_NAME', $this->siteLangId), 'ura_name')->requirement->setRequired(true);;
-        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'ura_city')->requirement->setRequired(true);;
-        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $this->siteLangId), 'ura_address_line_1')->requirement->setRequired(true);;
+        $frm->addTextBox(Labels::getLabel('FRM_NAME', $this->siteLangId), 'ura_name')->requirement->setRequired(true);
+        ;
+        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'ura_city')->requirement->setRequired(true);
+        ;
+        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $this->siteLangId), 'ura_address_line_1')->requirement->setRequired(true);
+        ;
         $frm->addTextBox(Labels::getLabel('FRM_ADDRESS2', $this->siteLangId), 'ura_address_line_2');
 
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'ura_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY'), array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
@@ -5667,7 +5671,8 @@ class SellerController extends SellerBaseController
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();
         $frm->addTextBox(Labels::getLabel('FRM_NAME', $formLangId), 'ura_name')->requirement->setRequired(true);
-        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $formLangId), 'ura_address_line_1')->requirement->setRequired(true);;
+        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $formLangId), 'ura_address_line_1')->requirement->setRequired(true);
+        ;
         $frm->addTextBox(Labels::getLabel('FRM_ADDRESS2', $formLangId), 'ura_address_line_2');
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $formLangId), 'ura_city')->requirement->setRequired(true);
 

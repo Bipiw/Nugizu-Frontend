@@ -71,7 +71,7 @@
 @import "components/scrollbar";
 @import "components/packages";
 @import "components/dropzone";
-@import "components/misc";
+
 @import "components/chat-room";
 @import "components/chips";
 @import "components/dashboard-user";
@@ -110,3 +110,6 @@
 @import "../../../application/views/scss/pages/cart";
 @import "../../../application/views/scss/pages/checkout";
 //
+
+
+@import "components/misc";

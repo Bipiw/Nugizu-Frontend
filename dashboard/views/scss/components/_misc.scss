@@ -913,8 +913,20 @@ mark,
 
 //#toast-container
 #toast-container>div {
-
   border-radius: 60px !important;
   font-weight: 400 !important;
   font-size: 0.85rem !important;
+}
+
+//phone code
+.iti--separate-dial-code {
+  display: grid !important;
+
+  .iti__flag-container {
+    grid-row: span 2 / 2;
+  }
+
+  .errorlist {
+    grid-column: span 2 / 2;
+  }
 }

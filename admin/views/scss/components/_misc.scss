@@ -3436,54 +3436,15 @@ $header-height: 65px;
 }
 
 //phone code
-.iti {
-  // width: 100%;
-  //height: $input-height;
-  display: flex;
-  font-size: 0.8rem;
-  position: relative;
+.iti--separate-dial-code {
+  display: grid !important;
 
-  &__selected-flag {
-    background-color: $input-bg;
-    border-radius: $input-border-radius;
-    // margin-#{$end-direction}: 10px !important;
-    position: absolute;
-
-    .form[dir="rtl"] & {
-      margin-#{$start-direction}: 10px !important;
-      margin-#{$end-direction}: auto !important;
-    }
+  .iti__flag-container {
+    grid-row: span 2 / 2;
   }
 
-  &__country-list {
-    position: relative;
-    white-space: pre-wrap;
-    width: 100%;
-    top: 100%;
-  }
-
-  &[dir="ltr"] {
-    .iti__flag-container {
-      right: auto !important;
-      left: 0 !important;
-    }
-
-    .iti__country-list {
-      left: 0;
-      text-align: left;
-    }
-  }
-
-  &[dir="rtl"] {
-    .iti__flag-container {
-      right: 0 !important;
-      left: auto !important;
-    }
-
-    .iti__country-list {
-      text-align: right;
-      right: 0;
-    }
+  .errorlist {
+    grid-column: span 2 / 2;
   }
 }
 
