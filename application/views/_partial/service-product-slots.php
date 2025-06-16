@@ -46,7 +46,7 @@ $cartClass =  isset($controller) ? 'addprodSlotsJS' : '';
                         <time class="time addSlotsJS <?php echo $cartClass ?>" data-slot-id="<?php echo $slot['tslot_id'] ?>" data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
                             <span><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?></span> -
                             <span><?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?></span>
-                            <button type="button" class="slots-remove btn-close btn-close-white" onclick="cart.removeSlot('<?php echo $product['selprod_id'] ?>','<?php echo $slot['tslot_id'] . '|' . $slot['date'] ?>')"></button>
+                            <button type="button" class="slots-remove btn-close btn-close-white" onclick="cart.removeSlot('<?php echo $product['selprod_id'] ?>','<?php echo $slot['tslot_id'] . '|' . $slot['date'] ?>','checkout')"></button>
                         </time>
                     <?php $loopCount++;
                     if ($loopCount == count($product['service_slots'])) {

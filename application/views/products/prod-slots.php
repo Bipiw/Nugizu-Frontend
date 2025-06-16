@@ -1,7 +1,10 @@
-<div class="slots-block" id="selected-slots-Js">
+<div class="slots-block mb-3" id="selected-slots-Js">
     <div class="slots-block-head">
-        <h6>Heading</h6>
-        <button type="button" class="link link-underline link-brand">Add more </button>
+        <?php echo Labels::getLabel('LBL_MANAGE_TIME_SLOT', $siteLangId); ?>
+         <button type="button" class="link link-underline link-brand shopSlotJs<?php echo $product['selprod_id']; ?>"
+        onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $product['selprod_id']; ?>')">
+        <?php echo Labels::getLabel('LBL_ADD', $siteLangId); ?>
+    </button>
     </div>
 
     <?php if (!empty($product['service_slots'])) { ?>
@@ -60,7 +63,7 @@
             $(document).on('click', 'button.slots-remove', function () {
                 const timeTag = $(this).closest('time');
                 const timeWrap = timeTag.closest('.time-wrap');
-                const li = timeTag.closest('li.slots-item');
+                const li = timeTag.closest('div.slots-item');
 
                 timeTag.remove();
 

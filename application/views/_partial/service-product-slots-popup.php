@@ -17,8 +17,8 @@ if (!empty($product['service_slots'])) {
         $slots .= '</div>';
     }
 ?>
-    <button type="button" class="link link-underline link-brand" tabindex="0" data-bs-toggle="popover"
-        data-bs-placement="left" data-bs-trigger="hover focus"
+    <button type="button" class="link link-underline link-brand" tabindex="0" role="button" data-bs-toggle="popover" data-bs-trigger="focus"
+        data-bs-placement="left"
         data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
         <?php echo Labels::getLabel('LBL_BOOKED_SLOTS'); ?> <svg class="svg" width="16" height="16"
             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
