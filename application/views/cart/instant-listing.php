@@ -20,7 +20,7 @@ $pickupItemsCount = count($pickupItems);
         uasort($products, function ($a, $b) {
             return $b['fulfillment_type'] - $a['fulfillment_type'];
         });
-        ?>
+    ?>
         <script>
             var productData = [];
         </script>
@@ -74,7 +74,7 @@ $pickupItemsCount = count($pickupItems);
                     $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp');
                     $productTitle = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
-                    ?>
+                ?>
                     <li
                         class="list-cart-item <?php echo md5($product['key']); ?> <?php echo (!$product['in_stock']) ? 'disabled' : ''; ?> list-saved-later">
                         <div class="block-cart">
@@ -114,7 +114,7 @@ $pickupItemsCount = count($pickupItems);
                                                                 class="text--dark">
                                                                 <?php echo $option['optionvalue_name']; ?>
                                                             </span>
-                                                        <?php }
+                                                    <?php }
                                                     } ?>
                                                 </p>
                                             </div>
@@ -138,83 +138,84 @@ $pickupItemsCount = count($pickupItems);
                         </div>
                     </li>
                 <?php } ?>
-            </ul>
-            <ul class="list-cart">
-            <?php } ?>
-            <?php
-            foreach ($products as $product) {
-                if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
-                    continue;
-                }
-                $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
-                $productUrl = UrlHelper::generateUrl('Products', 'View', array($product['selprod_id']));
-                $shopUrl = UrlHelper::generateUrl('Shops', 'View', array($product['shop_id']));
-                $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp');
-                $productTitle = ($product['selprod_title']) ? CommonHelper::renderHtml($product['selprod_title'], true) : CommonHelper::renderHtml($product['product_name'], true);
-                ?>
-                <li
-                    class="list-cart-item <?php echo md5($product['key']); ?> <?php echo (!$product['in_stock']) ? 'disabled' : ''; ?>">
-                    <div class="block-cart">
-                        <div class="block-cart-img">
-                            <div class="products-img">
-                                <a href="<?php echo $productUrl; ?>">
-                                    <?php
-                                    $pictureAttr = [
-                                        'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageWebpUrl],
-                                        'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageUrl],
-                                        'imageUrl' => $imageUrl,
-                                        'ratio' => '1:1',
-                                        'alt' => $productTitle,
-                                        'siteLangId' => $siteLangId,
-                                    ];
-                                    $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
-                                    ?>
-                                </a>
-                            </div>
+        </ul>
+        <ul class="list-cart">
+        <?php } ?>
+        <?php
+        foreach ($products as $product) {
+            if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
+                continue;
+            }
+            $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
+            $productUrl = UrlHelper::generateUrl('Products', 'View', array($product['selprod_id']));
+            $shopUrl = UrlHelper::generateUrl('Shops', 'View', array($product['shop_id']));
+            $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+            $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp');
+            $productTitle = ($product['selprod_title']) ? CommonHelper::renderHtml($product['selprod_title'], true) : CommonHelper::renderHtml($product['product_name'], true);
+        ?>
+            <li
+                class="list-cart-item <?php echo md5($product['key']); ?> <?php echo (!$product['in_stock']) ? 'disabled' : ''; ?>">
+                <div class="block-cart">
+                    <div class="block-cart-img">
+                        <div class="products-img">
+                            <a href="<?php echo $productUrl; ?>">
+                                <?php
+                                $pictureAttr = [
+                                    'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageWebpUrl],
+                                    'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => $imageUrl],
+                                    'imageUrl' => $imageUrl,
+                                    'ratio' => '1:1',
+                                    'alt' => $productTitle,
+                                    'siteLangId' => $siteLangId,
+                                ];
+                                $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
+                                ?>
+                            </a>
                         </div>
-                        <div class="block-cart-detail">
-                            <div class="block-cart-detail-top">
-                                <div class="product-profile">
-                                    <div class="product-profile-data">
-                                        <a class="shop-name"
-                                            href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
-                                            <span class="text--dark">
-                                                <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
-                                            </span>
-                                        </a>
-                                        <a class="title" href="<?php echo $productUrl; ?>">
-                                            <?php echo $productTitle; ?>
-                                        </a>
-                                        <div class="products-price">
-                                            <span class="products-price-new">
-                                                <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>
-                                            </span>
-                                            <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
-                                                <del class="products-price-old">
-                                                    <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>
-                                                </del>
-                                                <div class="products-price-off">
-                                                    <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
-                                                </div>
-                                            <?php } ?>
-                                        </div>
-                                        <div class="options">
-                                            <?php
-                                            if (isset($product['options']) && count($product['options'])) {
-                                                foreach ($product['options'] as $key => $option) {
-                                                    if (0 < $key) {
-                                                        echo ' | ';
-                                                    }
-                                                    echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
-                                                    <span class="text-muted">
-                                                        <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
-                                                    </span>
-                                                <?php }
-                                            } ?>
-                                        </div>
+                    </div>
+                    <div class="block-cart-detail">
+                        <div class="block-cart-detail-top">
+                            <div class="product-profile">
+                                <div class="product-profile-data">
+                                    <a class="shop-name"
+                                        href="<?php echo UrlHelper::generateUrl('shops', 'view', array($product['shop_id'])); ?>">
+                                        <span class="text--dark">
+                                            <?php echo CommonHelper::renderHtml($product['shop_name'], true); ?>
+                                        </span>
+                                    </a>
+                                    <a class="title" href="<?php echo $productUrl; ?>">
+                                        <?php echo $productTitle; ?>
+                                    </a>
+                                    <div class="products-price">
+                                        <span class="products-price-new">
+                                            <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>
+                                        </span>
+                                        <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
+                                            <del class="products-price-old">
+                                                <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>
+                                            </del>
+                                            <div class="products-price-off">
+                                                <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
+                                            </div>
+                                        <?php } ?>
+                                    </div>
+                                    <div class="options">
+                                        <?php
+                                        if (isset($product['options']) && count($product['options'])) {
+                                            foreach ($product['options'] as $key => $option) {
+                                                if (0 < $key) {
+                                                    echo ' | ';
+                                                }
+                                                echo CommonHelper::renderHtml($option['option_name'], true) . ':'; ?>
+                                                <span class="text-muted">
+                                                    <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
+                                                </span>
+                                        <?php }
+                                        } ?>
                                     </div>
                                 </div>
+                            </div>
+                            <?php if (Product::PRODUCT_TYPE_SERVICE != $product['product_type']) { ?>
                                 <div class="product-quantity">
                                     <div class="quantity quantity-sm" data-stock="<?php echo $product['selprod_stock']; ?>">
                                         <button
@@ -242,79 +243,80 @@ $pickupItemsCount = count($pickupItems);
                                         </button>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="block-cart-detail-bottom">
-                                <ul class="cart-action">
+                            <?php } ?>
+                        </div>
+                        <div class="block-cart-detail-bottom">
+                            <ul class="cart-action">
+                                <li class="cart-action-item">
+                                    <button class="btn btn-link" type="button"
+                                        onclick="cart.remove('<?php echo md5($product['key']); ?>','cart')"
+                                        title="<?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>">
+                                        <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
+                                    </button>
+                                </li>
+                                <?php if ($showAddToFavorite) { ?>
                                     <li class="cart-action-item">
-                                        <button class="btn btn-link" type="button"
-                                            onclick="cart.remove('<?php echo md5($product['key']); ?>','cart')"
-                                            title="<?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>">
-                                            <?php echo Labels::getLabel('LBL_Remove', $siteLangId); ?>
-                                        </button>
+                                        <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
+                                            if (empty($product['ufp_id'])) { ?>
+                                                <button class="btn btn-link"
+                                                    onClick="addToFavourite( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?> );"
+                                                    title="<?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>
+                                                </button>
+                                            <?php } else { ?>
+                                                <button class="btn btn-link"
+                                                    title="<?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>
+                                                </button>
+                                            <?php }
+                                        } else {
+                                            if (empty($product['is_in_any_wishlist'])) { ?>
+                                                <button class="btn btn-link"
+                                                    onClick="moveToWishlist( <?php echo $product['selprod_id']; ?>, event, '<?php echo md5($product['key']); ?>' );"
+                                                    title="<?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>
+                                                </button>
+                                            <?php } else { ?>
+                                                <button class="btn btn-link favourite wishListLink-Js is-active"
+                                                    data-id="<?php echo $product['selprod_id']; ?>"
+                                                    onClick="viewWishList(<?php echo $product['selprod_id']; ?>,this,event);"
+                                                    title="<?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>">
+                                                    <?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>
+                                                </button>
+                                        <?php }
+                                        } ?>
                                     </li>
-                                    <?php if ($showAddToFavorite) { ?>
-                                        <li class="cart-action-item">
-                                            <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
-                                                if (empty($product['ufp_id'])) { ?>
-                                                    <button class="btn btn-link"
-                                                        onClick="addToFavourite( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?> );"
-                                                        title="<?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>">
-                                                        <?php echo Labels::getLabel('LBL_MOVE_TO_FAVOURITE', $siteLangId); ?>
-                                                    </button>
-                                                <?php } else { ?>
-                                                    <button class="btn btn-link"
-                                                        title="<?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>">
-                                                        <?php echo Labels::getLabel('LBL_Already_marked_as_favourites.', $siteLangId); ?>
-                                                    </button>
-                                                <?php }
-                                            } else {
-                                                if (empty($product['is_in_any_wishlist'])) { ?>
-                                                    <button class="btn btn-link"
-                                                        onClick="moveToWishlist( <?php echo $product['selprod_id']; ?>, event, '<?php echo md5($product['key']); ?>' );"
-                                                        title="<?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>">
-                                                        <?php echo Labels::getLabel('LBL_Move_to_wishlist', $siteLangId); ?>
-                                                    </button>
-                                                <?php } else { ?>
-                                                    <button class="btn btn-link favourite wishListLink-Js is-active"
-                                                        data-id="<?php echo $product['selprod_id']; ?>"
-                                                        onClick="viewWishList(<?php echo $product['selprod_id']; ?>,this,event);"
-                                                        title="<?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>">
-                                                        <?php echo Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId); ?>
-                                                    </button>
-                                                <?php }
-                                            } ?>
-                                        </li>
-                                    <?php } ?>
-                                    <li class="cart-action-item">
-                                        <button class="btn btn-link"
-                                            onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_SHIP; ?> );"
-                                            title="<?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>">
-                                            <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
-                                        </button>
-                                    </li>
-                                </ul>
-                                <?php if (0 >= $product['quantity']) { ?>
-                                    <p class="not-available-txt out-of-stock">
-                                        <?php echo Labels::getLabel('LBL_OUT_OF_STOCK', $siteLangId); ?>
-                                    </p>
                                 <?php } ?>
-                            </div>
+                                <li class="cart-action-item">
+                                    <button class="btn btn-link"
+                                        onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_SHIP; ?> );"
+                                        title="<?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>">
+                                        <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
+                                    </button>
+                                </li>
+                            </ul>
+                            <?php if (0 >= $product['quantity']) { ?>
+                                <p class="not-available-txt out-of-stock">
+                                    <?php echo Labels::getLabel('LBL_OUT_OF_STOCK', $siteLangId); ?>
+                                </p>
+                            <?php } ?>
                         </div>
                     </div>
-                    <script type="text/javascript">
-                        productData.push({
-                            item_id: "<?php echo $product['selprod_id']; ?>",
-                            item_name: "<?php echo CommonHelper::renderHtml($product['selprod_title'], true); ?>",
-                            discount: "<?php echo ($product['selprod_price'] - $product['theprice']); ?>",
-                            index: "<?php echo $product['selprod_id']; ?>",
-                            item_brand: "<?php echo CommonHelper::renderHtml($product['brand_name'], true); ?>",
-                            item_category: "<?php echo CommonHelper::renderHtml($product['prodcat_name'], true); ?>",
-                            price: "<?php echo $product['theprice']; ?>",
-                            quantity: "<?php echo $product['quantity']; ?>"
-                        })
-                    </script>
-                </li>
-            <?php } ?>
+                </div>
+                <script type="text/javascript">
+                    productData.push({
+                        item_id: "<?php echo $product['selprod_id']; ?>",
+                        item_name: "<?php echo CommonHelper::renderHtml($product['selprod_title'], true); ?>",
+                        discount: "<?php echo ($product['selprod_price'] - $product['theprice']); ?>",
+                        index: "<?php echo $product['selprod_id']; ?>",
+                        item_brand: "<?php echo CommonHelper::renderHtml($product['brand_name'], true); ?>",
+                        item_category: "<?php echo CommonHelper::renderHtml($product['prodcat_name'], true); ?>",
+                        price: "<?php echo $product['theprice']; ?>",
+                        quantity: "<?php echo $product['quantity']; ?>"
+                    })
+                </script>
+            </li>
+        <?php } ?>
         </ul>
     <?php } ?>
     <?php if (0 < count($saveForLaterProducts)) { ?>
@@ -329,7 +331,7 @@ $pickupItemsCount = count($pickupItems);
                 $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
                 $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.webp');
                 $productTitle = ($product['selprod_title']) ? CommonHelper::renderHtml($product['selprod_title'], true) : CommonHelper::renderHtml($product['product_name'], true);
-                ?>
+            ?>
                 <li
                     class="list-cart-item <?php echo isset($product['key']) ? md5($product['key']) : ''; ?> <?php echo (!$product['in_stock']) ? 'disabled' : ''; ?>">
                     <div class="block-cart">
@@ -378,7 +380,7 @@ $pickupItemsCount = count($pickupItems);
                                                     <span class="text--dark">
                                                         <?php echo CommonHelper::renderHtml($option['optionvalue_name'], true); ?>
                                                     </span>
-                                                <?php }
+                                            <?php }
                                             } ?>
                                         </div>
                                     </div>
