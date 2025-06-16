@@ -209,7 +209,7 @@ $products = $orderInfo['orderProducts'];
                                                 foreach ($products as $key => $product) {
                                                     $productUrl = UrlHelper::generateUrl('Products', 'View', array($product['op_selprod_id']));
                                                     $shopUrl = UrlHelper::generateUrl('Shops', 'View', array($product['op_shop_id']));
-                                                    $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['selprod_product_id'], ImageDimension::VIEW_MINI, $product['op_selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
+                                                    $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['selprod_product_id'], ImageDimension::VIEW_THUMB, $product['op_selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
                                                     $productTitle =  ($product['op_selprod_title']) ? $product['op_selprod_title'] : $product['op_product_name'];
                                                     if (array_key_exists('op_special_price', $product)) {
                                                         $selProdTotalSpecialPrice += $product['op_special_price'] * $product["op_qty"];
@@ -223,7 +223,7 @@ $products = $orderInfo['orderProducts'];
                                                         <img src="<?php echo $imageUrl; ?>"
                                                             alt="<?php echo $product['op_product_name']; ?>"
                                                             title="<?php echo $product['op_product_name']; ?>"
-                                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI); ?>>
+                                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?>>
                                                     </a>
 
                                                 </div>
