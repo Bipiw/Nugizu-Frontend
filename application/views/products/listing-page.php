@@ -83,7 +83,7 @@ if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
             }
         }
 
-    ?>
+        ?>
         <section class="bg-shop shop-banner">
             <picture>
                 <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($mobile_url, ','); ?>" media="(max-width: 767px)">
@@ -173,7 +173,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                                                 <span class="dot-count" id="mapFilterJs"></span>
                                             </button>
                                         </li>
-                                <?php }
+                                    <?php }
                                 } ?>
                             </ul>
                             <?php /* echo $frmProductSearch->getFieldHtml('pageSize'); */ ?>
@@ -181,7 +181,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
 
                     </div>
                 </div>
-            <?php
+                <?php
             }
             $productsData = array(
                 'products' => $products,
@@ -197,7 +197,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                 'viewType' => $viewType ?? '',
             );
             if ($vtype != "map") { ?>
-                <div class="collection-listing filter-left">
+                <div class="collection-search-body collection-listing filter-left">
                     <aside class="collection-sidebar" data-sidebar="collection-sidebar">
                         <div class="productFiltersJs">
                             <ul class="grouping grouping-level">
@@ -221,7 +221,9 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                         <button class="btn btn-float link__filter btn--filters-control" data-bs-toggle="offcanvas"
                             data-bs-target="#filters-right" aria-label="View on Map">
                             <svg class="svg" width="18" height="18">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#filter"></use>
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#filter">
+                                </use>
                             </svg>
                             <span class="dot-count" id="mapFilterJs"></span>
                         </button>
@@ -249,11 +251,11 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
 </section>
 
 <script>
-    $(function() {
+    $(function () {
         $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
         $productSearchPageType = '<?php echo $productSearchPageType; ?>';
         $recordId = <?php echo $recordId; ?>;
-        /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
+    /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
         loadProductListingfilters(document.frmProductSearch);
     });
 </script>

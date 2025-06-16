@@ -111,7 +111,7 @@
 @import "components/dropdown-toggle-custom";
 @import "components/plugin";
 @import "components/slots";
-@import "components/misc";
+
 
 //vendors
 @import "vendors/toasts";
@@ -149,3 +149,6 @@
 @import "pages/sitemap";
 @import "pages/order-completed";
 //
+
+
+@import "components/misc";

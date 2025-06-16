@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="section-head">
-    <h4><?php echo Labels::getLabel('LBl_Specifications', $siteLangId); ?> </h4>
-</div>
+<header class="section-head">
+    <h4><?php echo Labels::getLabel('LBl_Specifications', $siteLangId); ?></h4>
+</header>
 <div class="section-body">
     <div class="box box--white">
         <div class="table table--twocols">
