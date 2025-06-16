@@ -10,7 +10,8 @@ $input-border-radius: 4px;
 $input-bg: $bg-gray;
 $input-color: #474747;
 $input-border-focus: #000;
-
+$bg-form: #1770ca;
+$bg-form-inverse: #fff;
 
 @mixin input {
     border: $input-border-style $input-border-width $input-border-color;
@@ -29,15 +30,46 @@ $input-border-focus: #000;
     transition: 0.3s all ease-in-out;
     appearance: none;
 
-    &:focus,
     &:hover {
-        //outline: ;
+        border-color: $input-border-focus;
+        box-shadow: none;
+    }
+
+    &:focus {
         border-color: $input-border-focus;
         box-shadow: none;
         transition: 0.3s all ease-in-out;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
+    }
+
+    &:focus-visible {
+        outline-offset: 0px;
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
+    }
+
+    &:required:not(:placeholder-shown):invalid {
+        border-color: $danger-color;
+    }
+
+    &:required:not(:placeholder-shown):invalid:focus {
+        border-color: $input-border;
+        outline: none;
+    }
+
+    &:required:not(:placeholder-shown):valid {
+        border-color: $success-color;
+    }
+
+    &:required:not(:placeholder-shown):valid:focus {
+        border-color: $input-border;
+        outline: none;
     }
 
     &:disabled {
+        cursor: not-allowed;
         opacity: 0.5;
 
         &:hover {
@@ -46,7 +78,8 @@ $input-border-focus: #000;
     }
 
     &.error {
-        border: 1px solid $danger-color;
+        outline-color: $danger-color ;
+        border-color: $danger-color;
         background-color: transparent;
     }
 }
@@ -476,48 +509,7 @@ $input-border-focus: #000;
     font-size: 0.7rem;
 }
 
-.form-floating {
-    &-group {
-        position: relative;
-    }
 
-    &-label {
-        position: absolute;
-        left: 1rem;
-        top: 0;
-        line-height: 50px;
-        margin: 0;
-        color: $txt-gray;
-        font-size: 0.85rem;
-        transform: scale(1);
-        transform-origin: left top;
-        transition: transform 0.2s ease-in-out;
-        pointer-events: none;
-    }
-
-    &-field {
-        padding-top: 16px !important;
-        width: 100%;
-        height: 50px !important;
-        line-height: normal;
-        resize: none;
-        transition: all 0.35s ease-in-out;
-
-        &:focus {
-            // outline-color: $brand-color;
-            border-color: $brand-color;
-
-            +.form-floating-label {
-                transform: translateY(-6px) scale(0.8);
-            }
-        }
-
-        &.filled+.form-floating-label {
-            opacity: 0.7;
-            transform: translateY(-6px) scale(0.8);
-        }
-    }
-}
 
 .magni-search {
     background: url(images/retina/magni-gray.svg) no-repeat 9px center;
