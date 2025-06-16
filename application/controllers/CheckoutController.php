@@ -2723,7 +2723,6 @@ class CheckoutController extends MyAppController
     }
 
 
-
     private function setDeliverySlots(array $shopsproduct)
     {
         if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
