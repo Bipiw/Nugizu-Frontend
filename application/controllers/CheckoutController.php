@@ -563,14 +563,14 @@ class CheckoutController extends MyAppController
                 $template = 'checkout/shipping-summary-pickup.php';
                 break;
             case Shipping::FULFILMENT_SHIP:
-                $shippingRates = $this->cartObj->getShippingOptions();
+                $shippingRates = $this->cartObj->getShippingOptions();                
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
                 }
                 break;
             case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                $shippingRates = $this->cartObj->getInstantShippingOptions();
+                $shippingRates = $this->cartObj->getInstantShippingOptions();               
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
@@ -2721,7 +2721,6 @@ class CheckoutController extends MyAppController
         $slotIds = $slotId . "|" . $date;
         $this->cartObj->setServiceSlot($code, $slotIds);
     }
-
 
 
     private function setDeliverySlots(array $shopsproduct)

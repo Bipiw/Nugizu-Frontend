@@ -50,13 +50,14 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         if (existingChip.length === 0 && controllerName === 'Checkout') {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
-            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {});
+            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
             loadFinancialSummary();
             resetCheckoutDiv();
+            });
         }
         if (existingChip.length > 0) {
             const timeWrap = existingChip.closest('.time-wrap');
-            const li = existingChip.closest('li.slots-item');
+            const li = existingChip.closest('div.slots-item');
             existingChip.remove();
             if (timeWrap.find('time').length === 0) {
                 li.remove();
@@ -64,16 +65,16 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             return;
         }
 
-        let ulSlots = container.find('ul.slots');
+        let ulSlots = container.find('div.slots');
         if (ulSlots.length === 0) {
-            ulSlots = $('<ul class="slots"></ul>');
+            ulSlots = $('<div class="slots"></div>');
             container.prepend(ulSlots);
         }
 
         let dateItem = ulSlots.find('.slots-item[data-date="' + date + '"]');
         if (dateItem.length === 0) {
             dateItem = $(`
-            <li class="slots-item slotsDateJs" data-date="${date}">
+            <div class="slots-item slotsDateJs" data-date="${date}">
                 <date class="date">
                     <svg class="svg" width="12" height="12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
                         <g clip-path="url(#clip0_1982_2031)">
@@ -90,7 +91,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
                     ${date}
                 </date>
                 <div class="time-wrap"></div>
-            </li>
+            </div>
         `);
             ulSlots.append(dateItem);
         }

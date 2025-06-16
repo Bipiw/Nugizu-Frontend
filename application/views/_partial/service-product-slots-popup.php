@@ -21,15 +21,16 @@ if (!empty($product['service_slots'])) {
         // $slots .= '<span class="value"> (' . implode('), (', $timeRanges) . ')</span>';
         $slots .= '</div>';
     }
-    ?>
-    <button type="button" class="link link-underline link-brand" tabindex="0" data-bs-toggle="popover"
-        data-bs-placement="left" data-bs-trigger="hover focus" data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
-        <?php echo Labels::getLabel('LBL_BOOKED_SLOTS'); ?> <svg class=" svg" width="16" height="16"
-        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-        <path fill="none" d="M0 0h24v24H0z"></path>
-        <path
-            d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
-        </path>
+?>
+    <button type="button" class="link link-underline link-brand" tabindex="0" role="button" data-bs-toggle="popover" data-bs-trigger="focus"
+        data-bs-placement="left"
+        data-slot-target="#quantity-<?php echo $product['selprod_id']; ?>">
+        <?php echo Labels::getLabel('LBL_BOOKED_SLOTS'); ?> <svg class="svg" width="16" height="16"
+            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill="none" d="M0 0h24v24H0z"></path>
+            <path
+                d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
+            </path>
         </svg>
     </button>
     <div class="d-none" id="quantity-<?php echo $product['selprod_id']; ?>">
