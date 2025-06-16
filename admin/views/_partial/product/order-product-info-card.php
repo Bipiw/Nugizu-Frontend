@@ -17,31 +17,6 @@ if (isset($order['op_is_batch']) && $order['op_is_batch']) {
 
 $options = $order['op_selprod_options'] ?? '';
 $options = !empty($options) ? explode(SellerProduct::MULTIPLE_OPTION_SEPARATOR, $options) : [];
-$slots = '';
-if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-    $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-    $bookedSlots = $data = json_decode($decodedJson, true);
-    if (!empty($bookedSlots)) {
-        foreach ($bookedSlots['booked_slots'] as $slot) {
-            $slots .= '<span class="value">' . date('d M Y', strtotime($slot['opbs_date'])) .
-                ' (' . $slot['opbs_time_from'] . ' - ' . $slot['opbs_time_to'] . ')</span><br>';
-        }
-
-        $slots = '<span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover"
-                                data-bs-placement="left" data-bs-trigger="hover focus"
-                                data-popover-html="#quantity-' . $order['op_qty'] . '">
-                                ' . Labels::getLabel('LBL_BOOKED_SLOTS', $siteLangId) . '
-                                </span>
-                                <div class="hidden" id="quantity-' . $order['op_qty'] . '">
-                                <ul class="list-stats list-stats-popover">
-                                <li class="list-stats-item">
-                                <span class="lable">' . Labels::getLabel('LBL_SLOTS:') . '</span>
-                                ' . $slots . '
-                                </li>
-                                </ul>
-                                </div>';
-    }
-}
 
 $includeShopName = $includeShopName ?? false;
 $shopName = $order['op_shop_name'] ?? '';
@@ -98,11 +73,13 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
                 </ul>
             </div>
         <?php }
-        if (!empty($slots)) { ?>
-            <div class="brand">
-                <?php echo $slots ?>
-            </div>
-        <?php } ?>
+
+        if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+            $bookedSlots = json_decode($decodedJson, true);
+            $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
+        }
+        ?>
         <div class="hidden" id="options-<?php echo $order['op_selprod_id']; ?>">
             <p><strong><?php echo $order['op_selprod_title']; ?></strong></p>
             <?php if (!empty($options)) {
