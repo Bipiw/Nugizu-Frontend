@@ -22,7 +22,7 @@ if ($priceListCount > 0) {
 $code = !empty($code) ? $code : $product['selprod_id'];
 $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
 
-$haveslots = false;
+/* $haveslots = false;
 if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) {
     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $productInfo['shop_ship_by_me'] ? $productInfo['shop_id'] : 0);
@@ -30,14 +30,14 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
     if (0 < count($timeSlotObj->timeSlotsByShopId($shopIdForDelSlots))) {
         $haveslots = true;
     }
-}
+} */
 ?>
 <ul class="list-cart list-cart-checkout list-shippings shipping-product">
     <li class="list-cart-item shippings-head">
         <div class="shippings-head">
             <h6 class="shop-title">
                 <?php echo $product['shop_name']; ?>
-                <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) && $haveslots && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+                <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) /* && $haveslots */ && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
                     <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')">
@@ -68,7 +68,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
             </h6>
             <div class="shipping-method">
                 <?php
-                if ($priceListCount > 0 && $haveslots) {
+                if ($priceListCount > 0) {
                     if (1 == $priceListCount) {
                         $shippingChrgs = current($rates[$product['selprod_id']]);
                         echo '<select class="form-control custom-select"><option>' . $shippingChrgs['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingChrgs['cost']) . ' ) </option></select>';
@@ -93,7 +93,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
         </div>
     </li>
     <li class="list-cart-item">
-        <?php if ((1 > $priceListCount || !$haveslots) && $product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) { ?>
+        <?php if ((1 > $priceListCount /* || !$haveslots */) && $product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) { ?>
             <div class="alert alert-warning">
                 <div class="alert-icon">
                     <svg class="svg btn-icon-start" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
