@@ -39,6 +39,10 @@ class OrderCancelRequestSearch extends SearchBase
         $this->isJoinedOrderProducts = true;
     }
 
+    public function joinOrderProductSpecifics()
+    {
+        $this->joinTable(OrderProductSpecifics::DB_TBL, 'LEFT JOIN', 'opspec.ops_op_id = op.op_id', 'opspec');
+    }
     public function joinOrders($langId = 0)
     {
         if (!$this->isJoinedOrderProducts) {

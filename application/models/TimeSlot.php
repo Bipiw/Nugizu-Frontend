@@ -382,4 +382,42 @@ class TimeSlot extends MyAppModel
             'tslot_to_time' => $data['tslot_to_time']
         ];
     }
+
+    /**
+     * Summary of updateBookedSlots
+     * @param int $op_id
+     * @param string $error
+     * @return bool
+     */
+    public static function updateBookedSlots(int $op_id, string &$error = ''): bool
+    {
+        $srch = OrderProductSpecifics::getSearchObject();
+        $srch->addCondition('ops_op_id', '=', 'mysql_func_' . $op_id, 'AND', true);
+        $srch->addFld('ops_booked_slots');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row)) {
+            $bookedSlots = json_decode($row['ops_booked_slots'], true);
+            foreach ($bookedSlots['booked_slots'] as $slots) {
+                $bookingSlots = new TableRecord(OrderProduct::DB_TBL_OP_BOOKING_SLOTS);
+                $bookingSlots->assignValues($slots);
+                if (!$bookingSlots->addNew(array(), $bookingSlots->getFlds())) {
+                    $error = $bookingSlots->getError();
+                    return false;
+                }
+            }
+        }
+    }
+
+    /**
+     * Summary of removeOpSlots
+     * @param int $opId
+     * @return bool
+     */
+    public static function removeOpSlots(int $opId = 0): bool
+    {
+        if (!FatApp::getDb()->deleteRecords(OrderProduct::DB_TBL_OP_BOOKING_SLOTS, array('smt' => 'opbs_op_id = ?', 'vals' => array($opId)))) {
+            return false;
+        }
+        return true;
+    }
 }

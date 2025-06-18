@@ -121,6 +121,7 @@ class OrderCancellationRequestsController extends ListingBaseController
         $srch->joinOrderProductStatus($this->siteLangId);
         $srch->joinOrderCancelReasons();
         $srch->addOrderProductCharges();
+        $srch->joinOrderProductSpecifics();
 
         $keyword = FatApp::getPostedData('keyword', null, '');
         if (!empty($keyword)) {
@@ -204,7 +205,9 @@ class OrderCancellationRequestsController extends ListingBaseController
                 'ocrequest_admin_comment',
                 'order_payment_status',
                 'order_pmethod_id',
-                'orderstatus_color_class'
+                'orderstatus_color_class',
+                'op_product_type',
+                'ops_booked_slots'
             )
         );
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -354,7 +357,7 @@ class OrderCancellationRequestsController extends ListingBaseController
                 );
                 $notAllowedStatusChangeArr = array_diff($notAllowedStatusChangeArr, (array) FatApp::getConfig("CONF_DEFAULT_INPROCESS_ORDER_STATUS"));
                 $status = Orders::getOrderStatusArr($this->siteLangId);
-                
+
                 $transferTo = FatApp::getPostedData('ocrequest_refund_in_wallet', FatUtility::VAR_INT, 0);
                 $dataToUpdate = array('ocrequest_status' => OrderCancelRequest::CANCELLATION_REQUEST_STATUS_APPROVED, 'ocrequest_refund_in_wallet' => $transferTo, 'ocrequest_admin_comment' => $post['ocrequest_admin_comment']);
 
@@ -388,6 +391,11 @@ class OrderCancellationRequestsController extends ListingBaseController
                                 }
                             }
                         }
+                    }
+
+                    if (!TimeSlot::removeOpSlots($row['ocrequest_op_id'])) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError(FatApp::getDb()->getError(), true);
                     }
                 } else {
                     $hasError = true;
