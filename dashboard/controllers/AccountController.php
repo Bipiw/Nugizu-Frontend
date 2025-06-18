@@ -929,7 +929,7 @@ class AccountController extends LoggedUserController
             $srch->addCondition('product_type', '=', 'mysql_func_' . Product::PRODUCT_TYPE_DIGITAL, 'AND', true);
             $srch->setPageSize(1);
             $rs = $srch->getResultSet();
-            $row = $this->db->fetch($rs);
+            $row = FatApp::getDb()->fetch($rs);
             if (!empty($row) && 0 < count($row)) {
                 $hasDigitalProducts = 1;
             }

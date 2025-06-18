@@ -975,7 +975,7 @@ ALTER TABLE `tbl_seller_products` CHANGE `selprod_code` `selprod_code` VARCHAR(1
 
 INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES ('APP_SEARCH_FOR_BRAND', '1', 'Search for brand', '2') ON DUPLICATE KEY UPDATE label_key = VALUES(label_key), label_lang_id = VALUES(label_lang_id), label_caption = VALUES(label_caption), label_type = VALUES(label_type);
 
-UPDATE `tbl_sms_templates` SET `stpl_body` = 'Hello {user_full_name},\r\nThis is to notify you about your request to change your email address to {new_email} on {SITE_NAME}.\r\n\r\n{SITE_NAME} Team' WHERE `tbl_sms_templates`.`stpl_code` = 'user_change_email_request_notification' AND `tbl_sms_templates`.`stpl_lang_id` = 1
+UPDATE `tbl_sms_templates` SET `stpl_body` = 'Hello {user_full_name},\r\nThis is to notify you about your request to change your email address to {new_email} on {SITE_NAME}.\r\n\r\n{SITE_NAME} Team' WHERE `tbl_sms_templates`.`stpl_code` = 'user_change_email_request_notification' AND `tbl_sms_templates`.`stpl_lang_id` = 1;
 INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`, `label_type`) 
 VALUES 
 ('APP_NOT_REQUIRED', '1', 'Not Required (Open)', '2'),
