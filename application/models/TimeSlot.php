@@ -406,6 +406,7 @@ class TimeSlot extends MyAppModel
                 }
             }
         }
+        return true;
     }
 
     /**
