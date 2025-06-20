@@ -611,8 +611,7 @@ class CustomController extends MyAppController
                 $orderInfo['shippingAddress'] = (!empty($address[Orders::SHIPPING_ADDRESS_TYPE]) ? $address[Orders::SHIPPING_ADDRESS_TYPE] : []);
             }
         }
-        $orderInfo['orderProducts'] = $orderObj->getChildOrders(['order_id' => $orderInfo['order_id']], $orderInfo['order_type'], $orderInfo['order_language_id'], true);
-
+        $orderInfo['orderProducts'] = $orderObj->getChildOrders(['order_id' => $orderInfo['order_id']], $orderInfo['order_type'], $orderInfo['order_language_id'], true);        
         if (UserAuthentication::isGuestUserLogged()) {
             // unset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]);
         }

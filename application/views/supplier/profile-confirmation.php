@@ -22,7 +22,6 @@
             <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
         </svg>
     </div>
-
     <h2>
         <?php echo Labels::getLabel('MSG_Congratulations', $siteLangId); ?>!
     </h2>

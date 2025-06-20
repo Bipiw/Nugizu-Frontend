@@ -17,10 +17,16 @@ class RequestForQuotesController extends MyAppController
         }
     }
 
-    private function getForm(int $selprodId = 0): Form
+    /**
+     * Summary of getForm
+     * @param int $selprodId
+     * @param int $productType
+     * @return Form
+     */
+    private function getForm(int $selprodId = 0, int $productType = 0): Form
     {
         $isUserLogged = ($this->loggedUserId > 0) ? applicationConstants::YES : applicationConstants::NO;
-        $frm = RequestForQuote::getForm($isUserLogged);
+        $frm = RequestForQuote::getForm($isUserLogged, $productType);
         if (1 > $selprodId) {
             $productTypeArr = Product::getProductTypes($this->siteLangId);
             unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED]);
@@ -121,7 +127,7 @@ class RequestForQuotesController extends MyAppController
                     $optionValueSrch->addMultipleFields(array('COALESCE(product_name, product_identifier) as product_name', 'selprod_id', 'selprod_user_id', 'selprod_code', 'option_id', 'COALESCE(optionvalue_name,optionvalue_identifier) as optionvalue_name ', 'theprice', 'optionvalue_id', 'optionvalue_color_code', 'selprod_cart_type', 'selprod_hide_price', 'shop_rfq_enabled'));
                     $optionValueSrch->addGroupBy('optionvalue_id');
                     $optionValueSrch->addOrder('optionvalue_display_order');
-                    $optionValueSrch->addCondition('selprod_cart_type', '!=', SellerProduct::CART_TYPE_CART_ONLY);  
+                    $optionValueSrch->addCondition('selprod_cart_type', '!=', SellerProduct::CART_TYPE_CART_ONLY);
 
                     if (1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
                         $optionValueSrch->addCondition('shop_rfq_enabled', '=', applicationConstants::YES);
@@ -161,7 +167,7 @@ class RequestForQuotesController extends MyAppController
         $this->set('addresses', $addresses);
         $this->set('defaultAddress', $defaultAddress);
 
-        $frm = $this->getForm($selprodId);
+        $frm = $this->getForm($selprodId, $selprodData['product_type']);
         $frm->fill([
             'rfq_selprod_id' => $selprodId,
             'rfq_product_id' => $selprodData['selprod_product_id'] ?? 0,
@@ -198,7 +204,7 @@ class RequestForQuotesController extends MyAppController
         $prodSrch->doNotCalculateRecords();
 
         $prodSrch->addMultipleFields(
-            ['COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'selprod_product_id', 'selprod_updated_on', 'selprod_price', 'theprice', 'COALESCE(shop_name, shop_identifier) as shop_name', 'user_name as shop_user_name', 'shop_user_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'selprod_cart_type', 'selprod_user_id', 'selprod_hide_price', 'shop_rfq_enabled']
+            ['COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'selprod_product_id', 'selprod_updated_on', 'selprod_price', 'theprice', 'COALESCE(shop_name, shop_identifier) as shop_name', 'user_name as shop_user_name', 'shop_user_id', 'COALESCE(brand_name, brand_identifier) as brand_name', 'selprod_cart_type', 'selprod_user_id', 'selprod_hide_price', 'shop_rfq_enabled', 'product_type']
         );
         $productRs = $prodSrch->getResultSet();
         return (array) FatApp::getDb()->fetch($productRs);
@@ -208,9 +214,14 @@ class RequestForQuotesController extends MyAppController
     public function save()
     {
         $selprodId = FatApp::getPostedData('rfq_selprod_id', FatUtility::VAR_INT, 0);
+        $selprodData = $this->getProductDetail($selprodId);
+        if (!$selprodData) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+
         $email = "";
         $isGuest = false;
-        $frm = $this->getForm($selprodId);
+        $frm = $this->getForm($selprodId, $selprodData['product_type']);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
@@ -237,8 +248,8 @@ class RequestForQuotesController extends MyAppController
         $sellerIdArr = $selprodData = [];
         if (0 < $selprodId) {
             $selprodData = SellerProduct::getAttributesByLangId($this->siteLangId, $selprodId, ['selprod_id', 'selprod_title', 'selprod_user_id', 'selprod_product_id', 'selprod_updated_on', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type'], 1, applicationConstants::JOIN_LEFT);
-            if(!empty($selprodData) && empty($selprodData['selprod_title'])){
-                $selprodData['selprod_title'] = Product::getAttributesById($selprodData['selprod_product_id'],'product_identifier');
+            if (!empty($selprodData) && empty($selprodData['selprod_title'])) {
+                $selprodData['selprod_title'] = Product::getAttributesById($selprodData['selprod_product_id'], 'product_identifier');
             }
 
             $shopRfqEnabled = Shop::getAttributesByUserId($selprodData['selprod_user_id'], 'shop_rfq_enabled');
@@ -429,7 +440,7 @@ class RequestForQuotesController extends MyAppController
         $catId = $post['rfq_prodcat_id'] ?? 0;
         $catName = '';
         if (0 < $catId) {
-            $catData = ProductCategory::getAttributesByLangId($this->siteLangId, $post['rfq_prodcat_id'], ['COALESCE(prodcat_name, prodcat_identifier) as prodcat_name'],true, applicationConstants::JOIN_LEFT);
+            $catData = ProductCategory::getAttributesByLangId($this->siteLangId, $post['rfq_prodcat_id'], ['COALESCE(prodcat_name, prodcat_identifier) as prodcat_name'], true, applicationConstants::JOIN_LEFT);
             $catName = $catData['prodcat_name'];
         }
         $emailData = array_merge($selprodData, $shopData, $userInfo, $address, $post, ['rfq_id' => $rfq->getMainTableRecordId(), 'rfq_added_on' => date("d-m-Y"), 'prodcat_name' => $catName]);

@@ -1573,7 +1573,8 @@ class CommonHelper extends FatUtility
         // - Unicode numbers (\p{N})
         // - Dash (-)
         // With a dash
-        $string = preg_replace('/[^\p{L}\p{N}-]+/u', '-', $string);
+        //$string = preg_replace('/[^\p{L}\p{N}-]+/u', '-', $string);
+        $string = preg_replace('/[^\p{L}\p{N}\/-]+/u', '-', $string);
 
         //Make alphanumeric (removes all other characters)
         //$string = preg_replace("/[^a-z0-9,&_\s-\/]/", "", $string);

@@ -21,6 +21,7 @@ class applicationConstants
     public const WEIGHT_POUND = 3;
     public const WEIGHT_LITRE = 4;
     public const WEIGHT_PIECE = 5;
+    public const WEIGHT_SLOT = 6;
     public const LENGTH_CENTIMETER = 1;
     public const LENGTH_METER = 2;
     public const LENGTH_INCH = 3;
@@ -106,6 +107,7 @@ class applicationConstants
                 static::WEIGHT_POUND => 'PN',
                 static::WEIGHT_LITRE => 'LT',
                 static::WEIGHT_PIECE => 'Pc.',
+                static::WEIGHT_SLOT => 'Sl.',
             );
         }
 
@@ -115,6 +117,7 @@ class applicationConstants
             static::WEIGHT_POUND => Labels::getLabel('LBL_Pound', $langId),
             static::WEIGHT_LITRE => Labels::getLabel('LBL_LITRE', $langId),
             static::WEIGHT_PIECE => Labels::getLabel('LBL_PIECE', $langId),
+            static::WEIGHT_SLOT => Labels::getLabel('LBL_SLOT', $langId),
         );
     }
 
@@ -383,7 +386,7 @@ class applicationConstants
             )
         );
 
-        if(!empty($key) && isset($arr[$key])){
+        if (!empty($key) && isset($arr[$key])) {
             return $arr[$key];
         }
 

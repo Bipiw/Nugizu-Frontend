@@ -70,18 +70,18 @@ $str = '<table width="100%" cellspacing="0" cellpadding="20" border="0" style="f
                                                     <td style="border-bottom:1px solid #ecf0f1;">
                                                         <table width="100%" cellspacing="0" cellpadding="0" border="0">
                                                             <tr>';
-                                                            if (!$isGlobal) {
-                                                                $str .= '<td style="width: 70px; padding: 10px;">
+if (!$isGlobal) {
+    $str .= '<td style="width: 70px; padding: 10px;">
                                                                         <a href=""' . $prodUrl . '""><img src="' . $imgSrc . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI) . ' /></a>
                                                                     </td>';
-                                                            }
-                                                                $str .= '<td style="padding: 10px;">
+}
+$str .= '<td style="padding: 10px;">
                                                                     <a href="' . $prodUrl . '" style="color: #555555;font-size: 14px;font-weight: $font-weight-bold;text-decoration: none;">' . $data['rfq_title'] . '</a>';
 
-                                                                    if (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0) && false == $isGlobal && !empty($shopName)) {
-                                                                        $str .= '<div style="color: #555555;font-size: 14px;font-weight: $font-weight-bold;">' . Labels::getLabel('Lbl_By', $siteLangId) . ':' . $shopName . '</div>';
-                                                                    }
-                                                        $str .= '</td>
+if (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0) && false == $isGlobal && !empty($shopName)) {
+    $str .= '<div style="color: #555555;font-size: 14px;font-weight: $font-weight-bold;">' . Labels::getLabel('Lbl_By', $siteLangId) . ':' . $shopName . '</div>';
+}
+$str .= '</td>
                                                             </tr>
                                                         </table>
                                                     </td>
@@ -95,8 +95,8 @@ $str = '<table width="100%" cellspacing="0" cellpadding="20" border="0" style="f
                         <tr>
                             <td style="background-color: #f2f2f2;padding: 20px 25px;">
                                 <table width="100%" cellspacing="0" cellpadding="0" border="0">';
-                                if ($isGlobal) {
-                                    $str .= '<tr>
+if ($isGlobal) {
+    $str .= '<tr>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_PRODUCT_TYPE') . '</td>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $productTypeArr[$data['rfq_product_type']] . '</td>
                                     </tr>
@@ -104,30 +104,32 @@ $str = '<table width="100%" cellspacing="0" cellpadding="20" border="0" style="f
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_CATEGORY') . '</td>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $data['prodcat_name'] . '</td>
                                     </tr>';
-                                }
-                                    $str .= '<tr>
+}
+$str .= '<tr>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_RFQ_NO') . '</td>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $data['rfq_number'] . '</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_REQUESTED_QTY') . '</td>
-                                        <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $data['rfq_quantity']  . ' ' . applicationConstants::getWeightUnitName($siteLangId, $data['rfq_quantity_unit'], true) . '</td>
                                     </tr>';
-                                    if (!empty($data['rfq_delivery_date']) && 0 < strtotime($data['rfq_delivery_date'])) {
-                                        $str .= '<tr>
+if (isset($data['rfq_quantity_unit']) && $data['rfq_quantity_unit'] > 0) {
+    $str .= '<tr>
+                                        <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_REQUESTED_QTY') . '</td>
+                                        <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $data['rfq_quantity'] . ' ' . applicationConstants::getWeightUnitName($siteLangId, $data['rfq_quantity_unit'], true) . '</td>
+                                    </tr>';
+}
+if (!empty($data['rfq_delivery_date']) && 0 < strtotime($data['rfq_delivery_date'])) {
+    $str .= '<tr>
                                             <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_EXPECTED_DELIVERY_DATE') . '</td>
                                             <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . FatDate::format($data['rfq_delivery_date']) . '</td>
                                         </tr>';
-                                    }
+}
 
-                                    if (Product::PRODUCT_TYPE_DIGITAL != $data['rfq_product_type']) {
-                                        $str .= '<tr>
+if (Product::PRODUCT_TYPE_DIGITAL != $data['rfq_product_type']) {
+    $str .= '<tr>
                                             <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_DELIVERY_ADDRESS') . '</td>
                                             <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $shippingInfo . '</td>
                                         </tr>';
-                                    }
+}
 
-                                    $str .= '<tr>
+$str .= '<tr>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;">' . Labels::getLabel('LBL_COMMENTS') . '</td>
                                         <td style="padding: color#000;font-size: 14px;padding: 5px 0;text-align: right;">' . $data['rfq_description'] . '</td>
                                     </tr>
