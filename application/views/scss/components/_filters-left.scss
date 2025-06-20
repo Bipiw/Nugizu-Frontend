@@ -202,14 +202,13 @@
 
 
 //list-options
-
 .list-options {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 
   &-item {
-    padding: 0.5rem 0;
+    padding: 0.25rem 0;
   }
 
   &-color-checkbox {
