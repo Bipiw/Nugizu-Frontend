@@ -236,12 +236,17 @@ $products = $orderInfo['orderProducts'];
                                                                 href="<?php echo $productUrl; ?>"><?php echo $productTitle; ?></a>
                                                             <div class="products-price">
                                                                 <?php
-                                                                            $subTotal += $txnAmount = ($product["op_unit_price"] * $product["op_qty"]);
-                                                                            echo CommonHelper::displayMoneyFormat($txnAmount);
-                                                                            $shippingCharges += $product['op_actual_shipping_charges'];
-                                                                            ?>
+                                                                                $subTotal += $txnAmount = ($product["op_unit_price"] * $product["op_qty"]);
+                                                                                echo CommonHelper::displayMoneyFormat($txnAmount);
+                                                                                $shippingCharges += $product['op_actual_shipping_charges'];
+                                                                                ?>
                                                             </div>
-
+                                                            <?php
+                                                                            if ($product['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                                                                                $decodedJson = html_entity_decode($product['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+            $bookedSlots = json_decode($decodedJson, true);
+            $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $product, 'siteLangId' => $siteLangId], false);
+                                                                            } ?>
                                                             <div class="options">
                                                                 <p class="">
                                                                     <?php echo $product['op_selprod_options']; ?></p>

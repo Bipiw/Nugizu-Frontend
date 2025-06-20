@@ -14,6 +14,8 @@ $fld->addFieldTagAttribute('class', 'form-control rfqQtyJs');
 
 $fld = $frm->getField('rfq_quantity_unit');
 $fld->addFieldTagAttribute('class', 'form-select ');
+
+
 $fld = $frm->getField('rfq_description');
 $fld->addFieldTagAttribute('class', 'form-textarea');
 $fld->addFieldTagAttribute('placeholder', Labels::getLabel('LBL_COMMENTS_FOR_SELLER*'));
@@ -95,6 +97,10 @@ if (null != $fld) {
     echo $frm->getFieldHtml('rfq_product_id');
     echo $frm->getFieldHtml('rfq_addr_id');
     echo $frm->getFieldHtml('rfq_selprod_id');
+    if (Product::PRODUCT_TYPE_SERVICE == $selprodData['product_type']) {
+        echo $frm->getFieldHtml('rfq_quantity');
+        echo $frm->getFieldHtml('rfq_quantity_unit');
+    }
     ?>
     <div class="request-quote">
         <?php if (!$isUserLogged) { ?>
@@ -248,20 +254,23 @@ if (null != $fld) {
                 </div>
             <?php } ?>
             <div class="row mt-4">
-                <div class="col-md-6">
-                    <div class="quote-for-qty">
-                        <div class="qty-wrap input-group">
-                            <label class="label">
-                                <?php echo Labels::getLabel('LBL_REQUIRED_QUANTITY'); ?>
-                                <span class="spn_must_field">*</span>
-                            </label>
-                            <div class="input-group groupFieldsJs">
-                                <?php echo $frm->getFieldHtml('rfq_quantity'); ?>
-                                <?php echo $frm->getFieldHtml('rfq_quantity_unit'); ?>
+                <?php if (Product::PRODUCT_TYPE_SERVICE != $selprodData['product_type']) { ?>
+                    <div class="col-md-6">
+                        <div class="quote-for-qty">
+                            <div class="qty-wrap input-group">
+                                <label class="label">
+                                    <?php echo Labels::getLabel('LBL_REQUIRED_QUANTITY'); ?>
+                                    <span class="spn_must_field">*</span>
+                                </label>
+                                <div class="input-group groupFieldsJs">
+                                    <?php echo $frm->getFieldHtml('rfq_quantity');
+                                    echo $frm->getFieldHtml('rfq_quantity_unit');
+                                    ?>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                <?php } ?>
                 <div class="col-lg-6">
                     <div class="form-group">
                         <div class="field-set">
