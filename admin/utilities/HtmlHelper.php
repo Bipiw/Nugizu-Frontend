@@ -16,7 +16,7 @@ class HtmlHelper
                 </div>';
     }
 
-    public static function getDefaultActionItems(array $fields, object $obj = null, int $langId = 0)
+    public static function getDefaultActionItems(array $fields, ?object $obj = null, int $langId = 0)
     {
         if (1 > $langId) {
             $langId = CommonHelper::getLangId();

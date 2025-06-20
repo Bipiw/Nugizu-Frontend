@@ -1727,7 +1727,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_SINGLE_SELLER_CART_INFO", $langId) . '.</span>';
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_USE_CUSTOM_FIELDS", $langId), 'CONF_USE_CUSTOM_FIELDS', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld);                
+                HtmlHelper::`configureSwitchForCheckbox`($fld);                
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_WITHOUT_PRODUCT_VARIANTS", $langId), 'CONF_WITHOUT_PROD_VARIANTS', 1, array(), false, 0);
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_IT_WILL_MERGE_PROD_ADD_FORM_&_REMOVE_PROD_VARIANTS", $langId) . '.</span>';

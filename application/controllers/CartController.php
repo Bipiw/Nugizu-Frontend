@@ -617,6 +617,17 @@ class CartController extends MyAppController
                     $productErr['product'] = $message;
                 }
             }
+
+            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && empty($slotIds)) {
+                $message = Labels::getLabel('ERR_PLEASE_CHOOSE_TIME_SLOTS', $this->siteLangId);
+                if ($productId != $selprod_id) {
+                    $productErr['addon'][$productId] = $message;
+                } else {
+                    $productErr['product'] = $message;
+                }
+                continue;
+            }
+
             /* cannot add, out of stock products in cart[ */
             if ($sellerProductRow['selprod_stock'] <= 0) {
                 $productAdd = false;
@@ -722,6 +733,7 @@ class CartController extends MyAppController
             $msg .= !empty($msg) ? $lineSeparator : '';
             $msg = !empty($addons) ? $msg . implode($lineSeparator, $addons) : $msg;
             $this->set('msg', $msg);
+            $this->set('errror', true);
         } else {
             $strProduct = '<a href="' . UrlHelper::generateUrl('Products', 'view', array($selprod_id)) . '">' . strip_tags(html_entity_decode($sellerProductRow['product_name'], ENT_QUOTES, 'UTF-8')) . '</a>';
             $strCart = '<a href="' . UrlHelper::generateUrl('Cart') . '">' . Labels::getLabel('MSG_SHOPPING_CART', $this->siteLangId) . '</a>';
