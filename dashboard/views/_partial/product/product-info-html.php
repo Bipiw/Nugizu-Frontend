@@ -128,7 +128,7 @@ if (isset($order)) {
                 </a>
             </div>
         <?php }
-        if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+        if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
             $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
             $bookedSlots = json_decode($decodedJson, true);
             $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
