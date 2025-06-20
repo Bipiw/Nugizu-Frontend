@@ -241,7 +241,7 @@ $products = $orderInfo['orderProducts'];
                                                                             $shippingCharges += $product['op_actual_shipping_charges'];
                                                                             ?>
                                                             </div>
-                                                            
+
                                                             <div class="options">
                                                                 <p class="">
                                                                     <?php echo $product['op_selprod_options']; ?></p>

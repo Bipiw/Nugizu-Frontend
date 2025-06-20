@@ -1,4 +1,4 @@
-<div class="heading3">
+<div class="heading3 h3">
     <?php echo Labels::getLabel('LBL_Advertise_With_Us', $siteLangId); ?>
 </div>
 <div class="registeration-process">

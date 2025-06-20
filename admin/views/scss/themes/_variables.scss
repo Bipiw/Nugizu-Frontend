@@ -107,6 +107,54 @@ $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
 
+// Mixins
+
+//Bg brand
+@mixin bg-brand {
+  background-color: $brand-color;
+  color: $brand-color-inverse;
+}
+
+@mixin bg-brand-light {
+  background-color: $bg-brand-light;
+  color: #000;
+}
+
+@mixin bg-secondary {
+  background-color: $secondary-color;
+  color: $secondary-color-inverse;
+}
+
+@mixin bg-third {
+  background-color: $third-color;
+  color: $third-color-inverse;
+}
+
+@mixin bg-white {
+  background-color: #fff;
+  color: #000;
+}
+
+@mixin bg-black {
+  background-color: #000;
+  color: #fff;
+}
+
+@mixin bg-gray {
+  background-color: $bg-gray;
+  color: $txt-body;
+}
+
+@mixin bg-gray-dark {
+  background-color: $bg-gray;
+  color: $txt-body;
+}
+
+@mixin bg-form {
+  background-color: $bg-form;
+  color: $bg-form-inverse;
+}
+
 @mixin bg-blur-white {
   background-color: rgba(255, 255, 255, 0.75);
   color: #000;
@@ -114,10 +162,51 @@ $danger-color: #fd397a;
 }
 
 
-//Bg brand
-@mixin bg-brand {
-  background-color: $brand-color;
+
+//Bg messages
+@mixin bg-success {
+  background-color: lighten($color: #1dc9b7, $amount: 45);
+  color: darken($color: #1dc9b7, $amount: 10);
+}
+
+@mixin bg-warning {
+  background-color: lighten($color: #ffb822, $amount: 45);
+  color: darken($color: #ffb822, $amount: 10);
+}
+
+@mixin bg-info {
+  background-color: lighten($color: #5578eb, $amount: 25);
+  color: darken($color: #5578eb, $amount: 10);
+}
+
+@mixin bg-danger {
+  background-color: lighten($color: #fd397a, $amount: 35);
+  color: darken($color: #fd397a, $amount: 10);
+}
+
+//Blur
+@mixin bg-blur-brand {
+  background-color: rgba(var(--brand-color-alpha), 0.1);
   color: $brand-color-inverse;
+  backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-white {
+  background-color: rgba(255, 255, 255, 0.93);
+  color: #000;
+  backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-black {
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-gray {
+  backdrop-filter: blur(8px);
+  background-color: rgba(41, 41, 41, 0.45);
+  color: #fff;
 }
 
 //Push auto
