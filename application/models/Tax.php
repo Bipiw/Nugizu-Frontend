@@ -835,7 +835,7 @@ class Tax extends MyAppModel
      * @param  int $plugInId
      * @return array
      */
-    public static function getAttributesByCode(string $code, array $attr = null, int $plugInId = 0): array
+    public static function getAttributesByCode(string $code, ?array $attr = null, int $plugInId = 0): array
     {
         $code = FatUtility::convertToType($code, FatUtility::VAR_STRING);
         $plugInId = FatUtility::convertToType($plugInId, FatUtility::VAR_INT);

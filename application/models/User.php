@@ -1795,7 +1795,11 @@ class User extends MyAppModel
         return false;
     }
 
-    public function getOtpDetail(int $otp = null)
+    /**
+     * Summary of getOtpDetail
+     * @param mixed $otp
+     */
+    public function getOtpDetail(?int $otp = null)
     {
         if (($this->mainTableRecordId < 1)) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST.', $this->commonLangId);
