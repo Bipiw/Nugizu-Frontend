@@ -44,6 +44,23 @@ $primary-color-inverse: var(--primary-color-inverse);
 $third-color: var(--third-color);
 $third-color-inverse: var(--third-color-inverse);
 
+
+//font family
+//$font-family: 'DM Sans';
+
+//Font weight
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-normal: 500;
+$font-weight-bold: 600;
+$font-weight-bolder: 700;
+$font-weight-boldest: 800;
+
+//space
+$gap: 1.5rem;
+$gap-sm: 1rem;
+
+
 //fixed theme colors
 $txt-brand: $brand-color;
 $txt-body: rgba(0, 0, 0, 0.87);
@@ -59,6 +76,9 @@ $border: solid 1px $border-color;
 $border-light: solid 1px lighten($border-color, 5);
 $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
+$border-black: solid 1px #000;
+$border-brand: $brand-color;
+
 
 //backgrounds colors
 $bg-white: #fff;
@@ -72,8 +92,9 @@ $gray-light: #f3f4f5;
 $bg-placeholder: rgba(0, 0, 0, 0.03);
 $bg-form: #1770ca;
 $bg-form-inverse: #fff;
-//shadow
 
+
+//Shadow
 $shadow-rgb: var(--shadow-rgb);
 $shadow0: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 $shadow1: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
@@ -91,7 +112,9 @@ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px
   rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
   rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
-//radius
+
+
+//Radius
 $radius: 1px;
 $common-radius: 1px;
 $card-radius: 4px;
@@ -101,11 +124,25 @@ $radius3: 3px;
 $radius2: 2px;
 $radius1: 1px;
 
-//messages
+//Messages
 $success-color: #1dc9b7;
 $warning-color: #ffb822;
 $info-color: #5578eb;
 $danger-color: #fd397a;
+
+//aspect-ratio
+
+//$product-ratio: 155/84;
+$product-ratio: 1/1;
+$category-ratio: 4/1;
+$category-mobile-ratio: 4/3;
+$category-tablet-ratio: 4/3;
+$shop-ratio: 1/1;
+$shop-banner-ratio: 4/1;
+$hero-ratio: 16/5;
+$video-ratio: 16/9;
+$avatar-ratio: 1/1;
+
 
 // Mixins
 
