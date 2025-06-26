@@ -270,7 +270,7 @@ class Importexport extends ImportexportCommon
 
     public function getFileRow($csvFilePointer)
     {
-        return fgetcsv($csvFilePointer,escape:'\\');
+        return fgetcsv($csvFilePointer, escape: '\\');
     }
 
     public function getCell($arr, $index, $defaultValue = '')
@@ -3360,46 +3360,47 @@ class Importexport extends ImportexportCommon
         }
 
         $rs = $srch->getResultSet();
-        $products = $this->db->fetchAll($rs);
-        if (!empty($products)) {
+        $sheetData = array();
+        /* Sheet Heading Row [ */
+        $headingsArr = $this->getProductCustomFieldsColoumArr($langId);
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, $headingsArr, false, '', true);
+        /* ] */
+
+        while ($product = $this->db->fetch($rs)) {
             $prod = new Product();
-            $headingsArr = $this->getProductCustomFieldsColoumArr($langId);
-            CommonHelper::writeExportDataToCSV($this->CSVfileObj, $headingsArr);
-            foreach ($products as $product) {
-                $prodCat = 0;
-                $productId = $product['product_id'];
-                $productCategories = $prod->getProductCategories($productId);
-                if (!empty($productCategories)) {
-                    $selectedCat = array_keys($productCategories);
-                    $prodCat = $selectedCat[0];
-                }
-                $numericAttributes = Product::getProductNumericAttributes($productId, true);
-                $textualAttributes = Product::getProductTextualAttributes($productId, $langId, true);
-                $prodCatObj = new ProductCategory($prodCat);
-                $attributes = $prodCatObj->getAttrDetail($langId, 0, 'attr_type');
-                if (!empty($attributes)) {
-                    $attributes = $this->formatAttributesData($attributes, $numericAttributes, $textualAttributes);
-                    foreach ($attributes as $attribute) {
-                        $sheetData = array();
-                        foreach ($headingsArr as $columnKey => $heading) {
-                            $colValue = array_key_exists($columnKey, $attribute) ? $attribute[$columnKey] : '';
-                            if ('attr_identifier' == $columnKey) {
-                                $colValue = ($attribute['attr_name'] != '') ? $attribute['attr_name'] : $attribute[$columnKey];
-                            }
-                            if ('product_identifier' == $columnKey) {
-                                $colValue = $product['product_identifier'];
-                            }
-                            if ('product_id' == $columnKey) {
-                                $colValue = $product['product_id'];
-                            }
-                            $sheetData[] = $this->parseContentForExport($colValue);
+            $prodCat = 0;
+            $productId = $product['product_id'];
+            $productCategories = $prod->getProductCategories($productId);
+            if (!empty($productCategories)) {
+                $selectedCat = array_keys($productCategories);
+                $prodCat = $selectedCat[0];
+            }
+            $numericAttributes = Product::getProductNumericAttributes($productId, true);
+            $textualAttributes = Product::getProductTextualAttributes($productId, $langId, true);
+            $prodCatObj = new ProductCategory($prodCat);
+            $attributes = $prodCatObj->getAttrDetail($langId, 0, 'attr_type');
+            if (!empty($attributes)) {
+                $attributes = $this->formatAttributesData($attributes, $numericAttributes, $textualAttributes);
+                foreach ($attributes as $attribute) {
+                    $sheetData = array();
+                    foreach ($headingsArr as $columnKey => $heading) {
+                        $colValue = array_key_exists($columnKey, $attribute) ? $attribute[$columnKey] : '';
+                        if ('attr_identifier' == $columnKey) {
+                            $colValue = ($attribute['attr_name'] != '') ? $attribute['attr_name'] : $attribute[$columnKey];
                         }
-                        CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
+                        if ('product_identifier' == $columnKey) {
+                            $colValue = $product['product_identifier'];
+                        }
+                        if ('product_id' == $columnKey) {
+                            $colValue = $product['product_id'];
+                        }
+                        $sheetData[] = $this->parseContentForExport($colValue);
                     }
+                    CommonHelper::writeExportDataToCSV($this->CSVfileObj, $sheetData);
                 }
             }
-            CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
         }
+        CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
     }
     public function importProductShipping($csvFilePointer, $post, $langId, $userId = null)
     {
@@ -3680,6 +3681,7 @@ class Importexport extends ImportexportCommon
             if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
                 $columnVal = (float)$customFldsArr['field_value'];
                 if (!filter_var($columnVal, FILTER_VALIDATE_FLOAT) !== false) {
+                    $errorInRow = true;
                     $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
