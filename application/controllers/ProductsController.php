@@ -496,7 +496,7 @@ class ProductsController extends MyAppController
 
         $attrList = array();
         $attrCheckedArr = array();
-        if (empty($keyword) && $categoryId) {
+        if (empty($keyword) && $categoryId && FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
             $attrCheckedArr = FilterHelper::selectedAttributes($headerFormParamsAssocArr);
             $prodCatObj = new ProductCategory($categoryId);
             $attrList = $prodCatObj->getAttrDetail($this->siteLangId, [AttrGroupAttribute::ATTRTYPE_SELECT_BOX, AttrGroupAttribute::ATTRTYPE_CHECKBOXES]);

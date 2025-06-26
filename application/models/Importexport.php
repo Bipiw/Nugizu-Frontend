@@ -226,6 +226,10 @@ class Importexport extends ImportexportCommon
         if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             unset($arr[static::PRODUCT_OPTION]);
         }
+
+        if (!FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+            unset($arr[static::PRODUCT_CUSTOM_FIELDS]);
+        }
         return $arr;
     }
 
@@ -266,7 +270,7 @@ class Importexport extends ImportexportCommon
 
     public function getFileRow($csvFilePointer)
     {
-        return fgetcsv($csvFilePointer);
+        return fgetcsv($csvFilePointer,escape:'\\');
     }
 
     public function getCell($arr, $index, $defaultValue = '')
@@ -3309,7 +3313,7 @@ class Importexport extends ImportexportCommon
         CommonHelper::writeExportDataToCSV($this->CSVfileObj, array(), true, $this->CSVfileName);
     }
 
-    public function exportProductCustomFields(int $langId, int $offset = null, int $noOfRows = null, int $minId = null, int $maxId = null, int $userId = null, $isSellerProduct = false)
+    public function exportProductCustomFields(int $langId, ?int $offset = null, ?int $noOfRows = null, ?int $minId = null, ?int $maxId = null, ?int $userId = null, $isSellerProduct = false)
     {
         $srch = Product::getSearchObject();
         /*  $srch->joinTable(Product::DB_PRODUCT_TO_SHIP, 'INNER JOIN', Product::DB_TBL_PREFIX . 'id = ' . Product::DB_PRODUCT_TO_SHIP_PREFIX . 'prod_id', 'tpsr'); */
@@ -3668,6 +3672,14 @@ class Importexport extends ImportexportCommon
                 $columnVal = (int)$customFldsArr['field_value'];
                 if ($columnVal <= "0" || $columnVal > "99999999999") {
                     $errorInRow = true;
+                    $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
+                    CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                }
+            }
+
+            if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
+                $columnVal = (float)$customFldsArr['field_value'];
+                if (!filter_var($columnVal, FILTER_VALIDATE_FLOAT) !== false) {
                     $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
