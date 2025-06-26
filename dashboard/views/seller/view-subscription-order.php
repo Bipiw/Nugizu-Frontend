@@ -48,16 +48,18 @@
                         <span class="label"><?php echo Labels::getLabel('LBL_Date', $siteLangId); ?>: </span>
                         <span class="value"><?php echo FatDate::format($orderDetail['order_date_added'], true); ?></span>
                     </li>
-                    <li class="list-stats-item">
-                        <span class="label">
-                            <?php echo Labels::getLabel('LBL_Product_Upload_Limit', $siteLangId); ?>:</span>
-                        <span class="value"><?php echo $orderDetail['ossubs_products_allowed']; ?></span>
-                    </li>
-                    <li class="list-stats-item">
-                        <span class="label">
-                            <?php echo Labels::getLabel('LBL_Inventory_Upload_Limit', $siteLangId); ?>:</span>
-                        <span class="value"><?php echo $orderDetail['ossubs_inventory_allowed']; ?></span>
-                    </li>
+                    <?php if ($orderDetail['ossubs_type'] != SellerPackages::ADDON_TYPE) { ?>
+                        <li class="list-stats-item">
+                            <span class="label">
+                                <?php echo Labels::getLabel('LBL_Product_Upload_Limit', $siteLangId); ?>:</span>
+                            <span class="value"><?php echo $orderDetail['ossubs_products_allowed']; ?></span>
+                        </li>
+                        <li class="list-stats-item">
+                            <span class="label">
+                                <?php echo Labels::getLabel('LBL_Inventory_Upload_Limit', $siteLangId); ?>:</span>
+                            <span class="value"><?php echo $orderDetail['ossubs_inventory_allowed']; ?></span>
+                        </li>
+                    <?php } ?>
                     <li class="list-stats-item">
                         <span class="label">
                             <?php echo Labels::getLabel('LBL_LISTING_PRIORITY', $siteLangId); ?>:</span>
@@ -70,11 +72,13 @@
                             <span class="value"><?php echo $orderDetail['ossubs_rfq_offers_allowed']; ?></span>
                         </li>
                     <?php } ?>
-                    <li class="list-stats-item">
-                        <span class="label">
-                            <?php echo Labels::getLabel('LBL_Images_Limit', $siteLangId); ?>:</span>
-                        <span class="value"><?php echo $orderDetail['ossubs_images_allowed']; ?></span>
-                    </li>
+                    <?php if ($orderDetail['ossubs_type'] != SellerPackages::ADDON_TYPE) { ?>
+                        <li class="list-stats-item">
+                            <span class="label">
+                                <?php echo Labels::getLabel('LBL_Images_Limit', $siteLangId); ?>:</span>
+                            <span class="value"><?php echo $orderDetail['ossubs_images_allowed']; ?></span>
+                        </li>
+                    <?php } ?>
                 </ul>
             </div>
             <div class="card-table">
