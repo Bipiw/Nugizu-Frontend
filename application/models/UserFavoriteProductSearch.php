@@ -7,6 +7,7 @@ class UserFavoriteProductSearch extends SearchBase
     private $sellerProductsJoined;
     private $joinSellerOrder;
     private $commonLangId;
+    private $sellerUserJoined;
     public function __construct($langId = 0, $alias = 'ufp')
     {
         parent::__construct(Product::DB_TBL_PRODUCT_FAVORITE, 'ufp');
