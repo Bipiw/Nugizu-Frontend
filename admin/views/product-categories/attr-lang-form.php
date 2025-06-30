@@ -4,6 +4,7 @@ HtmlHelper::formatFormFields($langFrm);
 
 $langFrm->setFormTagAttribute('onsubmit', 'setupAttrLang($("#' . $langFrm->getFormTagAttribute('id') . '")[0]); return(false);');
 $langFrm->setFormTagAttribute('class', 'modal-body form form-edit modalFormJs');
+$langFrm->setFormTagAttribute('data-onclear', 'attrLangForm(' . $recordId . ',' . $attrId . ')');
 if (CommonHelper::getLayoutDirection() != $formLayout) {
     $langFrm->addFormTagAttribute('class', "layout--" . $formLayout);
     $langFrm->setFormTagAttribute('dir', $formLayout);

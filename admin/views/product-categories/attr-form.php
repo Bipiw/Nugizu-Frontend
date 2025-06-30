@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('onsubmit', 'setupAttr($("#' . $frm->getFormTagAttribute('id') . '")[0]); return(false);');
-$frm->setFormTagAttribute('data-onclear', 'editAttr(' . $attrId . ')');
+$frm->setFormTagAttribute('data-onclear', 'editAttr(' . $recordId . ',' . $attrId . ')');
 $frm->setFormTagAttribute('class', 'form modalFormJs');
 
 

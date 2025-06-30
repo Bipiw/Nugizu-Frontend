@@ -931,10 +931,9 @@ class ProductCategoriesController extends ListingBaseController
         die(json_encode($json));
     }
 
-    public function getAttributes()
+    public function getAttributes(int $prodCatId)
     {
         $post = FatApp::getPostedData();
-        $prodCatId = FatUtility::int($post['catId']);
 
         if (1 > $prodCatId) {
             Message::addErrorMessage(Labels::getLabel('MSG_INVALID_REQUEST', $this->siteLangId));
@@ -961,13 +960,11 @@ class ProductCategoriesController extends ListingBaseController
         $this->_template->render(false, false);
     }
 
-    public function attrForm()
+    public function attrForm(int $prodCatId, int $attrId)
     {
-        $prodCatId = FatApp::getPostedData('prodCategoryId', FatUtility::VAR_INT, 0);
         $attrData = array('attr_prodcat_id' => $prodCatId);
         $frm = $this->getForm();
 
-        $attrId = FatApp::getPostedData('attrId', FatUtility::VAR_INT, 0);
         if ($attrId > 0) {
             $attr = new AttrGroupAttribute($attrId);
             $attrData = $attr->getDetail();
