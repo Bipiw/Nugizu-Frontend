@@ -4,6 +4,7 @@ class UserFavoriteShopSearch extends SearchBase
 {
     private $langId;
     private $shopsJoined;
+    private $sellerOrderJoined;
 
     public function __construct($langId = 0)
     {
