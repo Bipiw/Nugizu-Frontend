@@ -11,7 +11,8 @@ class OmisePayController extends PaymentController
 
     protected function allowedCurrenciesArr()
     {
-        return ['THB'];
+        /*Currencies supported depend on the country in which your account is registered.*/
+        return ['THB', 'SGD', 'MYR', 'AUD', 'USD', 'JPY', 'IDR', 'HKD', 'GBP', 'EUR', 'DKK', 'CNY', 'CHF', 'CAD', 'AUD'];
     }
 
     private function init(): void
@@ -33,7 +34,7 @@ class OmisePayController extends PaymentController
         $frm = new Form('frmPaymentForm', array('id' => 'frmPaymentForm', 'action' => UrlHelper::generateUrl('OmisePay', 'send', array($orderId)), 'class' => "form form--normal"));
         $frm->addRequiredField(Labels::getLabel('FRM_ENTER_CREDIT_CARD_NUMBER', $this->siteLangId), 'cc_number');
         $frm->addRequiredField(Labels::getLabel('FRM_CARD_HOLDER_NAME', $this->siteLangId), 'cc_owner');
-        $data['months'] = applicationConstants::getMonthsArr($this->siteLangId);       
+        $data['months'] = applicationConstants::getMonthsArr($this->siteLangId);
 
         $data['year_expire'] = array();
         for ($i = date('Y'); $i < date('Y') + 11; $i++) {
