@@ -1297,12 +1297,14 @@ class Importexport extends ImportexportCommon
                 }
 
                 if ((0 == $attrId || $recheckFldName) && $this->isDefaultSheetData($langId)) {
-                    $numAttributes = AttrGroupAttribute::getNumericTypeArr($langId);
+                    // $numAttributes = AttrGroupAttribute::getNumericTypeArr($langId);
                     $attrGrpObj = new AttributeGroup($attrGrpId);
-                    $lastNumAndTxtAttr = $attrGrpObj->getLastNumAndTxtAttr($customFldsArr['attr_prodcat_id']);
-                    $nextNumAttr = intval($lastNumAndTxtAttr['num_attributes']) + 1;
-                    $nextTextAttr = intval($lastNumAndTxtAttr['text_attributes']) + 1;
+                    $numAndTxtAttr = $attrGrpObj->getNumTextValues($customFldsArr['attr_prodcat_id']);
+                    $excludeNumAttr = $numAndTxtAttr['num_attributes'] ?? [];
+                    $excludeTextAttr = $numAndTxtAttr['text_attributes'] ?? [];
+
                     if ($customFldsArr['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
+                        $nextTextAttr = AttributeGroup::getMinRandomNumber(1, 30, $excludeTextAttr);
                         if ($nextTextAttr > 30) {
                             $errInSheet = true;
                             $errMsg = Labels::getLabel('MSG_Text_Field_Limit_Error', $langId);
@@ -1314,6 +1316,7 @@ class Importexport extends ImportexportCommon
                         $attrFldName = 'prodtxtattr_text_' . $nextTextAttr;
                         $flagToDeletOldEntry = 1;
                     } else {
+                        $nextNumAttr = AttributeGroup::getMinRandomNumber(1, 30, $excludeNumAttr);
                         if ($nextNumAttr > 30) {
                             $errInSheet = true;
                             $errMsg = Labels::getLabel('MSG_Numeric_Field_Limit_Error', $langId);
@@ -1346,7 +1349,7 @@ class Importexport extends ImportexportCommon
 
                 if ($this->isDefaultSheetData($langId)) {
                     $customFldsArr['attr_fld_name'] = $attrFldName;
-                    $customFldsArr['attr_active'] = applicationConstants::YES;
+                    /*  $customFldsArr['attr_active'] = applicationConstants::YES; */
                     $customFldsArr['attr_options_identifier'] = $customFldsArr['attr_options'];
                     unset($customFldsArr['attr_postfix']);
                     unset($customFldsArr['attr_options']);

@@ -2661,4 +2661,6 @@ class CommonHelper extends FatUtility
 
         return preg_match($zipcodes[$countryCode], $zipcode) === 1;
     }
+
+    
 }

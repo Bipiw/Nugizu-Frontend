@@ -13,16 +13,20 @@ class AttributeGroup extends MyAppModel
 
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
     }
-    
+
     public static function getSearchObject(int $langId = 0): object
     {
         $srch = new SearchBase(static::DB_TBL, 'ag');
         if ($langId > 0) {
-            $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN',
-                    'ag_l.' . static::DB_TBL_LANG_PREFIX . 'attrgrp_id = ag.' . static::tblFld('id') . ' and
-			ag_l.' . static::DB_TBL_LANG_PREFIX . 'lang_id = ' . $langId, 'ag_l');
+            $srch->joinTable(
+                static::DB_TBL_LANG,
+                'LEFT OUTER JOIN',
+                'ag_l.' . static::DB_TBL_LANG_PREFIX . 'attrgrp_id = ag.' . static::tblFld('id') . ' and
+			ag_l.' . static::DB_TBL_LANG_PREFIX . 'lang_id = ' . $langId,
+                'ag_l'
+            );
         }
         return $srch;
     }
@@ -91,7 +95,7 @@ class AttributeGroup extends MyAppModel
         $attributes = FatApp::getDb()->fetchAll($rs);
 
         if (!empty($attributes)) {
-            foreach($attributes as $attribute) {
+            foreach ($attributes as $attribute) {
                 $attrFldName = explode('_', $attribute['attr_fld_name']);
                 if ($attribute['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
                     if ($attrFldName[2] > $lastTxtAttr) {
@@ -108,7 +112,31 @@ class AttributeGroup extends MyAppModel
         return array('text_attributes' => $lastTxtAttr, 'num_attributes' => $lastNumAttr);
     }
 
-    public static function displayTitle(int $grpId, int $langId) : string
+    public function getNumTextValues(int $prodCatId)
+    {
+        $txtAttr = $numAttr = [];
+
+        $srch = AttrGroupAttribute::getSearchObject();
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $prodCatId);
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'attrgrp_id', '=', $this->mainTableRecordId);
+        $srch->addMultipleFields(array('attr_fld_name', 'attr_identifier', 'attr_type'));
+        $srch->addOrder(AttrGroupAttribute::DB_TBL_PREFIX . 'display_order');
+        $srch->doNotCalculateRecords();
+        $rs = $srch->getResultSet();
+        $attributes = FatApp::getDb()->fetchAll($rs);
+
+        if (!empty($attributes)) {
+            foreach ($attributes as $attribute) {
+                if ($attribute['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
+                    $txtAttr[] = str_replace('prodtxtattr_text_', '', $attribute['attr_fld_name']);
+                } else {
+                    $numAttr[] = str_replace('prodnumattr_num_', '', $attribute['attr_fld_name']);
+                }
+            }
+        }
+        return array('text_attributes' => array_values($txtAttr), 'num_attributes' => array_values($numAttr));
+    }
+    public static function displayTitle(int $grpId, int $langId): string
     {
         $srch = static::getSearchObject($langId);
         $srch->addCondition('attrgrp_id', '=', $grpId);
@@ -116,5 +144,26 @@ class AttributeGroup extends MyAppModel
         $rs = $srch->getResultSet();
         $row = FatApp::getDb()->fetch($rs);
         return (!empty($row)) ? $row['attrgrp_name'] : "";
+    }
+
+    /**
+     * Summary of getMinRandomNumber
+     * @param int $min
+     * @param int $max
+     * @param array $exclude
+     */
+    public static function getMinRandomNumber(int $min = 1, int $max = 30, array $exclude = [])
+    {
+        $range = range($min, $max);
+        if (empty($exclude)) {
+            return $min;
+        }
+        $availableNumbers = array_diff($range, $exclude);
+        $availableNumbers = array_values($availableNumbers);
+
+        if (empty($availableNumbers)) {
+            return $max + 1;
+        }
+        return min($availableNumbers);
     }
 }

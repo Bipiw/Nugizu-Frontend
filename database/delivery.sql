@@ -245,3 +245,4 @@ ON DUPLICATE KEY UPDATE etpl_subject = VALUES(etpl_subject), etpl_body = VALUES(
 
 INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`) VALUES ('ORDER_REASSIGNED', '1', 'Order Re-Assigned', 'Hello {delivery_user_name},\r\n\r\nWe wanted to inform you that the assignment for Order {order_number}, which was previously allocated to you, has now been reassigned to another delivery partner.\r\n\r\n{SITE_NAME} Team', '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]', '1')
 ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements);
+ALTER TABLE `tbl_attribute_group_attributes` ADD UNIQUE(`attr_prodcat_id`, `attr_identifier`);
