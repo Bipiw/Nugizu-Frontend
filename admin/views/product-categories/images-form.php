@@ -13,8 +13,8 @@ $fld = $frm->getField('heading_icon');
 $fld->value = '<h3 class="h3">' . Labels::getLabel('LBL_ICON', $siteLangId) . '</h3>';
 
 /* if ($isParent) { */
-    $fld = $frm->getField('heading_thumb');
-    $fld->value = '<h3 class="h3">' . Labels::getLabel('LBL_THUMB', $siteLangId) . '</h3>';
+$fld = $frm->getField('heading_thumb');
+$fld->value = '<h3 class="h3">' . Labels::getLabel('LBL_THUMB', $siteLangId) . '</h3>';
 /* } */
 
 $fld = $frm->getField('heading_banner');
@@ -54,9 +54,9 @@ $bannerFld->value = '<div id="banner-imageListingJs"></div>';
 $bannerFld->htmlAfterField = '<span class="form-text text-muted preferredDimensions-js">' . sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), ' ' . $getProdCatBannerDimensions[ImageDimension::VIEW_DESKTOP]['width'] . ' x ' . $getProdCatBannerDimensions[ImageDimension::VIEW_DESKTOP]['height'] . '') . '</span>';
 
 /* if ($isParent) { */
-    $thumbFld = $frm->getField('cat_thumb');
-    $thumbFld->value = '<div id="thumb-imageListingJs"></div>';
-    $thumbFld->htmlAfterField = '<span class="form-text text-muted preferredDimensions-js">' . sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), ' ' . $getProdCatthumbDimensions['width'] . ' x ' . $getProdCatthumbDimensions['height'] . '') . '</span>';
+$thumbFld = $frm->getField('cat_thumb');
+$thumbFld->value = '<div id="thumb-imageListingJs"></div>';
+$thumbFld->htmlAfterField = '<span class="form-text text-muted preferredDimensions-js">' . sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), ' ' . $getProdCatthumbDimensions['width'] . ' x ' . $getProdCatthumbDimensions['height'] . '') . '</span>';
 /* } */
 
 
@@ -64,15 +64,15 @@ $fld = $frm->getField('seperator');
 $fld->value = '<div class="separator separator-dashed my-4"></div>';
 
 /* if ($isParent) { */
-    $fld = $frm->getField('seperatorthumb');
-    $fld->value = '<div class="separator separator-dashed my-4"></div>';
+$fld = $frm->getField('seperatorthumb');
+$fld->value = '<div class="separator separator-dashed my-4"></div>';
 /* } */
 $bannerLangFld = $frm->getField('banner_lang_id');
 $bannerLangFld->addFieldTagAttribute('class', 'catBannerLanguageJs');
 
 /* if ($isParent) { */
-    $thumbLangFld = $frm->getField('thumb_lang_id');
-    $thumbLangFld->addFieldTagAttribute('class', 'thumbLanguageJs');
+$thumbLangFld = $frm->getField('thumb_lang_id');
+$thumbLangFld->addFieldTagAttribute('class', 'thumbLanguageJs');
 /* } */
 $screenFld = $frm->getField('slide_screen');
 $screenFld->addFieldTagAttribute('class', 'catPrefDimensionsJs');
@@ -91,8 +91,10 @@ $otherButtons = [
         ],
         'label' => Labels::getLabel('LBL_MEDIA', $siteLangId),
         'isActive' => true
-    ],
-    [
+    ]
+];
+if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+    $otherButtons[] = [
         'attr' => [
             'href' => 'javascript:void(0)',
             'onclick' => 'catCustomFieldForm(' . $recordId . ')',
@@ -100,8 +102,8 @@ $otherButtons = [
         ],
         'label' => Labels::getLabel('LBL_CUSTOM_FIELD', $siteLangId),
         'isActive' => false
-    ]
-];
+    ];
+}
 
 $formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId); ?>
 
@@ -123,7 +125,7 @@ $formTitle = Labels::getLabel('LBL_CATEGORY_SETUP', $siteLangId); ?>
     var minHeightBaneerEle = $('input[name=banner_min_height]');
 
     $(document).on('change', '.catPrefDimensionsJs', function() {
-  
+
         var screenDesktop = <?php echo applicationConstants::SCREEN_DESKTOP ?>;
         var screenIpad = <?php echo applicationConstants::SCREEN_IPAD ?>;
 

@@ -9,12 +9,10 @@ if (getCookie("screenWidth") != screen.width) {
 
 var Dashboard = (function () {
     var menuChangeActive = function (el) {
-        var hasSubmenu = $(el).hasClass("has-submenu");
         $(global.menuClass + " .is-active").removeClass("is-active");
         $(el).addClass("is-active");
     };
     var sidebarChangeWidth = function () {
-        var $menuItemsTitle = $("li .menu-item__title");
         if ($("body").hasClass("sidebar-is-reduced")) {
             $("body")
                 .removeClass("sidebar-is-reduced")
@@ -1334,7 +1332,7 @@ function initMutipleMapMarker(
 
         centerControlDiv.appendChild(labelTag);
 
-        inputHtml.addEventListener("click", (e) => {
+        inputHtml.addEventListener("click", () => {
             infowindow.close();
             var targetElement = event.target || event.srcElement;
             if (targetElement.checked == true) {
@@ -1369,7 +1367,6 @@ function initMutipleMapMarker(
     HTMLMarker.prototype.draw = function () {
         var overlayProjection = this.getProjection();
         var position = overlayProjection.fromLatLngToDivPixel(this.pos);
-        var panes = this.getPanes();
         this.div.style.left = position.x + 'px';
         this.div.style.top = position.y + 'px';
     }
@@ -1407,7 +1404,7 @@ function createMarkers(markers) {
             google.maps.event.addListener(
                 newMarker,
                 "click",
-                (function (newMarker, index) {
+                (function (newMarker) {
                     return function () {
                         infowindow.close();
                         infowindow.setContent(marker["content"]);
@@ -1451,7 +1448,7 @@ function createCustomMarkers(customMarkers) {
 }
 
 function clearMoreSellerMarkers() {
-    $.each(customMarker, function (index, marker) {
+    $.each(customMarker, function (index) {
         customMarker[index].setMap(null);
     });
 }
@@ -1530,7 +1527,7 @@ function requestForQuoteFn(selprodId) {
                 onClose: function () {
                     $(".modalRfqJS").focus();
                 },
-                onSelect: function (selected, evnt) {
+                onSelect: function () {
                     $('[name="rfq_description"]').focus();
                 },
             });
@@ -1571,7 +1568,7 @@ function saveRfq(frm) {
             if (typeof isMultiple !== "undefined" && isMultiple !== false) {
                 $(this)
                     .find("option:selected")
-                    .each(function (i) {
+                    .each(function () {
                         data.append(eleName, $(this).val());
                     });
             } else if ("radio" == this.type) {
@@ -1620,7 +1617,7 @@ function saveRfq(frm) {
                 location.href = t.redirectUrl;
             }
         },
-        error: function (jqXHR, textStatus, errorThrown) {
+        error: function () {
             alert("Invalid Response.");
         },
     });
@@ -1694,7 +1691,7 @@ function saveMultipleRfq(frm) {
                 location.href = t.redirectUrl;
             }
         },
-        error: function (jqXHR, textStatus, errorThrown) {
+        error: function () {
             alert("Invalid Response.");
         },
     });
@@ -1722,7 +1719,7 @@ function addAddress(selprodId = 0) {
         }
     );
 }
-function saveAddress(frm, selprodId, rfq = false) {
+function saveAddress(frm, rfq = false) {
     if (!$(frm).validate()) {
         return;
     }

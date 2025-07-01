@@ -101,7 +101,7 @@ class UrlHelper extends FatUtility
         return $protocol . $_SERVER['SERVER_NAME'] . $url;
     }
 
-    public static function getCachedUrl(string $key, int $expiry = null, string $extension = '')
+    public static function getCachedUrl(string $key, mixed $expiry = null, string $extension = '')
     {
         $url = FatCache::getCachedUrl($key, $expiry, $extension);
 
@@ -115,7 +115,7 @@ class UrlHelper extends FatUtility
         return $url;
     }
 
-    public static function getAsFileUrl(string $key, int $expiry = null, string $extension = '')
+    public static function getAsFileUrl(string $key, ?int $expiry = null, string $extension = '')
     {
         return FatCache::getAsFileUrl($key, $expiry, $extension);
     }

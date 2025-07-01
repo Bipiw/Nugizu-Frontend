@@ -817,9 +817,9 @@ class ConfigurationsController extends ListingBaseController
 
                 $fld = $frm->addHtml('', 'pickup', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_PICKUP', $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CONFIGURE_THE_SETTINGS_RELATED_TO_THE_ORDER_PICKUP_SLOTS_AT_THE_CHECKOUT.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CONFIGURE_THE_SETTINGS_RELATED_TO_THE_ORDER_PICKUP_SLOTS_AT_THE_CHECKOUT.", $langId) . "</span>";
 
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DISPLAY_TIME_SLOTS_AFTER_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 1);
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_PACKAGING_TIME_FOR_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 1);
                 $fld->requirements()->setInt();
                 $fld->requirements()->setRange('1', '9999999999');
                 $fld->requirements()->setRequired(true);
@@ -880,7 +880,7 @@ class ConfigurationsController extends ListingBaseController
                     array(),
                     ''
                 );
-                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_STATUS_TO_APPLY_TO_THE_ORDER_WHEN_THE_ORDER_IS_CONFIRMED.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_STATUS_TO_APPLY_TO_THE_ORDER_WHEN_THE_ORDER_IS_CONFIRMED.", $langId) . "</span>";
 
                 $fld = $frm->addSelectBox(
                     Labels::getLabel("FRM_DEFAULT_PAID_ORDER_STATUS", $langId),
@@ -1727,7 +1727,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_SINGLE_SELLER_CART_INFO", $langId) . '.</span>';
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_USE_CUSTOM_FIELDS", $langId), 'CONF_USE_CUSTOM_FIELDS', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld);                
+                HtmlHelper::configureSwitchForCheckbox($fld);
 
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_WITHOUT_PRODUCT_VARIANTS", $langId), 'CONF_WITHOUT_PROD_VARIANTS', 1, array(), false, 0);
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_IT_WILL_MERGE_PROD_ADD_FORM_&_REMOVE_PROD_VARIANTS", $langId) . '.</span>';

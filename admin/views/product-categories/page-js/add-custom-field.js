@@ -1,7 +1,7 @@
 (function () {
 
     catCustomFieldForm = function (catId) {
-        fcom.ajax(fcom.makeUrl('ProductCategories', 'getAttributes'), { 'catId': catId }, function (t) {
+        fcom.ajax(fcom.makeUrl('ProductCategories', 'getAttributes', [catId]), [], function (t) {
             fcom.closeProcessing();
             $.ykmodal(t, '', 'modal-dialog-vertical-md');
             fcom.removeLoader();
@@ -24,8 +24,9 @@
     };
 
     editAttr = function (prodCategoryId, attrId) {
-        var data = 'prodCategoryId=' + prodCategoryId + '&attrId=' + attrId;
-        fcom.ajax(fcom.makeUrl('ProductCategories', 'attr-form', []), data, function (res) {
+        attrId = parseInt(attrId) || 0;
+        prodCategoryId = parseInt(prodCategoryId) || 0;
+        fcom.ajax(fcom.makeUrl('ProductCategories', 'attr-form', [prodCategoryId, attrId]), [], function (res) {
             fcom.closeProcessing();
             $.ykmodal(res, '', 'modal-dialog-vertical-md');
             fcom.removeLoader();

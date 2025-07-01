@@ -885,7 +885,7 @@ class CommonHelper extends FatUtility
             //$line = array_map( FatUtility::decodeHtmlEntities, $line );
             //fprintf( $temp_memory, chr(0xEF).chr(0xBB).chr(0xBF) );
             //fputs( $temp_memory, $bom = chr(0xEF) . chr(0xBB) . chr(0xBF) );
-            fputcsv($temp_memory, $line, $delimiter);
+            fputcsv($temp_memory, $line, $delimiter, escape: '\\');
         }
         /** rewrind the "file" with the csv lines **/
         fseek($temp_memory, 0);
@@ -920,7 +920,7 @@ class CommonHelper extends FatUtility
         }
 
         if (is_array($fileContent) && 0 < count($fileContent)) {
-            fputcsv($handle, $fileContent);
+            fputcsv($handle, $fileContent, escape: '\\');
         }
     }
 
@@ -969,10 +969,10 @@ class CommonHelper extends FatUtility
         $file = fopen(ImportexportCommon::IMPORT_ERROR_LOG_PATH . $fileName, "r");
 
         /**** Skip first heading row ****/
-        fgetcsv($file);
+        fgetcsv($file, escape: '\\');
         /**** Skip first heading row ****/
 
-        $havingData = fgetcsv($file);
+        $havingData = fgetcsv($file, escape: '\\');
 
         if (!$havingData) {
             unlink(ImportexportCommon::IMPORT_ERROR_LOG_PATH . $fileName);
@@ -2661,4 +2661,6 @@ class CommonHelper extends FatUtility
 
         return preg_match($zipcodes[$countryCode], $zipcode) === 1;
     }
+
+    
 }

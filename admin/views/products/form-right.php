@@ -86,7 +86,7 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                    ?>
+                ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
@@ -467,22 +467,24 @@ if (null != $fld) {
             </div>
         </div>
     <?php } ?>
-    <div class="card card-toggle" id="customFields">
-        <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse"
-            data-bs-target="#custom-fields-block" aria-expanded="false" aria-controls="custom-fields-block">
-            <div class="card-head-label">
-                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
-                </h3>
-                <span
-                    class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_CUSTOM_FIELDS', $langId); ?></span>
+    <?php if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) { ?>
+        <div class="card card-toggle" id="customFields">
+            <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse"
+                data-bs-target="#custom-fields-block" aria-expanded="false" aria-controls="custom-fields-block">
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
+                    </h3>
+                    <span
+                        class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_CUSTOM_FIELDS', $langId); ?></span>
+                </div>
+                <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
             </div>
-            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
-        </div>
-        <div class="card-body p-0 show" id="custom-fields-block">
-            <div class="p-4" id="customFieldsListJs">
+            <div class="card-body p-0 show" id="custom-fields-block">
+                <div class="p-4" id="customFieldsListJs">
+                </div>
             </div>
         </div>
-    </div>
+    <?php } ?>
     <div class="card card-toggle taxShipSectionJS" id="tax-shipping">
         <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#stock-block4"
             aria-expanded="false" aria-controls="stock-block4">
@@ -679,7 +681,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-            ?>
+        ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">

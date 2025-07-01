@@ -233,7 +233,7 @@ class MyAppModel extends FatModel
         return $row;
     }
 
-    public static function getAttributesByLangId($langId, $recordId, $attr = null, int $primaryTableJoinType = NULL, $active = NULL, $deleted =  NULL)
+    public static function getAttributesByLangId($langId, $recordId, $attr = null, ?int $primaryTableJoinType = NULL, $active = NULL, $deleted =  NULL)
     {
         $recordId = FatUtility::convertToType($recordId, FatUtility::VAR_INT);
         $langId = FatUtility::convertToType($langId, FatUtility::VAR_INT);

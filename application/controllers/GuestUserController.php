@@ -1690,8 +1690,7 @@ class GuestUserController extends MyAppController
             LibHelper::exitWithError($msg, true);
         }
 
-        $post = FatApp::getPostedData();
-
+        $post = FatApp::getPostedData();        
         if (count($post) < 1) {
             $msg = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
             LibHelper::exitWithError($msg, true);
@@ -1718,7 +1717,7 @@ class GuestUserController extends MyAppController
             $msg = current($frm->getValidationErrors());
             LibHelper::exitWithError($msg, true);
         }
-
+        $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         /* validate phone */
         $post['signUpWithPhone'] = $signUpWithPhone;
         $dialCode = FatApp::getPostedData('user_phone_dcode', FatUtility::VAR_STRING, '');
@@ -1781,7 +1780,6 @@ class GuestUserController extends MyAppController
             $verificationRequired = false;
         }
         $post['files'] = $_FILES;
-
         if (!$userObj->saveUserData($post)) {
             $msg = $userObj->getError();
             LibHelper::exitWithError($msg, true);

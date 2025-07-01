@@ -354,7 +354,7 @@ class Plugin extends PluginCommon
      * @param  mixed $error
      * @return bool
      */
-    public static function updateStatus(int $typeId, int $status, int $id = null, &$error = ''): bool
+    public static function updateStatus(int $typeId, int $status, ?int $id = null, &$error = ''): bool
     {
         $db = FatApp::getDb();
         $langId = CommonHelper::getLangId();

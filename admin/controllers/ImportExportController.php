@@ -1122,7 +1122,7 @@ class ImportExportController extends ListingBaseController
 
         $csvFilePointer = fopen($_FILES['import_file']['tmp_name'], 'r');
 
-        $firstLine = fgetcsv($csvFilePointer);
+        $firstLine = fgetcsv($csvFilePointer,escape: '\\');
         array_shift($firstLine);
         $firstLineLangArr = $firstLine;
         $langIndexLangIds = array();

@@ -106,7 +106,7 @@ if (null != $fld) {
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                                ?>
+                            ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -486,25 +486,27 @@ if (null != $fld) {
                         </div>
                     </div>
                 <?php } ?>
-                <div class="card card-toggle" id="customFields">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
-                        data-bs-target="#customFields-block" aria-expanded="false" aria-controls="customFields-block">
-                        <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
-                            </h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_CUSTOM_FIELDS', $langId); ?>
-                            </span>
+                <?php if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) { ?>
+                    <div class="card card-toggle" id="customFields">
+                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                            data-bs-target="#customFields-block" aria-expanded="false" aria-controls="customFields-block">
+                            <div class="card-head-label">
+                                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
+                                </h3>
+                                <span
+                                    class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_CUSTOM_FIELDS', $langId); ?>
+                                </span>
+                            </div>
+                            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>
-                        <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
-                    </div>
-                    <div class="collapse" id="customFields-block">
-                        <div class="card-body">
-                            <div id="customFieldsFormJs">
+                        <div class="collapse" id="customFields-block">
+                            <div class="card-body">
+                                <div id="customFieldsFormJs">
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                <?php } ?>
                 <div class="card card-toggle" id="tax-shipping">
                     <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse"
                         data-bs-target="#stock-block4" aria-expanded="false" aria-controls="stock-block4">
@@ -699,7 +701,7 @@ if (null != $fld) {
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                        ?>
+                    ?>
                         <div class="card">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -752,69 +754,69 @@ if (null != $fld) {
     var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
     var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
     var product_type = <?php echo $productType; ?>;
-    $(function () {
+    $(function() {
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
         <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields('<?php echo $productData['product_prodcat_id']; ?>');
-        <?php } ?>
-        tagifyProducts();
-        productDefaultImages();
-        var langId = getCurrentFrmLangId();
-        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
-            brand_active: 1,
-            langId: langId
-        });
-        select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
-            langId
-        });
+    <?php } ?>
+    tagifyProducts();
+    productDefaultImages();
+    var langId = getCurrentFrmLangId();
+    select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
+        brand_active: 1,
+        langId: langId
+    });
+    select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
+        langId
+    });
 
-        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
-            .webrootfront), {
-            langId
-        });
-        select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
-            langId
-        });
+    select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+        .webrootfront), {
+        langId
+    });
+    select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
+        langId
+    });
 
-        $('#addProductfrm .optionsJs').each(function (index) {
-            var selectedOptionData = [];
-            if (index in productOptions) {
-                let optionName = productOptions[index]['option_name'];
-                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
-                }
-                selectedOptionData = [{
-                    selected: true,
-                    id: productOptions[index]['option_id'],
-                    text: optionName,
-                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
-                }]
+    $('#addProductfrm .optionsJs').each(function(index) {
+        var selectedOptionData = [];
+        if (index in productOptions) {
+            let optionName = productOptions[index]['option_name'];
+            if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                optionName += '(' + productOptions[index]['option_identifier'] + ')';
             }
-            select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
-                resetOptionValuesTag,
-                resetOptionValuesTag,
-                '',
-                selectedOptionData
-            );
-            $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
-        });
+            selectedOptionData = [{
+                selected: true,
+                id: productOptions[index]['option_id'],
+                text: optionName,
+                option_is_separate_images: productOptions[index]['option_is_separate_images'],
+            }]
+        }
+        select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
+            resetOptionValuesTag,
+            resetOptionValuesTag,
+            '',
+            selectedOptionData
+        );
+        $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
+    });
 
 
-        $('#addProductfrm .optionValuesJs').each(function (index) {
-            tagifyOptionValue("#" + $(this).attr('id'));
-        });
-        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-        <?php } ?>
-        upcType();
-        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
-            fixTableColumnWidth();
-        })
+    $('#addProductfrm .optionValuesJs').each(function(index) {
+        tagifyOptionValue("#" + $(this).attr('id'));
+    });
+    <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+    <?php } ?>
+    upcType();
+    document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+        fixTableColumnWidth();
+    })
 
     });
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#product_fulfillment_type').trigger('change');
         var attachmentWithInventory = $('.attachmentWithInventoryJs:checked').val();
         <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
@@ -835,7 +837,7 @@ if (null != $fld) {
             $('#inventory').removeClass('d-none');
         }
     });
-    $(document).on('change', '.attachmentWithInventoryJs', function () {
+    $(document).on('change', '.attachmentWithInventoryJs', function() {
         if (prodTypeDigital == $('.productTypeJs').find(":selected").val()) {
             if (1 == $(this).val()) {
                 $('.digitalDownloadSectionJS').addClass('hidden');
@@ -845,17 +847,17 @@ if (null != $fld) {
         }
     });
 
-    $(window).on('load', function () {
+    $(window).on('load', function() {
         if (null != document.getElementById('stock-block1')) {
-            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
+            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
                 fixTableColumnWidth();
             });
         }
     });
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function () {
+        $('#selprod_unavilable_dates').on('change', function() {
             const selectedDate = $(this).val();
             if (selectedDate && !selectedDates.has(selectedDate)) {
                 selectedDates.add(selectedDate);
@@ -872,7 +874,7 @@ if (null != $fld) {
             $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function () {
+        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();

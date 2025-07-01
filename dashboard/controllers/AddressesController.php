@@ -326,7 +326,7 @@ class AddressesController extends LoggedUserController
                 $pickupInterval = ShopSpecifics::getAttributesById($addressArr['addr_record_id'], 'shop_pickup_interval');
             }
 
-            $displayTime = date("Y-m-d H:i:s", strtotime('+' . $pickupInterval . ' hour'));
+            $displayTime = date("Y-m-d H:i:s", strtotime('+' . $pickupInterval . ' min'));
             $currentDay = date('w', strtotime($displayTime));
             $displayDate = date("Y-m-d", strtotime($displayTime));
 
