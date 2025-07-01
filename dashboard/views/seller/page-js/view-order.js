@@ -1,6 +1,5 @@
 $(document).ready(function () {
-    var canShipByPlugin = 1;
-    $(document).on('click', 'input.manualShippingJs,select.manualShippingJs', function () {
+.on('click', 'input.manualShippingJs,select.manualShippingJs', function () {
         if ((this).is("select")) {
             manualShipping = $("select.manualShippingJs").val();
         } else {
@@ -30,7 +29,7 @@ $(document).ready(function () {
         if (0 < canShipByPlugin && 1 != manualShipping && orderShippedStatus == orderStatusId && 1 != instantDeliveryOrder) {
             proceedToShipment(op_id);
         } else {
-            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {
+            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function () {
                 setTimeout("pageRedirect(" + op_id + ")", 1000);
             });
         }
@@ -61,7 +60,7 @@ $(document).ready(function () {
 
     /* ShippingServices */
     generateLabel = function (opId) {
-        fcom.updateWithAjax(fcom.makeUrl('ShippingServices', 'generateLabel', [opId]), '', function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('ShippingServices', 'generateLabel', [opId]), '', function () {
             setTimeout(function () { window.location.href = fcom.makeUrl('Seller', 'viewOrder', [opId]) }, 300);
         });
     }
@@ -82,7 +81,7 @@ $(document).ready(function () {
 
             data = 'op_status_id=' + orderShippedStatus + '&op_id=' + opId + '&shipped_by_plugin=1&customer_notified=1&tracking_number=' + t.tracking_number;
 
-            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function (t) {
+            fcom.updateWithAjax(fcom.makeUrl('Seller', 'changeOrderStatus'), data, function () {
                 setTimeout("pageRedirect(" + opId + ")", 1000);
             });
         });
@@ -123,7 +122,7 @@ $(document).ready(function () {
         var opId = $("input[name='op_id']").val();
         data.append('op_id', opId);
 
-        $.each($('#downloadable_file')[0].files, function (i, file) {
+        $.each($('#downloadable_file')[0].files, function (_i, file) {
             data.append('additional_attachment', file);
         });
 
@@ -142,7 +141,7 @@ $(document).ready(function () {
                 fcom.displaySuccessMessage(ans.msg);
                 setTimeout("pageRedirect(" + opId + ")", 1000);
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function () {
                 alert("Error Occurred.");
             }
         });
@@ -191,7 +190,7 @@ $(document).ready(function () {
         });
     };
     cancelPickup = function (opId) {
-        fcom.updateWithAjax(fcom.makeUrl('ShippingServices', 'cancelPickup', [opId]), '', function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('ShippingServices', 'cancelPickup', [opId]), '', function () {
             setTimeout(function () { window.location.href = fcom.makeUrl('Seller', 'viewOrder', [opId]) }, 300);
         });
     };

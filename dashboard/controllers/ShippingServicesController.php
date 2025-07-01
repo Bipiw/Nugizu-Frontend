@@ -1,6 +1,6 @@
 <?php
 
-class ShippingServicesController extends SellerBaseController
+class ShippingServicesController extends LoggedUserController
 {    
     use ShippingServices;
 
