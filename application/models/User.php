@@ -852,7 +852,7 @@ class User extends MyAppModel
         if (!empty($userData['user_email'])) {
             $newEmail = 'xxxxxxx-' . $this->mainTableRecordId . substr($userData['user_email'], strpos($userData['user_email'], "@"));
         } else {
-            $newEmail = 'xxxxxxx-' . $this->mainTableRecordId .'@'.  $this->mainTableRecordId .'com';
+            $newEmail = 'xxxxxxx-' . $this->mainTableRecordId . '@' .  $this->mainTableRecordId . 'com';
         }
 
         $data = array(
@@ -925,7 +925,7 @@ class User extends MyAppModel
 
         $userData = $db->fetch($rs, 'user_id');
 
-        if ($userData['user_is_supplier'] || $userData['user_registered_initially_for']) {
+        if ((isset($userData['user_is_supplier']) && $userData['user_is_supplier']) || (isset($userData['user_registered_initially_for']) && $userData['user_registered_initially_for'])) {
             if (!$this->deleteUserReturnAddress()) {
                 $db->rollbackTransaction();
                 $this->error = $db->getError();
@@ -3428,7 +3428,7 @@ class User extends MyAppModel
         }
         FatApp::getDb()->query("UPDATE tbl_shops SET shop_user_valid = 1 WHERE shop_user_id = ( SELECT u.user_id FROM tbl_users u INNER JOIN tbl_user_credentials c ON u.user_id = c.credential_user_id WHERE u.user_id = " . $this->mainTableRecordId . " AND u.user_is_supplier = 1 AND u.user_deleted = 0 AND c.credential_active = 1 AND c.credential_verified = 1 LIMIT 1 )");
     }
-    
+
     /* Get By Email
      * 
      * @param string $email
@@ -3458,7 +3458,7 @@ class User extends MyAppModel
         }
         return true;
     }
-    
+
     /**
      * getUserParentId //if parent id is zero it will give the current user id.
      *

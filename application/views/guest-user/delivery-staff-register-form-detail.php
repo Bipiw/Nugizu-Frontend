@@ -145,7 +145,7 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label>
+            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_address1')->getCaption(); ?></label>
             <span class="spn_must_field">*</span></div>
             <div class="field-wraper">
                 <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
