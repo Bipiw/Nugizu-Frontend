@@ -166,9 +166,9 @@ class TimeSlot extends MyAppModel
                 $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
             }
             if (empty($slotInterval)) {
-                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 60);
             }
-            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
+            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' min'));
             $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
         }
 
@@ -228,9 +228,9 @@ class TimeSlot extends MyAppModel
                 $slotInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
             }
             if (empty($slotInterval)) {
-                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+                $slotInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 60);
             }
-            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' hour'));
+            $validTime = date("H:i:s", strtotime('+' . $slotInterval . ' min'));
             $srch->addCondition(self::tblFld('from_time'), '>=', $validTime);
         }
 

@@ -563,14 +563,14 @@ class CheckoutController extends MyAppController
                 $template = 'checkout/shipping-summary-pickup.php';
                 break;
             case Shipping::FULFILMENT_SHIP:
-                $shippingRates = $this->cartObj->getShippingOptions();                
+                $shippingRates = $this->cartObj->getShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
                 }
                 break;
             case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                $shippingRates = $this->cartObj->getInstantShippingOptions();               
+                $shippingRates = $this->cartObj->getInstantShippingOptions();
                 if (!empty($_SESSION['order_id'])) {
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
@@ -2737,11 +2737,11 @@ class CheckoutController extends MyAppController
 
             $pickupInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
             if (empty($pickupInterval)) {
-                $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 2);
+                $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 60);
             }
 
             $currentDay = date('w', strtotime(date('Y-m-d')));
-            $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' hour'));
+            $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' min'));
 
             $timeSlotObj = new TimeSlot();
             $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);

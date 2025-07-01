@@ -4198,8 +4198,8 @@ class SellerController extends SellerBaseController
         $fld->requirements()->setInt();
         $fld->requirements()->setPositive();
 
-        $fld = $frm->addTextBox(Labels::getLabel('FRM_DISPLAY_TIME_SLOTS_AFTER_ORDER', $this->siteLangId) . ' [' . Labels::getLabel('FRM_HOURS', $this->siteLangId) . ']', 'shop_pickup_interval', 2);
-        $fld->requirements()->setRange('2', '9999999999');
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_PACKAGING_TIME_FOR_ORDER', $this->siteLangId) . ' [' . Labels::getLabel('FRM_MINS', $this->siteLangId) . ']', 'shop_pickup_interval', 2);
+        $fld->requirements()->setRange('1', '9999999999');
 
         $shopDetails = Shop::getAttributesByUserId(UserAuthentication::getLoggedUserId(), null, false);
         $address = new Address(0, $this->siteLangId);
