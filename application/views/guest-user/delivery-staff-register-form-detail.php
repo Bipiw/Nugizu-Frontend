@@ -290,7 +290,7 @@ if (null != $dlvZipCode) {
                     if (isset($signUpWithPhone) && 1 == $signUpWithPhone) {
                         echo $frm->getFieldHTML('signUpWithPhone');
                     }
-                    echo $frm->getFieldHtml('fatpostsectkn');
+                    /* echo $frm->getFieldHtml('fatpostsectkn'); */
                     ?>
                 </div>
             </div>

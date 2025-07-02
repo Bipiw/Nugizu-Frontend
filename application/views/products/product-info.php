@@ -11,7 +11,7 @@
 $productCondArr = Product::getConditionArr($siteLangId);
 unset($productCondArr[Product::CONDITION_NEW]);
 if (array_key_exists($product['selprod_condition'], $productCondArr)) { ?>
-    <div class="list-radio product-type">
+    <div class="badge badge-info product-type">
         <?php echo $productCondArr[$product['selprod_condition']]; ?>
     </div>
 <?php

@@ -1639,7 +1639,7 @@ class GuestUserController extends MyAppController
     public function deliveryStaffSignUpWithPhone()
     {
         $registerFrm = $this->getDeliveryStaffRegistrationForm(true, 1);
-        $registerFrm->addSecurityToken();
+        // $registerFrm->addSecurityToken();
         $this->set('frm', $registerFrm);
 
         $this->set('canSignUpWithPhone', SmsArchive::canSendSms(SmsTemplate::LOGIN));
@@ -1653,7 +1653,7 @@ class GuestUserController extends MyAppController
     public function deliveryStaffSignUpWithEmail(int $return = 0)
     {
         $registerFrm = $this->getDeliveryStaffRegistrationForm(true, 0);
-        $registerFrm->addSecurityToken();
+        // $registerFrm->addSecurityToken();
         $this->set('frm', $registerFrm);
 
         $this->set('canSignUpWithPhone', SmsArchive::canSendSms(SmsTemplate::LOGIN));
@@ -1690,7 +1690,7 @@ class GuestUserController extends MyAppController
             LibHelper::exitWithError($msg, true);
         }
 
-        $post = FatApp::getPostedData();        
+        $post = FatApp::getPostedData();
         if (count($post) < 1) {
             $msg = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
             LibHelper::exitWithError($msg, true);
@@ -1712,7 +1712,7 @@ class GuestUserController extends MyAppController
             $post['user_id'] = 0;
         }
 
-        $post = $frm->getFormDataFromArray($post, [], !MOBILE_APP_API_CALL);
+        $post = $frm->getFormDataFromArray($post);
         if ($post === false) {
             $msg = current($frm->getValidationErrors());
             LibHelper::exitWithError($msg, true);
@@ -1752,9 +1752,9 @@ class GuestUserController extends MyAppController
             }
         }
 
-        if (MOBILE_APP_API_CALL == false) {
+        /* if (MOBILE_APP_API_CALL == false) {
             $frm->expireSecurityToken(FatApp::getPostedData());
-        }
+        } */
 
         $userObj = new User();
 
