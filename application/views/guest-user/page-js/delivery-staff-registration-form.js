@@ -3,6 +3,7 @@
         fcom.ajax(fcom.makeUrl('GuestUser', 'deliveryStaffSignUpWithPhone', [1]), '', function (t) {
             $('#sign-up').html(t);
             stylePhoneNumberFld();
+            loadCalanderFor18Plus();
         });
     };
 
@@ -10,6 +11,7 @@
         fcom.ajax(fcom.makeUrl('GuestUser', 'deliveryStaffSignUpWithEmail'), '', function (t) {
             $('#sign-up').html(t);
             stylePhoneNumberFld();
+            loadCalanderFor18Plus();
         });
     };
 
@@ -26,7 +28,7 @@
             data.append(this.name, $(this).val());
         });
 
-        $(frm).find('input[type=file]').each(function (i, v) {
+        $(frm).find('input[type=file]').each(function (_i, v) {
             data.append(v.name, v.files[0]);
         });
         $.ajax({
@@ -56,7 +58,7 @@
                 }
                 return;
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function (_jqXHR, _textStatus, _errorThrown) {
                 alert("Error Occurred.");
             }
         });
@@ -79,6 +81,17 @@
         });
         return false;
     };
+
+    loadCalanderFor18Plus = function () {
+        var date = new Date();
+        date.setFullYear(date.getFullYear() - 18);
+        $('.fldDateJs').datepicker('option', {
+            maxDate: date,
+            onClose: function () {
+                $(this).closest('form').find('.phoneJs').focus();
+            }
+        });
+    }
 })();
 
 $(document).ready(function () {
@@ -108,19 +121,12 @@ $(document).ready(function () {
                         return;
                     }
                 },
-                error: function (jqXHR, textStatus, errorThrown) {
+                error: function (_jqXHR, _textStatus, _errorThrown) {
                     alert("Error Occurred.");
                 }
             });
         }
     });
 
-    var date = new Date();
-    date.setFullYear(date.getFullYear() - 18);
-    $('.fldDateJs').datepicker('option', {
-        maxDate: date,
-        onClose: function() {
-            $(this).closest('form').find('.phoneJs').focus();
-        }
-    });
+    loadCalanderFor18Plus();
 }); 
