@@ -3494,7 +3494,8 @@ class EmailHandler extends FatModel
             $appNotification = CommonHelper::replaceStringData(Labels::getLabel('MSG_ORDER_({ORDER-NUMBER})_REASSIGNED_TO_ANOTHER_DELIVERY_PARTNER', $langId), ['{ORDER-NUMBER}' => $data['order_number']]);
             $customData = array(
                 'invoiceNumber' => $data["op_invoice_number"],
-                'orderId' => $data["op_order_id"]
+                'orderId' => $data["op_order_id"],
+                'opId' => $data["op_id"]
             );
 
             $notificationDataArr = array(
