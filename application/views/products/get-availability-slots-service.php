@@ -68,7 +68,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         let ulSlots = container.find('div.slots');
         if (ulSlots.length === 0) {
             ulSlots = $('<div class="slots"></div>');
-            container.prepend(ulSlots);
+            container.append(ulSlots);
         }
 
         let dateItem = ulSlots.find('.slots-item[data-date="' + date + '"]');
