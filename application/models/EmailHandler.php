@@ -1382,7 +1382,7 @@ class EmailHandler extends FatModel
         if (1 > $langId) {
             return 'ERR_Invalid_Lang';
         }
-        $this->langId = $langId;
+        // $this->langId = $langId;
 
         $srch = new WithdrawalRequestsSearch();
         $srch->joinUsers(true);
