@@ -1317,7 +1317,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->addMultipleFields(['op_id', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'plugin_code']);
         $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
         if (false == $orderDetail) {
-            LibHelper::exitWithError(Labels::getLabel('MSG_INVALID_ACCESS', $this->siteLangId), true);
+            LibHelper::exitWithError(Labels::getLabel('MSG_ORDER_ALREADY_ACCEPTED_BY_ANOTHER_DRIVER', $this->siteLangId), true);
         }
 
         /* Fetch all order items form same shop */
