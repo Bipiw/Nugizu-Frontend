@@ -1,0 +1,73 @@
+$clipboard-size: 30px;
+
+.clipboard {
+  background-color: transparent;
+  position: relative;
+  gap: 10px;
+  flex: 1;
+  //max-width: 400px;
+  //width: 100%;
+  width: max-content;
+  border-color: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  //padding: 0.5rem 0.8rem;
+  line-height: 1;
+  white-space: nowrap;
+
+  &:is(:hover, :focus, :active) {
+    cursor: pointer;
+
+    .copy-btn {
+      @include transition;
+      opacity: 1;
+      #{$start-direction}: 0;
+    }
+  }
+
+  .copy-input {
+    //max-width: 248px;
+    width: 100%;
+    line-height: 1.4;
+    cursor: pointer;
+    background-color: transparent;
+    text-align: initial;
+    font-size: 0.8rem;
+    border: none;
+    //border-radius: $radius;
+    border-radius: $card-radius;
+    padding: 5px;
+    color: $txt-gray;
+    font-weight: 600;
+    word-break: break-all;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .copy-btn {
+    opacity: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: $clipboard-size;
+    width: $clipboard-size;
+    //border-radius: $radius;
+    font-size: 1.2rem;
+    transition: all 0.5s ease;
+    position: relative;
+    #{$start-direction}: -0.5rem;
+    @include btn-hover;
+
+    &:active,
+    &:focus {
+      box-shadow: none;
+    }
+  }
+}
