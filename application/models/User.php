@@ -2771,7 +2771,11 @@ class User extends MyAppModel
         } elseif (!empty($userPhone) && ($row['user_phone_dcode'] . $row['user_phone'] == $userPhone || $row['user_phone_dcode'] . $row['user_phone'] == $userName)) {
             $this->error = Labels::getLabel('ERR_DUPLICATE_PHONE.', $this->commonLangId);
             if ($row['credential_verified'] == applicationConstants::NO) {
-                $this->error .= ' ' . Labels::getLabel('MSG_THIS_PHONE_NUMBER_IS_NOT_VERIFIED_YET._DO_YOU_WANT_TO_CONTINUE?_{CONTINUE-BTN}', $this->commonLangId);
+                $message = Labels::getLabel('ERR_THIS_PHONE_NUMBER_IS_NOT_VERIFIED_YET._DO_YOU_WANT_TO_CONTINUE?_{CONTINUE-BTN}', $this->commonLangId);
+                $replacements = [
+                    '{CONTINUE-BTN}' => '<a class="btn btn-outline-white" href="javascript:void(0);" onclick="loginPopupOtp(' . $row['user_id'] . ', ' . applicationConstants::NO . ')">' . Labels::getLabel('BTN_PROCEED', $this->commonLangId) . '</a>'
+                ];
+                $this->error .= ' ' . CommonHelper::replaceStringData($message, $replacements);
             }
             return false;
         }

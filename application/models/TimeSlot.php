@@ -239,9 +239,18 @@ class TimeSlot extends MyAppModel
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
-
-    public static function getReservedDatesBySelProdId(int $selprod_id)
+    
+    /**
+     * getReservedDatesBySelProdId
+     *
+     * @param  int $selprod_id
+     * @return array
+     */
+    public static function getReservedDatesBySelProdId(int $selprod_id):array
     {
+        if(1 > $selprod_id){
+            return [];
+        }
         $srch = new SearchBase(static::DB_TBL_RES_DATE, 'ud');
         $srch->addCondition('rdate_record_id', '=', 'mysql_func_' . $selprod_id, 'AND', true);
         $srch->addCondition('rdate_type', 'IN', [TimeSlot::DATES_AVAILABLE, TimeSlot::DATES_UNAVAILABLE]);

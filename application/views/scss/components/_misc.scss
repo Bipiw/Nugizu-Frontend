@@ -494,18 +494,24 @@ mark,
 }
 
 .badges-list {
+  // border-radius: 2px;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 5px;
-  width: 100%;
+  gap: 3px;
+  margin-bottom: 5px;
+  // width: 100%;
 
   &-img {
+    background-color: transparent;
+    border: $border;
+    padding: 2px;
+    width: 30px;
+    height: 30px;
+    aspect-ratio: 1/1;
     border-radius: 6px;
-    height: 100%;
-    width: 100%;
+
     object-fit: cover;
-    max-width: 22px;
+    //max-width: 22px;
   }
 }
 
