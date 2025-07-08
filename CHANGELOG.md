@@ -268,3 +268,4 @@
     - Bug-092731 - It shows duplicate record found while creating a product inventory.
     - Bug-089776 - RFQ offer limit flow not handled in case of DIsabled RFQ.
     - Bug-094808 - Shipping rates are appearing as null for Service and digital products.
+    - Bug-094716 - Shipping API charges are not being deducted from the admin account when the buyer selects Stripe Connect as the payment method. 
