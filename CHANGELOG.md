@@ -267,3 +267,4 @@
     - Bug-092716 - Fulfillment Type Options Not Reflecting Admin Settings on Seller Product Setup Form.
     - Bug-092731 - It shows duplicate record found while creating a product inventory.
     - Bug-089776 - RFQ offer limit flow not handled in case of DIsabled RFQ.
+    - Bug-094808 - Shipping rates are appearing as null for Service and digital products.

@@ -39,8 +39,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $data['rates']['totalShippingCost'] += $selectedRates['mshipapi_cost'];
                             $selectedRates['mshipapi_cost'] = CommonHelper::displayMoneyFormat($selectedRates['mshipapi_cost']);
                         }
-                        
-                        $data['rates']['data'][] = (object)$selectedRates;
+                        if (!empty($selectedRates)) {
+                            $data['rates']['data'][] = (object)$selectedRates;
+                        }
 
                         $data['products'][] = $product;
                     }
@@ -93,7 +94,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
-                        $data['rates']['data'][] = is_array($selectedShippingProducts) && isset($selectedShippingProducts[$product['selprod_id']]) ? $selectedShippingProducts[$product['selprod_id']] : (object)[];
+                        if (is_array($selectedShippingProducts) && isset($selectedShippingProducts[$product['selprod_id']])) {
+                            $data['rates']['data'][] = $selectedShippingProducts[$product['selprod_id']];
+                        }
                         $productItems[$shippedBy]['data'][] = $data;
                     }
                 }
