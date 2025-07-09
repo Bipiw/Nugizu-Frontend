@@ -250,7 +250,7 @@ if (!$primaryOrder) {
     });
 }
 $data['orderDetail']['order_net_amount'] = CommonHelper::displayMoneyFormat($orderDetail['order_net_amount']);
-
+$data['canSendDeliveryOtp'] = SmsArchive::canSendSms(SmsTemplate::DELIVERY_OTP);
 if (empty($orderDetail)) {
     $status = applicationConstants::OFF;
 }

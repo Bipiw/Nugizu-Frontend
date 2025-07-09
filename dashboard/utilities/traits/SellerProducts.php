@@ -951,13 +951,13 @@ trait SellerProducts
         }
 
         if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && 0 < $this->selProdRecordId) {
-            if (!$this->setupServiceSlots($post, $selprod_id)) {
+            if (!$this->setupServiceSlots($post, $this->selProdRecordId)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_TIME_SLOTS', $this->siteLangId));
             }
             $unavilableDates = $post['unavailable_dates'] ?? [];
             $dateType = FatApp::getPostedData('selprod_unavilable_date_type', FatUtility::VAR_INT, TimeSlot::DATES_AVAILABLE);
-            if (!$this->setupUnavilableDates($unavilableDates, $selprod_id, $dateType)) {
+            if (!$this->setupUnavilableDates($unavilableDates, $this->selProdRecordId, $dateType)) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Labels::getLabel('LBL_UNABLE_TO_SET_SERVICE_UNAVILABLE_DATES', $this->siteLangId));
             }
@@ -1090,6 +1090,9 @@ trait SellerProducts
 
     private function getServiceSlotData($selprod_id)
     {
+        if (1 > $selprod_id) {
+            return [];
+        }
         $timeSlotObj = new TimeSlot();
         $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selprod_id);
         $slotData = [];
