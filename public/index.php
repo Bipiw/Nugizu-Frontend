@@ -27,7 +27,7 @@ if (file_exists($filename)) {
     $filelastmodified = filemtime($filename);
     if ((time() - $filelastmodified) < 1*60) {
         if (!strpos($_SERVER['REQUEST_URI'], 'app-api')=== false) {
-            $arr = array('status'=>0,'msg'=>'We are restoring database as a scheduled process. Please try in about a minute.');
+            $arr = array('status'=>-2,'msg'=>'We are restoring database as a scheduled process. Please try in about a minute.');
             die(json_encode($arr));
         }
         die('We are restoring database as a scheduled process. Please try in about a minute.');
@@ -40,7 +40,7 @@ if (strpos(CONF_UPLOADS_PATH, 's3://') === false) {
         $filelastmodified = filemtime($filename);
         if ((time() - $filelastmodified) < 3 * 60) {
             if (!strpos($_SERVER['REQUEST_URI'], 'app-api') === false) {
-                $arr = array('status' => 0, 'msg' => 'We are restoring database as a scheduled process. Please try in about a minute.');
+                $arr = array('status' => -2, 'msg' => 'We are restoring database as a scheduled process. Please try in about a minute.');
                 die(json_encode($arr));
             }
             require_once('maintenance.php');
