@@ -367,3 +367,4 @@
     - Bug-093808 - It shows an error message while binding an delivery partner.
     - Bug-093781 - {site name} is not appearing in SMS template for email change. 
     - Bug-093802 - It shows a fatal error on the checkout page.
+    - Bug-094166 - Location selection on the map in shipping address does not work properly.

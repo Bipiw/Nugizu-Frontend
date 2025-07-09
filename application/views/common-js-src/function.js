@@ -962,6 +962,22 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
             });
     }
 
+    if (null != document.getElementById("addr_state_id")) {
+        document
+            .getElementById("addr_state_id")
+            .addEventListener("change", function () {
+                var sel = document.getElementById("addr_country_id");
+                var country = sel.options[sel.selectedIndex].text;
+
+                var sel = document.getElementById("addr_state_id");
+                var state = sel.options[sel.selectedIndex].text;
+
+                address = country + " " + state;
+
+                geocodeAddress(geocoder, map, infowindow, { address: address });
+            });
+    }
+
     if (null != document.getElementById("shop_country_code")) {
         document
             .getElementById("shop_country_code")
@@ -973,7 +989,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
     }
 
     if ('undefined' == typeof $('#' + elementId).data('syncFormToMap') || 1 == $('#' + elementId).data('syncFormToMap')) {
-        $(document).on("change", ".addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateJs, .addrPostCodeJs, .addrCountryJs",
+        $(document).on("change", ".addrLine1Js, .addrLine2Js, .addrCityJs, .addrStateCodeJs, .addrPostCodeJs, .addrCountryJs",
             function () {
                 geocodeAddress(
                     geocoder,
@@ -1181,7 +1197,7 @@ function geocodeSetData(results, elementId = 'map') {
             $(".addrCountryJs option").each(function () {
                 if (this.text.toLowerCase() == data.country.toLowerCase()) {
                     $(".addrCountryJs option:selected").removeAttr("selected");
-                    $(this).attr("selected", "selected");
+                    $(this).prop('selected', true);
 
                     if ($(".addrStateJs").length) {
                         $(".addrStateJs option:selected").removeAttr("selected");
