@@ -513,6 +513,27 @@ class ProductsController extends ListingBaseController
         $post['shipping_profile'] = FatApp::getPostedData('shipping_profile', FatUtility::VAR_INT, 0);
         $this->validateGetForm($post);
 
+        if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0) && 0 < $post['ptc_prodcat_id']) {
+            $prodCat = $post['ptc_prodcat_id'];
+            $prod = new Product();
+            $prodCatAttr = array();
+            $attrData = array(
+                'product_id' => $recordId,
+            );
+            $prodCatObj = new ProductCategory($prodCat);
+            $prodCatAttr = $prodCatObj->getAttrDetail($langId, 0);
+            $updatedProdCatAttr = array();
+            foreach ($prodCatAttr as $attr) {
+                $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
+            }
+            $prodCatAttr = $prod->formatAttributesData($prodCatAttr);
+            $custonProdFrm = $prod->getProdCatCustomFieldsForm($prodCatAttr, $langId, false, $attrData);
+            $customPost = $custonProdFrm->getFormDataFromArray(FatApp::getPostedData());
+            if (false === $customPost) {
+                LibHelper::exitWithError(Labels::getLabel('LBL_CUSTOM_FIELD_VALUES_ARE_MISSSING', $langId), true);
+            }
+        }
+
         $recordId = $post['record_id'];
         $langId = $post['lang_id'];
         /* sendApprovalStatusUpdate to seller */
