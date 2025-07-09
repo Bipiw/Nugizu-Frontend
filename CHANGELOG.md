@@ -369,3 +369,5 @@
     - Bug-093802 - It shows a fatal error on the checkout page.
     - Bug-094682 - The slots define while adding all inventories does not appear on single inventory setup form.
     - Bug-093828 - Mandatory validation messages appear for custom fields, but the product form still gets saved successfully.
+    - Bug-094166 - Location selection on the map in shipping address does not work properly.
+    - Bug-094682 - The slots define while adding all inventories does not appear on single inventory setup form.

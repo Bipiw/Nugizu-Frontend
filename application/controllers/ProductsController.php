@@ -107,7 +107,7 @@ class ProductsController extends MyAppController
                 break;
         }
 
-        $get['vtype']  = $get['vtype'] ?? 'grid';
+        $get['vtype'] = $get['vtype'] ?? 'grid';
         if (!FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && $get['vtype'] == 'map') {
             $get['vtype'] = 'grid';
         }
@@ -710,7 +710,7 @@ class ProductsController extends MyAppController
             $selProdReviewObj = $this->getSelProdReviewObj();
             $selProdReviewObj->addCondition('spr.spreview_product_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $selProdReviewObj->addCondition('spreview_product_id', '=', $row['product_id']);
-            $row += (array)FatApp::getDb()->fetch($selProdReviewObj->getResultSet());
+            $row += (array) FatApp::getDb()->fetch($selProdReviewObj->getResultSet());
             $row['prod_rating'] = $row['prod_rating'] ?? 0;
             $row['totReviews'] = $row['totReviews'] ?? 0;
         }
@@ -1001,7 +1001,7 @@ class ProductsController extends MyAppController
             $srch->setDefinedCriteria($this->siteLangId);
             $srch->doNotCalculateRecords();
             $srch->addMultipleFields(
-                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy',  'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city')
+                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city')
             );
             $srch->addCondition('shop_id', '=', $product['shop_id']);
             $srch->setPageSize(1);
@@ -1085,7 +1085,7 @@ class ProductsController extends MyAppController
 
             $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($selprod_id);
             $this->set('currentStock', $currentStock);
-            $this->set('isOutOfMinOrderQty', ((int)($product['selprod_min_order_qty'] > $currentStock)));
+            $this->set('isOutOfMinOrderQty', ((int) ($product['selprod_min_order_qty'] > $currentStock)));
 
             /* Get Product Volume Discount (if any)[ */
             $this->set('volumeDiscountRows', $sellerProduct->getVolumeDiscounts());
@@ -1664,7 +1664,7 @@ class ProductsController extends MyAppController
             $this->set('html', $html);
             $this->_template->render(false, false, 'json-success.php', false, false);
         }
-        $cacheKey = $this->siteLangId . '-' .  urlencode($keyword);
+        $cacheKey = $this->siteLangId . '-' . urlencode($keyword);
 
 
         $autoSuggetionsCache = CacheHelper::get('autoSuggetionsCache' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
@@ -1864,7 +1864,7 @@ class ProductsController extends MyAppController
         $frm = new Form('frmBuyProduct', array('id' => 'frmBuyProduct'));
         $fld = $frm->addTextBox(Labels::getLabel('FRM_QUANTITY', $formLangId), 'quantity', 1);
         $fld->requirements()->setIntPositive();
-        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-brand btn-block quickView add-to-cart addToCartJs" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
+        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-add-to-cart quickView add-to-cart addToCartJs" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
         $frm->addHiddenField('', 'selprod_id');
         return $frm;
     }
@@ -2711,7 +2711,8 @@ class ProductsController extends MyAppController
                             if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
                                 $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
                             }
-                            if (!empty($activeDate)) break;
+                            if (!empty($activeDate))
+                                break;
                         }
                     }
                 }

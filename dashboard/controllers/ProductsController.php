@@ -1075,7 +1075,7 @@ class ProductsController extends SellerBaseController
 
         if ($action == 'form') {
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
-            $this->nodes[] = array('title' => Labels::getLabel('LBL_CATALOG'), 'href' => UrlHelper::generateUrl("Seller", "catalog"));
+            $this->nodes[] = array('title' => Labels::getLabel('LBL_PRODUCT_CATALOG'), 'href' => UrlHelper::generateUrl("Seller", "catalog"));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
         } else {
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));

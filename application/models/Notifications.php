@@ -150,12 +150,28 @@ class Notifications extends MyAppModel
 
             SystemLog::plugin(json_encode($errorBody), $response, 'Firebase Push Notification Failure');
             curl_close($ch);
+            FatApp::getDb()->updateFromArray(
+                self::DB_TBL,
+                array('unotification_sent_to_app' => 1),
+                array(
+                    'smt' => "unotification_id = ?",
+                    'vals' => array((int)$notificationId)
+                )
+            );
             return false;
         } else {
             $response = json_decode($response, true);
             if (json_last_error() !== JSON_ERROR_NONE || !empty($response['error'])) {
                 SystemLog::plugin(json_encode($data), json_encode($response), 'Firebase Push Notification Failure');
                 curl_close($ch);
+                FatApp::getDb()->updateFromArray(
+                    self::DB_TBL,
+                    array('unotification_sent_to_app' => 1),
+                    array(
+                        'smt' => "unotification_id = ?",
+                        'vals' => array((int)$notificationId)
+                    )
+                );
                 return false;
             }
         }
@@ -211,7 +227,6 @@ class Notifications extends MyAppModel
             $srch->addCondition('unotification_id', '=', $notificationId);
         } else {
             $srch->addCondition('unotification_sent_to_app', '=', applicationConstants::NO);
-            $srch->addCondition('unotification_is_read', '=', applicationConstants::NO);
         }
         $srch->addOrder('unotification_date', 'ASC');
         $srch->addGroupBy('unotification_id');
@@ -231,13 +246,28 @@ class Notifications extends MyAppModel
 
         foreach ($results as $data) {
             if (1 > $data['unotification_user_id']) {
+                FatApp::getDb()->updateFromArray(
+                    self::DB_TBL,
+                    array('unotification_sent_to_app' => 1),
+                    array(
+                        'smt' => "unotification_id = ?",
+                        'vals' => array((int)$data['unotification_id'])
+                    )
+                );
                 continue;
             }
-
             if (!array_key_exists($data['unotification_user_id'], $fcmDeviceIdsArr)) {
                 $uObj = new User($data['unotification_user_id']);
                 $fcmDeviceIds = $uObj->getPushNotificationTokens();
                 if (empty($fcmDeviceIds)) {
+                    FatApp::getDb()->updateFromArray(
+                        self::DB_TBL,
+                        array('unotification_sent_to_app' => 1),
+                        array(
+                            'smt' => "unotification_id = ?",
+                            'vals' => array((int)$data['unotification_id'])
+                        )
+                    );
                     continue;
                 }
                 $fcmDeviceIdsArr[$data['unotification_user_id']] = $fcmDeviceIds;

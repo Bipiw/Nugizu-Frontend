@@ -2761,14 +2761,14 @@ class User extends MyAppModel
             return true;
         }
 
-        if ($row['credential_username'] == $userName) {
+        if ($row['credential_username'] == $userName || $row['credential_username'] == $userEmail) {
             $this->error = Labels::getLabel('ERR_DUPLICATE_USERNAME', $this->commonLangId);
             return false;
         }
-        if (empty($userPhone) && $row['credential_email'] == $userEmail) {
+        if (empty($userPhone) && ($row['credential_email'] == $userEmail || $row['credential_email'] == $userName)) {
             $this->error = Labels::getLabel('ERR_DUPLICATE_EMAIL', $this->commonLangId);
             return false;
-        } elseif (!empty($userPhone) && $row['user_phone_dcode'] . $row['user_phone'] == $userPhone) {
+        } elseif (!empty($userPhone) && ($row['user_phone_dcode'] . $row['user_phone'] == $userPhone || $row['user_phone_dcode'] . $row['user_phone'] == $userName)) {
             $this->error = Labels::getLabel('ERR_DUPLICATE_PHONE.', $this->commonLangId);
             if ($row['credential_verified'] == applicationConstants::NO) {
                 $message = Labels::getLabel('ERR_THIS_PHONE_NUMBER_IS_NOT_VERIFIED_YET._DO_YOU_WANT_TO_CONTINUE?_{CONTINUE-BTN}', $this->commonLangId);
@@ -2787,6 +2787,8 @@ class User extends MyAppModel
         $srch = $this->getUserSearchObj(array('user_id', 'credential_email', 'credential_username', 'credential_verified', 'user_deleted'), true, false);
         $condition = $srch->addCondition('credential_username', '=', $userName);
         $condition->attachCondition('credential_email', '=', $userEmail, 'OR');
+        $condition->attachCondition('credential_email', '=', $userName, 'OR');
+        $condition->attachCondition('credential_username', '=', $userEmail, 'OR');
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         return FatApp::getDb()->fetch($rs);
@@ -2797,6 +2799,7 @@ class User extends MyAppModel
         $srch = $this->getUserSearchObj(['user_id', 'user_phone_dcode', 'user_phone', 'credential_username', 'credential_verified', 'user_deleted']);
         $condition = $srch->addCondition('credential_username', '=', $userName);
         $condition->attachCondition('mysql_func_CONCAT(user_phone_dcode, user_phone)', '=', $userPhone, 'OR', true);
+        $condition->attachCondition('credential_username', '=', $userPhone, 'OR', true);
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         $row = FatApp::getDb()->fetch($rs);
