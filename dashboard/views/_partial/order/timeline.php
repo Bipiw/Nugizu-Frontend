@@ -35,7 +35,7 @@
                             <?php
                             if (isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
 
-                                $trackingNumbers = !empty($childOrderDetail['opship_tracking_number']) ? explode(",", $childOrderDetail['opship_tracking_number']) : [];
+                                $trackingNumbers = !empty($childOrderDetail['opship_tracking_number']) ? explode(",", $childOrderDetail['opship_tracking_number']) : (!empty($childOrderDetail['oshistory_tracking_number']) ? [$childOrderDetail['oshistory_tracking_number']] : []);
 
                                 $carrier = $row['oshistory_courier']; ?>
                                 <h6><?php echo Labels::getLabel('MSG_TRACKING_NUMBER', $siteLangId); ?></h6>
