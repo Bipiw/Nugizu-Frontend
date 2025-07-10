@@ -480,7 +480,7 @@ if (null != $fld) {
                 <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
             </div>
             <div class="card-body p-0 show" id="custom-fields-block">
-                <div class="p-4" id="customFieldsListJs">
+                <div class="p-4" id="customFieldsListJs"><?php echo Labels::getLabel('MSG_NOT_AVAILABLE_FOR_THE_SELECTED_CATEGORY', $langId); ?>
                 </div>
             </div>
         </div>
