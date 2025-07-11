@@ -340,6 +340,7 @@ function setupReviewAbuse(frm) {
             $.ykmodal(t, true, "modal-lg");
             $.ykmsg.close();
             fcom.removeLoader();
+            $(".modal-header").addClass('d-none');
         });
     }
 
