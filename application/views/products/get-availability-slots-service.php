@@ -50,7 +50,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         if (existingChip.length === 0 && controllerName === 'Checkout') {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
-            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function (rsp) {
+            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
                 loadFinancialSummary();
                 resetCheckoutDiv();
             });
@@ -94,7 +94,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         dateItem.find('.time-wrap').append(timeTag);
     }
 
-    selectTimeSlot = function (ele, sCode) {
+    selectTimeSlot = function(ele, sCode) {
         var slotId = $(ele).attr('id');
         var date = $('.js-datepicker').val();
         var slot_time = $(ele).next().children('.time').html();
@@ -107,7 +107,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    getSlotIdsByDate = function (selectedDate, code) {
+    getSlotIdsByDate = function(selectedDate, code) {
         var slotIds = [];
         var chipDate = '';
         var slotId = '';
@@ -115,7 +115,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if (controllerName === 'Checkout') {
             divId = divId + code;
         }
-        $(divId + ' .addprodSlotsJS').each(function () {
+        $(divId + ' .addprodSlotsJS').each(function() {
             chipDate = String($(this).data('date'));
             slotId = $(this).data('slot-id');
 
@@ -127,9 +127,15 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return slotIds;
     };
 
-    availableDates = function (date) {
+    availableDates = function(date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
         var day = date.getDay().toString();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        date.setHours(0, 0, 0, 0);
+        if (date < today) {
+            return [false];
+        }
         if ((dateType == <?php echo TimeSlot::DATES_UNAVAILABLE ?>) && reservedDates.includes(formattedDate)) {
             return [false];
         }
@@ -142,7 +148,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return [true];
     };
 
-    displayDateSlots = function () {
+    displayDateSlots = function() {
         $('input[name="timeSlot"]').prop("checked", false);
         var selectedDate = $('.js-datepicker').val();
 
@@ -152,7 +158,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if (slotIds.length > 0) {
                 data += '&slotId=' + slotIds.join(',');
             }
-            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function (rsp) {
+            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
                 $(".js-time-slots").html(rsp);
             });
         }
@@ -162,7 +168,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         minDate: '<?php echo $activeDate; ?>',
         dateFormat: 'yy-mm-dd',
         beforeShowDay: availableDates,
-        onSelect: function () {
+        onSelect: function() {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this)
                 .datepicker('getDate'));
             displayDateSlots();
