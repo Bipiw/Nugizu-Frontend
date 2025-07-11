@@ -513,7 +513,7 @@ class ProductsController extends ListingBaseController
         $post['shipping_profile'] = FatApp::getPostedData('shipping_profile', FatUtility::VAR_INT, 0);
         $this->validateGetForm($post);
 
-        if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0) && 0 < $post['ptc_prodcat_id']) {
+        if (0 < (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) && 0 < $post['ptc_prodcat_id']) {
             $prodCat = $post['ptc_prodcat_id'];
             $prod = new Product();
             $prodCatAttr = array();

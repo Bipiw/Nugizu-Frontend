@@ -5095,7 +5095,7 @@ class SellerController extends SellerBaseController
             $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
             $fld->requirements()->setRequired(false);
-            $frm->addDateField(Labels::getLabel('FRM_UNAVILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+            $frm->addDateField(Labels::getLabel('FRM_BOOKABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
         }
         if ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_MAX_DOWNLOAD_TIMES', $this->siteLangId), 'selprod_max_download_times');

@@ -76,18 +76,6 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             dateItem = $(`
             <div class="slots-item slotsDateJs" data-date="${date}">
                 <date class="date">
-                    // <svg class="svg" width="12" height="12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
-                    //     <g clip-path="url(#clip0_1982_2031)">
-                    //         <path fill-rule="evenodd" d="M16 4H2v12h14V4ZM2 2C.895431 2 0 2.89543 0 4v12c0 1.1046.89543 2 2 2h14c1.1046 0 2-.8954 2-2V4c0-1.10457-.8954-2-2-2H2Z" clip-rule="evenodd"></path>
-                    //         <path fill-rule="evenodd" d="M5 0c.55228 0 1 .447715 1 1v1c0 .55228-.44772 1-1 1s-1-.44772-1-1V1C4 .447715 4.44772 0 5 0ZM13 0c.5523 0 1 .447715 1 1v1c0 .55228-.4477 1-1 1s-1-.44772-1-1V1c0-.552285.4477-1 1-1Z" clip-rule="evenodd"></path>
-                    //         <path d="M4 7c0-.55228.44772-1 1-1h8c.5523 0 1 .44772 1 1s-.4477 1-1 1H5c-.55228 0-1-.44772-1-1Z"></path>
-                    //     </g>
-                    //     <defs>
-                    //         <clipPath id="clip0_1982_2031">
-                    //             <path d="M0 0h18v18H0z"></path>
-                    //         </clipPath>
-                    //     </defs>
-                    // </svg>
                     ${date}
                 </date>
                 <div class="time-wrap"></div>

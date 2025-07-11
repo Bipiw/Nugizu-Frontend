@@ -184,7 +184,7 @@ HtmlHelper::configureSwitchForRadio($fld);
 
 <script>
     /* Adding 1 to maintain 4 hour gap. */
-    var DELIVERY_SLOT_TIME_DIFF = '<?php echo TimeSlot::TIME_DIFF + 1; ?>';
+    var DELIVERY_SLOT_TIME_DIFF = '<?php echo (int)(TimeSlot::TIME_DIFF + 1); ?>';
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
     var ALL_DAY = <?php echo TimeSlot::DAY_ALL_DAYS; ?>;
     $(document).on('click', '.removeSlotJs', function() {
@@ -192,7 +192,9 @@ HtmlHelper::configureSwitchForRadio($fld);
         $(this).closest('.timeSlotJs').remove();
         var lastRow = $(".jsDay-" + day + ':last');
         lastRow.find('.addSlotJs' + day).removeAttr('disabled');
+        lastRow.find('.addSlotJs' + day).removeClass('d-none');
         lastRow.find('.removeSlotJs').removeAttr('disabled');
+        lastRow.find('.removeSlotJs').removeClass('d-none');
         lastRow.find('.timepickerStartTimeJs').removeAttr('disabled');
         lastRow.find('.timepickerEndTimeJs').removeAttr('disabled');
     });
@@ -226,6 +228,8 @@ HtmlHelper::configureSwitchForRadio($fld);
         }
         var closestRow = $(this).closest('.timeSlotJs');
         closestRow.find('.removeSlotJs').removeAttr('disabled');
+        closestRow.find('.removeSlotJs').removeClass('d-none');
+        closestRow.find('.addSlotJs' + closestRow.data('day') + '[disabled]').removeClass('d-none');
         closestRow.find('.addSlotJs' + closestRow.data('day') + '[disabled]').removeAttr('disabled');
         addMintimeToStartTime(this);
     });
@@ -240,97 +244,95 @@ HtmlHelper::configureSwitchForRadio($fld);
         }
         timeElesSelector.datetimepicker({
             datepicker: false,
-            format: 'H:i'
+            format: 'H:i',
+            step: 30
         });
 
         startEleSelector.datetimepicker({
-            'maxTime': '23:00',
+            'maxTime': '23:59',
         });
     }
 
     /* onchange of timepickerStartTimeJs, set the value of timepickerEndTimeJs*/
     function addMintimeToEndTime(ob) {
         let endElement = $(ob).closest(".timeSlotJs").find(".timepickerEndTimeJs");
-        var minTime = $(ob).val();
-        if ('' == minTime) {
+        let minTime = $(ob).val();
+        if (minTime === '') {
             minTime = '00:00';
         }
 
-        var splitedStartTime = minTime.split(':');
-        var hour = splitedStartTime[0];
-        var minute = splitedStartTime[1];
+        let splitedStartTime = minTime.split(':');
+        let hour = parseInt(splitedStartTime[0]);
+        let minute = parseInt(splitedStartTime[1]);
 
         let today = new Date().toISOString().slice(0, 10) + 'T' + minTime;
-        var maxTime = '23:00';
-        if (hour < 19) {
-            maxTime = addHours(today, (DELIVERY_SLOT_TIME_DIFF - 1));
-        } else if (hour == 19) {
-            if (minute < 30) {
-                maxTime = addHours(today, (DELIVERY_SLOT_TIME_DIFF - 1));
-            }
+        let maxTime = '23:30';
+
+        if (hour < 23 || (hour == 23 && minute < 30)) {
+            maxTime = addHours(today, 1);
         }
 
         let endElementVal = endElement.val();
-        if (endElementVal == '') {
+        if (endElementVal === '') {
             endElement.val(maxTime).trigger('change');
         } else {
-            var splitedEndTime = endElementVal.split(':');
-            if (hour >= splitedEndTime[0]) {
+            let splitedEndTime = endElementVal.split(':');
+            let endHour = parseInt(splitedEndTime[0]);
+            let endMinute = parseInt(splitedEndTime[1]);
+
+            let startTotalMinutes = hour * 60 + minute;
+            let endTotalMinutes = endHour * 60 + endMinute;
+            let gapMinutes = endTotalMinutes - startTotalMinutes;
+
+            if (gapMinutes <= 30) {
                 endElement.val(maxTime).trigger('change');
-            } else {
-                var hourGap = (splitedEndTime[0] - hour);
-                var minGap = (splitedEndTime[1] - minute);
-                if (4 < hourGap) {
-                    endElement.val(maxTime).trigger('change');
-                }
             }
         }
 
-        var day = $(ob).data('row');
-        var addBtn = $(ob).closest(".timeSlotJs").find('.addSlotJs' + day);
-        if (23 == (maxTime.split(':'))[0]) {
+        let day = $(ob).data('row');
+        let addBtn = $(ob).closest(".timeSlotJs").find('.addSlotJs' + day);
+        if (maxTime === '23:30') {
             addBtn.attr('disabled', 'disabled');
+            addBtn.addClass('d-none');
         } else {
             addBtn.removeAttr('disabled');
+            addBtn.removeClass('d-none');
         }
     }
 
     /* onchange of timepickerEndTimeJs, set the value of timepickerStartTimeJs*/
     function addMintimeToStartTime(ob) {
         let startElement = $(ob).closest(".timeSlotJs").find(".timepickerStartTimeJs");
-        var minTime = $(ob).val();
-        if ('' == minTime) {
-            minTime = '22:00';
+        let endVal = $(ob).val();
+
+        if (endVal === '') {
+            endVal = '23:30';
         }
 
-        let today = new Date().toISOString().slice(0, 10) + 'T' + minTime;
-        var splitedEndTime = minTime.split(':');
-        var hour = splitedEndTime[0];
-        var minute = splitedEndTime[1];
+        let splitedEndTime = endVal.split(':');
+        let endHour = parseInt(splitedEndTime[0]);
+        let endMinute = parseInt(splitedEndTime[1]);
 
-        if (hour < 19) {
-            if (hour < 4) {
-                minTime = '00:00';
-            } else {
-                minTime = subtractHours(today, (DELIVERY_SLOT_TIME_DIFF));
-            }
-        } else if (hour == 19) {
-            if (minute < 30) {
-                minTime = subtractHours(today, (DELIVERY_SLOT_TIME_DIFF));
-            }
-        }
+        let endTotalMinutes = endHour * 60 + endMinute;
+        let minStartMinutes = endTotalMinutes - (DELIVERY_SLOT_TIME_DIFF * 60);
+        let allowedStartMinutes = endTotalMinutes - 30;
 
-        let startElementVal = startElement.val();
-        if (startElementVal == '') {
-            startElement.val(minTime).trigger('change');
+        let finalStartMinutes = Math.max(minStartMinutes, 0);
+        let allowedHour = Math.floor(finalStartMinutes / 60);
+        let allowedMinute = finalStartMinutes % 60;
+        let allowedTimeStr = `${String(allowedHour).padStart(2, '0')}:${String(allowedMinute).padStart(2, '0')}`;
+
+        let currentStartVal = startElement.val();
+
+        if (currentStartVal === '') {
+            startElement.val(allowedTimeStr).trigger('change');
         } else {
-            var splitedStartTime = startElementVal.split(':');
-            if (splitedStartTime[0] >= hour) {
-                startElement.val(minTime).trigger('change');
-            } else {
-                if (4 < (hour - splitedStartTime[0])) {
-                    startElement.val(minTime).trigger('change');
-                }
+            let startParts = currentStartVal.split(':');
+            let startMinutes = parseInt(startParts[0]) * 60 + parseInt(startParts[1]);
+            let gap = endTotalMinutes - startMinutes;
+
+            if (gap < 30 || gap > (DELIVERY_SLOT_TIME_DIFF * 60)) {
+                startElement.val(allowedTimeStr).trigger('change');
             }
         }
     }
@@ -364,10 +366,11 @@ HtmlHelper::configureSwitchForRadio($fld);
             $(".startTimeJs-" + day).val('').attr('disabled', 'disabled');
             $(".endTimeJs-" + day).val('').attr('disabled', 'disabled');
             $(".addSlotJs" + day).attr('disabled', 'disabled');
+            $(".addSlotJs" + day).addClass('d-none')
         }
         $(".startTimeJs-" + day).datetimepicker({
             'minTime': '00:00',
-            'maxTime': '23:00',
+            'maxTime': '23:59',
         });
     }
 
@@ -392,12 +395,15 @@ HtmlHelper::configureSwitchForRadio($fld);
         $(".jsDay-" + day).last().after(rowHtml);
         var lastRow = $(".jsDay-" + day + ':last');
         lastRow.find('.addSlotJs' + day).attr('disabled', 'disabled');
+        lastRow.find('.addSlotJs' + day).addClass('d-none');
         lastRow.find('.endTimeJs-' + day).attr('disabled', 'disabled');
         lastRow.find('.timepickerStartTimeJs').removeAttr('disabled');
 
         var prevEle = $(".jsDay-" + day + ':last').prev();
         prevEle.find('.addSlotJs' + day).attr('disabled', 'disabled');
+        prevEle.find('.addSlotJs' + day).addClass('d-none');
         prevEle.find('.removeSlotJs').attr('disabled', 'disabled');
+        prevEle.find('.removeSlotJs').addClass('d-none');
         prevEle.find('.timepickerStartTimeJs').attr('disabled', 'disabled');
         prevEle.find('.timepickerEndTimeJs').attr('disabled', 'disabled');
 
@@ -440,12 +446,14 @@ HtmlHelper::configureSwitchForRadio($fld);
             allOthers.find('.timepickerStartTimeJs').attr('disabled', 'disabled');
             allOthers.find('.timepickerEndTimeJs').attr('disabled', 'disabled');
             allOthers.find('.removeSlotJs').attr('disabled', 'disabled');
+            allOthers.find('.removeSlotJs').addClass('d-none');
             allOthers.find('.addSlotJs' + day).attr('disabled', 'disabled');
+            allOthers.find('.addSlotJs' + day).addClass('d-none');
         }
         var lastRow = $(".jsDay-" + day + ':last');
         var endTime = lastRow.find('.endTimeJs-' + day).val();
         var splitedStartTime = endTime.split(':');
-        if (23 <= splitedStartTime[0]) {
+        if (23 <= splitedStartTime[0] && 30 <= splitedStartTime[0]) {
             lastRow.find('.addSlotJs' + day).remove();
         }
     });
