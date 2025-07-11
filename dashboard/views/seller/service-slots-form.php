@@ -208,7 +208,8 @@ HtmlHelper::configureSwitchForRadio($fld);
         if ('' != startTime) {
             let today = new Date().toISOString().slice(0, 10) + 'T' + startTime;
             $(this).datetimepicker({
-                'minTime': addHours(today, 1),
+                datepicker: false,
+                'minTime': addMinutes(today, 30),
                 'maxTime': addHours(today, DELIVERY_SLOT_TIME_DIFF),
             });
         }
@@ -249,6 +250,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         });
 
         startEleSelector.datetimepicker({
+            datepicker: false,
             'maxTime': '23:59',
         });
     }
@@ -314,13 +316,8 @@ HtmlHelper::configureSwitchForRadio($fld);
         let endMinute = parseInt(splitedEndTime[1]);
 
         let endTotalMinutes = endHour * 60 + endMinute;
-        let minStartMinutes = endTotalMinutes - (DELIVERY_SLOT_TIME_DIFF * 60);
-        let allowedStartMinutes = endTotalMinutes - 30;
-
-        let finalStartMinutes = Math.max(minStartMinutes, 0);
-        let allowedHour = Math.floor(finalStartMinutes / 60);
-        let allowedMinute = finalStartMinutes % 60;
-        let allowedTimeStr = `${String(allowedHour).padStart(2, '0')}:${String(allowedMinute).padStart(2, '0')}`;
+        let allowedTimeStr = `${String(endHour).padStart(2, '0')}:${String(0).padStart(2, '0')}`;
+        console.log(allowedTimeStr);
 
         let currentStartVal = startElement.val();
 
@@ -331,7 +328,8 @@ HtmlHelper::configureSwitchForRadio($fld);
             let startMinutes = parseInt(startParts[0]) * 60 + parseInt(startParts[1]);
             let gap = endTotalMinutes - startMinutes;
 
-            if (gap < 30 || gap > (DELIVERY_SLOT_TIME_DIFF * 60)) {
+            if (gap < 30) {
+                console.log('here');
                 startElement.val(allowedTimeStr).trigger('change');
             }
         }
@@ -341,6 +339,16 @@ HtmlHelper::configureSwitchForRadio($fld);
         var datetime = new Date(datetime);
         datetime.setTime(datetime.getTime() + hours * 60 * 60 * 1000);
         return datetime.toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        });
+    }
+
+    function addMinutes(datetime, minutes) {
+        var date = new Date(datetime);
+        date.setTime(date.getTime() + minutes * 60 * 1000);
+        return date.toLocaleTimeString([], {
             hour: '2-digit',
             minute: '2-digit',
             hour12: false
@@ -369,6 +377,7 @@ HtmlHelper::configureSwitchForRadio($fld);
             $(".addSlotJs" + day).addClass('d-none')
         }
         $(".startTimeJs-" + day).datetimepicker({
+            datepicker: false,
             'minTime': '00:00',
             'maxTime': '23:59',
         });
@@ -409,6 +418,7 @@ HtmlHelper::configureSwitchForRadio($fld);
 
         var startTime = $('.jsDay-' + day + ':last').prev(".timeSlotJs").find(".timepickerEndTimeJs").val();
         $('.jsDay-' + day + ':last .startTimeJs-' + day).datetimepicker({
+            datepicker: false,
             'minTime': startTime,
         }).val(startTime).trigger('change');
 
