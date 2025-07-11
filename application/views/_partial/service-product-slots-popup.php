@@ -39,6 +39,7 @@ if (!empty($product['service_slots'])) {
     <div class=" booked-slotes">
         <div class="booked-slotes-head">
             <h6 class="h6"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h6>
+            <button type="button" class="link link-underline link-brand" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"> <?php echo Labels::getLabel('LBL_ADD'); ?></button>
         </div>
         <div class="booked-slotes-body">
             <div class="booked-slotes-popover">
