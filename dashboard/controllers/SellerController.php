@@ -450,6 +450,7 @@ class SellerController extends SellerBaseController
         $srch->joinAddress();
         $srch->addOrderProductCharges();
         $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->joinTable(Orders::DB_TBL_ORDER_STATUS_HISTORY, 'LEFT OUTER JOIN', 'op_id = tosh.oshistory_op_id AND ' . FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") . '= tosh.oshistory_orderstatus_id', 'tosh');
         $srch->addMultipleFields(
             array(
                 'ops.*',
@@ -521,7 +522,8 @@ class SellerController extends SellerBaseController
                 'op_comments',
                 'optsu_op_id',
                 'os_id',
-                'ops_booked_slots'
+                'ops_booked_slots',
+                'oshistory_tracking_number'
             )
         );
         $srch->addCondition('op_selprod_user_id', '=', $this->userParentId);

@@ -35,6 +35,11 @@ class StripeConnect extends PaymentMethodBase
         'secret_key'
     ];
 
+    protected function zeroDecimalCurrencies()
+    {
+        return ['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'];
+    }
+
     private const CONNECT_URI = "https://connect.stripe.com/oauth";
     public const TERMS_AND_SERVICES_URI = "https://stripe.com/en-in/connect-account/legal";
 
@@ -756,7 +761,7 @@ class StripeConnect extends PaymentMethodBase
             ],
         ];
     }
-   
+
     /**
      * cleanRequest
      *
@@ -1583,6 +1588,69 @@ class StripeConnect extends PaymentMethodBase
             return false;
         }
         return true;
+    }
+
+    public function payShippingToSeller($amount, $op_id, $langId)
+    {
+        if (false == $this->init()) {
+            return false;
+        }
+        $orders = new Orders();
+        $orderInfo = $orders->getOrderProductsByOpId($op_id, $langId);
+        $comments = Labels::getLabel('LBL_AMOUNT_FOR_MANUAL_SHIPPING', $langId);
+        $accountId = User::getUserMeta($orderInfo['op_selprod_user_id'], 'stripe_account_id');
+        $payment = current($orders->getOrderPayments(["order_id" => $orderInfo['op_order_id']]));
+        $charge = [
+            'amount' => $this->convertInPaisa($amount),
+            'currency' => $orderInfo['order_currency_code'],
+            'destination' => $accountId,
+            'description' => $comments,
+            'metadata' => [
+                'op_id' => $op_id
+            ]
+        ];
+
+        if (false === $this->doTransfer($charge)) {
+            $error = [
+                'msg' => $this->getError(),
+                'response' => $charge,
+            ];
+            SystemLog::transaction(json_encode($error), self::KEY_NAME . "-" . $orderInfo['op_order_id']);
+            return false;
+        }
+
+        $resp = $this->getResponse();
+
+        if (empty($resp->id)) {
+            $error = [
+                'msg' => Labels::getLabel('ERR_UNABLE_TO_TRANFER', $langId),
+                'response' => $resp,
+            ];
+            SystemLog::transaction(json_encode($error), self::KEY_NAME . "-" . $orderInfo['op_order_id']);
+            return false;
+        }
+        $comments = Labels::getLabel('MSG_TRANSFERED_MANUAL_SHIPPING_AMOUNT_FOR_ORDER_{order-id}.', $langId);
+        $comments = CommonHelper::replaceStringData($comments, ['{order-id}' => $orderInfo['op_invoice_number']]);
+        Transactions::creditWallet($orderInfo['op_selprod_user_id'], Transactions::TYPE_ADMIN_SHIPPING_API_CHARGES, $amount, $langId, $comments, $orderInfo['op_id']);
+        // Debit Shipping amount from seller wallet.
+        $comments = Labels::getLabel('MSG_TRANSFERED_MANUAL_SHIPPING_AMOUNT_TO_ACCOUNT_{account-id}.', $langId);
+        $comments = CommonHelper::replaceStringData($comments, ['{account-id}' => $accountId]);
+        Transactions::debitWallet($orderInfo['op_selprod_user_id'], Transactions::TYPE_TRANSFER_TO_THIRD_PARTY_ACCOUNT, $amount, $langId, $comments, $orderInfo['op_id'], $resp->id);
+        return true;
+    }
+
+    private function convertInPaisa($amount)
+    {
+
+        $currency = Currency::getDefault();
+        if (empty($currency)) {
+            return false;
+        }
+        if (in_array(strtoupper($currency['currency_code']), $this->zeroDecimalCurrencies())) {
+            return round($amount);
+        }
+        $amount = number_format($amount, 2, '.', '');
+        return $amount * 100;
     }
 
     /**
