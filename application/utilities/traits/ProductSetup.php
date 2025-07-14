@@ -139,7 +139,7 @@ trait ProductSetup
             $fld->requirement->setRequired(true);
         }
 
-        $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
+        $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', date("Y-m-d"), array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
             $frm->addCheckBox(Labels::getLabel('FRM_SYSTEM_SHOULD_MAINTAIN_STOCK_LEVELS', $this->siteLangId), 'selprod_subtract_stock', applicationConstants::YES, array(), false, 0);
@@ -307,6 +307,7 @@ trait ProductSetup
 
         if ($productRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
             $post['selprod_url_keyword'] =  $postedData['product_name'] ?? $postedData['selprod_title'];
+            $post['selprod_active'] = $postedData['product_active'] ?? $post['selprod_active'];
         }
 
         $selprod_stock =  $post['selprod_stock'];
