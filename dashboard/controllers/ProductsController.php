@@ -233,7 +233,7 @@ class ProductsController extends SellerBaseController
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE, 'record_id' => $recordId]);
         } else {
             $tempProductId = time() . $userId;
-            $frm->fill(['temp_product_id' => $tempProductId]);
+            $frm->fill(['temp_product_id' => $tempProductId, 'selprod_available_from' => date('Y-m-d')]);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE_TEMP, 'record_id' => $tempProductId]);
         }
 

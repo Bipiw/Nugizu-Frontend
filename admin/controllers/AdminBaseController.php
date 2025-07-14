@@ -700,7 +700,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         } */
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_PHYSICAL) {
-            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);            
+            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
         }
         $frm->addHiddenField('', 'product_type', $productData['product_type']);
 
@@ -741,7 +741,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             }
         }
 
-        $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
+        $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', date('Y-m-d'), array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
 
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && $productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
 
