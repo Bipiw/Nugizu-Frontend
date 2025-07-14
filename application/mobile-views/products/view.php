@@ -288,7 +288,7 @@ if (1 == $page) {
 
     $productDescription = html_entity_decode($product['product_description'], ENT_QUOTES, 'utf-8');
     if (!empty(str_replace("\r\n", '', $productDescription))) {
-        $productDescription = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $productDescription);
+        // $productDescription = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $productDescription);
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_PRODUCT_DESCRIPTION,
             'title' => Labels::getLabel('LBL_PRODUCT_DESCRIPTION', $siteLangId),
