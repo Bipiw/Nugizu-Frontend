@@ -9,16 +9,18 @@ if ($relatedProductsRs) { ?>
                 </div>
                 <div class="section-action">
                     <div class="slider-controls relatedprod">
-                        <button class="btn btn-prev" type="button" data-href="#product-listing-rep" aria-label="Previous"> <span class=""></span>
+                        <button class="btn btn-prev slick-arrow arrow-prev" type="button" aria-label="Previous">
+                            <span></span>
                         </button>
-                        <button class="btn btn-next" type="button" data-href="#product-listing-rep" aria-label="Next"> <span class=""></span>
+                        <button class="btn btn-next slick-arrow arrow-next" type="button" aria-label="Next">
+                            <span></span>
                         </button>
                     </div>
                 </div>
             </header>
             <div class="section-body">
                 <div class="js-carousel related-products" id="product-listing-rep" data-slides="5,4,3,2,2"
-                    data-arrows="true" data-slickdots="false" data-arrowcontainer="relatedprod" data-dotscontainer="" data-customarrow="true"
+                    data-arrows="true" data-slickdots="false" data-arrowcontainer="relatedprod" data-dotscontainer="" data-custom="#product-listing-rep" data-customarrow="true"
                     dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                     <?php
                     $tRightRibbons = $relatedProductsRibbons['tRightRibbons'];
@@ -76,7 +78,7 @@ if ($relatedProductsRs) { ?>
     </section>
 <?php } ?>
 <script>
-    $(document).ready(function() {       
+    $(document).ready(function() {
         loadSlickSlider();
     });
 </script>
