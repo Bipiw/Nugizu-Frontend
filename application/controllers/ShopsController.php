@@ -659,7 +659,10 @@ class ShopsController extends MyAppController
             $srch = SellerProduct::getSearchObject($this->siteLangId);
             $srch->joinTable(Product::DB_TBL, 'INNER JOIN', 'p.product_id = sp.selprod_product_id', 'p');
             $srch->joinTable(Product::DB_TBL_LANG, 'LEFT OUTER JOIN', 'p.product_id = p_l.productlang_product_id AND p_l.productlang_lang_id = ' . $this->siteLangId, 'p_l');
-            $srch->addMultipleFields(array('IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title'));
+            $srch->joinTable(Product::DB_TBL_PRODUCT_TO_CATEGORY, 'LEFT OUTER JOIN', 'ptc.ptc_product_id = product_id', 'ptc');
+            $srch->joinTable(ProductCategory::DB_TBL, 'LEFT OUTER JOIN', 'c.prodcat_id = ptc.ptc_prodcat_id', 'c');
+            $srch->joinTable(ProductCategory::DB_TBL_LANG, 'LEFT OUTER JOIN', 'c.prodcat_id = pc_l.prodcatlang_prodcat_id AND pc_l.prodcatlang_lang_id = ' . $this->siteLangId, 'pc_l');
+            $srch->addMultipleFields(array('IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'product_id', 'selprod_id', 'product_updated_on'));
             $srch->addCondition('selprod_id', '=', $selprod_id);
             $srch->doNotCalculateRecords();
             $srch->setPageSize(1);
@@ -994,7 +997,6 @@ class ShopsController extends MyAppController
 
         $fld = $frm->addHtml(Labels::getLabel('FRM_FROM', $langId), 'send_message_from', '');
         $frm->addHtml(Labels::getLabel('FRM_TO', $langId), 'send_message_to', '');
-        $frm->addHtml(Labels::getLabel('FRM_ABOUT_PRODUCT', $langId), 'about_product', '');
         $frm->addRequiredField(Labels::getLabel('FRM_SUBJECT', $langId), 'thread_subject');
         $fld = $frm->addTextArea(Labels::getLabel('FRM_YOUR_MESSAGE', $langId), 'message_text');
         $fld->requirements()->setRequired();

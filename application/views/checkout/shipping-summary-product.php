@@ -61,9 +61,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"> <?php echo Labels::getLabel('LBL_CHOOSE_TIME_SLOT', $siteLangId); ?>
-                    </date>
-                <?php  }
+                <?php  } 
                 ?>
             </h6>
             <div class="shipping-method">
@@ -161,9 +159,11 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                             if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                                 $productdata = [
                                     'product' => $product,
-                                    'controller' => 'checkout'
+                                    'controller' => 'checkout',
+                                    'code' => $code,
+                                    'shopIdForDelSlots' => $shopIdForDelSlots
                                 ];
-                                $this->includeTemplate('_partial/service-product-slots.php', $productdata);
+                                $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
                             } ?>
 
                             <div class="options">

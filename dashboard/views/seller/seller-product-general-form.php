@@ -777,28 +777,26 @@ if (null !== $fld) {
 
 
     $(document).ready(function() {
-        const selectedDates = new Set();
         $('#selprod_unavilable_dates').on('change', function() {
             const selectedDate = $(this).val();
-            if (selectedDate && !selectedDates.has(selectedDate)) {
-                selectedDates.add(selectedDate);
 
+            if (selectedDate && $(`#unavailable_dates_list [data-date="${selectedDate}"]`).length === 0) {
                 const tag = $(`
-          <span class="chip" data-date="${selectedDate}">
-            ${selectedDate}
-            <span class="btn-close remove removeDateJs" data-date="${selectedDate}"></span>
-          </span>
-        `);
+                <span class="chip" data-date="${selectedDate}">
+                    ${selectedDate}
+                    <span class="btn-close remove removeDateJs" data-date="${selectedDate}"></span>
+                </span>
+            `);
                 $('#unavailable_dates_list').append(tag);
+                $(".noRecordDatesJs").addClass('d-none');
             }
+
             $(this).val('');
-            $(".noRecordDatesJs").addClass('d-none');
         });
 
         $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
             const dateToRemove = $(this).data('date');
-            selectedDates.delete(dateToRemove);
-            $(this).parent().remove();
+            $(`#unavailable_dates_list [data-date="${dateToRemove}"]`).remove();
         });
     });
 

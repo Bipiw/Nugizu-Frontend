@@ -534,6 +534,7 @@
     // min-width: 16rem;
     display: flex;
     flex-direction: column;
+    padding: 0 1.5rem;
 
     &-head {
         display: flex;
@@ -549,35 +550,58 @@
         list-style: none;
         display: flex;
         gap: 0.5rem;
+        row-gap: 1rem;
         flex-direction: column;
 
         &-item {
             list-style: none;
             padding: 0;
             display: flex;
+            align-items: flex-start;
             gap: 1rem;
-            justify-content: space-between;
+            // justify-content: space-between;
 
             .key {
-                @include bg-gray;
+                //@include bg-gray;
+                background: linear-gradient(90deg, #fce8cf, #fed7d2);
                 border-radius: 4px;
                 text-align: center;
-                flex: 0 0 40%;
-                max-width: 40%;
+                // flex: 0 0 40%;
+                //  max-width: 40%;
                 color: $txt-gray;
                 font-weight: 500;
-                padding: 8px 8px;
+                font-size: 0.75rem;
+                line-height: 1;
+                padding: 6px 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 95px;
             }
 
             .value {
-                text-align: end;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                column-gap: 20px;
+                flex-flow: row wrap;
+                // text-align: end;
                 font-weight: 500;
                 color: $txt-body;
 
                 //font-size: 1rem;
                 .time {
+                    display: flex;
+                    gap: 5px;
+                    font-size: 0.7rem;
+                    align-items: center;
                     white-space: nowrap;
                 }
+            }
+
+            .slots-remove {
+                width: 6px;
+                height: 6px;
             }
 
             &:first-child {

@@ -199,7 +199,8 @@ $pickupItemsCount = count($pickupItems);
                                     <?php
                                     if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                                         $productdata = [
-                                            'product' => $product
+                                            'product' => $product,
+                                            'controller' => 'cart'
                                         ];
                                         $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
                                     } ?>

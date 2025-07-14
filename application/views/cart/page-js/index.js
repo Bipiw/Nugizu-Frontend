@@ -173,6 +173,19 @@ $(function () {
 		});
 	}
 
+	displaySlots = function (shopId, prodType, code) {
+		fcom.displayProcessing();
+		var slotId = $(".js-slot-id" + code).val();
+		var data = "shopId=" + shopId + "&slotId=" + slotId + '&code=' + code + '&prodType=' + prodType;
+		fcom.ajax(
+			fcom.makeUrl("Products", "getAvailabilitySlots"), data,
+			function (rsp) {
+				$.ykmsg.close();
+				$.ykmodal(rsp, true);
+			}
+		);
+	};
+
 	getCartFinancialSummary = function (type) {
 		$("#js-cartFinancialSummary").prepend(fcom.getLoader());
 		fcom.ajax(fcom.makeUrl('Cart', 'getCartFinancialSummary', [type]), '', function (res) {
