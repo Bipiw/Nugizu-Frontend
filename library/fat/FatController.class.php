@@ -17,7 +17,6 @@ class FatController extends stdClass
         $this->_actionName = $action;
 
         $model = $this->_modelName;
-
         if ($this->_autoCreateModel) {
             if (file_exists(CONF_APPLICATION_PATH . 'models/' . strtolower($this->_modelName) . '.php')) {
                 $this->$model = new $model();
