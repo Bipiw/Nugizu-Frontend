@@ -47,22 +47,28 @@ if ($urlFld) {
     $urlFld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selprod_id), CONF_WEBROOT_FRONTEND) . '</span>';
 }
 
-if (false === Plugin::isActive('EasyEcom') && $product_type != Product::PRODUCT_TYPE_SERVICE) {
-    $fld = $frmSellerProduct->getField('selprod_subtract_stock');
-    $fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-    $fld->developerTags['cbHtmlAfterCheckbox'] = '';
-
-    $fld = $frmSellerProduct->getField('selprod_track_inventory');
-    $fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-    $fld->developerTags['cbHtmlAfterCheckbox'] = '';
+/* if (false === Plugin::isActive('EasyEcom') && $product_type != Product::PRODUCT_TYPE_SERVICE) { */
+$fld = $frmSellerProduct->getField('selprod_subtract_stock');
+if (null !== $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
 }
+
+$fld = $frmSellerProduct->getField('selprod_track_inventory');
+if (null !== $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+}
+/* } */
+
 $fld = $frmSellerProduct->getField('use_shop_policy');
 HtmlHelper::configureSwitchForCheckbox($fld);
+$fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_USE_POLICY_CONFIGURED_AT_SHOP_SETUP", $siteLangId) . '</span>';
 
 $fld = $frmSellerProduct->getField('selprod_hide_price');
 if (null !== $fld) {
-    $fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-    $fld->developerTags['cbHtmlAfterCheckbox'] = '';
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_HIDE_PRICE_FROM_LISTING_AND_PRODUCT_DETAILS", $siteLangId) . '</span>';
+    /* $fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
+    $fld->developerTags['cbHtmlAfterCheckbox'] = ''; */
 }
 $submitBtnFld = $frmSellerProduct->getField('btn_submit');
 $submitBtnFld->setFieldTagAttribute('class', 'btn btn-brand');
@@ -73,8 +79,10 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn btn-outline-gray js-cancel-inv
 
 $fld = $frmSellerProduct->getField('selprod_active');
 if (null !== $fld) {
-    $fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-    $fld->developerTags['cbHtmlAfterCheckbox'] = '';
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_MAKE_AVAILABLE_ON_LISTING_FOR_SALE", $siteLangId) . '</span>';
+    /* $fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
+    $fld->developerTags['cbHtmlAfterCheckbox'] = ''; */
 }
 ?>
 <div class="row">
@@ -113,20 +121,16 @@ if (null !== $fld) {
                 <?php if (false === Plugin::isActive('EasyEcom')) { ?>
                     <div class="row">
                         <div class="col-md-6">
-                            <div class="field-set d-flex align-items-center">
-                                <div class="field-wraper">
-                                    <div class="field_cover">
-                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_subtract_stock'); ?>
-                                    </div>
+                            <div class="form-group">
+                                <div class="setting-block">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_subtract_stock'); ?>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="field-set d-flex align-items-center">
-                                <div class="field-wraper">
-                                    <div class="field_cover">
-                                        <?php echo $frmSellerProduct->getFieldHtml('selprod_track_inventory'); ?>
-                                    </div>
+                            <div class="form-group">
+                                <div class="setting-block">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_track_inventory'); ?>
                                 </div>
                             </div>
                         </div>
@@ -233,16 +237,21 @@ if (null !== $fld) {
             <?php } ?>
 
             <?php if ($product_type != Product::PRODUCT_TYPE_DIGITAL) {
-                $col = $product_type != Product::PRODUCT_TYPE_SERVICE ? 4 : 6;
+                $col = 6;
+                if ($hidden && $product_type == Product::PRODUCT_TYPE_SERVICE) {
+                    $col = 12;
+                }
             ?>
                 <div class="row">
-                    <div class="col-md-<?php echo $col; ?>">
+                    <div class="col-md-12">
                         <div class="form-group">
                             <div class="setting-block">
                                 <?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="row">
                     <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
                         <div class="field-set">
                             <div class="caption-wraper"><label
@@ -316,11 +325,9 @@ if (null !== $fld) {
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="field-set ">
-                        <div class="caption-wraper"><label class="field_label"></label></div>
-                        <div class="field-wraper">
-                            <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_active'); ?>
-                            </div>
+                    <div class="form-group">
+                        <div class="setting-block">
+                            <?php echo $frmSellerProduct->getFieldHtml('selprod_active'); ?>
                         </div>
                     </div>
                 </div>
@@ -339,12 +346,9 @@ if (null !== $fld) {
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"></label></div>
-                            <div class="field-wraper">
-                                <div class="field_cover">
-                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_hide_price'); ?>
-                                </div>
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_hide_price'); ?>
                             </div>
                         </div>
                     </div>
