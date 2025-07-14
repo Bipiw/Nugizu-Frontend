@@ -77,7 +77,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                 href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
                                                             <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php');
                                                             if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
-                                                                $controller = "";
+                                                                $controller = libHelper::getControllerName().'-'.FatApp::getAction();
                                                                 include('service-product-slots-popup.php');
                                                             }
                                                             ?>

@@ -2282,6 +2282,11 @@ class Cart extends FatModel
 
             $db->deleteRecords('tbl_user_cart', array('smt' => '`usercart_user_id`=? and usercart_type=?', 'vals' => array($tempUserId, CART::TYPE_PRODUCT)));
         }
+        if (isset($cartInfo['shopping_cart']['availability_slots']) && !empty($cartInfo['shopping_cart']['availability_slots'])) {
+            foreach ($cartInfo['shopping_cart']['availability_slots'] as $selprodid => $slotIds) {
+                $cartObj->setServiceSlots($selprodid, $slotIds);
+            }
+        }
         $cartObj->updateUserCart();
     }
 
@@ -2695,6 +2700,13 @@ class Cart extends FatModel
 
         unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id][$index]);
         $key = $this->getSelProdIdKey($selprod_id);
+        if (0 == count($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id])) {
+            $this->remove(md5($key));
+            $this->removeUsedRewardPoints();
+            $this->removeProductShippingMethod();
+            $this->removeCartDiscountCoupon();
+            return true;
+        }
         $this->SYSTEM_ARR['cart'][$key] = count($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]);
         $this->updateUserCart();
         return true;
