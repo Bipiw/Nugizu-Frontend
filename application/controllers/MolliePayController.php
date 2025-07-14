@@ -3,7 +3,7 @@
 class MolliePayController extends PaymentController
 {
     public const KEY_NAME = "Mollie";
-    
+
     /**
      * __construct
      *
@@ -23,7 +23,7 @@ class MolliePayController extends PaymentController
      */
     protected function allowedCurrenciesArr(): array
     {
-        return ['EUR', 'USD'];
+        return ['EUR', 'USD', 'GBP', 'AUD', 'CAD', 'CZK', 'DKK', 'HUF', 'NOK', 'PLN', 'SEK', 'CHF'];
     }
 
     /**
@@ -66,7 +66,7 @@ class MolliePayController extends PaymentController
             $frm = $this->getPaymentForm($orderId, true);
             $processRequest = true;
         }
-		
+
         $frm->fill(['orderId' => $orderId]);
         $this->set('frm', $frm);
         $this->set('processRequest', $processRequest);
@@ -86,7 +86,7 @@ class MolliePayController extends PaymentController
         }
         $this->_template->render(true, false);
     }
-    
+
     /**
      * callback - Used for webhook
      *
@@ -95,7 +95,7 @@ class MolliePayController extends PaymentController
      */
     public function callback($orderId)
     {
-		$post = FatApp::getPostedData();
+        $post = FatApp::getPostedData();
         $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
         $orderInfo = $orderPaymentObj->getOrderPrimaryinfo();
         if (!empty($orderInfo) && $orderInfo["order_payment_status"] != Orders::ORDER_PAYMENT_PENDING) {
@@ -104,26 +104,26 @@ class MolliePayController extends PaymentController
             return false;
         }
 
-		if(strlen(trim($post['id'])) <= 0 ){
-			$msg = Labels::getLabel('ERR_INVALID_CALLBACK_RESPONSE', $this->siteLangId);
+        if (strlen(trim($post['id'])) <= 0) {
+            $msg = Labels::getLabel('ERR_INVALID_CALLBACK_RESPONSE', $this->siteLangId);
             $this->logFailure($orderId, $msg);
             return false;
-		}
-		
+        }
+
         if ($this->plugin->validatePaymentResponse($post) === false) {
             $msg = Labels::getLabel('ERR_INVALID_PAYMENT_RESPONSE', $this->siteLangId);
             $this->logFailure($orderId, $msg);
             return false;
         }
-		
+
         $paymentAmount = $orderPaymentObj->getOrderPaymentGatewayAmount();
         if (false === $orderPaymentObj->addOrderPayment(self::KEY_NAME, $post['id'], $paymentAmount, Labels::getLabel("MSG_RECEIVED_PAYMENT", $this->siteLangId), json_encode($post))) {
             $msg = $orderPaymentObj->getError();
             $this->logFailure($orderId, $msg);
             return false;
         }
-		return true;
-	}
+        return true;
+    }
 
     /**
      * getPaymentForm
@@ -134,21 +134,21 @@ class MolliePayController extends PaymentController
      */
     private function getPaymentForm($orderId, bool $processRequest = false): object
     {
-        if(false === $processRequest){
+        if (false === $processRequest) {
             $actionUrl = UrlHelper::generateUrl(self::KEY_NAME . 'Pay', 'charge', [$orderId]);
-        }else{ 
+        } else {
             $this->plugin->createPaymentAndActionUrl($orderId);
             $actionUrl  = $this->plugin->getActionUrl();
         }
-       
+
         $frm = new Form('frmPaymentForm', array('action' => $actionUrl, 'class' => "form form--normal"));
-        if (false === $processRequest) {	
+        if (false === $processRequest) {
             $frm->addHiddenField('', 'orderId');
             $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_CONFIRM', $this->siteLangId));
         }
         return $frm;
     }
-    
+
     /**
      * logFailure
      *
@@ -157,19 +157,15 @@ class MolliePayController extends PaymentController
      */
     private function logFailure($orderId, string $msg = '', array $response = [])
     {
-        $response = !empty($response) ? $response : $_REQUEST;   
+        $response = !empty($response) ? $response : $_REQUEST;
         SystemLog::transaction(json_encode($response), self::KEY_NAME . "-" . $orderId);
         if (empty($msg)) {
             $msg = Labels::getLabel("ERR_PAYMENT_FAILED._{MSG}", $this->siteLangId);
             $msg = CommonHelper::replaceStringData($msg, ['{MSG}' => $this->plugin->getError()]);
         }
-        
+
         $orderPaymentObj = new OrderPayment($orderId);
         $orderPaymentObj->addOrderPaymentComments($msg);
         exit;
     }
-    
-  
-
-
 }
