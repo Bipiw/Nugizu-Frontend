@@ -699,7 +699,9 @@ class ProductsController extends MyAppController
                 'selprod_instant_delivery',
                 'ptc_prodcat_id',
                 'shop_ship_by_me',
-                'shop_instant_delivery'
+                'shop_instant_delivery',
+                'shop_phone',
+                'shop_phone_dcode'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -1262,7 +1264,6 @@ class ProductsController extends MyAppController
             }
             $et->sendRequest();
         }
-
 
         if (false === MOBILE_APP_API_CALL) {
             // $this->includeFeatherLight();

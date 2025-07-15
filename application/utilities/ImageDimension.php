@@ -284,11 +284,13 @@ class ImageDimension extends FatUtility
 
         $arr[AttachedFile::RATIO_TYPE_RECTANGULAR] =  [
             self::VIEW_THUMB => [self::WIDTH => 62, self::HEIGHT => 35],
+            self::VIEW_MINI => [self::WIDTH => 80, self::HEIGHT => 45],
             self::VIEW_DEFAULT => [self::WIDTH => 500, self::HEIGHT => 280],
         ];
 
         $arr[AttachedFile::RATIO_TYPE_SQUARE] =  [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 200],
+            self::VIEW_MINI => [self::WIDTH => 80, self::HEIGHT => 80],
             self::VIEW_DEFAULT => [self::WIDTH => 500, self::HEIGHT => 500],
         ];
 
@@ -551,7 +553,7 @@ class ImageDimension extends FatUtility
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_HOME => [self::WIDTH => 76, self::HEIGHT => 92]
         ];
-        if($layout == Collections::TYPE_CATEGORY_LAYOUT12) {
+        if ($layout == Collections::TYPE_CATEGORY_LAYOUT12) {
             $arr = [
                 self::VIEW_DESKTOP => [self::WIDTH => 278, self::HEIGHT => 417],
                 self::VIEW_MOBILE => [self::WIDTH => 375, self::HEIGHT => 200],
@@ -812,7 +814,7 @@ class ImageDimension extends FatUtility
                     self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
                 ];
                 break;
-                /* case Collections::TYPE_BANNER_LAYOUT3:
+            /* case Collections::TYPE_BANNER_LAYOUT3:
                 $arr =  [
                     self::VIEW_DESKTOP => [self::WIDTH => 640, self::HEIGHT => 360],
                     self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
