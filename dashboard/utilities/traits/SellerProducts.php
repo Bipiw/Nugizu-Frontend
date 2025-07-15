@@ -3609,10 +3609,20 @@ trait SellerProducts
     }
     public function serviceSlotsForm($selprod_id)
     {
+        $postData = FatApp::getPostedData();
+        if (isset($postData['tslot_availability']) && $postData['tslot_availability'] == 2) {
+            $postData['tslot_day'] = range(0, 6);
+            $baseFromTime = $postData['tslot_from_time'][0] ?? [];
+            $baseToTime = $postData['tslot_to_time'][0] ?? [];
+            for ($i = 0; $i < 7; $i++) {
+                $postData['tslot_from_time'][$i] = $baseFromTime;
+                $postData['tslot_to_time'][$i] = $baseToTime;
+            }
+        }
         $frm = $this->getServiceSlotsForm();
         if (0 < $selprod_id) {
-            $this->set('slotData', $this->getServiceSlotData($selprod_id));
-            $frm->fill($this->getServiceSlotData($selprod_id));
+            $this->set('slotData', $postData);
+            $frm->fill($postData);
         }
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprod_id);
