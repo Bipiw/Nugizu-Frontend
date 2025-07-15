@@ -34,61 +34,76 @@
                                 </svg>
                             </button>
                         </div>
-                        <div class="photo-gallery">
-                            <div class="photo-gallery-main">
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
+                        <?php
+                        $imageCount = count($productImagesArr);
+                        if ($imageCount) { ?>
+                            <div class="photo-gallery">
+                                <?php $image = current($productImagesArr);
+                                array_shift($productImagesArr);
+                                $vidUrl = null;
+                                $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
+                                $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_LARGE, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+
+                                if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+                                    $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
+                                }
+                                ?>
+                                <div class="photo-gallery-main">
+                                    <div class="photo-gallery-block">
+                                        <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                            <?php if (!empty($vidUrl)) { ?>
+                                                <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>" allowfullscreen></iframe>
+                                            <?php } else { ?>
+                                                <img loading="lazy" class="photo-gallery-img" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" data-xoriginal="<?php echo $originalImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                            <?php } ?>
+                                        </a>
+                                    </div>
                                 </div>
+                                <?php if (1 < $imageCount) { ?>
+                                    <div class="photo-gallery-sub">
+                                        <?php
+                                        $imgCount = 0;
+                                        foreach ($productImagesArr as $afile_id => $image) {
+                                            if ($imgCount > 3) {
+                                                break;
+                                            }
+                                            $vidUrl = null;
+                                            $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
+                                            $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                            $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_LARGE, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                            $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+
+                                            if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+                                                $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
+                                            }
+                                        ?>
+                                            <div class="photo-gallery-block">
+                                                <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                                    <?php if (!empty($vidUrl)) { ?>
+                                                        <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>" allowfullscreen></iframe>
+                                                    <?php } else { ?>
+                                                        <img loading="lazy" class="photo-gallery-img" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" data-xoriginal="<?php echo $originalImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                                    <?php } ?>
+                                                </a>
+                                            </div>
+                                        <?php
+                                            $imgCount++;
+                                        } ?>
+                                    </div>
+                                <?php } ?>
+                                <button class="btn-show-all" type="button">
+                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
+                                        <path fill-rule="evenodd"
+                                            d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
+                                        </path>
+                                    </svg>
+                                    Show all Photos
+                                </button>
                             </div>
-                            <div class="photo-gallery-sub">
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                            </div>
-                            <button class="btn-show-all" type="button">
-                                <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
-                                    <path fill-rule="evenodd"
-                                        d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
-                                    </path>
-                                </svg>
-                                Show all Photos
-                            </button>
-                        </div>
+                        <?php } ?>
                     </div>
                     <div class="classified-content" style="margin-bottom:10rem">
                         <div class="classified-content-start">
@@ -96,6 +111,85 @@
                                 <div class="classified-detail-item">
                                     <h2 class="classified-detail-head"><?php echo Labels::getLabel('LBL_Specifications', $siteLangId); ?></h2>
                                     <?php
+                                    /* Custom Fields */
+                                    if (!empty($attributes)) {
+                                        foreach ($attributes as $key => $attribute) {
+                                            if (empty($attribute['attributes']))
+                                                continue;
+                                            $attrfound = false;
+                                            foreach ($attribute['attributes'] as $attr) {
+                                                if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                    continue;
+                                                }
+                                                $attrfound = true;
+                                            }
+                                            if (!$attrfound)
+                                                continue; ?>
+                                            <div class="specification-group">
+                                                <?php if ($attribute['attr_group_name'] != '') { ?>
+                                                    <h5 class="mt-3"><?php echo $attribute['attr_group_name']; ?></h5>
+                                                <?php } ?>
+                                                <ul class="list-specification">
+                                                    <?php $previewList = $fullList = '';
+                                                    $j = 0;
+                                                    foreach ($attribute['attributes'] as $attr) {
+                                                        if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                            continue;
+                                                        }
+
+                                                        $fullList .= '<li class="list-specification-item">';
+                                                        $fullList .= '<span class="label">';
+                                                        $fullList .= ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier'];
+                                                        $fullList .= ':</span><span class="value">';
+                                                        if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                            $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
+                                                        } else {
+                                                            if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
+                                                                $attrOpt = explode("\n", $attr['attr_options']);
+                                                                $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                $selectedOptions = explode(',', $selectedOptions);
+                                                                $i = 1;
+                                                                if (!empty($selectedOptions)) {
+                                                                    foreach ($selectedOptions as $option) {
+                                                                        $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                                        if ($i < count($selectedOptions)) {
+                                                                            $fullList .= ', ';
+                                                                        }
+                                                                        $i++;
+                                                                    }
+                                                                } else {
+                                                                    $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
+                                                                }
+                                                            } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                                                                $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
+                                                                $fullList .= $attr['attr_postfix'];
+                                                            } else {
+                                                                $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                $fullList .= $attr['attr_postfix'];
+                                                            }
+                                                        }
+                                                        $fullList .= '</span></li>';
+                                                        if ($j++ < 1)
+                                                            $previewList = $fullList;
+                                                    }
+                                                    echo $previewList; ?>
+                                                </ul>
+                                                <div id="fullList-<?php echo $key; ?>" style="display:none;">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title"><?php echo $attribute['attr_group_name']; ?></h5>
+                                                    </div>
+                                                    <div class="modal-body form-edit pd-0">
+                                                        <ul class="p-4"><?php echo $fullList; ?></ul>
+                                                    </div>
+                                                </div>
+                                                <?php if ($j > 1) { ?>
+                                                    <br /><a href="javascript:void(0);"
+                                                        onclick="$.ykmodal(document.getElementById('fullList-<?php echo $key; ?>').innerHTML );"
+                                                        class="btn-link text-decoration-underline"><?php echo Labels::getLabel('LBL_OTHER_Specifications', $siteLangId); ?></a>
+                                                <?php } ?>
+                                            </div>
+                                        <?php }
+                                    }
                                     /* Specifications */
                                     if (!empty($productSpecifications)) {
                                         $groupName = '';
