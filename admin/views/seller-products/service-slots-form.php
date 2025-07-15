@@ -205,7 +205,9 @@ HtmlHelper::configureSwitchForRadio($fld);
         $(this).closest('.timeSlotJs').remove();
         var lastRow = $(".jsDay-" + day + ':last');
         lastRow.find('.addSlotJs' + day).removeAttr('disabled');
+        lastRow.find('.addSlotJs' + day).removeClass('d-none');
         lastRow.find('.removeSlotJs').removeAttr('disabled');
+        lastRow.find('.removeSlotJs').removeClass('d-none');
         lastRow.find('.timepickerStartTimeJs').removeAttr('disabled');
         lastRow.find('.timepickerEndTimeJs').removeAttr('disabled');
     });
@@ -216,11 +218,18 @@ HtmlHelper::configureSwitchForRadio($fld);
 
     $(document).on('focus', ".timepickerEndTimeJs", function(event) {
         let startTime = $(this).closest(".timeSlotJs").find(".timepickerStartTimeJs").val();
+
         if ('' != startTime) {
             let today = new Date().toISOString().slice(0, 10) + 'T' + startTime;
+            let maxTime = addHours(today, DELIVERY_SLOT_TIME_DIFF)
+            startTime = startTime.split(':');
+            if (18 < parseInt(startTime[0])) {
+                maxTime = '23:59'
+            }
             $(this).datetimepicker({
-                'minTime': addHours(today, 1),
-                'maxTime': addHours(today, DELIVERY_SLOT_TIME_DIFF),
+                datepicker: false,
+                'minTime': addMinutes(today, 30),
+                'maxTime': maxTime,
             });
         }
     });
@@ -239,6 +248,8 @@ HtmlHelper::configureSwitchForRadio($fld);
         }
         var closestRow = $(this).closest('.timeSlotJs');
         closestRow.find('.removeSlotJs').removeAttr('disabled');
+        closestRow.find('.removeSlotJs').removeClass('d-none');
+        closestRow.find('.addSlotJs' + closestRow.data('day') + '[disabled]').removeClass('d-none');
         closestRow.find('.addSlotJs' + closestRow.data('day') + '[disabled]').removeAttr('disabled');
         addMintimeToStartTime(this);
     });
@@ -258,6 +269,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         });
 
         startEleSelector.datetimepicker({
+            datepicker: false,
             'maxTime': '23:59',
         });
     }
@@ -277,7 +289,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         let today = new Date().toISOString().slice(0, 10) + 'T' + minTime;
         let maxTime = '23:30';
 
-        if (hour < 23 || (hour == 23 && minute < 30)) {
+        if (hour < 23) {
             maxTime = addHours(today, 1);
         }
 
@@ -293,7 +305,7 @@ HtmlHelper::configureSwitchForRadio($fld);
             let endTotalMinutes = endHour * 60 + endMinute;
             let gapMinutes = endTotalMinutes - startTotalMinutes;
 
-            if (gapMinutes < 30 || gapMinutes > (DELIVERY_SLOT_TIME_DIFF * 60)) {
+            if (gapMinutes < 30) {
                 endElement.val(maxTime).trigger('change');
             }
         }
@@ -302,8 +314,10 @@ HtmlHelper::configureSwitchForRadio($fld);
         let addBtn = $(ob).closest(".timeSlotJs").find('.addSlotJs' + day);
         if (maxTime === '23:30') {
             addBtn.attr('disabled', 'disabled');
+            addBtn.addClass('d-none');
         } else {
             addBtn.removeAttr('disabled');
+            addBtn.removeClass('d-none');
         }
     }
 
@@ -321,13 +335,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         let endMinute = parseInt(splitedEndTime[1]);
 
         let endTotalMinutes = endHour * 60 + endMinute;
-        let minStartMinutes = endTotalMinutes - (DELIVERY_SLOT_TIME_DIFF * 60);
-        let allowedStartMinutes = endTotalMinutes - 30;
-
-        let finalStartMinutes = Math.max(minStartMinutes, 0);
-        let allowedHour = Math.floor(finalStartMinutes / 60);
-        let allowedMinute = finalStartMinutes % 60;
-        let allowedTimeStr = `${String(allowedHour).padStart(2, '0')}:${String(allowedMinute).padStart(2, '0')}`;
+        let allowedTimeStr = `${String(endHour).padStart(2, '0')}:${String(0).padStart(2, '0')}`;
 
         let currentStartVal = startElement.val();
 
@@ -338,8 +346,8 @@ HtmlHelper::configureSwitchForRadio($fld);
             let startMinutes = parseInt(startParts[0]) * 60 + parseInt(startParts[1]);
             let gap = endTotalMinutes - startMinutes;
 
-            if (gap < 30 || gap > (DELIVERY_SLOT_TIME_DIFF * 60)) {
-                startElement.val(allowedTimeStr).trigger('change');
+            if (gap < 30) {
+                startElement.val('23:00').trigger('change');
             }
         }
     }
@@ -348,6 +356,16 @@ HtmlHelper::configureSwitchForRadio($fld);
         var datetime = new Date(datetime);
         datetime.setTime(datetime.getTime() + hours * 60 * 60 * 1000);
         return datetime.toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        });
+    }
+
+    function addMinutes(datetime, minutes) {
+        var date = new Date(datetime);
+        date.setTime(date.getTime() + minutes * 60 * 1000);
+        return date.toLocaleTimeString([], {
             hour: '2-digit',
             minute: '2-digit',
             hour12: false
@@ -373,8 +391,10 @@ HtmlHelper::configureSwitchForRadio($fld);
             $(".startTimeJs-" + day).val('').attr('disabled', 'disabled');
             $(".endTimeJs-" + day).val('').attr('disabled', 'disabled');
             $(".addSlotJs" + day).attr('disabled', 'disabled');
+            $(".addSlotJs" + day).addClass('d-none')
         }
         $(".startTimeJs-" + day).datetimepicker({
+            datepicker: false,
             'minTime': '00:00',
             'maxTime': '23:59',
         });
@@ -393,25 +413,29 @@ HtmlHelper::configureSwitchForRadio($fld);
         rowHtml += '<td class="align-right"><ul class="actions">';
         rowHtml += '<li><button class="btn btn-outline-gray removeSlotJs" type="button" data-day=' + day +
             '><svg class="svg" width="16" height="16"> <use xlink:href="' + siteConstants.webroot +
-            'images/retina/sprite.svg#delete"></use></svg></button></li>';
+            'images/retina/sprite-actions.svg#delete"></use></svg></button></li>';
         rowHtml += '<li><button class="btn btn-outline-gray addSlotJs' + day + '" type="button" disabled onclick="addRow(' +
             day + ')"><svg class="svg" width="16" height="16"><use xlink:href="' + siteConstants.webroot +
-            'images/retina/sprite.svg#add"></use></svg></button></li>';
+            'images/retina/sprite-actions.svg#add"></use></svg></button></li>';
         rowHtml += '</td>';
         $(".jsDay-" + day).last().after(rowHtml);
         var lastRow = $(".jsDay-" + day + ':last');
         lastRow.find('.addSlotJs' + day).attr('disabled', 'disabled');
+        lastRow.find('.addSlotJs' + day).addClass('d-none');
         lastRow.find('.endTimeJs-' + day).attr('disabled', 'disabled');
         lastRow.find('.timepickerStartTimeJs').removeAttr('disabled');
 
         var prevEle = $(".jsDay-" + day + ':last').prev();
         prevEle.find('.addSlotJs' + day).attr('disabled', 'disabled');
+        prevEle.find('.addSlotJs' + day).addClass('d-none');
         prevEle.find('.removeSlotJs').attr('disabled', 'disabled');
+        prevEle.find('.removeSlotJs').addClass('d-none');
         prevEle.find('.timepickerStartTimeJs').attr('disabled', 'disabled');
         prevEle.find('.timepickerEndTimeJs').attr('disabled', 'disabled');
 
         var startTime = $('.jsDay-' + day + ':last').prev(".timeSlotJs").find(".timepickerEndTimeJs").val();
         $('.jsDay-' + day + ':last .startTimeJs-' + day).datetimepicker({
+            datepicker: false,
             'minTime': startTime,
         }).val(startTime).trigger('change');
 
@@ -449,7 +473,9 @@ HtmlHelper::configureSwitchForRadio($fld);
             allOthers.find('.timepickerStartTimeJs').attr('disabled', 'disabled');
             allOthers.find('.timepickerEndTimeJs').attr('disabled', 'disabled');
             allOthers.find('.removeSlotJs').attr('disabled', 'disabled');
+            allOthers.find('.removeSlotJs').addClass('d-none');
             allOthers.find('.addSlotJs' + day).attr('disabled', 'disabled');
+            allOthers.find('.addSlotJs' + day).addClass('d-none');
         }
         var lastRow = $(".jsDay-" + day + ':last');
         var endTime = lastRow.find('.endTimeJs-' + day).val();
