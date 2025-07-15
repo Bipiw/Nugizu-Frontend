@@ -1271,6 +1271,32 @@ class ProductsController extends MyAppController
         $this->_template->render();
     }
 
+    public function getSelectedSlots(int $selprodId)
+    {
+        if (1 > $selprodId) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
+        $product = [];
+        $loggedUserId = 0;
+        if (UserAuthentication::isUserLogged()) {
+            $loggedUserId = UserAuthentication::getLoggedUserId();
+        }
+
+        $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+        $slots = $cartObj->getServiceSlots($selprodId);
+        $slotsArr = [];
+        foreach ($slots as $slot) {
+            $resArr = TimeSlot::convertStringToArr($slot);
+            if (!empty($resArr)) {
+                $slotsArr[] = $resArr;
+            }
+        }
+        $product['service_slots'] = $slotsArr;
+        $product['selprod_id'] = $selprodId;
+        $this->set('product', $product);
+        $this->_template->render(false, false);
+    }
+
     private function formatAttributes(array $prodCatAttr): array
     {
         $response = array();

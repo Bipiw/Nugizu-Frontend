@@ -159,12 +159,16 @@ trait CatalogProduct
             }
 
             if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
-                $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+                $label = Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId);
+                if ($productType == Product::PRODUCT_TYPE_SERVICE) {
+                    $label = Labels::getLabel('FRM_USE_SHOP_CANCELLATION_AGE_POLICY', $this->siteLangId);
+                }
+                $useShopPolicy = $frm->addCheckBox($label, 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
             }
             if ($productType == Product::PRODUCT_TYPE_SERVICE) {
                 $frm->addDateField(Labels::getLabel('FRM_UNAVAILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
                 $dateType = TimeSlot::getDateTypeArray($langId);
-                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $langId), 'selprod_unavilable_date_type', $dateType,'', [], '');
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $langId), 'selprod_unavilable_date_type', $dateType, '', [], '');
                 $fld->requirements()->setRequired(false);
             }
 
@@ -185,14 +189,14 @@ trait CatalogProduct
             }
 
             if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
-                $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
+                $fld = $frm->addIntegerField(Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_PERIOD_IN_DAYS', $this->siteLangId) . ' </span>';
 
-                $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
+                $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
                 $orderCancellationAgeReqFld->setRequired(true);
                 $orderCancellationAgeReqFld->setPositive();
 
-                $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
+                $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
                 $orderCancellationAgeUnReqFld->setRequired(false);
                 $orderCancellationAgeUnReqFld->setPositive();
 
@@ -317,7 +321,7 @@ trait CatalogProduct
             }
         }
 
-        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || $productType == Product::PRODUCT_TYPE_SERVICE) {
             $frm->addHiddenField('', 'upc_type', applicationConstants::YES);
         } else {
             $fld = $frm->addRadioButtons('', 'upc_type', applicationConstants::getYesNoArr($langId), applicationConstants::YES);
@@ -436,7 +440,7 @@ trait CatalogProduct
     {
         $post = FatApp::getPostedData();
 
-        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+        $keyword = $post['keyword'];
 
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
@@ -450,7 +454,7 @@ trait CatalogProduct
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
-        $imageData = $this->pluginObj->generateImage($keyword);
+        $imageData = $this->pluginObj->generateImage($keyword, $post['min_width'], $post['min_height']);
         if (empty($imageData) || $imageData['status'] == false) {
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }

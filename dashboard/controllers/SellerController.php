@@ -450,6 +450,7 @@ class SellerController extends SellerBaseController
         $srch->joinAddress();
         $srch->addOrderProductCharges();
         $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->joinTable(Orders::DB_TBL_ORDER_STATUS_HISTORY, 'LEFT OUTER JOIN', 'op_id = tosh.oshistory_op_id AND ' . FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") . '= tosh.oshistory_orderstatus_id', 'tosh');
         $srch->addMultipleFields(
             array(
                 'ops.*',
@@ -521,7 +522,8 @@ class SellerController extends SellerBaseController
                 'op_comments',
                 'optsu_op_id',
                 'os_id',
-                'ops_booked_slots'
+                'ops_booked_slots',
+                'oshistory_tracking_number'
             )
         );
         $srch->addCondition('op_selprod_user_id', '=', $this->userParentId);
@@ -5095,7 +5097,7 @@ class SellerController extends SellerBaseController
             $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
             $fld->requirements()->setRequired(false);
-            $frm->addDateField(Labels::getLabel('FRM_BOOKABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+            $frm->addDateField(Labels::getLabel('FRM_SELECT_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
         }
         if ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_MAX_DOWNLOAD_TIMES', $this->siteLangId), 'selprod_max_download_times');
@@ -5180,7 +5182,11 @@ class SellerController extends SellerBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly'))->requirements()->setRequired();
         $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::YES, [], true, applicationConstants::NO);
 
-        $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+        $label = Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId);
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            $label = Labels::getLabel('FRM_USE_SHOP_CANCELLATION_AGE_POLICY', $this->siteLangId);
+        }
+        $useShopPolicy = $frm->addCheckBox($label, 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
 
         $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId), 'selprod_return_age');
         $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_IN_DAYS', $this->siteLangId) . ' </span>';
@@ -5193,13 +5199,13 @@ class SellerController extends SellerBaseController
         $orderReturnAgeUnReqFld->setRequired(false);
         $orderReturnAgeUnReqFld->setPositive();
 
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
         $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_PERIOD_IN_DAYS', $this->siteLangId) . ' </span>';
 
-        $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(DAYS)', $this->siteLangId));
+        $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(DAYS)', $this->siteLangId));
         $orderCancellationAgeReqFld->setRequired(true);
         $orderCancellationAgeReqFld->setPositive();
-        $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(DAYS)', $this->siteLangId));
+        $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(DAYS)', $this->siteLangId));
         $orderCancellationAgeUnReqFld->setRequired(false);
         $orderCancellationAgeUnReqFld->setPositive();
 

@@ -265,26 +265,28 @@ if (null != $fld) {
                                         ?>
                                     </tbody>
                                 </table>
-                                <div class="separator separator-dashed my-4"></div>
-                                <div class="form-group">
-                                    <div class="form-group px-4">
-                                        <div class="col">
-                                            <label
-                                                class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
-                                        </div>
-                                        <div class="col-auto">
-                                            <?php
-                                            $fld = $frm->getField('upc_type');
-                                            HtmlHelper::configureSwitchForRadio($fld);
-                                            $fld->addOptionListTagAttribute('class', 'list-radio');
-                                            $fld->addFieldTagAttribute('onchange', 'upcType()');
-                                            $fld->addFieldTagAttribute('class', 'upc_type');
-                                            echo $fld->getHtml();
-                                            ?>
+                                <?php if ($productType != Product::PRODUCT_TYPE_SERVICE) { ?>
+                                    <div class="separator separator-dashed my-4"></div>
+                                    <div class="form-group">
+                                        <div class="form-group px-4">
+                                            <div class="col">
+                                                <label
+                                                    class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                            </div>
+                                            <div class="col-auto">
+                                                <?php
+                                                $fld = $frm->getField('upc_type');
+                                                HtmlHelper::configureSwitchForRadio($fld);
+                                                $fld->addOptionListTagAttribute('class', 'list-radio');
+                                                $fld->addFieldTagAttribute('onchange', 'upcType()');
+                                                $fld->addFieldTagAttribute('class', 'upc_type');
+                                                echo $fld->getHtml();
+                                                ?>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div id="variantsListJs"></div>
+                                    <div id="variantsListJs"></div>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -488,7 +490,7 @@ if (null != $fld) {
                 <?php } ?>
                 <?php if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) { ?>
                     <div class="card card-toggle" id="customFields">
-                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                        <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse"
                             data-bs-target="#customFields-block" aria-expanded="false" aria-controls="customFields-block">
                             <div class="card-head-label">
                                 <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
@@ -499,9 +501,9 @@ if (null != $fld) {
                             </div>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>
-                        <div class="collapse" id="customFields-block">
+                        <div class="collapse show" id="customFields-block">
                             <div class="card-body">
-                                <div id="customFieldsFormJs">
+                                <div id="customFieldsFormJs"><?php echo Labels::getLabel('MSG_NOT_AVAILABLE_FOR_THE_SELECTED_CATEGORY', $langId); ?>
                                 </div>
                             </div>
                         </div>

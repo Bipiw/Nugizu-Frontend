@@ -14,10 +14,9 @@ if (CommonHelper::demoUrl()) {
 ?>
 
 <body class="<?php echo $bodyClass; ?> ">
-    <!-- static -->
     <a href="#main" class="skip-link">
-        Skip To Content <div class="enter" aria-hidden="true"><span class="icn">↵</span>
-            Enter</div>
+        <?php echo Labels::getLabel('LBL_SKIP_TO_CONTENT', $siteLangId); ?> <div class="enter" aria-hidden="true"><span class="icn">↵</span>
+            <?php echo Labels::getLabel('LBL_ENTER', $siteLangId); ?></div>
     </a>
     <script>
         <?php

@@ -40,12 +40,18 @@ $frm->developerTags['fld_default_col'] = 5;
             <div class="col-md-6">
                 <div class="field-set">
                     <?php
-                    $date =  $frm->getField('selprod_unavilable_dates');
+                    $date = $frm->getField('selprod_unavilable_dates');
                     $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
                     ?>
-                    <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label></div>
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                        </label>
+                    </div>
                     <div class="field-wraper">
-                        <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
+                        <div class="field_cover">
+                            <button type="button" class="btn btn-brand btn-block"
+                                id="trigger_datepicker"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></button>
+                            <?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
                         </div>
                     </div>
                 </div>
@@ -72,7 +78,7 @@ $frm->developerTags['fld_default_col'] = 5;
                 const tag = $(`
           <span class="chip" data-date="${selectedDate}">
             ${selectedDate}
-            <span class="removeDateJs" data-date="${selectedDate}">&times;</span>
+            <button type="button" class="remove btn-close removeDateJs" data-date="${selectedDate}"></button>
           </span>
         `);
                 $('#bookable_dates_list').append(tag);
@@ -85,6 +91,10 @@ $frm->developerTags['fld_default_col'] = 5;
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();
+        });
+        const $dateInput = $("#selprod_unavilable_dates");
+        $("#trigger_datepicker").on("click", function() {
+            $dateInput.datepicker("show");
         });
     });
 </script>

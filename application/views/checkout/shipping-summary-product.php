@@ -61,7 +61,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                <?php  } 
+                <?php  }
                 ?>
             </h6>
             <div class="shipping-method">
@@ -212,6 +212,15 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         </svg>
                                     </button>
                                 <?php } ?>
+                            </div>
+                        </div>
+                    <?php } else { ?>
+                        <div class="product-quantity">
+                            <div class="quantity quantity-sm">
+                                <div class="selected-qty">
+                                    <strong><?php echo Labels::getLabel('LBL_SLOTS:') ?></strong>
+                                    <?php echo $product['quantity']; ?>
+                                </div>
                             </div>
                         </div>
                     <?php } ?>

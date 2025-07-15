@@ -408,12 +408,12 @@ $buyQuantity->addFieldTagAttribute('data-page', 'product-view'); ?>
             </div>
         </div>
     </section>
-    <div class="relatedProductsSectionJs"></div>
     <section class="section" data-section="section">
         <div class="container">
             <?php include('prod-desc-nav-detail.php'); ?>
         </div>
     </section>
+    <div class="relatedProductsSectionJs"></div>
     <div class="recommendedProductsSectionJs"></div>
     <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && (!empty($reviews) || $canSubmitFeedback)) {
         echo $frmReviewSearch->getFormHtml();

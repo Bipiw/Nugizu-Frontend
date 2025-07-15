@@ -1966,6 +1966,23 @@ class Orders extends MyAppModel
                 array('op_shipped_date' => date('Y-m-d H:i:s')),
                 array('smt' => 'op_id = ? ', 'vals' => array($op_id))
             );
+            //If ship by seller && Admin's third party shipping api keys will be in use*/
+            // If shipped manually (shipping charges goes to seller?)
+            if (CommonHelper::canAvailShippingChargesBySeller($childOrderInfo['op_selprod_user_id'], $childOrderInfo['opshipping_by_seller_user_id']) && 0 < $childOrderInfo['opshipping_plugin_id'] && 1 > $childOrderInfo['opshipping_is_seller_plugin'] && 0 < $childOrderInfo['opshipping_plugin_charges']) {
+                $shippingResp = OrderProduct::getShippingResponse($op_id, OrderProduct::RESPONSE_TYPE_SHIPMENT);
+                if (empty($shippingResp) && Plugin::isActiveByType(PluginCommon::TYPE_SPLIT_PAYMENT_METHOD)) {
+                    $amount = $childOrderInfo['opshipping_plugin_charges'];
+                    if (0 < $amount) {
+                        $paymentMethodId = $childOrderInfo['order_pmethod_id'];
+                        $pluginKey = Plugin::getAttributesById($paymentMethodId, 'plugin_code');
+                        $plugin = LibHelper::callPlugin($pluginKey, [$langId], $error, $langId);
+                        if (!$plugin->payShippingToSeller($amount, $op_id, $langId)) {
+                            $this->error = Labels::getLabel('LBL_unable_to_transfer_money', $langId);
+                            return false;
+                        }
+                    }
+                }
+            }
         }
         /* ] */
 

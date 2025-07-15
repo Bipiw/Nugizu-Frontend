@@ -324,6 +324,19 @@ function setupReviewAbuse(frm) {
         );
     };
 
+    loadProductSlots= function(selprod_id){
+        if(mainSelprodId !=selprod_id || 1 > selprod_id){
+            return;
+        }
+         fcom.displayProcessing();
+          fcom.ajax(
+            fcom.makeUrl("Products","getSelectedSlots",[selprod_id]),'',
+            function (rsp) {
+                $('#serviceSlotsJs').html(rsp);
+            }
+        );
+    }
+
     contactSeller = function (shopId, selprod_id) {
         if (typeof selprod_id == undefined || selprod_id == null || selprod_id < 1) {
            return false;
@@ -340,6 +353,7 @@ function setupReviewAbuse(frm) {
             $.ykmodal(t, true, "modal-lg");
             $.ykmsg.close();
             fcom.removeLoader();
+            $(".modal-header").addClass('d-none');
         });
     }
 

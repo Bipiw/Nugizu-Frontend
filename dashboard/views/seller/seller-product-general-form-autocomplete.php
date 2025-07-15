@@ -33,21 +33,31 @@ if ($urlFld) {
     $urlFld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selprod_id), CONF_WEBROOT_FRONTEND) . '</span>';
 }
 
+$fld = $frmSellerProduct->getField('selprod_active');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_MAKE_AVAILABLE_ON_LISTING_FOR_SALE", $siteLangId) . '</span>';
+}
+
+$fld = $frmSellerProduct->getField('use_shop_policy');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_USE_POLICY_CONFIGURED_AT_SHOP_SETUP", $siteLangId) . '</span>';
+}
+
 $subtractFld = $frmSellerProduct->getField('selprod_subtract_stock');
 if (null != $subtractFld) {
-    $subtractFld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-    $subtractFld->developerTags['cbHtmlAfterCheckbox'] = '';
+    HtmlHelper::configureSwitchForCheckbox($subtractFld);
+    /* $subtractFld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
+    $subtractFld->developerTags['cbHtmlAfterCheckbox'] = ''; */
 }
 
 $trackInvFld = $frmSellerProduct->getField('selprod_track_inventory');
 if (null != $trackInvFld) {
-    $trackInvFld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-    $trackInvFld->developerTags['cbHtmlAfterCheckbox'] = '';
+    HtmlHelper::configureSwitchForCheckbox($trackInvFld);
+    /*  $trackInvFld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
+    $trackInvFld->developerTags['cbHtmlAfterCheckbox'] = ''; */
 }
-
-$fld = $frmSellerProduct->getField('use_shop_policy');
-$fld->developerTags['cbLabelAttributes'] = array('class' => 'checkbox');
-$fld->developerTags['cbHtmlAfterCheckbox'] = '';
 
 $submitBtnFld = $frmSellerProduct->getField('btn_submit');
 $submitBtnFld->setFieldTagAttribute('class', 'btn btn-brand');
@@ -116,22 +126,18 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             <div class="row">
                 <?php if (null != $subtractFld) { ?>
                     <div class="col-md-6">
-                        <div class="field-set d-flex align-items-center">
-                            <div class="field-wraper">
-                                <div class="field_cover">
-                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_subtract_stock'); ?>
-                                </div>
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_subtract_stock'); ?>
                             </div>
                         </div>
                     </div>
                 <?php } ?>
                 <?php if (null != $trackInvFld) { ?>
                     <div class="col-md-6">
-                        <div class="field-set d-flex align-items-center">
-                            <div class="field-wraper">
-                                <div class="field_cover">
-                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_track_inventory'); ?>
-                                </div>
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_track_inventory'); ?>
                             </div>
                         </div>
                     </div>
@@ -198,13 +204,9 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             <?php } ?>
             <div class="row">
                 <div class="col-md-6">
-                    <div class="field-set">
-                        <div class="caption-wraper"><label
-                                class="field_label"><?php echo $frmSellerProduct->getField('selprod_active')->getCaption(); ?></label>
-                        </div>
-                        <div class="field-wraper">
-                            <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('selprod_active'); ?>
-                            </div>
+                    <div class="form-group">
+                        <div class="setting-block">
+                            <?php echo $frmSellerProduct->getFieldHtml('selprod_active'); ?>
                         </div>
                     </div>
                 </div>
@@ -235,11 +237,9 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"></label></div>
-                            <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
-                                </div>
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('use_shop_policy'); ?>
                             </div>
                         </div>
                     </div>
@@ -452,11 +452,14 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                                 $date = $frmSellerProduct->getField('selprod_unavilable_dates');
                                                 $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
                                                 ?>
-                                                <div class="caption-wraper"><label class="field_label"
-                                                        for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label>
+                                                <div class="caption-wraper">
+                                                    <label class="field_label">
+                                                    </label>
                                                 </div>
                                                 <div class="field-wraper">
                                                     <div class="field_cover">
+                                                        <button type="button" class="btn btn-brand btn-block"
+                                                            id="trigger_datepicker"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></button>
                                                         <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
                                                     </div>
                                                 </div>
@@ -1022,6 +1025,10 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             const dateToRemove = $(this).data('date');
             selectedDates.delete(dateToRemove);
             $(this).parent().remove();
+        });
+        const $dateInput = $("#selprod_unavilable_dates");
+        $("#trigger_datepicker").on("click", function() {
+            $dateInput.datepicker("show");
         });
     });
 </script>
