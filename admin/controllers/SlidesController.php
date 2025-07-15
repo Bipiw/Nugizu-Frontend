@@ -98,9 +98,18 @@ class SlidesController extends ListingBaseController
         $srch->doNotLimitRecords();
 
         $srch->addMultipleFields([
-            'slide_id', 'slide_identifier', 'slide_type', 'slide_record_id', 'slide_url',
-            'slide_target', 'slide_active', 'slide_display_order', 'slide_img_updated_on', 'slidelang_slide_id',
-            'slidelang_lang_id', 'IFNULL(slide_title, slide_identifier) AS slide_title'
+            'slide_id',
+            'slide_identifier',
+            'slide_type',
+            'slide_record_id',
+            'slide_url',
+            'slide_target',
+            'slide_active',
+            'slide_display_order',
+            'slide_img_updated_on',
+            'slidelang_slide_id',
+            'slidelang_lang_id',
+            'IFNULL(slide_title, slide_identifier) AS slide_title'
         ]);
 
         $records =  FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -127,9 +136,18 @@ class SlidesController extends ListingBaseController
 
         if (0 < $recordId) {
             $fields = [
-                'slide_id', 'slide_identifier', 'slide_type', 'slide_record_id', 'slide_url',
-                'slide_target', 'slide_active', 'slide_display_order', 'slide_img_updated_on', 'slidelang_slide_id',
-                'slidelang_lang_id', 'IFNULL(slide_title, slide_identifier) AS slide_title'
+                'slide_id',
+                'slide_identifier',
+                'slide_type',
+                'slide_record_id',
+                'slide_url',
+                'slide_target',
+                'slide_active',
+                'slide_display_order',
+                'slide_img_updated_on',
+                'slidelang_slide_id',
+                'slidelang_lang_id',
+                'IFNULL(slide_title, slide_identifier) AS slide_title'
             ];
             $data = Slides::getAttributesByLangId($langId, $recordId, $fields, applicationConstants::JOIN_RIGHT);
             if ($data === false) {
@@ -596,7 +614,7 @@ class SlidesController extends ListingBaseController
         $frm->addHiddenField('', 'min_width', 2000);
         $frm->addHiddenField('', 'min_height', 666);
         $frm->addHTML('', 'slide_image', '');
-        
+
         $pluginObj = new Plugin();
         $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
 
@@ -751,7 +769,7 @@ class SlidesController extends ListingBaseController
             $lang_id = array_key_first($languages);
         }
 
-        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+        $keyword = $post['keyword'];
 
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
@@ -765,7 +783,7 @@ class SlidesController extends ListingBaseController
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
-        $imageData = $this->pluginObj->generateImage($keyword);
+        $imageData = $this->pluginObj->generateImage($keyword, $post['min_width'], $post['min_height']);
 
         if (empty($imageData) || $imageData['status'] == false) {
             LibHelper::exitWithError($this->pluginObj->getError(), true);

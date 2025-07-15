@@ -1003,3 +1003,12 @@ label_key = VALUES(label_key),
 label_lang_id = VALUES(label_lang_id), 
 label_caption = VALUES(label_caption), 
 label_type = VALUES(label_type);
+
+INSERT INTO tbl_language_labels (label_key, label_lang_id, label_caption, label_type) 
+VALUES 
+('APP_ALREADY_ADDED_TO_YOUR_FAVOURITE', '1', 'Already Added To Your Favourite', '2')
+ON DUPLICATE KEY UPDATE 
+label_key = VALUES(label_key), 
+label_lang_id = VALUES(label_lang_id), 
+label_caption = VALUES(label_caption), 
+label_type = VALUES(label_type);

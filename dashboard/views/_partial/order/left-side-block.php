@@ -115,7 +115,7 @@ $displayShopName = $displayShopName ?? true;
                                                         <?php } ?>
                                                         <?php
                                                     }
-                                                    if ((!empty($orderStatus) && 'awaiting_shipment' == $orderStatus && !empty($orderDetail['opr_response']) || ($shippingApiObj->canGenerateLabelFromShipment() || !empty($orderDetail['opship_tracking_number']))) && empty($orderDetail['opship_order_number'])) {
+                                                    if ((!empty($orderStatus) && 'awaiting_shipment' == $orderStatus && !empty($orderDetail['opr_response']) || ($shippingApiObj->canGenerateLabelFromShipment() || !empty($orderDetail['opship_tracking_number']))) && empty($orderDetail['opship_order_number']) && empty($orderDetail['oshistory_tracking_number'])) {
                                                         if (true === $shippingApiObj->canGenerateLabelFromShipment()) {
                                                             $label = Labels::getLabel('LBL_BUY_SHIPMENT_&_GENERATE_LABEL', $siteLangId);
                                                         } else {

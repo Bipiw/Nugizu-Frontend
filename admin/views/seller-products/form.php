@@ -6,22 +6,25 @@ if ($fld) {
     $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
 }
 
+
 if ($productOptions) {
     $colVal = 12;
     if ((count($productOptions) % 2) != 0) {
         end($productOptions);
         $colVal = 6;
     }
-
+    
     foreach ($productOptions as $key => $option) {
         $option_name = ($option['option_name'] != '') ? $option['option_name'] : $option['option_identifier'];
         $fld = $frm->getField('selprodoption_optionvalue_id[' . $option['option_id'] . ']');
         $fld->developerTags['colWidthValues'] = [null, 6, null, null];
     }
-
+    
     $fld = $frm->getField('selprod_user_shop_name');
     $fld->developerTags['colWidthValues'] = [null, $colVal, null, null];
 }
+$fld = $frm->getField('selprod_user_shop_name');
+$fld->setFieldTagAttribute('disabled', "disabled");
 
 
 $fld = $frm->getField('selprod_threshold_stock_level');
