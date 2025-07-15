@@ -338,7 +338,9 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 
 	serviceSlotsForm = function (selprod_id) {
 		fcom.displayProcessing();
-		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), '', function (t) {
+		var slotdata = getServiceSlopsData();
+		var data = jQuery.param(slotdata);
+		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), data, function (t) {
 			fcom.closeProcessing();
 			$.ykmodal(t, false, "modal-dialog-vertical-md");
 		});
