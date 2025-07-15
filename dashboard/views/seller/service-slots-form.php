@@ -205,12 +205,18 @@ HtmlHelper::configureSwitchForRadio($fld);
 
     $(document).on('focus', ".timepickerEndTimeJs", function(event) {
         let startTime = $(this).closest(".timeSlotJs").find(".timepickerStartTimeJs").val();
+
         if ('' != startTime) {
             let today = new Date().toISOString().slice(0, 10) + 'T' + startTime;
+            let maxTime = addHours(today, DELIVERY_SLOT_TIME_DIFF)
+            startTime = startTime.split(':');
+            if (18 < parseInt(startTime[0])) {
+                maxTime = '23:59'
+            }
             $(this).datetimepicker({
                 datepicker: false,
                 'minTime': addMinutes(today, 30),
-                'maxTime': addHours(today, DELIVERY_SLOT_TIME_DIFF),
+                'maxTime': maxTime,
             });
         }
     });
@@ -270,7 +276,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         let today = new Date().toISOString().slice(0, 10) + 'T' + minTime;
         let maxTime = '23:30';
 
-        if (hour < 23 || (hour == 23 && minute < 30)) {
+        if (hour < 23) {
             maxTime = addHours(today, 1);
         }
 
@@ -286,7 +292,7 @@ HtmlHelper::configureSwitchForRadio($fld);
             let endTotalMinutes = endHour * 60 + endMinute;
             let gapMinutes = endTotalMinutes - startTotalMinutes;
 
-            if (gapMinutes <= 30) {
+            if (gapMinutes < 30) {
                 endElement.val(maxTime).trigger('change');
             }
         }
@@ -317,7 +323,6 @@ HtmlHelper::configureSwitchForRadio($fld);
 
         let endTotalMinutes = endHour * 60 + endMinute;
         let allowedTimeStr = `${String(endHour).padStart(2, '0')}:${String(0).padStart(2, '0')}`;
-        console.log(allowedTimeStr);
 
         let currentStartVal = startElement.val();
 
@@ -329,8 +334,7 @@ HtmlHelper::configureSwitchForRadio($fld);
             let gap = endTotalMinutes - startMinutes;
 
             if (gap < 30) {
-                console.log('here');
-                startElement.val(allowedTimeStr).trigger('change');
+                startElement.val('23:00').trigger('change');
             }
         }
     }
