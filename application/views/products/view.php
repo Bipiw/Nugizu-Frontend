@@ -6,7 +6,7 @@ $buyQuantity->addFieldTagAttribute('aria-label', 'product quantity');
 $buyQuantity->addFieldTagAttribute('data-page', 'product-view');
 
 switch ($product['product_type']) {
-    case Product::PRODUCT_TYPE_SERVICE:
+    case Product::PRODUCT_TYPE_CLASSIFIED:
         include 'classified.php';
         break;
     default:

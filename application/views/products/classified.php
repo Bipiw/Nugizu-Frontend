@@ -5,14 +5,24 @@
                 <div class="col-lg-10">
                     <div class="gallery-classified">
                         <div class="product-sharing-with">
-                            <button class="btn btn-favourite" type="button">
+                            <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
+                                $jsFunc = 0 < $product['ufp_id'] ? 'removeFromFavorite(' . $product['selprod_id'] . ')' : 'markAsFavorite(' . $product['selprod_id'] . ')';
+                                $isActive = ($product['ufp_id']) ? 'active' : '';
+                                $title = ($product['ufp_id']) ? Labels::getLabel('LBL_REMOVE_FROM_FAVOURITE', $siteLangId) : Labels::getLabel('LBL_ADD_TO_FAVOURITE', $siteLangId);
+                            } else {
+                                $jsFunc = 'viewWishList(' . $product['selprod_id'] . ', this, event)';
+                                $isActive = ($product['is_in_any_wishlist']) ? 'active' : '';
+                                $title = ($product['is_in_any_wishlist']) ? Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId) : Labels::getLabel('LBL_ADD_TO_WISHLIST', $siteLangId);
+                            }
+                            ?>
+                            <button class="btn btn-favourite" type="button" data-id="<?php echo $product['selprod_id']; ?>" onclick="<?php echo $jsFunc; ?>" title="<?php echo $title; ?>" aria-label="Add to Favorite">
                                 <svg class="svg" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24" fill="currentColor">
                                     <path fill="none" d="M0 0h24v24H0z"></path>
                                     <path
                                         d="M12.001 4.52853C14.35 2.42 17.98 2.49 20.2426 4.75736C22.5053 7.02472 22.583 10.637 20.4786 12.993L11.9999 21.485L3.52138 12.993C1.41705 10.637 1.49571 7.01901 3.75736 4.75736C6.02157 2.49315 9.64519 2.41687 12.001 4.52853ZM18.827 6.1701C17.3279 4.66794 14.9076 4.60701 13.337 6.01687L12.0019 7.21524L10.6661 6.01781C9.09098 4.60597 6.67506 4.66808 5.17157 6.17157C3.68183 7.66131 3.60704 10.0473 4.97993 11.6232L11.9999 18.6543L19.0201 11.6232C20.3935 10.0467 20.319 7.66525 18.827 6.1701Z">
                                     </path>
-                                </svg> Add to Favourite
+                                </svg> <?php echo $title; ?>
                             </button>
                             <button class="btn btn-share" type="button" data-bs-toggle="modal"
                                 data-bs-target="#socialSharing" aria-label="share">
@@ -85,30 +95,36 @@
                             <div class="classified-detail">
                                 <div class="classified-detail-item">
                                     <h2 class="classified-detail-head"><?php echo Labels::getLabel('LBL_Specifications', $siteLangId); ?></h2>
-                                    <div class="">
-                                        <ul class="list-classified">
-                                            <li class="list-classified-item">
-                                                <span class="label"> Facing:</span>
-                                                <span class="value">North-East </span>
-                                            </li>
-                                            <li class="list-classified-item">
-                                                <span class="label"> Listed By:</span>
-                                                <span class="value">Dealer </span>
-                                            </li>
-                                            <li class="list-classified-item">
-                                                <span class="label">Plot Area:</span>
-                                                <span class="value">300 </span>
-                                            </li>
-                                            <li class="list-classified-item">
-                                                <span class="label">Project Name:</span>
-                                                <span class="value">Gmada IT City </span>
-                                            </li>
-                                            <li class="list-classified-item">
-                                                <span class="label">Type:</span>
-                                                <span class="value">For Sale </span>
-                                            </li>
-                                        </ul>
-                                    </div>
+                                    <?php
+                                    /* Specifications */
+                                    if (!empty($productSpecifications)) {
+                                        $groupName = '';
+                                        $rCount = 0; ?>
+                                        <div class="">
+                                            <?php foreach ($productSpecifications as $specification) {
+                                                if ($groupName  != $specification['prodspec_group']) {
+
+                                                    echo ($rCount != 0) ? '</ul>' : ''; ?>
+                                                    <ul class="list-classified">
+                                                        <li class="list-classified-head">
+                                                            <?php echo $specification['prodspec_group']; ?>
+                                                        </li>
+                                                    <?php
+                                                    $groupName = $specification['prodspec_group'];
+                                                }
+                                                    ?>
+                                                    <li class="list-classified-item">
+                                                        <span class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
+                                                        <span
+                                                            class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
+                                                        </span>
+                                                    </li>
+                                                <?php
+                                                $rCount++;
+                                            } ?>
+                                                    </ul>
+                                        </div>
+                                    <?php } ?>
                                 </div>
                                 <div class="classified-detail-item">
                                     <h2 class="classified-detail-head">
@@ -268,10 +284,27 @@
                             <div class="product-sidebar">
                                 <div class="product-sidebar-head">
                                     <div class="product-heading">
-                                        <a class="brand-title" href="#">
-                                            Real estate </a>
+                                        <?php if (!empty($product['brand_name'])) { ?>
+                                            <a class="brand-title" href="<?php echo UrlHelper::generateUrl('Brands', 'view', [$product['brand_id']]); ?>">
+                                                <?php echo $product['brand_name']; ?>
+                                            </a>
+                                        <?php } ?>
                                         <h1 class="product-title">
-                                            Countryside Modern Lake View Restaurant</h1>
+                                            <?php echo !empty($product['selprod_title']) ? $product['selprod_title'] : $product['product_identifier']; ?>
+                                        </h1>
+                                        <?php
+                                        $productCondArr = Product::getConditionArr($siteLangId);
+                                        unset($productCondArr[Product::CONDITION_NEW]);
+                                        if (array_key_exists($product['selprod_condition'], $productCondArr)) { ?>
+                                            <div class="badge badge-info product-type">
+                                                <?php echo $productCondArr[$product['selprod_condition']]; ?>
+                                            </div>
+                                        <?php
+                                        }
+                                        $selProdBadge = Badge::getSelprodBadges($siteLangId, [$product['selprod_id']]);
+                                        $shopBadge = Badge::getShopBadges($siteLangId, [$product['shop_id']]);
+                                        $badgesArr = $selProdBadge + $shopBadge;
+                                        $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'siteLangId' => $siteLangId], false); ?>
                                         <ul class="entry-meta">
                                             <li class="entry-meta-item">
                                                 <svg class="svg" width="20" height="20"
@@ -304,55 +337,67 @@
                                                 </svg> Views: <span>4,553</span>
                                             </li>
                                         </ul>
-                                        <div class="price-from">$225.00 <span class="text-muted txt-sm">per night</span>
-                                        </div>
+                                        <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['theprice'] > 0) { ?>
+                                            <div class="price-from" aria-label="Current Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>"><?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>
+                                                <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
+                                                    <del class="products-price-old" aria-label="Original Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?></del>
+                                                    <div class="products-price-off"><?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?></div>
+                                                <?php } ?>
+                                                <?php /* ?><span class="text-muted txt-sm">per night</span><?php  */ ?>
+                                            </div>
+                                        <?php } ?>
                                     </div>
                                 </div>
                                 <div class="product-sidebar-body">
-                                    <form id="frmBuyProduct" name="frmBuyProduct" method="post">
-                                        <div class="buy-action">
+                                    <?php echo $frmBuyProduct->getFormTag(); ?>
+                                    <div class="buy-action">
+                                        <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
                                             <button class="btn btn-add-to-cart" name="inquiry" type="button"
-                                                onclick="contactSeller('8','1831');">
-                                                Inquiry now </button>
-                                        </div>
-                                        <input data-field-caption="" data-fatreq="{&quot;required&quot;:false}"
-                                            type="hidden" name="selprod_id" value="1831">
-                                    </form>
+                                                onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
+                                                <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
+                                            </button>
+                                        <?php } ?>
+                                    </div>
+                                    <?php echo $frmBuyProduct->getFieldHtml('selprod_id'); ?>
+                                    <?php echo '</form>' . $frmBuyProduct->getExternalJs(); ?>
                                 </div>
                                 <div class="divider"></div>
                                 <div class="product-sidebar-foot">
                                     <div class="mt-3">
-                                        <h6 class="h6 mb-0">Contact Listing Owner</h6>
+                                        <h6 class="h6 mb-0"><?php echo Labels::getLabel('LBL_CONTACT_LISTING_OWNER', $siteLangId); ?></h6>
                                         <div class="seller-profile py-3">
                                             <div class="seller-profile-img">
-                                                <img width="80" height="80"
-                                                    src="http://yokart.local.4livedemo.com/admin/image/profile-image/1/CROPED/11752555285"
-                                                    alt="">
+                                                <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($product['shop_id'], $siteLangId, ImageDimension::VIEW_MINI)); ?>"
+                                                    alt="<?php echo $product['shop_name']; ?>"
+                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_MINI); ?>>
                                             </div>
                                             <div class="seller-profile-data">
-                                                <h6 class="title">Eva Bell</h6>
+                                                <h6 class="title"><?php echo $product['shop_name']; ?></h6>
                                                 <div class="phone-number"><a class="revealed-phone-number"
-                                                        href="tel:+91987654321"><svg class="svg" width="16" height="16"
+                                                        href="tel:<?php echo ValidateElement::formatDialCode($product['shop_phone_dcode']) . $product['shop_phone']; ?>"><svg class="svg" width="16" height="16"
                                                             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                             fill="currentColor">
                                                             <path fill="none" d="M0 0h24v24H0z"></path>
                                                             <path
                                                                 d="M9.36556 10.6821C10.302 12.3288 11.6712 13.698 13.3179 14.6344L14.2024 13.3961C14.4965 12.9845 15.0516 12.8573 15.4956 13.0998C16.9024 13.8683 18.4571 14.3353 20.0789 14.4637C20.599 14.5049 21 14.9389 21 15.4606V19.9234C21 20.4361 20.6122 20.8657 20.1022 20.9181C19.5723 20.9726 19.0377 21 18.5 21C9.93959 21 3 14.0604 3 5.5C3 4.96227 3.02742 4.42771 3.08189 3.89776C3.1343 3.38775 3.56394 3 4.07665 3H8.53942C9.0611 3 9.49513 3.40104 9.5363 3.92109C9.66467 5.54288 10.1317 7.09764 10.9002 8.50444C11.1427 8.9484 11.0155 9.50354 10.6039 9.79757L9.36556 10.6821ZM6.84425 10.0252L8.7442 8.66809C8.20547 7.50514 7.83628 6.27183 7.64727 5H5.00907C5.00303 5.16632 5 5.333 5 5.5C5 12.9558 11.0442 19 18.5 19C18.667 19 18.8337 18.997 19 18.9909V16.3527C17.7282 16.1637 16.4949 15.7945 15.3319 15.2558L13.9748 17.1558C13.4258 16.9425 12.8956 16.6915 12.3874 16.4061L12.3293 16.373C10.3697 15.2587 8.74134 13.6303 7.627 11.6707L7.59394 11.6126C7.30849 11.1044 7.05754 10.5742 6.84425 10.0252Z">
                                                             </path>
-                                                        </svg> +91 987654321</a>
+                                                        </svg> <?php echo ValidateElement::formatDialCode($product['shop_phone_dcode']) . ' ' . $product['shop_phone']; ?></a>
                                                 </div>
-                                                <div class="d-flex justify-content-between">
-                                                    <div class="product-ratings">
-                                                        <svg class="svg svg-star" width="14" height="14">
-                                                            <use
-                                                                xlink:href="/images/retina/sprite.svg?t=1736965800#star-yellow">
-                                                            </use>
-                                                        </svg>
-                                                        <span class="rate">3</span>
-                                                        <a href="#" class="totals-review">1 Reviews</a>
+                                                <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
+                                                    $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
+                                                    <div class="d-flex justify-content-between">
+                                                        <div class="product-ratings">
+                                                            <svg class="svg svg-star" width="14" height="14">
+                                                                <use
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
+                                                                </use>
+                                                            </svg>
+                                                            <span class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
+                                                            <a href="#itemRatings" class="totals-review"><?php echo $label; ?></a>
+                                                        </div>
+                                                        <a class="link link-underline link-brand" href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>"><?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
                                                     </div>
-                                                    <a class="link link-underline link-brand" href="">See all ads</a>
-                                                </div>
+                                                <?php } ?>
                                             </div>
                                         </div>
                                     </div>
