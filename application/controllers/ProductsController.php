@@ -1263,7 +1263,6 @@ class ProductsController extends MyAppController
             $et->sendRequest();
         }
 
-
         if (false === MOBILE_APP_API_CALL) {
             // $this->includeFeatherLight();
             $this->_template->addJs(['js/popper.min.js', 'js/slick.min.js', 'js/jquery.fancybox.min.js']);
