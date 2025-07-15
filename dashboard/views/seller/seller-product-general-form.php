@@ -602,11 +602,14 @@ if (null !== $fld) {
                                                 $date = $frmSellerProduct->getField('selprod_unavilable_dates');
                                                 $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
                                                 ?>
-                                                <div class="caption-wraper"><label class="field_label"
-                                                        for="selprod_unavilable_dates"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></label>
+                                                <div class="caption-wraper">
+                                                    <label class="field_label"> 
+                                                    </label>
                                                 </div>
                                                 <div class="field-wraper">
                                                     <div class="field_cover">
+                                                        <button type="button" class="btn btn-brand btn-block"
+                                                            id="trigger_datepicker"><?php echo $frmSellerProduct->getField('selprod_unavilable_dates')->getCaption(); ?></button>
                                                         <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_dates'); ?>
                                                     </div>
                                                 </div>
@@ -788,7 +791,7 @@ if (null !== $fld) {
                 const tag = $(`
                 <span class="chip" data-date="${selectedDate}">
                     ${selectedDate}
-                    <span class="btn-close remove removeDateJs" data-date="${selectedDate}"></span>
+                    <button type="button" class="btn-close remove removeDateJs" data-date="${selectedDate}"></button>
                 </span>
             `);
                 $('#unavailable_dates_list').append(tag);
@@ -818,4 +821,11 @@ if (null !== $fld) {
         updateInstantDeliveryOptions();
         $("#selprod_cart_type").change(updateInstantDeliveryOptions);
      });*/
+
+    $(document).ready(function() {
+        const $dateInput = $("#selprod_unavilable_dates");
+        $("#trigger_datepicker").on("click", function() {
+            $dateInput.datepicker("show");
+        });
+    });
 </script>

@@ -8,7 +8,7 @@ if (count($unavilableDates) == 0) { ?>
     foreach ($unavilableDates as $date) { ?>
         <span class="chip" data-date="<?php echo $date['rdate_date'] ?>">
             <?php echo $date['rdate_date'] ?>
-            <span class="removeDateJs" data-date="<?php echo $date['rdate_date'] ?>">&times;</span>
+            <button type="button" class="btn-close remove removeDateJs" data-date="<?php echo $date['rdate_date'] ?>"></button>
         </span>
     <?php } ?>
 <?php } ?>
