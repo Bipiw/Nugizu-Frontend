@@ -529,7 +529,7 @@
     }
 }
 
-//booked-slotes
+//Booked-slotes
 .booked-slotes {
     // min-width: 16rem;
     display: flex;
@@ -539,7 +539,12 @@
     &-head {
         display: flex;
         gap: 1rem;
+        margin-bottom: 0.5rem;
         justify-content: space-between;
+
+        .h6 {
+            margin: 0;
+        }
     }
 
     &-body {}

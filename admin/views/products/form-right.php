@@ -242,28 +242,30 @@ if (null != $fld) {
                         </table>
                     </div>
                 </div>
-                <div class="card-body p-0">
-                    <div class="separator separator-dashed my-4"></div>
-                    <div class="px-4">
-                        <div class="row justify-content-between">
-                            <div class="col">
-                                <label
-                                    class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
-                            </div>
-                            <div class="col-auto">
-                                <?php
-                                $fld = $frm->getField('upc_type');
-                                HtmlHelper::configureSwitchForRadio($fld);
-                                $fld->addOptionListTagAttribute('class', 'list-radio my-2');
-                                $fld->addFieldTagAttribute('onchange', 'upcType()');
-                                $fld->addFieldTagAttribute('class', 'upc_type');
-                                echo $fld->getHtml();
-                                ?>
+                <?php if ($productType != Product::PRODUCT_TYPE_SERVICE) { ?>
+                    <div class="card-body p-0">
+                        <div class="separator separator-dashed my-4"></div>
+                        <div class="px-4">
+                            <div class="row justify-content-between">
+                                <div class="col">
+                                    <label
+                                        class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                </div>
+                                <div class="col-auto">
+                                    <?php
+                                    $fld = $frm->getField('upc_type');
+                                    HtmlHelper::configureSwitchForRadio($fld);
+                                    $fld->addOptionListTagAttribute('class', 'list-radio my-2');
+                                    $fld->addFieldTagAttribute('onchange', 'upcType()');
+                                    $fld->addFieldTagAttribute('class', 'upc_type');
+                                    echo $fld->getHtml();
+                                    ?>
+                                </div>
                             </div>
                         </div>
+                        <div id="variantsListJs"></div>
                     </div>
-                    <div id="variantsListJs"></div>
-                </div>
+                <?php } ?>
                 <div class="card-foot">
                     <div class="row justify-content-end">
                         <div class="col-auto">
