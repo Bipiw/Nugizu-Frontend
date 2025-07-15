@@ -22,7 +22,9 @@ if (null != $returnAgeFld) {
 }
 $cancellationAgeFld = $frmSellerProduct->getField('selprod_cancellation_age');
 if (null != $cancellationAgeFld) {
-    $cancellationAgeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_WARRANTY_IN_DAYS', $siteLangId) . ' </span>';
+    if ($product_type != Product::PRODUCT_TYPE_SERVICE) {
+        $cancellationAgeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_WARRANTY_IN_DAYS', $siteLangId) . ' </span>';
+    }
 }
 
 $hidden = '';
@@ -554,7 +556,8 @@ if (null !== $fld) {
                             <div class="card-head">
                                 <div class="card-head-label">
                                     <h5 class="card-title">
-                                        <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?>
+                                        <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?> <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
+                                            title="<?php echo Labels::getLabel('MSG_SELLING_PRICE_CHARGED_BASED_ON_PER_SLOT', $siteLangId); ?>"></i>
                                     </h5>
                                 </div>
                                 <div class="card-head-toolbar">
@@ -603,7 +606,7 @@ if (null !== $fld) {
                                                 $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
                                                 ?>
                                                 <div class="caption-wraper">
-                                                    <label class="field_label"> 
+                                                    <label class="field_label">
                                                     </label>
                                                 </div>
                                                 <div class="field-wraper">
