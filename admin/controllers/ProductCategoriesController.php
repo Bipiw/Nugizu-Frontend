@@ -523,7 +523,7 @@ class ProductCategoriesController extends ListingBaseController
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
 
-        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+        $keyword = $post['keyword'];
 
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
@@ -537,7 +537,7 @@ class ProductCategoriesController extends ListingBaseController
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
-        $imageData = $this->pluginObj->generateImage($keyword);
+        $imageData = $this->pluginObj->generateImage($keyword, $post['min_width'], $post['min_height']);
 
         if (empty($imageData) || $imageData['status'] == false) {
             LibHelper::exitWithError($this->pluginObj->getError(), true);

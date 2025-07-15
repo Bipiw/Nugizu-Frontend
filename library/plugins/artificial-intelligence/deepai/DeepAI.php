@@ -95,8 +95,10 @@ class DeepAI extends ArtificialIntelligenceBase
      * @param  string $textInput
      * @return array
      */
-    public function generateImage($textInput): array
+    public function generateImage($textInput, $w, $h, $sizeType = 'px'): array
     {
+        $textInput = $textInput . ' in ' . $w . '*' . $h . $sizeType . ' size';
+
         $requestParam = ["text" => $textInput];
         $this->doRequest(self::TYPE_IMAGE_GENERATION, $requestParam);
         if (!empty($this->resp) && isset($this->resp['output_url'])) {

@@ -164,7 +164,7 @@ trait CatalogProduct
             if ($productType == Product::PRODUCT_TYPE_SERVICE) {
                 $frm->addDateField(Labels::getLabel('FRM_UNAVAILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
                 $dateType = TimeSlot::getDateTypeArray($langId);
-                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $langId), 'selprod_unavilable_date_type', $dateType,'', [], '');
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $langId), 'selprod_unavilable_date_type', $dateType, '', [], '');
                 $fld->requirements()->setRequired(false);
             }
 
@@ -436,7 +436,7 @@ trait CatalogProduct
     {
         $post = FatApp::getPostedData();
 
-        $keyword = $post['keyword'] . ' with width' . $post['min_width'] . ' height ' . $post['min_height'];
+        $keyword = $post['keyword'];
 
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
@@ -450,7 +450,7 @@ trait CatalogProduct
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
 
-        $imageData = $this->pluginObj->generateImage($keyword);
+        $imageData = $this->pluginObj->generateImage($keyword, $post['min_width'], $post['min_height']);
         if (empty($imageData) || $imageData['status'] == false) {
             LibHelper::exitWithError($this->pluginObj->getError(), true);
         }
