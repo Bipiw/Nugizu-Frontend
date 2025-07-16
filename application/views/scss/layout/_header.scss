@@ -395,3 +395,45 @@ $quick-nav-gap: 1.5rem;
     padding-top: $section-space;
   }
 }
+
+//Profile
+.profile {
+  background-color: transparent;
+  padding: 0 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  &-img {
+    // margin-#{$end-direction}: 0.875rem;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    max-width: 50px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-detail {
+    .text-muted {
+      font-size: 0.75rem;
+    }
+  }
+
+  &-name {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  &-email {
+    font-size: 0.8rem;
+  }
+
+  &-phone {
+    color: $txt-gray;
+    font-size: 0.8rem;
+  }
+}

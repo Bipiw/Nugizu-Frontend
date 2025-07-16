@@ -42,7 +42,7 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                         <img src="<?php echo $userImageUrl; ?>" alt="<?php echo $fromUserName; ?>">
                     </div>
                     <div class="profile-detail">
-                        <h6 class="h6"><?php echo $fromUserName; ?></h6>
+                        <h6 class="profile-name"><?php echo $fromUserName; ?></h6>
                         <p>
                             <b><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></b>:
                             <?php echo $messageDetail['thread_subject']; ?>
@@ -120,7 +120,8 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                     echo $frm->getFieldHtml('message_text'); ?>
                     <button class="btn btn-icon btn-send" type="submit">
                         <svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#submitfly">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#submitfly">
                             </use>
                         </svg>
                     </button>
