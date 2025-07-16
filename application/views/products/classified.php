@@ -3,6 +3,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
+                    <div class="breadcrumb">
+                        <?php $this->includeTemplate('_partial/custom/header-breadcrumb.php'); ?>
+                    </div>
                     <div class="gallery-classified">
                         <div class="product-sharing-with">
                             <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
