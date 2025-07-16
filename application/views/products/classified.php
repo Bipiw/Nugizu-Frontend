@@ -201,31 +201,28 @@
                                     if (!empty($productSpecifications)) {
                                         $groupName = '';
                                         $rCount = 0; ?>
-                                        <div class="">
-                                            <?php foreach ($productSpecifications as $specification) {
-                                                if ($groupName  != $specification['prodspec_group']) {
-
-                                                    echo ($rCount != 0) ? '</ul>' : ''; ?>
-                                                    <ul class="list-classified">
-                                                        <li class="list-classified-head">
-                                                            <?php echo $specification['prodspec_group']; ?>
-                                                        </li>
-                                                    <?php
-                                                    $groupName = $specification['prodspec_group'];
-                                                }
-                                                    ?>
-                                                    <li class="list-classified-item">
-                                                        <span class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
-                                                        <span
-                                                            class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
-                                                        </span>
+                                        <?php foreach ($productSpecifications as $specification) {
+                                            if ($groupName  != $specification['prodspec_group'] || empty($groupName)) {
+                                                echo (0 < $rCount) ? '</ul>' : ''; ?>
+                                                <ul class="list-classified">
+                                                    <li class="list-classified-head">
+                                                        <?php echo $specification['prodspec_group']; ?>
                                                     </li>
                                                 <?php
-                                                $rCount++;
-                                            } ?>
-                                                    </ul>
-                                        </div>
-                                    <?php } ?>
+                                                $groupName = $specification['prodspec_group'];
+                                            }
+                                                ?>
+                                                <li class="list-classified-item">
+                                                    <span class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
+                                                    <span
+                                                        class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
+                                                    </span>
+                                                </li>
+                                            <?php
+                                            $rCount++;
+                                        } ?>
+                                                </ul>
+                                            <?php } ?>
                                 </div>
                                 <div class="classified-detail-item">
                                     <h2 class="classified-detail-head">
