@@ -1,7 +1,12 @@
 .gallery-classified {
-    margin-top: 3rem;
-    margin-bottom: 3rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
     position: relative;
+
+    @include media-breakpoint-up(lg) {
+        margin-top: 3rem;
+        margin-bottom: 3rem;
+    }
 }
 
 .product-sharing-with {
@@ -72,20 +77,28 @@
 }
 
 .product-sidebar {
-    box-shadow: $shadow1;
-    position: sticky;
-    top: 180px;
+    @include media-breakpoint-up(lg) {
+        box-shadow: $shadow1;
+        position: sticky;
+        top: 180px;
+    }
 
     &-head {
-        padding: 1rem 1.5rem;
+        @include media-breakpoint-up(lg) {
+            padding: 1rem 1.5rem;
+        }
     }
 
     &-body {
-        padding: 0 1.5rem;
+        @include media-breakpoint-up(lg) {
+            padding: 0 1.5rem;
+        }
     }
 
     &-foot {
-        padding: 0 1.5rem;
+        @include media-breakpoint-up(lg) {
+            padding: 0 1.5rem;
+        }
     }
 
     .product-heading {}
@@ -111,6 +124,10 @@
         //display: flex;
         //align-items: center;}
     }
+
+    .buy-action {
+        padding: 1rem 0;
+    }
 }
 
 .price-from {
@@ -122,15 +139,29 @@
     display: flex;
     gap: 4rem;
 
+    @include media-breakpoint-down(lg) {
+        flex-direction: column;
+    }
+
     &-start {
         flex: 1 1;
         max-width: 100%;
         min-width: 0;
+
+        @include media-breakpoint-down(lg) {
+            order: 2;
+        }
     }
 
     &-end {
         flex: 0 1 380px;
         max-width: 380px;
+
+        @include media-breakpoint-down(lg) {
+            order: 1;
+            flex: none;
+            max-width: none;
+        }
     }
 }
 
@@ -192,6 +223,8 @@
         flex-direction: column;
         font-size: 0.85rem;
         color: $txt-gray;
+        flex: 0 0 45%;
+        max-width: 45%;
 
         @include media-breakpoint-up(lg) {
             flex: 0 0 30%;
