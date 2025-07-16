@@ -114,81 +114,64 @@
                                     /* Custom Fields */
                                     if (!empty($attributes)) {
                                         foreach ($attributes as $key => $attribute) {
-                                            if (empty($attribute['attributes']))
+                                            if (empty($attribute['attributes'])) {
                                                 continue;
-                                            $attrfound = false;
-                                            foreach ($attribute['attributes'] as $attr) {
-                                                if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
-                                                    continue;
-                                                }
-                                                $attrfound = true;
                                             }
-                                            if (!$attrfound)
-                                                continue; ?>
-                                            <div class="specification-group">
-                                                <?php if ($attribute['attr_group_name'] != '') { ?>
-                                                    <h5 class="mt-3"><?php echo $attribute['attr_group_name']; ?></h5>
-                                                <?php } ?>
-                                                <ul class="list-specification">
-                                                    <?php $previewList = $fullList = '';
-                                                    $j = 0;
-                                                    foreach ($attribute['attributes'] as $attr) {
-                                                        if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
-                                                            continue;
-                                                        }
-
-                                                        $fullList .= '<li class="list-specification-item">';
-                                                        $fullList .= '<span class="label">';
-                                                        $fullList .= ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier'];
-                                                        $fullList .= ':</span><span class="value">';
-                                                        if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
-                                                            $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
-                                                        } else {
-                                                            if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
-                                                                $attrOpt = explode("\n", $attr['attr_options']);
-                                                                $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
-                                                                $selectedOptions = explode(',', $selectedOptions);
-                                                                $i = 1;
-                                                                if (!empty($selectedOptions)) {
-                                                                    foreach ($selectedOptions as $option) {
-                                                                        $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
-                                                                        if ($i < count($selectedOptions)) {
-                                                                            $fullList .= ', ';
-                                                                        }
-                                                                        $i++;
-                                                                    }
-                                                                } else {
-                                                                    $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
-                                                                }
-                                                            } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
-                                                                $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
-                                                                $fullList .= $attr['attr_postfix'];
-                                                            } else {
-                                                                $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
-                                                                $fullList .= $attr['attr_postfix'];
-                                                            }
-                                                        }
-                                                        $fullList .= '</span></li>';
-                                                        if ($j++ < 1)
-                                                            $previewList = $fullList;
+                                    ?>
+                                            <ul class="list-classified">
+                                                <?php
+                                                if (!empty($attribute['attr_group_name'])) { ?>
+                                                    <li class="list-classified-head">
+                                                        <?php echo $attribute['attr_group_name']; ?>
+                                                    </li>
+                                                <?php
+                                                } ?>
+                                                <?php foreach ($attribute['attributes'] as $attr) {
+                                                    if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                        continue;
                                                     }
-                                                    echo $previewList; ?>
-                                                </ul>
-                                                <div id="fullList-<?php echo $key; ?>" style="display:none;">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title"><?php echo $attribute['attr_group_name']; ?></h5>
-                                                    </div>
-                                                    <div class="modal-body form-edit pd-0">
-                                                        <ul class="p-4"><?php echo $fullList; ?></ul>
-                                                    </div>
-                                                </div>
-                                                <?php if ($j > 1) { ?>
-                                                    <br /><a href="javascript:void(0);"
-                                                        onclick="$.ykmodal(document.getElementById('fullList-<?php echo $key; ?>').innerHTML );"
-                                                        class="btn-link text-decoration-underline"><?php echo Labels::getLabel('LBL_OTHER_Specifications', $siteLangId); ?></a>
+                                                ?>
+                                                    <li class="list-classified-item">
+                                                        <span class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
+                                                        <span
+                                                            class="value">
+                                                            <?php
+                                                            if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                                echo Labels::getLabel('LBL_N/A', $siteLangId);
+                                                            } else {
+                                                                $fullList = '';
+                                                                if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
+                                                                    $attrOpt = explode("\n", $attr['attr_options']);
+                                                                    $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                    $selectedOptions = explode(',', $selectedOptions);
+                                                                    $i = 1;
+                                                                    if (!empty($selectedOptions)) {
+                                                                        foreach ($selectedOptions as $option) {
+                                                                            $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                                            if ($i < count($selectedOptions)) {
+                                                                                $fullList .= ', ';
+                                                                            }
+                                                                            $i++;
+                                                                        }
+                                                                    } else {
+                                                                        $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
+                                                                    }
+                                                                } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                                                                    $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
+                                                                    $fullList .= $attr['attr_postfix'];
+                                                                } else {
+                                                                    $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                    $fullList .= $attr['attr_postfix'];
+                                                                }
+                                                                echo $fullList;
+                                                            }
+                                                            ?>
+                                                        </span>
+                                                    </li>
                                                 <?php } ?>
-                                            </div>
-                                        <?php }
+                                            </ul>
+                                        <?php
+                                        }
                                     }
                                     /* Specifications */
                                     if (!empty($productSpecifications)) {
@@ -544,8 +527,8 @@
                     <ul class="social-sharing">
                         <li class="social-facebook">
                             <a class="social-link st-custom-button" data-network="facebook"
-                                data-url="https://demo.yogrowcer.com/pumpkin-green-cut"
-                                aria-label="https://demo.yogrowcer.com/pumpkin-green-cut">
+                                data-url="<?php echo UrlHelper::generateFullUrl('Products', 'view', array($product['selprod_id'])); ?>"
+                                aria-label="<?php echo UrlHelper::generateFullUrl('Products', 'view', array($product['selprod_id'])); ?>">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20"
                                     width="20">
                                     <path
@@ -555,7 +538,7 @@
                             </a>
                         </li>
                         <li class="social-twitter">
-                            <a class="social-link st-custom-button" data-network="twitter" aria-label="twitter">
+                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="twitter" aria-label="twitter">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" height="20"
                                     width="20">
                                     <g>
@@ -569,7 +552,7 @@
                             </a>
                         </li>
                         <li class="social-pintrest">
-                            <a class="social-link st-custom-button" data-network="pinterest" aria-label="pinterest">
+                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="pinterest" aria-label="pinterest">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" viewBox="0 0 16 16">
                                     <path
@@ -578,7 +561,7 @@
                             </a>
                         </li>
                         <li class="social-email">
-                            <a class="social-link st-custom-button" data-network="email" aria-label="email">
+                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="email" aria-label="email">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" viewBox="0 0 16 16">
                                     <path
@@ -588,13 +571,12 @@
                         </li>
                     </ul>
                     <div class="gap"></div>
-                    <h6>Or Copy Link</h6>
+                    <h6><?php echo Labels::getLabel('MSG_OR_COPY_LINK', $siteLangId); ?></h6>
                     <div class="clipboard">
-                        <span class="copy-input">
-                            https://demo.yokart.com/pumpkin-green-cut </span>
-                        <button aria-label="lorem" class="copy-btn" type="button"
-                            data-url="https://demo.yokart.com/pumpkin-green-cut" data-bs-toggle="tooltip"
-                            data-placement="top" title="" data-bs-original-title="Copy to clipboard">
+                        <span class="copy-input clipboardTextJs"><?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?> </span>
+                        <button aria-label="lorem" class="copy-btn clipboardTextJs" type="button" onclick="copyText(this, true)"
+                            data-url="<?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?>" data-bs-toggle="tooltip"
+                            data-placement="top" title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>" data-bs-original-title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
                             <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                 fill="currentColor" viewBox="0 0 16 16">
                                 <path fill-rule="evenodd"
