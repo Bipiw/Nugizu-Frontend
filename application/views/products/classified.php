@@ -283,22 +283,6 @@
                                         </div>
                                     </div>
                                 <?php } ?>
-                                <div class="classified-detail-item">
-                                    <h2 class="classified-detail-head">
-                                        Map Location
-                                    </h2>
-                                    <div class="">
-                                        <div class="classified-detail-data">
-                                            <div class="map-responsive">
-                                                <iframe
-                                                    src="https://www.google.com/maps/embed?pb=!1m23!1m12!1m3!1d109802.79657439016!2d76.64514427493215!3d30.680781897617162!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x390feef5b90fc51b%3A0x7541e61fcad7e6c4!2sITC%203%2C%20Sector%2067%2C%20Sahibzada%20Ajit%20Singh%20Nagar%2C%20Punjab%20160062!3m2!1d30.680781099999997!2d76.7275045!5e0!3m2!1sen!2sin!4v1752503755463!5m2!1sen!2sin"
-                                                    style="border:0;" allowfullscreen="" loading="lazy"
-                                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                         <div class="classified-content-end">
@@ -333,29 +317,9 @@
                                                     fill="currentColor">
                                                     <path fill="none" d="M0 0h24v24H0z"></path>
                                                     <path
-                                                        d="M12 20.8995L16.9497 15.9497C19.6834 13.2161 19.6834 8.78392 16.9497 6.05025C14.2161 3.31658 9.78392 3.31658 7.05025 6.05025C4.31658 8.78392 4.31658 13.2161 7.05025 15.9497L12 20.8995ZM12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364L12 23.7279ZM12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 15C9.79086 15 8 13.2091 8 11C8 8.79086 9.79086 7 12 7C14.2091 7 16 8.79086 16 11C16 13.2091 14.2091 15 12 15Z">
-                                                    </path>
-                                                </svg> South stump tavern road, 42 New Jersey
-                                            </li>
-                                            <li class="entry-meta-item">
-                                                <svg class="svg" width="20" height="20"
-                                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    fill="currentColor">
-                                                    <path fill="none" d="M0 0h24v24H0z"></path>
-                                                    <path
                                                         d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z">
                                                     </path>
-                                                </svg> 1 year ago
-                                            </li>
-                                            <li class="entry-meta-item">
-                                                <svg class="svg" width="20" height="20"
-                                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    fill="currentColor">
-                                                    <path fill="none" d="M0 0h24v24H0z"></path>
-                                                    <path
-                                                        d="M12.0003 3C17.3924 3 21.8784 6.87976 22.8189 12C21.8784 17.1202 17.3924 21 12.0003 21C6.60812 21 2.12215 17.1202 1.18164 12C2.12215 6.87976 6.60812 3 12.0003 3ZM12.0003 19C16.2359 19 19.8603 16.052 20.7777 12C19.8603 7.94803 16.2359 5 12.0003 5C7.7646 5 4.14022 7.94803 3.22278 12C4.14022 16.052 7.7646 19 12.0003 19ZM12.0003 16.5C9.51498 16.5 7.50026 14.4853 7.50026 12C7.50026 9.51472 9.51498 7.5 12.0003 7.5C14.4855 7.5 16.5003 9.51472 16.5003 12C16.5003 14.4853 14.4855 16.5 12.0003 16.5ZM12.0003 14.5C13.381 14.5 14.5003 13.3807 14.5003 12C14.5003 10.6193 13.381 9.5 12.0003 9.5C10.6196 9.5 9.50026 10.6193 9.50026 12C9.50026 13.3807 10.6196 14.5 12.0003 14.5Z">
-                                                    </path>
-                                                </svg> Views: <span>4,553</span>
+                                                </svg><?php echo Labels::getLabel('LBL_LAST_UPDATED', $siteLangId); ?> : <?php echo HtmlHelper::getRelativeTime($product['selprod_updated_on'], $siteLangId); ?>
                                             </li>
                                         </ul>
                                         <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['theprice'] > 0) { ?>
@@ -404,9 +368,9 @@
                                                             </path>
                                                         </svg> <?php echo ValidateElement::formatDialCode($product['shop_phone_dcode']) . ' ' . $product['shop_phone']; ?></a>
                                                 </div>
-                                                <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
-                                                    $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
-                                                    <div class="d-flex justify-content-between">
+                                                <div class="d-flex justify-content-between">
+                                                    <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
+                                                        $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
                                                         <div class="product-ratings">
                                                             <svg class="svg svg-star" width="14" height="14">
                                                                 <use
@@ -416,9 +380,10 @@
                                                             <span class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
                                                             <a href="#itemRatings" class="totals-review"><?php echo $label; ?></a>
                                                         </div>
-                                                        <a class="link link-underline link-brand" href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>"><?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
-                                                    </div>
-                                                <?php } ?>
+                                                    <?php } ?>
+                                                    <a class="link link-underline link-brand" href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>"><?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
