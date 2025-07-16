@@ -194,7 +194,8 @@ if (null != $fld) {
                         if (null != $fld) {
                             echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
                         } ?>
-                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); ?>
+                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12);
+                        echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId));?>
                     </div>
                 </div>
             </div>

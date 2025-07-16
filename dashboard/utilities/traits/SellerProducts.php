@@ -309,9 +309,11 @@ trait SellerProducts
                 $langData = SellerProduct::getAttributesByLangId($langId, $selprod_id);
                 $sellerProductRow['selprod_title' . $langId] = '';
                 $sellerProductRow['selprod_comments' . $langId] = '';
+                $sellerProductRow['selprod_features' . $langId] = '';
                 if (!empty($langData)) {
                     $sellerProductRow['selprod_title' . $langId] = $langData['selprod_title'];
                     $sellerProductRow['selprod_comments' . $langId] = $langData['selprod_comments'];
+                    $sellerProductRow['selprod_features' . $langId] = $langData['selprod_features'];
                 }
             }
         } else {
@@ -670,6 +672,7 @@ trait SellerProducts
                     'selprodlang_lang_id' => $langId,
                     'selprod_title' => $post['selprod_title' . $langId],
                     'selprod_comments' => $post['selprod_comments' . $langId],
+                    'selprod_features' => $post['selprod_features' . $langId],
                 );
 
                 if (!$sellerProdObj->updateLangData($langId, $selProdData)) {
@@ -789,6 +792,7 @@ trait SellerProducts
                 'selprodlang_lang_id' => $langId,
                 'selprod_title' => $post['selprod_title' . $langId],
                 'selprod_comments' => isset($post['selprod_comments' . $langId]) ? $post['selprod_comments' . $langId] : '',
+                'selprod_features' => isset($post['selprod_features' . $langId]) ? $post['selprod_features' . $langId] : '',
             );
 
             if (!$sellerProdObj->updateLangData($langId, $selProdData)) {
@@ -1218,6 +1222,7 @@ trait SellerProducts
             /* 'selprod_warranty' => $post['selprod_warranty'],
               'selprod_return_policy' => $post['selprod_return_policy'], */
             'selprod_comments' => $post['selprod_comments'],
+            'selprod_features' => $post['selprod_features'],
         );
 
         $obj = new SellerProduct($selprod_id);

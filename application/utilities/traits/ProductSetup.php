@@ -218,6 +218,9 @@ trait ProductSetup
                 $cartTypeFld->requirements()->addOnChangerequirementUpdate(SellerProduct::CART_TYPE_RFQ_ONLY, 'ne', 'selprod_hide_price', $hidePriceUnReqFld);
             }
         }
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+        }
 
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
 
@@ -313,6 +316,7 @@ trait ProductSetup
         if ($productRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
             $post['selprod_url_keyword'] =  $postedData['product_name'] ?? $postedData['selprod_title'];
             $post['selprod_active'] = $postedData['product_active'] ?? $post['selprod_active'];
+            $post['selprod_features'] = $postedData['selprod_features'] ?? '';
         }
 
         $selprod_stock =  $post['selprod_stock'];
@@ -421,6 +425,7 @@ trait ProductSetup
 
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, CommonHelper::getDefaultFormLangId());
         $postData = ['selprod_comments' => $post['selprod_comments']];
+        $postData = ['selprod_features' => $post['selprod_features']];
         if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             $postData['selprod_title'] = $post['selprod_title'];
         } else {

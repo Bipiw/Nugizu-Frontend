@@ -481,7 +481,25 @@ if (null !== $fld) {
                 </div>
             </div>
 
+            <?php if ($product_type == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label">
+                                    <?php echo $frmSellerProduct->getField('selprod_features' . $siteLangId)->getCaption(); ?></label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_features' . $siteLangId); ?>
+                                    <span class="form-text text-muted"><?php echo Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $siteLangId); ?></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             <?php
+            }
             $languages = Language::getAllNames();
             unset($languages[$siteLangId]);
             $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
@@ -540,6 +558,22 @@ if (null !== $fld) {
                                                     </div>
                                                 </div>
                                             </div>
+                                            <?php if ($product_type == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+                                                <div class="col-md-12">
+                                                    <div class="field-set">
+                                                        <div class="caption-wraper"><label class="field_label">
+                                                                <?php echo $frmSellerProduct->getField('selprod_features' . $langId)->getCaption(); ?></label>
+                                                        </div>
+                                                        <div class="field-wraper">
+                                                            <div class="field_cover">
+                                                                <?php echo $frmSellerProduct->getFieldHtml('selprod_features' . $langId); ?>
+                                                                <span class="form-text text-muted"><?php echo Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $siteLangId); ?></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            <?php
+                                            } ?>
                                         </div>
                                     </div>
                                 </div>

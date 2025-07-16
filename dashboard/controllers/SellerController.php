@@ -5303,6 +5303,9 @@ class SellerController extends SellerBaseController
             }
         }
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments' . $this->siteLangId);
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features' . $this->siteLangId);
+        }
 
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         $languages = Language::getAllNames();
@@ -5314,6 +5317,9 @@ class SellerController extends SellerBaseController
         foreach ($languages as $langId => $langName) {
             $frm->addTextBox(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title' . $langId);
             $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments' . $langId);
+            if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+                $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features' . $langId);
+            }
         }
         $frm->addHiddenField('', 'selprod_product_id', $product_id);
         $frm->addHiddenField('', 'selprod_urlrewrite_id');

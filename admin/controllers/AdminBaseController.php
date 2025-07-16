@@ -828,6 +828,10 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::ACTIVE, [], false, applicationConstants::INACTIVE);
 
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $fld = $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+            $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $this->siteLangId) . ' </span>';
+        }
 
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
