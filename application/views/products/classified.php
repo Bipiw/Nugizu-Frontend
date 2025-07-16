@@ -69,6 +69,7 @@
                                             if ($imgCount > 3) {
                                                 break;
                                             }
+                                            unset($productImagesArr[$afile_id]);
                                             $vidUrl = null;
                                             $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
                                             $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
@@ -92,15 +93,38 @@
                                             $imgCount++;
                                         } ?>
                                     </div>
+                                    <?php if (!empty($productImagesArr)) { ?>
+                                        <ul style="margin:0;list-style:none;display:none;">
+                                            <?php foreach ($productImagesArr as $afile_id => $image) {
+                                                $vidUrl = null;
+                                                $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
+                                                $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                                $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_LARGE, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                                $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                            ?>
+                                                <li>
+                                                    <div class="photo-gallery-block">
+                                                        <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                                            <?php if (!empty($vidUrl)) { ?>
+                                                                <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>" allowfullscreen></iframe>
+                                                            <?php } else { ?>
+                                                                <img loading="lazy" class="photo-gallery-img" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" data-xoriginal="<?php echo $originalImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                                            <?php } ?>
+                                                        </a>
+                                                    </div>
+                                                </li>
+                                            <?php } ?>
+                                        </ul>
+                                    <?php } ?>
                                 <?php } ?>
-                                <button class="btn-show-all" type="button">
+                                <button class="btn-show-all btnShowAllJs" type="button">
                                     <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
                                         viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
                                         <path fill-rule="evenodd"
                                             d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
                                         </path>
                                     </svg>
-                                    Show all Photos
+                                    <?php echo Labels::getLabel('LBL_SHOW_ALL_PHOTOS', $siteLangId); ?>
                                 </button>
                             </div>
                         <?php } ?>
@@ -435,6 +459,11 @@
         loop: false,
         protect: true
     });
+    $(document).ready(function() {
+        $('.btnShowAllJs').on('click', function() {
+            $('[data-fancybox="gallery"]').first().trigger('click');
+        });
+    });
 </script>
 
 <div class="modal fade" id="socialSharing" role="dialog" aria-modal="true">
@@ -497,7 +526,7 @@
                     <h6><?php echo Labels::getLabel('MSG_OR_COPY_LINK', $siteLangId); ?></h6>
                     <div class="clipboard">
                         <span class="copy-input clipboardTextJs"><?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?> </span>
-                        <button aria-label="lorem" class="copy-btn clipboardTextJs" type="button" onclick="copyText(this, true)"
+                        <button aria-label="lorem" class="copy-btn clipboardTextJs" type="button" onclick="copyText(this, false)"
                             data-url="<?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?>" data-bs-toggle="tooltip"
                             data-placement="top" title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>" data-bs-original-title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
                             <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18"

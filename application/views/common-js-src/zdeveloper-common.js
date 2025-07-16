@@ -2148,7 +2148,7 @@ copyText = function (obj, applyToolTipInfo = true) {
     } else {
         var title = $(obj).attr("data-url");
     }
-
+    
     if (!navigator.clipboard) {
         console.warn("clipboard API only works on localhost and https");
         // Clipboard API  only works on localhost anf https as per doc
