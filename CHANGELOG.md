@@ -373,3 +373,16 @@
     - Bug-094682 - The slots define while adding all inventories does not appear on single inventory setup form.
     - Bug-094808 - Shipping rates are appearing as null for Service and digital products.
     - Bug-094716 - Shipping API charges are not being deducted from the admin account when the buyer selects Stripe Connect as the payment method. 
+    - Bug-094883 - Slot selection Ui is not looking good on the product detail page.
+    - Bug-094884 - Booked slots does not remains as maintained when user logs in on checkout.
+    - Bug-094719 - Slot addition and selection on the inventory setup form is not proper.
+    - Bug-094878 - Content and spelling is wrong.
+    - Bug-094880 - Date selection field always appears as blank and also the title is wrong
+    - Bug-094746 - Field becomes non functional while selecting availabilty/unavailability date.
+    - Bug-094736 - Need to change the default time gap between slot selection. 
+    - Bug-094733 - Available SLot selection dropdown's UI is not proper.
+    - Bug-094734 - The slot fields becomes non-editable in a scenario.
+    - Bug-094738 - Added Slots does not appear when user clicks on add button to see the slots
+    - Bug-094759 - Edit button does not appear. while creating availability slots.
+    - Bug-094737 - User is not able to edit slots added by him
+    - Bug-094679 - There is no option to edit the selcted slots on the inventory level.

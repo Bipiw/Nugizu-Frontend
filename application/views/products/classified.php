@@ -34,61 +34,76 @@
                                 </svg>
                             </button>
                         </div>
-                        <div class="photo-gallery">
-                            <div class="photo-gallery-main">
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
+                        <?php
+                        $imageCount = count($productImagesArr);
+                        if ($imageCount) { ?>
+                            <div class="photo-gallery">
+                                <?php $image = current($productImagesArr);
+                                array_shift($productImagesArr);
+                                $vidUrl = null;
+                                $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
+                                $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_LARGE, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+
+                                if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+                                    $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
+                                }
+                                ?>
+                                <div class="photo-gallery-main">
+                                    <div class="photo-gallery-block">
+                                        <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                            <?php if (!empty($vidUrl)) { ?>
+                                                <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>" allowfullscreen></iframe>
+                                            <?php } else { ?>
+                                                <img loading="lazy" class="photo-gallery-img" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" data-xoriginal="<?php echo $originalImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                            <?php } ?>
+                                        </a>
+                                    </div>
                                 </div>
+                                <?php if (1 < $imageCount) { ?>
+                                    <div class="photo-gallery-sub">
+                                        <?php
+                                        $imgCount = 0;
+                                        foreach ($productImagesArr as $afile_id => $image) {
+                                            if ($imgCount > 3) {
+                                                break;
+                                            }
+                                            $vidUrl = null;
+                                            $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
+                                            $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                            $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_LARGE, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                                            $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+
+                                            if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+                                                $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
+                                            }
+                                        ?>
+                                            <div class="photo-gallery-block">
+                                                <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                                    <?php if (!empty($vidUrl)) { ?>
+                                                        <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>" allowfullscreen></iframe>
+                                                    <?php } else { ?>
+                                                        <img loading="lazy" class="photo-gallery-img" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" data-xoriginal="<?php echo $originalImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                                    <?php } ?>
+                                                </a>
+                                            </div>
+                                        <?php
+                                            $imgCount++;
+                                        } ?>
+                                    </div>
+                                <?php } ?>
+                                <button class="btn-show-all" type="button">
+                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
+                                        <path fill-rule="evenodd"
+                                            d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
+                                        </path>
+                                    </svg>
+                                    Show all Photos
+                                </button>
                             </div>
-                            <div class="photo-gallery-sub">
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                                <div class="photo-gallery-block">
-                                    <a class="photo-gallery-link"
-                                        href="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                        data-fancybox="gallery" data-caption="Caption Images 1">
-                                        <img class="photo-gallery-img"
-                                            src="http://yokart.local.4livedemo.com/image/product/419/LARGE/0/4859?t=1752555431"
-                                            alt=""></a>
-                                </div>
-                            </div>
-                            <button class="btn-show-all" type="button">
-                                <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
-                                    <path fill-rule="evenodd"
-                                        d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
-                                    </path>
-                                </svg>
-                                Show all Photos
-                            </button>
-                        </div>
+                        <?php } ?>
                     </div>
                     <div class="classified-content" style="margin-bottom:10rem">
                         <div class="classified-content-start">
@@ -96,6 +111,68 @@
                                 <div class="classified-detail-item">
                                     <h2 class="classified-detail-head"><?php echo Labels::getLabel('LBL_Specifications', $siteLangId); ?></h2>
                                     <?php
+                                    /* Custom Fields */
+                                    if (!empty($attributes)) {
+                                        foreach ($attributes as $key => $attribute) {
+                                            if (empty($attribute['attributes'])) {
+                                                continue;
+                                            }
+                                    ?>
+                                            <ul class="list-classified">
+                                                <?php
+                                                if (!empty($attribute['attr_group_name'])) { ?>
+                                                    <li class="list-classified-head">
+                                                        <?php echo $attribute['attr_group_name']; ?>
+                                                    </li>
+                                                <?php
+                                                } ?>
+                                                <?php foreach ($attribute['attributes'] as $attr) {
+                                                    if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                        continue;
+                                                    }
+                                                ?>
+                                                    <li class="list-classified-item">
+                                                        <span class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
+                                                        <span
+                                                            class="value">
+                                                            <?php
+                                                            if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                                echo Labels::getLabel('LBL_N/A', $siteLangId);
+                                                            } else {
+                                                                $fullList = '';
+                                                                if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
+                                                                    $attrOpt = explode("\n", $attr['attr_options']);
+                                                                    $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                    $selectedOptions = explode(',', $selectedOptions);
+                                                                    $i = 1;
+                                                                    if (!empty($selectedOptions)) {
+                                                                        foreach ($selectedOptions as $option) {
+                                                                            $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                                            if ($i < count($selectedOptions)) {
+                                                                                $fullList .= ', ';
+                                                                            }
+                                                                            $i++;
+                                                                        }
+                                                                    } else {
+                                                                        $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
+                                                                    }
+                                                                } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                                                                    $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
+                                                                    $fullList .= $attr['attr_postfix'];
+                                                                } else {
+                                                                    $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                    $fullList .= $attr['attr_postfix'];
+                                                                }
+                                                                echo $fullList;
+                                                            }
+                                                            ?>
+                                                        </span>
+                                                    </li>
+                                                <?php } ?>
+                                            </ul>
+                                        <?php
+                                        }
+                                    }
                                     /* Specifications */
                                     if (!empty($productSpecifications)) {
                                         $groupName = '';
@@ -138,130 +215,53 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="classified-detail-item">
-                                    <h2 class="classified-detail-head">
-                                        Features & Amenities
-                                    </h2>
-                                    <div class="">
-                                        <div class="classified-detail-data">
-                                            <ul class="list-amenities">
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>
-                                                    TV Cable
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Air Conditioning
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Barbeque
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Gym
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Swimming Pool
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Microwave
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Outdoor Shower
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Lawn
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Refrigerator
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Sauna
-                                                </li>
-                                                <li class="list-amenities-item">
-                                                    <div class="list-amenities-tick">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                            viewBox="0 0 12 9" fill="none">
-                                                            <path
-                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                fill="#FDFDFE"></path>
-                                                        </svg>
-                                                    </div>Washer
-                                                </li>
-
-
-                                            </ul>
+                                <?php if (isset($product['selprod_features']) && !empty($product['selprod_features'])) {
+                                    $featuresArr = explode(',', $product['selprod_features']);
+                                ?>
+                                    <div class="classified-detail-item">
+                                        <h2 class="classified-detail-head">
+                                            <?php echo Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId); ?>
+                                        </h2>
+                                        <div class="">
+                                            <div class="classified-detail-data">
+                                                <ul class="list-amenities">
+                                                    <?php foreach ($featuresArr as $val) { ?>
+                                                        <li class="list-amenities-item">
+                                                            <div class="list-amenities-tick">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
+                                                                    viewBox="0 0 12 9" fill="none">
+                                                                    <path
+                                                                        d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
+                                                                        fill="#FDFDFE"></path>
+                                                                </svg>
+                                                            </div>
+                                                            <?php echo $val; ?>
+                                                        </li>
+                                                    <?php } ?>
+                                                </ul>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                <?php } ?>
+                                <?php
+                                $youtube_embed_code = '';
+                                if (!empty($product["product_youtube_video"])) {
+                                    $youtube_embed_code = UrlHelper::parseYoutubeUrl($product["product_youtube_video"]);
+                                }
+                                if ($youtube_embed_code) {
+                                ?>
+                                    <div class="classified-detail-item">
+                                        <div class="">
+                                            <div class="classified-detail-data">
+                                                <div class="video-wrapper">
+                                                    <iframe width="100%" height="315"
+                                                        src="//www.youtube.com/embed/<?php echo $youtube_embed_code ?>"
+                                                        allowfullscreen></iframe>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
                                 <div class="classified-detail-item">
                                     <h2 class="classified-detail-head">
                                         Map Location
@@ -450,8 +450,8 @@
                     <ul class="social-sharing">
                         <li class="social-facebook">
                             <a class="social-link st-custom-button" data-network="facebook"
-                                data-url="https://demo.yogrowcer.com/pumpkin-green-cut"
-                                aria-label="https://demo.yogrowcer.com/pumpkin-green-cut">
+                                data-url="<?php echo UrlHelper::generateFullUrl('Products', 'view', array($product['selprod_id'])); ?>"
+                                aria-label="<?php echo UrlHelper::generateFullUrl('Products', 'view', array($product['selprod_id'])); ?>">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20"
                                     width="20">
                                     <path
@@ -461,7 +461,7 @@
                             </a>
                         </li>
                         <li class="social-twitter">
-                            <a class="social-link st-custom-button" data-network="twitter" aria-label="twitter">
+                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="twitter" aria-label="twitter">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" height="20"
                                     width="20">
                                     <g>
@@ -475,7 +475,7 @@
                             </a>
                         </li>
                         <li class="social-pintrest">
-                            <a class="social-link st-custom-button" data-network="pinterest" aria-label="pinterest">
+                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="pinterest" aria-label="pinterest">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" viewBox="0 0 16 16">
                                     <path
@@ -484,7 +484,7 @@
                             </a>
                         </li>
                         <li class="social-email">
-                            <a class="social-link st-custom-button" data-network="email" aria-label="email">
+                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="email" aria-label="email">
                                 <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" viewBox="0 0 16 16">
                                     <path
@@ -494,13 +494,12 @@
                         </li>
                     </ul>
                     <div class="gap"></div>
-                    <h6>Or Copy Link</h6>
+                    <h6><?php echo Labels::getLabel('MSG_OR_COPY_LINK', $siteLangId); ?></h6>
                     <div class="clipboard">
-                        <span class="copy-input">
-                            https://demo.yokart.com/pumpkin-green-cut </span>
-                        <button aria-label="lorem" class="copy-btn" type="button"
-                            data-url="https://demo.yokart.com/pumpkin-green-cut" data-bs-toggle="tooltip"
-                            data-placement="top" title="" data-bs-original-title="Copy to clipboard">
+                        <span class="copy-input clipboardTextJs"><?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?> </span>
+                        <button aria-label="lorem" class="copy-btn clipboardTextJs" type="button" onclick="copyText(this, true)"
+                            data-url="<?php echo UrlHelper::generateFullUrl('products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONT_URL) ?>" data-bs-toggle="tooltip"
+                            data-placement="top" title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>" data-bs-original-title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
                             <svg class="svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                 fill="currentColor" viewBox="0 0 16 16">
                                 <path fill-rule="evenodd"
