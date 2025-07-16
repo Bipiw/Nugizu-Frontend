@@ -19,7 +19,7 @@ if (UserAuthentication::isUserLogged()) {
         $userActiveTab = true;
         $dashboardUrl = UrlHelper::generateUrl('Affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
         $dashboardOrgUrl = UrlHelper::generateUrl('Affiliate', '', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false);
-    } elseif (User::canViewDeliveryStaffTab()  && (isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) && $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] == 'SC')) {
+    } elseif (User::canViewDeliveryStaffTab() && (isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) && $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] == 'SC')) {
         $userActiveTab = true;
         $dashboardUrl = UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
         $dashboardOrgUrl = UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false);
@@ -44,14 +44,16 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
                     <button type="button" class="quick-nav-link button-account dropdown-toggle no-after" data-bs-toggle="dropdown"
                         data-bs-auto-close="outside" aria-label="Login">
                         <svg class="svg" width="20" height="20" aria-hidden="true">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#login"></use>
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#login">
+                            </use>
                         </svg>
                         <span class="txt">
                             <?php echo Labels::getLabel('LBL_Hi,', $siteLangId) . ' ' . htmlspecialchars($userName, ENT_QUOTES, 'utf-8'); ?>
                         </span>
                     </button>
 
-                    <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
+                    <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim my-account-target">
                         <li class="dropdown-menu-item">
                             <a class="dropdown-menu-link"
                                 href="<?php echo UrlHelper::generateUrl('account', 'profileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>">
@@ -69,59 +71,77 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
 
                 </div>
             </li>
-        <?php
+            <?php
         } else {
-        ?>
+            ?>
             <li class="quick-nav-item item-desktop">
                 <div class="dropdown">
                     <button type="button" class="quick-nav-link button-account sign-in sign-in-popup-js" aria-label="SignIn">
                         <svg class="svg" width="20" height="20" aria-hidden="true">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#login"></use>
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#login">
+                            </use>
                         </svg>
                         <span class="txt">
                             <?php echo Labels::getLabel('LBL_Sign_In_/_Register', $siteLangId); ?> </span>
                     </button>
                 </div>
             </li> <?php
-                }
-            } else { ?>
+        }
+    } else { ?>
         <li class="quick-nav-item item-desktop">
             <div class="dropdown">
                 <button type="button" class="quick-nav-link button-account dropdown-toggle no-after" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside" aria-label="Login">
                     <svg class="svg" width="20" height="20" aria-hidden="true">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#login"></use>
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#login">
+                        </use>
                     </svg>
                     <span class="txt">
                         <?php echo Labels::getLabel('LBL_Hi,', $siteLangId) . ' ' . htmlspecialchars($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['user_name'], ENT_QUOTES, 'utf-8'); ?></span>
                 </button>
 
-                <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
-                    <li class="dropdown-menu-item">
+                <div class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim my-account-target">
+                    <div class="profile">
+                        <div class="profile-img">
+                            <img alt="<?php echo $userName; ?>" src="<?php echo $profilePicUrl; ?>">
+                        </div>
+                        <div class="profile-detail">
+                            <h6 class="profile-name">
+                                <?php echo Labels::getLabel('LBL_HI,', $siteLangId) . ' ' . htmlspecialchars($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['user_name'], ENT_QUOTES, 'utf-8'); ?>
+                            </h6>
+                            <span class="text-muted">
+                                <?php echo $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['user_email']; ?>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="dropdown-menu-item">
                         <a class="dropdown-menu-link" data-org-url="<?php echo $dashboardOrgUrl; ?>"
                             href="<?php echo $dashboardUrl; ?>"><?php echo Labels::getLabel("LBL_Dashboard", $siteLangId); ?></a>
-                    </li>
+                    </div>
                     <?php
                     $this->includeTemplate('_partial/header/sellerUserArea.php', ['siteLangId' => $siteLangId]);
                     $this->includeTemplate('_partial/header/buyerUserArea.php', ['siteLangId' => $siteLangId]);
                     ?>
-                    <li class="dropdown-menu-item">
+                    <div class="dropdown-menu-item">
                         <a class="dropdown-menu-link"
                             data-org-url="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false); ?>"
                             href="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></a>
-                    </li>
-                    <li class="dropdown-menu-item logout">
+                    </div>
+                    <div class="dropdown-menu-item logout">
                         <a class="dropdown-menu-link"
                             data-org-url="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', array(), CONF_WEBROOT_FRONTEND, null, false, $getOrgUrl); ?>"
                             href="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', [], CONF_WEBROOT_FRONTEND); ?>"><?php echo Labels::getLabel('LBL_Logout', $siteLangId); ?>
                         </a>
-                    </li>
-                </ul>
+                    </div>
+                </div>
 
             </div>
         </li>
     <?php }
-        } elseif ($layoutType == applicationConstants::SCREEN_MOBILE) { ?>
+} elseif ($layoutType == applicationConstants::SCREEN_MOBILE) { ?>
     <div class="offcanvas offcanvas-start  offcanvas-account" tabindex="-1" id="offcanvas-account">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title"><?php echo Labels::getLabel('LBL_PROFILE', $siteLangId); ?> </h5>
@@ -129,10 +149,10 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
         </div>
         <div class="offcanvas-body p-0">
             <div class="profile">
-                <div class="profile-image">
+                <div class="profile-img">
                     <img class="profile-avatar" width="80" height="80" src="<?php echo $profilePicUrl; ?>" alt="">
                 </div>
-                <div class="profile-data">
+                <div class="profile-detail">
                     <h6 class="profile-name"><?php echo $userName; ?> </h6>
                     <p class="profile-email"><?php echo $userEmail; ?></p>
                     <?php
