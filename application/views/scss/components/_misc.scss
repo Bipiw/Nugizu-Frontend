@@ -518,8 +518,10 @@ mark,
 .badges-wrap {
   z-index: 1;
   position: absolute;
-  #{$end-direction}: 0.25rem;
-  top: 0.25rem;
+  #{$end-direction}: 8px;
+  top: 8px;
+  display: flex;
+  flex-flow: row wrap;
 }
 
 .dropdown-addresses {
@@ -606,7 +608,7 @@ mark,
 .product-type {
   background-color: $bg-black;
   color: #fff;
-  border-radius: $radius;
+  border-radius: 0;
   border: none;
   padding: 3px 6px;
   font-size: 11px;

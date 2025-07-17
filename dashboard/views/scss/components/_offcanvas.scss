@@ -1,11 +1,14 @@
 $offcanvas-space: 1rem 2rem;
+
 .offcanvas {
     &-header {
         padding: $offcanvas-space;
     }
+
     &-body {
         padding: $offcanvas-space;
     }
+
     &-start {
         border: none;
         #{$end-direction}: auto;
@@ -19,13 +22,21 @@ $offcanvas-space: 1rem 2rem;
         #{$end-direction}: 0;
         transform: translateX(100% * $transform-direction);
     }
+
     &-gps-location {
         height: 50vh;
     }
+
     &-side-cart {
         width: 500px;
+
         .cart-summary {
             margin-bottom: 2rem;
         }
     }
+}
+
+.offcanvas.show {
+    transform: none;
+    visibility: visible;
 }

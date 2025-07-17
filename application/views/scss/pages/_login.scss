@@ -26,6 +26,11 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
             justify-content: center;
         }
     }
+
+    .card-sign_body {
+        @include box;
+        padding: 1.5rem;
+    }
 }
 
 .form-title {
@@ -211,6 +216,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
     &_body {
         flex: 1;
+
     }
 
     &_foot {

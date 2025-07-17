@@ -795,8 +795,8 @@ mark,
 .badges-wrap {
   z-index: 1;
   position: absolute;
-  #{$end-direction}: 0.25rem;
-  top: 0.25rem;
+  #{$end-direction}: 8px;
+  top: 8px;
 }
 
 .badge-wrap {

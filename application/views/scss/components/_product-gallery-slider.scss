@@ -36,7 +36,30 @@
     }
 
     .slick-dots {
+      background-color: rgba(0, 0, 0, 0.77);
       bottom: 10px;
+      display: flex;
+      width: auto;
+      left: 50%;
+      right: auto;
+      margin: 0 auto;
+      transform: translateX(-50%);
+      border-radius: 20px;
+      padding: 5px;
+
+      li {
+        @include transition;
+        background-color: rgba(255, 255, 255, 0.6);
+        border-radius: 20px;
+        width: 6px;
+        height: 6px;
+        margin: 0 3px;
+
+        &.slick-active {
+          width: 10px;
+          background-color: rgba(255, 255, 255, 1);
+        }
+      }
     }
   }
 

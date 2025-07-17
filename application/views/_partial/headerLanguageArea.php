@@ -3,7 +3,7 @@
 $hasMultipleLangs = ($languages && count($languages) > 1);
 $hasMultipleCurrencies = ($currencies && count($currencies) > 1);
 
-$showDefalultLi =  (false === $hasMultipleLangs && false === $hasMultipleCurrencies);
+$showDefalultLi = (false === $hasMultipleLangs && false === $hasMultipleCurrencies);
 
 if ($hasMultipleLangs || $hasMultipleCurrencies) { ?>
 
@@ -11,7 +11,8 @@ if ($hasMultipleLangs || $hasMultipleCurrencies) { ?>
         <button type="button" class="btn btn-outline-gray btn-icon btn-language" onclick="showLanguageDropdown()">
             <?php if ($hasMultipleLangs) {
                 if ($languages[$siteLangId]['language_country_code']) { ?>
-                    <img width="14" height="14" class="svg" alt="<?php echo Labels::getLabel('LBL_Language_Flag', $siteLangId); ?>" src="<?php echo CONF_WEBROOT_URL; ?>images/flags/<?php echo FatApp::getConfig('CONF_COUNTRY_FLAG_TYPE', FatUtility::VAR_STRING, 'round'); ?>/<?php echo $languages[$siteLangId]['language_country_code'] . '.svg'; ?>">
+                    <img width="14" height="14" class="svg" alt="<?php echo Labels::getLabel('LBL_Language_Flag', $siteLangId); ?>"
+                        src="<?php echo CONF_WEBROOT_URL; ?>images/flags/<?php echo FatApp::getConfig('CONF_COUNTRY_FLAG_TYPE', FatUtility::VAR_STRING, 'round'); ?>/<?php echo $languages[$siteLangId]['language_country_code'] . '.svg'; ?>">
                 <?php } ?>
                 <span>
                     <span class="language-name">
@@ -26,8 +27,8 @@ if ($hasMultipleLangs || $hasMultipleCurrencies) { ?>
                         <?php echo $currencies[CommonHelper::getCurrencyId()]; ?>
                     </span>
                 <?php } ?>
-                </span>
-        </button>        
+            </span>
+        </button>
     </div>
 
 <?php } ?>
