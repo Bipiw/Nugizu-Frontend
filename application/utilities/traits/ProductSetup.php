@@ -425,7 +425,7 @@ trait ProductSetup
 
         $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, CommonHelper::getDefaultFormLangId());
         $postData = ['selprod_comments' => $post['selprod_comments']];
-        $postData = ['selprod_features' => $post['selprod_features']];
+        $postData = ['selprod_features' => $post['selprod_features'] ?? ''];
         if (!FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             $postData['selprod_title'] = $post['selprod_title'];
         } else {

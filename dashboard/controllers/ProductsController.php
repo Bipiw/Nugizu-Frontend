@@ -61,6 +61,8 @@ class ProductsController extends SellerBaseController
         $imgFrm = $this->getImageFrm();
         $productOptions = [];
         $selProdId = 0;
+        $slotData = [];
+        $unavilableDates = [];
         if (0 < $recordId) {
             if (0 < FatApp::getPostedData('autoFillLangData', FatUtility::VAR_INT, 0)) {
                 $updateLangDataobj = new TranslateLangData(Product::DB_TBL_LANG);
@@ -223,12 +225,12 @@ class ProductsController extends SellerBaseController
                     $productData = array_merge($productData, $sellerProductRow, $sellerProductLangRow);
                 }
             }
-            if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && ($productData['product_type'] ?? $productType)  == Product::PRODUCT_TYPE_SERVICE) {
-                $this->set('slotData', $this->getServiceSlotData($selProdId));
-                $this->set('unavilableDates', TimeSlot::getReservedDatesBySelProdId($selProdId));
+            
+            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && $productData['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $slotData = $this->getServiceSlotData($selProdId);
+                $unavilableDates = TimeSlot::getReservedDatesBySelProdId($selProdId);
                 $productData['selprod_unavilable_date_type']  = TimeSlot::getReservedTypeBySelprodId($selProdId);
             }
-
             $frm->fill($productData);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE, 'record_id' => $recordId]);
         } else {
@@ -236,6 +238,7 @@ class ProductsController extends SellerBaseController
             $frm->fill(['temp_product_id' => $tempProductId, 'selprod_available_from' => date('Y-m-d')]);
             $imgFrm->fill(['file_type' => AttachedFile::FILETYPE_PRODUCT_IMAGE_TEMP, 'record_id' => $tempProductId]);
         }
+
 
         $this->set("selProdId", $selProdId);
         $this->set("frm", $frm);
@@ -246,6 +249,8 @@ class ProductsController extends SellerBaseController
         if (!$paymentMethod->cashOnDeliveryIsActive()) {
             $codEnabled = false;
         }
+        $this->set("slotData", $slotData);
+        $this->set("unavilableDates", $unavilableDates);
         $this->set("codEnabled", $codEnabled);
         $this->set("canEditTags", $this->userPrivilege->canEditProducts(0, true));
         $this->set("langId", $langId);

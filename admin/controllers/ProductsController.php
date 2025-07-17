@@ -257,6 +257,8 @@ class ProductsController extends ListingBaseController
         $isSelProdCreatedBySeller = false;
         $isProductAddedByAdmin = true;
         $productOptions = [];
+        $slotData = [];
+        $unavilableDates = [];
         $selProdId = 0;
         if (0 < $recordId) {
             $this->setModel([$recordId]);
@@ -429,8 +431,8 @@ class ProductsController extends ListingBaseController
                 }
             }
             if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && ($productData['product_type'] ?? $productType) == Product::PRODUCT_TYPE_SERVICE) {
-                $this->set('slotData', $this->getServiceSlotData($selProdId));
-                $this->set('unavilableDates', TimeSlot::getReservedDatesBySelProdId($selProdId));
+                $slotData = $this->getServiceSlotData($selProdId);
+                $unavilableDates = TimeSlot::getReservedDatesBySelProdId($selProdId);
                 $productData['selprod_unavilable_date_type']  = TimeSlot::getReservedTypeBySelprodId($selProdId);
             }
 
@@ -451,6 +453,8 @@ class ProductsController extends ListingBaseController
             $codEnabled = false;
         }
         $this->set("codEnabled", $codEnabled);
+        $this->set("unavilableDates", $unavilableDates);
+        $this->set("slotData", $slotData);
         $this->set("canEditTags", $this->objPrivilege->canEditTags($this->admin_id, true));
         $this->set("langId", $langId);
         $this->set("recordId", $recordId);

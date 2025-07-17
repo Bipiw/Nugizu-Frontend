@@ -18,7 +18,7 @@
     foreach ($arr_flds as $key => $val) {
         if ('select_all' == $key) {
             if (count($arrListing) > 0) {
-                $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input type="checkbox" onclick="selectAll( $(this) )" title="' . $val . '" class="selectAll-js"></label>', true);
+                $th->appendElement('th', array('class' => 'col-check'))->appendElement('plaintext', array(), '<label class="checkbox"><input type="checkbox" onclick="selectAll( $(this) )" title="' . $val . '" class="selectAll-js"></label>', true);
             }
         } else {
             $e = $th->appendElement('th', array(), $val);

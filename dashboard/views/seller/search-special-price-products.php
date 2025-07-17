@@ -22,7 +22,7 @@
     $th = $tbl->appendElement('thead')->appendElement('tr', array('class' => ''));
     foreach ($arr_flds as $column => $lblTitle) {
         if ('select_all' == $column) {
-            $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $lblTitle . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
+            $th->appendElement('th', array('class' => 'col-check'))->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $lblTitle . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
         } else {
             $th->appendElement('th', array(), $lblTitle);
         }
