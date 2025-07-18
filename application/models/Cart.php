@@ -894,7 +894,10 @@ class Cart extends FatModel
         if (0 < $loggedUserId) {
             if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
                 $prodSrch->joinFavouriteProducts($loggedUserId);
-                $prodSrch->addFld('IFNULL(ufp_id, 0) as ufp_id');
+                $prodSrch->addFld('IFNULL(ufp.ufp_selprod_id, 0) as is_in_any_wishlist, IFNULL(ufp_id, 0) as ufp_id');
+                if (MOBILE_APP_API_CALL) {
+                    $prodSrch->addFld('IFNULL(ufp.ufp_selprod_id, 0) as is_in_any_wishlist');
+                }
             } else {
                 $prodSrch->joinUserWishListProducts($loggedUserId);
                 $prodSrch->addFld('IFNULL(uwlp.uwlp_selprod_id, 0) as is_in_any_wishlist, IFNULL(uwlp.uwlp_uwlist_id, 0) as uwlp_uwlist_id');
@@ -1040,7 +1043,7 @@ class Cart extends FatModel
 
             if (FatApp::getConfig('CONF_TAX_AFTER_DISOCUNT', FatUtility::VAR_INT, 0) && FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
                 if (!empty($this->discounts) && isset($this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']])) {
-                    $discountedPrice = $this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']]/$quantity;
+                    $discountedPrice = $this->discounts['discountedSelProdIds'][$sellerProductRow['selprod_id']] / $quantity;
                     $taxableProdPrice = $taxableProdPrice - $discountedPrice;
                 }
             }
@@ -1131,7 +1134,7 @@ class Cart extends FatModel
         }
 
         $selProdData = SellerProduct::getAttributesById($selProdId, ['selprod_cart_type', 'selprod_user_id']);
-        if(!empty($selProdData)){
+        if (!empty($selProdData)) {
             $shopRfqEnabled = Shop::getAttributesByUserId($selProdData['selprod_user_id'], 'shop_rfq_enabled');
             if (RequestForQuote::isCartTypeRfqOnly($shopRfqEnabled, $selProdData['selprod_cart_type']) && isset($this->SYSTEM_ARR['rfqOnlyCount'])) {
                 $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;

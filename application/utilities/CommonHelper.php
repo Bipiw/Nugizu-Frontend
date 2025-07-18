@@ -411,7 +411,7 @@ class CommonHelper extends FatUtility
                 $amount = 0;
                 if (CommonHelper::canAvailShippingChargesBySeller($opArr['op_selprod_user_id'], $opArr['opshipping_by_seller_user_id']) && 0 < $opArr['opshipping_plugin_id'] && 1 > $opArr['opshipping_is_seller_plugin'] && 0 < $opArr['opshipping_plugin_charges']) {
                     $shippingResp = OrderProduct::getShippingResponse($opArr['op_id'], OrderProduct::RESPONSE_TYPE_SHIPMENT);
-                    if (!empty($shippingResp) && !empty($shippingResp['opr_response'])) {
+                    if ((!empty($shippingResp) && !empty($shippingResp['opr_response'])) || Plugin::isActiveByType(PluginCommon::TYPE_SPLIT_PAYMENT_METHOD)) {
                         $amount = $opArr['opshipping_plugin_charges'];
                     }
                 }

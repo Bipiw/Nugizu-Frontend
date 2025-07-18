@@ -99,6 +99,7 @@ if (1 == $page) {
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
     $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
+    $product['product_description'] = preg_replace('/<img\s+([^>]*?)style="[^"]*"\s*([^>]*)>/i', '<img $1$2>', $product['product_description']);
 
     $product['product_cart_btn'] = 0;
     $fromDate = strtotime($product['selprod_available_from']);
@@ -288,7 +289,7 @@ if (1 == $page) {
 
     $productDescription = html_entity_decode($product['product_description'], ENT_QUOTES, 'utf-8');
     if (!empty(str_replace("\r\n", '', $productDescription))) {
-        $productDescription = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $productDescription);
+        // $productDescription = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $productDescription);
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_PRODUCT_DESCRIPTION,
             'title' => Labels::getLabel('LBL_PRODUCT_DESCRIPTION', $siteLangId),
