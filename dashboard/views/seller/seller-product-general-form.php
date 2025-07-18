@@ -799,38 +799,40 @@ if (null !== $fld) {
     let flatpickrInstance;
     let unavilableDates = {};
 
-    $(document).ready(function() {
-        const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
-        unavilableDates[selectedType] = <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
-        flatpickrInstance = flatpickr("#datepickerJs", {
-            mode: "multiple",
-            dateFormat: "Y-m-d",
-            minDate: "today",
-            inline: true,
-            defaultDate: unavilableDates[selectedType],
-            onChange: function(selectedDates, dateStr, instance) {
-                const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
-                unavilableDates[type] = selectedDates.map(date =>
-                    instance.formatDate(date, "Y-m-d")
-                );
-            }
-        });
-
-        $('input[name="selprod_unavilable_date_type"]').on('change', function() {
-            const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val(); // optional
-            const newType = $(this).val();
-            if (flatpickrInstance) {
-                const currentDates = flatpickrInstance.selectedDates.map(date =>
-                    flatpickrInstance.formatDate(date, "Y-m-d")
-                );
-                const currentType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val();
-                if (currentType) {
-                    unavilableDates[currentType] = currentDates;
+    <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
+        $(document).ready(function() {
+            const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
+            unavilableDates[selectedType] = <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
+            flatpickrInstance = flatpickr("#datepickerJs", {
+                mode: "multiple",
+                dateFormat: "Y-m-d",
+                minDate: "today",
+                inline: true,
+                defaultDate: unavilableDates[selectedType],
+                onChange: function(selectedDates, dateStr, instance) {
+                    const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
+                    unavilableDates[type] = selectedDates.map(date =>
+                        instance.formatDate(date, "Y-m-d")
+                    );
                 }
-                const newDates = unavilableDates[newType] || [];
-                flatpickrInstance.clear();
-                flatpickrInstance.setDate(newDates);
-            }
+            });
+
+            $('input[name="selprod_unavilable_date_type"]').on('change', function() {
+                const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val(); // optional
+                const newType = $(this).val();
+                if (flatpickrInstance) {
+                    const currentDates = flatpickrInstance.selectedDates.map(date =>
+                        flatpickrInstance.formatDate(date, "Y-m-d")
+                    );
+                    const currentType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val();
+                    if (currentType) {
+                        unavilableDates[currentType] = currentDates;
+                    }
+                    const newDates = unavilableDates[newType] || [];
+                    flatpickrInstance.clear();
+                    flatpickrInstance.setDate(newDates);
+                }
+            });
         });
-    });
+    <?php } ?>
 </script>
