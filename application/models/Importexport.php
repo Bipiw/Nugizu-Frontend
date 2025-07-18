@@ -4388,7 +4388,7 @@ class Importexport extends ImportexportCommon
                         $err = array($rowIndex, ($colIndex + 1), $errMsg);
                         CommonHelper::writeToCSVFile($this->CSVfileObj, $err);
                     } else {
-                        if (in_array($columnKey, array('selprod_title', 'selprod_comments'))) {
+                        if (in_array($columnKey, array('selprod_title', 'selprod_comments','selprod_features'))) {
                             $selProdGenLangArr[$columnKey] = $colValue;
                         } elseif (in_array($columnKey, array('selprod_return_age', 'selprod_cancellation_age'))) {
                             if ('' != $colValue) {

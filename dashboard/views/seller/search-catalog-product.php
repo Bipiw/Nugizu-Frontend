@@ -42,7 +42,7 @@
         foreach ($arr_flds as $key => $val) {
             switch ($key) {
                 case 'select_all':
-                    $th->appendElement('th', [], '<label class="checkbox"><input title="' . $val . '" data-bs-toggle="tooltip" type="checkbox" ' . $disableSelectAll . ' onclick="selectAll(this)" class="selectAllJs"><i class="input-helper"></i></label>', true);
+                    $th->appendElement('th', array('class' => 'col-check'), '<label class="checkbox"><input title="' . $val . '" data-bs-toggle="tooltip" type="checkbox" ' . $disableSelectAll . ' onclick="selectAll(this)" class="selectAllJs"><i class="input-helper"></i></label>', true);
                     break;
                 default:
                     $th->appendElement('th', array('width' => $width[$key]), $val);

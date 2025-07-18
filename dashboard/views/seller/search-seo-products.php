@@ -13,7 +13,7 @@
 
     foreach ($arr_flds as $key => $val) {
         if ('select_all' == $key && $canEditMetaTag) {
-            $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
+            $th->appendElement('th', array('class' => 'col-check'))->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
         } else {
             $th->appendElement('th', array(), $val);
         }

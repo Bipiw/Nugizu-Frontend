@@ -203,8 +203,8 @@ trait SellerProducts
         }
 
         /* $this->_template->addJs(array('js/jquery.datetimepicker.js'), false); */
-        $this->_template->addJs(['js/select2.js', 'js/jquery.datetimepicker.js']);
-        $this->_template->addCss(['css/select2.min.css', 'css/jquery.datetimepicker.css']);
+        $this->_template->addJs(['js/select2.js', 'js/jquery.datetimepicker.js','js/flatpickr.min.js','js/flatpickr-lang.js']);
+        $this->_template->addCss(['css/select2.min.css', 'css/jquery.datetimepicker.css','css/flatpickr.min.css']);
         $this->set('product_type', $productRow['product_type']);
         $this->set('product_id', $product_id);
         $this->set('selprod_id', $selprod_id);
@@ -309,9 +309,11 @@ trait SellerProducts
                 $langData = SellerProduct::getAttributesByLangId($langId, $selprod_id);
                 $sellerProductRow['selprod_title' . $langId] = '';
                 $sellerProductRow['selprod_comments' . $langId] = '';
+                $sellerProductRow['selprod_features' . $langId] = '';
                 if (!empty($langData)) {
                     $sellerProductRow['selprod_title' . $langId] = $langData['selprod_title'];
                     $sellerProductRow['selprod_comments' . $langId] = $langData['selprod_comments'];
+                    $sellerProductRow['selprod_features' . $langId] = $langData['selprod_features'];
                 }
             }
         } else {
@@ -377,7 +379,6 @@ trait SellerProducts
         $this->set('activeTab', 'GENERAL');
 
         $autoCompleteTemp = (SellerProduct::INVENTORY_RESTRICT_LIMIT < $availableOptionsCount ? '-autocomplete' : '');
-
         $this->_template->render(false, false, 'seller/seller-product-general-form' . $autoCompleteTemp . '.php');
     }
 
@@ -670,6 +671,7 @@ trait SellerProducts
                     'selprodlang_lang_id' => $langId,
                     'selprod_title' => $post['selprod_title' . $langId],
                     'selprod_comments' => $post['selprod_comments' . $langId],
+                    'selprod_features' => $post['selprod_features' . $langId] ?? '',
                 );
 
                 if (!$sellerProdObj->updateLangData($langId, $selProdData)) {
@@ -789,6 +791,7 @@ trait SellerProducts
                 'selprodlang_lang_id' => $langId,
                 'selprod_title' => $post['selprod_title' . $langId],
                 'selprod_comments' => isset($post['selprod_comments' . $langId]) ? $post['selprod_comments' . $langId] : '',
+                'selprod_features' => isset($post['selprod_features' . $langId]) ? $post['selprod_features' . $langId] : '',
             );
 
             if (!$sellerProdObj->updateLangData($langId, $selProdData)) {
@@ -1218,6 +1221,7 @@ trait SellerProducts
             /* 'selprod_warranty' => $post['selprod_warranty'],
               'selprod_return_policy' => $post['selprod_return_policy'], */
             'selprod_comments' => $post['selprod_comments'],
+            'selprod_features' => $post['selprod_features'],
         );
 
         $obj = new SellerProduct($selprod_id);

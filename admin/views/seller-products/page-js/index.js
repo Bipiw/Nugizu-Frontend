@@ -1,5 +1,4 @@
 (function () {
-
     sellerProductDownloadFrm = function (selprod_id) {
         if (false === checkControllerName()) {
             return false;
@@ -116,19 +115,14 @@
         });
     }
 
-
     function getBookableDatesData() {
         var result = {};
 
-        $('#bookable_dates_list .chip').each(function () {
-            var date = $(this).data('date');
-            if (typeof date !== 'undefined' && date !== '') {
-                if (!result['bookable_dates[]']) {
-                    result['bookable_dates[]'] = [];
-                }
-                result['bookable_dates[]'].push(date);
-            }
-        });
+        if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+            result['bookable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+                return flatpickrInstance.formatDate(date, "Y-m-d");
+            });
+        }
 
         return result;
     }

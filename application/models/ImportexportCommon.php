@@ -659,6 +659,7 @@ class ImportexportCommon extends FatModel
 
         $arr['selprod_title'] = Labels::getLabel('LBL_TITLE', $langId);
         $arr['selprod_comments'] = Labels::getLabel('LBL_COMMENTS', $langId);
+        $arr['selprod_features'] = Labels::getLabel('LBL_FEATURES', $langId);
         $arr['selprod_return_age'] = Labels::getLabel('LBL_RETURN_AGE', $langId);
         $arr['selprod_cancellation_age'] = Labels::getLabel('LBL_CANCELLATION_AGE', $langId);
 

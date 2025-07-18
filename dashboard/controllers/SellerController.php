@@ -5095,9 +5095,9 @@ class SellerController extends SellerBaseController
         } else {
             $frm->addHiddenField(Labels::getLabel('FRM_MINIMUM_PURCHASE_QUANTITY', $this->siteLangId), 'selprod_min_order_qty', 1);
             $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
-            $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
+            $fld = $frm->addRadioButtons(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', array('class' => 'list-radio'));
             $fld->requirements()->setRequired(false);
-            $frm->addDateField(Labels::getLabel('FRM_SELECT_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+            HtmlHelper::configureSwitchForRadio($fld);
         }
         if ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_MAX_DOWNLOAD_TIMES', $this->siteLangId), 'selprod_max_download_times');
@@ -5303,6 +5303,9 @@ class SellerController extends SellerBaseController
             }
         }
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments' . $this->siteLangId);
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features' . $this->siteLangId);
+        }
 
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         $languages = Language::getAllNames();
@@ -5314,6 +5317,9 @@ class SellerController extends SellerBaseController
         foreach ($languages as $langId => $langName) {
             $frm->addTextBox(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title' . $langId);
             $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments' . $langId);
+            if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+                $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features' . $langId);
+            }
         }
         $frm->addHiddenField('', 'selprod_product_id', $product_id);
         $frm->addHiddenField('', 'selprod_urlrewrite_id');

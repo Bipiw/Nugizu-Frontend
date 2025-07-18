@@ -39,27 +39,10 @@ $frm->developerTags['fld_default_col'] = 5;
             </div>
             <div class="col-md-6">
                 <div class="field-set">
-                    <?php
-                    $date = $frm->getField('selprod_unavilable_dates');
-                    $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
-                    ?>
-                    <div class="caption-wraper">
-                        <label class="field_label">
-                        </label>
-                    </div>
-                    <div class="field-wraper">
-                        <div class="field_cover">
-                            <button type="button" class="btn btn-brand btn-block"
-                                id="trigger_datepicker"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></button>
-                            <?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
-                        </div>
+                    <div class="calendar">
+                        <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-12">
-                <span id="bookable_dates_list" class="chips">
-                    <?php require_once 'bookable-dates.php'; ?>
-                </span>
             </div>
         </div>
         <?php echo '</form>' . $frm->getExternalJS(); ?>
@@ -68,33 +51,41 @@ $frm->developerTags['fld_default_col'] = 5;
     <?php require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 </div>
 <script>
+    var flatpickrInstance;
+    var unavilableDates = {};
     $(document).ready(function() {
-        const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function() {
-            const selectedDate = $(this).val();
-            if (selectedDate && !selectedDates.has(selectedDate)) {
-                selectedDates.add(selectedDate);
-
-                const tag = $(`
-          <span class="chip" data-date="${selectedDate}">
-            ${selectedDate}
-            <button type="button" class="remove btn-close removeDateJs" data-date="${selectedDate}"></button>
-          </span>
-        `);
-                $('#bookable_dates_list').append(tag);
+        const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
+        unavilableDates = {};
+        unavilableDates[selectedType] = <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
+        flatpickrInstance = flatpickr("#datepickerJs", {
+            mode: "multiple",
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            inline: true,
+            defaultDate: unavilableDates[selectedType],
+            onChange: function(selectedDates, dateStr, instance) {
+                const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
+                unavilableDates[type] = selectedDates.map(date =>
+                    instance.formatDate(date, "Y-m-d")
+                );
             }
-            $(this).val('');
-            $(".noRecordDatesJs").addClass('d-none');
         });
 
-        $('#bookable_dates_list').on('click', '.removeDateJs', function() {
-            const dateToRemove = $(this).data('date');
-            selectedDates.delete(dateToRemove);
-            $(this).parent().remove();
-        });
-        const $dateInput = $("#selprod_unavilable_dates");
-        $("#trigger_datepicker").on("click", function() {
-            $dateInput.datepicker("show");
+        $('input[name="selprod_unavilable_date_type"]').on('change', function() {
+            const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val(); // optional
+            const newType = $(this).val();
+            if (flatpickrInstance) {
+                const currentDates = flatpickrInstance.selectedDates.map(date =>
+                    flatpickrInstance.formatDate(date, "Y-m-d")
+                );
+                const currentType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val();
+                if (currentType) {
+                    unavilableDates[currentType] = currentDates;
+                }
+                const newDates = unavilableDates[newType] || [];
+                flatpickrInstance.clear();
+                flatpickrInstance.setDate(newDates);
+            }
         });
     });
 </script>

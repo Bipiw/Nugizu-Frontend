@@ -78,8 +78,8 @@ class SellerProductsController extends ListingBaseController
         $this->set('canEdit', $this->objPrivilege->canEditSellerProducts($this->admin_id, true));
         $this->set("frmSearch", $frmSearch);
         $this->set('includeEditor', true);
-        $this->_template->addJs(array('js/select2.js', 'seller-products/page-js/index.js', 'js/jquery.datetimepicker.js'));
-        $this->_template->addCss(array('css/select2.min.css', 'css/jquery.datetimepicker.css'));
+        $this->_template->addJs(array('js/select2.js', 'seller-products/page-js/index.js', 'js/jquery.datetimepicker.js', 'js/flatpickr.min.js', 'js/flatpickr-lang.js'));
+        $this->_template->addCss(array('css/select2.min.css', 'css/jquery.datetimepicker.css', 'css/flatpickr.min.css'));
         $this->includeFeatherLightJsCss();
         $this->_template->render();
     }
@@ -375,6 +375,10 @@ class SellerProductsController extends ListingBaseController
             $frm->addRequiredField(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title');
         }
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
+        if (Product::getAttributesById(SellerProduct::getAttributesById($recordId, 'selprod_product_id'), 'product_type') == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $fld = $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+            $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $this->siteLangId) . ' </span>';
+        }
         return $frm;
     }
 
@@ -2776,7 +2780,10 @@ class SellerProductsController extends ListingBaseController
         if (1 >  $selprod_id) {
             LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
         }
-        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array($post['selprod_unavilable_date_type'], $selprod_id)))) {
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array(TimeSlot::DATES_AVAILABLE, $selprod_id)))) {
+            LibHelper::dieJsonError(FatApp::getDb()->getError());
+        }
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array(TimeSlot::DATES_UNAVAILABLE, $selprod_id)))) {
             LibHelper::dieJsonError(FatApp::getDb()->getError());
         }
         $dates =  $post['bookable_dates'] ?? [];
@@ -2813,9 +2820,9 @@ class SellerProductsController extends ListingBaseController
         $frm = new Form('frmUnavailableDates');
         $frm->addHiddenField('', 'selprod_id', $selprodId);
         $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
-        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', [], '');
+        $fld = $frm->addRadioButtons(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', array('class' => 'list-radio'));
         $fld->requirements()->setRequired(false);
-        $frm->addDateField(Labels::getLabel('FRM_SELECT_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
+        HtmlHelper::configureSwitchForRadio($fld);
 
         return $frm;
     }

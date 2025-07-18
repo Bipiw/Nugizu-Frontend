@@ -13,7 +13,7 @@
 
     foreach ($arr_flds as $key => $val) {
         if ('select_all' == $key) {
-            $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
+            $th->appendElement('th', array('class' => 'col-check'))->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
         } elseif ('listserial' == $key) {
             $th->appendElement('th', array('width' => '5%'), $val);
         } elseif ('product_name' == $key) {

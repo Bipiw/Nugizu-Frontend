@@ -1585,7 +1585,8 @@ class GuestUserController extends MyAppController
         $frm->addHiddenField('', 'user_phone_dcode');
         $frm->addHtml(Labels::getLabel('LBL_Phone', $this->siteLangId), 'user_phone_dcode_html', '<span id="user_phone_dcode_html"></span>');
 
-        $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phoneJs'));
+        $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phoneJs'));
+        $phnFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
 
         $frm->addFileUpload(Labels::getLabel('LBL_DOCUMENTS', $this->siteLangId), 'user_documents_upload[]', array('class' => 'user_documents_upload'));
         $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-gray" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
