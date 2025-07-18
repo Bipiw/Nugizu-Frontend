@@ -195,7 +195,7 @@ if (null != $fld) {
                             echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
                         } ?>
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12);
-                        echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId));?>
+                        echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId)); ?>
                     </div>
                 </div>
             </div>
@@ -425,46 +425,20 @@ if (null != $fld) {
                         <?php require_once 'search-service-slots.php'; ?>
                     </div>
                 </div>
-                <div class="card-head border-1 py-4">
+                <div class="card-head">
                     <div class="card-head-label">
-                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
-                        </h5>
-                    </div>
-                </div>
+                        <h3 class="card-head-title">
+                            <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
+                        </h3>
 
-                <div class="row mb-2">
-                    <div class="col-md-6">
-                        <div class="field-set">
-                            <div class="caption-wraper"><label class="field_label"
-                                    for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label>
-                            </div>
-                            <div class="field-wraper">
-                                <div class="field_cover">
-                                    <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="field-set">
-                            <?php
-                            $date = $frm->getField('selprod_unavilable_dates');
-                            $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
-                            ?>
-                            <div class="caption-wraper"><label class="field_label"
-                                    for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label>
-                            </div>
-                            <div class="field-wraper">
-                                <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+                    <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                 </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <span class="chips" id="bookable_dates_list"><?php require_once 'bookable-dates.php'; ?></span>
+                <div class="card-body" id="unAvailableDates">
+                    <div class="">
+                        <div class="flatpikr-custom-calendar">
+                            <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
+                        </div>
                     </div>
                 </div>
             </div>

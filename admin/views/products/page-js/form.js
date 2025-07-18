@@ -91,6 +91,18 @@ $(document).ready(function () {
 		return result;
 	}
 
+    function getBookableDatesData() {
+        var result = {};
+
+        if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+            result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+                return flatpickrInstance.formatDate(date, "Y-m-d");
+            });
+        }
+
+        return result;
+    }
+
 
     langForm = function (langId = 0, autoFillLangData = 0, recordId = 0) {
         recordId = recordId || getCurrentFrmRecordId();
