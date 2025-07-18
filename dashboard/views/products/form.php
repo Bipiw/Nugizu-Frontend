@@ -216,8 +216,8 @@ if (null != $fld) {
                                     if (null != $fld) {
                                         echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
                                     } ?>
-                                    <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12); 
-                                    echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId));?>
+                                    <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12);
+                                    echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId)); ?>
                                 </div>
                             </div>
                         </div>
@@ -440,52 +440,22 @@ if (null != $fld) {
                                     ?>
                                 </div>
                             </div>
-                            <div class="card-head border-1 py-4">
-                                <div class="card-head-label">
-                                    <h5 class="card-title">
-                                        <?php echo Labels::getLabel('LBL_UNAVAILABLE_DATES', $siteLangId); ?>
-                                    </h5>
-                                </div>
-                            </div>
+                                <div class="card-head">
+                                    <div class="card-head-label">
+                                        <h5 class="card-title">
+                                            <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
+                                        </h5>
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div id="unavailable_dates_list" class="chips mt-2 mb-4">
-                                        <?php require_once 'search-unavilable-dates.php';
-                                        ?>
                                     </div>
+                                    <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                                 </div>
-                                <div class="col-md-3">
-                                    <div class="field-set">
-                                        <div class="caption-wraper"><label class="field_label"
-                                                for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label>
-                                        </div>
-                                        <div class="field-wraper">
-                                            <div class="field_cover">
-                                                <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
-                                            </div>
+                                <div class="card-body" id="unAvailableDates">
+                                    <div class="">
+                                        <div class="flatpikr-custom-calendar">
+                                            <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
-                                    <div class="field-set">
-                                        <?php
-                                        $date = $frm->getField('selprod_unavilable_dates');
-                                        $date->addFieldTagAttribute('id', "selprod_unavilable_dates");
-                                        $date->addFieldTagAttribute('style', "opacity:0;height:0;");
-                                        ?>
-                                        <div class="caption-wraper"><label class="field_label"
-                                                for="selprod_unavilable_dates"><?php echo $frm->getField('selprod_unavilable_dates')->getCaption(); ?></label>
-                                        </div>
-                                        <div class="field-wraper">
-                                            <div class="field_cover">
-                                                <?php echo $frm->getFieldHtml('selprod_unavilable_dates'); ?>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
                         </div>
                     </div>
                 <?php } ?>
@@ -857,30 +827,45 @@ if (null != $fld) {
             });
         }
     });
+    var flatpickrInstance;
+    var unavilableDates = {};
 
-    $(document).ready(function() {
-        const selectedDates = new Set();
-        $('#selprod_unavilable_dates').on('change', function() {
-            const selectedDate = $(this).val();
-            if (selectedDate && !selectedDates.has(selectedDate)) {
-                selectedDates.add(selectedDate);
+    <?php if ($productType == Product::PRODUCT_TYPE_SERVICE) { ?>
+        $(document).ready(function() {
+            const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
+            unavilableDates = {};
+            unavilableDates[selectedType] = <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
+            flatpickrInstance = flatpickr("#datepickerJs", {
+                mode: "multiple",
+                dateFormat: "Y-m-d",
+                minDate: "today",
+                inline: true,
+                locate: '<?php echo strtolower(Language::getAttributesById($langId, 'language_code'));?>',
+                defaultDate: unavilableDates[selectedType],
+                onChange: function(selectedDates, dateStr, instance) {
+                    const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
+                    unavilableDates[type] = selectedDates.map(date =>
+                        instance.formatDate(date, "Y-m-d")
+                    );
+                }
+            });
 
-                const tag = $(`
-          <span class="chip" data-date="${selectedDate}">
-            ${selectedDate}
-            <span class="btn-close remove removeDateJs" data-date="${selectedDate}"></span>
-          </span>
-        `);
-                $('#unavailable_dates_list').append(tag);
-            }
-            $(this).val('');
-            $(".noRecordDatesJs").addClass('d-none');
+            $('input[name="selprod_unavilable_date_type"]').on('change', function() {
+                const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val(); // optional
+                const newType = $(this).val();
+                if (flatpickrInstance) {
+                    const currentDates = flatpickrInstance.selectedDates.map(date =>
+                        flatpickrInstance.formatDate(date, "Y-m-d")
+                    );
+                    const currentType = $('input[name="selprod_unavilable_date_type"]:not(:checked)').val();
+                    if (currentType) {
+                        unavilableDates[currentType] = currentDates;
+                    }
+                    const newDates = unavilableDates[newType] || [];
+                    flatpickrInstance.clear();
+                    flatpickrInstance.setDate(newDates);
+                }
+            });
         });
-
-        $('#unavailable_dates_list').on('click', '.removeDateJs', function() {
-            const dateToRemove = $(this).data('date');
-            selectedDates.delete(dateToRemove);
-            $(this).parent().remove();
-        });
-    });
+    <?php } ?>
 </script>
