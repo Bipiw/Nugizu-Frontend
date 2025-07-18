@@ -456,21 +456,17 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		return result;
 	}
 
-	function getUnavailableDatesData() {
-		var result = {};
+function getUnavailableDatesData() {
+    var result = {};
 
-		$('#unavailable_dates_list .chip').each(function () {
-			var date = $(this).data('date');
-			if (typeof date !== 'undefined' && date !== '') {
-				if (!result['unavailable_dates[]']) {
-					result['unavailable_dates[]'] = [];
-				}
-				result['unavailable_dates[]'].push(date);
-			}
-		});
+    if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+        result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function(date) {
+            return flatpickrInstance.formatDate(date, "Y-m-d");
+        });
+    }
 
-		return result;
-	}
+    return result;
+}
 
 
 })();
