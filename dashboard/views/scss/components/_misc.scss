@@ -930,3 +930,41 @@ mark,
     grid-column: span 2 / 2;
   }
 }
+
+//flatpikr
+.flatpikr-custom-calendar {
+
+  input.numInput {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+
+    line-height: normal;
+  }
+
+  .flatpickr-calendar {
+    box-shadow: none;
+    width: 100%;
+
+  }
+
+  .flatpickr-days {
+    width: 100%;
+  }
+
+  .dayContainer {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .flatpickr-day {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .flatpickr-weekdays {
+    height: 4rem;
+  }
+
+
+}
