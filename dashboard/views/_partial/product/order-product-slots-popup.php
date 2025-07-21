@@ -15,7 +15,7 @@
             $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
             $slots .= '<span class="value">';
             foreach ($timeRanges as $val) {
-                $slots .= '<span class="time"> (' . $val . ')</span>';
+                $slots .= '<span class="time"> ' . $val . '</span>';
             }
             $slots .= '</span>';
             $slots .= '</div>';
