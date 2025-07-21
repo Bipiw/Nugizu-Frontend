@@ -224,7 +224,7 @@
   align-items: flex-start;
   justify-content: space-between;
   flex-direction: column;
-  gap: 0.5rem;
+  // gap: 0.5rem;
   padding: 1rem;
   margin: 0;
 
@@ -247,6 +247,10 @@
     .input-helper {
       display: none;
     }
+  }
+
+  .form-text {
+    margin: 0;
   }
 
   &:hover {

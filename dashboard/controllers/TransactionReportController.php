@@ -24,8 +24,8 @@ class TransactionReportController extends SellerBaseController
     {
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
-        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) +  $this->getDefaultColumns() : $this->getDefaultColumns();
-        $fields =  FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
+        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
+        $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, current(array_keys($fields)));
         if (!array_key_exists($sortBy, $fields)) {
             $sortBy = current(array_keys($fields));
@@ -68,8 +68,8 @@ class TransactionReportController extends SellerBaseController
             $sortOrder = applicationConstants::SORT_ASC;
         }
 
-        $recordCountSrch = clone $srch; 
-     
+        $recordCountSrch = clone $srch;
+
         $srch->doNotCalculateRecords();
         switch ($sortBy) {
             default:
@@ -149,7 +149,7 @@ class TransactionReportController extends SellerBaseController
         $this->search('export');
     }
 
-    
+
     public function form()
     {
         $formTitle = Labels::getLabel('LBL_TRANSACTION_REPORT', $this->siteLangId);
@@ -167,7 +167,7 @@ class TransactionReportController extends SellerBaseController
         $frm = new Form('frmExport', array('id' => 'frmExport'));
 
         /* Batch Count[ */
-        $fld =  $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, Report::MAX_LIMIT);
         /*]*/
@@ -197,7 +197,7 @@ class TransactionReportController extends SellerBaseController
         }
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
 
         return $frm;
     }
@@ -217,7 +217,7 @@ class TransactionReportController extends SellerBaseController
             ];
             CacheHelper::create('sellerTranscationReportsCacheVar' . $this->siteLangId, serialize($arr), CacheHelper::TYPE_LABELS);
         } else {
-            $arr =  unserialize($sellerTranscationReportsCacheVar);
+            $arr = unserialize($sellerTranscationReportsCacheVar);
         }
 
         return $arr;
