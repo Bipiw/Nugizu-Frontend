@@ -474,6 +474,12 @@ trait ProductSetup
     protected function setupServiceSlots($post, $selprod_id)
     {
         $slotDays = $post['tslot_day'] ?? [];
+        $flatSlotDays = [];
+        foreach ($slotDays as $item) {
+            foreach ((array)$item as $val) {
+                $flatSlotDays[] = (int) $val;
+            }
+        }
         $slotFromTime = $post['tslot_from_time'];
         $slotToTime = $post['tslot_to_time'];
         $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
@@ -484,8 +490,8 @@ trait ProductSetup
         if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL, array('smt' => 'tslot_type = ? and tslot_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY, $selprod_id)))) {
             return false;
         }
-        if (!empty($slotDays) && $availability == TimeSlot::DAY_INDIVIDUAL_DAYS) {
-            foreach (array_keys($slotDays) as $day) {
+        if (!empty($flatSlotDays) && $availability == TimeSlot::DAY_INDIVIDUAL_DAYS) {
+            foreach ($flatSlotDays as $day) {
                 foreach ($slotFromTime[$day] as $key => $fromTime) {
                     if (!empty($fromTime) && !empty($slotToTime[$day][$key])) {
                         $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
