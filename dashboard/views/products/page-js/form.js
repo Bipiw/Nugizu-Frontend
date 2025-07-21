@@ -20,15 +20,12 @@ var advanceMedia = false; /* open via advance media*/
             return;
         }
         var data = fcom.frmData(frm);
-        if (typeof data === 'string') {
-            data = Object.fromEntries(new URLSearchParams(data));
-        }
         if (product_type === PRODUCT_TYPE_SERVICE && 0 != isWithoutVariants) {
             var slotdata = getServiceSlopsData();
-            var unavilableData = getUnavailableDatesData();
-            data = $.extend(data, slotdata, unavilableData);
+            var unavilableData = getBookableDatesData();
+            var extraData = $.param($.extend({}, slotdata, unavilableData)); // Convert objects to query string
+            data += '&' + extraData;
         }
-        var data = jQuery.param(data);
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function (res) {
             $(".cartTypeJs").trigger('change');
             langForm(res.langId, 0, res.recordId);

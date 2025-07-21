@@ -34,7 +34,6 @@ class AttributeGroup extends MyAppModel
     public function setup(array $data, int $prodCatId, int $langId)
     {
         $grpData = array('attrgrp_identifier' => $data[$langId], 'attrgrp_prodcat_id' => $prodCatId);
-        CommonHelper::printArray($grpData);
         $this->assignValues($grpData);
         if (!$this->save()) {
             $this->error = $this->getError();
