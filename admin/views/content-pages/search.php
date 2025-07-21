@@ -19,6 +19,9 @@ foreach ($arrListing as $sn => $row) {
             case 'listSerial':
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
+            case 'urlrewrite_custom':
+                $td->appendElement('a', array('href' => UrlHelper::generateFullUrl('Cms', 'View', [$row['cpage_id']], CONF_WEBROOT_FRONT_URL), 'title' => $row[$key], 'target' => '_blank'), $row[$key]);
+                break;
             case 'cpage_title':
                 $brandName = !empty($row['cpage_title']) ? $row['cpage_title'] : $row[$key];
                 $td->appendElement('plaintext', $tdAttr, $brandName, true);
@@ -30,7 +33,7 @@ foreach ($arrListing as $sn => $row) {
                 ];
 
                 if ($canEdit) {
-                    $data['editButton'] = ['onclick'=>'editRecord(' . $row['cpage_id'] . ')'];
+                    $data['editButton'] = ['onclick' => 'editRecord(' . $row['cpage_id'] . ')'];
                     $data['deleteButton'] = [];
                 }
                 $actionItems = $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false, true);
@@ -44,7 +47,7 @@ foreach ($arrListing as $sn => $row) {
     $serialNo++;
 }
 
-include (CONF_THEME_PATH . '_partial/listing/no-record-found.php');
+include(CONF_THEME_PATH . '_partial/listing/no-record-found.php');
 
 if ($printData) {
     echo $tbody->getHtml();

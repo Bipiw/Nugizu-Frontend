@@ -123,13 +123,14 @@ class ContentPagesController extends ListingBaseController
             $condition = $srch->addCondition('cpage_title', 'like', '%' . $post['keyword'] . '%');
             $condition->attachCondition('cpage_identifier', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->joinTable(UrlRewrite::DB_TBL, 'LEFT OUTER JOIN', 'urlrewrite_original = CONCAT("' . ContentPage::REWRITE_URL_PREFIX . '", cpage_id)');
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
         $page = (empty($page) || $page <= 0) ? 1 : $page;
         $page = FatUtility::int($page);
         $srch->setPageNumber($page);
         $srch->addOrder($sortBy, $sortOrder);
-        $srch->addMultipleFields(['cpage_id','cpage_identifier', 'COALESCE(cpage_title, cpage_identifier) as cpage_title']);
+        $srch->addMultipleFields(['cpage_id', 'cpage_identifier', 'COALESCE(cpage_title, cpage_identifier) as cpage_title', 'urlrewrite_custom']);
         $srch->setPageSize($pageSize);
         $this->set("arrListing", FatApp::getDb()->fetchAll($srch->getResultSet()));
         $this->set('postedData', $post);
@@ -154,8 +155,14 @@ class ContentPagesController extends ListingBaseController
 
         if (0 < $recordId) {
             $arrayFlds = array(
-                'cpage_id', 'cpage_identifier', 'cpage_content', 'IFNULL(cpage_title,cpage_identifier) as cpage_title', 'cpage_layout',
-                'cpage_image_content', 'cpage_image_title', 'cpage_hide_header_footer'
+                'cpage_id',
+                'cpage_identifier',
+                'cpage_content',
+                'IFNULL(cpage_title,cpage_identifier) as cpage_title',
+                'cpage_layout',
+                'cpage_image_content',
+                'cpage_image_title',
+                'cpage_hide_header_footer'
             );
             $data = ContentPage::getAttributesByLangId(CommonHelper::getDefaultFormLangId(), $recordId, $arrayFlds, applicationConstants::JOIN_RIGHT);
             if ($data === false) {
@@ -628,6 +635,7 @@ class ContentPagesController extends ListingBaseController
             /*  'listSerial' => Labels::getLabel('LBL_SR._NO', $this->siteLangId), */
             'cpage_id' => Labels::getLabel('LBL_ID', $this->siteLangId),
             'cpage_title' => Labels::getLabel('LBL_TITLE', $this->siteLangId),
+            'urlrewrite_custom' => Labels::getLabel('LBL_SEO_FRIENDLY_URL', $this->siteLangId),
             'action' => Labels::getLabel('LBL_ACTION_BUTTONS', $this->siteLangId),
         ];
         CacheHelper::create('ContentPageTblHeadingCols' . $this->siteLangId, json_encode($arr), CacheHelper::TYPE_LABELS);
@@ -645,6 +653,7 @@ class ContentPagesController extends ListingBaseController
             'select_all',
             /* 'listSerial', */
             'cpage_title',
+            'urlrewrite_custom',
             'action',
         ];
     }
