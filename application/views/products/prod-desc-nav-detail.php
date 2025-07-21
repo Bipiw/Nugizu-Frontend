@@ -65,7 +65,7 @@
                                                     $i = 1;
                                                     if (!empty($selectedOptions)) {
                                                         foreach ($selectedOptions as $option) {
-                                                            $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                            $fullList .= $attr['attr_prefix'] . $attrOpt[$option] . ' ' . $attr['attr_postfix'];
                                                             if ($i < count($selectedOptions)) {
                                                                 $fullList .= ', ';
                                                             }
@@ -75,9 +75,11 @@
                                                         $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
                                                     }
                                                 } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                                                    $fullList .= $attr['attr_prefix'];
                                                     $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
                                                     $fullList .= $attr['attr_postfix'];
                                                 } else {
+                                                    $fullList .= $attr['attr_prefix'];
                                                     $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
                                                     $fullList .= $attr['attr_postfix'];
                                                 }
@@ -102,7 +104,7 @@
                                             class="btn-link text-decoration-underline"><?php echo Labels::getLabel('LBL_OTHER_Specifications', $siteLangId); ?></a>
                                     <?php } ?>
                                 </div>
-                            <?php }
+                                <?php }
                         }
                         /* Specifications */
                         if (!empty($productSpecifications)) {
@@ -128,9 +130,9 @@
                                     <?php
                                     if (!empty(trim($key))) { ?>
                                     </div>
-                                <?php }
-                            }
-                        } ?>
+                        <?php }
+                                }
+                            } ?>
                     </div>
                 </div>
             <?php } ?>
@@ -155,7 +157,7 @@
                         </div>
                     </div>
                 </div>
-                <?php $firstIsVisible = true;
+            <?php $firstIsVisible = true;
             } ?>
             <?php if ($youtube_embed_code) { ?>
                 <div class="descriptions-item accordianSectionJs">
@@ -179,7 +181,7 @@
                                 </div>
                             </div>
                         </div>
-                        <?php $firstIsVisible = true;
+                    <?php $firstIsVisible = true;
                     } ?>
                 </div>
             <?php } ?>
@@ -219,7 +221,7 @@
                         </div>
                     </div>
                 </div>
-                <?php $firstIsVisible = true;
+            <?php $firstIsVisible = true;
             } ?>
             <?php if (!empty($product['selprodComments'])) { ?>
                 <div class="descriptions-item accordianSectionJs">
@@ -248,7 +250,7 @@
     </div>
 </div>
 <script>
-    $(function () {
+    $(function() {
         if (1 >= $('.accordianSectionJs').length) {
             $('.toggleAccordianJs').parent('[data-bs-toggle]').removeAttr('data-bs-toggle');
             $('.toggleAccordianJs').remove();
