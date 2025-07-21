@@ -23,7 +23,7 @@ var advanceMedia = false; /* open via advance media*/
         if (typeof data === 'string') {
             data = Object.fromEntries(new URLSearchParams(data));
         }
-        if (product_type === PRODUCT_TYPE_SERVICE) {
+        if (product_type === PRODUCT_TYPE_SERVICE && 0 != isWithoutVariants) {
             var slotdata = getServiceSlopsData();
             var unavilableData = getUnavailableDatesData();
             data = $.extend(data, slotdata, unavilableData);
