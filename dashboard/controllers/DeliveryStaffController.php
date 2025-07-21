@@ -462,7 +462,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $frm->addTextBox(Labels::getLabel('FRM_PRICE_FROM'), 'price_from', '', array('placeholder' => Labels::getLabel('FRM_Price_Min', $langId) . ' [' . $currencySymbol . ']'));
         $frm->addTextBox(Labels::getLabel('FRM_PRICE_TO'), 'price_to', '', array('placeholder' => Labels::getLabel('LBL_Price_Max', $langId) . ' [' . $currencySymbol . ']'));
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
     public function viewOrder($orderId, $opId = 0, $print = false)
@@ -1468,7 +1468,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
                 'os_shipping_user_fee' => json_encode($shippingUserFeeArr),
                 'os_delivery_user_id' => $optsu_user_id
             ];
-            $whr =  array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
+            $whr = array('smt' => 'os_shop_id = ? AND os_order_id = ?', 'vals' => array($orderDetail['op_shop_id'], $orderDetail['order_id']));
             if (!$db->updateFromArray(OrderShop::DB_TBL, $updateArray, $whr)) {
                 LibHelper::exitWithError(Labels::getLabel('ERR_Invalid_Access', $this->siteLangId), true);
             }
@@ -1536,13 +1536,15 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_ENTER_VALID_ZIP_CODE", $this->siteLangId), true);
         }
         $db = FatApp::getDb();
-        if (!$db->deleteRecords(
-            Address::DB_TBL_DELIVERY_ZIP_CODES,
-            [
-                'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
-                'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_DELIVERY_USER, $this->userId]
-            ]
-        )) {
+        if (
+            !$db->deleteRecords(
+                Address::DB_TBL_DELIVERY_ZIP_CODES,
+                [
+                    'smt' => 'dz_zip_code = ? AND dz_record_type = ? AND dz_record_id = ?',
+                    'vals' => [$zipCode, Address::DLV_ZIP_CODE_FOR_DELIVERY_USER, $this->userId]
+                ]
+            )
+        ) {
             LibHelper::exitWithError($db->getError(), true);
         }
 
@@ -1612,11 +1614,13 @@ class DeliveryStaffController extends DeliveryStaffBaseController
             }
 
             $deliveryCoordinates = new DeliveryCoordinates();
-            if (!$deliveryCoordinates->add([
-                'dcord_os_id' => $osId,
-                'dcord_lat' => $lat,
-                'dcord_lng' => $lng,
-            ])) {
+            if (
+                !$deliveryCoordinates->add([
+                    'dcord_os_id' => $osId,
+                    'dcord_lat' => $lat,
+                    'dcord_lng' => $lng,
+                ])
+            ) {
 
                 LibHelper::exitWithError($deliveryCoordinates->getError(), true);
             }
@@ -1626,7 +1630,7 @@ class DeliveryStaffController extends DeliveryStaffBaseController
 
     public function getOtp(int $osId)
     {
-        $userId = (int)Orders::getAttributesById(OrderShop::getAttributesById($osId, 'os_order_id'), 'order_user_id');
+        $userId = (int) Orders::getAttributesById(OrderShop::getAttributesById($osId, 'os_order_id'), 'order_user_id');
         if (1 > $userId) {
             LibHelper::exitWithError(Labels::getLabel('ERR_ORDER_NOT_FOUND'), true);
         }

@@ -383,7 +383,7 @@ class BuyerController extends BuyerBaseController
         $orderStatusArr = Orders::getOrderPaymentStatusArr($this->siteLangId);
         $arr = (true == $primaryOrderDisplay) ? [$childOrderDetail] : $childOrderDetail;
         $this->set('arr', $arr);
-        $orderColorClasses =  OrderStatus::getOrderStatusColorClassArray();
+        $orderColorClasses = OrderStatus::getOrderStatusColorClassArray();
         $frm = $this->getTransferBankForm($this->siteLangId, $orderId);
         $this->set('frm', $frm);
         $this->set('highlightEnabled', $highlightEnabled);
@@ -777,7 +777,7 @@ class BuyerController extends BuyerBaseController
         foreach ($orders as &$order) {
             $charges = $oObj->getOrderProductChargesArr($order['op_id'], MOBILE_APP_API_CALL);
             $order['charges'] = $charges;
-            $order['orderstatus_color_code'] = applicationConstants::getClassColor((int)$order['orderstatus_color_class']);
+            $order['orderstatus_color_code'] = applicationConstants::getClassColor((int) $order['orderstatus_color_class']);
             $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
         }
         $this->set('orders', $orders);
@@ -1770,7 +1770,7 @@ class BuyerController extends BuyerBaseController
         $srch->joinOrderReturnReasons();
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addMultipleFields(array('orrequest_id', 'orrequest_status',));
+        $srch->addMultipleFields(array('orrequest_id', 'orrequest_status', ));
         $rs = $srch->getResultSet();
         $requestRow = FatApp::getDb()->fetch($rs);
         if (!$requestRow) {
@@ -2179,13 +2179,15 @@ class BuyerController extends BuyerBaseController
                 }
 
                 $fileHandlerObj = new AttachedFile();
-                if (!$fileHandlerObj->saveAttachment(
-                    $tmpName,
-                    AttachedFile::FILETYPE_ORDER_FEEDBACK,
-                    $spreviewId,
-                    0,
-                    $_FILES['spreview_image']['name'][$index]
-                )) {
+                if (
+                    !$fileHandlerObj->saveAttachment(
+                        $tmpName,
+                        AttachedFile::FILETYPE_ORDER_FEEDBACK,
+                        $spreviewId,
+                        0,
+                        $_FILES['spreview_image']['name'][$index]
+                    )
+                ) {
                     FatUtility::dieJsonError($fileHandlerObj->getError());
                 }
             }
@@ -2201,11 +2203,11 @@ class BuyerController extends BuyerBaseController
         $reviewTitleArr = preg_split("/[\s,-]+/", $reviewTitle);
         $reviewDesc = $post['spreview_description'];
         $reviewDescArr = preg_split("/[\s,-]+/", $reviewDesc);
-       
+
         $abusiveWords = Abusive::getAbusiveWords();
         if (!empty(array_intersect($abusiveWords, $reviewTitleArr)) || !empty(array_intersect($abusiveWords, $reviewDescArr))) {
             $emailNotificationObj->sendAdminAbusiveReviewNotification($spreviewId, $this->siteLangId);
-           
+
             $notificationData = array(
                 'notification_record_type' => Notification::TYPE_PRODUCT_REVIEW,
                 'notification_record_id' => $spreviewId,
@@ -2345,7 +2347,7 @@ class BuyerController extends BuyerBaseController
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
 
-        if (isset($_FILES['file']['tmp_name'])  && !empty($_FILES['file']['tmp_name'])) {
+        if (isset($_FILES['file']['tmp_name']) && !empty($_FILES['file']['tmp_name'])) {
             $uploadedFile = $_FILES['file']['tmp_name'];
             if (filesize($uploadedFile) > 10240000) {
                 $message = Labels::getLabel('ERR_PLEASE_UPLOAD_FILE_SIZE_LESS_THAN_10MB', $this->siteLangId);
@@ -2748,7 +2750,7 @@ class BuyerController extends BuyerBaseController
         $frm->addTextBox(Labels::getLabel('FRM_PRICE_FROM'), 'price_from', '', array('placeholder' => Labels::getLabel('FRM_Price_Min', $langId) . ' [' . $currencySymbol . ']'));
         $frm->addTextBox(Labels::getLabel('FRM_PRICE_TO'), 'price_to', '', array('placeholder' => Labels::getLabel('LBL_Price_Max', $langId) . ' [' . $currencySymbol . ']'));
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -3311,7 +3313,7 @@ class BuyerController extends BuyerBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_FROM', $langId), 'date_from', '', array('readonly' => 'readonly', 'class' => 'field--calender'));
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $langId), 'date_to', '', array('readonly' => 'readonly', 'class' => 'field--calender'));
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -3322,7 +3324,7 @@ class BuyerController extends BuyerBaseController
             LibHelper::exitWithError(Labels::getLabel('ERR_UNAUTHORISED_ACCESS'));
         }
         $this->set('frm', $this->getForm());
-        $this->set('currency',  Currency::getAttributesById(CommonHelper::getCurrencyId()));
+        $this->set('currency', Currency::getAttributesById(CommonHelper::getCurrencyId()));
         $this->set('minAmount', FatApp::getConfig('CONF_MINIMUM_GIFT_CARD_AMOUNT', FatUtility::VAR_FLOAT, 100));
         $this->_template->render(false, false);
     }
@@ -3367,7 +3369,7 @@ class BuyerController extends BuyerBaseController
         $post['order_language_id'] = $this->siteLangId;
         $post['order_language_code'] = CommonHelper::getLangCode();
         $order = new Orders(0);
-        $orderId  = $order->placeGiftcardOrder($post);
+        $orderId = $order->placeGiftcardOrder($post);
         if (empty($orderId)) {
             LibHelper::exitWithError($order->getError(), true);
         }

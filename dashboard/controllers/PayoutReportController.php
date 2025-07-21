@@ -173,7 +173,7 @@ class PayoutReportController extends SellerBaseController
         $this->search('export');
     }
 
-    
+
     public function form()
     {
         $formTitle = Labels::getLabel('LBL_PAYOUT_REPORT', $this->siteLangId);
@@ -191,7 +191,7 @@ class PayoutReportController extends SellerBaseController
         $frm = new Form('frmExport', array('id' => 'frmExport'));
 
         /* Batch Count[ */
-        $fld =  $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, Report::MAX_LIMIT);
         /*]*/
@@ -218,7 +218,7 @@ class PayoutReportController extends SellerBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'date_to', '', array('readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 

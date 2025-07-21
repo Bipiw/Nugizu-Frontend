@@ -114,7 +114,7 @@ class BadgeLinkConditionsController extends SellerBaseController
 
                 $option = '';
                 foreach ($optionName as $index => $optname) {
-                    $option .= !empty($optname) ? ' | ' .  $optname . ' : ' . (isset($optionValueName[$index]) ? $optionValueName[$index] : '') : '';
+                    $option .= !empty($optname) ? ' | ' . $optname . ' : ' . (isset($optionValueName[$index]) ? $optionValueName[$index] : '') : '';
                 }
                 $recordName = $name . $option;
             }
@@ -236,7 +236,7 @@ class BadgeLinkConditionsController extends SellerBaseController
         }
 
         if (!empty($badgeType)) {
-            $srch->addCondition(Badge::DB_TBL_PREFIX . 'type', '=',  $badgeType);
+            $srch->addCondition(Badge::DB_TBL_PREFIX . 'type', '=', $badgeType);
         }
 
         $cnd = $srch->addCondition(BadgeLinkCondition::DB_TBL_PREFIX . 'user_id', '=', UserAuthentication::getLoggedUserId());
@@ -244,12 +244,12 @@ class BadgeLinkConditionsController extends SellerBaseController
 
         $recordType = FatApp::getPostedData('blinkcond_record_type'); //Link Type
         if (!empty($recordType)) {
-            $srch->addCondition(BadgeLinkCondition::DB_TBL_PREFIX . 'record_type', '=',  $recordType);
+            $srch->addCondition(BadgeLinkCondition::DB_TBL_PREFIX . 'record_type', '=', $recordType);
         }
 
         $position = FatApp::getPostedData('blinkcond_position');
         if (!empty($position)) {
-            $srch->addCondition(BadgeLinkCondition::DB_TBL_PREFIX . 'position', '=',  $position);
+            $srch->addCondition(BadgeLinkCondition::DB_TBL_PREFIX . 'position', '=', $position);
         }
 
         $trigger = FatApp::getPostedData('record_condition'); //Trigger
@@ -337,7 +337,7 @@ class BadgeLinkConditionsController extends SellerBaseController
 
                     $option = '';
                     foreach ($optionName as $index => $optname) {
-                        $option .= !empty($optname) ? ' | ' .  $optname . ' : ' . (isset($optionValueName[$index]) ? $optionValueName[$index] : '') : '';
+                        $option .= !empty($optname) ? ' | ' . $optname . ' : ' . (isset($optionValueName[$index]) ? $optionValueName[$index] : '') : '';
                     }
                     $recordName = $name . $option . ' | ' . $seller;
                 }
@@ -620,7 +620,7 @@ class BadgeLinkConditionsController extends SellerBaseController
         }
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -703,13 +703,15 @@ class BadgeLinkConditionsController extends SellerBaseController
         }
 
         $db = FatApp::getDb();
-        if (!$db->deleteRecords(
-            BadgeLinkCondition::DB_TBL_BADGE_LINKS,
-            [
-                'smt' => $smt,
-                'vals' => $vals
-            ]
-        )) {
+        if (
+            !$db->deleteRecords(
+                BadgeLinkCondition::DB_TBL_BADGE_LINKS,
+                [
+                    'smt' => $smt,
+                    'vals' => $vals
+                ]
+            )
+        ) {
             FatUtility::dieJsonError($db->getError());
         }
         FatUtility::dieJsonSuccess(Labels::getLabel('MSG_SUCCESS', $this->siteLangId));
@@ -784,7 +786,8 @@ class BadgeLinkConditionsController extends SellerBaseController
             '{OBJECT-NAME}' => $this->badgeData['badge_name'],
         ]);
 
-        $className = str_replace('-', '_', FatUtility::camel2dashed($this->objectTypeName));;
+        $className = str_replace('-', '_', FatUtility::camel2dashed($this->objectTypeName));
+        ;
 
         if ($action == 'list') {
             $this->nodes = [
