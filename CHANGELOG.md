@@ -386,7 +386,8 @@
     - Bug-094759 - Edit button does not appear. while creating availability slots.
     - Bug-094737 - User is not able to edit slots added by him
     - Bug-094679 - There is no option to edit the selcted slots on the inventory level.
-    - Bug- 095021 - The validation message displayed when the admin attempts to add a commission is incorrect.
-    - Bug- 095017 - Map selection does not appear according to the selected radius
-    - Bug- 095032 - An error message appears on the Inventory Setup form when the "RFQ" option is disabled from the Manage Shop page.
-    - Bug- 095023 - it shows Ajex error while editing a inventory.
+    - Bug-095021 - The validation message displayed when the admin attempts to add a commission is incorrect.
+    - Bug-095017 - Map selection does not appear according to the selected radius
+    - Bug-095032 - An error message appears on the Inventory Setup form when the "RFQ" option is disabled from the Manage Shop page.
+    - Bug-095023 - it shows Ajex error while editing a inventory.
+    - Bug-095037 - The seller's shop and products are not appearing on the frontend, despite all necessary conditions being met for the listings.
