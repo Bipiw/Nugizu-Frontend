@@ -1,10 +1,8 @@
 .gallery-classified {
-    margin-top: 2rem;
     margin-bottom: 2rem;
     position: relative;
 
     @include media-breakpoint-up(lg) {
-        margin-top: 3rem;
         margin-bottom: 3rem;
     }
 }
@@ -77,6 +75,10 @@
 }
 
 .product-sidebar {
+    border: 1px solid rgb(221, 221, 221);
+    border-radius: $radius;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 16px;
+
     @include media-breakpoint-up(lg) {
         box-shadow: $shadow1;
         position: sticky;
@@ -212,7 +214,24 @@
 .list-classified {
     display: flex;
     flex-flow: row wrap;
-    gap: 2rem;
+    gap: 1rem;
+    column-gap: 2rem;
+
+    &-head {
+        border-bottom: solid 1px #e5e5e5;
+        display: inline-block;
+        font-size: 0.9rem;
+        color: $txt-body;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding-bottom: 10px;
+        margin: 0;
+        margin-top: 1rem;
+        flex: 0 0 100%;
+        max-width: 100%;
+
+        @include media-breakpoint-up(lg) {}
+    }
 
     &-item {
         flex-shrink: 0;
@@ -246,10 +265,9 @@
             padding: 0;
             padding-#{$end-direction}: 1rem;
             margin: 0;
-
             font-size: inherit;
             color: $txt-body;
-            font-weight: $font-weight-bold;
+            font-weight: 500;
             text-align: #{$start-direction};
         }
 
@@ -303,7 +321,6 @@
     align-items: center;
 
     &-img {
-        border-radius: 4px;
         overflow: hidden;
         display: flex;
         align-items: center;
@@ -311,6 +328,12 @@
         @include avatar;
         width: auto;
         height: auto;
+        border: $border;
+        padding: 5px;
+
+        img {
+            border-radius: inherit;
+        }
     }
 
     &-data {
@@ -327,6 +350,9 @@
         }
 
         .phone-number {
+            display: flex;
+            gap: 10px;
+            align-items: center;
             font-size: 0.8rem;
             color: $txt-body;
             padding: 5px 0;

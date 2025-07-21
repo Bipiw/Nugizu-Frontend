@@ -470,8 +470,8 @@ class ProductsController extends ListingBaseController
             $this->_template->render(false, false, 'json-success.php', true, false);
             return;
         }
-        $this->_template->addJs(array('js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js', 'js/jquery-sortable-lists.js', 'brands/page-js/index.js', 'product-categories/page-js/add-media.js', 'product-categories/page-js/saveCategoryRecord.js', 'js/jquery.datetimepicker.js'));
-        $this->_template->addCss(['css/cropper.css', 'css/tagify.min.css', 'css/select2.min.css', 'css/jquery.datetimepicker.css']);
+        $this->_template->addJs(array('js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js', 'js/jquery-sortable-lists.js', 'brands/page-js/index.js', 'product-categories/page-js/add-media.js', 'product-categories/page-js/saveCategoryRecord.js', 'js/jquery.datetimepicker.js', 'js/flatpickr.min.js', 'js/flatpickr-lang.js'));
+        $this->_template->addCss(['css/cropper.css', 'css/tagify.min.css', 'css/select2.min.css', 'css/jquery.datetimepicker.css', 'css/flatpickr.min.css']);
         $this->set("includeEditor", true);
         $this->_template->render();
     }

@@ -225,7 +225,7 @@ class ProductsController extends SellerBaseController
                     $productData = array_merge($productData, $sellerProductRow, $sellerProductLangRow);
                 }
             }
-            
+
             if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && $productData['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                 $slotData = $this->getServiceSlotData($selProdId);
                 $unavilableDates = TimeSlot::getReservedDatesBySelProdId($selProdId);
@@ -266,8 +266,8 @@ class ProductsController extends SellerBaseController
             $this->_template->render(false, false, 'json-success.php', true, false);
             return;
         }
-        $this->_template->addJs(array('seller-requests/page-js/index.js', 'products/page-js/form.js', 'js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js', 'js/jquery.datetimepicker.js'));
-        $this->_template->addCss(array('css/select2.min.css', 'css/tagify.min.css', 'css/jquery.datetimepicker.css'));
+        $this->_template->addJs(array('seller-requests/page-js/index.js', 'products/page-js/form.js', 'js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js', 'js/jquery.datetimepicker.js', 'js/flatpickr.min.js', 'js/flatpickr-lang.js'));
+        $this->_template->addCss(array('css/select2.min.css', 'css/tagify.min.css', 'css/jquery.datetimepicker.css', 'css/flatpickr.min.css'));
         $this->set("includeEditor", true);
         $this->_template->render(true, true, 'products/formWithNavigation.php');
     }

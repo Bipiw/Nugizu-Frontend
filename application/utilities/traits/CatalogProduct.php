@@ -166,10 +166,10 @@ trait CatalogProduct
                 $useShopPolicy = $frm->addCheckBox($label, 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
             }
             if ($productType == Product::PRODUCT_TYPE_SERVICE) {
-                $frm->addDateField(Labels::getLabel('FRM_UNAVAILABLE_DATES', $this->siteLangId), 'selprod_unavilable_dates', '', array('readonly' => 'readonly'))->requirements()->setRequired(false);
                 $dateType = TimeSlot::getDateTypeArray($langId);
-                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DATE_TYPE', $langId), 'selprod_unavilable_date_type', $dateType, '', [], '');
+                $fld = $frm->addRadioButtons(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', array('class' => 'list-radio'));
                 $fld->requirements()->setRequired(false);
+                HtmlHelper::configureSwitchForRadio($fld);
             }
 
             if ($productType == Product::PRODUCT_TYPE_PHYSICAL) {

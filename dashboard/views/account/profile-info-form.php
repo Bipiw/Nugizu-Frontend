@@ -76,7 +76,7 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
 ?>
 <div class="row justify-content-center">
     <div class="col-lg-12">
-        <div class="profile-img" id="profileImageFrmBlock">
+        <div class="profile-image" id="profileImageFrmBlock">
             <div class="avatar">
                 <?php
                 $userId = UserAuthentication::getLoggedUserId();

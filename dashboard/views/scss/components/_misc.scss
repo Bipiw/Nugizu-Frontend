@@ -724,15 +724,7 @@ mark,
   }
 }
 
-.offcanvas-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1040;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.7);
-}
+
 
 .close-layer {
   z-index: 2;
@@ -795,8 +787,8 @@ mark,
 .badges-wrap {
   z-index: 1;
   position: absolute;
-  #{$end-direction}: 0.25rem;
-  top: 0.25rem;
+  #{$end-direction}: 8px;
+  top: 8px;
 }
 
 .badge-wrap {
@@ -929,4 +921,42 @@ mark,
   .errorlist {
     grid-column: span 2 / 2;
   }
+}
+
+//flatpikr
+.flatpikr-custom-calendar {
+
+  input.numInput {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+
+    line-height: normal;
+  }
+
+  .flatpickr-calendar {
+    box-shadow: none;
+    width: 100%;
+
+  }
+
+  .flatpickr-days {
+    width: 100%;
+  }
+
+  .dayContainer {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .flatpickr-day {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .flatpickr-weekdays {
+    height: 4rem;
+  }
+
+
 }

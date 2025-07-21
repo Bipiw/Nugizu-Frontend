@@ -47,6 +47,11 @@ $offcanvas-radius: 12px;
   }
 }
 
+.offcanvas.show {
+  transform: none;
+  visibility: visible;
+}
+
 .offcanvas-backdrop {
   position: fixed;
   top: 0;

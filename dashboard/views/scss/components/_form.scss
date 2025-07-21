@@ -232,7 +232,8 @@ $bg-form-inverse: #fff;
       @include input;
     }
 
-    &[type="number"] {
+    // &[type="number"],
+    &.input-number {
       @include input;
     }
 

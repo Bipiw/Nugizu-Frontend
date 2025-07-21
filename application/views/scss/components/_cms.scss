@@ -44,9 +44,14 @@
 
   h1 {
     font-weight: $font-weight-regular;
+    max-inline-size: 50ch;
+    text-wrap: balance;
+    font-size: clamp(1.7rem, 1.5vw, 3rem);
+    margin: 0;
   }
 
   h2 {
+    font-size: 1.7rem;
     font-weight: $font-weight-regular;
   }
 
