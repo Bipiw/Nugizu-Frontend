@@ -83,16 +83,16 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
 
-                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
+
                     if ($canEdit && /* date("Y-m-d") >= $order['ossubs_till_date'] && */ $order['ossubs_status_id'] == FatApp::getConfig('CONF_DEFAULT_SUBSCRIPTION_PAID_ORDER_STATUS') && !in_array($order['ossubs_type'], [SellerPackages::FREE_TYPE, SellerPackages::ADDON_TYPE])) {
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement('a', array('href' => 'javascript:void(0);', 'title' => Labels::getLabel('LBL_RENEW_SUBSCRIPTION', $siteLangId), 'onclick' => 'renewSubscription(' . $order['ossubs_id'] . ')'), '<svg class="svg" width="18" height="18">
                         <use
                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#counterclockwise">
                         </use>
                     </svg', true);
                     }
-
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array('href' => $orderDetailUrl, 'class' => '', 'title' => Labels::getLabel('LBL_View_Order', $siteLangId)),

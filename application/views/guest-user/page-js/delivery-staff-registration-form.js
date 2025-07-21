@@ -48,6 +48,7 @@
                 if ('undefined' != typeof t.html) {
                     $('.deliveryLocationMapJs').remove();
                     $('.registerationFormJs').html(t.html);
+                    $('#logoOtp').addClass('d-none');
                     $(".countdownFld--js, .resendOtp-js").parent().removeClass("d-none");
                     $(".otpFieldBlock--js, .countdownFld--js").removeClass("d-none");
                     startOtpInterval();
@@ -77,6 +78,7 @@
             }
             fcom.displaySuccessMessage(t.msg);
             $('.registerationFormJs').html(t.html);
+            $('#logoOtp').addClass('d-none');
             startOtpInterval();
         });
         return false;
