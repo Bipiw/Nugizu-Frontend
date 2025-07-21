@@ -248,3 +248,7 @@ ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUE
 ALTER TABLE `tbl_attribute_group_attributes` ADD UNIQUE(`attr_prodcat_id`, `attr_identifier`);
 update `tbl_shop_specifics` set `shop_pickup_interval` = `shop_pickup_interval`*60 where `shop_pickup_interval` > 0;
 ALTER TABLE `tbl_shop_specifics` CHANGE `shop_pickup_interval` `shop_pickup_interval` TINYINT(4) NOT NULL COMMENT 'In Mins';
+
+ALTER TABLE `tbl_attribute_groups` ADD `attrgrp_prodcat_id` INT NOT NULL AFTER `attrgrp_identifier`;
+ALTER TABLE `tbl_attribute_groups` ADD UNIQUE(`attrgrp_identifier`, `attrgrp_prodcat_id`);
+

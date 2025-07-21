@@ -143,7 +143,7 @@ class AttrGroupAttribute extends MyAppModel
     public function getDetail(): array
     {
         $srch = self::getSearchObject();
-        $srch->addMultipleFields(array('attr_id', 'attr_name', 'attr_attrgrp_id', 'attr_prodcat_id', 'attr_type', 'attrgrp_name', 'attr_postfix', 'attrlang_lang_id', 'attr_options', 'attr_display_in_filter'));
+        $srch->addMultipleFields(array('attr_id', 'attr_name', 'attr_attrgrp_id', 'attr_prodcat_id', 'attr_type', 'attrgrp_name', 'attr_prefix','attr_postfix', 'attrlang_lang_id', 'attr_options', 'attr_display_in_filter'));
         $srch->joinTable(static::DB_TBL . '_lang', 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'attrgrp.attr_attrgrp_id = attrgrp_id');
         $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = attrlang_lang_id');

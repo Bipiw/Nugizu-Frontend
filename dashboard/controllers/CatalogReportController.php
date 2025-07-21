@@ -22,7 +22,7 @@ class CatalogReportController extends SellerBaseController
     }
 
     public function search($type = false)
-    { 
+    {
         $batchCount = FatApp::getPostedData('batch_count', FatUtility::VAR_INT, 0);
         $batchNumber = FatApp::getPostedData('batch_number', FatUtility::VAR_INT, 1);
         $db = FatApp::getDb();
@@ -102,7 +102,7 @@ class CatalogReportController extends SellerBaseController
                 $pageSize = $batchCount;
             }
             $pagenumber = ($batchNumber < 1) ? 1 : $batchNumber;
-    
+
             $srch->setPageNumber($pagenumber);
             $srch->setPageSize($pageSize);
             $rs = $srch->getResultSet();
@@ -169,7 +169,7 @@ class CatalogReportController extends SellerBaseController
         $this->search("export");
     }
 
-    
+
     public function form()
     {
         $formTitle = Labels::getLabel('LBL_CATALOG_REPORT', $this->siteLangId);
@@ -187,7 +187,7 @@ class CatalogReportController extends SellerBaseController
         $frm = new Form('frmExport', array('id' => 'frmExport'));
 
         /* Batch Count[ */
-        $fld =  $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, Report::MAX_LIMIT);
         /*]*/
@@ -212,7 +212,7 @@ class CatalogReportController extends SellerBaseController
             $frm->addHiddenField('', 'reportColumns', '');
         }
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 

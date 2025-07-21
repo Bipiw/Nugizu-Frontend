@@ -341,7 +341,7 @@ class ProductCategory extends MyAppModel
             $prodSrchObj = new ProductSearch();
             // $prodSrchObj->addMultipleFields(array('count(selprod_id) as productCounts', 'c.prodcat_id as qryProducts_prodcat_id'));
             $prodSrchObj->addMultipleFields(array('DISTINCT(prodcat_code)', 'cr.pcr_parent_id as qryProducts_prodcat_id'));
-            $prodSrchObj->setDefinedCriteria(0, 0, array('doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true,'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true));
+            $prodSrchObj->setDefinedCriteria(0, 0, array('doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true));
             $prodSrchObj->joinSellerSubscription(0, true);
             $prodSrchObj->addSubscriptionValidCondition();
             $prodSrchObj->doNotCalculateRecords();
@@ -1738,7 +1738,7 @@ class ProductCategory extends MyAppModel
         $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $this->mainTableRecordId);
         $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'active', '=', applicationConstants::ACTIVE);
         $srch->addOrder(AttrGroupAttribute::DB_TBL_PREFIX . 'display_order');
-        $srch->addMultipleFields(array('attrgrp.*', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_postfix', 'IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name', 'attr_options'));
+        $srch->addMultipleFields(array('attrgrp.*', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_prefix', 'attr_postfix', 'IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name', 'attr_options'));
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 

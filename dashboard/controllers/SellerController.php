@@ -340,7 +340,7 @@ class SellerController extends SellerBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'date_to', '', array('placeholder' => Labels::getLabel('LBL_Date_To', $this->siteLangId), 'readonly' => 'readonly'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -4400,7 +4400,7 @@ class SellerController extends SellerBaseController
         $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_TYPE', $this->siteLangId), 'product_type', array(-1 => Labels::getLabel('LBL_SELECT_PRODUCT_TYPE', $this->siteLangId)) + Product::getProductTypes($this->siteLangId), '-1', array(), '');
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -4411,7 +4411,7 @@ class SellerController extends SellerBaseController
         $frm->addHiddenField('', 'lang_id');
         $frm->addHiddenField('', 'page');
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -4546,7 +4546,7 @@ class SellerController extends SellerBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $langId), 'date_to', '', array('placeholder' => Labels::getLabel('LBL_Date_To', $langId), 'readonly' => 'readonly'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -4970,7 +4970,8 @@ class SellerController extends SellerBaseController
         if (FatApp::getConfig("CONF_PRODUCT_WEIGHT_ENABLE", FatUtility::VAR_INT, 1)) {
             /* weight unit[ */
             $weightUnitsArr = applicationConstants::getWeightUnitsArr($langId);
-            $pWeightUnitsFld = $frm->addSelectBox(Labels::getLabel('FRM_WEIGHT_UNIT', $langId), 'product_weight_unit', $weightUnitsArr, '', array(), Labels::getLabel('FRM_SELECT', $langId))->requirements()->setRequired();;
+            $pWeightUnitsFld = $frm->addSelectBox(Labels::getLabel('FRM_WEIGHT_UNIT', $langId), 'product_weight_unit', $weightUnitsArr, '', array(), Labels::getLabel('FRM_SELECT', $langId))->requirements()->setRequired();
+            ;
 
             $pWeightUnitUnReqObj = new FormFieldRequirement('product_weight_unit', Labels::getLabel('FRM_WEIGHT_UNIT', $langId));
             $pWeightUnitUnReqObj->setRequired(false);
@@ -5653,9 +5654,12 @@ class SellerController extends SellerBaseController
         $countryObj = new Countries();
         $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
 
-        $frm->addTextBox(Labels::getLabel('FRM_NAME', $this->siteLangId), 'ura_name')->requirement->setRequired(true);;
-        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'ura_city')->requirement->setRequired(true);;
-        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $this->siteLangId), 'ura_address_line_1')->requirement->setRequired(true);;
+        $frm->addTextBox(Labels::getLabel('FRM_NAME', $this->siteLangId), 'ura_name')->requirement->setRequired(true);
+        ;
+        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'ura_city')->requirement->setRequired(true);
+        ;
+        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $this->siteLangId), 'ura_address_line_1')->requirement->setRequired(true);
+        ;
         $frm->addTextBox(Labels::getLabel('FRM_ADDRESS2', $this->siteLangId), 'ura_address_line_2');
 
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'ura_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY'), array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
@@ -5689,7 +5693,8 @@ class SellerController extends SellerBaseController
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();
         $frm->addTextBox(Labels::getLabel('FRM_NAME', $formLangId), 'ura_name')->requirement->setRequired(true);
-        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $formLangId), 'ura_address_line_1')->requirement->setRequired(true);;
+        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS1', $formLangId), 'ura_address_line_1')->requirement->setRequired(true);
+        ;
         $frm->addTextBox(Labels::getLabel('FRM_ADDRESS2', $formLangId), 'ura_address_line_2');
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $formLangId), 'ura_city')->requirement->setRequired(true);
 

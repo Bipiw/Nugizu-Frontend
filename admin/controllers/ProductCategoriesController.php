@@ -1034,19 +1034,17 @@ class ProductCategoriesController extends ListingBaseController
         } else if (!empty($post['attrgrp_name'][$siteDefaultId])) {
 
             $attrGrpObj = new AttributeGroup($attrGrpId);
-            $response = $attrGrpObj->getAttrGrpByName($post['attrgrp_name'][$siteDefaultId], $siteDefaultId);
+            $response = $attrGrpObj->getAttrGrpByName($post['attrgrp_name'][$siteDefaultId], $prodCatId, $siteDefaultId);
 
             if (!empty($response)) {
                 $attrGrpId = $response['attrgrp_id'];
             } else {
                 $attrGrpObj = new AttributeGroup();
-                $attrGrpObj->setup($post['attrgrp_name'], $siteDefaultId);
+                $attrGrpObj->setup($post['attrgrp_name'], $prodCatId, $siteDefaultId);
                 $attrGrpId = $attrGrpObj->getMainTableRecordId();
 
                 $attrGrpObj = new AttributeGroup($attrGrpId);
                 $attrGrpObj->setupLangData($post['attrgrp_name']);
-
-
 
                 if (0 < $autoUpdateOtherLangsData) {
                     $translateLangobj = new TranslateLangData(AttributeGroup::DB_TBL_LANG);
@@ -1111,7 +1109,7 @@ class ProductCategoriesController extends ListingBaseController
 
         $data = array(
             'attr_name' => $post['attr_name'][$this->siteLangId],
-            'attr_prefix' => '',
+            'attr_prefix' => $post['attr_prefix'][$this->siteLangId],
             'attr_postfix' => $post['attr_postfix'][$this->siteLangId],
             'attr_options' => $post['attr_options'][$this->siteLangId],
         );
@@ -1216,7 +1214,7 @@ class ProductCategoriesController extends ListingBaseController
 
         $data = array(
             'attr_name' => $post['attr_name'][$langId],
-            'attr_prefix' => '',
+            'attr_prefix' => $post['attr_prefix'][$langId],
             'attr_postfix' => $post['attr_postfix'][$langId],
             'attr_options' => $post['attr_options'][$langId] ?? '',
         );
@@ -1281,6 +1279,7 @@ class ProductCategoriesController extends ListingBaseController
         $fldType->requirements()->addOnChangerequirementUpdate(AttrGroupAttribute::ATTRTYPE_SELECT_BOX, 'ne', 'attr_options[' . $this->siteLangId . ']', $optionDataFldUnReqObj);
         $fldType->requirements()->addOnChangerequirementUpdate(AttrGroupAttribute::ATTRTYPE_CHECKBOXES, 'ne', 'attr_options[' . $this->siteLangId . ']', $optionDataFldUnReqObj);
 
+        $frm->addTextBox(Labels::getLabel('LBL_Field_prefix', $this->siteLangId), 'attr_prefix[' . $this->siteLangId . ']');
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $this->siteLangId . ']');
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $this->siteLangId . ']');
         $frm->addSelectBox(Labels::getLabel('LBL_Display_in_filter', $this->siteLangId), 'attr_display_in_filter', $yesNoArr);
@@ -1310,6 +1309,7 @@ class ProductCategoriesController extends ListingBaseController
         $fld = $frm->addRequiredField(Labels::getLabel('LBL_Option_Data', $this->siteLangId), 'attr_options[' . $langId . ']');
         $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel('LBL_Enter_Data_Separated_By_New_Line:<br>_E.g:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_Yes:', $this->siteLangId) . '<br />' . Labels::getLabel('LBL_NO:', $this->siteLangId) . "</span>";
 
+        $frm->addTextBox(Labels::getLabel('LBL_Field_prefix', $this->siteLangId), 'attr_prefix[' . $langId . ']');
         $frm->addTextBox(Labels::getLabel('LBL_Field_postfix', $this->siteLangId), 'attr_postfix[' . $langId . ']');
         $frm->addRequiredField(Labels::getLabel('LBL_Field_Group_Name', $this->siteLangId), 'attrgrp_name[' . $langId . ']');
         return $frm;
@@ -1318,7 +1318,7 @@ class ProductCategoriesController extends ListingBaseController
     private function formatAttrData(array $attrData = []): array
     {
         $response = array();
-        $langSpecificFlds = array('attr_name', 'attrgrp_name', 'attr_postfix', 'attr_options');
+        $langSpecificFlds = array('attr_name', 'attrgrp_name', 'attr_prefix', 'attr_postfix', 'attr_options');
         foreach ($attrData as $lang => $data) {
             foreach ($data as $key => $attr) {
                 if (in_array($key, $langSpecificFlds)) {

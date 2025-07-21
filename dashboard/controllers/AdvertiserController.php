@@ -1476,7 +1476,7 @@ class AdvertiserController extends AdvertiserBaseController
         $frm->addHiddenField('', 'page');
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -1502,7 +1502,7 @@ class AdvertiserController extends AdvertiserBaseController
             'onclick' => 'clearPromotionSearch();'
         )); */
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
 
         $frm->addHiddenField('', 'page');
         $frm->addHiddenField('', 'promotion_id');

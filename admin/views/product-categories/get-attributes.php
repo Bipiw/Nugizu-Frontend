@@ -58,9 +58,11 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
                                     </th>
                                     <th width="15%"><?php echo Labels::getLabel('LBL_For_Filters', $adminLangId); ?>
                                     </th>
+                                    <th width="10%"><?php echo Labels::getLabel('LBL_Prefix', $adminLangId); ?>
+                                    </th>
                                     <th width="10%"><?php echo Labels::getLabel('LBL_Postfix', $adminLangId); ?>
                                     </th>
-                                    <th width="25%"></th>
+                                    <th width="15%"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -76,6 +78,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
                                                 echo 'N/A';
                                             }
                                             ?></td>
+                                        <td><?php echo $val['attr_prefix']; ?></td>
                                         <td><?php echo $val['attr_postfix']; ?></td>
                                         <td class="align-right">
                                             <?php

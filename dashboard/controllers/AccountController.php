@@ -257,15 +257,17 @@ class AccountController extends LoggedUserController
 
         $fileHandlerObj->deleteFile($fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE, $this->userId, 0, $field_id);
 
-        if (!$res = $fileHandlerObj->saveAttachment(
-            $_FILES['file']['tmp_name'],
-            $fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE,
-            $this->userId,
-            $field_id,
-            $_FILES['file']['name'],
-            -1,
-            false
-        )) {
+        if (
+            !$res = $fileHandlerObj->saveAttachment(
+                $_FILES['file']['tmp_name'],
+                    $fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE,
+                $this->userId,
+                $field_id,
+                $_FILES['file']['name'],
+                -1,
+                false
+            )
+        ) {
             /* Message::addErrorMessage($fileHandlerObj->getError()); */
             FatUtility::dieJsonError($fileHandlerObj->getError());
         }
@@ -876,7 +878,7 @@ class AccountController extends LoggedUserController
         }
 
         $this->set('msg', Labels::getLabel('MSG_Profile_Image_Removed_Successfully', $this->siteLangId));
-        if (true ===  MOBILE_APP_API_CALL) {
+        if (true === MOBILE_APP_API_CALL) {
             $userImgUpdatedOn = User::getAttributesById($this->userId, 'user_updated_on');
             $uploadedTime = AttachedFile::setTimeParam($userImgUpdatedOn);
             $userImage = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'user', array($this->userId, ImageDimension::VIEW_THUMB, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
@@ -1430,7 +1432,7 @@ class AccountController extends LoggedUserController
         $srch = $userObj->getUserSearchObj(array('user_id', 'credential_password', 'credential_email', 'user_name', 'user_phone_dcode', 'user_phone'));
         $data = FatApp::getDb()->fetch($srch->getResultSet(), 'user_id');
 
-        if ($data === false ||  !empty($data['credential_email'])) {
+        if ($data === false || !empty($data['credential_email'])) {
             $message = Labels::getLabel('MSG_INVALID_REQUEST', $this->siteLangId);
             FatUtility::dieJsonError($message);
         }
@@ -2796,7 +2798,7 @@ class AccountController extends LoggedUserController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'date_to', '', array('placeholder' => Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -3116,15 +3118,17 @@ class AccountController extends LoggedUserController
     {
         if (is_uploaded_file($_FILES['photo']['tmp_name'])) {
             $attachment = new AttachedFile();
-            if ($attachment->saveImage(
-                $_FILES['photo']['tmp_name'],
-                AttachedFile::FILETYPE_USER_IMAGE,
-                $this->userId,
-                0,
-                $_FILES['photo']['name'],
-                0,
-                false
-            )) {
+            if (
+                $attachment->saveImage(
+                    $_FILES['photo']['tmp_name'],
+                    AttachedFile::FILETYPE_USER_IMAGE,
+                    $this->userId,
+                    0,
+                    $_FILES['photo']['name'],
+                    0,
+                    false
+                )
+            ) {
                 Message::addMessage(Labels::getLabel('MSG_PROFILE_PICTURE_UPDATED', $this->siteLangId));
             } else {
                 Message::addErrorMessage($attachment->getError());
@@ -3272,7 +3276,7 @@ class AccountController extends LoggedUserController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $langId), 'date_to', '', array('readonly' => 'readonly', 'class' => 'field--calender'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -3651,7 +3655,7 @@ class AccountController extends LoggedUserController
             }
         }
 
-        $this->sendOtp($this->userId, $dialCode,  $phoneNumber);
+        $this->sendOtp($this->userId, $dialCode, $phoneNumber);
 
         $this->set('msg', Labels::getLabel('MSG_OTP_SENT!_PLEASE_CHECK_YOUR_PHONE.', $this->siteLangId));
         if (true === MOBILE_APP_API_CALL) {
@@ -3928,13 +3932,15 @@ class AccountController extends LoggedUserController
             'conf_name' => 'LAST_FAV_MARK_TIME',
             'conf_val' => time()
         ];
-        if (!FatApp::getDb()->insertFromArray(
-            'tbl_configurations',
-            $arrToUpdate,
-            false,
-            array(),
-            $arrToUpdate
-        )) {
+        if (
+            !FatApp::getDb()->insertFromArray(
+                'tbl_configurations',
+                $arrToUpdate,
+                false,
+                array(),
+                $arrToUpdate
+            )
+        ) {
             echo "2424";
         }
     }

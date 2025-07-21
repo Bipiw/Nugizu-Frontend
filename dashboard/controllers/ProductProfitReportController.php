@@ -24,8 +24,8 @@ class ProductProfitReportController extends SellerBaseController
     {
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
-        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) +  $this->getDefaultColumns() : $this->getDefaultColumns();
-        $fields =  FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
+        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
+        $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, current(array_keys($fields)));
         if (!array_key_exists($sortBy, $fields)) {
             $sortBy = current(array_keys($fields));
@@ -43,7 +43,7 @@ class ProductProfitReportController extends SellerBaseController
         $fromDate = FatApp::getPostedData('date_from', FatUtility::VAR_DATE, '');
         $toDate = FatApp::getPostedData('date_to', FatUtility::VAR_DATE, '');
 
-        $opSrch = new Report(1,  array_keys($fields), true);
+        $opSrch = new Report(1, array_keys($fields), true);
         $opSrch->joinOrders();
         $opSrch->joinPaymentMethod();
         $opSrch->joinOtherCharges(true);
@@ -80,7 +80,7 @@ class ProductProfitReportController extends SellerBaseController
                 $srch->addOrder($sortBy, $sortOrder);
                 break;
         }
-        
+
         if ($type == 'export') {
             $batchCount = FatApp::getPostedData('batch_count', FatUtility::VAR_INT, 0);
             $batchNumber = FatApp::getPostedData('batch_number', FatUtility::VAR_INT, 1);
@@ -89,7 +89,7 @@ class ProductProfitReportController extends SellerBaseController
                 $pageSize = $batchCount;
             }
             $pagenumber = ($batchNumber < 1) ? 1 : $batchNumber;
-    
+
             $srch->setPageNumber($pagenumber);
             $srch->setPageSize($pageSize);
             $rs = $srch->getResultSet();
@@ -138,7 +138,7 @@ class ProductProfitReportController extends SellerBaseController
         $this->search('export');
     }
 
-    
+
     public function form()
     {
         $formTitle = Labels::getLabel('LBL_PRODUCT_PROFIT_REPORT', $this->siteLangId);
@@ -156,7 +156,7 @@ class ProductProfitReportController extends SellerBaseController
         $frm = new Form('frmExport', array('id' => 'frmExport'));
 
         /* Batch Count[ */
-        $fld =  $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
+        $fld = $frm->addIntegerField(Labels::getLabel('FRM_COUNTS_PER_BATCH', $langId), 'batch_count', Report::MAX_LIMIT, array('id' => 'batch_count'));
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, Report::MAX_LIMIT);
         /*]*/
@@ -183,7 +183,7 @@ class ProductProfitReportController extends SellerBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'date_to', '', array('readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
 
         return $frm;
     }
@@ -193,7 +193,7 @@ class ProductProfitReportController extends SellerBaseController
         $productProfitReportsCacheVar = CacheHelper::get('productProfitReportsCacheVar' . $this->siteLangId, CONF_DEF_CACHE_TIME, '.txt');
         if (!$productProfitReportsCacheVar) {
             $arr = [
-                'product_name'    =>    Labels::getLabel('LBL_Product_name', $this->siteLangId),
+                'product_name' => Labels::getLabel('LBL_Product_name', $this->siteLangId),
                 'category_name' => Labels::getLabel('LBL_Category', $this->siteLangId),
                 'sellerCost' => Labels::getLabel('LBL_Cost', $this->siteLangId),
                 'transactionAmount' => Labels::getLabel('LBL_Transaction_Amount', $this->siteLangId),
@@ -202,7 +202,7 @@ class ProductProfitReportController extends SellerBaseController
             ];
             CacheHelper::create('productProfitReportsCacheVar' . $this->siteLangId, serialize($arr), CacheHelper::TYPE_LABELS);
         } else {
-            $arr =  unserialize($productProfitReportsCacheVar);
+            $arr = unserialize($productProfitReportsCacheVar);
         }
 
         return $arr;

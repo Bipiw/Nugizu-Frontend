@@ -879,7 +879,7 @@ class Importexport extends ImportexportCommon
         $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT JOIN', 'lang.attrlang_attr_id = ' . AttrGroupAttribute::DB_TBL_PREFIX . 'id AND attrlang_lang_id = ' . $langId, 'lang');
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT JOIN', 'attr_attrgrp_id = ' . AttributeGroup::DB_TBL_PREFIX . 'id');
         $srch->joinTable(AttributeGroup::DB_TBL . '_lang', 'LEFT JOIN', AttributeGroup::DB_TBL_PREFIX . 'id= attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
-        $srch->addMultipleFields(array('attrgrp.*', 'attrgrp_name', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_postfix', 'attr_prefix', 'attrgrp_identifier', 'attr_options', 'prodcat_identifier', 'attr_identifier'));
+        $srch->addMultipleFields(array('attrgrp.*', 'attrgrp_name', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_prefix', 'attr_postfix', 'attrgrp_identifier', 'attr_options', 'prodcat_identifier', 'attr_identifier'));
         $rs = $srch->getResultSet();
         while ($row = $this->db->fetch($rs)) {
             $sheetData = array();
@@ -1194,14 +1194,31 @@ class Importexport extends ImportexportCommon
                             $colValue = isset($categoryIdentifierArr[$colValue]) ? $categoryIdentifierArr[$colValue] : 0;
                             break;
                         case 'attrgrp_identifier':
+                            $categoryColumIndex = 8;
+                            $attrgrpProdcatId = 0;
+                            if ($this->settings['CONF_USE_CATEGORY_ID']) {
+                                $attrgrpProdcatId = $this->getCell($row, $categoryColumIndex, '');
+                            } else {
+                                $attrgrpProdcatIdentifier =  $this->getCell($row, $categoryColumIndex, '');
+                                if (!array_key_exists($attrgrpProdcatIdentifier, $categoryIdentifierArr)) {
+                                    $res = $this->array_change_key_case_unicode($this->getAllCategoryIdentifiers(false, $attrgrpProdcatIdentifier), CASE_LOWER);
+                                    if (!$res) {
+                                        continue 2;
+                                    } else {
+                                        $categoryIdentifierArr = $categoryIdentifierArr + $res;
+                                    }
+                                }
+                                $attrgrpProdcatId = $categoryIdentifierArr[mb_strtolower($attrgrpProdcatIdentifier)] ?? 0;
+                            }
                             $attrName = trim($colValue);
                             $colValue = strtolower($colValue);
                             if ($colValue != '') {
-                                if (array_key_exists($colValue, $attrGrpArr)) {
-                                    $attrGrpId = $attrGrpArr[$colValue];
+                                $attrGrpWithCatId = $colValue . '_' . $attrgrpProdcatId;
+                                if (array_key_exists($attrGrpWithCatId, $attrGrpArr)) {
+                                    $attrGrpId = $attrGrpArr[$attrGrpWithCatId];
                                 } else {
                                     $attrGrpObj = new AttributeGroup();
-                                    if (!$attrGrpObj->setup(array($langId => $colValue), $langId)) {
+                                    if (!$attrGrpObj->setup(array($langId => $colValue), $attrgrpProdcatId, $langId)) {
                                         $errorInRow = true;
                                         $errMsg = Labels::getLabel("MSG_Insert_group_for_default_language_first", $langId);
                                         CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
@@ -1233,6 +1250,7 @@ class Importexport extends ImportexportCommon
                                 $colValue = (strtoupper($colValue) == 'YES') ? applicationConstants::YES : applicationConstants::NO;
                             }
                             break;
+                        case 'attr_prefix':
                         case 'attr_postfix':
                             $customFldsLangArr[$columnKey] = $colValue;
                             break;
@@ -1269,7 +1287,7 @@ class Importexport extends ImportexportCommon
                 $attrData = [];
                 $recheckFldName = false;
                 if ($attrId > 0) {
-                    $attrData = AttrGroupAttribute::getAttributesById($attrId, array('attr_id', 'attr_fld_name', 'attr_identifier', 'attr_type', 'attr_attrgrp_id'));
+                    $attrData = AttrGroupAttribute::getAttributesById($attrId, array('attr_id', 'attr_fld_name', 'attr_identifier', 'attr_type', 'attr_attrgrp_id', 'attr_prodcat_id'));
                     if ($this->isDefaultSheetData($langId)) {
                         if (!empty($attrData) && $attrData['attr_type'] != $customFldsArr['attr_type']) {
                             $errorInRow = true;
@@ -1299,16 +1317,16 @@ class Importexport extends ImportexportCommon
                 if ((0 == $attrId || $recheckFldName) && $this->isDefaultSheetData($langId)) {
                     // $numAttributes = AttrGroupAttribute::getNumericTypeArr($langId);
                     $attrGrpObj = new AttributeGroup($attrGrpId);
+
                     $numAndTxtAttr = $attrGrpObj->getNumTextValues($customFldsArr['attr_prodcat_id']);
                     $excludeNumAttr = $numAndTxtAttr['num_attributes'] ?? [];
                     $excludeTextAttr = $numAndTxtAttr['text_attributes'] ?? [];
-
                     if ($customFldsArr['attr_type'] == AttrGroupAttribute::ATTRTYPE_TEXT) {
                         $nextTextAttr = AttributeGroup::getMinRandomNumber(1, 30, $excludeTextAttr);
                         if ($nextTextAttr > 30) {
                             $errInSheet = true;
                             $errMsg = Labels::getLabel('MSG_Text_Field_Limit_Error', $langId);
-                            $colIndex = isset($this->headingIndexArr[$coloumArr['attr_type']]) ? $this->headingIndexArr[$coloumArr['attr_type']] : $colIndex;
+                            $colIndex = $this->headingIndexArr[$coloumArr['attr_type']] ?? $colIndex;
 
                             CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
                             continue;
@@ -1320,7 +1338,7 @@ class Importexport extends ImportexportCommon
                         if ($nextNumAttr > 30) {
                             $errInSheet = true;
                             $errMsg = Labels::getLabel('MSG_Numeric_Field_Limit_Error', $langId);
-                            $colIndex = isset($this->headingIndexArr[$coloumArr['attr_type']]) ? $this->headingIndexArr[$coloumArr['attr_type']] : $colIndex;
+                            $colIndex = $this->headingIndexArr[$coloumArr['attr_type']] ?? $colIndex;
                             CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
                             continue;
                         }
@@ -1342,7 +1360,7 @@ class Importexport extends ImportexportCommon
                     'attrlang_attr_id' => $attrId,
                     'attrlang_lang_id' => $langId,
                     'attr_name' => $customFldsArr['attr_name'],
-                    'attr_prefix' => '',
+                    'attr_prefix' => $customFldsArr['attr_prefix'],
                     'attr_postfix' => $customFldsArr['attr_postfix'],
                     'attr_options' => $customFldsArr['attr_options'],
                 );
@@ -1351,6 +1369,7 @@ class Importexport extends ImportexportCommon
                     $customFldsArr['attr_fld_name'] = $attrFldName;
                     /*  $customFldsArr['attr_active'] = applicationConstants::YES; */
                     $customFldsArr['attr_options_identifier'] = $customFldsArr['attr_options'];
+                    unset($customFldsArr['attr_prefix']);
                     unset($customFldsArr['attr_postfix']);
                     unset($customFldsArr['attr_options']);
                     unset($customFldsArr['attr_name']);
@@ -4388,7 +4407,7 @@ class Importexport extends ImportexportCommon
                         $err = array($rowIndex, ($colIndex + 1), $errMsg);
                         CommonHelper::writeToCSVFile($this->CSVfileObj, $err);
                     } else {
-                        if (in_array($columnKey, array('selprod_title', 'selprod_comments','selprod_features'))) {
+                        if (in_array($columnKey, array('selprod_title', 'selprod_comments', 'selprod_features'))) {
                             $selProdGenLangArr[$columnKey] = $colValue;
                         } elseif (in_array($columnKey, array('selprod_return_age', 'selprod_cancellation_age'))) {
                             if ('' != $colValue) {

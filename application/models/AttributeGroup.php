@@ -31,9 +31,10 @@ class AttributeGroup extends MyAppModel
         return $srch;
     }
 
-    public function setup(array $data, int $langId)
+    public function setup(array $data, int $prodCatId, int $langId)
     {
-        $grpData = array('attrgrp_identifier' => $data[$langId]);
+        $grpData = array('attrgrp_identifier' => $data[$langId], 'attrgrp_prodcat_id' => $prodCatId);
+        CommonHelper::printArray($grpData);
         $this->assignValues($grpData);
         if (!$this->save()) {
             $this->error = $this->getError();
@@ -63,15 +64,17 @@ class AttributeGroup extends MyAppModel
         }
     }
 
-    public function getAttrGrpByName(string $attrName, int $langId): array
+    public function getAttrGrpByName(string $attrName, int $prodCatId, int $langId): array
     {
         if ($attrName == '') {
             return array();
         }
-        $srch = SELF::getSearchObject($langId);
+        $srch = self::getSearchObject($langId);
+        $srch->doNotCalculateRecords();
         $srch->addMultipleFields(array('attrgrp_id, attrgrp_name, attrgrp_identifier'));
-        $srch->addCondition('mysql_func_lower(attrgrp_name)', '=', strtolower(trim($attrName)), '', true);
-        $srch->addCondition('mysql_func_lower(attrgrp_identifier)', '=', strtolower(trim($attrName)), 'OR', true);
+        $srch->addCondition('attrgrp_prodcat_id', '=', $prodCatId);
+        $cnd = $srch->addCondition('mysql_func_lower(attrgrp_name)', '=', strtolower(trim($attrName)), 'AND', true);
+        $cnd->attachCondition('mysql_func_lower(attrgrp_identifier)', '=', strtolower(trim($attrName)), 'OR', true);
 
         $rs = $srch->getResultSet();
         $db = FatApp::getDb();
@@ -140,6 +143,7 @@ class AttributeGroup extends MyAppModel
     {
         $srch = static::getSearchObject($langId);
         $srch->addCondition('attrgrp_id', '=', $grpId);
+        $srch->doNotCalculateRecords();
         $srch->addFld('IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name');
         $rs = $srch->getResultSet();
         $row = FatApp::getDb()->fetch($rs);

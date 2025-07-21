@@ -15,7 +15,7 @@
             $firstIsVisible = false;
             /* Custom Fields */
             if (!empty($attributes) || !empty($productSpecifications)) {
-                ?>
+            ?>
                 <div class="descriptions-item accordianSectionJs">
                     <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
                         data-bs-toggle="collapse" data-bs-target="#specification" aria-expanded="true">
@@ -31,26 +31,26 @@
                         <div class="descriptions-data">
 
                             <ul class="list-specification">
-                            <?php }
+                                <?php }
 
-            if (!empty($attributes)) {
-                foreach ($attributes as $key => $attribute) {
-                    if (empty($attribute['attributes'])) {
-                        continue;
-                    }
-                    ?>
+                            if (!empty($attributes)) {
+                                foreach ($attributes as $key => $attribute) {
+                                    if (empty($attribute['attributes'])) {
+                                        continue;
+                                    }
+                                ?>
                                     <?php
                                     if (!empty($attribute['attr_group_name'])) { ?>
                                         <li class="list-specification-head">
                                             <?php echo $attribute['attr_group_name']; ?>
                                         </li>
-                                        <?php
+                                    <?php
                                     } ?>
                                     <?php foreach ($attribute['attributes'] as $attr) {
                                         if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
                                             continue;
                                         }
-                                        ?>
+                                    ?>
                                         <li class="list-specification-item">
                                             <span
                                                 class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
@@ -89,22 +89,22 @@
                                             </span>
                                         </li>
                                     <?php } ?>
-                                    <?php
-                }
-            }
-            /* Specifications */
-            if (!empty($productSpecifications)) {
-                $groupName = '';
-                $rCount = 0; ?>
+                                <?php
+                                }
+                            }
+                            /* Specifications */
+                            if (!empty($productSpecifications)) {
+                                $groupName = '';
+                                $rCount = 0; ?>
                                 <?php foreach ($productSpecifications as $specification) {
                                     if ($groupName != $specification['prodspec_group']) {
-                                        ?>
+                                ?>
 
                                         <?php if (!empty($specification['prodspec_group'])) { ?>
                                             <li class="list-specification-head">
                                                 <?php echo $specification['prodspec_group']; ?>
                                             </li>
-                                            <?php
+                                    <?php
                                         }
                                         $groupName = $specification['prodspec_group'];
                                     }
@@ -115,17 +115,17 @@
                                             class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
                                         </span>
                                     </li>
-                                    <?php
+                                <?php
                                     $rCount++;
                                 } ?>
                             <?php }
-            if (!empty($attributes) || !empty($productSpecifications)) { ?>
+                            if (!empty($attributes) || !empty($productSpecifications)) { ?>
                             </ul>
                         </div>
                     </div>
                 </div>
-                <?php $firstIsVisible = true;
-            } ?>
+            <?php $firstIsVisible = true;
+                            } ?>
             <?php
             if ('' != trim((string) $product['product_description'])) { ?>
                 <div class="descriptions-item accordianSectionJs">
@@ -147,7 +147,7 @@
                         </div>
                     </div>
                 </div>
-                <?php $firstIsVisible = true;
+            <?php $firstIsVisible = true;
             } ?>
             <?php if ($youtube_embed_code) { ?>
                 <div class="descriptions-item accordianSectionJs">
@@ -171,7 +171,7 @@
                                 </div>
                             </div>
                         </div>
-                        <?php $firstIsVisible = true;
+                    <?php $firstIsVisible = true;
                     } ?>
                 </div>
             <?php } ?>
@@ -211,7 +211,7 @@
                         </div>
                     </div>
                 </div>
-                <?php $firstIsVisible = true;
+            <?php $firstIsVisible = true;
             } ?>
             <?php if (!empty($product['selprodComments'])) { ?>
                 <div class="descriptions-item accordianSectionJs">
@@ -240,7 +240,7 @@
     </div>
 </div>
 <script>
-    $(function () {
+    $(function() {
         if (1 >= $('.accordianSectionJs').length) {
             $('.toggleAccordianJs').parent('[data-bs-toggle]').removeAttr('data-bs-toggle');
             $('.toggleAccordianJs').remove();

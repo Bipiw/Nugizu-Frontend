@@ -1551,7 +1551,7 @@ class ImportexportCommon extends FatModel
         $srch = AttributeGroup::getSearchObject();
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addMultipleFields(array('lower(attrgrp_identifier) as attrgrp_identifier', 'attrgrp_id'));
+        $srch->addMultipleFields(array('CONCAT(lower(attrgrp_identifier),"_",attrgrp_prodcat_id) as attrgrp_identifier', 'attrgrp_id'));
         $rs = $srch->getResultSet();
         return $this->db->fetchAllAssoc($rs);
     }
