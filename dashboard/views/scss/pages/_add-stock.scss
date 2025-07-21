@@ -39,6 +39,12 @@
     .card {
         margin-bottom: 1rem;
         height: auto;
+
+        &-head {
+            &[aria-expanded="false"] {
+                border-bottom: none;
+            }
+        }
     }
 
     .dropdown-toggle-custom-arrow {
