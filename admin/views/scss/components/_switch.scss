@@ -4,6 +4,7 @@
     align-items: center;
     font-size: 0.85rem;
     cursor: pointer;
+
     input {
         &:empty {
             margin-#{$start-direction}: -999px;
@@ -12,6 +13,7 @@
             overflow: hidden;
             position: absolute;
             opacity: 0;
+
             ~ {
                 .input-helper {
                     display: inline-block;
@@ -26,6 +28,7 @@
                     height: 30px;
                     width: 57px;
                     border-radius: 15px;
+
                     &:before {
                         position: absolute;
                         display: block;
@@ -38,6 +41,7 @@
                         border-radius: 15px;
                         background-color: #e8ebf1;
                     }
+
                     &:after {
                         position: absolute;
                         display: block;
@@ -63,6 +67,7 @@
                 }
             }
         }
+
         &:checked {
             ~ {
                 .input-helper {
@@ -73,6 +78,7 @@
                         @include bg-brand();
                         color: #ffffff;
                     }
+
                     &:before {
                         background-color: #e8ebf1;
                     }
@@ -80,15 +86,19 @@
             }
         }
     }
+
     input[disabled] {
         cursor: not-allowed;
+
         ~ {
             .input-helper {
                 cursor: not-allowed;
+
                 &:after {
                     cursor: not-allowed;
                     opacity: 0.7;
                 }
+
                 &:before {
                     cursor: not-allowed;
                     opacity: 0.7;
@@ -96,6 +106,7 @@
             }
         }
     }
+
     &#{&}-icon {
         input {
             &:empty {
@@ -112,6 +123,7 @@
                     }
                 }
             }
+
             &:checked {
                 ~ {
                     .input-helper {
@@ -123,6 +135,7 @@
             }
         }
     }
+
     &#{&}-icon-check {
         input {
             &:checked {
@@ -141,6 +154,7 @@
             }
         }
     }
+
     &#{&}-lg {
         input {
             &:empty {
@@ -151,10 +165,12 @@
                         height: 40px;
                         width: 75px;
                         border-radius: 20px;
+
                         &:before {
                             width: 72px;
                             border-radius: 20px;
                         }
+
                         &:after {
                             width: 72px;
                             border-radius: 20px;
@@ -171,6 +187,7 @@
                     }
                 }
             }
+
             &:checked {
                 ~ {
                     .input-helper {
@@ -182,6 +199,7 @@
             }
         }
     }
+
     &#{&}-sm {
         input {
             &:empty {
@@ -193,11 +211,13 @@
                         width: 40px;
                         min-width: 40px;
                         border-radius: 12px;
+
                         //margin-#{$start-direction}: 10px;
                         &:before {
                             width: 38px;
                             border-radius: 12px;
                         }
+
                         &:after {
                             width: 38px;
                             border-radius: 12px;
@@ -214,6 +234,7 @@
                     }
                 }
             }
+
             &:checked {
                 ~ {
                     .input-helper {
@@ -225,6 +246,7 @@
             }
         }
     }
+
     &#{&}-brand {
         &:not(.switch-outline) {
             input {
@@ -236,6 +258,7 @@
                                 // color:  lighten($brand-color, 55%);
                                 @include bg-brand();
                             }
+
                             &:after {
                                 color: $brand-color;
                                 background-color: $bg-white;
@@ -244,6 +267,7 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
@@ -252,6 +276,7 @@
                                 // color:  lighten($brand-color, 55%);
                                 @include bg-brand();
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -261,6 +286,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-brand {
             input {
@@ -271,18 +297,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 // background-color: $brand-color;
                                 // color:  lighten($brand-color, 55%);
@@ -295,6 +324,7 @@
             }
         }
     }
+
     &#{&}-light {
         &:not(.switch-outline) {
             input {
@@ -304,6 +334,7 @@
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 color: #ffffff;
                                 background-color: $dark-color;
@@ -312,12 +343,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -327,6 +360,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-light {
             input {
@@ -337,18 +371,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: $dark-color;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $dark-color;
                             }
+
                             &:after {
                                 background-color: $bg-white;
                                 opacity: 1;
@@ -359,6 +396,7 @@
             }
         }
     }
+
     &#{&}-dark {
         &:not(.switch-outline) {
             input {
@@ -368,6 +406,7 @@
                             &:before {
                                 background-color: $dark-color;
                             }
+
                             &:after {
                                 color: $dark-color;
                                 background-color: $bg-white;
@@ -376,12 +415,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $dark-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -390,6 +431,7 @@
                 }
             }
         }
+
         &--outline {
             input {
                 &:empty {
@@ -399,6 +441,7 @@
                                 border: 2px solid $dark-color;
                                 background-color: transparent;
                             }
+
                             &:after {
                                 background-color: $dark-color;
                                 width: 14px;
@@ -406,11 +449,13 @@
                                 top: 3px;
                                 margin-#{$start-direction}: 4px;
                             }
+
                             &:hover {
                                 &:before {
                                     background-color: lighten($dark-color, 20%);
                                     border-color: lighten($dark-color, 20%);
                                 }
+
                                 &::after {
                                     background-color: $bg-light;
                                 }
@@ -418,6 +463,7 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
@@ -427,11 +473,13 @@
                                 @include bg-brand();
                                 border-color: $brand-color;
                             }
+
                             &:after {
                                 background-color: lighten($brand-color, 55%);
                                 opacity: 1;
                                 margin-#{$start-direction}: 20px;
                             }
+
                             &:hover {
                                 &:before {
                                     // background-color: $brand-color;
@@ -439,6 +487,7 @@
                                     @include bg-brand();
                                     border-color: $brand-color;
                                 }
+
                                 &::after {
                                     background-color: lighten($brand-color, 55%);
                                 }
@@ -446,6 +495,7 @@
                         }
                     }
                 }
+
                 &:disabled {
                     ~ {
                         .input-helper {
@@ -454,6 +504,7 @@
                                     background-color: transparent;
                                     border-color: currentColor;
                                 }
+
                                 &::after {
                                     background-color: $dark-color;
                                 }
@@ -464,6 +515,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-dark {
             input {
@@ -474,18 +526,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 background-color: $dark-color;
                                 opacity: 1;
@@ -496,6 +551,7 @@
             }
         }
     }
+
     &#{&}-primary {
         &:not(.switch-outline) {
             input {
@@ -505,6 +561,7 @@
                             &:before {
                                 background-color: $primary-color;
                             }
+
                             &:after {
                                 color: $primary-color;
                                 background-color: $bg-white;
@@ -513,12 +570,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $primary-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -528,6 +587,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-primary {
             input {
@@ -538,18 +598,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 background-color: $primary-color;
                                 opacity: 1;
@@ -560,6 +623,7 @@
             }
         }
     }
+
     &#{&}-success {
         &:not(.switch-outline) {
             input {
@@ -569,6 +633,7 @@
                             &:before {
                                 background-color: $success-color;
                             }
+
                             &:after {
                                 color: $success-color;
                                 background-color: $bg-white;
@@ -577,12 +642,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $success-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -592,6 +659,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-success {
             input {
@@ -602,18 +670,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 background-color: $success-color;
                                 opacity: 1;
@@ -624,6 +695,7 @@
             }
         }
     }
+
     &#{&}-info {
         &:not(.switch-outline) {
             input {
@@ -633,6 +705,7 @@
                             &:before {
                                 background-color: $info-color;
                             }
+
                             &:after {
                                 color: $info-color;
                                 background-color: $bg-white;
@@ -641,12 +714,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $info-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -656,6 +731,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-info {
             input {
@@ -666,18 +742,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 background-color: $info-color;
                                 opacity: 1;
@@ -688,6 +767,7 @@
             }
         }
     }
+
     &#{&}-warning {
         &:not(.switch-outline) {
             input {
@@ -697,6 +777,7 @@
                             &:before {
                                 background-color: $warning-color;
                             }
+
                             &:after {
                                 color: $warning-color;
                                 background-color: #111111;
@@ -705,12 +786,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $warning-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -720,6 +803,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-warning {
             input {
@@ -730,18 +814,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #111111;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: #111111;
                             }
+
                             &:after {
                                 background-color: $warning-color;
                                 opacity: 1;
@@ -752,6 +839,7 @@
             }
         }
     }
+
     &#{&}-danger {
         &:not(.switch-outline) {
             input {
@@ -761,6 +849,7 @@
                             &:before {
                                 background-color: $danger-color;
                             }
+
                             &:after {
                                 color: $danger-color;
                                 background-color: $bg-white;
@@ -769,12 +858,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $danger-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -784,6 +875,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-danger {
             input {
@@ -794,18 +886,21 @@
                                 border: 2px solid #dee3eb;
                                 background-color: #e8ebf1;
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $bg-white;
                             }
+
                             &:after {
                                 background-color: $danger-color;
                                 opacity: 1;
@@ -816,6 +911,7 @@
             }
         }
     }
+
     &#{&}-inline {
         display: inline-flex;
     }
@@ -824,11 +920,13 @@
 .form-group.row {
     .switch {
         margin-top: 0.15rem;
+
         &.switch-lg {
             margin-top: 0rem;
             position: relative;
             top: -0.3rem;
         }
+
         &.switch-sm {
             margin-top: 0.3rem;
         }
@@ -837,16 +935,20 @@
 
 .switch-tab {
     position: relative;
+
     .btn-group {
         position: relative;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
         button {
             font-size: 1rem;
             padding: 0.5rem 3rem;
         }
+
         .is-active {
             opacity: 1 !important;
         }
+
         .btn-brand {
             opacity: 0.5;
         }
