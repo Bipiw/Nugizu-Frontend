@@ -10,6 +10,9 @@ $orRequestTypeFld->setOptionListTagAttribute('class', 'list-inline');
 $btn = $frmOrderReturnRequest->getField('btn_submit');
 $btn->setFieldTagAttribute('class', 'btn btn-brand');
 
+$fld = $frmOrderReturnRequest->getField('orrequest_qty');
+$fld->setFieldTagAttribute('class', 'input-number');
+
 $this->includeTemplate('_partial/dashboardNavigation.php'); ?> 
     <div class="content-wrapper content-space">
         <?php 

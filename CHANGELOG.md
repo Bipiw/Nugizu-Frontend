@@ -393,3 +393,4 @@
     - Bug-095037 - The seller's shop and products are not appearing on the frontend, despite all necessary conditions being met for the listings.
     - Bug-095104 - Warning appear in the tax details pop-up on the order details page
     - Bug-095050 - Detect current location icon does not work.
+    - Bug-095110 - UI issue on the return request page
