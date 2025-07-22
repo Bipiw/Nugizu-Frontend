@@ -440,21 +440,20 @@ if (null != $fld) {
                                     ?>
                                 </div>
                             </div>
-                            <div class="divider">
-                                <div class="card-head">
-                                    <div class="card-head-label">
-                                        <h5 class="card-title">
-                                            <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
-                                        </h5>
+                            <div class="divider"></div>
+                            <div class="card-head">
+                                <div class="card-head-label">
+                                    <h5 class="card-title">
+                                        <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
+                                    </h5>
 
-                                    </div>
-                                    <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                                 </div>
-                                <div class="card-body" id="unAvailableDates">
-                                    <div class="">
-                                        <div class="flatpikr-custom-calendar">
-                                            <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
-                                        </div>
+                                <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
+                            </div>
+                            <div class="card-body" id="unAvailableDates">
+                                <div class="">
+                                    <div class="flatpikr-custom-calendar">
+                                        <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
                                     </div>
                                 </div>
                             </div>

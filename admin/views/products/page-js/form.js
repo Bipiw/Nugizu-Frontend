@@ -33,15 +33,12 @@ $(document).ready(function () {
             return;
         } */
         var data = fcom.frmData(frm);
-        if (typeof data === 'string') {
-            data = Object.fromEntries(new URLSearchParams(data));
-        }
-        if (product_type === PRODUCT_TYPE_SERVICE) {
+        if (product_type === PRODUCT_TYPE_SERVICE && 0 != isWithoutVariants) {
             var slotdata = getServiceSlopsData();
             var unavilableData = getBookableDatesData();
-            data = $.extend(data, slotdata, unavilableData);
+            var extraData = $.param($.extend({}, slotdata, unavilableData)); // Convert objects to query string
+            data += '&' + extraData;
         }
-        var data = jQuery.param(data);
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function (t) {
             $(".cartTypeJs").trigger('change');
             fcom.displaySuccessMessage(t.msg);
@@ -50,46 +47,46 @@ $(document).ready(function () {
     };
 
     function getServiceSlopsData() {
-		var tslotAvailability = $('#tslot_availability').val();
+        var tslotAvailability = $('#tslot_availability').val();
 
-		var result = {
-			'tslot_availability': tslotAvailability
-		};
+        var result = {
+            'tslot_availability': tslotAvailability
+        };
 
-		var usedDays = [];
+        var usedDays = [];
 
-		$('#shopSettingsBlock .chip').each(function () {
-			var $chip = $(this);
-			var day = $chip.data('day');
-			var from = $chip.data('from');
-			var to = $chip.data('to');
+        $('#shopSettingsBlock .chip').each(function () {
+            var $chip = $(this);
+            var day = $chip.data('day');
+            var from = $chip.data('from');
+            var to = $chip.data('to');
 
-			if (typeof day === 'undefined') return;
+            if (typeof day === 'undefined') return;
 
-			day = parseInt(day);
-			if (!usedDays.includes(day)) {
-				usedDays.push(day);
-				result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
-			}
+            day = parseInt(day);
+            if (!usedDays.includes(day)) {
+                usedDays.push(day);
+                result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
+            }
 
-			if (!result[`tslot_from_time[${day}]`]) {
-				result[`tslot_from_time[${day}]`] = [];
-				result[`tslot_to_time[${day}]`] = [];
-			}
+            if (!result[`tslot_from_time[${day}]`]) {
+                result[`tslot_from_time[${day}]`] = [];
+                result[`tslot_to_time[${day}]`] = [];
+            }
 
-			result[`tslot_from_time[${day}]`].push(from);
-			result[`tslot_to_time[${day}]`].push(to);
-		});
+            result[`tslot_from_time[${day}]`].push(from);
+            result[`tslot_to_time[${day}]`].push(to);
+        });
 
-		for (var i = 0; i < 7; i++) {
-			if (!result[`tslot_from_time[${i}]`]) {
-				result[`tslot_from_time[${i}]`] = [''];
-				result[`tslot_to_time[${i}]`] = [''];
-			}
-		}
+        for (var i = 0; i < 7; i++) {
+            if (!result[`tslot_from_time[${i}]`]) {
+                result[`tslot_from_time[${i}]`] = [''];
+                result[`tslot_to_time[${i}]`] = [''];
+            }
+        }
 
-		return result;
-	}
+        return result;
+    }
 
     function getBookableDatesData() {
         var result = {};
