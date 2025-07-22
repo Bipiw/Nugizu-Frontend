@@ -1442,6 +1442,7 @@ class BuyerController extends BuyerBaseController
                 'op_selprod_options',
                 'op_selprod_sku',
                 'op_product_model',
+                'op_product_type'
             )
         );
         $requests = FatApp::getDb()->fetchAll($srch->getResultSet());
