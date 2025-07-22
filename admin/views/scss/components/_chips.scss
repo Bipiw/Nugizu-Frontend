@@ -49,3 +49,18 @@
         }
     }
 }
+
+.chips-slots {
+    display: flex;
+    gap: 4px;
+    align-items: flex-start;
+    flex-flow: row wrap;
+
+    &-item {
+        background-color: transparent;
+        border: $border;
+        border-radius: 20px;
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+}
