@@ -86,7 +86,7 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                ?>
+                    ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
@@ -401,7 +401,7 @@ if (null != $fld) {
             <div class="card-body p-0 show" id="serviceSlots-block">
                 <div class="card-head border-1 py-4">
                     <div class="card-head-label">
-                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
+                        <h5 class="card-head-title"><?php echo Labels::getLabel('LBL_SERVICE_SLOTS', $siteLangId); ?></h5>
                     </div>
                     <?php
                     $btns['otherButtons'] = [
@@ -425,6 +425,7 @@ if (null != $fld) {
                         <?php require_once 'search-service-slots.php'; ?>
                     </div>
                 </div>
+                <div class="separator  my-0"></div>
                 <div class="card-head">
                     <div class="card-head-label">
                         <h3 class="card-head-title">
@@ -457,7 +458,8 @@ if (null != $fld) {
                 <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
             </div>
             <div class="card-body p-0 show" id="custom-fields-block">
-                <div class="p-4" id="customFieldsListJs"><?php echo Labels::getLabel('MSG_NOT_AVAILABLE_FOR_THE_SELECTED_CATEGORY', $langId); ?>
+                <div class="p-4" id="customFieldsListJs">
+                    <?php echo Labels::getLabel('MSG_NOT_AVAILABLE_FOR_THE_SELECTED_CATEGORY', $langId); ?>
                 </div>
             </div>
         </div>
@@ -658,7 +660,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-        ?>
+            ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">

@@ -583,6 +583,31 @@ function loadGeoLocation() {
     );
 }
 
+function loadGeoLocationDelivery() {
+    if (!CONF_ENABLE_GEO_LOCATION) {
+        return;
+    }
+
+    if (typeof navigator.geolocation == "undefined") {
+        fcom.displayErrorMessage(langLbl.geoLocationNotSupported);
+        return false;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            var lat = position.coords.latitude;
+            var lng = position.coords.longitude;
+            codeLatLng(lat, lng, getGeoAddressDelivery);
+            initMap(lat, lng);
+        },
+        function (error) {
+            if (1 == error.code) {
+                fcom.displayErrorMessage(error.message);
+            }
+        }
+    );
+}
+
 function setGeoAddress(data) {
     var address = "";
     setCookie("_ykGeoLat", data.lat);
@@ -663,6 +688,11 @@ function getGeoAddress(data) {
     address = setGeoAddress(data);
     $(document).trigger("close.facebox");
     displayGeoAddress(address);
+}
+
+function getGeoAddressDelivery(data) {
+    address = setGeoAddress(data);
+    $("#searchmyaddress").val(address);
 }
 
 function setCookie(

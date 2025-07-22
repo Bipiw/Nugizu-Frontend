@@ -142,6 +142,8 @@
       color: $txt-gray;
       padding: 0;
       margin-bottom: 0;
+      word-break: keep-all;
+      white-space: nowrap;
     }
 
     .value {

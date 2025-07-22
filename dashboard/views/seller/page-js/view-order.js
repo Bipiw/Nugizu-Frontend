@@ -1,10 +1,12 @@
 $(document).ready(function () {
-.on('click', 'input.manualShippingJs,select.manualShippingJs', function () {
-        if ((this).is("select")) {
+    $(document).on('click', 'input.manualShippingJs, select.manualShippingJs', function () {
+        let manualShipping;
+        if ($(this).is("select")) {
             manualShipping = $("select.manualShippingJs").val();
         } else {
             manualShipping = $("input.manualShippingJs:checked").val();
         }
+
         if (manualShipping == 1) {
             setTimeout(() => {
                 trackingUrlFld();

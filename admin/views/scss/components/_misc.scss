@@ -3723,13 +3723,67 @@ $header-height: 65px;
 
 //flatpikr
 .flatpikr-custom-calendar {
+  background-color: transparent;
+  border-radius: 4px;
+  border: $border;
+  padding: 1rem;
+
+  .dayContainer {
+    gap: 2px;
+  }
 
   input.numInput {
     background-color: transparent;
     border: none;
     border-radius: 0;
-
     line-height: normal;
+  }
+
+  .flatpickr-prev-month,
+  .flatpickr-next-month {
+    border: solid 1px #999999;
+    color: $txt-body;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    padding: 0;
+    // @include btn-hover;
+
+
+    &:hover {
+      border-color: #565656;
+      color: $txt-body;
+
+      svg {
+        fill: $txt-black;
+      }
+
+    }
+  }
+
+  .flatpickr-current-month {
+    padding-top: 1px;
+    vertical-align: top;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .flatpickr-monthDropdown-months,
+  input.numInput {
+    background-color: transparent;
+    border: $border;
+    border-radius: 2px;
+    font-size: 0.88rem;
+    padding: 3px 6px;
+    vertical-align: top;
+    height: 30px;
   }
 
   .flatpickr-calendar {
