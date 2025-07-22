@@ -425,6 +425,7 @@ if (null != $fld) {
                         <?php require_once 'search-service-slots.php'; ?>
                     </div>
                 </div>
+                <div class="separator  my-0"></div>
                 <div class="card-head">
                     <div class="card-head-label">
                         <h3 class="card-head-title">
