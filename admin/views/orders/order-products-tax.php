@@ -20,6 +20,7 @@
                 foreach ($opsShippingDetail as $op) {
                     $taxCost = CommonHelper::orderProductAmount($op, 'TAX');
                     $totalTax += $taxCost;
+                    $op['ops_booked_slots'] = '';
                 ?>
                     <tr>
                         <td>
