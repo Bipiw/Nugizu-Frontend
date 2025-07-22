@@ -51,7 +51,7 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                                 <input class="form-on-map-input" id="searchmyaddress" type="text"
                                                     placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>">
                                                 <button class="icn-detect" type="button"
-                                                    onclick="loadGeoLocation(); return false;">
+                                                    onclick="loadGeoLocationDelivery(); return false;">
                                                     <svg class="svg" width="16" height="16">
                                                         <use
                                                             xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#geo-location">
