@@ -19,6 +19,7 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'buyer_detail':
                 $href = "javascript:void(0)";
+                $row['ops_booked_slots'] ='';
                 $onclick = ($canViewUsers ? 'redirectUser(' . $row['user_id'] . ')' : '');
                 $str = $this->includeTemplate('_partial/user/user-info-card.php', [
                     'user' => $row,

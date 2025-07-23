@@ -33,6 +33,8 @@
                         $orderProd = $op;
                         $orderProd['order_id'] = $op['op_order_id'];
                         $orderProd['order_number'] = $op['op_invoice_number'];
+                        $orderProd['op_product_type'] = $op['op_product_type'];
+                        $orderProd['ops_booked_slots'] = '';
                         unset($orderProd['totOrders']);
                         ?>
                         <tr>

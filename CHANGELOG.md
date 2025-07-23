@@ -391,3 +391,7 @@
     - Bug-095032 - An error message appears on the Inventory Setup form when the "RFQ" option is disabled from the Manage Shop page.
     - Bug-095023 - it shows Ajex error while editing a inventory.
     - Bug-095037 - The seller's shop and products are not appearing on the frontend, despite all necessary conditions being met for the listings.
+    - Bug-095104 - Warning appear in the tax details pop-up on the order details page
+    - Bug-095050 - Detect current location icon does not work.
+    - Bug-095110 - UI issue on the return request page
+    - Bug-095090 - it shows Php error or return request listing page on admin and seller end.

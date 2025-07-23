@@ -3526,7 +3526,8 @@ class SellerController extends SellerBaseController
                 'op_selprod_id',
                 'op_is_batch',
                 'op_id',
-                'selprod_product_id'
+                'selprod_product_id',
+                'op_product_type'
             ]
         );
         $srch->addOrder('orrequest_date', 'DESC');

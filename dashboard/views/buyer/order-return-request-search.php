@@ -37,6 +37,7 @@
                     $td->appendElement('plaintext', array(), $returnRequestTypeArr[$row[$key]], true);
                     break;
                 case 'products':
+                    $row['ops_booked_slots'] ='';
                     $txt = $this->includeTemplate('_partial/product/product-info-html.php', ['order' => $row, 'siteLangId' => $siteLangId], false, true);
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
