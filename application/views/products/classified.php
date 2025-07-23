@@ -165,7 +165,7 @@
                                     <ul class="list-classified">
                                         <?php }
 
-                                    if (!empty($attributes)) {
+                                    if (!empty($attributes) && !empty($productCustomFields)) {
                                         foreach ($attributes as $key => $attribute) {
                                             if (empty($attribute['attributes'])) {
                                                 continue;

@@ -455,6 +455,25 @@ class ProductsController extends SellerBaseController
                         $db->rollbackTransaction();
                         LibHelper::exitWithError($prodObj->getError(), true);
                     }
+
+                    $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
+                    if (0 < $autoUpdateOtherLangsData) {
+                        $languages = Language::getAllNames(false);
+                        unset($languages[$langId]);
+                        foreach ($languages as $toLangId => $langData) {
+                            $translateLangobj = new TranslateLangData(Product::DB_TEXT_ATTRIBUTES_TBL);
+                            $translatedData = $translateLangobj->directTranslate($attributes, $toLangId);
+                            if (isset($translatedData[$toLangId]) && !empty($translatedData[$toLangId])) {
+                                $translatedData = $translatedData[$toLangId];
+                                $translatedData['prodtxtattr_product_id'] = $recordId;
+                                $translatedData['prodtxtattr_attrgrp_id'] = $key;
+                                if (!$prodObj->addUpdateTextualAttributes($translatedData)) {
+                                    $db->rollbackTransaction();
+                                    LibHelper::exitWithError($prodObj->getError(), true);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
