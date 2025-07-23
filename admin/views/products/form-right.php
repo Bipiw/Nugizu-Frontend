@@ -86,7 +86,7 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                    ?>
+                ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
@@ -283,7 +283,7 @@ if (null != $fld) {
                     </div>
                 </div>
             </div>
-        </div>
+        </div>        
     <?php } ?>
     <div class="card card-toggle" id="media">
         <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#stock-block2"
@@ -660,7 +660,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-            ?>
+        ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">
