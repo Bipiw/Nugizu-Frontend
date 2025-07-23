@@ -3647,8 +3647,9 @@ class Importexport extends ImportexportCommon
                             }
                             /* [ check for custom field and field category */
                             $attributeData = AttrGroupAttribute::getAttributesById($colValue, array('attr_prodcat_id', 'attr_type', 'attr_fld_name', 'attr_attrgrp_id'));
-                            if (!empty($attributeData['attr_type']) && ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES)) {
-                                $attributeLangData = AttrGroupAttribute::getAttributesByLangId($langId, $colValue);
+                            if (!empty($attributeData['attr_type']) && in_array($attributeData['attr_type'], [AttrGroupAttribute::ATTRTYPE_SELECT_BOX, AttrGroupAttribute::ATTRTYPE_CHECKBOXES, AttrGroupAttribute::ATTRTYPE_TEXT])) {
+                                $attributeLangData = AttrGroupAttribute::getAttributesByLangId($langId, $colValue, primaryTableJoinType: true);
+                                $attributeLangData['attr_options'] = !empty($attributeLangData['attr_options']) ? $attributeLangData['attr_options'] : $attributeLangData['attr_options_identifier'];
                             }
                             /* ] */
                             break;
@@ -3715,7 +3716,7 @@ class Importexport extends ImportexportCommon
                     $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
-                $attrOptions = explode("\n", $attributeLangData['attr_options']);
+                $attrOptions = isset($attributeLangData['attr_options']) ? explode("\n", $attributeLangData['attr_options']) : [];
                 $attrOptions = array_map(
                     function ($item) {
                         return trim(strtolower($item));
@@ -3725,11 +3726,11 @@ class Importexport extends ImportexportCommon
                 $fldVal = trim(strtolower($customFldsArr['field_value']));
                 $optionKey = array_search($fldVal, $attrOptions);
 
-                if (!is_numeric($optionKey)) {
+                /* if (!is_numeric($optionKey)) {                    
                     $errorInRow = true;
-                    $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
+                    $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId) . 'ht';
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
-                }
+                } */
                 $customFldsArr['field_value'] = $optionKey;
             }
             if (0 < $userId) {
