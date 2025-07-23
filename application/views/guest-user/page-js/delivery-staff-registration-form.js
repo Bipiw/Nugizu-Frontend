@@ -89,6 +89,7 @@
         date.setFullYear(date.getFullYear() - 18);
         $('.fldDateJs').datepicker('option', {
             maxDate: date,
+            yearRange: '1950:' + (new Date).getFullYear(),
             onClose: function () {
                 $(this).closest('form').find('.phoneJs').focus();
             }
