@@ -395,3 +395,4 @@
     - Bug-095050 - Detect current location icon does not work.
     - Bug-095110 - UI issue on the return request page
     - Bug-095090 - it shows Php error or return request listing page on admin and seller end.
+    - Bug-095108 - An error occurs because the shipping company user needs to be online when the admin attempts to assign an order to the delivery staff
