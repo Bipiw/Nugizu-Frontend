@@ -396,3 +396,5 @@
     - Bug-095110 - UI issue on the return request page
     - Bug-095090 - it shows Php error or return request listing page on admin and seller end.
     - Bug-095108 - An error occurs because the shipping company user needs to be online when the admin attempts to assign an order to the delivery staff
+    - Bug-095010 - Two logos are appearing on the Otp verification screen.
+    - Bug-093784 - Delivery Zip code field is not clickable on admin end.

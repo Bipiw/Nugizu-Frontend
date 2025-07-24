@@ -174,6 +174,7 @@ $("document").ready(function () {
         fcom.ajax(fcom.makeUrl("Checkout", "editAddress"), data, function (ans) {
             fcom.removeLoader();
             $.ykmodal(ans, false, 'modal-dialog-vertical-md');
+            stylePhoneNumberFld("input[name='addr_phone']")
             if ($(".payment-js").hasClass("is-active") == false) {
                 setCheckoutFlow("BILLING");
             }
