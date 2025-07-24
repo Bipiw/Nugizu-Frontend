@@ -95,8 +95,10 @@ class ShippingCompanyUsersController extends ListingBaseController
         if (0 < $recordId) {
             $srch->addCondition('u.user_id', '=', $recordId);
         }
-
+        $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->addOrder($sortBy, $sortOrder);
+        $srch->setPageSize($pageSize);
+        $srch->setPageNumber($page);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
