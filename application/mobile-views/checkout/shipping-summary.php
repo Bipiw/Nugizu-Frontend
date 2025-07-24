@@ -19,6 +19,7 @@ switch ($fulfillmentType) {
 $productItems = array_values($productItems);
 $data = [
     'fulfillmentType' => $fulfillmentType,
+    'shipByAdminOnly' => FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0),
     'hasPhysicalProd' => $hasPhysicalProd,
     'addresses' => $addresses,
     'cartSummary' => $cartSummary,
