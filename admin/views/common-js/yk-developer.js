@@ -56,9 +56,7 @@ $(function () {
 });
 
 (function () {
-    var screenHeight = $(window).height() - 100;
-    window.onresize = function (event) {
-        var screenHeight = $(window).height() - 100;
+    window.onresize = function () {
     };
 
     $.extend(fcom, {
@@ -153,7 +151,7 @@ $(function () {
             $.ykmsg.error(msg);
         },
 
-        removeLoader: function (cls) {
+        removeLoader: function () {
             $(document.body).css({ cursor: "default" });
             $(".loaderJs").remove();
             $(".submitBtnJs").removeClass("loading");
@@ -320,7 +318,9 @@ $(function () {
                 $(input).removeAttr("style");
                 var clone = input.cloneNode(true);
                 $(".iti").replaceWith(clone);
+                $(".iti").css('display', 'block');
             } else {
+                $(".iti").css('display', 'block');
                 if ($(input).hasClass("hasFlag-js")) {
                     return;
                 }
@@ -371,7 +371,7 @@ $(function () {
                         .insertAfter(input);
                 }
 
-                input.addEventListener("countrychange", function (e) {
+                input.addEventListener("countrychange", function () {
                     if (typeof iti.getSelectedCountryData().dialCode !== "undefined") {
                         var dCode =
                             "+" +
@@ -476,7 +476,7 @@ $(function () {
 
         let textArea = $('textarea');
         if (textArea.length > 0) {
-            $.each(textArea, function (key, item) {
+            $.each(textArea, function (_key, item) {
                 let id = $(item).attr('id');
                 let editorEle = $('#idContentWordoEdit_' + id);
                 if ('undefined' != id && item.style.display == 'none' && 0 < editorEle.length) {
@@ -707,7 +707,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
     }
 }
 
-function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly = false, elementId = "map") {
+function geocodeAddress(geocoder, resultsMap, _infowindow, address, setLatLngOnly = false, elementId = "map") {
     geocoder.geocode(address, function (results, status) {
         if (status === google.maps.GeocoderStatus.OK) {
             resultsMap.setCenter(results[0].geometry.location);
