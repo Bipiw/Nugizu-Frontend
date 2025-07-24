@@ -1742,7 +1742,7 @@ function stylePhoneNumberFld(
             if ($(input, form).hasClass("hasFlag-js")) {
                 return;
             }
-
+            $(input, form).removeAttr("style");
             $(input, form).addClass("hasFlag-js");
             var hasOnlyFlag = $(element, form).hasClass("onlyFlag--js");
             var elementName = $(input, form).attr("name") + "_dcode";
