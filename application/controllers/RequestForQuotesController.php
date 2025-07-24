@@ -167,7 +167,7 @@ class RequestForQuotesController extends MyAppController
         $this->set('addresses', $addresses);
         $this->set('defaultAddress', $defaultAddress);
 
-        $frm = $this->getForm($selprodId, $selprodData['product_type']);
+        $frm = $this->getForm($selprodId, $selprodData['product_type'] ?? 0);
         $frm->fill([
             'rfq_selprod_id' => $selprodId,
             'rfq_product_id' => $selprodData['selprod_product_id'] ?? 0,
