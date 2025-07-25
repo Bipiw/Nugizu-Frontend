@@ -529,6 +529,12 @@ function codeLatLng(lat, lng, callback) {
 						if (results[0].address_components[i].types[0] == "postal_code") {
 							var postal_code = results[0].address_components[i].long_name;
 						}
+						if (results[0].address_components[i].types[0] == "political") {
+							var address_line_1 = results[0].address_components[i].long_name;
+						}
+						if (results[0].address_components[i].types[0] == "locality") {
+							var address_line_2 = results[0].address_components[i].long_name;
+						}
 					}
 					var data = {
 						country: country,
@@ -539,6 +545,8 @@ function codeLatLng(lat, lng, callback) {
 						lat: lat,
 						lng: lng,
 						postal_code: postal_code,
+						address_line_1: address_line_1,
+						address_line_2: address_line_2
 					};
 					callback(data);
 				} else {

@@ -584,9 +584,6 @@ function loadGeoLocation() {
 }
 
 function loadGeoLocationDelivery() {
-    if (!CONF_ENABLE_GEO_LOCATION) {
-        return;
-    }
 
     if (typeof navigator.geolocation == "undefined") {
         fcom.displayErrorMessage(langLbl.geoLocationNotSupported);
@@ -613,11 +610,14 @@ function setGeoAddress(data) {
     setCookie("_ykGeoLat", data.lat);
     setCookie("_ykGeoLng", data.lng);
 
-    if ("undefined" != typeof data.postal_code) {
-        setCookie("_ykGeoZip", data.postal_code);
-        address += data.postal_code + ", ";
+    if ("undefined" != typeof data.address_line_1) {
+        address += data.address_line_1 + ", ";
     }
-
+    
+    if ("undefined" != typeof data.address_line_2) {
+        address += data.address_line_2 + ", ";
+    }
+    
     if ("undefined" != typeof data.city) {
         address += data.city + ", ";
     }
@@ -630,6 +630,10 @@ function setGeoAddress(data) {
     if ("undefined" != typeof data.country) {
         setCookie("_ykGeoCountryCode", data.country_code);
         address += data.country + ", ";
+    }
+    if ("undefined" != typeof data.postal_code) {
+        setCookie("_ykGeoZip", data.postal_code);
+        address += data.postal_code + ", ";
     }
     address = address.replace(/,\s*$/, "");
 
