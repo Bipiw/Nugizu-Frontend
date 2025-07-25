@@ -97,7 +97,7 @@ if (null != $fld) {
     echo $frm->getFieldHtml('rfq_product_id');
     echo $frm->getFieldHtml('rfq_addr_id');
     echo $frm->getFieldHtml('rfq_selprod_id');
-    if (Product::PRODUCT_TYPE_SERVICE == $selprodData['product_type']) {
+    if (isset($selprodData['product_type']) && Product::PRODUCT_TYPE_SERVICE == $selprodData['product_type']) {
         echo $frm->getFieldHtml('rfq_quantity');
         echo $frm->getFieldHtml('rfq_quantity_unit');
     }
@@ -254,7 +254,7 @@ if (null != $fld) {
                 </div>
             <?php } ?>
             <div class="row mt-4">
-                <?php if (Product::PRODUCT_TYPE_SERVICE != $selprodData['product_type']) { ?>
+                <?php if (isset($selprodData['product_type']) && Product::PRODUCT_TYPE_SERVICE != $selprodData['product_type']) { ?>
                     <div class="col-md-6">
                         <div class="quote-for-qty">
                             <div class="qty-wrap input-group">

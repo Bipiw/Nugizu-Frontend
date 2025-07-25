@@ -166,13 +166,14 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
 </div>
 <script language="javascript">
     var cropperHeading = '<?php echo Labels::getLabel('LBL_PROFILE_IMAGE', $siteLangId); ?>';
-    $(document).ready(function () {
+    $(document).ready(function() {
         getCountryStates($("#user_country_id").val(), <?php echo $stateId; ?>, '#user_state_id');
         $('.user_dob_js').datepicker('option', {
-            maxDate: new Date()
+            maxDate: new Date(),
+            yearRange: '1950:' + (new Date).getFullYear()
         });
 
-        toggleEncryptedFields = function (element, handleDisabled = 0, handleValidations = 0) {
+        toggleEncryptedFields = function(element, handleDisabled = 0, handleValidations = 0) {
             $(element).toggleClass("fa-eye fa-eye-slash");
             var input = $($(element).attr("toggle"));
             if ($(element).hasClass('fa-eye')) {

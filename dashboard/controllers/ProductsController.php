@@ -455,6 +455,25 @@ class ProductsController extends SellerBaseController
                         $db->rollbackTransaction();
                         LibHelper::exitWithError($prodObj->getError(), true);
                     }
+
+                    $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
+                    if (0 < $autoUpdateOtherLangsData) {
+                        $languages = Language::getAllNames(false);
+                        unset($languages[$langId]);
+                        foreach ($languages as $toLangId => $langData) {
+                            $translateLangobj = new TranslateLangData(Product::DB_TEXT_ATTRIBUTES_TBL);
+                            $translatedData = $translateLangobj->directTranslate($attributes, $toLangId);
+                            if (isset($translatedData[$toLangId]) && !empty($translatedData[$toLangId])) {
+                                $translatedData = $translatedData[$toLangId];
+                                $translatedData['prodtxtattr_product_id'] = $recordId;
+                                $translatedData['prodtxtattr_attrgrp_id'] = $key;
+                                if (!$prodObj->addUpdateTextualAttributes($translatedData)) {
+                                    $db->rollbackTransaction();
+                                    LibHelper::exitWithError($prodObj->getError(), true);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -615,6 +634,7 @@ class ProductsController extends SellerBaseController
 
         $prod = new Product();
         $prodCatAttr = array();
+        $updatedProdCatAttr = array();
         if (!empty($prodCat)) {
             $numericAttributes = Product::getProductNumericAttributes($productId);
             $textualAttributes = Product::getProductTextualAttributes($productId, $langId);
@@ -642,8 +662,7 @@ class ProductsController extends SellerBaseController
             }
 
             $prodCatObj = new ProductCategory($prodCat);
-            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
-            $updatedProdCatAttr = array();
+            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);           
             foreach ($prodCatAttr as $attr) {
                 $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
             }
@@ -660,7 +679,11 @@ class ProductsController extends SellerBaseController
         $this->set('siteDefaultLangId', $langId);
         $this->set('prodCatAttr', $prodCatAttr);
         $this->set('productId', $productId);
-        $this->_template->render(false, false);
+        $json = [];
+        $json['html'] = $this->_template->render(false, false, 'products/prod-custom-fields.php', true, true);
+        $json['hasCustomFields'] = !empty($updatedProdCatAttr) ? applicationConstants::YES : applicationConstants::NO;
+        $json['msg'] = Labels::getLabel('MSG_SUCCESS', $this->siteLangId);
+        LibHelper::dieJsonSuccess($json);
     }
 
     public function removeProductOption()

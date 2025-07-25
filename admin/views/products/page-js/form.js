@@ -284,7 +284,7 @@ $(document).ready(function () {
                     tslotDays.push(value[0]);
                 }
             });
-            $.each(tslotDays, function (index, day) {
+            $.each(tslotDays, function (_index, day) {
                 var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
                 var toTimes = slotData[`tslot_to_time[${day}]`] || [];
                 if (fromTimes.length === 0 || fromTimes.every(v => v === '')) {
@@ -412,9 +412,16 @@ $(document).ready(function () {
         var langId = $("#addProductfrm [name='lang_id']").val();
 
         fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
-            $('#customFieldsListJs').html(res);
+            if (res.hasCustomFields) {
+                $('#customFields').show();
+                $('.customFldSectionJs').show()
+                $('#customFieldsListJs').html(res.html);
+            } else {
+                $('#customFields').hide();
+                $('.customFldSectionJs').hide();
+            }
             fixTableColumnWidth();
-        }, { fOutMode: 'html' });
+        }, { fOutMode: 'json' });
     };
 
     editProdSpec = function (el) {
@@ -543,7 +550,7 @@ $(document).ready(function () {
                     ${forAllOptionsLbl}
                     </option>`);
 
-                    $.each(optionValueData, function (index, opval) {
+                    $.each(optionValueData, function (_index, opval) {
                         optionIdEl.append(`<option value="${opval.id}">
                             ${opval.value}
                             </option>`);
@@ -652,7 +659,7 @@ $(document).ready(function () {
             langId: getCurrentFrmLangId()
         }, function (t) {
             var ans = JSON.parse(t);
-            $(ans['results']).each(function (id, val) {
+            $(ans['results']).each(function (_id, val) {
                 list.push({
                     "id": val.id,
                     "value": val.text,
@@ -731,7 +738,7 @@ $(document).ready(function () {
 
                     productOptions[optionData.id] = { option_id: optionData.id, option_name: optionData.text, optionValues: {} };
 
-                    $.each(optionValueData, function (index, opval) {
+                    $.each(optionValueData, function (_index, opval) {
                         productOptions[optionData.id]['optionValues'][opval.id] = opval.value;
                     });
                 });
@@ -782,7 +789,7 @@ $(document).ready(function () {
     mediaUpload = function (formData) {
         var frmName = formData.get("frmName");
         var other_data = $('form[name="' + frmName + '"]').serializeArray();
-        $.each(other_data, function (key, input) {
+        $.each(other_data, function (_key, input) {
             formData.append(input.name, input.value);
         });
 
@@ -810,7 +817,7 @@ $(document).ready(function () {
                 }
                 fcom.removeLoader();
             },
-            error: function (xhr, ajaxOptions, thrownError) {
+            error: function (xhr, _ajaxOptions, thrownError) {
                 fcom.displayErrorMessage(
                     thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText
                 );
@@ -871,7 +878,7 @@ $(document).ready(function () {
             data.append(this.name, $(this).val());
         });
 
-        frm.find('input[type=file]').each(function (i, v) {
+        frm.find('input[type=file]').each(function (_i, v) {
             data.append(v.name, v.files[0]);
         });
 
@@ -890,7 +897,7 @@ $(document).ready(function () {
                     return;
                 }
                 fcom.displaySuccessMessage(t.msg);
-                frm.find('input[type=file],input[type=text]').each(function (i, v) {
+                frm.find('input[type=file],input[type=text]').each(function (_i, v) {
                     $(v).val('');
                 });
                 digitalDownloadsForm(t.downloadType, function () {

@@ -1,7 +1,4 @@
 <?php
-
-use Google\Service\DataCatalog\Resource\Catalog;
-
 class TaxJarTax extends TaxBase
 {
     public const KEY_NAME = __CLASS__;

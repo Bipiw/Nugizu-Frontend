@@ -50,7 +50,7 @@ $dlvZipCode = $frm->getField('user_dlv_zip_codes');
 if (null != $dlvZipCode) {
     $dlvZipCode->developerTags['colWidthValues'] = [null, '12', null, null];
     $dlvZipCode->setFieldTagAttribute('class', 'tagifyJs');
-    $dlvZipCode->setFieldTagAttribute('readonly', 'readonly');
+    // $dlvZipCode->setFieldTagAttribute('readonly', 'readonly');
 }
 
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
@@ -82,16 +82,16 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
             if (0 < newRecord) {
                 return;
             }
-
-            if ('undefined' == typeof e.detail.data.id) {
+            console.log('here');
+            
                 var data = 'zip_code=' + e.detail.data.value + '&shipping_user_id=' + $('.shippingUserIdJs').val();
                 fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', "bindZipCode"), data, function(t) {}, {
                     fOutMode: 'json'
                 });
-            }
+            
         }
 
-        /* removeZipCode = function(e) {
+        removeZipCode = function(e) {
             if (0 < newRecord) {
                 return;
             }
@@ -100,11 +100,36 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
             fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', 'removeZipCode'), data, function(t) {}, {
                 fOutMode: 'json'
             });
-        } */
+        }
 
         bindTagify = function() {
-            new Tagify(document.querySelector('.tagifyJs')).on('add', bindZipCode);
+            tagify = new Tagify(document.querySelector('.tagifyJs'), {
+                whitelist: [],
+                delimiters: "#",
+                editTags: false,
+            }).on('add', bindZipCode).on('remove', removeZipCode).on('input', getTagsAutoComplete).on('dropdown:select', bindZipCode).on('focus', getTagsAutoComplete);
         };
+
+        getTagsAutoComplete = function(e) {
+
+            let keyword = e.detail.value;
+            var list = [];
+            fcom.ajax(fcom.makeUrl('ShippingCompanyUsers', 'autoCompleteZip'), {
+                keyword,
+            }, function(t) {
+                var ans = $.parseJSON(t);
+                for (i = 0; i < ans.length; i++) {
+                    list.push({
+                        "id": ans[i].id,
+                        "value": ans[i].value,
+                    });
+                }
+                tagify.settings.whitelist = list;
+                tagify.loading(false).dropdown.show.call(tagify, keyword);
+            });
+        };
+
+
 
         bindTagify();
     <?php } ?>

@@ -95,8 +95,10 @@ class ShippingCompanyUsersController extends ListingBaseController
         if (0 < $recordId) {
             $srch->addCondition('u.user_id', '=', $recordId);
         }
-
+        $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->addOrder($sortBy, $sortOrder);
+        $srch->setPageSize($pageSize);
+        $srch->setPageNumber($page);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
@@ -475,6 +477,22 @@ class ShippingCompanyUsersController extends ListingBaseController
             LibHelper::exitWithError($db->getError(), true);
         }
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS', $this->siteLangId));
+    }
+
+    public function autoCompleteZip()
+    {
+        $keyword = FatApp::getPostedData('keyword', FatUtility::VAR_STRING, '');
+        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
+        $srch->doNotLimitRecords();
+        $srch->doNotCalculateRecords();
+        if (!empty($keyword)) {
+            $srch->addCondition('dz_zip_code', 'LIKE', '%' . $keyword . '%');
+        }
+        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+        $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+        $srch->addGroupBy('dz_zip_code');
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        die(FatUtility::convertToJson($records));
     }
 
     public function removeZipCode()

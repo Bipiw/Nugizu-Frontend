@@ -89,15 +89,15 @@ unlinkSlick = function () {
     $(".js-widget-scroll").slick("unslick");
 };
 /*slickWidgetScroll = function () {
-	var slides = $(".widget-stats").length > 2 ? 3 : 2;
-	$(".js-widget-scroll").slick(
-		getSlickSliderSettings(slides, 1, langLbl.layoutDirection, false, {
-			1199: 3,
-			1023: 2,
-			767: 1,
-			480: 1,
-		});
-	);
+    var slides = $(".widget-stats").length > 2 ? 3 : 2;
+    $(".js-widget-scroll").slick(
+        getSlickSliderSettings(slides, 1, langLbl.layoutDirection, false, {
+            1199: 3,
+            1023: 2,
+            767: 1,
+            480: 1,
+        });
+    );
 };*/
 invalidOtpField = function () {
     $("input.otpVal-js")
@@ -165,9 +165,9 @@ loginPopupOtp = function (userId, getOtpOnly = 0) {
                 .removeClass("d-none");
             $(
                 formClass +
-                    ".otpFieldBlock--js," +
-                    formClass +
-                    " .countdownFld--js"
+                ".otpFieldBlock--js," +
+                formClass +
+                " .countdownFld--js"
             ).removeClass("d-none");
             startOtpInterval(parent);
         }
@@ -550,149 +550,149 @@ function submitSiteSearch(frm, page) {
 }
 
 /*function getSlickGallerySettings(
-	imagesForNav,
-	layoutDirection,
-	slidesToShow = 4,
-	slidesToScroll = 1
+    imagesForNav,
+    layoutDirection,
+    slidesToShow = 4,
+    slidesToScroll = 1
 ) {
-	slidesToShow =
-		typeof slidesToShow != "undefined" ? parseInt(slidesToShow) : 4;
-	slidesToScroll =
-		typeof slidesToScroll != "undefined" ? parseInt(slidesToScroll) : 1;
-	layoutDirection =
-		typeof layoutDirection != "undefined" ? layoutDirection : "ltr";
-	if (imagesForNav) {
-		var sliderSettings = {
-			slidesToShow: slidesToShow,
-			slidesToScroll: slidesToScroll,
-			asNavFor: ".slider-for",
-			dots: false,
-			centerMode: false,
-			focusOnSelect: true,
-			autoplay: true,
-			arrows: true,
-			responsive: [
-				{
-					breakpoint: 1499,
-					settings: {
-						slidesToShow: 4,
-					},
-				},
-				{
-					breakpoint: 1199,
-					settings: {
-						slidesToShow: 4,
+    slidesToShow =
+        typeof slidesToShow != "undefined" ? parseInt(slidesToShow) : 4;
+    slidesToScroll =
+        typeof slidesToScroll != "undefined" ? parseInt(slidesToScroll) : 1;
+    layoutDirection =
+        typeof layoutDirection != "undefined" ? layoutDirection : "ltr";
+    if (imagesForNav) {
+        var sliderSettings = {
+            slidesToShow: slidesToShow,
+            slidesToScroll: slidesToScroll,
+            asNavFor: ".slider-for",
+            dots: false,
+            centerMode: false,
+            focusOnSelect: true,
+            autoplay: true,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1499,
+                    settings: {
+                        slidesToShow: 4,
+                    },
+                },
+                {
+                    breakpoint: 1199,
+                    settings: {
+                        slidesToShow: 4,
 
-					},
-				},
-				{
-					breakpoint: 767,
-					settings: {
-						slidesToShow: 2,
+                    },
+                },
+                {
+                    breakpoint: 767,
+                    settings: {
+                        slidesToShow: 2,
 
-					},
-				},
-			],
-		};
-		if ($(window).width() < 1025 && layoutDirection == "rtl") {
-			sliderSettings["rtl"] = true;
-		}
-	} else {
-		var sliderSettings = {
-			slidesToShow: 1,
-			slidesToScroll: 1,
-			arrows: false,
-			fade: true,
-			autoplay: true,
-		};
-		if (layoutDirection == "rtl") {
-			sliderSettings["rtl"] = true;
-		}
-	}
-	return sliderSettings;
+                    },
+                },
+            ],
+        };
+        if ($(window).width() < 1025 && layoutDirection == "rtl") {
+            sliderSettings["rtl"] = true;
+        }
+    } else {
+        var sliderSettings = {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: false,
+            fade: true,
+            autoplay: true,
+        };
+        if (layoutDirection == "rtl") {
+            sliderSettings["rtl"] = true;
+        }
+    }
+    return sliderSettings;
 }
 var screenResolutionForSlider = {
-	1199: 4,
-	1023: 3,
-	767: 2,
-	480: 2,
-	375: 1,
+    1199: 4,
+    1023: 3,
+    767: 2,
+    480: 2,
+    375: 1,
 };
 
 function getSlickSliderSettings(
-	slidesToShow,
-	slidesToScroll,
-	layoutDirection,
-	autoInfinitePlay,
-	slidesToShowForDiffResolution,
-	adaptiveHeight
+    slidesToShow,
+    slidesToScroll,
+    layoutDirection,
+    autoInfinitePlay,
+    slidesToShowForDiffResolution,
+    adaptiveHeight
 ) {
-	slidesToShow =
-		typeof slidesToShow != "undefined" ? parseInt(slidesToShow) : 4;
-	slidesToScroll =
-		typeof slidesToScroll != "undefined" ? parseInt(slidesToScroll) : 1;
-	layoutDirection =
-		typeof layoutDirection != "undefined" ? layoutDirection : "ltr";
-	autoInfinitePlay =
-		typeof autoInfinitePlay != "undefined" ? autoInfinitePlay : true;
-	adaptiveHeight = typeof adaptiveHeight != "undefined" ? adaptiveHeight : true;
-	if (typeof slidesToShowForDiffResolution != "undefined") {
-		slidesToShowForDiffResolution = $.extend(
-			screenResolutionForSlider,
-			slidesToShowForDiffResolution
-		);
-	} else {
-		slidesToShowForDiffResolution = screenResolutionForSlider;
-	}
-	var sliderSettings = {
-		dots: false,
-		slidesToShow: slidesToShow,
-		slidesToScroll: slidesToScroll,
-		infinite: autoInfinitePlay,
-		autoplay: autoInfinitePlay,
-		adaptiveHeight: adaptiveHeight,
-		arrows: true,
-		responsive: [
-			{
-				breakpoint: 1199,
-				settings: {
-					slidesToShow: slidesToShowForDiffResolution[1199],
-				},
-			},
-			{
-				breakpoint: 1023,
-				settings: {
-					slidesToShow: slidesToShowForDiffResolution[1023],
-				},
-			},
-			{
-				breakpoint: 767,
-				settings: {
-					slidesToShow: slidesToShowForDiffResolution[767],
-				},
-			},
-			{
-				breakpoint: 480,
-				settings: {
-					slidesToShow: slidesToShowForDiffResolution[480],
-					arrows: false,
-					dots: true,
-				},
-			},
-			{
-				breakpoint: 375,
-				settings: {
-					slidesToShow: slidesToShowForDiffResolution[375],
-					arrows: false,
-					dots: true,
-				},
-			},
-		],
-	};
-	if (layoutDirection == "rtl") {
-		sliderSettings["rtl"] = true;
-	}
-	return sliderSettings;
+    slidesToShow =
+        typeof slidesToShow != "undefined" ? parseInt(slidesToShow) : 4;
+    slidesToScroll =
+        typeof slidesToScroll != "undefined" ? parseInt(slidesToScroll) : 1;
+    layoutDirection =
+        typeof layoutDirection != "undefined" ? layoutDirection : "ltr";
+    autoInfinitePlay =
+        typeof autoInfinitePlay != "undefined" ? autoInfinitePlay : true;
+    adaptiveHeight = typeof adaptiveHeight != "undefined" ? adaptiveHeight : true;
+    if (typeof slidesToShowForDiffResolution != "undefined") {
+        slidesToShowForDiffResolution = $.extend(
+            screenResolutionForSlider,
+            slidesToShowForDiffResolution
+        );
+    } else {
+        slidesToShowForDiffResolution = screenResolutionForSlider;
+    }
+    var sliderSettings = {
+        dots: false,
+        slidesToShow: slidesToShow,
+        slidesToScroll: slidesToScroll,
+        infinite: autoInfinitePlay,
+        autoplay: autoInfinitePlay,
+        adaptiveHeight: adaptiveHeight,
+        arrows: true,
+        responsive: [
+            {
+                breakpoint: 1199,
+                settings: {
+                    slidesToShow: slidesToShowForDiffResolution[1199],
+                },
+            },
+            {
+                breakpoint: 1023,
+                settings: {
+                    slidesToShow: slidesToShowForDiffResolution[1023],
+                },
+            },
+            {
+                breakpoint: 767,
+                settings: {
+                    slidesToShow: slidesToShowForDiffResolution[767],
+                },
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: slidesToShowForDiffResolution[480],
+                    arrows: false,
+                    dots: true,
+                },
+            },
+            {
+                breakpoint: 375,
+                settings: {
+                    slidesToShow: slidesToShowForDiffResolution[375],
+                    arrows: false,
+                    dots: true,
+                },
+            },
+        ],
+    };
+    if (layoutDirection == "rtl") {
+        sliderSettings["rtl"] = true;
+    }
+    return sliderSettings;
 }*/
 
 function codeLatLng(lat, lng, callback) {
@@ -749,6 +749,12 @@ function codeLatLng(lat, lng, callback) {
                             var postal_code =
                                 results[0].address_components[i].long_name;
                         }
+                         if (results[0].address_components[i].types[0] == "political") {
+                            var address_line_1 = results[0].address_components[i].long_name;
+                        }
+                        if (results[0].address_components[i].types[0] == "locality") {
+                            var address_line_2 = results[0].address_components[i].long_name;
+                        }
                     }
                     var data = {
                         country: country,
@@ -759,6 +765,8 @@ function codeLatLng(lat, lng, callback) {
                         lat: lat,
                         lng: lng,
                         postal_code: postal_code,
+                        address_line_1: address_line_1,
+                        address_line_2: address_line_2
                     };
                     callback(data);
                 } else {
@@ -841,7 +849,7 @@ sendResetPasswordLink = function (user) {
 };
 (function ($) {
     var screenHeight = $(window).height() - 100;
-    window.onresize = function () {};
+    window.onresize = function () { };
     $.extend(fcom, {
         processingCounter: 0,
         processingClass: "processingJs",
@@ -905,10 +913,10 @@ sendResetPasswordLink = function (user) {
                 langLbl.processing,
                 -1,
                 fcom.processingClass +
-                    " " +
-                    fcom.processingClass +
-                    "-" +
-                    fcom.processingCounter
+                " " +
+                fcom.processingClass +
+                "-" +
+                fcom.processingCounter
             );
         },
         closeProcessing: function (counter) {
@@ -957,8 +965,8 @@ sendResetPasswordLink = function (user) {
                 $("#facebox .content").css(
                     "max-height",
                     parseInt(facebocxHeight) -
-                        parseInt(facebocxHeight) / 4 +
-                        "px"
+                    parseInt(facebocxHeight) / 4 +
+                    "px"
                 );
             }, 700);
             $("#facebox .content").css("overflow-y", "auto");
@@ -1268,17 +1276,17 @@ $(function () {
                 $(formClass + ".loginWithOtp--js").val(1);
                 $(
                     formClass +
-                        " .countdownFld--js, " +
-                        formClass +
-                        " .resendOtp-js"
+                    " .countdownFld--js, " +
+                    formClass +
+                    " .resendOtp-js"
                 )
                     .parent()
                     .show();
                 $(
                     formClass +
-                        ".otpFieldBlock--js," +
-                        formClass +
-                        " .countdownFld--js"
+                    ".otpFieldBlock--js," +
+                    formClass +
+                    " .countdownFld--js"
                 ).show();
                 startOtpInterval(formClass);
             }
@@ -1387,10 +1395,10 @@ $(function () {
                     $.each(values, function (selector, value) {
                         $(
                             "input.langField_" +
-                                langId +
-                                "[name='" +
-                                selector +
-                                "']"
+                            langId +
+                            "[name='" +
+                            selector +
+                            "']"
                         ).val(value);
                     });
                 });
@@ -1468,7 +1476,7 @@ $(function () {
                     $("#cookieInfoBox").hide("slow");
                     $("#cookieInfoBox").remove();
                     /*  $.cookie('ykStatisticalCookies', data.statistical_cookies, { expires: 10, path: siteConstants.rooturl });
-							   $.cookie('ykPersonaliseCookies', data.personalise_cookies, { expires: 10, path: siteConstants.rooturl }); */
+                               $.cookie('ykPersonaliseCookies', data.personalise_cookies, { expires: 10, path: siteConstants.rooturl }); */
                     $.facebox.close();
                 }
             }
@@ -1729,7 +1737,7 @@ function stylePhoneNumberFld(
     var inputList = document.querySelectorAll(element);
     var country =
         "" == langLbl.defaultCountryCode ||
-        "undefined" == typeof langLbl.defaultCountryCode
+            "undefined" == typeof langLbl.defaultCountryCode
             ? "in"
             : langLbl.defaultCountryCode;
     inputList.forEach(function (input) {
@@ -1738,11 +1746,12 @@ function stylePhoneNumberFld(
             $(input, form).removeAttr("style");
             var clone = input.cloneNode(true);
             $(".iti").replaceWith(clone);
+            $(".iti").css('display', 'block');
         } else {
+            $(".iti").css('display', 'block');
             if ($(input, form).hasClass("hasFlag-js")) {
                 return;
             }
-
             $(input, form).addClass("hasFlag-js");
             var hasOnlyFlag = $(element, form).hasClass("onlyFlag--js");
             var elementName = $(input, form).attr("name") + "_dcode";
@@ -1799,6 +1808,30 @@ function stylePhoneNumberFld(
                 $(input, form).val(phoneNumber);
             }
 
+            var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+            if (paddingLeftValue > 94) {
+                var codeLength = $('.iti__selected-dial-code').text().length;
+                var paddingVal = 74;
+                if (codeLength > 3) {
+                    paddingVal = 94;
+                } else if (codeLength > 2) {
+                    paddingVal = 87;
+                }
+                $(input, form).css('padding-left', paddingVal);
+            }
+
+            var paddingRightValue = parseInt($(input, form).css('padding-right'));
+            if (paddingRightValue > 94) {
+                var codeLength = $('.iti__selected-dial-code').text().length;
+                var paddingVal = 72;
+                if (codeLength > 3) {
+                    paddingVal = 94;
+                } else if (codeLength > 2) {
+                    paddingVal = 87;
+                }
+                $(input, form).css('padding-right', paddingVal);
+            }
+
             input.addEventListener("countrychange", function () {
                 if (
                     typeof iti.getSelectedCountryData().dialCode !== "undefined"
@@ -1813,8 +1846,8 @@ function stylePhoneNumberFld(
                         ) {
                             fcom.displaySuccessMessage(
                                 $(input, form).attr("name") +
-                                    " " +
-                                    langLbl.dialCodeFieldNotFound,
+                                " " +
+                                langLbl.dialCodeFieldNotFound,
                                 "alert-danger"
                             );
                             return;
@@ -2048,14 +2081,14 @@ var imagesPreview = function (input, placeToInsertImagePreview) {
                 $(
                     $.parseHTML(
                         '<img class="imgToUpload--js" title="' +
-                            selectedFile.name +
-                            '">'
+                        selectedFile.name +
+                        '">'
                     )
                 )
                     .attr("src", event.target.result)
                     .appendTo(
                         placeToInsertImagePreview +
-                            " ul li:last-child .uploaded-file__thumb"
+                        " ul li:last-child .uploaded-file__thumb"
                     );
             };
             reader.readAsDataURL(input.files[i]);
@@ -2148,7 +2181,7 @@ copyText = function (obj, applyToolTipInfo = true) {
     } else {
         var title = $(obj).attr("data-url");
     }
-    
+
     if (!navigator.clipboard) {
         console.warn("clipboard API only works on localhost and https");
         // Clipboard API  only works on localhost anf https as per doc
@@ -2229,14 +2262,14 @@ $(document).ajaxComplete(function () {
 expected response
 {
   "results": [
-	{
-	  "id": 1,
-	  "text": "Option 1"
-	},
-	{
-	  "id": 2,
-	  "text": "Option 2"
-	}
+    {
+      "id": 1,
+      "text": "Option 1"
+    },
+    {
+      "id": 2,
+      "text": "Option 2"
+    }
   ],
   "pageCount" : 3 
 }

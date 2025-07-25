@@ -21,8 +21,29 @@ class OrdersController extends ListingBaseController
         $srch->joinOrderBuyerUser();
         $srch->addMultipleFields(
             array(
-                'order_number', 'order_id', 'order_user_id', 'order_date_added', 'order_payment_status', 'order_tax_charged', 'order_site_commission',
-                'order_reward_point_value', 'order_volume_discount_total', 'buyer.user_name as buyer_user_name', 'buyer_cred.credential_email as buyer_email', 'buyer.user_phone_dcode as buyer_phone_dcode', 'buyer.user_phone as buyer_phone', 'order_net_amount', 'order_shippingapi_name', 'order_pmethod_id', 'ifnull(plugin_name,plugin_identifier)as plugin_name', 'order_discount_total', 'plugin_code', 'order_is_wallet_selected', 'order_reward_point_used', 'order_deleted', 'order_rounding_off'
+                'order_number',
+                'order_id',
+                'order_user_id',
+                'order_date_added',
+                'order_payment_status',
+                'order_tax_charged',
+                'order_site_commission',
+                'order_reward_point_value',
+                'order_volume_discount_total',
+                'buyer.user_name as buyer_user_name',
+                'buyer_cred.credential_email as buyer_email',
+                'buyer.user_phone_dcode as buyer_phone_dcode',
+                'buyer.user_phone as buyer_phone',
+                'order_net_amount',
+                'order_shippingapi_name',
+                'order_pmethod_id',
+                'ifnull(plugin_name,plugin_identifier)as plugin_name',
+                'order_discount_total',
+                'plugin_code',
+                'order_is_wallet_selected',
+                'order_reward_point_used',
+                'order_deleted',
+                'order_rounding_off'
             )
         );
         $srch->addCondition('order_id', '=', $orderId);
@@ -61,12 +82,59 @@ class OrdersController extends ListingBaseController
 
         $opSrch->addMultipleFields(
             array(
-                'op_id', 'op_status_id', 'op_selprod_id', 'op_selprod_user_id', 'op_invoice_number', 'op_selprod_title', 'op_product_name',
-                'op_qty', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model',
-                'op_shop_name', 'op_shop_owner_name', 'op_shop_owner_email', 'op_shop_owner_phone', 'op_unit_price',
-                'totCombinedOrders as totOrders', 'op_shipping_duration_name', 'op_shipping_durations',  'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'op_other_charges', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'ts.state_code', 'tc.country_code', 'op_rounding_off',
-                'op_shop_owner_phone_dcode', 'op_selprod_price', 'op_special_price', 'opshipping_by_seller_user_id', 'selprod_product_id', 'orderstatus_color_class', 'op_product_type', 'order_payment_status', 'plugin_code', 'opshipping_fulfillment_type', 'orderstatus_id', 'IFNULL(optosu.optsu_user_id, 0) as optsu_user_id', 'op_product_length',
-                'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'op_commission_charged', 'op_commission_percentage', 'op_refund_commission', 'op_tax_after_discount', 'op_comments', 'osp.os_id', 'ops_booked_slots'
+                'op_id',
+                'op_status_id',
+                'op_selprod_id',
+                'op_selprod_user_id',
+                'op_invoice_number',
+                'op_selprod_title',
+                'op_product_name',
+                'op_qty',
+                'op_brand_name',
+                'op_selprod_options',
+                'op_selprod_sku',
+                'op_product_model',
+                'op_shop_name',
+                'op_shop_owner_name',
+                'op_shop_owner_email',
+                'op_shop_owner_phone',
+                'op_unit_price',
+                'totCombinedOrders as totOrders',
+                'op_shipping_duration_name',
+                'op_shipping_durations',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'op_other_charges',
+                'op_product_tax_options',
+                'ops.*',
+                'opship.*',
+                'opr_response',
+                'addr.*',
+                'ts.state_code',
+                'tc.country_code',
+                'op_rounding_off',
+                'op_shop_owner_phone_dcode',
+                'op_selprod_price',
+                'op_special_price',
+                'opshipping_by_seller_user_id',
+                'selprod_product_id',
+                'orderstatus_color_class',
+                'op_product_type',
+                'order_payment_status',
+                'plugin_code',
+                'opshipping_fulfillment_type',
+                'orderstatus_id',
+                'IFNULL(optosu.optsu_user_id, 0) as optsu_user_id',
+                'op_product_length',
+                'op_product_width',
+                'op_product_height',
+                'op_product_dimension_unit',
+                'op_commission_charged',
+                'op_commission_percentage',
+                'op_refund_commission',
+                'op_tax_after_discount',
+                'op_comments',
+                'osp.os_id',
+                'ops_booked_slots'
             )
         );
         $opSrch->addOrder('op_selprod_user_id');
@@ -242,9 +310,68 @@ class OrdersController extends ListingBaseController
     public function orderCommentsForm($orderId = 0)
     {
         $opRow = $this->getCommentDataSrchObj([
-            'ops.*', 'order_number', 'order_id', 'order_payment_status', 'order_pmethod_id', 'order_tax_charged', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'pm.plugin_code', 'IFNULL(pm_l.plugin_name, IFNULL(pm.plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_qty', 'op_commission_percentage', 'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone',
-            'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_product_type',
-            'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_refund_qty', 'op_refund_amount', 'op_refund_commission', 'op_other_charges', 'optosu.optsu_user_id', 'op_tax_collected_by_seller', 'order_is_wallet_selected', 'order_reward_point_used', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'op_rounding_off', 'orderstatus_id', 'ops_plugin.plugin_code as opshipping_plugin_code', 'op_product_length', 'op_product_width', 'op_product_height', 'op_product_dimension_unit', 'opshipping_by_seller_user_id'
+            'ops.*',
+            'order_number',
+            'order_id',
+            'order_payment_status',
+            'order_pmethod_id',
+            'order_tax_charged',
+            'order_date_added',
+            'op_id',
+            'op_qty',
+            'op_unit_price',
+            'op_selprod_user_id',
+            'op_invoice_number',
+            'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+            'ou.user_name as buyer_user_name',
+            'ouc.credential_username as buyer_username',
+            'pm.plugin_code',
+            'IFNULL(pm_l.plugin_name, IFNULL(pm.plugin_identifier, "Wallet")) as plugin_name',
+            'op_commission_charged',
+            'op_qty',
+            'op_commission_percentage',
+            'ou.user_name as buyer_name',
+            'ouc.credential_username as buyer_username',
+            'ouc.credential_email as buyer_email',
+            'ou.user_phone_dcode as buyer_phone_dcode',
+            'ou.user_phone as buyer_phone',
+            'op.op_shop_owner_name',
+            'op.op_shop_owner_username',
+            'op_l.op_shop_name',
+            'op.op_shop_owner_email',
+            'op.op_shop_owner_phone_dcode',
+            'op.op_shop_owner_phone',
+            'op_selprod_title',
+            'op_product_name',
+            'op_brand_name',
+            'op_selprod_options',
+            'op_selprod_sku',
+            'op_product_model',
+            'op_product_type',
+            'op_shipping_duration_name',
+            'op_shipping_durations',
+            'op_status_id',
+            'op_refund_qty',
+            'op_refund_amount',
+            'op_refund_commission',
+            'op_other_charges',
+            'optosu.optsu_user_id',
+            'op_tax_collected_by_seller',
+            'order_is_wallet_selected',
+            'order_reward_point_used',
+            'op_product_tax_options',
+            'ops.*',
+            'opship.*',
+            'opr_response',
+            'addr.*',
+            'op_rounding_off',
+            'orderstatus_id',
+            'ops_plugin.plugin_code as opshipping_plugin_code',
+            'op_product_length',
+            'op_product_width',
+            'op_product_height',
+            'op_product_dimension_unit',
+            'opshipping_by_seller_user_id'
         ]);
         if ($opRow == false) {
             LibHelper::exitWithError($this->str_invalid_request, true);
@@ -433,8 +560,50 @@ class OrdersController extends ListingBaseController
         $srch->addCondition('op_id', '=', $opId);
         $srch->addMultipleFields(
             array(
-                'order_id', 'order_number', 'order_pmethod_id', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_order_id',
-                'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_commission_percentage',   'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone', 'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_other_charges', 'op_rounding_off', 'optsu_user_id', 'op_product_weight', 'credential_email', 'plugin_code', 'opshipping_fulfillment_type'
+                'order_id',
+                'order_number',
+                'order_pmethod_id',
+                'order_date_added',
+                'op_id',
+                'op_qty',
+                'op_unit_price',
+                'op_selprod_user_id',
+                'opshipping_by_seller_user_id',
+                'op_order_id',
+                'op_invoice_number',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'ou.user_name as buyer_user_name',
+                'ouc.credential_username as buyer_username',
+                'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name',
+                'op_commission_charged',
+                'op_commission_percentage',
+                'ou.user_name as buyer_name',
+                'ouc.credential_username as buyer_username',
+                'ouc.credential_email as buyer_email',
+                'ou.user_phone_dcode as buyer_phone_dcode',
+                'ou.user_phone as buyer_phone',
+                'op.op_shop_owner_name',
+                'op.op_shop_owner_username',
+                'op_l.op_shop_name',
+                'op.op_shop_owner_email',
+                'op.op_shop_owner_phone_dcode',
+                'op.op_shop_owner_phone',
+                'op_selprod_title',
+                'op_product_name',
+                'op_brand_name',
+                'op_selprod_options',
+                'op_selprod_sku',
+                'op_product_model',
+                'op_shipping_duration_name',
+                'op_shipping_durations',
+                'op_status_id',
+                'op_other_charges',
+                'op_rounding_off',
+                'optsu_user_id',
+                'op_product_weight',
+                'credential_email',
+                'plugin_code',
+                'opshipping_fulfillment_type'
             )
         );
         $srch->doNotCalculateRecords();
@@ -453,16 +622,17 @@ class OrdersController extends ListingBaseController
         $shippingUserRow = FatApp::getDb()->fetch($rs);
         if ($shippingUserRow && (false == OrderProduct::canChangeDeliveryUser($orderDetail["op_status_id"]) || $shippingUserRow['optsu_user_id'] == $post['optsu_user_id'])) {
             $err = Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SHIPPING_COMPANY_USER', $this->siteLangId);
-            if($shippingUserRow['optsu_user_id'] == $post['optsu_user_id']) {
+            if ($shippingUserRow['optsu_user_id'] == $post['optsu_user_id']) {
                 $err = Labels::getLabel('ERR_ALREADY_ASSIGNED_TO_SAME_SHIPPING_COMPANY_USER', $this->siteLangId);
             }
             LibHelper::exitWithError($err, true);
         }
 
         $shipUserConf = User::getShippingConf($post['optsu_user_id']);
-        if(!$shipUserConf || (isset($shipUserConf['suc_online']) && !$shipUserConf['suc_online'])) {
+        if ($orderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY && (!$shipUserConf || (isset($shipUserConf['suc_online']) && !$shipUserConf['suc_online']))) {
             LibHelper::exitWithError(Labels::getLabel('ERR_SHIPPING_COMPANY_USER_IS_NOT_ONLINE', $this->siteLangId), true);
         }
+
         $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
         $shipBySellerID = ($shippedBySeller ? $orderDetail['opshipping_by_seller_user_id'] : 0);
 
@@ -536,8 +706,50 @@ class OrdersController extends ListingBaseController
         $srch->addCondition('op_id', '=', $opId);
         $srch->addMultipleFields(
             array(
-                'order_id', 'order_pmethod_id', 'order_date_added', 'op_id', 'op_qty', 'op_unit_price', 'op_selprod_user_id', 'opshipping_by_seller_user_id', 'op_order_id', 'op_shop_id',
-                'op_invoice_number', 'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'ou.user_name as buyer_user_name', 'ouc.credential_username as buyer_username', 'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name', 'op_commission_charged', 'op_commission_percentage',   'ou.user_name as buyer_name', 'ouc.credential_username as buyer_username', 'ouc.credential_email as buyer_email', 'ou.user_phone_dcode as buyer_phone_dcode', 'ou.user_phone as buyer_phone', 'op.op_shop_owner_name', 'op.op_shop_owner_username', 'op_l.op_shop_name', 'op.op_shop_owner_email', 'op.op_shop_owner_phone_dcode', 'op.op_shop_owner_phone', 'op_selprod_title', 'op_product_name', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model', 'op_shipping_duration_name', 'op_shipping_durations', 'op_status_id', 'op_other_charges', 'op_rounding_off', 'optsu_user_id', 'op_product_weight', 'credential_email', 'plugin_code', 'opshipping_fulfillment_type'
+                'order_id',
+                'order_pmethod_id',
+                'order_date_added',
+                'op_id',
+                'op_qty',
+                'op_unit_price',
+                'op_selprod_user_id',
+                'opshipping_by_seller_user_id',
+                'op_order_id',
+                'op_shop_id',
+                'op_invoice_number',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'ou.user_name as buyer_user_name',
+                'ouc.credential_username as buyer_username',
+                'IFNULL(plugin_name, IFNULL(plugin_identifier, "Wallet")) as plugin_name',
+                'op_commission_charged',
+                'op_commission_percentage',
+                'ou.user_name as buyer_name',
+                'ouc.credential_username as buyer_username',
+                'ouc.credential_email as buyer_email',
+                'ou.user_phone_dcode as buyer_phone_dcode',
+                'ou.user_phone as buyer_phone',
+                'op.op_shop_owner_name',
+                'op.op_shop_owner_username',
+                'op_l.op_shop_name',
+                'op.op_shop_owner_email',
+                'op.op_shop_owner_phone_dcode',
+                'op.op_shop_owner_phone',
+                'op_selprod_title',
+                'op_product_name',
+                'op_brand_name',
+                'op_selprod_options',
+                'op_selprod_sku',
+                'op_product_model',
+                'op_shipping_duration_name',
+                'op_shipping_durations',
+                'op_status_id',
+                'op_other_charges',
+                'op_rounding_off',
+                'optsu_user_id',
+                'op_product_weight',
+                'credential_email',
+                'plugin_code',
+                'opshipping_fulfillment_type'
             )
         );
         $srch->doNotCalculateRecords();
@@ -562,7 +774,7 @@ class OrdersController extends ListingBaseController
             LibHelper::exitWithError($db->getError(), true);
         }
 
-       /*  $orderObj = new Orders($orderDetail['order_id']);
+        /*  $orderObj = new Orders($orderDetail['order_id']);
         $addresses = $orderObj->getOrderAddresses($orderDetail['order_id']);
         $orderDetail['billingAddress'] = $addresses[Orders::BILLING_ADDRESS_TYPE];
         $orderDetail['shippingAddress'] = (!empty($addresses[Orders::SHIPPING_ADDRESS_TYPE])) ? $addresses[Orders::SHIPPING_ADDRESS_TYPE] : $addresses[Orders::BILLING_ADDRESS_TYPE];
@@ -1152,11 +1364,45 @@ class OrdersController extends ListingBaseController
 
         $opSrch->addMultipleFields(
             [
-                'order_id', 'order_number', 'order_date_added','op_product_type', 'op_id', 'op_selprod_user_id', 'op_invoice_number', 'op_selprod_title', 'op_product_name',
-                'op_qty', 'op_brand_name', 'op_selprod_options', 'op_selprod_sku', 'op_product_model',
-                'op_shop_name', 'op_shop_owner_name', 'op_shop_owner_email', 'op_shop_owner_phone', 'op_unit_price',
-                'totCombinedOrders as totOrders', 'op_shipping_duration_name', 'op_shipping_durations',  'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name', 'op_other_charges', 'op_product_tax_options', 'ops.*', 'opship.*', 'opr_response', 'addr.*', 'ts.state_code', 'tc.country_code', 'op_rounding_off',
-                'op_shop_owner_phone_dcode', 'op_selprod_price', 'op_special_price', 'opshipping_by_seller_user_id', 'op_is_batch', 'op_selprod_id', 'selprod_product_id'
+                'order_id',
+                'order_number',
+                'order_date_added',
+                'op_product_type',
+                'op_id',
+                'op_selprod_user_id',
+                'op_invoice_number',
+                'op_selprod_title',
+                'op_product_name',
+                'op_qty',
+                'op_brand_name',
+                'op_selprod_options',
+                'op_selprod_sku',
+                'op_product_model',
+                'op_shop_name',
+                'op_shop_owner_name',
+                'op_shop_owner_email',
+                'op_shop_owner_phone',
+                'op_unit_price',
+                'totCombinedOrders as totOrders',
+                'op_shipping_duration_name',
+                'op_shipping_durations',
+                'IFNULL(orderstatus_name, orderstatus_identifier) as orderstatus_name',
+                'op_other_charges',
+                'op_product_tax_options',
+                'ops.*',
+                'opship.*',
+                'opr_response',
+                'addr.*',
+                'ts.state_code',
+                'tc.country_code',
+                'op_rounding_off',
+                'op_shop_owner_phone_dcode',
+                'op_selprod_price',
+                'op_special_price',
+                'opshipping_by_seller_user_id',
+                'op_is_batch',
+                'op_selprod_id',
+                'selprod_product_id'
             ]
         );
         $opSrch->addOrder('op_selprod_user_id');

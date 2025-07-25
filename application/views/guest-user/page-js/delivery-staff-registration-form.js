@@ -49,6 +49,7 @@
                     $('.deliveryLocationMapJs').remove();
                     $('.registerationFormJs').html(t.html);
                     $('#logoOtp').addClass('d-none');
+                    $('.delivery-staff-registration-head').addClass('mb-0');
                     $(".countdownFld--js, .resendOtp-js").parent().removeClass("d-none");
                     $(".otpFieldBlock--js, .countdownFld--js").removeClass("d-none");
                     startOtpInterval();
@@ -79,6 +80,7 @@
             fcom.displaySuccessMessage(t.msg);
             $('.registerationFormJs').html(t.html);
             $('#logoOtp').addClass('d-none');
+            $('.delivery-staff-registration-head').addClass('mb-0');
             startOtpInterval();
         });
         return false;
@@ -89,6 +91,7 @@
         date.setFullYear(date.getFullYear() - 18);
         $('.fldDateJs').datepicker('option', {
             maxDate: date,
+            yearRange: '1950:' + (new Date).getFullYear(),
             onClose: function () {
                 $(this).closest('form').find('.phoneJs').focus();
             }

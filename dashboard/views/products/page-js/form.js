@@ -98,17 +98,6 @@ var advanceMedia = false; /* open via advance media*/
         return result;
     }
 
-    function getUnavailableDatesData() {
-        var result = {};
-
-        if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
-            result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
-                return flatpickrInstance.formatDate(date, "Y-m-d");
-            });
-        }
-
-        return result;
-    }
 
     addCategory = function () {
         fcom.displayProcessing();
@@ -140,7 +129,7 @@ var advanceMedia = false; /* open via advance media*/
         if (1 > product_id || '' == tag_id) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'removeProductTag'), 'product_id=' + product_id + '&tag_id=' + tag_id, function (t) { });
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'removeProductTag'), 'product_id=' + product_id + '&tag_id=' + tag_id, function () { });
         tagifyProducts();
     };
 
@@ -221,7 +210,7 @@ var advanceMedia = false; /* open via advance media*/
                     tslotDays.push(value[0]);
                 }
             });
-            $.each(tslotDays, function (index, day) {
+            $.each(tslotDays, function (_index, day) {
                 var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
                 var toTimes = slotData[`tslot_to_time[${day}]`] || [];
                 if (fromTimes.length === 0 || fromTimes.every(v => v === '')) {
@@ -331,7 +320,7 @@ var advanceMedia = false; /* open via advance media*/
         return validate;
     };
 
-    setupUrl = function (frm, callback = '') {
+    setupUrl = function (frm, _callback = '') {
         if (!$(frm).validate()) { return; }
         $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
         var data = fcom.frmData(frm);
@@ -378,8 +367,13 @@ var advanceMedia = false; /* open via advance media*/
         var langId = $("#addProductfrm [name='lang_id']").val();
 
         fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
-            $('#customFieldsFormJs').html(res);
-        }, { fOutMode: 'html' });
+            if (res.hasCustomFields) {
+                $('#customFields').show();
+                $('#customFieldsFormJs').html(res.html);
+            } else {
+                $('#customFields').hide();
+            }
+        }, { fOutMode: 'json' });
     };
 
     editProdSpec = function (el) {
@@ -423,7 +417,7 @@ var advanceMedia = false; /* open via advance media*/
             }
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteProdSpec'), { prodSpecId, prodSpecLangId }, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteProdSpec'), { prodSpecId, prodSpecLangId }, function () {
             prodSpecifications();
         });
     };
@@ -461,7 +455,7 @@ var advanceMedia = false; /* open via advance media*/
                     ${forAllOptionsLbl}
                     </option>`);
 
-                    $.each(optionValueData, function (index, opval) {
+                    $.each(optionValueData, function (_index, opval) {
                         optionIdEl.append(`<option value="${opval.id}">
                             ${opval.value}
                             </option>`);
@@ -500,7 +494,7 @@ var advanceMedia = false; /* open via advance media*/
         }, { fOutMode: 'json' });
     };
 
-    optionValuesChanges = function (e) {
+    optionValuesChanges = function () {
         upcType();
     }
 
@@ -520,7 +514,7 @@ var advanceMedia = false; /* open via advance media*/
             langId: getCurrentFrmLangId()
         }, function (t) {
             var ans = JSON.parse(t);
-            $(ans['results']).each(function (id, val) {
+            $(ans['results']).each(function (_id, val) {
                 list.push({
                     "id": val.id,
                     "value": val.text,
@@ -599,7 +593,7 @@ var advanceMedia = false; /* open via advance media*/
 
                     productOptions[optionData.id] = { option_id: optionData.id, option_name: optionData.text, optionValues: {} };
 
-                    $.each(optionValueData, function (index, opval) {
+                    $.each(optionValueData, function (_index, opval) {
                         productOptions[optionData.id]['optionValues'][opval.id] = opval.value;
                     });
                 });
@@ -655,9 +649,8 @@ var advanceMedia = false; /* open via advance media*/
 
     mediaUpload = function (formData) {
         var frmName = formData.get("frmName");
-        var frm = document.forms[frmName];
         var other_data = $('form[name="' + frmName + '"]').serializeArray();
-        $.each(other_data, function (key, input) {
+        $.each(other_data, function (_key, input) {
             formData.append(input.name, input.value);
         });
 
@@ -689,7 +682,7 @@ var advanceMedia = false; /* open via advance media*/
                     productDefaultImages();
                 }
             },
-            error: function (xhr, ajaxOptions, thrownError) {
+            error: function (xhr, _ajaxOptions, thrownError) {
                 fcom.displayErrorMessage(
                     thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText
                 );
@@ -735,7 +728,7 @@ var advanceMedia = false; /* open via advance media*/
             data.append(this.name, $(this).val());
         });
 
-        frm.find('input[type=file]').each(function (i, v) {
+        frm.find('input[type=file]').each(function (_i, v) {
             data.append(v.name, v.files[0]);
         });
         fcom.displayProcessing();
@@ -753,7 +746,7 @@ var advanceMedia = false; /* open via advance media*/
                     return;
                 }
                 fcom.displaySuccessMessage(t.msg);
-                frm.find('input[type=file],input[type=text]').each(function (i, v) {
+                frm.find('input[type=file],input[type=text]').each(function (_i, v) {
                     $(v).val('');
                 });
                 digitalDownloadsForm(t.downloadType, function () {
@@ -762,7 +755,7 @@ var advanceMedia = false; /* open via advance media*/
                     getDigitalDownloads(t.downloadType, t.recordId, t.langId, t.optionComb);
                 })
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function () {
                 alert("Error Occurred.");
             }
         });
@@ -833,7 +826,7 @@ var advanceMedia = false; /* open via advance media*/
         }
         data += '&frow=' + fullRow;
 
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteDigitalFile'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteDigitalFile'), data, function () {
             $.ykmsg.close();
             let recordId = getCurrentFrmRecordId();
             let langId = $('#digitalFrmLangId').val() || 0;
@@ -847,7 +840,7 @@ var advanceMedia = false; /* open via advance media*/
         if (!agree) {
             return false;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteDigitalLink', [linkId, refId]), '', function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteDigitalLink', [linkId, refId]), '', function () {
             $.ykmsg.close();
             let recordId = getCurrentFrmRecordId();
             getDigitalDownloads(typeDigitalLink, recordId);
@@ -990,7 +983,7 @@ function optionDataCallback(ele) {
     let selectedSiblingOption = [];
     let hasSiblingWithImageOption = 0;
     ele.closest('.rowJs').siblings().find('.optionsJs')
-        .each(function (i) {
+        .each(function () {
             let data = $(this).select2('data');
             if (data.length) {
                 data = data[0];
@@ -1109,7 +1102,7 @@ $(document).ready(function () {
     $(".cartTypeJs").trigger('change');
 });
 
-$('.stock-nav > ul > li a').click(function (e) {
+$('.stock-nav > ul > li a').click(function () {
     $(this).closest('li').siblings().removeClass('is-active');
     $(this).closest('li').addClass('is-active');
 });

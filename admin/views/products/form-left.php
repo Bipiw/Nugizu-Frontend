@@ -98,7 +98,7 @@ $productType = $productData['product_type'] ?? $productType;
                             </li>
                         <?php } ?>
                         <?php if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) { ?>
-                            <li class="stock-nav-item">
+                            <li class="stock-nav-item customFldSectionJs">
                                 <a class="stock-nav-link" href="#customFields">
                                     <i class="stock-nav-icn">
                                         <svg class="svg" width="20" height="20">

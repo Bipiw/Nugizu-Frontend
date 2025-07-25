@@ -56,9 +56,7 @@ $(function () {
 });
 
 (function () {
-    var screenHeight = $(window).height() - 100;
-    window.onresize = function (event) {
-        var screenHeight = $(window).height() - 100;
+    window.onresize = function () {
     };
 
     $.extend(fcom, {
@@ -153,7 +151,7 @@ $(function () {
             $.ykmsg.error(msg);
         },
 
-        removeLoader: function (cls) {
+        removeLoader: function () {
             $(document.body).css({ cursor: "default" });
             $(".loaderJs").remove();
             $(".submitBtnJs").removeClass("loading");
@@ -320,8 +318,11 @@ $(function () {
                 $(input).removeAttr("style");
                 var clone = input.cloneNode(true);
                 $(".iti").replaceWith(clone);
+                $(".iti").css('display', 'block');
             } else {
+                $(".iti").css('display', 'block');
                 if ($(input).hasClass("hasFlag-js")) {
+                    $(input).removeAttr("style");
                     return;
                 }
                 $(input).addClass("hasFlag-js");
@@ -370,8 +371,30 @@ $(function () {
                         })
                         .insertAfter(input);
                 }
+                var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+                if (paddingLeftValue > 94) {
+                    var codeLength = $('.iti__selected-dial-code').text().length;
+                    var paddingVal = 74;
+                    if (codeLength > 3) {
+                        paddingVal = 94;
+                    } else if (codeLength > 2) {
+                        paddingVal = 87;
+                    }
+                    $(input, form).css('padding-left', paddingVal);
+                }
 
-                input.addEventListener("countrychange", function (e) {
+                var paddingRightValue = parseInt($(input, form).css('padding-right'));
+                if (paddingRightValue > 94) {
+                    var codeLength = $('.iti__selected-dial-code').text().length;
+                    var paddingVal = 72;
+                    if (codeLength > 3) {
+                        paddingVal = 94;
+                    } else if (codeLength > 2) {
+                        paddingVal = 87;
+                    }
+                    $(input, form).css('padding-right', paddingVal);
+                }
+                input.addEventListener("countrychange", function () {
                     if (typeof iti.getSelectedCountryData().dialCode !== "undefined") {
                         var dCode =
                             "+" +
@@ -476,7 +499,7 @@ $(function () {
 
         let textArea = $('textarea');
         if (textArea.length > 0) {
-            $.each(textArea, function (key, item) {
+            $.each(textArea, function (_key, item) {
                 let id = $(item).attr('id');
                 let editorEle = $('#idContentWordoEdit_' + id);
                 if ('undefined' != id && item.style.display == 'none' && 0 < editorEle.length) {
@@ -707,7 +730,7 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
     }
 }
 
-function geocodeAddress(geocoder, resultsMap, infowindow, address, setLatLngOnly = false, elementId = "map") {
+function geocodeAddress(geocoder, resultsMap, _infowindow, address, setLatLngOnly = false, elementId = "map") {
     geocoder.geocode(address, function (results, status) {
         if (status === google.maps.GeocoderStatus.OK) {
             resultsMap.setCenter(results[0].geometry.location);
@@ -996,6 +1019,15 @@ function codeLatLng(lat, lng, callback) {
                         if (results[0].address_components[i].types[0] == "postal_code") {
                             var postal_code = results[0].address_components[i].long_name;
                         }
+                        if (results[0].address_components[i].types[0] == "postal_code") {
+                            var postal_code = results[0].address_components[i].long_name;
+                        }
+                        if (results[0].address_components[i].types[0] == "political") {
+                            var address_line_1 = results[0].address_components[i].long_name;
+                        }
+                        if (results[0].address_components[i].types[0] == "locality") {
+                            var address_line_2 = results[0].address_components[i].long_name;
+                        }
                     }
                     var data = {
                         country: country,
@@ -1006,6 +1038,8 @@ function codeLatLng(lat, lng, callback) {
                         lat: lat,
                         lng: lng,
                         postal_code: postal_code,
+                        address_line_1: address_line_1,
+                        address_line_2: address_line_2
                     };
                     callback(data);
                 } else {
