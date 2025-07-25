@@ -371,7 +371,29 @@ $(function () {
                         })
                         .insertAfter(input);
                 }
+                var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+                if (paddingLeftValue > 94) {
+                    var codeLength = $('.iti__selected-dial-code').text().length;
+                    var paddingVal = 74;
+                    if (codeLength > 3) {
+                        paddingVal = 94;
+                    } else if (codeLength > 2) {
+                        paddingVal = 87;
+                    }
+                    $(input, form).css('padding-left', paddingVal);
+                }
 
+                var paddingRightValue = parseInt($(input, form).css('padding-right'));
+                if (paddingRightValue > 94) {
+                    var codeLength = $('.iti__selected-dial-code').text().length;
+                    var paddingVal = 74;
+                    if (codeLength > 3) {
+                        paddingVal = 94;
+                    } else if (codeLength > 2) {
+                        paddingVal = 87;
+                    }
+                    $(input, form).css('padding-right', paddingVal);
+                }
                 input.addEventListener("countrychange", function () {
                     if (typeof iti.getSelectedCountryData().dialCode !== "undefined") {
                         var dCode =
@@ -386,7 +408,6 @@ $(function () {
                         $('input[name="' + elementName + '"]').val(dCode);
                     }
                 });
-                $(input).removeAttr("style");
             }
         });
     };

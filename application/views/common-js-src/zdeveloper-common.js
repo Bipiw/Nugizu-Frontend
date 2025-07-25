@@ -1742,7 +1742,6 @@ function stylePhoneNumberFld(
         } else {
             $(".iti").css('display', 'block');
             if ($(input, form).hasClass("hasFlag-js")) {
-                $(input, form).removeAttr("style");
                 return;
             }
             $(input, form).addClass("hasFlag-js");
@@ -1801,6 +1800,30 @@ function stylePhoneNumberFld(
                 $(input, form).val(phoneNumber);
             }
 
+            var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+            if (paddingLeftValue > 94) {
+                var codeLength = $('.iti__selected-dial-code').text().length;
+                var paddingVal = 74;
+                if (codeLength > 3) {
+                    paddingVal = 94;
+                } else if (codeLength > 2) {
+                    paddingVal = 87;
+                }
+                $(input, form).css('padding-left', paddingVal);
+            }
+
+            var paddingRightValue = parseInt($(input, form).css('padding-right'));
+            if (paddingRightValue > 94) {
+                var codeLength = $('.iti__selected-dial-code').text().length;
+                var paddingVal = 74;
+                if (codeLength > 3) {
+                    paddingVal = 94;
+                } else if (codeLength > 2) {
+                    paddingVal = 87;
+                }
+                $(input, form).css('padding-right', paddingVal);
+            }
+
             input.addEventListener("countrychange", function () {
                 if (
                     typeof iti.getSelectedCountryData().dialCode !== "undefined"
@@ -1849,8 +1872,6 @@ function stylePhoneNumberFld(
                     input.value = "+" + input.value;
                 }
             });
-
-            $(input, form).removeAttr("style");
         }
     });
 }
