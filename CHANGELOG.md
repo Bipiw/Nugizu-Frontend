@@ -400,3 +400,4 @@
     - Bug-093784 - Delivery Zip code field is not clickable on admin end.
     - Bug-095187 - Pagination not workingin shipping user profile on admin end.
     - Bug-095208 - PHP Error Displayed on Feedback Review Setup Form (Buyer Panel)
+    - Bug-095206 - PHP Error Displayed on Return Request Detail Page (Seller/Buyer Panel)

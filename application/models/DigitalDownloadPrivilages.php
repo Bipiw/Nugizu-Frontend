@@ -280,7 +280,7 @@ class DigitalDownloadPrivilages extends FatModel
                     return false;
                 }
                 
-                if (applicationConstants::NO == $this->product['product_attachements_with_inventory']
+                if (isset($this->product['product_attachements_with_inventory']) && isset($this->product['product_seller_id']) && applicationConstants::NO == $this->product['product_attachements_with_inventory']
                     && $this->product['product_seller_id'] !== $sellerUserId
                     && applicationConstants::NO == $isPreview
                 ) {
