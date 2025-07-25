@@ -1,11 +1,12 @@
 .quantity {
-  background-color: #fff;
+  // background-color: #fff;
   border: $border;
   height: 38px;
   display: flex;
   align-items: center;
   max-width: 130px;
   border-radius: $radius3;
+  @include bg-white;
 
   span {
     display: flex;

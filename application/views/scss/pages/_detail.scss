@@ -546,7 +546,8 @@ $sharing-height: 50px;
   align-items: center;
 
   .owner_logo {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border-radius: 50%;
     overflow: hidden;
     width: 70px;

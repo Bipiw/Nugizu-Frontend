@@ -78,7 +78,8 @@
     }
 
     .seller-logo {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         border-radius: 50%;
         overflow: hidden;
         width: 150px;

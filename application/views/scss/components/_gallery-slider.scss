@@ -59,7 +59,8 @@
     }
 
     .btn-show-all {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         color: $txt-black;
         border: none;
         box-shadow: $shadow2;

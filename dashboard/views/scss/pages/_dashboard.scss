@@ -216,7 +216,8 @@
 		margin: 0 auto;
 		//overflow: hidden;
 		// background-color: $bg-body;
-		background-color: #fff;
+		//background-color: #fff;
+		@include bg-white;
 		border-radius: 4px;
 		box-shadow: $shadow1;
 
@@ -583,7 +584,8 @@
 				line-height: 1;
 				font-weight: 500;
 				border-radius: 2.5rem;
-				background-color: #fff;
+				//background-color: #fff;
+				@include bg-white;
 				border: $border;
 
 				&:hover {
@@ -766,7 +768,8 @@
 }
 
 .dashboard-options {
-	background-color: #fff;
+	//background-color: #fff;
+	@include bg-white;
 	border-radius: $radius2;
 	overflow: hidden;
 
@@ -960,7 +963,8 @@
 		display: flex;
 		flex-direction: column;
 		border-radius: $common-radius;
-		background-color: #fff;
+		//background-color: #fff;
+		@include bg-white;
 		border: $border;
 
 		@include media-breakpoint-up(lg) {
@@ -1555,7 +1559,8 @@ input.sp-input {
 	}
 
 	&-input {
-		background-color: #fff;
+		//background-color: #fff;
+		@include bg-white;
 		border-radius: $radius;
 		border: $border;
 		box-shadow: $shadow1;

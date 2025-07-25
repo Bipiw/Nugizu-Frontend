@@ -180,6 +180,12 @@
     margin-#{$end-direction}: 8px;
   }
 
+  &-address {
+    .list-stats-item {
+      padding-bottom: 0;
+    }
+  }
+
   &-inline {
     flex-flow: row wrap;
 

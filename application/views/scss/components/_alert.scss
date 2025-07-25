@@ -124,7 +124,8 @@ $alert: "alert";
     }
 
     &-light {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         border: 1px solid #fff;
         color: #282a3c;
 

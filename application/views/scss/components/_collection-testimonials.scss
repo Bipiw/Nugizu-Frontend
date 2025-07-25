@@ -32,6 +32,7 @@
         display: inline-block;
       }
     }
+
     &:before {
       @include media-breakpoint-up(lg) {
         content: "";
@@ -46,6 +47,7 @@
       }
     }
   }
+
   &-user {
     object-fit: cover;
     margin: auto;
@@ -81,6 +83,7 @@
   }
 
   &-text {
+
     //max-width: 512px;
     p {
       font-size: 1rem;
@@ -152,7 +155,8 @@
   }
 
   .slick-center & {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     color: $txt-body;
   }
 }
@@ -163,10 +167,12 @@
   overflow-x: auto;
   grid-auto-columns: calc(100% - 4rem);
   grid-auto-flow: column;
+
   @include media-breakpoint-up(lg) {
     grid-template-columns: repeat(4, 1fr);
     overflow-x: unset;
   }
+
   .testimonial-card {
     background-color: $bg-white;
     border: $border;
@@ -184,8 +190,7 @@
     height: 100%;
     width: 100%;
 
-    @include media-breakpoint-up(lg) {
-    }
+    @include media-breakpoint-up(lg) {}
 
     &-head {
       background-color: $bg-placeholder;
@@ -194,10 +199,12 @@
       width: 100%;
       border-radius: 50%;
       overflow: hidden;
+
       @include media-breakpoint-down(sm) {
         max-width: 100px;
       }
     }
+
     &-body {
       flex: 1;
       margin-bottom: 1rem;
@@ -210,6 +217,7 @@
         text-wrap: balance;
       }
     }
+
     &-foot {
       h5 {
         font-size: 1.1rem;

@@ -91,7 +91,8 @@
 /*
 
 .irs-slider.state_hover, .irs-slider:hover {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
 }
 */
 

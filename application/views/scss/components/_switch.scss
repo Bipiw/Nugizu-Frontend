@@ -9,11 +9,12 @@
     input {
         display: none;
     }
-    input:checked + .slider {
+
+    input:checked+.slider {
         background-color: #66bb6a;
     }
 
-    input:checked + .slider:before {
+    input:checked+.slider:before {
         -webkit-transform: translateX(22px);
         transform: translateX(22px);
     }
@@ -30,7 +31,8 @@
         transition: 0.4s;
 
         &:before {
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
             bottom: 4px;
             left: 4px;
             content: "";

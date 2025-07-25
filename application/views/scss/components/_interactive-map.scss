@@ -142,7 +142,8 @@
 
 		@include media-breakpoint-up(lg) {
 			@include bg-blur-white;
-			background-color: #fff;
+			//background-color: #fff;
+			@include bg-white;
 			border-radius: 10px;
 			position: absolute;
 			top: 2rem;
@@ -186,7 +187,8 @@
 		.collection-pager {
 			position: sticky;
 			bottom: 0;
-			background-color: #fff;
+			//background-color: #fff;
+			@include bg-white;
 			padding: 1rem;
 			margin-top: 0;
 			//margin-top: 1rem;

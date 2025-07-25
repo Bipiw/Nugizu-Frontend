@@ -118,7 +118,8 @@ $right-space: 3rem;
 
         &-btn {
             font-weight: $font-weight-bold;
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
             box-shadow: $shadow2;
             border-radius: 30px;
             border: 0;
@@ -203,7 +204,8 @@ $right-space: 3rem;
 }
 
 .demo-bg-wrap {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border-radius: 10px;
     padding: 1.5rem;
 }

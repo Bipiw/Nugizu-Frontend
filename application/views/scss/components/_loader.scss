@@ -417,7 +417,8 @@
     top: 0;
     width: 51%;
     height: 100%;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     z-index: 1000;
 
     /* Chrome, Opera 15+, Safari 3.1+ */
@@ -519,7 +520,8 @@
     top: 15px;
     width: 10px;
     height: 10px;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border-radius: 50%;
 
     animation: ballbounce 0.6s ease-out infinite;

@@ -69,7 +69,8 @@
         border-radius: $common-radius;
         width: 75px;
         margin: 0;
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -126,7 +127,8 @@
     }
 
     &-link {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         border: $border;
         border-radius: 2px;
         color: currentColor;
