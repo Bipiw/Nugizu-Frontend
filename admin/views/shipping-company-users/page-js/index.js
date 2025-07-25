@@ -30,15 +30,6 @@ var defaultController = controllerName;
         controllerName = defaultController;
     };
 
-    goToSearchPage = function(page) {
-        if (typeof page == undefined || page == null) {
-            page = 1;
-        }
-        var frm = document.frmShippingSearchPaging;
-        $(frm.page).val(page);
-        getTransactions(0, frm);
-    }
-
     setTranPageSize = function(pageSize) {
         var frm = document.frmShippingSearchPaging;
         $(frm).append("<input type='hidden' name='pageSize' value='" + pageSize + "' />");
