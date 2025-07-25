@@ -1823,7 +1823,7 @@ function stylePhoneNumberFld(
             var paddingRightValue = parseInt($(input, form).css('padding-right'));
             if (paddingRightValue > 94) {
                 var codeLength = $('.iti__selected-dial-code').text().length;
-                var paddingVal = 74;
+                var paddingVal = 72;
                 if (codeLength > 3) {
                     paddingVal = 94;
                 } else if (codeLength > 2) {
