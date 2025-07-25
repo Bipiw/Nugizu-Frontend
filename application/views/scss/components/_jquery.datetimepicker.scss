@@ -208,7 +208,8 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: bold;
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   float: left;
   width: 182px;
   text-align: center;
@@ -230,7 +231,8 @@
   top: 30px;
   z-index: 101;
   display: none;
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   max-height: 160px;
   overflow-y: hidden;
 }

@@ -309,7 +309,8 @@ mark,
 
     &:before,
     &:after {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
     }
   }
 
@@ -625,7 +626,8 @@ mark,
   padding: 13px 20px;
   border-radius: 50px;
   text-decoration: none;
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   color: #000;
   font-size: 16px;
   text-shadow: 0 0 #27272d;

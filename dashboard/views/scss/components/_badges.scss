@@ -10,7 +10,8 @@
 
     //border-radius: $common-radius;
     &-default {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         border: $border;
     }
 

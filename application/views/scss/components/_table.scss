@@ -101,7 +101,8 @@
     position: relative;
 
     th {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
       position: sticky;
       top: 0;
       z-index: 2;

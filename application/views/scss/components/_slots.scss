@@ -16,6 +16,8 @@
 
 //slots for Detail page
 .slots {
+    @include box;
+    border-radius: 4px;
     // background: linear-gradient(90deg, #fce8cf, #fed7d2);
     //border: $border;
     // border-radius: $radius;
@@ -27,10 +29,10 @@
     //overflow-x: auto;
     gap: 10px;
     margin: 0.8rem 0;
+    padding: 1rem;
 
     &-item {
         // @include bg-gray;
-        @include bg-gray;
         border-radius: 12px;
         // border: solid 1px #f3f4f5;
         padding: 0;
@@ -39,40 +41,46 @@
         font-size: 0.8rem;
         display: flex;
         align-items: flex-start;
+        flex-direction: column;
         // justify-content: space-between;
-        gap: 0;
+        gap: 5px;
 
         &+& {
+            margin-top: 1rem;
             // border-top: $border;
         }
     }
 
     .date {
         //  @include bg-gray;
-        background: linear-gradient(90deg, #fce8cf, #fed7d2);
-        border-radius: 50px;
-        padding: 8px 10px;
+        //  background: linear-gradient(90deg, #fce8cf, #fed7d2);
+        //  border-radius: 50px;
+        padding: 0;
         white-space: nowrap;
         line-height: 1;
         display: flex;
         align-items: center;
-        gap: 05px;
-        font-size: 12px;
+        gap: 5px;
+        font-size: 0.85rem;
     }
 
     .time-wrap {
+        width: 100%;
         // margin-#{$start-direction}: auto;
-        display: flex;
+        // display: flex;
         flex-flow: row wrap;
         //overflow-x: auto;
-        max-width: 400px;
-        gap: 1px;
-        column-gap: 5px;
+        //max-width: 400px;
+        gap: 5px;
+        // column-gap: 5px;
         //flex-flow: row wrap;
         align-items: baseline;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
     }
 
     .time {
+        @include bg-gray;
         position: relative;
         // border: $border;
         // border-style: dashed;
@@ -84,9 +92,11 @@
         align-items: center;
         gap: 4px;
 
+
     }
 
     &-remove {
+        margin-#{$start-direction}: auto;
         position: static !important;
         width: 6px;
         height: 6px;

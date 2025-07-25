@@ -73,7 +73,8 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-white {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     color: #000;
 
     &:hover {

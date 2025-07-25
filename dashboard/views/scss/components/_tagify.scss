@@ -1,5 +1,6 @@
 .custom-tagify {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border: 1px solid $border-color;
     height: auto;
     padding: 0;

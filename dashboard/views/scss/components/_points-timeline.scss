@@ -96,7 +96,8 @@
             height: 10px;
             display: block;
             border-radius: 50%;
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
             border: solid 2px $txt-body;
 
             @include media-breakpoint-down(sm) {

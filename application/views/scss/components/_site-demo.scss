@@ -138,7 +138,8 @@ body {
   }
 
   &-qr {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border: solid 2px #000;
     border-radius: 10px;
     padding: 0.5rem;

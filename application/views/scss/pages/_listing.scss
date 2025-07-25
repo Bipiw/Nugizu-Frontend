@@ -169,7 +169,8 @@
             left: 3px;
             width: 14px;
             height: 14px;
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
             border-radius: 100%;
             box-shadow: $shadow1;
             transition: transform 0.4s;
@@ -325,7 +326,8 @@
 }
 
 .white--bg {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
 }
 
 .right-panel {
@@ -395,7 +397,8 @@
     text-transform: uppercase;
     transition: all 0.15s ease;
     user-select: none;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     display: flex;
     align-items: center;
     justify-content: center;

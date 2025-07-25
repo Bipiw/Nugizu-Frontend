@@ -378,7 +378,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       flex-wrap: wrap;
-      grid-gap: 1rem;
+      grid-gap: 0.5rem;
 
       li {
         //padding-#{$end-direction}: 10px;
@@ -854,7 +854,8 @@
 
 
   &-body {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
   }
 
   .shop-detail {

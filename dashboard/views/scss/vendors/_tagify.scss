@@ -464,7 +464,8 @@
 .tagify__dropdown__wrapper {
     max-height: 300px;
     overflow: hidden;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     background: var(--tagify-dd-bg-color);
     border: 1px solid #3595f6;
     border-color: var(--tagify-dd-color-primary);

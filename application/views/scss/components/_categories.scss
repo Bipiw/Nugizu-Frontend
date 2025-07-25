@@ -107,7 +107,8 @@
     }
 
     .menu>li:hover {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
     }
 
     /* Megadrop width dropdown */
@@ -124,7 +125,8 @@
         z-index: 99;
         overflow: auto;
         max-height: 100%;
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         box-shadow: 2px 0px 3px rgba(0, 0, 0, 0.1);
 
         @include media-breakpoint-down(lg) {

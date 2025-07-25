@@ -20,7 +20,8 @@
     // max-width: 350px;
     //min-width: 180px;
     &-logo {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
       border: $border;
       border-radius: $kart;
       overflow: hidden;

@@ -41,7 +41,8 @@
         transform: translate(0, -1%);
         visibility: hidden;
         padding: 0;
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         z-index: 998;
         transition: all 0.3s ease-in-out 0s;
         box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);

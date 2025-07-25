@@ -190,7 +190,8 @@
     position: absolute;
     top: 2px;
     content: "";
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
 }
 
 .system_message .closeMsg:after {
@@ -201,7 +202,8 @@
     margin: -2px 0 0 0;
     position: absolute;
     content: "";
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
 }
 
 @media (max-width: 767px) {

@@ -31,7 +31,8 @@
     position: absolute;
     top: 50%;
     margin-top: -15px;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     display: flex;
     align-items: center;
     justify-content: center;
