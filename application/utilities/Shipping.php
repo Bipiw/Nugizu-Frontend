@@ -846,7 +846,7 @@ class Shipping
         return $this->formatOutput(applicationConstants::SUCCESS, $this->shippedByArr);
     }
     /**
-     * calculateCharges
+     * calculateInstantCharges
      *
      * @param  array $physicalSelProdIdArr
      * @param  array $shippingAddressDetail
