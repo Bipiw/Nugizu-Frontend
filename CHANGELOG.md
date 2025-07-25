@@ -398,4 +398,5 @@
     - Bug-095108 - An error occurs because the shipping company user needs to be online when the admin attempts to assign an order to the delivery staff
     - Bug-095010 - Two logos are appearing on the Otp verification screen.
     - Bug-093784 - Delivery Zip code field is not clickable on admin end.
-    - Bug- 095187 - Pagination not workingin shipping user profile on admin end.
+    - Bug-095187 - Pagination not workingin shipping user profile on admin end.
+    - Bug-095208 - PHP Error Displayed on Feedback Review Setup Form (Buyer Panel)
