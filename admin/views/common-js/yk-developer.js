@@ -322,6 +322,7 @@ $(function () {
             } else {
                 $(".iti").css('display', 'block');
                 if ($(input).hasClass("hasFlag-js")) {
+                    $(input).removeAttr("style");
                     return;
                 }
                 $(input).addClass("hasFlag-js");
@@ -385,6 +386,7 @@ $(function () {
                         $('input[name="' + elementName + '"]').val(dCode);
                     }
                 });
+                $(input).removeAttr("style");
             }
         });
     };

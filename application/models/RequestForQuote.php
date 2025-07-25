@@ -307,7 +307,7 @@ class RequestForQuote extends MyAppModel
             $fld = $frm->addEmailField(Labels::getLabel('FRM_EMAIL', CommonHelper::getLangId()), 'user_email', '', array('placeholder' => Labels::getLabel('LBL_EMAIL_ADDRESS', CommonHelper::getLangId())));
             $fld->requirement->setRequired(true);
             $frm->addHiddenField('', 'user_phone_dcode');
-            $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'class' => 'phoneJs onlyFlag--js'));
+            $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'class' => 'phoneJs'));
         }
 
         $frm->addHiddenField('', self::DB_TBL_PREFIX . 'product_id');

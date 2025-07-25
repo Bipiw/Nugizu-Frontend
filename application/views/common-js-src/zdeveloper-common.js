@@ -1742,6 +1742,7 @@ function stylePhoneNumberFld(
         } else {
             $(".iti").css('display', 'block');
             if ($(input, form).hasClass("hasFlag-js")) {
+                $(input, form).removeAttr("style");
                 return;
             }
             $(input, form).addClass("hasFlag-js");
@@ -1848,6 +1849,8 @@ function stylePhoneNumberFld(
                     input.value = "+" + input.value;
                 }
             });
+
+            $(input, form).removeAttr("style");
         }
     });
 }
