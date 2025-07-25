@@ -401,3 +401,4 @@
     - Bug-095187 - Pagination not workingin shipping user profile on admin end.
     - Bug-095208 - PHP Error Displayed on Feedback Review Setup Form (Buyer Panel)
     - Bug-095206 - PHP Error Displayed on Return Request Detail Page (Seller/Buyer Panel)
+    - Bug-095232 - Issue while selecting slot on product detail page
