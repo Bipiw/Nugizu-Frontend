@@ -263,10 +263,10 @@ $products = $orderInfo['orderProducts'];
                                         productData.push({
                                             item_id: "<?php echo $product['op_selprod_id']; ?>",
                                             item_name: "<?php echo $product['op_selprod_title']; ?>",
-                                            discount: "<?php echo ($product['op_selprod_price'] - ($product["op_unit_price"] * $product["op_qty"])); ?>",
+                                            discount: "<?php echo ($product['op_selprod_price'] - ($product["op_unit_price"])); ?>",
                                             index: "<?php echo $product['op_selprod_id']; ?>",
                                             item_brand: "<?php echo $product['op_brand_name']; ?>",
-                                            price: "<?php echo ($product["op_unit_price"] * $product["op_qty"]); ?>",
+                                            price: "<?php echo ($product["op_unit_price"]); ?>",
                                             quantity: "<?php echo $product['op_qty']; ?>"
                                         })
                                         </script>
