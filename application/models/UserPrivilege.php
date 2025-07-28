@@ -1002,9 +1002,8 @@ class UserPrivilege
         if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
             return $this->returnFalseOrDie($returnResult);
         }
-
         $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
-        if (1 > $shopRfqEnabled) {
+        if (1 > $shopRfqEnabled && (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0))) {
             return $this->returnFalseOrDie($returnResult);
         }
 

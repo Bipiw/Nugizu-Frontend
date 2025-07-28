@@ -305,6 +305,10 @@ $products = $orderInfo['orderProducts'];
                                                             <?php echo Labels::getLabel("LBL_IMAGES_PER_PRODUCT", $siteLangId); ?>
                                                             <span><?php echo $subscription['ossubs_images_allowed']; ?></span>
                                                         </li>
+                                                         <li class="list-cart-item">
+                                                            <?php echo Labels::getLabel("LBL_PRODUCT_LISTING", $siteLangId); ?>
+                                                            <span><?php echo $listing[$subscription['ossubs_listing_priority']]; ?></span>
+                                                        </li>
                                                         <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) { ?>
                                                             <li class="list-cart-item">
                                                                 <?php echo Labels::getLabel("LBL_ALLOWED_RFQ'S", $siteLangId); ?>
