@@ -24,14 +24,14 @@
                     if (0 < $loopCount) {
                         echo '</div></div>';
                     }
-                    ?>
+            ?>
                     <div class="slots-item slotsDateJs" data-date="<?php echo $slot['date'] ?>">
                         <date class="date">
                             <?php echo $slot['date']; ?>
                         </date>
                         <div class="time-wrap">
                         <?php }
-                $dateTimeVar = $slotDateTime; ?>
+                    $dateTimeVar = $slotDateTime; ?>
 
                         <time class="time addSlotsJS addprodSlotsJS" data-slot-id="<?php echo $slot['tslot_id'] ?>"
                             data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
@@ -39,26 +39,30 @@
                             <span><?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?></span>
                             <button type="button" class="slots-remove btn-close btn-close-white"></button>
                         </time>
-                        <?php $loopCount++;
-                        if ($loopCount == count($product['service_slots'])) {
-                            echo '</div></div>';
-                        }
-            } ?>
-                </div>
-            <?php } ?>
-        </div>
+                    <?php $loopCount++;
+                    if ($loopCount == count($product['service_slots'])) {
+                        echo '</div></div>';
+                    }
+                } ?>
+                        </div>
+                    <?php } ?>
+                    </div>
 
 
-        <script>
-            $(document).on('click', 'button.slots-remove', function () {
-                const timeTag = $(this).closest('time');
-                const timeWrap = timeTag.closest('.time-wrap');
-                const li = timeTag.closest('div.slots-item');
+                    <script>
+                        $(document).on('click', 'button.slots-remove', function() {
+                            const timeTag = $(this).closest('time');
+                            const timeWrap = timeTag.closest('.time-wrap');
+                            const li = timeTag.closest('div.slots-item');
 
-                timeTag.remove();
+                            timeTag.remove();
 
-                if (timeWrap.find('time').length === 0) {
-                    li.remove();
-                }
-            });
-        </script>
+                            if (timeWrap.find('time').length === 0) {
+                                li.remove();
+                            }
+
+                            if ($('#serviceSlotsJs div.slotsDateJs').length === 0) {
+                                $('#serviceSlotsJs').remove();
+                            }
+                        });
+                    </script>

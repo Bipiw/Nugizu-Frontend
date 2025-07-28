@@ -402,3 +402,4 @@
     - Bug-095208 - PHP Error Displayed on Feedback Review Setup Form (Buyer Panel)
     - Bug-095206 - PHP Error Displayed on Return Request Detail Page (Seller/Buyer Panel)
     - Bug-095232 - Issue while selecting slot on product detail page
+    - Bug-095170 - The RFQ offer limit details are missing on the thank you page after purchasing an add-on package.

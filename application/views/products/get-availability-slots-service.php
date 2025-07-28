@@ -62,12 +62,15 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if (timeWrap.find('time').length === 0) {
                 li.remove();
             }
+            if ($('#serviceSlotsJs div.slots-item').length === 0) {
+                $('#serviceSlotsJs').remove();
+            }
             return;
         }
 
         let ulSlots = container.find('div.slots');
         if (ulSlots.length === 0) {
-            ulSlots = $('<div class="slots"></div>');
+            ulSlots = $('<div class="slots" id="serviceSlotsJs"></div>');
             container.append(ulSlots);
         }
 
