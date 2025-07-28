@@ -45,7 +45,8 @@
     }
 
     &-logo {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         border-radius: 50%;
         overflow: hidden;
         width: 142px;
@@ -208,7 +209,8 @@
 
     &-head {
         padding: $gap;
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         display: flex;
         align-items: center;
     }

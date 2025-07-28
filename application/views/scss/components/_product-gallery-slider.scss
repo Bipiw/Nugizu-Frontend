@@ -154,7 +154,8 @@
     opacity: 0.6;
     transition: opacity 0.25s;
     cursor: pointer;
-    background: #ffffff;
+    //background-color: #fff;
+    @include bg-white;
 
     &-prev {
       left: 0;

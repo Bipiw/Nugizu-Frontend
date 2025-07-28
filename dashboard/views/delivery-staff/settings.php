@@ -16,7 +16,7 @@ if (isset($frm) && null != $frm) {
     $fld->setFieldTagAttribute('class', 'form-input');
     $fld->setFieldTagAttribute('id', 'searchmyaddress');
     $fld->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId));
-    $fld->htmlAfterField = '<button class="icn-detect" type="button" onclick="loadGeoLocation(); return false;">
+    $fld->htmlAfterField = '<button class="icn-detect" type="button" onclick="loadGeoLocationDelivery(); return false;">
                             <svg class="svg" width="16" height="16">
                                 <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#geo-location">
                             </use></svg></button>';

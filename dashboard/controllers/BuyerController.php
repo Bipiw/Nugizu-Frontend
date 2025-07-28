@@ -1949,7 +1949,7 @@ class BuyerController extends BuyerBaseController
             CommonHelper::redirectUserReferer();
         }
 
-        $srch = new ShopSearch($this->siteLangId);
+        $srch = new ShopSearch($this->siteLangId, false);
         $srch->setDefinedCriteria($this->siteLangId);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(

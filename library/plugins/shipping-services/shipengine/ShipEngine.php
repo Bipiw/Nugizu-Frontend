@@ -19,6 +19,7 @@ class ShipEngine extends ShippingServicesBase
     private const REQUEST_TRACKING = 4;
 
     private $apiKey = '';
+    private $env = '';
     private $resp;
     private $formFieldsArr = [];
     private $toAddress = [];

@@ -2765,6 +2765,9 @@ class ProductsController extends MyAppController
                         $activeTimeSlots = $timeSlot->timeSlotsByShopId($shopId, $day);
                     }
                 }
+                if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                    $activeTimeSlots = $timeSlot->filterValidSlots($selProdId, $activeDate, $activeTimeSlots);
+                }
             }
         }
 

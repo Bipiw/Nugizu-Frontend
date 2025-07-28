@@ -12,7 +12,7 @@
   @include media-breakpoint-up(lg) {
     display: grid;
     grid-gap: 5rem;
-    grid-template-columns: 1fr 350px;
+    grid-template-columns: 1fr 405px;
   }
 }
 
@@ -97,8 +97,8 @@
 
 .options-block {
   border-top: $border;
-  padding-top: 2rem;
-  margin-top: 2rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
 
   &-head {
     display: flex;
@@ -546,7 +546,8 @@ $sharing-height: 50px;
   align-items: center;
 
   .owner_logo {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border-radius: 50%;
     overflow: hidden;
     width: 70px;

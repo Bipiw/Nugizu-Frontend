@@ -767,7 +767,8 @@ mark,
 
     &:before,
     &:after {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
     }
   }
 
@@ -930,8 +931,9 @@ mark,
   border: $border;
   padding: 1rem;
 
-  .dayContainer {
-    gap: 2px;
+  span.flatpickr-weekday {
+    font-weight: 600;
+    padding: 10px 0;
   }
 
   input.numInput {
@@ -985,7 +987,7 @@ mark,
     font-size: 0.88rem;
     padding: 3px 6px;
     vertical-align: top;
-    height: 30px;
+    height: 32px;
   }
 
   .flatpickr-calendar {

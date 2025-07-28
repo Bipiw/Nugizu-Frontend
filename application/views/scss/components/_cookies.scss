@@ -65,7 +65,8 @@
     }
 
     .btn-accept {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
       color: #000;
       border-radius: 40px;
       padding: 10px 14px;

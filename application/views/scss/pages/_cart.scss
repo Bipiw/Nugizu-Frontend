@@ -309,7 +309,8 @@
 
 .gift-wrap {
     margin-top: 1.5rem;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
 
     .list-group-item {
         display: flex;

@@ -134,7 +134,8 @@
       justify-content: flex-end;
 
       .actions li a {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
       }
     }
 

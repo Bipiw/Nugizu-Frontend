@@ -43,7 +43,8 @@
 }
 
 .cropper-drag-box {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     opacity: 0;
 }
 
@@ -129,7 +130,8 @@
 }
 
 .cropper-face {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     left: 0;
     top: 0;
 }
