@@ -227,7 +227,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             $('.row-' + count + " select").val('').attr('data-row', count);
             $('.row-' + count + " select").find("option").each(function() {
                 var toVal = $(this).val();
-                if (toVal != '' && toVal <= toTime) {
+                if (toVal != '' && toVal < toTime) {
                     $(this).addClass('d-none');
                     $(this).prop('disabled', true);
                 }
