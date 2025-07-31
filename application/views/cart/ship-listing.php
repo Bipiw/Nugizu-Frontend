@@ -204,7 +204,7 @@ $pickupItemsCount = count($pickupItems);
                                             'product' => $product,
                                             'controller' => 'cart',
                                             'code' => $product['selprod_id'],
-                                            'shopIdForDelSlots' => 0 < $shipByAdminOnly ? 0 : (0 < $productInfo['shop_ship_by_me'] ? $productInfo['shop_id'] : 0)
+                                            'shopIdForDelSlots' => 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0)
                                         ];
                                         $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
                                     } ?>

@@ -320,6 +320,7 @@ function setupReviewAbuse(frm) {
             function (rsp) {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true);
+                displayDateSlots();
             }
         );
     };
