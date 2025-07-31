@@ -626,7 +626,6 @@ class CartController extends MyAppController
                 } else {
                     $productErr['product'] = $message;
                 }
-                continue;
             }
 
             /* cannot add, out of stock products in cart[ */

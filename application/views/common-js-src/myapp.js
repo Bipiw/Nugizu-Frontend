@@ -20,7 +20,11 @@ var cart = {
             if (ans['redirect']) {
                 location = ans['redirect'];
             }
-            fcom.displaySuccessMessage(ans.msg);
+            if (ans.errror > 0) {
+                fcom.displayErrorMessage(ans.msg);
+            } else {
+                fcom.displaySuccessMessage(ans.msg);
+            }
 
             productData = [];
             var totalCartItemsPrice = 0;
