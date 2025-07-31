@@ -343,6 +343,7 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), data, function (t) {
 			fcom.closeProcessing();
 			$.ykmodal(t, false, "modal-dialog-vertical-md");
+			setTimeout(function () { $('.fromTime-js').change(); }, 400);
 		});
 	};
 
@@ -457,17 +458,17 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		return result;
 	}
 
-function getUnavailableDatesData() {
-    var result = {};
+	function getUnavailableDatesData() {
+		var result = {};
 
-    if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
-        result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function(date) {
-            return flatpickrInstance.formatDate(date, "Y-m-d");
-        });
-    }
+		if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+			result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+				return flatpickrInstance.formatDate(date, "Y-m-d");
+			});
+		}
 
-    return result;
-}
+		return result;
+	}
 
 
 })();
