@@ -356,12 +356,19 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 				$.ykmsg.error(langLbl.selectTimeslotDay);
 				return false;
 			}
+			if (
+				$(".fromTime-js:not(:disabled) option:selected").val() == '' ||
+				$(".toTime-js:not(:disabled) option:selected").val() == ''
+			) {
+				$.ykmsg.error(langLbl.invalidTimeSlot);
+				return false;
+			}
+		} else {
+			if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
+				$.ykmsg.error(langLbl.invalidTimeSlot);
+				return false;
+			}
 		}
-		if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
-			$.ykmsg.error(langLbl.invalidTimeSlot);
-			return false;
-		}
-
 		var data = fcom.frmData(frm);
 		var params = new URLSearchParams(data);
 		var availability = params.get('tslot_availability');
