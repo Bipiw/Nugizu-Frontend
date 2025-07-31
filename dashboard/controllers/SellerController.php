@@ -3610,6 +3610,7 @@ class SellerController extends SellerBaseController
                 'op_invoice_number',
                 'op_selprod_title',
                 'op_product_name',
+                'op_product_type',
                 'op_brand_name',
                 'op_selprod_options',
                 'op_selprod_sku',
