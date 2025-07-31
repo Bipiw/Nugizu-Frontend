@@ -3625,6 +3625,7 @@ trait SellerProducts
     public function serviceSlotsForm($selprod_id)
     {
         $postData = FatApp::getPostedData();
+
         if (isset($postData['tslot_availability']) && $postData['tslot_availability'] == 2) {
             $postData['tslot_day'] = range(0, 6);
             $baseFromTime = $postData['tslot_from_time'][0] ?? [];
@@ -3638,10 +3639,9 @@ trait SellerProducts
         if (0 == FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 0)) {
             $postData['tslot_availability'] = TimeSlot::DAY_ALL_DAYS;
         }
-        if (0 < $selprod_id) {
-            $this->set('slotData', $postData);
-            $frm->fill($postData);
-        }
+
+        $this->set('slotData', $postData);
+        $frm->fill($postData);
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprod_id);
         $this->_template->render(false, false);
@@ -3653,7 +3653,7 @@ trait SellerProducts
         $slotTimingsTypeArr = TimeSlot::getSlotTypeArr($this->siteLangId);
         $frm->addRadioButtons(Labels::getLabel('FRM_SLOT_TIMINGS', $this->siteLangId), 'tslot_availability', $slotTimingsTypeArr, TimeSlot::DAY_ALL_DAYS);
 
-         $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+        $daysArr = TimeSlot::getDaysArr($this->siteLangId);
         for ($i = 0; $i < count($daysArr); $i++) {
             $frm->addCheckBox($daysArr[$i], 'tslot_day[' . $i . ']', $i, array(), false);
             $frm->addSelectBox(Labels::getLabel('FRM_FROM', $this->siteLangId), 'tslot_from_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
