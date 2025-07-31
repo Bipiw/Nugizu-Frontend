@@ -423,6 +423,9 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		html += `</div>`;
 		$('#shopSettingsBlock').html(html);
 		$('#addSlotBtn').text(EDIT);
+		if(!hasSlots){
+			$('#addSlotBtn').text(ADD);
+		}
 		$.ykmodal.close();
 
 	};

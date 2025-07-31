@@ -185,7 +185,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
 
 <script>
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
-    var EDIT = "<?php echo Labels::getLabel('LBL_EDIT', $siteLangId); ?>";
+    var EDIT = "<?php echo Labels::getLabel('BTN_EDIT', $siteLangId); ?>";
+    var ADD = "<?php echo Labels::getLabel('BTN_ADD', $siteLangId); ?>";
     $(document).ready(function() {
 
         $(document).on("click", ".btn-remove-row-js", function() {
