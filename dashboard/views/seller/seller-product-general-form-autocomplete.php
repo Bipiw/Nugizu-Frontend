@@ -404,6 +404,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                         [
                                             'attr' => [
                                                 'class' => 'btn btn-outline-gray btn-icon',
+                                                'id' => 'addSlotBtn',
                                                 'onclick' => 'serviceSlotsForm(' . $selprod_id . ')',
                                                 'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_UPDATE_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
                                             ],

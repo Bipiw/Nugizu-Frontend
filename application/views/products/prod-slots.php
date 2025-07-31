@@ -27,7 +27,7 @@
             ?>
                     <div class="slots-item slotsDateJs" data-date="<?php echo $slot['date'] ?>">
                         <date class="date">
-                            <?php echo $slot['date']; ?>
+                           <?php echo date('l, d M Y', strtotime($slot['date'])); ?>
                         </date>
                         <div class="time-wrap">
                         <?php }

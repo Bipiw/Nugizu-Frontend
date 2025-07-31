@@ -75,11 +75,22 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         }
 
         let dateItem = ulSlots.find('.slots-item[data-date="' + date + '"]');
+        const d = new Date(date);
+        const day = d.toLocaleDateString('en', {
+            weekday: 'long'
+        });
+        const dates = d.getDate().toString().padStart(2, '0');
+        const month = d.toLocaleDateString('en', {
+            month: 'short'
+        });
+        const year = d.getFullYear();
+        const formatted = `${day}, ${dates} ${month} ${year}`;
+
         if (dateItem.length === 0) {
             dateItem = $(`
             <div class="slots-item slotsDateJs" data-date="${date}">
                 <date class="date">
-                    ${date}
+                    ${formatted}
                 </date>
                 <div class="time-wrap"></div>
             </div>
