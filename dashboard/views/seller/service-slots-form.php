@@ -99,6 +99,15 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                     </td>
                                     <td class="align-right">
                                         <ul class="actions">
+                                            <li class="addRowBtn<?php echo $i; ?>-js d-none">
+                                                <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')" class="">
+                                                    <svg class="svg" width="16" height="16">
+                                                        <use
+                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                                        </use>
+                                                    </svg>
+                                                </a>
+                                            </li>
                                             <?php if ($key != 0) { ?>
                                                 <li class="btn-remove-row-js" data-day="<?php echo $i; ?>">
                                                     <a href="javascript:void(0)" class="">
@@ -110,15 +119,6 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                     </a>
                                                 </li>
                                             <?php } ?>
-                                            <li class="addRowBtn<?php echo $i; ?>-js d-none">
-                                                <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')" class="">
-                                                    <svg class="svg" width="16" height="16">
-                                                        <use
-                                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
-                                                        </use>
-                                                    </svg>
-                                                </a>
-                                            </li>
                                         </ul>
                                     </td>
                                 </tr>
@@ -262,15 +262,15 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 $(nextFrmElement + " option").removeClass('d-none');
                 $(nextFrmElement + " option").prop('disabled', false);
                 var nxtFrmSelectedVal = $(nextFrmElement + ' option:selected').val();
-                if (nxtFrmSelectedVal <= toTime) {
+                if (nxtFrmSelectedVal < toTime) {
                     $(".js-slot-from-" + day).each(function() {
-                        if (index < $(this).data('row') && $(this).val() <= toTime) {
+                        if (index < $(this).data('row') && $(this).val() < toTime) {
                             var nxtRow = $(this).data('row');
                             $(this).val("");
                             $(".js-slot-individual .row-" + nxtRow + " .js-slot-to-" + day).val("");
                             $("option", this).each(function() {
                                 var optVal = $(this).val();
-                                if (optVal != '' && optVal <= toTime) {
+                                if (optVal != '' && optVal < toTime) {
                                     $(this).addClass('d-none');
                                     $(this).prop('disabled', true);
                                 }
