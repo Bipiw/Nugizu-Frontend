@@ -356,12 +356,12 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 				$.ykmsg.error(langLbl.selectTimeslotDay);
 				return false;
 			}
-		} else {
-			if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
-				$.ykmsg.error(langLbl.invalidTimeSlot);
-				return false;
-			}
 		}
+		if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
+			$.ykmsg.error(langLbl.invalidTimeSlot);
+			return false;
+		}
+
 		var data = fcom.frmData(frm);
 		var params = new URLSearchParams(data);
 		var availability = params.get('tslot_availability');
@@ -423,7 +423,7 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		html += `</div>`;
 		$('#shopSettingsBlock').html(html);
 		$('#addSlotBtn').text(EDIT);
-		if(!hasSlots){
+		if (!hasSlots) {
 			$('#addSlotBtn').text(ADD);
 		}
 		$.ykmodal.close();
