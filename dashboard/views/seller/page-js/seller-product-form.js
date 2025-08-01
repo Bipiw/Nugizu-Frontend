@@ -352,10 +352,6 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			return;
 		}
 		if (1 == $(".availabilityType-js:checked").val()) {
-			if (1 > $(".slotDays-js:checked").length) {
-				$.ykmsg.error(langLbl.selectTimeslotDay);
-				return false;
-			}
 			if (
 				$(".fromTime-js:not(:disabled) option:selected").val() == '' ||
 				$(".toTime-js:not(:disabled) option:selected").val() == ''

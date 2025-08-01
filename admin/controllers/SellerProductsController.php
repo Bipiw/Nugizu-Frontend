@@ -2677,10 +2677,10 @@ class SellerProductsController extends ListingBaseController
         $frm->addRadioButtons(Labels::getLabel('FRM_SLOT_TIMINGS', $this->siteLangId), 'tslot_availability', $slotTimingsTypeArr, TimeSlot::DAY_INDIVIDUAL_DAYS);
 
         $daysArr = TimeSlot::getDaysArr($this->siteLangId);
-        for ($i = 0; $i < count($daysArr); $i++) {
+       for ($i = 0; $i < count($daysArr); $i++) {
             $frm->addCheckBox($daysArr[$i], 'tslot_day[' . $i . ']', $i, array(), false);
-            $frm->addTextBox(Labels::getLabel('Lbl_From', $this->siteLangId), 'tslot_from_time[' . $i . '][]', '', ['readonly' => 'readonly']);
-            $frm->addTextBox(Labels::getLabel('Lbl_To', $this->siteLangId), 'tslot_to_time[' . $i . '][]', '', ['readonly' => 'readonly']);
+            $frm->addSelectBox(Labels::getLabel('FRM_FROM', $this->siteLangId), 'tslot_from_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
+            $frm->addSelectBox(Labels::getLabel('FRM_TO', $this->siteLangId), 'tslot_to_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
         }
 
         return $frm;

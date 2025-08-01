@@ -169,6 +169,7 @@ var advanceMedia = false; /* open via advance media*/
         fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), '', function (t) {
             fcom.closeProcessing();
             $.ykmodal(t, false, "modal-dialog-vertical-md");
+            setTimeout(function () { $('.fromTime-js').change(); }, 400);
         });
     };
 
