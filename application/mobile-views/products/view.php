@@ -116,12 +116,12 @@ if (1 == $page) {
     }
     $product['product_rfq_btn'] = 0;
     if (
-        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']))
+        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE)
     ) {
         $product['product_rfq_btn'] = 1;
     }
 
-    if($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED)
+    if($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE))
     {
         $product['product_enquiry_btn'] = 1;
     }
