@@ -29,6 +29,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var shopId = "<?php echo $shopId; ?>";
     var code = "<?php echo $code; ?>";
     var prodType = "<?php echo $prodType; ?>";
+    var pleaseSelectDate = "<?php echo Labels::getLabel('LBL_PLEASE_SELECT_DATE',$siteLangId); ?>";
     var needToSeeDaysOfWeek = <?php echo json_encode($slotDays); ?>;
     var reservedDates = <?php echo json_encode($reservedDates); ?>;
     var dateType = <?php echo json_encode($dateType); ?>;
@@ -48,11 +49,15 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             cart.removeSlot(selprod_id, slotKey, 'checkout');
         }
 
-        if (existingChip.length === 0 && controllerName === 'Checkout') {
+        if (existingChip.length === 0 && (controllerName === 'Checkout' || controllerName === 'Cart')) {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
             fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
-                loadFinancialSummary();
-                resetCheckoutDiv();
+                if (controllerName === 'Checkout') {
+                    loadFinancialSummary();
+                    resetCheckoutDiv();
+                }
+                listCartProducts();
+                cart.loadCartSummary();
             });
         }
         if (existingChip.length > 0) {
@@ -186,6 +191,18 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this)
                 .datepicker('getDate'));
             displayDateSlots();
+        },
+        onChangeMonthYear: function(year, month, inst) {
+            var selectedDateStr = $('.js-datepicker').val();
+            if (!selectedDateStr) return;
+            var selectedDate = new Date(selectedDateStr);
+            var selectedMonth = selectedDate.getMonth() + 1;
+            var selectedYear = selectedDate.getFullYear();
+            if (year === selectedYear && month === selectedMonth) {
+                displayDateSlots();
+            } else {
+                $(".js-time-slots").html("<li class='time-slot-item'><label class='control-label'><span class='time'>"+pleaseSelectDate+"</span></label></li>");
+            }
         }
     });
 </script>
