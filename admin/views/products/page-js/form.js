@@ -238,14 +238,16 @@ $(document).ready(function () {
     };
 
     serviceSlotsForm = function (selProdId) {
-        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'serviceSlotsForm', [selProdId, 0]), [], function (t) {
+        fcom.displayProcessing();
+        var slotdata = getServiceSlopsData();
+        var data = jQuery.param(slotdata);
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'serviceSlotsForm', [selProdId, 0]), data, function (t) {
             fcom.closeProcessing();
             $.ykmodal(t.html, false, "modal-dialog-vertical-md");
             fcom.removeLoader();
-
+            setTimeout(function () { $('.fromTime-js').change(); }, 400);
         });
-    }
-
+    };
     setupServiceSlots = function (frm) {
         if (!$(frm).validate()) {
             return;
@@ -310,6 +312,10 @@ $(document).ready(function () {
         }
         html += `</div>`;
         $('#shopSettingsBlock').html(html);
+        $('#addSlotBtn').text(EDIT);
+        if (!hasSlots) {
+            $('#addSlotBtn').text(ADD);
+        }
         $.ykmodal.close();
 
     };
