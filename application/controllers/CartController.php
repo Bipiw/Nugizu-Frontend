@@ -481,7 +481,7 @@ class CartController extends MyAppController
                 }
 
                 $productsToAdd = [$selprod_id => $minQty];
-                $this->addProductToCart($productsToAdd, $selprod_id, logMessage: false);
+                $this->addProductToCart($productsToAdd, $selprod_id, logMessage: false, is_wishlist: true);
                 $successCount++;
             }
 
@@ -523,7 +523,7 @@ class CartController extends MyAppController
         }
     }
 
-    private function addProductToCart($productsToAdd, $selprod_id, $slotIds = [], $logMessage = true)
+    private function addProductToCart($productsToAdd, $selprod_id, $slotIds = [], $logMessage = true, $is_wishlist = false)
     {
         $productAdd = true;
         $selprod_id = FatUtility::int($selprod_id);
@@ -618,14 +618,14 @@ class CartController extends MyAppController
                 }
             }
 
-            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && empty($slotIds)) {
+            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && empty($slotIds) && !$is_wishlist) {
+                $productAdd = false;
                 $message = Labels::getLabel('ERR_PLEASE_CHOOSE_TIME_SLOTS', $this->siteLangId);
                 if ($productId != $selprod_id) {
                     $productErr['addon'][$productId] = $message;
                 } else {
                     $productErr['product'] = $message;
                 }
-                continue;
             }
 
             /* cannot add, out of stock products in cart[ */

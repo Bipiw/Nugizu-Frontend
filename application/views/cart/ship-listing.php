@@ -138,7 +138,9 @@ $pickupItemsCount = count($pickupItems);
                 <?php } ?>
         </ul>
         <ul class="list-cart">
-        <?php } ?>
+        <?php }
+            $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+        ?>
         <?php foreach ($products as $product) {
             if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || (!isset($_SESSION['offer_checkout']) && $product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY)) {
                 continue;
@@ -200,7 +202,9 @@ $pickupItemsCount = count($pickupItems);
                                     if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                                         $productdata = [
                                             'product' => $product,
-                                            'controller' => 'cart'
+                                            'controller' => 'cart',
+                                            'code' => $product['selprod_id'],
+                                            'shopIdForDelSlots' => 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0)
                                         ];
                                         $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
                                     } ?>

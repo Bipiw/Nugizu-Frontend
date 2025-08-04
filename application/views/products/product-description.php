@@ -148,7 +148,7 @@
                     <?php } ?>
                 </div>
                 <?php
-                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0);
                     include('prod-slots.php'); ?>
@@ -172,7 +172,7 @@
         </a>
         <?php } else { */
                     if (
-                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
+                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
                     ) { ?>
                         <button class="btn btn-add-to-cart" name="requestForQuote" type="button"
                             onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
@@ -181,7 +181,7 @@
                     <?php //}
                     } ?>
 
-                    <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+                    <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']))) { ?>
                         <button class="btn btn-add-to-cart" name="inquiry" type="button"
                             onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
                             <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
@@ -224,7 +224,7 @@
         </a>
         <?php } else { */
             echo $frmBuyProduct->getFieldHtml('selprod_id');
-            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) { ?>
                 <button class="btn btn-add-to-cart" name="requestForQuote" type="button"
                     onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
                     <?php echo Labels::getLabel('BTN_REQUEST_FOR_QUOTE'); ?>

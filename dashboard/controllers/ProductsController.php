@@ -40,6 +40,11 @@ class ProductsController extends SellerBaseController
 
         $userId = $this->userParentId;
 
+        if (1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && !UserPrivilege::isUserHasValidSubsription($this->userParentId)) {
+            Message::addErrorMessage(Labels::getLabel("MSG_PLEASE_BUY_SUBSCRIPTION", $this->siteLangId));
+            FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
+        }
+
         if (
             0 == $recordId && FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0) &&
             Product::getActiveCount($userId) >= SellerPackages::getAllowedLimit($userId, $this->siteLangId, 'ossubs_products_allowed')
@@ -662,7 +667,7 @@ class ProductsController extends SellerBaseController
             }
 
             $prodCatObj = new ProductCategory($prodCat);
-            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);           
+            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
             foreach ($prodCatAttr as $attr) {
                 $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
             }
