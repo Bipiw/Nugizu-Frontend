@@ -1307,6 +1307,9 @@ class Cart extends FatModel
                     if (RequestForQuote::isCartTypeRfqOnly($product['shop_rfq_enabled'], $product['selprod_cart_type']) && isset($this->SYSTEM_ARR['rfqOnlyCount'])) {
                         $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;
                     }
+                    if($product['product_type'] == Product::PRODUCT_TYPE_SERVICE){
+                       $this->unsetServiceSlots($product['selprod_id']);
+                    }
                     unset($this->SYSTEM_ARR['cart'][$cartKey]);
                     $this->updateTempStockHold($product['selprod_id'], 0, 0);
                     if (($key == 'all' || md5($product['key']) == $key) && !$product['is_batch']) {

@@ -480,8 +480,8 @@ trait ProductSetup
                 $flatSlotDays[] = (int) $val;
             }
         }
-        $slotFromTime = $post['tslot_from_time'];
-        $slotToTime = $post['tslot_to_time'];
+        $slotFromTime = $post['tslot_from_time'] ?? [];
+        $slotToTime = $post['tslot_to_time'] ?? [];
         $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
         if ($availability == TimeSlot::DAY_ALL_DAYS && !isset($slotFromTime[TimeSlot::DAY_SUNDAY])) {
             return false;
