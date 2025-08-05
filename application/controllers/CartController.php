@@ -701,7 +701,11 @@ class CartController extends MyAppController
             if ($productAdd) {
                 $cObj = clone $cartObj;
                 $returnUserId = (true === MOBILE_APP_API_CALL) ? true : false;
-                $cartUserId = $cObj->add($productId, $quantity, 0, $returnUserId, $slotIds);
+                $slots = $slotIds;
+                if ($productId != $selprod_id) {
+                    $slots = [];
+                }
+                $cartUserId = $cObj->add($productId, $quantity, 0, $returnUserId, $slots);
                 if ($advanceEcommerce) {
                     if (0 == $ga4) {
                         $et = new EcommerceTracking(Labels::getLabel('MSG_PRODUCT_DETAIL', $this->siteLangId), UserAuthentication::getLoggedUserId(true));

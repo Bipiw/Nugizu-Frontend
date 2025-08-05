@@ -167,7 +167,7 @@ trait CatalogProduct
             }
             if ($productType == Product::PRODUCT_TYPE_SERVICE) {
                 $dateType = TimeSlot::getDateTypeArray($langId);
-                $fld = $frm->addRadioButtons(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', array('class' => 'list-radio'));
+                $fld = $frm->addRadioButtons(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, TimeSlot::DATES_UNAVAILABLE, array('class' => 'list-radio'));
                 $fld->requirements()->setRequired(false);
                 HtmlHelper::configureSwitchForRadio($fld);
             }
@@ -236,7 +236,7 @@ trait CatalogProduct
             }
         }
 
-        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED])) {
+        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED,Product::PRODUCT_TYPE_SERVICE])) {
             $fld = $frm->addRequiredField(Labels::getLabel('FRM_PRODUCT_WARRANTY', $langId), 'product_warranty');
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();

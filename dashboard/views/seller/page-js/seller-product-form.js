@@ -61,7 +61,12 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 	}
 
 	setUpSellerProduct = function (frm) {
-		if (!$(frm).validate()) { return; }
+		if (!$(frm).validate()) {
+			$('html, body').stop().animate({
+				scrollTop: $('.error:first').offset().top - ($(window).height() / 2) + ($('.error:first').outerHeight() / 2)
+			});
+			return;
+		}
 		ykevents.customizeProduct();
 		runningAjaxReq = true;
 		var data = fcom.frmData(frm);

@@ -22,7 +22,7 @@ var advanceMedia = false; /* open via advance media*/
         var data = fcom.frmData(frm);
         if (product_type === PRODUCT_TYPE_SERVICE && 0 != isWithoutVariants) {
             var slotdata = getServiceSlopsData();
-            var unavilableData = getBookableDatesData();
+            var unavilableData = getUnavailableDatesData();
             var extraData = $.param($.extend({}, slotdata, unavilableData)); // Convert objects to query string
             data += '&' + extraData;
         }
@@ -43,6 +43,18 @@ var advanceMedia = false; /* open via advance media*/
             $.ykmsg.close();
         });
     };
+
+    function getUnavailableDatesData() {
+        var result = {};
+
+        if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+            result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+                return flatpickrInstance.formatDate(date, "Y-m-d");
+            });
+        }
+
+        return result;
+    }
 
     productType = function (el) {
         let recordId = getCurrentFrmRecordId();
