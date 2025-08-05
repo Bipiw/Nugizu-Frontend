@@ -1,8 +1,9 @@
 .photo-gallery {
+    $padding: 0.5rem;
     position: relative;
     height: 100%;
     display: grid;
-    grid-gap: 0;
+    grid-gap: $padding;
     align-items: start;
     overflow: hidden;
     border-radius: $radius * 4;
@@ -20,7 +21,7 @@
     &-sub {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr 1fr;
-        grid-gap: 0em;
+        grid-gap: $padding;
 
         @include media-breakpoint-up(lg) {
             grid-template-columns: 1fr 1fr;
@@ -39,7 +40,6 @@
         display: block;
         width: 100%;
         overflow: hidden;
-
 
         img {
             @include transition;
