@@ -14,8 +14,8 @@ var advanceMedia = false; /* open via advance media*/
 
     setup = function (frm) {
         if (!$(frm).validate()) {
-            $('html,body').stop().animate({
-                scrollTop: $('.error:first').offset().top,
+            $('html, body').stop().animate({
+                scrollTop: $('.error:first').offset().top - ($(window).height() / 2) + ($('.error:first').outerHeight() / 2)
             });
             return;
         }
@@ -249,6 +249,10 @@ var advanceMedia = false; /* open via advance media*/
         }
         html += `</div>`;
         $('#shopSettingsBlock').html(html);
+        $('#addSlotBtn').text(EDIT);
+        if (!hasSlots) {
+            $('#addSlotBtn').text(ADD);
+        }
         $.ykmodal.close();
 
     };
