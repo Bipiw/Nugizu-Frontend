@@ -111,6 +111,7 @@ var cart = {
                 }
                 else {
                     cart.loadCartSummary();
+                    loadProductSlots(0);
                 }
                 $.ykmsg.close();
             });

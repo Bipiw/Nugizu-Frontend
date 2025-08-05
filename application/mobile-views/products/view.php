@@ -106,6 +106,19 @@ if (1 == $page) {
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
 
+    if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+        $transformed = array_values(array_reduce($product['service_slots'] , function ($carry, $slot) {
+            $date = $slot['date'];
+            if (!isset($carry[$date])) {
+                $carry[$date] = ['key' => $date, 'value' => []];
+            }
+
+            $carry[$date]['value'][] = $slot;
+            return $carry;
+        }, []));
+        $product['service_slots'] = $transformed;
+    }
+
     if (
         $fromDate <= $currentDate &&
         false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
@@ -122,8 +135,7 @@ if (1 == $page) {
         $product['product_rfq_btn'] = 1;
     }
 
-    if($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE))
-    {
+    if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE)) {
         $product['product_enquiry_btn'] = 1;
     }
 
