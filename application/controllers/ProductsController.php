@@ -2782,11 +2782,14 @@ class ProductsController extends MyAppController
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $templete = NULL;
         $slotId = FatApp::getPostedData('slotId', null, '');
-        if (Product::PRODUCT_TYPE_SERVICE == $prodType && !MOBILE_APP_API_CALL) {
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $slotId = explode(',', $slotId);
             $templete = 'products/get-availability-slots-service.php';
         }
         $this->set('slotId', $slotId);
+        if(MOBILE_APP_API_CALL){
+            $this->_template->render(true, true, $templete);
+        }
         $this->_template->render(false, false, $templete);
     }
 
@@ -2828,7 +2831,7 @@ class ProductsController extends MyAppController
         $this->set('prodType', $prodType);
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $templete = NULL;
-        if (Product::PRODUCT_TYPE_SERVICE == $prodType && !MOBILE_APP_API_CALL) {
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $slotId = explode(',', $slotId);
             $templete = 'products/get-slots-service.php';
         }
