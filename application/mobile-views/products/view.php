@@ -135,7 +135,7 @@ if (1 == $page) {
         $product['product_rfq_btn'] = 1;
     }
 
-    if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE)) {
+    if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE)) {
         $product['product_enquiry_btn'] = 1;
     }
 
