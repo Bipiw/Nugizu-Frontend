@@ -52,9 +52,6 @@
                 font-size: 16px;
                 font-family: 'Poppins', sans-serif;
                 background-color: #f6f6f6;
-                background-image: url({website_url}images/email/bg-top.png), url({website_url}images/email/bg-center.png), url({website_url}images/email/bg-bottom.png);
-                background-repeat: no-repeat, no-repeat, no-repeat;
-                background-position: top left, right center, bottom left;
             "
         >
         <tbody>

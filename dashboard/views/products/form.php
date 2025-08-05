@@ -403,10 +403,10 @@ if (null != $fld) {
                             data-bs-target="#serviceslots-block" aria-expanded="false" aria-controls="serviceslots-block">
                             <div class="card-head-label">
                                 <h3 class="card-head-title">
-                                    <?php echo Labels::getLabel('NAV_SERVICE_SLOTS_AND_UNAVAILABLE_DATES', $langId); ?>
+                                    <?php echo Labels::getLabel('LBL_SLOTS_&_AVALIBILITY_MANAGEMENT', $langId); ?>
                                 </h3>
                                 <span
-                                    class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_SERVICE_SLOTS_AND_UNAVAILABLE_DATES', $langId); ?>
+                                    class="text-muted"><?php echo Labels::getLabel('MSG_SLOTS_&_AVALIBILITY_MANAGEMENT', $langId); ?>
                                 </span>
                             </div>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>

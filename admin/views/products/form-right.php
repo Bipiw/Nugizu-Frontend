@@ -408,6 +408,7 @@ if (null != $fld) {
                         [
                             'attr' => [
                                 'class' => 'btn btn-outline-gray btn-icon',
+                                'id' => 'addSlotBtn',
                                 'onclick' => 'serviceSlotsForm(' . $selProdId . ')',
                                 'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
                             ],
@@ -420,7 +421,7 @@ if (null != $fld) {
                     $this->includeTemplate('_partial/listing/action-buttons.php', $btns);
                     ?>
                 </div>
-                <div class="card-table mb-2">
+                <div class="card-body px-4">
                     <div id="shopSettingsBlock" class="table-wrap">
                         <?php require_once 'search-service-slots.php'; ?>
                     </div>

@@ -320,29 +320,37 @@ function setupReviewAbuse(frm) {
             function (rsp) {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true);
+                displayDateSlots();
             }
         );
     };
 
-    loadProductSlots= function(selprod_id){
-        if(mainSelprodId !=selprod_id || 1 > selprod_id){
+    loadProductSlots = function (selprod_id = 0) {
+        if (0 == selprod_id) {
+            selprod_id = mainSelprodId;
+        }
+        if (mainSelprodId != selprod_id) {
             return;
         }
-         fcom.displayProcessing();
-          fcom.ajax(
-            fcom.makeUrl("Products","getSelectedSlots",[selprod_id]),'',
+        fcom.displayProcessing();
+        fcom.ajax(
+            fcom.makeUrl("Products", "getSelectedSlots", [selprod_id]), '',
             function (rsp) {
                 $('#serviceSlotsJs').html(rsp);
+                if ($('#serviceSlotsJs div.slotsDateJs').length === 0) {
+                    $('#serviceSlotsJs').remove();
+                }
             }
         );
+
     }
 
     contactSeller = function (shopId, selprod_id) {
         if (typeof selprod_id == undefined || selprod_id == null || selprod_id < 1) {
-           return false;
+            return false;
         }
         if (typeof shopId == undefined || shopId == null || shopId < 1) {
-           return false;
+            return false;
         }
         if (isUserLogged() == 0) {
             loginPopUpBox(true);

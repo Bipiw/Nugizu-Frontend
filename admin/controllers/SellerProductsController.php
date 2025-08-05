@@ -2657,11 +2657,23 @@ class SellerProductsController extends ListingBaseController
 
     public function serviceSlotsForm($selprodId, $isInventory)
     {
-        $frm = $this->getServiceSlotsForm($selprodId);
-        if (0 < $selprodId) {
-            $this->set('slotData', $this->getServiceSlotData($selprodId));
-            $frm->fill($this->getServiceSlotData($selprodId));
+        $postData = FatApp::getPostedData();
+
+        if (isset($postData['tslot_availability']) && $postData['tslot_availability'] == 2) {
+            $postData['tslot_day'] = range(0, 6);
+            $baseFromTime = $postData['tslot_from_time'][0] ?? [];
+            $baseToTime = $postData['tslot_to_time'][0] ?? [];
+            for ($i = 0; $i < 7; $i++) {
+                $postData['tslot_from_time'][$i] = $baseFromTime;
+                $postData['tslot_to_time'][$i] = $baseToTime;
+            }
         }
+        if (0 == FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 0)) {
+            $postData['tslot_availability'] = TimeSlot::DAY_ALL_DAYS;
+        }
+        $frm = $this->getServiceSlotsForm($selprodId);
+        $this->set('slotData', $postData);
+        $frm->fill($postData);
         $this->set('frm', $frm);
         $this->set('selprod_id', $selprodId);
         $this->set('isInventory', $isInventory);
@@ -2679,8 +2691,8 @@ class SellerProductsController extends ListingBaseController
         $daysArr = TimeSlot::getDaysArr($this->siteLangId);
         for ($i = 0; $i < count($daysArr); $i++) {
             $frm->addCheckBox($daysArr[$i], 'tslot_day[' . $i . ']', $i, array(), false);
-            $frm->addTextBox(Labels::getLabel('Lbl_From', $this->siteLangId), 'tslot_from_time[' . $i . '][]', '', ['readonly' => 'readonly']);
-            $frm->addTextBox(Labels::getLabel('Lbl_To', $this->siteLangId), 'tslot_to_time[' . $i . '][]', '', ['readonly' => 'readonly']);
+            $frm->addSelectBox(Labels::getLabel('FRM_FROM', $this->siteLangId), 'tslot_from_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
+            $frm->addSelectBox(Labels::getLabel('FRM_TO', $this->siteLangId), 'tslot_to_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
         }
 
         return $frm;

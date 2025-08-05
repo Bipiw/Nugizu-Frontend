@@ -99,11 +99,25 @@ if (1 == $page) {
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
     $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
+    $product['product_description'] = preg_replace('/<img\s+([^>]*?)style="[^"]*"\s*([^>]*)>/i', '<img $1$2>', $product['product_description']);
 
     $product['product_cart_btn'] = 0;
     $product['product_enquiry_btn'] = 0;
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
+
+    if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+        $transformed = array_values(array_reduce($product['service_slots'] , function ($carry, $slot) {
+            $date = $slot['date'];
+            if (!isset($carry[$date])) {
+                $carry[$date] = ['key' => $date, 'value' => []];
+            }
+
+            $carry[$date]['value'][] = $slot;
+            return $carry;
+        }, []));
+        $product['service_slots'] = $transformed;
+    }
 
     if (
         $fromDate <= $currentDate &&
@@ -116,13 +130,12 @@ if (1 == $page) {
     }
     $product['product_rfq_btn'] = 0;
     if (
-        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']))
+        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE)
     ) {
         $product['product_rfq_btn'] = 1;
     }
 
-    if($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED)
-    {
+    if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE)) {
         $product['product_enquiry_btn'] = 1;
     }
 

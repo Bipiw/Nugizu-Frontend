@@ -600,7 +600,7 @@ if (null !== $fld) {
                                     </h5>
                                 </div>
                                 <div class="card-head-toolbar">
-                                    <button class="link-underline" type="button"
+                                    <button class="link-underline" id="addSlotBtn" type="button"
                                         title=" <?php echo (count($slotData) > 0) ? Labels::getLabel('BTN_UPDATE_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId); ?>"
                                         onclick="serviceSlotsForm(<?php echo $selprod_id; ?>)"><?php echo ((count($slotData) > 0) ? Labels::getLabel('BTN_EDIT', $siteLangId) : Labels::getLabel('BTN_ADD', $siteLangId)); ?></button>
                                 </div>

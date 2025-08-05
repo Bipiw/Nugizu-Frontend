@@ -1824,9 +1824,9 @@ class SellerProduct extends MyAppModel
             }
         }
 
-        /* if (RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
+        if (RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
             unset($arr[self::CART_TYPE_CART_ONLY]);
-        } */
+        }
         return $arr;
     }
 

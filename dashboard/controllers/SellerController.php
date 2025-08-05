@@ -1761,10 +1761,10 @@ class SellerController extends SellerBaseController
         if (!$this->isShopActive($this->userParentId)) {
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'shop'));
         }
-        if (1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && !UserPrivilege::isUserHasValidSubsription($this->userParentId)) {
-            Message::addErrorMessage(Labels::getLabel("MSG_PLEASE_BUY_SUBSCRIPTION", $this->siteLangId));
-            FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
-        }
+        // if (1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && !UserPrivilege::isUserHasValidSubsription($this->userParentId)) {
+        //     Message::addErrorMessage(Labels::getLabel("MSG_PLEASE_BUY_SUBSCRIPTION", $this->siteLangId));
+        //     FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
+        // }
 
         if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
             $this->set("statusButtons", true);
@@ -3610,6 +3610,7 @@ class SellerController extends SellerBaseController
                 'op_invoice_number',
                 'op_selprod_title',
                 'op_product_name',
+                'op_product_type',
                 'op_brand_name',
                 'op_selprod_options',
                 'op_selprod_sku',
@@ -5158,7 +5159,7 @@ class SellerController extends SellerBaseController
         if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
 
             $unsetKeyArr = array();
-            if (1 > $shopDetails['shop_rfq_enabled']) {
+            if (1 > $shopDetails['shop_rfq_enabled'] && (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0))) {
                 $unsetKeyArr = [SellerProduct::CART_TYPE_BOTH, SellerProduct::CART_TYPE_RFQ_ONLY];
             }
 

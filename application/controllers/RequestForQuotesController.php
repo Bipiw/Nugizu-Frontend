@@ -29,7 +29,7 @@ class RequestForQuotesController extends MyAppController
         $frm = RequestForQuote::getForm($isUserLogged, $productType);
         if (1 > $selprodId) {
             $productTypeArr = Product::getProductTypes($this->siteLangId);
-            unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED]);
+            unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED],$productTypeArr[Product::PRODUCT_TYPE_SERVICE]);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_TYPE', $this->siteLangId), 'rfq_product_type', $productTypeArr, Product::PRODUCT_TYPE_PHYSICAL, [], '');
             $fld->requirements()->setRequired();
 

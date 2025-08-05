@@ -402,3 +402,6 @@
     - Bug-095208 - PHP Error Displayed on Feedback Review Setup Form (Buyer Panel)
     - Bug-095206 - PHP Error Displayed on Return Request Detail Page (Seller/Buyer Panel)
     - Bug-095232 - Issue while selecting slot on product detail page
+    - Bug-095170 - The RFQ offer limit details are missing on the thank you page after purchasing an add-on package.
+    - Bug-095150 - Issue: Seller cannot access Product Listings When Downgrading Subscription
+    - Bug-095308 - Add to cart option appears in case of variant and cataog.

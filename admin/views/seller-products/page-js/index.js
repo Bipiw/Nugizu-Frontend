@@ -62,7 +62,7 @@
             fcom.closeProcessing();
             $.ykmodal(t.html, false, "modal-dialog-vertical-md");
             fcom.removeLoader();
-
+            setTimeout(function () { $('.fromTime-js').change(); }, 400);
         });
     }
 

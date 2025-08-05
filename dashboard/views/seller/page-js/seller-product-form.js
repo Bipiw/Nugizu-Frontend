@@ -61,7 +61,12 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 	}
 
 	setUpSellerProduct = function (frm) {
-		if (!$(frm).validate()) { return; }
+		if (!$(frm).validate()) {
+			$('html, body').stop().animate({
+				scrollTop: $('.error:first').offset().top - ($(window).height() / 2) + ($('.error:first').outerHeight() / 2)
+			});
+			return;
+		}
 		ykevents.customizeProduct();
 		runningAjaxReq = true;
 		var data = fcom.frmData(frm);
@@ -343,12 +348,27 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), data, function (t) {
 			fcom.closeProcessing();
 			$.ykmodal(t, false, "modal-dialog-vertical-md");
+			setTimeout(function () { $('.fromTime-js').change(); }, 400);
 		});
 	};
 
 	setupServiceSlots = function (frm) {
 		if (!$(frm).validate()) {
 			return;
+		}
+		if (1 == $(".availabilityType-js:checked").val()) {
+			if (
+				$(".fromTime-js:not(:disabled) option:selected").val() == '' ||
+				$(".toTime-js:not(:disabled) option:selected").val() == ''
+			) {
+				$.ykmsg.error(langLbl.invalidTimeSlot);
+				return false;
+			}
+		} else {
+			if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
+				$.ykmsg.error(langLbl.invalidTimeSlot);
+				return false;
+			}
 		}
 		var data = fcom.frmData(frm);
 		var params = new URLSearchParams(data);
@@ -410,6 +430,10 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		}
 		html += `</div>`;
 		$('#shopSettingsBlock').html(html);
+		$('#addSlotBtn').text(EDIT);
+		if (!hasSlots) {
+			$('#addSlotBtn').text(ADD);
+		}
 		$.ykmodal.close();
 
 	};
@@ -456,17 +480,17 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		return result;
 	}
 
-function getUnavailableDatesData() {
-    var result = {};
+	function getUnavailableDatesData() {
+		var result = {};
 
-    if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
-        result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function(date) {
-            return flatpickrInstance.formatDate(date, "Y-m-d");
-        });
-    }
+		if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+			result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+				return flatpickrInstance.formatDate(date, "Y-m-d");
+			});
+		}
 
-    return result;
-}
+		return result;
+	}
 
 
 })();

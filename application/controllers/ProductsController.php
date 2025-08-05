@@ -1719,7 +1719,7 @@ class ProductsController extends MyAppController
             $brandSrch = clone $prodSrchObj;
             $brandSrch->validateAndJoinDeliveryLocation(false, false);
             $brandSrch->joinProductToCategory($this->siteLangId);
-            $brandSrch->addMultipleFields(array('brand_id', 'COALESCE(tb_l.brand_name, brand.brand_identifier) as brand_name', 'if(LOCATE("' . $keyword . '", COALESCE(tb_l.brand_name, brand.brand_identifier)) > 0, LOCATE("' . $keyword . '", COALESCE(tb_l.brand_name, brand.brand_identifier)), 99) as level'));
+            $brandSrch->addMultipleFields(array('brand_id', 'COALESCE(tb_l.brand_name, brand.brand_identifier) as brand_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", COALESCE(tb_l.brand_name, brand.brand_identifier)) > 0, LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", COALESCE(tb_l.brand_name, brand.brand_identifier)), 99) as level'));
             //$brandSrch->addKeywordSearch($keyword, false, false);
             $brandSrch->addCondition('brand_name', 'LIKE', '%' . $keyword . '%');
             // $cnd->attachCondition('brand.brand_identifier', 'LIKE', '%' . $keyword . '%', 'OR');
@@ -1756,7 +1756,7 @@ class ProductsController extends MyAppController
             $catSrch->doNotLimitRecords();
 
             $srch->joinTable('(' . $catSrch->getQuery() . ')', 'INNER JOIN', 'qryProducts.qryProducts_prodcat_id = cr.pcr_prodcat_id', 'qryProducts');
-            $srch->addMultipleFields(array('prodcat_id', 'COALESCE(c_l.prodcat_name, c.prodcat_identifier) as prodcat_name', 'if(LOCATE("' . $keyword . '", COALESCE(c_l.prodcat_name, c.prodcat_identifier)) > 0, LOCATE("' . $keyword . '", COALESCE(c_l.prodcat_name, c.prodcat_identifier)), 99) as level'));
+            $srch->addMultipleFields(array('prodcat_id', 'COALESCE(c_l.prodcat_name, c.prodcat_identifier) as prodcat_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", COALESCE(c_l.prodcat_name, c.prodcat_identifier)) > 0, LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", COALESCE(c_l.prodcat_name, c.prodcat_identifier)), 99) as level'));
             $srch->joinTable(ProductCategory::DB_TBL, 'INNER JOIN', 'c.prodcat_id = cr.pcr_prodcat_id', 'c');
             $srch->joinTable(
                 ProductCategory::DB_TBL_LANG,
@@ -1777,7 +1777,7 @@ class ProductsController extends MyAppController
             $srch = Tag::getSearchObject($this->siteLangId);
             $srch->doNotCalculateRecords();
             $srch->setPageSize(10);
-            $srch->addMultipleFields(array('tag_id', 'tag_name', 'if(LOCATE("' . $keyword . '", tag_name) > 0 , LOCATE("' . $keyword . '", tag_name), 99) as level'));
+            $srch->addMultipleFields(array('tag_id', 'tag_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", tag_name) > 0 , LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", tag_name), 99) as level'));
             $srch->addOrder('level');
             $srch->addGroupby('tag_id');
             $srch->addHaving('tag_name', 'LIKE', '%' . urldecode($keyword) . '%');
@@ -1787,7 +1787,7 @@ class ProductsController extends MyAppController
                 $prodSrchObj->validateAndJoinDeliveryLocation(false, false);
                 $prodSrchObj->setPageSize(10);
                 $prodSrchObj->joinProductToCategory($this->siteLangId);
-                $prodSrchObj->addMultipleFields(array('selprod_id', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'COALESCE(c_l.prodcat_name, c.prodcat_identifier) as prodcat_name', 'if(LOCATE("' . $keyword . '", COALESCE(selprod_title, product_name, product_identifier)) > 0, LOCATE("' . $keyword . '", COALESCE(selprod_title, product_name, product_identifier)), 99) as level'));
+                $prodSrchObj->addMultipleFields(array('selprod_id', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title', 'COALESCE(c_l.prodcat_name, c.prodcat_identifier) as prodcat_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", COALESCE(selprod_title, product_name, product_identifier)) > 0, LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", COALESCE(selprod_title, product_name, product_identifier)), 99) as level'));
                 $prodSrchObj->addKeywordSearch($keyword, false, false);
                 $prodSrchObj->addOrder('level');
                 $prodSrchObj->addGroupBy('selprod_title');
@@ -2787,6 +2787,9 @@ class ProductsController extends MyAppController
             $templete = 'products/get-availability-slots-service.php';
         }
         $this->set('slotId', $slotId);
+        if(MOBILE_APP_API_CALL){
+            $this->_template->render(true, true, $templete);
+        }
         $this->_template->render(false, false, $templete);
     }
 

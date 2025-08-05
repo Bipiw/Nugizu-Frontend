@@ -16,14 +16,14 @@ $cartClass = isset($controller) ? 'addprodSlotsJS' : '';
                     if (0 < $loopCount) {
                         echo '</div></li>';
                     }
-                    ?>
+            ?>
                     <li class="slots-item slotsDateJs" data-date="<?php echo $slot['date'] ?>">
                         <date class="date">
                             <?php echo $slot['date']; ?>
                         </date>
                         <div class="time-wrap">
                         <?php }
-                $dateTimeVar = $slotDateTime; ?>
+                    $dateTimeVar = $slotDateTime; ?>
 
                         <time class="time addSlotsJS <?php echo $cartClass ?>" data-slot-id="<?php echo $slot['tslot_id'] ?>"
                             data-date="<?php echo $slot['date'] ?>" data-key="<?php echo $product['selprod_id'] ?>">
@@ -32,11 +32,11 @@ $cartClass = isset($controller) ? 'addprodSlotsJS' : '';
                             <button type="button" class="slots-remove btn-close btn-close-white"
                                 onclick="cart.removeSlot('<?php echo $product['selprod_id'] ?>','<?php echo $slot['tslot_id'] . '|' . $slot['date'] ?>','checkout')"></button>
                         </time>
-                        <?php $loopCount++;
-                        if ($loopCount == count($product['service_slots'])) {
-                            echo '</div></li>';
-                        }
-            } ?>
+                    <?php $loopCount++;
+                    if ($loopCount == count($product['service_slots'])) {
+                        echo '</div></li>';
+                    }
+                } ?>
         </ul> <button class="link link-underline link-brand">View More <svg class="svg" width="16" height="16"
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                 <path fill="none" d="M0 0h24v24H0z"></path>
@@ -48,7 +48,7 @@ $cartClass = isset($controller) ? 'addprodSlotsJS' : '';
 </div>
 
 <script>
-    $(document).on('click', 'button.slots-remove', function () {
+    $(document).on('click', 'button.slots-remove', function() {
         const timeTag = $(this).closest('time');
         const timeWrap = timeTag.closest('.time-wrap');
         const li = timeTag.closest('li.slots-item');
@@ -57,6 +57,9 @@ $cartClass = isset($controller) ? 'addprodSlotsJS' : '';
 
         if (timeWrap.find('time').length === 0) {
             li.remove();
+        }
+        if ($('#serviceSlotsJs div.slotsDateJs').length === 0) {
+            $('#serviceSlotsJs').remove();
         }
     });
 </script>

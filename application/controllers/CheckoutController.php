@@ -259,7 +259,7 @@ class CheckoutController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl('checkout', 'index'));
         }
 
-        $criteria = array('hasProducts' => true, 'hasStock' => true);
+        $criteria = array('hasProducts' => true, 'hasStock' => true,'isProductServiceSlotsSet' => true);
         if (!$this->isEligibleForNextStep($criteria)) {
             FatApp::redirectUser(UrlHelper::generateUrl('cart'));
         }

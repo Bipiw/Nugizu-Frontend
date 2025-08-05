@@ -11,7 +11,11 @@ var cart = {
             data.append('slotid[]', slot);
         });
         if (0 < $(".list-addons--js").length && typeof mainSelprodId != 'undefined' && mainSelprodId == selprod_id) {
-            $(".list-addons--js").find("input").each();
+            $(".list-addons--js").find("input").each(function (e) {
+                if (($(this).val() > 0) && (!$(this).closest(".addon--js").hasClass("cancelled--js"))) {
+                    data = data + '&' + $(this).attr('data-lang') + "=" + $(this).val();
+                }
+            });
         }
 
         fcom.updateWithAjax(fcom.makeUrl('Cart', 'add'), data.toString(), function (ans) {
@@ -20,7 +24,11 @@ var cart = {
             if (ans['redirect']) {
                 location = ans['redirect'];
             }
-            fcom.displaySuccessMessage(ans.msg);
+            if (ans.errror > 0) {
+                fcom.displayErrorMessage(ans.msg);
+            } else {
+                fcom.displaySuccessMessage(ans.msg);
+            }
 
             productData = [];
             var totalCartItemsPrice = 0;
@@ -107,6 +115,7 @@ var cart = {
                 }
                 else {
                     cart.loadCartSummary();
+                    loadProductSlots(0);
                 }
                 $.ykmsg.close();
             });

@@ -1522,6 +1522,7 @@ class BuyerController extends BuyerBaseController
                 'op_invoice_number',
                 'op_selprod_title',
                 'op_product_name',
+                'op_product_type',
                 'op_brand_name',
                 'op_selprod_options',
                 'op_selprod_sku',
@@ -1771,7 +1772,7 @@ class BuyerController extends BuyerBaseController
         $srch->joinOrderReturnReasons();
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addMultipleFields(array('orrequest_id', 'orrequest_status', ));
+        $srch->addMultipleFields(array('orrequest_id', 'orrequest_status'));
         $rs = $srch->getResultSet();
         $requestRow = FatApp::getDb()->fetch($rs);
         if (!$requestRow) {
@@ -2862,7 +2863,6 @@ class BuyerController extends BuyerBaseController
         $notAvailable = 0;
         $orderProducts = OrderProduct::getOpArrByOrderId($orderId, false);
         $opSelprodIdsArr = array_column($orderProducts, 'op_selprod_id');
-
         foreach ($cartInfo as $key => $quantity) {
             $keyDecoded = LibHelper::isJson($orderDetail['order_cart_data']) ? json_decode(base64_decode($key), true) : unserialize(base64_decode($key));
 
@@ -2876,6 +2876,10 @@ class BuyerController extends BuyerBaseController
             }
 
             $selProdData = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_cart_type'], false);
+            if (!$selProdData) {
+                $notAvailable++;
+                continue;
+            }
             if (SellerProduct::CART_TYPE_RFQ_ONLY == $selProdData['selprod_cart_type']) {
                 $notAvailable++;
                 continue;
@@ -2891,6 +2895,9 @@ class BuyerController extends BuyerBaseController
             if (!$product) {
                 $notAvailable++;
             } else {
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    $quantity = 1;
+                }
                 $cartObj->add($selprod_id, $quantity);
             }
         }
