@@ -20,6 +20,9 @@ $selProdBadge = Badge::getSelprodBadges($siteLangId, [$product['selprod_id']]);
 $shopBadge = Badge::getShopBadges($siteLangId, [$product['shop_id']]);
 $badgesArr = $selProdBadge + $shopBadge;
 $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'siteLangId' => $siteLangId], false);
-if($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED){
+if($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE){
     require(CONF_THEME_PATH . '_partial/collection/product-price.php');
+}
+if($product['product_type'] == Product::PRODUCT_TYPE_SERVICE){
+    require(CONF_THEME_PATH . '_partial/collection/product-price-service.php');
 }
