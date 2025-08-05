@@ -337,8 +337,12 @@ function setupReviewAbuse(frm) {
             fcom.makeUrl("Products", "getSelectedSlots", [selprod_id]), '',
             function (rsp) {
                 $('#serviceSlotsJs').html(rsp);
+                if ($('#serviceSlotsJs div.slotsDateJs').length === 0) {
+                    $('#serviceSlotsJs').remove();
+                }
             }
         );
+
     }
 
     contactSeller = function (shopId, selprod_id) {
