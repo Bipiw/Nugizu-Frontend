@@ -197,6 +197,7 @@ class AdminBaseController extends FatController
                     'enableRfqModule' => Labels::getLabel('LBL_PLEASE_ENABLE_RFQ_MODULE_FIRST.', $this->siteLangId),
                     'disableHidePriceSettings' => Labels::getLabel('LBL_PLEASE_DISABLE_HIDE_PRICE_SETTING_FIRST.', $this->siteLangId),
                     'confirmDisableRfq' => Labels::getLabel('LBL_ARE_YOU_SURE?_GLOBAL_RFQ_MODULE_WILL_BE_DISABLED', $this->siteLangId),
+                    'enableShipbyAdmin' => Labels::getLabel('LBL_PLEASE_ENABLE_SHIP_BY_ADMIN_ONLY_SETTINGS_FIRST', $this->siteLangId),
                 );
                 foreach ($languages as $val) {
                     if (empty($val)) {

@@ -405,8 +405,13 @@ class Shipping
                 SystemLog::system($msg, $title);
                 continue;
             }
-            $shopAddress = 0 < $isProductShippedBySeller ? $this->getShopAddress($product['shop_id']) : $this->getShopAddress(0);
+            $useSellerAddress = 0;
+            if (isset($shippingApiObj->settings['use_shop_address'])) {
+                $useSellerAddress = $shippingApiObj->settings['use_shop_address'];
+            }
+            $shopAddress = (0 < $isProductShippedBySeller || 0 < $useSellerAddress) ? $this->getShopAddress($product['shop_id']) : $this->getShopAddress(0);
             $shopAddress = FatUtility::convertToType($shopAddress, FatUtility::VAR_STRING);
+
 
             if (method_exists($shippingApiObj, 'setAddressReference')) {
                 $referenceId = str_pad($shopAddress['shop_id'], 6, "0", STR_PAD_LEFT);
@@ -435,7 +440,7 @@ class Shipping
             }
             /* Retrieve Selected Shipping Service Detail. */
 
-            
+
             $prodWeight = $product['product_weight'] * $product['quantity'];
             $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
             $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
