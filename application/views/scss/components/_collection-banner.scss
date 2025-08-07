@@ -182,9 +182,12 @@
     background: $bg-placeholder;
     border-radius: $kart;
     text-align: center;
-    aspect-ratio: 2/3;
     position: relative;
     overflow: hidden;
+
+    @include media-breakpoint-down(sm) {
+      aspect-ratio: 2/3;
+    }
 
     &:before {
       position: absolute;
