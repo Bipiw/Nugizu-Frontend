@@ -94,7 +94,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                     }
                                                                     echo ' | ';
                                                                 }
-                                                                echo Labels::getLabel('LBL_Quantity:', $siteLangId);
+                                                                echo ($product['product_type'] != Product::PRODUCT_TYPE_SERVICE) ? Labels::getLabel('LBL_Quantity:', $siteLangId) : Labels::getLabel('LBL_SLOTS:', $siteLangId) ;
                                                                 echo $product['quantity']; ?>
                                                             </div>
                                                         </div>

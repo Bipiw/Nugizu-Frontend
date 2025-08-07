@@ -164,7 +164,7 @@ trait ProductSetup
         }
         $useShopPolicy = $frm->addCheckBox($label, 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
 
-        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId), 'selprod_return_age');
             $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_WARRANTY_IN_DAYS', $this->siteLangId) . ' </span>';
 
@@ -175,6 +175,8 @@ trait ProductSetup
             $orderReturnAgeUnReqFld = new FormFieldRequirement('selprod_return_age', Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId));
             $orderReturnAgeUnReqFld->setRequired(false);
             $orderReturnAgeUnReqFld->setPositive();
+        } else {
+            $frm->addHiddenField('', 'selprod_return_age', 0);
         }
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
@@ -188,13 +190,12 @@ trait ProductSetup
             $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
             $orderCancellationAgeUnReqFld->setRequired(false);
             $orderCancellationAgeUnReqFld->setPositive();
-        }
 
-        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
-            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
-            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
-        }
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+            if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
+                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
+            }
+
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
         }

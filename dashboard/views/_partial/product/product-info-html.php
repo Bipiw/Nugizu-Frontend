@@ -20,7 +20,7 @@ if (isset($order)) {
     $productTitle = html_entity_decode($productTitle, ENT_QUOTES, 'utf-8');
     $brandName = $order['op_brand_name'];
 
-    $str = Labels::getLabel('LBL_QTY:_{QTY}', $siteLangId);
+    $str = $order['op_product_type'] != Product::PRODUCT_TYPE_SERVICE ? Labels::getLabel('LBL_QTY:_{QTY}', $siteLangId) : Labels::getLabel('LBL_SLOTS:_{QTY}', $siteLangId);
     $options = isset($order['op_qty']) ? CommonHelper::replaceStringData($str, ['{QTY}' => $order['op_qty']]) : '';
 
     if ($order['op_selprod_options'] != '') {

@@ -519,7 +519,7 @@ class Cart extends FatModel
                         }
                     }
                     $this->basketProducts[$key]['service_slots'] = $slotsArr;
-                    if(empty($slotsArr)){
+                    if (empty($slotsArr)) {
                         unset($this->basketProducts[$key]);
                     }
                 }
@@ -1307,8 +1307,8 @@ class Cart extends FatModel
                     if (RequestForQuote::isCartTypeRfqOnly($product['shop_rfq_enabled'], $product['selprod_cart_type']) && isset($this->SYSTEM_ARR['rfqOnlyCount'])) {
                         $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;
                     }
-                    if($product['product_type'] == Product::PRODUCT_TYPE_SERVICE){
-                       $this->unsetServiceSlots($product['selprod_id']);
+                    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                        $this->unsetServiceSlots($product['selprod_id']);
                     }
                     unset($this->SYSTEM_ARR['cart'][$cartKey]);
                     $this->updateTempStockHold($product['selprod_id'], 0, 0);
@@ -2643,11 +2643,13 @@ class Cart extends FatModel
 
     public function setServiceSlots($selprod_id, $slotIds)
     {
+        $key = $this->getSelProdIdKey($selprod_id);
         if (0 < count($slotIds)) {
             $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id] = $slotIds;
-            $key = $this->getSelProdIdKey($selprod_id);
             $this->SYSTEM_ARR['cart'][$key] = count($slotIds);
+            return true;
         }
+        $this->SYSTEM_ARR['cart'][$key] = 1;
     }
 
     public function getServiceSlots($selprod_id)
@@ -2847,29 +2849,29 @@ class Cart extends FatModel
     }
 
     private function filterAvailableSlots(array $slotIds): array
-{
-    $today = date('Y-m-d');
-    $currentHour = (int) date('H');
+    {
+        $today = date('Y-m-d');
+        $currentHour = (int) date('H');
 
-    return array_filter($slotIds, function ($item) use ($today, $currentHour) {
-        if (strpos($item, '|') === false) {
-            return false;
-        }
-        list($id, $date) = explode('|', $item);
-        if ($date < $today) {
-            return false;
-        }
-        if ($date === $today) {
-            $tslot = TimeSlot::getAttributesById($id, ['tslot_to_time']);
-            if (!empty($tslot['tslot_to_time'])) {
-                $slotHour = (int) date('H', strtotime($tslot['tslot_to_time']));
-                if ($currentHour >= $slotHour) {
-                    return false;
+        return array_filter($slotIds, function ($item) use ($today, $currentHour) {
+            if (strpos($item, '|') === false) {
+                return false;
+            }
+            list($id, $date) = explode('|', $item);
+            if ($date < $today) {
+                return false;
+            }
+            if ($date === $today) {
+                $tslot = TimeSlot::getAttributesById($id, ['tslot_to_time']);
+                if (!empty($tslot['tslot_to_time'])) {
+                    $slotHour = (int) date('H', strtotime($tslot['tslot_to_time']));
+                    if ($currentHour >= $slotHour) {
+                        return false;
+                    }
                 }
             }
-        }
 
-        return true;
-    });
-}
+            return true;
+        });
+    }
 }

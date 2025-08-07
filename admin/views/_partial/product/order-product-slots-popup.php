@@ -23,7 +23,7 @@
 
         echo '<button type="button" class="link link-underline link-brand" type="button" data-bs-toggle="dropdown"
     aria-expanded="false" data-bs-auto-close="outside">
-    ' . Labels::getLabel("LBL_BOOKED_SLOTS") . ' <svg class="svg" width="16" height="16"
+    ' . Labels::getLabel("LBL_BOOKED_SLOTS") . '(' . $order['op_qty'] . ')<svg class="svg" width="16" height="16"
         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
         <path fill="none" d="M0 0h24v24H0z"></path>
         <path
