@@ -142,6 +142,7 @@ $pickupItemsCount = count($pickupItems);
         <ul class="list-cart">
         <?php } ?>
         <?php
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
         foreach ($products as $product) {
             if ($product['fulfillment_type'] == Shipping::FULFILMENT_PICKUP || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $product['selprod_instant_delivery'] == SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
                 continue;
@@ -197,8 +198,21 @@ $pickupItemsCount = count($pickupItems);
                                             <div class="products-price-off">
                                                 <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
                                             </div>
+                                        <?php }
+                                        if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
+                                            <span class="text-muted txt-sm"> <?php echo Labels::getLabel("LBL__/_PER_SLOT", $siteLangId) ?> </span>
                                         <?php } ?>
                                     </div>
+                                    <?php
+                                    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                                        $productdata = [
+                                            'product' => $product,
+                                            'controller' => 'cart',
+                                            'code' => $product['selprod_id'],
+                                            'shopIdForDelSlots' => 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0)
+                                        ];
+                                        $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
+                                    } ?>
                                     <div class="options">
                                         <?php
                                         if (isset($product['options']) && count($product['options'])) {
