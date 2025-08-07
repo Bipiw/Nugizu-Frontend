@@ -280,7 +280,7 @@ class CollectionsController extends ListingBaseController
             $displayItemsCount = !empty($range) ? min($range) : 1;
         }
 
-        if ($post['collection_type'] == Collections::COLLECTION_TYPE_BANNER && $post['collection_layout_type'] != Collections::TYPE_BANNER_LAYOUT2) {
+        if ($post['collection_type'] == Collections::COLLECTION_TYPE_BANNER && $post['collection_layout_type'] != Collections::TYPE_BANNER_LAYOUT2 && $post['collection_layout_type'] != Collections::TYPE_BANNER_LAYOUT6) {
             $displayItemsCount = Collections::getBannersCount()[$post['collection_layout_type']];
         }
 
@@ -845,7 +845,7 @@ class CollectionsController extends ListingBaseController
             $blocationId = $bannerLocation['blocation_id'];
         }
 
-        if ($post['collection_layout_type'] == Collections::TYPE_BANNER_LAYOUT2) {
+        if ($post['collection_layout_type'] == Collections::TYPE_BANNER_LAYOUT2 || $post['collection_layout_type'] == Collections::TYPE_BANNER_LAYOUT6) {
             $displayItemsCount = $post['collection_primary_records'];
         } else {
             $displayItemsCount = Collections::getBannersCount()[$post['collection_layout_type']];

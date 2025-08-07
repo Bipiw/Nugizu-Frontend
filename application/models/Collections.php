@@ -67,6 +67,7 @@ class Collections extends MyAppModel
     public const TYPE_BANNER_LAYOUT2 = 12;
     public const TYPE_BANNER_LAYOUT4 = 36;
     public const TYPE_BANNER_LAYOUT5 = 38;
+    public const TYPE_BANNER_LAYOUT6 = 43;
     // public const TYPE_BANNER_LAYOUT3 = 13; /* Applicable For Apps only. */
     public const TYPE_FAQ_LAYOUT1 = 14;
     public const TYPE_TESTIMONIAL_LAYOUT1 = 15;
@@ -184,6 +185,7 @@ class Collections extends MyAppModel
         self::TYPE_PRODUCT_LAYOUT1,
         self::TYPE_BRAND_LAYOUT1,
         self::TYPE_BANNER_LAYOUT2,
+        self::TYPE_BANNER_LAYOUT6,
     ];
 
     /**
@@ -312,6 +314,7 @@ class Collections extends MyAppModel
             self::TYPE_BANNER_LAYOUT2 => Labels::getLabel('LBL_BANNER_LAYOUT2', $langId),
             self::TYPE_BANNER_LAYOUT4 => Labels::getLabel('LBL_BANNER_LAYOUT4', $langId),
             self::TYPE_BANNER_LAYOUT5 => Labels::getLabel('LBL_BANNER_LAYOUT5', $langId),
+            self::TYPE_BANNER_LAYOUT6 => Labels::getLabel('LBL_BANNER_LAYOUT6', $langId),
             // self::TYPE_BANNER_LAYOUT3 => Labels::getLabel('LBL_MOBILE_BANNER_LAYOUT', $langId),
             self::TYPE_FAQ_LAYOUT1 => Labels::getLabel('LBL_FAQ_LAYOUT1', $langId),
             self::TYPE_TESTIMONIAL_LAYOUT1 => Labels::getLabel('LBL_TESTIMONIAL_LAYOUT1', $langId),
@@ -340,6 +343,7 @@ class Collections extends MyAppModel
                 self::TYPE_BANNER_LAYOUT2 => Labels::getLabel('LBL_BANNER_LAYOUT2', $langId),
                 self::TYPE_BANNER_LAYOUT4 => Labels::getLabel('LBL_BANNER_LAYOUT4', $langId),
                 self::TYPE_BANNER_LAYOUT5 => Labels::getLabel('LBL_BANNER_LAYOUT5', $langId),
+                self::TYPE_BANNER_LAYOUT6 => Labels::getLabel('LBL_BANNER_LAYOUT6', $langId),
                 // self::TYPE_BANNER_LAYOUT3 => Labels::getLabel('LBL_MOBILE_BANNER_LAYOUT', $langId),
             ],
             self::COLLECTION_TYPE_BRAND => [
@@ -416,6 +420,7 @@ class Collections extends MyAppModel
             self::TYPE_BANNER_LAYOUT2 => 2,
             self::TYPE_BANNER_LAYOUT4 => 3,
             self::TYPE_BANNER_LAYOUT5 => 3,
+            self::TYPE_BANNER_LAYOUT6 => 2,
             // self::TYPE_BANNER_LAYOUT3 => 1
         ];
     }
@@ -454,7 +459,23 @@ class Collections extends MyAppModel
                 ],
                 applicationConstants::SCREEN_MOBILE => [
                     'width' => 640,
-                    'height' => 360
+                    'height' => 480
+                ],
+
+            ],
+            self::TYPE_BANNER_LAYOUT6 => [
+                applicationConstants::SCREEN_DESKTOP => [
+                    'width' => 920,
+                    'height' => 690
+                ],
+
+                applicationConstants::SCREEN_IPAD => [
+                    'width' => 660,
+                    'height' => 198
+                ],
+                applicationConstants::SCREEN_MOBILE => [
+                    'width' => 640,
+                    'height' => 480
                 ],
 
             ],
@@ -508,6 +529,7 @@ class Collections extends MyAppModel
             self::TYPE_SPONSORED_SHOP_LAYOUT => 'Sponsored-Shops.png',
             self::TYPE_BANNER_LAYOUT1 => 'Banner-Layout-1.png',
             self::TYPE_BANNER_LAYOUT2 => 'Banner-Layout-2.png',
+            self::TYPE_BANNER_LAYOUT6 => 'Banner-Layout-2.png',
             self::TYPE_BANNER_LAYOUT4 => 'Banner-Layout-4.png',
             self::TYPE_BANNER_LAYOUT5 => 'Banner-Layout-5.png',
             // self::TYPE_BANNER_LAYOUT3 => 'Banner-Layout-2.png',
@@ -1104,6 +1126,7 @@ class Collections extends MyAppModel
             self::TYPE_SPONSORED_SHOP_LAYOUT => 'sponsored-shop-layout',
             self::TYPE_BANNER_LAYOUT1 => 'banner-layout-1',
             self::TYPE_BANNER_LAYOUT2 => 'banner-layout-2',
+            self::TYPE_BANNER_LAYOUT6 => 'banner-layout-6',
             self::TYPE_BANNER_LAYOUT4 => 'banner-layout-4',
             self::TYPE_BANNER_LAYOUT5 => 'banner-layout-5',
             // self::TYPE_BANNER_LAYOUT3 => 'banner-layout-3',
@@ -1147,6 +1170,9 @@ class Collections extends MyAppModel
                 $range = range(5, 8);
                 break;
             case self::TYPE_BANNER_LAYOUT2:
+                $range = range(2, 3);
+                break;
+            case self::TYPE_BANNER_LAYOUT6:
                 $range = range(2, 3);
                 break;
         }

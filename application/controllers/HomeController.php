@@ -159,6 +159,16 @@ class HomeController extends MyAppController
                         $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
                     }
                     break;
+                case Collections::TYPE_BANNER_LAYOUT6:
+                    if (isset($collection['banners'])) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
+                        $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-sixth-layout.php', true, true);
+                        $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
+                    }
+                    break;
                 case Collections::TYPE_PRODUCT_LAYOUT1:
                 case Collections::TYPE_PRODUCT_LAYOUT6:
                     $homePageProdLayout1 = CacheHelper::get('homePageProdLayout1' . $collection['collection_id'] . $cacheKey, CONF_HOME_PAGE_CACHE_TIME, '.txt');
@@ -868,7 +878,7 @@ class HomeController extends MyAppController
 
                     if (true === MOBILE_APP_API_CALL && array_key_exists('banners', $banners) && !empty($banners['banners'])) {
                         $screen = CommonHelper::getAppScreenType();
-                        if (Collections::TYPE_BANNER_LAYOUT2 == $collection['collection_layout_type']) {
+                        if (Collections::TYPE_BANNER_LAYOUT2 == $collection['collection_layout_type'] || Collections::TYPE_BANNER_LAYOUT6 == $collection['collection_layout_type']) {
                             $screen = 0;
                         }
 
