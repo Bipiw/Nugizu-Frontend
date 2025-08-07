@@ -13,9 +13,11 @@ $header-height: 122px;
   @include media-breakpoint-up(lg) {
     min-height: $header-height;
   }
+
   &.fluid {
     .container {
       max-width: none;
+
       @include media-breakpoint-up(lg) {
         padding: 0 3rem;
       }
@@ -25,21 +27,23 @@ $header-height: 122px;
   // black bar
   .black-bar {
     display: none;
+
     @include media-breakpoint-up(lg) {
       @include bg-black;
       display: block;
     }
+
     &-inner {
       padding: 0.3rem 0;
       display: grid;
       align-items: center;
       grid-template-columns: 1fr 1fr;
 
-      @include media-breakpoint-up(lg) {
-      }
+      @include media-breakpoint-up(lg) {}
     }
-    &-start {
-    }
+
+    &-start {}
+
     &-end {
       margin-#{$start-direction}: auto;
       display: flex;
@@ -107,8 +111,7 @@ $header-height: 122px;
       flex: 1;
       padding: 0;
 
-      @include media-breakpoint-down(sm) {
-      }
+      @include media-breakpoint-down(sm) {}
     }
   }
 
@@ -215,13 +218,16 @@ $header-height: 122px;
   display: flex;
   align-items: center;
   gap: $gap;
+
   &-item {
     display: flex;
     flex-direction: row;
   }
+
   &-link {
     font-size: 0.8rem;
     color: currentColor;
+
     &:hover {
       color: currentColor;
     }
@@ -369,7 +375,7 @@ $quick-nav-gap: 1.5rem;
   .sc-jOrMOR {
     border-radius: 50% !important;
 
-    > svg {
+    >svg {
       fill: $secondary-color;
       stroke: $secondary-color !important;
     }
@@ -384,7 +390,8 @@ $quick-nav-gap: 1.5rem;
       }
     }
   }
-  .section-banner + .section-banner {
+
+  .section-banner+.section-banner {
     padding-top: $section-space;
   }
 }
