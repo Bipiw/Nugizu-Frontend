@@ -412,3 +412,4 @@
     - Bug-095369 - It shows Quantity instead of Slots on the order detail page of a service.
     - Bug-095380 - IT shows Quantity count in case of Service product on the listing pages.
     - Bug-095517 - user is unable to remove a physical product from cart
+    - Bug-095345 - Cart calaculation are non user friendly.
