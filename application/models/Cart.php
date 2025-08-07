@@ -2649,7 +2649,7 @@ class Cart extends FatModel
             $this->SYSTEM_ARR['cart'][$key] = count($slotIds);
             return true;
         }
-        $this->SYSTEM_ARR['cart'][$key] = 1;
+        $this->SYSTEM_ARR['cart'][$key] = isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]) ? count($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]) : 1;
     }
 
     public function getServiceSlots($selprod_id)
