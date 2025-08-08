@@ -157,6 +157,7 @@
 
     .banners {
         background-color: $bg-placeholder;
+        @include placeholder;
         border: none;
         border-radius: $kart;
         aspect-ratio: 10/3.33;
@@ -186,6 +187,7 @@
 
     .banners {
         background-color: $bg-placeholder;
+        @include placeholder;
         border: none;
         border-radius: $kart;
         aspect-ratio: 10/4;
@@ -211,6 +213,7 @@
     margin: 0 auto;
     text-align: center;
     background-color: $bg-gray;
+    @include placeholder;
     overflow: hidden;
     margin-bottom: 0 !important;
 
@@ -241,6 +244,7 @@
 
     &-media {
         background-color: $bg-gray;
+        @include placeholder;
         overflow: hidden;
 
         img {

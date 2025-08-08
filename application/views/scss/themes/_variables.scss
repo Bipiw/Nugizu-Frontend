@@ -313,6 +313,7 @@ $avatar-ratio: 1/1;
   text-overflow: ellipsis;
 }
 
+// Image Placeholder
 @mixin placeholder {
   // animation: placeholderShimmer 2s linear;
   // animation-iteration-count: infinite;
@@ -406,6 +407,7 @@ $avatar-ratio: 1/1;
 
 @mixin avatar {
   background: $bg-placeholder;
+  @include placeholder;
   border-radius: 50%;
   display: flex;
   align-items: center;
