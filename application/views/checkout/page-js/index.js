@@ -633,6 +633,7 @@ $("document").ready(function () {
             function (rsp) {
                 $.ykmsg.close();
                 $.ykmodal(rsp, true);
+                displayDateSlots();
             }
         );
     };
