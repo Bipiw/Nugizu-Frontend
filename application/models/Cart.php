@@ -1297,7 +1297,10 @@ class Cart extends FatModel
                         $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;
                     }
                     if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-                        $this->unsetServiceSlots($product['selprod_id']);
+                        $slots = $this->getServiceSlots($product['selprod_id']);
+                        if (!empty($slots)) {
+                            $this->unsetServiceSlots($product['selprod_id']);
+                        }
                     }
                     unset($this->SYSTEM_ARR['cart'][$cartKey]);
                     $this->updateTempStockHold($product['selprod_id'], 0, 0);
@@ -2845,7 +2848,12 @@ class Cart extends FatModel
      */
     private function setProductSlots($selprod_id)
     {
-        $slots = $this->filterAvailableSlots($this->getServiceSlots($selprod_id));
+        $slots = $this->getServiceSlots($selprod_id);
+
+        if (empty($slots)) {
+            return [];
+        }
+        $slots = $this->filterAvailableSlots($slots);
         $this->unsetServiceSlots($selprod_id);
         $this->setServiceSlots($selprod_id, $slots);
         $slotsArr = [];

@@ -257,7 +257,9 @@ trait ProductSetup
             $postedData['selprod_cod_enabled'] = $postedData['product_cod_enabled'] ?? 0;
             $postedData['selprod_fulfillment_type'] = $postedData['product_fulfillment_type'] ?? -1;
         }
-
+        if (1 == FatApp::getPostedData('use_shop_policy', FatUtility::VAR_INT, 0)) {
+            $postedData['selprod_cancellation_age'] = 0;
+        }
         $frm = $this->getSellerProductForm($productId, $type);
         $post = $frm->getFormDataFromArray($postedData);
         if (false === $post) {
