@@ -287,7 +287,7 @@ $products = $orderInfo['orderProducts'];
                                                 <?php } else {
                                                 foreach ($products as $subscription) {
                                                     $subTotal += $subscription['ossubs_price'];
-
+                                                    $listing = SellerPackages::getListingVisibility();
                                                     if ($subscription['ossubs_type'] != SellerPackages::ADDON_TYPE) { ?>
                                                         <li class="list-cart-item">
                                                             <?php echo Labels::getLabel("LBL_COMMISION_RATE", $siteLangId); ?>
@@ -305,7 +305,7 @@ $products = $orderInfo['orderProducts'];
                                                             <?php echo Labels::getLabel("LBL_IMAGES_PER_PRODUCT", $siteLangId); ?>
                                                             <span><?php echo $subscription['ossubs_images_allowed']; ?></span>
                                                         </li>
-                                                         <li class="list-cart-item">
+                                                        <li class="list-cart-item">
                                                             <?php echo Labels::getLabel("LBL_PRODUCT_LISTING", $siteLangId); ?>
                                                             <span><?php echo $listing[$subscription['ossubs_listing_priority']]; ?></span>
                                                         </li>
@@ -316,7 +316,7 @@ $products = $orderInfo['orderProducts'];
                                                             </li>
                                                         <?php }
                                                     } else {
-                                                        $listing = SellerPackages::getListingVisibility()
+
                                                         ?>
                                                         <li class="list-cart-item">
                                                             <?php echo Labels::getLabel("LBL_PRODUCT_LISTING", $siteLangId); ?>
