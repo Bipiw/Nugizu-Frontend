@@ -347,12 +347,13 @@ class CartController extends MyAppController
 
         $selprod_id = FatApp::getPostedData('selprod_id', FatUtility::VAR_INT, 0);
         $quantity = FatApp::getPostedData('quantity', FatUtility::VAR_INT, 1);
-        $slotIds = FatApp::getPostedData('slotid', null, []);
 
         if (true === MOBILE_APP_API_CALL) {
             $productsToAdd = isset($post['addons']) ? json_decode($post['addons'], true) : array();
+            $slotIds = isset($post['slotid']) ? json_decode($post['slotid'], true) : array();
         } else {
             $productsToAdd = isset($post['addons']) ? $post['addons'] : array();
+            $slotIds = FatApp::getPostedData('slotid', null, []);
         }
         $productsToAdd[$selprod_id] = $quantity;
 
