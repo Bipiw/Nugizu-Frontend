@@ -91,6 +91,7 @@
         }
     }
 
+    //.products-img
     &-img {
         display: block;
         margin: 0;
@@ -100,6 +101,7 @@
         overflow: hidden;
         background-color: $bg-gray;
         border-radius: $kart;
+        @include placeholder;
         @include shine;
         @include zoom;
 

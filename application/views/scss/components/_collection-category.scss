@@ -276,6 +276,7 @@
             max-width: 50%;
             aspect-ratio: 1/1;
             display: flex;
+            @include placeholder;
 
             @include media-breakpoint-down(sm) {
                 // flex: 1;

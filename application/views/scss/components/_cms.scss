@@ -197,6 +197,7 @@
       overflow: hidden;
       aspect-ratio: 16/9;
       background-color: $bg-placeholder;
+      @include placeholder;
 
       @include media-breakpoint-up(md) {
         flex: 0 1 50%;

@@ -35,6 +35,7 @@
 
     &-link {
         background-color: $bg-placeholder;
+        @include placeholder;
         // background-color: #000;
         aspect-ratio: $product-ratio;
         display: block;

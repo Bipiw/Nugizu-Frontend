@@ -126,6 +126,7 @@
       //align-items: center;
       justify-content: center;
       background-color: $bg-light;
+      @include placeholder;
 
       img {
         width: 100%;
