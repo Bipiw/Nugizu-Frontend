@@ -22,18 +22,36 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
     <div class="open-search">
         <?php echo $headerSrchFrm->getFormTag();
 
-        if (1 < count($productType)) { ?>
-            <div class="dropdown">
-                <button class="btn btn-select dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown
+        if (!empty($productTypes) && count($productTypes) > 1) {
+        ?>
+            <div class="dropdown productTypeDropdown">
+                <button id="productTypeBtn" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
-                    <li><button class="dropdown-item" type="button">Action</button></li>
-                    <li><button class="dropdown-item" type="button">Another action</button></li>
-                    <li><button class="dropdown-item" type="button">Something else here</button></li>
+                    <li>
+                        <button
+                            class="dropdown-item productTypeJS active"
+                            type="button"
+                            data-value="0">
+                            <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
+                        </button>
+                    </li>
+                    <?php foreach ($productTypes as $key => $type) { ?>
+                        <li>
+                            <button
+                                class="dropdown-item productTypeJS"
+                                type="button"
+                                data-value="<?php echo htmlspecialchars($key); ?>">
+                                <?php echo htmlspecialchars($type); ?>
+                            </button>
+                        </li>
+                    <?php } ?>
                 </ul>
+                <input type="hidden" name="product_type" id="selectedProductType" value="0">
             </div>
-        <?php }
+        <?php
+        }
         echo $headerSrchFrm->getFieldHTML('keyword'); ?>
         <button type="submit" class="open-search-btn" aria-label="Search">
             <svg class="svg" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -81,20 +99,12 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
             <div class="mega-search-inner">
                 <?php echo $headerSrchFrm->getFormTag(); ?>
                 <div class="mega-search-fieldset">
-                    <!-- static -->
-                    <div class="dropdown">
-                        <button class="btn btn-select dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Dropdown
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
-                            <li><button class="dropdown-item" type="button">Action</button></li>
-                            <li><button class="dropdown-item" type="button">Another action</button></li>
-                            <li><button class="dropdown-item" type="button">Something else here</button></li>
-                        </ul>
-                    </div>
-                    <!-- /static -->
-                    <?php echo $headerSrchFrm->getFieldHTML('keyword'); ?>
+                    <?php if (!empty($productTypes) && count($productTypes) > 1) {
+                    ?>
+                    
+                    <?php
+                    }
+                    echo $headerSrchFrm->getFieldHTML('keyword'); ?>
                     <button type="submit" class="mega-search-btn" aria-label="Click to search"><svg class="svg" width="18"
                             height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                             <path
