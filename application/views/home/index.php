@@ -8,6 +8,7 @@ ykevents.viewContent();
     <?php foreach ($collectionTemplates as $collection) {
         echo FatUtility::decodeHtmlEntities($collection['html']);
     }
+    $this->includeTemplate('_partial/banners/home-banner-seven-layout.php.php');
     $this->includeTemplate('_partial/footerTrustBanners.php');
     ?>
 </main>
