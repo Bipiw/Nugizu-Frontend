@@ -372,3 +372,77 @@ $avatar-ratio: 1/1;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
+
+@mixin shine {
+  position: relative;
+
+  &:before {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    z-index: 2;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+    background: -webkit-linear-gradient(left,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%);
+    background: linear-gradient(to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%);
+    transform: skewX(-25deg);
+  }
+
+  &:hover::before {
+    animation: shine 0.75s;
+  }
+
+  @-webkit-keyframes shine {
+    100% {
+      left: 125%;
+    }
+  }
+
+  @keyframes shine {
+    100% {
+      left: 125%;
+    }
+  }
+}
+
+@mixin center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin zoom {
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+
+  img {
+    transition: all .4s;
+  }
+
+  &:hover {
+    img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+@mixin focus-visible {
+  outline: rgb(0, 0, 0) solid 2px;
+  outline-offset: 0;
+}
+
+@mixin box {
+  background-color: transparent;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 16px;
+  border: 1px solid rgb(221, 221, 221);
+  border-radius: $radius;
+
+}

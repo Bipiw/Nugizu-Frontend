@@ -43,42 +43,10 @@
     aspect-ratio: 4/3;
     position: relative;
     overflow: hidden;
-
-    &:before {
-      position: absolute;
-      top: 0;
-      left: -75%;
-      z-index: 2;
-      display: block;
-      content: "";
-      width: 50%;
-      height: 100%;
-      background: -webkit-linear-gradient(left,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.3) 100%);
-      background: linear-gradient(to right,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.3) 100%);
-      transform: skewX(-25deg);
-    }
-
-    &:hover::before {
-      animation: shine 0.75s;
-    }
-
-    @-webkit-keyframes shine {
-      100% {
-        left: 125%;
-      }
-    }
-
-    @keyframes shine {
-      100% {
-        left: 125%;
-      }
-    }
+    @include shine;
 
     img {
+      border-radius: $kart;
       // object-fit: cover;
       //  height: 100%;
       width: 100%;
@@ -97,6 +65,7 @@
     overflow: hidden;
 
     img {
+      border-radius: $kart;
       width: 100%;
     }
   }
@@ -137,25 +106,10 @@
       transform: skewX(-25deg);
     }
 
-    &:hover::before {
-      animation: shine 0.75s;
-    }
-
-    @-webkit-keyframes shine {
-      100% {
-        left: 125%;
-      }
-    }
-
-    @keyframes shine {
-      100% {
-        left: 125%;
-      }
-    }
-
     img {
+      border-radius: $kart;
       object-fit: cover;
-      height: 100%;
+      // height: 100%;
       width: 100%;
     }
   }
@@ -180,7 +134,7 @@
   }
 
   @include media-breakpoint-down(sm) {
-    grid-auto-columns: minmax(130px, 30%);
+    grid-auto-columns: 40%;
 
   }
 
@@ -198,49 +152,118 @@
     text-align: center;
     position: relative;
     overflow: hidden;
+    @include shine;
 
     @include media-breakpoint-down(sm) {
       aspect-ratio: 2/3;
     }
 
-    &:before {
-      position: absolute;
-      top: 0;
-      left: -75%;
-      z-index: 2;
-      display: block;
-      content: "";
-      width: 50%;
-      height: 100%;
-      background: -webkit-linear-gradient(left,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.3) 100%);
-      background: linear-gradient(to right,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.3) 100%);
-      transform: skewX(-25deg);
-    }
-
-    &:hover::before {
-      animation: shine 0.75s;
-    }
-
-    @-webkit-keyframes shine {
-      100% {
-        left: 125%;
-      }
-    }
-
-    @keyframes shine {
-      100% {
-        left: 125%;
-      }
-    }
-
     img {
+      border-radius: $kart;
       // object-fit: cover;
       // height: 100%;
       width: 100%;
+
     }
+  }
+}
+
+//
+.poster-layout-4 {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  //box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.1);
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  white-space: nowrap;
+  scroll-snap-type: x mandatory;
+
+  .poster {
+    background: $bg-placeholder;
+    border-radius: $kart;
+    scroll-snap-align: start;
+    // scroll-snap-align: none center;
+    aspect-ratio: 10/17;
+
+    @include media-breakpoint-down(lg) {
+      flex: 0 0 40%;
+      max-width: 40%;
+    }
+
+    img {
+      border-radius: $kart;
+      width: 100%;
+      height: auto;
+    }
+
+  }
+}
+
+//
+.poster-layout-5 {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  //box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.1);
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  white-space: nowrap;
+  scroll-snap-type: x mandatory;
+
+  .poster {
+    background: $bg-placeholder;
+    border-radius: $kart;
+    scroll-snap-align: start;
+    // scroll-snap-align: none center;
+    aspect-ratio: 128/189;
+
+
+    @include media-breakpoint-down(lg) {
+      flex: 0 0 55%;
+      max-width: 55%;
+    }
+
+    img {
+      border-radius: $kart;
+      width: 100%;
+      height: auto;
+    }
+
+  }
+}
+
+//
+.poster-layout-6 {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  //box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.1);
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  white-space: nowrap;
+  scroll-snap-type: x mandatory;
+
+  .poster {
+    background: $bg-placeholder;
+    border-radius: $kart;
+    scroll-snap-align: start;
+    // scroll-snap-align: none center;
+    aspect-ratio: 70/101;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @include media-breakpoint-down(lg) {
+      flex: 0 0 26%;
+      max-width: 26%;
+    }
+
+    img {
+      border-radius: $kart;
+      width: 100%;
+      height: auto;
+    }
+
   }
 }
