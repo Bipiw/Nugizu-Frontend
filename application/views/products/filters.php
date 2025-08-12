@@ -112,11 +112,11 @@ if (isset($options) && $options) { ?>
             $optionName = ($optionRow['option_name']) ? $optionRow['option_name'] : $optionRow['option_identifier']; ?>
 
             <div class="sidebar-widget">
-                <div class="sidebar-widget_head" data-bs-toggle="collapse"
-                    data-bs-target="#option<?php echo $optionRow['option_id']; ?>" aria-expanded="true">
+                <div class="sidebar-widget_head collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#option<?php echo $optionRow['option_id']; ?>" aria-expanded="false">
                     <?php echo ($optionRow['option_name']) ? $optionRow['option_name'] : $optionRow['option_identifier']; ?>
                 </div>
-                <div class="collapse show" id="option<?php echo $optionRow['option_id']; ?>">
+                <div class="collapse" id="option<?php echo $optionRow['option_id']; ?>">
                     <div class="sidebar-widget_body">
                         <div class="scrollbar-filters scroll scroll-y">
 
