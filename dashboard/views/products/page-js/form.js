@@ -206,7 +206,7 @@ var advanceMedia = false; /* open via advance media*/
             return key.startsWith('tslot_from_time') && slotData[key].some(v => v !== '');
         });
         if (!hasSlots) {
-            html += `<div class="no-records text-muted">No delivery slots found</div>`;
+            html += `<div class="no-records text-muted">${NOSLOTS}</div>`;
         } else {
             html += `<table class="table">
 					<thead>
@@ -216,17 +216,10 @@ var advanceMedia = false; /* open via advance media*/
 						</tr>
 					</thead>
 					<tbody>`;
-            var tslotDays = [];
-            $.each(slotData, function (key, value) {
-                var match = key.match(/^tslot_day\[(\d+)\]$/);
-                if (match && value[0] !== '') {
-                    tslotDays.push(value[0]);
-                }
-            });
             $.each(tslotDays, function (_index, day) {
                 var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
                 var toTimes = slotData[`tslot_to_time[${day}]`] || [];
-                if (fromTimes.length === 0 || fromTimes.every(v => v === '')) {
+                if (fromTimes.length === 0 || toTimes.length === 0 || fromTimes.every(v => v === '')) {
                     return true;
                 }
                 html += `<tr>

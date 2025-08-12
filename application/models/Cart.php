@@ -2879,9 +2879,6 @@ class Cart extends FatModel
         $currentHour = (int) date('H');
 
         return array_filter($slotIds, function ($item) use ($today, $currentHour) {
-            if (strpos($item, '|') === false) {
-                return false;
-            }
             list($id, $date) = explode('|', $item);
             if ($date < $today) {
                 return false;

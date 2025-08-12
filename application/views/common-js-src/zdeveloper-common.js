@@ -2266,7 +2266,7 @@ $(document).on('click', '.productTypeJS', function () {
     $dropdown.find('.productTypeJS').removeClass('active');
     $(this).addClass('active');
     $dropdown.find('.productvalueJs').text(selectedText);
-    $dropdown.find('#selectedProductType').val(selectedValue);
+    $('#selectedProductType').val(selectedValue);
 });
 
 /*

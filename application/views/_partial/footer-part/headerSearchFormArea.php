@@ -48,7 +48,6 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
                         </li>
                     <?php } ?>
                 </ul>
-                <input type="hidden" name="product_type" id="selectedProductType" value="0">
             </div>
         <?php
         }
@@ -101,7 +100,31 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
                 <div class="mega-search-fieldset">
                     <?php if (!empty($productTypes) && count($productTypes) > 1) {
                     ?>
-                    
+                        <div class="dropdown productTypeDropdown">
+                            <button id="productTypeBtn" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
+                                <li>
+                                    <button
+                                        class="dropdown-item productTypeJS active"
+                                        type="button"
+                                        data-value="0">
+                                        <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
+                                    </button>
+                                </li>
+                                <?php foreach ($productTypes as $key => $type) { ?>
+                                    <li>
+                                        <button
+                                            class="dropdown-item productTypeJS"
+                                            type="button"
+                                            data-value="<?php echo htmlspecialchars($key); ?>">
+                                            <?php echo htmlspecialchars($type); ?>
+                                        </button>
+                                    </li>
+                                <?php } ?>
+                            </ul>
+                        </div>
                     <?php
                     }
                     echo $headerSrchFrm->getFieldHTML('keyword'); ?>
@@ -123,3 +146,4 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
         </div>
     </div>
 <?php } ?>
+<input type="hidden" name="product_type" id="selectedProductType" value="0">
