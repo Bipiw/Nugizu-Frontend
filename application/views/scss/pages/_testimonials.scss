@@ -15,7 +15,9 @@
     transition: all 0.3s ease 0s;
     margin-bottom: 1rem;
 
-    img {
+    .user-img {
+      background-color: $bg-placeholder;
+      @include placeholder;
       border-radius: $common-radius;
       overflow: hidden;
       width: 60px;
