@@ -6,7 +6,5 @@ $data = [
     'activeDate' => $activeDate,
     'shopId' => $shopId,
     'reservedDates' => $reservedDates,
-    'dateType' => $dateType,
-    'dateTypes' => 'hello'
-
+    'dateType' => $dateType
 ];
