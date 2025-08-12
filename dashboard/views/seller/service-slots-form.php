@@ -109,7 +109,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                 </a>
                                             </li>
                                             <?php if ($key != 0) { ?>
-                                                <li class="btn-remove-row-js" data-day="<?php echo $i; ?>">
+                                                <li class="btn-remove-row-js removeRowBtn<?php echo $i; ?>-js" data-day="<?php echo $i; ?>">
                                                     <a href="javascript:void(0)" class="">
                                                         <svg class="svg" width="16" height="16">
                                                             <use
@@ -194,6 +194,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             var day = $(this).data('day');
             $(this).closest('.rows').remove();
             $('.jsDay-' + day + ':last').find('.addRowBtn' + day + '-js').removeClass('d-none');
+            $('.jsDay-' + day + ':last').find('.removeRowBtn' + day + '-js').removeClass('d-none');
         })
 
         addRow = function(day) {
@@ -211,7 +212,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 '-js"><a href="javascript:void(0)" onclick="addRow(' + day +
                 ')" class=""><svg class="svg" width="16" height="16"><use xlink:href="' + siteConstants
                 .webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
-            rowHtml += '<li class="btn-remove-row-js" data-day=' + day +
+            rowHtml += '<li class="btn-remove-row-js removeRowBtn' + day +
+                '-js" data-day=' + day +
                 '><a href="javascript:void(0)" > <svg class="svg" width="16" height="16"> <use xlink:href="' +
                 siteConstants.webroot + 'images/retina/sprite-actions.svg#delete"> </use></svg></a></li>';
             rowHtml += '</td>';
@@ -224,7 +226,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             if (0 < $('.addRowBtn' + day + '-js').length) {
                 $('.addRowBtn' + day + '-js').addClass('d-none');
             }
-
+            $('.removeRowBtn' + day + '-js').addClass('d-none');
             $(".jsDay-" + day).last().after(rowHtml);
             $('.row-' + count + " select").val('').attr('data-row', count);
             $('.row-' + count + " select").find("option").each(function() {
