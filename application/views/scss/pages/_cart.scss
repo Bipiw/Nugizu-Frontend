@@ -559,6 +559,11 @@
         max-width: 500px;
         overflow-x: auto;
 
+        @include media-breakpoint-down(lg) {
+            flex-flow: row wrap;
+
+        }
+
         &-item {
             list-style: none;
             padding: 0;
@@ -566,8 +571,12 @@
             align-items: flex-start;
             gap: 10px;
             flex-direction: column;
-            max-width: 112px;
+
+
             // justify-content: space-between;
+            @include media-breakpoint-up(lg) {
+                max-width: 112px;
+            }
 
             .key {
                 //@include bg-gray;

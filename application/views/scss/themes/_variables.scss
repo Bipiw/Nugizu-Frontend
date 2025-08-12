@@ -425,7 +425,9 @@ $avatar-ratio: 1/1;
 @mixin shine {
   position: relative;
 
+
   &:before {
+    pointer-events: none;
     position: absolute;
     top: 0;
     left: -75%;

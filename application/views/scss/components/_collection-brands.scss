@@ -91,6 +91,9 @@
     }
 
     &-logo {
+      background-color: $bg-placeholder;
+      @include placeholder;
+      box-shadow: rgba(0, 0, 0, 0.11) 0px 0px 2px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -99,7 +102,6 @@
       margin: 0;
       position: relative;
       aspect-ratio: 16/9;
-      box-shadow: rgba(0, 0, 0, 0.11) 0px 0px 2px;
 
       img {
         position: absolute;
