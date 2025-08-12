@@ -214,6 +214,7 @@ $("document").ready(function () {
             function (ans) {
                 if (ans.status) {
                     fcom.displaySuccessMessage(ans.msg);
+                    searchWishList();
                 }
             }
         );
@@ -245,7 +246,6 @@ $("document").ready(function () {
             function (ans) {
                 if (0 < isWishlist) {
                     updateWishlist();
-                    searchWishList();
                 } else {
                     removeSelectedFromFavtlist(event, true);
                 }
