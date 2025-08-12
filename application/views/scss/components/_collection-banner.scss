@@ -163,19 +163,33 @@
 
 .poster-layout-3 {
   display: grid;
-  grid-gap: $gap;
+  gap: $gap;
+  gap: 1rem;
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include media-breakpoint-down(md) {
+    // grid-auto-columns: minmax(200px, 30%);
+  }
 
   @include media-breakpoint-down(sm) {
-    grid-gap: 1rem;
-    //display: block;
+    grid-auto-columns: minmax(130px, 30%);
+
   }
 
   &[data-view="2"] {
-    grid-template-columns: repeat(2, 1fr);
+    // grid-template-columns: repeat(2, 1fr);
   }
 
   &[data-view="3"] {
-    grid-template-columns: repeat(3, 1fr);
+    // grid-template-columns: repeat(3, 1fr);
   }
 
   .poster {
