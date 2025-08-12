@@ -38,7 +38,7 @@ if (isset($order)) {
         }
     }
 
-    $date = isset($showDate) && $order['order_date_added']   ? FatDate::format($order['order_date_added']) : '';
+    $date = isset($showDate) && $order['order_date_added'] ? FatDate::format($order['order_date_added']) : '';
 } else {
     $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
     $prodUrl = UrlHelper::generateUrl('Products', 'view', array($product['selprod_id']), CONF_WEBROOT_FRONTEND, useLangCode: true, langId: $siteLangId);
@@ -116,23 +116,24 @@ if (isset($order)) {
                 </div>
             <?php } ?>
         <?php } else if (
-            'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
-            !empty($order['os_invoice_number']) &&
-            $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
-            1 < $order['totOrders']
-        ) { ?>
-            <div class="product-profile__specification">
+                'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
+                !empty($order['os_invoice_number']) &&
+                $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
+                1 < $order['totOrders']
+            ) { ?>
+                <div class="product-profile__specification">
                 <?php echo Labels::getLabel('LBL_PART_COMBINED_ORDER', $siteLangId); ?>
-                <a class="text-link" href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
+                    <a class="text-link"
+                        href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
                     <?php echo $order['os_invoice_number']; ?>
-                </a>
-            </div>
+                    </a>
+                </div>
         <?php }
-        if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-            $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-            $bookedSlots = json_decode($decodedJson, true);
-            $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
-        }
-        ?>
+            if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+                $bookedSlots = json_decode($decodedJson, true);
+                $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
+            }
+            ?>
     </div>
 </div>
