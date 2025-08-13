@@ -16,9 +16,6 @@ $itemsPerPoster = 7;
         </header>
         <div class="poster-layout-6">
             <?php foreach ($bannerLayout1['banners'] as $val) {
-                if ($posterCount >= $maxPosters) {
-                    break;
-                }
 
                 $desktopUrl = $desktopWebpUrl = '';
                 $tabletUrl = $tabletWebpUrl = '';
@@ -86,33 +83,35 @@ $itemsPerPoster = 7;
                     Promotion::updateImpressionData($val['banner_record_id']);
                 }
                 if ($bCount % $itemsPerPoster == 0) {
-                    echo '<div class="poster">';
+                    echo '<div class="poster-row">';
                     $posterCount++;
                 }
             ?>
-                <a target="<?php echo $val['banner_target']; ?>"
-                    href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>"
-                    aria-label="<?php echo $val['banner_title']; ?>">
-                    <?php
-                    $bannerDimension = ImageDimension::getBannerData('', Collections::TYPE_BANNER_LAYOUT8);
-                    $pictureAttr = [
-                        'webpImageUrl' => [
-                            ImageDimension::VIEW_MOBILE => $mobileWebpUrl,
-                            ImageDimension::VIEW_TABLET => $tabletWebpUrl,
-                            ImageDimension::VIEW_DESKTOP => $desktopWebpUrl
-                        ],
-                        'jpgImageUrl' => [
-                            ImageDimension::VIEW_MOBILE => $mobileUrl,
-                            ImageDimension::VIEW_TABLET => $tabletUrl,
-                            ImageDimension::VIEW_DESKTOP => $desktopUrl
-                        ],
-                        'imageUrl' => $desktopUrl,
-                        'alt' => !empty($val['banner_title']) ? $val['banner_title'] : $val['promotion_name'],
-                        'siteLangId' => $siteLangId,
-                    ];
-                    $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
-                    ?>
-                </a>
+                <div class="poster">
+                    <a target="<?php echo $val['banner_target']; ?>"
+                        href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>"
+                        aria-label="<?php echo $val['banner_title']; ?>">
+                        <?php
+                        $bannerDimension = ImageDimension::getBannerData('', Collections::TYPE_BANNER_LAYOUT8);
+                        $pictureAttr = [
+                            'webpImageUrl' => [
+                                ImageDimension::VIEW_MOBILE => $mobileWebpUrl,
+                                ImageDimension::VIEW_TABLET => $tabletWebpUrl,
+                                ImageDimension::VIEW_DESKTOP => $desktopWebpUrl
+                            ],
+                            'jpgImageUrl' => [
+                                ImageDimension::VIEW_MOBILE => $mobileUrl,
+                                ImageDimension::VIEW_TABLET => $tabletUrl,
+                                ImageDimension::VIEW_DESKTOP => $desktopUrl
+                            ],
+                            'imageUrl' => $desktopUrl,
+                            'alt' => !empty($val['banner_title']) ? $val['banner_title'] : $val['promotion_name'],
+                            'siteLangId' => $siteLangId,
+                        ];
+                        $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
+                        ?>
+                    </a>
+                </div>
             <?php
                 $bCount++;
                 if ($bCount % $itemsPerPoster == 0) {
