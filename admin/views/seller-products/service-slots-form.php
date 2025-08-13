@@ -119,7 +119,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                             xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                         </use>
                                                     </svg>
-                                        </button>
+                                                </button>
                                             </li>
                                             <?php if ($key != 0) { ?>
                                                 <li class="btn-remove-row-js  removeRowBtn<?php echo $i; ?>-js d-none" data-day="<?php echo $i; ?>">
@@ -200,7 +200,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
     var EDIT = "<?php echo Labels::getLabel('BTN_EDIT', $siteLangId); ?>";
     var ADD = "<?php echo Labels::getLabel('BTN_ADD', $siteLangId); ?>";
-    var NOSLOTS = "<?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED_SHOP_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId); ?>";
+    var NOSLOTS = "<?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId); ?>";
+    var SHOPSLOTS = "<?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId); ?>";
     $(document).ready(function() {
 
         $(document).on("click", ".btn-remove-row-js", function() {
