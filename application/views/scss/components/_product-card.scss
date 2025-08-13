@@ -106,11 +106,12 @@
         @include zoom;
 
         img {
+            @include imgSize;
             // border: solid 1px lighten($border-color, 8);
             //  mix-blend-mode: multiply;
             object-fit: cover;
             max-width: 100%;
-            width: 100%;
+            //  width: 100%;
             transition: all 0.5s linear;
         }
     }

@@ -53,7 +53,7 @@ class ImageController extends FatController
         if ($fileType == $objectName::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP) {
             $objectName = 'AttachedFileTemp';
         } else {
-            $fileType =  $objectName::FILETYPE_CUSTOM_PRODUCT_IMAGE;
+            $fileType = $objectName::FILETYPE_CUSTOM_PRODUCT_IMAGE;
         }
 
         if ($afile_id > 0) {
@@ -86,7 +86,7 @@ class ImageController extends FatController
     */
     public function product($recordId, $sizeType, $selprod_id = 0, $afile_id = 0, $lang_id = 0, $fileType = 0)
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
         $recordId = FatUtility::int($recordId);
         $afile_id = FatUtility::int($afile_id);
         $selprod_id = FatUtility::int($selprod_id);
@@ -126,7 +126,7 @@ class ImageController extends FatController
         if ($fileType == $objectName::FILETYPE_PRODUCT_IMAGE_TEMP) {
             $objectName = 'AttachedFileTemp';
         } else {
-            $fileType =  $objectName::FILETYPE_PRODUCT_IMAGE;
+            $fileType = $objectName::FILETYPE_PRODUCT_IMAGE;
         }
 
         $file_row = false;
@@ -146,7 +146,7 @@ class ImageController extends FatController
         $image_name = ((isset($file_row['afile_physical_path']) && 0 < $file_row['afile_id']) && !empty($file_row['afile_physical_path'])) ? $objectName::FILETYPE_PRODUCT_IMAGE_PATH . $file_row['afile_physical_path'] : '';
         $image_name = $objectName::setNamePrefix($image_name, $sizeType);
         $imageDimensions = ImageDimension::getData(ImageDimension::TYPE_PRODUCTS, $sizeType);
-        $apply_watermark  = $imageDimensions['width'] > 400 || $imageDimensions['width'] > 400;
+        $apply_watermark = $imageDimensions['width'] > 400 || $imageDimensions['width'] > 400;
 
         if ($sizeType) {
             $objectName::displayImage($image_name, $imageDimensions['width'], $imageDimensions['height'], $default_image, '', ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, $apply_watermark);
@@ -316,8 +316,8 @@ class ImageController extends FatController
     }
 
     /* 
-    * All Payment methods moved to plugins section.
-    */
+     * All Payment methods moved to plugins section.
+     */
     public function paymentMethod($recordId, $sizeType = '', $afile_id = 0)
     {
         $default_image = 'product_default_image.jpg';
@@ -407,13 +407,13 @@ class ImageController extends FatController
         $image_name = AttachedFile::setNamePrefix($image_name, $sizeType);
         switch (strtoupper($sizeType)) {
             case 'THUMB':
-                $w = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE  ? 100 : 120);
-                $h = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE  ? 100 : 68);
+                $w = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE ? 100 : 120);
+                $h = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE ? 100 : 68);
                 AttachedFile::displayImage($image_name, $w, $h, $default_image, '', ImageResize::IMG_RESIZE_RESET_DIMENSIONS);
                 break;
             default:
-                $w = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE  ? 60 : 120);
-                $h = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE  ? 60 : 68);
+                $w = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE ? 60 : 120);
+                $h = ($file_row['afile_aspect_ratio'] == AttachedFile::RATIO_TYPE_SQUARE ? 60 : 68);
                 AttachedFile::displayImage($image_name, $w, $h, $default_image, '', ImageResize::IMG_RESIZE_RESET_DIMENSIONS);
                 // AttachedFile::displayOriginalImage($image_name, $default_image);
                 break;
@@ -438,7 +438,7 @@ class ImageController extends FatController
         if ($sizeType) {
             AttachedFile::displayImage($image_name, $imageDimensions['width'], $imageDimensions['height'], $default_image);
         } else {
-            AttachedFile::displayImage($image_name, $imageDimensions[ImageDimension::VIEW_DEFAULT]['width'], $imageDimensions[ImageDimension::VIEW_DEFAULT]['height'],  $default_image);
+            AttachedFile::displayImage($image_name, $imageDimensions[ImageDimension::VIEW_DEFAULT]['width'], $imageDimensions[ImageDimension::VIEW_DEFAULT]['height'], $default_image);
         }
     }
 
@@ -456,7 +456,7 @@ class ImageController extends FatController
 
             AttachedFile::displayImage($image_name, $imageDimensions['width'], $imageDimensions['height'], $default_image);
         } else {
-            AttachedFile::displayImage($image_name, $imageDimensions[ImageDimension::VIEW_DEFAULT]['width'], $imageDimensions[ImageDimension::VIEW_DEFAULT]['height'],  $default_image);
+            AttachedFile::displayImage($image_name, $imageDimensions[ImageDimension::VIEW_DEFAULT]['width'], $imageDimensions[ImageDimension::VIEW_DEFAULT]['height'], $default_image);
         }
     }
 
@@ -474,7 +474,7 @@ class ImageController extends FatController
         if ($sizeType) {
             AttachedFile::displayImage($image_name, $imageDimensions['width'], $imageDimensions['height'], $default_image);
         } else {
-            AttachedFile::displayImage($image_name, $imageDimensions[ImageDimension::VIEW_DEFAULT]['width'], $imageDimensions[ImageDimension::VIEW_DEFAULT]['height'],  $default_image);
+            AttachedFile::displayImage($image_name, $imageDimensions[ImageDimension::VIEW_DEFAULT]['width'], $imageDimensions[ImageDimension::VIEW_DEFAULT]['height'], $default_image);
         }
     }
 
@@ -679,7 +679,7 @@ class ImageController extends FatController
     }
 
 
-    public function banner($banner_id, $collectionLayoutType, $lang_id, $screen = 0,  $sizeType = '', $displayUniversalImage = true)
+    public function banner($banner_id, $collectionLayoutType, $lang_id, $screen = 0, $sizeType = '', $displayUniversalImage = true)
     {
 
         $default_image = 'banner-default-image.png';

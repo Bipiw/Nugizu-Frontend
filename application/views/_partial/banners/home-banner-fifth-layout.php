@@ -42,9 +42,9 @@ if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?
                         Promotion::updateImpressionData($val['banner_record_id']);
                     }
                     $arialLabelTxt = ($val['banner_target'] == applicationConstants::LINK_TARGET_BLANK_WINDOW) ? '.Opens in a new tab' : 'Opens in a current tab';
-                ?>
+                    ?>
 
-                    <div class="banners">
+                    <div class="poster">
                         <a target="<?php echo $val['banner_target']; ?>"
                             href="<?php echo UrlHelper::generateUrl('Banner', 'track', array($val['banner_id'])); ?>"
                             aria-label="<?php echo $val['banner_title'] . ' ' . $arialLabelTxt; ?>">
@@ -64,7 +64,7 @@ if (!empty($bannerLayout1['banners']) && $bannerLayout1['blocation_active']) { ?
                         </a>
                     </div>
 
-                <?php $bCount++;
+                    <?php $bCount++;
                 } ?>
             </div>
         </div>

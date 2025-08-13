@@ -208,7 +208,7 @@ class AttachedFile extends MyAppModel
 
     public static function getRatioTypeWithCustom($langId)
     {
-        return  self::getRatioTypeArray($langId) + [static::RATIO_TYPE_CUSTOM => Labels::getLabel('LBL_FREE', $langId)];
+        return self::getRatioTypeArray($langId) + [static::RATIO_TYPE_CUSTOM => Labels::getLabel('LBL_FREE', $langId)];
     }
 
     // $compareSize in KiloByte
@@ -630,6 +630,7 @@ class AttachedFile extends MyAppModel
 
         if (empty($imageName) || !file_exists($uploadedFilePath . $imageName)) {
             $imagePath = $noImage;
+            $w = $h = 1;
         }
 
         $fileMimeType = mime_content_type($imagePath);
@@ -778,6 +779,7 @@ class AttachedFile extends MyAppModel
 
         if (empty($imageName) || !is_file($uploadedFilePath . $imageName) || !file_exists($uploadedFilePath . $imageName)) {
             $imagePath = $noImage;
+            $w = $h = 1;
         }
 
         if (strpos($_SERVER['REQUEST_URI'], '?t=') === false) {
@@ -936,7 +938,7 @@ class AttachedFile extends MyAppModel
             echo file_get_contents($image_name);
             exit;
         }
-        return  new ImageResize($image_name);
+        return new ImageResize($image_name);
     }
 
     public static function displayOriginalImageWebp($imageName, $noImage = 'no_image.jpg', $uploadedFilePath = '', $cache = false)
@@ -1102,7 +1104,7 @@ class AttachedFile extends MyAppModel
         // die(CONF_UPLOADS_PATH . $image_name);
         if (!empty($image_name) && file_exists(CONF_UPLOADS_PATH . $image_name)) {
             $image_name = CONF_UPLOADS_PATH . $image_name;
-            $mineType =  mime_content_type($image_name);
+            $mineType = mime_content_type($image_name);
             header('Content-Description: File Transfer');
             header("Content-type: $mineType");
             if (strpos($_SERVER['HTTP_USER_AGENT'], "MSIE") > 0) {
@@ -1228,7 +1230,7 @@ class AttachedFile extends MyAppModel
             'afile_url_type' => $arr['afile_url_type'] ?? 0
         );
 
-        $tempUpdateArr = [self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP,AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP];
+        $tempUpdateArr = [self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP, AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP];
         $tableName = ($tempImage || in_array($fileType, $tempUpdateArr)) ? static::DB_TBL_TEMP : static::DB_TBL;
         $db = FatApp::getDb();
         if ($arr['afile_unique'] == applicationConstants::YES) {
@@ -1433,7 +1435,7 @@ class AttachedFile extends MyAppModel
             return $mediaPath;
         }
 
-        $mediaPath =  LibHelper::generateFullUrl('image', 'productVideo', array($afileId)) . '?' . time();
+        $mediaPath = LibHelper::generateFullUrl('image', 'productVideo', array($afileId)) . '?' . time();
         /* if (defined('S3_SECRET') && !empty(S3_SECRET)) {
             $mediaPath = self::FILETYPE_PRODUCT_VIDEOS_PATH . $file_row['afile_physical_path'];
         } */
