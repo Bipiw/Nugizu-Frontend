@@ -2833,13 +2833,12 @@ class ProductsController extends MyAppController
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlotArr = $timeSlot->filterValidSlots($selProdId, $selectedDate, $timeSlotArr);
         }
+        $this->set('timeSlots', $timeSlotArr);
 
         if (MOBILE_APP_API_CALL) {
-            $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlotArr]);
-            FatUtility::dieJsonSuccess($data);
+            $this->_template->render(true, true, 'products/get-slots-service.php');
         }
         $slotId = FatApp::getPostedData('slotId', null, '');
-        $this->set('timeSlots', $timeSlotArr);
         $this->set('prodType', $prodType);
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $templete = NULL;
