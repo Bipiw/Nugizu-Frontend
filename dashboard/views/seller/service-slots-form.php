@@ -187,7 +187,9 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
     var EDIT = "<?php echo Labels::getLabel('BTN_EDIT', $siteLangId); ?>";
     var ADD = "<?php echo Labels::getLabel('BTN_ADD', $siteLangId); ?>";
-    var NOSLOTS = "<?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED_SHOP_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId); ?>";
+    var NOSLOTS = "<?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId); ?>";
+    var SHOPSLOTS = "<?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId); ?>";
+    
     $(document).ready(function() {
 
         $(document).on("click", ".btn-remove-row-js", function() {

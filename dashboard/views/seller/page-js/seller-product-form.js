@@ -387,14 +387,20 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			return key.startsWith('tslot_from_time') && slotData[key].some(v => v !== '');
 		});
 		var tslotDays = [];
-			$.each(slotData, function (key, value) {
-				var match = key.match(/^tslot_day\[(\d+)\]$/);
-				if (match && value[0] !== '') {
-					tslotDays.push(value[0]);
-				}
-			});
+		$.each(slotData, function (key, value) {
+			var match = key.match(/^tslot_day\[(\d+)\]$/);
+			if (match && value[0] !== '') {
+				tslotDays.push(value[0]);
+			}
+		});
 		if (!hasSlots || tslotDays.length === 0) {
-			html += `<div class="no-records text-muted text-center p-4">${NOSLOTS}</div>`;
+			html += `<div class="empty-state">
+        <div class="media"><img src="/images/noslots.png"></div>
+        <div class="align-center">
+            <h5>${NOSLOTS}</h5>
+            <p>${SHOPSLOTS}</p>
+        </div>
+    </div>`;
 		} else {
 			html += `<table class="table">
 					<thead>
