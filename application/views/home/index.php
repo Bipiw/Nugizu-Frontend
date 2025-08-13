@@ -5,7 +5,6 @@
 </script>
 
 <main id="main" class="main">
-    <?php $this->includeTemplate('_partial/banners/home-banner-seven-layout.php'); ?>
     <?php foreach ($collectionTemplates as $collection) {
         echo FatUtility::decodeHtmlEntities($collection['html']);
     }

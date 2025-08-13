@@ -999,3 +999,6 @@ label_key = VALUES(label_key),
 label_lang_id = VALUES(label_lang_id), 
 label_caption = VALUES(label_caption), 
 label_type = VALUES(label_type);
+
+-- -------------------------task-137155------------------------- --
+ALTER TABLE `tbl_collections` ADD `collection_heading_color` VARCHAR(150) NOT NULL AFTER `collection_display_media_only`, ADD `collection_background_color` VARCHAR(150) NOT NULL AFTER `collection_heading_color`;
