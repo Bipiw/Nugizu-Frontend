@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage');
 ?>
-<section class="section " data-section="banner" style="background-color: rgb(214, 113, 37); color: #fff;">
+<section class="section mobile-only" data-section="banner" style="background-color: rgb(214, 113, 37); color: #fff;">
     <div class="container">
         <header class="section-head section-head-center">
             <div class="section-heading">
@@ -48,7 +48,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage');
         </div>
     </div>
 </section>
-<section class="section" data-section="banner" style="background-color: rgb(22, 56, 127); color: #fff;">
+<section class="section mobile-only" data-section="banner" style="background-color: rgb(22, 56, 127); color: #fff;">
     <div class="container">
         <header class="section-head section-head-center">
             <div class="section-heading">
@@ -127,7 +127,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage');
         </div>
     </div>
 </section>
-<section class="section" data-section="banner" style="background-color: rgb(242, 134, 43); color: #fff;">
+<section class="section mobile-only" data-section="banner" style="background-color: rgb(242, 134, 43); color: #fff;">
     <header class="section-head section-head-center">
         <div class="section-heading">
             <h2>Heading goes here</h2>

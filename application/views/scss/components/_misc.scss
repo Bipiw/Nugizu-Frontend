@@ -630,3 +630,20 @@ mark,
   font-weight: 600;
   display: inline-block;
 }
+
+
+.mobile-only {
+  display: block;
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    display: block;
+  }
+}
