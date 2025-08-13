@@ -622,9 +622,7 @@ class CartController extends MyAppController
             if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && empty($slotIds) && !$is_wishlist) {
                 $productAdd = false;
                 $message = Labels::getLabel('ERR_PLEASE_CHOOSE_TIME_SLOTS', $this->siteLangId);
-                if ($productId != $selprod_id) {
-                    $productErr['addon'][$productId] = $message;
-                } else {
+                if ($productId == $selprod_id) {
                     $productErr['product'] = $message;
                 }
             }

@@ -109,7 +109,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                 </a>
                                             </li>
                                             <?php if ($key != 0) { ?>
-                                                <li class="btn-remove-row-js removeRowBtn<?php echo $i; ?>-js" data-day="<?php echo $i; ?>">
+                                                <li class="btn-remove-row-js removeRowBtn<?php echo $i; ?>-js d-none" data-day="<?php echo $i; ?>">
                                                     <a href="javascript:void(0)" class="">
                                                         <svg class="svg" width="16" height="16">
                                                             <use
@@ -319,6 +319,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 $(rowElement).find(".addRowBtn" + day + '-js').addClass('d-none');
             } else if (fromTime != '' && toTime != '' && toTime < toTimeLastOpt) {
                 $(rowElement + " .addRowBtn" + day + '-js').removeClass('d-none');
+                $(rowElement + " .removeRowBtn" + day + '-js').removeClass('d-none');
             } else {
                 $(rowElement + " .addRowBtn" + day + '-js').addClass('d-none');
             }
