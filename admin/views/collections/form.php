@@ -38,6 +38,14 @@ $fld = $frm->getField('auto_update_other_langs_data');
 if (null != $fld) {
     $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 }
+$fld = $frm->getField('collection_heading_color');
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
+$fld = $frm->getField('collection_background_color');
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 
 $fld = $frm->getField('collection_primary_records');
 if (null != $fld) {
