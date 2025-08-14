@@ -743,7 +743,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
 
         $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', date('Y-m-d'), array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
 
-        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && !in_array($productType, [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
+        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && !in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
 
             $shopRfqEnabled = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_rfq_enabled');
             $unsetKeyArr = array();

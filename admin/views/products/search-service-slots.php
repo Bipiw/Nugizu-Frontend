@@ -5,13 +5,10 @@ $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $
 ?>
 <?php
 if (count($slotData) == 0) { ?>
-    <div class="empty-state">
-        <div class="media"><img src="/images/noslots.png"></div>
-        <div class="align-center">
-            <h5><?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId) ?></h5>
-            <p><?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId) ?></p>
-        </div>
-
+    <div class="not-found">
+        <img width="200" src="/images/noslots.png">
+        <h3><?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId) ?></h3>
+        <p><?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId) ?></p>
     </div>
 <?php
 } else { ?>

@@ -198,7 +198,7 @@ class TimeSlot extends MyAppModel
                 unset($timeSlotArr[$key]);
             }
         }
-        return $timeSlotArr;
+        return array_values($timeSlotArr);
     }
 
     public function timeSlotsBySelprodId(int $selprod_id, int $shopId = 0, mixed $day = null, bool $activeSlots = false, bool $isAdmin = false): array
@@ -239,16 +239,16 @@ class TimeSlot extends MyAppModel
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
-    
+
     /**
      * getReservedDatesBySelProdId
      *
      * @param  int $selprod_id
      * @return array
      */
-    public static function getReservedDatesBySelProdId(int $selprod_id):array
+    public static function getReservedDatesBySelProdId(int $selprod_id): array
     {
-        if(1 > $selprod_id){
+        if (1 > $selprod_id) {
             return [];
         }
         $srch = new SearchBase(static::DB_TBL_RES_DATE, 'ud');
