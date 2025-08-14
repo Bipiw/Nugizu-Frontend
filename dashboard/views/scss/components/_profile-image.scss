@@ -3,6 +3,7 @@
   margin: 2rem auto;
 
   .avatar {
+    @include placeholder;
     margin: 0 auto;
     border-radius: 50%;
     width: 7rem;
@@ -10,16 +11,20 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $bg-gray;
     box-shadow: $shadow1;
     border: solid 1px transparent;
     position: relative;
     overflow: visible;
 
-    >img {
+    .avatar-pic {
       width: inherit;
       height: inherit;
       border-radius: 50%;
+      overflow: hidden;
+
+      img {
+        position: static;
+      }
     }
   }
 

@@ -138,7 +138,7 @@
         gap: 0.5rem;
         row-gap: 1.5rem;
         // flex-direction: column;
-        max-width: 500px;
+        max-width: 360px;
         overflow-x: auto;
 
         @include media-breakpoint-down(lg) {

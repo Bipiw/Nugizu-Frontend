@@ -8,8 +8,10 @@
             <div class="pickup-option">
                 <div class="pickup-time">
                     <div class="calendar">
+                        <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
                         <div class="js-datepicker calendar-pickup"></div>
                     </div>
+                    <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
                     <ul class="time-slot js-time-slots">
                         <?php require('get-slots.php'); ?>
                     </ul>
@@ -34,7 +36,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var dateType = <?php echo json_encode($dateType); ?>;
     var calendarSelectedDate = '';
 
-    selectTimeSlot = function(ele, sCode) {
+    selectTimeSlot = function (ele, sCode) {
         slotId = $(ele).attr('id');
         date = $('.js-datepicker').val();
         $(".js-slot-id" + sCode).val(slotId);
@@ -46,7 +48,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
                 .datepicker('getDate'));
         }
         var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + sCode;
-        fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function(rsp) {
+        fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function (rsp) {
             var html =
                 '<svg class="svg" width="14" height="14"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day"></use></svg>' +
                 calendarSelectedDate + ' ' + slot_time;
@@ -59,7 +61,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         $.ykmodal.close();
     }
 
-    availableDates = function(date) {
+    availableDates = function (date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
         var day = date.getDay().toString();
         if ((dateType == <?php echo TimeSlot::DATES_UNAVAILABLE ?>) && reservedDates.includes(formattedDate)) {
@@ -74,7 +76,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return [true];
     };
 
-    displayDateSlots = function() {
+    displayDateSlots = function () {
         $('input[name="timeSlot"]').prop("checked", false);
         var selectedDate = $('.js-datepicker').val();
         if (selectedDate != '') {
@@ -83,7 +85,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if ('' != slotId) {
                 data = data + '&slotId=' + slotId;
             }
-            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
+            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function (rsp) {
                 $(".js-time-slots").html(rsp);
             });
         }
@@ -93,7 +95,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         minDate: '<?php echo $activeDate; ?>',
         dateFormat: 'yy-mm-dd',
         beforeShowDay: availableDates,
-        onSelect: function() {
+        onSelect: function () {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this)
                 .datepicker('getDate'));
             displayDateSlots();

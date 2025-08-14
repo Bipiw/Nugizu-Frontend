@@ -86,8 +86,9 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
 
                 $profileImg = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'user', array($userId, ImageDimension::VIEW_THUMB, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                 ?>
-                <img src="<?php echo $profileImg; ?>"
-                    alt="<?php echo Labels::getLabel('LBL_Profile_Image', $siteLangId); ?>">
+                <div class="avatar-pic"> <img src="<?php echo $profileImg; ?>"
+                        alt="<?php echo Labels::getLabel('LBL_Profile_Image', $siteLangId); ?>"></div>
+
                 <?php echo $imgFrm->getFormTag(); ?>
                 <?php if ($mode == 'Edit') { ?>
                     <label class="btn btn-delete" title="<?php echo Labels::getLabel('LBL_REMOVE_IMAGE', $siteLangId); ?>"
@@ -166,14 +167,14 @@ $imgFrm->setFormTagAttribute('action', UrlHelper::generateUrl('Account', 'upload
 </div>
 <script language="javascript">
     var cropperHeading = '<?php echo Labels::getLabel('LBL_PROFILE_IMAGE', $siteLangId); ?>';
-    $(document).ready(function() {
+    $(document).ready(function () {
         getCountryStates($("#user_country_id").val(), <?php echo $stateId; ?>, '#user_state_id');
         $('.user_dob_js').datepicker('option', {
             maxDate: new Date(),
             yearRange: '1950:' + (new Date).getFullYear()
         });
 
-        toggleEncryptedFields = function(element, handleDisabled = 0, handleValidations = 0) {
+        toggleEncryptedFields = function (element, handleDisabled = 0, handleValidations = 0) {
             $(element).toggleClass("fa-eye fa-eye-slash");
             var input = $($(element).attr("toggle"));
             if ($(element).hasClass('fa-eye')) {

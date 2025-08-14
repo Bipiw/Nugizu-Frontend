@@ -1,4 +1,4 @@
-//
+// dashboard
 .booked-slotes {
     // min-width: 16rem;
     display: flex;
@@ -11,7 +11,11 @@
         justify-content: space-between;
     }
 
-    &-body {}
+    &-body {
+        max-width: 360px;
+        max-height: 360px;
+        overflow-x: auto;
+    }
 
     &-popover {
         word-break: break-word;
@@ -22,6 +26,8 @@
         flex-direction: column;
 
         &-item {
+            border: $border;
+            border-radius: $radius;
             list-style: none;
             padding: 0;
             display: flex;
@@ -30,10 +36,11 @@
 
             .key {
                 @include bg-gray;
+                border-#{$end-direction}: $border;
                 border-radius: 4px;
                 text-align: center;
-                // flex: 0 0 40%;
-                //  max-width: 40%;
+                flex: 0 0 40%;
+                max-width: 40%;
                 color: $txt-gray;
                 font-size: 0.8rem;
                 font-weight: 500;
@@ -41,12 +48,15 @@
             }
 
             .value {
+
                 text-align: end;
                 font-weight: 500;
                 font-size: 0.75rem;
                 color: $txt-gray;
                 display: flex;
                 gap: 10px;
+                flex-flow: row wrap;
+                padding: 8px 8px;
 
                 //font-size: 1rem;
                 .time {
