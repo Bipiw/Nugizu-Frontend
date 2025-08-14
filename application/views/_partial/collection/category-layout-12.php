@@ -6,7 +6,8 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                 <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
                 <?php if (count($collection['categories']) > Collections::LIMIT_CATEGORY_LAYOUT2) { ?>
                     <div class="section-action">
-                        <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>" class="link-underline link-more"><?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
+                        <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                            class="link-underline link-more"><?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
                     </div>
                 <?php } ?>
             </header>
@@ -41,17 +42,19 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                     <div class="category-layout-grid">
                         <?php foreach ($collection['categories'] as $category) { ?>
                             <div class="category-layout-item">
-                                <h3 class="category-layout-head" title="<?php echo $category['prodcat_name']; ?>"><?php echo $category['prodcat_name']; ?></h3>
+                                <h3 class="category-layout-head" title="<?php echo $category['prodcat_name']; ?>">
+                                    <?php echo $category['prodcat_name']; ?>
+                                </h3>
                                 <div class="category-layout-body">
                                     <ul class="category-layout-links">
                                         <?php $i = 1;
                                         foreach ($category['subCategories'] as $subCat) { ?>
                                             <li>
-                                                <a
-                                                    href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>" title="<?php echo $subCat['prodcat_name']; ?>">
+                                                <a href="<?php echo UrlHelper::generateUrl('Category', 'View', array($subCat['prodcat_id'])); ?>"
+                                                    title="<?php echo $subCat['prodcat_name']; ?>">
                                                     <?php echo $subCat['prodcat_name']; ?></a>
                                             </li>
-                                        <?php $i++;
+                                            <?php $i++;
                                             if ($i > 5) {
                                                 break;
                                             }
@@ -60,19 +63,21 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     <?php $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_CATEGORY_BANNER, $category['prodcat_id']);
                                     $uploadedTime = AttachedFile::setTimeParam($fileRow['afile_updated_at']);
                                     ?>
-                                    <?php
-                                    $pictureAttr = [
-                                        'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::generateFileUrl('Category', 'thumb', array($category['prodcat_id'], $siteLangId, 'WEBP' . ImageDimension::VIEW_SMALL)) . $uploadedTime],
-                                        'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::generateFileUrl('Category', 'thumb', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_SMALL)) . $uploadedTime],
-                                        'ratio' => '4:1',
-                                        'imageUrl' => UrlHelper::generateFileUrl('Category', 'thumb', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_SMALL)) . $uploadedTime,
-                                        'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $category['prodcat_name'],
-                                        'title' => (!empty($fileRow['afile_attribute_title'])) ? $fileRow['afile_attribute_title'] : $category['prodcat_name'],
-                                        'siteLangId' => $siteLangId,
-                                    ];
+                                    <div class="category-layout-product">
+                                        <?php
+                                        $pictureAttr = [
+                                            'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::generateFileUrl('Category', 'thumb', array($category['prodcat_id'], $siteLangId, 'WEBP' . ImageDimension::VIEW_SMALL)) . $uploadedTime],
+                                            'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::generateFileUrl('Category', 'thumb', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_SMALL)) . $uploadedTime],
+                                            'ratio' => '4:1',
+                                            'imageUrl' => UrlHelper::generateFileUrl('Category', 'thumb', array($category['prodcat_id'], $siteLangId, ImageDimension::VIEW_SMALL)) . $uploadedTime,
+                                            'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $category['prodcat_name'],
+                                            'title' => (!empty($fileRow['afile_attribute_title'])) ? $fileRow['afile_attribute_title'] : $category['prodcat_name'],
+                                            'siteLangId' => $siteLangId,
+                                        ];
 
-                                    $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
-                                    ?>
+                                        $this->includeTemplate('_partial/picture-tag.php', $pictureAttr);
+                                        ?>
+                                    </div>
                                 </div>
                             </div>
                         <?php } ?>

@@ -77,7 +77,11 @@
     }
 
     &-product {
+        @include placeholder;
+        aspect-ratio: $product-ratio;
+        width: 100%;
         max-width: 128px;
+        display: block;
     }
 }
 
@@ -294,6 +298,12 @@
                 // height: 100%;
                 object-fit: cover;
                 @include imgSize;
+            }
+
+            >a {
+                width: 100%;
+                height: 100%;
+                display: block;
             }
         }
 
@@ -715,6 +725,7 @@
 
     &-item {
         display: block;
+        width: 100%;
 
         @include media-breakpoint-up(lg) {
             min-width: 0;
@@ -759,8 +770,8 @@
         flex-direction: column;
         text-align: center;
         min-width: 0;
-
-
+        max-width: 134px;
+        width: 100%;
     }
 
     &-name {
