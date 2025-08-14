@@ -28,18 +28,18 @@ $frm->developerTags['fld_default_col'] = 5;
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHtml('selprod_id'); ?>
         <div class="row">
-            <div class="col-md-6">
-                <div class="field-set">
-                    <div class="caption-wraper"><label class="field_label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="caption-wraper"><label class="label" for="selprod_unavilable_date_type"><?php echo $frm->getField('selprod_unavilable_date_type')->getCaption(); ?></label></div>
                     <div class="field-wraper">
                         <div class="field_cover"><?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="field-set">
-                    <div class="calendar">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="flatpikr-custom-calendar">
                         <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
                     </div>
                 </div>
