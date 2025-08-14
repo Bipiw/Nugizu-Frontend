@@ -211,7 +211,7 @@ trait CatalogProduct
 
             $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::ACTIVE, [], false, applicationConstants::INACTIVE);
 
-            if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && $productType != Product::PRODUCT_TYPE_CLASSIFIED) {
+            if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && !in_array($productType, [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
                 if (isset($this->admin_id)) {
                     $shopRfqEnabled = 1;
                     if (0 < $recordId) {
@@ -236,7 +236,7 @@ trait CatalogProduct
             }
         }
 
-        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED,Product::PRODUCT_TYPE_SERVICE])) {
+        if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
             $fld = $frm->addRequiredField(Labels::getLabel('FRM_PRODUCT_WARRANTY', $langId), 'product_warranty');
             $fld->requirements()->setInt();
             $fld->requirements()->setPositive();

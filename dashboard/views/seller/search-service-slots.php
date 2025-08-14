@@ -3,14 +3,21 @@
 $daysArr = TimeSlot::getDaysArr($siteLangId);
 $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $slotData['tslot_availability']);
 ?>
+<?php
+if (count($slotData) == 0) { ?>
+    <div class="empty-state">
+        <div class="media"><img src="/images/noslots.png"></div>
+        <div class="align-center">
+            <h5><?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId) ?></h5>
+            <p><?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId) ?></p>
+        </div>
 
-<div class="js-scrollable table-wrap table-responsive">
-    <?php
-    if (count($slotData) == 0) { ?>
-        <div class="no-records text-muted text-center p-4"><?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED_SHOP_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId) ?></div>
-    <?php
-    } else { ?>
-    <input type="hidden" name="tslot_availability" id="tslot_availability" value="<?php echo $slotData['tslot_availability'] ?>">
+    </div>
+<?php
+} else { ?>
+    <div class="js-scrollable table-wrap table-responsive">
+
+        <input type="hidden" name="tslot_availability" id="tslot_availability" value="<?php echo $slotData['tslot_availability'] ?>">
         <table class="table">
             <thead>
                 <tr>
@@ -39,7 +46,7 @@ $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $
                             <span class="chips">
                                 <?php $slot = $slotData['tslot_from_time'][$day];
                                 foreach ($slot as $i => $time) { ?>
-                                    <span class="chip" data-day="<?php echo $day ?>" data-from="<?php echo date('H:i', strtotime($time));?>" data-to="<?php echo date('H:i', strtotime($slotData['tslot_to_time'][$day][$i])); ?>">
+                                    <span class="chip" data-day="<?php echo $day ?>" data-from="<?php echo date('H:i', strtotime($time)); ?>" data-to="<?php echo date('H:i', strtotime($slotData['tslot_to_time'][$day][$i])); ?>">
                                         <?php echo date('H:i', strtotime($time)) . ' - ' . date('H:i', strtotime($slotData['tslot_to_time'][$day][$i])); ?>
                                     </span>
                                 <?php } ?>
@@ -52,5 +59,5 @@ $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $
                 } ?>
             </tbody>
         </table>
-    <?php } ?>
-</div>
+    </div>
+<?php } ?>
