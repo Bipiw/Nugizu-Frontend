@@ -2852,6 +2852,9 @@ class ProductsController extends MyAppController
 
     public function getProductSlots($selprodId = 0)
     {
+        if ($selprodId == 0) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
         $loggedUserId = 0;
         if (UserAuthentication::isUserLogged()) {
             $loggedUserId = UserAuthentication::getLoggedUserId();
