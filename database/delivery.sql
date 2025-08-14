@@ -252,3 +252,8 @@ ALTER TABLE `tbl_shop_specifics` CHANGE `shop_pickup_interval` `shop_pickup_inte
 ALTER TABLE `tbl_attribute_groups` ADD `attrgrp_prodcat_id` INT NOT NULL AFTER `attrgrp_identifier`;
 ALTER TABLE `tbl_attribute_groups` ADD UNIQUE(`attrgrp_identifier`, `attrgrp_prodcat_id`);
 
+ALTER TABLE `tbl_user_reward_points` CHANGE `urp_id` `urp_id` BIGINT NOT NULL AUTO_INCREMENT;
+ALTER TABLE `tbl_user_reward_point_breakup` CHANGE `urpbreakup_id` `urpbreakup_id` BIGINT NOT NULL AUTO_INCREMENT;
+ALTER TABLE `tbl_user_reward_point_breakup` CHANGE `urpbreakup_urp_id` `urpbreakup_urp_id` BIGINT NOT NULL;
+ALTER TABLE `tbl_user_reward_points` ADD INDEX(`urp_user_id`);
+ALTER TABLE `tbl_user_reward_point_breakup` ADD INDEX(`urpbreakup_used`);

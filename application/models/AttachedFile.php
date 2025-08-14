@@ -761,6 +761,10 @@ class AttachedFile extends MyAppModel
     /* always call this function using image controller and pass relavant arguments. */
     public static function displayImage($imageName, $w, $h, $noImage = 'no_image.jpg', $uploadedFilePath = '', $resizeType = ImageResize::IMG_RESIZE_EXTRA_ADDSPACE, $apply_watermark = false, $cache = true, $imageCompression = false)
     {
+        if (substr($imageName, -5) == '.webp') {
+            $imageName = str_replace('webp/', '', $imageName);
+            self::displayWebpImage($imageName, $w, $h, $noImage, $uploadedFilePath, $resizeType, $apply_watermark, $cache, $imageCompression);
+        }
 
         if (substr($imageName, 0, 5) == 'webp/') {
             $imageName = substr($imageName, 5);
@@ -1034,6 +1038,11 @@ class AttachedFile extends MyAppModel
 
     public static function displayOriginalImage($imageName, $noImage = 'no_image.jpg', $uploadedFilePath = '', $cache = false)
     {
+        if (substr($imageName, -5) == '.webp') {
+            $imageName = str_replace('webp/', '', $imageName);
+            self::displayOriginalImageWebp($imageName, $noImage, $uploadedFilePath, $cache);
+        }
+
         if (substr($imageName, 0, 5) == 'webp/') {
             $imageName = substr($imageName, 5);
             self::displayOriginalImageWebp($imageName, $noImage, $uploadedFilePath, $cache);
