@@ -19,7 +19,7 @@ foreach ($fields as $key => $val) {
 
     $td = $th->appendElement('th', ['class' => $cls, 'data-field' => $key]);
     $span = $td->appendElement('span');
-    $span->appendElement('plaintext', array(), $val);
+    $span->appendElement('plaintext', array(), $val, true);
     if ($key == $sortBy) {
         $arrow = ($sortOrder == applicationConstants::SORT_ASC) ? '<i class="fas fa-arrow-down"></i>' : '<i class="fas fa-arrow-up"></i>';
         $span->appendElement('plaintext', array(), $arrow, true);
