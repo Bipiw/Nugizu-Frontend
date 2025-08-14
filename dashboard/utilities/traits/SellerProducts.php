@@ -2551,7 +2551,7 @@ trait SellerProducts
         $data_to_be_save['selprod_stock'] = (isset($post['selprod_stock']) && $post['selprod_stock'] > 0) ? $post['selprod_stock'] : 1;
         $data_to_be_save['selprod_available_from'] = $post['selprod_available_from'];
         $data_to_be_save['selprod_cart_type'] = $post['selprod_cart_type'] ?? 0;
-        $data_to_be_save['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != $post['selprod_cart_type'] ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
+        $data_to_be_save['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != $data_to_be_save['selprod_cart_type'] ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
 
         if (!empty($selProdAvailable)) {
             if (!$selProdAvailable['selprod_deleted']) {
