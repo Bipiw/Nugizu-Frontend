@@ -231,12 +231,17 @@ $sidebar-width: 280px;
       border-radius: 50px;
       color: currentColor;
 
+
       &::before {
+        z-index: -1;
+        background-color: darken($bg-body, 02);
         border-radius: 50px;
       }
 
       &.active {
         font-weight: 500;
+
+        &:before {}
       }
     }
 

@@ -15,14 +15,10 @@ if (isset($statusButtons) && true === $statusButtons && $canEdit) {
         'a',
         [
             'href' => 'javascript:void(0)',
-            'class' => 'btn btn-outline-gray btn-icon formActionBtn-js disabled',
+            'class' => 'btn-select formActionBtn-js disabled',
             'onclick' => "toggleBulkStatues(1, '" . $msg . "')"
         ],
-        '<svg class="svg btn-icon-start" width="18" height="18">
-            <use
-                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#active">
-            </use>
-        </svg><span class="btn-txt">' . Labels::getLabel('BTN_ACTIVATE', $siteLangId) . '</span>',
+        ' <span class="btn-txt">' . Labels::getLabel('BTN_ACTIVATE', $siteLangId) . '</span>',
         true
     );
 
@@ -31,14 +27,10 @@ if (isset($statusButtons) && true === $statusButtons && $canEdit) {
         'a',
         [
             'href' => 'javascript:void(0)',
-            'class' => 'btn btn-outline-gray btn-icon formActionBtn-js disabled',
+            'class' => 'btn-select formActionBtn-js disabled',
             'onclick' => "toggleBulkStatues(0, '" . $msg . "')"
         ],
-        '<svg class="svg btn-icon-start" width="18" height="18">
-            <use
-                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#in-active">
-            </use>
-        </svg><span class="btn-txt">' . Labels::getLabel('BTN_DEACTIVATE', $siteLangId) . '</span>',
+        ' <span class="btn-txt">' . Labels::getLabel('BTN_DEACTIVATE', $siteLangId) . '</span>',
         true
     );
 }
@@ -49,7 +41,7 @@ if (isset($deleteButton) && true === $deleteButton && $canEdit) {
         'a',
         [
             'href' => 'javascript:void(0)',
-            'class' => 'btn btn-outline-gray btn-icon formActionBtn-js disabled',
+            'class' => 'btn-select formActionBtn-js disabled',
             'onclick' => "deleteSelected()"
         ],
         '<svg class="svg btn-icon-start" width="18" height="18">
