@@ -157,8 +157,10 @@ class CartController extends MyAppController
                     if ($fulfilmentType == Shipping::FULFILMENT_PICKUP && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                         continue;
                     }
-                    $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
-                    continue;
+                    if ($product['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+                        $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
+                        continue;
+                    }
                 }
 
                 $deliveryType = SellerProduct::getDeliveryType($product);
