@@ -54,7 +54,7 @@
     <?php } ?>
 
     $(function () {
-        <?php if (empty($addresses) || count($addresses) == 0) { ?>
+        <?php if (empty($addresses) || count($addresses) == 0 || !isset($addresses['addr_name'])) { ?>
             showAddressFormDiv();
             loadFinancialSummary();
         <?php } else { ?>

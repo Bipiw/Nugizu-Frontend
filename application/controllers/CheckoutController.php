@@ -557,7 +557,7 @@ class CheckoutController extends MyAppController
                 }
                 break;
         }
-
+        $selected_shipping_address_id = 0;
         if (!$hasPhysicalProd) {
             $selected_shipping_address_id = $this->cartObj->getCartBillingAddress();
         } else {
