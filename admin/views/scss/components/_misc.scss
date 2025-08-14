@@ -3239,6 +3239,10 @@ $header-height: 65px;
     align-items: center;
     justify-content: center;
     transform: none;
+
+    &:hover {
+      @include bg-gray;
+    }
   }
 }
 
