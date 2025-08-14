@@ -2269,6 +2269,20 @@ $(document).on('click', '.productTypeJS', function () {
     $('#selectedProductType').val(selectedValue);
 });
 
+getProductSlots = function (code) {
+    if (code == 0) {
+        return;
+    }
+    fcom.displayProcessing();
+    fcom.ajax(
+        fcom.makeUrl("Products", "getProductSlots", [code]), '',
+        function (rsp) {
+            $.ykmsg.close();
+            $.ykmodal(rsp, true);
+        }
+    );
+};
+
 /*
 expected response
 {
