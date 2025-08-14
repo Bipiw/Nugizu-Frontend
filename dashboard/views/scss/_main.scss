@@ -73,6 +73,7 @@
 @import "components/dropzone";
 @import "components/popover";
 @import "components/clipboard";
+@import "components/booked-slotes";
 
 @import "components/chat-room";
 @import "components/chips";
@@ -97,6 +98,7 @@
 // @import 'vendors/xzoom';
 //@import "vendors/tagify";
 @import "vendors/intlTelInput.min";
+@import "vendors/flatpikr-custom";
 // @import 'vendors/nouislider.min';
 
 //pages
@@ -111,6 +113,5 @@
 @import "../../../application/views/scss/pages/cart";
 @import "../../../application/views/scss/pages/checkout";
 //
-
 
 @import "components/misc";

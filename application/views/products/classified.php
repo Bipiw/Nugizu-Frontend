@@ -395,7 +395,7 @@
                                             <div class="seller-profile-img">
                                                 <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($product['shop_id'], $siteLangId, ImageDimension::VIEW_MINI)); ?>"
                                                     alt="<?php echo $product['shop_name']; ?>"
-                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_MINI); ?>>
+                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, sizeType: ImageDimension::VIEW_MINI); ?>>
                                             </div>
                                             <div class="seller-profile-data">
                                                 <h6 class="title"><?php echo $product['shop_name']; ?></h6>

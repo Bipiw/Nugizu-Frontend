@@ -405,3 +405,11 @@
     - Bug-095170 - The RFQ offer limit details are missing on the thank you page after purchasing an add-on package.
     - Bug-095150 - Issue: Seller cannot access Product Listings When Downgrading Subscription
     - Bug-095308 - Add to cart option appears in case of variant and cataog.
+    - Bug-095239 - Price per slot not indicated on service detail page, causing user confusion.
+    - Bug-095239 - Price per slot not indicated on service detail page, causing user confusion.
+    - Bug-095518 - User is able to add multiple quantity for service product.
+    - Bug-095347 - It shows quantity instead of slots or cart and checkout.
+    - Bug-095369 - It shows Quantity instead of Slots on the order detail page of a service.
+    - Bug-095380 - IT shows Quantity count in case of Service product on the listing pages.
+    - Bug-095517 - user is unable to remove a physical product from cart
+    - Bug-095345 - Cart calaculation are non user friendly.

@@ -157,8 +157,10 @@ class CartController extends MyAppController
                     if ($fulfilmentType == Shipping::FULFILMENT_PICKUP && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                         continue;
                     }
-                    $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
-                    continue;
+                    if ($product['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+                        $fulfillmentProdArr[$fulfilmentType][] = $product['selprod_id'];
+                        continue;
+                    }
                 }
 
                 $deliveryType = SellerProduct::getDeliveryType($product);
@@ -196,6 +198,18 @@ class CartController extends MyAppController
                 }
 
                 if (true === MOBILE_APP_API_CALL) {
+                    if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                        $transformed = array_values(array_reduce($product['service_slots'], function ($carry, $slot) {
+                            $date = $slot['date'];
+                            if (!isset($carry[$date])) {
+                                $carry[$date] = ['key' => $date, 'value' => []];
+                            }
+
+                            $carry[$date]['value'][] = $slot;
+                            return $carry;
+                        }, []));
+                        $product['service_slots'] = $transformed;
+                    }
                     $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                     $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
                     $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $this->siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
@@ -347,12 +361,13 @@ class CartController extends MyAppController
 
         $selprod_id = FatApp::getPostedData('selprod_id', FatUtility::VAR_INT, 0);
         $quantity = FatApp::getPostedData('quantity', FatUtility::VAR_INT, 1);
-        $slotIds = FatApp::getPostedData('slotid', null, []);
 
         if (true === MOBILE_APP_API_CALL) {
             $productsToAdd = isset($post['addons']) ? json_decode($post['addons'], true) : array();
+            $slotIds = isset($post['slotid']) ? json_decode($post['slotid'], true) : array();
         } else {
             $productsToAdd = isset($post['addons']) ? $post['addons'] : array();
+            $slotIds = FatApp::getPostedData('slotid', null, []);
         }
         $productsToAdd[$selprod_id] = $quantity;
 
@@ -621,9 +636,7 @@ class CartController extends MyAppController
             if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && empty($slotIds) && !$is_wishlist) {
                 $productAdd = false;
                 $message = Labels::getLabel('ERR_PLEASE_CHOOSE_TIME_SLOTS', $this->siteLangId);
-                if ($productId != $selprod_id) {
-                    $productErr['addon'][$productId] = $message;
-                } else {
+                if ($productId == $selprod_id) {
                     $productErr['product'] = $message;
                 }
             }
@@ -701,7 +714,11 @@ class CartController extends MyAppController
             if ($productAdd) {
                 $cObj = clone $cartObj;
                 $returnUserId = (true === MOBILE_APP_API_CALL) ? true : false;
-                $cartUserId = $cObj->add($productId, $quantity, 0, $returnUserId, $slotIds);
+                $slots = $slotIds;
+                if ($productId != $selprod_id) {
+                    $slots = [];
+                }
+                $cartUserId = $cObj->add($productId, $quantity, 0, $returnUserId, $slots);
                 if ($advanceEcommerce) {
                     if (0 == $ga4) {
                         $et = new EcommerceTracking(Labels::getLabel('MSG_PRODUCT_DETAIL', $this->siteLangId), UserAuthentication::getLoggedUserId(true));

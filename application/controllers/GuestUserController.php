@@ -1296,10 +1296,18 @@ class GuestUserController extends MyAppController
 
     public function logout()
     {
+        $user_id = UserAuthentication::getLoggedUserId();
         UserAuthentication::logout();
         if (true === MOBILE_APP_API_CALL) {
             $fcmToken = FatApp::getPostedData('fcmToken', FatUtility::VAR_STRING, '');
             $userType = FatApp::getPostedData('userType', FatUtility::VAR_INT, User::USER_TYPE_BUYER);
+            if ($userType == User::USER_TYPE_DELIVERY_STAFF) {
+                $db = FatApp::getDb();
+                $data = ['suc_user_id' => $user_id, 'suc_online' => 0];
+                if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, false, [], $data)) {
+                    LibHelper::exitWithError($db->getError(), true);
+                }
+            }
             if (empty($fcmToken)) {
                 LibHelper::dieJSONError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }

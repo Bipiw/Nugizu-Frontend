@@ -749,7 +749,7 @@ function codeLatLng(lat, lng, callback) {
                             var postal_code =
                                 results[0].address_components[i].long_name;
                         }
-                         if (results[0].address_components[i].types[0] == "political") {
+                        if (results[0].address_components[i].types[0] == "political") {
                             var address_line_1 = results[0].address_components[i].long_name;
                         }
                         if (results[0].address_components[i].types[0] == "locality") {
@@ -998,8 +998,9 @@ $(function () {
     var typingTimer;
     var doneTypingInterval = 400;
     var $input = $("#header_search_keyword");
+    var $productType = $("#selectedProductType");
     $input.focus(function () {
-        searchProductTagsAuto($input.val());
+        searchProductTagsAuto($input.val(), $productType.val());
     });
     $input.keyup(function () {
         clearTimeout(typingTimer);
@@ -1009,7 +1010,7 @@ $(function () {
         clearTimeout(typingTimer);
     });
     doneTyping = function () {
-        searchProductTagsAuto($input.val());
+        searchProductTagsAuto($input.val(), $productType.val());
     };
     $(document).on("keyup", "input, textarea", function () {
         if ($(this).val().length > 0) {
@@ -1051,11 +1052,11 @@ $(function () {
         $(frmSiteSearch.keyword).val($(obj).data("txt"));
         $(frmSiteSearch).trigger("submit");
     };
-    searchProductTagsAuto = function (keyword) {
+    searchProductTagsAuto = function (keyword, productType = 0) {
         if (parseInt($(window).width()) < 768 || keyword.length < 3) {
             return;
         }
-        var data = "keyword=" + keyword;
+        var data = "keyword=" + keyword + "&product_type=" + productType;
         if (currentRequest != null) {
             currentRequest.abort();
         }
@@ -2256,6 +2257,16 @@ $(document).ready(function () {
 
 $(document).ajaxComplete(function () {
     bindMaxLengthValidator();
+});
+
+$(document).on('click', '.productTypeJS', function () {
+    var selectedText = $(this).text().trim();
+    var selectedValue = $(this).data('value');
+    var $dropdown = $(this).closest('.productTypeDropdown');
+    $dropdown.find('.productTypeJS').removeClass('active');
+    $(this).addClass('active');
+    $dropdown.find('.productvalueJs').text(selectedText);
+    $('#selectedProductType').val(selectedValue);
 });
 
 /*

@@ -49,6 +49,9 @@
   }
 
   &-user {
+    background-color: $bg-placeholder;
+    @include placeholder;
+    background-color: #fff;
     object-fit: cover;
     margin: auto;
     border-radius: $kart;
@@ -194,6 +197,7 @@
 
     &-head {
       background-color: $bg-placeholder;
+      @include placeholder;
       aspect-ratio: 1/1;
       max-width: 170px;
       width: 100%;

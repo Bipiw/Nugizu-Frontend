@@ -510,17 +510,12 @@ class Cart extends FatModel
                 $this->basketProducts[$key]['has_digital_product'] = 0;
                 $this->basketProducts[$key]['is_cod_enabled'] = 0;
                 if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-                    $slots = $this->getServiceSlots($selprod_id);
-                    $slotsArr = [];
-                    foreach ($slots as $slot) {
-                        $resArr = TimeSlot::convertStringToArr($slot);
-                        if (!empty($resArr)) {
-                            $slotsArr[] = $resArr;
-                        }
-                    }
-                    $this->basketProducts[$key]['service_slots'] = $slotsArr;
-                    if(empty($slotsArr)){
+                    $slotsArr = $this->setProductSlots($selprod_id);
+                    if (empty($slotsArr)) {
                         unset($this->basketProducts[$key]);
+                    } else {
+                        $this->basketProducts[$key]['service_slots'] = $slotsArr;
+                        $this->basketProducts[$key]['quantity'] = count($slotsArr);
                     }
                 }
             }
@@ -903,15 +898,9 @@ class Cart extends FatModel
                 $this->products[$key]['rounding_off'] = $sellerProductRow['rounding_off'];
                 $this->products[$key]['product_type'] = $sellerProductRow['product_type'];
                 if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-                    $slots = $this->getServiceSlots($selprod_id);
-                    $slotsArr = [];
-                    foreach ($slots as $slot) {
-                        $resArr = TimeSlot::convertStringToArr($slot);
-                        if (!empty($resArr)) {
-                            $slotsArr[] = $resArr;
-                        }
-                    }
+                    $slotsArr = $this->setProductSlots($selprod_id);
                     $this->products[$key]['service_slots'] = $slotsArr;
+                    $this->products[$key]['quantity'] = empty($slotsArr) ? 1 : count($slotsArr);
                 }
 
                 $this->shipmentItemsCount += ($sellerProductRow['fulfillment_type'] != Shipping::FULFILMENT_PICKUP) ? 1 : 0;
@@ -1306,6 +1295,12 @@ class Cart extends FatModel
                     $found = true;
                     if (RequestForQuote::isCartTypeRfqOnly($product['shop_rfq_enabled'], $product['selprod_cart_type']) && isset($this->SYSTEM_ARR['rfqOnlyCount'])) {
                         $this->SYSTEM_ARR['rfqOnlyCount'] -= 1;
+                    }
+                    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                        $slots = $this->getServiceSlots($product['selprod_id']);
+                        if (!empty($slots)) {
+                            $this->unsetServiceSlots($product['selprod_id']);
+                        }
                     }
                     unset($this->SYSTEM_ARR['cart'][$cartKey]);
                     $this->updateTempStockHold($product['selprod_id'], 0, 0);
@@ -2640,11 +2635,13 @@ class Cart extends FatModel
 
     public function setServiceSlots($selprod_id, $slotIds)
     {
+        $key = $this->getSelProdIdKey($selprod_id);
         if (0 < count($slotIds)) {
             $this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id] = $slotIds;
-            $key = $this->getSelProdIdKey($selprod_id);
             $this->SYSTEM_ARR['cart'][$key] = count($slotIds);
+            return true;
         }
+        $this->SYSTEM_ARR['cart'][$key] = isset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]) ? count($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]) : 1;
     }
 
     public function getServiceSlots($selprod_id)
@@ -2843,30 +2840,60 @@ class Cart extends FatModel
         return base64_encode(json_encode($key));
     }
 
-    private function filterAvailableSlots(array $slotIds): array
-{
-    $today = date('Y-m-d');
-    $currentHour = (int) date('H');
+    /**
+     * setProductSlots
+     *
+     * @param  mixed $selprod_id
+     * @return void
+     */
+    private function setProductSlots($selprod_id)
+    {
+        $slots = $this->getServiceSlots($selprod_id);
 
-    return array_filter($slotIds, function ($item) use ($today, $currentHour) {
-        if (strpos($item, '|') === false) {
-            return false;
+        if (empty($slots)) {
+            return [];
         }
-        list($id, $date) = explode('|', $item);
-        if ($date < $today) {
-            return false;
-        }
-        if ($date === $today) {
-            $tslot = TimeSlot::getAttributesById($id, ['tslot_to_time']);
-            if (!empty($tslot['tslot_to_time'])) {
-                $slotHour = (int) date('H', strtotime($tslot['tslot_to_time']));
-                if ($currentHour >= $slotHour) {
-                    return false;
-                }
+        $slots = $this->filterAvailableSlots($slots);
+        $this->unsetServiceSlots($selprod_id);
+        $this->setServiceSlots($selprod_id, $slots);
+        $slotsArr = [];
+        foreach ($slots as $slot) {
+            $resArr = TimeSlot::convertStringToArr($slot);
+            if (!empty($resArr)) {
+                $slotsArr[] = $resArr;
             }
         }
+        $this->updateUserCart();
+        return $slotsArr;
+    }
 
-        return true;
-    });
-}
+    /**
+     * filterAvailableSlots
+     *
+     * @param  mixed $slotIds
+     * @return array
+     */
+    private function filterAvailableSlots(array $slotIds): array
+    {
+        $today = date('Y-m-d');
+        $currentHour = (int) date('H');
+
+        return array_filter($slotIds, function ($item) use ($today, $currentHour) {
+            list($id, $date) = explode('|', $item);
+            if ($date < $today) {
+                return false;
+            }
+            if ($date === $today) {
+                $tslot = TimeSlot::getAttributesById($id, ['tslot_from_time']);
+                if (!empty($tslot['tslot_from_time'])) {
+                    $slotHour = (int) date('H', strtotime($tslot['tslot_from_time']));
+                    if ($currentHour >= $slotHour) {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        });
+    }
 }

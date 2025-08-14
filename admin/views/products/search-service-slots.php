@@ -3,13 +3,17 @@
 $daysArr = TimeSlot::getDaysArr($siteLangId);
 $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $slotData['tslot_availability']);
 ?>
+<?php
+if (count($slotData) == 0) { ?>
+    <div class="not-found">
+        <img width="200" src="/images/noslots.png">
+        <h3><?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId) ?></h3>
+        <p><?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId) ?></p>
+    </div>
+<?php
+} else { ?>
+    <div class="js-scrollable table-wrap table-responsive">
 
-<div class="js-scrollable table-wrap table-responsive">
-    <?php
-    if (count($slotData) == 0) { ?>
-        <div class="no-records text-muted"><?php echo Labels::getLabel('LBL_NO_SERVICE_SLOTS_FOUND', $siteLangId) ?></div>
-        <?php
-    } else { ?>
         <input type="hidden" name="tslot_availability" id="tslot_availability"
             value="<?php echo $slotData['tslot_availability'] ?>">
         <table class="table">
@@ -49,11 +53,11 @@ $allDay = (isset($slotData['tslot_availability']) && TimeSlot::DAY_ALL_DAYS == $
                             </span>
                         </td>
                     </tr>
-                    <?php if ($allDay) {
+                <?php if ($allDay) {
                         break;
                     }
                 } ?>
             </tbody>
         </table>
-    <?php } ?>
-</div>
+    </div>
+<?php } ?>

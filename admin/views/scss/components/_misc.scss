@@ -3239,6 +3239,10 @@ $header-height: 65px;
     align-items: center;
     justify-content: center;
     transform: none;
+
+    &:hover {
+      @include bg-gray;
+    }
   }
 }
 
@@ -3637,89 +3641,7 @@ $header-height: 65px;
 
 }
 
-//
-.booked-slotes {
-  // min-width: 16rem;
-  display: flex;
-  flex-direction: column;
 
-  &-head {
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-  }
-
-  &-body {}
-
-  &-popover {
-    word-break: break-word;
-    font-size: 0.85rem;
-    list-style: none;
-    display: flex;
-    gap: 0.5rem;
-    flex-direction: column;
-
-    &-item {
-      list-style: none;
-      padding: 0;
-      display: flex;
-      gap: 1rem;
-      justify-content: space-between;
-
-      .key {
-        @include bg-gray;
-        border-radius: 4px;
-        text-align: center;
-        flex: 0 0 40%;
-        max-width: 40%;
-        color: $txt-gray;
-        font-weight: 500;
-        padding: 8px 8px;
-      }
-
-      .value {
-        text-align: end;
-        font-weight: 500;
-        color: $txt-body;
-
-        //font-size: 1rem;
-        .time {
-          white-space: nowrap;
-        }
-      }
-
-      &:first-child {
-        padding-top: 0;
-      }
-
-      &:last-child {
-        padding-bottom: 0;
-      }
-
-      &-full {
-        flex: 100% !important;
-        max-width: 100% !important;
-      }
-    }
-
-    .icn {
-      font-size: 11px;
-    }
-
-    .dot {
-      background-color: $bg-gray;
-      display: block;
-      min-width: 8px;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      margin-#{$end-direction}: 8px;
-    }
-
-
-
-  }
-}
 
 //flatpikr
 .flatpikr-custom-calendar {
@@ -3816,4 +3738,20 @@ $header-height: 65px;
   }
 
 
+}
+
+.mobile-only {
+  display: block;
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    display: block;
+  }
 }

@@ -146,8 +146,8 @@ if (null != $fld) {
             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
         </div>
         <div class="show" id="inventory-block1">
-            <div class="card-body p-0">
-                <div class="px-4">
+            <div class="card-body">
+                <div class="">
                     <div class="row justify-content-between">
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
@@ -408,6 +408,7 @@ if (null != $fld) {
                         [
                             'attr' => [
                                 'class' => 'btn btn-outline-gray btn-icon',
+                                'id' => 'addSlotBtn',
                                 'onclick' => 'serviceSlotsForm(' . $selProdId . ')',
                                 'title' => (count($slotData) > 0) ? Labels::getLabel('BTN_EDIT_SLOTS', $siteLangId) : Labels::getLabel('BTN_ADD_SLOTS', $siteLangId)
                             ],
@@ -420,7 +421,7 @@ if (null != $fld) {
                     $this->includeTemplate('_partial/listing/action-buttons.php', $btns);
                     ?>
                 </div>
-                <div class="card-table mb-2">
+                <div class="card-table">
                     <div id="shopSettingsBlock" class="table-wrap">
                         <?php require_once 'search-service-slots.php'; ?>
                     </div>
@@ -448,7 +449,7 @@ if (null != $fld) {
     <?php if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) { ?>
         <div class="card card-toggle" id="customFields">
             <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse"
-                data-bs-target="#custom-fields-block" aria-expanded="false" aria-controls="custom-fields-block">
+                data-bs-target="#custom-fields-block" aria-expanded="true" aria-controls="custom-fields-block">
                 <div class="card-head-label">
                     <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
                     </h3>

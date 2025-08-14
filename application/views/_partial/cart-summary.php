@@ -72,10 +72,15 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                             <?php
                                                             $productName = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
                                                             $productName = CommonHelper::renderHtml($productName, true);
+                                                            $templete = '_partial/collection/product-price.php';
+                                                            if($product['product_type'] == Product::PRODUCT_TYPE_SERVICE){
+                                                                 $templete = '_partial/collection/product-price-service.php';
+                                                            }
                                                             ?>
                                                             <a class="title" title="<?php echo $productName; ?>"
                                                                 href="<?php echo $productUrl; ?>"><?php echo $productName; ?></a>
-                                                            <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php');
+
+                                                            <?php require(CONF_THEME_PATH . $templete);
                                                             if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
                                                                 $controller = LibHelper::getControllerName() . '-' . FatApp::getAction();
                                                                 include('service-product-slots-popup.php');
@@ -94,7 +99,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                     }
                                                                     echo ' | ';
                                                                 }
-                                                                echo Labels::getLabel('LBL_Quantity:', $siteLangId);
+                                                                echo ($product['product_type'] != Product::PRODUCT_TYPE_SERVICE) ? Labels::getLabel('LBL_Quantity:', $siteLangId) : Labels::getLabel('LBL_SLOTS:', $siteLangId) ;
                                                                 echo $product['quantity']; ?>
                                                             </div>
                                                         </div>

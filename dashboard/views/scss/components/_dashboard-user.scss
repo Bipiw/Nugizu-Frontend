@@ -13,14 +13,14 @@
     padding: 0;
     text-align: #{$start-direction};
     padding: 0.5rem;
-    padding-#{$end-direction}: 2rem;
+    padding-#{$end-direction}: 2.4rem;
 
     @include media-breakpoint-up(lg) {
       min-width: 110px;
+    }
 
-      .dropdown-toggle-custom-arrow {
-        #{$end-direction}: 12px;
-      }
+    .dropdown-toggle-custom-arrow {
+      #{$end-direction}: 12px;
     }
 
     .meta {

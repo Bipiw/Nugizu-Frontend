@@ -140,11 +140,6 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                     <span class="products-price-new">
                                         <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'])); ?>
                                     </span>
-                                    <?php if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) { ?>
-                                        <div class="products-price-off">
-                                            (<?php echo Labels::getLabel('LBL_WITHOUT_TAXES', $siteLangId); ?>)
-                                        </div>
-                                    <?php } ?>
                                     <?php
                                     if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
                                         <del class="products-price-old">
@@ -152,6 +147,14 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         </del>
                                         <div class="products-price-off">
                                             <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
+                                        </div>
+                                    <?php }
+                                    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
+                                        <span class="text-muted txt-sm"> <?php echo Labels::getLabel("LBL__/_PER_SLOT", $siteLangId) ?> </span>
+                                    <?php }
+                                    if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) { ?>
+                                        <div class="products-price-off">
+                                            (<?php echo Labels::getLabel('LBL_WITHOUT_TAXES', $siteLangId); ?>)
                                         </div>
                                     <?php } ?>
                                 </div>

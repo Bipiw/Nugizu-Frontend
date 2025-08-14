@@ -108,7 +108,7 @@
             if (t.langId > 0) {
                 editLangData(t.recordId, t.langId);
             } else if ("openMediaForm" in t) {
-                if ('undefined' != typeof catMediaForm) {
+                if ('undefined' != typeof catMediaForm && controllerName == "ProductCategories") {
                     catMediaForm(t.recordId);
                 } else {
                     mediaForm(t.recordId);

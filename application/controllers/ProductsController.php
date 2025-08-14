@@ -1672,6 +1672,7 @@ class ProductsController extends MyAppController
     public function searchProducttagsAutocomplete()
     {
         $keyword = FatApp::getPostedData("keyword");
+        $productType = FatApp::getPostedData('product_type', FatUtility::VAR_INT, 1);
 
         $recentSearchArr = [];
         if (isset($_COOKIE['recentSearchKeywords_' . $this->siteLangId])) {
@@ -1692,7 +1693,7 @@ class ProductsController extends MyAppController
             $this->set('html', $html);
             $this->_template->render(false, false, 'json-success.php', false, false);
         }
-        $cacheKey = $this->siteLangId . '-' . urlencode($keyword);
+        $cacheKey = $this->siteLangId . '-' . urlencode($keyword) . '-' . $productType;
 
 
         $autoSuggetionsCache = CacheHelper::get('autoSuggetionsCache' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
@@ -1709,6 +1710,9 @@ class ProductsController extends MyAppController
             $prodSrchObj->joinShops(0, true, true, 0, true);
             $prodSrchObj->joinProductToCategory($this->siteLangId);
             $prodSrchObj->joinProductToTax();
+            if (0 < $productType) {
+                $prodSrchObj->addCondition('product_type', '=', $productType);
+            }
             /*$prodSrchObj->validateAndJoinDeliveryLocation(false, false);*/
             $prodSrchObj->joinBrands($this->siteLangId);
 
@@ -1743,6 +1747,9 @@ class ProductsController extends MyAppController
             $catSrch->joinShops(0, true, true, 0, true);
             $catSrch->joinBrands(0);
             $catSrch->joinSellerSubscription(0, false, true);
+            if (0 < $productType) {
+                $catSrch->addCondition('product_type', '=', $productType);
+            }
             $catSrch->addSubscriptionValidCondition();
             $catSrch->doNotCalculateRecords();
 
@@ -1775,12 +1782,17 @@ class ProductsController extends MyAppController
             }
 
             $srch = Tag::getSearchObject($this->siteLangId);
+            if (0 < $productType) {
+                $srch->joinTable(Product::DB_PRODUCT_TO_TAG, 'LEFT OUTER JOIN', 't.tag_id = ptt.ptt_tag_id', 'ptt');
+                $srch->joinTable(Product::DB_TBL, 'LEFT OUTER JOIN', 'p.product_id = ptt.ptt_product_id', 'p');
+                $srch->addCondition('product_type', '=', $productType);
+            }
             $srch->doNotCalculateRecords();
             $srch->setPageSize(10);
-            $srch->addMultipleFields(array('tag_id', 'tag_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", tag_name) > 0 , LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", tag_name), 99) as level'));
+            $srch->addMultipleFields(array('t.tag_id', 't.tag_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", t.tag_name) > 0 , LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", t.tag_name), 99) as level'));
             $srch->addOrder('level');
-            $srch->addGroupby('tag_id');
-            $srch->addHaving('tag_name', 'LIKE', '%' . urldecode($keyword) . '%');
+            $srch->addGroupby('t.tag_id');
+            $srch->addHaving('t.tag_name', 'LIKE', '%' . urldecode($keyword) . '%');
             $tags = FatApp::getDb()->fetchAll($srch->getResultSet());
             $prodArr = [];
             if (empty($tags)) {
@@ -2787,6 +2799,9 @@ class ProductsController extends MyAppController
             $templete = 'products/get-availability-slots-service.php';
         }
         $this->set('slotId', $slotId);
+        if (MOBILE_APP_API_CALL) {
+            $this->_template->render(true, true, $templete);
+        }
         $this->_template->render(false, false, $templete);
     }
 
@@ -2818,13 +2833,12 @@ class ProductsController extends MyAppController
         if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
             $timeSlotArr = $timeSlot->filterValidSlots($selProdId, $selectedDate, $timeSlotArr);
         }
+        $this->set('timeSlots', $timeSlotArr);
 
         if (MOBILE_APP_API_CALL) {
-            $data = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('LBL_SUCCESS', $this->siteLangId), ['timeSlots' => $timeSlotArr]);
-            FatUtility::dieJsonSuccess($data);
+            $this->_template->render(true, true, 'products/get-slots-service.php');
         }
         $slotId = FatApp::getPostedData('slotId', null, '');
-        $this->set('timeSlots', $timeSlotArr);
         $this->set('prodType', $prodType);
         $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
         $templete = NULL;

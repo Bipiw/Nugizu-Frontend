@@ -164,7 +164,7 @@ trait ProductSetup
         }
         $useShopPolicy = $frm->addCheckBox($label, 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
 
-        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId), 'selprod_return_age');
             $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_WARRANTY_IN_DAYS', $this->siteLangId) . ' </span>';
 
@@ -175,6 +175,8 @@ trait ProductSetup
             $orderReturnAgeUnReqFld = new FormFieldRequirement('selprod_return_age', Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId));
             $orderReturnAgeUnReqFld->setRequired(false);
             $orderReturnAgeUnReqFld->setPositive();
+        } else {
+            $frm->addHiddenField('', 'selprod_return_age', 0);
         }
 
         if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
@@ -188,18 +190,19 @@ trait ProductSetup
             $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
             $orderCancellationAgeUnReqFld->setRequired(false);
             $orderCancellationAgeUnReqFld->setPositive();
-        }
 
-        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
-            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
-            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
+            if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
+                $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
+            }
+
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
         }
 
         $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::ACTIVE, [], false, applicationConstants::INACTIVE);
 
-        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && $productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && !in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
             $shopRfqEnabled = Shop::getAttributesByUserId($this->userParentId, 'shop_rfq_enabled', false);
             if (0 < $shopRfqEnabled) {
                 $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
@@ -254,7 +257,9 @@ trait ProductSetup
             $postedData['selprod_cod_enabled'] = $postedData['product_cod_enabled'] ?? 0;
             $postedData['selprod_fulfillment_type'] = $postedData['product_fulfillment_type'] ?? -1;
         }
-
+        if (1 == FatApp::getPostedData('use_shop_policy', FatUtility::VAR_INT, 0)) {
+            $postedData['selprod_cancellation_age'] = 0;
+        }
         $frm = $this->getSellerProductForm($productId, $type);
         $post = $frm->getFormDataFromArray($postedData);
         if (false === $post) {
@@ -480,8 +485,8 @@ trait ProductSetup
                 $flatSlotDays[] = (int) $val;
             }
         }
-        $slotFromTime = $post['tslot_from_time'];
-        $slotToTime = $post['tslot_to_time'];
+        $slotFromTime = $post['tslot_from_time'] ?? [];
+        $slotToTime = $post['tslot_to_time'] ?? [];
         $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
         if ($availability == TimeSlot::DAY_ALL_DAYS && !isset($slotFromTime[TimeSlot::DAY_SUNDAY])) {
             return false;

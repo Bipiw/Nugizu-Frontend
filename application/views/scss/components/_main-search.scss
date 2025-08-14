@@ -18,7 +18,7 @@ $input-border-focus: #000;
 
 //open-search-form
 .open-search {
-    $height: 2.2rem;
+    $height: 2.5rem;
     position: relative;
     flex: 1;
     width: 100%;
@@ -38,30 +38,61 @@ $input-border-focus: #000;
         margin: 0;
         padding: 0;
         flex: 1;
-
-    }
-
-    &-select {
-        background-color: transparent;
-        border: none;
-        border-#{$end-direction}: solid 2px $brand-color;
-        min-width: 112px;
-        padding: 0 1rem;
-        margin: 0;
-        height: $height;
-    }
-
-    &-input {
         border: solid 2px #191919;
         border-radius: 40px;
         background-color: transparent;
+
+        &:focus {
+            border-color: #ddd;
+            transition: 0.3s all ease-in-out;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+    }
+
+    &-select,
+    .btn-select {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        border-#{$end-direction}: solid 2px #000;
+        min-width: 100px;
+        padding: 0.5rem 1rem;
+        text-align: start;
+        //  padding-#{$end-direction}: 1.5rem;
+        margin: 0;
+        height: $height;
+        line-height: 1.4;
+        font-weight: 600;
+
+        &:focus {
+            box-shadow: none;
+            transition: 0.3s all ease-in-out;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        &:focus-visible {
+            outline-offset: 0px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+    }
+
+
+    &-input {
+        flex: 1;
+        background-color: transparent !important;
+        border: none;
+        border-radius: 0;
         box-shadow: none;
         padding: 0 1rem;
         padding-#{$end-direction}: 70px;
         font-size: 0.85rem;
         // background-color: $bg-secondary-light !important;
         // background-color: $bg-secondary !important;
-        background-color: transparent !important;
         // background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
         background-repeat: no-repeat;
         // background-position: calc(100% - 15px) center;
@@ -92,17 +123,16 @@ $input-border-focus: #000;
         }
 
         &:focus {
-            border-color: $input-border-focus;
             box-shadow: none;
             transition: 0.3s all ease-in-out;
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
-            outline: 1px solid $input-border-focus;
+            outline: none;
             transition: all 0.2s ease;
         }
 
         &:focus-visible {
             outline-offset: 0px;
-            outline: 1px solid $input-border-focus;
+            outline: none;
             transition: all 0.2s ease;
         }
     }
@@ -126,7 +156,7 @@ $input-border-focus: #000;
         transition: all 0.2s ease-in-out;
 
         &:hover {
-            @include bg-black;
+            @include bg-gradient;
         }
     }
 
@@ -208,44 +238,64 @@ $input-border-focus: #000;
 
     &-form {
         flex: 1;
+
     }
 
     &-fieldset {
+        background-color: $bg-gray !important;
+        border-radius: 20px;
+        margin-bottom: 0;
+        display: flex;
+        flex-flow: row;
+        align-items: center;
         position: relative;
 
     }
 
-    &-btn {
-        @include bg-brand;
-        @include center;
+    .btn-select {
+        background-color: transparent;
         border: none;
-        border-radius: 50%;
-        padding: 0;
+        border-radius: 0;
+        border-#{$end-direction}: solid 1px rgb(214, 214, 214);
+        min-width: 112px;
+        padding: 0 1rem;
+        //  padding-#{$end-direction}: 1.5rem;
         margin: 0;
-        position: absolute;
-        top: 5px;
-        #{$end-direction}: 5px;
-        aspect-ratio: 1/1;
-        width: 30px;
+        height: auto;
+        line-height: 1.4;
+        font-weight: 600;
 
+        &:focus {
+            box-shadow: none;
+            transition: 0.3s all ease-in-out;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        &:focus-visible {
+            outline-offset: 0px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
     }
 
     &-input {
+        background-color: transparent;
         padding: 10px 1rem;
         // padding-#{$start-direction}: 40px;
         font-size: 0.85rem;
         // background-color: $bg-secondary-light !important;
         // background-color: $bg-secondary !important;
-        background-color: $bg-gray !important;
         //  background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
         background-repeat: no-repeat;
         background-position: calc(15px) center;
         background-size: 14px;
         border: none;
-        border-radius: 20px;
+        border-radius: 0;
         height: 40px;
         width: 100%;
-        margin-bottom: 2rem;
+
         transition: all 0.2s ease;
         -webkit-appearance: search-cancel-button;
 
@@ -286,6 +336,23 @@ $input-border-focus: #000;
             transition: all 0.2s ease;
         }
     }
+
+    &-btn {
+        @include bg-brand;
+        @include center;
+        border: none;
+        border-radius: 50%;
+        padding: 0;
+        margin: 0;
+        position: absolute;
+        top: 5px;
+        #{$end-direction}: 5px;
+        aspect-ratio: 1/1;
+        width: 30px;
+
+    }
+
+
 
     .btn-search-close {
         background-color: $bg-gray !important;

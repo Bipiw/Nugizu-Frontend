@@ -196,6 +196,9 @@ $pickupItemsCount = count($pickupItems);
                                             <div class="products-price-off">
                                                 <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
                                             </div>
+                                        <?php }
+                                        if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
+                                            <span class="text-muted txt-sm"> <?php echo Labels::getLabel("LBL__/_PER_SLOT", $siteLangId) ?> </span>
                                         <?php } ?>
                                     </div>
                                     <?php

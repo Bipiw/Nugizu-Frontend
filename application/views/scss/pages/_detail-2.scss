@@ -323,15 +323,19 @@
     align-items: center;
 
     &-img {
+        @include avatar;
+        @include placeholder;
         overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
-        @include avatar;
-        width: auto;
+
         height: auto;
         border: $border;
         padding: 5px;
+        max-width: 80px;
+        width: 100%;
+        aspect-ratio: 1/1;
 
         img {
             border-radius: inherit;

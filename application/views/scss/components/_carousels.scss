@@ -8,6 +8,10 @@
         display: flex;
     }
 
+    &:not(.slick-initialized) {
+        visibility: hidden;
+    }
+
     &-item {
         min-width: 0;
         padding-inline: $gap/2;

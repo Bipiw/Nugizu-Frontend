@@ -353,8 +353,7 @@
                                         <h6 class="h6 mb-0">Contact Listing Owner</h6>
                                         <div class="seller-profile py-3">
                                             <div class="seller-profile-img">
-                                                <img width="80" height="80"
-                                                    src="http://yokart.local.4livedemo.com/admin/image/profile-image/1/CROPED/11752555285"
+                                                <img src="http://yokart.local.4livedemo.com/admin/image/profile-image/1/CROPED/11752555285"
                                                     alt="">
                                             </div>
                                             <div class="seller-profile-data">

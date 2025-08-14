@@ -9,7 +9,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                     <th><?php echo Labels::getLabel('LBL_ITEMS_SUMMARY', $siteLangId); ?></th>
                     <th><?php echo Labels::getLabel('LBL_FULLFILED_BY', $siteLangId); ?></th>
                     <th><?php echo Labels::getLabel('LBL_STATUS', $siteLangId); ?></th>
-                    <th><?php echo Labels::getLabel('LBL_QTY.', $siteLangId); ?></th>
+                    <th><?php echo Labels::getLabel('LBL_QTY/SLOTS', $siteLangId); ?></th>
                     <th><?php echo Labels::getLabel('LBL_TOTAL', $siteLangId); ?></th>
                     <th class="align-right"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $siteLangId); ?></th>
                 </tr>

@@ -259,6 +259,7 @@
 
     .image {
       background: $bg-placeholder;
+      @include placeholder;
       border-radius: $radius;
       position: relative;
       max-width: 56px;

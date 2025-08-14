@@ -129,6 +129,7 @@ class Common
         /* ] */
 
         $template->set('headerSrchFrm', $headerSrchFrm);
+        $template->set('productTypes', Product::getProductTypes($siteLangId));
         $template->set('siteLangId', $siteLangId);
     }
 

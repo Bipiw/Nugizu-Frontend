@@ -109,7 +109,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                 </a>
                                             </li>
                                             <?php if ($key != 0) { ?>
-                                                <li class="btn-remove-row-js" data-day="<?php echo $i; ?>">
+                                                <li class="btn-remove-row-js removeRowBtn<?php echo $i; ?>-js d-none" data-day="<?php echo $i; ?>">
                                                     <a href="javascript:void(0)" class="">
                                                         <svg class="svg" width="16" height="16">
                                                             <use
@@ -187,12 +187,16 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
     var EDIT = "<?php echo Labels::getLabel('BTN_EDIT', $siteLangId); ?>";
     var ADD = "<?php echo Labels::getLabel('BTN_ADD', $siteLangId); ?>";
+    var NOSLOTS = "<?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId); ?>";
+    var SHOPSLOTS = "<?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId); ?>";
+    
     $(document).ready(function() {
 
         $(document).on("click", ".btn-remove-row-js", function() {
             var day = $(this).data('day');
             $(this).closest('.rows').remove();
             $('.jsDay-' + day + ':last').find('.addRowBtn' + day + '-js').removeClass('d-none');
+            $('.jsDay-' + day + ':last').find('.removeRowBtn' + day + '-js').removeClass('d-none');
         })
 
         addRow = function(day) {
@@ -210,7 +214,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 '-js"><a href="javascript:void(0)" onclick="addRow(' + day +
                 ')" class=""><svg class="svg" width="16" height="16"><use xlink:href="' + siteConstants
                 .webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
-            rowHtml += '<li class="btn-remove-row-js" data-day=' + day +
+            rowHtml += '<li class="btn-remove-row-js removeRowBtn' + day +
+                '-js" data-day=' + day +
                 '><a href="javascript:void(0)" > <svg class="svg" width="16" height="16"> <use xlink:href="' +
                 siteConstants.webroot + 'images/retina/sprite-actions.svg#delete"> </use></svg></a></li>';
             rowHtml += '</td>';
@@ -223,7 +228,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             if (0 < $('.addRowBtn' + day + '-js').length) {
                 $('.addRowBtn' + day + '-js').addClass('d-none');
             }
-
+            $('.removeRowBtn' + day + '-js').addClass('d-none');
             $(".jsDay-" + day).last().after(rowHtml);
             $('.row-' + count + " select").val('').attr('data-row', count);
             $('.row-' + count + " select").find("option").each(function() {
@@ -280,7 +285,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 }
                 $(nextFrmElement + " option").each(function() {
                     var nxtFrmVal = $(this).val();
-                    if (nxtFrmVal != '' && nxtFrmVal <= toTime) {
+                    if (nxtFrmVal != '' && nxtFrmVal < toTime) {
                         $(this).addClass('d-none');
                         $(this).prop('disabled', true);
                     }
@@ -316,6 +321,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 $(rowElement).find(".addRowBtn" + day + '-js').addClass('d-none');
             } else if (fromTime != '' && toTime != '' && toTime < toTimeLastOpt) {
                 $(rowElement + " .addRowBtn" + day + '-js').removeClass('d-none');
+                $(rowElement + " .removeRowBtn" + day + '-js').removeClass('d-none');
             } else {
                 $(rowElement + " .addRowBtn" + day + '-js').addClass('d-none');
             }

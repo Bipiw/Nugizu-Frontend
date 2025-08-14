@@ -20,6 +20,7 @@
 
   &-media {
     background-color: $bg-placeholder;
+    @include placeholder;
     border-radius: $kart;
     overflow: hidden;
     position: relative;

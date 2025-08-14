@@ -8,6 +8,8 @@
     }
 
     &-banner {
+        @include placeholder;
+
         @include media-breakpoint-up(xl) {
             max-width: 278px;
             flex: 0 0 278px;
@@ -75,7 +77,11 @@
     }
 
     &-product {
+        @include placeholder;
+        aspect-ratio: $product-ratio;
+        width: 100%;
         max-width: 128px;
+        display: block;
     }
 }
 
@@ -121,6 +127,7 @@
         }
 
         .products-body {
+            width: 100%;
             max-width: 102px;
         }
 
@@ -170,9 +177,10 @@
             width: 100%;
 
             img {
+                @include imgSize;
                 object-fit: cover;
-                width: 100%;
-                height: 100%;
+                //width: 100%;
+                // height: 100%;
             }
         }
 
@@ -216,8 +224,8 @@
                 #{$end-direction}: 0;
                 top: 0;
                 transition: all 0.5s linear;
-
                 transform: scale3d(1, 1, 1);
+                @include imgSize;
             }
         }
 
@@ -276,6 +284,7 @@
             max-width: 50%;
             aspect-ratio: 1/1;
             display: flex;
+            @include placeholder;
 
             @include media-breakpoint-down(sm) {
                 // flex: 1;
@@ -285,9 +294,16 @@
             }
 
             img {
+                // width: 100%;
+                // height: 100%;
+                object-fit: cover;
+                @include imgSize;
+            }
+
+            >a {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
+                display: block;
             }
         }
 
@@ -660,8 +676,11 @@
     }
 
     &-icon {
+        @include placeholder;
+        border-radius: 50%;
         aspect-ratio: 1/1;
         max-width: 50px;
+        width: 100%;
         // width: 3rem;
         // height: 3rem;
     }
@@ -706,6 +725,7 @@
 
     &-item {
         display: block;
+        width: 100%;
 
         @include media-breakpoint-up(lg) {
             min-width: 0;
@@ -725,6 +745,7 @@
     &-icon {
         //background-color: #fff;
         @include bg-white;
+        @include placeholder;
         border: solid 1px rgba(0, 0, 0, 0.1);
         box-shadow: none;
         aspect-ratio: 1/1;
@@ -749,8 +770,8 @@
         flex-direction: column;
         text-align: center;
         min-width: 0;
-
-
+        max-width: 134px;
+        width: 100%;
     }
 
     &-name {

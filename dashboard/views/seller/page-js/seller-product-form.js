@@ -61,7 +61,12 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 	}
 
 	setUpSellerProduct = function (frm) {
-		if (!$(frm).validate()) { return; }
+		if (!$(frm).validate()) {
+			$('html, body').stop().animate({
+				scrollTop: $('.error:first').offset().top - ($(window).height() / 2) + ($('.error:first').outerHeight() / 2)
+			});
+			return;
+		}
 		ykevents.customizeProduct();
 		runningAjaxReq = true;
 		var data = fcom.frmData(frm);
@@ -381,8 +386,21 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		let hasSlots = Object.keys(slotData).some(function (key) {
 			return key.startsWith('tslot_from_time') && slotData[key].some(v => v !== '');
 		});
-		if (!hasSlots) {
-			html += `<div class="no-records text-muted">No delivery slots found</div>`;
+		var tslotDays = [];
+		$.each(slotData, function (key, value) {
+			var match = key.match(/^tslot_day\[(\d+)\]$/);
+			if (match && value[0] !== '') {
+				tslotDays.push(value[0]);
+			}
+		});
+		if (!hasSlots || tslotDays.length === 0) {
+			html += `<div class="empty-state">
+        <div class="media"><img src="/images/noslots.png"></div>
+        <div class="align-center">
+            <h5>${NOSLOTS}</h5>
+            <p>${SHOPSLOTS}</p>
+        </div>
+    </div>`;
 		} else {
 			html += `<table class="table">
 					<thead>
@@ -392,17 +410,10 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 						</tr>
 					</thead>
 					<tbody>`;
-			var tslotDays = [];
-			$.each(slotData, function (key, value) {
-				var match = key.match(/^tslot_day\[(\d+)\]$/);
-				if (match && value[0] !== '') {
-					tslotDays.push(value[0]);
-				}
-			});
 			$.each(tslotDays, function (index, day) {
 				var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
 				var toTimes = slotData[`tslot_to_time[${day}]`] || [];
-				if (fromTimes.length === 0 || fromTimes.every(v => v === '')) {
+				if (fromTimes.length === 0 || toTimes.length === 0 || toTimes.every(v => v === '') || fromTimes.every(v => v === '')) {
 					return true;
 				}
 				html += `<tr>
@@ -426,7 +437,7 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		html += `</div>`;
 		$('#shopSettingsBlock').html(html);
 		$('#addSlotBtn').text(EDIT);
-		if (!hasSlots) {
+		if (!hasSlots || tslotDays.length === 0) {
 			$('#addSlotBtn').text(ADD);
 		}
 		$.ykmodal.close();

@@ -150,7 +150,9 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
         <div class="offcanvas-body p-0">
             <div class="profile">
                 <div class="profile-img">
-                    <img class="profile-avatar" width="80" height="80" src="<?php echo $profilePicUrl; ?>" alt="">
+                    <div class="profile-avatar">
+                        <img width="50" src="<?php echo $profilePicUrl; ?>" alt="">
+                    </div>
                 </div>
                 <div class="profile-detail">
                     <h6 class="profile-name"><?php echo $userName; ?> </h6>

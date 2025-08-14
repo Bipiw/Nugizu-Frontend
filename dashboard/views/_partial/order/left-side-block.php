@@ -180,7 +180,7 @@ $displayShopName = $displayShopName ?? true;
                         <tr>
                             <th><?php echo Labels::getLabel('LBL_ITEMS_SUMMARY', $siteLangId); ?></th>
                             <th><?php echo Labels::getLabel('LBL_PRICE', $siteLangId); ?></th>
-                            <th><?php echo Labels::getLabel('LBL_ORDERED_QUANTITY', $siteLangId); ?></th>
+                            <th><?php echo Labels::getLabel('LBL_ORDERED_QUANTITY/SLOTS', $siteLangId); ?></th>
                             <th><?php echo Labels::getLabel('LBL_TOTAL', $siteLangId); ?></th>
                         </tr>
                     </thead>

@@ -193,12 +193,11 @@ $("document").ready(function () {
             fcom.makeUrl("Account", "removeFromFavoriteArr"),
             data,
             function (ans) {
-                if (false === moveToCart) {
-                    searchFavouriteListItems();
-                    if (ans.status) {
-                        fcom.displaySuccessMessage(ans.msg);
-                    }
+                searchFavouriteListItems();
+                if (ans.status) {
+                    fcom.displaySuccessMessage(ans.msg);
                 }
+
             }
         );
     };
@@ -215,6 +214,7 @@ $("document").ready(function () {
             function (ans) {
                 if (ans.status) {
                     fcom.displaySuccessMessage(ans.msg);
+                    searchWishList();
                 }
             }
         );

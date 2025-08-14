@@ -557,7 +557,7 @@ class HomeController extends MyAppController
                 if (false == $isDefaultLangId) {
                     $redirectUrl .= strtolower($langCodeArr[$langId]) . '/';
                 }
-                $redirectUrl .= ltrim($pathname, '/');;
+                $redirectUrl .= ltrim($pathname, '/');
             }
         } else {
             if (empty($redirectUrl)) {

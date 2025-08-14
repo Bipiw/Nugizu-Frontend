@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-
 $prodUrl = 'javascript:void(0)';
 if (isset($order['op_is_batch']) && $order['op_is_batch']) {
     $prodUrl = UrlHelper::generateUrl('Products', 'batch', array($order['op_selprod_id']), CONF_WEBROOT_FRONTEND);
@@ -62,7 +61,7 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
         <?php }
 
         if (!empty($options)) {
-            ?>
+        ?>
             <div class="brand">
                 <ul class="list-options list-options--horizontal">
                     <?php
@@ -82,7 +81,7 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
         <div class="hidden" id="options-<?php echo $order['op_selprod_id']; ?>">
             <p><strong><?php echo $order['op_selprod_title']; ?></strong></p>
             <?php if (!empty($options)) {
-                ?>
+            ?>
                 <ul class="list-stats list-stats-popover">
                     <li class="list-stats-item">
                         <span class="lable"><?php echo Labels::getLabel('LBL_BRAND', $siteLangId); ?>:</span>
@@ -103,5 +102,10 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
                 </ul>
             <?php } ?>
         </div>
+        <?php if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+            $bookedSlots = json_decode($decodedJson, true);
+            $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
+        } ?>
     </div>
 </div>

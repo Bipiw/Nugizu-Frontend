@@ -346,6 +346,7 @@ $blog-header-height: 58px;
     margin: 0;
     padding-bottom: 56.25%;
     background-color: $bg-placeholder;
+    @include placeholder;
     /* 16:9, for an aspect ratio of 1:1 change to this value to 100% */
 
     img {
@@ -613,6 +614,7 @@ $blog-header-height: 58px;
       flex-shrink: 0;
       display: inline-block;
       background: $bg-placeholder;
+      @include placeholder;
     }
   }
 

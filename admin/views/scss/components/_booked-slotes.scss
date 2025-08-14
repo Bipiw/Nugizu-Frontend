@@ -1,0 +1,98 @@
+//admin
+.booked-slotes {
+    // min-width: 16rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.2rem 1rem;
+
+    &-head {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+
+    &-body {
+        max-width: 360px;
+        max-height: 360px;
+        overflow-x: auto;
+    }
+
+    &-popover {
+        word-break: break-word;
+        font-size: 0.85rem;
+        list-style: none;
+        display: flex;
+        gap: 0.8rem;
+        flex-direction: column;
+
+        &-item {
+            border: $border;
+            border-radius: $radius;
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+
+            .key {
+                @include bg-gray;
+                border-#{$end-direction}: $border;
+                border-radius: 4px;
+                text-align: center;
+                flex: 0 0 40%;
+                max-width: 40%;
+                color: $txt-gray;
+                font-size: 0.8rem;
+                font-weight: 500;
+                padding: 8px 8px;
+            }
+
+            .value {
+
+                text-align: end;
+                font-weight: 500;
+                font-size: 0.75rem;
+                color: $txt-gray;
+                display: flex;
+                gap: 10px;
+                flex-flow: row wrap;
+                padding: 8px 8px;
+
+                //font-size: 1rem;
+                .time {
+                    white-space: nowrap;
+                }
+            }
+
+            &:first-child {
+                padding-top: 0;
+            }
+
+            &:last-child {
+                padding-bottom: 0;
+            }
+
+            &-full {
+                flex: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+
+        .icn {
+            font-size: 11px;
+        }
+
+        .dot {
+            background-color: $bg-gray;
+            display: block;
+            min-width: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            margin-#{$end-direction}: 8px;
+        }
+
+
+
+    }
+}
