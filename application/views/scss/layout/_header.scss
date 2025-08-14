@@ -205,12 +205,24 @@ $header-height: 122px;
     }
   }
 
+
+
   .btn-cta-outline,
   .btn-rfq {
-    border-radius: 30px;
-    padding: 5px 10px;
+    @include bg-brand;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    padding: 6px;
     height: auto;
-    line-height: normal;
+    line-height: 1;
+  }
+
+  .btn-rfq-sm {
+    height: auto;
+    padding: 5px 10px;
+    border-radius: 30px;
+    line-height: 1;
+
   }
 }
 

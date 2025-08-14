@@ -87,8 +87,14 @@
 
                             <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0) && (User::isBuyer(true) || !UserAuthentication::isUserLogged())) { ?>
                             <li class="quick-nav-item item-mobile">
-                                <button class="btn btn-brand btn-rfq" type="button" onclick="requestForQuoteFn(0);">
-                                    <?php echo Labels::getLabel('LBL_REQUEST_FOR_QUOTE', $siteLangId); ?>
+                                <button class="quick-nav-link btn-rfq" type="button" onclick="requestForQuoteFn(0);">
+                                    <svg class="svg" width="18" height="18" aria-hidden="true">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#rfq">
+                                        </use>
+                                    </svg>
+                                    <span class="txt">
+                                        <?php echo Labels::getLabel('LBL_REQUEST_FOR_QUOTE', $siteLangId); ?></span>
                                 </button>
                             </li>
                             <?php } ?>
@@ -174,7 +180,7 @@
                         <?php if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
                             if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0) && (User::isBuyer(true) || !UserAuthentication::isUserLogged())) { ?>
 
-                        <button class="btn btn-brand btn-rfq" type="button" onclick="requestForQuoteFn(0);">
+                        <button class="btn btn-brand btn-rfq-sm" type="button" onclick="requestForQuoteFn(0);">
                             <?php echo Labels::getLabel('LBL_REQUEST_FOR_QUOTE', $siteLangId); ?>
                         </button>
                         <?php }

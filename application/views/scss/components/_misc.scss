@@ -686,3 +686,20 @@ mark,
     grid-column: span 2 / 2;
   }
 }
+
+
+.mobile-only {
+  display: block;
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    display: block;
+  }
+}

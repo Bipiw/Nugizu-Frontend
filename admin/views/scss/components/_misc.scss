@@ -3239,6 +3239,10 @@ $header-height: 65px;
     align-items: center;
     justify-content: center;
     transform: none;
+
+    &:hover {
+      @include bg-gray;
+    }
   }
 }
 
@@ -3734,4 +3738,20 @@ $header-height: 65px;
   }
 
 
+}
+
+.mobile-only {
+  display: block;
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    display: block;
+  }
 }

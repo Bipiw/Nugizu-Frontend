@@ -1463,7 +1463,7 @@ input.sp-input {
 	}
 
 	.checkbox {
-		font-size: 0.75rem;
+		//font-size: 0.75rem;
 		color: $txt-gray;
 		white-space: nowrap;
 		text-overflow: ellipsis;
@@ -1611,12 +1611,13 @@ input.sp-input {
 	}
 }
 
-.card-table:has(.empty-state){
+.card-table:has(.empty-state) {
 
 	height: 100%;
-	>*{
-	    height: 100%;
-    display: grid;
-    place-content: center;
+
+	>* {
+		height: 100%;
+		display: grid;
+		place-content: center;
 	}
 }
