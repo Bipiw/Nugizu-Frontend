@@ -19,9 +19,8 @@
         </a>
     <?php }
 
-    $canRequest = FatApp::getConfig('CONF_SELLER_CAN_REQUEST_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0);
     $canRequestCustomProd = FatApp::getConfig('CONF_ENABLED_SELLER_CUSTOM_PRODUCT', FatUtility::VAR_INT, 0);
-    if (0 < $canRequest && 0 < $canRequestCustomProd && $canUploadBulkImages) { ?>
+    if (0 < $canRequestCustomProd && $canUploadBulkImages) { ?>
         <a class="nav-link <?php echo !empty($action) && $action == 'bulkMedia' ? 'active' : ''; ?>" href="javascript:void(0)" onclick="loadForm('bulk_media')">
             <?php echo Labels::getLabel('LBL_Upload_Bulk_Media', $siteLangId); ?>
         </a>
