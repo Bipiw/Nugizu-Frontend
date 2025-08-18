@@ -3,6 +3,7 @@
   --btn-height: 50px;
 }
 
+//.header-checkout
 .header-checkout {
   min-height: var(--header-height);
   background: $bg-white;
@@ -59,6 +60,7 @@
   }
 }
 
+//.checkout-page
 .checkout-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -227,6 +229,7 @@
   }
 }
 
+//.shipping-methods
 .shipping-methods {
   width: 100%;
   display: flex;
@@ -365,14 +368,22 @@
     }
   }
 
+  //  .pickup-time
   .pickup-time {
     display: flex;
+    flex-direction: column;
     gap: 1.5rem;
 
+    @include media-breakpoint-up(lg) {
+      flex-direction: row;
+    }
+
     .calendar {
-      flex: 0 0 256px;
-      max-width: 256px;
-      flex-shrink: 0;
+      @include media-breakpoint-up(lg) {
+        flex: 0 0 320px;
+        max-width: 320px;
+        flex-shrink: 0;
+      }
 
       .xdsoft_datetimepicker .xdsoft_datepicker {
         width: 256px;
@@ -395,8 +406,10 @@
 
         .control-input {
           position: absolute;
-          opacity: 0;
-          z-index: -1;
+
+          &:focus+.control-label {
+            @include focus-visible;
+          }
 
           &:checked+.control-label {
             @include bg-form;
@@ -422,39 +435,11 @@
             text-align: center;
             white-space: nowrap;
           }
+
+
         }
       }
 
-      .control-input {
-        position: absolute;
-        opacity: 0;
-        z-index: -1;
-
-        &:checked+.control-label {
-          background: $brand-color;
-          border-color: $brand-color;
-          color: $brand-color-inverse;
-        }
-      }
-
-      .control-label {
-        display: block;
-        background: $bg-white;
-        border: $border;
-        border-radius: $common-radius;
-        position: relative;
-        cursor: pointer;
-        font-size: 12px;
-        text-align: center;
-        transition: all 0.2s ease;
-
-        .time {
-          padding: 0.5rem 0.7rem;
-          display: block;
-          text-align: center;
-          white-space: nowrap;
-        }
-      }
     }
   }
 
