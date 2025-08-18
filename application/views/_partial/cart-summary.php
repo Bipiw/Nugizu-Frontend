@@ -73,8 +73,8 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                             $productName = ($product['selprod_title']) ? $product['selprod_title'] : $product['product_name'];
                                                             $productName = CommonHelper::renderHtml($productName, true);
                                                             $templete = '_partial/collection/product-price.php';
-                                                            if($product['product_type'] == Product::PRODUCT_TYPE_SERVICE){
-                                                                 $templete = '_partial/collection/product-price-service.php';
+                                                            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                                                                $templete = '_partial/collection/product-price-service.php';
                                                             }
                                                             ?>
                                                             <a class="title" title="<?php echo $productName; ?>"
@@ -82,9 +82,15 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
 
                                                             <?php require(CONF_THEME_PATH . $templete);
                                                             if (($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) && (count($product['service_slots']) > 0)) {
-                                                                $controller = LibHelper::getControllerName() . '-' . FatApp::getAction();
-                                                                include('service-product-slots-popup.php');
-                                                            }
+                                                            ?>
+                                                                <button type="button" class="link link-underline link-brand" onclick="getProductSlots(<?php echo $product['selprod_id'] ?>)">
+                                                                    <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . count($product['service_slots']) . ')'; ?>
+                                                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                                                        <path fill="none" d="M0 0h24v24H0z"></path>
+                                                                        <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                                                                    </svg>
+                                                                </button>
+                                                            <?php }
                                                             ?>
                                                             <div class="options">
                                                                 <?php
@@ -99,7 +105,7 @@ if (User::isBuyer(true) || (!UserAuthentication::isUserLogged())) {
                                                                     }
                                                                     echo ' | ';
                                                                 }
-                                                                echo ($product['product_type'] != Product::PRODUCT_TYPE_SERVICE) ? Labels::getLabel('LBL_Quantity:', $siteLangId) : Labels::getLabel('LBL_SLOTS:', $siteLangId) ;
+                                                                echo ($product['product_type'] != Product::PRODUCT_TYPE_SERVICE) ? Labels::getLabel('LBL_Quantity:', $siteLangId) : Labels::getLabel('LBL_SLOTS:', $siteLangId);
                                                                 echo $product['quantity']; ?>
                                                             </div>
                                                         </div>

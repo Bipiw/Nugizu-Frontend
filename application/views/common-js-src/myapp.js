@@ -145,6 +145,7 @@ var cart = {
                 }
             }
             else {
+                $.ykmodal.close();
                 cart.loadCartSummary();
                 loadProductSlots(key);
             }

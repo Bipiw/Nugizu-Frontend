@@ -2849,4 +2849,28 @@ class ProductsController extends MyAppController
         $this->set('slotId', $slotId);
         $this->_template->render(false, false, $templete);
     }
+
+    public function getProductSlots($selprodId = 0)
+    {
+        if ($selprodId == 0) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
+        $loggedUserId = 0;
+        if (UserAuthentication::isUserLogged()) {
+            $loggedUserId = UserAuthentication::getLoggedUserId();
+        }
+        $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+        $slots = $cartObj->getServiceSlots($selprodId);
+        $slotsArr = [];
+        foreach ($slots as $slot) {
+            $resArr = TimeSlot::convertStringToArr($slot);
+            if (!empty($resArr)) {
+                $slotsArr[] = $resArr;
+            }
+        }
+        $product['service_slots'] = $slotsArr;
+        $product['selprod_id'] = $selprodId;
+        $this->set('product', $product);
+        $this->_template->render(false, false, '_partial/service-product-slots-modal.php');
+    }
 }
