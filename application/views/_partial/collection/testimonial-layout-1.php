@@ -14,7 +14,7 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                     class="<?php echo (1 < count($collection['testimonials'])) ? 'js-slider-testimonials' : ''; ?> slider-testimonials">
                     <?php foreach ($collection['testimonials'] as $testimonial) {
                         $uploadedTime = AttachedFile::setTimeParam($testimonial['testimonial_added_on']);
-                        ?>
+                    ?>
                         <div>
                             <div class="slider-testimonials-item">
                                 <div class="slider-testimonials-image">
@@ -50,34 +50,34 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                 </a>
             </div>
         </div>
-    </section>
-    <?php if (1 < count($collection['testimonials'])) { ?>
-        <script>
-            $(function () {
-                $(".js-slider-testimonials").slick({
-                    rtl: ('rtl' == langLbl.layoutDirection),
-                    slidesToShow: 1,
-                    dots: false,
-                    arrows: true,
-                    swipe: true,
-                    swipeToSlide: true,
-                    responsive: [{
-                        breakpoint: 768,
-                        settings: {
-                            arrows: false,
-                            dots: true,
-                        }
-                    },
-                    {
-                        breakpoint: 480,
-                        settings: {
-                            arrows: false,
-                            dots: true,
-                        }
-                    }
-                    ]
+        <?php if (1 < count($collection['testimonials'])) { ?>
+            <script>
+                $(function() {
+                    $(".js-slider-testimonials").slick({
+                        rtl: ('rtl' == langLbl.layoutDirection),
+                        slidesToShow: 1,
+                        dots: false,
+                        arrows: true,
+                        swipe: true,
+                        swipeToSlide: true,
+                        responsive: [{
+                                breakpoint: 768,
+                                settings: {
+                                    arrows: false,
+                                    dots: true,
+                                }
+                            },
+                            {
+                                breakpoint: 480,
+                                settings: {
+                                    arrows: false,
+                                    dots: true,
+                                }
+                            }
+                        ]
+                    });
                 });
-            });
-        </script>
-    <?php } ?>
+            </script>
+        <?php } ?>
+    </section>
 <?php } ?>

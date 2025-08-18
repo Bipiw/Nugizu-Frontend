@@ -36,34 +36,36 @@
                     <div class="tab-content">
                         <?php $x = 0;
                         foreach ($faqCategories as $faqCatId => $faqCat) {
-                            $x++; ?>
-                            <div class="tab-pane fade <?php echo 1 == $x ? 'show active' : ''; ?>"
-                                id="faq<?php echo $faqCatId . $collection['collection_id']; ?>">
-                                <ul class="faq-list"
-                                    id="faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
-                                    <?php
-                                    $i = 0;
-                                    foreach ($faqCat['faqs'] as $faqId => $faq) { ?>
-                                        <li class="faq-list-item">
-                                            <button class="faq-list-link collapsed" type="button" data-bs-toggle="collapse"
-                                                data-bs-target="#faqCollapse<?php echo $faqId; ?>"
-                                                aria-expanded="<?php echo ($i == 0 ? 'true' : 'false'); ?>">
-                                                <?php echo $faq['faq_title']; ?>
-                                            </button>
-                                            <div class="collapse <?php echo ($i == 0 ? 'show' : ''); ?>"
-                                                id="faqCollapse<?php echo $faqId; ?>"
-                                                data-parent="#faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
-                                                <p class="faq_data">
-                                                    <?php echo FatUtility::decodeHtmlEntities($faq['faq_content']); ?>
-                                                </p>
-                                            </div>
-                                        </li>
-                                    <?php $i++;
-                                    } ?>
-                                </ul>
-                            </div>
+                            if ($x < Collections::LIMIT_FAQ_LAYOUT1) { ?>
+                                <div class="tab-pane fade <?php echo 1 == $x ? 'show active' : ''; ?>"
+                                    id="faq<?php echo $faqCatId . $collection['collection_id']; ?>">
+                                    <ul class="faq-list"
+                                        id="faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
+                                        <?php
+                                        $i = 0;
+                                        foreach ($faqCat['faqs'] as $faqId => $faq) { ?>
+                                            <li class="faq-list-item">
+                                                <button class="faq-list-link collapsed" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#faqCollapse<?php echo $faqId; ?>"
+                                                    aria-expanded="<?php echo ($i == 0 ? 'true' : 'false'); ?>">
+                                                    <?php echo $faq['faq_title']; ?>
+                                                </button>
+                                                <div class="collapse <?php echo ($i == 0 ? 'show' : ''); ?>"
+                                                    id="faqCollapse<?php echo $faqId; ?>"
+                                                    data-parent="#faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
+                                                    <p class="faq_data">
+                                                        <?php echo FatUtility::decodeHtmlEntities($faq['faq_content']); ?>
+                                                    </p>
+                                                </div>
+                                            </li>
+                                        <?php $i++;
+                                        } ?>
+                                    </ul>
+                                </div>
 
-                        <?php }
+                            <?php $x++;
+                            }
+                        }
                         if (count($faqCategories) > Collections::LIMIT_FAQ_LAYOUT1) { ?>
                     </div>
                     <div class="section-foot">
@@ -75,9 +77,9 @@
             </div>
         <?php } ?>
         </div>
+        <script>
+            var $linkMoreText = '<?php echo Labels::getLabel('Lbl_SHOW_MORE', $siteLangId); ?>';
+            var $linkLessText = '<?php echo Labels::getLabel('Lbl_SHOW_LESS', $siteLangId); ?>';
+        </script>
     </section>
 <?php } ?>
-<script>
-    var $linkMoreText = '<?php echo Labels::getLabel('Lbl_SHOW_MORE', $siteLangId); ?>';
-    var $linkLessText = '<?php echo Labels::getLabel('Lbl_SHOW_LESS', $siteLangId); ?>';
-</script>
