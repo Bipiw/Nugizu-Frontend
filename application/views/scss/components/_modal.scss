@@ -1,4 +1,4 @@
-$padding: 1rem 2rem;
+$padding: 2rem;
 
 .modal {
   &-backdrop {
@@ -18,7 +18,7 @@ $padding: 1rem 2rem;
   }
 
   &-header {
-    padding: $padding;
+    padding: 1rem $padding;
 
     .close {
       margin: -1rem;
@@ -32,7 +32,7 @@ $padding: 1rem 2rem;
   }
 
   &-body {
-    padding: $padding;
+    padding: 1rem $padding;
   }
 
   &-title {
@@ -49,7 +49,7 @@ $padding: 1rem 2rem;
   }
 
   &-footer {
-    padding: $padding;
+    padding: 1rem $padding;
     //justify-content: inherit;
   }
 

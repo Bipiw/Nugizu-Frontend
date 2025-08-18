@@ -15,7 +15,7 @@ if (!empty($addresses)) { ?>
                             $addr .= !empty($address['state_name']) ? ', ' . $address['state_name'] : '';
                             $addr .= !empty($address['country_name']) ? ', ' . $address['country_name'] : '';
                             $addr .= !empty($address['addr_zip']) ? ', ' . $address['addr_zip'] : '';
-                        ?>
+                            ?>
                             <li
                                 class="addrListJs <?php echo (($key == 0 && $addrId == 0) || $addrId == $address['addr_id']) ? 'is-active' : ''; ?>">
                                 <label class="radio" for="<?php echo 'p-' . $address['addr_id'] ?>">
@@ -27,7 +27,7 @@ if (!empty($addresses)) { ?>
                                         <p><?php echo $addr ?></p>
                                         <?php if (strlen((string) $address['addr_phone']) > 0) {
                                             $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
-                                        ?>
+                                            ?>
                                             <ul class="phone-list">
                                                 <li class="phone-list-item phone-txt">
                                                     <svg class="svg" width="20" height="20">
@@ -46,10 +46,14 @@ if (!empty($addresses)) { ?>
                     </ul>
                     <div class="pickup-time">
                         <div class="calendar">
+                            <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
                             <div class="js-datepicker calendar-pickup"></div>
                         </div>
-                        <ul class="time-slot js-time-slots">
-                        </ul>
+                        <div class="div">
+                            <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
+                            <ul class="time-slot js-time-slots">
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -69,13 +73,13 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 <script>
     var needToSeeDaysOfWeek = new Array();
     var calendarSelectedDate = '';
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('.js-datepicker').datepicker({
             isRTL: false,
             minDate: new Date(),
             dateFormat: 'yy-mm-dd',
             beforeShowDay: availableDates,
-            onSelect: function() {
+            onSelect: function () {
                 calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(
                     this).datepicker('getDate'));
                 displayDateSlots(false);
@@ -85,14 +89,14 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         displayCalendar();
     });
 
-    displayCalendar = function() {
+    displayCalendar = function () {
         var checkedAddrId = $('input[name="pickup_address"]:checked').val();
         fcom.ajax(fcom.makeUrl('Addresses', 'slotDaysByAddr', [checkedAddrId], siteConstants.webroot_dashboard), '',
-            function(rslt) {
+            function (rslt) {
                 var rsp = JSON.parse(rslt);
                 if (rsp.status == 1) {
                     needToSeeDaysOfWeek.splice(0, needToSeeDaysOfWeek.length);
-                    $.each(rsp.slotDays, function(index, value) {
+                    $.each(rsp.slotDays, function (index, value) {
                         needToSeeDaysOfWeek.push(value);
                     });
                     $('.js-datepicker').datepicker('refresh');
@@ -115,7 +119,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             });
     }
 
-    displayDateSlots = function(displaySlotSelected) {
+    displayDateSlots = function (displaySlotSelected) {
         $('input[name="timeSlot"]').prop("checked", displaySlotSelected);
         var selectedDate = $('.js-datepicker').val();
         var addressId = $('input[name="pickup_address"]:checked').val();
@@ -127,15 +131,15 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             }
             fcom.ajax(fcom.makeUrl('Addresses', 'getTimeSlotsByAddressAndDate', [], siteConstants.webroot_dashboard),
                 data,
-                function(rsp) {
+                function (rsp) {
                     $(".js-time-slots").html(rsp);
                 });
         }
     }
 
-    availableDates = function(date) {
+    availableDates = function (date) {
         var day = date.getDay();
-        for (var i = 0; i < needToSeeDaysOfWeek.length; i++) {
+        for (var i = 0; i < script script script script needToSeeDaysOfWeek.length; i++) {
             if (day == needToSeeDaysOfWeek[i]) {
                 return [true];
             }
@@ -143,7 +147,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return [false];
     }
 
-    selectTimeSlot = function(ele, pickUpBy) {
+    selectTimeSlot = function (ele, pickUpBy) {
         var slot_id = $(ele).attr('id');
         var slot_date = $('.js-datepicker').val();
         var addr_id = $("input[name='pickup_address']:checked").val();
