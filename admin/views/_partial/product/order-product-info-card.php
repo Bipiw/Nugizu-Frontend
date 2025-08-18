@@ -76,9 +76,14 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
 
         if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
             $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-            $bookedSlots = json_decode($decodedJson, true);
-            $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
-        }
+            $bookedSlots = json_decode($decodedJson, true); ?>
+            <button type="button" class="link link-underline link-brand" onclick="getOrderProductSlots(<?php echo $order['op_id'] ?>)">
+                <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . '(' . $order['op_qty'] . ')'; ?><svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                    <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                </svg>
+            </button>
+        <?php }
         ?>
         <div class="hidden" id="options-<?php echo $order['op_selprod_id']; ?>">
             <p><strong><?php echo $order['op_selprod_title']; ?></strong></p>

@@ -116,24 +116,31 @@ if (isset($order)) {
                 </div>
             <?php } ?>
         <?php } else if (
-                'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
-                !empty($order['os_invoice_number']) &&
-                $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
-                1 < $order['totOrders']
-            ) { ?>
-                <div class="product-profile__specification">
+            'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
+            !empty($order['os_invoice_number']) &&
+            $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
+            1 < $order['totOrders']
+        ) { ?>
+            <div class="product-profile__specification">
                 <?php echo Labels::getLabel('LBL_PART_COMBINED_ORDER', $siteLangId); ?>
-                    <a class="text-link"
-                        href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
+                <a class="text-link"
+                    href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
                     <?php echo $order['os_invoice_number']; ?>
-                    </a>
-                </div>
+                </a>
+            </div>
         <?php }
-            if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-                $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-                $bookedSlots = json_decode($decodedJson, true);
-                $this->includeTemplate('_partial/product/order-product-slots-popup.php', ['bookedSlots' => $bookedSlots, 'order' => $order, 'siteLangId' => $siteLangId], false);
-            }
-            ?>
+        if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+            $bookedSlots = json_decode($decodedJson, true);
+        ?>
+            <button type="button" class="link link-underline link-brand" onclick="getProductSlots(<?php echo $order['op_id'] ?>)">
+                <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . $order['op_qty'] . ')'; ?>
+                <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                    <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                </svg>
+            </button>
+        <?php   }
+        ?>
     </div>
 </div>

@@ -1802,4 +1802,23 @@ class OrdersController extends ListingBaseController
         $this->set('msg', Labels::getLabel('MSG_ORDER_CANCELLED.', $this->siteLangId));
         $this->_template->render(false, false, 'json-success.php');
     }
+
+
+    public function getProductOrderSlots($opId = 0)
+    {
+        if (0 >= $opId) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+        $srch = new OrderProductSearch($this->siteLangId, joinSettings: false);
+        $srch->joinOrderProductSpecifics();
+        $srch->addCondition('op_id', '=', $opId);
+        $srch->addMultipleFields(array('op_id', 'ops_booked_slots'));
+        $orders = FatApp::getDb()->fetch($srch->getResultSet());
+
+        if (empty($orders['ops_booked_slots'])) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+        $this->set('orders', $orders);
+        $this->_template->render(false, false, '_partial/product/order-product-slots-modal.php');
+    }
 }
