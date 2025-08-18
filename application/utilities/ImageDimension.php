@@ -251,7 +251,7 @@ class ImageDimension extends FatUtility
             self::VIEW_MOBILE => [self::WIDTH => 180, self::HEIGHT => 180],
             self::VIEW_TABLET => [self::WIDTH => 346, self::HEIGHT => 346],
 
-            self::VIEW_THUMB => [self::WIDTH => 110, self::HEIGHT => 110],
+            self::VIEW_THUMB => [self::WIDTH => 140, self::HEIGHT => 140],
             self::VIEW_MINI => [self::WIDTH => 50, self::HEIGHT => 50],
             self::VIEW_EXTRA_SMALL => [self::WIDTH => 60, self::HEIGHT => 60],
             self::VIEW_SMALL => [self::WIDTH => 230, self::HEIGHT => 230],

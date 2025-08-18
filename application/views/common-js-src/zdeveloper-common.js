@@ -516,6 +516,7 @@ removeFromCart = function (key) {
 function submitSiteSearch(frm, page) {
     ykevents.search();
     var keyword = $.trim($(frm).find('input[name="keyword"]').val());
+    var product_type = $('#selectedProductType').val();
     keyword = keyword.replace("&", "++");
     if (3 > keyword.length || "" === keyword) {
         fcom.displayErrorMessage(langLbl.searchString);
@@ -544,6 +545,12 @@ function submitSiteSearch(frm, page) {
             setQueryParamSeperator(urlString) +
             "category-" +
             $(frm).find('input[name="category"]').val();
+    }
+    if (0 < product_type) {
+        urlString =
+            urlString +
+            setQueryParamSeperator(urlString) +
+            "product_type-" + product_type;
     }
     url = productSearchUrl + urlString;
     document.location.href = url;
@@ -2258,15 +2265,26 @@ $(document).ready(function () {
 $(document).ajaxComplete(function () {
     bindMaxLengthValidator();
 });
+$(document).on('click', '.productTypeJS', function (e) {
+    e.preventDefault();
+    e.stopPropagation(); // make sure Bootstrap doesn’t swallow the click
 
-$(document).on('click', '.productTypeJS', function () {
     var selectedText = $(this).text().trim();
     var selectedValue = $(this).data('value');
     var $dropdown = $(this).closest('.productTypeDropdown');
+
+    // update active state
     $dropdown.find('.productTypeJS').removeClass('active');
     $(this).addClass('active');
+
+    // update the dropdown button text
     $dropdown.find('.productvalueJs').text(selectedText);
+
+    // update the ONE hidden field
     $('#selectedProductType').val(selectedValue);
+
+    // close the dropdown manually
+    $dropdown.find('.dropdown-toggle').dropdown('hide');
 });
 
 getProductSlots = function (code) {

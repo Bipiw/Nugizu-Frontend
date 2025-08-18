@@ -25,7 +25,7 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
         if (!empty($productTypes) && count($productTypes) > 1) {
         ?>
             <div class="dropdown productTypeDropdown">
-                <button id="productTypeBtn" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <button id="" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
@@ -101,7 +101,7 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
                     <?php if (!empty($productTypes) && count($productTypes) > 1) {
                     ?>
                         <div class="dropdown productTypeDropdown">
-                            <button id="productTypeBtn" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button id="" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim">
