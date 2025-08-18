@@ -1103,3 +1103,17 @@ $(document).on("click", ".sidebarOpenerBtnJs", function () {
     $('#sidebar').addClass("animating");
     setInterval(function () { $('#sidebar').removeClass("animating"); }, 2000);
 });
+
+getOrderProductSlots = function (code) {
+    if (code == 0) {
+        return;
+    }
+    fcom.displayProcessing();
+    fcom.ajax(
+        fcom.makeUrl("Orders", "getProductOrderSlots", [code]), '',
+        function (rsp) {
+            $.ykmsg.close();
+            $.ykmodal(rsp, true);
+        }
+    );
+};

@@ -1435,3 +1435,17 @@ loadCropperSkeleton = function (reopenSideBarOnClose = true) {
 editDropZoneImages = function (obj) {
     $(obj).closest(".dropzoneContainerJs").find(".dropzoneInputJs").click();
 };
+
+getProductSlots = function (code) {
+    if (code == 0) {
+        return;
+    }
+    fcom.displayProcessing();
+    fcom.ajax(
+        fcom.makeUrl("Account", "getProductOrderSlots", [code]), '',
+        function (rsp) {
+            $.ykmsg.close();
+            $.ykmodal(rsp, true);
+        }
+    );
+};
