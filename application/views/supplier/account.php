@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<div id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<main id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php
     $bgImageUrl = '';
     if ($slogan) {
@@ -23,7 +23,7 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 <?php if (!empty($postedData)) {
     echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmSellerAccount'));
 }

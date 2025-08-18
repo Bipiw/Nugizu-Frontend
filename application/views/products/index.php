@@ -1,4 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('products/listing-page.php', $data, false); ?>
-</div>
+</main>

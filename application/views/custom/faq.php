@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <section class="section bg-faqs"
         style="background-image:url(<?php echo CONF_WEBROOT_URL; ?>images/bg/bg-faqs-4.jpg);">
         <div class="container">
@@ -43,4 +43,4 @@
         var $linkLessText = '<?php echo Labels::getLabel('Lbl_SHOW_LESS', $siteLangId); ?>';
         var faqsSearchStringLength = '<?php echo Faq::FAQS_SEARCH_STRING_LENGTH; ?>';
     </script>
-</div>
+</main>

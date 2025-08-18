@@ -21,7 +21,7 @@ $fld->developerTags['col'] = 12;
 <script>
     ykevents.contactUs();
 </script>
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_GET_IN_TOUCH', $siteLangId), 'subHeadLabel' => Labels::getLabel('LBL_GET_IN_TOUCH_TXT', $siteLangId)]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -142,7 +142,7 @@ $fld->developerTags['col'] = 12;
                                         <?php
                                         $phone = FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, '');
                                         if (!empty($phone)) {
-                                        ?>
+                                            ?>
                                             <li>
                                                 <span class="icon">
                                                     <svg class="svg" width="18" height="18">
@@ -154,14 +154,14 @@ $fld->developerTags['col'] = 12;
                                                 <span class="label">
                                                     <span
                                                         class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_PHONE_DCODE', FatUtility::VAR_STRING, '');
-                                                                            echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, ''); ?></span>
+                                                        echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, ''); ?></span>
                                                 </span>
                                             </li>
                                         <?php } ?>
                                         <?php
                                         $fax = FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_INT, '');
                                         if (!empty($fax)) {
-                                        ?>
+                                            ?>
                                             <li>
                                                 <span class="icon"><svg class="svg" width="18" height="18">
                                                         <use
@@ -172,7 +172,7 @@ $fld->developerTags['col'] = 12;
                                                 <span class="label">
                                                     <span
                                                         class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_FAX_DCODE', FatUtility::VAR_STRING, '');
-                                                                            echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_STRING, ''); ?></span>
+                                                        echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_STRING, ''); ?></span>
                                                 </span>
                                             </li>
                                         <?php } ?>
@@ -212,11 +212,11 @@ $fld->developerTags['col'] = 12;
             <?php echo FatApp::getConfig('CONF_MAP_IFRAME_CODE', FatUtility::VAR_STRING); ?>
         </section>
     <?php } ?>
-</div>
+</main>
 <?php
 $siteKey = FatApp::getConfig('CONF_RECAPTCHA_SITEKEY', FatUtility::VAR_STRING, '');
 $secretKey = FatApp::getConfig('CONF_RECAPTCHA_SECRETKEY', FatUtility::VAR_STRING, '');
 if (!empty($siteKey) && !empty($secretKey)) { ?>
-    <script defer
-        src='https://www.google.com/recaptcha/api.js?onload=googleCaptcha&render=<?php echo $siteKey; ?>'></script>
+    <script defer src='https://www.google.com/recaptcha/api.js?onload=googleCaptcha&render=<?php echo $siteKey; ?>'>
+    </script>
 <?php } ?>

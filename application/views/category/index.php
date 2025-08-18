@@ -1,4 +1,4 @@
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_SHOP_BY_CATEGORIES')]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -50,7 +50,7 @@
             </div>
         </div>
     </section>
-</div>
+</main>
 <script>
     $(function () {
         function resizeMasonryItem(item) {

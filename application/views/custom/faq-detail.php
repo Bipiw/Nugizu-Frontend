@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_FAQ'), 'includeBreadcrumb' => true]); ?>
     <section class="section bg-white">
         <div class="container">
@@ -27,7 +27,7 @@
 
         </div>
     </section>
-</div>
+</main>
 <script>
     var faqcatId = '<?php echo $faqCatId ?>';
     var faqId = '<?php echo $faqId ?>';

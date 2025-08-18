@@ -115,11 +115,12 @@
         }
 
         p {
-            white-space: nowrap;
+            // white-space: nowrap;
             font-size: 1rem;
             color: $txt-gray;
             margin: 0;
             padding: 0;
+            // @include truncate(100%);
         }
     }
 }

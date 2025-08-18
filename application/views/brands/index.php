@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_ALL_TOP_BRANDS'), 'includeBreadcrumb' => true]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -39,4 +39,4 @@
                 </div>
             </div>
     </section>
-</div>
+</main>

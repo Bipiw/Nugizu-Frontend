@@ -17,7 +17,7 @@ $distanceShippingModule = FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", Fat
 $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE'));
 ?>
 
-<div id="main" class="main">
+<main id="main" class="main">
     <section class="section">
         <div class="container">
             <div class="delivery-staff-registration">
@@ -91,7 +91,7 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
             </div>
         </div>
     </section>
-</div>
+</main>
 <?php include(CONF_THEME_PATH . '_partial/footer-part/fonts.php');
 
 $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');

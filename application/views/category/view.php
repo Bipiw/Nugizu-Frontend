@@ -1,3 +1,3 @@
-<div id="main" class="main">
+<main id="main" class="main">
     <?php echo $this->includeTemplate('products/listing-page.php', $data, false); ?>
-</div>
+</main>

@@ -99,7 +99,7 @@ if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
 <?php
 
 $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearch' => $frmProductSearch, 'siteLangId' => $siteLangId, 'recordCount' => $recordCount, 'pageTitle' => (isset($pageTitle)) ? $pageTitle : 'Products'), false); ?>
-<div class="section productsAndFiltersJs">
+<section class="section productsAndFiltersJs">
     <div class="container">
         <div class="collection-search">
             <?php if ($viewType != 'popup') { ?>
@@ -236,7 +236,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
     if ($vtype == "map") {
         include(CONF_THEME_PATH . 'products/products-list-map-view.php');
     } ?>
-</div>
+</section>
 <section>
     <div class="container">
         <div class="row">

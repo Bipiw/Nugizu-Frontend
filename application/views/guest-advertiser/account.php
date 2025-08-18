@@ -15,7 +15,7 @@ if (!empty($slogan)) {
     }
 }
 ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
@@ -37,5 +37,5 @@ if (!empty($slogan)) {
             </div>
         </div>
     </div>
-</div>
+</main>
 <!-- <script type="text/javascript" src="js/seller-functions.js"></script>  -->

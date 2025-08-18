@@ -19,7 +19,7 @@ if (!empty($slogan)) {
 }
 ?>
 
-<div id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<main id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
@@ -95,7 +95,6 @@ if (!empty($slogan)) {
                 </div>
             </div>
         </section>
-
         <section class="section pt-0">
             <div class="container">
                 <div class="row justify-content-center">
@@ -126,7 +125,7 @@ if (!empty($slogan)) {
             </div>
         </div>
     </section>
-</div>
+</main>
 <script>
     var faqsSearchStringLength = '<?php echo Faq::FAQS_SEARCH_STRING_LENGTH; ?>';
 </script>

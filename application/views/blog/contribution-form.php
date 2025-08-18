@@ -13,7 +13,7 @@ $btnSubmitFld = $frm->getField('btn_submit');
 $btnSubmitFld->developerTags['noCaptionTag'] = true;
 $btnSubmitFld->setFieldTagAttribute('class', 'btn btn-brand btn-wide');
 ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_BLOG_CONTRIBUTION'), 'subHeadLabel' => Labels::getLabel('LBL_BLOG_CONTRIBUTION_FORM_DESCRIPTION')]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -24,7 +24,7 @@ $btnSubmitFld->setFieldTagAttribute('class', 'btn btn-brand btn-wide');
             </div>
         </div>
     </section>
-</div>
+</main>
 <?php
 $siteKey = FatApp::getConfig('CONF_RECAPTCHA_SITEKEY', FatUtility::VAR_STRING, '');
 $secretKey = FatApp::getConfig('CONF_RECAPTCHA_SECRETKEY', FatUtility::VAR_STRING, '');

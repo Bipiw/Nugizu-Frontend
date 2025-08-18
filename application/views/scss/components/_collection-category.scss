@@ -259,7 +259,7 @@
 .category-layout-3 {
     display: grid;
     grid-gap: 1px;
-    grid-template-columns: repeat(auto-fill, minmax(311px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
 
     @include media-breakpoint-up(xl) {
         grid-gap: 3rem;

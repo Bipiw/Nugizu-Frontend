@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage'); ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => ($collection['collection_name'] ?? '')]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -7,5 +7,5 @@
             <div id="loadMoreBtnDiv"></div>
         </div>
     </section>
-</div>
+</main>
 <?php echo $searchForm->getFormHtml();

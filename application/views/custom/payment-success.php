@@ -5,7 +5,7 @@ var productData = [];
 <?php
 $products = $orderInfo['orderProducts'];
 ?>
-<div id="main" class="main">
+<main id="main" class="main">
     <section class="section" data-section="section">
         <div class="container">
             <div class="row justify-content-center">
@@ -260,32 +260,32 @@ $products = $orderInfo['orderProducts'];
                                         </div>
                                     </div>
 
-                                                        <script type="text/javascript">
-                                                            productData.push({
-                                                                item_id: "<?php echo $product['op_selprod_id']; ?>",
-                                                                item_name: "<?php echo $product['op_selprod_title']; ?>",
-                                                                discount: "<?php echo ($product['op_selprod_price'] - ($product["op_unit_price"])); ?>",
-                                                                index: "<?php echo $product['op_selprod_id']; ?>",
-                                                                item_brand: "<?php echo $product['op_brand_name']; ?>",
-                                                                price: "<?php echo ($product["op_unit_price"]); ?>",
-                                                                quantity: "<?php echo $product['op_qty']; ?>"
-                                                            })
-                                                        </script>
-                                                    </li>
-                                                <?php } ?>
-                                                <script>
-                                                    $(document).ready(function() {
-                                                        ykevents.purchase({
-                                                            transaction_id: "<?php echo $orderId; ?>",
-                                                            value: "<?php echo $orderInfo['order_net_amount']; ?>",
-                                                            tax: "<?php echo $orderInfo['order_tax_charged']; ?>",
-                                                            shipping: "<?php echo $shippingCharges; ?>",
-                                                            currency: "<?php echo $orderInfo['order_currency_code']; ?>",
-                                                            items: productData
-                                                        });
-                                                    });
-                                                </script>
-                                                <?php } else {
+                                    <script type="text/javascript">
+                                    productData.push({
+                                        item_id: "<?php echo $product['op_selprod_id']; ?>",
+                                        item_name: "<?php echo $product['op_selprod_title']; ?>",
+                                        discount: "<?php echo ($product['op_selprod_price'] - ($product["op_unit_price"])); ?>",
+                                        index: "<?php echo $product['op_selprod_id']; ?>",
+                                        item_brand: "<?php echo $product['op_brand_name']; ?>",
+                                        price: "<?php echo ($product["op_unit_price"]); ?>",
+                                        quantity: "<?php echo $product['op_qty']; ?>"
+                                    })
+                                    </script>
+                                </li>
+                                <?php } ?>
+                                <script>
+                                $(document).ready(function() {
+                                    ykevents.purchase({
+                                        transaction_id: "<?php echo $orderId; ?>",
+                                        value: "<?php echo $orderInfo['order_net_amount']; ?>",
+                                        tax: "<?php echo $orderInfo['order_tax_charged']; ?>",
+                                        shipping: "<?php echo $shippingCharges; ?>",
+                                        currency: "<?php echo $orderInfo['order_currency_code']; ?>",
+                                        items: productData
+                                    });
+                                });
+                                </script>
+                                <?php } else {
                                                 foreach ($products as $subscription) {
                                                     $subTotal += $subscription['ossubs_price'];
                                                     $listing = SellerPackages::getListingVisibility();
@@ -446,4 +446,4 @@ $products = $orderInfo['orderProducts'];
                 } ?>
         </div>
     </section>
-</div>
+</main>
