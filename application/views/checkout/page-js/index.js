@@ -632,7 +632,7 @@ $("document").ready(function () {
             fcom.makeUrl("Products", "getAvailabilitySlots"), data,
             function (rsp) {
                 $.ykmsg.close();
-                $.ykmodal(rsp, true);
+                $.ykmodal(rsp, true, 'modal-lg');
                 displayDateSlots();
             }
         );
