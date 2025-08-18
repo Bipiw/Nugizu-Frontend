@@ -2,7 +2,7 @@
 ?>
 <main id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php if ($cPage['cpage_layout'] == Contentpage::CONTENT_PAGE_LAYOUT1_TYPE) { ?>
-        <div class="page-banner"
+        <section class="page-banner"
             style="background-repeat: no-repeat;background-position:<?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left') ?>;background-image:url(<?php echo UrlHelper::generateFileUrl('image', 'cpageBackgroundImage', array($cPage['cpage_id'], $siteLangId, '', 0, false), CONF_WEBROOT_URL); ?>);">
             <div class="container">
                 <div class="page-banner-txt">
@@ -11,9 +11,9 @@
                     </p>
                 </div>
             </div>
-        </div>
+        </section>
         <?php if ($blockData) { ?>
-            <div class="about-us">
+            <section class="about-us">
                 <?php if (isset($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_1]['cpblocklang_text']) && !empty(trim($blockData[Contentpage::CONTENT_PAGE_LAYOUT1_BLOCK_1]['cpblocklang_text']))) { ?>
                     <section class="section" data-section="section">
                         <div class="container">
@@ -57,13 +57,13 @@
                         </div>
                     </section>
                 <?php } ?>
-            </div>
+            </section>
             <?php
         }
 
         ?>
     <?php } else { ?>
-        <div class="bg-brand-light py-4">
+        <section class="bg-brand-light py-4">
             <div class="container">
                 <header class="section-head section-head-center">
                     <div class="section-heading">
@@ -78,7 +78,7 @@
                     </div>
                 </header>
             </div>
-        </div>
+        </section>
         <section class="section bg-white">
             <div class="container">
                 <div class="row justify-content-center">

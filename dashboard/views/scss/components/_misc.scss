@@ -715,6 +715,10 @@ mark,
     align-items: center;
     justify-content: center;
     transform: none;
+
+    &:hover {
+      @include bg-gray;
+    }
   }
 
   .card-toolbar {
@@ -790,6 +794,17 @@ mark,
   position: absolute;
   #{$end-direction}: 8px;
   top: 8px;
+
+  //product-type
+  .product-type {
+    background-color: $bg-black;
+    color: #fff;
+    border-radius: 0;
+    border: none;
+    padding: 3px 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
 }
 
 .badge-wrap {

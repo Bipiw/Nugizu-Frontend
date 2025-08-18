@@ -62,9 +62,13 @@
                 font-weight: $font-weight-bold;
                 color: $txt-gray;
                 display: inline-flex;
+                text-align: center;
                 align-items: center;
-                white-space: nowrap;
                 position: relative;
+
+                @include media-breakpoint-up(lg) {
+                    white-space: nowrap;
+                }
             }
 
             .control-label {
@@ -470,6 +474,8 @@
     background-color: #f4f5f6;
     border: 1px solid #dedede;
     border-radius: $common-radius;
+    flex-flow: row wrap;
+    gap: 10px;
 
     .svg {
         margin-#{$end-direction}: 10px;

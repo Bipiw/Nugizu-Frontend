@@ -88,7 +88,7 @@
                             <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0) && (User::isBuyer(true) || !UserAuthentication::isUserLogged())) { ?>
                             <li class="quick-nav-item item-mobile">
                                 <button class="quick-nav-link btn-rfq" type="button" onclick="requestForQuoteFn(0);">
-                                    <svg class="svg" width="18" height="18" aria-hidden="true">
+                                    <svg class="svg" width="16" height="16" aria-hidden="true">
                                         <use
                                             xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#rfq">
                                         </use>
