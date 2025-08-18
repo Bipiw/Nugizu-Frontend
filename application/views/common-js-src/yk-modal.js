@@ -5,7 +5,7 @@
         requiredHeader = true, dataAttr = "") {
         modalClass = 'fixed-right ' + modalClassParm;
         var dialogClass = 'modal-dialog-vertical ' + dialogClassParm;
-        var bodyClass = 'p-0 ' + bodyClass;
+        var bodyClass = 'pd-0 ' + bodyClass;
 
         /* !! is used to convert variable type in to bool. */
         displayInPopup = !!popupView;

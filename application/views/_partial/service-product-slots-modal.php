@@ -9,7 +9,7 @@ if (!empty($product['service_slots'])) {
     }
     $slots = '';
     foreach ($groupedSlots as $date => $slotsForDate) {
-        $slots .= '<div class="booked-slotes-modal-item">';
+        $slots .= '<div class="booked-slotes-popover-item">';
         $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
         $slots .= '<span class="value">';
         foreach ($slotsForDate as $slot) {
@@ -32,7 +32,7 @@ if (!empty($product['service_slots'])) {
 <div class="modal-body">
     <div class="booked-slotes">
         <div class="booked-slotes-body">
-            <div class="booked-slotes-modal">
+            <div class="booked-slotes-popover">
                 <?php echo $slots; ?>
             </div>
         </div>
