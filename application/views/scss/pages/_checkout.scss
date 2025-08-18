@@ -299,7 +299,7 @@
 .pick-section {
   .pickup-option {
     grid-gap: 2rem;
-    padding: 2rem;
+    padding: 0;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -366,8 +366,13 @@
   }
 
   .pickup-time {
+    display: flex;
+    gap: 1.5rem;
+
     .calendar {
-      margin-bottom: 1.2rem;
+      flex: 0 0 256px;
+      max-width: 256px;
+      flex-shrink: 0;
 
       .xdsoft_datetimepicker .xdsoft_datepicker {
         width: 256px;
@@ -380,7 +385,7 @@
       flex-wrap: wrap;
       grid-gap: 0.5rem;
 
-      li {
+      &-item {
         //padding-#{$end-direction}: 10px;
         position: relative;
 
@@ -407,7 +412,6 @@
           border: $border;
           border-radius: $common-radius;
           position: relative;
-
           font-size: 12px;
           text-align: center;
           transition: all 0.2s ease;

@@ -26,7 +26,7 @@ if (!empty($bookedSlots['booked_slots'])) {
 <div class="modal-header">
     <h5 class="modal-title"><?php echo Labels::getLabel('LBL_BOOKED_SLOTS:'); ?></h5>
 </div>
-<div class="modal-body">
+<div class="modal-body p-3">
     <div class="booked-slotes">
         <div class="booked-slotes-body">
             <div class="booked-slotes-popover">

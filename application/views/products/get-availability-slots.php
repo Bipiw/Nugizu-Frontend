@@ -11,10 +11,12 @@
                         <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
                         <div class="js-datepicker calendar-pickup"></div>
                     </div>
-                    <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
-                    <ul class="time-slot js-time-slots">
-                        <?php require('get-slots.php'); ?>
-                    </ul>
+                    <div class="div">
+                        <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
+                        <ul class="time-slot js-time-slots">
+                            <?php require('get-slots.php'); ?>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
