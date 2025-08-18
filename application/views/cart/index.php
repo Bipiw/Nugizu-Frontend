@@ -34,7 +34,7 @@
                                                     class="shiporpickup-link control-label radio instantShippingLblJs tabLabelJs tabLabelJs-<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>"
                                                     for="instantShipping"
                                                     onclick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>)">
-                                                    <input class="control-input" type="radio" id="instantShipping"
+                                                    <input class="control-input btn-check" type="radio" id="instantShipping"
                                                         name="fulfillment_type"
                                                         value="<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>"
                                                         <?php echo ($pickUpProductsCount == 0 && $shipProductsCount == 0 && $instantProductsCount > 0) ? "checked='checked'" : ''; ?>>
@@ -51,7 +51,7 @@
                                                 class="shiporpickup-link control-label radio pickupLblJs tabLabelJs tabLabelJs-<?php echo Shipping::FULFILMENT_PICKUP; ?>"
                                                 for="pickup"
                                                 onclick="listCartProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>)">
-                                                <input class="control-input" type="radio" id="pickup" name="fulfillment_type"
+                                                <input class="control-input btn-check" type="radio" id="pickup" name="fulfillment_type"
                                                     value="<?php echo Shipping::FULFILMENT_PICKUP; ?>"
                                                     <?php echo ($shipProductsCount == 0 && $instantProductsCount == 0 && $pickUpProductsCount > 0) ? "checked='checked'" : ''; ?>>
                                                 <svg class="svg" width="18" height="18">

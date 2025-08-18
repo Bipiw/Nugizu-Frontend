@@ -26,14 +26,19 @@ if (!empty($product['service_slots'])) {
     }
 } ?>
 
-<div class="modal-header">
-    <h5 class="modal-title"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h5>
-</div>
-<div class="modal-body">
-    <div class="booked-slotes">
-        <div class="booked-slotes-body">
-            <div class="booked-slotes-popover">
-                <?php echo $slots; ?>
+<div class="modal-body custom-modal pd-0">
+    <button type="button" class="btn-close btn-close-end  ykmodalJs" data-bs-dismiss="modal"
+        aria-label="Close"></button>
+    <div>
+        <h5 class="title"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h5>
+        <h6 class="desc">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        </h6>
+        <div class="booked-slotes">
+            <div class="booked-slotes-body">
+                <div class="booked-slotes-popover">
+                    <?php echo $slots; ?>
+                </div>
             </div>
         </div>
     </div>

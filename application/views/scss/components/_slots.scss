@@ -79,7 +79,11 @@
         //flex-flow: row wrap;
         align-items: baseline;
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
+
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
     }
 
     .time {

@@ -39,7 +39,7 @@
   flex-wrap: wrap;
   margin-top: 2rem;
 
-  > li {
+  >li {
     /*flex: 0 0 50%;
           max-width: 50%;*/
     flex: 1;
@@ -99,6 +99,7 @@
 }
 
 .badge-image {
+  @include placeholder;
   aspect-ratio: 1/1;
   border: $border;
   display: flex;
