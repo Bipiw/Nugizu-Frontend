@@ -2661,8 +2661,14 @@ class CommonHelper extends FatUtility
 
         return preg_match($zipcodes[$countryCode], $zipcode) === 1;
     }
-
-    public static function setSlotsForMobile($slots)
+    
+    /**
+     * setSlotsForMobile
+     *
+     * @param  mixed $slots
+     * @return array
+     */
+    public static function setSlotsForMobile($slots): array
     {
         $transformed = array_values(array_reduce($slots, function ($carry, $slot) {
             $date = $slot['date'];

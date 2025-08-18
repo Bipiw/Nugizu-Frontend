@@ -2296,7 +2296,7 @@ getProductSlots = function (code) {
         fcom.makeUrl("Products", "getProductSlots", [code]), '',
         function (rsp) {
             $.ykmsg.close();
-            $.ykmodal(rsp, true);
+            $.ykmodal(rsp, true, "model-lg", "", "", false);
         }
     );
 };
