@@ -5,10 +5,6 @@ $buyQuantity->addFieldTagAttribute('class', 'qty-input cartQtyTextBox productQty
 $buyQuantity->addFieldTagAttribute('aria-label', 'product quantity');
 $buyQuantity->addFieldTagAttribute('data-page', 'product-view');
 
-if (defined('PAWAN_TEST_CONST')) {
-    include 'sample_classified.php';
-}
-
 switch ($product['product_type']) {
     case Product::PRODUCT_TYPE_CLASSIFIED:
         include 'classified.php';

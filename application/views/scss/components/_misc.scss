@@ -503,14 +503,13 @@ mark,
   // width: 100%;
 
   &-img {
-    background-color: transparent;
+    @include placeholder;
     border: $border;
     padding: 2px;
     width: 30px;
     height: 30px;
     aspect-ratio: 1/1;
     border-radius: 6px;
-
     object-fit: cover;
     //max-width: 22px;
   }
