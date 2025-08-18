@@ -199,16 +199,7 @@ class CartController extends MyAppController
 
                 if (true === MOBILE_APP_API_CALL) {
                     if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
-                        $transformed = array_values(array_reduce($product['service_slots'], function ($carry, $slot) {
-                            $date = $slot['date'];
-                            if (!isset($carry[$date])) {
-                                $carry[$date] = ['key' => $date, 'value' => []];
-                            }
-
-                            $carry[$date]['value'][] = $slot;
-                            return $carry;
-                        }, []));
-                        $product['service_slots'] = $transformed;
+                        $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                     }
                     $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                     $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));

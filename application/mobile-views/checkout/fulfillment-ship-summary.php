@@ -51,6 +51,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                        if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        }
                         $data['products'][] = $product;
                     }
                     $data['shipLevel'] = $shipLevel;
@@ -126,6 +129,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                            if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                                $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                            }
                             $data['products'][] = $product;
                         }
                         $data['shipLevel'] = $shipLevel;
@@ -218,6 +224,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
                         $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                        if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        }
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
 
