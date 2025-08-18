@@ -53,7 +53,7 @@ if (!empty($postList)) {
                 </div>
             </div>
         </section>
-    <?php break;
+        <?php break;
     } ?>
 <?php
 } ?>
@@ -106,7 +106,7 @@ if (!empty($postList)) { ?>
                                 href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
                         </div>
                     </div>
-                <?php $count++;
+                    <?php $count++;
                     if ($count > 9) {
                         break;
                     }
@@ -288,7 +288,7 @@ if (!empty($postList)) { ?>
 <script>
     var layoutDirection = '<?php echo CommonHelper::getLayoutDirection(); ?>';
     var rtl = (layoutDirection == 'rtl') ? true : false;
-    $(function() {
+    $(function () {
         $('.js-popular-stories').slick({
             rtl: ('rtl' == langLbl.layoutDirection),
             dots: false,
@@ -299,34 +299,34 @@ if (!empty($postList)) { ?>
             slidesToScroll: 3,
             rtl: rtl,
             responsive: [{
-                    breakpoint: 1199,
-                    settings: {
-                        slidesToShow: 2,
-                        slidesToScroll: 1,
-                    }
-                },
-                {
-                    breakpoint: 1023,
-                    settings: {
-                        slidesToShow: 2,
-                        slidesToScroll: 2
-                    }
-                },
-                {
-                    breakpoint: 480,
-                    settings: {
-                        slidesToShow: 1,
-                        slidesToScroll: 1
-                    }
+                breakpoint: 1199,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1,
                 }
+            },
+            {
+                breakpoint: 1023,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 2
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }
             ]
         });
 
-        $('.arrows--left').on('click', function() {
+        $('.arrows--left').on('click', function () {
             $('.js-popular-stories').slick('slickPrev');
         })
 
-        $('.arrows--right').on('click', function() {
+        $('.arrows--right').on('click', function () {
             $('.js-popular-stories').slick('slickNext');
         });
     });
