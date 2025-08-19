@@ -39,8 +39,10 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_name')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_name')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_name'); ?>
@@ -50,8 +52,10 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_username')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_username')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_username'); ?>
@@ -61,25 +65,29 @@ if (null != $dlvZipCode) {
     </div>
 </div>
 <?php if (0 == $signUpWithPhone) { ?>
-    <div class="row gx-2 ">
-        <div class="col-md-12">
-            <div class="field-set">
-                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_email')->getCaption(); ?></label>
-                <span class="spn_must_field">*</span></div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $frm->getFieldHtml('user_email'); ?>
-                    </div>
+<div class="row gx-2 ">
+    <div class="col-md-12">
+        <div class="field-set">
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_email')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_email'); ?>
                 </div>
             </div>
         </div>
     </div>
+</div>
 <?php } ?>
 <div class="row gx-2">
     <div class="col-md-5">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_dob')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_dob')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_dob'); ?>
@@ -94,8 +102,10 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-7">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_phone')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_phone')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_phone'); ?>
@@ -105,48 +115,55 @@ if (null != $dlvZipCode) {
     </div>
 </div>
 <?php if (0 == $signUpWithPhone) { ?>
-    <div class="row gx-2">
-        <div class="col-md-6">
-            <div class="field-set">
-                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_password')->getCaption(); ?></label>
-                <span class="spn_must_field">*</span></div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $frm->getFieldHtml('user_password'); ?>
-                    </div>
-                    <span class="form-text text-muted">
-                        <?php echo sprintf(Labels::getLabel('LBL_Example_password', $siteLangId), 'User@1234') ?>
-                    </span>
+<div class="row gx-2">
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_password')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_password'); ?>
                 </div>
+                <span class="form-text text-muted">
+                    <?php echo sprintf(Labels::getLabel('LBL_Example_password', $siteLangId), 'User@1234') ?>
+                </span>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $frm->getField('password1')->getCaption(); ?>
-                        <i title="<?php echo Labels::getLabel('LBL_LEADING_AND_TRAILING_SPACES_ARE_NOT_ALLOWED_&_WILL_BE_REMOVED_AUTOMATICALLY.', $siteLangId); ?>" data-bs-toggle="tooltip">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16">
-                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2" />
-                            </svg>
-                        </i>
-                    </label>
-                    <span class="spn_must_field">*</span>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $frm->getFieldHtml('password1'); ?>
-                    </div>
+    </div>
+    <div class="col-md-6">
+        <div class="field-set">
+            <div class="caption-wraper">
+                <label class="form-label">
+                    <?php echo $frm->getField('password1')->getCaption(); ?>
+                    <i title="<?php echo Labels::getLabel('LBL_LEADING_AND_TRAILING_SPACES_ARE_NOT_ALLOWED_&_WILL_BE_REMOVED_AUTOMATICALLY.', $siteLangId); ?>"
+                        data-bs-toggle="tooltip">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                            class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2" />
+                        </svg>
+                    </i>
+                </label>
+                <span class="spn_must_field">*</span>
+            </div>
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('password1'); ?>
                 </div>
             </div>
         </div>
     </div>
+</div>
 <?php } ?>
 <div class="row gx-2">
     <div class="col-md-12">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_address1')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_address1')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover"><?php echo $frm->getFieldHtml('user_address1'); ?></div>
             </div>
@@ -156,8 +173,10 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_country_id')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_country_id')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_country_id'); ?>
@@ -167,8 +186,10 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_state_id')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_state_id')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_state_id'); ?>
@@ -180,7 +201,8 @@ if (null != $dlvZipCode) {
 <div class="row gx-2">
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_city')->getCaption(); ?></label></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_city')->getCaption(); ?></label></div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_city'); ?>
@@ -190,8 +212,10 @@ if (null != $dlvZipCode) {
     </div>
     <div class="col-md-6">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_zip')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_zip')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover">
                     <?php echo $frm->getFieldHtml('user_zip'); ?>
@@ -202,27 +226,30 @@ if (null != $dlvZipCode) {
 </div>
 
 <?php if (null != $dlvZipCode) { ?>
-    <div class="row gx-2">
-        <div class="col-md-12">
-            <div class="field-set">
-                <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_dlv_zip_codes')->getCaption(); ?></label></div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $frm->getFieldHtml('user_dlv_zip_codes'); ?>
-                    </div>
-                    <span class="form-text text-muted">
-                        <?php echo Labels::getLabel('LBL_NOTE:_DESIRED_DELIVERY_POSTAL_CODES.', $siteLangId); ?>
-                    </span>
+<div class="row gx-2">
+    <div class="col-md-12">
+        <div class="field-set">
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_dlv_zip_codes')->getCaption(); ?></label></div>
+            <div class="field-wraper">
+                <div class="field_cover">
+                    <?php echo $frm->getFieldHtml('user_dlv_zip_codes'); ?>
                 </div>
+                <span class="form-text text-muted">
+                    <?php echo Labels::getLabel('LBL_NOTE:_DESIRED_DELIVERY_POSTAL_CODES.', $siteLangId); ?>
+                </span>
             </div>
         </div>
     </div>
+</div>
 <?php } ?>
 <div class="row">
     <div class="col-md-12">
         <div class="field-set">
-            <div class="caption-wraper"><label class="field_label"><?php echo $frm->getField('user_documents_upload[]')->getCaption(); ?></label>
-            <span class="spn_must_field">*</span></div>
+            <div class="caption-wraper"><label
+                    class="form-label"><?php echo $frm->getField('user_documents_upload[]')->getCaption(); ?></label>
+                <span class="spn_must_field">*</span>
+            </div>
             <div class="field-wraper">
                 <div class="field_cover input-group" id="first_document">
                     <?php echo $frm->getFieldHtml('user_documents_upload[]'); ?>
@@ -260,18 +287,18 @@ if (null != $dlvZipCode) {
         <div>
             <?php
             if (!empty(FatApp::getAction()) && (FatApp::getAction() != 'deliveryStaffRegistrationForm' && FatApp::getAction() != 'deliveryStaffRegister')) {
-            ?>
-                <?php if ($frm->getField('user_newsletter_signup')) { ?>
+                ?>
+            <?php if ($frm->getField('user_newsletter_signup')) { ?>
 
-                    <label class="checkbox">
-                        <?php
+            <label class="checkbox">
+                <?php
                         $fld = $frm->getFieldHTML('user_newsletter_signup');
                         $fld = str_replace("<label >", "", $fld);
                         $fld = str_replace("</label>", "", $fld);
                         echo $fld;
                         ?>
 
-                    </label>
+            </label>
             <?php }
             }
             if ($frm->getField('isCheckOutPage')) {
@@ -308,48 +335,49 @@ echo '</form>' . $frm->getExternalJS(); ?>
     <div class="more-links">
         <?php if (isset($signUpWithPhone) && true === $canSignUpWithPhone) {
             if (0 == $signUpWithPhone) { ?>
-                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithPhone()">
-                    <?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?>
-                </a>
-            <?php } else { ?>
-                <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithEmail()">
-                    <?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?>
-                </a>
-            <?php } ?>
+        <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithPhone()">
+            <?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?>
+        </a>
+        <?php } else { ?>
+        <a class="link-underline otp-link" href="javascript:void(0)" onClick="signUpWithEmail()">
+            <?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?>
+        </a>
+        <?php } ?>
         <?php } ?>
 
-        <a class="link-underline loginRegBtn--js" href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
+        <a class="link-underline loginRegBtn--js"
+            href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
             <?php echo Labels::getLabel('LBL_SIGN_IN_NOW', $siteLangId); ?>
         </a>
     </div>
 </div>
 <script>
-    <?php if (null != $dlvZipCode) { ?>
-        getItem = function(e) {
-            e.stopPropagation();
-            var keyword = e.detail.value;
-            fcom.ajax(fcom.makeUrl('GuestUser', 'getZipCode'), {
-                keyword: keyword
-            }, function(t) {
-                e.detail.tagify.settings.whitelist = JSON.parse(t);
-                e.detail.tagify.loading(false).dropdown.show.call(tagify, keyword);
-            });
-        }
+<?php if (null != $dlvZipCode) { ?>
+getItem = function(e) {
+    e.stopPropagation();
+    var keyword = e.detail.value;
+    fcom.ajax(fcom.makeUrl('GuestUser', 'getZipCode'), {
+        keyword: keyword
+    }, function(t) {
+        e.detail.tagify.settings.whitelist = JSON.parse(t);
+        e.detail.tagify.loading(false).dropdown.show.call(tagify, keyword);
+    });
+}
 
-        bindTagify = function() {
-            var input = document.querySelectorAll('.tagifyJs');
-            input.forEach(function(element) {
-                tagify = new Tagify(element, {
-                    enforceWhitelist: true,
-                    whitelist: [],
-                    dropdown: {
-                        position: 'input',
-                        enabled: 0 // show suggestions dropdown after 1 typed character
-                    }
-                }).on('input', getItem).on('focus', getItem);
-            });
-        };
+bindTagify = function() {
+    var input = document.querySelectorAll('.tagifyJs');
+    input.forEach(function(element) {
+        tagify = new Tagify(element, {
+            enforceWhitelist: true,
+            whitelist: [],
+            dropdown: {
+                position: 'input',
+                enabled: 0 // show suggestions dropdown after 1 typed character
+            }
+        }).on('input', getItem).on('focus', getItem);
+    });
+};
 
-        bindTagify();
-    <?php } ?>
+bindTagify();
+<?php } ?>
 </script>

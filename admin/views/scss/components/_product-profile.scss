@@ -27,6 +27,7 @@ $product-profile: "product-profile";
         overflow: hidden;
         background: $bg-placeholder;
         box-shadow: $shadow4;
+        @include placeholder;
 
         // @include placeholder;
         // &[data-ratio="1:1"] {

@@ -1,4 +1,5 @@
 $prefix: "yk-";
+
 .body {
     flex: 1;
 }
@@ -27,15 +28,18 @@ $prefix: "yk-";
     //z-index: 2;
     height: 80px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
     .container {
         display: flex;
         justify-content: space-between;
         align-items: stretch;
+
         .header__brand-logo-default {
             display: inline-block;
             max-width: 100%;
         }
     }
+
     &__brand {
         display: flex;
         justify-content: space-between;
@@ -44,6 +48,7 @@ $prefix: "yk-";
         flex-direction: row;
         padding: 0;
         position: relative;
+
         &-logo {
             display: flex;
             justify-content: flex-start;
@@ -51,6 +56,7 @@ $prefix: "yk-";
             width: 150px;
         }
     }
+
     &-menu-holder {
         display: flex;
         flex: 1;
@@ -78,6 +84,7 @@ $prefix: "yk-";
     height: 26px;
     transition: all 0.4s ease;
     margin-#{$end-direction}: 40px;
+
     span {
         display: block;
         position: absolute;
@@ -88,6 +95,7 @@ $prefix: "yk-";
         border-radius: 2px;
         transition: all 0.4s ease;
         background: #fff;
+
         &::before,
         &::after {
             position: absolute;
@@ -100,13 +108,16 @@ $prefix: "yk-";
             border-radius: 2px;
             transition: all 0.4s ease;
         }
+
         &::before {
             top: -8px;
         }
+
         &::after {
             bottom: -8px;
         }
     }
+
     &.aside-toggler--left {
         span {
             &:before {
@@ -115,6 +126,7 @@ $prefix: "yk-";
                 right: 0px;
                 width: 50%;
             }
+
             &:after {
                 transition: all 0.4s ease;
                 left: auto;
@@ -122,11 +134,13 @@ $prefix: "yk-";
                 width: 75%;
             }
         }
+
         &:hover span:after,
         &:hover span:before {
             width: 100%;
             transition: all 0.4s ease;
         }
+
         &.aside-toggler--active {
             span {
                 &:before {
@@ -135,6 +149,7 @@ $prefix: "yk-";
                     right: auto;
                     width: 50%;
                 }
+
                 &:after {
                     transition: all 0.4s ease;
                     left: 0px;
@@ -148,23 +163,28 @@ $prefix: "yk-";
 
 .aside-toggler {
     span {
+
         &::before,
         &::after {
             background: #fff;
         }
     }
+
     &:hover {
         span {
             background: #fff;
+
             &::before,
             &::after {
                 background: #fff;
             }
         }
     }
+
     &.aside-toggler--active {
         span {
             background: #fff;
+
             &::before,
             &::after {
                 background: #fff;
@@ -178,6 +198,7 @@ $prefix: "yk-";
         height: auto;
         padding-top: 60px;
         padding-bottom: 10px;
+
         .header-menu-holder {
             justify-content: flex-end;
         }
@@ -189,14 +210,17 @@ $prefix: "yk-";
     align-items: stretch;
     padding: 0;
     align-content: flex-end;
+
     &-item {
         display: flex;
         align-items: stretch;
         margin: 0 0.25rem;
+
         .header__topbar-wrapper {
             cursor: pointer;
             display: flex;
             align-items: stretch;
+
             .badge {
                 position: absolute;
                 left: 50%;
@@ -204,6 +228,7 @@ $prefix: "yk-";
                 margin-#{$start-direction}: -1.5px;
                 top: 0px;
             }
+
             .header__topbar-icon {
                 display: flex;
                 align-items: center;
@@ -216,19 +241,23 @@ $prefix: "yk-";
                 transition: all 0.3s;
                 border-radius: 4px;
                 position: relative;
+
                 i {
                     line-height: 0;
                     font-size: 1.3rem;
                     color: rgba(255, 255, 255, 0.85);
                 }
+
                 svg {
                     height: 24px;
                     width: 24px;
                 }
+
                 g [fill] {
                     transition: fill 0.3s ease;
                     fill: #ffffff;
                 }
+
                 &:hover {
                     g [fill] {
                         transition: fill 0.3s ease;
@@ -236,26 +265,32 @@ $prefix: "yk-";
                 }
             }
         }
+
         &:hover,
         &.show {
             .header__topbar-icon {
                 background-color: rgba(255, 255, 255, 0.1);
+
                 i {
                     color: #fff !important;
                 }
             }
         }
+
         &.header__topbar-item--langs {
             margin-#{$end-direction}: 0.75rem;
+
             .header__topbar-icon {
                 img {
                     width: 22px;
                     border-radius: 2px;
                 }
             }
+
             .dropdown-menu {
                 .nav__link-icon {
                     padding-#{$end-direction}: 10px;
+
                     img {
                         width: 18px;
                         border-radius: 2px;
@@ -263,6 +298,7 @@ $prefix: "yk-";
                 }
             }
         }
+
         &.header__topbar-item--user {
             .header__topbar-welcome {
                 display: flex;
@@ -272,6 +308,7 @@ $prefix: "yk-";
                 font-size: 0.9rem;
                 color: rgba(255, 255, 255, 0.5);
             }
+
             .header__topbar-username {
                 display: flex;
                 align-self: center;
@@ -280,21 +317,25 @@ $prefix: "yk-";
                 font-size: 1rem;
                 color: rgba(255, 255, 255, 0.85);
             }
+
             .header__topbar-wrapper {
                 .header__topbar-icon {
                     background-color: rgba(255, 255, 255, 0.1);
+
                     b {
                         font-size: 1.4rem;
                         font-weight: 500;
                         color: #fff;
                     }
                 }
+
                 img {
                     align-self: center;
                     height: 42px;
                     border-radius: 4px;
                 }
             }
+
             &:hover,
             &.show {
                 .header__topbar-wrapper {
@@ -304,10 +345,12 @@ $prefix: "yk-";
                 }
             }
         }
+
         &:last-child {
             margin-#{$end-direction}: 0;
         }
     }
+
     .topbar-notifications {
         height: 300px;
     }
@@ -327,48 +370,58 @@ $prefix: "yk-";
         justify-content: flex-end;
         width: 100%;
         border-top: 1px solid transparent;
+
         &-item {
             margin: 0 0.25rem;
+
             .header__topbar-wrapper {
                 display: flex;
                 -webkit-box-align: stretch;
                 -ms-flex-align: stretch;
                 align-items: stretch;
+
                 .badge {
                     top: 6px;
                     width: 4px;
                     height: 4px;
                     margin-#{$start-direction}: -2px;
                 }
+
                 .header__topbar-icon {
                     max-height: 34px;
                     max-width: 34px;
                     border: 0;
                     background-color: rgba(167, 171, 195, 0.1);
+
                     i {
                         font-size: 1.3rem;
                         color: $txt-gray;
                     }
+
                     g [fill] {
                         transition: fill 0.3s ease;
                         fill: #a7abc3;
                     }
+
                     &:hover {
                         g [fill] {
                             transition: fill 0.3s ease;
                         }
                     }
+
                     b {
                         font-size: 1.4rem;
                         font-weight: 500;
                         color: $txt-gray;
                     }
                 }
+
                 img {
                     max-height: 34px;
                     margin: 0 0.5rem 0 0.2rem;
                 }
             }
+
             &:hover,
             &.show {
                 .header__topbar-icon {
@@ -376,31 +429,38 @@ $prefix: "yk-";
                     // background-color: $brand-color;
                     // color:  lighten($brand-color, 55%);
                     @include bg-brand();
+
                     i {
                         color: #ffffff;
                     }
+
                     g [fill] {
                         transition: fill 0.3s ease;
                         fill: #ffffff;
                     }
                 }
             }
+
             &.header__topbar-item--langs {
                 margin: 0 1.2rem 0 0.7rem;
             }
+
             &.header__topbar-item--user {
                 padding: 0 0 0 0.25rem;
                 margin: 0;
+
                 .header__topbar-welcome {
                     color: $txt-gray;
                     padding: 0 0.35rem 0 0;
                     font-size: 0.9rem;
                 }
+
                 .header__topbar-username {
                     color: #6c7293;
                     padding: 0 0.55rem 0 0;
                     font-size: 0.9rem;
                 }
+
                 &:hover,
                 &.show {
                     .header__topbar-wrapper {
@@ -412,6 +472,7 @@ $prefix: "yk-";
                     }
                 }
             }
+
             &.header__topbar-item--search {
                 .input-icon {
                     .input-icon__icon {
@@ -419,25 +480,30 @@ $prefix: "yk-";
                             color: $txt-gray;
                         }
                     }
+
                     .form-control {
                         height: 34px;
                         border: 1px solid #e7e8f4;
                         color: #6c7293;
                         border: 0;
+
                         &::-moz-placeholder {
                             color: $txt-gray;
                             opacity: 1;
                         }
+
                         &:-ms-input-placeholder,
                         &::-webkit-input-placeholder {
                             color: $txt-gray;
                         }
+
                         &:focus {
                             border: 0;
                         }
                     }
                 }
             }
+
             &:last-child {
                 padding-#{$end-direction}: 0 !important;
                 margin-#{$end-direction}: 0 !important;
@@ -447,62 +513,78 @@ $prefix: "yk-";
 }
 
 $head: "head";
+
 .#{$head} {
     padding: 2.5rem 1rem;
     margin: 0;
     background-size: cover;
     background-repeat: no-repeat;
+
     &.head--space-sm {
         padding: 1.5rem 1rem;
     }
+
     &.head--space-lg {
         padding: 3rem 1rem;
     }
+
     &.head--fit-x {
         padding-#{$start-direction}: 0;
         padding-#{$end-direction}: 0;
     }
+
     &.head--fit-b {
         padding-bottom: 0 !important;
     }
+
     &.head--fit-t {
         padding-top: 0 !important;
     }
+
     &.head--space-bottom-sm {
         padding-bottom: 1rem;
     }
+
     .#{$head}__title {
         font-size: 1.3rem;
         font-weight: 500;
         text-align: center;
         margin: 0;
     }
+
     .#{$head}__sub {
         margin-top: 0.5rem;
         font-size: 1rem;
         font-weight: 400;
         text-align: center;
     }
+
     &.head--skin-dark {
         .#{$head}__title {
             color: #fff;
         }
+
         .#{$head}__sub {
             color: #f0f0f0;
         }
+
         .nav {
             &.nav-tabs-line {
                 border-bottom-color: rgba(255, 255, 255, 0.3) !important;
+
                 .nav-item {
                     .nav-link {
                         color: rgba(255, 255, 255, 0.5);
-                        > i {
+
+                        >i {
                             color: rgba(255, 255, 255, 0.4);
                         }
+
                         &:hover,
                         &.active {
                             color: #fff;
-                            > i {
+
+                            >i {
                                 color: #fff;
                             }
                         }
@@ -511,15 +593,19 @@ $head: "head";
             }
         }
     }
+
     &.head--skin-light {
         background-color: #f9fafe;
+
         .head__title {
             color: #6c7293;
         }
+
         .head__sub {
             color: $txt-gray;
         }
     }
+
     .nav {
         margin: 1rem 0 0 0;
     }
@@ -540,24 +626,29 @@ $head: "head";
     width: 100%;
     background-size: cover;
     background-repeat: no-repeat;
-    > .grid-nav__row {
+
+    >.grid-nav__row {
         display: table-row;
-        > .grid-nav__item {
+
+        >.grid-nav__item {
             display: table-cell;
             vertical-align: middle;
             text-align: center;
             padding: 3.3rem 0.75rem;
 
             transition: all 0.3s;
+
             &:hover {
                 text-decoration: none;
 
                 transition: all 0.3s;
             }
+
             .grid-nav__icon {
                 text-align: center;
                 font-size: 2.5rem;
             }
+
             .grid-nav__title {
                 display: block;
                 line-height: 1;
@@ -566,6 +657,7 @@ $head: "head";
                 font-size: 1.2rem;
                 font-weight: 500;
             }
+
             .grid-nav__desc {
                 display: block;
                 line-height: 1;
@@ -587,8 +679,8 @@ $head: "head";
 
 @media (max-width: 1024px) {
     .grid-nav {
-        > .grid-nav__row {
-            > .grid-nav__item {
+        >.grid-nav__row {
+            >.grid-nav__item {
                 padding: 1rem 0.5rem;
             }
         }
@@ -600,25 +692,32 @@ $head: "head";
         .grid-nav__item {
             border-right: $border;
             border-bottom: $border;
+
             &:last-child {
                 border-right: 0;
             }
+
             .grid-nav__icon {
                 color: $brand-color;
             }
+
             .grid-nav__title {
                 color: $brand-color;
             }
+
             .grid-nav__desc {
                 color: $txt-gray;
             }
+
             &:hover {
                 background: #f7f8fa;
+
                 .grid-nav__icon {
                     color: #6c7293;
                 }
             }
         }
+
         &:last-child {
             .grid-nav__item {
                 border-bottom: 0 !important;
@@ -632,6 +731,7 @@ $head: "head";
         height: 40px;
         width: 40px;
     }
+
     &.svg-icon--success {
         fill: $success-color !important;
     }
@@ -640,6 +740,7 @@ $head: "head";
 /**/
 
 $mykart: "mykart";
+
 .#{$mykart} {
     &__head {
         display: flex;
@@ -647,9 +748,11 @@ $mykart: "mykart";
         padding: 2.8rem 2rem;
         background-position: center;
         background-size: cover;
+
         .#{$mykart}__info {
             display: flex;
             align-items: center;
+
             .#{$mykart}__icon {
                 display: flex;
                 justify-content: center;
@@ -658,12 +761,14 @@ $mykart: "mykart";
                 height: 3rem;
                 background: rgba(56, 80, 168, 0.65);
                 border-radius: 4px;
+
                 i {
                     font-size: 1.4rem;
                     font-weight: 500;
                     position: absolute;
                 }
             }
+
             .#{$mykart}__title {
                 padding-#{$start-direction}: 1rem;
                 color: #fff;
@@ -672,54 +777,66 @@ $mykart: "mykart";
                 margin: 0;
             }
         }
+
         .#{$mykart}__button {
             display: flex;
             align-items: center;
+
             .btn {
                 padding: 0.3rem 0.5rem;
             }
         }
     }
+
     &__body {
         margin: 0.5rem 0;
         height: 245px;
+
         .#{$mykart}__item {
             border-bottom: $border;
+
             .#{$mykart}__container {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 padding: 1.5rem 2rem;
+
                 .#{$mykart}__info {
                     .#{$mykart}__title {
                         color: #5e5b70;
                         font-size: 1.1rem;
                         font-weight: 500;
                     }
+
                     .#{$mykart}__desc {
                         padding: 0.5rem 0;
                         color: $txt-gray;
                         font-weight: 400;
                     }
+
                     .#{$mykart}__action {
                         display: flex;
                         align-items: center;
+
                         .#{$mykart}__price {
                             margin-#{$end-direction}: 0.5rem;
                             color: #6c7293;
                             font-size: 1.2rem;
                             font-weight: 500;
                         }
+
                         .#{$mykart}__text {
                             color: $txt-gray;
                             font-weight: 400;
                         }
+
                         .#{$mykart}__quantity {
                             margin-#{$start-direction}: 0.5rem;
                             color: #6c7293;
                             font-size: 1.2rem;
                             font-weight: 500;
                         }
+
                         .btn {
                             font-size: 1.4rem;
                             display: flex;
@@ -729,17 +846,21 @@ $mykart: "mykart";
                             width: 19px !important;
                             height: 19px !important;
                             padding-top: 0.1rem;
+
                             &:hover {
                                 color: #fff;
                             }
                         }
                     }
+
                     span {
                         display: block;
                     }
                 }
+
                 .#{$mykart}__pic {
                     width: 5rem;
+
                     img {
                         width: 5rem;
                         height: 5rem;
@@ -751,27 +872,33 @@ $mykart: "mykart";
             }
         }
     }
+
     &__footer {
         padding: 0.4rem 2rem 1.5rem 2rem;
+
         .#{$mykart}__section {
             display: flex;
             align-items: center;
             justify-content: space-between;
+
             .#{$mykart}__subtitel {
                 span {
                     display: block;
                     color: #5e5b70;
                     font-size: 1rem;
                     font-weight: 500;
+
                     &:not(:first-child):not(:last-child) {
                         padding: 0.4rem 0;
                     }
+
                     &:last-child {
                         font-size: 1.1rem;
                         font-weight: 600;
                     }
                 }
             }
+
             .#{$mykart}__prices {
                 span {
                     display: block;
@@ -779,9 +906,11 @@ $mykart: "mykart";
                     color: $txt-gray;
                     font-size: 1.2rem;
                     font-weight: 500;
+
                     &:not(:first-child):not(:last-child) {
                         padding: 0.3rem 0;
                     }
+
                     &:last-child {
                         font-weight: 700;
                         font-size: 1.3rem;
@@ -789,6 +918,7 @@ $mykart: "mykart";
                 }
             }
         }
+
         .#{$mykart}__button {
             margin: 1.5rem 0 0.8rem 0;
         }
@@ -800,7 +930,9 @@ $mykart: "mykart";
     display: flex;
     align-items: center;
     justify-content: center;
+
     #{$self}__item {
+
         // margin-#{$start-direction}: .75rem;
         #{$self}__trigger {
             color: $txt-gray;
@@ -811,6 +943,7 @@ $mykart: "mykart";
             justify-content: center;
             border-radius: $common-radius;
             position: relative;
+
             &::before {
                 background: lighten($brand-color, 55);
                 content: "";
@@ -822,18 +955,22 @@ $mykart: "mykart";
                 opacity: 0;
                 transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
                 outline: 0;
+
                 &:focus-within {
                     outline: none;
                 }
             }
+
             .svg {
                 position: relative;
                 z-index: 0;
                 width: 16px;
                 height: 16px;
             }
+
             &:hover {
                 color: $brand-color;
+
                 &::before {
                     opacity: 1;
                     width: 100%;
@@ -841,10 +978,12 @@ $mykart: "mykart";
                 }
             }
         }
+
         &.header-account {
             margin-#{$start-direction}: 1.5rem;
         }
     }
+
     .dot {
         background-color: $brand-color;
         position: absolute;
@@ -860,6 +999,7 @@ $mykart: "mykart";
     .header-action__target {
         min-width: 280px;
     }
+
     &__img {
         width: 42px;
         height: 42px;
@@ -872,17 +1012,23 @@ $mykart: "mykart";
         justify-content: center;
         border: 3px solid #ffffff;
         box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.26);
+        @include placeholder;
+
         img {
             max-height: 100%;
         }
     }
+
     &__avtar {
         padding: 1rem;
     }
+
     .profile {
         display: flex;
         align-items: center;
+
         &__img {
+            @include placeholder;
             margin-#{$end-direction}: 0.875rem;
             width: 50px;
             height: 50px;
@@ -893,15 +1039,18 @@ $mykart: "mykart";
             display: flex;
             align-items: center;
             justify-content: center;
+
             img {
                 max-height: 100%;
             }
         }
+
         &__detail {
             h6 {
                 margin-bottom: 0.25rem;
                 font-size: 0.875rem;
             }
+
             a {
                 color: $txt-gray;
                 font-size: 12px;
@@ -914,6 +1063,7 @@ $mykart: "mykart";
     font-size: 0.8rem;
     display: block;
     padding: 0.5rem 1rem;
+
     a {
         display: flex;
         align-items: center;
@@ -923,6 +1073,7 @@ $mykart: "mykart";
         color: rgba($txt-body, 0.85);
         border-radius: 0.25rem;
         font-weight: 500;
+
         &:hover {
             text-decoration: none;
             background-color: rgba(245, 248, 250, 0.8);
@@ -944,12 +1095,14 @@ $mykart: "mykart";
     border-radius: 0.25rem;
     background-color: rgb(245, 248, 250);
     font-size: 0.75rem;
+
     span {
         max-width: 16px;
         width: 16px;
         flex: 0 0 16px;
         margin-#{$start-direction}: 0.5rem;
     }
+
     img {
         display: block;
         border-radius: 4px;
@@ -963,6 +1116,7 @@ $mykart: "mykart";
     border-radius: $common-radius;
     //padding: 10px 15px;
     margin-top: 8px;
+
     &-link {
         display: block;
         padding: 0.25rem 0;

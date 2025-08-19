@@ -26,6 +26,7 @@ $padding: 2rem;
     }
 
     .btn-close {
+      padding: 0.25rem;
       margin-#{$start-direction}: auto !important;
       margin-#{$end-direction}: 0 !important;
     }
@@ -135,6 +136,7 @@ button.close {
 }
 
 .btn-close {
+  padding: 0;
   background-color: darken($bg-gray, 10);
   background-size: 40%;
   border-radius: 50%;
@@ -153,6 +155,10 @@ button.close {
 }
 
 .custom-modal {
+  &-body {
+    padding: 2rem;
+  }
+
   .title {
     font-size: 1.25rem;
     font-weight: $font-weight-bold;
@@ -163,4 +169,8 @@ button.close {
     font-weight: $font-weight-normal;
     padding-bottom: 1.5rem;
   }
+}
+
+.pd-0 {
+  //  padding: 0;
 }

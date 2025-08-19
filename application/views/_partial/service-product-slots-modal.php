@@ -26,10 +26,9 @@ if (!empty($product['service_slots'])) {
     }
 } ?>
 
-<div class="modal-body custom-modal pd-0">
-    <button type="button" class="btn-close btn-close-end  ykmodalJs" data-bs-dismiss="modal"
-        aria-label="Close"></button>
-    <div>
+<div class="modal-body custom-modal">
+    <button type="button" class="btn-close btn-close-end ykmodalJs" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="custom-modal-body">
         <h5 class="title"><?php echo Labels::getLabel('LBL_SLOTS:'); ?></h5>
         <h6 class="desc">
             Lorem ipsum dolor sit amet consectetur adipisicing elit.

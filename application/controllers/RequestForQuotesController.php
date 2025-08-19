@@ -29,7 +29,7 @@ class RequestForQuotesController extends MyAppController
         $frm = RequestForQuote::getForm($isUserLogged, $productType);
         if (1 > $selprodId) {
             $productTypeArr = Product::getProductTypes($this->siteLangId);
-            unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED],$productTypeArr[Product::PRODUCT_TYPE_SERVICE]);
+            unset($productTypeArr[Product::PRODUCT_TYPE_CLASSIFIED], $productTypeArr[Product::PRODUCT_TYPE_SERVICE]);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_TYPE', $this->siteLangId), 'rfq_product_type', $productTypeArr, Product::PRODUCT_TYPE_PHYSICAL, [], '');
             $fld->requirements()->setRequired();
 
@@ -56,8 +56,8 @@ class RequestForQuotesController extends MyAppController
     }
 
     /* 
-    * Used for API only
-    */
+     * Used for API only
+     */
     public function getAddresses()
     {
         $address = new Address();
@@ -285,7 +285,7 @@ class RequestForQuotesController extends MyAppController
             }
             $this->loggedUserId = UserAuthentication::getLoggedUserId();
 
-            $email =  FatApp::getPostedData('user_email');
+            $email = FatApp::getPostedData('user_email');
             $isGuest = true;
         }
 
@@ -398,20 +398,22 @@ class RequestForQuotesController extends MyAppController
             }
         }
 
-        $fileAttached  = false;
+        $fileAttached = false;
         if (isset($_FILES['document']['tmp_name']) && is_uploaded_file($_FILES['document']['tmp_name'])) {
             $fileAttached = true;
             $fileHandlerObj = new AttachedFile();
-            if (false == $fileHandlerObj->saveAttachment(
-                $_FILES['document']['tmp_name'],
-                AttachedFile::FILETYPE_RFQ,
-                $rfq->getMainTableRecordId(),
-                0,
-                $_FILES['document']['name'],
-                -1,
-                true,
-                $this->siteLangId
-            )) {
+            if (
+                false == $fileHandlerObj->saveAttachment(
+                    $_FILES['document']['tmp_name'],
+                    AttachedFile::FILETYPE_RFQ,
+                    $rfq->getMainTableRecordId(),
+                    0,
+                    $_FILES['document']['name'],
+                    -1,
+                    true,
+                    $this->siteLangId
+                )
+            ) {
                 $fileAttached = false;
                 $db->rollbackTransaction();
                 LibHelper::exitWithError($fileHandlerObj->getError(), true);
@@ -425,13 +427,13 @@ class RequestForQuotesController extends MyAppController
         $address = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
 
         $shopData = [];
-        $product_option_info  = "";
+        $product_option_info = "";
         if (0 < $selprodId) {
             $shopData = Shop::getAttributesByUserId($selprodData['selprod_user_id'], ['shop_name', 'shop_user_id'], langId: $this->siteLangId);
             $shopData['seller_id'] = $shopData['shop_user_id'];
 
             $selprodOption = SellerProduct::getSellerProductOptionsBySelProdCode($selprodData['selprod_code'], $this->siteLangId);
-            foreach ($selprodOption  as $options) {
+            foreach ($selprodOption as $options) {
                 $product_option_info .= $options['option_name'] . " : " . $options['optionvalue_name'] . " | ";
             }
         }
@@ -444,7 +446,7 @@ class RequestForQuotesController extends MyAppController
             $catName = $catData['prodcat_name'];
         }
         $emailData = array_merge($selprodData, $shopData, $userInfo, $address, $post, ['rfq_id' => $rfq->getMainTableRecordId(), 'rfq_added_on' => date("d-m-Y"), 'prodcat_name' => $catName]);
-        $weightUnits =  applicationConstants::getWeightUnitsArr($this->siteLangId);
+        $weightUnits = applicationConstants::getWeightUnitsArr($this->siteLangId);
 
 
         if (!empty(FatApp::getConfig('CONF_HUBSPOT_TOKEN_KEY', FatUtility::VAR_STRING, ''))) {
@@ -463,11 +465,11 @@ class RequestForQuotesController extends MyAppController
             $rfqPostedData = array(
                 'email' => $emailData['credential_email'],
                 'name' => $emailData['user_name'],
-                'phone' =>  ValidateElement::formatDialCode($emailData['user_phone_dcode']) . '' . $emailData['user_phone'],
+                'phone' => ValidateElement::formatDialCode($emailData['user_phone_dcode']) . '' . $emailData['user_phone'],
                 'requestForQuote' => true,
                 'delivery_address' => $emailData['addr_title'] . ', ' . $emailData['addr_name'] . ', ' . $emailData['addr_address1'] . ', ' . $emailData['addr_address2'] . ', ' . $emailData['addr_city'] . ', ' . $emailData['state_name'] . ', ' . $emailData['country_name'] . ', ' . $emailData['addr_zip'] . ', ' . $emailData['addr_phone_dcode'] . ' ' . $emailData['addr_phone'],
                 'deal_amount' => 0,
-                'delivery_date' =>  $emailData['rfq_delivery_date'],
+                'delivery_date' => $emailData['rfq_delivery_date'],
                 'rfqItemData' => $rfqItemData
             );
             $HubSpotApi = new HubSpotApi($rfqPostedData);

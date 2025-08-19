@@ -125,6 +125,10 @@ $switch-radius: 20px;
   .link {
     font-size: inherit;
   }
+
+  >span {
+    display: none;
+  }
 }
 
 .radio {

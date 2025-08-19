@@ -10,6 +10,10 @@ $offcanvas-radius: 12px;
 
   &-header {
     padding: $offcanvas-space;
+
+    .btn-close {
+      padding: 0.25rem;
+    }
   }
 
   &-body {
