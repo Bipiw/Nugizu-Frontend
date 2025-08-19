@@ -31,8 +31,7 @@
         height: 24px;
         flex-shrink: 0;
         padding: 0;
-        // @include btn-hover;
-
+        @include btn-hover;
 
         &:hover {
             border-color: #565656;
