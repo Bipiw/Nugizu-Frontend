@@ -165,9 +165,9 @@ loginPopupOtp = function (userId, getOtpOnly = 0) {
                 .removeClass("d-none");
             $(
                 formClass +
-                ".otpFieldBlock--js," +
-                formClass +
-                " .countdownFld--js"
+                    ".otpFieldBlock--js," +
+                    formClass +
+                    " .countdownFld--js"
             ).removeClass("d-none");
             startOtpInterval(parent);
         }
@@ -516,7 +516,7 @@ removeFromCart = function (key) {
 function submitSiteSearch(frm, page) {
     ykevents.search();
     var keyword = $.trim($(frm).find('input[name="keyword"]').val());
-    var product_type = $('#selectedProductType').val();
+    var product_type = $("#selectedProductType").val();
     keyword = keyword.replace("&", "++");
     if (3 > keyword.length || "" === keyword) {
         fcom.displayErrorMessage(langLbl.searchString);
@@ -550,7 +550,8 @@ function submitSiteSearch(frm, page) {
         urlString =
             urlString +
             setQueryParamSeperator(urlString) +
-            "product_type-" + product_type;
+            "product_type-" +
+            product_type;
     }
     url = productSearchUrl + urlString;
     document.location.href = url;
@@ -756,11 +757,19 @@ function codeLatLng(lat, lng, callback) {
                             var postal_code =
                                 results[0].address_components[i].long_name;
                         }
-                        if (results[0].address_components[i].types[0] == "political") {
-                            var address_line_1 = results[0].address_components[i].long_name;
+                        if (
+                            results[0].address_components[i].types[0] ==
+                            "political"
+                        ) {
+                            var address_line_1 =
+                                results[0].address_components[i].long_name;
                         }
-                        if (results[0].address_components[i].types[0] == "locality") {
-                            var address_line_2 = results[0].address_components[i].long_name;
+                        if (
+                            results[0].address_components[i].types[0] ==
+                            "locality"
+                        ) {
+                            var address_line_2 =
+                                results[0].address_components[i].long_name;
                         }
                     }
                     var data = {
@@ -773,7 +782,7 @@ function codeLatLng(lat, lng, callback) {
                         lng: lng,
                         postal_code: postal_code,
                         address_line_1: address_line_1,
-                        address_line_2: address_line_2
+                        address_line_2: address_line_2,
                     };
                     callback(data);
                 } else {
@@ -856,7 +865,7 @@ sendResetPasswordLink = function (user) {
 };
 (function ($) {
     var screenHeight = $(window).height() - 100;
-    window.onresize = function () { };
+    window.onresize = function () {};
     $.extend(fcom, {
         processingCounter: 0,
         processingClass: "processingJs",
@@ -920,10 +929,10 @@ sendResetPasswordLink = function (user) {
                 langLbl.processing,
                 -1,
                 fcom.processingClass +
-                " " +
-                fcom.processingClass +
-                "-" +
-                fcom.processingCounter
+                    " " +
+                    fcom.processingClass +
+                    "-" +
+                    fcom.processingCounter
             );
         },
         closeProcessing: function (counter) {
@@ -972,8 +981,8 @@ sendResetPasswordLink = function (user) {
                 $("#facebox .content").css(
                     "max-height",
                     parseInt(facebocxHeight) -
-                    parseInt(facebocxHeight) / 4 +
-                    "px"
+                        parseInt(facebocxHeight) / 4 +
+                        "px"
                 );
             }, 700);
             $("#facebox .content").css("overflow-y", "auto");
@@ -1284,17 +1293,17 @@ $(function () {
                 $(formClass + ".loginWithOtp--js").val(1);
                 $(
                     formClass +
-                    " .countdownFld--js, " +
-                    formClass +
-                    " .resendOtp-js"
+                        " .countdownFld--js, " +
+                        formClass +
+                        " .resendOtp-js"
                 )
                     .parent()
                     .show();
                 $(
                     formClass +
-                    ".otpFieldBlock--js," +
-                    formClass +
-                    " .countdownFld--js"
+                        ".otpFieldBlock--js," +
+                        formClass +
+                        " .countdownFld--js"
                 ).show();
                 startOtpInterval(formClass);
             }
@@ -1403,10 +1412,10 @@ $(function () {
                     $.each(values, function (selector, value) {
                         $(
                             "input.langField_" +
-                            langId +
-                            "[name='" +
-                            selector +
-                            "']"
+                                langId +
+                                "[name='" +
+                                selector +
+                                "']"
                         ).val(value);
                     });
                 });
@@ -1745,7 +1754,7 @@ function stylePhoneNumberFld(
     var inputList = document.querySelectorAll(element);
     var country =
         "" == langLbl.defaultCountryCode ||
-            "undefined" == typeof langLbl.defaultCountryCode
+        "undefined" == typeof langLbl.defaultCountryCode
             ? "in"
             : langLbl.defaultCountryCode;
     inputList.forEach(function (input) {
@@ -1754,9 +1763,9 @@ function stylePhoneNumberFld(
             $(input, form).removeAttr("style");
             var clone = input.cloneNode(true);
             $(".iti").replaceWith(clone);
-            $(".iti").css('display', 'block');
+            $(".iti").css("display", "block");
         } else {
-            $(".iti").css('display', 'block');
+            $(".iti").css("display", "block");
             if ($(input, form).hasClass("hasFlag-js")) {
                 return;
             }
@@ -1816,28 +1825,30 @@ function stylePhoneNumberFld(
                 $(input, form).val(phoneNumber);
             }
 
-            var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+            var paddingLeftValue = parseInt($(input, form).css("padding-left"));
             if (paddingLeftValue > 94) {
-                var codeLength = $('.iti__selected-dial-code').text().length;
+                var codeLength = $(".iti__selected-dial-code").text().length;
                 var paddingVal = 74;
                 if (codeLength > 3) {
                     paddingVal = 94;
                 } else if (codeLength > 2) {
                     paddingVal = 87;
                 }
-                $(input, form).css('padding-left', paddingVal);
+                $(input, form).css("padding-left", paddingVal);
             }
 
-            var paddingRightValue = parseInt($(input, form).css('padding-right'));
+            var paddingRightValue = parseInt(
+                $(input, form).css("padding-right")
+            );
             if (paddingRightValue > 94) {
-                var codeLength = $('.iti__selected-dial-code').text().length;
+                var codeLength = $(".iti__selected-dial-code").text().length;
                 var paddingVal = 72;
                 if (codeLength > 3) {
                     paddingVal = 94;
                 } else if (codeLength > 2) {
                     paddingVal = 87;
                 }
-                $(input, form).css('padding-right', paddingVal);
+                $(input, form).css("padding-right", paddingVal);
             }
 
             input.addEventListener("countrychange", function () {
@@ -1854,8 +1865,8 @@ function stylePhoneNumberFld(
                         ) {
                             fcom.displaySuccessMessage(
                                 $(input, form).attr("name") +
-                                " " +
-                                langLbl.dialCodeFieldNotFound,
+                                    " " +
+                                    langLbl.dialCodeFieldNotFound,
                                 "alert-danger"
                             );
                             return;
@@ -2089,14 +2100,14 @@ var imagesPreview = function (input, placeToInsertImagePreview) {
                 $(
                     $.parseHTML(
                         '<img class="imgToUpload--js" title="' +
-                        selectedFile.name +
-                        '">'
+                            selectedFile.name +
+                            '">'
                     )
                 )
                     .attr("src", event.target.result)
                     .appendTo(
                         placeToInsertImagePreview +
-                        " ul li:last-child .uploaded-file__thumb"
+                            " ul li:last-child .uploaded-file__thumb"
                     );
             };
             reader.readAsDataURL(input.files[i]);
@@ -2265,26 +2276,26 @@ $(document).ready(function () {
 $(document).ajaxComplete(function () {
     bindMaxLengthValidator();
 });
-$(document).on('click', '.productTypeJS', function (e) {
+$(document).on("click", ".productTypeJS", function (e) {
     e.preventDefault();
     e.stopPropagation(); // make sure Bootstrap doesn’t swallow the click
 
     var selectedText = $(this).text().trim();
-    var selectedValue = $(this).data('value');
-    var $dropdown = $(this).closest('.productTypeDropdown');
+    var selectedValue = $(this).data("value");
+    var $dropdown = $(this).closest(".productTypeDropdown");
 
     // update active state
-    $dropdown.find('.productTypeJS').removeClass('active');
-    $(this).addClass('active');
+    $dropdown.find(".productTypeJS").removeClass("active");
+    $(this).addClass("active");
 
     // update the dropdown button text
-    $dropdown.find('.productvalueJs').text(selectedText);
+    $dropdown.find(".productvalueJs").text(selectedText);
 
     // update the ONE hidden field
-    $('#selectedProductType').val(selectedValue);
+    $("#selectedProductType").val(selectedValue);
 
     // close the dropdown manually
-    $dropdown.find('.dropdown-toggle').dropdown('hide');
+    $dropdown.find(".dropdown-toggle").dropdown("hide");
 });
 
 getProductSlots = function (code) {
@@ -2293,10 +2304,11 @@ getProductSlots = function (code) {
     }
     fcom.displayProcessing();
     fcom.ajax(
-        fcom.makeUrl("Products", "getProductSlots", [code]), '',
+        fcom.makeUrl("Products", "getProductSlots", [code]),
+        "",
         function (rsp) {
             $.ykmsg.close();
-            $.ykmodal(rsp, true, "model-lg", "", "", false);
+            $.ykmodal(rsp, true, "modal-lg", "", "", false);
         }
     );
 };
