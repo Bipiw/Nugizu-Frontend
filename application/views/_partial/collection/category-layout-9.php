@@ -1,8 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($collection['categories']) && count($collection['categories'])) {
     $recordCount = count($collection['categories']);
-    ?>
-    <section class="section" data-collection="collection-categories">
+?>
+    <section class="section" data-collection="collection-categories" style="background-color:<?php echo $collection['collection_background_color'] ?>; color: <?php echo $collection['collection_heading_color'] ?>;">
         <div class="container">
             <div class="section-body">
                 <div class="catalog-carousal">
@@ -10,7 +10,7 @@
                     foreach ($collection['categories'] as $category) {
                         $rootParentId = FatUtility::int(current(explode('_', $category['prodcat_code'])));
                         $rootParentId = (1 > $rootParentId) ? $category['prodcat_id'] : $rootParentId;
-                        ?>
+                    ?>
                         <div class="catalog-carousal-item">
                             <?php
                             $image = AttachedFile::getAttachment(AttachedFile::FILETYPE_CATEGORY_THUMB, $category['prodcat_id']);
@@ -57,23 +57,23 @@
                 prevArrow: '<button class="slick-arrow slick-prev"><span></span> </button>',
                 nextArrow: '<button class="slick-arrow slick-next"><span></span> </button>',
                 responsive: [{
-                    breakpoint: 1180,
-                    settings: {
-                        slidesToShow: 8,
+                        breakpoint: 1180,
+                        settings: {
+                            slidesToShow: 8,
+                        }
+                    },
+                    {
+                        breakpoint: 769,
+                        settings: {
+                            slidesToShow: 5,
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 4,
+                        }
                     }
-                },
-                {
-                    breakpoint: 769,
-                    settings: {
-                        slidesToShow: 5,
-                    }
-                },
-                {
-                    breakpoint: 480,
-                    settings: {
-                        slidesToShow: 4,
-                    }
-                }
                 ]
             })
         </script>

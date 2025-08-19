@@ -4,11 +4,13 @@ $bCount = 1;
 ?>
 <section class="section" data-section="banner" style="background-color:<?php echo $collection['collection_background_color'] ?>; color: <?php echo $collection['collection_heading_color'] ?>;">
     <div class="container">
-        <header class="section-head section-head-center">
-            <div class="section-heading">
-                <h2><?php echo $collection['collection_name'] ?></h2>
-            </div>
-        </header>
+        <?php if (1 == $collection['collection_show_heading']) { ?>
+            <header class="section-head section-head-center">
+                <div class="section-heading">
+                    <h2><?php echo $collection['collection_name'] ?></h2>
+                </div>
+            </header>
+        <?php } ?>
         <div class="poster-layout-4">
             <?php foreach ($bannerLayout1['banners'] as $val) {
                 $desktopUrl = $desktopWebpUrl = '';

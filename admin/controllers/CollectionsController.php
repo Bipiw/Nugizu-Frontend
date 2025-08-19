@@ -365,6 +365,10 @@ class CollectionsController extends ListingBaseController
             $themeColor = FatApp::getConfig('CONF_THEME_COLOR', FatUtility::VAR_STRING, "#FF3A59");
             $frm->addRequiredField(Labels::getLabel('FRM_BACKGROUND_COLOR', $this->siteLangId), 'collection_background_color', $themeColor, ['class' => 'jscolor']);
         }
+        
+        if (in_array($layoutType, Collections::COLLECTIONS_WITH_HEADING_OPTION)) {
+            $frm->addCheckBox(Labels::getLabel("FRM_SHOW_HEADING", $this->siteLangId), 'collection_show_heading', 1, array(), true, 0);
+        }
 
         if (in_array($layoutType, Collections::COLLECTIONS_FOR_DISPLAY_COUNT)) {
             $range = Collections::displayRecordsCount($layoutType);
