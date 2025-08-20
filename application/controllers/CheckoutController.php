@@ -1119,10 +1119,6 @@ class CheckoutController extends MyAppController
         if ($billingAddressId) {
             $address = new Address($billingAddressId, $this->siteLangId);
             $billingAddressArr = $address->getData(Address::TYPE_USER, $userId);
-            if (!$billingAddressArr) {
-                $message = Labels::getLabel('ERR_PLEASE_ADD_ADDRESS', $this->siteLangId);
-                LibHelper::exitWithError($message, true);
-            }
         }
 
         $orderData['order_id'] = $order_id;
