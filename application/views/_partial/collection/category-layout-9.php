@@ -2,7 +2,7 @@
 <?php if (isset($collection['categories']) && count($collection['categories'])) {
     $recordCount = count($collection['categories']);
 ?>
-    <section class="section" data-collection="collection-categories" style="background-color:<?php echo $collection['collection_background_color'] ?>; color: <?php echo $collection['collection_heading_color'] ?>;">
+    <section class="section" data-collection="collection-categories">
         <div class="container">
             <div class="section-body">
                 <div class="catalog-carousal">

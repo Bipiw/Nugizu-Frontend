@@ -153,15 +153,12 @@ class Collections extends MyAppModel
     public const COLLECTIONS_WITH_COLOR_PICKER = [
         self::TYPE_BANNER_LAYOUT7,
         self::TYPE_BANNER_LAYOUT8,
-        self::TYPE_BANNER_LAYOUT9,
-        self::TYPE_BRAND_LAYOUT2,
-        self::TYPE_CATEGORY_LAYOUT9
+        self::TYPE_BANNER_LAYOUT9
     ];
     public const COLLECTIONS_WITH_HEADING_OPTION = [
         self::TYPE_BANNER_LAYOUT7,
         self::TYPE_BANNER_LAYOUT8,
-        self::TYPE_BANNER_LAYOUT9,
-        self::TYPE_BRAND_LAYOUT2
+        self::TYPE_BANNER_LAYOUT9
     ];
 
     public const COLLECTIONS_FOR_WEB_ONLY = [

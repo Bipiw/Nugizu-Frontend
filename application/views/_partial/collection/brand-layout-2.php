@@ -1,11 +1,9 @@
 <?php if (isset($collection['brands']) && count($collection['brands']) > 0) { ?>
-    <section class="section" data-section="section" style="background-color:<?php echo $collection['collection_background_color'] ?>; color: <?php echo $collection['collection_heading_color'] ?>;">
+    <section class="section" data-section="section">
         <div class="container">
-            <?php if (1 == $collection['collection_show_heading']) { ?>
-                <header class="section-head section-head-center">
-                    <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
-                </header>
-            <?php } ?>
+            <header class="section-head section-head-center">
+                <?php echo ($collection['collection_name'] != '') ? ' <div class="section-heading"><h2>' . $collection['collection_name'] . '</h2></div>' : ''; ?>
+            </header>
             <div class="section-body">
                 <div class="brand-layout-2">
                     <?php $i = 0;
