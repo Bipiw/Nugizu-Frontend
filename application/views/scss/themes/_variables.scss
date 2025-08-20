@@ -130,7 +130,8 @@ $kart: 6px;
 $space: 24px;
 $gap: 1.5rem;
 $gap-sm: 1rem;
-$section-space: calc(1rem + 1.5vw);
+//$section-space: calc(1rem + 1vw);
+$section-space: 1rem;
 //messages
 $success-color: #1dc9b7;
 $warning-color: #ffb822;
@@ -469,7 +470,6 @@ $avatar-ratio: 1/1;
 
   img {
     transition: all .4s;
-
   }
 
   &:hover {

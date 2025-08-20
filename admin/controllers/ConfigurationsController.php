@@ -865,8 +865,11 @@ class ConfigurationsController extends ListingBaseController
                     HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_RETURN_SHIPPING_CHARGES_TO_CUSTOMER", $langId));
                 }
 
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_SHIPPED_BY_ADMIN_ONLY", $langId), 'CONF_SHIPPED_BY_ADMIN_ONLY', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_SHIPPING_CHARGES_MANGED_BY_ADMIN_ONLY", $langId));
+                $shipByAdmin = $frm->addCheckBox(Labels::getLabel("FRM_SHIPPED_BY_ADMIN_ONLY", $langId), 'CONF_SHIPPED_BY_ADMIN_ONLY', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($shipByAdmin, Labels::getLabel("FRM_ON_ENABLING_SHIPPING_CHARGES_MANGED_BY_ADMIN_ONLY", $langId));
+
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_ALLOW_SELLER_TO_GENERATE_LABEL", $langId), 'CONF_CAN_SELLER_GENERATE_LABEL', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_IF_SHIPPING_IS_MANAGED_BY_ADMIN_SELLER_WILL_BE_ABLE_TO_GENERATE_LABEL", $langId));
 
                 $fld = $frm->addHtml('', 'cprocess', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_ORDER_STATUSES', $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];

@@ -26,6 +26,14 @@ if (null != $fld) {
         $fld->setFieldTagAttribute('disabled', 'disabled');
     }
 }
+$fld = $frm->getField('collection_show_heading');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+    if (!in_array($collection_layout_type, Collections::COLLECTIONS_WITH_HEADING_OPTION)) {
+        $fld->setFieldTagAttribute('disabled', 'disabled');
+    }
+}
 
 $fld = $frm->getField('collection_full_width');
 if (null != $fld) {
@@ -35,6 +43,14 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('auto_update_other_langs_data');
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
+$fld = $frm->getField('collection_heading_color');
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
+$fld = $frm->getField('collection_background_color');
 if (null != $fld) {
     $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 }

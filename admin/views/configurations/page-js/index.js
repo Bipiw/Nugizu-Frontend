@@ -407,6 +407,22 @@ $(document).on('change', 'input[name="CONF_GLOBAL_RFQ_MODULE"]', function () {
     }
 });
 
+$(document).on('change', 'input[name="CONF_CAN_SELLER_GENERATE_LABEL"]', function () {
+    if (this.checked) {
+        if (!$('input[name="CONF_SHIPPED_BY_ADMIN_ONLY"]').is(":checked")) {
+            $(this).prop('checked', false);
+            alert(langLbl.enableShipbyAdmin);
+            return false;
+        }
+    }
+});
+
+$(document).on('change', 'input[name="CONF_SHIPPED_BY_ADMIN_ONLY"]', function () {
+    if (false == this.checked) {
+        $('input[name="CONF_CAN_SELLER_GENERATE_LABEL"]').prop('checked', false);
+    }
+});
+
 $(document).on('change', 'input[name="CONF_RFQ_MODULE"]', function () {
     if (false == this.checked) {
         if ($('input[name="CONF_HIDE_PRICES"]').is(":checked")) {

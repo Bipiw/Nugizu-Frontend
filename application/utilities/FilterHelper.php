@@ -292,9 +292,9 @@ class FilterHelper extends FatUtility
 
     public static function getOptions($langId, $categoryId, $prodSrchObj)
     {
-        if (false == ProductCategory::isLastChildCategory($categoryId) && !FatApp::getConfig('CONF_DISPLAY_OPTION_FILTER', FatUtility::VAR_INT, 0)) {
-            return [];
-        }
+        // if (false == ProductCategory::isLastChildCategory($categoryId) && !FatApp::getConfig('CONF_DISPLAY_OPTION_FILTER', FatUtility::VAR_INT, 0)) {
+        //     return [];
+        // }
 
         $options =  CacheHelper::get('options' . $categoryId . '-' . $langId, CONF_FILTER_CACHE_TIME, '.txt');
         if (!$options) {

@@ -15,6 +15,8 @@ class ShipRocketSettingsController extends ShippingServicesSettingsController
             $fld->requirement->setRequired(true);
         }
 
+        $fld = $frm->addCheckBox(Labels::getLabel("FRM_ALWAYS_USE_SHOP_ADDRESS", $langId), 'use_shop_address', 1, array(), true, 0);
+        HtmlHelper::configureSwitchForCheckbox($fld);
         return $frm;
     }
 }

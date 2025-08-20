@@ -84,7 +84,7 @@ class CollectionsController extends ListingBaseController
         $typeLayouts = Collections::getTypeSpecificLayouts($this->siteLangId);
         $this->set('typeLayouts', $typeLayouts);
         $this->set('includeEditor', true);
-        $this->_template->addJs(['js/cropper.js', 'js/cropper-main.js', 'js/select2.js', 'collections/page-js/index.js']);
+        $this->_template->addJs(['js/cropper.js','js/jscolor.js', 'js/cropper-main.js', 'js/select2.js', 'collections/page-js/index.js']);
         $this->_template->addCss(['css/cropper.css', 'css/select2.min.css']);
 
         $this->_template->render(true, true, '_partial/listing/index.php');
@@ -280,7 +280,7 @@ class CollectionsController extends ListingBaseController
             $displayItemsCount = !empty($range) ? min($range) : 1;
         }
 
-        if ($post['collection_type'] == Collections::COLLECTION_TYPE_BANNER && $post['collection_layout_type'] != Collections::TYPE_BANNER_LAYOUT2) {
+        if ($post['collection_type'] == Collections::COLLECTION_TYPE_BANNER && $post['collection_layout_type'] != Collections::TYPE_BANNER_LAYOUT2 && $post['collection_layout_type'] != Collections::TYPE_BANNER_LAYOUT6) {
             $displayItemsCount = Collections::getBannersCount()[$post['collection_layout_type']];
         }
 
@@ -358,6 +358,18 @@ class CollectionsController extends ListingBaseController
             $frm->addTextBox(Labels::getLabel('FRM_PROMOTION_COST', $this->siteLangId), 'blocation_promotion_cost');
         }
 
+        if (in_array($layoutType, Collections::COLLECTIONS_WITH_COLOR_PICKER)) {
+            $themeColorInverse = FatApp::getConfig('CONF_THEME_COLOR_INVERSE', FatUtility::VAR_STRING, "#FFF");
+            $frm->addRequiredField(Labels::getLabel('FRM_TEXT_COLOR', $this->siteLangId), 'collection_heading_color', $themeColorInverse, ['class' => 'jscolor']);
+
+            $themeColor = FatApp::getConfig('CONF_THEME_COLOR', FatUtility::VAR_STRING, "#FF3A59");
+            $frm->addRequiredField(Labels::getLabel('FRM_BACKGROUND_COLOR', $this->siteLangId), 'collection_background_color', $themeColor, ['class' => 'jscolor']);
+        }
+        
+        if (in_array($layoutType, Collections::COLLECTIONS_WITH_HEADING_OPTION)) {
+            $frm->addCheckBox(Labels::getLabel("FRM_SHOW_HEADING", $this->siteLangId), 'collection_show_heading', 1, array(), true, 0);
+        }
+
         if (in_array($layoutType, Collections::COLLECTIONS_FOR_DISPLAY_COUNT)) {
             $range = Collections::displayRecordsCount($layoutType);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_DISPLAY_ITEMS_COUNT', $this->siteLangId), 'collection_primary_records', array_combine($range, $range));
@@ -432,8 +444,8 @@ class CollectionsController extends ListingBaseController
         $langId = FatUtility::int($langId);
         $langId = 1 > $langId ? $this->siteLangId : $langId;
 
-        if($recordId > 0 && $type == 0){
-            $type = Collections::getAttributesById($recordId,'collection_type');
+        if ($recordId > 0 && $type == 0) {
+            $type = Collections::getAttributesById($recordId, 'collection_type');
         }
 
         $frm = new Form('frmCollectionLang');
@@ -701,9 +713,9 @@ class CollectionsController extends ListingBaseController
         $frm->addHiddenField('', 'min_width');
         $frm->addHiddenField('', 'min_height');
 
-        
+
         $data = Collections::getAttributesById($recordId, ['collection_type', 'collection_layout_type']);
-        if(in_array($data['collection_layout_type'], Collections::COLLECTION_WITH_MEDIA)) {
+        if (in_array($data['collection_layout_type'], Collections::COLLECTION_WITH_MEDIA)) {
             $screenArr = applicationConstants::getDisplaysArr($this->siteLangId);
             $frm->addSelectBox(Labels::getLabel("FRM_DEVICE", $this->siteLangId), 'collection_screen', $screenArr, '', array(), '');
         } else {
