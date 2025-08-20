@@ -455,10 +455,12 @@ $("document").ready(function () {
             fcom.makeUrl("Checkout", "PaymentSummary"),
             data,
             function (res) {
+                console.log(res);
                 if (1 > res.status) {
-                    loadShippingSummaryDiv();
-                    loadFinancialSummary();
+                    // loadShippingSummaryDiv();
+                    // loadFinancialSummary();
                     fcom.displayErrorMessage(res.msg);
+                    fcom.removeLoader();
                     return;
                 }
 

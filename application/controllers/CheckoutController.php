@@ -1039,7 +1039,6 @@ class CheckoutController extends MyAppController
         }
         if ($cartHasServiceProduct) {
             $criteria['isProductServiceSlotsSet'] = true;
-            $criteria['hasBillingAddress'] = true;
         }
 
         if (!$this->isEligibleForNextStep($criteria)) {
