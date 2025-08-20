@@ -590,7 +590,7 @@ class SellerController extends SellerBaseController
             }
         }
 
-        /* [ if shipping not handled by seller then seller can not update status to ship and delived */
+        /* [ if shipping not handled by seller then seller can not update status to ship and delived 
         if (!CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']) && 0 == FatApp::getConfig('CONF_CAN_SELLER_GENERATE_LABEL', FatUtility::VAR_INT, 0) && $orderDetail['op_product_type'] != Product::PRODUCT_TYPE_SERVICE) {
             $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
             if ($pickupOrder) {
@@ -612,7 +612,7 @@ class SellerController extends SellerBaseController
         );
         $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
         $frm->fill($data);
-        $this->set('frm', $frm);
+        $this->set('frm', $frm);*/
 
         $digitalDownloads = array();
         $digitalDownloadLinks = array();
