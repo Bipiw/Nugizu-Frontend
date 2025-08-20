@@ -55,7 +55,7 @@ $defaultAddress = 0;
 
 var controllerName = '<?php echo LibHelper::getControllerName(); ?>';
     $(function () {
-        <?php if (empty($addresses) || count($addresses) == 0 || !isset($addresses['addr_name'])) { ?>
+        <?php if (empty($addresses) || count($addresses) == 0) { ?>
             showAddressFormDiv();
             loadFinancialSummary();
         <?php } else { ?>
