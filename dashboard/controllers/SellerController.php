@@ -612,7 +612,7 @@ class SellerController extends SellerBaseController
         );
         $frm = $this->getOrderCommentsForm($orderDetail, $processingStatuses);
         $frm->fill($data);
-        $this->set('frm', $frm); */
+        $this->set('frm', $frm);
 
         $digitalDownloads = array();
         $digitalDownloadLinks = array();
