@@ -259,7 +259,7 @@ class CheckoutController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl('checkout', 'index'));
         }
 
-        $criteria = array('hasProducts' => true, 'hasStock' => true,'isProductServiceSlotsSet' => true);
+        $criteria = array('hasProducts' => true, 'hasStock' => true, 'isProductServiceSlotsSet' => true);
         if (!$this->isEligibleForNextStep($criteria)) {
             FatApp::redirectUser(UrlHelper::generateUrl('cart'));
         }
@@ -1119,6 +1119,10 @@ class CheckoutController extends MyAppController
         if ($billingAddressId) {
             $address = new Address($billingAddressId, $this->siteLangId);
             $billingAddressArr = $address->getData(Address::TYPE_USER, $userId);
+            if (!$billingAddressArr) {
+                $message = Labels::getLabel('ERR_PLEASE_ADD_ADDRESS', $this->siteLangId);
+                LibHelper::exitWithError($message, true);
+            }
         }
 
         $orderData['order_id'] = $order_id;
