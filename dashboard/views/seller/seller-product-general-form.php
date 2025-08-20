@@ -253,7 +253,6 @@ if (null !== $fld) {
                     </div>
                 </div>
             </div>
-        </div>
         <div class="row">
             <div class="col-md-<?php echo $col; ?> use-shop-policy <?php echo $hidden; ?>">
                 <div class="field-set">
