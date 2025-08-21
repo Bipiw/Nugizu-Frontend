@@ -1,5 +1,7 @@
 <?php
 
+use SebastianBergmann\Type\NullType;
+
 class CheckoutController extends MyAppController
 {
     private $cartObj;
@@ -2719,6 +2721,17 @@ class CheckoutController extends MyAppController
         $code = FatApp::getPostedData('code', FatUtility::VAR_INT, '');
         $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
         $date = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+
+        if (MOBILE_APP_API_CALL) {
+            $slotIds =  json_decode(FatApp::getPostedData('slotId', Null, []));
+            if (1 > $code || empty($slotId)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            }
+            if (!$this->cartObj->setServiceSlots($code, $slotIds)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            }
+            $this->_template->render();
+        }
 
         if (1 > $code || empty($slotId) || empty($date)) {
             $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
