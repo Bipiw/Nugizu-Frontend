@@ -836,7 +836,7 @@ class CartController extends MyAppController
 
         $this->set('msg', Labels::getLabel("MSG_RECORD_REMOVED_SUCCESSFULLY", $this->siteLangId));
 
-        /* if (true === MOBILE_APP_API_CALL) {
+        if (true === MOBILE_APP_API_CALL) {
             $fulfilmentType = FatApp::getPostedData('fulfilmentType', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP);
             $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id'], Cart::PAGE_TYPE_CART);
             $cart->setFulfilmentType($fulfilmentType);
@@ -846,7 +846,7 @@ class CartController extends MyAppController
             $this->set('products', $productsArr);
             $this->set('cartSummary', $cartSummary);
             $this->_template->render();
-        } */
+        }
 
         $this->_template->render(false, false, 'json-success.php');
     }

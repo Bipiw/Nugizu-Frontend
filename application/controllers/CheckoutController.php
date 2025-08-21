@@ -911,6 +911,13 @@ class CheckoutController extends MyAppController
         } else {
             $selected_shipping_address_id = $this->cartObj->getCartShippingAddress();
         }
+        if ($hasServiceProduct) {
+            foreach ($cartProducts as $product) {
+                if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                    $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                }
+            }
+        }
 
         $address = new Address($selected_shipping_address_id, $this->siteLangId);
         $addresses = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
@@ -2719,7 +2726,12 @@ class CheckoutController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
         $slotIds = $slotId . "|" . $date;
-        $this->cartObj->setServiceSlot($code, $slotIds);
+        if (!$this->cartObj->setServiceSlot($code, $slotIds)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $this->_template->render(false, false, 'json-success.php');
     }
 
 
