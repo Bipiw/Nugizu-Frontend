@@ -41,6 +41,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         if (!empty($selectedRates)) {
                             $data['rates']['data'][] = (object)$selectedRates;
                         }
+                        if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        }
 
                         $data['products'][] = $product;
                     }

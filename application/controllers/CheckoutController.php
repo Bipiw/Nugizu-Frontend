@@ -913,13 +913,6 @@ class CheckoutController extends MyAppController
         } else {
             $selected_shipping_address_id = $this->cartObj->getCartShippingAddress();
         }
-        if ($hasServiceProduct) {
-            foreach ($cartProducts as $product) {
-                if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
-                    $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
-                }
-            }
-        }
 
         $address = new Address($selected_shipping_address_id, $this->siteLangId);
         $addresses = $address->getData(Address::TYPE_USER, UserAuthentication::getLoggedUserId());
