@@ -2666,12 +2666,21 @@ class CommonHelper extends FatUtility
      * setSlotsForMobile
      *
      * @param  mixed $slots
+     * @param  mixed $isOrder
      * @return array
      */
-    public static function setSlotsForMobile($slots): array
+    public static function setSlotsForMobile($slots, $isOrder = false): array
     {
-        $transformed = array_values(array_reduce($slots, function ($carry, $slot) {
-            $date = $slot['date'];
+        if ($isOrder) {
+            $data = json_decode($slots, true);
+            if (!isset($data['booked_slots']) || !is_array($data['booked_slots'])) {
+                return [];
+            }
+            $slots = $data['booked_slots'];
+        }
+
+        $transformed = array_values(array_reduce($slots, function ($carry, $slot) use ($isOrder) {
+            $date = $isOrder ? $slot['opbs_date'] : $slot['date'];
             if (!isset($carry[$date])) {
                 $carry[$date] = ['key' => $date, 'value' => []];
             }
