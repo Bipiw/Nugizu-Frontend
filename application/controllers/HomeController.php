@@ -868,9 +868,9 @@ class HomeController extends MyAppController
 
                     if (true === MOBILE_APP_API_CALL && array_key_exists('banners', $banners) && !empty($banners['banners'])) {
                         $screen = CommonHelper::getAppScreenType();
-                        if (Collections::TYPE_BANNER_LAYOUT2 == $collection['collection_layout_type']) {
+                        /* if (Collections::TYPE_BANNER_LAYOUT2 == $collection['collection_layout_type']) {
                             $screen = 0;
-                        }
+                        } */
 
                         foreach ($banners['banners'] as &$banner) {
                             $uploadedTime = AttachedFile::setTimeParam($banner['banner_updated_on']);
@@ -1856,7 +1856,7 @@ class HomeController extends MyAppController
         $data['siteLangId'] = $this->siteLangId;
         $data['newsletterEnabled'] = FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 1);
 
-        $data['app_session_id'] = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();        
+        $data['app_session_id'] = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();
         $data['CONF_RFQ_MODULE_TYPE'] = FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0);
         $data['CONF_GLOBAL_RFQ_MODULE'] = FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0);
         $data['CONF_RFQ_MODULE'] = FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0);
