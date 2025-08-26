@@ -38,6 +38,9 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
     var reservedDates = <?php echo json_encode($reservedDates); ?>;
     var dateType = <?php echo json_encode($dateType); ?>;
     var calendarSelectedDate = '';
+    <?php if (!empty($timeSlots)) { ?>
+        displayDateSlots();
+    <?php } ?>
 
     function addSlotChip(slotId, date, displayText, selprod_id = 0) {
         var container = $('#selected-slots-Js');
@@ -139,7 +142,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var slotId = '';
         var divId = '#selected-slots-Js';
         if (controllerName === 'Checkout' || controllerName === 'Cart') {
-            divId = divId +'-'+code;
+            divId = divId + '-' + code;
         }
         $(divId + ' .addprodSlotsJS').each(function() {
             chipDate = String($(this).data('date'));
