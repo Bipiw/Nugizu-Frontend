@@ -202,17 +202,19 @@
 }
 
 .btn-float {
-    width: 3rem;
-    height: 3rem;
-    display: block;
+    width: auto;
+    //height: 3rem;
+    display: flex;
+    gap: 6px;
     position: fixed;
     bottom: 85px;
-    #{$end-direction}: 10px;
+    #{$start-direction}: 50%;
+    transform: translateX(-50%);
     z-index: $zindex-sticky;
-    border-radius: 50%;
+    border-radius: 40px;
     border: none;
     box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
-    padding: 0;
+    padding: 0 1rem;
     // background: $secondary-color;
     // color: $secondary-color-inverse;
     @include bg-secondary;
