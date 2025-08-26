@@ -41,7 +41,6 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
     function addSlotChip(slotId, date, displayText, selprod_id = 0) {
         var container = $('#selected-slots-Js');
-        console.log(controllerName);
         if (selprod_id > 0 && (controllerName == 'Checkout' || controllerName == 'Cart')) {
             container = $('#selected-slots-Js-' + selprod_id);
         }
@@ -138,9 +137,9 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var slotIds = [];
         var chipDate = '';
         var slotId = '';
-        var divId = '#selected-slots-Js-';
+        var divId = '#selected-slots-Js';
         if (controllerName === 'Checkout' || controllerName === 'Cart') {
-            divId = divId + code;
+            divId = divId +'-'+code;
         }
         $(divId + ' .addprodSlotsJS').each(function() {
             chipDate = String($(this).data('date'));

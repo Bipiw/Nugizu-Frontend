@@ -1,5 +1,7 @@
 <?php
 
+use SebastianBergmann\Type\NullType;
+
 class CheckoutController extends MyAppController
 {
     private $cartObj;
@@ -259,7 +261,7 @@ class CheckoutController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl('checkout', 'index'));
         }
 
-        $criteria = array('hasProducts' => true, 'hasStock' => true,'isProductServiceSlotsSet' => true);
+        $criteria = array('hasProducts' => true, 'hasStock' => true, 'isProductServiceSlotsSet' => true);
         if (!$this->isEligibleForNextStep($criteria)) {
             FatApp::redirectUser(UrlHelper::generateUrl('cart'));
         }
@@ -2713,13 +2715,29 @@ class CheckoutController extends MyAppController
         $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
         $date = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
 
+        if (MOBILE_APP_API_CALL) {
+            $slotIds =  json_decode(FatApp::getPostedData('slotId', Null, []));
+            if (1 > $code || empty($slotId)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            }
+            if (!$this->cartObj->setServiceSlots($code, $slotIds)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            }
+            $this->_template->render();
+        }
+
         if (1 > $code || empty($slotId) || empty($date)) {
             $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
             LibHelper::exitWithError($message, false, true);
             FatApp::redirectUser(UrlHelper::generateUrl());
         }
         $slotIds = $slotId . "|" . $date;
-        $this->cartObj->setServiceSlot($code, $slotIds);
+        if (!$this->cartObj->setServiceSlot($code, $slotIds)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $this->_template->render(false, false, 'json-success.php');
     }
 
 

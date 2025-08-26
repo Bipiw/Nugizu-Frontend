@@ -4,6 +4,7 @@ class PaymentMethodBase extends PluginBase
 {
     public $userData = [];
     public $userMeta;
+    public $systemCurrencyCode;
     public $userInfoColumns = [];
 
     private $commonColumns = [

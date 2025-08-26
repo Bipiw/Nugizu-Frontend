@@ -41,6 +41,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         if (!empty($selectedRates)) {
                             $data['rates']['data'][] = (object)$selectedRates;
                         }
+                        if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        }
 
                         $data['products'][] = $product;
                     }
@@ -80,6 +83,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                            if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                                $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                            }
                             $selectedRates = isset($selectedShippingProducts[$product['selprod_id']]) ? $selectedShippingProducts[$product['selprod_id']] : [];
                             if (array_key_exists('mshipapi_cost', $selectedRates)) {
                                 $data['rates']['totalShippingCost'] += $selectedRates['mshipapi_cost'];
@@ -138,6 +144,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                        if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        }
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
                         if (is_array($selectedShippingProducts) && isset($selectedShippingProducts[$product['selprod_id']])) {

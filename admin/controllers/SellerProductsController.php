@@ -2657,19 +2657,23 @@ class SellerProductsController extends ListingBaseController
 
     public function serviceSlotsForm($selprodId, $isInventory)
     {
-        $postData = FatApp::getPostedData();
-
-        if (isset($postData['tslot_availability']) && $postData['tslot_availability'] == 2) {
-            $postData['tslot_day'] = range(0, 6);
-            $baseFromTime = $postData['tslot_from_time'][0] ?? [];
-            $baseToTime = $postData['tslot_to_time'][0] ?? [];
-            for ($i = 0; $i < 7; $i++) {
-                $postData['tslot_from_time'][$i] = $baseFromTime;
-                $postData['tslot_to_time'][$i] = $baseToTime;
-            }
+        if ($isInventory) {
+            $postData = $this->getServiceSlotData($selprodId);
         }
-        if (0 == FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 0)) {
-            $postData['tslot_availability'] = TimeSlot::DAY_ALL_DAYS;
+        if (!$isInventory) {
+            $postData = FatApp::getPostedData();
+            if (isset($postData['tslot_availability']) && $postData['tslot_availability'] == 2) {
+                $postData['tslot_day'] = range(0, 6);
+                $baseFromTime = $postData['tslot_from_time'][0] ?? [];
+                $baseToTime = $postData['tslot_to_time'][0] ?? [];
+                for ($i = 0; $i < 7; $i++) {
+                    $postData['tslot_from_time'][$i] = $baseFromTime;
+                    $postData['tslot_to_time'][$i] = $baseToTime;
+                }
+            }
+            if (0 == FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 0)) {
+                $postData['tslot_availability'] = TimeSlot::DAY_ALL_DAYS;
+            }
         }
         $frm = $this->getServiceSlotsForm($selprodId);
         $this->set('slotData', $postData);

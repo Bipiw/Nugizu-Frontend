@@ -511,7 +511,7 @@ class Cart extends FatModel
                 $this->basketProducts[$key]['is_cod_enabled'] = 0;
                 if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $slotsArr = $this->setProductSlots($selprod_id);
-                    if (empty($slotsArr)) {
+                    if (empty($slotsArr) || count($slotsArr) == 0) {
                         unset($this->basketProducts[$key]);
                     } else {
                         $this->basketProducts[$key]['service_slots'] = $slotsArr;
@@ -900,7 +900,7 @@ class Cart extends FatModel
                 if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $slotsArr = $this->setProductSlots($selprod_id);
                     $this->products[$key]['service_slots'] = $slotsArr;
-                    $this->products[$key]['quantity'] = empty($slotsArr) ? 1 : count($slotsArr);
+                    $this->products[$key]['quantity'] = (empty($slotsArr) || count($slotsArr) == 0) ? 1 : count($slotsArr);
                 }
 
                 $this->shipmentItemsCount += ($sellerProductRow['fulfillment_type'] != Shipping::FULFILMENT_PICKUP) ? 1 : 0;

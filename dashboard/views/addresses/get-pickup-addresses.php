@@ -139,7 +139,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
     availableDates = function (date) {
         var day = date.getDay();
-        for (var i = 0; i < script script script script needToSeeDaysOfWeek.length; i++) {
+        for (var i = 0; i < needToSeeDaysOfWeek.length; i++) {
             if (day == needToSeeDaysOfWeek[i]) {
                 return [true];
             }
