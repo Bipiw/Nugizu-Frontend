@@ -27,7 +27,7 @@
                 </div>
             </header>
             <div class="section-body">
-                <div class="js-carousel shop-slider" id="shop-collection-listing" data-slides="3,3,2,2,2"
+                <div class="js-carousel shop-slider" id="shop-collection-listing" data-slides="3,3,2,1,1"
                     data-arrows="true" data-slickdots="false" data-custom="#shop-collection-listing"
                     data-arrowcontainer="shopprod" data-dotscontainer="" data-customarrow="true"
                     dir="<?php echo CommonHelper::getLayoutDirection(); ?>">

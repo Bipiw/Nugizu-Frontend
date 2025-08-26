@@ -934,6 +934,7 @@ $sharing-height: 50px;
 .video-wrapper {
   background: $bg-placeholder;
   @include placeholder;
+  aspect-ratio: 16/9;
   @include responsive-ratio(16, 9);
   position: relative;
 

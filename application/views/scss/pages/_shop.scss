@@ -14,11 +14,16 @@
     text-align: center;
     background: $bg-placeholder;
     @include placeholder;
-    @include responsive-ratio(4, 1);
+    // @include responsive-ratio(4, 1);
+    aspect-ratio: 16/9;
     position: relative;
 
+    @include media-breakpoint-up(lg) {
+        aspect-ratio: 4/1;
+    }
+
     img {
-        @include img-absolute;
+        // @include img-absolute;
         //opacity: 0.2;
     }
 }
