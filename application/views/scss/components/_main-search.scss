@@ -56,20 +56,20 @@ $input-border-focus: #000;
         background-color: transparent;
         border: none;
         border-radius: 0;
-        border-#{$end-direction}: solid 2px #000;
+        border-#{$end-direction}: solid 1px #c4c4c4;
         min-width: 100px;
         padding: 0.5rem 1rem;
         text-align: start;
         //  padding-#{$end-direction}: 1.5rem;
         margin: 0;
-        height: $height;
+        height: 1.5rem;
         line-height: 1.4;
-        font-weight: 600;
+        font-weight: 500;
 
-        &:focus {
+        &:focus,
+        &:hover {
             box-shadow: none;
             transition: 0.3s all ease-in-out;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
             outline: none;
             transition: all 0.2s ease;
         }

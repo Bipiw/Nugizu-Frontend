@@ -52,3 +52,49 @@
         }
     }
 }
+
+.switch-toggle {
+    @include bg-gray;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 0.4rem;
+    border-radius: 40px;
+
+    .btn-check {
+        clip: rect(0, 0, 0, 0);
+        height: 1px;
+        width: 1px;
+        border: 0;
+        overflow: hidden;
+
+        &:checked+label {
+            @include transition;
+            @include bg-white;
+            color: $txt-black;
+            box-shadow: $shadow4;
+            // font-weight: 600;
+        }
+    }
+
+    &-label {
+        min-width: 100px;
+        border-radius: 40px;
+        color: $txt-gray;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+        transition: all 0.1s ease-in-out;
+        @include transition;
+
+        &:hover {
+            cursor: pointer;
+        }
+
+    }
+}
