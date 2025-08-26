@@ -5,6 +5,7 @@ class PaymentMethodBase extends PluginBase
     public $userData = [];
     public $userMeta;
     public $userInfoColumns = [];
+    public $systemCurrencyCode = '';
 
     private $commonColumns = [
         'user_name',
@@ -37,7 +38,7 @@ class PaymentMethodBase extends PluginBase
         'shop_address_line_2',
         'shop_city',
     ];
-    
+
     /**
      * loadLoggedUserInfo
      *
@@ -72,7 +73,7 @@ class PaymentMethodBase extends PluginBase
         $this->formatUserData((array) FatApp::getDb()->fetch($rs));
         return true;
     }
-    
+
     /**
      * loadSellerInfo
      *
@@ -113,7 +114,7 @@ class PaymentMethodBase extends PluginBase
         $this->formatUserData($data);
         return true;
     }
-    
+
     /**
      * formatUserData
      *
@@ -124,7 +125,7 @@ class PaymentMethodBase extends PluginBase
     {
         if (empty($this->userData) || false === $this->userData) {
             /* Delete all values from an array while keeping thier keys. */
-            $this->userData = array_map(function() {}, array_flip($this->userInfoColumns));
+            $this->userData = array_map(function () {}, array_flip($this->userInfoColumns));
         }
         $this->userData = $data;
     }
@@ -144,7 +145,7 @@ class PaymentMethodBase extends PluginBase
         $this->systemCurrencyCode = strtoupper($currency['currency_code']);
         return true;
     }
-    
+
     /**
      * updateUserMeta
      *
@@ -161,7 +162,7 @@ class PaymentMethodBase extends PluginBase
         }
         return true;
     }
-    
+
     /**
      * getUserMeta
      *
