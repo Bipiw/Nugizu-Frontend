@@ -859,12 +859,13 @@ class CartController extends MyAppController
         if (MOBILE_APP_API_CALL) {
             $slotIds = json_decode(FatApp::getPostedData('slotId', Null, []));
             if (1 > $code || 0 == count($slotIds)) {
-                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST1', $this->siteLangId));
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }
-            $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id'], Cart::PAGE_TYPE_CART);
+            $cart =  new Cart(UserAuthentication::getLoggedUserId(), $this->siteLangId, $this->app_user['temp_user_id']);
             if (!$cart->setServiceSlots($code, $slotIds)) {
-                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST2', $this->siteLangId));
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }
+            $cart->updateUserCart();
             $this->_template->render();
         }
     }
