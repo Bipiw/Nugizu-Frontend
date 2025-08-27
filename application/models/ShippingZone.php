@@ -6,7 +6,7 @@ class ShippingZone extends MyAppModel
 
     const DB_SHIP_LOC_TBL = 'tbl_shipping_locations';
     const DB_SHIP_LOC_TBL_PREFIX = 'shiploc_';
-
+    public $db;
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
