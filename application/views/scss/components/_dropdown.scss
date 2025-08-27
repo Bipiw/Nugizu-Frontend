@@ -149,9 +149,27 @@
   }
 
   &-link {
+    @include button;
+    width: 100%;
+    text-align: start;
     display: block;
     padding: 10px 1rem;
     color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include btn-hover;
+
+    &:hover {
+      text-decoration: none;
+      color: currentColor;
+    }
+
+    .svg {
+      width: 14px;
+      min-width: 14px;
+      height: 14px;
+    }
   }
 }
 

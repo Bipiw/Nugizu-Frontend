@@ -115,6 +115,15 @@ $header-height: 122px;
     }
   }
 
+  //middle-bar
+  .middle-bar {
+    padding: 10px 0;
+
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+
   .logo {
     width: 120px;
     margin: 10px 0;
@@ -204,8 +213,6 @@ $header-height: 122px;
       display: none;
     }
   }
-
-
 
   .btn-cta-outline,
   .btn-rfq {

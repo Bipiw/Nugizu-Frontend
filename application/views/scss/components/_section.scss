@@ -1,10 +1,12 @@
 .section {
-  padding: $section-space 0;
+
+  padding: calc(1rem + 4vw) 0;
 
   @include media-breakpoint-down(sm) {
-    // padding: calc(1rem + 3vw) 0;
-    padding: $section-space 0;
+    padding: calc(1rem + 3vw) 0;
   }
+
+
 
   &-head {
     width: 100%;

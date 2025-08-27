@@ -299,100 +299,61 @@
   }
 }
 
-.pick-section {
-  .pickup-option {
-    grid-gap: 2rem;
-    padding: 0;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+//pickup-modal
+.pickup-modal {
+  display: flex;
+  gap: 1.5rem;
+  flex-direction: column;
 
-    @include media-breakpoint-down(md) {
-      flex-direction: column;
-    }
-
-    &__list {
-      overflow-y: auto;
-      max-height: 300px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-
-      li {
-        .radio {
-          position: relative;
-          background-color: $bg-gray-light;
-          padding: 1rem;
-          display: flex;
-          border-radius: $radius;
-          border: solid 2px $border-color;
-
-          .btn-check {
-            opacity: 0;
-            position: absolute !important;
-          }
-
-          &:hover {
-            @include bg-form;
-            border-color: $bg-form;
-
-            .lb-txt {
-              font-weight: $font-weight-normal;
-            }
-          }
-        }
-
-        &.is-active {
-          .radio {
-            @include bg-form;
-            border-color: $bg-form;
-
-            .lb-txt {
-              font-weight: $font-weight-normal;
-            }
-          }
-        }
-      }
-    }
-
-    .pickup-time {
-      flex: 1;
-    }
-
-    .lb-txt {
-      color: currentColor;
-      line-height: 1.5;
-      font-size: 0.8rem;
-
-    }
+  @include media-breakpoint-up(lg) {
+    flex-direction: row;
   }
 
-  //  .pickup-time
-  .pickup-time {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  .h6 {
+    font-size: 0.85rem;
+  }
 
-    @include media-breakpoint-up(lg) {
-      flex-direction: row;
+  &-address {
+    flex: 1;
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 350px;
+      overflow-y: auto;
+
+      &-item {
+        flex: 1;
+        background-color: transparent;
+        border: $border;
+        border-radius: $radius;
+
+        &.is-active {
+          background-color: lighten($bg-form, 54);
+          border-color: $bg-form;
+        }
+      }
     }
 
-    .calendar {
-      @include media-breakpoint-up(lg) {
-        flex: 0 0 320px;
-        max-width: 320px;
-        flex-shrink: 0;
-      }
-
-      .xdsoft_datetimepicker .xdsoft_datepicker {
-        width: 256px;
-      }
+    &-radio {
+      padding: 1rem;
+      cursor: pointer;
     }
+
+  }
+
+  &-calendar {
+    flex: 1;
+  }
+
+  &-slots {
+    flex: 1;
+    max-width: 190px;
 
     .time-slot {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr;
       flex-wrap: wrap;
       grid-gap: 0.5rem;
 
@@ -443,17 +404,15 @@
     }
   }
 
-  .calendar-pickup {
-    .ui-datepicker {
-      min-width: auto;
-      border: $border !important;
-      border-radius: $common-radius !important;
-      box-shadow: none;
-      font-size: 0.8rem;
+  .ui-datepicker {
+    min-width: auto;
+    border: $border !important;
+    border-radius: $common-radius !important;
+    box-shadow: none;
+    font-size: 0.8rem;
 
-      td .ui-state-default {
-        padding: 5px;
-      }
+    td .ui-state-default {
+      padding: 5px;
     }
   }
 }
@@ -986,17 +945,19 @@
 }
 
 .phone-list {
-  margin-top: 1rem;
+  margin-top: 0.4rem;
   display: flex;
   gap: 2rem;
   flex-flow: row wrap;
 
   &-item {
+    align-items: center;
     display: flex;
-    gap: 7px;
+    gap: 5px;
   }
 
   span {
+    line-height: 1;
     max-width: none;
   }
 }

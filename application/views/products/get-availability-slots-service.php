@@ -2,23 +2,21 @@
 <div class="modal-header">
     <h5 class="modal-title"><?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?></h5>
 </div>
-<div class="modal-body form-edit">
+<div class="modal-body">
     <div class="loaderContainerJs">
-        <div class="pick-section">
-            <div class="pickup-option">
-                <div class="pickup-time">
-                    <div class="calendar">
-                        <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
-                        <div class="js-datepicker calendar-pickup"></div>
-                    </div>
-                    <div class="div">
-                        <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
-                        <ul class="time-slot js-time-slots">
-                            <?php require('get-slots-service.php'); ?>
-                        </ul>
-                    </div>
-                </div>
+        <div class="pickup-modal">
+            <div class="pickup-modal-calendar calendar">
+                <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
+                <div class="js-datepicker calendar-pickup"></div>
             </div>
+            <div class="pickup-modal-slots">
+                <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
+                <ul class="time-slot js-time-slots">
+                    <?php require('get-slots-service.php'); ?>
+                </ul>
+            </div>
+
+
         </div>
     </div>
 </div>
@@ -60,7 +58,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         if (existingChip.length === 0 && (controllerName === 'Checkout' || controllerName === 'Cart')) {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
-            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
+            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function (rsp) {
                 if (controllerName === 'Checkout') {
                     loadFinancialSummary();
                     resetCheckoutDiv();
@@ -123,7 +121,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         dateItem.find('.time-wrap').append(timeTag);
     }
 
-    selectTimeSlot = function(ele, sCode) {
+    selectTimeSlot = function (ele, sCode) {
         var slotId = $(ele).attr('id');
         var date = $('.js-datepicker').val();
         var slot_time = $(ele).next().children('.time').html();
@@ -136,7 +134,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    getSlotIdsByDate = function(selectedDate, code) {
+    getSlotIdsByDate = function (selectedDate, code) {
         var slotIds = [];
         var chipDate = '';
         var slotId = '';
@@ -144,7 +142,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if (controllerName === 'Checkout' || controllerName === 'Cart') {
             divId = divId + '-' + code;
         }
-        $(divId + ' .addprodSlotsJS').each(function() {
+        $(divId + ' .addprodSlotsJS').each(function () {
             chipDate = String($(this).data('date'));
             slotId = $(this).data('slot-id');
 
@@ -156,7 +154,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return slotIds;
     };
 
-    availableDates = function(date) {
+    availableDates = function (date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
         var day = date.getDay().toString();
         const today = new Date();
@@ -177,7 +175,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return [true];
     };
 
-    displayDateSlots = function() {
+    displayDateSlots = function () {
         $('input[name="timeSlot"]').prop("checked", false);
         var selectedDate = $('.js-datepicker').val();
 
@@ -187,7 +185,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if (slotIds.length > 0) {
                 data += '&slotId=' + slotIds.join(',');
             }
-            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
+            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function (rsp) {
                 $(".js-time-slots").html(rsp);
             });
         }
@@ -197,12 +195,12 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         minDate: '<?php echo $activeDate; ?>',
         dateFormat: 'yy-mm-dd',
         beforeShowDay: availableDates,
-        onSelect: function() {
+        onSelect: function () {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this)
                 .datepicker('getDate'));
             displayDateSlots();
         },
-        onChangeMonthYear: function(year, month, inst) {
+        onChangeMonthYear: function (year, month, inst) {
             var selectedDateStr = $('.js-datepicker').val();
             if (!selectedDateStr) return;
             var selectedDate = new Date(selectedDateStr);

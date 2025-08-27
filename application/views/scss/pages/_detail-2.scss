@@ -280,6 +280,7 @@
 .map-responsive {
     background: $bg-placeholder;
     @include placeholder;
+    aspect-ratio: 16/9;
     @include responsive-ratio(16, 9);
     position: relative;
 

@@ -2,22 +2,18 @@
 <div class="modal-header">
     <h5 class="modal-title"><?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?></h5>
 </div>
-<div class="modal-body form-edit">
+<div class="modal-body ">
     <div class="loaderContainerJs">
-        <div class="pick-section">
-            <div class="pickup-option">
-                <div class="pickup-time">
-                    <div class="calendar">
-                        <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
-                        <div class="js-datepicker calendar-pickup"></div>
-                    </div>
-                    <div class="div">
-                        <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
-                        <ul class="time-slot js-time-slots">
-                            <?php require('get-slots.php'); ?>
-                        </ul>
-                    </div>
-                </div>
+        <div class="pickup-modal">
+            <div class="pickup-modal-calendar calendar">
+                <h6 class="h6"> <?php echo Labels::getLabel('LBL_Select_Date', $siteLangId); ?> </h6>
+                <div class="js-datepicker calendar-pickup"></div>
+            </div>
+            <div class="pickup-modal-slots">
+                <h6 class="h6"> <?php echo Labels::getLabel('LBL_Available_Time_Slots', $siteLangId); ?> </h6>
+                <ul class="time-slot js-time-slots">
+                    <?php require('get-slots.php'); ?>
+                </ul>
             </div>
         </div>
     </div>
