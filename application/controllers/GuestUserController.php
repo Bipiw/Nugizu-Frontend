@@ -1997,4 +1997,32 @@ class GuestUserController extends MyAppController
         $this->set('versionDetails', $getAppVersionDetail);
         $this->_template->render();
     }
+
+    public function checkUniqueEmail()
+    {
+        $emailAddress = FatApp::getPostedData('email', FatUtility::VAR_STRING, '');
+        if (empty($emailAddress)) {
+            $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), [], LibHelper::RC_UNAUTHORIZED);
+            LibHelper::dieJsonResponse($resp);
+        }
+
+        $uObj = new User();
+        $data = (array) $uObj->checkUserByEmailOrUserName('', $emailAddress);
+        if (empty($data)) {
+            $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('MSG_NO_RESULT_FOUND', $this->siteLangId), [
+                'found' => 0
+            ], LibHelper::RC_OK);
+            LibHelper::dieJsonResponse($resp);
+        }
+
+        $resp = LibHelper::formatResponse(
+            applicationConstants::SUCCESS,
+            Labels::getLabel('MSG_RESULT_FOUND', $this->siteLangId),
+            [
+                'found' => 1
+            ],
+            LibHelper::RC_OK
+        );
+        LibHelper::dieJsonResponse($resp);
+    }
 }
