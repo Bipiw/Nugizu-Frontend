@@ -362,11 +362,16 @@ class CartController extends MyAppController
         }
         $productsToAdd[$selprod_id] = $quantity;
 
-        $this->addProductToCart($productsToAdd, $selprod_id, $slotIds);
+        $wishlist = false;
+        $rowAction = FatApp::getPostedData('rowAction', FatUtility::VAR_INT, 0); // 1 = Remove From Wishlist / 0 = Add To Wishlist
+        if ($rowAction) {
+            $wishlist = true;
+        }
+
+        $this->addProductToCart($productsToAdd, $selprod_id, $slotIds, is_wishlist: $wishlist);
 
         $db = FatApp::getDb();
         $wishlistId = FatApp::getPostedData('uwlist_id', FatUtility::VAR_INT, 0);
-        $rowAction = FatApp::getPostedData('rowAction', FatUtility::VAR_INT, 0); // 1 = Remove From Wishlist / 0 = Add To Wishlist
         if (0 < $wishlistId) {
             $srch = UserWishList::getSearchObject($loggedUserId);
             $srch->addMultipleFields(array('uwlist_id'));
@@ -395,7 +400,7 @@ class CartController extends MyAppController
             }
         }
 
-        $ufpId  = FatApp::getPostedData('ufp_id', FatUtility::VAR_INT, 0);
+        $ufpId = FatApp::getPostedData('ufp_id', FatUtility::VAR_INT, 0);
         if (0 < $ufpId) {
             if (0 < $rowAction) {
                 if (!$db->deleteRecords(Product::DB_TBL_PRODUCT_FAVORITE, array('smt' => 'ufp_user_id = ? AND ufp_id = ?', 'vals' => array($loggedUserId, $ufpId)))) {
@@ -480,7 +485,7 @@ class CartController extends MyAppController
 
                 $tempHoldStock = Product::tempHoldStockCount($selprod_id);
                 $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
-                $isOutOfMinOrderQty = ((int)($minQty > $availableStock));
+                $isOutOfMinOrderQty = ((int) ($minQty > $availableStock));
                 if (0 < $isOutOfMinOrderQty) {
                     $hasError = true;
                     continue;
@@ -650,7 +655,7 @@ class CartController extends MyAppController
 
             $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
             $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
-            $isOutOfMinOrderQty = ((int)($sellerProductRow['selprod_min_order_qty'] > $availableStock));
+            $isOutOfMinOrderQty = ((int) ($sellerProductRow['selprod_min_order_qty'] > $availableStock));
             if (0 < $isOutOfMinOrderQty) {
                 $productAdd = false;
                 $message = Labels::getLabel('MSG_MIN_ORDER_QUANTITY_OF_{PRODUCT-NAME}_IS_HIGHER_THAN_AVAILABLE_STOCK._CANNOT_BE_ADDED_TO_CART', $this->siteLangId);
@@ -861,7 +866,7 @@ class CartController extends MyAppController
             if (1 > $code || 0 == count($slotIds)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }
-            $cart =  new Cart(UserAuthentication::getLoggedUserId(), $this->siteLangId, $this->app_user['temp_user_id']);
+            $cart = new Cart(UserAuthentication::getLoggedUserId(), $this->siteLangId, $this->app_user['temp_user_id']);
             if (!$cart->setServiceSlots($code, $slotIds)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }

@@ -547,11 +547,12 @@ function submitSiteSearch(frm, page) {
             $(frm).find('input[name="category"]').val();
     }
     if (0 < product_type) {
+        var type_name =  $("#selectedProductType").data("text");
         urlString =
             urlString +
             setQueryParamSeperator(urlString) +
-            "product_type-" +
-            product_type;
+            "type-" +
+            product_type + "-"+type_name;
     }
     url = productSearchUrl + urlString;
     document.location.href = url;
@@ -2292,7 +2293,7 @@ $(document).on("click", ".productTypeJS", function (e) {
     $dropdown.find(".productvalueJs").text(selectedText);
 
     // update the ONE hidden field
-    $("#selectedProductType").val(selectedValue);
+    $("#selectedProductType").val(selectedValue).attr("data-text", selectedText.toLowerCase());
 
     // close the dropdown manually
     $dropdown.find(".dropdown-toggle").dropdown("hide");
