@@ -2723,6 +2723,7 @@ class CheckoutController extends MyAppController
             if (!$this->cartObj->setServiceSlots($code, $slotIds)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }
+            $this->cartObj->updateUserCart();
             $this->_template->render();
         }
 
