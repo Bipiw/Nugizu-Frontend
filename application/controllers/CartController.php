@@ -851,6 +851,24 @@ class CartController extends MyAppController
         $this->_template->render(false, false, 'json-success.php');
     }
 
+    //onlyfor mobile if user is not logged in.
+    public function setServiceSlot()
+    {
+        $code = FatApp::getPostedData('code', FatUtility::VAR_INT, 0);
+
+        if (MOBILE_APP_API_CALL) {
+            $slotIds = json_decode(FatApp::getPostedData('slotId', Null, []));
+            if (1 > $code || 0 == count($slotIds)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST1', $this->siteLangId));
+            }
+            $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id'], Cart::PAGE_TYPE_CART);
+            if (!$cart->setServiceSlots($code, $slotIds)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST2', $this->siteLangId));
+            }
+            $this->_template->render();
+        }
+    }
+
     public function removeGroup()
     {
         $post = FatApp::getPostedData();

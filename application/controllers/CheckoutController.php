@@ -2717,7 +2717,7 @@ class CheckoutController extends MyAppController
 
         if (MOBILE_APP_API_CALL) {
             $slotIds =  json_decode(FatApp::getPostedData('slotId', Null, []));
-            if (1 > $code || empty($slotId)) {
+            if (1 > $code || empty($slotIds)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }
             if (!$this->cartObj->setServiceSlots($code, $slotIds)) {
