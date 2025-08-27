@@ -273,6 +273,9 @@ class BuyerController extends BuyerBaseController
             if ($val['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $childOrderDetail[$op_id]['ops_booked_slots'] = CommonHelper::setSlotsForMobile($val['ops_booked_slots'], true);
             }
+            if ($val['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
+                $childOrderDetail[$op_id]['ops_booked_slots'] = [];
+            }
         }
         // CommonHelper::printArray($childOrderDetail);
 
@@ -784,6 +787,9 @@ class BuyerController extends BuyerBaseController
             $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
             if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $order['ops_booked_slots'] = CommonHelper::setSlotsForMobile($order['ops_booked_slots'], true);
+            }
+            if ($order['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
+                $order['ops_booked_slots'] = [];
             }
         }
         $this->set('orders', $orders);
