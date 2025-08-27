@@ -1,7 +1,7 @@
 <?php
-
 class Settings
 {
+    public $db;
     public function __construct()
     {
         $this->db = FatApp::getDb();
