@@ -364,7 +364,7 @@ class CartController extends MyAppController
 
         $wishlist = false;
         $rowAction = FatApp::getPostedData('rowAction', FatUtility::VAR_INT, 0); // 1 = Remove From Wishlist / 0 = Add To Wishlist
-        if ($rowAction) {
+        if (1 == $rowAction) {
             $wishlist = true;
         }
 
