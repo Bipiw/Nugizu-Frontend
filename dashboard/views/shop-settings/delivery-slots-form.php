@@ -99,7 +99,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                         <ul class="actions">
                                             <?php if ($key != 0) { ?>
                                                 <li>
-                                                    <button class="btn btn-outline-gray removeSlotJs" type="button"
+                                                    <button class="btn btn-outline-gray removeSlotJs removeBtnSlotJs<?php echo $i; ?> " type="button"
                                                         data-day="<?php echo $i; ?>">
                                                         <svg class="svg" width="16" height="16">
                                                             <use
@@ -122,7 +122,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                         </ul>
                                     </td>
                                 </tr>
-                                <?php $row++;
+                            <?php $row++;
                             }
                         } else {
                             $fromFld = $frm->getField('tslot_from_time[' . $i . '][]');
@@ -168,7 +168,7 @@ HtmlHelper::configureSwitchForRadio($fld);
                                     </ul>
                                 </td>
                             </tr>
-                            <?php
+                    <?php
                             $row++;
                         }
                     }
@@ -187,21 +187,31 @@ HtmlHelper::configureSwitchForRadio($fld);
     var DELIVERY_SLOT_TIME_DIFF = '<?php echo TimeSlot::TIME_DIFF + 1; ?>';
     var DAY_SUNDAY = <?php echo TimeSlot::DAY_SUNDAY; ?>;
     var ALL_DAY = <?php echo TimeSlot::DAY_ALL_DAYS; ?>;
-    $(document).on('click', '.removeSlotJs', function () {
+    $(document).on('click', '.removeSlotJs', function() {
         var day = $(this).data('day');
         $(this).closest('.timeSlotJs').remove();
         var lastRow = $(".jsDay-" + day + ':last');
+
         lastRow.find('.addSlotJs' + day).removeAttr('disabled');
+        lastRow.find('.addSlotJs' + day).removeClass('d-none');
         lastRow.find('.removeSlotJs').removeAttr('disabled');
+        lastRow.find('.removeSlotJs').removeClass('d-none');
         lastRow.find('.timepickerStartTimeJs').removeAttr('disabled');
         lastRow.find('.timepickerEndTimeJs').removeAttr('disabled');
+        var prevEndTime = $('.jsDay-' + day).find('.timepickerEndTimeJs').slice(-2, -1).val() || "00:00";
+        lastRow.find('.timepickerStartTimeJs').datetimepicker('destroy').datetimepicker({
+            datepicker: false,
+            format: 'H:i',
+            minTime: prevEndTime,
+            maxTime: '23:00'
+        });
     });
 
-    $(document).on("keypress", ".timepickerStartTimeJs, .timepickerEndTimeJs", function (event) {
+    $(document).on("keypress", ".timepickerStartTimeJs, .timepickerEndTimeJs", function(event) {
         event.preventDefault();
     });
 
-    $(document).on('focus', ".timepickerEndTimeJs", function (event) {
+    $(document).on('focus', ".timepickerEndTimeJs", function(event) {
         let startTime = $(this).closest(".timeSlotJs").find(".timepickerStartTimeJs").val();
         if ('' != startTime) {
             let today = new Date().toISOString().slice(0, 10) + 'T' + startTime;
@@ -212,7 +222,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         }
     });
 
-    $(document).on('change', ".timepickerStartTimeJs", function () {
+    $(document).on('change', ".timepickerStartTimeJs", function() {
         if ('' == $(this).val()) {
             return;
         }
@@ -220,7 +230,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         addMintimeToEndTime(this);
     });
 
-    $(document).on('change', ".timepickerEndTimeJs", function () {
+    $(document).on('change', ".timepickerEndTimeJs", function() {
         if ('' == $(this).val()) {
             return;
         }
@@ -262,11 +272,10 @@ HtmlHelper::configureSwitchForRadio($fld);
 
         let today = new Date().toISOString().slice(0, 10) + 'T' + minTime;
         var maxTime = '23:00';
-        if (hour < 19) {
+        if (hour < 19 || (hour == 19 && minute < 30)) {
             maxTime = addHours(today, (DELIVERY_SLOT_TIME_DIFF - 1));
-        } else if (hour == 19) {
-            if (minute < 30) {
-                maxTime = addHours(today, (DELIVERY_SLOT_TIME_DIFF - 1));
+            if (maxTime.split(':')[0] >= 22) {
+                maxTime = '23:00'; // cap at 23:00 if exceeded
             }
         }
 
@@ -356,19 +365,22 @@ HtmlHelper::configureSwitchForRadio($fld);
 
     function displayFields(day, ele) {
         if ($(ele).prop("checked") == true) {
-            if ('' == $(".startTimeJs-" + day).val()) {
-                $(".startTimeJs-" + day).removeAttr('disabled');
+            $(".startTimeJs-" + day + ":last").removeAttr('disabled');
+            $(".endTimeJs-" + day + ":last").removeAttr('disabled');
+            if ($(".endTimeJs-" + day + ":last").val() != "23:00") {
+                $(".addSlotJs" + day + ":last").removeAttr('disabled');
             }
+            $(".removeBtnSlotJs" + day + ":last").removeAttr('disabled');
+            let startTime = $('.jsDay-' + day).find(".timepickerEndTimeJs").slice(-2, -1).val() || '00:00';
+            $('.jsDay-' + day + ':last .startTimeJs-' + day).datetimepicker({
+                'minTime': startTime,
+            });
         } else {
-            $('.jsDay-' + day + ':not(:first)').remove();
-            $(".startTimeJs-" + day).val('').attr('disabled', 'disabled');
-            $(".endTimeJs-" + day).val('').attr('disabled', 'disabled');
+            $(".startTimeJs-" + day).attr('disabled', 'disabled');
+            $(".endTimeJs-" + day).attr('disabled', 'disabled');
             $(".addSlotJs" + day).attr('disabled', 'disabled');
+            $(".removeBtnSlotJs" + day).attr('disabled', 'disabled');
         }
-        $(".startTimeJs-" + day).datetimepicker({
-            'minTime': '00:00',
-            'maxTime': '23:00',
-        });
     }
 
     function addRow(day) {
@@ -382,7 +394,7 @@ HtmlHelper::configureSwitchForRadio($fld);
         rowHtml += '<td>' + fromTimeHtml + '</td>';
         rowHtml += '<td>' + toTimeHtml + '</td>';
         rowHtml += '<td class="align-right"><ul class="actions">';
-        rowHtml += '<li><button class="btn btn-outline-gray removeSlotJs" type="button" data-day=' + day +
+        rowHtml += '<li><button class="btn btn-outline-gray removeSlotJs removeBtnSlotJs' + day + '" type="button" data-day=' + day +
             '><svg class="svg" width="16" height="16"> <use xlink:href="' + siteConstants.webroot +
             'images/retina/sprite.svg#delete"></use></svg></button></li>';
         rowHtml += '<li><button class="btn btn-outline-gray addSlotJs' + day + '" type="button" disabled onclick="addRow(' +
@@ -397,7 +409,9 @@ HtmlHelper::configureSwitchForRadio($fld);
 
         var prevEle = $(".jsDay-" + day + ':last').prev();
         prevEle.find('.addSlotJs' + day).attr('disabled', 'disabled');
+        prevEle.find('.addSlotJs' + day).addClass('d-none');
         prevEle.find('.removeSlotJs').attr('disabled', 'disabled');
+        prevEle.find('.removeSlotJs').addClass('d-none');
         prevEle.find('.timepickerStartTimeJs').attr('disabled', 'disabled');
         prevEle.find('.timepickerEndTimeJs').attr('disabled', 'disabled');
 
@@ -433,20 +447,44 @@ HtmlHelper::configureSwitchForRadio($fld);
     initiateTimePicker();
     $('.availabilityType-js:checked').trigger('change');
 
-    $('.timeSlotJs').each(function () {
+    $('.timeSlotJs').each(function() {
         var day = $(this).data('day');
-        var allOthers = $('.jsDay-' + day + ':not(:last)');
-        if (1 < $('.jsDay-' + day).length) {
+        var allSlots = $('.jsDay-' + day);
+        var allOthers = allSlots.not(':last');
+
+        if (allSlots.length > 1) {
             allOthers.find('.timepickerStartTimeJs').attr('disabled', 'disabled');
             allOthers.find('.timepickerEndTimeJs').attr('disabled', 'disabled');
             allOthers.find('.removeSlotJs').attr('disabled', 'disabled');
+            allOthers.find('.removeSlotJs').addClass('d-none');
             allOthers.find('.addSlotJs' + day).attr('disabled', 'disabled');
+            allOthers.find('.addSlotJs' + day).addClass('d-none');
         }
-        var lastRow = $(".jsDay-" + day + ':last');
+        var lastRow = allSlots.last();
         var endTime = lastRow.find('.endTimeJs-' + day).val();
-        var splitedStartTime = endTime.split(':');
-        if (23 <= splitedStartTime[0]) {
-            lastRow.find('.addSlotJs' + day).remove();
+        if (allSlots.length > 1) {
+            var prevEndTime = $('.jsDay-' + day).find('.timepickerEndTimeJs').slice(-2, -1).val();
+            if (prevEndTime) {
+                lastRow.find('.timepickerStartTimeJs').datetimepicker('destroy').datetimepicker({
+                    datepicker: false,
+                    format: 'H:i',
+                    minTime: prevEndTime,
+                    maxTime: '23:00'
+                });
+            }
+        } else {
+            lastRow.find('.timepickerStartTimeJs').datetimepicker('destroy').datetimepicker({
+                datepicker: false,
+                format: 'H:i',
+                minTime: '00:00',
+                maxTime: '23:00'
+            });
+        }
+        if (endTime) {
+            var splitedStartTime = endTime.split(':');
+            if (parseInt(splitedStartTime[0], 10) >= 23) {
+                lastRow.find('.addSlotJs' + day).remove();
+            }
         }
     });
 </script>
