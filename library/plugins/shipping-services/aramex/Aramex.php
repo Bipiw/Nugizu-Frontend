@@ -590,7 +590,7 @@ class Aramex extends ShippingServicesBase
                         'dateTime' => $trackingResult['UpdateDateTime'],
                         'location' => $trackingResult['UpdateLocation'],
                         'comments' => $trackingResult['Comments'],
-                        'status' => (strtolower($trkData['UpdateDescription']) == strtolower('Delivered') ? self::TRACKING_STATUS_DELIVERED : self::TRACKING_STATUS_PROCESSING),
+                        'status' => (strtolower($trackingResult['UpdateDescription']) == strtolower('Delivered') ? self::TRACKING_STATUS_DELIVERED : self::TRACKING_STATUS_PROCESSING),
                     ];
                 }
             }
