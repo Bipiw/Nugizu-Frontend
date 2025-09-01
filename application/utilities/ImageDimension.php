@@ -807,7 +807,7 @@ class ImageDimension extends FatUtility
             case Collections::TYPE_BANNER_LAYOUT2:
                 $arr =  [
                     self::VIEW_DESKTOP => [self::WIDTH => 920, self::HEIGHT => 690],
-                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
+                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 480],
                     self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
                     self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
                 ];
@@ -834,6 +834,38 @@ class ImageDimension extends FatUtility
                     self::VIEW_MOBILE => [self::WIDTH => 600, self::HEIGHT => 300],
                     self::VIEW_TABLET => [self::WIDTH => 600, self::HEIGHT => 300],
                     self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 100],
+                ];
+                break;
+            case Collections::TYPE_BANNER_LAYOUT6:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 920, self::HEIGHT => 690],
+                    self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 960],
+                    self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
+                    self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
+                ];
+                break;
+            case Collections::TYPE_BANNER_LAYOUT7:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 300, self::HEIGHT => 510],
+                    self::VIEW_MOBILE => [self::WIDTH => 300, self::HEIGHT => 510],
+                    self::VIEW_TABLET => [self::WIDTH => 300, self::HEIGHT => 510],
+                    self::VIEW_THUMB => [self::WIDTH => 150, self::HEIGHT => 255],
+                ];
+                break;
+            case Collections::TYPE_BANNER_LAYOUT8:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 210, self::HEIGHT => 303],
+                    self::VIEW_MOBILE => [self::WIDTH => 210, self::HEIGHT => 303],
+                    self::VIEW_TABLET => [self::WIDTH => 210, self::HEIGHT => 303],
+                    self::VIEW_THUMB => [self::WIDTH => 70, self::HEIGHT => 101],
+                ];
+                break;
+            case Collections::TYPE_BANNER_LAYOUT9:
+                $arr =  [
+                    self::VIEW_DESKTOP => [self::WIDTH => 384, self::HEIGHT => 576],
+                    self::VIEW_MOBILE => [self::WIDTH => 384, self::HEIGHT => 576],
+                    self::VIEW_TABLET => [self::WIDTH => 384, self::HEIGHT => 576],
+                    self::VIEW_THUMB => [self::WIDTH => 384, self::HEIGHT => 576],
                 ];
                 break;
         }
