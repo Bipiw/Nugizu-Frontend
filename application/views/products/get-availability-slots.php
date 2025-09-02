@@ -40,6 +40,9 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         $(".js-slot-id" + sCode).val(slotId);
         $(".js-slot-date" + sCode).val(date);
         var slot_time = $(ele).next().children('.time').html();
+        var parts = slot_time.split('-');
+        var fromTime = parts[0].trim();
+        var toTime   = parts[1].trim();
 
         if ('' == calendarSelectedDate) {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $('.js-datepicker')
@@ -47,9 +50,27 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         }
         var data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + sCode;
         fcom.ajax(fcom.makeUrl('Checkout', 'setSlot'), data, function (rsp) {
+
+            var selectedDate = $('.js-datepicker').datepicker('getDate'); // Date object
+            var now = new Date();
+            var nowPlus1h = new Date(now.getTime() + 60 * 60 * 1000);
+
+            var [h, m] = fromTime.split(':').map(Number);
+            var fromDate = new Date(selectedDate);
+            fromDate.setHours(h, m, 0, 0);
+
+            //same date && (now+1hr >= fromTime)
+            var sameDay = now.toDateString() === selectedDate.toDateString();
+            var instant = sameDay && (nowPlus1h >= fromDate);
+
+            var displayText = instant
+                ? langLbl.instantDelivery + ' (' + fromTime + ' - ' + toTime + ')'
+                : calendarSelectedDate + ' ' + fromTime + '-' + toTime;
+
             var html =
                 '<svg class="svg" width="14" height="14"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day"></use></svg>' +
-                calendarSelectedDate + ' ' + slot_time;
+                displayText;
+
             $(".deliveryAddressBtnJs" + sCode).text(langLbl.changeDeliverySlot);
             $(".shopSlotJs" + sCode).html(html);
             if (1 > $(".shopSlotJs" + sCode).siblings('.pipe').length) {

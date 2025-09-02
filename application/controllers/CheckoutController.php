@@ -577,8 +577,9 @@ class CheckoutController extends MyAppController
                     $order = new Orders();
                     $orderShippingData = $order->getOrderShippingData($_SESSION['order_id'], $this->siteLangId);
                 }
-                if (empty($preferredDeliverySlots)) {
-                    $shopIdsBySelprod = $this->getShopIdsBySelprod($shippingRates);
+                $shopIdsBySelprod = $this->getShopIdsBySelprod($shippingRates);
+                $allSelprodIds = array_merge(...array_values($shopIdsBySelprod));
+                if (count($allSelprodIds) != count($preferredDeliverySlots)) {
                     $this->setDeliverySlots($shopIdsBySelprod);
                     $preferredDeliverySlots = $this->cartObj->getPreferredDeliverySlots();
                 }

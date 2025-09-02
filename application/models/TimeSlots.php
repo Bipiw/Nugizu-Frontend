@@ -61,6 +61,7 @@ class TimeSlots extends MyAppModel
         $strToTimeDate = strtotime($scheduledDate);
         if (strtotime(date('y-m-d')) == strtotime(date('y-m-d', $strToTimeDate)) && strtotime(date('H:i', strtotime('+ 1 hour'))) >= strtotime(date('H:i', strtotime($fromTimeSlot)))) {
             $str .= Labels::getLabel('LBL_INSTANT_DELIVERY', CommonHelper::getLangId());
+            $str .= "(" .date('H:i', strtotime($fromTimeSlot)) ."-". date('H:i', strtotime($toTimeSlot)).")";
         } else {
             $str .= FatDate::format($scheduledDate);
             $str .= ' ' . date('H:i', strtotime($fromTimeSlot)) . "-" . date('H:i', strtotime($toTimeSlot));

@@ -2809,9 +2809,14 @@ class Cart extends FatModel
         return true;
     }
 
-    public function getPreferredDeliverySlots()
+    public function getPreferredDeliverySlots($selProdId = 0)
     {
-        return isset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']) ? $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] : array();
+        if (0 < $selProdId) {
+            return isset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'][$selProdId]) ? $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'][$selProdId] : array();
+        } else {
+            return isset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']) ? $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] : array();
+        }
+        
     }
 
     public function removePreferredDeliverySlots()

@@ -2691,4 +2691,36 @@ class CommonHelper extends FatUtility
 
         return $transformed;
     }
+
+    public static function getSlotData(array $slots, string $searchKey)
+    {
+        // 1. Direct match
+        if (isset($slots[$searchKey])) {
+            return $slots[$searchKey];
+        }
+
+        // Precompute exploded slot keys once
+        $slotPartsMap = [];
+        foreach ($slots as $key => $value) {
+            $slotPartsMap[$key] = explode('_', $key);
+        }
+
+        // 2. Check if search key exists inside any slot key
+        foreach ($slotPartsMap as $key => $parts) {
+            if (in_array($searchKey, $parts)) {
+                return $slots[$key]; // return first match
+            }
+        }
+
+        // 3. Explode search key and check against slot keys
+        $searchParts = explode('_', $searchKey);
+        foreach ($slotPartsMap as $key => $parts) {
+            if (array_intersect($searchParts, $parts)) {
+                return $slots[$key]; // return first match
+            }
+        }
+
+        // 3. Not found
+        return [];
+    }
 }

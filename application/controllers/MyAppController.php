@@ -186,6 +186,7 @@ class MyAppController extends FatController
                     'favoriteShop' => Labels::getLabel('LBL_FAVORITE_SHOP', $this->siteLangId),
                     'unFavoriteShop' => Labels::getLabel('LBL_UNFAVORITE_SHOP', $this->siteLangId),
                     'deliveryAddressMandatory' => Labels::getLabel('ERR_DELIVERY_ADDRESS_IS_MANDATORY', $this->siteLangId),
+                    'instantDelivery' => Labels::getLabel('LBL_INSTANT_DELIVERY', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);
