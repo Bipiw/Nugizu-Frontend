@@ -272,10 +272,11 @@ HtmlHelper::configureSwitchForRadio($fld);
 
         let today = new Date().toISOString().slice(0, 10) + 'T' + minTime;
         var maxTime = '23:00';
-        if (hour < 19 || (hour == 19 && minute < 30)) {
+        if (hour < 19) {
             maxTime = addHours(today, (DELIVERY_SLOT_TIME_DIFF - 1));
-            if (maxTime.split(':')[0] >= 22) {
-                maxTime = '23:00'; // cap at 23:00 if exceeded
+        } else if (hour == 19) {
+            if (minute < 30) {
+                maxTime = addHours(today, (DELIVERY_SLOT_TIME_DIFF - 1));
             }
         }
 
