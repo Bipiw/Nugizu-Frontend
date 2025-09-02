@@ -770,7 +770,7 @@ if (null !== $fld) {
 
     $(document).on('paste', '.optionFld-js input', function(e) {
         e.preventDefault();
-        var pastedData = e.originalEvent.clipboardData.getData('t ext');
+        var pastedData = e.originalEvent.clipboardData.getData('text');
         var pastedDataArr = pastedData.split('\t');
         if (1 < pastedDataArr.length) {
             var count = 0;

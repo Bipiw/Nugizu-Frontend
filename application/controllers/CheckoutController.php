@@ -280,6 +280,11 @@ class CheckoutController extends MyAppController
         $removeCartType = !isset($_SESSION['offer_checkout']) ? SellerProduct::CART_TYPE_RFQ_ONLY : -1;
         $cart_products = $this->cartObj->getProducts($this->siteLangId, removeCartType: $removeCartType);
 
+        if (0 == count($cart_products)) {
+            Message::addErrorMessage(Labels::getLabel('ERR_YOUR_CART_SEEMS_TO_BE_EMPTY,_PLEASE_SELECT_DIFFERENT_FULFILLMENT_METHOD', $this->siteLangId));
+            FatApp::redirectUser(UrlHelper::generateUrl('cart'));
+        }
+
         if (0 < count($cart_products) && FatApp::getConfig('CONF_ANALYTICS_ADVANCE_ECOMMERCE', FatUtility::VAR_INT, 0)) {
             $et = new EcommerceTracking(Labels::getLabel('MSG_CHECKOUT', $this->siteLangId), UserAuthentication::getLoggedUserId(true));
             $et->addProductAction(EcommerceTracking::PROD_ACTION_TYPE_CHECKOUT);
