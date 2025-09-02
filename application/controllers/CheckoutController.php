@@ -558,7 +558,8 @@ class CheckoutController extends MyAppController
         $template = 'checkout/shipping-summary-inner.php';
         $shippingRates = [];
         $orderShippingData = '';
-        $preferredDeliverySlots = $this->cartObj->getPreferredDeliverySlots();
+        $preferredDeliverySlots = TimeSlot::validateSlots($this->cartObj->getPreferredDeliverySlots());
+        $this->cartObj->setPreferredDeliverySlots($preferredDeliverySlots);
         switch ($fulfillmentType) {
             case Shipping::FULFILMENT_PICKUP:
                 $shippingRates = $this->cartObj->getPickupOptions($cartProducts);
@@ -2750,7 +2751,7 @@ class CheckoutController extends MyAppController
         }
 
         if (empty($shopsproduct)) {
-            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+            LibHelper::exitWithError(Labels::getLabel(key: 'ERR_INVALID_STRING'));
         }
 
         foreach ($shopsproduct as $shopId => $selprods) {
@@ -2760,11 +2761,16 @@ class CheckoutController extends MyAppController
                 $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 60);
             }
 
+            $shopShipByMe = Shop::getAttributesById($shopId, 'shop_ship_by_me');
+            if (!$shopShipByMe || FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+                $shopId = 0;
+            }
+
             $currentDay = date('w', strtotime(date('Y-m-d')));
             $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' min'));
 
             $timeSlotObj = new TimeSlot();
-            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId);
+            $timeSlots = $timeSlotObj->timeSlotsByShopId($shopId, null, false, $shopId == 0);
 
             $slotDays = [];
             $activeDate = '';

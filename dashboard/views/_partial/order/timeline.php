@@ -33,7 +33,7 @@
                         </div>
                         <div class="timeline_data_body">
                             <?php
-                            if (isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
+                            if (isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && $childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
 
                                 $trackingNumbers = !empty($childOrderDetail['opship_tracking_number']) ? explode(",", $childOrderDetail['opship_tracking_number']) : (!empty($childOrderDetail['oshistory_tracking_number']) ? [$childOrderDetail['oshistory_tracking_number']] : []);
 
@@ -101,7 +101,17 @@
                                     <?php } ?>
                                 </p>
                             <?php } ?>
-                            <?php if (!empty($row['oshistory_tracking_url'])) { ?>
+                            <?php if ('S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+                                    $trackUrl = UrlHelper::generateUrl('Seller', 'track', [$childOrderDetail['os_id']]);
+                                } else {
+                                    $trackUrl = UrlHelper::generateUrl('Buyer', 'track', [$childOrderDetail['os_id']]);
+                                }
+                            if (!empty($trackUrl) && isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && $childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY && $childOrderDetail['orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) { ?>
+                                <a href="<?php echo $trackUrl; ?>" target="_blank" class="link-underline">
+                                    <?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK', $siteLangId); ?>
+                                </a>
+                            <?php }
+                            if (!empty($row['oshistory_tracking_url'])) { ?>
                                 <a href="<?php echo $row['oshistory_tracking_url']; ?>" target="_blank" class="link-underline">
                                     <?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK', $siteLangId); ?>
                                 </a>

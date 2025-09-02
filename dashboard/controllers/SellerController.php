@@ -1318,7 +1318,7 @@ class SellerController extends SellerBaseController
         $shippedBySeller = CommonHelper::canAvailShippingChargesBySeller($orderDetail['op_selprod_user_id'], $orderDetail['opshipping_by_seller_user_id']);
 
         $activatedTrackPlugin = (new Plugin())->getDefaultPluginData(Plugin::TYPE_SHIPMENT_TRACKING, ['plugin_id', 'plugin_code']);
-        if ($status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && false === $activatedTrackPlugin && 0 == FatApp::getConfig('CONF_CAN_SELLER_GENERATE_LABEL', FatUtility::VAR_INT, 0)) {
+        if ($status == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && false === $activatedTrackPlugin && 0 == FatApp::getConfig('CONF_CAN_SELLER_GENERATE_LABEL', FatUtility::VAR_INT, 0) && $orderDetail['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
             FatUtility::dieJsonError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId));
         }
 

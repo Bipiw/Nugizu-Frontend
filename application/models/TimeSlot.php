@@ -430,4 +430,34 @@ class TimeSlot extends MyAppModel
         }
         return true;
     }
+
+    public static function validateSlots(array $slots): array
+    {
+        if (empty($slots)) {
+            return [];
+        }
+
+        $now        = new DateTime();
+        $today      = $now->format('Y-m-d');
+
+        foreach ($slots as $key => $slot) {
+            // Normalize from_time
+            $fromTime = DateTime::createFromFormat('Y-m-d H:i:s', $slot['time_slot_date'] . ' ' . $slot['time_slot_from_time'])
+                        ?: DateTime::createFromFormat('Y-m-d H:i', $slot['time_slot_date'] . ' ' . $slot['time_slot_from_time']);
+
+            if (!$fromTime) {
+                // Skip invalid format
+                unset($slots[$key]);
+                continue;
+            }
+
+            // if slot is today and starts before current time, remove it
+            if ($slot['time_slot_date'] === $today && $fromTime < $now) {
+                unset($slots[$key]);
+            }
+        }
+
+        return $slots;
+    }
+
 }

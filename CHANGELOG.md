@@ -413,3 +413,7 @@
     - Bug-095380 - IT shows Quantity count in case of Service product on the listing pages.
     - Bug-095517 - user is unable to remove a physical product from cart
     - Bug-095345 - Cart calaculation are non user friendly.
+    - Bug-095969 - it shows "instant delivery" instead of "shedule time slot".
+    - Bug-095947 - Seller is unable to mark the order as shipped even if the seller is handling the shipping.
+    - Bug-095945 - Issue on the slot selection checkout page.
+    - Bug-095940 - previous days slots are stil appearing.
