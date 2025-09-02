@@ -25,7 +25,7 @@
                 <?php } ?>
             </div>
             <div class="col-lg-12">
-                <div class="mt-4">
+                <div class="m-3">
                     <ul class="list-stats list-stats-double">
                         <li class="list-stats-item">
                             <span class="lable"><?php echo Labels::getLabel('LBL_Category', $siteLangId); ?></span>

@@ -19,7 +19,7 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-12">
-                        <?php if (!empty($description)) { ?>
+                        <?php if (!empty(trim($description['description']))) { ?>
                             <div class="cms">
                                 <h4><?php echo $description['title']; ?></h4>
                                 <p><?php echo !empty($description['description']) ? nl2br($description['description']) : ''; ?>

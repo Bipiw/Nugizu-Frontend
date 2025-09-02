@@ -175,7 +175,7 @@ class PluginsController extends ListingBaseController
                 ];
                 $this->set("otherButtons", $otherButtons);
             }
-        }else if (Plugin::TYPE_SHIPPING_SERVICES == $type) {
+        } else if (Plugin::TYPE_SHIPPING_SERVICES == $type) {
             $shippingService = Plugin::isActiveByType(Plugin::TYPE_SHIPPING_SERVICES);
             if ($shippingService && $this->objPrivilege->canEditPlugins($this->admin_id, true)) {
                 $otherButtons = [
@@ -324,6 +324,17 @@ class PluginsController extends ListingBaseController
         if ($pluginData['plugin_active'] != $active) {
             if (false == Plugin::updateStatus($pluginData['plugin_type'], $active, $recordId, $error)) {
                 LibHelper::exitWithError($error, true);
+            }
+        }
+
+        if (Plugin::ACTIVE == $active && in_array($pluginData['plugin_type'], Plugin::getSeparateIconTypeArr())) {
+            $groupType = Plugin::getGroupType($pluginData['plugin_type']);
+            $eitherPluginTypes = array_values(array_diff($groupType, [$pluginData['plugin_type']]));
+
+            foreach ($eitherPluginTypes as $pluginType) {
+                if (false == Plugin::updateStatus($pluginType, Plugin::INACTIVE, null, $error)) {
+                    LibHelper::exitWithError($error, true);
+                }
             }
         }
 
