@@ -1107,11 +1107,16 @@ function stylePhoneNumberFld(
 	inputList.forEach(function (input) {
 		var form = input.closest("form");
 		if (true == destroy) {
-			$(input, form).removeAttr("style");
+			if ('rtl' == langLbl.layoutDirection) {
+				$(input).removeAttr("style");
+			}
 			var clone = input.cloneNode(true);
 			$(".iti").replaceWith(clone);
 		} else {
 			if ($(input, form).hasClass("hasFlag-js")) {
+				if ('rtl' == langLbl.layoutDirection) {
+					$(input).removeAttr("style");
+				}
 				return;
 			}
 
