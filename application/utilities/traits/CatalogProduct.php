@@ -444,6 +444,7 @@ trait CatalogProduct
         $post = FatApp::getPostedData();
 
         $keyword = $post['keyword'];
+        $this->validateImageSubscriptionLimit($post['record_id'], $post['option_id'], $post['lang_id'], $post['file_type'], $this->userParentId ?? 0);
 
         $pluginObj = new Plugin();
         $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);

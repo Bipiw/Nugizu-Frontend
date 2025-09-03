@@ -424,3 +424,7 @@
     - Bug-095847 - Checkout flow is not working properly.
     - Bug-095874 - All payment gateways are appearing along with stripe connect.
     - Bug-095881 - UI issue in product info popup
+    - Bug-095520 - Seller Can Upload Media Beyond the Allowed Limit in susbscripton package using plugin.
+    - Bug-095509 - Loader not visible during description generation.
+    - Bug-095505 - The "Generate Description" popup opens from the wrong direction.
+    - Bug-095504 - The auto-generated product description is not being saved.
