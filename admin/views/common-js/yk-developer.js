@@ -315,14 +315,13 @@ $(function () {
                 : langLbl.defaultCountryCode;
         inputList.forEach(function (input) {
             if (true == destroy) {
-                $(input).removeAttr("style");
                 var clone = input.cloneNode(true);
                 $(".iti").replaceWith(clone);
                 $(".iti").css('display', 'block');
             } else {
                 $(".iti").css('display', 'block');
                 if ($(input).hasClass("hasFlag-js")) {
-                    $(input).removeAttr("style");
+                    /* $(input).removeAttr("style"); */
                     return;
                 }
                 $(input).addClass("hasFlag-js");
