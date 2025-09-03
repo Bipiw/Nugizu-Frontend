@@ -858,7 +858,7 @@ class ShipRocket extends ShippingServicesBase
                         'dateTime' => $trkData['date'],
                         'location' => $trkData['location'],
                         'comments' => '',
-                        'status' => self::TRACKING_STATUS_PROCESSING,
+                        'status' => ($trkData['sr-status'] == 7) ? self::TRACKING_STATUS_DELIVERED : self::TRACKING_STATUS_PROCESSING,
                     ];
                 }
             }
