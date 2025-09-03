@@ -417,3 +417,10 @@
     - Bug-095947 - Seller is unable to mark the order as shipped even if the seller is handling the shipping.
     - Bug-095945 - Issue on the slot selection checkout page.
     - Bug-095940 - previous days slots are stil appearing.
+    - Bug-095407 - A warning appears on the thank-you page when the seller purchases any subscription plan.
+    - Bug-095415 - A warning appears when the seller tries to purchase the subscription package.
+    - Bug-095810 - stripe connect is not working.
+    - Bug-095846 - Copy functionality is not working.
+    - Bug-095847 - Checkout flow is not working properly.
+    - Bug-095874 - All payment gateways are appearing along with stripe connect.
+    - Bug-095881 - UI issue in product info popup
