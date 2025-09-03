@@ -1107,11 +1107,16 @@ function stylePhoneNumberFld(
 	inputList.forEach(function (input) {
 		var form = input.closest("form");
 		if (true == destroy) {
-			$(input, form).removeAttr("style");
+			if ('rtl' == langLbl.layoutDirection) {
+				$(input).removeAttr("style");
+			}
 			var clone = input.cloneNode(true);
 			$(".iti").replaceWith(clone);
 		} else {
 			if ($(input, form).hasClass("hasFlag-js")) {
+				if ('rtl' == langLbl.layoutDirection) {
+					$(input).removeAttr("style");
+				}
 				return;
 			}
 
@@ -1167,6 +1172,30 @@ function stylePhoneNumberFld(
 					phoneNumber = dialCode + phoneNumber;
 				}
 				$(input, form).val(phoneNumber);
+			}
+
+			var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+			if (paddingLeftValue > 94) {
+				var codeLength = $('.iti__selected-dial-code').text().length;
+				var paddingVal = 74;
+				if (codeLength > 3) {
+					paddingVal = 94;
+				} else if (codeLength > 2) {
+					paddingVal = 87;
+				}
+				$(input, form).css('padding-left', paddingVal);
+			}
+
+			var paddingRightValue = parseInt($(input, form).css('padding-right'));
+			if (paddingRightValue > 94) {
+				var codeLength = $('.iti__selected-dial-code').text().length;
+				var paddingVal = 72;
+				if (codeLength > 3) {
+					paddingVal = 94;
+				} else if (codeLength > 2) {
+					paddingVal = 87;
+				}
+				$(input, form).css('padding-right', paddingVal);
 			}
 
 			input.addEventListener("countrychange", function (e) {

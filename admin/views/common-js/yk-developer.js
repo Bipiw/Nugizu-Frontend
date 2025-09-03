@@ -303,6 +303,10 @@ $(function () {
             .reduce((r, k) => ((r[k] = o[k]), r), {});
     };
 
+    $(document).on("click", "#country-listbox li", function () {
+        stylePhoneNumberFld('.phoneJs');
+    });
+
     stylePhoneNumberFld = function (
         element = "input[name='user_phone']",
         destroy = false
@@ -315,14 +319,18 @@ $(function () {
                 : langLbl.defaultCountryCode;
         inputList.forEach(function (input) {
             if (true == destroy) {
-                $(input).removeAttr("style");
+                if ('rtl' == langLbl.layoutDirection) {
+                    $(input).removeAttr("style");
+                }
                 var clone = input.cloneNode(true);
                 $(".iti").replaceWith(clone);
                 $(".iti").css('display', 'block');
             } else {
                 $(".iti").css('display', 'block');
                 if ($(input).hasClass("hasFlag-js")) {
-                    $(input).removeAttr("style");
+                    if ('rtl' == langLbl.layoutDirection) {
+                        $(input).removeAttr("style");
+                    }
                     return;
                 }
                 $(input).addClass("hasFlag-js");
