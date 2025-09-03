@@ -428,3 +428,4 @@
     - Bug-095509 - Loader not visible during description generation.
     - Bug-095505 - The "Generate Description" popup opens from the wrong direction.
     - Bug-095504 - The auto-generated product description is not being saved.
+    - Bug-095914 - No info, msg is there while enabling and disabling the "Ship by shop only".
