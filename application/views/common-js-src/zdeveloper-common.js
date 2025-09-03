@@ -165,9 +165,9 @@ loginPopupOtp = function (userId, getOtpOnly = 0) {
                 .removeClass("d-none");
             $(
                 formClass +
-                    ".otpFieldBlock--js," +
-                    formClass +
-                    " .countdownFld--js"
+                ".otpFieldBlock--js," +
+                formClass +
+                " .countdownFld--js"
             ).removeClass("d-none");
             startOtpInterval(parent);
         }
@@ -547,12 +547,12 @@ function submitSiteSearch(frm, page) {
             $(frm).find('input[name="category"]').val();
     }
     if (0 < product_type) {
-        var type_name =  $("#selectedProductType").data("text");
+        var type_name = $("#selectedProductType").data("text");
         urlString =
             urlString +
             setQueryParamSeperator(urlString) +
             "type-" +
-            product_type + "-"+type_name;
+            product_type + "-" + type_name;
     }
     url = productSearchUrl + urlString;
     document.location.href = url;
@@ -866,7 +866,7 @@ sendResetPasswordLink = function (user) {
 };
 (function ($) {
     var screenHeight = $(window).height() - 100;
-    window.onresize = function () {};
+    window.onresize = function () { };
     $.extend(fcom, {
         processingCounter: 0,
         processingClass: "processingJs",
@@ -930,10 +930,10 @@ sendResetPasswordLink = function (user) {
                 langLbl.processing,
                 -1,
                 fcom.processingClass +
-                    " " +
-                    fcom.processingClass +
-                    "-" +
-                    fcom.processingCounter
+                " " +
+                fcom.processingClass +
+                "-" +
+                fcom.processingCounter
             );
         },
         closeProcessing: function (counter) {
@@ -982,8 +982,8 @@ sendResetPasswordLink = function (user) {
                 $("#facebox .content").css(
                     "max-height",
                     parseInt(facebocxHeight) -
-                        parseInt(facebocxHeight) / 4 +
-                        "px"
+                    parseInt(facebocxHeight) / 4 +
+                    "px"
                 );
             }, 700);
             $("#facebox .content").css("overflow-y", "auto");
@@ -1294,17 +1294,17 @@ $(function () {
                 $(formClass + ".loginWithOtp--js").val(1);
                 $(
                     formClass +
-                        " .countdownFld--js, " +
-                        formClass +
-                        " .resendOtp-js"
+                    " .countdownFld--js, " +
+                    formClass +
+                    " .resendOtp-js"
                 )
                     .parent()
                     .show();
                 $(
                     formClass +
-                        ".otpFieldBlock--js," +
-                        formClass +
-                        " .countdownFld--js"
+                    ".otpFieldBlock--js," +
+                    formClass +
+                    " .countdownFld--js"
                 ).show();
                 startOtpInterval(formClass);
             }
@@ -1413,10 +1413,10 @@ $(function () {
                     $.each(values, function (selector, value) {
                         $(
                             "input.langField_" +
-                                langId +
-                                "[name='" +
-                                selector +
-                                "']"
+                            langId +
+                            "[name='" +
+                            selector +
+                            "']"
                         ).val(value);
                     });
                 });
@@ -1755,19 +1755,24 @@ function stylePhoneNumberFld(
     var inputList = document.querySelectorAll(element);
     var country =
         "" == langLbl.defaultCountryCode ||
-        "undefined" == typeof langLbl.defaultCountryCode
+            "undefined" == typeof langLbl.defaultCountryCode
             ? "in"
             : langLbl.defaultCountryCode;
     inputList.forEach(function (input) {
         var form = input.closest("form");
         if (true == destroy) {
-            $(input, form).removeAttr("style");
+            if ('rtl' == langLbl.layoutDirection) {
+                $(input).removeAttr("style");
+            }
             var clone = input.cloneNode(true);
             $(".iti").replaceWith(clone);
             $(".iti").css("display", "block");
         } else {
             $(".iti").css("display", "block");
             if ($(input, form).hasClass("hasFlag-js")) {
+                if ('rtl' == langLbl.layoutDirection) {
+                    $(input).removeAttr("style");
+                }
                 return;
             }
             $(input, form).addClass("hasFlag-js");
@@ -1866,8 +1871,8 @@ function stylePhoneNumberFld(
                         ) {
                             fcom.displaySuccessMessage(
                                 $(input, form).attr("name") +
-                                    " " +
-                                    langLbl.dialCodeFieldNotFound,
+                                " " +
+                                langLbl.dialCodeFieldNotFound,
                                 "alert-danger"
                             );
                             return;
@@ -2101,14 +2106,14 @@ var imagesPreview = function (input, placeToInsertImagePreview) {
                 $(
                     $.parseHTML(
                         '<img class="imgToUpload--js" title="' +
-                            selectedFile.name +
-                            '">'
+                        selectedFile.name +
+                        '">'
                     )
                 )
                     .attr("src", event.target.result)
                     .appendTo(
                         placeToInsertImagePreview +
-                            " ul li:last-child .uploaded-file__thumb"
+                        " ul li:last-child .uploaded-file__thumb"
                     );
             };
             reader.readAsDataURL(input.files[i]);
