@@ -4,30 +4,38 @@
   padding: 0 1.5rem;
   padding-bottom: 1.5rem;
   gap: 1rem;
+
   &-item {
     background-color: transparent;
-    border-bottom: $border;
+
     padding: 0;
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
 
+    &+& {
+      border-top: $border;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    &:last-child {
+      // border: 0;
+      // padding-bottom: 0;
+      // margin-bottom: 0;
+    }
+
     &.is-active {
       background-color: $bg-gray;
-      border: none;
-      border-radius: $radius;
       padding: 1rem;
-      margin-bottom: 1rem;
+
     }
-    &:last-child {
-      border: 0;
-      padding-bottom: 0;
-      margin-bottom: 0;
-    }
+
+
   }
+
   &-head {
     font-size: 0.95rem;
     font-weight: $font-weight-bold;
@@ -43,20 +51,25 @@
     display: flex;
     margin-bottom: 0;
     color: $txt-gray;
+
     &-txt {
       padding-right: 10px;
       color: $txt-gray;
     }
+
     &-name {
       text-decoration: underline;
     }
   }
+
   .shop-wrap {
     margin-bottom: 0.6rem;
   }
+
   .product-ratings {
     color: $txt-brand;
   }
+
   .more-link {
     border: none;
     margin: 0 auto;

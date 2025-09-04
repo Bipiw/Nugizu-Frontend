@@ -136,6 +136,10 @@
       margin-#{$start-direction}: auto;
     }
   }
+
+  &-value {
+    font-size: 0.8rem;
+  }
 }
 
 .buy-action {
