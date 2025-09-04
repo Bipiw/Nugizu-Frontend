@@ -271,10 +271,13 @@ class BuyerController extends BuyerBaseController
                 $childOrderDetail[$op_id]['shippingUserDetail'] = User::getAttributesById($val['optsu_user_id'], ['user_name', 'user_phone', 'user_phone_dcode']);
             }
             if ($val['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
+                $data = json_decode($val['ops_booked_slots'], true);
+                $childOrderDetail[$op_id]['ops_booked_slots_count'] = count($data['booked_slots']);
                 $childOrderDetail[$op_id]['ops_booked_slots'] = CommonHelper::setSlotsForMobile($val['ops_booked_slots'], true);
             }
             if ($val['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $childOrderDetail[$op_id]['ops_booked_slots'] = [];
+                $childOrderDetail[$op_id]['ops_booked_slots_count'] = 0;
             }
         }
         // CommonHelper::printArray($childOrderDetail);
@@ -786,10 +789,13 @@ class BuyerController extends BuyerBaseController
             $order['orderstatus_color_code'] = applicationConstants::getClassColor((int) $order['orderstatus_color_class']);
             $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
             if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
+                $data = json_decode($order['ops_booked_slots'], true);
+                $order['ops_booked_slots_count'] = count($data['booked_slots']);
                 $order['ops_booked_slots'] = CommonHelper::setSlotsForMobile($order['ops_booked_slots'], true);
             }
             if ($order['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $order['ops_booked_slots'] = [];
+                $order['ops_booked_slots_count'] = 0;
             }
         }
         $this->set('orders', $orders);

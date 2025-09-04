@@ -13,6 +13,28 @@
             <?php }
 
             $firstIsVisible = false;
+            if ('' != trim((string) $product['product_description'])) { ?>
+                <div class="descriptions-item accordianSectionJs">
+                    <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                        data-bs-toggle="collapse" data-bs-target="#description" aria-expanded="true">
+                        <?php echo Labels::getLabel('LBL_Description', $siteLangId); ?>
+                        <svg class="svg plus toggleAccordianJs" width="16" height="16">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                            </use>
+                        </svg>
+                    </h2>
+                    <div id="description" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                        data-bs-parent="#accordionExample">
+                        <div class="descriptions-data">
+                            <div class="cms">
+                                <p><?php echo CommonHelper::renderHtml($product['product_description'], true); ?></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php $firstIsVisible = true;
+            }
             /* Custom Fields */
             if (!empty($attributes) || !empty($productSpecifications)) {
             ?>
@@ -126,29 +148,6 @@
                 </div>
             <?php $firstIsVisible = true;
                             } ?>
-            <?php
-            if ('' != trim((string) $product['product_description'])) { ?>
-                <div class="descriptions-item accordianSectionJs">
-                    <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
-                        data-bs-toggle="collapse" data-bs-target="#description" aria-expanded="true">
-                        <?php echo Labels::getLabel('LBL_Description', $siteLangId); ?>
-                        <svg class="svg plus toggleAccordianJs" width="16" height="16">
-                            <use
-                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
-                            </use>
-                        </svg>
-                    </h2>
-                    <div id="description" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
-                        data-bs-parent="#accordionExample">
-                        <div class="descriptions-data">
-                            <div class="cms">
-                                <p><?php echo CommonHelper::renderHtml($product['product_description'], true); ?></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <?php $firstIsVisible = true;
-            } ?>
             <?php if ($youtube_embed_code) { ?>
                 <div class="descriptions-item accordianSectionJs">
                     <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"

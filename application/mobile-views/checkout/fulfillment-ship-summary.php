@@ -52,6 +52,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         }
                         $data['products'][] = $product;
@@ -130,6 +131,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                             if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                                $product['service_slots_count'] = count($product['service_slots']);
                                 $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                             }
                             $data['products'][] = $product;
@@ -225,6 +227,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         }
                         $data['products'] = [$product];
