@@ -131,6 +131,7 @@ $header-height: 122px;
     display: flex;
     justify-content: center;
 
+
     @include media-breakpoint-down(lg) {
       max-width: 100px;
     }

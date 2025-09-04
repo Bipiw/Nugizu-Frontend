@@ -41,11 +41,13 @@ $input-border-focus: #000;
         border: solid 2px #191919;
         border-radius: 40px;
         background-color: transparent;
+        transition: all 0.2s ease;
 
-        &:focus {
-            border-color: #ddd;
-            transition: 0.3s all ease-in-out;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+        &:focus,
+        &:focus-within {
+            border-radius: 40px;
+            border-color: #888;
+            // box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
             outline: none;
             transition: all 0.2s ease;
         }
@@ -81,9 +83,6 @@ $input-border-focus: #000;
         }
     }
 
-
-
-
     &-input {
         flex: 1;
         background-color: transparent !important;
@@ -91,7 +90,7 @@ $input-border-focus: #000;
         border-radius: 0;
         box-shadow: none;
         padding: 0 1rem;
-        padding-#{$end-direction}: 70px;
+        padding-#{$end-direction}: 3.5rem;
         font-size: 0.85rem;
         // background-color: $bg-secondary-light !important;
         // background-color: $bg-secondary !important;
@@ -156,6 +155,7 @@ $input-border-focus: #000;
         align-items: center;
         justify-content: center;
         transition: all 0.2s ease-in-out;
+        // @include flash-move;
 
         &:hover {
             @include bg-gradient;
@@ -182,8 +182,6 @@ $input-border-focus: #000;
 }
 
 .dropdown-menu-browse {
-
-
     &.show {}
 }
 
