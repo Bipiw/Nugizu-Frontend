@@ -277,6 +277,7 @@ class BuyerController extends BuyerBaseController
             }
             if ($val['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $childOrderDetail[$op_id]['ops_booked_slots'] = [];
+                $childOrderDetail[$op_id]['ops_booked_slots_count'] = 0;
             }
         }
         // CommonHelper::printArray($childOrderDetail);
@@ -794,6 +795,7 @@ class BuyerController extends BuyerBaseController
             }
             if ($order['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $order['ops_booked_slots'] = [];
+                $order['ops_booked_slots'] = 0;
             }
         }
         $this->set('orders', $orders);
