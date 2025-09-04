@@ -795,7 +795,7 @@ class BuyerController extends BuyerBaseController
             }
             if ($order['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $order['ops_booked_slots'] = [];
-                $order['ops_booked_slots'] = 0;
+                $order['ops_booked_slots_count'] = 0;
             }
         }
         $this->set('orders', $orders);
