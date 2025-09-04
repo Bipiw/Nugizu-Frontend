@@ -17,7 +17,7 @@ if (!empty($product['service_slots'])) {
             $tslotId = htmlspecialchars($slot['tslot_id'], ENT_QUOTES, 'UTF-8');
             $slotDate = htmlspecialchars($slot['date'], ENT_QUOTES, 'UTF-8');
 
-            $slots .= '<span class="time"><span> (' . $timeRange . ')</span>';
+            $slots .= '<span class="time"><span>' . $timeRange . '</span>';
             $slots .= '<button type="button" class="slots-remove btn-close btn-close-white" ';
             $slots .= 'onclick="cart.removeSlot(' . $product['selprod_id'] . ', \'' . $tslotId . '|' . $slotDate . '\')"></button></span>';
         }
@@ -31,7 +31,7 @@ if (!empty($product['service_slots'])) {
     <div class="custom-modal-body">
         <h5 class="title"><?php echo Labels::getLabel('LBL_BOOKED_SLOTS:'); ?></h5>
         <h6 class="desc">
-        <?php echo Labels::getLabel('LBL_BOOKED_SLOTS_DESCRIPITION:'); ?>
+            <?php echo Labels::getLabel('LBL_BOOKED_SLOTS_DESCRIPITION:'); ?>
         </h6>
         <div class="booked-slotes">
             <div class="booked-slotes-body">

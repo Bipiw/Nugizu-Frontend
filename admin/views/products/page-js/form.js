@@ -296,8 +296,8 @@ $(document).ready(function () {
             }
         });
         if (!hasSlots || tslotDays.length === 0) {
-            html += `<div class="empty-state">
-        <div class="media"><img src="/images/noslots.png"></div>
+            html += `<div class="not-found">
+        <div width="200"><img src="/images/noslots.png"></div>
         <div class="align-center">
             <h5>${NOSLOTS}</h5>
             <p>${SHOPSLOTS}</p>
