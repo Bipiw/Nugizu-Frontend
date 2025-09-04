@@ -41,7 +41,7 @@
         ?>
             <div class="options-block">
                 <div class="options-block-head">
-                    <h6 class="h6"><?php echo $option['option_name']; ?></h6>
+                    <h6 class="h6"><?php echo $option['option_name'] . ': <span class="text-muted">' . $selectedOptionValue . '</span>'; ?></h6>
                 </div>
                 <?php if ($option['values']) { ?>
                     <div class="options-block-body">

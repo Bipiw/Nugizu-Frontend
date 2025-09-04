@@ -42,6 +42,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $data['rates']['data'][] = (object)$selectedRates;
                         }
                         if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         }
 
@@ -84,6 +85,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                             if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                                $product['service_slots_count'] = count($product['service_slots']);
                                 $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                             }
                             $selectedRates = isset($selectedShippingProducts[$product['selprod_id']]) ? $selectedShippingProducts[$product['selprod_id']] : [];
@@ -145,6 +147,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                            $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         }
                         $data['products'] = [$product];

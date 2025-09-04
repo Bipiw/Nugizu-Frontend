@@ -3203,8 +3203,8 @@ class Orders extends MyAppModel
         $comment = Labels::getLabel("MSG_AUTOMATICALLY_MARKED_AS_DELIVERED_BY_SYSTEM.", $orderLangId);
         $order = new Orders();
         $order->addChildProductOrderHistory($opId, $orderLangId, FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"), $comment, true);
-        $where = array('smt' => 'op_id = ? ', 'vals' => array($opId));
-        FatApp::getDb()->updateFromArray(Orders::DB_TBL_ORDER_PRODUCTS, array('op_confirm_date' => date('Y-m-d H:i:s')), $where);
+        // $where = array('smt' => 'op_id = ? ', 'vals' => array($opId));
+        // FatApp::getDb()->updateFromArray(Orders::DB_TBL_ORDER_PRODUCTS, array('op_confirm_date' => date('Y-m-d H:i:s')), $where);
     }
 
     public static function getPaymentStatusHtml(int $langId, int $status, string $extraInfo = ''): string

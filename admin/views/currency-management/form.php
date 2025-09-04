@@ -13,7 +13,9 @@ $fld = $frm->getField('currency_value');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
 $fld = $frm->getField('currency_active');
-HtmlHelper::configureSwitchForCheckbox($fld);
-$fld->developerTags['noCaptionTag'] = true;
+if ($fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['noCaptionTag'] = true;
+}
 
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');

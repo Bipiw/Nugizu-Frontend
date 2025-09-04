@@ -195,6 +195,7 @@ class CartController extends MyAppController
 
                 if (true === MOBILE_APP_API_CALL) {
                     if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                        $product['service_slots_count'] = count($product['service_slots']);
                         $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                     }
                     $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
