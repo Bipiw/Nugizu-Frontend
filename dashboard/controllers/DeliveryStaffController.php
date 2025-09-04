@@ -516,7 +516,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         $srch->joinAddress();
         $srch->joinOrderProductSpecifics();
 
-        $srch->addDirectCondition('if(optsu_user_id > 0, optsu_user_id =  ' . $this->userId . ',1)');
+        // $srch->addDirectCondition('if(optsu_user_id > 0, optsu_user_id =  ' . $this->userId . ',1)');
+        $srch->addCondition('optsu_user_id', '=', $this->userId);
 
         $srch->addCondition('order_id', '=', $orderId);
         if (0 < $shopId) {
