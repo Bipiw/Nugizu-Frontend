@@ -116,12 +116,12 @@ class DeepSeek extends ArtificialIntelligenceBase
      */
     public function matchingWord($textInput, $langCode = 'EN')
     {
-        $textInput = "Correct this misspelled word: '" . $textInput . "'";
+       /* $textInput = "Correct this misspelled word including: '" . $textInput . "'";*/
 
         $requestParam = [
             'model' => 'deepseek-chat',
             'messages' => [
-                ['role' => 'system', 'content' => 'Correct this misspelled word and result format in JSON like {"keyword": ""}'],
+                ['role' => 'system', 'content' => 'Correct this misspelled word considering brand names and product names and result format in JSON like {"keyword": ""}'],
                 ['role' => 'user', 'content' => $textInput]
             ],
             'stream' => false
