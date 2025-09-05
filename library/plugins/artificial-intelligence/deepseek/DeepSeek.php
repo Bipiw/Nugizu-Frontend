@@ -108,6 +108,41 @@ class DeepSeek extends ArtificialIntelligenceBase
     }
 
     /**
+     * matchingWord
+     *
+     * @param  string $textInput
+     * @param  string $langCode
+     * @return array
+     */
+    public function matchingWord($textInput, $langCode = 'EN')
+    {
+        $textInput = "Correct this misspelled word: '" . $textInput . "'";
+
+        $requestParam = [
+            'model' => 'deepseek-chat',
+            'messages' => [
+                ['role' => 'system', 'content' => 'Correct this misspelled word and result format in JSON like {"keyword": ""}'],
+                ['role' => 'user', 'content' => $textInput]
+            ],
+            'stream' => false
+        ];
+        $this->doRequest(self::TYPE_TEXT_TAGGING, $requestParam);
+        if (!empty($this->resp) && isset($this->resp['keyword'])) {
+            return [
+                'status' => true,
+                'data' => [
+                    'keyword' => $this->resp['keyword']
+                ]
+            ];
+        }
+
+        return [
+            'status' => false,
+            'msg' => $this->error
+        ];
+    }
+
+    /**
      * doRequest
      *
      * @param  int $type
