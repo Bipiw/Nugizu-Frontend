@@ -83,9 +83,9 @@
                             <?php
                             $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php', ['openSerachForm' => true]);
                             ?>
+                            <div id="search-suggestions-js" class="search-suggestions-js"> </div>
                         </div>
                         <input type="hidden" name="product_type" id="selectedProductType" value="0">
-                        <div id="search-suggestions-js" class="search-suggestions-js"> </div>
                     </div>
                     <div class="top-bar__right">
                         <ul class="quick-nav">
