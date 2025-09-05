@@ -149,10 +149,16 @@
 
 .hero-banners {
     display: grid;
-    grid-template-columns: 68% 1fr;
     gap: 6px;
 
+    @include media-breakpoint-down(md) {
+        grid-auto-columns: calc(100% - 4rem);
+        grid-auto-flow: column;
+        overflow-x: auto;
+    }
+
     @include media-breakpoint-up(lg) {
+        grid-template-columns: 68% 1fr;
         gap: $gap;
     }
 
@@ -161,13 +167,21 @@
         @include placeholder;
         border: none;
         border-radius: $kart;
-        aspect-ratio: 10/3.33;
+        aspect-ratio: 16/9;
         width: 100%;
         overflow: hidden;
 
-        &:first-of-type {
-            grid-row-start: 1;
-            grid-row-end: 3;
+        @include media-breakpoint-up(md) {
+            aspect-ratio: 16/9;
+        }
+
+        @include media-breakpoint-up(lg) {
+            aspect-ratio: 10/3;
+
+            &:first-of-type {
+                grid-row-start: 1;
+                grid-row-end: 3;
+            }
         }
 
         img {

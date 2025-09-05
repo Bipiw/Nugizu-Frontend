@@ -1544,8 +1544,7 @@ class ConfigurationsController extends ListingBaseController
                     '',
                     array('class' => 'list-radio')
                 );
-                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_REWARD_BUYERS_BASED_ON_THEIR_YEARLY_PURCHASES_FROM_THEIR_REGISTRATION_DATE._TO_EARN_POINTS,FRM_SELECT_'YES'_TO_ACTIVATE_THE_REFERRAL_PROGRAM_FOR_WEB_USERS.", $langId) . "</span>";
-
+                HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel("FRM_REWARD_BUYERS_BASED_ON_THEIR_YEARLY_PURCHASES_FROM_THEIR_REGISTRATION_DATE._TO_EARN_POINTS,FRM_SELECT_'YES'_TO_ACTIVATE_THE_REFERRAL_PROGRAM_FOR_WEB_USERS.", $langId));
                 $fld = $frm->addIntegerField(Labels::getLabel("FRM_REFERRER_URL/Link_Validity_Period", $langId), 'CONF_REFERRER_URL_VALIDITY');
                 $fld->requirements()->setIntPositive();
                 $string = Labels::getLabel("FRM_DAYS,_after_which_Referrer_Url_is_Expired.", $langId);

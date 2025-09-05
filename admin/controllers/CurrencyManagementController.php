@@ -182,6 +182,7 @@ class CurrencyManagementController extends ListingBaseController
             $defaultCurrencyId = FatApp::getConfig("CONF_CURRENCY", FatUtility::VAR_INT, 1);
             if ($recordId == $defaultCurrencyId) {
                 unset($post['currency_value']);
+                unset($post['currency_active']);
             }
         }
         $recordObj = new Currency($recordId);
@@ -221,12 +222,17 @@ class CurrencyManagementController extends ListingBaseController
         $frm->addRequiredField(Labels::getLabel('FRM_CURRENCY_CODE', $this->siteLangId), 'currency_code');
         $frm->addTextbox(Labels::getLabel('FRM_CURRENCY_SYMBOL_LEFT', $this->siteLangId), 'currency_symbol_left');
         $frm->addTextbox(Labels::getLabel('FRM_CURRENCY_SYMBOL_RIGHT', $this->siteLangId), 'currency_symbol_right');
-        $fld = $frm->addFloatField(Labels::getLabel('FRM_CURRENCY_CONVERSION_VALUE', $this->siteLangId), 'currency_value');
+        $readonly = [];
+        if ($defaultCurrency) {
+            $readonly = ['disabled' => 'true'];
+        }
+        $fld = $frm->addFloatField(Labels::getLabel('FRM_CURRENCY_CONVERSION_VALUE', $this->siteLangId), 'currency_value', '', $readonly);
         if ($defaultCurrency) {
             $fld->htmlAfterField = '<small>' . Labels::getLabel('FRM_THIS_IS_YOUR_DEFAULT_CURRENCY', $this->siteLangId) . '</small>';
         }
-
-        $frm->addCheckBox(Labels::getLabel('FRM_STATUS', $this->siteLangId), 'currency_active', applicationConstants::ACTIVE, [], true, applicationConstants::INACTIVE);
+        if (!$defaultCurrency) {
+            $frm->addCheckBox(Labels::getLabel('FRM_STATUS', $this->siteLangId), 'currency_active', applicationConstants::ACTIVE, [], true, applicationConstants::INACTIVE);
+        }
 
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');

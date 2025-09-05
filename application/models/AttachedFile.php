@@ -1239,7 +1239,7 @@ class AttachedFile extends MyAppModel
             'afile_url_type' => $arr['afile_url_type'] ?? 0
         );
 
-        $tempUpdateArr = [self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP, AttachedFile::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP];
+        $tempUpdateArr = [self::FILETYPE_PRODUCT_IMAGE_TEMP, self::FILETYPE_CUSTOM_PRODUCT_IMAGE_TEMP];
         $tableName = ($tempImage || in_array($fileType, $tempUpdateArr)) ? static::DB_TBL_TEMP : static::DB_TBL;
         $db = FatApp::getDb();
         if ($arr['afile_unique'] == applicationConstants::YES) {

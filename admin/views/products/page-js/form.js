@@ -124,19 +124,24 @@ $(document).ready(function () {
     };
 
     getDescription = function () {
-        fcom.resetEditorInstance();
-        var productName = $("#addProductfrm [name='product_name']").val();
-        var data = 'input_keyword=' + productName;
-        fcom.updateWithAjax(fcom.makeUrl('Products', "getDescriptionForm"), data, function (t) {
-            fcom.closeProcessing();
-            $.ykmodal(t.html);
-            fcom.removeLoader();
-        });
+
+        if (0 < $(".getDescriptionJs").length) {
+            $.ykmodal.show();
+        } else {
+            var productName = $("#addProductfrm [name='product_name']").val();
+            var data = 'input_keyword=' + productName;
+            fcom.updateWithAjax(fcom.makeUrl('Products', "getDescriptionForm"), data, function (t) {
+                fcom.closeProcessing();
+                $.ykmodal(t.html, true, 'getDescriptionJs');
+                fcom.removeLoader();
+            });
+        }
     };
 
     generateDescription = function () {
         var frm = document.descrFrm;
         var data = fcom.frmData(frm);
+        $('#dv-product_description').prepend(fcom.getLoader(false));
         var keyword = $(frm.input_keyword).val();
         if (keyword.length == 0) {
             keyword = $.trim($("input[name=product_name]").val())
@@ -147,6 +152,7 @@ $(document).ready(function () {
             oUtil.obj.putHTML(t.content);
             fcom.closeProcessing();
             fcom.removeLoader();
+            $.ykmodal.close();
         });
     }
 
@@ -290,8 +296,8 @@ $(document).ready(function () {
             }
         });
         if (!hasSlots || tslotDays.length === 0) {
-            html += `<div class="empty-state">
-        <div class="media"><img src="/images/noslots.png"></div>
+            html += `<div class="not-found">
+        <div width="200"><img src="/images/noslots.png"></div>
         <div class="align-center">
             <h5>${NOSLOTS}</h5>
             <p>${SHOPSLOTS}</p>

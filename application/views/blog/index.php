@@ -30,7 +30,8 @@ if (!empty($postList)) {
                                 $categories = array_combine($categoryIds, $categoryNames);
                                 foreach ($categories as $id => $name) { ?>
                                     <li class="post-category-tag">
-                                        <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
+                                        <a class="post-category-link"
+                                            href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
                                         </a>
                                     </li>
                                 <?php } ?>
@@ -90,7 +91,8 @@ if (!empty($postList)) { ?>
                                 $categories = array_combine($categoryIds, $categoryNames);
                                 foreach ($categories as $id => $name) { ?>
                                     <li class="post-category-tag">
-                                        <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>">
+                                        <a class="post-category-link"
+                                            href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>">
                                             <?php echo $name; ?>
                                         </a>
                                     </li>
@@ -153,7 +155,7 @@ if (!empty($postList)) { ?>
                                     $categoryNames = !empty($blogPost['categoryNames']) ? explode('~', $blogPost['categoryNames']) : array();
                                     $categories = array_combine($categoryIds, $categoryNames);
                                     foreach ($categories as $id => $name) { ?>
-                                        <li class="post-category-tag"><a
+                                        <li class="post-category-tag"><a class="post-category-link"
                                                 href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?></a>
                                         </li>
                                     <?php } ?>
@@ -205,7 +207,7 @@ if (!empty($postList)) { ?>
                                 $categories = array_combine($categoryIds, $categoryNames);
                                 foreach ($categories as $id => $name) { ?>
                                     <li class="post-category-tag">
-                                        <a
+                                        <a class="post-category-link"
                                             href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?></a>
                                     </li>
                                 <?php } ?>
@@ -266,7 +268,8 @@ if (!empty($postList)) { ?>
                                     $categories = array_combine($categoryIds, $categoryNames);
                                     foreach ($categories as $id => $name) { ?>
                                         <li class="post-category-tag">
-                                            <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
+                                            <a class="post-category-link"
+                                                href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
                                             </a>
                                         </li>
                                     <?php } ?>

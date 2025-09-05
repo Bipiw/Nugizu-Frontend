@@ -15,7 +15,7 @@
     display: block;
     font-weight: $font-weight-regular;
     position: static;
-    margin: 0 1rem;
+    margin: 0 1.2rem;
 
     &:first-child {
       margin-#{$start-direction}: 0;
@@ -43,6 +43,7 @@
         padding: 0;
         //background-color: #fff;
         @include bg-white;
+        border-top: solid 1px #f6f6f6;
         z-index: 998;
         transition: all 0.3s ease-in-out 0s;
         box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
@@ -54,6 +55,7 @@
     }
 
     &.is-focus {
+
       &>a {
         color: $brand-color;
       }
@@ -113,6 +115,39 @@
         color: $brand-color;
       }
     }
+  }
+
+  // .navchild
+  .navchild {
+    .navigation-link {
+      padding-right: 1.2rem;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: calc(50% - 4px);
+        right: 4px;
+        display: inline-block;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        width: 8px;
+        height: 8px;
+        transform: rotate(45deg);
+        transform-origin: center;
+        transition: all 0.5s ease;
+        transform-style: preserve-3d
+      }
+
+      &:hover {
+        &::after {
+          top: calc(50% - 1px);
+          transform: rotate(-134deg);
+          transition: all 0.5s ease
+        }
+      }
+    }
+
+
   }
 
   .more {
@@ -185,6 +220,7 @@
     // flex-direction: column;
     display: inline-block;
     vertical-align: top;
+    padding-top: 1.5rem;
     padding-#{$end-direction}: 1rem;
     margin-bottom: 1rem;
     min-width: 250px;

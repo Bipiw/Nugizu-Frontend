@@ -113,7 +113,6 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         </div>
                                     </div>
                                 </div>
-                        </div>
                     <?php }
                             echo HtmlHelper::getFieldHtml($frm, 'selprod_cost', 6);
                             echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
@@ -200,8 +199,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 </div>
             <?php } else { ?>
                 <div class="card card-toggle" id="variants-options">
-                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
-                        data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
+                    <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
                         <div class="card-head-label">
                             <h3 class="card-head-title">
                                 <?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>

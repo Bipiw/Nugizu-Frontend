@@ -4235,7 +4235,7 @@ class SellerController extends SellerBaseController
                 }
 
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_SHIP_BY_SHOP_ONLY', $this->siteLangId), 'shop_ship_by_me', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
-                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('LBL_IF_ENABLED,_DELIVERIES_MANAGED_BY_THE_SHOP') . '</span>';
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('LBL_WHEN_ENABLE_"SHIPPING_FOR_ALL_THE_ADDED_INVENTORIES_WILL_BE_HANDLED_BY_SELLER_ITSELF"._WHEN_DISABLE_"ADMIN_SHIPPING_RATES_WILL_BE_APPLICABLE_FOR_ALL_THE_ADDED_INVENTORIES"') . '</span>';
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_ENABLE_ORDER_BROADCASTING', $this->siteLangId), 'shop_order_broadcasting', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('LBL_ORDERS_AUTOMATICALLY_ASSIGNED_TO_DELIVERY_STAFF') . '</span>';
             } else {

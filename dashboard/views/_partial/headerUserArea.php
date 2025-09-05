@@ -118,7 +118,7 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
         <div class="profile">
             <div class="profile-img">
                 <div class="profile-avatar">
-                    <img width="50" src="<?php echo $profilePicUrl; ?>" alt="">
+                    <img src="<?php echo $profilePicUrl; ?>" alt="">
                 </div>
             </div>
             <div class="profile-detail">

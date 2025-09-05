@@ -60,7 +60,7 @@ if ($canEdit) { ?>
                 </li>
             <?php } ?>
 
-            <?php if (User::canAddCustomProduct() && ($action == 'catalog') && !FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { 
+            <?php /*if (User::canAddCustomProduct() && ($action == 'catalog') && !FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { 
                 $prodUrl = UrlHelper::generateUrl('seller', 'products');                ?>
                 <li>
                     <a href="<?php echo $prodUrl; ?>" class="btn btn-outline-gray btn-icon">
@@ -70,7 +70,7 @@ if ($canEdit) { ?>
                         </svg><?php echo Labels::getLabel('LBL_BACK_TO_INVENTORY', $siteLangId); ?>
                     </a>
                 </li>
-            <?php } ?>
+            <?php } */ ?>
 
 
             <?php if (isset($otherButtons) && is_array($otherButtons) && !empty($otherButtons)) {
@@ -107,7 +107,7 @@ if ($canEdit) { ?>
                                     <?php echo $icon . $label; ?>
                                 </a>
                             </li>
-                    <?php }
+            <?php }
                     }
                 }
             } ?>

@@ -210,6 +210,7 @@ class CustomProductsController extends SellerBaseController
         $this->set("codEnabled", $codEnabled);
         $this->set("canEditTags",  $this->userPrivilege->canEditProducts(0, true));
         $this->set("langId", $langId);
+        $this->set("productType", $productType);
         $this->set("recordId", $recordId);
         $this->set('productOptions', $productOptions);
         $this->set('formLayout', Language::getLayoutDirection($langId));
