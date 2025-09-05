@@ -1,3 +1,4 @@
+//.products
 .products {
     position: relative;
     text-align: center;
@@ -13,10 +14,17 @@
     flex-direction: column;
     gap: 1rem;
 
-    a {
-        // color: inherit;
-        // font-size: inherit;
+    &-effect-zoom {
+        @include hover-zoom;
     }
+
+    // &-effect-zoom1 {
+    //     @include hover-zoom;
+    // }
+
+    // &-effect-zoom2 {
+    //     @include hover-zoom;
+    // }
 
     &:hover,
     &:focus,
@@ -102,17 +110,18 @@
         background-color: $bg-gray;
         border-radius: $kart;
         @include placeholder;
-        @include shine;
-        @include zoom;
+        // @include shine;
+
 
         img {
+            @include transition;
             @include imgSize;
             // border: solid 1px lighten($border-color, 8);
             //  mix-blend-mode: multiply;
             object-fit: cover;
             max-width: 100%;
             //  width: 100%;
-            transition: all 0.5s linear;
+
         }
 
         >a {
