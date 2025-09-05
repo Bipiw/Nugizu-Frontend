@@ -118,7 +118,12 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
             <div class="divider"></div>
             <div class="dropdown-menu-item">
                 <a class="dropdown-menu-link" data-org-url="<?php echo $dashboardOrgUrl; ?>"
-                    href="<?php echo $dashboardUrl; ?>"><?php echo Labels::getLabel("LBL_Dashboard", $siteLangId); ?></a>
+                    href="<?php echo $dashboardUrl; ?>"> <svg class="svg" width="18" height="18">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard">
+                        </use>
+                    </svg>
+                    <?php echo Labels::getLabel("LBL_Dashboard", $siteLangId); ?></a>
             </div>
             <?php
                     $this->includeTemplate('_partial/header/sellerUserArea.php', ['siteLangId' => $siteLangId]);
@@ -127,12 +132,24 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
             <div class="dropdown-menu-item">
                 <a class="dropdown-menu-link"
                     data-org-url="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, $getOrgUrl, false); ?>"
-                    href="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></a>
+                    href="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>">
+                    <svg class="svg" width="18" height="18">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard">
+                        </use>
+                    </svg>
+                    <?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></a>
             </div>
             <div class="dropdown-menu-item logout">
                 <a class="dropdown-menu-link"
                     data-org-url="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', array(), CONF_WEBROOT_FRONTEND, null, false, $getOrgUrl); ?>"
-                    href="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', [], CONF_WEBROOT_FRONTEND); ?>"><?php echo Labels::getLabel('LBL_Logout', $siteLangId); ?>
+                    href="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', [], CONF_WEBROOT_FRONTEND); ?>"> <svg
+                        class="svg" width="18" height="18">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard">
+                        </use>
+                    </svg>
+                    <?php echo Labels::getLabel('LBL_Logout', $siteLangId); ?>
                 </a>
             </div>
         </div>

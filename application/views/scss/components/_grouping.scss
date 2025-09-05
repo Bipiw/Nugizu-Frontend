@@ -1,4 +1,4 @@
-$space: 25px;
+$space: 1rem;
 
 .categories-menu {
     overflow: hidden;
@@ -6,6 +6,10 @@ $space: 25px;
     height: 100%;
     //  padding: $space;
     max-width: 330px;
+
+    .offcanvas-body {
+        padding: 1rem 1rem;
+    }
 }
 
 //grouping
@@ -73,7 +77,7 @@ $space: 25px;
         height: 20px;
         padding: 0;
         margin-top: 1rem;
-        margin-#{$end-direction}: 25px;
+        margin-#{$end-direction}: $space;
         border: none;
         background-color: transparent;
     }
@@ -137,8 +141,8 @@ $space: 25px;
                     background: currentColor;
                     display: block;
                     position: absolute;
-                    #{$start-direction}: 28px;
-                    top: 22px;
+                    #{$start-direction}: 1.5625rem;
+                    top: 1.5625rem;
                     border-radius: 50%;
                 }
             }

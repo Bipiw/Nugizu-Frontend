@@ -29,27 +29,27 @@ $input-border-focus: #000;
         display: block;
     }
 
+    //.open-search-form
     &-form {
+        background-color: #eaeaeab0;
+        border: solid 1px transparent;
+        border-radius: 40px;
         // overflow: hidden;
         display: flex;
         align-items: center;
         position: relative;
-        background-color: transparent;
         margin: 0;
         padding: 0;
         flex: 1;
-        border: solid 2px #191919;
-        border-radius: 40px;
-        background-color: transparent;
-        transition: all 0.2s ease;
+        transition: all 0.1s ease;
 
         &:focus,
         &:focus-within {
             border-radius: 40px;
-            border-color: #888;
+            border-color: #dddddd;
             // box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
             outline: none;
-            transition: all 0.2s ease;
+            transition: all 0.1s ease;
         }
 
         &-select,
@@ -126,7 +126,7 @@ $input-border-focus: #000;
         &:focus {
             box-shadow: none;
             transition: 0.3s all ease-in-out;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+            //  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
             outline: none;
             transition: all 0.2s ease;
         }
@@ -162,6 +162,12 @@ $input-border-focus: #000;
         }
     }
 
+    .dropdown-menu-browse {
+        padding: 1rem;
+
+        &.show {}
+    }
+
     .search-suggestions {
         @include bg-white;
         box-shadow: $shadow;
@@ -181,9 +187,7 @@ $input-border-focus: #000;
     }
 }
 
-.dropdown-menu-browse {
-    &.show {}
-}
+
 
 .main-search {
     padding: 10px 0;

@@ -15,11 +15,11 @@ $html = ($layoutType == applicationConstants::SCREEN_MOBILE) ? '<i class="icon i
 $userPrivilege = UserPrivilege::getInstance();
 if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) {
     ?>
-    <div class="<?php echo $liClass; ?>">
-        <a class="<?php echo $aClass; ?>"
-            href="<?php echo UrlHelper::generateUrl('Seller', 'Sales', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_Sales", $siteLangId); ?><?php echo $html; ?></a>
-    </div>
-    <?php
+<div class="<?php echo $liClass; ?>">
+    <a class="<?php echo $aClass; ?>"
+        href="<?php echo UrlHelper::generateUrl('Seller', 'Sales', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_Sales", $siteLangId); ?><?php echo $html; ?></a>
+</div>
+<?php
 }
 ?>
 
@@ -29,9 +29,9 @@ if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) {
         $prodUrl = UrlHelper::generateUrl('seller', 'catalog', [], CONF_WEBROOT_DASHBOARD);
     }
     ?>
-    <div class="<?php echo $liClass; ?>">
-        <a class="<?php echo $aClass; ?>"
-            href="<?php echo $prodUrl; ?>"><?php echo Labels::getLabel('LBL_Shop_Inventory', $siteLangId); ?><?php echo $html; ?></a>
-    </div>
+<div class="<?php echo $liClass; ?>">
+    <a class="<?php echo $aClass; ?>"
+        href="<?php echo $prodUrl; ?>"><?php echo Labels::getLabel('LBL_Shop_Inventory', $siteLangId); ?><?php echo $html; ?></a>
+</div>
 
 <?php } ?>

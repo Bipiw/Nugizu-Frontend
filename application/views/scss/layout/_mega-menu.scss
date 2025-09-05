@@ -241,7 +241,7 @@
 
       &-link {
         font-weight: $font-weight-regular;
-        color: $txt-body;
+        color: $txt-gray;
         text-transform: none;
         padding: 4px 0;
         position: relative;
@@ -269,6 +269,7 @@
 
       &-head {
         font-weight: $font-weight-bold;
+        color: $txt-body;
       }
     }
   }

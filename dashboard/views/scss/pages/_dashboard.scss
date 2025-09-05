@@ -260,6 +260,7 @@
 		.header-icons-group {
 			display: flex;
 			align-items: center;
+			gap: 5px;
 			justify-content: flex-end;
 			color: #fff;
 			margin-#{$start-direction}: auto;
@@ -269,10 +270,15 @@
 			background-color: transparent;
 			border: none;
 			display: flex;
+			align-items: center;
+			justify-content: center;
 			margin: 0;
-			padding: 0.6rem 0.75rem;
+			padding: 0.6rem;
+			aspect-ratio: 1/1;
 			position: relative;
 			color: $txt-gray;
+			@include btn-hover;
+			border-radius: 100px;
 
 			.svg,
 			img {
