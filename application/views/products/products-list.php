@@ -5,7 +5,6 @@ $displayProductNotAvailableLable = false;
 if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
     $displayProductNotAvailableLable = true;
 }
-
 ?>
 <div id="productsList">
     <div class="product-listing" data-view="<?php echo $colMdVal; ?>">
@@ -87,49 +86,49 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                 </div>
                 <!--/product tile-->
             <?php } ?>
-        </div>
-        <?php
-        $searchFunction = 'goToProductListingSearchPage';
-        if (isset($pagingFunc)) {
-            $searchFunction = $pagingFunc;
-        }
-
-        $postedData['page'] = (isset($page)) ? $page : 1;
-        $postedData['recordDisplayCount'] = $recordCount;
-        $postedData['pageRecordCount'] = FilterHelper::encrypt($recordCount);
-        echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
-        $pagingArr = array('pageCount' => $pageCount, 'page' => $postedData['page'], 'recordCount' => $recordCount, 'callBackJsFunc' => $searchFunction);
-        $itemsPerPage = FatApp::getConfig('CONF_ITEMS_PER_PAGE_CATALOG', FatUtility::VAR_INT, 10);
-        if ($itemsPerPage < $recordCount) { ?>
-            <div class="collection-pager">
-                <?php
-                $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
-                if (!isset($removePageSize)) { ?>
-                    <select name="pageSizeSelect" id="pageSizeSelect" class="custom-select sorting-select">
-                        <?php foreach ($pageSizeArr as $key => $val) { ?>
-                            <option value="<?php echo $key; ?>" <?php echo ($key == $pageSize) ? 'selected' : ''; ?>>
-                                <?php echo $val; ?>
-                            </option>
-                            <?php
-                            if ($recordCount < $key) {
-                                break;
-                            }
-                        } ?>
-                    </select>
-                <?php } ?>
-            </div>
-        <?php }
-        } else { ?>
     </div>
     <?php
-    $arr['recordDisplayCount'] = $recordCount;
-    $arr['pageRecordCount'] = FilterHelper::encrypt($recordCount);
-    echo FatUtility::createHiddenFormFromData($arr, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
-    $message = Labels::getLabel('LBL_No_Records_Found', $siteLangId);
-    $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message));
+            $searchFunction = 'goToProductListingSearchPage';
+            if (isset($pagingFunc)) {
+                $searchFunction = $pagingFunc;
+            }
+
+            $postedData['page'] = (isset($page)) ? $page : 1;
+            $postedData['recordDisplayCount'] = $recordCount;
+            $postedData['pageRecordCount'] = FilterHelper::encrypt($recordCount);
+            echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
+            $pagingArr = array('pageCount' => $pageCount, 'page' => $postedData['page'], 'recordCount' => $recordCount, 'callBackJsFunc' => $searchFunction);
+            $itemsPerPage = FatApp::getConfig('CONF_ITEMS_PER_PAGE_CATALOG', FatUtility::VAR_INT, 10);
+            if ($itemsPerPage < $recordCount) { ?>
+        <div class="collection-pager">
+            <?php
+                $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
+                if (!isset($removePageSize)) { ?>
+                <select name="pageSizeSelect" id="pageSizeSelect" class="custom-select sorting-select">
+                    <?php foreach ($pageSizeArr as $key => $val) { ?>
+                        <option value="<?php echo $key; ?>" <?php echo ($key == $pageSize) ? 'selected' : ''; ?>>
+                            <?php echo $val; ?>
+                        </option>
+                    <?php
+                        if ($recordCount < $key) {
+                            break;
+                        }
+                    } ?>
+                </select>
+            <?php } ?>
+        </div>
+    <?php }
+        } else { ?>
+</div>
+<?php
+            $arr['recordDisplayCount'] = $recordCount;
+            $arr['pageRecordCount'] = FilterHelper::encrypt($recordCount);
+            echo FatUtility::createHiddenFormFromData($arr, array('name' => 'frmProductSearchPaging', 'id' => 'frmProductSearchPaging'));
+            $message = Labels::getLabel('LBL_No_Records_Found', $siteLangId);
+            $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId, 'message' => $message));
         } ?>
 <script>
-    $(function () {
+    $(function() {
         var e = document.getElementById("pageSizeSelect");
         if (e != null) {
             var pageSize = e.options[e.selectedIndex].value;

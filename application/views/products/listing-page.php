@@ -2,10 +2,9 @@
 $viewType = $viewType ?? '';
 if (empty($products)) {
     $pSrchFrm = Common::getSiteSearchForm();
-    // $pSrchFrm->fill(array('btnSiteSrchSubmit' => Labels::getLabel('LBL_Submit', $siteLangId)));
+    // $pSrchFrm->fill(array('btnSiteSrchSubmit' => Labels::getLabel('LBL_Submit', $siteLangId)));        
     $pSrchFrm->setFormTagAttribute('onsubmit', 'submitSiteSearch(this); return(false);');
-
-    $this->includeTemplate('_partial/no-product-found.php', array('pSrchFrm' => $pSrchFrm, 'siteLangId' => $siteLangId, 'postedData' => $postedData), true);
+    $this->includeTemplate('_partial/no-product-found.php', array('pSrchFrm' => $pSrchFrm, 'siteLangId' => $siteLangId, 'postedData' => $postedData, 'keyword' => $keyword), true);
     return;
 }
 
@@ -83,7 +82,7 @@ if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
             }
         }
 
-        ?>
+    ?>
         <section class="bg-shop shop-banner">
             <picture>
                 <source data-aspect-ratio="4:3" srcset="<?php echo rtrim($mobile_url, ','); ?>" media="(max-width: 767px)">
@@ -173,7 +172,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                                                 <span class="dot-count" id="mapFilterJs"></span>
                                             </button>
                                         </li>
-                                    <?php }
+                                <?php }
                                 } ?>
                             </ul>
                             <?php /* echo $frmProductSearch->getFieldHtml('pageSize'); */ ?>
@@ -181,7 +180,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
 
                     </div>
                 </div>
-                <?php
+            <?php
             }
             $productsData = array(
                 'products' => $products,
@@ -195,6 +194,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                 'pageSize' => $pageSize,
                 'pageSizeArr' => $pageSizeArr,
                 'viewType' => $viewType ?? '',
+                'keyword' => $keyword ?? '',
             );
             if ($vtype != "map") { ?>
                 <div class="collection-search-body collection-listing filter-left">
@@ -251,11 +251,11 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
 </section>
 
 <script>
-    $(function () {
+    $(function() {
         $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
         $productSearchPageType = '<?php echo $productSearchPageType; ?>';
         $recordId = <?php echo $recordId; ?>;
-    /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
+        /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
         loadProductListingfilters(document.frmProductSearch);
     });
 </script>

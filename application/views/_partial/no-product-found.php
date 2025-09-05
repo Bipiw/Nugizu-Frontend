@@ -17,9 +17,18 @@ $keywordFld->setFieldTagAttribute('onkeyup', 'animation(this)'); ?>
                 src="<?php echo CONF_WEBROOT_URL; ?>images/retina/empty-cart.svg"
                 alt="<?php echo Labels::getLabel('LBL_No_Product_found', $siteLangId); ?>">
             <h3><?php echo Labels::getLabel('LBL_WE_COULD_NOT_FIND_ANY_MATCHES!', $siteLangId); ?></h3>
-            <h6>
-                <?php echo Labels::getLabel('LBL_Please_check_if_you_misspelt_something_or_try_searching_again_with_fewer_keywords.', $siteLangId); ?>
-            </h6>
+            <?php
+            $word = LibHelper::correctMisspelled($keyword);
+            if ($keyword != $word) { ?>
+                <h6>
+                    <?php
+                    echo CommonHelper::replaceStringData(Labels::getLabel('LBL_DO_YOU_MEAN_{WORD}?', $siteLangId), ['{WORD}' => '<a class="link" href="javascript:void(0)" onclick="searchTags(this)" data-txt="' . $word . '">' . $word . '</a>']); ?>
+                </h6>
+            <?php } else { ?>
+                <h6>
+                    <?php echo Labels::getLabel('LBL_Please_check_if_you_misspelt_something_or_try_searching_again_with_fewer_keywords.', $siteLangId); ?>
+                </h6>
+            <?php } ?>
             <br>
             <div class="row justify-content-center">
                 <div class="col-md-6 mb-4">

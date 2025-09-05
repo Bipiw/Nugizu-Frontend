@@ -74,7 +74,8 @@ class SearchItem extends MyAppModel
                         $arr_url_params['collection_id'] = $valueString;
                         break;
                     case 'keyword':
-                        $arr_url_params[$keyString] = str_replace('++', '&', $valueString);
+                        $keyword = str_replace('++', '&', $valueString);
+                        $arr_url_params[$keyString] = $keyword;
                         break;
                     case 'page':
                     case 'category':

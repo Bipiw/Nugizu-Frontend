@@ -316,7 +316,7 @@ class LibHelper extends FatUtility
         if (empty($email)) {
             return '';
         }
-        
+
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             list($first, $last) = explode('@', $email);
             $first = str_replace(substr($first, 1), str_repeat('*', strlen($first) - 2), $first) . substr($first, -1);
@@ -477,7 +477,7 @@ class LibHelper extends FatUtility
             $error =  Labels::getLabel('MSG_INVALID_KEY_NAME', $langId);
             return false;
         }
-        
+
         $pluginType = Plugin::getAttributesByCode($keyName, 'plugin_type');
 
         $directory = Plugin::getDirectory($pluginType);
@@ -574,5 +574,26 @@ class LibHelper extends FatUtility
             $value = $str . $value;
         });
         return $arr;
+    }
+
+    public static function correctMisspelled($keyword)
+    {
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (!empty($pluginData)) {
+            $langId = CommonHelper::getLangId();
+            $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+            if (false === $pluginObj->init()) {
+                return $keyword;
+            }
+            $langArr =  Language::getAllCodesAssoc();
+            $content = $pluginObj->matchingWord($keyword, $langArr[$langId]);
+            if (empty($content) || false == $content['status']) {
+                return $keyword;
+            }
+            return $content['data']['keyword'];
+        } else {
+            return $keyword;
+        }
     }
 }

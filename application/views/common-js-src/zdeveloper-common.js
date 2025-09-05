@@ -1065,7 +1065,7 @@ $(function () {
         searchSuggestionsJs.html("");
     };
     searchTags = function (obj) {
-        var frmSiteSearch = document.frmSiteSearch;
+        var frmSiteSearch = document.frmSiteSearchCustom;
         $(frmSiteSearch.keyword).val($(obj).data("txt"));
         $(frmSiteSearch).trigger("submit");
     };
