@@ -37,7 +37,7 @@ if ($recentViewedProducts) { ?>
                         }
                         $productUrl = UrlHelper::generateUrl('Products', 'View', array($rProduct['selprod_id'])); ?>
                 <div class="js-carousel-item">
-                    <div class="products products-effect-1">
+                    <div class="products products-effect-zoom">
                         <div class="products-body">
                             <div class="badges-wrap">
                                 <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $rProduct['product_type'], 'siteLangId' => $siteLangId], false);

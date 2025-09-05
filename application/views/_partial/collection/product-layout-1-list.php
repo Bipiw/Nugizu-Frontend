@@ -1,5 +1,5 @@
 <div
-    class="products products-effect-1 <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
+    class="products products-effect-zoom <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
     <div class="products-body">
         <?php if ($product['selprod_stock'] <= 0) { ?>
         <div class="out-of-stock-txt">
