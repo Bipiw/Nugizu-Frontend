@@ -12,7 +12,7 @@ if ($recommendedProducts) { ?>
                 <h2><?php echo Labels::getLabel('LBL_Recommended_Products', $siteLangId); ?></h2>
             </div>
             <div class="section-action">
-                <div class="slider-controls recommendedprod">
+                <div class="slider-controls recommendedprod d-none">
                     <button class="btn btn-prev slick-arrow arrow-prev" type="button" aria-label="Previous">
                         <span></span>
                     </button>

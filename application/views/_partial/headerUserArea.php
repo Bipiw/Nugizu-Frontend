@@ -135,7 +135,7 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
                     href="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>">
                     <svg class="svg" width="18" height="18">
                         <use
-                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard">
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-profile">
                         </use>
                     </svg>
                     <?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></a>
@@ -146,7 +146,7 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
                     href="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', [], CONF_WEBROOT_FRONTEND); ?>"> <svg
                         class="svg" width="18" height="18">
                         <use
-                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard">
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-logout">
                         </use>
                     </svg>
                     <?php echo Labels::getLabel('LBL_Logout', $siteLangId); ?>
