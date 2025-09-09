@@ -24,67 +24,68 @@ if ($isWishList) {
         </div>
         <div class="card-body">
             <?php if ($shops) { ?>
-            <div class="featured">
-                <?php foreach ($shops as $shop) {
+                <div class="featured">
+                    <?php foreach ($shops as $shop) {
                         $uploadedTime = AttachedFile::setTimeParam($shop['shop_updated_on']);
                     ?>
-                <div class="featured-item">
-                    <div class="featured-item__body">
-                        <div class="favourite-wrapper">
-                            <div class="favourite heart-wrapper is-active">
-                                <a href="javascript:void(0);"
-                                    onclick="toggleShopFavorite2(<?php echo $shop['shop_id']; ?>)"
-                                    title="<?php echo Labels::getLabel('LBL_Unfavorite_Shop', $siteLangId); ?>">
+                        <div class="featured-item">
+                            <div class="featured-item__head">
+                                <div class="actions">
+                                    <a href="javascript:void(0)" class="icons-wrapper" onclick="toggleShopFavorite2(<?php echo $shop['shop_id'] ?>);">
+                                        <svg class="svg" width="18" height="18">
+                                            <use xlink:href="/dashboard/images/retina/sprite-actions.svg?t=1736965800#delete">
+                                            </use>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="featured-item__body">
+                                <div class="featured_logo"><img
+                                        src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'shopLogo', array($shop['shop_id'], $siteLangId, ImageDimension::VIEW_THUMB, 0, false), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>"
+                                        alt="<?php echo $shop['shop_name']; ?>"></div>
+                                <div class="featured_detail">
+                                    <div class="featured_name"><a
+                                            href="<?php echo UrlHelper::generateUrl('shops', 'view', [$shop['shop_id']], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>"><?php echo $shop['shop_name']; ?></a>
+                                    </div>
+                                    <div class="featured_location">
+                                        <?php echo $shop['state_name']; ?><?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?><?php echo $shop['country_name']; ?>
+                                    </div>
+                                </div>
 
-                                </a>
-                            </div>
-                        </div>
-                        <div class="featured_logo"><img
-                                src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'shopLogo', array($shop['shop_id'], $siteLangId, ImageDimension::VIEW_THUMB, 0, false), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>"
-                                alt="<?php echo $shop['shop_name']; ?>"></div>
-                        <div class="featured_detail">
-                            <div class="featured_name"><a
-                                    href="<?php echo UrlHelper::generateUrl('shops', 'view', [$shop['shop_id']], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>"><?php echo $shop['shop_name']; ?></a>
-                            </div>
-                            <div class="featured_location">
-                                <?php echo $shop['state_name']; ?><?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?><?php echo $shop['country_name']; ?>
-                            </div>
-                        </div>
-
-                        <!-- Shop Badge  -->
-                        <?php
+                                <!-- Shop Badge  -->
+                                <?php
                                 $badgesArr = Badge::getShopBadges($siteLangId, [$shop['shop_id']]);
                                 $this->includeTemplate('_partial/badge-ui.php', ['badgesArr' => $badgesArr, 'siteLangId' => $siteLangId], false);
                                 ?>
-                    </div>
-                    <div class="featured-item__foot">
-                        <div class="featured_footer">
-                            <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && round($shop['shopRating']) > 0) { ?>
-                            <div class="products__rating">
-                                <svg class="svg svg-star" width="16" height="16">
-                                    <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
-                                    </use>
-                                </svg>
-
-                                <span class="rate"><?php echo  round($shop['shopRating'], 1); ?><span></span></span>
                             </div>
-                            <?php } ?>
-                            <a href="<?php echo UrlHelper::generateUrl('shops', 'view', [$shop['shop_id']], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>"
-                                class="btn btn-brand btn-sm"><?php echo Labels::getLabel('LBL_Shop_Now', $siteLangId); ?></a>
-                        </div>
-                    </div>
+                            <div class="featured-item__foot">
+                                <div class="featured_footer">
+                                    <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && round($shop['shopRating']) > 0) { ?>
+                                        <div class="products__rating">
+                                            <svg class="svg svg-star" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
+                                                </use>
+                                            </svg>
 
-                </div>
-                <?php } ?>
-                <?php
+                                            <span class="rate"><?php echo  round($shop['shopRating'], 1); ?><span></span></span>
+                                        </div>
+                                    <?php } ?>
+                                    <a href="<?php echo UrlHelper::generateUrl('shops', 'view', [$shop['shop_id']], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>"
+                                        class="btn btn-brand btn-sm"><?php echo Labels::getLabel('LBL_Shop_Now', $siteLangId); ?></a>
+                                </div>
+                            </div>
+
+                        </div>
+                    <?php } ?>
+                    <?php
                     $postedData['page'] = $page;
                     echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmFavShopSearchPaging'));
 
                     $pagingArr = array('pageCount' => $pageCount, 'page' => $page, 'callBackJsFunc' => 'goToFavoriteShopSearchPage');
                     $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
                     ?>
-            </div>
+                </div>
             <?php } else {
                 $this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false);
             } ?>
