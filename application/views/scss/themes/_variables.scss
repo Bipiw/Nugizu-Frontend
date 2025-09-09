@@ -412,9 +412,7 @@ $avatar-ratio: 1/1;
 }
 
 @mixin transition {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition: all .4s;
 }
 
 @mixin shine {
@@ -479,6 +477,26 @@ $avatar-ratio: 1/1;
   }
 }
 
+@mixin hover-zoom {
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+
+  img {
+    @include transition;
+    transform: scale(1);
+
+  }
+
+  &:hover {
+    img {
+      @include transition;
+      transform: scale(1.1);
+    }
+  }
+}
+
 @mixin focus-visible {
   outline: rgb(19, 110, 248) solid 2px;
   outline-offset: 3px;
@@ -494,6 +512,31 @@ $avatar-ratio: 1/1;
 @mixin imgSize {
   //width: 100%;
   // height: 100%;
+}
+
+@mixin gradientBorder {
+  background: #ff5c78;
+  background: conic-gradient(from 180deg at 50% 50%, #ff8475 0deg, #ff8475 5.52deg, #ff5c78 34.14deg, #ff87c6 60.76deg, #ff615e 90.06deg, orange 126.4deg, #ff7542 147.8deg, #ff5976 178.84deg, #fc83d7 215.2deg, #ff44a8 242.34deg, #f980d3 270.21deg, #dface6 299.57deg, #fd91c1 321.7deg, #ff8475 1turn);
+  background: conic-gradient(from 180deg at 50% 50%, color(display-p3 1 .518 .459) 0deg, color(display-p3 1 .518 .459) 5.52deg, color(display-p3 1 .361 .471) 34.14deg, color(display-p3 1 .529 .776) 60.76deg, color(display-p3 1 .384 .369) 90.06deg, color(display-p3 1 .647 0) 126.4deg, color(display-p3 1 .459 .259) 147.8deg, color(display-p3 1 .341 .463) 178.84deg, color(display-p3 .991 .518 .843) 215.2deg, color(display-p3 1 .267 .659) 242.34deg, color(display-p3 .976 .502 .824) 270.21deg, color(display-p3 .875 .675 .902) 299.57deg, color(display-p3 .992 .569 .755) 321.7deg, color(display-p3 1 .518 .459) 1turn);
+  background-position: 50%;
+  background-size: 150% 100%;
+  border: 0;
+  border-radius: 10px;
+  color: #000;
+  overflow: hidden;
+  padding: 6px;
+  position: relative;
+
+  &::before {
+    background: #fff;
+    inset: 6px;
+    content: "";
+    opacity: .9;
+    position: absolute;
+    border-radius: 6px;
+
+  }
+
 }
 
 @mixin flash-move {

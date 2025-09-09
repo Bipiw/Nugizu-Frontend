@@ -1,23 +1,23 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['products']) && count($collection['products']) > 0) { ?>
-    <section class="section bg-gray" data-section="section">
-        <div class="container">
-            <header class="section-head">
-                <div class="section-heading">
-                    <h2><?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?></h2>
-                </div> <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
-                    <div class="section-action">
-                        <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
-                            class="link-underline">
-                            <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
-                        </a>
-                    </div>
-                <?php } ?>
-            </header>
-            <div class="section-body">
-                <div class="product-layout-3"
-                    data-view="<?php echo (0 < $collection['collection_primary_records'] ? $collection['collection_primary_records'] : 3); ?>">
-                    <?php
+<section class="section bg-gray" data-section="section">
+    <div class="container">
+        <header class="section-head">
+            <div class="section-heading">
+                <h2><?php echo ($collection['collection_name'] != '') ? $collection['collection_name'] : ''; ?></h2>
+            </div> <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
+            <div class="section-action">
+                <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                    class="link-underline">
+                    <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+                </a>
+            </div>
+            <?php } ?>
+        </header>
+        <div class="section-body">
+            <div class="product-layout-3"
+                data-view="<?php echo (0 < $collection['collection_primary_records'] ? $collection['collection_primary_records'] : 3); ?>">
+                <?php
                     $tRightRibbons = $collection['tRightRibbons'];
                     $i = 1;
                     foreach ($collection['products'] as $product) {
@@ -34,16 +34,16 @@ if (isset($collection['products']) && count($collection['products']) > 0) { ?>
                         include('product-layout-3-list.php');
                         $i++;
                     } ?>
-                </div>
             </div>
-            <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
-                <div class="section-foot">
-                    <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
-                        class="link-underline">
-                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
-                    </a>
-                </div>
-            <?php } ?>
         </div>
-    </section>
+        <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
+        <div class="section-foot">
+            <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                class="link-underline">
+                <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+            </a>
+        </div>
+        <?php } ?>
+    </div>
+</section>
 <?php }

@@ -522,6 +522,10 @@ mark,
   top: 8px;
   display: flex;
   flex-flow: row wrap;
+
+  .badge {
+    @include flash-move;
+  }
 }
 
 .dropdown-addresses {
@@ -611,6 +615,7 @@ mark,
   border-radius: 0;
   border: none;
   padding: 3px 6px;
+  line-height: 1.5;
   font-size: 11px;
   font-weight: 600;
 }
