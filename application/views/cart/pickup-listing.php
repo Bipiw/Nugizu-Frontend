@@ -45,8 +45,11 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                     onClick="listCartProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>);">
                                     <?php echo Labels::getLabel('LBL_SHIP_ENTIRE_ORDER', $siteLangId); ?>
                                 </button>
-                            <?php } ?>
-                            <?php if ($instantDeliveryItemsCount == $productsCount) { ?>
+                            <?php }
+                            if ($shipItemsCount == $productsCount && $instantDeliveryItemsCount == $productsCount) { ?>
+                                <span> || </span>
+                            <?php }
+                            if ($instantDeliveryItemsCount == $productsCount) { ?>
                                 <button type="button" class="link-underline"
                                     onClick="listCartProducts(<?php echo Shipping::FULFILMENT_INSTANT_DELIVERY; ?>);">
                                     <?php echo Labels::getLabel('LBL_DELIVER_INSTANT_ENTIRE_ORDER', $siteLangId); ?>

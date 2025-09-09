@@ -429,3 +429,7 @@
     - Bug-095505 - The "Generate Description" popup opens from the wrong direction.
     - Bug-095504 - The auto-generated product description is not being saved.
     - Bug-095914 - No info, msg is there while enabling and disabling the "Ship by shop only".
+    - Bug-096088 - Delivery type field is appearing unnecessary.
+    - Bug-096097 - IT sows invalid request while setuping a banner collection layout 4
+    - Bug-096135 - Page is not getting refreshed.
+    - Bug-096146 - Validation content is not proper and also no proper space.

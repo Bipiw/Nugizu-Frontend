@@ -41,12 +41,25 @@ $(document).on("change", ".state", function () {
 });
 
 $(document).on("change", ".fulfillmentTypeJs", function () {
-    let shipElements = $('.shipByShopJs, .orderBroadCastingJs, .manualShippingRatesJs, .deliveryRadiusJs, .instantDeliveryJs');
+    let shipElements = $('.orderBroadCastingJs, .manualShippingRatesJs, .deliveryRadiusJs, .instantDeliveryJs');
     /* Pickup only */
     if (1 == $(this).val()) {
         shipElements.hide();
     } else {
         shipElements.show();
+        if (!$('.shipByShopJs').prop("checked")) {
+            $('.instantDeliveryJs').hide();
+        }
+    }
+});
+
+$(document).on("change", ".shipByShopJs", function () {
+    let shipElements = $('.instantDeliveryJs');
+
+    if ($(this).prop("checked") && $('.fulfillmentTypeJs').val() != 1) {
+        shipElements.show();
+    } else {
+        shipElements.hide();
     }
 });
 
@@ -141,7 +154,7 @@ $(document).on("change", ".fulfillmentTypeJs", function () {
                 shopLangForm(t.shopId, t.langId);
                 return;
             }
-            shopForm();
+            location.reload();
             return;
         });
     };

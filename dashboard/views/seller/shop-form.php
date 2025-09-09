@@ -41,7 +41,7 @@ $fld->addFieldTagAttribute('maxlength', Shop::GOVT_INFO_LEN);
 $fld = $shopFrm->getField('shop_ship_by_me');
 if ($fld != null) {
     HtmlHelper::configureSwitchForCheckbox($fld);
-    // $fld->setWrapperAttribute('class', 'shipByShopJs');
+    $fld->setFieldTagAttribute('class', 'shipByShopJs');
     $fld->developerTags['noCaptionTag'] = true;
     $fld->developerTags['colWidthValues'] = [null, '4', null, null];
 }

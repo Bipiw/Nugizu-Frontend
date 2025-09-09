@@ -307,6 +307,7 @@ class AdminPrivilege
                 static::SECTION_PAGES_LANGUAGE_DATA => Labels::getLabel('NAV_PAGES_LANGUAGE_DATA_SETTINGS', $langId),
                 static::SECTION_GETTING_STARTED => Labels::getLabel('NAV_GETTING_STARTED', $langId),
                 static::SECTION_REQUEST_FOR_QUOTE => Labels::getLabel('NAV_REQUEST_FOR_QUOTES', $langId),
+                static::SECTION_RFQ_OFFERS => Labels::getLabel('NAV_RFQ_OFFERS', $langId),
                 static::SECTION_DELIVERY_SLOTS => Labels::getLabel('NAV_DELIVERY_REQUEST', $langId),
 
                 /* static::SECTION_Languages => Labels::getLabel('NAV_LANGUAGES',$langId),
