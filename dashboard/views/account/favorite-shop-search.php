@@ -33,7 +33,7 @@ if ($isWishList) {
                                 <div class="actions">
                                     <a href="javascript:void(0)" class="icons-wrapper" onclick="toggleShopFavorite2(<?php echo $shop['shop_id'] ?>);">
                                         <svg class="svg" width="18" height="18">
-                                            <use xlink:href="/dashboard/images/retina/sprite-actions.svg?t=1736965800#delete">
+                                            <use xlink:href="/dashboard/images/retina/sprite-actions.svg?t=1736965800#close">
                                             </use>
                                         </svg>
                                     </a>
