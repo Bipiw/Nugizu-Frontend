@@ -272,7 +272,7 @@ class BuyerController extends BuyerBaseController
             }
             if ($val['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $data = json_decode($val['ops_booked_slots'], true);
-                $childOrderDetail[$op_id]['ops_booked_slots_count'] = count($data['booked_slots']);
+                $childOrderDetail[$op_id]['ops_booked_slots_count'] = isset($data['booked_slots']) ? count($data['booked_slots']) : 0;
                 $childOrderDetail[$op_id]['ops_booked_slots'] = CommonHelper::setSlotsForMobile($val['ops_booked_slots'], true);
             }
             if ($val['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
@@ -790,7 +790,7 @@ class BuyerController extends BuyerBaseController
             $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
             if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $data = json_decode($order['ops_booked_slots'], true);
-                $order['ops_booked_slots_count'] = count($data['booked_slots']);
+                $order['ops_booked_slots_count'] = isset($data['booked_slots']) ? count($data['booked_slots']) : 0;
                 $order['ops_booked_slots'] = CommonHelper::setSlotsForMobile($order['ops_booked_slots'], true);
             }
             if ($order['op_product_type'] != Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {

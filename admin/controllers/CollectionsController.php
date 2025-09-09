@@ -911,7 +911,7 @@ class CollectionsController extends ListingBaseController
         $collectionId = FatUtility::int($collectionId);
 
         $collectionDetails = Collections::getAttributesById($collectionId);
-        if (false != $collectionDetails && ($collectionDetails['collection_active'] != applicationConstants::ACTIVE || $collectionDetails['collection_deleted'] == applicationConstants::YES)) {
+        if (false != $collectionDetails && $collectionDetails['collection_deleted'] == applicationConstants::YES) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
 
@@ -944,7 +944,7 @@ class CollectionsController extends ListingBaseController
         $recordId = FatUtility::int($recordId);
 
         $collectionDetails = Collections::getAttributesById($collectionId);
-        if (false != $collectionDetails && ($collectionDetails['collection_active'] != applicationConstants::ACTIVE || $collectionDetails['collection_deleted'] == applicationConstants::YES)) {
+        if (false != $collectionDetails &&  $collectionDetails['collection_deleted'] == applicationConstants::YES) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
 
@@ -1165,7 +1165,7 @@ class CollectionsController extends ListingBaseController
         $recordId = FatUtility::int($recordId);
 
         $this->collectionDetails = Collections::getAttributesById($collectionId);
-        if (false != $this->collectionDetails && ($this->collectionDetails['collection_active'] != applicationConstants::ACTIVE || $this->collectionDetails['collection_deleted'] == applicationConstants::YES)) {
+        if (false != $this->collectionDetails && $this->collectionDetails['collection_deleted'] == applicationConstants::YES) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
         $type = $this->collectionDetails['collection_type'];
@@ -1273,7 +1273,7 @@ class CollectionsController extends ListingBaseController
         }
 
         $collectionDetails = Collections::getAttributesById($collectionId);
-        if (false != $collectionDetails && ($collectionDetails['collection_active'] != applicationConstants::ACTIVE || $collectionDetails['collection_deleted'] == applicationConstants::YES)) {
+        if (false != $collectionDetails && $collectionDetails['collection_deleted'] == applicationConstants::YES) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
 
