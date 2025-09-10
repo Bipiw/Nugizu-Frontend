@@ -31,7 +31,7 @@
             margin: 0 3px;
 
             &:hover {
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
                 border-color: $brand-color;
             }
@@ -40,7 +40,7 @@
         &.selected {
             a {
                 border-color: $brand-color;
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
             }
         }

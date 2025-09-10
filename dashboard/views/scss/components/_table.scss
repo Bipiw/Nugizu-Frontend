@@ -10,17 +10,21 @@
 .table {
   font-size: 100%;
   background-color: #fff;
+  color: $txt-gray;
   margin-bottom: 0;
   text-align: inherit;
 
   //word-break: break-word;
   thead {
     th {
+
+      background-color: $bg-gray;
+      border-bottom: $border !important;
+      border-top: $border !important;
       //text-align: #{$start-direction};
       color: $txt-body;
-      padding: 0.5rem 1.5rem;
-      border-bottom: none;
-      background: $bg-gray;
+      font-size: 0.85rem;
+      padding: 1rem 1.5rem;
       font-weight: 500;
       vertical-align: top;
 

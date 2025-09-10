@@ -87,7 +87,11 @@ div.faqanswer {
 
 .form-faqs {
     &-input {
+        border-radius: 50px !important;
+        height: 3rem !important;
         background-color: #fff !important;
+        box-shadow: $shadow1 !important;
+        border-color: transparent !important;
     }
 }
 
@@ -118,8 +122,13 @@ div.faqanswer {
             border-#{$start-direction}: 10px solid transparent;
         }
 
+        &:hover {
+            @include bg-gray;
+            text-decoration: none;
+        }
+
         &.is--active {
-            background: $brand-color;
+            background-color: $brand-color;
             color: $brand-color-inverse;
             border-color: $brand-color;
         }

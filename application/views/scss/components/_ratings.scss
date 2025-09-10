@@ -35,6 +35,7 @@
     vertical-align: top;
     color: $secondary-color;
   }
+
   .totals-review {
     color: currentColor;
     background-color: transparent;
@@ -43,6 +44,7 @@
     margin-#{$start-direction}: 10px;
   }
 }
+
 .rating {
   display: flex;
   align-items: center;
@@ -58,7 +60,7 @@
 
     .link {
       &:after {
-        background: $brand-color;
+        background-color: $brand-color;
         color: $brand-color-inverse;
       }
     }

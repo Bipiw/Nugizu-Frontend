@@ -472,6 +472,26 @@ $avatar-ratio: 1/1 !default;
 	}
 }
 
+@mixin hover-zoom {
+	line-height: 1;
+	position: relative;
+	overflow: hidden;
+	will-change: transform;
+
+	img {
+		@include transition;
+		transform: scale(1);
+
+	}
+
+	&:hover {
+		img {
+			@include transition;
+			transform: scale(1.1);
+		}
+	}
+}
+
 @mixin focus-visible {
 	outline: rgb(19, 110, 248) solid 2px;
 	outline-offset: 3px;

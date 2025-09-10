@@ -110,9 +110,8 @@
         background-color: $bg-gray;
         border-radius: $kart;
         @include placeholder;
+
         // @include shine;
-
-
         img {
             @include transition;
             @include imgSize;
@@ -166,10 +165,11 @@
     }
 
     &-category {
+        display: inline-block;
         color: $txt-gray;
         font-size: 0.85rem;
         font-weight: $font-weight-regular;
-        //margin-bottom: 8px;
+        margin-bottom: 6px;
     }
 
     &-brand {

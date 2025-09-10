@@ -11,7 +11,7 @@
     background: $bg-white;
     flex-grow: 0;
     flex-basis: 0;
-    // background: $bg-gray;
+    // background-color: $bg-gray;
     // border-radius: $common-radius;
     //padding: 1.5rem;
     display: block;
@@ -61,7 +61,7 @@
   position: relative;
 
   &:after {
-    background: $brand-color;
+    background-color: $brand-color;
     width: 30px;
     height: 2px;
     //content: "";

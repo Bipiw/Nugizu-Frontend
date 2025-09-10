@@ -31,7 +31,7 @@
     th {
       padding: 0.5rem 1rem;
       border-bottom: none;
-      background: $bg-gray;
+      background-color: $bg-gray;
       background: $bg-brand-light;
       color: $brand-color;
       font-weight: $font-weight-regular;
@@ -51,7 +51,7 @@
 
   tr {
     &.selected-row {
-      background: $bg-gray;
+      background-color: $bg-gray;
     }
 
     &:last-child {

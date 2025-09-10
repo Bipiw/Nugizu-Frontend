@@ -84,13 +84,14 @@
   }
 
   .list-states {
-    background: $bg-gray;
+    background-color: $bg-gray;
     //padding: 1.5rem;
     border-radius: $common-radius;
     padding-#{$start-direction}: 2rem;
     list-style: none;
 
     &-item {
+
       // display: flex;
       // align-items: center;
       //padding: 0.5rem 0;

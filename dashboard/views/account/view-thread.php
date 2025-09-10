@@ -43,8 +43,8 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                     </div>
                     <div class="profile-detail">
                         <h6 class="profile-name"><?php echo $fromUserName; ?></h6>
-                        <p>
-                            <b><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></b>:
+                        <p class="text-muted">
+                            <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
                             <?php echo $messageDetail['thread_subject']; ?>
                         </p>
                     </div>

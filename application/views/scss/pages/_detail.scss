@@ -817,7 +817,7 @@ $sharing-height: 50px;
 
 .icn-quickview {
   margin: 0 auto;
-  background: $brand-color;
+  background-color: $brand-color;
   color: $brand-color-inverse;
   border-radius: 50%;
   width: 2.5rem;
@@ -876,7 +876,7 @@ $sharing-height: 50px;
 }
 
 .certified-bar {
-  background: $bg-gray;
+  background-color: $bg-gray;
   border-top: $border;
 
   ul {
