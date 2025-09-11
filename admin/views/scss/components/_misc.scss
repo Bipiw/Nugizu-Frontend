@@ -2734,8 +2734,8 @@ $header-height: 65px;
   @include media-breakpoint-up(lg) {
     position: sticky;
     top: 0;
-    z-index: $zindex-sticky;
-    z-index: 1021;
+    z-index: $zindex-sticky + 2;
+    // z-index: 1021;
     backdrop-filter: blur(7px);
   }
 
@@ -3732,12 +3732,7 @@ $header-height: 65px;
   .flatpickr-rContainer {
     width: 100%;
   }
-
-
 }
-
-
-
 
 .mobile-only {
   display: block;
@@ -3752,5 +3747,13 @@ $header-height: 65px;
 
   @include media-breakpoint-up(lg) {
     display: block;
+  }
+}
+
+.placeholder-image {
+  @include placeholder;
+
+  &[data-aspect-ratio="4:1"] {
+    aspect-ratio: 4/1;
   }
 }

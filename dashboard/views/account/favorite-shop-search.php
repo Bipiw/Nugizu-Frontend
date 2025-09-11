@@ -27,19 +27,11 @@ if ($isWishList) {
                 <div class="featured">
                     <?php foreach ($shops as $shop) {
                         $uploadedTime = AttachedFile::setTimeParam($shop['shop_updated_on']);
-                    ?>
+                        ?>
                         <div class="featured-item">
-                            <div class="featured-item__head">
-                                <div class="actions">
-                                    <a href="javascript:void(0)" class="icons-wrapper" onclick="toggleShopFavorite2(<?php echo $shop['shop_id'] ?>);">
-                                        <svg class="svg" width="18" height="18">
-                                            <use xlink:href="/dashboard/images/retina/sprite-actions.svg?t=1736965800#close">
-                                            </use>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="featured-item__body">
+                            <div class="featured-item__body"> <button type="button" class="btn-close btn-close-end"
+                                    onclick="toggleShopFavorite2(<?php echo $shop['shop_id'] ?>);">
+                                </button>
                                 <div class="featured_logo"><img
                                         src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'shopLogo', array($shop['shop_id'], $siteLangId, ImageDimension::VIEW_THUMB, 0, false), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>"
                                         alt="<?php echo $shop['shop_name']; ?>"></div>
@@ -48,7 +40,9 @@ if ($isWishList) {
                                             href="<?php echo UrlHelper::generateUrl('shops', 'view', [$shop['shop_id']], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>"><?php echo $shop['shop_name']; ?></a>
                                     </div>
                                     <div class="featured_location">
-                                        <?php echo $shop['state_name']; ?><?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?><?php echo $shop['country_name']; ?>
+                                        <?php echo $shop['state_name']; ?>
+                                        <?php echo ($shop['country_name'] && $shop['state_name']) ? ', ' : ''; ?>
+                                        <?php echo $shop['country_name']; ?>
                                     </div>
                                 </div>
 
@@ -68,7 +62,7 @@ if ($isWishList) {
                                                 </use>
                                             </svg>
 
-                                            <span class="rate"><?php echo  round($shop['shopRating'], 1); ?><span></span></span>
+                                            <span class="rate"><?php echo round($shop['shopRating'], 1); ?><span></span></span>
                                         </div>
                                     <?php } ?>
                                     <a href="<?php echo UrlHelper::generateUrl('shops', 'view', [$shop['shop_id']], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>"

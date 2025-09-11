@@ -101,6 +101,12 @@
   }
 }
 
+.list-inline {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
 .list-radio {
   display: flex;
   gap: 2px;

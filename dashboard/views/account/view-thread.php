@@ -33,7 +33,6 @@ $doNotshowMessages = $doNotshowMessages ?? false;
     $uploadedTime = AttachedFile::setTimeParam($fromUserUpdatedOn);
     $userImageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'user', [$fromUserId, ImageDimension::VIEW_THUMB, true], CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
     ?>
-
     <div class="communication-content threadJs" data-thread-id="<?php echo $messageDetail['thread_id'] ?>">
         <div class="card card-stretch mb-0">
             <div class="card-head">
