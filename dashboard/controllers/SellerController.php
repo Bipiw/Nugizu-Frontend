@@ -5104,6 +5104,7 @@ class SellerController extends SellerBaseController
             $fld1 = $frm->addIntegerField(Labels::getLabel('FRM_VALIDITY_(days)', $this->siteLangId), 'selprod_download_validity_in_days');
             $fld1->htmlAfterField = '<span class="note">' . Labels::getLabel('FRM_-1_FOR_UNLIMITED', $this->siteLangId) . '</span>';
             $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
+            $frm->addHiddenField('', 'selprod_instant_delivery', SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD);
         } elseif ($productData['product_type'] != Product::PRODUCT_TYPE_PHYSICAL) {
             $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
         } else {

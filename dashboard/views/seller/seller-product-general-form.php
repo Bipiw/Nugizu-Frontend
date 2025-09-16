@@ -661,6 +661,9 @@ if (null !== $fld) {
             <?php echo $frmSellerProduct->getFieldHtml('selprod_product_id');
             echo $frmSellerProduct->getFieldHtml('selprod_urlrewrite_id');
             echo $frmSellerProduct->getFieldHtml('selprod_id');
+            if ($product_type == Product::PRODUCT_TYPE_DIGITAL) {
+                echo $frmSellerProduct->getFieldHtml('selprod_instant_delivery');
+            }
             ?>
             </form>
             <?php echo $frmSellerProduct->getExternalJS(); ?>

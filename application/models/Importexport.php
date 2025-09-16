@@ -4427,7 +4427,7 @@ class Importexport extends ImportexportCommon
             $userId = (!$sellerId) ? $userId : $sellerId;
             $selProdGenArr['selprod_user_id'] = $userId;
             if (false === $errorInRow && count($selProdGenArr)) {
-                $prodData = Product::getAttributesById($productId, array('product_min_selling_price'));
+                $prodData = Product::getAttributesById($productId, array('product_min_selling_price', 'product_type'));
 
                 if (array_key_exists('selprod_price', $selProdGenArr)) {
                     if (is_array($prodData) && array_key_exists('product_min_selling_price', $prodData) && $selProdGenArr['selprod_price'] < $prodData['product_min_selling_price']) {
@@ -4455,6 +4455,9 @@ class Importexport extends ImportexportCommon
                 }
 
                 $selProdGenArr['selprod_added_on'] = date('Y-m-d H:i:s');
+                if ($prodData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+                    $selProdGenArr['selprod_instant_delivery'] = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+                }
 
                 $selProdData = SellerProduct::getAttributesById($selprodId, array('selprod_id', 'selprod_sold_count', 'selprod_user_id'));
 

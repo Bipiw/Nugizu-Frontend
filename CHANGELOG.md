@@ -438,3 +438,4 @@
     - Bug-096262 - Copy icon should be there on inventory setup page.
     - Bug-096196 - Flow related correction in case of Not available products under any of the
     - Bug-096194 - Validation prompt for "Not available Products" on the Cart Page for different Order Delivery Types
+    - Bug-096259 - unnecessary validation appears for digital product in instant delivery.
