@@ -25,7 +25,9 @@ $pickupItemsCount = count($pickupItems);
             var productData = [];
         </script>
         <ul class="list-cart">
-            <?php if ($instantDeliveryItemsCount != $productsCount) { ?>
+
+            <?php
+            if ($instantDeliveryItemsCount != $productsCount) { ?>
                 <li class="list-cart-item minus-space">
                     <div class="delivery-info">
                         <svg class="svg" width="20" height="20">
@@ -40,8 +42,11 @@ $pickupItemsCount = count($pickupItems);
                                     onClick="listCartProducts(<?php echo Shipping::FULFILMENT_SHIP; ?>);">
                                     <?php echo Labels::getLabel('LBL_SHIP_ENTIRE_ORDER', $siteLangId); ?>
                                 </button>
-                            <?php } ?>
-                            <?php if ($pickupItemsCount == $productsCount) { ?>
+                            <?php }
+                            if ($shipItemsCount == $productsCount && $pickupItemsCount == $productsCount) { ?>
+                                <span> | </span>
+                            <?php }
+                            if ($pickupItemsCount == $productsCount) { ?>
                                 <button type="button" class="link-underline"
                                     onClick="listCartProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>);">
                                     <?php echo Labels::getLabel('LBL_PICKUP_ENTIRE_ORDER', $siteLangId); ?>

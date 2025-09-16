@@ -433,3 +433,6 @@
     - Bug-096097 - IT sows invalid request while setuping a banner collection layout 4
     - Bug-096135 - Page is not getting refreshed.
     - Bug-096146 - Validation content is not proper and also no proper space.
+    - Bug-096187 - No indication about instant or standard shipping ,pickup order on the order listing page
+    - Bug-095416 - UI issue on the product details page
+    - Bug-096262 - Copy icon should be there on inventory setup page.

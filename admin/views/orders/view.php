@@ -19,6 +19,7 @@
                                 echo CommonHelper::replaceStringData($str, ['{ORDER-NUMBER}' => $order['order_number']])
                                 ?>
                             </h3>
+                            <span class="badge badge-info badge-inline"> <?php echo $fulfilmentArray[$order['order_fulfillment_type']]; ?></span>
                         </div>
                         <div class="card-toolbar <?php echo (1 >= count($sellers) ? 'hide' : '') ?>">
                             <select id='allSellerJs' class="form-select" onchange="getOrderParticulars(<?php echo $order['order_id'] ?>, this)">

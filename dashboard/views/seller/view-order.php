@@ -85,13 +85,13 @@ $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderD
 </div>
 
 <script>
-    $(document).ready(function () {
-        setTimeout(function () {
+    $(document).ready(function() {
+        setTimeout(function() {
             $('.printBtn-js').fadeIn();
         }, 500);
-        $(document).on('click', '.printBtn-js', function () {
+        $(document).on('click', '.printBtn-js', function() {
             $('.printFrame-js').show();
-            setTimeout(function () {
+            setTimeout(function() {
                 frames['frame'].print();
                 $('.printFrame-js').hide();
             }, 500);
