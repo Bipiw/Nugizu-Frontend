@@ -436,3 +436,4 @@
     - Bug-096187 - No indication about instant or standard shipping ,pickup order on the order listing page
     - Bug-095416 - UI issue on the product details page
     - Bug-096262 - Copy icon should be there on inventory setup page.
+    - Bug-096259 - unnecessary validation appears for digital product in instant delivery.
