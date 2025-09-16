@@ -517,7 +517,8 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
 
                     </div>
                     <div class="js-scrollable table-wrap table-responsive">
-                        <table id="optionsTable-js" class="table <?php echo ($selprod_id == 0) ? 'd-none' : ''; ?>">
+                        <table id="optionsTable-js"
+                            class="table table-variants <?php echo ($selprod_id == 0) ? 'd-none' : ''; ?>">
                             <thead>
                                 <tr>
                                     <?php if ($selprod_id == 0 || !empty($optionValues)) { ?>
@@ -686,7 +687,8 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
         });
 
         var productId = $("input[name='selprod_product_id']").val();
-        var optionNamesHtm = '<a href="javascript:void(0);" onclick="viewProdOptions(<?php echo $product_id; ?>)" title="<?php echo Labels::getLabel('LBL_CLICK_TO_VIEW_INVENTORY_OPTIONS', $siteLangId) ?>"><i class="fa fa-info-circle" style="font-size: 15px;"></i></a>';
+        var optionNamesHtm =
+            '<a href="javascript:void(0);" onclick="viewProdOptions(<?php echo $product_id; ?>)" title="<?php echo Labels::getLabel('LBL_CLICK_TO_VIEW_INVENTORY_OPTIONS', $siteLangId) ?>"><i class="fa fa-info-circle" style="font-size: 15px;"></i></a>';
         var selectedOptions = [];
         bindOptionAutoComplete = function () {
             if (1 > $(".optionname--js").length) {
@@ -757,9 +759,11 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
             }).on('select2:unselecting', function (e) {
                 $('input[name="inv_option_id"], input[name="inv_option_name"]').val('');
             }).on('select2:open', function (e) {
-                $(".optionname--js").data("select2").$dropdown.addClass("custom-select2 custom-select2-single");
+                $(".optionname--js").data("select2").$dropdown.addClass(
+                    "custom-select2 custom-select2-single");
             })
-                .data("select2").$container.addClass("custom-select2-width custom-select2 custom-select2-single");
+                .data("select2").$container.addClass(
+                    "custom-select2-width custom-select2 custom-select2-single");
         }
 
         addInvOption = function () {
@@ -945,7 +949,8 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                 $('.optionForm-js input[name="inv_option_selprod_id"]').val(selProdId);
                 $('.optionForm-js .optionname--js, .optionForm-js .select2').hide();
 
-                var optionNameHtm = '<input disabled="disabled" name="optname" class="optionName-js" value="' + optionName + '">';
+                var optionNameHtm = '<input disabled="disabled" name="optname" class="optionName-js" value="' +
+                    optionName + '">';
                 $('.optionForm-js .optionname--js').parent().append(optionNameHtm);
                 tr.remove();
             }

@@ -134,6 +134,8 @@
   &-variants {
     thead {
       th {
+        padding: 10px 0.125rem;
+
         background-color: transparent;
       }
     }
@@ -154,6 +156,7 @@
       }
 
       td {
+        padding: 10px 0.125rem;
         border-bottom: none;
       }
     }

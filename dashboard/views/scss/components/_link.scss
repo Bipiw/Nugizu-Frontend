@@ -1,103 +1,133 @@
- .link {
-   display: flex;
-   gap: 5px;
-   align-items: center;
+.link {
+  display: flex;
+  gap: 5px;
+  align-items: center;
 
-   &-underline {
-     background-color: transparent;
-     border: none;
-     padding: 0;
-     color: $txt-body;
-     position: relative;
-     font-size: 0.875rem;
-     font-weight: 500;
-     white-space: nowrap;
-     text-rendering: optimizeLegibility;
-     transition: color 0.3s ease-in-out;
-     text-decoration: underline;
-     text-decoration-color: currentColor !important;
+  &-underline {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    color: $txt-body;
+    position: relative;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-rendering: optimizeLegibility;
+    transition: color 0.3s ease-in-out;
+    text-decoration: underline;
+    text-decoration-color: currentColor !important;
+    @include transition;
 
-     &:is(:hover, :focus, :active) {
-       color: $txt-body;
-       text-decoration: underline;
-     }
-   }
+    &:is(:hover, :focus, :active) {
+      color: $txt-body;
+      text-decoration: underline;
+    }
 
-   &-black {
-     background-color: transparent;
-     border: none;
-     color: $black;
-     font-weight: 600;
-   }
 
-   &-brand {
-     background-color: transparent;
-     border: none;
-     color: $txt-brand;
-     font-weight: 600;
-   }
 
-   &-arrow {
-     color: $txt-body;
-     position: relative;
-     font-size: 0.8rem;
-     font-weight: 600;
-     white-space: nowrap;
-     text-rendering: optimizeLegibility;
-     transition: color 0.3s ease-in-out;
-     display: flex;
-     align-items: center;
 
-     &:after {
-       transition: all 0.5s ease;
-       position: absolute;
-       right: -0.5rem;
-       opacity: 0;
-       content: "→";
-     }
+  }
 
-     &:hover {
-       color: $txt-body;
-       text-decoration: none;
+  &-black {
+    background-color: transparent;
+    border: none;
+    color: $black;
+    font-weight: 600;
+  }
 
-       &:after {
-         transition: all 0.5s ease;
-         right: -1rem;
-         width: auto;
-         opacity: 1;
-       }
-     }
-   }
+  &-brand {
+    background-color: transparent;
+    border: none;
+    color: $txt-brand;
+    font-weight: 600;
+  }
 
-   &-inline {
-     display: inline-flex;
-   }
+  &-arrow {
+    @include button;
+    padding: 0;
+    border: none;
+    color: currentColor;
+    position: relative;
+    font-weight: $font-weight-normal;
+    font-size: 0.875rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-rendering: optimizeLegibility;
+    transition: color 0.3s ease-in-out;
+    background-color: transparent;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 50% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 
-   &-text {
-     display: inline-flex;
-     align-items: center;
-     color: $txt-body;
-     font-weight: 500;
-   }
+    &:after {
+      // transition: all 0.5s ease;
+      // position: absolute;
+      // right: -0.5rem;
+      // opacity: 0;
+      // content: "→";
+      transition: all 0.5s ease;
+      border-#{$end-direction}: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      content: "";
+      display: inline-block;
+      height: 6px;
+      width: 6px;
+      position: relative;
+      top: 0;
+      vertical-align: top;
+      #{$start-direction}: 0;
+      transform: rotate(-45deg * $transform-direction);
+      line-height: 1;
+    }
 
-   &-dotted {
-     text-decoration: dotted underline;
-     text-underline-offset: 4px;
+    &:hover {
+      color: $txt-brand;
+      text-decoration: none;
 
-     &:hover {
-       color: $txt-body;
-     }
-   }
+      &:after {
+        #{$start-direction}: 2px;
+      }
+    }
 
-   &-add {
-     background-color: transparent;
-     border: none;
-     color: $txt-body;
-     font-weight: 600;
-     padding: 0;
-     margin: 0;
-     display: flex;
-     align-items: center;
-     gap: 10px;
-   }
- }
+    &-inline {
+      display: inline-flex;
+    }
+  }
+
+  &-inline {
+    display: inline-flex;
+  }
+
+  &-text {
+    display: inline-flex;
+    align-items: center;
+    color: $txt-body;
+    font-weight: 500;
+  }
+
+  &-dotted {
+    text-decoration: dotted underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: $txt-body;
+    }
+  }
+
+  &-add {
+    background-color: transparent;
+    border: none;
+    color: $txt-body;
+    font-weight: 600;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}

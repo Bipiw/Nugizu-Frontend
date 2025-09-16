@@ -4,14 +4,11 @@ $space: 1rem;
 	background-color: $bg-white;
 	font-size: 1rem;
 
-	//font-family: $font-Noto;
 	&-head {
-		padding: #{$padding};
-		border-bottom: $border;
+		//padding: #{$padding};
+		//border-bottom: $border;
 
-		@include media-breakpoint-down(md) {
-			padding: 1rem;
-		}
+		@include media-breakpoint-down(md) {}
 	}
 
 	&-body {
@@ -38,8 +35,6 @@ $space: 1rem;
 		margin-bottom: 1.5rem;
 	}
 }
-
-
 
 .quote {
 	&-to {

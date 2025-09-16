@@ -243,7 +243,7 @@ if (null !== $fld) {
                 if ($hidden && $product_type == Product::PRODUCT_TYPE_SERVICE) {
                     $col = 12;
                 }
-            ?>
+                ?>
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
@@ -368,7 +368,7 @@ if (null !== $fld) {
                         ?>
                     </div>
                     <div class="js-scrollable table-wrap table-responsive">
-                        <table id="optionsTable-js" class="table">
+                        <table id="optionsTable-js" class="table table-variants">
                             <thead>
                                 <tr>
                                     <?php if (($selprod_id == 0 && !empty($availableOptions)) || !empty($optionValues)) { ?>
@@ -440,10 +440,10 @@ if (null !== $fld) {
                                                 </button>
                                             </td>
                                         </tr>
-                                    <?php
+                                        <?php
                                         $i++;
                                     } ?>
-                                <?php
+                                    <?php
                                 } else { ?>
                                     <tr>
                                         <?php if (!empty($optionValues)) { ?>
@@ -501,7 +501,7 @@ if (null !== $fld) {
                         </div>
                     </div>
                 </div>
-            <?php
+                <?php
             }
             $languages = Language::getAllNames();
             unset($languages[$siteLangId]);
@@ -680,14 +680,14 @@ if (null !== $fld) {
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
     var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
-    $("document").ready(function() {
+    $("document").ready(function () {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
         var INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
         var shippedBySeller = <?php echo $shippedBySeller; ?>;
         if (productType == PRODUCT_TYPE_DIGITAL || shippedBySeller == 0) {
             $(".selprod_cod_enabled_fld").hide();
         }
-        $("input[name='selprod_track_inventory']").change(function() {
+        $("input[name='selprod_track_inventory']").change(function () {
             if ($(this).prop("checked") == false) {
                 $("input[name='selprod_threshold_stock_level']").val(0);
                 $("input[name='selprod_threshold_stock_level']").attr("disabled", "disabled");
@@ -698,7 +698,7 @@ if (null !== $fld) {
 
         $("input[name='selprod_track_inventory']").trigger('change');
 
-        $("input[name='use_shop_policy']").change(function() {
+        $("input[name='use_shop_policy']").change(function () {
             if ($(this).is(":checked")) {
                 $('.use-shop-policy').addClass('hidden');
             } else {
@@ -706,11 +706,11 @@ if (null !== $fld) {
             }
         });
 
-        $(document).on('keyup', ".optionFld-js input", function() {
+        $(document).on('keyup', ".optionFld-js input", function () {
             var currentObj = $(this);
             var showCopyBtn = true;
             if (currentObj.val().length > 0) {
-                currentObj.parent().parent().find('input').each(function() {
+                currentObj.parent().parent().find('input').each(function () {
                     if ($(this).parent().hasClass('fldSku') && CONF_PRODUCT_SKU_MANDATORY !=
                         1) {
                         return;
@@ -723,13 +723,13 @@ if (null !== $fld) {
                 currentObj.removeClass('error');
             } else {
                 var allEmpty = true;
-                currentObj.parent().parent().find('input').each(function() {
+                currentObj.parent().parent().find('input').each(function () {
                     if ($(this).val().length > 0) {
                         allEmpty = false;
                     }
                 });
                 if (allEmpty) {
-                    currentObj.parent().parent().find('input').each(function() {
+                    currentObj.parent().parent().find('input').each(function () {
                         $(this).removeClass('error');
                         showCopyBtn = false;
                     });
@@ -748,9 +748,9 @@ if (null !== $fld) {
         });
 
 
-        copyRowData = function(btn) {
+        copyRowData = function (btn) {
             var copiedData = '';
-            $(btn).parent().parent().find('input').each(function() {
+            $(btn).parent().parent().find('input').each(function () {
                 copiedData = copiedData + $(this).val() + '\t';
             });
 
@@ -768,13 +768,13 @@ if (null !== $fld) {
     });
 
 
-    $(document).on('paste', '.optionFld-js input', function(e) {
+    $(document).on('paste', '.optionFld-js input', function (e) {
         e.preventDefault();
         var pastedData = e.originalEvent.clipboardData.getData('text');
         var pastedDataArr = pastedData.split('\t');
         if (1 < pastedDataArr.length) {
             var count = 0;
-            $(this).parent().parent().find('input').each(function() {
+            $(this).parent().parent().find('input').each(function () {
                 $(this).val('')
                 $(this).val(pastedDataArr[count])
                 count = parseInt(count) + 1;
@@ -792,7 +792,7 @@ if (null !== $fld) {
     let unavilableDates = {};
 
     <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
-        $(document).ready(function() {
+        $(document).ready(function () {
             const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
             unavilableDates[selectedType] =
                 <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
@@ -802,7 +802,7 @@ if (null !== $fld) {
                 minDate: "today",
                 inline: true,
                 defaultDate: unavilableDates[selectedType],
-                onChange: function(selectedDates, dateStr, instance) {
+                onChange: function (selectedDates, dateStr, instance) {
                     const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
                     unavilableDates[type] = selectedDates.map(date =>
                         instance.formatDate(date, "Y-m-d")
@@ -810,7 +810,7 @@ if (null !== $fld) {
                 }
             });
 
-            $('input[name="selprod_unavilable_date_type"]').on('change', function() {
+            $('input[name="selprod_unavilable_date_type"]').on('change', function () {
                 const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)')
                     .val(); // optional
                 const newType = $(this).val();

@@ -159,6 +159,7 @@
   height: calc(100vh - 380px);
   min-height: 250px;
   flex-shrink: 2;
+  // overflow: hidden;
   overflow-y: auto;
 
   //border-top: $border;
@@ -177,6 +178,7 @@
     margin: 1rem;
     display: flex;
     align-items: flex-end;
+    @include transition;
 
     .message-avtar {
       flex: 0 0 50px;
@@ -216,6 +218,7 @@
     &--to {
       margin-#{$start-direction}: auto;
       flex-direction: row-reverse;
+      //transform: translateX(100px);
 
       .message-avtar {
         text-align: #{$end-direction};
@@ -319,6 +322,101 @@
 
     &:focus {
       border-color: transparent !important;
+    }
+  }
+}
+
+
+//
+.conversation-area {
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  .msg {
+    padding: 0.88rem 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &.active {
+      background: linear-gradient(to right, rgba(238, 242, 244, 0.4) 0%, rgba(238, 242, 244, 0) 100%);
+      border-left: 4px solid #0086ff;
+    }
+
+    &.online:before {
+      content: "";
+      position: absolute;
+      background-color: #23be7e;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      left: 34px;
+      bottom: 19px;
+    }
+
+    .msg-profile {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+
+      &.group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--border-color);
+      }
+    }
+  }
+
+  .msg-detail {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .msg-username {
+    margin-bottom: 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .msg-content {
+    font-weight: 400;
+    font-size: 0.85rem;
+    display: flex;
+  }
+
+  .msg-message {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: $txt-gray;
+
+  }
+
+  .msg-date {
+    font-size: 0.7rem;
+    color: $txt-gray;
+    margin-#{$start-direction}: auto;
+
+    &:before {
+      content: "•";
+      margin-#{$end-direction}: 2px;
     }
   }
 }

@@ -304,6 +304,267 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                         <?php } ?>
                     </div>
                 <?php } ?>
+                <!--  -->
+                <div class="card card-widget">
+                    <div class="card-head">
+                        <div class="card-title">My Balance</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="balance">
+                            <p class="text-balance">Available Balance</p>
+                            <span class="total-amount">$3,274.94</span>
+                        </div>
+                        <ul class="stats-widget">
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> TN-0000179</h6>
+                                    <span class="text-muted">John Smith<time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+                                <div class="value">
+                                    <span class="text-danger"> <strong>-$544.00</strong></span>
+
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> TN-0000179</h6>
+                                    <span class="text-muted">John Smith<time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+                                <div class="value">
+                                    <span class="text-success"> <strong>+$250</strong></span>
+
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> TN-0000179</h6>
+                                    <span class="text-muted">John Smith<time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+                                <div class="value">
+                                    <span class="text-danger"> <strong>-$250</strong></span>
+
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-foot stats-widget-link">
+                        <a class="link link-arrow" href="#">View All Transactions </a>
+                    </div>
+                </div>
+                <!-- / -->
+                <!--  -->
+                <div class="card card-widget">
+                    <div class="card-head">
+                        <div class="card-title">Recent Orders </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="stats-widget">
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> Order #756284</h6>
+                                    <span class="text-muted">John Smith <time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="lead"> <strong>$250</strong></span> <br>
+                                    <span class="badge badge-inline badge-success">Completed</span>
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> Order #756284</h6>
+                                    <span class="text-muted">John Smith<time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="lead"> <strong>$250</strong></span> <br>
+                                    <span class="badge badge-inline badge-info">Pending</span>
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> Order #756284</h6>
+                                    <span class="text-muted">John Smith<time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="lead"> <strong>$250</strong></span> <br>
+                                    <span class="badge badge-inline badge-danger">Cancellations</span>
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6"> Order #756284</h6>
+                                    <span class="text-muted">John Smith<time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="lead"> <strong>$250</strong></span> <br>
+                                    <span class="badge badge-inline badge-success">Completed</span>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="card-foot stats-widget-link">
+                        <a class="link link-arrow" href="#">View All Orders </a>
+                    </div>
+                </div>
+                <!-- / -->
+                <!--  -->
+                <div class="card card-widget">
+                    <div class="card-head">
+                        <div class="card-title">Cancellation Requests</div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="stats-widget">
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6">Order #7556284</h6>
+                                    <span class="text-muted">Tom Hanks <time class="datetime" datetime="2025-07-18"> 18
+                                            aug 2025</time></span> <br>
+                                    <span class="">Reason: I ordered the wrong product(s)</span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="badge badge-inline badge-info">
+                                        Pending </span>
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6">Order #7556284</h6>
+                                    <span class="text-muted">Tom Hanks <time class="datetime" datetime="2025-07-18"> 25
+                                            aug 2025</time></span> <br>
+                                    <span class="">Reason: I am not able to contact the supplier</span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="badge badge-inline badge-success">
+                                        Approved </span>
+                                </div>
+                            </li>
+                            <li class="stats-widget-item">
+                                <div class="key">
+                                    <h6 class="h6">Order #7556284</h6>
+                                    <span class="text-muted">Tom Hanks <time class="datetime" datetime="2025-07-18"> 28
+                                            aug 2025</time></span> <br>
+                                    <span class="">Reason: I ordered the wrong product(s)</span>
+                                </div>
+
+                                <div class="value">
+                                    <span class="badge badge-inline badge-success">
+                                        Approved </span>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="card-foot stats-widget-link">
+                        <a class="link link-arrow" href="#">View All Requests </a>
+                    </div>
+                </div>
+                <!-- / -->
+                <!--  -->
+                <div class="card card-widget">
+                    <div class="card-head">
+                        <div class="card-title">Messages</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="conversation-area">
+                            <div class="msg online">
+                                <img class="msg-profile"
+                                    src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/download+%281%29.png"
+                                    alt="">
+                                <div class="msg-detail">
+                                    <div class="msg-username">Madison Jones</div>
+                                    <div class="msg-content">
+                                        <span class="msg-message">What time was our meet</span>
+                                        <span class="msg-date">20m</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="msg">
+                                <img class="msg-profile"
+                                    src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/download+%2812%29.png"
+                                    alt="">
+                                <div class="msg-detail">
+                                    <div class="msg-username">Miguel Cohen</div>
+                                    <div class="msg-content">
+                                        <span class="msg-message">Adaptogen taiyaki austin jean shorts brunch</span>
+                                        <span class="msg-date">20m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="msg online">
+                                <img class="msg-profile"
+                                    src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/download+%282%29.png"
+                                    alt="">
+                                <div class="msg-detail">
+                                    <div class="msg-username">Lea Debere</div>
+                                    <div class="msg-content">
+                                        <span class="msg-message">Shoreditch iPhone jianbing</span>
+                                        <span class="msg-date">45m</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="msg online">
+                                <img class="msg-profile"
+                                    src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/download+%281%29+%281%29.png"
+                                    alt="">
+                                <div class="msg-detail">
+                                    <div class="msg-username">Jordan Smith</div>
+                                    <div class="msg-content">
+                                        <span class="msg-message">Snackwave craft beer raclette, beard kombucha </span>
+                                        <span class="msg-date">2h</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="msg">
+                                <img class="msg-profile"
+                                    src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/qs6F3dgm.png" alt="">
+                                <div class="msg-detail">
+                                    <div class="msg-username">Jason Mraz</div>
+                                    <div class="msg-content">
+                                        <span class="msg-message">I'm lucky I'm in love with my best friend</span>
+                                        <span class="msg-date">4h</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="msg">
+                                <img class="msg-profile"
+                                    src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/download+%286%29.png"
+                                    alt="">
+                                <div class="msg-detail">
+                                    <div class="msg-username">Lina Ashma</div>
+                                    <div class="msg-content">
+                                        <span class="msg-message">Migas food truck crucifix vexi</span>
+                                        <span class="msg-date">42m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                    <div class="card-foot stats-widget-link">
+                        <a class="link link-arrow" href="#">View All Messages </a>
+                    </div>
+                </div>
+                <!-- / -->
+
+
             </div>
             <div class="col-lg-8">
                 <?php if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) { ?>
@@ -690,6 +951,8 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                         </div>
                     </div>
                 <?php } ?>
+
+
             </div>
         </div>
     </div>
