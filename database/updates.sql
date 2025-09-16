@@ -1017,6 +1017,7 @@ UPDATE `tbl_sms_templates` SET `stpl_body` = 'Hello {user_full_name},\r\nThis is
 -- -------------------------task-137155------------------------- --
 ALTER TABLE `tbl_collections` ADD `collection_heading_color` VARCHAR(150) NOT NULL AFTER `collection_display_media_only`, ADD `collection_background_color` VARCHAR(150) NOT NULL AFTER `collection_heading_color`;
 ALTER TABLE `tbl_collections` ADD `collection_show_heading` INT NOT NULL AFTER `collection_background_color`;
+ALTER TABLE `tbl_orders` ADD `order_fulfillment_type` INT NOT NULL AFTER `order_rounding_off`;
 
 UPDATE
     tbl_seller_products sp

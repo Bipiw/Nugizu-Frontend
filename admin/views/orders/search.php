@@ -29,7 +29,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
             case 'order_number':
-                $td->appendElement('a', array('target' => '_blank', 'href' => UrlHelper::generateUrl('Orders', 'view', array($row['order_id']))), $row[$key], true);
+                $td->appendElement('plaintext', $tdAttr, '<div class="d-flex flex-column"><a target="_blank" href="' . UrlHelper::generateUrl('Orders', 'view', array($row['order_id'])) . '">' . $row[$key] . '</a><span class="badge badge-info badge-inline' . $row['order_fulfillment_type'] . '">' . $fulfilmentArray[$row['order_fulfillment_type']] . '</span></div>', true);
                 break;
             case 'buyer_user_name':
                 $href = "javascript:void(0)";

@@ -729,3 +729,17 @@ $(document).on('click', '.tabs_002', function () {
 	};
 
 })();
+
+$(document).on("click", "#copyBtn", function (e) {
+	var textToCopy = $("#linkText a").attr("href") || $("#linkText").text();
+
+	if (navigator.clipboard && window.isSecureContext) {
+		navigator.clipboard.writeText(textToCopy);
+	} else {
+		var temp = $("<input>");
+		$("body").append(temp);
+		temp.val(textToCopy).select();
+		document.execCommand("copy");
+		temp.remove();
+	}
+});

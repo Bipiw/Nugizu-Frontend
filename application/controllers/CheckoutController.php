@@ -1669,6 +1669,8 @@ class CheckoutController extends MyAppController
                 $totalRoundingOff += $cartProduct['rounding_off'];
             }
             $orderData['order_rounding_off'] = $totalRoundingOff;
+            $orderData['order_fulfillment_type'] = $fulfillmentType;
+
         }
         $orderData['order_affiliate_user_id'] = $order_affiliate_user_id;
         $orderData['order_affiliate_total_commission'] = $order_affiliate_total_commission;

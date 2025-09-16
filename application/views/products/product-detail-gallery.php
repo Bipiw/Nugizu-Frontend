@@ -6,14 +6,22 @@
     $data['productImagesArr'] = $productImagesArr;
     $data['imageGallery'] = true; ?>
     <div class="product-gallery" id="detail">
-    <div class="badges-wrap">
-        <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
-        if (!empty($selProdRibbons)) {
-            foreach ($selProdRibbons as $ribbRow) {
-                $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
+        <div class="badges-wrap">
+            <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
+            if (!empty($selProdRibbons)) {
+                foreach ($selProdRibbons as $ribbRow) {
+                    $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
+                }
             }
-        } ?>
-    </div>
+            $productCondArr = Product::getConditionArr($siteLangId);
+            unset($productCondArr[Product::CONDITION_NEW]);
+            if (array_key_exists($product['selprod_condition'], $productCondArr)) { ?>
+                <div class="badge badge-info product-type">
+                    <?php echo $productCondArr[$product['selprod_condition']]; ?>
+                </div>
+            <?php
+            } ?>
+        </div>
         <div class="product-images demo-gallery">
             <div class="main-img-slider" dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                 <?php if ($productImagesArr) {

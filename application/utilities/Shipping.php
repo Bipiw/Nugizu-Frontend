@@ -113,6 +113,23 @@ class Shipping
     }
 
     /**
+     * getFulFillmentArr
+     *
+     * @param  int $langId
+     * @param  int $fulFillmentType
+     * @return array
+     */
+    public static function getOrderFulFillmentArr(int $langId): array
+    {
+
+        return [
+            self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId),
+            self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId),
+            self::FULFILMENT_INSTANT_DELIVERY => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
+        ];
+    }
+
+    /**
      * getLevels
      *
      * @param  int $langId

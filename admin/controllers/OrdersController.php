@@ -43,7 +43,8 @@ class OrdersController extends ListingBaseController
                 'order_is_wallet_selected',
                 'order_reward_point_used',
                 'order_deleted',
-                'order_rounding_off'
+                'order_rounding_off',
+                'order_fulfillment_type'
             )
         );
         $srch->addCondition('order_id', '=', $orderId);

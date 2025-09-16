@@ -9,6 +9,7 @@
         'action' => '',
     );
     $tableClass = '';
+    $fulfilmentArray = Shipping::getOrderFulFillmentArr($siteLangId);
     if (0 < count($orders)) {
         $tableClass = "table-justified";
     }
@@ -47,7 +48,7 @@
                     } else {
                         $txt .= $order['order_number'];
                     }
-                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']);
+                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']) . '</br><span class="badge badge-info badge-inline' . $order['order_fulfillment_type'] . '">' . $fulfilmentArray[$order['order_fulfillment_type']] . '</span>';
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
                 case 'product':
@@ -84,11 +85,12 @@
                     $datediff = time() - strtotime($order['order_date_added']);
                     $daysSpent = $datediff / (60 * 60 * 24);
                     $returnAge = $order['op_selprod_return_age'];
-                    $li = $ul->appendElement("li",['class' => 'actions-item']);
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => $orderDetailUrl,'class' => 'actions-link',
+                            'href' => $orderDetailUrl,
+                            'class' => 'actions-link',
                             'class' => '',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
@@ -105,7 +107,8 @@
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => $opCancelUrl,'class' => 'actions-link',
+                                'href' => $opCancelUrl,
+                                'class' => 'actions-link',
                                 'class' => '',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
@@ -125,7 +128,8 @@
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => $opFeedBackUrl, 'class' => 'actions-link',
+                                'href' => $opFeedBackUrl,
+                                'class' => 'actions-link',
                                 'class' => '',
                                 'title' => Labels::getLabel('LBL_Feedback', $siteLangId)
                             ),
@@ -144,7 +148,8 @@
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => $opRefundRequestUrl, 'class' => 'actions-link',
+                                'href' => $opRefundRequestUrl,
+                                'class' => 'actions-link',
                                 'class' => '',
                                 'title' => Labels::getLabel('LBL_Refund', $siteLangId)
                             ),
@@ -156,13 +161,14 @@
                             true
                         );
                     }
-                    
+
                     if (SellerProduct::CART_TYPE_RFQ_ONLY != $order['selprod_cart_type'] && (is_null($order['selprod_hide_price']) || false == SellerProduct::isPriceHidden($order['selprod_hide_price'], $order['shop_rfq_enabled']))) {
                         $li = $ul->appendElement("li");
                         $li->appendElement(
                             'a',
                             array(
-                                'href' => 'javascript:void(0)', 'onclick' => 'return addItemsToCart("' . $order['order_id'] . '");',
+                                'href' => 'javascript:void(0)',
+                                'onclick' => 'return addItemsToCart("' . $order['order_id'] . '");',
                                 'title' => Labels::getLabel('LBL_Re-Order', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">

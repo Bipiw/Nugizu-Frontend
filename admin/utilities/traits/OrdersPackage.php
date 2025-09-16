@@ -162,7 +162,7 @@ trait OrdersPackage
 
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
-        $fieldsearch = ['order_number', 'order_id', 'order_date_added', 'order_payment_status', 'order_status', 'buyer.user_id', 'buyer.user_name as buyer_user_name', 'buyer_cred.credential_email as buyer_email', 'order_net_amount', 'order_wallet_amount_charge', 'order_pmethod_id', 'IFNULL(plugin_name, plugin_identifier) as plugin_name', 'plugin_code', 'order_is_wallet_selected', 'order_deleted', 'order_cart_data', 'buyer.user_name', 'user_updated_on', 'user_id', 'credential_username', 'buyer_cred.credential_email'];
+        $fieldsearch = ['order_number', 'order_id', 'order_date_added', 'order_payment_status', 'order_status', 'buyer.user_id', 'buyer.user_name as buyer_user_name', 'buyer_cred.credential_email as buyer_email', 'order_net_amount', 'order_wallet_amount_charge', 'order_pmethod_id', 'IFNULL(plugin_name, plugin_identifier) as plugin_name', 'plugin_code', 'order_is_wallet_selected', 'order_deleted', 'order_cart_data', 'buyer.user_name', 'user_updated_on', 'user_id', 'credential_username', 'buyer_cred.credential_email','order_fulfillment_type'];
         if ($this->ordersType == Orders::ORDER_GIFT_CARD) {
             $fieldsearch[] = 'ogcards_receiver_name';
             $fieldsearch[] = 'ogcards_receiver_email';
@@ -182,6 +182,7 @@ trait OrdersPackage
         $this->set('sortBy', $sortBy);
         $this->set('sortOrder', $sortOrder);
         $this->set('fields', $fields);
+        $this->set('fulfilmentArray', Shipping::getOrderFulFillmentArr($this->siteLangId));
         $this->set('allowedKeysForSorting', $allowedKeysForSorting);
         $this->set('canViewUsers', $this->objPrivilege->canViewUsers($this->admin_id, true));
         $this->set("canEdit", $this->objPrivilege->canEditOrders($this->admin_id, true));
@@ -220,6 +221,7 @@ trait OrdersPackage
 
         $this->set('subcriptionPeriodArr', $subcriptionPeriodArr);
         $this->set('orderStatusArr', $orderStatusArr);
+        $this->set('fulfilmentArray', Shipping::getOrderFulFillmentArr($this->siteLangId));
         $this->_template->addJs(array('js/jquery.datetimepicker.js'), false);
         $this->_template->addCss(array('css/jquery.datetimepicker.css'), false);
         $this->includeFeatherLightJsCss();

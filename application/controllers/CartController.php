@@ -160,7 +160,6 @@ class CartController extends MyAppController
                 }
 
                 $deliveryType = SellerProduct::getDeliveryType($product);
-                // echo $product['fulfillment_type'];
                 switch ($product['fulfillment_type']) {
                     case Shipping::FULFILMENT_SHIP:
                         if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
