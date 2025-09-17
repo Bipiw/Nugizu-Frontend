@@ -1769,3 +1769,13 @@ input.sp-input {
 	border-radius: $radius;
 	padding: 0;
 }
+
+.red-dot {
+	background-color: red;
+	position: absolute;
+	width: 6px;
+	height: 6px;
+	#{$end-direction}: 12px;
+	top: 6px;
+	border-radius: 50%;
+}
