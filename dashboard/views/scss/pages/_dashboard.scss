@@ -431,7 +431,7 @@
 		flex-direction: column;
 		flex: 1;
 		// background-color: $bg-gray;
-		//background: $bg-white;
+		//background-color: $bg-white;
 		width: 100%;
 		min-width: 0;
 		//height: 100%;
@@ -1229,7 +1229,7 @@ input.sp-input {
 			border: $border;
 			position: relative;
 			margin: -1px;
-			background: $bg-white;
+			background-color: $bg-white;
 			padding: 1rem;
 			flex: 0 0 33%;
 			max-width: 33%;
@@ -1382,7 +1382,7 @@ input.sp-input {
 		//border: $border;
 		//border-radius: $common-radius;
 		//padding: 10px;
-		//background: $bg-white;
+		//background-color: $bg-white;
 		.rating {
 			--size: 1.5rem;
 			--space: 0.4rem;
@@ -1425,7 +1425,7 @@ input.sp-input {
 		border: $border;
 		border-radius: $common-radius;
 		padding: 0.25rem;
-		background: $bg-white;
+		background-color: $bg-white;
 		max-width: 150px;
 	}
 
@@ -1759,4 +1759,23 @@ input.sp-input {
 			aspect-ratio: 1 / 1;
 		}
 	}
+}
+
+//product-gallery
+.product-gallery {
+	//background-color: #fff;
+	@include bg-gray;
+	border: $border;
+	border-radius: $radius;
+	padding: 0;
+}
+
+.red-dot {
+	background-color: red;
+	position: absolute;
+	width: 6px;
+	height: 6px;
+	#{$end-direction}: 12px;
+	top: 6px;
+	border-radius: 50%;
 }

@@ -314,7 +314,7 @@
   }
 
   .navigation-wrapper {
-    background: $bg-white;
+    background-color: $bg-white;
     bottom: 0;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
     #{$start-direction}: 0;
@@ -386,7 +386,7 @@
         width: 100%;
 
         &-inner {
-          background: $bg-white;
+          background-color: $bg-white;
           border-top: none;
           box-shadow: none;
           display: inline-block;

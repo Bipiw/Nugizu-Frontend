@@ -8,7 +8,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
     <?php
     $title = Labels::getLabel('LBL_Product_Tags', $siteLangId);
     $data = [
-        'headingLabel' =>  $title . '<i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="' . Labels::getLabel('LBL_Tags_can_only_be_added_for_private_products', $siteLangId) . '"></i>',
+        'headingLabel' => $title . '<i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="' . Labels::getLabel('LBL_Tags_can_only_be_added_for_private_products', $siteLangId) . '"></i>',
         'siteLangId' => $siteLangId,
         'languages' => $languages,
         'tags' =>true

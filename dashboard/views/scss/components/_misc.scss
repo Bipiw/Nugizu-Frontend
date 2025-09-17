@@ -80,7 +80,7 @@ mark,
 }
 
 .bg-gray {
-  background-color: $bg-gray;
+  background-color: $bg-gray-dark;
 }
 
 .align-right {
@@ -385,7 +385,7 @@ mark,
   span {
     position: relative;
     z-index: 1;
-    background: $bg-white;
+    background-color: $bg-white;
     padding: 0 5px;
     letter-spacing: 2px;
     margin: 0 auto;
