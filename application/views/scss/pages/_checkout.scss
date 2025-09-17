@@ -6,7 +6,7 @@
 //.header-checkout
 .header-checkout {
   min-height: var(--header-height);
-  background: $bg-white;
+  background-color: $bg-white;
   background-size: cover;
   border-bottom: $border;
   display: flex;
@@ -382,7 +382,7 @@
         .control-label {
           cursor: pointer;
           display: block;
-          background: $bg-white;
+          background-color: $bg-white;
           border: $border;
           border-radius: $common-radius;
           position: relative;

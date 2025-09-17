@@ -8,7 +8,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
     <?php
     $title = Labels::getLabel('LBL_Product_Tags', $siteLangId);
     $data = [
-        'headingLabel' =>  $title . '<i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="' . Labels::getLabel('LBL_Tags_can_only_be_added_for_private_products', $siteLangId) . '"></i>',
+        'headingLabel' => $title . '<i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right" title="' . Labels::getLabel('LBL_Tags_can_only_be_added_for_private_products', $siteLangId) . '"></i>',
         'siteLangId' => $siteLangId,
     ];
 
@@ -26,7 +26,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                     <select class="form-control form-select" onchange="langForm(this)" name="lang_id">
                                         <?php echo "<option value='$siteLangId'>$languages[$siteLangId]</option>";
                                         foreach ($languages as $langId => $langName) {
-                                            if($siteLangId == $langId) {
+                                            if ($siteLangId == $langId) {
                                                 continue;
                                             }
                                             echo "<option value='$langId'>$langName</option>";

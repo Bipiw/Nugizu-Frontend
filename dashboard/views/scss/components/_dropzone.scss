@@ -62,9 +62,6 @@
     max-width: 100%;
   }
 
-
-
-
   &-upload {
     display: flex;
     flex-direction: column;
@@ -149,7 +146,7 @@
 
   &:hover {
     cursor: pointer;
-    border-color: $brand-color;
+    border-color: #000;
 
     .file-upload {
       transition: all 0.4s;

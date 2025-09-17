@@ -118,7 +118,7 @@
     gap: 2rem;
 
     >li {
-        background: $bg-white;
+        background-color: $bg-white;
         @include box;
         /*flex: 0 0 50%;
         max-width: 50%;*/

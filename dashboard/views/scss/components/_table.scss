@@ -451,13 +451,17 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
       thead {
         th {
+          background-color: $bg-white;
           color: $txt-gray;
           //text-transform: uppercase;
           //letter-spacing: 1px;
-          font-weight: 500;
-          background: $bg-white;
+          font-weight: 600;
           white-space: nowrap;
           padding: 1rem 1.5rem;
+
+          &:hover {
+            color: #000;
+          }
         }
       }
 
@@ -488,25 +492,50 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
     gap: 10px;
 
 
-    li {}
+    li {
+      &:first-child {
+        .btn-select {
+          padding-#{$start-direction}: 0;
+        }
+      }
+    }
   }
 
   .btn-select {
     display: flex;
     gap: 5px;
     align-items: center;
-    background-color: #f1f2f3;
+    // background-color: #e3e3e3;
     //border: $border;
-    border: none;
+    // border: none;
     border-radius: 3px;
-    padding: 0.7rem 1rem;
+    padding: 0.5rem 1rem;
     font-size: 0.8rem;
+    font-weight: 600;
     line-height: 1.4;
     height: auto;
+    @include transition;
+
+    &.disabled {
+      // background-color: #f1f2f3;
+      color: $txt-gray;
+      font-weight: 400;
+      pointer-events: none;
+      cursor: not-allowed;
+      @include transition;
+
+      &:hover {
+        background-color: #f1f2f3;
+        color: $txt-gray;
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+    }
 
     &.selected,
     &:hover {
-      @include bg-form;
+      color: currentColor;
+      // @include bg-form;
       //color: $txt-body;
     }
   }
