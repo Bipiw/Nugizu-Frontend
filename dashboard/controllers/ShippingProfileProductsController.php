@@ -11,20 +11,26 @@ class ShippingProfileProductsController extends SellerBaseController
 
     public function index($profileId)
     {
-        $frm = $this->getForm($profileId);
+        $frm = $this->getProductSearchForm($profileId);
         $this->set("frm", $frm);
+        $this->set("profileId", $profileId);
+        $this->set('canEdit', $this->userPrivilege->canEditShippingProfiles(UserAuthentication::getLoggedUserId(), true));
         $this->_template->render(false, false);
     }
 
     public function search($profileId)
     {
-        $pageSize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 10);
+        // $pageSize = FatApp::getConfig('conf_page_size', FatUtility::VAR_INT, 12);
+        $pageSize = 12;
         $post = FatApp::getPostedData();
         $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
 
         $srch = ShippingProfileProduct::getSearchObject($this->siteLangId);
         $srch->addCondition('shippro_shipprofile_id', '=', $profileId);
         $srch->addCondition('shippro_user_id', '=', $this->userParentId);
+        if (isset($post['keyword']) && '' != $post['keyword']) {
+            $srch->addCondition('p_l.product_name', 'like', '%' . $post['keyword'] . '%');
+        }
         $srch->addCondition(Product::DB_TBL_PREFIX . 'type', '=', Product::PRODUCT_TYPE_PHYSICAL);
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
@@ -97,6 +103,17 @@ class ShippingProfileProductsController extends SellerBaseController
         $this->_template->render(false, false, 'json-success.php');
     }
 
+    public function form($profileId)
+    {
+        $this->userPrivilege->canEditShippingProfiles(UserAuthentication::getLoggedUserId());
+        $profileId = FatUtility::int($profileId);
+        $this->set('profile_id', $profileId);
+        $this->set('frm', $this->getForm($profileId));
+        $this->set('languages', []);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
     private function getForm($profileId = 0)
     {
         $profileId = FatUtility::int($profileId);
@@ -104,7 +121,6 @@ class ShippingProfileProductsController extends SellerBaseController
         $frm->addHiddenField('', 'shippro_shipprofile_id', $profileId);
         $frm->addHiddenField('', 'shippro_product_id', '');
         $fld = $frm->addTextBox(Labels::getLabel('', $this->siteLangId), 'product_name');
-        $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SAVE_CHANGES', $this->siteLangId));
         return $frm;
     }
 
@@ -116,7 +132,7 @@ class ShippingProfileProductsController extends SellerBaseController
         $srch = new ProductSearch($this->siteLangId, null, null, false, false);
         $srch->joinProductShippedBySeller($this->userParentId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
-        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = '. $this->siteLangId);
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $this->siteLangId);
         $srch->joinTable(UpcCode::DB_TBL, 'LEFT OUTER JOIN', 'upc_product_id = product_id', 'upc');
         //$srch->joinTable(ShippingProfileProduct::DB_TBL, 'LEFT OUTER JOIN', 'product_id = sppro.shippro_product_id', 'sppro');
 
@@ -173,5 +189,16 @@ class ShippingProfileProductsController extends SellerBaseController
             );
         }
         die(json_encode($json));
+    }
+
+    public function getProductSearchForm($profileId, $fields = [])
+    {
+
+        $frm = new Form('frmRecordSearch');
+        $frm->addHiddenField('FRM_PRODUCT_NAME', 'shippro_shipprofile_id', $profileId)->requirement->setRequired(true);
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_KEYWORD', $this->siteLangId), 'keyword', '', array('class' => 'search-input omni-search'));
+        $fld->overrideFldType('search');
+        $frm->addHiddenField('', 'total_record_count');
+        return $frm;
     }
 }

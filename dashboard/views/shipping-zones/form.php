@@ -17,6 +17,7 @@ $excludeCountryStates = [];
 $exZoneIds = [];
 if (!empty($excludeLocations)) {
     $exZoneIds = array_column($excludeLocations, 'shiploc_zone_id');
+    $exZoneCount = array_count_values($exZoneIds);
     $exZoneIds = array_unique(array_map('intval', $exZoneIds));
     foreach ($excludeLocations as $exLocation) {
         $disableCountryId = $exLocation['shiploc_country_id'];
@@ -71,7 +72,7 @@ if (!empty($excludeLocations)) {
                                     <div class="zones--js">
                                         <div class="list-zones-head zone-name--js">
                                             <label class="checkbox zone--js" data-zoneid="<?php echo $zone['zone_id']; ?>">
-                                                <input type="checkbox" name="shiploc_zone_ids[]" value="<?php echo $zone['zone_id']; ?>" class="countries-js checkbox_zone_<?php echo $zone['zone_id']; ?>" <?php echo ($countCounties == $totalCountries && $countCounties != 0) ? 'checked' : ''; ?>>
+                                                <input type="checkbox" name="shiploc_zone_ids[]" value="<?php echo $zone['zone_id']; ?>" class="countries-js checkbox_zone_<?php echo $zone['zone_id']; ?>" <?php echo ($countCounties == $totalCountries && $countCounties != 0) ? 'checked' : ''; ?> <?php echo (isset($exZoneCount[$zone['zone_id']]) && $exZoneCount[$zone['zone_id']] == $totalCountries) ? 'disabled' : '' ?>>
                                                 <?php echo $zone['zone_name']; ?>
                                             </label>
                                             <label class="out-of-state dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#zone_<?php echo $zone['zone_id']; ?>" aria-expanded="false" aria-controls="zone_<?php echo $zone['zone_id']; ?>">

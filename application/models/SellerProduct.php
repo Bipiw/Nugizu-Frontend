@@ -1584,6 +1584,95 @@ class SellerProduct extends MyAppModel
         return $arrListing;
     }
 
+    public static function isProductValid(int $selProdId): bool
+    {
+        $selProd = SellerProduct::getAttributesById($selProdId, ['selprod_deleted', 'selprod_product_id', 'selprod_user_id', 'selprod_code']);
+
+        if (!$selProd || $selProd['selprod_deleted']) {
+            return false;
+        }
+
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            $currentActivePlan = OrderSubscription::getUserCurrentActivePlanDetails(0, $selProd['selprod_user_id'], [OrderSubscription::DB_TBL_PREFIX . 'till_date']);
+            if (!$currentActivePlan || FatDate::diff(date("Y-m-d"), $currentActivePlan[OrderSubscription::DB_TBL_PREFIX . 'till_date']) <= 0) {
+                return false;
+            }
+        }
+
+        $product = Product::getAttributesById($selProd['selprod_product_id'], ['product_approved', 'product_active', 'product_deleted', 'product_brand_id']);
+
+        if (!$product || $product['product_active'] !== applicationConstants::YES || $product['product_approved'] !== applicationConstants::YES || $product['product_deleted'] !== applicationConstants::NO) {
+            return false;
+        }
+
+        $prodToCatObj = new SearchBase(Product::DB_TBL_PRODUCT_TO_CATEGORY, 'ptc');
+        $prodToCatObj->addFld('ptc_prodcat_id');
+        $prodToCatObj->addCondition('ptc_product_id', '=', $selProd['selprod_product_id']);
+        $prodToCatObj->setPageSize(1);
+        $prodToCat = FatApp::getDb()->fetch($prodToCatObj->getResultSet());
+
+        if (!$prodToCat) {
+            return false;
+        }
+
+        $prodCat = ProductCategory::getAttributesById($prodToCat['ptc_prodcat_id'], ['prodcat_active', 'prodcat_deleted', 'prodcat_status']);
+
+        if (!$prodCat || $prodCat['prodcat_active'] !== applicationConstants::YES || $prodCat['prodcat_deleted'] !== applicationConstants::NO || $prodCat['prodcat_status'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $prodToTaxObj = new SearchBase(Tax::DB_TBL_PRODUCT_TO_TAX, 'ptt');
+        $prodToTaxObj->addFld('ptt_taxcat_id');
+        $prodToTaxObj->addCondition('ptt_product_id', '=', $selProd['selprod_product_id']);
+        $prodToTaxObj->setPageSize(1);
+        $prodToTax = FatApp::getDb()->fetch($prodToTaxObj->getResultSet());
+
+        if ($prodToTax) {
+            $tax = Tax::getAttributesById($prodToTax['ptt_taxcat_id'], ['taxcat_active', 'taxcat_deleted', 'taxcat_plugin_id']);
+
+            if (!$tax || Tax::getActivatedServiceId() != $tax['taxcat_plugin_id'] || $tax['taxcat_active'] !== applicationConstants::YES || $tax['taxcat_deleted'] !== applicationConstants::NO) {
+                return false;
+            }
+        }
+
+        if (FatApp::getConfig('CONF_PRODUCT_BRAND_MANDATORY', FatUtility::VAR_INT, 1) > 0) {
+            $brand = Brand::getAttributesById($product['product_brand_id'], ['brand_active', 'brand_deleted']);
+            if (!$brand || $brand['brand_active'] !== applicationConstants::YES || $brand['brand_deleted'] !== applicationConstants::NO) {
+                return false;
+            }
+        }
+
+        $userObj = User::getSearchObject(true, 0, false);
+        $userObj->addMultipleFields(['user_deleted', 'credential_active', 'credential_verified']);
+        $userObj->addCondition('user_id', '=', $selProd['selprod_user_id']);
+        $userObj->setPageSize(1);
+        $seller = FatApp::getDb()->fetch($userObj->getResultSet());
+
+        if (!$seller || $seller['user_deleted'] !== applicationConstants::NO || $seller['credential_active'] !== applicationConstants::YES || $seller['credential_verified'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $shop = Shop::getAttributesByUserId($selProd['selprod_user_id'], ['shop_active', 'shop_supplier_display_status', 'shop_country_id', 'shop_state_id']);
+        if (!$shop || $shop['shop_active'] !== applicationConstants::YES || $shop['shop_supplier_display_status'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $shopCountry = Countries::getAttributesById($shop['shop_country_id'], ['country_active']);
+        if (!$shopCountry || $shopCountry['country_active'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $shopState = States::getAttributesById($shop['shop_state_id'], ['state_active']);
+        if (!$shopState || $shopState['state_active'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        if (empty($selProd['selprod_code'])) {
+            return false;
+        }
+        return true;
+    }
+
     public static function getProdMissingInfo(int $selProdId, $langId): array
     {
         $validationArr = [

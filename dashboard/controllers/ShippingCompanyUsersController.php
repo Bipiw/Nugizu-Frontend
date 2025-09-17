@@ -331,6 +331,13 @@ class ShippingCompanyUsersController extends SellerBaseController
         if (!$userObj->activateAccount($status)) {
             LibHelper::exitWithError($userObj->getError(), true);
         }
+        if ($status == applicationConstants::INACTIVE) {
+            $db = FatApp::getDb();
+            $data = ['suc_user_id' => $userId, 'suc_online' => applicationConstants::INACTIVE];
+            if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, false, [], $data)) {
+                LibHelper::exitWithError($db->getError(), true);
+            }
+        }
     }
 
     protected function getUserForm($user_id = 0, $userType = 0)

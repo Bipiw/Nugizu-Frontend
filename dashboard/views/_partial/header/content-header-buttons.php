@@ -135,6 +135,20 @@ if ($canEdit) { ?>
                         <?php echo html_entity_decode($label); ?>
                     </a>
                 </li>
+            <?php }
+            if (isset($tags) && true == $tags && 1 < count($languages)) { ?>
+                <li>
+                    <select class="form-control form-select" onchange="langForm(this)" name="lang_id">
+                        <?php echo "<option value='$siteLangId'>$languages[$siteLangId]</option>";
+                        foreach ($languages as $langId => $langName) {
+                            if ($siteLangId == $langId) {
+                                continue;
+                            }
+                            echo "<option value='$langId'>$langName</option>";
+                        }
+                        ?>
+                    </select>
+                </li>
             <?php } ?>
         </ul>
     </div>
