@@ -281,7 +281,7 @@ class CheckoutController extends MyAppController
         $cart_products = $this->cartObj->getProducts($this->siteLangId, removeCartType: $removeCartType);
 
         if (0 == count($cart_products)) {
-            Message::addErrorMessage(Labels::getLabel('ERR_YOUR_CART_SEEMS_TO_BE_EMPTY,_PLEASE_SELECT_DIFFERENT_FULFILLMENT_METHOD', $this->siteLangId));
+            Message::addErrorMessage(Labels::getLabel('ERR_THIS_MODE_OF_DELIVERY_IS_UNAVILABLE._PLEASE_CHOOSE_DIFFERENT_MODE_OF_FULFILLMENT', $this->siteLangId));
             FatApp::redirectUser(UrlHelper::generateUrl('cart'));
         }
 
@@ -1669,6 +1669,8 @@ class CheckoutController extends MyAppController
                 $totalRoundingOff += $cartProduct['rounding_off'];
             }
             $orderData['order_rounding_off'] = $totalRoundingOff;
+            $orderData['order_fulfillment_type'] = $fulfillmentType;
+
         }
         $orderData['order_affiliate_user_id'] = $order_affiliate_user_id;
         $orderData['order_affiliate_total_commission'] = $order_affiliate_total_commission;

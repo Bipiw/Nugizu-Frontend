@@ -152,7 +152,7 @@ $(function () {
 	};
 
 	removeNotAvailableProducts = function (currentFulfillmentType) {
-		if (confirm(langLbl.confirmRemove)) {
+		if (confirm(langLbl.confirmRemoveFromCart)) {
 			fcom.updateWithAjax(fcom.makeUrl('Cart', 'removeNotAvailableProducts', [currentFulfillmentType]), '', function (ans) {
 				fcom.removeLoader();
 				listCartProducts(currentFulfillmentType);

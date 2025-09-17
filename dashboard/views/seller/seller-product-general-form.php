@@ -46,7 +46,9 @@ $urlFld = $frmSellerProduct->getField('selprod_url_keyword');
 if ($urlFld) {
     $urlFld->setFieldTagAttribute('id', "urlrewrite_custom");
     $urlFld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$selprod_id)");
-    $urlFld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selprod_id), CONF_WEBROOT_FRONTEND) . '</span>';
+    $urlFld->htmlAfterField = "<span class='form-text text-muted' id='linkText'>" . UrlHelper::generateFullUrl('Products', 'View', array($selprod_id), CONF_WEBROOT_FRONTEND) . ' </span><a href="javascript:void(0)" id=copyBtn><svg class="svg" width="20" height="20">
+    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#link">
+    </use></svg></a>';
 }
 
 /* if (false === Plugin::isActive('EasyEcom') && $product_type != Product::PRODUCT_TYPE_SERVICE) { */
@@ -659,6 +661,9 @@ if (null !== $fld) {
             <?php echo $frmSellerProduct->getFieldHtml('selprod_product_id');
             echo $frmSellerProduct->getFieldHtml('selprod_urlrewrite_id');
             echo $frmSellerProduct->getFieldHtml('selprod_id');
+            if ($product_type == Product::PRODUCT_TYPE_DIGITAL) {
+                echo $frmSellerProduct->getFieldHtml('selprod_instant_delivery');
+            }
             ?>
             </form>
             <?php echo $frmSellerProduct->getExternalJS(); ?>

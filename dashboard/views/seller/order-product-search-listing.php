@@ -22,6 +22,7 @@
     $sr_no = 0;
     $orderObj = new Orders();
     $notAllowedCancelStatuses = $orderObj->getNotAllowedOrderCancellationStatuses();
+    $fulfilmentArray = Shipping::getOrderFulFillmentArr($siteLangId);
     foreach ($orders as $sn => $order) {
         $sr_no++;
         $tr = $tbl->appendElement('tr', array('class' => ''));
@@ -33,7 +34,7 @@
                 case 'order_id':
                     $txt = '<a title="' . Labels::getLabel('LBL_VIEW_ORDER_DETAIL', $siteLangId) . '" href="' . $orderDetailUrl . '">';
                     $txt .= $order['op_invoice_number'];
-                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']);
+                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']) . '<br/><span class="badge badge-info badge-inline">' . $fulfilmentArray[$order['order_fulfillment_type']] . '</span>';
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
                 case 'product':

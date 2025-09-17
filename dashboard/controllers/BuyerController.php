@@ -777,7 +777,8 @@ class BuyerController extends BuyerBaseController
                 'selprod_hide_price',
                 'os_id',
                 'shop_rfq_enabled',
-                'ops_booked_slots'
+                'ops_booked_slots',
+                'order_fulfillment_type'
             )
         );
 

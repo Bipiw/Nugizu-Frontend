@@ -64,7 +64,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                 <span class="not-availables-items"
                                     onclick="removeNotAvailableProducts(<?php echo Shipping::FULFILMENT_PICKUP; ?>);"
                                     data-bs-toggle="tooltip" data-placement="top"
-                                    title="<?php echo Labels::getLabel('MSG_REMOVE_NOT_AVAILABLE_PRODUCTS', $siteLangId); ?>">
+                                    title="<?php echo Labels::getLabel('MSG_REMOVE_NOT_AVAILABLE_PRODUCTS_FROM_CART', $siteLangId); ?>">
                                     <?php echo Labels::getLabel('MSG_NOT_AVAILABLE_PRODUCTS', $siteLangId); ?>
                                     <button class="btn-close"></button>
                                 </span>

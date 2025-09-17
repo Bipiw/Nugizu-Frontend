@@ -1753,7 +1753,7 @@ class SellerProduct extends MyAppModel
             if (isset($prodArr['selprod_instant_delivery'])) {
                 return $prodArr['selprod_instant_delivery'];
             } */
-            $instantDeliveryType = $prodArr['selprod_instant_delivery'];
+            $instantDeliveryType = $prodArr['product_type'] == Product::PRODUCT_TYPE_DIGITAL ? SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD : $prodArr['selprod_instant_delivery'];
             $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(0, $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
             if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
                 $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;

@@ -13,13 +13,13 @@ if ($productOptions) {
         end($productOptions);
         $colVal = 6;
     }
-    
+
     foreach ($productOptions as $key => $option) {
         $option_name = ($option['option_name'] != '') ? $option['option_name'] : $option['option_identifier'];
         $fld = $frm->getField('selprodoption_optionvalue_id[' . $option['option_id'] . ']');
         $fld->developerTags['colWidthValues'] = [null, 6, null, null];
     }
-    
+
     $fld = $frm->getField('selprod_user_shop_name');
     $fld->developerTags['colWidthValues'] = [null, $colVal, null, null];
 }
@@ -156,7 +156,10 @@ if (null != $fld) {
 $fld = $frm->getField('selprod_url_keyword');
 if (null != $fld) {
     $fld->setFieldTagAttribute('id', "urlrewrite_custom");
-    $fld->htmlAfterField = '<span class="form-text text-muted">' . HtmlHelper::seoFriendlyUrl(UrlHelper::generateFullUrl('Products', 'View', array($recordId), CONF_WEBROOT_FRONT_URL)) . '</span>';
+    $fld->htmlAfterField = '<span class="form-text text-muted" id="linkText">' . HtmlHelper::seoFriendlyUrl(UrlHelper::generateFullUrl('Products', 'View', array($recordId), CONF_WEBROOT_FRONT_URL)) . '</span> <a href="javascript:void(0)" id=copyBtn><svg class="svg" width="20" height="20">
+    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#link">
+    </use>
+</svg></a>';
     $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$recordId)");
 }
 
@@ -171,5 +174,18 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         <?php } ?>
         $("#selprod_track_inventory").trigger('change');
         var includeEditor = false;
+    });
+    $(document).on("click", "#copyBtn", function(e) {
+        var textToCopy = $("#linkText a").attr("href") || $("#linkText").text();
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy);
+        } else {
+            var temp = $("<input>");
+            $("body").append(temp);
+            temp.val(textToCopy).select();
+            document.execCommand("copy");
+            temp.remove();
+        }
     });
 </script>
