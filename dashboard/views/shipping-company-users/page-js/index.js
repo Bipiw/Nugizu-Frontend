@@ -67,6 +67,7 @@ $(document).ready(function() {
                     fcom.displayErrorMessage(ans.msg);
                 }
                 fcom.removeLoader();
+                reloadList();
             }, { 'fOutMode': 'json' }
         );
     };

@@ -590,7 +590,7 @@ if (null !== $fld) {
             <?php
             if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-8">
                         <div class="card h-100" id="available-slots">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -614,7 +614,7 @@ if (null !== $fld) {
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 ">
+                    <div class="col-md-4">
                         <div class="card h-100" id="unavailable-dates">
                             <div class="card-head">
                                 <div class="card-head-label">

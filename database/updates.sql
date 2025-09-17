@@ -1019,7 +1019,7 @@ ALTER TABLE `tbl_collections` ADD `collection_heading_color` VARCHAR(150) NOT NU
 ALTER TABLE `tbl_collections` ADD `collection_show_heading` INT NOT NULL AFTER `collection_background_color`;
 ALTER TABLE `tbl_orders` ADD `order_fulfillment_type` INT NOT NULL AFTER `order_rounding_off`;
 
-/* to update selprod_instant_delivery to SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD i.e. 2 for digital products [*/
+-- ----------to update selprod_instant_delivery to SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD i.e. 2 for digital products---
 UPDATE
     tbl_seller_products sp
 JOIN tbl_products p ON
@@ -1028,4 +1028,3 @@ SET
     sp.selprod_instant_delivery = 2
 WHERE
     p.product_type = 2;
-/* ] */
