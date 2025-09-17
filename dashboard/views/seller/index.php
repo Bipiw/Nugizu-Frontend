@@ -212,14 +212,14 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                                     <span
                                                                         class="total"><?php echo Labels::getLabel('LBL_Expires_On', $siteLangId); ?></span>
                                                                     <span
-                                                class="total-numbers"><?php echo (isset($subscriptionTillDate)) ? $subscriptionTillDate : ''; ?></span>
-                                        </li>
-                                    <?php } ?>
-                                </ul>
-                            </div>
-                            </div>
-                        </div>
-                    </div>
+                                                                        class="total-numbers"><?php echo (isset($subscriptionTillDate)) ? $subscriptionTillDate : ''; ?></span>
+                                                                </li>
+                                                            <?php } ?>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </a>
                                 </div>
                             <?php } ?>
@@ -304,6 +304,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                         <?php } ?>
                     </div>
                 <?php } ?>
+                <!-- all widgets are static now we will make all dynamic -->
                 <!--  -->
                 <div class="card card-widget">
                     <div class="card-head">
@@ -654,10 +655,10 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                                         href="<?php echo UrlHelper::generateUrl('seller', 'cancelOrder', array($row['op_id'])); ?>"
                                                                         title="<?php echo Labels::getLabel('LBL_Cancel_Order', $siteLangId); ?>"><svg
                                                                             class="svg btn-icon-start" width="18" height="18">
-                                <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#close">
-                                        </use>
-                                    </svg></a></li>
+                                                                            <use
+                                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#close">
+                                                                            </use>
+                                                                        </svg></a></li>
                                                             <?php } ?>
                                                         </ul>
                                                     </td>
@@ -806,11 +807,11 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                             <div class="product-profile__sub_title">
                                                                 <?php if ($row['op_selprod_title'] != '') { ?>
                                                                     <a title="<?php echo $row['op_selprod_title']; ?>"
-                        href="<?php echo $prodOrBatchUrl; ?>">
-                            <?php echo $row['op_selprod_title']; ?> </a>
-                        <?php } else { ?>
-                            <a title="<?php echo $row['op_product_name']; ?>"
-                                href="<?php echo $prodOrBatchUrl; ?>">
+                                                                        href="<?php echo $prodOrBatchUrl; ?>">
+                                                                        <?php echo $row['op_selprod_title']; ?> </a>
+                                                                <?php } else { ?>
+                                                                    <a title="<?php echo $row['op_product_name']; ?>"
+                                                                        href="<?php echo $prodOrBatchUrl; ?>">
                                                                         <?php echo $row['op_product_name']; ?> </a>
                                                                 <?php } ?>
                                                             </div>
@@ -907,12 +908,12 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                                     <?php echo $row['op_invoice_number']; ?> </a>
                                                             </div>
                                                             <div class="product-profile__sub_title">
-                    <?php if ($row['op_selprod_title'] != '') { ?>
-                            <a title="<?php echo $row['op_selprod_title']; ?>"
-                                href="<?php echo $prodOrBatchUrl; ?>">
-                                <?php echo $row['op_selprod_title']; ?> </a>
-                        <?php } else { ?>
-                            <a title="<?php echo $row['op_product_name']; ?>"
+                                                                <?php if ($row['op_selprod_title'] != '') { ?>
+                                                                    <a title="<?php echo $row['op_selprod_title']; ?>"
+                                                                        href="<?php echo $prodOrBatchUrl; ?>">
+                                                                        <?php echo $row['op_selprod_title']; ?> </a>
+                                                                <?php } else { ?>
+                                                                    <a title="<?php echo $row['op_product_name']; ?>"
                                                                         href="<?php echo $prodOrBatchUrl; ?>">
                                                                         <?php echo $row['op_product_name']; ?> </a>
                                                                 <?php } ?>
@@ -968,33 +969,33 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                         </div>
                     </div>
                 <?php } ?>
-    
-    
-                 </div>
+
+
             </div>
         </div>
- 
     </div>
-    
-    <?php if ($redirectToAccount) {
-        FatApp::redirectUser(UrlHelper::generateUrl('Account', 'ProfileInfo'));
-    } ?>
-     
-     <script>
+
+</div>
+
+<?php if ($redirectToAccount) {
+    FatApp::redirectUser(UrlHelper::generateUrl('Account', 'ProfileInfo'));
+} ?>
+
+<script>
     /******** for tooltip ****************/
-    $('.info--tooltip-js').hover(function() {
+    $('.info--tooltip-js').hover(function () {
         $(this).toggleClass("is-active");
         return false;
-}, function() {
-    $(this).toggleClass("is-active");
-    return false;
-});
-
-getCancellationRequestComment = function(recordId) {
-    fcom.updateWithAjax(fcom.makeUrl('Seller', "getCancellationRequestComment"), "recordId=" + recordId, function(
-        t) {
-        $.ykmodal(t.html, true);
-        fcom.removeLoader();
+    }, function () {
+        $(this).toggleClass("is-active");
+        return false;
     });
-};
+
+    getCancellationRequestComment = function (recordId) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', "getCancellationRequestComment"), "recordId=" + recordId, function (
+            t) {
+            $.ykmodal(t.html, true);
+            fcom.removeLoader();
+        });
+    };
 </script>
