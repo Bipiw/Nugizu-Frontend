@@ -17,8 +17,8 @@
   //word-break: break-word;
   thead {
     th {
-
-      background-color: $bg-gray;
+      //background-color: $bg-gray;
+      background-color: #fff;
       border-bottom: $border !important;
       //border-top: $border !important;
       //text-align: #{$start-direction};
@@ -477,10 +477,11 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
 //table-toolbar
 .table-toolbar {
+  border-bottom: $border;
   display: flex;
   align-items: center;
   //  justify-content: flex-end;
-  padding: 1.5rem;
+  padding: .5rem 1.5rem;
 
   ul {
     display: flex;
@@ -494,16 +495,19 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
     display: flex;
     gap: 5px;
     align-items: center;
-    background-color: transparent;
-    border: $border;
+    background-color: #f1f2f3;
+    //border: $border;
+    border: none;
     border-radius: 3px;
-    padding: 0.3rem 0.8rem;
-    font-size: 0.75rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.8rem;
     line-height: 1.4;
     height: auto;
 
-    &.selected {
-      @include bg-gray;
+    &.selected,
+    &:hover {
+      @include bg-form;
+      //color: $txt-body;
     }
   }
 }

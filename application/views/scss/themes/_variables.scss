@@ -318,7 +318,7 @@ $avatar-ratio: 1/1;
 // Image Placeholder
 @mixin placeholder {
   background-color: $bg-placeholder;
-  background-image: url(images/retina/image.svg);
+  background-image: url(../images/retina/image.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 50% 50%;

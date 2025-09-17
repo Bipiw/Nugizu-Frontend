@@ -212,14 +212,14 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                                     <span
                                                                         class="total"><?php echo Labels::getLabel('LBL_Expires_On', $siteLangId); ?></span>
                                                                     <span
-                                                                        class="total-numbers"><?php echo (isset($subscriptionTillDate)) ? $subscriptionTillDate : ''; ?></span>
-                                                                </li>
-                                                            <?php } ?>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                                class="total-numbers"><?php echo (isset($subscriptionTillDate)) ? $subscriptionTillDate : ''; ?></span>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
                                     </a>
                                 </div>
                             <?php } ?>
@@ -528,7 +528,6 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                     </div>
                                 </div>
                             </div>
-
                             <div class="msg">
                                 <img class="msg-profile"
                                     src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3364143/qs6F3dgm.png" alt="">
@@ -571,6 +570,24 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                     <div class="card">
                         <div class="card-head border-0">
                             <h5 class="card-title "><?php echo Labels::getLabel('LBL_Sales_Graph', $siteLangId); ?></h5>
+                            <!-- static -->
+                            <div class="card-toolbar">
+                                <select class="form-select">
+                                    <option value="0">January</option>
+                                    <option value="1">February</option>
+                                    <option value="2">March</option>
+                                    <option value="3">April</option>
+                                    <option value="4">May</option>
+                                    <option value="5">Jun</option>
+                                    <option value="6">July</option>
+                                    <option value="7">August</option>
+                                    <option value="8">September</option>
+                                    <option value="9">October</option>
+                                    <option value="10">November</option>
+                                    <option value="11">December</option>
+                                </select>
+                            </div>
+
                         </div>
                         <div class="card-body graph">
                             <?php $this->includeTemplate('_partial/seller/sellerSalesGraph.php'); ?>
@@ -582,7 +599,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                 <?php echo Labels::getLabel('LBL_Latest_Orders', $siteLangId); ?>
                             </h5>
                             <?php if (count($orders) > 0) { ?>
-                                <div class="action">
+                                <div class="card-toolbar">
                                     <a href="<?php echo UrlHelper::generateUrl('seller', 'sales'); ?>"
                                         class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
                                 </div>
@@ -637,10 +654,10 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                                         href="<?php echo UrlHelper::generateUrl('seller', 'cancelOrder', array($row['op_id'])); ?>"
                                                                         title="<?php echo Labels::getLabel('LBL_Cancel_Order', $siteLangId); ?>"><svg
                                                                             class="svg btn-icon-start" width="18" height="18">
-                                                                            <use
-                                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#close">
-                                                                            </use>
-                                                                        </svg></a></li>
+                                <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#close">
+                                        </use>
+                                    </svg></a></li>
                                                             <?php } ?>
                                                         </ul>
                                                     </td>
@@ -666,7 +683,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                 <?php echo Labels::getLabel('LBL_Transaction_History', $siteLangId); ?>
                             </h5>
                             <?php if (count($transactions) > 0) { ?>
-                                <div class="action">
+                                <div class="card-toolbar">
                                     <a href="<?php echo UrlHelper::generateUrl('Account', 'credits'); ?>"
                                         class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
                                 </div>
@@ -744,7 +761,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                             <h5 class="card-title "><?php echo Labels::getLabel('LBL_Return_requests', $siteLangId); ?>
                             </h5>
                             <?php if (count($returnRequests) > 0) { ?>
-                                <div class="action">
+                                <div class="card-toolbar">
                                     <a href="<?php echo UrlHelper::generateUrl('seller', 'orderReturnRequests'); ?>"
                                         class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
                                 </div>
@@ -789,11 +806,11 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                             <div class="product-profile__sub_title">
                                                                 <?php if ($row['op_selprod_title'] != '') { ?>
                                                                     <a title="<?php echo $row['op_selprod_title']; ?>"
-                                                                        href="<?php echo $prodOrBatchUrl; ?>">
-                                                                        <?php echo $row['op_selprod_title']; ?> </a>
-                                                                <?php } else { ?>
-                                                                    <a title="<?php echo $row['op_product_name']; ?>"
-                                                                        href="<?php echo $prodOrBatchUrl; ?>">
+                        href="<?php echo $prodOrBatchUrl; ?>">
+                            <?php echo $row['op_selprod_title']; ?> </a>
+                        <?php } else { ?>
+                            <a title="<?php echo $row['op_product_name']; ?>"
+                                href="<?php echo $prodOrBatchUrl; ?>">
                                                                         <?php echo $row['op_product_name']; ?> </a>
                                                                 <?php } ?>
                                                             </div>
@@ -845,7 +862,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                 <?php echo Labels::getLabel('LBL_Cancellation_requests', $siteLangId); ?>
                             </h5>
                             <?php if (count($cancellationRequests) > 0) { ?>
-                                <div class="action">
+                                <div class="card-toolbar">
                                     <a href="<?php echo UrlHelper::generateUrl('seller', 'orderCancellationRequests'); ?>"
                                         class="link-underline"><?php echo Labels::getLabel('Lbl_View_All', $siteLangId); ?></a>
                                 </div>
@@ -890,12 +907,12 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                                     <?php echo $row['op_invoice_number']; ?> </a>
                                                             </div>
                                                             <div class="product-profile__sub_title">
-                                                                <?php if ($row['op_selprod_title'] != '') { ?>
-                                                                    <a title="<?php echo $row['op_selprod_title']; ?>"
-                                                                        href="<?php echo $prodOrBatchUrl; ?>">
-                                                                        <?php echo $row['op_selprod_title']; ?> </a>
-                                                                <?php } else { ?>
-                                                                    <a title="<?php echo $row['op_product_name']; ?>"
+                    <?php if ($row['op_selprod_title'] != '') { ?>
+                            <a title="<?php echo $row['op_selprod_title']; ?>"
+                                href="<?php echo $prodOrBatchUrl; ?>">
+                                <?php echo $row['op_selprod_title']; ?> </a>
+                        <?php } else { ?>
+                            <a title="<?php echo $row['op_product_name']; ?>"
                                                                         href="<?php echo $prodOrBatchUrl; ?>">
                                                                         <?php echo $row['op_product_name']; ?> </a>
                                                                 <?php } ?>
@@ -951,32 +968,33 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                         </div>
                     </div>
                 <?php } ?>
-
-
+    
+    
+                 </div>
             </div>
         </div>
+ 
     </div>
-</div>
-
-<?php if ($redirectToAccount) {
-    FatApp::redirectUser(UrlHelper::generateUrl('Account', 'ProfileInfo'));
-} ?>
-
-<script>
+    
+    <?php if ($redirectToAccount) {
+        FatApp::redirectUser(UrlHelper::generateUrl('Account', 'ProfileInfo'));
+    } ?>
+     
+     <script>
     /******** for tooltip ****************/
-    $('.info--tooltip-js').hover(function () {
+    $('.info--tooltip-js').hover(function() {
         $(this).toggleClass("is-active");
         return false;
-    }, function () {
-        $(this).toggleClass("is-active");
-        return false;
-    });
+}, function() {
+    $(this).toggleClass("is-active");
+    return false;
+});
 
-    getCancellationRequestComment = function (recordId) {
-        fcom.updateWithAjax(fcom.makeUrl('Seller', "getCancellationRequestComment"), "recordId=" + recordId, function (
-            t) {
-            $.ykmodal(t.html, true);
-            fcom.removeLoader();
-        });
-    };
+getCancellationRequestComment = function(recordId) {
+    fcom.updateWithAjax(fcom.makeUrl('Seller', "getCancellationRequestComment"), "recordId=" + recordId, function(
+        t) {
+        $.ykmodal(t.html, true);
+        fcom.removeLoader();
+    });
+};
 </script>

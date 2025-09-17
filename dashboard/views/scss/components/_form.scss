@@ -4,10 +4,10 @@ $input-line-height: 1.5;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
 $input-border-width: 2px;
-$input-border-color: $border-color;
+$input-border-color: #f2f4f5;
 $input-border: none;
 $input-border-radius: 0.25rem;
-$input-bg: #fff;
+$input-bg: #f2f4f5;
 $input-color: #474747;
 $input-border-focus: #000;
 $bg-form: #1770ca;
@@ -40,13 +40,13 @@ $bg-form-inverse: #fff;
     box-shadow: none;
     transition: 0.3s all ease-in-out;
     box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
-    outline: 1px solid $input-border-focus;
+    //outline: 1px solid $input-border-focus;
     transition: all 0.2s ease;
   }
 
   &:focus-visible {
     outline-offset: 0px;
-    outline: 1px solid $input-border-focus;
+    // outline: 1px solid $input-border-focus;
     transition: all 0.2s ease;
   }
 

@@ -1713,3 +1713,46 @@ input.sp-input {
 		font-size: 2rem;
 	}
 }
+
+
+//reports
+.bg-form {
+	background-color: #fff;
+	background-repeat: no-repeat;
+	background-size: cover;
+	padding: 2rem 3rem;
+	border-radius: 10px;
+	margin-bottom: 2rem;
+}
+
+.reports {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 1.5rem;
+
+	&-item {
+		.h5 {
+			color: $txt-body;
+		}
+	}
+
+	&-link {
+		font-size: 0.85rem;
+		color: $txt-gray;
+		position: relative;
+		padding-left: 10px;
+
+		&::before {
+			background-color: currentColor;
+			border-radius: 50%;
+			position: absolute;
+			left: 0;
+			top: 6px;
+			content: "";
+			width: 4px;
+			height: 4px;
+			aspect-ratio: 1 / 1;
+		}
+	}
+}
