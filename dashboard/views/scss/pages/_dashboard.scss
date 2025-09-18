@@ -882,9 +882,6 @@
 	overflow: hidden;
 	position: relative;
 	cursor: pointer;
-	overflow: hidden;
-	position: relative;
-	cursor: pointer;
 
 	input {
 		opacity: 0;
@@ -934,32 +931,7 @@
 	}
 }
 
-.account-fav-listing {
-	display: grid;
-	grid-gap: 1.5rem;
 
-	@include media-breakpoint-up(lg) {
-		grid-template-columns: repeat(3, 1fr);
-	}
-}
-
-.icons-wrapper {
-	width: 28px;
-	height: 28px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border-radius: $radius2;
-	margin: 0 5px;
-
-	.icn {
-		svg {
-			width: 16px;
-			height: 16px;
-			fill: $brand-color;
-		}
-	}
-}
 
 .saved-searched {
 	display: flex;

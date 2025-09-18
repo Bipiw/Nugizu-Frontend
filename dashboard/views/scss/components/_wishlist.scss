@@ -3,22 +3,63 @@
   display: flex;
   flex-flow: row wrap;
 
-  &-item {
-  }
+  &-item {}
 
   .txt {
     display: none;
   }
 }
 
-.actions-wishlist {
-  background-color: rgba(255, 255, 255, 0.8);
-  border-radius: 4px;
+.select-cart {
+  @include transition;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   z-index: 1;
-  padding: 10px;
+  top: 8px;
+  #{$start-direction}: 8px;
+  // @include bg-blur-white;
+  border: none;
+  // width: 2rem;
+  // height: 2rem;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+
+  input[type="checkbox"] {
+    border-radius: 50%;
+    --size: 24px;
+  }
+}
+
+.actions-wishlist {
+  @include transition;
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  #{$start-direction}: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50px);
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+
+  &-link {
+    @include transition;
+    @include bg-blur-white;
+    border: none;
+    width: 2.8rem;
+    height: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .products:hover & {
+    @include transition;
+    opacity: 1;
+    transform: translate(-50%, 0px);
+  }
 }

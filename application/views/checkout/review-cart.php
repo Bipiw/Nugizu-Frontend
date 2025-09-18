@@ -76,12 +76,12 @@
                                 <?php } ?>
                             </td>
                             <td>
-                                <a href="javascript:void(0)"
-                                    onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')"
-                                    class="icons-wrapper">
+                                <a class="actions-link" href="javascript:void(0)"
+                                    onclick="cart.remove('<?php echo md5($product['key']); ?>','checkout')">
                                     <svg class="svg" width="18" height="18">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#bin"
-                                            href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#bin"></use>
+                                            href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#bin">
+                                        </use>
                                     </svg>
                                 </a>
                             </td>
