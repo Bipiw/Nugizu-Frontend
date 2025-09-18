@@ -269,7 +269,7 @@ $displayShopName = $displayShopName ?? true;
                         <?php
                             } ?>
                     </td>
-                    <td><?php echo $childOrder['op_qty']; ?></td>
+                    <td align="center"><?php echo $childOrder['op_qty']; ?></td>
                     <td>
                         <span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover"
                             data-bs-placement="left" data-bs-trigger="hover focus"

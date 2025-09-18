@@ -444,3 +444,4 @@
     - Bug-096372 - Invalid UX and Unnecessary validation appears for digital and service product in pickup cart type.
     - Bug-096387 - it still shows the slot as selected on the detail page in case of product removal.
     - Bug-096342 - An auto system check for the DOB field at Seller>Shipping>Shipping Company User>Creation of a new delivery Partner
+    - Bug-096393 - Actions Column title and icons on order listing page or RFQ listing page do not appear. 

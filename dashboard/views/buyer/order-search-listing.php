@@ -6,7 +6,7 @@
         'product' => Labels::getLabel('LBL_Details', $siteLangId),
         'total' => Labels::getLabel('LBL_Total', $siteLangId),
         'status' => Labels::getLabel('LBL_Status', $siteLangId),
-        'action' => '',
+        'action' => Labels::getLabel('LBL_ACTION', $siteLangId),
     );
     $tableClass = '';
     $fulfilmentArray = Shipping::getOrderFulFillmentArr($siteLangId);
@@ -91,7 +91,6 @@
                         array(
                             'href' => $orderDetailUrl,
                             'class' => 'actions-link',
-                            'class' => '',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
                         '<svg class="svg" width="18" height="18">
@@ -109,7 +108,6 @@
                             array(
                                 'href' => $opCancelUrl,
                                 'class' => 'actions-link',
-                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
@@ -130,7 +128,6 @@
                             array(
                                 'href' => $opFeedBackUrl,
                                 'class' => 'actions-link',
-                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Feedback', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
@@ -150,7 +147,6 @@
                             array(
                                 'href' => $opRefundRequestUrl,
                                 'class' => 'actions-link',
-                                'class' => '',
                                 'title' => Labels::getLabel('LBL_Refund', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">
@@ -163,11 +159,12 @@
                     }
 
                     if (SellerProduct::CART_TYPE_RFQ_ONLY != $order['selprod_cart_type'] && (is_null($order['selprod_hide_price']) || false == SellerProduct::isPriceHidden($order['selprod_hide_price'], $order['shop_rfq_enabled']))) {
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
                             array(
                                 'href' => 'javascript:void(0)',
+                                'class' => 'actions-link',
                                 'onclick' => 'return addItemsToCart("' . $order['order_id'] . '");',
                                 'title' => Labels::getLabel('LBL_Re-Order', $siteLangId)
                             ),
