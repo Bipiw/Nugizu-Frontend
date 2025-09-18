@@ -1565,7 +1565,8 @@ class SellerController extends SellerBaseController
                 'op_special_price',
                 'op_selprod_price',
                 'op_tax_after_discount',
-                'ops_booked_slots'
+                'ops_booked_slots',
+                'order_fulfillment_type'
             )
         );
         $srch->addCondition('op_selprod_user_id', '=', $userId);
