@@ -148,7 +148,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                     <ul class="cart-action">
                                         <li>
                                             <button class="btn btn-link"
-                                                onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_PICKUP; ?> );">
+                                                onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_PICKUP; ?> );"  data-product-type="<?php echo $product['product_type']; ?>">
                                                 <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
                                             </button>
                                         </li>
@@ -321,7 +321,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                 <li>
                                     <button class="btn btn-link"
                                         onClick="moveToSaveForLater( '<?php echo md5($product['key']); ?>',<?php echo $product['selprod_id']; ?>, <?php echo Shipping::FULFILMENT_PICKUP; ?> );"
-                                        title="<?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>">
+                                        title="<?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>" data-product-type="<?php echo $product['product_type']; ?>">
                                         <?php echo Labels::getLabel('LBL_SAVE_FOR_LATER', $siteLangId); ?>
                                     </button>
                                 </li>
