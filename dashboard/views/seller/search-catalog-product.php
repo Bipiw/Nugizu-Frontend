@@ -130,7 +130,7 @@
                         if ($canEdit) {
                             $hasInventory = Product::hasInventory($row['product_id'], UserAuthentication::getLoggedUserId());
                             if ($hasInventory && !FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-                               $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement(
                                     'a',
                                     array('href' => 'javascript:void(0)', 'onclick' => 'sellerProducts(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Inventories', $siteLangId), true),

@@ -22,14 +22,15 @@ foreach ($arrListing as $sn => $row) {
             <li class="timeline-item">
                 <div class="timeline_data">
                     <div class="timeline_data_head">
-                        <time class="timeline_date"><?php echo date('H:i', strtotime($row['oshistory_date_added'])); ?></time>
-                        <span class="order-status badge-info"><em class="dot"></em> <?php echo $row['orderstatus_name']; ?>
+                        <time
+                            class="timeline_date"><?php echo date('H:i', strtotime($row['oshistory_date_added'])); ?></time>
+                        <span class="order-status"><em class="dot"></em> <?php echo $row['orderstatus_name']; ?>
                         </span>
                     </div>
                     <div class="timeline_data_body">
                         <div class="timeline-desc">
                             <?php
-                            if ($row['oshistory_orderstatus_id'] ==  $shippedOrderStatus) {
+                            if ($row['oshistory_orderstatus_id'] == $shippedOrderStatus) {
                                 if (empty($row['oshistory_courier'])) {
                                     $str = !empty($row['oshistory_tracking_number']) ? '<b>' . Labels::getLabel('LBL_TRACKING_NUMBER', $siteLangId) . ':</b>' : '';
                                     if (!empty($shippingApiObj) && $shippingApiObj->getKey('plugin_id') == $row['opshipping_plugin_id'] && true === $shippingApiObj->canFetchTrackingDetail()) {
@@ -39,27 +40,29 @@ foreach ($arrListing as $sn => $row) {
                                             if (is_numeric($trackingNumber)) {
                                                 $trackingNumber = number_format($trackingNumber, 0, null, '');
                                             }
-                                            $str .=  '<span class="timeline-v4__item-text"><a href="javascript:void(0)" onclick="fetchTrackingDetail(' . "'" . $trackingNumber . "'" . ',' . "'" . $row['op_id'] . "'" . ')" title="' . Labels::getLabel("LBL_TRACK", $siteLangId) . '">' . $trackingNumber . '</a></span>';
+                                            $str .= '<span class="timeline-v4__item-text"><a href="javascript:void(0)" onclick="fetchTrackingDetail(' . "'" . $trackingNumber . "'" . ',' . "'" . $row['op_id'] . "'" . ')" title="' . Labels::getLabel("LBL_TRACK", $siteLangId) . '">' . $trackingNumber . '</a></span>';
                                         }
                                     } else {
                                         $str .= $row['oshistory_tracking_number'];
                                     }
                                     if (empty($trackingUrl) && !empty($trackingNumber)) {
-                                        $str .=  '<span class="timeline-v4__item-text">VIA ' . CommonHelper::displayNotApplicable($siteLangId, $row["opshipping_label"]) . '</span>';
+                                        $str .= '<span class="timeline-v4__item-text">VIA ' . CommonHelper::displayNotApplicable($siteLangId, $row["opshipping_label"]) . '</span>';
                                     } elseif (!empty($trackingUrl) && !empty($trackingNumber)) {
                                         $trackingUrls = (array) explode(', ', $trackingUrl);
                                         foreach ($trackingUrls as $url) {
-                                            $str .=  '<span class="timeline-v4__item-text"><a class="" href="' . $url . '" target="_blank">' . $trackingNumber . '</a>';
+                                            $str .= '<span class="timeline-v4__item-text"><a class="" href="' . $url . '" target="_blank">' . $trackingNumber . '</a>';
                                         }
                                     }
                                     echo $str;
                                 } else {
                                     $trackingNumber = $row['oshistory_tracking_number'];
                                     $carrier = $row['oshistory_courier'];
-                            ?>
+                                    ?>
                                     <span class="timeline-v4__item-text">
                                         <b><?php echo Labels::getLabel('LBL_TRACKING_NUMBER', $siteLangId); ?>:</b>
-                                        <a href="javascript:void(0)" title="<?php echo Labels::getLabel('LBL_TRACK', $siteLangId); ?>" class="link link-text" onclick="trackOrder('<?php echo trim($trackingNumber); ?>', '<?php echo trim($carrier); ?>','<?php echo $row['op_invoice_number']; ?>','<?php echo $row['op_order_id']; ?>','<?php echo $row['op_id']; ?>')">
+                                        <a href="javascript:void(0)"
+                                            title="<?php echo Labels::getLabel('LBL_TRACK', $siteLangId); ?>" class="link link-text"
+                                            onclick="trackOrder('<?php echo trim($trackingNumber); ?>', '<?php echo trim($carrier); ?>','<?php echo $row['op_invoice_number']; ?>','<?php echo $row['op_order_id']; ?>','<?php echo $row['op_id']; ?>')">
                                             <?php echo $trackingNumber; ?>
                                         </a>
                                         <?php if (!empty($row["opshipping_label"])) { ?>
@@ -69,23 +72,26 @@ foreach ($arrListing as $sn => $row) {
                                             </span>
                                         <?php } ?>
                                     </span>
-                            <?php }
+                                <?php }
                             } ?>
                             <?php if (!empty($row['oshistory_courier'])) { ?>
                                 <span class="timeline-v4__item-text">
-                                    <b><?php echo Labels::getLabel('LBL_COURIER', $siteLangId); ?>:</b> <?php echo  CommonHelper::displayText($row['oshistory_courier']); ?>
+                                    <b><?php echo Labels::getLabel('LBL_COURIER', $siteLangId); ?>:</b>
+                                    <?php echo CommonHelper::displayText($row['oshistory_courier']); ?>
                                 </span>
                             <?php } ?>
                             <?php if (!empty($row['oshistory_tracking_url'])) { ?>
                                 <span class="timeline-v4__item-user-name">
-                                    <a href="<?php echo $row['oshistory_tracking_url']; ?>" target="_blank" class="link link-text">
+                                    <a href="<?php echo $row['oshistory_tracking_url']; ?>" target="_blank"
+                                        class="link link-text">
                                         <?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK', $siteLangId); ?>
                                     </a>
                                 </span>
                             <?php } ?>
                             <?php if (!empty($row['oshistory_comments'])) { ?>
                                 <span class="timeline-v4__item-text">
-                                    <b><?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?>:</b> <?php echo  CommonHelper::displayText($row['oshistory_comments']); ?>
+                                    <b><?php echo Labels::getLabel('LBL_COMMENTS', $siteLangId); ?>:</b>
+                                    <?php echo CommonHelper::displayText($row['oshistory_comments']); ?>
                                 </span>
                             <?php } ?>
                         </div>
@@ -94,8 +100,8 @@ foreach ($arrListing as $sn => $row) {
                 </div>
             </li>
 
-        <?php if (count($arrListing) == $count && $canAddHead) {
-            echo '</ul></div>';
-        }
-        $count++;
-    }
+            <?php if (count($arrListing) == $count && $canAddHead) {
+                echo '</ul></div>';
+            }
+            $count++;
+}
