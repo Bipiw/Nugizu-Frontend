@@ -25,7 +25,7 @@ if ($recordId < 1 || empty($attachedFiles)) {;
     $fldDocument->requirements()->setRequired(true);
 }
 
-$fldDocument->htmlAfterField = '<button class="btn btn-brand" onclick="addDocument(this, \'1\');" type="button"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add"></use></svg></button>';
+$fldDocument->htmlAfterField = '<button class="btn btn-brand h-auto" onclick="addDocument(this, \'1\');" type="button"><svg class="svg" width="18" height="18"><use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add"></use></svg></button>';
 $fldDocument->setWrapperAttribute('class', 'documentElementsJs');
 
 if (count($attachedFiles) > 0) {
