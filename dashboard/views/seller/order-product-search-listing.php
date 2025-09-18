@@ -80,7 +80,7 @@
                         'a',
                         array(
                             'href' => $orderDetailUrl,
-                            'class' => '',
+                            'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
                         '<svg class="svg" width="18" height="18">
@@ -97,7 +97,7 @@
                             'a',
                             array(
                                 'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($order['op_id'])),
-                                'class' => '',
+                                'class' => 'actions-link',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
                             '<svg class="svg" width="18" height="18">

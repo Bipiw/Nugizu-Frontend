@@ -440,3 +440,4 @@
     - Bug-096194 - Validation prompt for "Not available Products" on the Cart Page for different Order Delivery Types
     - Bug-096259 - unnecessary validation appears for digital product in instant delivery.
     - Bug-096178 - Continent/States linking while configuring the Shipping Profiles.
+    - Bug-096342 - An auto system check for the DOB field at Seller>Shipping>Shipping Company User>Creation of a new delivery Partner

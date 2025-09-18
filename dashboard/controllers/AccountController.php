@@ -260,7 +260,7 @@ class AccountController extends LoggedUserController
         if (
             !$res = $fileHandlerObj->saveAttachment(
                 $_FILES['file']['tmp_name'],
-                    $fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE,
+                $fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE,
                 $this->userId,
                 $field_id,
                 $_FILES['file']['name'],
@@ -1513,6 +1513,14 @@ class AccountController extends LoggedUserController
         $this->_template->render(false, false);
     }
 
+    public function wishListForm()
+    {
+        $frm = $this->getCreateWishListForm();
+        $this->set('frm', $frm);
+        $this->set('html', $this->_template->render(false, false, 'account/wish-list-form.php', true, false));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
     public function setupWishList()
     {
         $frm = $this->getCreateWishListForm();
@@ -1828,10 +1836,8 @@ class AccountController extends LoggedUserController
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
         }
-
-        $frm = $this->getCreateWishListForm();
-        $this->set('frm', $frm);
-        $this->_template->render(false, false);
+        $this->set('html', $this->_template->render(false, false, NULL, true, false));
+        $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
     public function searchWishListItems()
@@ -4056,13 +4062,13 @@ class AccountController extends LoggedUserController
         if (0 >= $opId) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
         }
-        $srch = new OrderProductSearch($this->siteLangId, joinSettings:false);
+        $srch = new OrderProductSearch($this->siteLangId, joinSettings: false);
         $srch->joinOrderProductSpecifics();
         $srch->addCondition('op_id', '=', $opId);
-        $srch->addMultipleFields(array('op_id','ops_booked_slots'));
+        $srch->addMultipleFields(array('op_id', 'ops_booked_slots'));
         $orders = FatApp::getDb()->fetch($srch->getResultSet());
 
-        if(empty($orders['ops_booked_slots'])){
+        if (empty($orders['ops_booked_slots'])) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
         }
         $this->set('orders', $orders);

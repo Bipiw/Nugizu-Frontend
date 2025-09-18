@@ -79,8 +79,8 @@ class MyAppController extends FatController
             if (!$jsVariablesCache) {
                 $jsVariables = array(
                     'confirmRemove' => Labels::getLabel('LBL_Do_you_want_to_remove', $this->siteLangId),
-                    'confirmRemoveFromCart' => Labels::getLabel('SOME_PRODUCTS_IN_YOUR_CART_ARE_UNAVAILABLE_AND_WILL_BE_REMOVED._DO_YOU_WANT_TO_CONTINUE?', $this->siteLangId),
-                    'confirmRemoveCart' => Labels::getLabel('ARE_YOU_SURE_YOU_WANT_TO_REMOVE_THIS_PRODUCT_FROM_YOUR_CART?', $this->siteLangId),
+                    'confirmRemoveFromCart' => Labels::getLabel('LBL_SOME_PRODUCTS_IN_YOUR_CART_ARE_UNAVAILABLE_AND_WILL_BE_REMOVED._DO_YOU_WANT_TO_CONTINUE?', $this->siteLangId),
+                    'confirmRemoveCart' => Labels::getLabel('LBL_ARE_YOU_SURE_YOU_WANT_TO_REMOVE_THIS_PRODUCT_FROM_YOUR_CART?', $this->siteLangId),
                     'confirmReset' => Labels::getLabel('LBL_Do_you_want_to_reset_settings', $this->siteLangId),
                     'confirmDelete' => Labels::getLabel('LBL_Do_you_want_to_delete', $this->siteLangId),
                     'confirmUpdateStatus' => Labels::getLabel('LBL_Do_you_want_to_update_the_status', $this->siteLangId),
