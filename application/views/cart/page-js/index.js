@@ -120,6 +120,19 @@ $(function () {
 	};
 
 	moveToSaveForLater = function (key, selProdId, fulfilmentType) {
+		if(fulfilmentType == 1) {
+			let physicalProdCount = $(".list-cart button[data-product-type='1']").length;
+			console.log(physicalProdCount);
+			if (physicalProdCount > 0) {
+				let $cartItem = $(".list-cart-item." + key);
+				let clickedProductType = $cartItem.find("[data-product-type]").data("product-type");
+
+				if (physicalProdCount === 1 && clickedProductType == 1) {
+					fulfilmentType = 2;
+				}
+			}
+		}
+
 		$('#cartList').prepend(fcom.getLoader());
 		fcom.updateWithAjax(fcom.makeUrl('Account', 'moveToSaveForLater', [selProdId], siteConstants.webroot_dashboard), '', function (ans) {
 			fcom.removeLoader();

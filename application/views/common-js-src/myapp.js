@@ -264,6 +264,7 @@ var cart = {
                     $('span.cartQuantity').html(ans.total);
                     cart.loadCartSummary();
                     $('body').removeClass('side-cart--on');
+                    loadProductSlots(0);
                 }
                 $.ykmsg.close();
             });

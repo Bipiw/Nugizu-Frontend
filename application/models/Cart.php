@@ -2205,6 +2205,12 @@ class Cart extends FatModel
                         $this->removedItems[] = $product;
                     }
                 }
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    $slots = $this->getServiceSlots($product['selprod_id']);
+                    if (!empty($slots)) {
+                        $this->unsetServiceSlots($product['selprod_id']);
+                    }
+                }
                 $this->updateTempStockHold($product['selprod_id'], 0, 0);
                 if (is_numeric($this->cart_user_id) && $this->cart_user_id > 0) {
                     if ($includeAbandonedCart == true) {
@@ -2601,8 +2607,21 @@ class Cart extends FatModel
                 ) {
 
                     continue;
+                } else if (
+                    Shipping::FULFILMENT_SHIP_AND_PICKUP == $product['fulfillment_type'] &&
+                    SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType
+                ) {
+                    continue;
                 }
             } else if ($product['fulfillment_type'] == $currentFulfillmentType) {
+                continue;
+            } else if (Shipping::FULFILMENT_PICKUP == $currentFulfillmentType) {
+                if (Shipping::FULFILMENT_SHIP_AND_PICKUP == $product['fulfillment_type'] && in_array($product['product_type'], [Product::PRODUCT_TYPE_PHYSICAL, Product::PRODUCT_TYPE_DIGITAL])) {
+                    continue;
+                } else if (Shipping::FULFILMENT_PICKUP == $product['fulfillment_type'] && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+                    continue;
+                }
+            } else if (Shipping::FULFILMENT_SHIP_AND_PICKUP == $product['fulfillment_type']) {
                 continue;
             }
 
@@ -2611,6 +2630,12 @@ class Cart extends FatModel
             }
 
             unset($this->SYSTEM_ARR['cart'][$cartKey]);
+            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $slots = $this->getServiceSlots($product['selprod_id']);
+                if (!empty($slots)) {
+                    $this->unsetServiceSlots($product['selprod_id']);
+                }
+            }
             $this->updateTempStockHold($product['selprod_id'], 0, 0);
             if (is_numeric($this->cart_user_id) && $this->cart_user_id > 0) {
                 AbandonedCart::saveAbandonedCart($this->cart_user_id, $product['selprod_id'], $product['quantity'], AbandonedCart::ACTION_DELETED);

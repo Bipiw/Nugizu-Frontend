@@ -153,6 +153,11 @@ class CartController extends MyAppController
         /* ] */
         if (0 < count($productsArr) || true === MOBILE_APP_API_CALL || 0 < count($saveForLaterProducts)) {
             foreach ($productsArr as &$product) {
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    if ($fulfilmentType == Shipping::FULFILMENT_PICKUP) {
+                        continue;
+                    }
+                }
 
                 $deliveryType = SellerProduct::getDeliveryType($product);
                 switch ($product['fulfillment_type']) {

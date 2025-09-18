@@ -440,3 +440,6 @@
     - Bug-096194 - Validation prompt for "Not available Products" on the Cart Page for different Order Delivery Types
     - Bug-096259 - unnecessary validation appears for digital product in instant delivery.
     - Bug-096178 - Continent/States linking while configuring the Shipping Profiles.
+    - Bug-096371 - unnecessary validation appears for service product in instant delivery.
+    - Bug-096372 - Invalid UX and Unnecessary validation appears for digital and service product in pickup cart type.
+    - Bug-096387 - it still shows the slot as selected on the detail page in case of product removal.
