@@ -463,6 +463,7 @@ mark,
 }
 
 .advanced-search {
+  border-bottom: $border;
   padding: 1.5rem;
   padding-bottom: 0;
 }
@@ -953,5 +954,19 @@ mark,
 
   @include media-breakpoint-up(lg) {
     display: block;
+  }
+}
+
+.sold_by {
+  display: inline-flex;
+  gap: 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  align-items: center;
+
+  img {
+    width: 30px;
+    border-radius: 50%;
+    border: $border;
   }
 }
