@@ -482,6 +482,7 @@ class SellerController extends SellerBaseController
                 'ouc.credential_email as buyer_email',
                 'ou.user_phone as buyer_phone',
                 'op.op_shop_owner_name',
+                'op.op_shop_id',
                 'op.op_shop_owner_username',
                 'op_l.op_shop_name',
                 'op.op_shop_owner_email',

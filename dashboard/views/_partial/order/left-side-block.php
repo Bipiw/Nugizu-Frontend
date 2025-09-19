@@ -201,15 +201,15 @@ $displayShopName = $displayShopName ?? true;
                                 if (!empty($store)) { ?>
                     </tbody>
                     <tbody>
-                    <?php } ?>
+                    <?php } 
+                    ?>
                     <tr>
                         <td colspan="<?php echo $isShipped ? 2 : 4; ?>" class="text-start">
                             <div class="sold_by">
-                                <svg class="svg" width="20" height="20">
-                                    <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-store">
-                                    </use>
-                                </svg> <?php echo $childOrder['op_shop_name']; ?>
+                                <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($childOrder['op_shop_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONTEND); ?>"
+                                    alt="<?php echo $childOrder['op_shop_name']; ?>"
+                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>>
+                                <?php echo $childOrder['op_shop_name']; ?>
                             </div>
                         </td>
                         <?php if ($isShipped) { ?>
