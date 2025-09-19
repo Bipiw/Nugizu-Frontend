@@ -80,10 +80,6 @@ $padding: 2rem;
       border-radius: $common-radius;
       height: inherit;
       overflow-y: auto;
-
-      .modal-header {
-        padding: $padding;
-      }
     }
 
     &-sm {
@@ -173,4 +169,36 @@ button.close {
 
 .pd-0 {
   //  padding: 0;
+}
+
+.form-edit {
+  $padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  //height: 100%;
+  padding: 0;
+
+  &-head {
+    padding: 0 $padding;
+    border-bottom: $border;
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    padding: 1.5rem $padding;
+
+    .h3 {
+      font-size: 1rem;
+      color: $txt-body;
+    }
+  }
+
+  &-foot {
+    border-top: $border;
+    position: sticky;
+    bottom: 0;
+    z-index: 1020;
+    background-color: $bg-white;
+    padding: 1.5rem $padding;
+  }
 }
