@@ -97,6 +97,7 @@ class OrdersController extends ListingBaseController
                 'op_product_model',
                 'op_shop_name',
                 'op_shop_owner_name',
+                'op_shop_id',
                 'op_shop_owner_email',
                 'op_shop_owner_phone',
                 'op_unit_price',
