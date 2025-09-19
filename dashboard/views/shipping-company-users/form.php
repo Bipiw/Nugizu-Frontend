@@ -43,9 +43,10 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
 <script language="javascript">
     $(document).ready(function() {
         getCountryStates($("#user_country_id").val(), <?php echo $stateId; ?>, '#user_state_id');
-        /* $('.user_dob_js').datepicker('option', {
+        $('.user_dob_js').datepicker('option', {
             maxDate: new Date()
-        }); */
+        });
+        loadCalanderFor18Plus();
         $(document).on('click', '.removeDocumentJs', function() {
             $(this).closest('.documentElementJs').remove();
         });
@@ -60,6 +61,17 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         var htm = '<div class="col-md-' + fileDv + ' documentElementJs"><div class="form-group"><div class="input-group"><input class="document_upload user_documents_upload" data-field-caption="<?php echo $fldDocument->getCaption(); ?>" ' + required + ' type="file" name="user_documents_upload[]" value=""><button class="btn btn-brand removeDocumentJs" type="button"><svg class="svg" width="18" height="18"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete"></use></svg></button></div></div></div>';
         $(htm).insertAfter('.documentElementsJs');
     };
+    loadCalanderFor18Plus = function() {
+        var date = new Date();
+        date.setFullYear(date.getFullYear() - 18);
+        $('.fldDateJs').datepicker('option', {
+            maxDate: date,
+            yearRange: '1950:' + (new Date).getFullYear(),
+            onClose: function() {
+                $(this).closest('form').find('.phoneJs').focus();
+            }
+        });
+    }
     /* select2('user_parent', fcom.makeUrl('Users', 'autoComplete'), {
                     joinShop: 1,
                     user_is_supplier: 1,

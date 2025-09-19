@@ -15,6 +15,7 @@ if ($isWishList) {
     $data = [
         'headingLabel' => $label,
         'siteLangId' => $siteLangId,
+        'headingBackButton' => true
     ];
 
     $this->includeTemplate('_partial/header/content-header.php', $data); ?>

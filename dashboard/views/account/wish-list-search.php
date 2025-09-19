@@ -10,10 +10,13 @@
                 <a class="nav-link navLinkJs favtShopsJs" onclick="searchFavoriteShop();"
                     href="javascript:void(0);"><?php echo Labels::getLabel('LBL_Shops', $siteLangId); ?></a>
             </nav>
+            <div class="card-toolbar">
+                <?php $this->includeTemplate('account/wishListItemsActions.php', array('isWishList' => false, 'siteLangId' => $siteLangId, 'wishlist' => true)); ?>
+            </div>
         </div>
         <div class="card-body">
             <div class="account-fav-listing">
-                <?php if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::YES) { ?>
+                <?php /* if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::YES) { ?>
                     <div class="wishlists">
                         <div class="wishlists__body">
                             <div class="add-wishlist">
@@ -40,7 +43,7 @@
                             </div>
                         </div>
                     </div>
-                <?php } ?>
+                <?php } */ ?>
                 <?php if ($wishLists) {
                     foreach ($wishLists as $wishlist) {
                         if (count($wishlist['products']) > 0 || FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::YES) { ?>
@@ -75,12 +78,13 @@
                                                     </a>
 
                                                 </li>
-                                                <?php
+                                            <?php
                                             } ?>
                                         </ul>
-                                        <?php
+                                    <?php
                                     } else {
-                                        //$this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
+                                        //$this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); 
+                                    ?>
                                         <h6>
                                             <?php echo $message ?? Labels::getLabel('LBL_NO_RECORD_FOUND'); ?>
                                         </h6>
@@ -117,11 +121,12 @@
                                 </div>
                             </div>
                         <?php } else {
-                            //$this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); ?>
+                            //$this->includeTemplate('_partial/no-record-found.php', array('siteLangId' => $siteLangId), false); 
+                        ?>
                             <h6>
                                 <?php echo $message ?? Labels::getLabel('LBL_NO_RECORD_FOUND'); ?>
                             </h6>
-                        <?php }
+                <?php }
                     }
                 } ?>
             </div>
