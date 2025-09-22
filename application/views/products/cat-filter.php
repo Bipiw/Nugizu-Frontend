@@ -28,7 +28,7 @@ if (isset($prodcat_code)) {
         echo '</form>';
         echo $searchFrm->getExternalJS(); ?>
     </div>
-    <?php
+<?php
 } ?>
 
 <div class="" id="filters_body--js">
@@ -67,7 +67,7 @@ if (isset($prodcat_code)) {
                             $displayCount++;
                         }
                         if ($displayCount > 50) {
-                            ?>
+                        ?>
                             <li class="grouping-item">
                                 <span class="grouping-section">
                                     <a class="grouping-title view-all"
@@ -102,7 +102,7 @@ if (isset($prodcat_code)) {
                                         <span class="label-txt"> <?php echo $productCatName; ?></span>
                                     </label>
                                 </li>
-                                <?php
+                            <?php
                             } ?>
                         </ul>
                     </div>
@@ -114,7 +114,7 @@ if (isset($prodcat_code)) {
 
 <script>
     var catCodeArr = <?php echo json_encode($catCodeArr); ?>;
-    $.each(catCodeArr, function (key, value) {
+    $.each(catCodeArr, function(key, value) {
         if ($("ul li a[data-id='" + value + "']").parent().find('span')) {
             $("ul li a[data-id='" + value + "']").parent().find('span:first').addClass(
                 'is-active');
@@ -123,7 +123,7 @@ if (isset($prodcat_code)) {
         }
     });
 
-    $("#accordian li span.acc-trigger").on('click', function () {
+    $("#accordian li span.acc-trigger").on('click', function() {
         var link = $(this);
         var closest_ul = link.siblings("ul");
 
@@ -135,7 +135,7 @@ if (isset($prodcat_code)) {
             link.addClass("is-active");
         }
     });
-    $('.dropdown-menu').on('click', function (e) {
+    /* $('.dropdown-menu').on('click', function (e) {
         e.stopPropagation();
-    });
+    }); */
 </script>

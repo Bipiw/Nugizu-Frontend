@@ -547,7 +547,7 @@ class Shipping
                 }
             }
 
-            if (empty($carriers)) {
+            if (empty($carriers) || (isset($carriers['errors']) && !empty($carriers['errors']))) {
                 $title = $shippingApiKey . " - " . $shippingApiObj->getError();
                 SystemLog::system($title, $title);
                 continue;
