@@ -609,6 +609,11 @@ class Cronjob extends FatModel
                 continue;
             }
 
+            if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+                $activeSub['ossubs_rfq_offers_allowed'] = 0;
+                $activeSub['spackage_rfq_offers_allowed'] = 0;
+            }
+
             if ($activeSub['spackage_override']) {
                 $rImagesPerProduct = $activeSub['spackage_images_per_product'];
                 $rProductsAllowed = $activeSub['spackage_products_allowed'];
