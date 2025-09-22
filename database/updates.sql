@@ -1028,3 +1028,40 @@ SET
     sp.selprod_instant_delivery = 2
 WHERE
     p.product_type = 2;
+
+INSERT INTO `tbl_email_templates`(
+    `etpl_code`,
+    `etpl_lang_id`,
+    `etpl_name`,
+    `etpl_subject`,
+    `etpl_body`,
+    `etpl_replacements`,
+    `etpl_priority`,
+    `etpl_status`
+)
+VALUES(
+    'ORDER_READY_TO_PICKUP',
+    '1',
+    'order ready to pickup (delivery partner)',
+    'Order is Ready to Pickup - {order_number}',
+    '<table width=\"600px\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin: 0 auto; table-layout: fixed; background: #ffffff; border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.04)\">\r\n    <tbody>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:20px 0 10px; text-align:center;\">\r\n                <h4\r\n                    style=\"font-weight:normal; text-transform:uppercase; color:#999;margin:0; padding:10px 0; font-size:18px;\">\r\n                </h4>\r\n                <h2 style=\"margin:0; font-size:34px; padding:0;\">Order is Ready to pickup</h2>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:0 30px; text-align:center; color:#999;vertical-align:top;\">\r\n                <table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\r\n                    <tbody>\r\n                        <tr>\r\n                            <td style=\"padding:20px 0 30px;\"><strong style=\"font-size:18px;color:#333;\">Dear {delivery_user_name}\r\n                                </strong><br />\r\n                                The Order with Order Number - {order_number} is ready to Pickup</td>\r\n                        </tr>\r\n                    </tbody>\r\n                </table>\r\n            </td>\r\n        </tr>\r\n    </tbody>\r\n</table>',
+    '{delivery_user_name} delivery user name<br>\r\n{order_number} order number<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>',
+    '5',
+    '1'
+);
+INSERT INTO `tbl_sms_templates`(
+    `stpl_code`,
+    `stpl_lang_id`,
+    `stpl_name`,
+    `stpl_body`,
+    `stpl_replacements`,
+    `stpl_status`
+)
+VALUES(
+    'ORDER_READY_TO_PICKUP',
+    '1',
+    'order ready to pickup (delivery partner)',
+    'Hello {delivery_user_name},\r\nOrder {order_number} is Ready to Pickup.\r\n\r\n{SITE_NAME} Team',
+    '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]',
+    '1'
+);

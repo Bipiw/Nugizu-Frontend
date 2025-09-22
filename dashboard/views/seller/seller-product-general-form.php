@@ -589,8 +589,8 @@ if (null !== $fld) {
             <?php } ?>
             <?php
             if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
-                <div class="row">
-                    <div class="col-md-8">
+                <div class="row justify-content-between">
+                    <div class="col">
                         <div class="card h-100" id="available-slots">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -614,16 +614,15 @@ if (null !== $fld) {
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-auto">
                         <div class="card h-100" id="unavailable-dates">
                             <div class="card-head">
-                                <div class="card-head-label">
+                                <div class="card-head-label mb-2">
                                     <h5 class="card-title">
                                         <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                                     </h5>
-
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
                                 </div>
-                                <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
                             </div>
                             <div class="card-body p-0" id="unAvailableDates">
                                 <div class="">

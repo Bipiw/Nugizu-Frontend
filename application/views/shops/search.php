@@ -7,7 +7,7 @@ if (!empty($allShops)) {
                 <ul class="page-sort">
                     <li class="page-sort-item">
                         <button
-                            class="btn btn-outline-black btn-map-view <?php echo $vtype == 'map' ? 'active' : ''; ?>"
+                            class="btn btn-outline-black btn-map-view"
                             type="button" onclick="toogleMapView();">
                             <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 24 24" fill="currentColor">

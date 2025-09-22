@@ -1572,7 +1572,7 @@ class GuestUserController extends MyAppController
     {
         if (UserAuthentication::isUserLogged()) {
             LibHelper::exitWithError(Labels::getLabel('ERR_USER_ALREADY_LOGGEDIN', $this->siteLangId), false, true);
-            FatApp::redirectUser(CommonHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD));
+            FatApp::redirectUser(UrlHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD));
         }
         $frm = $this->getRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
         $minYearRange = User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION;
@@ -1634,7 +1634,7 @@ class GuestUserController extends MyAppController
 
         if (UserAuthentication::isUserLogged()) {
             LibHelper::exitWithError(Labels::getLabel('LBL_YOU_ARE_ALREADY_LOGGED_IN_PLEASE_LOGOUT_AND_REGISTER_FOR_DELIVERY_STAFF', $this->siteLangId), redirect: true);
-            FatApp::redirectUser(CommonHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD));
+            FatApp::redirectUser(UrlHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD));
         }
         $this->set('exculdeMainHeaderDiv', true);
 
@@ -1916,7 +1916,7 @@ class GuestUserController extends MyAppController
 
         $this->set('msg', $msg);
         $this->set('status', applicationConstants::SUCCESS);
-        $this->set('redirectUrl', CommonHelper::generateUrl('GuestUser', 'registrationSuccess'));
+        $this->set('redirectUrl', UrlHelper::generateUrl('GuestUser', 'registrationSuccess'));
         $this->_template->render(false, false, 'json-success.php');
     }
 

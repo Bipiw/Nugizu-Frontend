@@ -888,8 +888,6 @@ class SellerController extends SellerBaseController
 
         $emailNotificationObj = new EmailHandler();
         if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
-            echo "here is the error";
-            die;
             Message::addErrorMessage($emailNotificationObj->getError());
             FatUtility::dieWithError(Message::getHtml());
         }

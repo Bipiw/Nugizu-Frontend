@@ -18,7 +18,7 @@ if (count($slotData) == 0) { ?>
     <div class="js-scrollable table-wrap table-responsive">
 
         <input type="hidden" name="tslot_availability" id="tslot_availability" value="<?php echo $slotData['tslot_availability'] ?>">
-        <table class="table">
+        <table class="table table-sm">
             <thead>
                 <tr>
                     <th>

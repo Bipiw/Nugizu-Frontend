@@ -940,6 +940,7 @@ class AccountController extends LoggedUserController
             $personalInfo = $this->personalInfo();
             $deliveryLat = $personalInfo['user_delivery_lat'] ?? '';
             $deliveryLng = $personalInfo['user_delivery_lng'] ?? '';
+            $personalInfo['user_delivery_radius'] = CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS);
             $personalInfo['user_delivery_formatted_address'] = '';
             if (!empty($deliveryLat) && !empty($deliveryLng)) {
                 $address = new Address();
