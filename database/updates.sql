@@ -1070,9 +1070,9 @@ UPDATE tbl_orders o
 JOIN (
     SELECT 
         op.op_order_id,
-        MAX(ops.opshipping_fulfillment_type) AS fulfillment_type
+        COALESCE(ops.opshipping_fulfillment_type, 2) AS fulfillment_type
     FROM tbl_order_products op
-    JOIN tbl_order_product_shipping ops
+    LEFT JOIN tbl_order_product_shipping ops
         ON ops.opshipping_op_id = op.op_id
     GROUP BY op.op_order_id
 ) AS derived
