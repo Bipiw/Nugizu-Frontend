@@ -65,9 +65,8 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
             <tr>
                 <td colspan="<?php echo $isShipped ? 5 : 6; ?>">
                     <div class="sold_by">
-                        <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($op['op_shop_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONTEND); ?>"
-                            alt="<?php echo $op['op_shop_name']; ?>"
-                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>> <?php echo $op['op_shop_name']; ?>
+                        <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($op['op_shop_id'], $siteLangId, ImageDimension::VIEW_MINI), CONF_WEBROOT_FRONTEND); ?>"
+                            alt="<?php echo $op['op_shop_name']; ?>" width="40" height="40"> <?php echo $op['op_shop_name']; ?>
                     </div>
                 </td>
                 <?php if ($isShipped) { ?>

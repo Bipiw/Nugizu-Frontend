@@ -123,8 +123,8 @@ class Shipping
     {
 
         return [
-            self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId),
-            self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId),
+            self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_FROM_STORE', $langId),
+            self::FULFILMENT_SHIP => Labels::getLabel('LBL_STANDARD_SHIPPING', $langId),
             self::FULFILMENT_INSTANT_DELIVERY => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
         ];
     }

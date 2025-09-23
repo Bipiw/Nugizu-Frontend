@@ -182,7 +182,6 @@ trait OrdersPackage
         $this->set('sortBy', $sortBy);
         $this->set('sortOrder', $sortOrder);
         $this->set('fields', $fields);
-        $this->set('fulfilmentArray', Shipping::getOrderFulFillmentArr($this->siteLangId));
         $this->set('allowedKeysForSorting', $allowedKeysForSorting);
         $this->set('canViewUsers', $this->objPrivilege->canViewUsers($this->admin_id, true));
         $this->set("canEdit", $this->objPrivilege->canEditOrders($this->admin_id, true));

@@ -15,7 +15,7 @@ $displayShopName = $displayShopName ?? true;
             <h5 class="card-title">
                 <div class="order-number">
                     <small class="sm-txt"><?php echo Labels::getLabel('LBL_ORDER', $siteLangId); ?></small>
-                    <span class="numbers">
+                    <span class="numbers gap-2">
                         <?php echo '#' . ((true == $primaryOrder) ? $childOrderDetail['op_invoice_number'] : $orderDetail['order_number']); ?>
                         <?php
                         if (true == $primaryOrder && FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS") == $childOrderDetail['orderstatus_id']) {
@@ -24,8 +24,8 @@ $displayShopName = $displayShopName ?? true;
                                 <?php echo $statusName; ?>
                             </span>
                         <?php } ?>
+                        <?php echo CommonHelper::getFullfilmentIcon($orderDetail['order_fulfillment_type'], $siteLangId); ?>
                     </span>
-                    <span class="badge badge-info badge-inline"><?php echo $fulfilmentArray[$orderDetail['order_fulfillment_type']]; ?></span>
                 </div>
             </h5>
             <?php if ($deliveryStaff === false) { ?>

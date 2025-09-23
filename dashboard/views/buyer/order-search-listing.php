@@ -42,13 +42,13 @@
             $td = $tr->appendElement('td');
             switch ($key) {
                 case 'order_id':
-                    $txt = '<a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . $orderDetailUrl . '">';
+                    $txt = '<div class="d-flex gap-1">'.CommonHelper::getFullfilmentIcon($order['order_fulfillment_type'], $siteLangId).'<a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . $orderDetailUrl . '">';
                     if ($order['totOrders'] > 1) {
                         $txt .= $order['op_invoice_number'];
                     } else {
                         $txt .= $order['order_number'];
                     }
-                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']) . '</br><span class="badge badge-info badge-inline' . $order['order_fulfillment_type'] . '">' . $fulfilmentArray[$order['order_fulfillment_type']] . '</span>';
+                    $txt .= '<br/>' . FatDate::format($order['order_date_added']) . '</a> </div>';
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
                 case 'product':

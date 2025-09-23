@@ -7,7 +7,7 @@
         'ossubs_frequency' => Labels::getLabel('LBL_FREQUENCY', $siteLangId),
         'ossubs_status_id' => Labels::getLabel('LBL_Status', $siteLangId),
         'ossubs_till_date' => Labels::getLabel('LBL_Subscription_Valid_till', $siteLangId),
-        'action' => '',
+        'action' => Labels::getLabel('LBL_ACTIONS', $siteLangId)
     );
     $tableClass = '';
     if (0 < count($orders)) {
@@ -86,7 +86,7 @@
 
                     if ($canEdit && /* date("Y-m-d") >= $order['ossubs_till_date'] && */ $order['ossubs_status_id'] == FatApp::getConfig('CONF_DEFAULT_SUBSCRIPTION_PAID_ORDER_STATUS') && !in_array($order['ossubs_type'], [SellerPackages::FREE_TYPE, SellerPackages::ADDON_TYPE])) {
                         $li = $ul->appendElement("li", ['class' => 'actions-item']);
-                        $li->appendElement('a', array('href' => 'javascript:void(0);', 'title' => Labels::getLabel('LBL_RENEW_SUBSCRIPTION', $siteLangId), 'onclick' => 'renewSubscription(' . $order['ossubs_id'] . ')'), '<svg class="svg" width="18" height="18">
+                        $li->appendElement('a', array('href' => 'javascript:void(0);', 'class'=>'actions-link', 'title' => Labels::getLabel('LBL_RENEW_SUBSCRIPTION', $siteLangId), 'onclick' => 'renewSubscription(' . $order['ossubs_id'] . ')'), '<svg class="svg" width="18" height="18">
                         <use
                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#counterclockwise">
                         </use>
@@ -95,7 +95,7 @@
                     $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => $orderDetailUrl, 'class' => '', 'title' => Labels::getLabel('LBL_View_Order', $siteLangId)),
+                        array('href' => $orderDetailUrl, 'class'=>'actions-link', 'title' => Labels::getLabel('LBL_View_Order', $siteLangId)),
                         '<i class="icn">
                             <svg class="svg" width="18" height="18">
                                 <use
