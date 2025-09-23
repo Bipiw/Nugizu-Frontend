@@ -37,9 +37,10 @@
 
   &-search {
     border-bottom: $border;
-    padding: 10px 0;
+    padding: 10px;
 
     .omni-search {
+      background-color: transparent !important;
       border: none !important;
     }
   }

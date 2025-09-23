@@ -13,10 +13,6 @@ $product-profile: "product-profile";
     //     margin-bottom: 1rem;
     // }
     &__thumbnail {
-        // --aspect-ratio1: 1/1;
-        // --aspect-ratio2: 4/3;
-        // --aspect-ratio3: 3/4;
-        // --aspect-ratio4: 16/9;
         width: 100%;
         max-width: 60px;
         height: 60px;
@@ -29,19 +25,22 @@ $product-profile: "product-profile";
         box-shadow: $shadow4;
         @include placeholder;
 
-        // @include placeholder;
-        // &[data-ratio="1:1"] {
-        //     padding-bottom: calc(100%/(var(--aspect-ratio1)));
-        // }
-        // &[data-ratio="4:3"] {
-        //     padding-bottom: calc(100%/(var(--aspect-ratio2)));
-        // }
-        // &[data-ratio="3:4"] {
-        //     padding-bottom: calc(100%/(var(--aspect-ratio3)));
-        // }
-        // &[data-ratio="16:9"] {
-        //     padding-bottom: calc(100%/(var(--aspect-ratio4)));
-        // }
+        &[data-ratio="1:1"] {
+            aspect-ratio: 1 / 1;
+        }
+
+        &[data-ratio="4:3"] {
+            aspect-ratio: 4 / 3;
+        }
+
+        &[data-ratio="3:4"] {
+            aspect-ratio: 3 /4;
+        }
+
+        &[data-ratio="16:9"] {
+            aspect-ratio: 16 /9;
+        }
+
         img {
             margin: auto;
             position: absolute;
@@ -151,23 +150,23 @@ $product-profile: "product-profile";
     }
 }
 
-.sold_by {
-    background-color: lighten($success-color, 49);
-    color: $success-color;
-    //border: dashed 1px darken($bg-light, 10);
-    border-radius: 20px;
-    padding: 0.5rem 1rem;
-    max-width: 200px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 
-    .svg {
-        width: 14px;
-        height: 14px;
-        margin-#{$end-direction}: 0.3rem;
+.sold_by {
+    display: inline-flex;
+    gap: 8px;
+    border-radius: 3px;
+    font-weight: 600;
+    align-items: center;
+
+    &-td {
+        background-color: $bg-gray !important;
+        padding-block: 0.5rem !important;
+        line-height: 1;
+    }
+
+    img {
+        width: 30px;
+        border-radius: 50%;
+        border: $border;
     }
 }

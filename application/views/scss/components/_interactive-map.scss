@@ -19,9 +19,15 @@
 		gap: 1rem;
 		padding: 1rem;
 		@include btn-hover;
+
+		&:before {
+			z-index: -1;
+		}
 	}
 
 	&-photo {
+		@include placeholder;
+		aspect-ratio: $shop-ratio;
 		border: $border;
 		border-radius: $common-radius;
 		display: block;

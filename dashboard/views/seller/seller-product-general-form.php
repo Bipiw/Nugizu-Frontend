@@ -625,7 +625,7 @@ if (null !== $fld) {
                                 </div>
                                 <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
                             </div>
-                            <div class="card-body p-0" id="unAvailableDates">
+                            <div class="card-body" id="unAvailableDates">
                                 <div class="">
                                     <div class="flatpikr-custom-calendar flatpikr-custom-calendar-lg">
                                         <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>

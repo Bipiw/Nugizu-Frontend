@@ -16,14 +16,33 @@ $bg-brand: $brand-color;
         height: 12.5rem;
         width: 12.5rem;
     }
+
     &:before {
         left: 2.125rem;
         top: 1.188rem;
         background-image: #{linear-gradient(-45deg, lighten($bg-brand, 10), $bg-brand)};
     }
+
     &:after {
         right: -6.25rem;
         top: -7.938rem;
         background-image: #{linear-gradient(-45deg, lighten($bg-brand, 10), lighten($bg-brand, 15))};
     }
 }
+
+$rosy-brown: rgba(196, 143, 146, 1);
+$glaucous: rgba(103, 129, 162, 1);
+$light-cyan: rgba(211, 242, 254, 1);
+$caramel: rgba(224, 128, 61, 1);
+$buff: rgba(234, 190, 130, 1);
+
+/* SCSS Gradient */
+$gradient-top: linear-gradient(0deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-right: linear-gradient(90deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-bottom: linear-gradient(180deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-left: linear-gradient(270deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-top-right: linear-gradient(45deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-bottom-right: linear-gradient(135deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-top-left: linear-gradient(225deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-bottom-left: linear-gradient(315deg, #C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);
+$gradient-radial: radial-gradient(#C48F92ff, #6781A2ff, #D3F2FEff, #E0803Dff, #EABE82ff);

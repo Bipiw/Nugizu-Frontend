@@ -8,8 +8,8 @@
     background-color: $bg-white;
     border: $border;
     border-radius: $radius;
-    color: $txt-body;
-    font-size: 0.85rem;
+    color: $txt-gray;
+    font-size: 0.8rem;
     font-weight: $font-weight-regular;
     padding: 0.5rem 0.85rem;
     margin: 0;
@@ -17,7 +17,6 @@
     line-height: 1;
     display: flex;
     align-items: center;
-
 
     &.more {
       font-weight: $font-weight-bold;

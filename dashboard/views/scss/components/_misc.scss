@@ -964,6 +964,12 @@ mark,
   font-weight: 600;
   align-items: center;
 
+  &-td {
+    background-color: $bg-gray !important;
+    padding-block: 0.5rem !important;
+    line-height: 1;
+  }
+
   img {
     width: 30px;
     border-radius: 50%;
