@@ -9,7 +9,7 @@ $arr_flds = array(
     'selprod_stock' => Labels::getLabel('LBL_Quantity', $siteLangId),
     'selprod_available_from' => Labels::getLabel('LBL_Available_From', $siteLangId),
     'selprod_active' => Labels::getLabel('LBL_Status', $siteLangId),
-    'action' => ''
+    'action' => Labels::getLabel('LBL_ACTIONS', $siteLangId)
 );
 
 if (1 > count($arrListing) || !$canEdit) {

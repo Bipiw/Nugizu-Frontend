@@ -8,7 +8,7 @@
             'shipprofile_name' => Labels::getLabel('LBL_Name', $siteLangId),
             'totalProducts' => Labels::getLabel('LBL_Products', $siteLangId),
             'rates' => Labels::getLabel('LBL_Rates_for', $siteLangId),
-            'action' => Labels::getLabel('', $siteLangId)
+            'action' => Labels::getLabel('LBL_ACTIONS', $siteLangId)
         );
         $tableClass = '';
         if (0 < count($arrListing)) {

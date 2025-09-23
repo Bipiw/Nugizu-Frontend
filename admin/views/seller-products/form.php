@@ -156,10 +156,10 @@ if (null != $fld) {
 $fld = $frm->getField('selprod_url_keyword');
 if (null != $fld) {
     $fld->setFieldTagAttribute('id', "urlrewrite_custom");
-    $fld->htmlAfterField = '<span class="form-text text-muted" id="linkText">' . HtmlHelper::seoFriendlyUrl(UrlHelper::generateFullUrl('Products', 'View', array($recordId), CONF_WEBROOT_FRONT_URL)) . '</span> <a href="javascript:void(0)" id=copyBtn><svg class="svg" width="20" height="20">
-    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#link">
+    $fld->htmlAfterField = '<div class="form-text text-muted d-flex justify-content-between"><span id="linkText">' . HtmlHelper::seoFriendlyUrl(UrlHelper::generateFullUrl('Products', 'View', array($recordId), CONF_WEBROOT_FRONT_URL)) . '</span> <a href="javascript:void(0)" id="copyBtn"><svg class="svg" width="20" height="20">
+    <use xlink:href="images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#copy-to-all">
     </use>
-</svg></a>';
+</svg></a></div>';
     $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$recordId)");
 }
 
@@ -180,11 +180,13 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
 
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(textToCopy);
+            alert(<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>);
         } else {
             var temp = $("<input>");
             $("body").append(temp);
             temp.val(textToCopy).select();
             document.execCommand("copy");
+            alert(<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>);
             temp.remove();
         }
     });

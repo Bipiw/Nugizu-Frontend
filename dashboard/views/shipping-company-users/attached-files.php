@@ -8,23 +8,16 @@ if (count($attachedFiles) > 0) { ?>
                     $i = 0;
                     foreach ($attachedFiles as $val) {
                         $i++;
-                        ?>
+                    ?>
                         <li class="uploaded-media-item file_<?php echo $i; ?>">
                             <div class="uploaded-file">
-                                <span class="uploaded-file-title">
-                                    <?php echo $val['afile_name']; ?>
-                                </span>
-                                <a class="uploaded-file-download"
+                                <a class="uploaded-file-title"
                                     href='<?php echo UrlHelper::generateUrl('ShippingCompanyUsers', 'downloadAttachment', array($val['afile_id'])); ?>'>
-                                    <svg class="svg" width="18" height="18">
-                                        <use
-                                            xlink:href=" <?php echo CONF_WEBROOT_URL ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#download">
-                                        </use>
-                                    </svg>
+                                    <?php echo $val['afile_name']; ?>
                                 </a>
-                                <a class="btn-close text-reset file-remove" href="javascript:void(0)"
+                                <button class="btn-close text-reset file-remove" type="button"
                                     onclick="removeAttachment('<?php echo $val['afile_id']; ?>', '<?php echo $i; ?>')">
-                                </a>
+                                </button>
 
                             </div>
                         </li>

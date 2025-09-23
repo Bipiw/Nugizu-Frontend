@@ -446,3 +446,8 @@
     - Bug-096342 - An auto system check for the DOB field at Seller>Shipping>Shipping Company User>Creation of a new delivery Partner
     - Bug-096393 - Actions Column title and icons on order listing page or RFQ listing page do not appear. 
     - Bug-096457 - Email missing in case of Status change (specially for Delivery Agents) 
+    - Bug-096262 - Copy icon should be there on inventory setup page.
+    - Bug-096187 - No indication about instant or standard shipping ,pickup order on the order listing page
+    - Bug-096395 - NO proper spacing between Action icons and font issue. 
+    - Bug-096514 - Download icon and cross icons overlapping each other.
+    - Bug-096501 - Wallet does not appear as payment gateway.
