@@ -63,84 +63,90 @@ if (isset($order)) {
     }
 }
 ?>
-<div class="product-profile">
+<div class="product-profile product-profile-lg">
     <figure class="product-profile__pic">
         <a href="<?php echo $prodUrl; ?>">
-            <img src="<?php echo $imgSrc; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI); ?> title="<?php echo $productName; ?>" alt="<?php echo $productName; ?>">
+            <img src="<?php echo $imgSrc; ?>"
+                <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI); ?>
+                title="<?php echo $productName; ?>" alt="<?php echo $productName; ?>">
         </a>
     </figure>
     <div class="product-profile__description">
         <?php if (!empty($date)) { ?>
-            <div class="product-profile__date">
-                <?php echo $date; ?>
-            </div>
+        <div class="product-profile__date">
+            <?php echo $date; ?>
+        </div>
         <?php } ?>
         <?php if (!empty($productTitle)) { ?>
-            <div class="product-profile__title prodNameJs">
-                <a title="<?php echo CommonHelper::renderHtml($productTitle, true); ?>" href="<?php echo $prodUrl; ?>">
-                    <?php echo CommonHelper::renderHtml($productTitle, true) . '<br>'; ?>
-                </a>
-            </div>
-            <div class="product-profile__sub_title prodNameJs">
-                <?php echo CommonHelper::renderHtml($productName, true); ?>
-            </div>
+        <div class="product-profile__title prodNameJs">
+            <a title="<?php echo CommonHelper::renderHtml($productTitle, true); ?>" href="<?php echo $prodUrl; ?>">
+                <?php echo CommonHelper::renderHtml($productTitle, true) . '<br>'; ?>
+            </a>
+        </div>
+        <div class="product-profile__sub_title prodNameJs">
+            <?php echo CommonHelper::renderHtml($productName, true); ?>
+        </div>
         <?php } else { ?>
-            <div class="product-profile__title prodNameJs">
-                <a title="<?php echo CommonHelper::renderHtml($productName, true); ?>" href="<?php echo $prodUrl; ?>">
-                    <?php echo CommonHelper::renderHtml($productName, true); ?>
-                </a>
-            </div>
+        <div class="product-profile__title prodNameJs">
+            <a title="<?php echo CommonHelper::renderHtml($productName, true); ?>" href="<?php echo $prodUrl; ?>">
+                <?php echo CommonHelper::renderHtml($productName, true); ?>
+            </a>
+        </div>
         <?php } ?>
         <?php if (!empty($brandName)) { ?>
-            <div class="product-profile__brand">
-                <?php echo Labels::getLabel('Lbl_Brand', $siteLangId) ?>:
-                <?php echo CommonHelper::renderHtml($brandName, true); ?>
-            </div>
+        <div class="product-profile__brand">
+            <?php echo Labels::getLabel('Lbl_Brand', $siteLangId) ?>:
+            <?php echo CommonHelper::renderHtml($brandName, true); ?>
+        </div>
         <?php } ?>
         <?php if (!empty($options)) { ?>
-            <div class="product-profile__options prodOptionsJs">
-                <?php echo $options; ?>
-            </div>
+        <div class="product-profile__options prodOptionsJs">
+            <?php echo $options; ?>
+        </div>
         <?php } ?>
 
         <?php if (in_array($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'], ['B', 'D'])) { ?>
-            <?php if (!empty($shopName) && $displayShopName) { ?>
-                <div class="product-profile__sold_by">
-                    <?php echo Labels::getLabel('LBL_Sold_By', $siteLangId) . ': ' . $shopName; ?>
-                </div>
-            <?php } ?>
-            <?php
+        <?php if (!empty($shopName) && $displayShopName) { ?>
+        <div class="product-profile__sold_by">
+            <?php echo Labels::getLabel('LBL_Sold_By', $siteLangId) . ': ' . $shopName; ?>
+        </div>
+        <?php } ?>
+        <?php
             if (!empty($otherInfo)) { ?>
-                <div class="product-profile__specification">
-                    <?php echo $otherInfo ?>
-                </div>
-            <?php } ?>
+        <div class="product-profile__specification">
+            <?php echo $otherInfo ?>
+        </div>
+        <?php } ?>
         <?php } else if (
-            'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
-            !empty($order['os_invoice_number']) &&
-            $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
-            1 < $order['totOrders']
-        ) { ?>
-            <div class="product-profile__specification">
-                <?php echo Labels::getLabel('LBL_PART_COMBINED_ORDER', $siteLangId); ?>
-                <a class="text-link"
-                    href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
-                    <?php echo $order['os_invoice_number']; ?>
-                </a>
-            </div>
+                'S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] &&
+                !empty($order['os_invoice_number']) &&
+                $order['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY &&
+                1 < $order['totOrders']
+            ) { ?>
+        <div class="product-profile__specification">
+            <?php echo Labels::getLabel('LBL_PART_COMBINED_ORDER', $siteLangId); ?>
+            <a class="text-link"
+                href="<?php echo UrlHelper::generateUrl('Orders', 'view', array($order['order_id'])); ?>">
+                <?php echo $order['os_invoice_number']; ?>
+            </a>
+        </div>
         <?php }
-        if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-            $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-            $bookedSlots = json_decode($decodedJson, true);
-        ?>
-            <button type="button" class="link link-underline link-brand" onclick="getProductSlots(<?php echo $order['op_id'] ?>)">
-                <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . $order['op_qty'] . ')'; ?>
-                <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill="none" d="M0 0h24v24H0z"></path>
-                    <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
-                </svg>
-            </button>
-        <?php   }
-        ?>
+            if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+                $bookedSlots = json_decode($decodedJson, true);
+                ?>
+        <button type="button" class="link link-underline link-brand"
+            onclick="getProductSlots(<?php echo $order['op_id'] ?>)">
+            <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . $order['op_qty'] . ')'; ?>
+            <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path fill="none" d="M0 0h24v24H0z"></path>
+                <path
+                    d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
+                </path>
+            </svg>
+        </button>
+        <?php }
+            ?>
     </div>
 </div>

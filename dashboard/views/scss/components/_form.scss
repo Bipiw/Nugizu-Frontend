@@ -11,6 +11,7 @@ $input-bg: #f2f4f5;
 $input-color: #474747;
 $input-border-focus: #000;
 $bg-form: #1770ca;
+$txt-form: #1770ca;
 $bg-form-inverse: #fff;
 
 @mixin input {
@@ -170,7 +171,7 @@ $bg-form-inverse: #fff;
     font-weight: 500;
 
     &:empty {
-      min-height: 21px;
+      min-height: 25px;
       display: block;
     }
   }

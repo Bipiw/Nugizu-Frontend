@@ -50,6 +50,14 @@
     }
   }
 
+  tfoot {
+    tr {
+      td {
+        border-top: $border !important;
+      }
+    }
+  }
+
   tr {
     &.selected-row {
       background: lighten($bg-gray, 01);
@@ -102,6 +110,16 @@
   .col-check {
     width: 20px;
     padding-#{$end-direction}: 0;
+  }
+
+  //variants
+  &-sm {
+
+    thead th,
+    td {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+    }
   }
 
   &-fixed {
@@ -495,29 +513,32 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
     li {
       &:first-child {
         .btn-select {
-          padding-#{$start-direction}: 0;
+          //  padding-#{$start-direction}: 0;
         }
       }
     }
   }
 
   .btn-select {
+    color: $txt-form;
     display: flex;
     gap: 5px;
     align-items: center;
-    // background-color: #e3e3e3;
-    //border: $border;
+    background-color: #fff;
+    border: solid 1px $txt-form ;
     // border: none;
     border-radius: 3px;
     padding: 0.5rem 1rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    // font-weight: 600;
     line-height: 1.4;
     height: auto;
     @include transition;
 
     &.disabled {
       // background-color: #f1f2f3;
+      background-color: #f8f8f8;
+      border-color: transparent;
       color: $txt-gray;
       font-weight: 400;
       pointer-events: none;
@@ -534,7 +555,8 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
     &.selected,
     &:hover {
-      color: currentColor;
+      color: $txt-form;
+      border-color: currentColor;
       // @include bg-form;
       //color: $txt-body;
     }

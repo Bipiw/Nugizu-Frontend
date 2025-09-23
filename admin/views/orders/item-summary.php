@@ -61,29 +61,34 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                         if (!empty($store)) { ?>
             </tbody>
             <tbody>
-            <?php } ?>
-            <tr>
-                <td colspan="<?php echo $isShipped ? 5 : 6; ?>">
-                    <div class="sold_by">
-                        <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($op['op_shop_id'], $siteLangId, ImageDimension::VIEW_MINI), CONF_WEBROOT_FRONTEND); ?>"
-                            alt="<?php echo $op['op_shop_name']; ?>" width="40" height="40"> <?php echo $op['op_shop_name']; ?>
-                    </div>
-                </td>
-                <?php if ($isShipped) { ?>
+                <?php } ?>
+                <tr>
+                    <td class="text-start sold_by-td" colspan="<?php echo $isShipped ? 5 : 6; ?>">
+                        <div class="sold_by">
+                            <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($op['op_shop_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONTEND); ?>"
+                                alt="<?php echo $op['op_shop_name']; ?>"
+                                <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>>
+                            <?php echo $op['op_shop_name']; ?>
+                        </div>
+                    </td>
+                    <?php if ($isShipped) { ?>
                     <td class="text-end">
-                        <a class="link-dotted" href="<?php echo UrlHelper::generateUrl('Orders', 'track', [$op['os_id']]); ?>" title="<?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>" data-bs-toggle="tooltip">
+                        <a class="link-dotted"
+                            href="<?php echo UrlHelper::generateUrl('Orders', 'track', [$op['os_id']]); ?>"
+                            title="<?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>"
+                            data-bs-toggle="tooltip">
                             <?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>
                         </a>
                     </td>
+                    <?php } ?>
+                </tr>
                 <?php } ?>
-            </tr>
-        <?php } ?>
-        <tr>
-            <td>
-                <?php $this->includeTemplate('_partial/product/order-product-info-card.php', ['order' => $op, 'siteLangId' => $siteLangId, 'horizontalAlignOptions' => true], false); ?>
-            </td>
-            <td>
-                <?php
+                <tr>
+                    <td>
+                        <?php $this->includeTemplate('_partial/product/order-product-info-card.php', ['order' => $op, 'siteLangId' => $siteLangId, 'horizontalAlignOptions' => true], false); ?>
+                    </td>
+                    <td>
+                        <?php
                     $label = (0 == $op['opshipping_by_seller_user_id'] ? Labels::getLabel('LBL_ME', $siteLangId) : Labels::getLabel('LBL_SELLER', $siteLangId));
                     $class = (0 == $op['opshipping_by_seller_user_id'] ? 'badge-warning' : 'badge-success');
                     if ($op['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
@@ -91,10 +96,10 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                         $class = 'badge-danger';
                     }
                 ?>
-                <span class="badge <?php echo $class; ?>"><?php echo $label; ?></span>
-            </td>
-            <td>
-                <?php
+                        <span class="badge <?php echo $class; ?>"><?php echo $label; ?></span>
+                    </td>
+                    <td>
+                        <?php
                     $orderStatus = ucwords($op['orderstatus_name']);
                     if (Orders::ORDER_PAYMENT_CANCELLED == $order["order_payment_status"]) {
                         $orderStatus = Labels::getLabel('LBL_CANCELLED', $siteLangId);
@@ -107,87 +112,91 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                         }
                     }
                     echo OrderProduct::getStatusHtml((int)$op["orderstatus_color_class"], $orderStatus); ?>
-            </td>
+                    </td>
 
-            <td>
-                <div class="text-nowrap unit-price-wrap">
-                    <span class="unit-price-qty">
-                        <?php echo $op['op_qty']; ?>
-                    </span>
-                </div>
-            </td>
+                    <td>
+                        <div class="text-nowrap unit-price-wrap">
+                            <span class="unit-price-qty">
+                                <?php echo $op['op_qty']; ?>
+                            </span>
+                        </div>
+                    </td>
 
-            <td>
-                <span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover" data-bs-placement="left" data-bs-trigger="hover focus" data-popover-html="#price-<?php echo $op['op_id']; ?>">
-                    <?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($op, 'NETAMOUNT'), true, true, true, false, true); ?>
-                </span>
-                <div class="hidden" id="price-<?php echo $op['op_id']; ?>">
-                    <ul class="list-stats list-stats-popover">
-                        <li class="list-stats-item">
-                            <span class="lable"><?php echo Labels::getLabel('LBL_UNIT_PRICE:'); ?> </span>
-                            <span class="value"><?php echo $op['op_unit_price'] ?></span>
-                        </li>
-                        <li class="list-stats-item">
-                            <span class="lable"><?php echo Labels::getLabel('LBL_QUANTITY:'); ?> </span>
-                            <span class="value"><?php echo $op['op_qty']; ?></span>
-                        </li>
-                        <?php if (!empty($volumeDiscount)) { ?>
-                            <li class="list-stats-item">
-                                <span class="lable"><?php echo Labels::getLabel('LBL_VOLUME_DISCOUNT:'); ?></span>
-                                <span class="value"><?php echo $volumeDiscount; ?></span>
-                            </li>
-                            <?php }
+                    <td>
+                        <span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover"
+                            data-bs-placement="left" data-bs-trigger="hover focus"
+                            data-popover-html="#price-<?php echo $op['op_id']; ?>">
+                            <?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($op, 'NETAMOUNT'), true, true, true, false, true); ?>
+                        </span>
+                        <div class="hidden" id="price-<?php echo $op['op_id']; ?>">
+                            <ul class="list-stats list-stats-popover">
+                                <li class="list-stats-item">
+                                    <span class="lable"><?php echo Labels::getLabel('LBL_UNIT_PRICE:'); ?> </span>
+                                    <span class="value"><?php echo $op['op_unit_price'] ?></span>
+                                </li>
+                                <li class="list-stats-item">
+                                    <span class="lable"><?php echo Labels::getLabel('LBL_QUANTITY:'); ?> </span>
+                                    <span class="value"><?php echo $op['op_qty']; ?></span>
+                                </li>
+                                <?php if (!empty($volumeDiscount)) { ?>
+                                <li class="list-stats-item">
+                                    <span class="lable"><?php echo Labels::getLabel('LBL_VOLUME_DISCOUNT:'); ?></span>
+                                    <span class="value"><?php echo $volumeDiscount; ?></span>
+                                </li>
+                                <?php }
                         if ($op['op_tax_after_discount']) {
                             if (!empty($discount)) { ?>
                                 <li class="list-stats-item">
                                     <span class="lable"><?php echo Labels::getLabel('LBL_DISCOUNT:'); ?></span>
                                     <span class="value"><?php echo $discount; ?></span>
                                 </li>
-                            <?php } ?>
-                            <?php if (!empty($rewardPoint)) { ?>
+                                <?php } ?>
+                                <?php if (!empty($rewardPoint)) { ?>
                                 <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
+                                    <span
+                                        class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
                                     <span class="value"><?php echo $rewardPoint; ?></span>
                                 </li>
-                            <?php }
+                                <?php }
                         }
                         if (0 < $tax) { ?>
-                            <li class="list-stats-item">
-                                <span class="lable"><?php echo Labels::getLabel('LBL_TAXABLE_AMOUNT:'); ?></span>
-                                <span class="value"><?php echo $taxableAmount; ?></span>
-                            </li>
-                            <li class="list-stats-item">
-                                <span class="lable"><?php echo Labels::getLabel('LBL_TAX:'); ?></span>
-                                <span class="value"><?php echo $tax; ?></span>
-                            </li>
-                        <?php } ?>
-                        <?php
+                                <li class="list-stats-item">
+                                    <span class="lable"><?php echo Labels::getLabel('LBL_TAXABLE_AMOUNT:'); ?></span>
+                                    <span class="value"><?php echo $taxableAmount; ?></span>
+                                </li>
+                                <li class="list-stats-item">
+                                    <span class="lable"><?php echo Labels::getLabel('LBL_TAX:'); ?></span>
+                                    <span class="value"><?php echo $tax; ?></span>
+                                </li>
+                                <?php } ?>
+                                <?php
                         if (!$op['op_tax_after_discount']) {
                             if (!empty($discount)) { ?>
                                 <li class="list-stats-item">
                                     <span class="lable"><?php echo Labels::getLabel('LBL_DISCOUNT:'); ?></span>
                                     <span class="value"><?php echo $discount; ?></span>
                                 </li>
-                            <?php } ?>
-                            <?php if (!empty($rewardPoint)) { ?>
+                                <?php } ?>
+                                <?php if (!empty($rewardPoint)) { ?>
                                 <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
+                                    <span
+                                        class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
                                     <span class="value"><?php echo $rewardPoint; ?></span>
                                 </li>
-                        <?php }
+                                <?php }
                         } ?>
 
-                        <?php if (0 < $shippingCost) { ?>
-                            <li class="list-stats-item">
-                                <span class="lable"><?php echo Labels::getLabel('LBL_SHIPPING_COST:'); ?></span>
-                                <span class="value"><?php echo $shippingCost; ?></span>
-                            </li>
-                        <?php } ?>
-                    </ul>
-                </div>
-            </td>
-            <td class="align-right">
-                <?php
+                                <?php if (0 < $shippingCost) { ?>
+                                <li class="list-stats-item">
+                                    <span class="lable"><?php echo Labels::getLabel('LBL_SHIPPING_COST:'); ?></span>
+                                    <span class="value"><?php echo $shippingCost; ?></span>
+                                </li>
+                                <?php } ?>
+                            </ul>
+                        </div>
+                    </td>
+                    <td class="align-right">
+                        <?php
                     $fn = ($displayShippingUserForm && 1 > $op['optsu_user_id']) ? 'getShippingUsersForm' : 'getOrderCommentForm';
                     $fn = $fn . '(' . $op['order_id'] . ', ' . $op['op_id'] . ')';
 
@@ -427,9 +436,9 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
 
                     $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false);
                 ?>
-            </td>
-        </tr>
-    <?php $store = $op['op_shop_name'];
+                    </td>
+                </tr>
+                <?php $store = $op['op_shop_name'];
                 } ?>
             </tbody>
         </table>
@@ -437,14 +446,14 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
 </div>
 
 <script>
-    $(function() {
-        $('[data-bs-toggle="popover"]').each(function() {
-            new bootstrap.Popover(this, {
-                html: true,
-                content: $($(this).data('popover-html')).html(),
-                placement: $(this).data('bs-placement') || 'right',
-                trigger: $(this).data('bs-trigger') || 'hover',
-            });
+$(function() {
+    $('[data-bs-toggle="popover"]').each(function() {
+        new bootstrap.Popover(this, {
+            html: true,
+            content: $($(this).data('popover-html')).html(),
+            placement: $(this).data('bs-placement') || 'right',
+            trigger: $(this).data('bs-trigger') || 'hover',
         });
     });
+});
 </script>

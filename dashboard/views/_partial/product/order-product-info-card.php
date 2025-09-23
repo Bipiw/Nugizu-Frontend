@@ -26,19 +26,19 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
 
 ?>
 <div class="product-profile">
-    <div class="product-profile__pic">
+    <figure class="product-profile__pic">
         <a href="<?php echo $prodUrl; ?>">
             <img <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?>
                 src="<?php echo $imgSrc; ?>" title="<?php echo $order['op_product_name']; ?>"
                 alt="<?php echo $order['op_product_name']; ?>">
         </a>
-    </div>
+    </figure>
     <div class="product-profile__data">
         <?php if (true === $includeInvoiceNo) { ?>
-            <div class="invoice-number">
-                <i class="far fa-file-alt"></i>
-                <?php echo $order['op_invoice_number']; ?>
-            </div>
+        <div class="invoice-number">
+            <i class="far fa-file-alt"></i>
+            <?php echo $order['op_invoice_number']; ?>
+        </div>
         <?php } ?>
         <div class="title">
             <?php $productTitle = html_entity_decode($order['op_selprod_title'], ENT_QUOTES, 'utf-8'); ?>
@@ -51,20 +51,20 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
             </a>
         </div>
         <?php if (true === $includeShopName) { ?>
-            <div class="sold_by">
-                <svg class="svg" width="20" height="20">
-                    <use
-                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-store">
-                    </use>
-                </svg> <?php echo $shopName; ?>
-            </div>
+        <div class="sold_by">
+            <svg class="svg" width="20" height="20">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-store">
+                </use>
+            </svg> <?php echo $shopName; ?>
+        </div>
         <?php }
 
         if (!empty($options)) {
-        ?>
-            <div class="brand">
-                <ul class="list-options list-options--horizontal">
-                    <?php
+            ?>
+        <div class="brand">
+            <ul class="list-options list-options--horizontal">
+                <?php
                     foreach ($options as $option) {
                         $option = explode(SellerProduct::OPTION_NAME_SEPARATOR, $option);
                         if (empty(array_filter($option))) {
@@ -75,19 +75,19 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
                                 </li>';
                     }
                     ?>
-                </ul>
-            </div>
+            </ul>
+        </div>
         <?php } ?>
         <div class="hidden" id="options-<?php echo $order['op_selprod_id']; ?>">
             <p><strong><?php echo $order['op_selprod_title']; ?></strong></p>
             <?php if (!empty($options)) {
-            ?>
-                <ul class="list-stats list-stats-popover">
-                    <li class="list-stats-item">
-                        <span class="lable"><?php echo Labels::getLabel('LBL_BRAND', $siteLangId); ?>:</span>
-                        <span class="value"><?php echo $order['op_brand_name']; ?></span>
-                    </li>
-                    <?php
+                ?>
+            <ul class="list-stats list-stats-popover">
+                <li class="list-stats-item">
+                    <span class="lable"><?php echo Labels::getLabel('LBL_BRAND', $siteLangId); ?>:</span>
+                    <span class="value"><?php echo $order['op_brand_name']; ?></span>
+                </li>
+                <?php
                     foreach ($options as $option) {
                         $option = explode(SellerProduct::OPTION_NAME_SEPARATOR, $option);
                         if (empty(array_filter($option))) {
@@ -99,19 +99,23 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
                             </li>';
                     }
                     ?>
-                </ul>
+            </ul>
             <?php } ?>
         </div>
         <?php if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
             $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
             $bookedSlots = json_decode($decodedJson, true); ?>
-            <button type="button" class="link link-underline link-brand" onclick="getProductSlots(<?php echo $order['op_id'] ?>)">
-                <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . $order['op_qty'] . ')'; ?>
-                <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill="none" d="M0 0h24v24H0z"></path>
-                    <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
-                </svg>
-            </button>
+        <button type="button" class="link link-underline link-brand"
+            onclick="getProductSlots(<?php echo $order['op_id'] ?>)">
+            <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . $order['op_qty'] . ')'; ?>
+            <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path fill="none" d="M0 0h24v24H0z"></path>
+                <path
+                    d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
+                </path>
+            </svg>
+        </button>
         <?php } ?>
     </div>
 </div>

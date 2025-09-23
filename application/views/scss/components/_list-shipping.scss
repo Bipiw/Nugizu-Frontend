@@ -26,8 +26,10 @@
   }
 
   .table-rates {
+
+    th,
     td {
-      padding: 0.6rem;
+      padding: 0.6rem 0;
     }
   }
 }

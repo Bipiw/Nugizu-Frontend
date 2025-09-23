@@ -27,7 +27,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                     <?php echo Labels::getLabel('LBL_PRODUCT_FEEDBACK', $siteLangId); ?></h5>
                                 <div class="feedback-block_content">
                                     <div class="product-profile mb-3">
-                                        <div class="product-profile__pic ">
+                                        <figure class="product-profile__pic">
                                             <?php
                                             $prodTitle =  (!empty($opDetail['op_selprod_title']) ? $opDetail['op_selprod_title'] : $opDetail['op_product_name']);
 
@@ -43,7 +43,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                     src="<?php echo $prodImg; ?>" alt="<?php echo $prodTitle; ?>"
                                                     title="<?php echo $prodTitle; ?>">
                                             </a>
-                                        </div>
+                                        </figure>
                                         <div class="product-profile__description">
                                             <div class="item__category"><a
                                                     href="<?php echo UrlHelper::generateUrl('shops', 'view', array($opDetail['op_shop_id'])); ?>"><?php echo $opDetail['op_shop_name']; ?></a>

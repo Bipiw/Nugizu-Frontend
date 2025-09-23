@@ -1,17 +1,18 @@
 .form-edit {
+  $padding: 1.5rem;
   display: flex;
   flex-direction: column;
   //height: 100%;
   padding: 0;
 
   &-head {
-    padding: 0 1.5rem;
+    padding: 0 $padding;
     border-bottom: $border;
   }
 
   &-body {
     flex: 1 1 auto;
-    padding: 1.5rem 1.5rem;
+    padding: 1.5rem $padding;
     position: relative;
 
     .h3 {
@@ -27,6 +28,6 @@
     // z-index: 3;
     z-index: 1;
     background-color: $bg-white;
-    padding: 1.5rem 1.5rem;
+    padding: 1.5rem $padding;
   }
 }

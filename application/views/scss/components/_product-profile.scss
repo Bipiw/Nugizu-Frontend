@@ -6,6 +6,69 @@
     align-items: flex-start;
     position: relative;
 
+    &-sm {
+        .product-profile__pic {
+            flex: 0 0 40px;
+            max-width: 40px;
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    &-md {
+        .product-profile__pic {
+            flex: 0 0 60px;
+            max-width: 60px;
+            width: 60px;
+            height: 60px;
+        }
+    }
+
+    &-lg {
+        .product-profile__pic {
+            flex: 0 0 80px;
+            max-width: 80px;
+            width: 80px;
+            height: 80px;
+        }
+    }
+
+    &-xl {
+        .product-profile__pic {
+            flex: 0 0 100px;
+            max-width: 100px;
+            width: 100px;
+            height: 100px;
+        }
+    }
+
+    &__pic {
+        background-color: $bg-placeholder;
+        @include placeholder;
+        aspect-ratio: 1/1;
+        flex: 0 0 50px;
+        max-width: 50px;
+        flex-shrink: 0;
+        width: 50px;
+        border: $border;
+        border-radius: $common-radius;
+        margin: 0;
+        //margin-#{$end-direction}: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+
+        img {}
+
+        &-seller {
+            flex: 0 0 100px;
+            max-width: 100px;
+            padding: 16px;
+        }
+    }
+
     &-thumbnail {
         margin: 0;
         position: relative;
@@ -90,31 +153,6 @@
         font-size: 0.8rem;
     }
 
-    &__pic {
-        background-color: $bg-placeholder;
-        @include placeholder;
-        aspect-ratio: 1/1;
-        flex: 0 0 50px;
-        max-width: 50px;
-        width: 50px;
-        border: $border;
-        border-radius: $common-radius;
-        margin: 0;
-        //margin-#{$end-direction}: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        position: relative;
-
-        img {}
-
-        &-seller {
-            flex: 0 0 100px;
-            max-width: 100px;
-            padding: 16px;
-        }
-    }
 
     &-free-size {
         flex: auto;

@@ -19,9 +19,15 @@
 		gap: 1rem;
 		padding: 1rem;
 		@include btn-hover;
+
+		&:before {
+			z-index: -1;
+		}
 	}
 
 	&-photo {
+		@include placeholder;
+		aspect-ratio: $shop-ratio;
 		border: $border;
 		border-radius: $common-radius;
 		display: block;
@@ -38,12 +44,13 @@
 
 	&-location {
 		font-size: 0.85rem;
+		color: $txt-gray-light;
 	}
 }
 
 .modal-map {
 	@include media-breakpoint-up(lg) {
-		padding: 2rem;
+		padding: 0;
 	}
 
 	.modal-header {
@@ -142,13 +149,14 @@
 
 		@include media-breakpoint-up(lg) {
 			@include bg-blur-white;
+			box-shadow: $shadow2;
 			//background-color: #fff;
 			@include bg-white;
-			border-radius: 10px;
+			border-radius: 0;
 			position: absolute;
-			top: 2rem;
-			#{$start-direction}: 2rem;
-			bottom: 2rem;
+			top: 0;
+			#{$start-direction}: 0;
+			bottom: 0;
 			//height: 100%;
 			width: 100%;
 			max-width: 400px;
@@ -156,7 +164,7 @@
 			//max-height: 574px;
 			overflow: hidden;
 			overflow-y: auto;
-			outline: solid 8px rgba(0, 0, 0, 0.2);
+			//outline: solid 8px rgba(0, 0, 0, 0.2);
 			display: block;
 			// aspect-ratio: 4/3;
 		}

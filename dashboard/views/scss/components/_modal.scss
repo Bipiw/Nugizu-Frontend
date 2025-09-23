@@ -1,3 +1,5 @@
+$modal-padding: 1.5rem;
+
 .modal {
   &-content {
     //border-radius: $common-radius;
@@ -10,6 +12,8 @@
   }
 
   &-header {
+    padding-inline: $modal-padding;
+
     .close {
       margin: -1rem;
       margin-#{$start-direction}: auto !important;
@@ -19,6 +23,10 @@
       margin-#{$start-direction}: auto !important;
       margin-#{$end-direction}: 0 !important;
     }
+  }
+
+  &-body {
+    padding-inline: $modal-padding;
   }
 
   &-title {
@@ -33,6 +41,7 @@
   }
 
   &-footer {
+    padding-inline: $modal-padding;
     // justify-content: inherit;
   }
 
@@ -60,7 +69,7 @@
       overflow-y: auto;
 
       .modal-header {
-        padding: 1.5rem 2rem;
+        // padding: 1.5rem 2rem;
       }
     }
 
