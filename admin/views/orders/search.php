@@ -29,7 +29,11 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
             case 'order_number':
-                $td->appendElement('plaintext', $tdAttr, '<div class="d-flex flex-column"><a target="_blank" href="' . UrlHelper::generateUrl('Orders', 'view', array($row['order_id'])) . '">' . $row[$key] . '</a><span class="badge badge-info badge-inline' . $row['order_fulfillment_type'] . '">' . $fulfilmentArray[$row['order_fulfillment_type']] . '</span></div>', true);
+                $str = '';
+                if (isset($fulfilmentArray[$row['order_fulfillment_type']])) {
+                    $str = '<span class="badge badge-info badge-inline' . $row['order_fulfillment_type'] . '">' . $fulfilmentArray[$row['order_fulfillment_type']] . '</span>';
+                }
+                $td->appendElement('plaintext', $tdAttr, '<div class="d-flex flex-column"><a target="_blank" href="' . UrlHelper::generateUrl('Orders', 'view', array($row['order_id'])) . '">' . $row[$key] . '</a>' . $str . '</div>', true);
                 break;
             case 'buyer_user_name':
                 $href = "javascript:void(0)";
@@ -105,7 +109,7 @@ foreach ($arrListing as $sn => $row) {
     $serialNo--;
 }
 
-include (CONF_THEME_PATH . '_partial/listing/no-record-found.php');
+include(CONF_THEME_PATH . '_partial/listing/no-record-found.php');
 
 if ($printData) {
     echo $tbody->getHtml();
