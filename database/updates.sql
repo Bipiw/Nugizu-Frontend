@@ -1065,3 +1065,16 @@ VALUES(
     '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]',
     '1'
 );
+
+UPDATE tbl_orders o
+JOIN (
+    SELECT 
+        op.op_order_id,
+        MAX(ops.opshipping_fulfillment_type) AS fulfillment_type
+    FROM tbl_order_products op
+    JOIN tbl_order_product_shipping ops
+        ON ops.opshipping_op_id = op.op_id
+    GROUP BY op.op_order_id
+) AS derived
+    ON o.order_id = derived.op_order_id
+SET o.order_fulfillment_type = derived.fulfillment_type;
