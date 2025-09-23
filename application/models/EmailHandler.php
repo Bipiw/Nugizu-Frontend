@@ -3288,7 +3288,7 @@ class EmailHandler extends FatModel
             return false;
         }
 
-        if(!$isBuyerDash) {
+        if (!$isBuyerDash) {
             $notificationObj = new Notifications();
             $notificationDataArr = array(
                 'unotification_user_id' => $d["order_user_id"],
@@ -3427,6 +3427,50 @@ class EmailHandler extends FatModel
         return true;
     }
 
+    public function orderStatusUpdateForPickup($langId, $data)
+    {
+
+        $tpl = 'ORDER_READY_TO_PICKUP';
+        $userObj = new User($data["optsu_user_id"]);
+        $userInfo = $userObj->getUserInfo(array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone'), true, false);
+
+        $vars = array(
+            '{delivery_user_name}' => $userInfo['user_name'],
+            '{order_number}' => $data['order_number']
+        );
+
+        if (!empty($userInfo['credential_email'])) {
+            if (!(new FatMailer($langId, $tpl))
+                ->setTo($userInfo['credential_email'])
+                ->setVariables($vars)
+                ->send()) {
+                return false;
+            }
+        }
+
+        if (!empty($userInfo['user_phone']) && !empty($userInfo['user_phone_dcode'])) {
+            $this->sendSms($tpl, ValidateElement::formatDialCode($userInfo['user_phone_dcode']) . $userInfo['user_phone'], $vars, $langId);
+        }
+
+        // send notification to delivery staff
+        $notificationObj = new Notifications();
+        $appNotification = CommonHelper::replaceStringData(Labels::getLabel('MSG__ORDER_({ORDER-NUMBER})_IS_READY_TO_PICKUP', $langId), ['{ORDER-NUMBER}' => $data['order_number']]);
+        $customData = array(
+            'invoiceNumber' => $data["op_invoice_number"],
+            'orderId' => $data["op_order_id"]
+        );
+
+        $notificationDataArr = array(
+            'unotification_user_id' => $data["optsu_user_id"],
+            'unotification_body' => $appNotification,
+            'unotification_type' => 'NEW_ORDER_ASSIGNED',
+            'unotification_data' => json_encode($customData),
+            'customData' => $customData,
+        );
+        $notificationObj->addNotification($notificationDataArr);
+        return true;
+    }
+
     public function sendNewOrderAssignedNotification($langId, $data)
     {
         $tpl = 'NEW_ORDER_ASSIGNED';
@@ -3469,7 +3513,7 @@ class EmailHandler extends FatModel
         $notificationObj->addNotification($notificationDataArr);
 
         /* [send email, sms and notification to earlier assigned delivery user */
-        if(!empty($data['optsu_user_id']) && $data['optsu_user_id'] != $data['current_optsu_user_id']) {
+        if (!empty($data['optsu_user_id']) && $data['optsu_user_id'] != $data['current_optsu_user_id']) {
             $tpl = 'ORDER_REASSIGNED';
             $userObj = new User($data["optsu_user_id"]);
             $oldUserInfo = $userObj->getUserInfo(array('user_name', 'credential_email', 'user_phone_dcode', 'user_phone'), true, false);

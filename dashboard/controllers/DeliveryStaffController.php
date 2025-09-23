@@ -1652,4 +1652,16 @@ class DeliveryStaffController extends DeliveryStaffBaseController
         }
         FatUtility::dieJsonSuccess(Labels::getLabel('LBL_OTP_SENT!'));
     }
+
+    public function getOnlineStatus()
+    {
+        $db = FatApp::getDb();
+        $shippingUserConf = User::getShippingConf($this->userId);
+        $isOnline = $shippingUserConf['suc_online'] ?? 0;
+        $msg = $isOnline ? Labels::getLabel('MSG_ONLINE', $this->siteLangId) : Labels::getLabel('MSG_OFFLINE', $this->siteLangId);
+        $resp = LibHelper::formatResponse(applicationConstants::SUCCESS, $msg, [
+            'online-status' => $isOnline
+        ], LibHelper::RC_OK);
+        LibHelper::dieJsonResponse($resp);
+    }
 }

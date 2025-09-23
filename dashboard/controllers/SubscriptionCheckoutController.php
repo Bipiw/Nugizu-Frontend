@@ -60,7 +60,11 @@ class SubscriptionCheckoutController extends LoggedUserController
         $prodSrch->doNotCalculateRecords();
         $prodSrch->setPageSize(1);
         $rs = $prodSrch->getResultSet();
-        return  FatApp::getDb()->fetch($rs);
+        $res =  FatApp::getDb()->fetch($rs);
+        if (!empty($res) && !FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $res['spackage_rfq_offers_allowed'] = 0;
+        }
+        return $res;
     }
 
     private function getSubscriptionCartLangData($spplan_id, $lang_id)
@@ -642,6 +646,11 @@ class SubscriptionCheckoutController extends LoggedUserController
 
         $userId = $activeSub['order_user_id'];
         $userBalance = User::getUserBalance($userId);
+
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $activeSub['ossubs_rfq_offers_allowed'] = 0;
+            $activeSub['spackage_rfq_offers_allowed'] = 0;
+        }
 
         if ($activeSub['spackage_override']) {
             $rImagesPerProduct = $activeSub['spackage_images_per_product'];

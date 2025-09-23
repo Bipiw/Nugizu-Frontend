@@ -46,8 +46,8 @@ class TimeSlot extends MyAppModel
     public static function getDateTypeArray(int $langId): array
     {
         return [
-            self::DATES_AVAILABLE =>  Labels::getLabel('LBL_AVAILABLE_DATES', $langId),
-            self::DATES_UNAVAILABLE =>  Labels::getLabel('LBL_UNAVAILABLE_DATES', $langId)
+            self::DATES_AVAILABLE =>  Labels::getLabel('LBL_AVAILABLE', $langId),
+            self::DATES_UNAVAILABLE =>  Labels::getLabel('LBL_UNAVAILABLE', $langId)
         ];
     }
 

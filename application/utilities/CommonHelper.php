@@ -2661,7 +2661,7 @@ class CommonHelper extends FatUtility
 
         return preg_match($zipcodes[$countryCode], $zipcode) === 1;
     }
-    
+
     /**
      * setSlotsForMobile
      *
@@ -2722,5 +2722,33 @@ class CommonHelper extends FatUtility
 
         // 3. Not found
         return [];
+    }
+
+    public static function getFullfilmentIcon(int $fullfilment,int $langid): string
+    {
+        $fullfilemtarray = Shipping::getOrderFulFillmentArr($langid);
+        switch ($fullfilment) {
+            case Shipping::FULFILMENT_PICKUP:
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                                    <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#pickup">
+                                    </use>
+                                </svg></span>';
+                break;
+            case Shipping::FULFILMENT_SHIP:
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                                    <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#ship">
+                                    </use>
+                                </svg></span>';
+                break;
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                                    <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#instant">
+                                    </use>
+                                </svg></span>';
+                break;
+            default:
+                return '';
+                break;
+        }
     }
 }

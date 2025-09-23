@@ -255,7 +255,8 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
         $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
         $productSearchPageType = '<?php echo $productSearchPageType; ?>';
         $recordId = <?php echo $recordId; ?>;
-        /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
+        /* bannerAdds('<?php //echo $bannerListigUrl; 
+                        ?>'); */
         loadProductListingfilters(document.frmProductSearch);
     });
 </script>

@@ -1687,6 +1687,10 @@ class Orders extends MyAppModel
         if (in_array($opStatusId, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS"))) && $notify) {
             $emailNotificationObj->orderStatusUpdateBuyer($commentId, $childOrderInfo['order_language_id'], $childOrderInfo['order_user_id']);
         }
+        
+        if ($opStatusId == FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0) && $childOrderInfo['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $emailNotificationObj->orderStatusUpdateForPickup($langId, $childOrderInfo);
+        }
 
         // If current order status is not paid up but new status is paid then commence updating the product's weightage
         if (!in_array($childOrderInfo['op_status_id'], (array) FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0)) && in_array($opStatusId, (array) FatApp::getConfig("CONF_DEFAULT_PAID_ORDER_STATUS", FatUtility::VAR_INT, 0)) && (isset($childOrderInfo['plugin_code']) && (isset($childOrderInfo['plugin_code']) && in_array(strtolower($childOrderInfo['plugin_code']), ['cashondelivery', 'payatstore'])))) {
@@ -3339,5 +3343,5 @@ class Orders extends MyAppModel
         $srch->addCondition('order_payment_status', '=', 'mysql_func_' . $orderStatus, 'AND', true);
         $rs = $srch->getResultSet();
         return  FatApp::getDb()->fetch($rs);
-    }   
+    }
 }

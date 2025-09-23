@@ -7,7 +7,7 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title">
+                            <div class="card-head-title">
                                 <a class="btn-back" href="<?php echo UrlHelper::generateUrl('Orders'); ?>">
                                     <svg class="svg" width="24" height="24">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
@@ -18,8 +18,8 @@
                                 $str = Labels::getLabel('LBL_ORDER_#{ORDER-NUMBER}', $siteLangId);
                                 echo CommonHelper::replaceStringData($str, ['{ORDER-NUMBER}' => $order['order_number']])
                                 ?>
-                            </h3>
-                            <span class="badge badge-info badge-inline"> <?php echo $fulfilmentArray[$order['order_fulfillment_type']]; ?></span>
+                            <?php echo  CommonHelper::getFullfilmentIcon($order['order_fulfillment_type'], $siteLangId); ?>
+                            </div>
                         </div>
                         <div class="card-toolbar <?php echo (1 >= count($sellers) ? 'hide' : '') ?>">
                             <select id='allSellerJs' class="form-select" onchange="getOrderParticulars(<?php echo $order['order_id'] ?>, this)">

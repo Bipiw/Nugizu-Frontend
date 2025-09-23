@@ -765,6 +765,9 @@ class RfqOffers extends MyAppModel
         }
         $plan = OrderSubscription::getFeaturedData($sellerId);
         $allowedLimit = (int) ($plan['ossubs_rfq_offers_allowed'] ?? 0);
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $allowedLimit = 0;
+        }
         $submittedOffersCount = self::getSubmittedOffersCount($sellerId, $plan['order_date_added']);
         return ($submittedOffersCount < $allowedLimit);
     }

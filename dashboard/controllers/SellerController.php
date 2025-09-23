@@ -888,8 +888,6 @@ class SellerController extends SellerBaseController
 
         $emailNotificationObj = new EmailHandler();
         if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
-            echo "here is the error";
-            die;
             Message::addErrorMessage($emailNotificationObj->getError());
             FatUtility::dieWithError(Message::getHtml());
         }
@@ -1085,6 +1083,7 @@ class SellerController extends SellerBaseController
         $template->set('siteLangId', $this->siteLangId);
         $template->set('orderDetail', $orderDetail);
         $template->set('shippedBySeller', $shippedBySeller);
+        $template->set('fulFillmentArr', Shipping::getOrderFulFillmentArr($this->siteLangId));
 
         require_once CONF_INSTALLATION_PATH . 'vendor/autoload.php';
         $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);

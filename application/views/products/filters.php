@@ -439,7 +439,7 @@ if (isset($options) && $options) { ?>
                                 link.addClass("is-active");
                             }
                         });
-                        $('.dropdown-menu').on('click', function(e) {
-                            e.stopPropagation();
-                        });
+                        /*  $('.dropdown-menu').on('click', function(e) {
+                             e.stopPropagation();
+                         }); */
                     </script>

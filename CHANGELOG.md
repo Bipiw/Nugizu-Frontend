@@ -445,3 +445,4 @@
     - Bug-096387 - it still shows the slot as selected on the detail page in case of product removal.
     - Bug-096342 - An auto system check for the DOB field at Seller>Shipping>Shipping Company User>Creation of a new delivery Partner
     - Bug-096393 - Actions Column title and icons on order listing page or RFQ listing page do not appear. 
+    - Bug-096457 - Email missing in case of Status change (specially for Delivery Agents) 
