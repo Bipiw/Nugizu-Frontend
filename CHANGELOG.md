@@ -451,3 +451,4 @@
     - Bug-096395 - NO proper spacing between Action icons and font issue. 
     - Bug-096514 - Download icon and cross icons overlapping each other.
     - Bug-096501 - Wallet does not appear as payment gateway.
+    - Bug-096521 - Info. content is not visible under "Ready for Pickup" status
