@@ -71,6 +71,11 @@
 }
 
 .btn-list {
+	@include media-breakpoint-down(md) {
+		bottom: auto;
+		top: 2rem;
+	}
+
 	background-color: #000;
 	border: none;
 	box-shadow: none;
@@ -111,6 +116,10 @@
 		height: 100%;
 		overflow: hidden;
 
+		@include media-breakpoint-down(md) {
+			height: 50%;
+		}
+
 		@include media-breakpoint-up(lg) {
 			border-radius: 10px;
 		}
@@ -144,12 +153,19 @@
 	}
 
 	&-list {
-		display: none;
+		@include bg-blur-white;
+		box-shadow: $shadow2;
+		//display: none;
+
 		// padding: 1rem;
+		@include media-breakpoint-down(md) {
+			max-height: 50%;
+			overflow-y: auto;
+		}
 
 		@include media-breakpoint-up(lg) {
-			@include bg-blur-white;
-			box-shadow: $shadow2;
+
+
 			//background-color: #fff;
 			@include bg-white;
 			border-radius: 0;
@@ -180,8 +196,6 @@
 			transition: all 0.3s ease;
 			@include btn-hover;
 			border-radius: $radius;
-
-
 		}
 
 		.products {

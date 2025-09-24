@@ -18,9 +18,10 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                         <div>
                             <div class="slider-testimonials-item">
                                 <div class="slider-testimonials-image">
-                                    <img class="slider-testimonials-user"
-                                        alt="<?php echo $testimonial['testimonial_user_name']; ?>"
-                                        src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'testimonial', array($testimonial['testimonial_id'], $siteLangId, ImageDimension::VIEW_MEDIUM)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>">
+                                    <div class="slider-testimonials-user">
+                                        <img class="" alt="<?php echo $testimonial['testimonial_user_name']; ?>"
+                                            src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'testimonial', array($testimonial['testimonial_id'], $siteLangId, ImageDimension::VIEW_MEDIUM)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>">
+                                    </div>
                                 </div>
                                 <div class="slider-testimonials-data">
                                     <div class="slider-testimonials-text">
@@ -51,7 +52,7 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
         </div>
         <?php if (1 < count($collection['testimonials'])) { ?>
             <script>
-                $(function() {
+                $(function () {
                     $(".js-slider-testimonials").slick({
                         rtl: ('rtl' == langLbl.layoutDirection),
                         slidesToShow: 1,
@@ -60,19 +61,19 @@ if (isset($collection['testimonials']) && count($collection['testimonials']) > 0
                         swipe: true,
                         swipeToSlide: true,
                         responsive: [{
-                                breakpoint: 768,
-                                settings: {
-                                    arrows: false,
-                                    dots: true,
-                                }
-                            },
-                            {
-                                breakpoint: 480,
-                                settings: {
-                                    arrows: false,
-                                    dots: true,
-                                }
+                            breakpoint: 768,
+                            settings: {
+                                arrows: false,
+                                dots: true,
                             }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                arrows: false,
+                                dots: true,
+                            }
+                        }
                         ]
                     });
                 });

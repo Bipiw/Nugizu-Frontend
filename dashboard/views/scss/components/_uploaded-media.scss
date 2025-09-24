@@ -81,18 +81,18 @@
     }
 
     .file-remove {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         background-color: rgba(255, 255, 255, 0.6);
         border-radius: 50%;
         border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         position: absolute;
         top: 0;
         #{$end-direction}: 0;
-        width: 32px;
-        height: 32px;
-        min-width: 32px;
+        width: 1.5rem;
+        height: 1.5rem;
+        min-width: 1.5rem;
 
         &:hover {
             background-color: rgba(255, 255, 255, 0.9);

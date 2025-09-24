@@ -62,11 +62,12 @@
 .thanks-screen {
     @include box;
     margin: 0 auto;
-    max-width: 700px;
+    max-width: 850px;
     padding: 2rem;
     padding-top: 0;
 
-    p {
+    >p {
+        text-align: center;
         margin-left: auto;
         margin-right: auto;
 
@@ -114,16 +115,18 @@
     border: $border;*/
     display: flex;
     flex-wrap: wrap;
-    margin-top: 2rem;
-    gap: 2rem;
+    margin-top: 3rem;
+    gap: 1rem;
+    text-align: start;
 
-    >li {
-        background-color: $bg-white;
-        @include box;
+    &-item {
+        //list-style-type: disc;
+        background-color: $bg-gray;
+        //@include box;
         /*flex: 0 0 50%;
         max-width: 50%;*/
         flex: 1;
-        padding: 2rem;
+        padding: 1.5rem;
         margin: 0;
 
 
@@ -140,8 +143,8 @@
 
     h4 {
         font-weight: $font-weight-normal;
-        font-size: 1rem;
-        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
 
         .svg {
             margin-#{$end-direction}: 5px;
@@ -151,21 +154,25 @@
     }
 
     p {
-        font-size: 0.9rem;
+        color: $txt-gray-light;
+        font-size: 0.8rem;
+        margin: 0;
     }
+}
 
-    .preferred-shipping-list {
-        max-height: 200px;
-        overflow-y: auto;
+.preferred-shipping-list {
+    list-style-type: decimal;
+    list-style-position: inside;
+    // max-height: 200px;
+    // overflow-y: auto;
 
-        li {
-            background-color: $bg-gray;
-            border-radius: $radius2;
-            padding: 5px 8px;
-            margin-bottom: 5px;
-            font-size: 0.75rem;
-            font-weight: $font-weight-bold;
-        }
+    li {
+        // background-color: $bg-gray;
+        border-radius: $radius2;
+        padding: 0.4rem 0;
+        margin-bottom: 5px;
+        font-size: 0.75rem;
+        font-weight: $font-weight-bold;
     }
 }
 
