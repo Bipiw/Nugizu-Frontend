@@ -180,13 +180,13 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
 
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(textToCopy);
-            alert(<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>);
+            fcom.displaySuccessMessage(<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>);
         } else {
             var temp = $("<input>");
             $("body").append(temp);
             temp.val(textToCopy).select();
             document.execCommand("copy");
-            alert(<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>);
+            fcom.displaySuccessMessage(<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>);
             temp.remove();
         }
     });

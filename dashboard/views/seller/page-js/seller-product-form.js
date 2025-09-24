@@ -735,13 +735,13 @@ $(document).on("click", "#copyBtn", function (e) {
 
 	if (navigator.clipboard && window.isSecureContext) {
 		navigator.clipboard.writeText(textToCopy);
-		alert(langLbl.copyToClipboard);
+		fcom.displaySuccessMessage(langLbl.copiedToClipboard);
 	} else {
 		var temp = $("<input>");
 		$("body").append(temp);
 		temp.val(textToCopy).select();
 		document.execCommand("copy");
-		alert(langLbl.copyToClipboard);
+		fcom.displaySuccessMessage(langLbl.copiedToClipboard);
 		temp.remove();
 	}
 });

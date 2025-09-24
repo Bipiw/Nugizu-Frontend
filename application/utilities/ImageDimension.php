@@ -57,6 +57,7 @@ class ImageDimension extends FatUtility
     public const VIEW_EXTRA_SMALL = 'EXTRA-SMALL';
     public const VIEW_THUMB = 'THUMB';
     public const VIEW_MINI = 'MINI';
+    public const VIEW_SMALL_THUMB = 'SMALLTHUMB';
     public const VIEW_MINI_THUMB = 'MINITHUMB';
 
     public const VIEW_CLAYOUT4 = 'CLAYOUT4';
@@ -253,6 +254,7 @@ class ImageDimension extends FatUtility
 
             self::VIEW_THUMB => [self::WIDTH => 140, self::HEIGHT => 140],
             self::VIEW_MINI => [self::WIDTH => 50, self::HEIGHT => 50],
+            self::VIEW_SMALL_THUMB => [self::WIDTH => 80, self::HEIGHT => 80],
             self::VIEW_EXTRA_SMALL => [self::WIDTH => 60, self::HEIGHT => 60],
             self::VIEW_SMALL => [self::WIDTH => 230, self::HEIGHT => 230],
             self::VIEW_MEDIUM => [self::WIDTH => 500, self::HEIGHT => 500],

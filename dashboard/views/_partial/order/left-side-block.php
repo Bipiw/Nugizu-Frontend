@@ -26,8 +26,6 @@ $displayShopName = $displayShopName ?? true;
                         <?php } ?>
                         <?php echo CommonHelper::getFullfilmentIcon($orderDetail['order_fulfillment_type'], $siteLangId); ?>
                     </span>
-                    <span
-                        class="badge badge-info badge-inline"><?php echo $fulfilmentArray[$orderDetail['order_fulfillment_type']]; ?></span>
                 </div>
             </h5>
             <?php if ($deliveryStaff === false) { ?>
@@ -250,9 +248,9 @@ $displayShopName = $displayShopName ?? true;
                                 $orderstatus_color_class = $childOrder['orderstatus_color_class'] ?? 0;
                                 $labelClass = isset($classArr[$orderstatus_color_class]) ? $classArr[$orderstatus_color_class] : 'badge-info';
                             }
-                            $statusHtm = '<span class="badge badge-inline ' . $labelClass . '">' . $orderStatus . '</span>';
+                            // $statusHtm = '<span class="badge badge-inline ' . $labelClass . '">' . $orderStatus . '</span>';
 
-                            $this->includeTemplate('_partial/product/product-info-html.php', $this->variables + ['order' => $childOrder, 'displayShopName' => $displayShopName, 'otherInfo' => $statusHtm], false);
+                            $this->includeTemplate('_partial/product/product-info-html.php', $this->variables + ['order' => $childOrder, 'displayShopName' => $displayShopName], false);
                         ?>
                             </td>
                             <td>
