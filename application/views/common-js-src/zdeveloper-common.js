@@ -2304,14 +2304,15 @@ $(document).on("click", ".productTypeJS", function (e) {
     $dropdown.find(".dropdown-toggle").dropdown("hide");
 });
 
-getProductSlots = function (code) {
+getProductSlots = function (code,controller = 'Products') {
     if (code == 0) {
         return;
     }
     fcom.displayProcessing();
+    var data = "controller=" + controller;
     fcom.ajax(
         fcom.makeUrl("Products", "getProductSlots", [code]),
-        "",
+        data,
         function (rsp) {
             $.ykmsg.close();
             $.ykmodal(rsp, true, "modal-lg", "", "", false);
