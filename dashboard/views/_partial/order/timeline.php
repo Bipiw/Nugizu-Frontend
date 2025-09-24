@@ -13,7 +13,7 @@
         $highlight = ($index <= $selectUpto || in_array($statusId, $highlightEnabled) || $orderCancelled ? 'enable ' : 'disabled ');
         $orderTimeLineRecords = !empty($orderTimeLine) && isset($orderTimeLine[$statusId]) ? $orderTimeLine[$statusId] : [];
 
-        ?>
+    ?>
         <li class="<?php echo $highlight . $current; ?>">
             <?php if (!empty($orderTimeLineRecords)) {
                 foreach (array_reverse($orderTimeLineRecords) as $i => $row) {
@@ -29,7 +29,7 @@
                                 <span class="order-status <?php echo $orderColorClasses[$statusId]; ?>"> <em class="dot"></em>
                                     <?php echo $statusLabel; ?>
                                 <?php } ?>
-                            </span>
+                                </span>
                         </div>
                         <div class="timeline_data_body">
                             <?php
@@ -45,7 +45,7 @@
                                     /*  if (is_numeric($trackingNumber)) {
                                         $trackingNumber = number_format($trackingNumber, 0, null, '');
                                     } */
-                                    ?>
+                                ?>
                                     <div class="clipboard mb-4">
                                         <input class="copy-input trackingNumberJs" type="text" readonly
                                             value="<?php echo $trackingNumber; ?>" />
@@ -87,7 +87,7 @@
                                             /* if (is_numeric($trackingNumber)) {
                                                 $trackingNumber = number_format($trackingNumber, 0, null, '');
                                             } */
-                                            ?>
+                                    ?>
                                             <a class="link-underline" href="javascript:void(0)"
                                                 title="<?php echo Labels::getLabel('LBL_TRACK', $siteLangId); ?>"
                                                 onclick="trackOrder('<?php echo trim($trackingNumber); ?>', '<?php echo trim($carrier); ?>', '<?php echo $childOrderDetail['op_invoice_number']; ?>')">
@@ -122,6 +122,8 @@
                                 <?php } else {
                                     if (Product::PRODUCT_TYPE_SERVICE == $row['op_product_type'] && $row['oshistory_orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_INPROCESS_ORDER_STATUS")) {
                                         echo Labels::getLabel('LBL_YOUR_SERVICE_PROVIDER_WILL_REACH_OUT_TO_YOU_SOON', $siteLangId);
+                                    } elseif ($row['oshistory_orderstatus_id'] == FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS") && $childOrderDetail['order_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                                        echo Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_INSTANT_PICKUP', $siteLangId);
                                     } else {
                                         echo OrderStatus::getDefaultOrderStatusMsg($statusId, $siteLangId);
                                     }
@@ -140,7 +142,7 @@
                         <?php if (Orders::ORDER_PAYMENT_PENDING == $statusId) { ?>
                             <time class="timeline_date"><?php echo FatDate::format($orderDetail['order_date_added']); ?></time>
                         <?php } else if ($orderCancelled) { ?>
-                                <time class="timeline_date"><?php echo FatDate::format($cancelledDate); ?></time>
+                            <time class="timeline_date"><?php echo FatDate::format($cancelledDate); ?></time>
                         <?php } ?>
                         <span class="order-status <?php echo $orderColorClasses[$statusId] ?? ''; ?>"> <em class="dot"></em>
                             <?php echo $statusLabel; ?>
@@ -155,18 +157,18 @@
                             </p>
                         <?php } ?>
                     <?php } else if ($index <= $selectUpto) { ?>
-                            <div class="timeline_data_body">
-                                <p> <?php echo OrderStatus::getDefaultOrderStatusMsg($statusId, $siteLangId); ?></p>
-                            </div>
+                        <div class="timeline_data_body">
+                            <p> <?php echo OrderStatus::getDefaultOrderStatusMsg($statusId, $siteLangId); ?></p>
+                        </div>
                     <?php } ?>
                 </div>
-                <?php
+            <?php
                 if ($orderCancelled) {
                     break;
                 }
             } ?>
         </li>
-        <?php
+    <?php
         $index++;
     } ?>
 </ul>

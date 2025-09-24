@@ -19,10 +19,10 @@ $noPaymentMethod = (1 > count($paymentMethods) && (!$canUseWalletForPayment || (
                     </h5>
                 </div>
                 <div class="step-body">
-                    <?php if (1 > count($paymentMethods)) { ?>
+                    <?php if ($noPaymentMethod) { ?>
                     <div class="text-center">
                         <img class="block__img"
-                            src="<?php echo CONF_WEBROOT_URL; ?>images/retina/no-payment-methods.svg"
+                            src="/images/retina/no-payment-methods.svg"
                             alt="<?php echo Labels::getLabel('LBL_NO_PAYMENT_METHOD_FOUND', $siteLangId); ?>">
                         <h3><?php echo Labels::getLabel('ERR_PAYMENT_METHOD_IS_NOT_AVAILABLE.', $siteLangId); ?></h3>
                         <p><?php echo Labels::getLabel('ERR_PLEASE_CONTACT_YOUR_ADMINISTRATOR.', $siteLangId); ?></p>
@@ -143,9 +143,7 @@ $noPaymentMethod = (1 > count($paymentMethods) && (!$canUseWalletForPayment || (
                                 <?php
                                         } ?>
                             </ul>
-                            <?php } else {
-                                    echo Labels::getLabel("LBL_PAYMENT_METHOD_IS_NOT_AVAILABLE._PLEASE_CONTACT_YOUR_ADMINISTRATOR.", $siteLangId);
-                                } ?>
+                            <?php } ?>
                         </div>
                     </div>
                     <?php } ?>

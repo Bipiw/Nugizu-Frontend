@@ -1078,3 +1078,25 @@ JOIN (
 ) AS derived
     ON o.order_id = derived.op_order_id
 SET o.order_fulfillment_type = derived.fulfillment_type;
+
+INSERT INTO `tbl_language_labels`(
+    `label_key`,
+    `label_lang_id`,
+    `label_caption`,
+    `label_type`
+)
+VALUES(
+    'LBL_TIMELINE_ORDER_STATUS_INSTANT_PICKUP',
+    '1',
+    'The order is Ready for Pick Up at store by the Delivery Agent.',
+    '1'
+),(
+    'LBL_TIMELINE_ORDER_STATUS_PICKUP',
+    '1',
+    'Your order is \"Ready for Pick up\" from the Store.',
+    '1'
+) ON DUPLICATE KEY UPDATE 
+label_key = VALUES(label_key), 
+label_lang_id = VALUES(label_lang_id), 
+label_caption = VALUES(label_caption), 
+label_type = VALUES(label_type);

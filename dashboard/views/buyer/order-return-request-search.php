@@ -1,13 +1,13 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="js-scrollable table-wrap table-responsive">
     <?php $arr_flds = array(
-        'orrequest_id'    =>    Labels::getLabel('LBL_ID', $siteLangId),
-        'orrequest_date'    =>    Labels::getLabel('LBL_Date', $siteLangId),
-        'op_invoice_number'        =>    Labels::getLabel('LBL_ORDER_INVOICE_NUMBER', $siteLangId),
-        'products'            => Labels::getLabel('LBL_PRODUCT_NAME', $siteLangId),
-        'orrequest_qty'        =>    Labels::getLabel('LBL_Return_Qty', $siteLangId),
-        'orrequest_status'    =>    Labels::getLabel('LBL_Status', $siteLangId),
-        'action'            =>    '',
+        'orrequest_id' => Labels::getLabel('LBL_ID', $siteLangId),
+        'orrequest_date' => Labels::getLabel('LBL_Date', $siteLangId),
+        'op_invoice_number' => Labels::getLabel('LBL_ORDER_INVOICE_NUMBER', $siteLangId),
+        'products' => Labels::getLabel('LBL_PRODUCT_NAME', $siteLangId),
+        'orrequest_qty' => Labels::getLabel('LBL_Return_Qty', $siteLangId),
+        'orrequest_status' => Labels::getLabel('LBL_Status', $siteLangId),
+        'action' => Labels::getLabel('LBL_ACTIONS', $siteLangId)
     );
     $tableClass = '';
     if (0 < count($requests)) {

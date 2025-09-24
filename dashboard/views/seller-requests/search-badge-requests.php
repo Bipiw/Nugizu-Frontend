@@ -9,7 +9,7 @@
         'breq_requested_on' => Labels::getLabel('LBL_REQUESTED_ON', $siteLangId),
     );
     if ($canEdit) {
-        $arr_flds['action'] = '';
+        $arr_flds['action'] = Labels::getLabel('LBL_ACTIONS', $siteLangId);
     }
     $tableClass = '';
     if (0 < count($arrListing)) {
