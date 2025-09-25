@@ -18,7 +18,7 @@ function loadSlickSlider() {
             slidesToShow: parseInt(
                 _slidesToShow.length > 0 ? _slidesToShow[0] : "3"
             ),
-            slidesToScroll: 1,
+            slidesToScroll: ('rtl' == langLbl.layoutDirection) ? -1 : 1,
             centerMode: _this.data("mode"),
             arrows: _this.data("arrows"),
             /*// prevArrow: (() => { return $('.prev-arrow[data-href="#' + _this.attr("id") + '"]') })(),
@@ -26,7 +26,7 @@ function loadSlickSlider() {
             vertical: _this.data("vertical"),
             dots: _this.data("slickdots"),
             /*// appendDots: '.slider-controls[data-href="#' + _this.attr("id") + '"]',*/
-            infinite: _this.data("infinite"),
+            infinite: ('rtl' == langLbl.layoutDirection) ? false : _this.data("infinite"),
             variableWidth:
                 _this.data("variablewidth") != undefined
                     ? _this.data("variablewidth")

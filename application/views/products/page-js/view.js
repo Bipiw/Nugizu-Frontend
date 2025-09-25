@@ -61,7 +61,7 @@ $(window).on('load', function () {
     $("#detail .main-img-slider").slick({
         rtl: ('rtl' == langLbl.layoutDirection) ? true : false,
         slidesToShow: 1,
-        slidesToScroll: 1,
+        slidesToScroll: ('rtl' == langLbl.layoutDirection) ? -1 : 1,
         infinite: false,
         arrows: true,
         fade: true,
@@ -99,7 +99,7 @@ $(window).on('load', function () {
     $(".thumb-nav").slick({
         rtl: ('rtl' == langLbl.layoutDirection) ? true : false,
         slidesToShow: 5,
-        slidesToScroll: 1,
+        slidesToScroll: ('rtl' == langLbl.layoutDirection) ? -1 : 1,
         infinite: false,
         centerMode: true,
         centerPadding: '0px',
@@ -118,14 +118,14 @@ $(window).on('load', function () {
                 breakpoint: 1600,
                 settings: {
                     slidesToShow: 4,
-                    slidesToScroll: 1,
+                    slidesToScroll: ('rtl' == langLbl.layoutDirection) ? -1 : 1,
                 }
             },
 
             {
                 breakpoint: 1024,
                 settings: {
-                    slidesToScroll: 1,
+                    slidesToScroll: ('rtl' == langLbl.layoutDirection) ? -1 : 1,
                     settings: 'unslick'
                 }
             },
