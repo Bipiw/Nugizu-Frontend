@@ -1,3 +1,4 @@
+//.product-profile
 .product-profile {
     display: flex;
     flex: 1;
@@ -7,7 +8,7 @@
     position: relative;
 
     &-sm {
-        .product-profile__pic {
+        .product-profile-thumbnail {
             flex: 0 0 40px;
             max-width: 40px;
             width: 40px;
@@ -16,7 +17,7 @@
     }
 
     &-md {
-        .product-profile__pic {
+        .product-profile-thumbnail {
             flex: 0 0 60px;
             max-width: 60px;
             width: 60px;
@@ -25,7 +26,7 @@
     }
 
     &-lg {
-        .product-profile__pic {
+        .product-profile-thumbnail {
             flex: 0 0 80px;
             max-width: 80px;
             width: 80px;
@@ -34,7 +35,7 @@
     }
 
     &-xl {
-        .product-profile__pic {
+        .product-profile-thumbnail {
             flex: 0 0 100px;
             max-width: 100px;
             width: 100px;
@@ -42,7 +43,11 @@
         }
     }
 
-    &__pic {
+
+
+    &-thumbnail {
+        margin: 0;
+        position: relative;
         background-color: $bg-placeholder;
         @include placeholder;
         aspect-ratio: 1/1;
@@ -60,23 +65,7 @@
         overflow: hidden;
         position: relative;
 
-        img {}
-
-        &-seller {
-            flex: 0 0 100px;
-            max-width: 100px;
-            padding: 16px;
-        }
-    }
-
-    &-thumbnail {
-        margin: 0;
-        position: relative;
-
         img {
-            min-width: 30px;
-            max-width: 80px;
-            border-radius: $common-radius;
             //border: $border;
             border: none;
             //width: 100%;
@@ -84,6 +73,12 @@
             @include media-breakpoint-down(sm) {
                 max-width: 50px;
             }
+        }
+
+        &-seller {
+            flex: 0 0 100px;
+            max-width: 100px;
+            padding: 16px;
         }
     }
 
