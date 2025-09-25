@@ -5,7 +5,7 @@ $arr_flds = array(
     'option_identifier' => Labels::getLabel('LBL_OPTION_IDENTIFIER', $siteLangId)
 );
 if ($canEdit) {
-    $arr_flds = array_merge($arr_flds, array('action' => ''));
+    $arr_flds = array_merge($arr_flds, array('action' => Labels::getLabel('LBL_ACTIONS', $siteLangId)));
 }
 if (count($arrListing) > 0 && $canEdit) {
     $arr_flds = array_merge(array('select_all' => ''), $arr_flds);

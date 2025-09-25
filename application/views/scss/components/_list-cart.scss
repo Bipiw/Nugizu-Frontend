@@ -67,15 +67,15 @@
     &-triple {
         display: flex;
         flex-flow: row wrap;
-        gap: 20px;
+        gap: 1rem;
 
         >li {
-            flex: 0 0 30%;
-            max-width: 30%;
+            padding: 0 !important;
+            margin: 0 !important;
 
-            &:last-child {
-                padding-bottom: 2rem;
-                border-bottom: $border;
+            @include media-breakpoint-up(lg) {
+                flex: 0 0 calc(33.3333% - 1rem);
+                max-width: calc(33.3333% - 1rem);
             }
         }
     }
@@ -275,4 +275,21 @@
 .count-items {
     color: $txt-gray;
     font-size: 0.8rem;
+}
+
+
+.list-save-later {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 2rem;
+
+    &-item {
+        padding: 0 !important;
+        margin: 0 !important;
+
+        @include media-breakpoint-up(lg) {
+            flex: 0 0 calc(33.3333% - 2rem);
+            max-width: calc(33.3333% - 2rem);
+        }
+    }
 }

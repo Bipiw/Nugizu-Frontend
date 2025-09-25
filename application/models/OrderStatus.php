@@ -163,6 +163,7 @@ class OrderStatus extends MyAppModel
         $defaultShipped = FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS");
         $defaultDelivered = FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS");
         $defaultCompleted = FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS");
+        $defaultpickup = FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS");
         switch ($status) {
             case Orders::ORDER_PAYMENT_PENDING:
                 return Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_PENDING', $langId);
@@ -185,7 +186,9 @@ class OrderStatus extends MyAppModel
             case $defaultCompleted:
                 return Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_COMPLETED', $langId);
                 break;
-
+            case $defaultpickup:
+                return Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_PICKUP', $langId);
+                break;
             default:
                 return '';
                 break;

@@ -19,7 +19,7 @@ if (!empty($product['service_slots'])) {
 
             $slots .= '<span class="time"><span>' . $timeRange . '</span>';
             $slots .= '<button type="button" class="slots-remove btn-close btn-close-white" ';
-            $slots .= 'onclick="cart.removeSlot(' . $product['selprod_id'] . ', \'' . $tslotId . '|' . $slotDate . '\')"></button></span>';
+            $slots .= 'onclick="cart.removeSlot(' . $product['selprod_id'] . ', \'' . $tslotId . '|' . $slotDate . '\', \'' . $controller . '\')"></button></span>';
         }
         $slots .= '</span>';
         $slots .= '</div>';
@@ -29,10 +29,19 @@ if (!empty($product['service_slots'])) {
 <div class="modal-body custom-modal">
     <button type="button" class="btn-close btn-close-end ykmodalJs" data-bs-dismiss="modal" aria-label="Close"></button>
     <div class="custom-modal-body">
-        <h5 class="title"><?php echo Labels::getLabel('LBL_BOOKED_SLOTS:'); ?></h5>
-        <h6 class="desc">
-            <?php echo Labels::getLabel('LBL_BOOKED_SLOTS_DESCRIPITION:'); ?>
-        </h6>
+        <div class="d-flex justify-content-between">
+            <div>
+                <h5 class="title"><?php echo Labels::getLabel('LBL_BOOKED_SLOTS:'); ?></h5>
+                <h6 class="desc">
+                    <?php echo Labels::getLabel('LBL_BOOKED_SLOTS_DESCRIPITION:'); ?>
+                </h6>
+            </div>
+            <?php if ($controller === "checkout" || $controller === "cart") { ?>
+                <div>
+                    <button type="button" class="link link-underline link-brand" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo Product::PRODUCT_TYPE_SERVICE; ?>,'<?php echo $product['selprod_id']; ?>')"> <?php echo Labels::getLabel('LBL_ADD'); ?></button>
+                </div>
+            <?php } ?>
+        </div>
         <div class="booked-slotes">
             <div class="booked-slotes-body">
                 <div class="booked-slotes-popover">
