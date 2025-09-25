@@ -69,7 +69,7 @@ var cart = {
     },
 
     remove: function (key, page, saveForLater) {
-        if (confirm(langLbl.confirmRemove)) {
+        if (confirm(langLbl.confirmRemoveCart)) {
             var data = 'key=' + key + '&saveForLater=' + saveForLater;
             fcom.updateWithAjax(fcom.makeUrl('Cart', 'remove'), data, function (ans) {
                 fcom.removeLoader();
@@ -130,6 +130,7 @@ var cart = {
                 if (ans.status) {
                     loadFinancialSummary();
                     resetCheckoutDiv();
+                    getProductSlots(key,page);
                 }
                 if (ans.total == 0) {
                     window.location = fcom.makeUrl('Cart');
@@ -139,9 +140,11 @@ var cart = {
                 if (ans.status) {
                     listCartProducts();
                     cart.loadCartSummary();
+                    getProductSlots(key,page);
                 }
                 if (ans.total == 0) {
                     $('.emtyCartBtn-js').hide();
+                    $.ykmodal.close();
                 }
             }
             else {

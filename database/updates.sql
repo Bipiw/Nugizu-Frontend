@@ -1088,12 +1088,12 @@ INSERT INTO `tbl_language_labels`(
 VALUES(
     'LBL_TIMELINE_ORDER_STATUS_INSTANT_PICKUP',
     '1',
-    'The order is Ready for Pick Up at store by the Delivery Agent.',
+    'Our delivery partner will pick up your order from the store.',
     '1'
 ),(
     'LBL_TIMELINE_ORDER_STATUS_PICKUP',
     '1',
-    'Your order is \"Ready for Pick up\" from the Store.',
+    'You can now visit the store to collect your order.',
     '1'
 ) ON DUPLICATE KEY UPDATE 
 label_key = VALUES(label_key), 

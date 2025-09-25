@@ -2855,6 +2855,15 @@ class ProductsController extends MyAppController
         if ($selprodId == 0) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
         }
+        $srch = SellerProduct::getSearchObject();
+        $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'shop.shop_user_id = sp.selprod_user_id', 'shop');
+        $srch->addCondition('selprod_id', '=', $selprodId);
+        $srch->addMultipleFields(['shop_id', 'shop_ship_by_me']);
+        $srch->setPageSize(1);
+        $srch->doNotCalculateRecords();
+        $shopdetails = FatApp::getDb()->fetch($srch->getResultSet());
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+
         $loggedUserId = 0;
         if (UserAuthentication::isUserLogged()) {
             $loggedUserId = UserAuthentication::getLoggedUserId();
@@ -2871,6 +2880,8 @@ class ProductsController extends MyAppController
         $product['service_slots'] = $slotsArr;
         $product['selprod_id'] = $selprodId;
         $this->set('product', $product);
+        $this->set('controller', FatApp::getPostedData('controller', FatUtility::VAR_STRING, ''));
+        $this->set('shopIdForDelSlots', 0 < $shipByAdminOnly ? 0 : (0 < $shopdetails['shop_ship_by_me'] ? $shopdetails['shop_id'] : 0));
         $this->_template->render(false, false, '_partial/service-product-slots-modal.php');
     }
 }

@@ -40,7 +40,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) /* && $haveslots */ && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')" data-bs-toggle = 'tooltip' title = "<?php echo Labels::getLabel('LBL_CLICK_TO_CHANGE_DELIVERY_DATE_AND_TIME', $siteLangId); ?>">
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')" data-bs-toggle='tooltip' title="<?php echo Labels::getLabel('LBL_CLICK_TO_CHANGE_DELIVERY_DATE_AND_TIME', $siteLangId); ?>">
                         <?php $preferredDeliverySlots[$code] = CommonHelper::getSlotData($preferredDeliverySlots, $code);
                         if (!empty($preferredDeliverySlots[$code])) {
                             $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
@@ -160,12 +160,20 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                     <?php } ?>
                                 </div>
                             <?php }
-                            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
+                                <button type="button" class="link link-underline link-brand" onclick="getProductSlots(<?php echo $product['selprod_id'] ?>,'checkout')">
+                                    <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . count($product['service_slots']) . ')'; ?>
+                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                        <path fill="none" d="M0 0h24v24H0z"></path>
+                                        <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                                    </svg>
+                                </button>
+                            <?php
                                 $productdata = [
                                     'product' => $product,
                                     'controller' => 'checkout',
-                                    'code' => $code,
-                                    'shopIdForDelSlots' => $shopIdForDelSlots
+                                    'code' => $product['selprod_id'],
+                                    'shopIdForDelSlots' => 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0)
                                 ];
                                 $this->includeTemplate('_partial/service-product-slots-popup.php', $productdata);
                             } ?>
