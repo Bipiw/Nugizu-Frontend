@@ -286,7 +286,7 @@
         content: "";
         position: absolute;
         #{$start-direction}: 0;
-        top: 5px;
+        top: 47px;
         bottom: 0;
         background: $bg-gray;
         height: auto;
@@ -343,6 +343,7 @@
         &:before {
             background: #888;
             top: 2px;
+            content: none;
         }
 
         .day-seprator {
