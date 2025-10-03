@@ -11,7 +11,7 @@ $count = 1;
             $theDay = $headTitle;
             ?>
             <li class="timeline-transaction-item day">
-                <?php echo $headTitle; ?>
+                <span class="day-seprator"><?php echo $headTitle; ?></span>
             </li>
         <?php }
         $credit = FatUtility::float($row['utxn_credit']);

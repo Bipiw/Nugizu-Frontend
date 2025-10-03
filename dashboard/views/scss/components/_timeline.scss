@@ -153,8 +153,10 @@
         content: "";
         position: absolute;
         #{$start-direction}: 0;
+        top: 5px;
+        bottom: 0;
         background: $bg-gray;
-        height: 100%;
+        height: auto;
         width: 2px;
     }
 
@@ -199,17 +201,25 @@
     }
 
     .day {
-        background-color: $bg-gray;
-        border-radius: 15px;
-        border: none;
-        padding: 5px 10px;
+        padding: 0;
+        margin: 0;
         font-size: 0.7rem;
         font-weight: 600;
-        display: inline-block;
         text-align: center;
 
         &:before {
             background: #888;
+            top: 2px;
+        }
+
+        .day-seprator {
+            width: fit-content;
+            background-color: $bg-gray;
+            border-radius: 15px;
+            border: none;
+            padding: 5px 10px;
+            display: inline-block;
+            margin: 0 auto;
         }
     }
 
@@ -223,7 +233,7 @@
     }
 
     &-data {
-
+        flex: 1;
         min-width: 0;
     }
 
