@@ -5,9 +5,10 @@ if (!empty($productsData)) { ?>
         <?php foreach ($productsData as $sn => $row) { ?>
             <li>
                 <div class="product-profile">
-                    <figure class="product-profile__pic">
+                    <figure class="product-profile-thumbnail">
                         <a href="javascript:void(0)">
-                            <img src="<?php echo  UrlHelper::generateUrl("Image", "product", array($row['product_id'], ImageDimension::VIEW_SMALL, 0, 0, 1), CONF_WEBROOT_FRONTEND); ?>" alt="" width="50">
+                            <img src="<?php echo UrlHelper::generateUrl("Image", "product", array($row['product_id'], ImageDimension::VIEW_SMALL, 0, 0, 1), CONF_WEBROOT_FRONTEND); ?>"
+                                alt="" width="50">
                         </a>
                     </figure>
                     <div class="product-profile__description">
@@ -18,7 +19,9 @@ if (!empty($productsData)) { ?>
 
                 </div>
                 <?php if ($canEdit && isset($profileData['shipprofile_default']) && $profileData['shipprofile_default'] != 1) { ?>
-                    <a class="close-layer close-layer-sm" href="javascript:void(0)" onclick="removeProductFromProfile(<?php echo $row['product_id']; ?>)" title="<?php echo Labels::getLabel('LBL_Remove_Product_from_profile', $siteLangId); ?>"></a>
+                    <a class="close-layer close-layer-sm" href="javascript:void(0)"
+                        onclick="removeProductFromProfile(<?php echo $row['product_id']; ?>)"
+                        title="<?php echo Labels::getLabel('LBL_Remove_Product_from_profile', $siteLangId); ?>"></a>
                 <?php } ?>
             </li>
         <?php } ?>
@@ -36,10 +39,10 @@ if (empty($productsData)) {
     $frm->setFormTagAttribute('class', 'web_form last_td_nowrap');
     $frm->setFormTagAttribute('onsubmit', 'formAction(this, reloadListProduct); return(false);');
     echo $frm->getFormTag();
-?>
+    ?>
     </form>
     </div>
-<?php $postedData['page'] = $page;
+    <?php $postedData['page'] = $page;
     echo FatUtility::createHiddenFormFromData($postedData, array('name' => 'frmProductSearchPaging'));
     $pagingArr = array('pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount, 'siteLangId' => $siteLangId);
     $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
