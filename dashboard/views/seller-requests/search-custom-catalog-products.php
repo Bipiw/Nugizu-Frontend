@@ -31,7 +31,7 @@
                     $td->appendElement('plaintext', array(), $sr_no, true);
                     break;
                 case 'product_identifier':
-                    $html = '<div class="product-profile"><figure class="product-profile__pic"><img src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'CustomProduct', array($row['preq_id'], $siteLangId, ImageDimension::VIEW_SMALL, 0), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg') . '" title="' . $row['product_name'] . '" alt="' . $row['product_name'] . '"></figure>
+                    $html = '<div class="product-profile"><figure class="product-profile__pic"><img src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'CustomProduct', array($row['preq_id'], ImageDimension::VIEW_SMALL_THUMB, $siteLangId, 0), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg') . '" title="' . $row['product_name'] . '" alt="' . $row['product_name'] . '"></figure>
                                 <div class="product-profile__description">
                                     <div class="product-profile__title">' . $row['product_name'] . '</div>
                                     <div class="product-profile__sub_title"> (' . $row[$key] . ') </div>
