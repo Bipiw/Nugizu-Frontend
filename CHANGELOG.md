@@ -455,3 +455,4 @@
     - Bug-095945 - Issue on the slot selection checkout page.
     - Bug-096530 - Bulk selection option appears in case of no result found.
     - Bug-096547 - Default currency sign is missing while crediting or debiting transactions.
+    - Bug-096543 - Custom field section does not appear in case of Marketplace request.
