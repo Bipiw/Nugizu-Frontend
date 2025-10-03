@@ -448,8 +448,8 @@ class CustomProductsController extends SellerBaseController
         if (!empty($prodCat)) {
             $productData = ProductRequest::getAttributesByLangId($langId, $productId, null, applicationConstants::JOIN_RIGHT);
             $data = json_decode($productData['preq_content'], true);
-            $numericAttributes = $data['num_attributes'];
-            $textualAttributes = $data['text_attributes'];
+            $numericAttributes = isset($data['num_attributes']) ? $data['num_attributes'] : [];
+            $textualAttributes = isset($data['text_attributes']) ? $data['text_attributes'] : [];
             $attrData = array(
                 'product_id' => $productId,
             );

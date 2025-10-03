@@ -322,6 +322,7 @@ class CustomProductsController extends ListingBaseController
             'product_type' => $productData['product_type'],
             'product_seller_id' => 0,
             'product_attachements_with_inventory' => ($productData['product_attachements_with_inventory'] ?? 0),
+            'product_prodcat_id' => $productData['ptc_prodcat_id']
         ]);
 
         /* to select product type in get */
@@ -523,6 +524,30 @@ class CustomProductsController extends ListingBaseController
                 if (1 > $selProdId) {
                     $db->rollbackTransaction();
                     LibHelper::exitWithError($this->str_invalid_request, true);
+                }
+            }
+
+            if (!empty($data['num_attributes'])) {
+                foreach ($data['num_attributes'] as $numAttributes) {
+                    // Ensure product id is set
+                    $numAttributes['prodnumattr_product_id'] = $product_id;
+
+                    if (!$prodObj->addUpdateNumericAttributes($numAttributes)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
+                }
+            }
+
+            if (!empty($data['text_attributes'])) {
+                foreach ($data['text_attributes'] as $textAttributes) {
+                    // Ensure product id is set
+                    $textAttributes['prodtxtattr_product_id'] = $product_id;
+
+                    if (!$prodObj->addUpdateTextualAttributes($textAttributes)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
                 }
             }
 
@@ -782,7 +807,7 @@ class CustomProductsController extends ListingBaseController
         }
         return $frm;
     }
-    
+
     public function prodCustomFields()
     {
         $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
@@ -795,8 +820,8 @@ class CustomProductsController extends ListingBaseController
         if (!empty($prodCat)) {
             $productData = ProductRequest::getAttributesByLangId($langId, $productId, null, applicationConstants::JOIN_RIGHT);
             $data = json_decode($productData['preq_content'], true);
-            $numericAttributes = $data['num_attributes'];
-            $textualAttributes = $data['text_attributes'];
+            $numericAttributes = isset($data['num_attributes']) ? $data['num_attributes'] : [];
+            $textualAttributes = isset($data['text_attributes']) ? $data['text_attributes'] : [];
             $attrData = array(
                 'product_id' => $productId,
             );
@@ -1059,6 +1084,60 @@ class CustomProductsController extends ListingBaseController
             $post['record_id'],
             $post['upc_type'],
         );
+
+        /* Save Custom Fields [ */
+        $num_attributes = [];
+        if (!empty($post['num_attributes'])) {
+            for ($i = 1; $i <= 30; $i++) {
+                $numeicKeysArr[] = 'prodnumattr_num_' . $i;
+            }
+            foreach ($post['num_attributes'] as $key => $attributes) {
+                $updatedKeys = [];
+                foreach ($attributes as $numericKey => $attr) {
+                    $num_data_update_arr = array(
+                        'prodnumattr_product_id' => $recordId,
+                        'prodnumattr_attrgrp_id' => $key,
+                        $numericKey => (is_array($attr)) ? implode(',', $attr) : $attr,
+                    );
+                    $updatedKeys[] = $numericKey;
+                    $num_attributes[] = $num_data_update_arr;
+                }
+            }
+        }
+        unset($post['num_attributes']);
+        $text_attributes = [];
+        if (!empty($post['text_attributes'])) {
+            foreach ($post['text_attributes'] as $key => $textAttributes) {
+                foreach ($textAttributes as $langId => $attributes) {
+                    $text_data_update = array(
+                        'prodtxtattr_product_id' => $recordId,
+                        'prodtxtattr_attrgrp_id' => $key,
+                        'prodtxtattr_lang_id' => $langId,
+                    );
+                    $text_data_update = array_merge($text_data_update, $attributes);
+                    $text_attributes[] = $text_data_update;
+
+                    $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
+                    if (0 < $autoUpdateOtherLangsData) {
+                        $languages = Language::getAllNames(false);
+                        unset($languages[$langId]);
+                        foreach ($languages as $toLangId => $langData) {
+                            $translateLangobj = new TranslateLangData(Product::DB_TEXT_ATTRIBUTES_TBL);
+                            $translatedData = $translateLangobj->directTranslate($attributes, $toLangId);
+                            if (isset($translatedData[$toLangId]) && !empty($translatedData[$toLangId])) {
+                                $translatedData = $translatedData[$toLangId];
+                                $translatedData['prodtxtattr_product_id'] = $recordId;
+                                $translatedData['prodtxtattr_attrgrp_id'] = $key;
+                                $text_attributes[] = $translatedData;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        unset($post['text_attributes']);
+        $data['preq_content']['text_attributes'] = $text_attributes;
+        $data['preq_content']['num_attributes'] = $num_attributes;
 
         $data['preq_content'] = array_merge($data['preq_content'], array_diff_key($post, $langData, $data));
         $data['preq_content'] = json_encode($data['preq_content']);
