@@ -452,7 +452,7 @@ class TimeSlot extends MyAppModel
             }
 
             // if slot is today and starts before current time, remove it
-            if ($slot['time_slot_date'] === $today && $fromTime < $now) {
+            if (($slot['time_slot_date'] === $today && $fromTime < $now) || $slot['time_slot_date'] <= $today) {
                 unset($slots[$key]);
             }
         }
