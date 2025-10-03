@@ -446,33 +446,35 @@ class CustomProductsController extends SellerBaseController
         $prodCatAttr = array();
         $updatedProdCatAttr = array();
         if (!empty($prodCat)) {
-            $productData = ProductRequest::getAttributesByLangId($langId, $productId, null, applicationConstants::JOIN_RIGHT);
-            $data = json_decode($productData['preq_content'], true);
-            $numericAttributes = isset($data['num_attributes']) ? $data['num_attributes'] : [];
-            $textualAttributes = isset($data['text_attributes']) ? $data['text_attributes'] : [];
             $attrData = array(
                 'product_id' => $productId,
             );
-            if (!empty($numericAttributes)) {
-                foreach ($numericAttributes as $numericAttribute) {
-                    $attrGrpId = $numericAttribute['prodnumattr_attrgrp_id'];
-                    unset($numericAttribute['prodnumattr_product_id']);
-                    unset($numericAttribute['prodnumattr_attrgrp_id']);
-                    $attrData['num_attributes'][$attrGrpId] = $numericAttribute;
+            if ($productId > 0) {
+                $productData = ProductRequest::getAttributesByLangId($langId, $productId, null, applicationConstants::JOIN_RIGHT);
+                $data = json_decode($productData['preq_content'], true);
+                $numericAttributes = isset($data['num_attributes']) ? $data['num_attributes'] : [];
+                $textualAttributes = isset($data['text_attributes']) ? $data['text_attributes'] : [];
+
+                if (!empty($numericAttributes)) {
+                    foreach ($numericAttributes as $numericAttribute) {
+                        $attrGrpId = $numericAttribute['prodnumattr_attrgrp_id'];
+                        unset($numericAttribute['prodnumattr_product_id']);
+                        unset($numericAttribute['prodnumattr_attrgrp_id']);
+                        $attrData['num_attributes'][$attrGrpId] = $numericAttribute;
+                    }
+                }
+
+                if (!empty($textualAttributes)) {
+                    foreach ($textualAttributes as $textualAttribute) {
+                        $attrGrpId = $textualAttribute['prodtxtattr_attrgrp_id'];
+                        $langId = $textualAttribute['prodtxtattr_lang_id'];
+                        unset($textualAttribute['prodtxtattr_product_id']);
+                        unset($textualAttribute['prodtxtattr_attrgrp_id']);
+                        unset($textualAttribute['prodtxtattr_lang_id']);
+                        $attrData['text_attributes'][$attrGrpId][$langId] = $textualAttribute;
+                    }
                 }
             }
-
-            if (!empty($textualAttributes)) {
-                foreach ($textualAttributes as $textualAttribute) {
-                    $attrGrpId = $textualAttribute['prodtxtattr_attrgrp_id'];
-                    $langId = $textualAttribute['prodtxtattr_lang_id'];
-                    unset($textualAttribute['prodtxtattr_product_id']);
-                    unset($textualAttribute['prodtxtattr_attrgrp_id']);
-                    unset($textualAttribute['prodtxtattr_lang_id']);
-                    $attrData['text_attributes'][$attrGrpId][$langId] = $textualAttribute;
-                }
-            }
-
             $prodCatObj = new ProductCategory($prodCat);
             $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
             foreach ($prodCatAttr as $attr) {

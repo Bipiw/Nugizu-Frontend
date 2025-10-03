@@ -9,7 +9,7 @@ $count = 1;
         $headTitle = HtmlHelper::getTheDay($row['utxn_date'], $siteLangId);
         if ($theDay != $headTitle) {
             $theDay = $headTitle;
-            ?>
+    ?>
             <li class="timeline-transaction-item day">
                 <?php echo $headTitle; ?>
             </li>
@@ -24,20 +24,26 @@ $count = 1;
 
         <li class="timeline-transaction-item <?php echo $amtLiClass; ?>">
             <div class="node" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M12 2l6 6h-4v10h-4V8H6z"></path>
-                </svg>
+                <?php if (!empty($credit) && $credit > 0) { ?>
+                    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 2l6 6h-4v10h-4V8H6z"></path>
+                    </svg>
+                <?php } else { ?>
+                    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 22l-6-6h4V6h4v10h4z"></path>
+                    </svg>
+                <?php } ?>
             </div>
             <div class="timeline-transaction-data">
                 <h6 class="title"><?php echo $amtType ?> <span
                         class="transaction-id"><?php echo Labels::getLabel('LBL_Transaction_Id', $siteLangId); ?> <span
                             class="value"><?php echo CommonHelper::displayText($row['utxn_id']); ?></span></span> </h6>
                 <p class="amount"> <?php
-                echo CommonHelper::displayMoneyFormat($amt, true);
-                ?></p>
+                                    echo CommonHelper::displayMoneyFormat($amt, true);
+                                    ?></p>
                 <p class="desc"><?php echo CommonHelper::displayText(ucfirst($row['utxn_comments'])); ?></p>
                 <time class="datetime" datetime=""><?php echo date('H:i', strtotime($row['utxn_date'])); ?></time>
             </div>
         </li>
-        <?php
+    <?php
     }
