@@ -284,7 +284,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                             ?>
                                             <tr>
                                                 <td>
-                                                    <figure class="product-profile__pic"><img src="<?php echo $imgUrl; ?>"
+                                                    <figure class="product-profile-thumbnail"><img src="<?php echo $imgUrl; ?>"
                                                             data-aspect-ratio="<?php echo $imageCouponDimensions[ImageDimension::VIEW_NORMAL]['aspectRatio']; ?>"
                                                             alt="<?php echo $title; ?>">
                                                     </figure>

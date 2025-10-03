@@ -9,7 +9,7 @@ $count = 1;
         $headTitle = HtmlHelper::getTheDay($row['utxn_date'], $siteLangId);
         if ($theDay != $headTitle) {
             $theDay = $headTitle;
-    ?>
+            ?>
             <li class="timeline-transaction-item day">
                 <span class="day-seprator"><?php echo $headTitle; ?></span>
             </li>
@@ -39,11 +39,11 @@ $count = 1;
                         class="transaction-id"><?php echo Labels::getLabel('LBL_Transaction_Id', $siteLangId); ?> <span
                             class="value"><?php echo CommonHelper::displayText($row['utxn_id']); ?></span></span> </h6>
                 <p class="amount"> <?php
-                                    echo CommonHelper::displayMoneyFormat($amt, true);
-                                    ?></p>
+                echo CommonHelper::displayMoneyFormat($amt, true);
+                ?></p>
                 <p class="desc"><?php echo CommonHelper::displayText(ucfirst($row['utxn_comments'])); ?></p>
                 <time class="datetime" datetime=""><?php echo date('H:i', strtotime($row['utxn_date'])); ?></time>
             </div>
         </li>
-    <?php
+        <?php
     }

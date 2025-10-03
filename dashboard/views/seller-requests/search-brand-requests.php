@@ -39,7 +39,7 @@
                     $brandImage = '<img data-aspect-ratio = "' . $imageBrandDimensions[ImageDimension::VIEW_MINI_THUMB]['aspectRatio'] . '" width="' . $imageBrandDimensions['width'] . '" height="' . $imageBrandDimensions['height'] . '" title="' . $row['brand_name'] . '" alt="' . $row['brand_name'] . '" src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'brand', array($row['brand_id'], $siteLangId, ImageDimension::VIEW_MINI_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg') . '">';
 
                     $html = '<div class="product-profile">
-                                <figure class="product-profile__pic">
+                                <figure class="product-profile-thumbnail">
                                     ' . $brandImage . '
                                 </figure>
                                 <div class="product-profile__description">

@@ -27,7 +27,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                     <?php echo Labels::getLabel('LBL_PRODUCT_FEEDBACK', $siteLangId); ?></h5>
                                 <div class="feedback-block_content">
                                     <div class="product-profile mb-3">
-                                        <figure class="product-profile__pic">
+                                        <figure class="product-profile-thumbnail">
                                             <?php
                                             $prodTitle =  (!empty($opDetail['op_selprod_title']) ? $opDetail['op_selprod_title'] : $opDetail['op_product_name']);
 
