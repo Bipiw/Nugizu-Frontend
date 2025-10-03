@@ -288,8 +288,8 @@
         margin: 0 !important;
 
         @include media-breakpoint-up(lg) {
-            flex: 0 0 calc(33.3333% - 2rem);
-            max-width: calc(33.3333% - 2rem);
+            flex: 0 0 calc(50% - 2rem);
+            max-width: calc(50% - 2rem);
         }
     }
 }

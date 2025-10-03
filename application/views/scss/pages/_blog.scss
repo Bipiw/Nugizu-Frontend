@@ -374,7 +374,10 @@ $blog-header-height: 58px;
     //margin-bottom: 1rem;
     flex-wrap: wrap;
 
-    &-tag {}
+    &-tag {
+      font-size: 0.8rem;
+      color: $txt-gray-light;
+    }
 
     &-link {
       @include bg-gray;
@@ -578,6 +581,7 @@ $blog-header-height: 58px;
   gap: 0.5rem;
 
   span {
+    flex: 1;
     border-#{$end-direction}: $border;
     padding-#{$end-direction}: 1rem;
     margin-#{$end-direction}: 1rem;

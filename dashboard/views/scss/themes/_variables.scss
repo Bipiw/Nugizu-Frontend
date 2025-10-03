@@ -413,7 +413,6 @@ $avatar-ratio: 1/1 !default;
 @mixin shine {
 	position: relative;
 
-
 	&:before {
 		pointer-events: none;
 		position: absolute;
@@ -529,8 +528,6 @@ $avatar-ratio: 1/1 !default;
 		animation-iteration-count: infinite;
 		animation-delay: 1s;
 	}
-
-
 }
 
 @-webkit-keyframes move {
@@ -585,5 +582,11 @@ $avatar-ratio: 1/1 !default;
 	&:active {
 		transform: scale(0.96);
 		transition: transform 0.1s ease, box-shadow 0.1s ease;
+	}
+}
+
+@keyframes fadeFromTransparent {
+	from {
+		opacity: 0;
 	}
 }

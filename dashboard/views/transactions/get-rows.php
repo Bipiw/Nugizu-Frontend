@@ -2,53 +2,42 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $theDay = '';
 $count = 1;
-foreach ($arrListing as $sn => $row) {
-    $headTitle = HtmlHelper::getTheDay($row['utxn_date'], $siteLangId);
-    if ($theDay != $headTitle) {
-        $theDay = $headTitle;
-        if ($count != 1) {
-            echo '</ul></div>';
-        }
 ?>
-        <div class="rowJs" data-reference="<?php echo date('Y-m-d', strtotime($row['utxn_date'])); ?>">
-            <div class="timeline-v4__item-date">
-                <span class="tag">
-                    <?php echo $headTitle; ?>
-                </span>
-            </div>
-            <ul class="timeline-v4__items ulJs">
-            <?php } ?>
-            <?php
-            $credit = FatUtility::float($row['utxn_credit']);
-            $debit = FatUtility::float($row['utxn_debit']);
-            $amt = ((!empty($credit) && $credit > 0) ? $credit : $debit);
-            $amtClass = ((!empty($credit) && $credit > 0) ? 'badge badge-success' : 'badge badge-danger');
-            $amtLiClass = ((!empty($credit) && $credit > 0) ? 'plus' : 'minus');
-            $amtType = ((!empty($row['utxn_credit']) && $row['utxn_credit'] > 0) ? Labels::getLabel('LBL_CREDIT', $siteLangId) : Labels::getLabel('LBL_DEBIT', $siteLangId));
+<ul class="timeline-transaction">
+    <?php
+    foreach ($arrListing as $sn => $row) {
+        $headTitle = HtmlHelper::getTheDay($row['utxn_date'], $siteLangId);
+        if ($theDay != $headTitle) {
+            $theDay = $headTitle;
             ?>
-            <li class="timeline-v4__item  <?php echo $amtLiClass; ?>">
-                <div class="d-flex justify-content-between">
-                    <span class=" <?php echo $amtClass; ?>">
-                        <?php
-                        echo CommonHelper::displayMoneyFormat($amt, true);
-                        ?>
-                    </span>
-                    <span class="timeline-v4__item-time"><?php echo date('H:i', strtotime($row['utxn_date'])); ?></span>
-
-                </div>
-
-                <div class="timeline-v4__item-desc">
-                    <ul class="list-stats list-stats-double mt-4">
-                        <li class="list-stats-item "><span class="lable"><?php echo Labels::getLabel('LBL_Transaction_Id', $siteLangId); ?></span> <span class="value"><?php echo CommonHelper::displayText($row['utxn_id']); ?></span></li>
-                        <li class="list-stats-item"><span class="lable"><?php echo Labels::getLabel('LBL_Transaction_TYPE', $siteLangId); ?></span> <span class="value"><?php echo $amtType; ?></span></li>
-                        <li class="list-stats-item list-stats-item-full"><span class="lable"><?php echo Labels::getLabel('LBL_Description', $siteLangId); ?></span> <span class="value"><?php echo CommonHelper::displayText(ucfirst($row['utxn_comments'])); ?></span></li>
-                    </ul>
-                </div>
+            <li class="timeline-transaction-item day">
+                <?php echo $headTitle; ?>
             </li>
-        <?php
-        if (count($arrListing) == $count) {
-            echo '</ul></div>';
-        }
-        $count++;
-    }
+        <?php }
+        $credit = FatUtility::float($row['utxn_credit']);
+        $debit = FatUtility::float($row['utxn_debit']);
+        $amt = ((!empty($credit) && $credit > 0) ? $credit : $debit);
+        $amtClass = ((!empty($credit) && $credit > 0) ? 'badge badge-success' : 'badge badge-danger');
+        $amtLiClass = ((!empty($credit) && $credit > 0) ? 'credit' : 'debit');
+        $amtType = ((!empty($row['utxn_credit']) && $row['utxn_credit'] > 0) ? Labels::getLabel('LBL_CREDIT', $siteLangId) : Labels::getLabel('LBL_DEBIT', $siteLangId));
         ?>
+
+        <li class="timeline-transaction-item <?php echo $amtLiClass; ?>">
+            <div class="node" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 2l6 6h-4v10h-4V8H6z"></path>
+                </svg>
+            </div>
+            <div class="timeline-transaction-data">
+                <h6 class="title"><?php echo $amtType ?> <span
+                        class="transaction-id"><?php echo Labels::getLabel('LBL_Transaction_Id', $siteLangId); ?> <span
+                            class="value"><?php echo CommonHelper::displayText($row['utxn_id']); ?></span></span> </h6>
+                <p class="amount"> <?php
+                echo CommonHelper::displayMoneyFormat($amt, true);
+                ?></p>
+                <p class="desc"><?php echo CommonHelper::displayText(ucfirst($row['utxn_comments'])); ?></p>
+                <time class="datetime" datetime=""><?php echo date('H:i', strtotime($row['utxn_date'])); ?></time>
+            </div>
+        </li>
+        <?php
+    }
