@@ -12,7 +12,7 @@
             $this->includeTemplate('_partial/no-record-found.php');
         } else {
         ?>
-            <ul class="timeline-transaction  appendRowsJs">
+            <ul class="timeline-transaction mb-3 appendRowsJs">
                 <?php require_once('get-rows.php'); ?>
             </ul>
         <?php
