@@ -3,7 +3,6 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $theDay = '';
 $count = 1;
 ?>
-<ul class="timeline-transaction">
     <?php
     foreach ($arrListing as $sn => $row) {
         $headTitle = HtmlHelper::getTheDay($row['utxn_date'], $siteLangId);
@@ -42,7 +41,7 @@ $count = 1;
                 echo CommonHelper::displayMoneyFormat($amt, true);
                 ?></p>
                 <p class="desc"><?php echo CommonHelper::displayText(ucfirst($row['utxn_comments'])); ?></p>
-                <time class="datetime" datetime=""><?php echo date('H:i', strtotime($row['utxn_date'])); ?></time>
+                <time class="datetime" datetime=""><?php echo date('d M Y h:i A', strtotime($row['utxn_date'])); ?></time>
             </div>
         </li>
         <?php

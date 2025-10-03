@@ -11,11 +11,11 @@
         if ($totalRecords == 0) {
             $this->includeTemplate('_partial/no-record-found.php');
         } else {
-            ?>
-            <div class="timeline-v4 appendRowsJs">
+        ?>
+            <ul class="timeline-transaction mb-3 appendRowsJs">
                 <?php require_once('get-rows.php'); ?>
-            </div>
-            <?php
+            </ul>
+        <?php
             $lastRecord = current(array_reverse($arrListing));
             $postedData['reference'] = date('Y-m-d', strtotime($lastRecord['utxn_date']));
             $data = [
@@ -28,4 +28,4 @@
         }
         ?>
     </div>
-</div> 
+</div>
