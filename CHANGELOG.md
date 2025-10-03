@@ -452,3 +452,6 @@
     - Bug-096514 - Download icon and cross icons overlapping each other.
     - Bug-096501 - Wallet does not appear as payment gateway.
     - Bug-096521 - Info. content is not visible under "Ready for Pickup" status
+    - Bug-095945 - Issue on the slot selection checkout page.
+    - Bug-096530 - Bulk selection option appears in case of no result found.
+    - Bug-096547 - Default currency sign is missing while crediting or debiting transactions.

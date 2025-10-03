@@ -1015,7 +1015,7 @@ class CollectionsController extends ListingBaseController
         $bannerId = $post['banner_id'];
 
         $collectionDetails = Collections::getAttributesById($collectionId);
-        if (false != $collectionDetails && ($collectionDetails['collection_active'] != applicationConstants::ACTIVE || $collectionDetails['collection_deleted'] == applicationConstants::YES)) {
+        if (false != $collectionDetails && ($collectionDetails['collection_deleted'] == applicationConstants::YES)) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
 

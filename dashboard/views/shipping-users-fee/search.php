@@ -3,6 +3,9 @@
 $tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table-justified'));
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $serialNo = ($page - 1) * $pageSize + 1;
+if (1 > count($arrListing) || !$canEdit) {
+    unset($fields['select_all']);
+}
 foreach ($fields as $key => $val) {
     if ('select_all' == $key) {
         $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll( $(this) )" class="selectAll-js"></label>', true);
