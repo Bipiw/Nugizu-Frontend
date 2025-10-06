@@ -28,6 +28,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 ?>
 
 <script>
+    var activedata = "<?php echo $activeDate; ?>";
     var shopId = "<?php echo $shopId; ?>";
     var code = "<?php echo $code; ?>";
     var prodType = "<?php echo $prodType; ?>";
@@ -55,7 +56,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
 
         if (existingChip.length === 0 && (controllerName === 'Checkout' || controllerName === 'Cart')) {
             const data = 'slotId=' + slotId + '&selectedDate=' + date + '&code=' + selprod_id;
-            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function (rsp) {
+            fcom.ajax(fcom.makeUrl('Checkout', 'setServiceSlot'), data, function(rsp) {
                 if (controllerName === 'Checkout') {
                     loadFinancialSummary();
                     resetCheckoutDiv();
@@ -118,7 +119,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         dateItem.find('.time-wrap').append(timeTag);
     }
 
-    selectTimeSlot = function (ele, sCode) {
+    selectTimeSlot = function(ele, sCode) {
         var slotId = $(ele).attr('id');
         var date = $('.js-datepicker').val();
         var slot_time = $(ele).next().children('.time').html();
@@ -131,7 +132,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         addSlotChip(slotId, date, slot_time, sCode);
     };
 
-    getSlotIdsByDate = function (selectedDate, code) {
+    getSlotIdsByDate = function(selectedDate, code) {
         var slotIds = [];
         var chipDate = '';
         var slotId = '';
@@ -139,7 +140,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         if (controllerName === 'Checkout' || controllerName === 'Cart') {
             divId = divId + '-' + code;
         }
-        $(divId + ' .addprodSlotsJS').each(function () {
+        $(divId + ' .addprodSlotsJS').each(function() {
             chipDate = String($(this).data('date'));
             slotId = $(this).data('slot-id');
 
@@ -151,7 +152,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return slotIds;
     };
 
-    availableDates = function (date) {
+    availableDates = function(date) {
         const formattedDate = $.datepicker.formatDate("yy-mm-dd", date);
         var day = date.getDay().toString();
         const today = new Date();
@@ -172,7 +173,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         return [true];
     };
 
-    displayDateSlots = function () {
+    displayDateSlots = function() {
         $('input[name="timeSlot"]').prop("checked", false);
         var selectedDate = $('.js-datepicker').val();
 
@@ -182,22 +183,39 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             if (slotIds.length > 0) {
                 data += '&slotId=' + slotIds.join(',');
             }
-            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function (rsp) {
+            fcom.ajax(fcom.makeUrl('Products', 'getSlots'), data, function(rsp) {
                 $(".js-time-slots").html(rsp);
             });
         }
     }
+    var initialDate = activedata;
+
+    function getFirstAvailableDate() {
+        var start = new Date();
+        start.setDate(start.getDate());
+        for (var i = 0; i < 365; i++) {
+            var checkDate = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i + 1);
+            if (availableDates(checkDate)[0]) {
+                return $.datepicker.formatDate('yy-mm-dd', checkDate);
+            }
+        }
+        return null;
+    }
+
+    if (!availableDates(new Date(initialDate))[0]) {
+        initialDate = getFirstAvailableDate();
+    }
 
     $('.js-datepicker').datepicker({
-        minDate: '<?php echo $activeDate; ?>',
+        minDate: initialDate,
         dateFormat: 'yy-mm-dd',
         beforeShowDay: availableDates,
-        onSelect: function () {
+        onSelect: function() {
             calendarSelectedDate = $.datepicker.formatDate('<?php echo $displayDateformat; ?>', $(this)
                 .datepicker('getDate'));
             displayDateSlots();
         },
-        onChangeMonthYear: function (year, month, inst) {
+        onChangeMonthYear: function(year, month, inst) {
             var selectedDateStr = $('.js-datepicker').val();
             if (!selectedDateStr) return;
             var selectedDate = new Date(selectedDateStr);
@@ -212,6 +230,10 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
             }
         }
     });
+    if (initialDate) {
+        $('.js-datepicker').datepicker('setDate', initialDate);
+        displayDateSlots();
+    }
     <?php if (!empty($timeSlots)) { ?>
         displayDateSlots();
     <?php } ?>

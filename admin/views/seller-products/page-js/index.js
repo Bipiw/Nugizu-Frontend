@@ -129,7 +129,7 @@
                 if ("undefined" != typeof t.msg) {
                     fcom.displaySuccessMessage(t.msg);
                 }
-                $.ykmodal.close();
+                serviceSlotsForm($(frm).find("input[name=selprod_id]").val());
             }
         );
     };
