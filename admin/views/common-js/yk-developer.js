@@ -318,6 +318,7 @@ $(function () {
                 ? "in"
                 : langLbl.defaultCountryCode;
         inputList.forEach(function (input) {
+            var form = input.closest("form");
             if (true == destroy) {
                 if ('rtl' == langLbl.layoutDirection) {
                     $(input).removeAttr("style");
