@@ -160,7 +160,7 @@ $displayDateformat = FatDate::convertDateFormatFromPhp(
         var slot_time = $(ele).next().children('.time').html();
         var addrHtml = $("input[name='pickup_address']:checked").next('.js-addr').html();
         var html = '<address class="address shop-address">' + addrHtml +
-            '</address><ul class="phone-list"><div class="shop-address-time"><svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day"></use></svg>' +
+            '</address><div class="shop-address-time"><svg class="svg" width="20" height="20"><use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day"></use></svg>' +
             calendarSelectedDate + '</div><div class="shop-address-time"> ' + slot_time + '</div>';
         $(".pickupAddressBtn-" + pickUpBy + "-js").text(langLbl.changePickup);
         $(".js-slot-addr_" + pickUpBy).html(html);
