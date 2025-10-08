@@ -419,6 +419,10 @@ $(function () {
                 });
             }
         });
+        setTimeout(function () {
+            var width = $('.iti--allow-dropdown').width();
+            $('.iti__country-list').css('max-width', width);
+        }, 200);
     };
 
     getCountryIso2CodeFromDialCode = function (dialCode) {
