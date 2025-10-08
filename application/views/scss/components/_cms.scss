@@ -193,14 +193,14 @@
     }
 
     &-img {
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 16/9;
       background-color: $bg-placeholder;
       @include placeholder;
+      border-radius: 10px;
+      overflow: hidden;
 
+      //  aspect-ratio: 16/9;
       @include media-breakpoint-up(md) {
-        flex: 0 1 50%;
+        flex: 0 1 45%;
       }
 
       img {
@@ -512,4 +512,14 @@ span.subheading {
 
 .txt-sm {
   font-size: 0.8rem;
+}
+
+.bg-page-head {
+  background-color: #000;
+  color: #fff;
+  padding: 2.125rem 0;
+
+  .section-head {
+    margin: 0;
+  }
 }

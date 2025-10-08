@@ -1,42 +1,84 @@
+.testimonials {
+  column-count: 4;
+  column-gap: 2rem;
+
+  @include media-breakpoint-down(xl) {
+    column-count: 3;
+  }
+
+  @include media-breakpoint-down(lg) {
+    column-count: 2;
+  }
+
+  @include media-breakpoint-down(sm) {
+    column-count: 1;
+  }
+}
+
 .testimonials-item {
-  display: block;
-  position: relative;
-  height: 100%;
-  border-radius: $common-radius;
+  @include bg-white;
+  border-radius: $radius * 2;
   border: $border;
-  //box-shadow: 0 0px 15px 0 rgba(0, 0, 0, 0.22);
-  background-color: $bg-white;
+  box-shadow: 0 12px 48px 0 rgba(109, 117, 141, 0.2);
+  //  box-shadow: $shadow;
+  width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-block;
+  // position: relative;
+  // height: 100%;
   padding: 1.5rem;
+  margin-bottom: 2rem;
+  margin-top: 0;
+  animation: fadeFromTransparent 1000ms;
 
   .user {
     display: flex;
-
+    justify-content: flex-end;
+    align-items: center;
     gap: 0.5rem;
     transition: all 0.3s ease 0s;
-    margin-bottom: 1rem;
+    margin-top: 1rem;
 
     .user-img {
       background-color: $bg-placeholder;
       @include placeholder;
-      border-radius: $common-radius;
+      border-radius: 50%;
       overflow: hidden;
-      width: 60px;
-      height: 60px;
+      width: 36px;
+      height: 36px;
       max-width: 100%;
     }
 
     .user-name {
-      padding-top: 10px;
-      font-size: 1rem;
+      padding: 0;
+      margin: 0;
+      font-size: 0.8rem;
       font-weight: $font-weight-normal;
     }
   }
 
   .testimonials-content {
+    flex: 1;
+    position: relative;
+
+    &:before {
+      color: currentColor;
+      content: "\201C";
+      display: block;
+      line-height: 1;
+      font-size: 8rem;
+      height: 60px;
+      opacity: 0.2;
+      font-family: sans-serif;
+    }
+
     p {
       font-weight: $font-weight-regular;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       padding: 0;
+      margin: 0;
     }
   }
 }

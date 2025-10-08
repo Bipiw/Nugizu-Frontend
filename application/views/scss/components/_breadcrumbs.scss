@@ -14,7 +14,7 @@
             padding: 0;
             margin: 5px 0;
             margin-#{$end-direction}: 1rem;
-            color: $txt-body;
+            color: currentColor;
             font-size: 0.8125rem;
             display: block;
             font-weight: $font-weight-regular;
@@ -44,7 +44,7 @@
             }
 
             a {
-                color: $txt-gray;
+                color: currentColor;
                 font-size: inherit;
                 display: block;
                 line-height: inherit;

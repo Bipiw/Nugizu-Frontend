@@ -1,4 +1,4 @@
-<div class="bg-brand-light py-4">
+<div class="bg-page-head">
     <div class="container">
         <div class="row">
             <div class="col-md-8">

@@ -4,7 +4,7 @@ $shop_state = (strlen((string) $shopData['shop_city']) > 0) ? ', ' . $shopData['
 $shop_country = (strlen((string) $shop_state) > 0) ? ', ' . $shopData['shop_country_name'] : $shopData['shop_country_name'];
 $shopLocation = $shop_city . $shop_state . $shop_country;
 ?>
-<div class="bg-brand-light py-4">
+<div class="bg-page-head">
     <div class="container">
         <div class="row">
             <div class="col-md-8">

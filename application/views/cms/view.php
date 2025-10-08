@@ -63,7 +63,7 @@
 
         ?>
     <?php } else { ?>
-        <section class="bg-brand-light py-4">
+        <section class="bg-page-head">
             <div class="container">
                 <header class="section-head section-head-center">
                     <div class="section-heading">

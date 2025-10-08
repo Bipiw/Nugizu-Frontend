@@ -1,4 +1,4 @@
-<div class="bg-brand-light py-4">
+<div class="bg-page-head">
     <div class="container">
         <div class="row">
             <div class="col-lg-12 align-center">
@@ -30,9 +30,9 @@
                     <div class="box__body">
                         <div class="wrap--repeated">
                             <?php if (!empty($batch)) { ?>
-                            <div class="col-lg-9 col-md-9 col-sm-12">
-                                <ul class="slides--combo">
-                                    <?php
+                                <div class="col-lg-9 col-md-9 col-sm-12">
+                                    <ul class="slides--combo">
+                                        <?php
                                         $productsTotalPrice = 0;
                                         $batchInStock = true;
                                         foreach ($pg_products as $product) {
@@ -83,9 +83,9 @@
                                             </span>
                                             <?php if ($batchInStock) { ?>
                                                 <?php /* <a href="javascript:void(0)" onclick="cart.addGroup('<?php echo $batch['prodgroup_id']; ?>',true);"
-                                           class="btn
-                                           btn-secondary"><?php echo Labels::getLabel('LBL_Buy_Now', $siteLangId); ?></a>
-                                           */?>
+                                              class="btn
+                                              btn-secondary"><?php echo Labels::getLabel('LBL_Buy_Now', $siteLangId); ?></a>
+                                              */ ?>
                                                 <a href="javascript:void(0)"
                                                     onclick="cart.addGroup('<?php echo $batch['prodgroup_id']; ?>');"
                                                     class="btn btn-brand btn--h-large">
@@ -96,15 +96,15 @@
                                     </div>
                                 </div>
                             </div>
-                            <?php } else {
+                        <?php } else {
                                 echo Labels::getLabel('LBL_No_record_found!', $siteLangId);
                             } ?>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
+
+</div>
 
 </div>
