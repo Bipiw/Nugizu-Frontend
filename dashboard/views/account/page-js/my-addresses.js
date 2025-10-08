@@ -26,6 +26,7 @@ $(document).ready(function () {
 		fcom.ajax(fcom.makeUrl('Account', 'addAddressForm', [id, langId]), '', function (t) {
 			fcom.removeLoader();
 			$.ykmodal(t, false, 'modal-dialog-vertical-md');
+			stylePhoneNumberFld('.phoneJs');
 		});
 	};
 
