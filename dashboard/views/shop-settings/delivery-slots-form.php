@@ -367,7 +367,7 @@ HtmlHelper::configureSwitchForRadio($fld);
     function displayFields(day, ele) {
         if ($(ele).prop("checked") == true) {
             $(".startTimeJs-" + day + ":last").removeAttr('disabled');
-            $(".endTimeJs-" + day + ":last").removeAttr('disabled');
+           // $(".endTimeJs-" + day + ":last").removeAttr('disabled');
             if ($(".endTimeJs-" + day + ":last").val() != "23:00") {
                 $(".addSlotJs" + day + ":last").removeAttr('disabled');
             }

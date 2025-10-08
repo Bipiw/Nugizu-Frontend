@@ -318,6 +318,7 @@ $(function () {
                 ? "in"
                 : langLbl.defaultCountryCode;
         inputList.forEach(function (input) {
+            var form = input.closest("form");
             if (true == destroy) {
                 if ('rtl' == langLbl.layoutDirection) {
                     $(input).removeAttr("style");
@@ -418,6 +419,10 @@ $(function () {
                 });
             }
         });
+        setTimeout(function () {
+            var width = $('.iti--allow-dropdown').width();
+            $('.iti__country-list').css('max-width', width);
+        }, 200);
     };
 
     getCountryIso2CodeFromDialCode = function (dialCode) {

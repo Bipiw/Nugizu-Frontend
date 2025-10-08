@@ -1173,11 +1173,10 @@ function stylePhoneNumberFld(
 				}
 				$(input, form).val(phoneNumber);
 			}
-
+			let paddingVal = 74;
 			var paddingLeftValue = parseInt($(input, form).css('padding-left'));
 			if (paddingLeftValue > 94) {
 				var codeLength = $('.iti__selected-dial-code').text().length;
-				var paddingVal = 74;
 				if (codeLength > 3) {
 					paddingVal = 94;
 				} else if (codeLength > 2) {
@@ -1189,7 +1188,6 @@ function stylePhoneNumberFld(
 			var paddingRightValue = parseInt($(input, form).css('padding-right'));
 			if (paddingRightValue > 94) {
 				var codeLength = $('.iti__selected-dial-code').text().length;
-				var paddingVal = 72;
 				if (codeLength > 3) {
 					paddingVal = 94;
 				} else if (codeLength > 2) {
@@ -1197,7 +1195,6 @@ function stylePhoneNumberFld(
 				}
 				$(input, form).css('padding-right', paddingVal);
 			}
-
 			input.addEventListener("countrychange", function (e) {
 				if (typeof iti.getSelectedCountryData().dialCode !== "undefined") {
 					var dialCode = "+" + iti.getSelectedCountryData().dialCode;
@@ -1237,6 +1234,10 @@ function stylePhoneNumberFld(
 			});
 		}
 	});
+	setTimeout(function () {
+		var width = $('.iti--allow-dropdown').width();
+		$('.iti__country-list').css('max-width', width);
+	}, 200);
 }
 
 function getCountryIso2CodeFromDialCode(dialCode) {

@@ -544,13 +544,13 @@ class DashboardBaseController extends FatController
         $frm->addSelectBox(Labels::getLabel('FRM_STATE', $siteLangId), 'addr_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $siteLangId))->requirement->setRequired(true);
         $frm->addRequiredField(Labels::getLabel('FRM_CITY', $siteLangId), 'addr_city', '', ['class' => 'addrCityJs']);
 
-        $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'addr_zip', '', ['class' => 'addrPostCodeJs']);
-
+        
         $frm->addHiddenField('', 'addr_phone_dcode');
         $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE', $siteLangId), 'addr_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $phnFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $phnFld->requirements()->setCustomErrorMessage(Labels::getLabel('MSG_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
-
+        $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'addr_zip', '', ['class' => 'addrPostCodeJs']);
+        
         $frm->addHiddenField('', 'addr_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'addr_lng', '', ['id' => 'lng']);
         $frm->addHiddenField('', 'addr_id');

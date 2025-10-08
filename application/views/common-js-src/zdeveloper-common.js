@@ -1907,6 +1907,10 @@ function stylePhoneNumberFld(
             });
         }
     });
+    setTimeout(function () {
+        var width = $('.iti--allow-dropdown').width();
+        $('.iti__country-list').css('max-width', width);
+    }, 200);
 }
 
 function getCountryIso2CodeFromDialCode(dialCode) {
@@ -2304,7 +2308,7 @@ $(document).on("click", ".productTypeJS", function (e) {
     $dropdown.find(".dropdown-toggle").dropdown("hide");
 });
 
-getProductSlots = function (code,controller = 'Products') {
+getProductSlots = function (code, controller = 'Products') {
     if (code == 0) {
         return;
     }
