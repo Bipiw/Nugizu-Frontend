@@ -304,6 +304,7 @@
   display: flex;
   gap: 1.5rem;
   flex-direction: column;
+  padding: 2rem 1.5rem;
 
   @include media-breakpoint-up(lg) {
     flex-direction: row;
@@ -329,7 +330,9 @@
         border: $border;
         border-radius: $radius;
 
+        &:hover,
         &.is-active {
+          color: $bg-form ;
           background-color: lighten($bg-form, 54);
           border-color: $bg-form;
         }
