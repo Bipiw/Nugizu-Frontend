@@ -13,7 +13,7 @@ if (isset($frm) && null != $frm) {
     $fld = $frm->getField('location_autocomplete');
     $fld->overrideFldType('search');
     $fld->developerTags['col'] = 7;
-    $fld->setFieldTagAttribute('class', 'form-input');
+    $fld->setFieldTagAttribute('class', 'form-input form-on-map-input');
     $fld->setFieldTagAttribute('id', 'searchmyaddress');
     $fld->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId));
     $fld->htmlAfterField = '<button class="icn-detect" type="button" onclick="loadGeoLocationDelivery(); return false;">
@@ -59,10 +59,10 @@ if (isset($frm) && null != $frm) {
                     </div>
 
                     <script>
-                        bindTagify = function() {
+                        bindTagify = function () {
                             var input = document.querySelectorAll('.tagifyJs');
                             var list = '<?php echo json_encode($shopZipCodes); ?>';
-                            input.forEach(function(element) {
+                            input.forEach(function (element) {
                                 tagify = new Tagify(element, {
                                     enforceWhitelist: true,
                                     whitelist: JSON.parse(list),
@@ -74,18 +74,18 @@ if (isset($frm) && null != $frm) {
                             });
                         };
                         /* Bind Tagify */
-                        bindZipCode = function(e) {
+                        bindZipCode = function (e) {
                             fcom.ajax(fcom.makeUrl('DeliveryStaff', "bindZipCode"), 'zip_code=' + e.detail.data.value,
-                                function(t) {}, {
-                                    fOutMode: 'json'
-                                });
+                                function (t) { }, {
+                                fOutMode: 'json'
+                            });
                         }
 
-                        removeZipCode = function(e) {
+                        removeZipCode = function (e) {
                             fcom.ajax(fcom.makeUrl('DeliveryStaff', 'removeZipCode'), 'zip_code=' + e.detail.data.value,
-                                function(t) {}, {
-                                    fOutMode: 'json'
-                                });
+                                function (t) { }, {
+                                fOutMode: 'json'
+                            });
                         }
 
                         bindTagify();
@@ -93,8 +93,8 @@ if (isset($frm) && null != $frm) {
                 <?php } else { ?>
                     <div class="map-wrap">
                         <div class="address-map map-locator">
-                            <div class="delivery-map" id="map" data-autocomplete="searchmyaddress"
-                                data-sync-form-to-map="0" data-sync-latlng-only="1"
+                            <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0"
+                                data-sync-latlng-only="1"
                                 data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
                             </div>
                             <div class="form-on-map">
@@ -107,7 +107,7 @@ if (isset($frm) && null != $frm) {
                         </div>
                     </div>
                     <script>
-                        $(window).on('load', function() {
+                        $(window).on('load', function () {
                             initMap("<?php echo $userLatLng['user_delivery_lat'] ?? 'null'; ?>",
                                 "<?php echo $userLatLng['user_delivery_lng'] ?? 'null'; ?>");
                         });

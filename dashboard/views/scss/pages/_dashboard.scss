@@ -1552,12 +1552,13 @@ input.sp-input {
 		line-height: $height;
 		width: 100%;
 		padding: 0.5rem 1rem;
-		padding-#{$end-direction}: 4rem;
+		padding-#{$end-direction}: 4rem !important;
 	}
 
 	.icn-detect {
-		background-color: #fff;
+		background-color: transparent;
 		border: none;
+		border-radius: 0;
 		color: $brand-color;
 		position: absolute;
 		top: 7px;
@@ -1750,4 +1751,35 @@ input.sp-input {
 	#{$end-direction}: 12px;
 	top: 6px;
 	border-radius: 50%;
+}
+
+
+.pac-container {
+	font-family: inherit;
+	box-shadow: $shadow1;
+	// z-index: 1060;
+	z-index: $zindex-popover;
+	border: $border !important;
+	border-radius: 4px;
+
+	.pac-item {
+		text-align: start !important;
+		cursor: pointer;
+		padding: 8px 10px;
+		border-top: $border !important;
+	}
+
+	.pac-icon {
+		background-image: url(images/retina/geo-alt.svg) !important;
+		background-size: 14px !important;
+		background-repeat: no-repeat;
+		background-color: transparent;
+		background-position: center;
+	}
+
+	.pac-logo {
+		&:after {
+			content: normal !important;
+		}
+	}
 }

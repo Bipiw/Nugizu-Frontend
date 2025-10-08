@@ -75,6 +75,26 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
     }
   }
 
+  &-neutral {
+    background-color: #f3f4f6;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #e5e7eb;
+    }
+
+    &:active {
+      background-color: #d1d5db;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
   &-white {
     //background-color: #fff;
     @include bg-white;

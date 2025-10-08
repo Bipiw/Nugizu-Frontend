@@ -26,64 +26,6 @@
     }
   }
 
-  .form-on-map {
-    $height: 52px;
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    z-index: 1;
-    top: 1rem;
-    right: 1rem;
-    left: 1rem;
-
-    @include media-breakpoint-up(lg) {
-      // flex-flow: row wrap;
-      top: 4rem;
-    }
-
-    &-group {
-      display: flex;
-      gap: 1rem;
-      flex: 1 1 100%;
-      position: relative;
-    }
-
-    &-field {
-      flex: 1;
-      position: relative;
-      // max-width: 350px;
-    }
-
-    &-input {
-      font-size: 0.85rem;
-      font-weight: $font-weight-bold;
-      border-radius: $radius;
-      border: $border;
-      //background-color: #fff;
-      @include bg-white;
-      box-shadow: $shadow1;
-      height: $height;
-      line-height: $height;
-      width: 100%;
-      padding: 0.5rem 1rem;
-      padding-#{$end-direction}: 4rem;
-    }
-
-    .icn-detect {
-      background-color: #fff;
-      border: none;
-      color: $brand-color;
-      position: absolute;
-      top: 12px;
-      #{$end-direction}: 1rem;
-    }
-
-    .btn-locate {
-      height: $height;
-      line-height: $height;
-    }
-  }
-
   .map-form {
     flex: 1;
     // padding-#{$start-direction}: 2rem;
