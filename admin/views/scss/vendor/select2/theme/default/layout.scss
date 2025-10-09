@@ -3,6 +3,7 @@
     @import "multiple";
 
     &.select2-container--open.select2-container--above {
+
         .select2-selection--single,
         .select2-selection--multiple {
             border-top-left-radius: 0;
@@ -11,6 +12,7 @@
     }
 
     &.select2-container--open.select2-container--below {
+
         .select2-selection--single,
         .select2-selection--multiple {
             border-bottom-left-radius: 0;
@@ -34,38 +36,38 @@
         }
     }
 
-    .select2-results > .select2-results__options {
+    .select2-results>.select2-results__options {
         max-height: 200px;
         overflow-y: auto;
     }
 
     .select2-results__option {
         .select2-results__option {
-            padding-left: 1em;
+            padding-#{$start-direction}: 1em;
 
             .select2-results__group {
-                padding-left: 0;
+                padding-#{$start-direction}: 0;
             }
 
             .select2-results__option {
-                margin-left: -1em;
-                padding-left: 2em;
+                margin-#{$start-direction}: -1em;
+                padding-#{$start-direction}: 2em;
 
                 .select2-results__option {
-                    margin-left: -2em;
-                    padding-left: 3em;
+                    margin-#{$start-direction}: -2em;
+                    padding-#{$start-direction}: 3em;
 
                     .select2-results__option {
-                        margin-left: -3em;
-                        padding-left: 4em;
+                        margin-#{$start-direction}: -3em;
+                        padding-#{$start-direction}: 4em;
 
                         .select2-results__option {
-                            margin-left: -4em;
-                            padding-left: 5em;
+                            margin-#{$start-direction}: -4em;
+                            padding-#{$start-direction}: 5em;
 
                             .select2-results__option {
-                                margin-left: -5em;
-                                padding-left: 6em;
+                                margin-#{$start-direction}: -5em;
+                                padding-#{$start-direction}: 6em;
                             }
                         }
                     }

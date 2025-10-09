@@ -9,7 +9,8 @@
 
 .table {
   font-size: 100%;
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   color: $txt-gray;
   margin-bottom: 0;
   text-align: inherit;
@@ -18,7 +19,8 @@
   thead {
     th {
       //background-color: $bg-gray;
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
       border-bottom: $border !important;
       //border-top: $border !important;
       //text-align: #{$start-direction};
@@ -79,11 +81,11 @@
 
       /* word-break:break-word;*/
       &:first-child {
-        /* padding-left: 0;*/
+        /* padding-#{$start-direction}: 0;*/
       }
 
       &:last-child {
-        /*  padding-right: 0;*/
+        /*  padding-#{$end-direction}: 0;*/
       }
     }
   }
@@ -127,6 +129,7 @@
 
     th {
       //background-color: #fff;
+      @include bg-white;
       @include bg-white;
       position: sticky;
       top: 0;
@@ -216,6 +219,7 @@
       box-shadow: $shadow0;
       margin: 0.5rem 0;
       //background-color: #fff;
+      @include bg-white;
       @include bg-white;
       display: inline-table;
       width: 100%;
@@ -524,7 +528,8 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
     display: flex;
     gap: 5px;
     align-items: center;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border: solid 1px $txt-form ;
     // border: none;
     border-radius: 3px;

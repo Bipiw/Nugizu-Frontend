@@ -70,14 +70,14 @@ $right-space: 3rem;
             border-color: transparent transparent transparent white;
             border-width: 0.3125em 0 0.3125em 0.5em;
             top: -0.3125em;
-            left: 0.0625em;
+            #{$start-direction}: 0.0625em;
         }
 
         &:before {
             border-color: transparent white transparent transparent;
             border-width: 0.3125em 0.5em 0.3125em 0;
             bottom: -0.3125em;
-            right: 0.0625em;
+            #{$end-direction}: 0.0625em;
         }
     }
 
@@ -119,6 +119,7 @@ $right-space: 3rem;
         &-btn {
             font-weight: $font-weight-bold;
             //background-color: #fff;
+            @include bg-white;
             @include bg-white;
             box-shadow: $shadow2;
             border-radius: 30px;
@@ -206,6 +207,7 @@ $right-space: 3rem;
 .demo-bg-wrap {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     border-radius: 10px;
     padding: 1.5rem;
 }
@@ -247,7 +249,7 @@ $right-space: 3rem;
     @include bg-black;
     position: fixed;
     z-index: 999;
-    right: 0;
+    #{$end-direction}: 0;
     top: calc(60% - 44px);
     transform-origin: bottom right;
     transform: rotate(-90deg) translateX(100%);
@@ -265,8 +267,8 @@ $right-space: 3rem;
         display: block;
         bottom: 0px;
         top: auto;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         text-align: center;
         transform: none;
         margin: 0 auto;

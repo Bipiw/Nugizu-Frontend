@@ -58,7 +58,7 @@
 .ct-label.ct-vertical.ct-start {
     align-items: flex-end;
     -webkit-box-pack: flex-end;
-    
+
     justify-content: flex-end;
     text-align: right;
     text-anchor: end
@@ -102,7 +102,7 @@
 .ct-chart-bar.ct-horizontal-bars .ct-label.ct-vertical.ct-start {
     align-items: center;
     -webkit-box-pack: flex-end;
-    
+
     justify-content: flex-end;
     text-align: right;
     text-anchor: end
@@ -348,7 +348,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-second {
@@ -374,7 +374,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-second {
@@ -400,7 +400,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-third {
@@ -426,7 +426,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-third {
@@ -452,7 +452,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-perfect-fourth {
@@ -478,7 +478,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-perfect-fifth {
@@ -504,7 +504,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-sixth {
@@ -530,7 +530,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-golden-section {
@@ -558,7 +558,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-sixth {
@@ -584,7 +584,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-seventh {
@@ -610,7 +610,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-seventh {
@@ -636,7 +636,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-octave {
@@ -662,7 +662,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-tenth {
@@ -688,7 +688,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-eleventh {
@@ -714,7 +714,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-twelfth {
@@ -740,7 +740,7 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-double-octave {
@@ -766,5 +766,5 @@
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }

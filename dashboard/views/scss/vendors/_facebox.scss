@@ -1,7 +1,7 @@
 #facebox {
     position: fixed;
     top: 100px;
-    left: 0;
+    #{$start-direction}: 0;
     z-index: 100;
     /*text-align: left;*/
     -webkit-animation-duration: 1s;
@@ -90,6 +90,7 @@
     padding: 15px;
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     border-radius: $common-radius;
     margin: 0 auto;
     position: relative;
@@ -168,7 +169,7 @@
 #facebox .close:before {
     width: 2px;
     height: 30px;
-    left: 50%;
+    #{$start-direction}: 50%;
     margin: 0 0 0 -1px;
     position: absolute;
     top: 0;
@@ -179,7 +180,7 @@
 #facebox .close:after {
     width: 30px;
     height: 2px;
-    left: 0px;
+    #{$start-direction}: 0px;
     top: 50%;
     margin: -1px 0 0 0;
     position: absolute;
@@ -246,7 +247,7 @@
 #facebox_overlay {
     position: fixed;
     top: 0px;
-    left: 0px;
+    #{$start-direction}: 0px;
     height: 100%;
     width: 100%;
 }
@@ -263,8 +264,8 @@
 
 @media only screen and (max-width: 1200px) {
     #facebox {
-        left: 0 !important;
-        right: 0 !important;
+        #{$start-direction}: 0 !important;
+        #{$end-direction}: 0 !important;
         top: 0 !important;
     }
 

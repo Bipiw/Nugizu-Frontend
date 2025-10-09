@@ -18,11 +18,11 @@
         clear: both;
     }
 
-    > svg {
+    >svg {
         display: block;
         position: absolute;
         top: 0;
-        left: 0;
+        #{$start-direction}: 0;
     }
 }
 
@@ -37,11 +37,15 @@
     justify-content: $ct-text-justify;
 
     // Fallback to text-align for non-flex browsers
-    @if ($ct-text-justify== "flex-start") {
+    @if ($ct-text-justify=="flex-start") {
         text-align: left;
-    } @else if ($ct-text-justify== "flex-end") {
+    }
+
+    @else if ($ct-text-justify=="flex-end") {
         text-align: right;
-    } @else {
+    }
+
+    @else {
         text-align: center;
     }
 }
@@ -102,6 +106,7 @@
 }
 
 @mixin ct-chart-series-color($color) {
+
     .#{$ct-class-point},
     .#{$ct-class-line},
     .#{$ct-class-bar},
@@ -116,8 +121,7 @@
     }
 }
 
-@mixin ct-chart(
-    $ct-container-ratio: $ct-container-ratio,
+@mixin ct-chart($ct-container-ratio: $ct-container-ratio,
     $ct-text-color: $ct-text-color,
     $ct-text-size: $ct-text-size,
     $ct-grid-color: $ct-grid-color,
@@ -129,8 +133,7 @@
     $ct-bar-width: $ct-bar-width,
     $ct-donut-width: $ct-donut-width,
     $ct-series-names: $ct-series-names,
-    $ct-series-colors: $ct-series-colors
-) {
+    $ct-series-colors: $ct-series-colors) {
     .#{$ct-class-label} {
         @include ct-chart-label($ct-text-color, $ct-text-size);
     }

@@ -3,6 +3,7 @@
     border-radius: $common-radius;
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     -webkit-box-shadow: 0 0px 10px 0 rgba(0, 0, 0, 0.2);
     box-shadow: 0 0px 10px 0 rgba(0, 0, 0, 0.2);
     -webkit-transform: scaleY(1);
@@ -30,6 +31,7 @@
 .yk-list li a:hover,
 .yk-list li.yk-active a {
     //background-color: #fff;
+    @include bg-white;
     @include bg-white;
 }
 

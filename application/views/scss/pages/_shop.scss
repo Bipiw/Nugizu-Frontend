@@ -76,6 +76,7 @@
         margin: 0;
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         @include placeholder;
         display: flex;
         align-items: center;
@@ -135,6 +136,7 @@
 
     &-link {
         //background-color: #fff;
+        @include bg-white;
         @include bg-white;
         border: $border;
         border-radius: 2px;

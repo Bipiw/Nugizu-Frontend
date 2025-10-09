@@ -425,6 +425,7 @@ $bg-form-inverse: #fff;
     border: 1px;
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     color: $brand-color;
     font-weight: 600;
     width: auto;
@@ -599,7 +600,7 @@ $bg-form-inverse: #fff;
       border: $border;
       margin: 0;
       margin-#{$end-direction}: -2px;
-      background-color: #ffffff;
+      @include bg-white;
       display: block;
       text-align: center;
     }

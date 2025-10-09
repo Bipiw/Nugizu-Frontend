@@ -83,7 +83,7 @@
             &:after {
                 transition: all 0.5s ease;
                 position: absolute;
-                right: 0rem;
+                #{$end-direction}: 0rem;
                 opacity: 0;
                 content: "→";
             }
@@ -94,7 +94,7 @@
 
                 &:after {
                     transition: all 0.5s ease;
-                    right: -1rem;
+                    #{$end-direction}: -1rem;
                     width: auto;
                     opacity: 1;
                 }

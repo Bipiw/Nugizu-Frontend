@@ -77,8 +77,8 @@
 
 .fa-ul {
     list-style-type: none;
-    margin-left: 2.5em;
-    padding-left: 0
+    margin-#{$start-direction}: 2.5em;
+    padding-#{$start-direction}: 0
 }
 
 .fa-ul>li {
@@ -86,7 +86,7 @@
 }
 
 .fa-li {
-    left: -2em;
+    #{$start-direction}: -2em;
     position: absolute;
     text-align: center;
     width: 2em;
@@ -112,7 +112,7 @@
 .fal.fa-pull-left,
 .far.fa-pull-left,
 .fas.fa-pull-left {
-    margin-right: .3em
+    margin-#{$end-direction}: .3em
 }
 
 .fa.fa-pull-right,
@@ -120,7 +120,7 @@
 .fal.fa-pull-right,
 .far.fa-pull-right,
 .fas.fa-pull-right {
-    margin-left: .3em
+    margin-#{$start-direction}: .3em
 }
 
 .fa-spin {
@@ -138,6 +138,7 @@
         -webkit-transform: rotate(0);
         transform: rotate(0)
     }
+
     to {
         -webkit-transform: rotate(1turn);
         transform: rotate(1turn)
@@ -196,7 +197,7 @@
 
 .fa-stack-1x,
 .fa-stack-2x {
-    left: 0;
+    #{$start-direction}: 0;
     position: absolute;
     text-align: center;
     width: 100%

@@ -220,12 +220,12 @@
     font-size: 0.8rem;
     font-weight: 600;
     position: relative;
-    padding-left: 1.4rem;
+    padding-#{$start-direction}: 1.4rem;
 
     &::after {
       position: absolute;
       content: "";
-      left: 0;
+      #{$start-direction}: 0;
       width: 1rem;
       height: 1rem;
       border: $border;

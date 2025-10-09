@@ -168,6 +168,7 @@
 
 			//background-color: #fff;
 			@include bg-white;
+			@include bg-white;
 			border-radius: 0;
 			position: absolute;
 			top: 0;
@@ -212,6 +213,7 @@
 			position: sticky;
 			bottom: 0;
 			//background-color: #fff;
+			@include bg-white;
 			@include bg-white;
 			padding: 1rem;
 			margin-top: 0;

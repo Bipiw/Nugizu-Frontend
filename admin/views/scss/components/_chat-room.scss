@@ -16,7 +16,8 @@
 		position: sticky;
 		bottom: 0;
 		z-index: 1;
-		background-color: #fff;
+		//background-color: #fff;
+		@include bg-white;
 		border-top: $border;
 		display: flex;
 		flex-flow: row wrap;

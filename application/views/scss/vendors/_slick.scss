@@ -43,11 +43,11 @@
 
 .slick-track {
     position: relative;
-    left: 0;
+    #{$start-direction}: 0;
     top: 0;
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    margin-#{$start-direction}: auto;
+    margin-#{$end-direction}: auto;
 
     &:before,
     &:after {
@@ -217,7 +217,7 @@ $slick-opacity-not-active: 0.25 !default;
         .slick-next-icon {
             color: orange;
             font-size: 28px;
-            margin-left: -2px;
+            margin-#{$start-direction}: -2px;
         }
     }
 
@@ -245,11 +245,11 @@ $slick-opacity-not-active: 0.25 !default;
 
 // Previous button
 .slick-prev {
-    left: -25px;
+    #{$start-direction}: -25px;
 
     [dir="rtl"] & {
-        left: auto;
-        right: -25px;
+        #{$start-direction}: auto;
+        #{$end-direction}: -25px;
     }
 
     .slick-prev-icon {
@@ -265,11 +265,11 @@ $slick-opacity-not-active: 0.25 !default;
 
 // Next button
 .slick-next {
-    right: -25px;
+    #{$end-direction}: -25px;
 
     [dir="rtl"] & {
-        left: -25px;
-        right: auto;
+        #{$start-direction}: -25px;
+        #{$end-direction}: auto;
     }
 
     .slick-next-icon {
@@ -315,7 +315,7 @@ $slick-opacity-not-active: 0.25 !default;
             height: 20px;
             width: 20px;
             margin-top: -4px;
-            margin-left: -4px;
+            margin-#{$start-direction}: -4px;
 
             line-height: 0px;
             font-size: 0px;
@@ -346,7 +346,7 @@ $slick-opacity-not-active: 0.25 !default;
                 &:before {
                     position: absolute;
                     top: 0;
-                    left: 0;
+                    #{$start-direction}: 0;
 
                     content: $slick-dot-character;
                     font-family: $slick-font-family;
@@ -375,7 +375,7 @@ $slick-opacity-not-active: 0.25 !default;
 
                     &:before {
                         margin-top: -3px;
-                        margin-left: -2px;
+                        margin-#{$start-direction}: -2px;
                         font-size: 18px;
                     }
                 }
@@ -406,7 +406,7 @@ $slick-opacity-not-active: 0.25 !default;
 ============================*/
 .slick-autoplay-toggle-button {
     position: absolute;
-    left: 5px;
+    #{$start-direction}: 5px;
     bottom: -32px;
     z-index: 10;
 

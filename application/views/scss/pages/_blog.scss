@@ -19,7 +19,7 @@ $blog-header-height: 58px;
 .blog-overlay {
   position: fixed;
   top: 0;
-  left: 0;
+  #{$start-direction}: 0;
   width: 100%;
   height: 100%;
   z-index: 999;
@@ -39,7 +39,7 @@ $blog-header-height: 58px;
   @include media-breakpoint-down(lg) {
     position: fixed;
     top: 0;
-    left: -19rem;
+    #{$start-direction}: -19rem;
     width: 19rem;
     height: 100%;
     z-index: 999;
@@ -48,12 +48,13 @@ $blog-header-height: 58px;
     visibility: hidden;
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     box-shadow: $shadow1;
     transition: all 0.5s ease;
 
     &.open {
       visibility: visible;
-      left: 0;
+      #{$start-direction}: 0;
       opacity: 1;
     }
 
@@ -140,10 +141,11 @@ $blog-header-height: 58px;
 
 .blog-more {
   position: absolute;
-  left: 0;
-  right: 0;
+  #{$start-direction}: 0;
+  #{$end-direction}: 0;
   top: calc(100% + 2px);
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   border-bottom: $border;
   transition: all 0.1s ease-out;
 
@@ -210,7 +212,7 @@ $blog-header-height: 58px;
     &::before {
       content: "";
       display: block;
-      left: 50%;
+      #{$start-direction}: 50%;
       position: absolute;
       top: 50%;
       border: 0.1rem solid currentColor;
@@ -353,7 +355,7 @@ $blog-header-height: 58px;
       // display: block;
       // position: absolute;
       // top: 0;
-      // left: 0;
+      //#{$start-direction}: 0;
       // width: 100%;
       // height: 100%;
     }
@@ -667,6 +669,7 @@ $blog-header-height: 58px;
     &[type="text"] {
       flex: 1;
       //background-color: #fff;
+      @include bg-white;
       @include bg-white;
       height: 3.5rem;
       width: 100%;

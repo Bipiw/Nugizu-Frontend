@@ -100,7 +100,7 @@ $prefix: "yk-";
         &::after {
             position: absolute;
             display: block;
-            left: 0;
+            #{$start-direction}: 0;
             width: 100%;
             height: 2px;
             min-height: 2px;
@@ -122,15 +122,15 @@ $prefix: "yk-";
         span {
             &:before {
                 transition: all 0.4s ease;
-                left: auto;
-                right: 0px;
+                #{$start-direction}: auto;
+                #{$end-direction}: 0px;
                 width: 50%;
             }
 
             &:after {
                 transition: all 0.4s ease;
-                left: auto;
-                right: 0px;
+                #{$start-direction}: auto;
+                #{$end-direction}: 0px;
                 width: 75%;
             }
         }
@@ -145,15 +145,15 @@ $prefix: "yk-";
             span {
                 &:before {
                     transition: all 0.4s ease;
-                    left: 0px;
-                    right: auto;
+                    #{$start-direction}: 0px;
+                    #{$end-direction}: auto;
                     width: 50%;
                 }
 
                 &:after {
                     transition: all 0.4s ease;
-                    left: 0px;
-                    right: auto;
+                    #{$start-direction}: 0px;
+                    #{$end-direction}: auto;
                     width: 75%;
                 }
             }
@@ -223,7 +223,7 @@ $prefix: "yk-";
 
             .badge {
                 position: absolute;
-                left: 50%;
+                #{$start-direction}: 50%;
                 background-clip: padding-box;
                 margin-#{$start-direction}: -1.5px;
                 top: 0px;
@@ -365,8 +365,8 @@ $prefix: "yk-";
         height: 50px;
         position: absolute;
         top: 0;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         justify-content: flex-end;
         width: 100%;
         border-top: 1px solid transparent;

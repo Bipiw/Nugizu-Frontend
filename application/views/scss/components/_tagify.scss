@@ -1,6 +1,7 @@
 .custom-tagify {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     border: 1px solid $border-color;
     height: auto;
     padding: 0;
@@ -64,7 +65,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-left: 8px;
+            margin-#{$start-direction}: 8px;
             border-radius: 50%;
 
             &:hover {

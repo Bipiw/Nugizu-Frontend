@@ -100,7 +100,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
                 border-right: 2px solid currentColor;
                 border-bottom: 2px solid currentColor;
                 transform: rotate(45deg);
-                left: 50%;
+                #{$start-direction}: 50%;
                 top: 50%;
                 margin: -7px 0 0 -3px;
             }
@@ -324,7 +324,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
         &::after {
             position: absolute;
             content: "";
-            left: 0;
+            #{$start-direction}: 0;
             width: 1rem;
             height: 1rem;
             border: $border;

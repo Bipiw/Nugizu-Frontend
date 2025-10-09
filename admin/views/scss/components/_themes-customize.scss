@@ -220,7 +220,7 @@
     position: relative;
     width: 50%;
     border-radius: 0 $card-radius $card-radius 0;
-    margin-left: -1px;
+    margin-#{$start-direction}: -1px;
 
     .hint {
       display: block;
@@ -256,7 +256,7 @@
       transform: translate3d(0, -50%, 0);
       height: 30px;
       width: 30px;
-      right: 8px;
+      #{$end-direction}: 8px;
       border-radius: 6px;
       cursor: pointer;
     }

@@ -43,6 +43,7 @@
         padding: 0;
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         border-top: solid 1px #f6f6f6;
         z-index: 998;
         transition: all 0.3s ease-in-out 0s;
@@ -120,13 +121,13 @@
   // .navchild
   .navchild {
     .navigation-link {
-      padding-right: 1.2rem;
+      padding-#{$end-direction}: 1.2rem;
 
       &::after {
         content: "";
         position: absolute;
         top: calc(50% - 4px);
-        right: 4px;
+        #{$end-direction}: 4px;
         display: inline-block;
         border-right: 2px solid currentColor;
         border-bottom: 2px solid currentColor;

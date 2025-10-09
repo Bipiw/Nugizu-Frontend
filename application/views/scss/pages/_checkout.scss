@@ -275,7 +275,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 50%;
+    #{$start-direction}: 50%;
     background: #efefef;
     width: 1px;
   }
@@ -304,7 +304,7 @@
   display: flex;
   gap: 1.5rem;
   flex-direction: column;
-  padding: 2rem 1.5rem;
+  padding: 2rem 0;
 
   @include media-breakpoint-up(lg) {
     flex-direction: row;
@@ -332,7 +332,7 @@
 
         &:hover,
         &.is-active {
-          color: $bg-form ;
+          color: $bg-form;
           background-color: lighten($bg-form, 54);
           border-color: $bg-form;
         }
@@ -807,6 +807,7 @@
   &-body {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
   }
 
   .shop-detail {
@@ -828,17 +829,18 @@
 
   //address-selected
   .address-selected {
+    border-radius: $radius;
+    padding: 1.125rem;
     display: flex;
-    gap: 1rem;
+    gap: 1.5rem;
     flex-flow: row wrap;
-    align-items: center;
-    margin-top: 1.5rem;
+    //  align-items: center;
+    margin-top: 1rem;
+    border: solid 1px transparent;
+    @include bg-selected;
   }
 
   .shop-address {
-    @include bg-form;
-    border-radius: $radius;
-    padding: 1rem;
     font-size: 0.85rem;
     flex: 1;
   }
@@ -1002,8 +1004,8 @@
   //@include bg-brand;
   // position: fixed;
   // bottom: 0;
-  // left: 0;
-  // right: 0;
+  //#{$start-direction}: 0;
+  //#{$end-direction}: 0;
   border: none;
   display: flex;
   justify-content: space-between;
@@ -1142,7 +1144,8 @@
   }
 
   .form-textarea {
-    // background-color: #fff;
+    // //background-color: #fff;
+    @include bg-white;
     background-color: lighten($bg-gray-light, 0.500);
     border: none;
     margin-top: 1rem;
@@ -1152,7 +1155,8 @@
 
 //.shippings-head
 .shippings-head {
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   //border-bottom: $border;
   border-bottom: none;
   display: flex;

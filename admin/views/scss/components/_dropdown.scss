@@ -61,13 +61,13 @@
     border-radius: $common-radius;
 
     &-left {
-        right: auto;
-        left: 0;
+        #{$end-direction}: auto;
+        #{$start-direction}: 0;
     }
 
     &-right {
         #{$end-direction}: 0;
-        left: auto;
+        #{$start-direction}: auto;
     }
 
     &.show {
@@ -78,13 +78,13 @@
 @media (min-width: 576px) {
     .dropdown-menu-sm {
         &-left {
-            right: auto;
-            left: 0;
+            #{$end-direction}: auto;
+            #{$start-direction}: 0;
         }
 
         &-right {
             #{$end-direction}: 0;
-            left: auto;
+            #{$start-direction}: auto;
         }
     }
 }
@@ -92,13 +92,13 @@
 @media (min-width: 768px) {
     .dropdown-menu-md {
         &-left {
-            right: auto;
-            left: 0;
+            #{$end-direction}: auto;
+            #{$start-direction}: 0;
         }
 
         &-right {
             #{$end-direction}: 0;
-            left: auto;
+            #{$start-direction}: auto;
         }
     }
 }
@@ -106,13 +106,13 @@
 @media (min-width: 1024px) {
     .dropdown-menu-lg {
         &-left {
-            right: auto;
-            left: 0;
+            #{$end-direction}: auto;
+            #{$start-direction}: 0;
         }
 
         &-right {
             #{$end-direction}: 0;
-            left: auto;
+            #{$start-direction}: auto;
         }
     }
 }
@@ -120,13 +120,13 @@
 @media (min-width: 1399px) {
     .dropdown-menu-xl {
         &-left {
-            right: auto;
-            left: 0;
+            #{$end-direction}: auto;
+            #{$start-direction}: 0;
         }
 
         &-right {
             #{$end-direction}: 0;
-            left: auto;
+            #{$start-direction}: auto;
         }
     }
 }
@@ -158,8 +158,8 @@
 .dropright {
     .dropdown-menu {
         top: 0;
-        right: auto;
-        left: 100%;
+        #{$end-direction}: auto;
+        #{$start-direction}: 100%;
         margin-top: 0;
         margin-#{$start-direction}: 0.125rem;
 
@@ -189,8 +189,8 @@
 .dropleft {
     .dropdown-menu {
         top: 0;
-        right: 100%;
-        left: auto;
+        #{$end-direction}: 100%;
+        #{$start-direction}: auto;
         margin-top: 0;
         margin-#{$end-direction}: 0.125rem;
     }
@@ -224,7 +224,7 @@
 .dropdown-menu[x-placement^="left"],
 .dropdown-menu[x-placement^="right"],
 .dropdown-menu[x-placement^="top"] {
-    right: auto;
+    #{$end-direction}: auto;
     bottom: auto;
 }
 
@@ -428,7 +428,7 @@
 
 .btn.dropdown-toggle.dropdown-toggle-split:after,
 .nav-link.dropdown-toggle.dropdown-toggle-split:after {
-    right: 1px;
+    #{$end-direction}: 1px;
 }
 
 .dropdown.dropdown-inline {

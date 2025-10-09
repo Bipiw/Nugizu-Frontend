@@ -48,6 +48,7 @@
 
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         @include placeholder;
         border-radius: 50%;
         overflow: hidden;
@@ -221,6 +222,7 @@
     &-head {
         padding: $gap;
         //background-color: #fff;
+        @include bg-white;
         @include bg-white;
         display: flex;
         align-items: center;

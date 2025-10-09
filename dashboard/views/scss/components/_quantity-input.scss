@@ -1,5 +1,6 @@
 .quantity {
-  // background-color: #fff;
+  // //background-color: #fff;
+  @include bg-white;
   border: $border;
   height: 38px;
   display: flex;

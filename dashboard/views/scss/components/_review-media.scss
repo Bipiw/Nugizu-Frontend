@@ -83,9 +83,9 @@
 
 .media-arrows {
     position: absolute;
-    left: 15px;
+    #{$start-direction}: 15px;
     top: 40%;
-    right: 15px;
+    #{$end-direction}: 15px;
     transform: translateY(-50%);
     -webkit-transform: translateY(-50%);
     display: flex;
@@ -99,6 +99,7 @@
         display: block;
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         position: relative;
         border: 1px solid currentColor;
         text-indent: -9999px;
@@ -107,7 +108,7 @@
         &:after {
             content: "";
             position: absolute;
-            left: 50%;
+            #{$start-direction}: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
 

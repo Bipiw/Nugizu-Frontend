@@ -21,7 +21,7 @@
     width: 20px;
     height: 20px;
     position: relative;
-    right: -0.3em;
+    #{$end-direction}: -0.3em;
     //top: -0.3em;
     float: right;
     font-size: 20px;
@@ -46,9 +46,9 @@
 }
 
 .rtl .toast-close-button {
-    left: -0.3em;
+    #{$start-direction}: -0.3em;
     float: left;
-    right: 0.3em;
+    #{$end-direction}: 0.3em;
 }
 
 /*Additional properties for button version
@@ -65,46 +65,46 @@ button.toast-close-button {
 
 .toast-top-center {
     top: 0;
-    right: 0;
+    #{$end-direction}: 0;
     width: 100%;
 }
 
 .toast-bottom-center {
     bottom: 0;
-    right: 0;
+    #{$end-direction}: 0;
     width: 100%;
 }
 
 .toast-top-full-width {
     top: 0;
-    right: 0;
+    #{$end-direction}: 0;
     width: 100%;
 }
 
 .toast-bottom-full-width {
     bottom: 0;
-    right: 0;
+    #{$end-direction}: 0;
     width: 100%;
 }
 
 .toast-top-left {
     top: 12px;
-    left: 12px;
+    #{$start-direction}: 12px;
 }
 
 .toast-top-right {
     top: 12px;
-    right: 12px;
+    #{$end-direction}: 12px;
 }
 
 .toast-bottom-right {
-    right: 12px;
+    #{$end-direction}: 12px;
     bottom: 12px;
 }
 
 .toast-bottom-left {
     bottom: 12px;
-    left: 12px;
+    #{$start-direction}: 12px;
 }
 
 #toast-container {
@@ -167,15 +167,15 @@ button.toast-close-button {
 #toast-container.toast-top-center>div,
 #toast-container.toast-bottom-center>div {
     width: 300px;
-    margin-left: auto;
-    margin-right: auto;
+    margin-#{$start-direction}: auto;
+    margin-#{$end-direction}: auto;
 }
 
 #toast-container.toast-top-full-width>div,
 #toast-container.toast-bottom-full-width>div {
     width: 96%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-#{$start-direction}: auto;
+    margin-#{$end-direction}: auto;
 }
 
 .toast {
@@ -211,7 +211,7 @@ button.toast-close-button {
 
 .toast-progress {
     position: absolute;
-    left: 0;
+    #{$start-direction}: 0;
     bottom: 0;
     height: 4px;
     background-color: #000000;
@@ -232,13 +232,13 @@ button.toast-close-button {
     }
 
     #toast-container .toast-close-button {
-        right: -0.2em;
+        #{$end-direction}: -0.2em;
         top: -0.2em;
     }
 
     #toast-container .rtl .toast-close-button {
-        left: -0.2em;
-        right: 0.2em;
+        #{$start-direction}: -0.2em;
+        #{$end-direction}: 0.2em;
     }
 }
 
@@ -253,13 +253,13 @@ button.toast-close-button {
     }
 
     #toast-container .toast-close-button {
-        right: -0.2em;
+        #{$end-direction}: -0.2em;
         top: -0.2em;
     }
 
     #toast-container .rtl .toast-close-button {
-        left: -0.2em;
-        right: 0.2em;
+        #{$start-direction}: -0.2em;
+        #{$end-direction}: 0.2em;
     }
 }
 

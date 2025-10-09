@@ -99,7 +99,7 @@
             content: "";
             display: inline-block;
             height: 86%;
-            left: 0;
+            #{$start-direction}: 0;
             position: absolute;
             top: 50%;
             transform: translateY(-50%);

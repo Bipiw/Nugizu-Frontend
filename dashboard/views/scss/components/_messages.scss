@@ -365,7 +365,7 @@
       height: 9px;
       border-radius: 50%;
       border: 2px solid #fff;
-      left: 34px;
+      #{$start-direction}: 34px;
       bottom: 19px;
     }
 
@@ -374,7 +374,7 @@
       height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      margin-right: 15px;
+      margin-#{$end-direction}: 15px;
 
       &.group {
         display: flex;

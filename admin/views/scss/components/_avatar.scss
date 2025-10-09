@@ -30,7 +30,7 @@ $avatar: "avatar";
         justify-content: center;
         position: absolute;
         top: auto;
-        right: -10px;
+        #{$end-direction}: -10px;
         bottom: -5px;
         width: 24px;
         height: 24px;
@@ -45,7 +45,7 @@ $avatar: "avatar";
     }
 
     &__upload {
-        right: -11px;
+        #{$end-direction}: -11px;
         top: 55px;
     }
 
@@ -196,12 +196,12 @@ $avatar: "avatar";
         }
 
         .#{$avatar}__upload {
-            // right: 0px;
+            //#{$end-direction}: 0px;
             // top: 5px;
         }
 
         .#{$avatar}__cancel {
-            right: 3px;
+            #{$end-direction}: 3px;
             bottom: 10px;
         }
     }

@@ -10,7 +10,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
             i {
                 display: inline-block;
                 position: relative;
-                right: -10px;
+                #{$end-direction}: -10px;
                 line-height: 0;
                 vertical-align: middle;
                 font-size: 10px;

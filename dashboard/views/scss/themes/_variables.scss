@@ -590,3 +590,11 @@ $avatar-ratio: 1/1 !default;
 		opacity: 0;
 	}
 }
+
+@mixin bg-selected {
+	border-radius: $radius;
+	color: $bg-form;
+	background-color: lighten($bg-form, 54);
+	border-color: $bg-form;
+
+}
