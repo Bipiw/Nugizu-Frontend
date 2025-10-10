@@ -6,7 +6,7 @@
 
   @include media-breakpoint-up(lg) {
     width: 60%;
-    left: 50%;
+    #{$start-direction}: 50%;
     transform: translateX(-50%);
   }
 
@@ -66,6 +66,7 @@
 
     .btn-accept {
       //background-color: #fff;
+      @include bg-white;
       @include bg-white;
       color: #000;
       border-radius: 40px;

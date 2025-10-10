@@ -40,12 +40,13 @@ body {
   min-width: 200px;
   position: fixed;
   top: 50px;
-  left: 20px;
+  #{$start-direction}: 20px;
   text-align: center;
   padding: 13px 20px;
   border-radius: 50px;
   text-decoration: none;
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   color: #000;
   font-size: 16px;
   text-shadow: 0 0 #27272d;
@@ -1745,7 +1746,7 @@ mark,
     background-color: #e7f0fd;
     border-radius: 35%;
     top: 90%;
-    left: -94%;
+    #{$start-direction}: -94%;
 
     @keyframes wave {
       from {
@@ -1803,7 +1804,7 @@ mark,
     height: 320px;
     position: absolute;
     top: 0;
-    left: 25%;
+    #{$start-direction}: 25%;
     transform: rotate(112deg);
     background-color: $bg-white;
   }
@@ -2576,7 +2577,8 @@ $clipboard-size: 40px;
     border-radius: 5px;
     width: 140px;
     height: 70px;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     box-shadow: $shadow4;
     border: solid 2px transparent;
     position: relative;
@@ -2744,8 +2746,8 @@ $header-height: 65px;
 
   // position: fixed;
   // top: 0;
-  // right: 0;
-  // left: 100px;
+  //#{$end-direction}: 0;
+  //#{$start-direction}: 100px;
   // z-index: 100;
   box-shadow: 0 10px 30px 0 rgba(82, 63, 105, 0.05);
   // height: 80px;
@@ -3060,7 +3062,7 @@ $header-height: 65px;
     background: $border-color;
     position: absolute;
     top: 50%;
-    left: 0;
+    #{$start-direction}: 0;
   }
 
   span {
@@ -3265,8 +3267,8 @@ $header-height: 65px;
     position: fixed;
     top: 0;
     bottom: 0;
-    left: 0;
-    right: 0;
+    #{$start-direction}: 0;
+    #{$end-direction}: 0;
     z-index: $zindex-offcanvas;
     transition: transform 0.3s ease-out;
     transform: translateX(100% * $transform-direction);
@@ -3470,8 +3472,8 @@ $header-height: 65px;
 
     .dz-progress {
       width: 100% !important;
-      left: 0 !important;
-      right: 0;
+      #{$start-direction}: 0 !important;
+      #{$end-direction}: 0;
       margin: auto !important;
       height: 8px !important;
       margin-top: 8px !important;
@@ -3517,7 +3519,7 @@ $header-height: 65px;
 .offcanvas-backdrop {
   position: fixed;
   top: 0;
-  left: 0;
+  #{$start-direction}: 0;
   z-index: 1040;
   width: 100vw;
   height: 100vh;
@@ -3555,8 +3557,8 @@ $header-height: 65px;
     position: absolute;
     z-index: 1;
     top: 1rem;
-    right: 1rem;
-    left: 1rem;
+    #{$end-direction}: 1rem;
+    #{$start-direction}: 1rem;
     max-width: 500px;
     margin: 0 auto;
 
@@ -3579,7 +3581,8 @@ $header-height: 65px;
     }
 
     &-input {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
       border-radius: $radius;
       border: $border;
       box-shadow: $shadow1;
@@ -3770,7 +3773,8 @@ $header-height: 65px;
 
 //reports
 .bg-form {
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   background-repeat: no-repeat;
   background-size: cover;
   padding: 2rem 3rem;
@@ -3794,13 +3798,13 @@ $header-height: 65px;
     font-size: 0.85rem;
     color: $txt-gray;
     position: relative;
-    padding-left: 10px;
+    padding-#{$start-direction}: 10px;
 
     &::before {
       background-color: currentColor;
       border-radius: 50%;
       position: absolute;
-      left: 0;
+      #{$start-direction}: 0;
       top: 6px;
       content: "";
       width: 4px;

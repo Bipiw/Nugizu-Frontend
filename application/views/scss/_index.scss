@@ -323,6 +323,7 @@
             text-align: center;
             //background-color: #fff;
             @include bg-white;
+            @include bg-white;
             box-shadow: $shadow3;
             border-radius: 20px;
             display: inline-block;
@@ -349,6 +350,7 @@
 
             &.slick-active {
                 //background-color: #fff;
+                @include bg-white;
                 @include bg-white;
                 border-color: var(--brand-color);
             }
@@ -435,8 +437,8 @@
 
             &-foot {
                 position: absolute;
-                left: 0;
-                right: 0;
+                #{$start-direction}: 0;
+                #{$end-direction}: 0;
                 top: 0;
                 bottom: 0;
                 padding: 2rem;
@@ -457,8 +459,8 @@
                     content: "";
                     background: rgba(0, 0, 0, 0.7);
                     position: absolute;
-                    left: 0;
-                    right: 0;
+                    #{$start-direction}: 0;
+                    #{$end-direction}: 0;
                     bottom: 0;
                     top: 0;
                     opacity: 0;

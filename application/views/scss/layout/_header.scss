@@ -350,10 +350,11 @@ $quick-nav-gap: 1.5rem;
 
 .nav-more {
   position: absolute;
-  left: 0;
-  right: 0;
+  #{$start-direction}: 0;
+  #{$end-direction}: 0;
   top: 58px;
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   border-bottom: $border;
   padding: 3rem 2rem;
 

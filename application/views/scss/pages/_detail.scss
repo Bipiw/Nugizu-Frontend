@@ -117,8 +117,8 @@
       border: none;
       color: $secondary-color;
       text-decoration: underline;
-      padding-left: 1rem;
-      margin-left: 1rem;
+      padding-#{$start-direction}: 1rem;
+      margin-#{$start-direction}: 1rem;
       position: relative;
       font-size: 12px;
 
@@ -553,6 +553,7 @@ $sharing-height: 50px;
   .owner_logo {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     border-radius: 50%;
     overflow: hidden;
     width: 70px;
@@ -646,7 +647,8 @@ $sharing-height: 50px;
 }
 
 .reviews-list {
-  background-color: #fff;
+  //background-color: #fff;
+  @include bg-white;
   border-radius: $common-radius;
   border: $border;
 
@@ -977,7 +979,7 @@ $sharing-height: 50px;
     font-size: 1.6rem;
     font-weight: $font-weight-bold;
     position: absolute;
-    left: 50%;
+    #{$start-direction}: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
   }

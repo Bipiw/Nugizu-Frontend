@@ -61,7 +61,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         background: $border-color;
         position: absolute;
         top: 50%;
-        left: 0;
+        #{$start-direction}: 0;
     }
 
     span {
@@ -287,6 +287,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     &-link {
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         color: rgba(0, 0, 0, 0.54);
         font-size: 14px;
         font-weight: $font-weight-bold;
@@ -457,8 +458,8 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     position: absolute;
     z-index: 1;
     top: 1rem;
-    right: 1rem;
-    left: 1rem;
+    #{$end-direction}: 1rem;
+    #{$start-direction}: 1rem;
     max-width: 500px;
     margin: 0 auto;
 
@@ -483,6 +484,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     &-input {
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         border-radius: $radius;
         border: $border;
         box-shadow: $shadow1;
@@ -496,7 +498,8 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 
     .icn-detect {
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         border: none;
         color: $brand-color;
         position: absolute;

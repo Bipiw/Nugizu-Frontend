@@ -23,9 +23,9 @@
         background-color: #ccc;
         bottom: 0;
         cursor: pointer;
-        left: 0;
+        #{$start-direction}: 0;
         position: absolute;
-        right: 0;
+        #{$end-direction}: 0;
         top: 0;
         -webkit-transition: 0.4s;
         transition: 0.4s;
@@ -33,8 +33,9 @@
         &:before {
             //background-color: #fff;
             @include bg-white;
+            @include bg-white;
             bottom: 4px;
-            left: 4px;
+            #{$start-direction}: 4px;
             content: "";
             height: 12px;
             position: absolute;

@@ -12,6 +12,32 @@
   }
 }
 
+
+@mixin theme($theme) {
+  @if $theme ==light {
+    $bg-white: #fff;
+  }
+
+  @else if $theme ==dark {
+    $bg-white: #000;
+  }
+}
+
+:root {
+  @include theme(light);
+}
+
+[data-theme="dark"] {
+  // @include theme(dark);
+
+  @mixin bg-white {
+    background-color: #000;
+    color: #fff;
+  }
+}
+
+
+
 :root {
   // --secondary-color: #0795e6;
   // --secondary-color-inverse: #ffffff;
@@ -244,8 +270,8 @@ $avatar-ratio: 1/1;
 //Push auto
 @mixin push--auto {
   margin: {
-    left: auto;
-    right: auto;
+    #{$start-direction}: auto;
+    #{$end-direction}: auto;
   }
 }
 
@@ -301,8 +327,8 @@ $avatar-ratio: 1/1;
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 0;
-  left: 0;
+  #{$end-direction}: 0;
+  #{$start-direction}: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -377,8 +403,8 @@ $avatar-ratio: 1/1;
     top: 0;
     width: 100%;
     height: 100%;
-    left: 0;
-    right: 0;
+    #{$start-direction}: 0;
+    #{$end-direction}: 0;
     opacity: 0;
     transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
     //transition: all 0.2s ease;
@@ -423,7 +449,7 @@ $avatar-ratio: 1/1;
     pointer-events: none;
     position: absolute;
     top: 0;
-    left: -75%;
+    #{$start-direction}: -75%;
     z-index: 2;
     display: block;
     content: "";
@@ -444,13 +470,13 @@ $avatar-ratio: 1/1;
 
   @-webkit-keyframes shine {
     100% {
-      left: 125%;
+      #{$start-direction}: 125%;
     }
   }
 
   @keyframes shine {
     100% {
-      left: 125%;
+      #{$start-direction}: 125%;
     }
   }
 }
@@ -546,7 +572,7 @@ $avatar-ratio: 1/1;
     content: "";
     opacity: 0;
     top: 0;
-    left: 0;
+    #{$start-direction}: 0;
     z-index: 1;
     background: linear-gradient(to right, #fff0, #ffffff08 1%, #fff9 30%, #ffffffd9 50% 70%, #ffffffd9 71%, #fff0);
     width: 15%;
@@ -560,7 +586,7 @@ $avatar-ratio: 1/1;
 
 @-webkit-keyframes move {
   0% {
-    left: 0;
+    #{$start-direction}: 0;
     opacity: 0;
   }
 
@@ -577,13 +603,13 @@ $avatar-ratio: 1/1;
   }
 
   100% {
-    left: 82%;
+    #{$start-direction}: 82%;
   }
 }
 
 @keyframes move {
   0% {
-    left: 0;
+    #{$start-direction}: 0;
     opacity: 0;
   }
 
@@ -600,7 +626,7 @@ $avatar-ratio: 1/1;
   }
 
   100% {
-    left: 82%;
+    #{$start-direction}: 82%;
   }
 }
 
@@ -617,4 +643,13 @@ $avatar-ratio: 1/1;
   from {
     opacity: 0;
   }
+}
+
+
+@mixin bg-selected {
+  border-radius: $radius;
+  color: $bg-form;
+  background-color: lighten($bg-form, 54);
+  border-color: $bg-form;
+
 }

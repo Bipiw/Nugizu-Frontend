@@ -218,6 +218,7 @@
 		// background-color: $bg-body;
 		//background-color: #fff;
 		@include bg-white;
+		@include bg-white;
 		border-radius: 4px;
 		box-shadow: $shadow1;
 
@@ -233,8 +234,8 @@
 
 		@include media-breakpoint-up(lg) {
 			border-top-#{$end-direction}-radius: 4px;
-			padding-left: $content-space;
-			padding-right: $content-space;
+			padding-#{$start-direction}: $content-space;
+			padding-#{$end-direction}: $content-space;
 			height: 100px;
 		}
 
@@ -509,8 +510,8 @@
 .content-wrapper {
 	&.content-space {
 		flex: 1;
-		padding-left: $content-space;
-		padding-right: $content-space;
+		padding-#{$start-direction}: $content-space;
+		padding-#{$end-direction}: $content-space;
 		padding-top: 2rem;
 
 		//min-height: calc(100vh - 100px);
@@ -595,6 +596,7 @@
 				font-weight: 500;
 				border-radius: 2.5rem;
 				//background-color: #fff;
+				@include bg-white;
 				@include bg-white;
 				border: $border;
 
@@ -780,6 +782,7 @@
 .dashboard-options {
 	//background-color: #fff;
 	@include bg-white;
+	@include bg-white;
 	border-radius: $radius2;
 	overflow: hidden;
 
@@ -946,6 +949,7 @@
 		flex-direction: column;
 		border-radius: $common-radius;
 		//background-color: #fff;
+		@include bg-white;
 		@include bg-white;
 		border: $border;
 
@@ -1543,6 +1547,7 @@ input.sp-input {
 	&-input {
 		//background-color: #fff;
 		@include bg-white;
+		@include bg-white;
 		border-radius: $radius;
 		border: $border;
 		box-shadow: $shadow1;
@@ -1694,7 +1699,9 @@ input.sp-input {
 
 //reports
 .bg-form {
-	background-color: #fff;
+	//background-color: #fff;
+	@include bg-white;
+	@include bg-white;
 	background-repeat: no-repeat;
 	background-size: cover;
 	padding: 2rem 3rem;
@@ -1718,7 +1725,7 @@ input.sp-input {
 		font-size: 0.85rem;
 		color: $txt-gray;
 		position: relative;
-		padding-left: 10px;
+		padding-#{$start-direction}: 10px;
 
 		&::before {
 			background-color: currentColor;
@@ -1737,6 +1744,7 @@ input.sp-input {
 //product-gallery
 .product-gallery {
 	//background-color: #fff;
+	@include bg-white;
 	@include bg-gray;
 	border: $border;
 	border-radius: $radius;

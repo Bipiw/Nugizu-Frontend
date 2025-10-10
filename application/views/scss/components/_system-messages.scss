@@ -165,24 +165,26 @@
 .system_message .closeMsg:before {
   width: 3px;
   height: 15px;
-  left: 50%;
+  #{$start-direction}: 50%;
   margin: 0 0 0 -2px;
   position: absolute;
   top: 2px;
   content: "";
   //background-color: #fff;
   @include bg-white;
+  @include bg-white;
 }
 
 .system_message .closeMsg:after {
   width: 15px;
   height: 3px;
-  left: 2px;
+  #{$start-direction}: 2px;
   top: 50%;
   margin: -2px 0 0 0;
   position: absolute;
   content: "";
   //background-color: #fff;
+  @include bg-white;
   @include bg-white;
 }
 

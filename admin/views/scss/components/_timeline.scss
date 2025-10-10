@@ -24,7 +24,7 @@
             height: 100%;
             top: 0;
             bottom: 0;
-            left: 3px;
+            #{$start-direction}: 3px;
         }
 
         &__item {
@@ -49,7 +49,7 @@
                     height: 50%;
                     top: 0;
                     bottom: 0;
-                    left: 3px;
+                    #{$start-direction}: 3px;
                 }
             }
 
@@ -66,7 +66,7 @@
                     height: 50%;
                     top: 0;
                     bottom: 0;
-                    left: 3px;
+                    #{$start-direction}: 3px;
                     top: auto;
                     bottom: 0;
                 }
@@ -229,7 +229,7 @@
             top: 0;
             margin-top: 0.1rem;
             bottom: 3rem;
-            left: 50%;
+            #{$start-direction}: 50%;
             margin-#{$start-direction}: -2.5px;
             background-color: #e6eaf5;
         }
@@ -239,7 +239,7 @@
             height: 5px;
             border-radius: 4px;
             position: absolute;
-            left: 50%;
+            #{$start-direction}: 50%;
             margin-#{$start-direction}: -10px;
             background-color: #e6eaf5;
         }
@@ -323,12 +323,12 @@
                 position: relative;
 
                 #{$self2}-circle {
-                    right: -10px;
+                    #{$end-direction}: -10px;
                     top: 20px;
                 }
 
                 &-time {
-                    right: 3.8rem;
+                    #{$end-direction}: 3.8rem;
                 }
 
                 &:after {
@@ -337,7 +337,7 @@
                     width: 0;
                     height: 0;
                     top: 15px;
-                    left: 100%;
+                    #{$start-direction}: 100%;
                     margin-#{$start-direction}: -3rem;
                     border-#{$start-direction}: solid 10px #f7f8fc;
                     border-bottom: solid 17px transparent;
@@ -347,17 +347,17 @@
             }
 
             &--right {
-                left: 50%;
+                #{$start-direction}: 50%;
                 padding-#{$start-direction}: 2.86rem;
                 top: -3.5rem;
 
                 #{$self2}-circle {
                     top: 20px;
-                    left: -10px;
+                    #{$start-direction}: -10px;
                 }
 
                 &-time {
-                    left: 3.57rem;
+                    #{$start-direction}: 3.57rem;
                 }
 
                 &:after {
@@ -366,7 +366,7 @@
                     width: 0;
                     height: 0;
                     top: 15px;
-                    right: 100%;
+                    #{$end-direction}: 100%;
                     margin-#{$end-direction}: -3rem;
                     border-#{$end-direction}: solid 10px #f7f8fc;
                     border-bottom: solid 17px transparent;
@@ -411,7 +411,7 @@
             #{$self1}__item {
                 width: 100%;
                 top: 0 !important;
-                left: 0 !important;
+                #{$start-direction}: 0 !important;
                 margin-top: 50px !important;
                 padding-#{$start-direction}: 2.25rem;
                 padding-#{$end-direction}: 0;
@@ -436,13 +436,13 @@
                     position: absolute;
                     display: inline-block;
                     margin-top: -2.14rem;
-                    right: 100%;
-                    left: 3.57rem;
+                    #{$end-direction}: 100%;
+                    #{$start-direction}: 3.57rem;
                     width: fit-content;
                 }
 
                 &-circle {
-                    left: -10px;
+                    #{$start-direction}: -10px;
                     top: 20px;
                 }
             }
@@ -460,7 +460,7 @@
         &:before {
             content: "";
             position: absolute;
-            left: 4.85rem;
+            #{$start-direction}: 4.85rem;
             width: 0.214rem;
             top: 5px;
             bottom: 5px;
@@ -491,7 +491,7 @@
                 background-color: $bg-white;
                 z-index: 1;
                 top: 0.2rem;
-                left: 4.25rem;
+                #{$start-direction}: 4.25rem;
                 position: relative;
                 display: flex;
                 justify-content: center;
@@ -547,7 +547,7 @@
                 width: 0.28rem;
                 border-radius: 0.3rem;
                 height: 70%;
-                left: 5.1rem;
+                #{$start-direction}: 5.1rem;
                 top: 0.46rem;
                 content: "";
             }
@@ -1077,7 +1077,7 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
 
 .timeline-item {
     list-style: none;
-    padding-left: 40px;
+    padding-#{$start-direction}: 40px;
     position: relative;
 
     &:last-child {
@@ -1098,7 +1098,7 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    #{$start-direction}: 0;
     width: 15px;
 
     &:before {
@@ -1110,7 +1110,7 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
         height: 15px;
         position: absolute;
         top: 4px;
-        left: 0;
+        #{$start-direction}: 0;
         width: 15px;
         transition: background 0.3s ease-in-out, border 0.3s ease-in-out;
     }
@@ -1123,7 +1123,7 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
         position: absolute;
         top: 24px;
         bottom: 0;
-        left: 6px;
+        #{$start-direction}: 6px;
     }
 
     .timeline-item:last-child &:after {
@@ -1215,16 +1215,17 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
         }
 
         .timeline-content {
-            padding-left: 30px;
+            padding-#{$start-direction}: 30px;
         }
 
         .timeline-info {
-            padding-right: 30px;
+            padding-#{$end-direction}: 30px;
+
         }
 
         .period .timeline-title {
             position: relative;
-            left: -45px;
+            #{$start-direction}: -45px;
         }
     }
 }
@@ -1251,8 +1252,8 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
 
         .timeline-marker {
             position: absolute;
-            left: 50%;
-            margin-left: -7.5px;
+            #{$start-direction}: 50%;
+            margin-#{$start-direction}: -7.5px;
         }
 
         .timeline-info,
@@ -1263,25 +1264,27 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
         >.timeline-item:nth-child(odd) .timeline-info {
             float: left;
             text-align: right;
-            padding-right: 30px;
+            padding-#{$end-direction}: 30px;
+
         }
 
         >.timeline-item:nth-child(odd) .timeline-content {
             float: right;
             text-align: left;
-            padding-left: 30px;
+            padding-#{$start-direction}: 30px;
         }
 
         >.timeline-item:nth-child(even) .timeline-info {
             float: right;
             text-align: left;
-            padding-left: 30px;
+            padding-#{$start-direction}: 30px;
         }
 
         >.timeline-item:nth-child(even) .timeline-content {
             float: left;
             text-align: right;
-            padding-right: 30px;
+            padding-#{$end-direction}: 30px;
+
         }
 
         >.timeline-item.period .timeline-content {
@@ -1302,7 +1305,7 @@ $brand-color-hover: scale-color($brand-color, $lightness: 32%);
         }
 
         .period .timeline-title {
-            left: auto;
+            #{$start-direction}: auto;
         }
     }
 }

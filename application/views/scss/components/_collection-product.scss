@@ -2,6 +2,7 @@
     &-item {
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         display: flex;
         flex-flow: row wrap;
         justify-content: space-between;
@@ -86,6 +87,7 @@
     .ft-pro {
         position: relative;
         //background-color: #fff;
+        @include bg-white;
         @include bg-white;
 
         .tag--soldout {
@@ -248,9 +250,10 @@
                     width: 100%;
                     //background-color: #fff;
                     @include bg-white;
+                    @include bg-white;
                     position: absolute;
                     bottom: 0;
-                    right: 0;
+                    #{$end-direction}: 0;
                 }
             }
         }
@@ -343,8 +346,8 @@
             align-items: flex-end;
             padding: 1rem;
             position: absolute;
-            left: 0;
-            right: 0;
+            #{$start-direction}: 0;
+            #{$end-direction}: 0;
             bottom: 0;
             // height: 50%;
             z-index: 0;

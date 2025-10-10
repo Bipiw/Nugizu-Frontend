@@ -1,6 +1,6 @@
 .loader-positon {
   position: absolute;
-  left: 50%;
+  #{$start-direction}: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
 }

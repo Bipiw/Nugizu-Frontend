@@ -53,7 +53,7 @@
     color: $txt-gray;
 
     &-txt {
-      padding-right: 10px;
+      padding-#{$end-direction}: 10px;
       color: $txt-gray;
     }
 

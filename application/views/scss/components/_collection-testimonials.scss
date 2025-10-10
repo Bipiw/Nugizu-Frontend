@@ -51,7 +51,8 @@
   &-user {
     background-color: $bg-placeholder;
     @include placeholder;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     object-fit: cover;
     margin: auto;
     border-radius: $kart;
@@ -139,7 +140,7 @@
 
       &:before {
         transform: rotate(136deg * $transform-direction);
-        margin-right: -7px;
+        margin-#{$end-direction}: -7px;
       }
     }
 
@@ -151,7 +152,7 @@
       }
 
       &:before {
-        margin-left: -7px;
+        margin-#{$start-direction}: -7px;
         transform: rotate(-45deg * $transform-direction);
       }
     }
@@ -159,6 +160,7 @@
 
   .slick-center & {
     //background-color: #fff;
+    @include bg-white;
     @include bg-white;
     color: $txt-body;
   }

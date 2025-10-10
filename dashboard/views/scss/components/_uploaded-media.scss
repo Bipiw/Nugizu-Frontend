@@ -8,6 +8,7 @@
     border-radius: 0.25rem;
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     //margin: .875rem 0;
     font-size: 0.8rem;
 
@@ -60,6 +61,7 @@
     .uploaded-file {
         box-shadow: $shadow1;
         //background-color: #fff;
+        @include bg-white;
         @include bg-white;
         display: flex;
         align-items: center;

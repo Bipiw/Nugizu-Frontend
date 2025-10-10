@@ -12,7 +12,8 @@
             // position: sticky;
             // top: 0;
             // z-index: 9999;
-            // background-color: #fff;
+            // //background-color: #fff;
+            @include bg-white;
             white-space: nowrap;
             color: $txt-body;
             font-weight: 600;
@@ -717,7 +718,8 @@
         position: relative;
 
         th {
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
             position: sticky;
             top: 0;
             z-index: 2;
@@ -842,7 +844,8 @@
                 td {
                     padding: 1rem 1.2rem;
                     border: none;
-                    background-color: #fff;
+                    //background-color: #fff;
+                    @include bg-white;
 
                     &:first-child {
                         padding-#{$start-direction}: 1.2rem;

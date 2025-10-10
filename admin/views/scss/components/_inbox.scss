@@ -688,7 +688,7 @@
         .inbox__toolbar {
             .inbox__search {
                 position: absolute;
-                left: 50%;
+                #{$start-direction}: 50%;
                 width: 300px;
                 margin-#{$start-direction}: -150px;
             }
@@ -1298,7 +1298,7 @@
 
                 .ql-editor.ql-blank {
                     &:before {
-                        left: 25px;
+                        #{$start-direction}: 25px;
                         color: #a2a5b9;
                         font-weight: 400;
                         font-style: normal;
@@ -1511,7 +1511,7 @@
 
                     .ql-editor.ql-blank {
                         &:before {
-                            left: 15px;
+                            #{$start-direction}: 15px;
                         }
                     }
                 }
@@ -1571,7 +1571,7 @@
         width: 300px !important;
         -webkit-transition: left 0.3s ease, right 0.3s ease;
         transition: left 0.3s ease, right 0.3s ease;
-        left: -320px;
+        #{$start-direction}: -320px;
 
         &.inbox__aside--on {
             -webkit-transition: left 0.3s ease, right 0.3s ease;
@@ -1591,14 +1591,14 @@
 @media (max-width: 1024px) {
     .inbox__aside--right {
         .inbox__aside {
-            right: -320px;
-            left: auto;
+            #{$end-direction}: -320px;
+            #{$start-direction}: auto;
         }
 
         .inbox__aside.inbox__aside--on {
             transition: left 0.3s ease, right 0.3s ease;
             #{$end-direction}: 0;
-            left: auto;
+            #{$start-direction}: auto;
         }
     }
 
@@ -1617,7 +1617,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        left: -25px;
+        #{$start-direction}: -25px;
     }
 }
 
@@ -1649,22 +1649,22 @@
 
     .inbox__aside--right {
         .inbox__aside-close {
-            left: auto;
-            right: -25px;
+            #{$start-direction}: auto;
+            #{$end-direction}: -25px;
         }
     }
 
     .inbox__aside--on {
         .inbox__aside-close {
             transition: left 0.3s ease, right 0.3s ease;
-            left: 274px;
+            #{$start-direction}: 274px;
         }
     }
 
     .inbox__aside--on.inbox__aside--right {
         .inbox__aside-close {
-            left: auto;
-            right: 274px;
+            #{$start-direction}: auto;
+            #{$end-direction}: 274px;
         }
     }
 

@@ -162,9 +162,11 @@
         position: relative;
         padding: 0 0 10px 0;
         color: inherit;
+
         &:last-child {
             padding-bottom: 0;
         }
+
         a {
             font-weight: normal;
             font-size: 13px;
@@ -231,6 +233,7 @@
         -webkit-transform: translate3d(0, -100%, 0);
         transform: translate3d(0, -100%, 0);
     }
+
     100% {
         opacity: 1;
         -webkit-transform: none;
@@ -244,6 +247,7 @@
         -webkit-transform: translate3d(0, -100%, 0);
         transform: translate3d(0, -100%, 0);
     }
+
     100% {
         opacity: 1;
         -webkit-transform: none;
@@ -350,7 +354,7 @@
 .system_message .closeMsg:before {
     width: 3px;
     height: 15px;
-    left: 50%;
+    #{$start-direction}: 50%;
     margin: 0 0 0 -2px;
     position: absolute;
     top: 2px;
@@ -361,7 +365,7 @@
 .system_message .closeMsg:after {
     width: 15px;
     height: 3px;
-    left: 2px;
+    #{$start-direction}: 2px;
     top: 50%;
     margin: -2px 0 0 0;
     position: absolute;
@@ -393,12 +397,12 @@
     color: inherit;
 }
 
-.alert > p,
-.alert > ul {
+.alert>p,
+.alert>ul {
     margin-bottom: 0;
 }
 
-.alert > p + p {
+.alert>p+p {
     margin-top: 5px;
 }
 
@@ -423,6 +427,7 @@
     0% {
         transform: rotate(0deg);
     }
+
     100% {
         transform: rotate(360deg);
     }
@@ -432,18 +437,21 @@
     0% {
         transform: rotate(0deg);
     }
+
     100% {
         transform: rotate(360deg);
     }
 }
 
 @media (max-width: 767px) {
+
     #mbsmessage,
     .system_message {
         #{$start-direction}: 10px;
         #{$end-direction}: 10px;
         width: auto;
     }
+
     #mbsmessage .content,
     .system_message .content {
         min-width: inherit;

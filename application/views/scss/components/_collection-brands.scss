@@ -22,6 +22,7 @@
     &-logo {
       //background-color: #fff;
       @include bg-white;
+      @include bg-white;
       @include placeholder;
       border: $border;
       border-radius: $kart;
@@ -93,7 +94,8 @@
     }
 
     &-logo {
-      background-color: #fff;
+      //background-color: #fff;
+      @include bg-white;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -105,8 +107,8 @@
 
       img {
         position: absolute;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         object-fit: contain;
         margin: auto;
         // width: 100%;

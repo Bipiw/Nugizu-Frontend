@@ -7,7 +7,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-is-hidden {
-    left: -9999px;
+    #{$start-direction}: -9999px;
     margin: 0;
     position: absolute !important;
     top: -9999px;
@@ -19,7 +19,7 @@ body.compensate-for-scrollbar {
     backface-visibility: hidden;
     font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
     height: 100%;
-    left: 0;
+    #{$start-direction}: 0;
     position: fixed;
     -webkit-tap-highlight-color: transparent;
     top: 0;
@@ -38,9 +38,9 @@ body.compensate-for-scrollbar {
 .fancybox-outer,
 .fancybox-stage {
     bottom: 0;
-    left: 0;
+    #{$start-direction}: 0;
     position: absolute;
-    right: 0;
+    #{$end-direction}: 0;
     top: 0;
 }
 
@@ -88,7 +88,7 @@ body.compensate-for-scrollbar {
     font-size: 13px;
     -webkit-font-smoothing: subpixel-antialiased;
     height: 44px;
-    left: 0;
+    #{$start-direction}: 0;
     line-height: 44px;
     min-width: 44px;
     mix-blend-mode: difference;
@@ -104,7 +104,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-toolbar {
-    right: 0;
+    #{$end-direction}: 0;
     top: 0;
 }
 
@@ -124,7 +124,7 @@ body.compensate-for-scrollbar {
     backface-visibility: hidden;
     display: none;
     height: 100%;
-    left: 0;
+    #{$start-direction}: 0;
     outline: none;
     overflow: auto;
     -webkit-overflow-scrolling: touch;
@@ -144,7 +144,7 @@ body.compensate-for-scrollbar {
     content: "";
     display: inline-block;
     height: 100%;
-    margin-right: -0.25em;
+    margin-#{$end-direction}: -0.25em;
     vertical-align: middle;
     width: 0;
 }
@@ -180,6 +180,7 @@ body.compensate-for-scrollbar {
 .fancybox-content {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     display: inline-block;
     margin: 0 0 6px;
     max-width: 100%;
@@ -199,7 +200,7 @@ body.compensate-for-scrollbar {
     background: transparent;
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    left: 0;
+    #{$start-direction}: 0;
     margin: 0;
     max-width: none;
     overflow: visible;
@@ -245,7 +246,7 @@ body.compensate-for-scrollbar {
     background: transparent;
     border: 0;
     height: 100%;
-    left: 0;
+    #{$start-direction}: 0;
     margin: 0;
     max-height: none;
     max-width: none;
@@ -288,6 +289,7 @@ body.compensate-for-scrollbar {
 .fancybox-slide--iframe .fancybox-content {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     height: calc(100% - 44px);
     margin-bottom: 44px;
 }
@@ -309,6 +311,7 @@ body.compensate-for-scrollbar {
 
 .fancybox-error {
     //background-color: #fff;
+    @include bg-white;
     @include bg-white;
     cursor: default;
     max-width: 400px;
@@ -402,18 +405,18 @@ body.compensate-for-scrollbar {
 
 .fancybox-navigation .fancybox-button:after {
     content: "";
-    left: -25px;
+    #{$start-direction}: -25px;
     padding: 50px;
     position: absolute;
     top: -25px;
 }
 
 .fancybox-navigation .fancybox-button--arrow_left {
-    left: 6px;
+    #{$start-direction}: 6px;
 }
 
 .fancybox-navigation .fancybox-button--arrow_right {
-    right: 6px;
+    #{$end-direction}: 6px;
 }
 
 .fancybox-close-small {
@@ -426,7 +429,7 @@ body.compensate-for-scrollbar {
     margin: 0;
     padding: 6px;
     position: absolute;
-    right: 0;
+    #{$end-direction}: 0;
     top: 0;
     width: 44px;
     z-index: 10;
@@ -453,7 +456,7 @@ body.compensate-for-scrollbar {
 .fancybox-slide--video .fancybox-close-small {
     color: #ccc;
     padding: 5px;
-    right: -12px;
+    #{$end-direction}: -12px;
     top: -44px;
 }
 
@@ -474,10 +477,10 @@ body.compensate-for-scrollbar {
     color: #fff;
     font-size: 14px;
     font-weight: $font-weight-regular;
-    left: 0;
+    #{$start-direction}: 0;
     line-height: 1.5;
     padding: 25px 44px;
-    right: 0;
+    #{$end-direction}: 0;
 }
 
 .fancybox-caption:before {
@@ -487,10 +490,10 @@ body.compensate-for-scrollbar {
     bottom: 0;
     content: "";
     display: block;
-    left: 0;
+    #{$start-direction}: 0;
     pointer-events: none;
     position: absolute;
-    right: 0;
+    #{$end-direction}: 0;
     top: -25px;
     z-index: -1;
 }
@@ -499,9 +502,9 @@ body.compensate-for-scrollbar {
     border-bottom: 1px solid hsla(0, 0%, 100%, 0.3);
     content: "";
     display: block;
-    left: 44px;
+    #{$start-direction}: 44px;
     position: absolute;
-    right: 44px;
+    #{$end-direction}: 44px;
     top: 0;
 }
 
@@ -525,7 +528,7 @@ body.compensate-for-scrollbar {
     border-radius: 100%;
     border-top-color: #fff;
     height: 60px;
-    left: 50%;
+    #{$start-direction}: 50%;
     margin: -30px 0 0 -30px;
     opacity: 0.6;
     padding: 0;
@@ -734,7 +737,7 @@ body.compensate-for-scrollbar {
 
 .fancybox-share__button svg {
     height: 25px;
-    margin-right: 7px;
+    margin-#{$end-direction}: 7px;
     position: relative;
     top: -1px;
     vertical-align: middle;
@@ -761,6 +764,7 @@ body.compensate-for-scrollbar {
 .fancybox-thumbs {
     //background-color: #fff;
     @include bg-white;
+    @include bg-white;
     bottom: 0;
     display: none;
     margin: 0;
@@ -768,7 +772,7 @@ body.compensate-for-scrollbar {
     -ms-overflow-style: -ms-autohiding-scrollbar;
     padding: 2px 2px 4px;
     position: absolute;
-    right: 0;
+    #{$end-direction}: 0;
     -webkit-tap-highlight-color: transparent;
     top: 0;
     width: 212px;
@@ -785,7 +789,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-show-thumbs .fancybox-inner {
-    right: 212px;
+    #{$end-direction}: 212px;
 }
 
 .fancybox-thumbs>ul {
@@ -812,6 +816,7 @@ body.compensate-for-scrollbar {
 
 .fancybox-thumbs-y>ul::-webkit-scrollbar-track {
     //background-color: #fff;
+    @include bg-white;
     @include bg-white;
     border-radius: 10px;
     box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
@@ -853,10 +858,10 @@ body.compensate-for-scrollbar {
     border: 4px solid #4ea7f9;
     bottom: 0;
     content: "";
-    left: 0;
+    #{$start-direction}: 0;
     opacity: 0;
     position: absolute;
-    right: 0;
+    #{$end-direction}: 0;
     top: 0;
     transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     z-index: 99991;
@@ -872,7 +877,7 @@ body.compensate-for-scrollbar {
     }
 
     .fancybox-show-thumbs .fancybox-inner {
-        right: 110px;
+        #{$end-direction}: 110px;
     }
 
     .fancybox-thumbs>ul>li {

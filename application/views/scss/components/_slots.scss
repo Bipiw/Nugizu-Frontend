@@ -145,9 +145,9 @@
             display: flex;
             gap: 1rem;
             align-items: flex-start;
+
             // flex-flow: row wrap;
             //justify-content: space-between;
-
             .key {
                 @include bg-gray;
                 //border-#{$end-direction}: $border;

@@ -73,7 +73,7 @@ $directions-width: 450px;
   &-directions {
     width: $directions-width;
     position: absolute;
-    right: 0;
+    #{$end-direction}: 0;
     top: 0;
     bottom: 0;
     transition: all 0.1s ease;
@@ -111,14 +111,15 @@ $directions-width: 450px;
     &:hover {
       //background-color: #fff;
       @include bg-white;
+      @include bg-white;
     }
   }
 }
 
 .list-track {
   border-left: dashed 2px $brand-color;
-  padding-left: 35px;
-  margin-left: 20px;
+  padding-#{$start-direction}: 35px;
+  margin-#{$start-direction}: 20px;
 
   &-item {
     position: relative;
@@ -128,7 +129,7 @@ $directions-width: 450px;
 
   &-icon {
     position: absolute;
-    left: -54px;
+    #{$start-direction}: -54px;
     @include bg-brand;
     border-radius: 50%;
     width: 36px;

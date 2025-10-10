@@ -10,9 +10,8 @@
 
     .select2-selection__rendered {
         display: block;
-        padding-left: 8px;
-        padding-right: 20px;
-
+        padding-#{$start-direction}: 8px;
+        padding-#{$end-direction}: 20px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -28,8 +27,8 @@
 &[dir="rtl"] {
     .select2-selection--single {
         .select2-selection__rendered {
-            padding-right: 8px;
-            padding-left: 20px;
+            padding-#{$end-direction}: 8px;
+            padding-#{$start-direction}: 20px;
         }
     }
 }

@@ -2,15 +2,18 @@
     display: flex;
     flex-direction: column;
     padding: 3rem 0;
+
     &-head {
         text-align: center;
         color: $txt-body;
         padding-bottom: 2rem;
     }
+
     &-foot {
         padding: 3rem 0;
         text-align: center;
         color: $txt-body;
+
         a {
             text-decoration: underline;
             font-weight: 600;
@@ -18,6 +21,7 @@
             display: inline-block;
         }
     }
+
     p {
         color: $txt-gray;
         margin: 0;
@@ -28,17 +32,21 @@
 .list-started {
     display: flex;
     flex-direction: column;
+
     li {
         display: flex;
         padding: 1.5rem 0;
         border-bottom: dashed 1px $border-color;
+
         &:first-child {
             padding-top: 0;
         }
+
         &:last-child {
             padding-bottom: 0;
             border-bottom: none;
         }
+
         &.completed {
             .target {
                 opacity: 0.5;
@@ -47,25 +55,31 @@
             }
         }
     }
+
     .target {
         display: flex;
         flex: 1;
     }
+
     &_icon {
         min-width: 36px;
+
         .svg {
             width: 36px;
             height: 36px;
         }
     }
+
     &_data {
         flex: 1;
         padding: 0 1rem;
+
         h5 {
             font-size: 1.1rem;
             //color: $txt-body;
         }
     }
+
     &_action {
         img {
             width: 48px;
@@ -84,21 +98,25 @@
         display: grid;
         grid-template-columns: 1fr 2fr;
     }
+
     &-aside {
         color: $txt-gray;
         display: flex;
         flex-direction: column;
         border-#{$end-direction}: $border;
     }
+
     &-body {
         flex: 1 1 0;
         padding: 3.5rem;
         padding-#{$end-direction}: 0;
     }
+
     &-nav {
         display: flex;
         flex-direction: column;
         counter-reset: section;
+
         &-item {
             padding: 0.9rem 0;
             display: flex;
@@ -115,6 +133,7 @@
             border: none;
             background-color: transparent;
         }
+
         &-icn {
             margin-#{$end-direction}: 10px;
             display: block;
@@ -128,12 +147,14 @@
             align-items: center;
             color: $txt-gray;
             font-size: 0.85rem;
+
             &:before {
                 margin: 0 auto;
                 counter-increment: section;
                 content: counter(section);
             }
         }
+
         &-label {
             font-size: 0.9rem;
             color: lighten($txt-body, 50);
@@ -143,6 +164,7 @@
             .onboarding-nav-icn {
                 background-color: $brand-color;
                 border-color: $brand-color;
+
                 &:before {
                     content: "";
                     display: inline-block;
@@ -156,27 +178,31 @@
 
                 &:after {
                     position: absolute;
-                    left: 0;
+                    #{$start-direction}: 0;
                     bottom: 0;
                     height: 3px;
                     width: 100%;
-                    background-color: #fff;
+                    //background-color: #fff;
+                    @include bg-white;
                     // content: "";
                     transform: translateX(10px * $transform-direction) rotate(-45deg);
                     transform-origin: left bottom;
                 }
             }
         }
+
         .process {
             .onboarding-nav-icn {
                 border-color: $brand-color;
                 color: $brand-color;
             }
+
             .onboarding-nav-label {
                 color: $txt-body;
                 font-weight: 600;
             }
         }
+
         .pending {
             .onboarding-nav-label {
                 color: $txt-gray;
@@ -197,6 +223,7 @@
         min-height: 100%;
         margin-bottom: 0;
     }
+
     .rocket {
         margin: 0 auto;
         text-align: center;
@@ -207,6 +234,7 @@
     display: flex;
     margin-top: 2rem;
     margin-bottom: 1rem;
+
     .pagers {
         margin-#{$start-direction}: auto;
     }

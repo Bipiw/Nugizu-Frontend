@@ -63,7 +63,9 @@
 			font-weight: $font-weight-bold;
 			border-radius: $radius;
 			border: $border;
-			background-color: #fff;
+			//background-color: #fff;
+			@include bg-white;
+			@include bg-white;
 			box-shadow: $shadow1;
 			height: $height;
 			line-height: $height;
@@ -170,15 +172,17 @@ $directions-width: 450px;
 		border-bottom-#{$end-direction}-radius: 0 !important;
 
 		&:hover {
-			background-color: #fff;
+			//background-color: #fff;
+			@include bg-white;
+			@include bg-white;
 		}
 	}
 }
 
 .list-track {
 	border-left: dashed 2px $brand-color;
-	padding-left: 35px;
-	margin-left: 20px;
+	padding-#{$start-direction}: 35px;
+	margin-#{$start-direction}: 20px;
 
 	&-item {
 		position: relative;

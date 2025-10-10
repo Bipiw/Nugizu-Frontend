@@ -23,7 +23,7 @@
 
         &.spinner--center {
             &:before {
-                left: 50%;
+                #{$start-direction}: 50%;
                 margin-#{$start-direction}: -8px;
             }
         }
@@ -31,13 +31,13 @@
         &.spinner--left {
             &:before {
                 #{$start-direction}: 0;
-                right: auto;
+                #{$end-direction}: auto;
             }
         }
 
         .spinner--right {
             &:before {
-                left: auto;
+                #{$start-direction}: auto;
                 #{$end-direction}: 0;
             }
         }
@@ -45,7 +45,7 @@
 
     &.spinner--center {
         &:before {
-            left: 50%;
+            #{$start-direction}: 50%;
             margin-#{$start-direction}: -10px;
         }
     }
@@ -53,13 +53,13 @@
     &.spinner--left {
         &:before {
             #{$start-direction}: 0;
-            right: auto;
+            #{$end-direction}: auto;
         }
     }
 
     &.spinner--right {
         &:before {
-            left: auto;
+            #{$start-direction}: auto;
             #{$end-direction}: 0;
         }
     }
@@ -73,7 +73,7 @@
 
         &.spinner--center {
             &:before {
-                left: 50%;
+                #{$start-direction}: 50%;
                 margin-#{$start-direction}: -12px;
             }
         }
@@ -81,13 +81,13 @@
         &.spinner--left {
             &:before {
                 #{$start-direction}: 0;
-                right: auto;
+                #{$end-direction}: auto;
             }
         }
 
         &.spinner--right {
             &:before {
-                left: auto;
+                #{$start-direction}: auto;
                 #{$end-direction}: 0;
             }
         }
@@ -152,15 +152,15 @@
     &.spinner--input {
         &.spinner--right {
             &:before {
-                left: auto;
-                right: 1rem;
+                #{$start-direction}: auto;
+                #{$end-direction}: 1rem;
             }
         }
 
         &.spinner--left {
             &:before {
-                right: auto;
-                left: 1rem;
+                #{$end-direction}: auto;
+                #{$start-direction}: 1rem;
             }
         }
     }
@@ -400,7 +400,7 @@
 @media screen\0 {
     .pulse .pulse__ring {
         top: 2px;
-        left: 2px;
+        #{$start-direction}: 2px;
     }
 }
 

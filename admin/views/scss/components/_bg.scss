@@ -18,13 +18,13 @@ $bg-brand: $brand-color;
     }
 
     &:before {
-        left: 2.125rem;
+        #{$start-direction}: 2.125rem;
         top: 1.188rem;
         background-image: #{linear-gradient(-45deg, lighten($bg-brand, 10), $bg-brand)};
     }
 
     &:after {
-        right: -6.25rem;
+        #{$end-direction}: -6.25rem;
         top: -7.938rem;
         background-image: #{linear-gradient(-45deg, lighten($bg-brand, 10), lighten($bg-brand, 15))};
     }

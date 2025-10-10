@@ -97,7 +97,7 @@
     &:before {
       position: absolute;
       top: 0;
-      left: -75%;
+      #{$start-direction}: -75%;
       z-index: 2;
       display: block;
       content: "";

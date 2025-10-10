@@ -272,7 +272,7 @@ a.link {
     &:after {
         transition: all 0.5s ease;
         position: absolute;
-        right: -0.5rem;
+        #{$end-direction}: -0.5rem;
         opacity: 0;
         content: "→";
     }
@@ -283,7 +283,7 @@ a.link {
 
         &:after {
             transition: all 0.5s ease;
-            right: -1rem;
+            #{$end-direction}: -1rem;
             width: auto;
             opacity: 1;
         }

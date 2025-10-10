@@ -99,7 +99,7 @@
 }
 
 .tagify--loading .tagify__input:empty::after {
-    margin-left: 0;
+    margin-#{$start-direction}: 0;
 }
 
 .tagify+input,
@@ -158,9 +158,9 @@
     content: "";
     position: absolute;
     border-radius: inherit;
-    left: 0;
+    #{$start-direction}: 0;
     top: 0;
-    right: 0;
+    #{$end-direction}: 0;
     bottom: 0;
     z-index: -1;
     pointer-events: none;
@@ -172,9 +172,9 @@
 
 .tagify__tag:hover:not([readonly]) div::before {
     top: -2px;
-    right: -2px;
+    #{$end-direction}: -2px;
     bottom: -2px;
-    left: -2px;
+    #{$start-direction}: -2px;
     box-shadow: 0 0 0 1.1em #d3e2e2 inset;
     box-shadow: 0 0 0 var(--tag-inset-shadow-size) var(--tag-hover) inset;
 }
@@ -185,10 +185,10 @@
 
 .tagify__tag.tagify--hide {
     width: 0 !important;
-    padding-left: 0;
-    padding-right: 0;
-    margin-left: 0;
-    margin-right: 0;
+    padding-#{$start-direction}: 0;
+    padding-#{$end-direction}: 0;
+    margin-#{$start-direction}: 0;
+    margin-#{$end-direction}: 0;
     opacity: 0;
     transform: scale(0);
     transition: 0.3s;
@@ -249,8 +249,8 @@
     color: var(--tag-text-color);
     width: 14px;
     height: 14px;
-    margin-right: 4.66667px;
-    margin-left: -4.66667px;
+    margin-#{$end-direction}: 4.66667px;
+    margin-#{$start-direction}: -4.66667px;
     transition: 0.2s ease-out;
 }
 
@@ -402,7 +402,7 @@
     opacity: 0.5;
     position: absolute;
     top: 50%;
-    right: 0;
+    #{$end-direction}: 0;
     bottom: 0;
     font: 16px monospace;
     line-height: 8px;
@@ -419,7 +419,7 @@
 .tagify--select .tagify__tag {
     position: absolute;
     top: 0;
-    right: 1.8em;
+    #{$end-direction}: 1.8em;
     bottom: 0;
 }
 
@@ -466,6 +466,7 @@
     overflow: hidden;
     overflow-y: auto;
     //background-color: #fff;
+    @include bg-white;
     @include bg-white;
     background: var(--tagify-dd-bg-color);
     border: 1px solid #3595f6;

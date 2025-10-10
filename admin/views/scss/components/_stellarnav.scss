@@ -29,7 +29,7 @@
 
             ul {
                 top: 0;
-                left: 220px;
+                #{$start-direction}: 220px;
             }
 
             li {
@@ -118,8 +118,8 @@
     li.drop-left {
         ul {
             ul {
-                left: auto;
-                right: 220px;
+                #{$start-direction}: auto;
+                #{$end-direction}: 220px;
             }
 
             li {
@@ -623,7 +623,7 @@
                 box-shadow: none;
 
                 ul {
-                    left: auto;
+                    #{$start-direction}: auto;
                     top: auto;
                 }
             }
@@ -644,7 +644,7 @@
         li.drop-left {
             ul {
                 ul {
-                    right: auto;
+                    #{$end-direction}: auto;
                 }
             }
 
@@ -920,7 +920,7 @@
                 li {
                     display: block;
                     position: relative;
-                    left: 4px;
+                    #{$start-direction}: 4px;
 
                     a {
                         padding: 5px 15px;
@@ -948,7 +948,7 @@
                         ul {
                             display: block;
                             position: relative;
-                            left: auto;
+                            #{$start-direction}: auto;
                         }
                     }
 

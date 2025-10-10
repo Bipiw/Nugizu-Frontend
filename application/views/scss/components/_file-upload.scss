@@ -68,6 +68,7 @@
         position: relative;
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
     }
 
     .uploaded-file__thumb {
@@ -91,8 +92,9 @@
         box-shadow: $shadow1;
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
         border-radius: 50%;
-        right: -10px;
+        #{$end-direction}: -10px;
         top: -10px;
     }
 }
@@ -132,10 +134,10 @@
                 video,
                 iframe {
                     position: absolute;
-                    left: 0;
+                    #{$start-direction}: 0;
                     top: 0;
                     bottom: 0;
-                    right: 0;
+                    #{$end-direction}: 0;
                     margin: auto;
                 }
 
@@ -151,10 +153,10 @@
                         content: attr(data-count);
                         position: absolute;
                         z-index: 2;
-                        left: 0;
+                        #{$start-direction}: 0;
                         top: 0;
                         bottom: 0;
-                        right: 0;
+                        #{$end-direction}: 0;
                         background-color: rgba(0, 0, 0, 0.5);
                         color: #fff;
                         display: flex;

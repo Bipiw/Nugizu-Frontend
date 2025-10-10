@@ -210,6 +210,7 @@
   font-weight: bold;
   //background-color: #fff;
   @include bg-white;
+  @include bg-white;
   float: left;
   width: 182px;
   text-align: center;
@@ -232,6 +233,7 @@
   z-index: 101;
   display: none;
   //background-color: #fff;
+  @include bg-white;
   @include bg-white;
   max-height: 160px;
   overflow-y: hidden;

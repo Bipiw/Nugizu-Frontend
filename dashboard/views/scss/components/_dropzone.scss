@@ -133,6 +133,7 @@
       .actions li a {
         //background-color: #fff;
         @include bg-white;
+        @include bg-white;
       }
     }
 
@@ -157,13 +158,13 @@
       }
 
       &:before {
-        left: -44px;
+        #{$start-direction}: -44px;
         top: 21px;
         transform: rotate(-14deg);
       }
 
       &:after {
-        right: -44px;
+        #{$end-direction}: -44px;
         top: 21px;
         transform: rotate(14deg);
       }

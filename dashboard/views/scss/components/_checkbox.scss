@@ -102,7 +102,7 @@ $switch-radius: 20px;
         border-right: 2px solid #fff;
         border-bottom: 2px solid #fff;
         transform: rotate(45deg);
-        left: 50%;
+        #{$start-direction}: 50%;
         top: 50%;
         margin: -7px 0 0 -3px;
       }
