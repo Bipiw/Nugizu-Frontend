@@ -257,3 +257,5 @@ ALTER TABLE `tbl_user_reward_point_breakup` CHANGE `urpbreakup_id` `urpbreakup_i
 ALTER TABLE `tbl_user_reward_point_breakup` CHANGE `urpbreakup_urp_id` `urpbreakup_urp_id` BIGINT NOT NULL;
 ALTER TABLE `tbl_user_reward_points` ADD INDEX(`urp_user_id`);
 ALTER TABLE `tbl_user_reward_point_breakup` ADD INDEX(`urpbreakup_used`);
+
+ALTER TABLE tbl_order_product_specifics CHANGE ops_booked_slots ops_booked_slots LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL;
