@@ -1,7 +1,5 @@
 .collection-shops {
     &-item {
-
-
         @include bg-white;
         display: flex;
         flex-flow: row wrap;
@@ -334,7 +332,7 @@
                 #{$end-direction}: 0;
                 top: 0;
                 bottom: 0;
-                mix-blend-mode: multiply;
+                //  mix-blend-mode: multiply;
                 object-fit: cover;
             }
         }

@@ -4,15 +4,13 @@ $input-line-height: 1.5;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
 $input-border-width: 2px;
-$input-border-color: #f2f4f5;
+$input-border-color: var(--border-color);
 $input-border: none;
 $input-border-radius: 0.25rem;
 $input-bg: transparent;
-$input-color: #474747;
+$input-color: var(--txt-body);
 $input-border-focus: #000;
-$bg-form: #1770ca;
-$txt-form: #1770ca;
-$bg-form-inverse: #fff;
+
 
 @mixin input {
   border: $input-border-style 1px $input-border-color;

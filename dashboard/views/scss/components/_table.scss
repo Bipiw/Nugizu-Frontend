@@ -525,13 +525,11 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
   }
 
   .btn-select {
-    color: $txt-form;
+    @include bg-gray-light;
+    border: $border;
     display: flex;
     gap: 5px;
     align-items: center;
-    //background-color: #fff;
-    @include bg-white;
-    border: solid 1px $txt-form ;
     // border: none;
     border-radius: 3px;
     padding: 0.5rem 1rem;
@@ -543,7 +541,6 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
     &.disabled {
       // background-color: #f1f2f3;
-      background-color: #f8f8f8;
       border-color: transparent;
       color: $txt-gray;
       font-weight: 400;
@@ -552,8 +549,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
       @include transition;
 
       &:hover {
-        background-color: #f1f2f3;
-        color: $txt-gray;
+        color: $txt-body;
         pointer-events: none;
         cursor: not-allowed;
       }
@@ -561,7 +557,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
     &.selected,
     &:hover {
-      color: $txt-form;
+      color: $txt-body;
       border-color: currentColor;
       // @include bg-form;
       //color: $txt-body;

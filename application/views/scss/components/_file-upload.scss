@@ -58,6 +58,7 @@
     }
 
     .uploaded-file {
+        @include bg-white;
         display: flex;
         align-items: center;
         //width: 100px;
@@ -67,7 +68,6 @@
         padding: 5px;
         position: relative;
 
-        @include bg-white;
     }
 
     .uploaded-file__thumb {

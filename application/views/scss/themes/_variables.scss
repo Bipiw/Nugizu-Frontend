@@ -29,7 +29,7 @@
     --bg-gray-dark: #C2C3C4;
 
     // Forms
-    --bg-form: #2b2b2b;
+    --bg-form: #1770ca;
     --bg-form-inverse: #fff;
     --black: rgba(0, 0, 0, 1);
     --white: rgba(255, 255, 255, 1);
@@ -79,8 +79,8 @@
     --bg-gray-dark: #1a1a1a;
 
     // Forms
-    --bg-form: #f2f2f2;
-    --bg-form-inverse: #1a1a1a;
+    --bg-form: #1770ca;
+    --bg-form-inverse: #fff;
     --black: rgba(255, 255, 255, 1);
     --white: rgba(0, 0, 0, 1);
     --bg-placeholder: rgba(255, 255, 255, 0.06);
@@ -178,7 +178,6 @@ $focus-outline: 1px solid #888;
 
 //outline
 $outline: solid 1px var(--border-color);
-
 //backgrounds colors
 $bg-brand: $brand-color;
 //$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
@@ -186,9 +185,9 @@ $bg-brand-light: $bg-brand-light;
 $bg-secondary: $secondary-color;
 $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 
-
 $bg-gray: var(--bg-gray);
 $bg-gray-light: var(--bg-gray-light);
+$bg-gray-dark: var(--bg-gray-dark);
 
 
 $bg-placeholder: var(--bg-placeholder);
@@ -291,8 +290,13 @@ $avatar-ratio: 1/1;
   color: $txt-body;
 }
 
+@mixin bg-gray-light {
+  background-color: $bg-gray-light;
+  color: $txt-body;
+}
+
 @mixin bg-gray-dark {
-  background-color: $bg-gray;
+  background-color: $bg-gray-dark;
   color: $txt-body;
 }
 

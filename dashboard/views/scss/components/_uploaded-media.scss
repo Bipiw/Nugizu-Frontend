@@ -56,18 +56,18 @@
         flex-flow: row wrap;
     }
 
-    &-item {}
+    &-item {
+        margin: 2px 0;
+    }
 
     .uploaded-file {
+        @include bg-white;
         box-shadow: $shadow1;
-        //background-color: #fff;
-        @include bg-white;
-        @include bg-white;
         display: flex;
         align-items: center;
         border: $border;
         border-radius: $common-radius;
-        padding: 5px;
+        padding: 0.85rem;
         position: relative;
         font-size: 0.85rem;
 
@@ -93,8 +93,8 @@
         align-items: center;
         justify-content: center;
         position: absolute;
-        top: 0;
-        #{$end-direction}: 0;
+        top: 0.5rem;
+        #{$end-direction}: 0.5rem;
         width: 1.5rem;
         height: 1.5rem;
         min-width: 1.5rem;

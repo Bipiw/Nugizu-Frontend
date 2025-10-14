@@ -12,8 +12,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     $fld->htmlAfterField = "<span class='form-text text-muted'>" . UrlHelper::generateFullUrl('Products', 'View', array($selProdId), CONF_WEBROOT_FRONTEND) . '</span>';
 }
 ?>
-<div class="content-wrapper content-space mainJs"
-    <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
+<div class="content-wrapper content-space mainJs" <?php echo CommonHelper::getLayoutDirection() != $formLayout ? 'dir="' . $formLayout . '"' : ''; ?>>
     <?php
     $frm->setFormTagAttribute('class', 'form');
     $frm->setFormTagAttribute('id', 'addProductfrm');
@@ -23,7 +22,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
         <div class="content-header-title">
             <h2>
                 <a class="btn btn-back" href="<?php echo UrlHelper::generateUrl('sellerRequests'); ?>">
-                    <svg class="svg" width="24" height="24">
+                    <svg class="svg" width="18" height="18">
                         <use
                             xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                         </use>
@@ -87,7 +86,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                            ?>
+                                ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -199,7 +198,8 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                     </div>
                 <?php } else { ?>
                     <div class="card card-toggle" id="variants-options">
-                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
+                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                            data-bs-target="#stock-block1" aria-expanded="false" aria-controls="stock-block1">
                             <div class="card-head-label">
                                 <h3 class="card-head-title">
                                     <?php echo Labels::getLabel('NAV_VARIANTS_&_OPTIONS', $langId); ?>
@@ -303,7 +303,8 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 </div>
                 <div class="card card-toggle" id="specifications">
                     <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
-                        data-bs-target="#specifications-block" aria-expanded="false" aria-controls="specifications-block">
+                        data-bs-target="#specifications-block" aria-expanded="false"
+                        aria-controls="specifications-block">
                         <div class="card-head-label">
                             <h3 class="card-head-title">
                                 <?php echo Labels::getLabel('NAV_SPECIFICATIONS', $langId); ?>
@@ -354,8 +355,8 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                                 data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
                                                 <?php echo Labels::getLabel('BTN_ADD', $langId); ?>
                                             </button>
-                                            <button type="button" id="btnClearSpecJs" class="btn btn-outline-brand btn-wide"
-                                                onclick="clearProdSpecForm()"
+                                            <button type="button" id="btnClearSpecJs"
+                                                class="btn btn-outline-brand btn-wide" onclick="clearProdSpecForm()"
                                                 data-updateLbl="<?php echo Labels::getLabel('BTN_UPDATE', $langId); ?>"
                                                 data-addLbl="<?php echo Labels::getLabel('BTN_ADD', $langId); ?>">
                                                 <?php echo Labels::getLabel('BTN_CLEAR', $langId); ?>
@@ -392,8 +393,8 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                     </div>
                 <?php } ?>
                 <div class="card card-toggle" id="tax-shipping">
-                    <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse" data-bs-target="#stock-block4"
-                        aria-expanded="true" aria-controls="stock-block4">
+                    <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse"
+                        data-bs-target="#stock-block4" aria-expanded="true" aria-controls="stock-block4">
                         <div class="card-head-label">
                             <h3 class="card-head-title">
                                 <?php echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); ?>
@@ -590,7 +591,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                    ?>
+                        ?>
                         <div class="card">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -638,70 +639,70 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     var fulfilmentTypePickup = '<?php echo Shipping::FULFILMENT_PICKUP; ?>';
     var prodTypeDigital = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
 
-    $(function() {
+    $(function () {
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
         <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
-            '<?php echo $productData['product_prodcat_id']; ?>');
-    <?php } ?>
-    tagifyProducts();
-    productDefaultImages();
-    var langId = getCurrentFrmLangId();
-    select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
-        brand_active: 1,
-        langId: langId
-    });
-    select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
-        langId
-    });
+                '<?php echo $productData['product_prodcat_id']; ?>');
+        <?php } ?>
+        tagifyProducts();
+        productDefaultImages();
+        var langId = getCurrentFrmLangId();
+        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
+            brand_active: 1,
+            langId: langId
+        });
+        select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
+            langId
+        });
 
-    select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
-        .webrootfront), {
-        langId
-    });
+        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+            .webrootfront), {
+            langId
+        });
 
-    $('#addProductfrm .optionsJs').each(function(index) {
-        var selectedOptionData = [];
-        if (index in productOptions) {
-            let optionName = productOptions[index]['option_name'];
-            if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                optionName += '(' + productOptions[index]['option_identifier'] + ')';
+        $('#addProductfrm .optionsJs').each(function (index) {
+            var selectedOptionData = [];
+            if (index in productOptions) {
+                let optionName = productOptions[index]['option_name'];
+                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
+                }
+                selectedOptionData = [{
+                    selected: true,
+                    id: productOptions[index]['option_id'],
+                    text: optionName,
+                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
+                }]
             }
-            selectedOptionData = [{
-                selected: true,
-                id: productOptions[index]['option_id'],
-                text: optionName,
-                option_is_separate_images: productOptions[index]['option_is_separate_images'],
-            }]
-        }
-        select2($(this).attr('id'), fcom.makeUrl('Seller', 'autoCompleteOptions'), optionDataCallback,
-            resetOptionValuesTag,
-            resetOptionValuesTag,
-            '',
-            selectedOptionData
-        );
-        $(this).data("select2").$container.addClass("w-100");
+            select2($(this).attr('id'), fcom.makeUrl('Seller', 'autoCompleteOptions'), optionDataCallback,
+                resetOptionValuesTag,
+                resetOptionValuesTag,
+                '',
+                selectedOptionData
+            );
+            $(this).data("select2").$container.addClass("w-100");
 
+        });
+
+
+        $('#addProductfrm .optionValuesJs').each(function (index) {
+            tagifyOptionValue("#" + $(this).attr('id'));
+        });
+
+
+        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+        <?php } ?>
+        upcType();
+        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
+            fixTableColumnWidth();
+        })
     });
 
-
-    $('#addProductfrm .optionValuesJs').each(function(index) {
-        tagifyOptionValue("#" + $(this).attr('id'));
-    });
-
-
-    <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-    <?php } ?>
-    upcType();
-    document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
-        fixTableColumnWidth();
-    })
-    });
-
-    $(document).ready(function() {
+    $(document).ready(function () {
         if (prodTypeDigital == $('.productTypeJs:checked').val() && 0 == $('.attachmentWithInventoryJs:checked')
             .val()) {
             $('.digitalDownloadSectionJS').removeClass('hidden');
@@ -710,7 +711,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
         }
     });
 
-    $(document).on('change', '.attachmentWithInventoryJs', function() {
+    $(document).on('change', '.attachmentWithInventoryJs', function () {
         if (prodTypeDigital == $('.productTypeJs:checked').val()) {
             if (1 == $(this).val()) {
                 $('.digitalDownloadSectionJS').addClass('hidden');
