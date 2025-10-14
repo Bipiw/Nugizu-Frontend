@@ -78,7 +78,7 @@
                                 <?php
                                         $imgCount = 0;
                                         foreach ($productImagesArr as $afile_id => $image) {
-                                            if ($imgCount > 3) {
+                                            if ($imgCount > 4) {
                                                 break;
                                             }
                                             unset($productImagesArr[$afile_id]);
