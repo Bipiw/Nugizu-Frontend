@@ -24,7 +24,7 @@
             </div>
         </div>
     </section>
-    <section class="section bg-white">
+    <section class="section">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-7 faqSectionJs position-relative ">

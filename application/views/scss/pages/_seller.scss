@@ -187,10 +187,9 @@
 }
 
 .seller-register-form {
+    @include bg-white;
     //margin: 3.125rem 0;
     padding: 2rem;
-    background: rgba(255, 255, 255, 0.95);
-    color: $txt-body;
     width: 100%;
     border-radius: $common-radius;
     position: relative;

@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <main id="main" class="main">
-    <section class="section bg-white">
+    <section class="section">
         <div class="container">
             <div class="typeform-widget" data-url="https://dildeep1.typeform.com/to/NP9oQm"
                 style="width: 100%; height: 500px;"></div>

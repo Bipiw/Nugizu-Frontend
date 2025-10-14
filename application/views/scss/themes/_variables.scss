@@ -276,7 +276,7 @@ $avatar-ratio: 1/1;
 }
 
 @mixin bg-white {
-  background-color: var(--bg-white);
+  background-color: var(--bg-white) !important;
   color: var(--bg-white-text);
 }
 
@@ -489,9 +489,10 @@ $avatar-ratio: 1/1;
 
   &::before {
     content: "";
-    background: var(--bg-blur-black);
+    background: var(--bg-gray-light);
     //border-radius: 3px;
     position: absolute;
+    z-index: -1;
     top: 0;
     width: 100%;
     height: 100%;

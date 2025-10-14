@@ -79,7 +79,7 @@
                 </header>
             </div>
         </section>
-        <section class="section bg-white">
+        <section class="section">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-md-8">
