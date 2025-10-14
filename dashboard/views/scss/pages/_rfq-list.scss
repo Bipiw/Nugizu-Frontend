@@ -395,5 +395,6 @@ $space: 1.5rem;
 	display: flex;
 	gap: 1rem;
 	justify-content: space-between;
-	background-color: $bg-white;
+	// background-color: $bg-white;
+	@include bg-white;
 }

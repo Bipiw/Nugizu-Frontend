@@ -45,7 +45,8 @@
     flex: 1;
     padding: 2rem;
     margin: -1px;
-    background-color: $bg-white;
+    // background-color: $bg-white;
+    @include bg-white;
     outline: $border;
 
     @include media-breakpoint-down(lg) {

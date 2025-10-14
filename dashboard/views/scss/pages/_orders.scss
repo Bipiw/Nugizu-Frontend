@@ -148,7 +148,8 @@
     padding: 10px;
     //box-shadow: $shadow1;
     border-radius: 10px;
-    background-color: $bg-white;
+    // background-color: $bg-white;
+    @include bg-white;
 }
 
 

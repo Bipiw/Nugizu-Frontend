@@ -6,7 +6,8 @@
 //.header-checkout
 .header-checkout {
   min-height: var(--header-height);
-  background-color: $bg-white;
+
+  @include bg-white;
   background-size: cover;
   border-bottom: $border;
   display: flex;
@@ -385,7 +386,8 @@
         .control-label {
           cursor: pointer;
           display: block;
-          background-color: $bg-white;
+
+          @include bg-white;
           border: $border;
           border-radius: $common-radius;
           position: relative;
@@ -522,7 +524,8 @@
         border-radius: $common-radius;
         padding: 1rem;
         border: $border;
-        background-color: $bg-white;
+
+        @include bg-white;
 
         p {
           font-size: 0.8rem;
@@ -639,6 +642,7 @@
     justify-content: space-evenly;
 
     .btn-addresses {
+      color: currentColor;
       border: none;
       height: auto;
       width: 100%;
@@ -805,7 +809,7 @@
 
 
   &-body {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
   }
@@ -1138,15 +1142,16 @@
 
   .btn-dropdown {
     background-color: transparent;
+    color: currentColor;
     border: none;
     font-weight: $font-weight-bold;
     padding-#{$start-direction}: 0;
   }
 
   .form-textarea {
-    // //background-color: #fff;
+    //
     @include bg-white;
-    background-color: lighten($bg-gray-light, 0.500);
+    background-color: $bg-gray-light;
     border: none;
     margin-top: 1rem;
   }
@@ -1155,7 +1160,7 @@
 
 //.shippings-head
 .shippings-head {
-  //background-color: #fff;
+
   @include bg-white;
   //border-bottom: $border;
   border-bottom: none;

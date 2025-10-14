@@ -12,7 +12,8 @@
         font-size: 0.8rem;
 
         .badge {
-            background-color: $bg-white;
+            // background-color: $bg-white;
+            @include bg-white;
             border-radius: 50%;
             width: 10px;
             height: 10px;
@@ -83,7 +84,8 @@
             justify-content: center;
             font-size: 0.8rem;
             text-align: #{$start-direction};
-            background-color: $bg-white;
+            // background-color: $bg-white;
+            @include bg-white;
             color: $txt-gray;
             transition: 0.4s all ease-in-out;
 

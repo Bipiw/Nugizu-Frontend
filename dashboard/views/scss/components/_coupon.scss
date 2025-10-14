@@ -70,7 +70,8 @@
       margin-top: 1rem;
       font-size: 0.85rem;
       color: $txt-gray;
-      background-color: $bg-white;
+      // background-color: $bg-white;
+      @include bg-white;
       border: dashed 1px $border-color;
       padding: 4px 10px;
       border-radius: 100px;

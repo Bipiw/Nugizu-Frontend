@@ -39,7 +39,8 @@
         .social-link {
             @include button;
             width: 100%;
-            color: #fff;
+            color: var(--txt-white);
+            ;
             cursor: pointer;
             display: block;
             padding: 0.5rem 1rem;

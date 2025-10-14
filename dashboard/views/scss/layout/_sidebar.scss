@@ -9,9 +9,10 @@ $sidebar-width: 280px;
   transition: all 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
-  background-color: $bg-body;
+  background-color: var(--bg-sidebar);
+  color: var(--txt-body);
 
-  // background-color: $bg-white;
+  // // background-color: $bg-white;
   // box-shadow: $shadow-theme;
   //border-#{$end-direction}: $border;
   @include media-breakpoint-down(xl) {
@@ -44,7 +45,7 @@ $sidebar-width: 280px;
     //top: 0;
     //z-index: 1;
     //background-color: #fff;
-    @include bg-white;
+
     width: 100%;
 
     .logo-dashboard {
@@ -235,7 +236,7 @@ $sidebar-width: 280px;
 
       &::before {
         z-index: -1;
-        background-color: darken($bg-body, 02);
+        // background-color: darken($bg-body, 02);
         border-radius: 50px;
       }
 

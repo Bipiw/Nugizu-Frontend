@@ -1,7 +1,8 @@
 $space: 1rem;
 
 .request-quote {
-	background-color: $bg-white;
+
+	@include bg-white;
 	font-size: 1rem;
 
 	&-head {

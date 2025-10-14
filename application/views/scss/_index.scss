@@ -106,6 +106,7 @@
 @import "components/dropdown-toggle-custom";
 @import "components/popover";
 @import "components/slots";
+@import "components/theme-switch";
 @import "components/plugin";
 
 
@@ -299,13 +300,15 @@
     }
 
     .slick-prev {
-        background: #ffffff url(../images/arrow-left.png) no-repeat center;
+        @include bg-white;
+        background: url(../images/arrow-left.png) no-repeat center;
         background-size: 36px;
         #{$start-direction}: calc(50% - 38vw);
     }
 
     .slick-next {
-        background: #ffffff url(../images/arrow-right.png) no-repeat center;
+        @include bg-white;
+        background: url(../images/arrow-right.png) no-repeat center;
         background-size: 36px;
         #{$end-direction}: calc(50% - 38vw);
     }
@@ -321,8 +324,6 @@
             #{$end-direction}: 0;
             margin: 0 auto;
             text-align: center;
-            //background-color: #fff;
-            @include bg-white;
             @include bg-white;
             box-shadow: $shadow3;
             border-radius: 20px;
@@ -349,8 +350,8 @@
             }
 
             &.slick-active {
-                //background-color: #fff;
-                @include bg-white;
+
+
                 @include bg-white;
                 border-color: var(--brand-color);
             }
@@ -436,6 +437,7 @@
             }
 
             &-foot {
+                color: var(--txt-white);
                 position: absolute;
                 #{$start-direction}: 0;
                 #{$end-direction}: 0;
@@ -443,7 +445,6 @@
                 bottom: 0;
                 padding: 2rem;
                 transition: all 0.4s ease-in-out 0s;
-                color: #fff;
                 display: flex;
                 justify-content: center;
                 flex-direction: column;

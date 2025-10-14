@@ -83,7 +83,8 @@
             margin-bottom: 2rem;
             display: block;
             border-radius: $common-radius;
-            background-color: $bg-white;
+            // background-color: $bg-white;
+            @include bg-white;
             padding: 1.5rem;
 
             &-item {

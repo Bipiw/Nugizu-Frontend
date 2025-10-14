@@ -8,9 +8,9 @@
 }
 
 .table {
+  background-color: transparent;
   font-size: 100%;
   //background-color: #fff;
-  @include bg-white;
   color: $txt-gray;
   margin-bottom: 0;
   text-align: inherit;
@@ -62,7 +62,7 @@
 
   tr {
     &.selected-row {
-      background: lighten($bg-gray, 01);
+      background: var(--bg-gray-light);
 
       >td {
         //border-color: transparent;
@@ -279,7 +279,7 @@
     tbody {
       tr {
         &:hover {
-          background: lighten($bg-gray, 01);
+          background: var(--bg-gray-light);
         }
       }
     }
@@ -473,7 +473,8 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
       thead {
         th {
-          background-color: $bg-white;
+          // background-color: $bg-white;
+          @include bg-white;
           color: $txt-gray;
           //text-transform: uppercase;
           //letter-spacing: 1px;

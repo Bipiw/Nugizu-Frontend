@@ -178,7 +178,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-content {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     display: inline-block;
@@ -287,7 +287,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-slide--iframe .fancybox-content {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     height: calc(100% - 44px);
@@ -310,7 +310,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-error {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     cursor: default;
@@ -350,7 +350,8 @@ body.compensate-for-scrollbar {
 
 .fancybox-button:focus,
 .fancybox-button:hover {
-    color: #fff;
+    color: var(--txt-white);
+    ;
 }
 
 .fancybox-button.disabled,
@@ -464,7 +465,8 @@ body.compensate-for-scrollbar {
 .fancybox-slide--image .fancybox-close-small:hover svg,
 .fancybox-slide--video .fancybox-close-small:hover svg {
     background: transparent;
-    color: #fff;
+    color: var(--txt-white);
+    ;
 }
 
 .fancybox-is-scaling .fancybox-close-small,
@@ -474,7 +476,8 @@ body.compensate-for-scrollbar {
 
 .fancybox-caption {
     bottom: 0;
-    color: #fff;
+    color: var(--txt-white);
+    ;
     font-size: 14px;
     font-weight: $font-weight-regular;
     #{$start-direction}: 0;
@@ -516,7 +519,8 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-caption a:hover {
-    color: #fff;
+    color: var(--txt-white);
+    ;
     text-decoration: underline;
 }
 
@@ -704,7 +708,8 @@ body.compensate-for-scrollbar {
 
 .fancybox-share__button:link,
 .fancybox-share__button:visited {
-    color: #fff;
+    color: var(--txt-white);
+    ;
 }
 
 .fancybox-share__button:hover {
@@ -762,7 +767,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-thumbs {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     bottom: 0;
@@ -815,7 +820,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-thumbs-y>ul::-webkit-scrollbar-track {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border-radius: 10px;

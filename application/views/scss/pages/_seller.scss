@@ -37,8 +37,7 @@
 
 .short-nav {
     @include media-breakpoint-down(md) {
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         box-shadow: 0px 0px 28px 0px rgba(0, 0, 0, 0.05);
         z-index: 1050;
@@ -60,7 +59,7 @@
         }
 
         &--on & {
-            background: $gray-light;
+            background: $bg-gray-light;
             padding: 0;
             #{$start-direction}: 0;
             visibility: visible;
@@ -110,7 +109,8 @@
 
 .hero-banner {
     padding: 2rem 0;
-    color: #fff;
+    color: var(--txt-white);
+    ;
     background-position: center;
     position: relative;
     background-attachment: fixed;
@@ -246,7 +246,7 @@
         }
 
         p {
-            color: lighten($txt-body, 50%);
+            color: $txt-gray;
         }
     }
 }
@@ -320,8 +320,7 @@
         flex-direction: column;
         border-radius: 20px;
         box-shadow: 0px 0px 12px #00000029;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
 
         h4 {
@@ -399,7 +398,7 @@
 .yk-login--wrapper {
     @include media-breakpoint-down(md) {
         & {
-            //background-color: #fff;
+
             @include bg-white;
             @include bg-white;
             box-shadow: 0px 0px 28px 0px rgba(0, 0, 0, 0.05);

@@ -3,7 +3,7 @@ body {
   padding: 0;
   margin: 0;
   height: 100%;
-  //background-color: #fff;
+
   @include bg-white;
 }
 
@@ -139,7 +139,7 @@ body {
   }
 
   &-qr {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border: solid 2px #000;

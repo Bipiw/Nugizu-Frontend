@@ -7,7 +7,8 @@ $header-height: 122px;
   width: 100%;
   font-weight: $font-weight-regular;
   font-size: 0.875rem;
-  background-color: $bg-white;
+
+  @include bg-white;
   border-bottom: $border;
 
   @include media-breakpoint-up(lg) {
@@ -165,7 +166,8 @@ $header-height: 122px;
       border: none;
       background-color: transparent;
       border-radius: 0;
-      color: #fff;
+      color: var(--txt-white);
+      ;
       font-size: 0.875rem;
       background-image: url("../images/icon__map.svg");
       background-repeat: no-repeat;
@@ -174,27 +176,32 @@ $header-height: 122px;
 
       &::-webkit-input-placeholder {
         /* Chrome/Opera/Safari */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &::-moz-placeholder {
         /* Firefox 19+ */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &:-ms-input-placeholder {
         /* IE 10+ */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &:-moz-placeholder {
         /* Firefox 18- */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &:focus {
         background-color: transparent;
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
     }
 
@@ -291,9 +298,10 @@ $quick-nav-gap: 1.5rem;
   &-link {
     margin: 0;
     padding: 6px 0;
-    background: none;
+    background-color: transparent;
     border: none;
     font-weight: $font-weight-normal;
+    color: currentColor;
     line-height: 1;
     display: flex;
     align-items: center;
@@ -353,7 +361,7 @@ $quick-nav-gap: 1.5rem;
   #{$start-direction}: 0;
   #{$end-direction}: 0;
   top: 58px;
-  //background-color: #fff;
+
   @include bg-white;
   border-bottom: $border;
   padding: 3rem 2rem;

@@ -22,7 +22,7 @@
             content: '';
             height: 7px;
             width: 7px;
-            border: solid 1px darken($border-color, 50%);
+            border: solid 1px $border-color;
             border-width: 1px 1px 0 0;
             transform: rotate(45deg);
 
@@ -42,7 +42,7 @@
         }
 
         a {
-            color: lighten($txt-body, 30);
+            color: $txt-gray;
             font-size: inherit;
             display: block;
             line-height: inherit;

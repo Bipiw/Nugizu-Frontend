@@ -7,7 +7,7 @@ $input-border-width: 2px;
 $input-border-color: #f2f4f5;
 $input-border: none;
 $input-border-radius: 0.25rem;
-$input-bg: #f2f4f5;
+$input-bg: transparent;
 $input-color: #474747;
 $input-border-focus: #000;
 $bg-form: #1770ca;
@@ -92,6 +92,14 @@ $bg-form-inverse: #fff;
   background-size: 10px;
   background-repeat: no-repeat;
   background-position: calc(100% - 12px) center;
+
+  [data-theme="dark"] & {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+  }
+
+  & option {
+    background-color: inherit;
+  }
 
   &:hover {
     cursor: pointer;
@@ -260,6 +268,10 @@ $bg-form-inverse: #fff;
       [dir="rtl"] & {
         // padding-#{$start-direction}: 38px !important;
         background-position: calc(0% - -11px) center;
+      }
+
+      [data-theme="dark"] & {
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI2ZmZiI+DQogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+DQogICAgPHBhdGggZD0iTTIwIDNoLTFWMWgtMnYySDdWMUg1djJINGMtMS4xIDAtMiAuOS0yIDJ2MTZjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY1YzAtMS4xLS45LTItMi0yem0wIDE4SDRWMTBoMTZ2MTF6bTAtMTNINFY1aDE2djN6Ii8+DQo8L3N2Zz4=");
       }
     }
   }
@@ -546,6 +558,7 @@ $bg-form-inverse: #fff;
   }
 
   .advanced-trigger {
+    color: currentColor;
 
     &:hover,
     &:focus {

@@ -28,7 +28,8 @@
     z-index: $zindex-sticky;
     // z-index: 3;
     //z-index: 1;
-    background-color: $bg-white;
+    // background-color: $bg-white;
+    @include bg-white;
     padding: 1.5rem $padding;
   }
 }

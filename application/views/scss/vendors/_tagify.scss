@@ -259,7 +259,8 @@
 }
 
 .tagify__tag__removeBtn:hover {
-    color: #fff;
+    color: var(--txt-white);
+    ;
     background: #c77777;
     background: var(--tag-remove-btn-bg--hover);
 }
@@ -465,7 +466,7 @@
     max-height: 300px;
     overflow: hidden;
     overflow-y: auto;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     background: var(--tagify-dd-bg-color);
@@ -502,7 +503,8 @@
 .tagify__dropdown__item--active {
     background: #3595f6;
     background: var(--tagify-dd-color-primary);
-    color: #fff;
+    color: var(--txt-white);
+    ;
 }
 
 .tagify__dropdown__item:active {

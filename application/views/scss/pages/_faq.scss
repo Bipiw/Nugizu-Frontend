@@ -56,7 +56,8 @@ div.faqanswer {
     background-size: cover;
     background-attachment: fixed;
     position: relative;
-    color: #fff;
+    color: var(--txt-white);
+    ;
 
     &:after {
         position: absolute;
@@ -81,7 +82,8 @@ div.faqanswer {
     }
 
     .section-heading {
-        color: #fff;
+        color: var(--txt-white);
+        ;
     }
 }
 
@@ -89,7 +91,7 @@ div.faqanswer {
     &-input {
         border-radius: 50px !important;
         height: 3rem !important;
-        background-color: #fff !important;
+        @include bg-white;
         box-shadow: $shadow1 !important;
         border-color: transparent !important;
     }

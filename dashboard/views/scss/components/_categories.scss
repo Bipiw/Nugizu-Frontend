@@ -49,7 +49,8 @@
 
         padding: 0;
         margin: 0;
-        background-color: $bg-white;
+        // background-color: $bg-white;
+        @include bg-white;
         font-weight: 300;
         /*border: $border;
         box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2);*/
@@ -62,7 +63,7 @@
 
     .menu>li {
         display: block;
-        border-bottom: solid 1px lighten($border-color, 2);
+        border-bottom: $border-light;
 
         &:last-child {
             border-bottom: 0;

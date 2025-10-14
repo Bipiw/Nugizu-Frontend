@@ -1,5 +1,5 @@
 .custom-tagify {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border: 1px solid $border-color;
@@ -29,7 +29,7 @@
 
         //margin-#{$end-direction}: 5px;
         span {
-            background-color: $gray-light;
+            background-color: $bg-gray-light;
             border: $border;
             padding: 5px;
             border-radius: $radius3;
@@ -42,7 +42,7 @@
 
         &:hover {
             span {
-                border-color: darken($border-color, 10%);
+                border-color: $border-color;
             }
         }
 
@@ -52,7 +52,8 @@
 
                 i {
                     background-color: #dc3545;
-                    color: #fff;
+                    color: var(--txt-white);
+                    ;
                 }
             }
         }
@@ -69,7 +70,8 @@
             border-radius: 50%;
 
             &:hover {
-                color: #fff;
+                color: var(--txt-white);
+
                 background-color: $txt-body;
             }
         }

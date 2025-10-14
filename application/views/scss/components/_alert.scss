@@ -56,16 +56,19 @@ $alert: "alert";
     &-brand {
         background: #366cf3;
         border: 1px solid #366cf3;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
 
             hr {
                 border-top-color: #fff;
@@ -75,7 +78,8 @@ $alert: "alert";
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -124,8 +128,7 @@ $alert: "alert";
     }
 
     &-light {
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         border: 1px solid #fff;
         color: #282a3c;
@@ -154,21 +157,25 @@ $alert: "alert";
 
     &-outline-light {
         border: 1px solid #fff;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
         }
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -176,21 +183,25 @@ $alert: "alert";
     &-solid-light {
         background: rgba(255, 255, 255, 0.1);
         border-color: transparent;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
         }
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -198,16 +209,19 @@ $alert: "alert";
     &-dark {
         background: #282a3c;
         border: 1px solid #282a3c;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
 
             hr {
                 border-top-color: #fff;
@@ -217,7 +231,8 @@ $alert: "alert";
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -268,16 +283,19 @@ $alert: "alert";
     &-primary {
         background: #5867dd;
         border: 1px solid #5867dd;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
 
             hr {
                 border-top-color: #fff;
@@ -287,7 +305,8 @@ $alert: "alert";
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -338,16 +357,19 @@ $alert: "alert";
     &-success {
         background: #1dc9b7;
         border: 1px solid #1dc9b7;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
 
             hr {
                 border-top-color: #fff;
@@ -357,7 +379,8 @@ $alert: "alert";
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -408,16 +431,19 @@ $alert: "alert";
     &-info {
         background: #5578eb;
         border: 1px solid #5578eb;
-        color: #fff;
+        color: var(--txt-white);
+        ;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
 
             hr {
                 border-top-color: #fff;
@@ -427,7 +453,8 @@ $alert: "alert";
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }
@@ -546,18 +573,21 @@ $alert: "alert";
     }
 
     &-danger {
-        color: #fff;
+        color: var(--txt-white);
+        ;
         background: $danger-color;
         border: 1px solid $danger-color;
 
         &-icon {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
 
         &-text {
-            color: #fff;
+            color: var(--txt-white);
+            ;
 
             hr {
                 border-top-color: #fff;
@@ -567,7 +597,8 @@ $alert: "alert";
 
         &-close {
             i {
-                color: #fff;
+                color: var(--txt-white);
+
             }
         }
     }

@@ -1,10 +1,12 @@
 .list-cart {
     font-size: 0.8rem;
-    //background-color: $bg-white;
+    //
+    @include bg-white;
 
     //.list-cart-item
     &-item {
-        background-color: $bg-white;
+
+        @include bg-white;
         border-radius: 0;
         display: flex;
         flex-direction: column;

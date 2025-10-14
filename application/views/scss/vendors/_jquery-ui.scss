@@ -1082,7 +1082,7 @@ body .ui-tooltip {
 
 .ui-widget-content {
   border: 1px solid #dddddd;
-  background: #ffffff;
+  @include bg-white;
   color: #333333;
 }
 
@@ -1173,19 +1173,20 @@ a.ui-button:active,
   border: 1px solid #003eff;
   background: #007fff;
   font-weight: normal;
-  color: #ffffff;
+  color: var(--txt-white);
+
 }
 
 .ui-icon-background,
 .ui-state-active .ui-icon-background {
   border: #003eff;
-  background-color: #ffffff;
+  @include bg-white;
 }
 
 .ui-state-active a,
 .ui-state-active a:link,
 .ui-state-active a:visited {
-  color: #ffffff;
+  color: var(--txt-white);
   text-decoration: none;
 }
 
@@ -2117,7 +2118,8 @@ a.ui-button:active,
 
 .ui-datepicker td.ui-datepicker-current-day {
   background: #333;
-  color: #fff;
+  color: var(--txt-white);
+  ;
   @include bg-form;
 }
 
@@ -2146,8 +2148,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today .ui-state-active {
-  /*//background-color: #fff;
-@include bg-white;*/
+  /*@include bg-white;*/
 }
 
 .ui-datepicker td.ui-datepicker-today .ui-state-active:before {

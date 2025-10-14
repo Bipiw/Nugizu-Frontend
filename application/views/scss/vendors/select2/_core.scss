@@ -25,7 +25,7 @@
     opacity: 0;
     z-index: 99;
     // styles required for IE to work
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     filter: alpha(opacity=0);

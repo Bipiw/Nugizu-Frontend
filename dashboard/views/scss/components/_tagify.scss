@@ -42,7 +42,7 @@
 
         &:hover {
             span {
-                border-color: darken($border-color, 10%);
+                border-color: $border-color;
             }
         }
 

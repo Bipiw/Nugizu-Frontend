@@ -20,7 +20,7 @@
     // max-width: 350px;
     //min-width: 180px;
     &-logo {
-      //background-color: #fff;
+
       @include bg-white;
       @include bg-white;
       @include placeholder;
@@ -94,7 +94,7 @@
     }
 
     &-logo {
-      //background-color: #fff;
+
       @include bg-white;
       overflow: hidden;
       display: flex;
@@ -130,7 +130,7 @@
       display: flex;
       //align-items: center;
       justify-content: center;
-      background-color: $bg-light;
+
       @include placeholder;
 
       img {

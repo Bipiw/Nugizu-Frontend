@@ -566,7 +566,6 @@ function loadGeoLocation() {
 }
 
 function loadGeoLocationDelivery() {
-
     if (typeof navigator.geolocation == "undefined") {
         fcom.displayErrorMessage(langLbl.geoLocationNotSupported);
         return false;
@@ -1442,7 +1441,8 @@ getProductSlots = function (code) {
     }
     fcom.displayProcessing();
     fcom.ajax(
-        fcom.makeUrl("Account", "getProductOrderSlots", [code]), '',
+        fcom.makeUrl("Account", "getProductOrderSlots", [code]),
+        "",
         function (rsp) {
             $.ykmsg.close();
             $.ykmodal(rsp, true);

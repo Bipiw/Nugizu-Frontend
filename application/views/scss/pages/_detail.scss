@@ -46,7 +46,7 @@
     font-size: 1.625rem;
     line-height: 1.5;
     font-weight: $font-weight-regular;
-    color: #000;
+    color: currentColor;
     overflow-wrap: break-word;
     word-wrap: break-word;
     word-break: break-all;
@@ -196,7 +196,8 @@
       .btn-option {
         background-color: $black;
         border-color: $black;
-        color: #fff;
+        color: var(--txt-white);
+
       }
     }
   }
@@ -270,6 +271,7 @@ $sharing-height: 50px;
 
     &-link {
       @include button;
+      color: currentColor;
       padding: 0.6rem 0.75rem;
       display: block;
       @include btn-hover;
@@ -551,7 +553,7 @@ $sharing-height: 50px;
   align-items: center;
 
   .owner_logo {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border-radius: 50%;
@@ -647,7 +649,7 @@ $sharing-height: 50px;
 }
 
 .reviews-list {
-  //background-color: #fff;
+
   @include bg-white;
   border-radius: $common-radius;
   border: $border;
@@ -704,7 +706,7 @@ $sharing-height: 50px;
 
 .profile-bio .deg {
   font-weight: $font-weight-regular;
-  color: lighten($txt-body, 50%);
+  color: $txt-gray;
   font-size: 0.875rem;
 }
 
@@ -786,7 +788,7 @@ $sharing-height: 50px;
     padding: 5px 14px;
     font-weight: $font-weight-bold;
     font-size: 0.7rem;
-    color: #fff !important;
+    color: var(--txt-white) !important;
     text-transform: uppercase;
     white-space: nowrap;
     background-color: #000;
@@ -1026,7 +1028,7 @@ $sharing-height: 50px;
 
   //flex-wrap: wrap;
   &-item {
-    background-color: lighten($bg-gray, 02);
+    background-color: $bg-gray-light;
     padding: 10px;
     border-radius: 50%;
     margin-#{$end-direction}: 0.4rem;
@@ -1096,7 +1098,8 @@ $sharing-height: 50px;
     font-size: 0.8rem;
     color: $txt-gray;
     border-radius: $radius3;
-    background-color: $bg-white;
+
+    @include bg-white;
   }
 }
 

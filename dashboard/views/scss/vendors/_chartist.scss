@@ -19,8 +19,8 @@
 }
 
 .ct-label {
-    fill: rgba(0, 0, 0, .4);
-    color: rgba(0, 0, 0, .4);
+    fill: var(--txt-body);
+    color: var(--txt-body);
     font-size: .75rem;
     line-height: 1
 }
@@ -139,17 +139,14 @@
 }
 
 .ct-chart-bar.ct-horizontal-bars .ct-label.ct-vertical.ct-end {
-
     align-items: center;
-
-
     justify-content: flex-start;
     text-align: left;
     text-anchor: end
 }
 
 .ct-grid {
-    stroke: rgba(0, 0, 0, .2);
+    stroke: var(--txt-body);
     stroke-width: 1px;
     stroke-dasharray: 2px
 }

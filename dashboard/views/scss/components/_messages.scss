@@ -8,7 +8,8 @@
 
   //border-radius: 1rem;
   &-nav {
-    background-color: $bg-white;
+    // background-color: $bg-white;
+    @include bg-white;
     grid-area: nav;
 
     @include media-breakpoint-down(lg) {
@@ -66,7 +67,7 @@
 
     &:hover {
       color: currentColor;
-      background-color: lighten($bg-gray, 01);
+      background-color: var(--bg-gray-light);
       text-decoration: none;
     }
 

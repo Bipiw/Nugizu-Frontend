@@ -58,7 +58,7 @@
 
         &.slick-active {
           width: 10px;
-          background-color: rgba(255, 255, 255, 1);
+          @include bg-blur-white;
         }
       }
     }
@@ -160,7 +160,7 @@
     opacity: 0.6;
     transition: opacity 0.25s;
     cursor: pointer;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
 

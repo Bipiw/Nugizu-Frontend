@@ -1,7 +1,7 @@
 .shop {
     min-width: 200px;
     text-align: center;
-    background-color: $gray-light;
+    background-color: $bg-gray-light;
     position: relative;
     display: flex;
     align-items: center;
@@ -46,8 +46,7 @@
 
     &-logo {
 
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         @include placeholder;
         border-radius: 50%;
@@ -221,8 +220,7 @@
 
     &-head {
         padding: $gap;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         display: flex;
         align-items: center;

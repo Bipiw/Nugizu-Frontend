@@ -33,7 +33,8 @@ $right-space: 3rem;
     &:hover,
     &:focus,
     &:active {
-        color: #fff;
+        color: var(--txt-white);
+        ;
         width: 50px;
     }
 
@@ -118,7 +119,7 @@ $right-space: 3rem;
 
         &-btn {
             font-weight: $font-weight-bold;
-            //background-color: #fff;
+
             @include bg-white;
             @include bg-white;
             box-shadow: $shadow2;
@@ -205,7 +206,7 @@ $right-space: 3rem;
 }
 
 .demo-bg-wrap {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border-radius: 10px;
@@ -283,7 +284,8 @@ $right-space: 3rem;
     .sticker-Btn {
         background-color: transparent;
         border: none;
-        color: #fff;
+        color: var(--txt-white);
+        ;
         font-size: 14px;
         display: inline-block;
         padding: 11px 15px;

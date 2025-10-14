@@ -3,11 +3,12 @@ $padding: 2rem;
 .modal {
   &-backdrop {
     opacity: 1 !important;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--bg-blur-black);
     backdrop-filter: blur(4px);
   }
 
   &-content {
+    @include bg-white;
     border: none;
     border-radius: $common-radius;
     box-shadow: 0 2px 48px 0 rgba(0, 0, 0, 0.06);
@@ -132,7 +133,7 @@ button.close {
 }
 
 .btn-close {
-  background-color: darken($bg-gray, 10);
+  background-color: var(--bg-gray-dark);
   background-size: 40%;
   border-radius: 50%;
 
@@ -202,7 +203,8 @@ button.close {
     position: sticky;
     bottom: 0;
     z-index: 1020;
-    background-color: $bg-white;
+
+    @include bg-white;
     padding: 1.5rem $padding;
   }
 }

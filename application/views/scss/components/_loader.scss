@@ -417,7 +417,7 @@
     top: 0;
     width: 51%;
     height: 100%;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     z-index: 1000;
@@ -521,7 +521,7 @@
     top: 15px;
     width: 10px;
     height: 10px;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border-radius: 50%;
@@ -605,7 +605,7 @@
 }
 
 .page-loader {
-    background: rgba(255, 255, 255, 1);
+    @include bg-blur-white;
     display: grid;
     place-items: center;
     transition: opacity 0.4s ease;
