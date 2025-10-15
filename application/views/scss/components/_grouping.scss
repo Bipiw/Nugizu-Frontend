@@ -80,6 +80,7 @@ $space: 1rem;
         margin-#{$end-direction}: $space;
         border: none;
         background-color: transparent;
+        color: currentColor;
     }
 
     &-link {

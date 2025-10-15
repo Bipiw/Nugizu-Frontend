@@ -187,9 +187,13 @@
 	}
 }
 
+.bg-dashboard {
+	background-color: var(--bg-dashboard) !important;
+}
+
 .my-dashboard {
 	min-height: 100%;
-	background-color: #dae2f4;
+
 
 	@include media-breakpoint-up(xl) {
 		padding: 2rem 4rem;
@@ -218,7 +222,6 @@
 		// background-color: $bg-body;
 		//background-color: #fff;
 		@include bg-white;
-		@include bg-white;
 		border-radius: 4px;
 		box-shadow: $shadow1;
 
@@ -230,16 +233,8 @@
 	}
 
 	.header-dashboard {
+		@include bg-blur-white;
 		padding: 10px 1rem;
-
-		@include media-breakpoint-up(lg) {
-			border-top-#{$end-direction}-radius: 4px;
-			padding-#{$start-direction}: $content-space;
-			padding-#{$end-direction}: $content-space;
-			height: 100px;
-		}
-
-		// padding-#{$start-direction}: $sidebar-width;
 		position: sticky;
 		top: 0;
 		#{$end-direction}: 0;
@@ -251,12 +246,18 @@
 		justify-content: space-between;
 		align-items: center;
 		transition: all 0.3s ease-out;
-		// background-color: $bg-white;
+		// // background-color: $bg-white;
 		// box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21%);
 		//box-shadow: $shadow-theme;
-		background: rgba(255, 255, 255, 0.5);
 		backdrop-filter: blur(7px);
 		border-bottom: $border;
+
+		@include media-breakpoint-up(lg) {
+			border-top-#{$end-direction}-radius: 4px;
+			padding-#{$start-direction}: $content-space;
+			padding-#{$end-direction}: $content-space;
+			height: 100px;
+		}
 
 		.header-icons-group {
 			display: flex;
@@ -432,7 +433,7 @@
 		flex-direction: column;
 		flex: 1;
 		// background-color: $bg-gray;
-		//background-color: $bg-white;
+		//// background-color: $bg-white;
 		width: 100%;
 		min-width: 0;
 		//height: 100%;
@@ -622,7 +623,6 @@
 		li {
 			flex: 1;
 			// border-top: $border;
-			//border-color: lighten($border-color, 05);
 			display: flex;
 			justify-content: space-between;
 			flex-direction: column;
@@ -674,7 +674,7 @@
 			}
 
 			.msg__detail {
-				color: lighten($txt-body, 50%);
+				color: $txt-gray;
 			}
 		}
 	}
@@ -739,7 +739,7 @@
 
 	.profile__desc {
 		line-height: 1.5;
-		color: lighten($txt-body, 50%);
+		color: $txt-gray;
 		font-size: 0.8125rem;
 	}
 
@@ -1162,7 +1162,7 @@ input.sp-input {
 
 		p {
 			font-size: 0.88rem;
-			color: lighten($txt-body, 20%);
+			color: $txt-gray;
 		}
 	}
 }
@@ -1205,7 +1205,8 @@ input.sp-input {
 			border: $border;
 			position: relative;
 			margin: -1px;
-			background-color: $bg-white;
+			// background-color: $bg-white;
+			@include bg-white;
 			padding: 1rem;
 			flex: 0 0 33%;
 			max-width: 33%;
@@ -1346,9 +1347,9 @@ input.sp-input {
 	}
 
 	&_content {
-		//background: lighten($bg-gray, $amount: 3);
+
 		//border-radius: $common-radius;
-		//border: solid 1px lighten($border-color, $amount: 3);
+
 		//box-shadow: $shadow1;
 		//padding: 1.5rem;
 	}
@@ -1358,7 +1359,9 @@ input.sp-input {
 		//border: $border;
 		//border-radius: $common-radius;
 		//padding: 10px;
-		//background-color: $bg-white;
+		//// background-color: $bg-white;
+		@include bg-white;
+
 		.rating {
 			--size: 1.5rem;
 			--space: 0.4rem;
@@ -1401,7 +1404,8 @@ input.sp-input {
 		border: $border;
 		border-radius: $common-radius;
 		padding: 0.25rem;
-		background-color: $bg-white;
+		// background-color: $bg-white;
+		@include bg-white;
 		max-width: 150px;
 	}
 
@@ -1616,7 +1620,7 @@ input.sp-input {
 
 		&+& {
 			border-top: $border;
-			border-color: lighten($border-color, 05);
+			border-color: $border-light;
 		}
 	}
 

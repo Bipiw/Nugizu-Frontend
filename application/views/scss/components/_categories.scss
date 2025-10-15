@@ -49,7 +49,7 @@
 
         padding: 0;
         margin: 0;
-        background-color: $bg-white;
+        @include bg-white;
         font-weight: $font-weight-regular;
         /*border: $border;
         box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2);*/
@@ -62,7 +62,7 @@
 
     .menu>li {
         display: block;
-        border-bottom: solid 1px lighten($border-color, 2);
+        border-bottom: solid 1px $border-color;
 
         &:last-child {
             border-bottom: 0;
@@ -107,8 +107,7 @@
     }
 
     .menu>li:hover {
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
     }
 
@@ -126,8 +125,7 @@
         z-index: 99;
         overflow: auto;
         max-height: 100%;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         box-shadow: 2px 0px 3px rgba(0, 0, 0, 0.1);
 

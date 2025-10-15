@@ -41,7 +41,7 @@ $switch-radius: 20px;
     flex: 0 0 $checkbox-size;
     max-width: $checkbox-size;
     transition: all 0.15s ease-out 0s;
-    border: solid 1px darken($border-color, 10);
+    border: solid 1px $border-color;
     border-radius: $checkbox-radius;
 
     cursor: pointer;
@@ -69,7 +69,7 @@ $switch-radius: 20px;
 
     &:hover {
       border-width: 2px;
-      //border-color: darken($border-color, 30);
+
       border-color: $bg-form;
       text-decoration: none !important;
       box-shadow: $checkbox-hover-shadow;
@@ -86,7 +86,6 @@ $switch-radius: 20px;
 
     &:checked {
       @include bg-form;
-      //background-color: $bg-form;
       //color: $bg-form;
       border-color: $bg-form;
 

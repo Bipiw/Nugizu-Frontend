@@ -7,7 +7,7 @@
     flex-direction: column;
     gap: 1rem;
     padding: 0;
-    // //background-color: #fff;
+    //
     @include bg-white;
     //  box-shadow: $shadow1;
     min-width: 300px;
@@ -42,7 +42,7 @@
         }
 
         &-btn {
-            //background-color: #fff;
+
             @include bg-white;
             @include bg-white;
             border: $border;
@@ -75,8 +75,7 @@
     }
 
     &-thumbnail {
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         border: solid 2px #fff;
         border-radius: 50%;

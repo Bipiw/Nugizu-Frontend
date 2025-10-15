@@ -10,8 +10,9 @@ $noPaymentMethod = (1 > count($paymentMethods) && (!$canUseWalletForPayment || (
                 <div class="step-head">
                     <h5 class="step-title">
                         <a class="btn btn-back" href="<?php echo UrlHelper::generateUrl('seller', 'packages'); ?>">
-                            <svg class="svg" width="24" height="24">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
+                            <svg class="svg" width="18" height="18">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                                 </use>
                             </svg>
                         </a>
@@ -21,8 +22,7 @@ $noPaymentMethod = (1 > count($paymentMethods) && (!$canUseWalletForPayment || (
                 <div class="step-body">
                     <?php if ($noPaymentMethod) { ?>
                     <div class="text-center">
-                        <img class="block__img"
-                            src="/images/retina/no-payment-methods.svg"
+                        <img class="block__img" src="/images/retina/no-payment-methods.svg"
                             alt="<?php echo Labels::getLabel('LBL_NO_PAYMENT_METHOD_FOUND', $siteLangId); ?>">
                         <h3><?php echo Labels::getLabel('ERR_PAYMENT_METHOD_IS_NOT_AVAILABLE.', $siteLangId); ?></h3>
                         <p><?php echo Labels::getLabel('ERR_PLEASE_CONTACT_YOUR_ADMINISTRATOR.', $siteLangId); ?></p>

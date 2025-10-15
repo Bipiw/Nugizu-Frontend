@@ -9,7 +9,7 @@
     max-width: 150px;
     height: 35px;
     margin: 10px 0;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     border: $border;
@@ -37,8 +37,7 @@
         content: "";
         #{$start-direction}: 0;
         justify-content: flex-end;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
     }
 
@@ -46,8 +45,7 @@
         content: "";
         #{$end-direction}: 0;
         justify-content: flex-start;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
     }
 

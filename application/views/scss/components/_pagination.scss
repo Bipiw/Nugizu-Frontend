@@ -63,6 +63,10 @@
 
 
   &-link {
+    @include bg-white;
+    border: none;
+    border: $border;
+    border-radius: $common-radius;
     width: $btn-height;
     aspect-ratio: 1/1;
     height: $btn-height;
@@ -72,10 +76,6 @@
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
-    color: $txt-body;
-    border: none;
-    border: $border;
-    border-radius: $common-radius;
     position: relative;
     overflow: hidden;
     margin: 0 3px;

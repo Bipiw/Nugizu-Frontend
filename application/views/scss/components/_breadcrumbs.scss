@@ -26,7 +26,7 @@
                 position: absolute;
                 #{$end-direction}: -1rem;
                 content: "/" !important;
-                // border: solid 1px darken($border-color, 50%);
+
                 // border-width: 1px 1px 0 0;
                 // transform: rotate(45deg);
                 // [dir="rtl"] & {
@@ -61,7 +61,7 @@
     }
 
     &-right {
-        color: #fff;
+        color: var(--txt-white);
 
         ul {
             justify-content: flex-end;
@@ -69,7 +69,7 @@
     }
 
     &-white {
-        color: #fff;
+        color: var(--txt-white);
 
         ul {
             li {

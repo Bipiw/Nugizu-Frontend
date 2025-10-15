@@ -566,7 +566,6 @@ function loadGeoLocation() {
 }
 
 function loadGeoLocationDelivery() {
-
     if (typeof navigator.geolocation == "undefined") {
         fcom.displayErrorMessage(langLbl.geoLocationNotSupported);
         return false;
@@ -1442,10 +1441,42 @@ getProductSlots = function (code) {
     }
     fcom.displayProcessing();
     fcom.ajax(
-        fcom.makeUrl("Account", "getProductOrderSlots", [code]), '',
+        fcom.makeUrl("Account", "getProductOrderSlots", [code]),
+        "",
         function (rsp) {
             $.ykmsg.close();
             $.ykmodal(rsp, true);
         }
     );
 };
+
+function setCookie(name, value, days = 365) {
+    const date = new Date();
+    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+    document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
+}
+
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(";").shift();
+}
+
+// ---------- Theme Toggle ----------
+function initThemeSwitch() {
+    const checkbox = document.querySelector(".theme-switch input");
+    const html = document.documentElement; // <html> tag
+
+    // Load saved theme
+    const savedTheme = getCookie("ykThemeMode") || "light";
+    html.setAttribute("data-theme", savedTheme);
+    checkbox.checked = savedTheme === "dark";
+
+    // Listen for toggle
+    checkbox.addEventListener("change", () => {
+        const currentTheme = checkbox.checked ? "dark" : "light";
+        html.setAttribute("data-theme", currentTheme);
+        setCookie("ykThemeMode", currentTheme);
+    });
+}
+document.addEventListener("DOMContentLoaded", initThemeSwitch);

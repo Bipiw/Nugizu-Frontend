@@ -41,8 +41,7 @@
         transform: translate(0, -1%);
         visibility: hidden;
         padding: 0;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         border-top: solid 1px #f6f6f6;
         z-index: 998;
@@ -315,7 +314,8 @@
   }
 
   .navigation-wrapper {
-    background-color: $bg-white;
+
+    @include bg-white;
     bottom: 0;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
     #{$start-direction}: 0;
@@ -387,7 +387,8 @@
         width: 100%;
 
         &-inner {
-          background-color: $bg-white;
+
+          @include bg-white;
           border-top: none;
           box-shadow: none;
           display: inline-block;

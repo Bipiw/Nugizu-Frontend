@@ -139,9 +139,7 @@ $input-border-focus: #000;
     }
 
     &-btn {
-        //@include bg-brand;
-        background-color: #191919;
-        color: #fff;
+        @include bg-black;
         position: absolute;
         top: 5px;
         bottom: 5px;

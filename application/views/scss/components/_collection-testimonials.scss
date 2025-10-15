@@ -51,7 +51,7 @@
   &-user {
     background-color: $bg-placeholder;
     @include placeholder;
-    //background-color: #fff;
+
     @include bg-white;
     object-fit: cover;
     margin: auto;
@@ -159,7 +159,7 @@
   }
 
   .slick-center & {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     color: $txt-body;
@@ -179,7 +179,8 @@
   }
 
   .testimonial-card {
-    background-color: $bg-white;
+
+    @include bg-white;
     border: $border;
     border-radius: $kart;
     display: flex;

@@ -9,7 +9,7 @@
   z-index: 10;
   #{$start-direction}: 0;
   top: 110%;
-  //background-color: #fff;
+
   @include bg-white;
   @include bg-white;
   box-shadow: 0 0px 10px 0 rgba(0, 0, 0, 0.2);
@@ -63,18 +63,21 @@
 
 .dropdown__target-head p {
   margin: 6px 0 0;
-  color: #fff;
+  color: var(--txt-white);
+  ;
   font-size: 0.9em;
 }
 
 .dropdown__target-head p a {
-  color: #fff;
+  color: var(--txt-white);
+  ;
   text-decoration: underline;
 }
 
 .dropdown__target-head .link {
   border: 1px solid #fff;
-  color: #fff;
+  color: var(--txt-white);
+  ;
   display: inline-block;
   margin: 5px 0;
   padding: 2px 20px 4px;
@@ -88,7 +91,7 @@
   width: 60px;
   height: 60px;
   border-radius: 100%;
-  //background-color: #fff;
+
   @include bg-white;
   @include bg-white;
   padding: 2px;
@@ -119,6 +122,7 @@
 
 //
 .dropdown-menu {
+  @include bg-white;
   //border: 0 !important;
   padding: 0;
   box-shadow: 0 0 50px 0 rgba(82, 63, 105, 0.15);

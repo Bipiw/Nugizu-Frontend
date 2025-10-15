@@ -70,7 +70,7 @@
 
 /* zeynepjs menu styles */
 .zeynep {
-  background-color: #ffffff;
+  @include bg-white;
   color: #404143;
   width: 295px;
 }
@@ -118,7 +118,7 @@
 
 /* zeynepjs submenu styles */
 .zeynep .submenu {
-  background-color: #ffffff;
+  @include bg-white;
   #{$start-direction}: 295px;
 }
 

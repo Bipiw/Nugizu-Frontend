@@ -22,14 +22,13 @@
 
     .btn {
         position: static;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         color: $txt-black;
         //border: $border; 
         border: none;
         box-shadow: $shadow2;
-        //border-color: darken($border-color, 20);
+
         border-radius: 10px;
         color: $txt-gray;
         display: flex;
@@ -45,7 +44,7 @@
 
         &:is(:hover, :focus, :active, .is-active) {
             box-shadow: $shadow2;
-            //background-color: #fff;
+
             @include bg-white;
             @include bg-white;
             //@include bg-brand;
@@ -72,6 +71,7 @@
         }
 
         &-link {
+            color: currentColor;
             padding: 0.6rem 0.75rem;
             display: block;
         }

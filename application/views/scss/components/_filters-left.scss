@@ -8,7 +8,8 @@
   }
 
   .collection-sidebar {
-    background-color: $bg-white;
+
+    @include bg-white;
     flex-grow: 0;
     flex-basis: 0;
     // background-color: $bg-gray;
@@ -193,7 +194,8 @@
 
   .btn-clear-all {
     background-color: #000;
-    color: #fff;
+    color: var(--txt-white);
+    ;
     padding: 4px 8px;
     border: none;
     font-size: inherit;

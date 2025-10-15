@@ -128,7 +128,8 @@ mark,
 }
 
 .txt-white {
-  color: #fff;
+  color: var(--txt-white);
+  ;
 }
 
 .txt-brand {
@@ -309,7 +310,7 @@ mark,
 
     &:before,
     &:after {
-      //background-color: #fff;
+
       @include bg-white;
       @include bg-white;
     }
@@ -408,7 +409,8 @@ mark,
 
     &:is(:hover, :focus) {
       background-color: #000;
-      color: #fff;
+      color: var(--txt-white);
+      ;
       box-shadow: none;
 
       span {}
@@ -421,7 +423,7 @@ mark,
 }
 
 .processing {
-  background-color: rgba(255, 255, 255, 0.55);
+  @include bg-blur-white;
   position: absolute;
   z-index: 1024;
   top: 0;
@@ -436,7 +438,7 @@ mark,
   &:after {
     position: absolute;
     content: "";
-    background-color: rgba(255, 255, 255, 0.05);
+    @include bg-blur-white;
     top: 0;
     bottom: 0;
     #{$start-direction}: 0;
@@ -612,8 +614,7 @@ mark,
 
 //product-type
 .product-type {
-  background-color: $bg-black;
-  color: #fff;
+  @include bg-black;
   border-radius: 0;
   border: none;
   padding: 3px 6px;
@@ -632,7 +633,7 @@ mark,
   padding: 13px 20px;
   border-radius: 50px;
   text-decoration: none;
-  //background-color: #fff;
+
   @include bg-white;
   @include bg-white;
   color: #000;

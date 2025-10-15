@@ -57,7 +57,7 @@
       margin-#{$end-direction}: auto;
 
       .messages-chat-bubble {
-        background-color: darken($bg-gray, 05);
+        background-color: var(--bg-gray-dark);
         border-bottom-left-radius: 0;
       }
 
@@ -71,7 +71,7 @@
 
       .messages-chat-bubble {
         color: #fff;
-        background-color: darken($bg-gray, 40);
+        background-color: var(--bg-gray-dark);
         border-bottom-right-radius: 0;
       }
 
@@ -127,7 +127,7 @@
 
     &:is(:hover, :focus, :active) {
       cursor: pointer;
-      background-color: darken($bg-gray, 05);
+      background-color: var(--bg-gray-dark);
       border: none;
       outline: none;
     }
@@ -177,7 +177,7 @@
     flex: 1;
 
     &:is(:hover, :focus, :active) {
-      background-color: darken($bg-gray, 05);
+      background-color: var(--bg-gray-dark);
       border: none;
       outline: none;
     }

@@ -7,7 +7,8 @@
     margin: auto;
     overflow: hidden;
     width: 100%;
-    color: #fff;
+    color: var(--txt-white);
+    ;
     position: relative;
     // padding: $section-space ;
     padding: calc(1rem + 3vw) 0;

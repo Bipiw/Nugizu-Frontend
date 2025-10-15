@@ -67,7 +67,8 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     span {
         position: relative;
         z-index: 1;
-        background-color: $bg-white;
+
+        @include bg-white;
         padding: 0 5px;
         letter-spacing: 2px;
         margin: 0 auto;
@@ -109,14 +110,16 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
     .forgot {
         text-align: #{$end-direction};
-        color: #fff;
+        color: var(--txt-white);
+        ;
         font-size: 0.9em;
         line-height: 1;
     }
 
     .last-button {
         background: none;
-        color: #fff;
+        color: var(--txt-white);
+        ;
         text-transform: uppercase;
         font-size: 1em;
         border: solid 1px rgba(255, 255, 255, 0.2);
@@ -138,7 +141,8 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         display: table-cell;
         max-width: 40%;
         flex: 0 0 40%;
-        background: #fff url(../images/login-with.png) no-repeat bottom center;
+        @include bg-white;
+        background: url(../images/login-with.png) no-repeat bottom center;
     }
 }
 
@@ -146,7 +150,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     a {
         &.link {
             display: block;
-            color: #fff;
+            color: var(--txt-white);
             text-transform: uppercase;
             font-size: 1em;
             border: none;
@@ -285,8 +289,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 
     &-link {
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         color: rgba(0, 0, 0, 0.54);
         font-size: 14px;
@@ -482,8 +485,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 
     &-input {
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         border-radius: $radius;
         border: $border;
@@ -498,7 +500,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 
     .icn-detect {
-        //background-color: #fff;
+
         @include bg-white;
         border: none;
         color: $brand-color;

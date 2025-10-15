@@ -1,6 +1,18 @@
 $offcanvas-space: 1rem 2rem;
 
 .offcanvas {
+    @include bg-white;
+
+    &-backdrop {
+        position: fixed;
+        top: 0;
+        #{$start-direction}: 0;
+        z-index: 1040;
+        width: 100vw;
+        height: 100vh;
+        background-color: var(--bg-blur-black);
+    }
+
     &-header {
         padding: $offcanvas-space;
     }
@@ -39,14 +51,4 @@ $offcanvas-space: 1rem 2rem;
 .offcanvas.show {
     transform: none;
     visibility: visible;
-}
-
-.offcanvas-backdrop {
-    position: fixed;
-    top: 0;
-    #{$start-direction}: 0;
-    z-index: 1040;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.7);
 }

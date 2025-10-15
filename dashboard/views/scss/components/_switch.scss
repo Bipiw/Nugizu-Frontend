@@ -96,7 +96,8 @@
         text-align: center;
         //vertical-align: middle;
         color: #f8f9fb;
-        background-color: $bg-white;
+        // background-color: $bg-white;
+        @include bg-white;
       }
     }
 
@@ -107,7 +108,7 @@
 
       &:before {
         @include bg-form;
-        //background-color: $bg-form;
+
       }
     }
 

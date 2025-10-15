@@ -48,8 +48,8 @@
     }
 
     .sorting-select {
-        border-color: $black;
-        color: $black;
+        border-color: var(--black);
+        color: var(--txt-black);
 
         @include media-breakpoint-down(lg) {
             width: 100%;
@@ -169,7 +169,7 @@
             #{$start-direction}: 3px;
             width: 14px;
             height: 14px;
-            //background-color: #fff;
+
             @include bg-white;
             @include bg-white;
             border-radius: 100%;
@@ -329,7 +329,7 @@
 }
 
 .white--bg {
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
 }
@@ -392,7 +392,8 @@
     padding: 1px 2px;
     border-radius: $radius3;
     border: $border;
-    color: #fff;
+    color: var(--txt-white);
+    ;
     cursor: pointer;
     font-size: 12px;
     font-weight: 200;
@@ -401,7 +402,7 @@
     text-transform: uppercase;
     transition: all 0.15s ease;
     user-select: none;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     display: flex;
@@ -579,7 +580,8 @@
         .input-group-text {
             font-size: 0.8rem;
             font-weight: $font-weight-normal;
-            background-color: $bg-white;
+
+            @include bg-white;
             padding: 0 0.5rem;
             border-radius: 0;
             height: 100%;

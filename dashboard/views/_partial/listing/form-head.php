@@ -14,10 +14,11 @@ unset($languages[CommonHelper::getDefaultFormLangId()]); ?>
     <h5 class="modal-title">
         <?php if (false !== $formBackButtonAttr) {
             $onclick = $formBackButtonAttr['onclick'] ?? '';
-        ?>
+            ?>
             <a class="btn btn-back" href="javascript:void(0);" onclick="<?php echo $onclick; ?>">
-                <svg class="svg" width="24" height="24">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
+                <svg class="svg" width="18" height="18">
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                     </use>
                 </svg>
             </a>
@@ -60,24 +61,25 @@ unset($languages[CommonHelper::getDefaultFormLangId()]); ?>
                     <?php echo $label; ?>
                 </a>
                 <?php if (0 < count($languages) && true === $displayLangTab) { ?>
-                    <a class="nav-link <?php echo $activeLangtab . $disabled; ?>" href="javascript:void(0);" <?php echo (0 < $recordId) ? "onclick='editLangData(" . $recordId . "," . array_key_first($languages) . ");'" : ""; ?> title="<?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>">
+                    <a class="nav-link <?php echo $activeLangtab . $disabled; ?>" href="javascript:void(0);" <?php echo (0 < $recordId) ? "onclick='editLangData(" . $recordId . "," . array_key_first($languages) . ");'" : ""; ?>
+                        title="<?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>">
                         <?php echo Labels::getLabel('LBL_LANGUAGE_DATA', $siteLangId); ?>
                     </a>
                 <?php } ?>
                 <?php
                 /* 
-                *    EXAMPLE : $otherButtons = [
-                *        [
-                *           'attr' => [
-                *                'href' => 'javascript:void(0)',
-                *                'onclick' => '',
-                *                'title' => 'TITLE'
-                *            ],
-                *            'label' => 'LABEL',
-                *            'isActive' => true/false
-                *        ]
-                *    ] 
-                */
+                 *    EXAMPLE : $otherButtons = [
+                 *        [
+                 *           'attr' => [
+                 *                'href' => 'javascript:void(0)',
+                 *                'onclick' => '',
+                 *                'title' => 'TITLE'
+                 *            ],
+                 *            'label' => 'LABEL',
+                 *            'isActive' => true/false
+                 *        ]
+                 *    ] 
+                 */
                 if (isset($otherButtons) && is_array($otherButtons)) {
                     foreach ($otherButtons as $link) {
                         $attr = isset($link['attr']) ? $link['attr'] : [];
@@ -89,11 +91,11 @@ unset($languages[CommonHelper::getDefaultFormLangId()]); ?>
                         $href = !empty($attr) ? $attr['href'] : 'javascript:void(0);';
                         $onclick = !empty($attr) ? $attr['onclick'] : '';
                         $title = !empty($attr) ? $attr['title'] : '';
-                ?>
+                        ?>
                         <a class="nav-link <?php echo $active . $othetBtnsDisabled; ?>" href="<?php echo $href; ?>" <?php echo !empty($onclick) ? "onclick='" . $onclick . "'" : ""; ?> title="<?php echo $title; ?>">
                             <?php echo $label; ?>
                         </a>
-                <?php }
+                    <?php }
                 }
                 ?>
             </nav>

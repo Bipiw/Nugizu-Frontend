@@ -33,7 +33,7 @@ if (false === $exculdeMainFooterElement) { ?>
                                 }
                                 ?>
                                 <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
-                                    data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                                        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
                                     src="<?php echo $siteLogo; ?>"
                                     alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
                                     title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
@@ -147,14 +147,15 @@ if (false === $exculdeMainFooterElement) { ?>
             $currentUrl = $_SERVER['REQUEST_SCHEME'] . '://';
             $currentUrl .= $_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'];
             $currentUrl .= $_SERVER['REQUEST_URI'];
-        ?>
+            ?>
             <!-- Mobile menu -->
             <div class="mobile-actions">
                 <div class="mobile-actions-item">
                     <a class="mobile-actions-link <?php echo (rtrim($currentUrl, '/') == rtrim(UrlHelper::generateFullUrl(), '/') ? 'active' : '') ?>"
                         href="<?php echo UrlHelper::generateUrl(); ?>">
                         <svg class="svg" width="24" height="24">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-home">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-home">
                             </use>
                         </svg>
                         <span class="txt"><?php echo Labels::getLabel("NAV_HOME", $siteLangId); ?></span>
@@ -166,7 +167,8 @@ if (false === $exculdeMainFooterElement) { ?>
                         type="button" data-bs-toggle="offcanvas" data-bs-target="#categories-menu"
                         aria-controls="categories-menu" onclick="openMobileMenu();">
                         <svg class="svg" width="24" height="24">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-category">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-category">
                             </use>
                         </svg>
                         <span class="txt"><?php echo Labels::getLabel("NAV_MENU", $siteLangId); ?></span>
@@ -175,7 +177,8 @@ if (false === $exculdeMainFooterElement) { ?>
                 <div class="mobile-actions-item">
                     <button class="mobile-actions-link wishListJs">
                         <svg class="svg" width="24" height="24">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-wishlist">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-wishlist">
                             </use>
                         </svg>
                         <span class="txt"><?php echo Labels::getLabel('NAV_WISHLIST', $siteLangId); ?></span>
@@ -186,7 +189,8 @@ if (false === $exculdeMainFooterElement) { ?>
                         <button class="mobile-actions-link" type="button" data-bs-toggle="offcanvas"
                             data-bs-target="#offcanvas-account">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-account">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-account">
                                 </use>
                             </svg>
                             <span class="txt"><?php echo Labels::getLabel("LBL_Account", $siteLangId); ?></span>
@@ -194,7 +198,8 @@ if (false === $exculdeMainFooterElement) { ?>
                     <?php } else { ?>
                         <button class="mobile-actions-link sign-in-popup-js" type="button">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE);?>#mbl-account">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-account">
                                 </use>
                             </svg>
                             <span class="txt"><?php echo Labels::getLabel("LBL_Account", $siteLangId); ?></span>
@@ -207,7 +212,8 @@ if (false === $exculdeMainFooterElement) { ?>
                         <button class="mobile-actions-link" type="button" data-bs-toggle="offcanvas"
                             data-bs-target="#offcanvas-gps-location">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-location">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-location">
                                 </use>
                             </svg>
                             <span class="txt"><?php echo Labels::getLabel("NAV_LOCATION", $siteLangId); ?></span>
@@ -243,7 +249,7 @@ if (
         </div>
     </div>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             setTimeout(() => {
                 $('#cookieInfoBox').show();
             }, 3000);
@@ -253,8 +259,9 @@ if (
 
 if (!isset($_SESSION['geo_location']) && FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '') != '') { ?>
     <script
-        src="https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places&callback=initMap" loading="async" defer>
-    </script>
+        src="https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places&callback=initMap"
+        loading="async" defer>
+        </script>
 <?php }
 
 if (FatApp::getConfig('CONF_ENABLE_LIVECHAT', FatUtility::VAR_STRING, '')) {
@@ -267,7 +274,7 @@ if (FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '') /* &
 
 if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VAR_STRING, '') && UserAuthentication::getLoggedUserId(true) > 0) { ?>
     <script>
-        $.getScript("https://cdn.engagespot.co/engagespot-client.min.js", function(data, textStatus, jqxhr) {
+        $.getScript("https://cdn.engagespot.co/engagespot-client.min.js", function (data, textStatus, jqxhr) {
             Engagespot.render('#engagespotUI', {
                 apiKey: "<?php echo FatApp::getConfig("CONF_ENGAGESPOT_API_KEY", FatUtility::VAR_STRING, ''); ?>",
                 userId: "<?php echo User::getCredentialName(UserAuthentication::getLoggedUserId(true)); ?>",
@@ -283,7 +290,7 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
         <script type="text/javascript">
             var Tawk_API = Tawk_API || {},
                 Tawk_LoadStart = new Date();
-            (function() {
+            (function () {
                 var s1 = document.createElement("script"),
                     s0 = document.getElementsByTagName("script")[0];
                 s1.async = true;
@@ -317,9 +324,9 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
                 }
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
                 function displayDemoBannerPopup() {
-                    var x = setInterval(function() {
+                    var x = setInterval(function () {
                         var now = new Date($.now());
                         var diffMs = (now.getTime() - parseInt(getCookie(
                             "demoSessionStartTime"))); // milliseconds between now & stored time
@@ -358,12 +365,12 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
 
     if (FatApp::getConfig('CONF_PWA_SERVICE_WORKER', FatUtility::VAR_INT, 1)) { ?>
         <script>
-            $(function() {
+            $(function () {
                 if ('serviceWorker' in navigator) {
-                    window.addEventListener('load', function() {
+                    window.addEventListener('load', function () {
                         navigator.serviceWorker.register(
                             '<?php echo CONF_WEBROOT_URL; ?>sw.js?t=<?php echo filemtime(CONF_INSTALLATION_PATH . 'public/sw.js'); ?>&f'
-                        ).then(function(registration) {});
+                        ).then(function (registration) { });
                     });
                 }
             });
@@ -374,13 +381,41 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
 <?php include(CONF_THEME_PATH . '_partial/footer-part/offcanvas-elements.php'); ?>
 <button class="back-to-top no-print" aria-label="back to top">
     <svg class="svg" width="16" height="16">
-        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#up-arrow"></use>
+        <use
+            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#up-arrow">
+        </use>
     </svg>
     <span>
         <?php echo Labels::getLabel('LBL_TOP', $siteLangId); ?>
     </span>
 </button>
 <?php include(CONF_THEME_PATH . '_partial/footer-part/fonts.php'); ?>
+<div class="theme-switch">
+    <input type="checkbox" class="checkbox" id="checkbox" />
+    <label for="checkbox" class="label">
+        <svg class="moon" width="24" height="24" stroke-width="1.5" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M3 11.5066C3 16.7497 7.25034 21 12.4934 21C16.2209 21 19.4466 18.8518 21 15.7259C12.4934 15.7259 8.27411 11.5066 8.27411 3C5.14821 4.55344 3 7.77915 3 11.5066Z"
+                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="sun" width="24" height="24" stroke-width="1.5" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z"
+                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 2V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 23V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="ball"></div>
+    </label>
+</div>
 </body>
 
 </html>

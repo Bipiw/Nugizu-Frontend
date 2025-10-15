@@ -102,7 +102,7 @@
 	padding: 0;
 	// border-top: $border;
 	// border-bottom: $border;
-	// border-color: lighten($border-color, 0.4);
+
 
 	@include media-breakpoint-up(lg) {
 		// display: grid;
@@ -166,8 +166,8 @@
 		@include media-breakpoint-up(lg) {
 
 
-			//background-color: #fff;
-			@include bg-white;
+
+
 			@include bg-white;
 			border-radius: 0;
 			position: absolute;
@@ -212,8 +212,7 @@
 		.collection-pager {
 			position: sticky;
 			bottom: 0;
-			//background-color: #fff;
-			@include bg-white;
+
 			@include bg-white;
 			padding: 1rem;
 			margin-top: 0;
@@ -336,7 +335,7 @@
 		font-size: 0.875rem;
 		text-transform: uppercase;
 		font-weight: $font-weight-boldest;
-		background-color: #ffffff;
+		@include bg-white;
 		padding: 1rem 1.875rem;
 		position: relative;
 		color: #161616;
@@ -404,7 +403,8 @@
 
 .float-price {
 	padding: 0.5rem 1rem;
-	background-color: $bg-white;
+
+	@include bg-white;
 	color: $txt-body;
 	font-size: 0.8rem;
 	box-shadow: $shadow1;

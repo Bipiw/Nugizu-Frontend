@@ -117,7 +117,8 @@
                 #{$start-direction}: -27px;
             }
 
-            background-color: $bg-white;
+
+            @include bg-white;
             border-radius: 50%;
             height: 11px;
             width: 11px;

@@ -74,7 +74,7 @@
 .xzoom-preview {
     border: 1px solid #ccc;
     /* background: #2f4f4f; */
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     box-shadow: -0px -0px 10px rgba(0, 0, 0, 0.22);
@@ -121,7 +121,8 @@
 }
 
 .xzoom-caption span {
-    color: #fff;
+    color: var(--txt-white);
+    ;
     font-family: Arial, sans-serif;
     display: block;
     font-size: 0.75em;

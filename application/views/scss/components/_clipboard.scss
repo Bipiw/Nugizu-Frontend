@@ -20,7 +20,7 @@ $clipboard-size: 40px;
     &:focus,
     &:active {
         cursor: pointer;
-        background: darken($bg-gray, 05);
+        background: var(--bg-gray-dark);
 
         .copy-btn {
             opacity: 1;

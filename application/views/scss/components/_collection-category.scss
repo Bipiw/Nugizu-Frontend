@@ -35,8 +35,8 @@
     }
 
     &-item {
-        //background-color: #fff;
-        @include bg-white;
+
+
         @include bg-white;
         padding: $gap;
         min-width: 0;
@@ -164,7 +164,8 @@
 
     .category {
         font-size: 0.8rem;
-        background-color: $bg-white;
+
+        @include bg-white;
         border-radius: $common-radius;
         color: $txt-body;
         display: flex;
@@ -348,8 +349,8 @@
     }
 
     &-item {
-        //background-color: #fff;
-        @include bg-white;
+
+
         @include bg-white;
         border-radius: $kart;
         border: 1px solid #ebebeb;
@@ -392,15 +393,13 @@
     padding: 0;
     position: relative;
     z-index: 1;
-    background: $gray-light;
+    background: $bg-gray-light;
 
     &__content {
         padding: 15px;
         border: 1px solid #ddd;
         color: #333;
         border-top: none;
-        //background-color: #fff;
-        @include bg-white;
         @include bg-white;
 
         p {
@@ -617,8 +616,8 @@
     }
 
     &-link {
-        //background-color: #fff;
-        @include bg-white;
+
+
         @include bg-white;
         border: solid 1px rgba(0, 0, 0, 0.2);
         overflow: hidden;
@@ -747,8 +746,8 @@
     }
 
     &-icon {
-        //background-color: #fff;
-        @include bg-white;
+
+
         @include bg-white;
         @include placeholder;
         border: solid 1px rgba(0, 0, 0, 0.1);

@@ -1,8 +1,10 @@
 //.products
 .products {
+    background-color: transparent;
     position: relative;
     text-align: center;
-    //background-color: $bg-white;
+    //
+    //@include bg-white;
     //border-radius: $common-radius;
     //overflow: hidden;
     //border: $border;
@@ -57,7 +59,8 @@
             border-radius: 0;
             font-weight: normal;
             border-color: #fee188;
-            color: #fff;
+            color: var(--txt-white);
+            ;
             padding: 3px 8px 4px;
             position: absolute;
             #{$end-direction}: 15px;
@@ -115,7 +118,7 @@
         img {
             @include transition;
             @include imgSize;
-            // border: solid 1px lighten($border-color, 8);
+
             //  mix-blend-mode: multiply;
             object-fit: cover;
             max-width: 100%;
@@ -180,7 +183,7 @@
     }
 
     .products-head-specification {
-        color: lighten($txt-body, 50%);
+        color: $txt-gray;
         font-size: 1em;
         font-weight: $font-weight-regular;
     }
@@ -197,7 +200,8 @@
     bottom: 0;
     z-index: 1;
     background-color: rgba(0, 0, 0, 0.8);
-    color: #fff;
+    color: var(--txt-white);
+    ;
     border-radius: 0;
     border: none;
     padding: 5px;
@@ -232,7 +236,8 @@
         #{$end-direction}: 0;
         z-index: 1;
         background-color: rgba(112, 112, 112, 0.8);
-        color: #fff;
+        color: var(--txt-white);
+        ;
         border-radius: 0;
         border: none;
         padding: 5px;

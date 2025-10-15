@@ -5,7 +5,8 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  color: #fff;
+  color: var(--txt-white);
+  ;
 
   &:after {
     background: transparent linear-gradient(80deg,
@@ -57,7 +58,7 @@
 
   h3 {
     font-size: 1.5rem;
-    color: #000;
+    color: currentColor;
     font-weight: $font-weight-regular;
   }
 
@@ -515,8 +516,7 @@ span.subheading {
 }
 
 .bg-page-head {
-  background-color: #000;
-  color: #fff;
+  @include bg-black;
   padding: 2.125rem 0;
 
   .section-head {

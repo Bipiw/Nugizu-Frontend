@@ -4,14 +4,13 @@ $input-line-height: $input-height;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
 $input-border-width: 1px;
-$input-border-color: #dedede;
+$input-border-color: var(--border-color);
 $input-border: none;
 $input-border-radius: 4px;
-$input-bg: $bg-gray;
-$input-color: #474747;
+$input-bg: transparent;
+$input-color: var(--txt-body);
 $input-border-focus: #000;
-$bg-form: #1770ca;
-$bg-form-inverse: #fff;
+
 
 @mixin input {
     border: $input-border-style $input-border-width $input-border-color;
@@ -92,6 +91,10 @@ $bg-form-inverse: #fff;
     background-size: 10px;
     background-repeat: no-repeat;
     background-position: calc(100% - 12px) center;
+
+    & option {
+        background-color: inherit;
+    }
 
     &:hover {
         cursor: pointer;
@@ -256,6 +259,10 @@ $bg-form-inverse: #fff;
             [dir="rtl"] & {
                 background-position: calc(0% - -11px) center;
             }
+
+            [data-theme="dark"] & {
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI2ZmZiI+DQogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+DQogICAgPHBhdGggZD0iTTIwIDNoLTFWMWgtMnYySDdWMUg1djJINGMtMS4xIDAtMiAuOS0yIDJ2MTZjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY1YzAtMS4xLS45LTItMi0yem0wIDE4SDRWMTBoMTZ2MTF6bTAtMTNINFY1aDE2djN6Ii8+DQo8L3N2Zz4=");
+            }
         }
     }
 
@@ -376,9 +383,13 @@ $bg-form-inverse: #fff;
     padding-#{$end-direction}: 35px;
     background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQoJPGc+DQoJCTxnIGlkPSJleHBhbmQtbW9yZSI+DQoJCQk8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KCQk8L2c+DQoJPC9nPg0KDQo8L3N2Zz4NCg==");
     background-size: 10px;
-    background-color: $bg-white;
+    @include bg-white;
     background-repeat: no-repeat;
     background-position: calc(100% - 11px) center;
+
+    [data-theme="dark"] & {
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+    }
 
     [dir="rtl"] & {
         //padding-#{$start-direction}: 35px;
@@ -434,8 +445,7 @@ $bg-form-inverse: #fff;
         top: 1px;
         bottom: 1px;
         border: 1px;
-        //background-color: #fff;
-        @include bg-white;
+
         @include bg-white;
         color: $txt-body;
         font-weight: $font-weight-bold;
@@ -575,7 +585,7 @@ $bg-form-inverse: #fff;
         align-items: center;
 
         &:hover {
-            background-color: darken($bg-gray, 10);
+            background-color: var(--bg-gray-dark);
         }
     }
 }

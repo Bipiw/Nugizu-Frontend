@@ -46,7 +46,7 @@ $blog-header-height: 58px;
     opacity: 0;
     overflow-y: auto;
     visibility: hidden;
-    //background-color: #fff;
+
     @include bg-white;
     @include bg-white;
     box-shadow: $shadow1;
@@ -144,7 +144,7 @@ $blog-header-height: 58px;
   #{$start-direction}: 0;
   #{$end-direction}: 0;
   top: calc(100% + 2px);
-  //background-color: #fff;
+
   @include bg-white;
   border-bottom: $border;
   transition: all 0.1s ease-out;
@@ -481,7 +481,7 @@ $blog-header-height: 58px;
     }
 
     .article__date {
-      color: lighten($txt-body, 50%);
+      color: $txt-gray;
     }
   }
 
@@ -576,7 +576,7 @@ $blog-header-height: 58px;
   display: flex;
   align-items: center;
   margin-bottom: 2rem;
-  color: lighten($txt-body, 50%);
+  color: $txt-gray;
   font-size: 0.875rem;
   text-transform: uppercase;
   flex-flow: row wrap;
@@ -668,7 +668,7 @@ $blog-header-height: 58px;
   input {
     &[type="text"] {
       flex: 1;
-      //background-color: #fff;
+
       @include bg-white;
       @include bg-white;
       height: 3.5rem;
@@ -695,7 +695,8 @@ $blog-header-height: 58px;
       padding: 5px 15px;
       margin: 0;
       border: none;
-      color: #fff;
+      color: var(--txt-white);
+      ;
       vertical-align: top;
       font-weight: $font-weight-regular;
       border-radius: 0;
@@ -946,7 +947,7 @@ $blog-header-height: 58px;
   time {
     display: block;
     font-style: normal;
-    color: lighten($txt-body, 50%);
+    color: $txt-gray;
     font-weight: $font-weight-regular;
     font-size: 0.875rem;
   }

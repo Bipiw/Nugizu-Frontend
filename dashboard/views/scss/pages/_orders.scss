@@ -46,7 +46,7 @@
 
 .order-block {
     //background-color: $bg-brand-light;
-    background-color: $bg-gray;
+    background-color: $bg-gray-light;
     color: $txt-gray;
     // box-shadow: $shadow1;
     padding: 1.5rem;
@@ -148,7 +148,8 @@
     padding: 10px;
     //box-shadow: $shadow1;
     border-radius: 10px;
-    background-color: $bg-white;
+    // background-color: $bg-white;
+    @include bg-white;
 }
 
 

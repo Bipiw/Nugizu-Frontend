@@ -1,49 +1,122 @@
-/* Dark Theme */
-@media (prefers-color-scheme: dark) {
-  body {
-    //  background-color: #121212;
-    //  color: #e0e0e0;
-  }
-}
-
-[data-theme="dark"] {
-  body {
-    //  background: var(--bg-gray);
-  }
-}
-
-
 @mixin theme($theme) {
   @if $theme ==light {
-    $bg-white: #fff;
+
+    // Base Colors
+    --bg-white: hsl(0, 0%, 100%);
+    --bg-white-text: hsl(0, 0%, 10%);
+    --bg-blur-white: rgba(255, 255, 255, 0.75);
+    --bg-black: hsl(0, 17%, 5%);
+    --bg-black-text: hsl(0, 0%, 86%);
+    --bg-blur-black: rgba(0, 0, 0, 0.75);
+
+    // Text Colors
+    --txt-black: rgba(0, 0, 0, 1);
+    --txt-body: rgba(0, 0, 0, 0.97);
+    --txt-gray: rgba(0, 0, 0, 0.77);
+    --txt-gray-light: rgba(0, 0, 0, 0.60);
+    --text-muted: #888888;
+    --text-secondary: #696969;
+    --txt-white: #fff;
+
+    // Borders
+    --border-color: #dee2e6;
+    --border-white: #fff;
+    --border-black: #000;
+
+    // Background Grays
+    --bg-gray: #DCDDDE;
+    --bg-gray-light: #edeff1;
+    --bg-gray-dark: #C2C3C4;
+
+    // Forms
+    --bg-form: #1770ca;
+    --bg-form-inverse: #fff;
+    --black: rgba(0, 0, 0, 1);
+    --white: rgba(255, 255, 255, 1);
+    --bg-placeholder: rgba(0, 0, 0, 0.03);
+
+    // Checkbox / Switch
+    --checkbox-bg: #000;
+    --checkbox-bg-light: #000;
+    --checkbox-bg-inverse: #fff;
+
+    // Effects
+    --switch-shadow: 0px 0px 10px 3px rgba(0, 0, 0, 0.1) inset;
+    --transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--bg-white-text);
+    }
   }
 
   @else if $theme ==dark {
-    $bg-white: #000;
+    // Base Colors
+    --bg-white: hsl(0, 0%, 8%);
+    --bg-white-text: hsl(0, 0%, 90%);
+    --bg-blur-white: rgba(30, 30, 30, 0.75);
+    --bg-black: hsl(0, 0%, 100%);
+    --bg-black-text: hsl(0, 0%, 15%);
+    --bg-blur-black: rgba(255, 255, 255, 0.75);
+
+    // Text Colors
+    --txt-black: rgba(255, 255, 255, 1);
+    --txt-body: rgba(255, 255, 255, 0.97);
+    --txt-gray: rgba(255, 255, 255, 0.77);
+    --txt-gray-light: rgba(255, 255, 255, 0.6);
+    --text-muted: #aaaaaa;
+    --text-secondary: #b8b8b8;
+    --txt-white: #000;
+
+    // Borders
+    --border-color: #3a3a3a;
+    --border-white: #000;
+    --border-black: #fff;
+
+    // Background Grays
+    --bg-gray: #2d2d2d;
+    --bg-gray-light: #3a3a3a;
+    --bg-gray-dark: #1a1a1a;
+
+    // Forms
+    --bg-form: #1770ca;
+    --bg-form-inverse: #fff;
+    --black: rgba(255, 255, 255, 1);
+    --white: rgba(0, 0, 0, 1);
+    --bg-placeholder: rgba(255, 255, 255, 0.06);
+
+    // Checkbox / Switch
+    --checkbox-bg: #fff;
+    --checkbox-bg-light: #fff;
+    --checkbox-bg-inverse: #000;
+
+    // Effects
+    --switch-shadow: 0px 0px 10px 3px rgba(255, 255, 255, 0.1) inset;
+    --transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+
+
+
   }
 }
 
+// ---------------------------------------------
+// THEME USAGE
+// ---------------------------------------------
 :root {
   @include theme(light);
 }
 
 [data-theme="dark"] {
-  // @include theme(dark);
-
-  @mixin bg-white {
-    background-color: #000;
-    color: #fff;
-  }
+  @include theme(dark);
 }
 
-
-
+// ---------------------------------------------
+// BASE VARIABLES
+// ---------------------------------------------
 :root {
-  // --secondary-color: #0795e6;
-  // --secondary-color-inverse: #ffffff;
-  // --secondary-color-alpha: 7, 149, 230;
   --bs-gutter-x: 1rem;
   --bs-gutter-y: 1rem;
+
 }
 
 //default colors
@@ -52,7 +125,7 @@ $blue: var(--brand-color);
 $primary: #ff3a59;
 $black: rgba(0, 0, 0, 1);
 
-//dynamic theme colors
+// Dynamic theme colors
 $brand-color: var(--brand-color);
 $brand-color-inverse: var(--brand-color-inverse);
 $bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
@@ -66,6 +139,7 @@ $bg-brand-700: rgba(var(--brand-color-alpha), 0.7);
 $bg-brand-800: rgba(var(--brand-color-alpha), 0.8);
 $bg-brand-900: rgba(var(--brand-color-alpha), 0.9);
 
+// Primary/Secondary
 $primary-color: var(--primary-color);
 $primary-color-inverse: var(--primary-color-inverse);
 
@@ -75,16 +149,17 @@ $secondary-color-inverse: var(--secondary-color-inverse);
 $third-color: var(--third-color);
 $third-color-inverse: var(--third-color-inverse);
 
-//fixed theme colors
+// Typography
 $txt-brand: $brand-color;
 $txt-secondary: $secondary-color;
-$txt-black: rgba(0, 0, 0, 1);
-$txt-body: rgba(0, 0, 0, 0.97);
-$txt-gray: rgba(0, 0, 0, 0.77);
-$txt-gray-light: rgba(0, 0, 0, 0.60);
-$text-muted: #888888;
-$text-secondary: #696969;
-$txt-white: #fff;
+
+$txt-black: var(--txt-black);
+$txt-body: var(--txt-body);
+$txt-gray: var(--txt-gray);
+$txt-gray-light: var(--txt-gray-light);
+$text-muted: var(--text-muted);
+$text-secondary: var(--text-secondary);
+$txt-white: var(--txt-white);
 
 //Font weight
 $font-weight-light: 300;
@@ -94,35 +169,30 @@ $font-weight-bold: 600;
 $font-weight-boldest: 800;
 
 //border colors
-$border-color: #dee2e6;
-$border: solid 1px $border-color;
-$border-black: solid 1px #000;
-$border-light: solid 1px lighten($border-color, 5);
+$border-color: var(--border-color);
+$border: solid 1px var(--border-color);
+$border-black: solid 1px var(--border-black);
+$border-light: solid 1px var(--border-white);
 $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
 
 //outline
-$outline: solid 1px $border-color;
-
+$outline: solid 1px var(--border-color);
 //backgrounds colors
-$bg-white: #fff;
-$bg-white-inverse: $txt-body;
 $bg-brand: $brand-color;
 //$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
 $bg-brand-light: $bg-brand-light;
-
 $bg-secondary: $secondary-color;
 $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 
-$bg-light: #f3f4f5;
-$bg-gray: #f3f4f5;
-$bg-gray-light: #edeff1;
-$gray-light: #f3f4f5;
+$bg-gray: var(--bg-gray);
+$bg-gray-light: var(--bg-gray-light);
+$bg-gray-dark: var(--bg-gray-dark);
 
-$bg-black: #000;
-$bg-placeholder: rgba(0, 0, 0, 0.03);
-$bg-form: #2b2b2b;
-$bg-form-inverse: #fff;
+
+$bg-placeholder: var(--bg-placeholder);
+$bg-form: var(--bg-form);
+$bg-form-inverse: var(--bg-form-inverse);
 
 //shadow
 $shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
@@ -180,6 +250,10 @@ $video-ratio: 16/9;
 $blog-ratio: 16/9;
 $avatar-ratio: 1/1;
 
+// ---------------------------------------------
+// HELPER MIXINS (shortened list)
+// ---------------------------------------------
+
 //Bg brand
 @mixin bg-brand {
   background-color: $brand-color;
@@ -202,13 +276,13 @@ $avatar-ratio: 1/1;
 }
 
 @mixin bg-white {
-  background-color: #fff;
-  color: #000;
+  background-color: var(--bg-white) !important;
+  color: var(--bg-white-text);
 }
 
 @mixin bg-black {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--bg-black);
+  color: var(--bg-black-text);
 }
 
 @mixin bg-gray {
@@ -216,24 +290,42 @@ $avatar-ratio: 1/1;
   color: $txt-body;
 }
 
+@mixin bg-gray-light {
+  background-color: $bg-gray-light;
+  color: $txt-body;
+}
+
 @mixin bg-gray-dark {
-  background-color: $bg-gray;
+  background-color: $bg-gray-dark;
   color: $txt-body;
 }
 
 @mixin bg-blur-white {
-  background-color: rgba(255, 255, 255, 0.75);
-  color: #000;
+  background-color: var(--bg-blur-white);
+  color: var(--txt-body);
+  backdrop-filter: blur(10px);
+}
+
+@mixin bg-blur-black {
+  background-color: var(--bg-blur-black);
+  color: var(--txt-white);
   backdrop-filter: blur(10px);
 }
 
 @mixin bg-form {
-  background-color: $bg-form;
-  color: $bg-form-inverse;
+  background-color: var(--bg-form);
+  color: var(--bg-form-inverse);
 }
 
 @mixin bg-gradient {
   background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+  color: var(--txt-white);
+
+}
+
+@mixin bg-blur-gray {
+  backdrop-filter: blur(8px);
+  background-color: rgba(41, 41, 41, 0.45);
   color: #fff;
 }
 
@@ -397,9 +489,10 @@ $avatar-ratio: 1/1;
 
   &::before {
     content: "";
-    background: rgba(0, 0, 0, 0.08);
+    background: var(--bg-gray-light);
     //border-radius: 3px;
     position: absolute;
+    z-index: -1;
     top: 0;
     width: 100%;
     height: 100%;
@@ -645,11 +738,9 @@ $avatar-ratio: 1/1;
   }
 }
 
-
 @mixin bg-selected {
+  @include bg-form;
   border-radius: $radius;
-  color: $bg-form;
-  background-color: lighten($bg-form, 54);
   border-color: $bg-form;
 
 }

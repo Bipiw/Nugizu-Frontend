@@ -10,7 +10,8 @@ $quantity-size: 26px;
 
   .decrease,
   .increase {
-    background-color: $bg-white;
+
+    @include bg-white;
     color: $txt-gray;
     border: $border-black;
     border-radius: 50%;
@@ -33,7 +34,8 @@ $quantity-size: 26px;
     }
 
     &:focus {
-      color: #fff;
+      color: var(--txt-white);
+      ;
       // outline: none !important;
       box-shadow: $btn-focus-shadow;
     }
@@ -57,6 +59,7 @@ $quantity-size: 26px;
 
   .qty-input {
     background-color: transparent;
+    color: currentColor;
     border: none;
     text-align: center;
     padding: 0 8px;

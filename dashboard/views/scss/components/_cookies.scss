@@ -1,7 +1,8 @@
 /*cookies*/
 .cc-window {
   box-shadow: $shadow1;
-  background-color: $bg-white;
+  // background-color: $bg-white;
+  @include bg-white;
   color: $txt-body;
   bottom: 0;
   #{$start-direction}: 0;
