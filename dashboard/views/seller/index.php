@@ -571,21 +571,8 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                     <div class="card">
                         <div class="card-head border-0">
                             <h5 class="card-title "><?php echo Labels::getLabel('LBL_Sales_Graph', $siteLangId); ?></h5>
-                            <!-- static -->
                             <div class="card-toolbar">
-                                <select class="form-select">
-                                    <option value="0">January</option>
-                                    <option value="1">February</option>
-                                    <option value="2">March</option>
-                                    <option value="3">April</option>
-                                    <option value="4">May</option>
-                                    <option value="5">Jun</option>
-                                    <option value="6">July</option>
-                                    <option value="7">August</option>
-                                    <option value="8">September</option>
-                                    <option value="9">October</option>
-                                    <option value="10">November</option>
-                                    <option value="11">December</option>
+                                <select class="form-select" id="monthSelector">
                                 </select>
                             </div>
 
@@ -624,7 +611,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                         <?php if (count($orders) > 0) {
                                             foreach ($orders as $orderId => $row) {
                                                 $orderDetailUrl = UrlHelper::generateUrl('seller', 'viewOrder', array($row['op_id']));
-                                                ?>
+                                        ?>
                                                 <tr>
                                                     <td>
                                                         <?php echo $this->includeTemplate('_partial/product/product-info-html.php', ['order' => $row, 'siteLangId' => $siteLangId, 'showDate' => true], false, true); ?>
@@ -826,7 +813,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                             </span></div>
                                                     </td>
                                                     <td> <?php
-                                                    $url = UrlHelper::generateUrl('Seller', 'ViewOrderReturnRequest', array($row['orrequest_id'])); ?>
+                                                            $url = UrlHelper::generateUrl('Seller', 'ViewOrderReturnRequest', array($row['orrequest_id'])); ?>
                                                         <ul class="actions">
                                                             <li class="actions-item">
                                                                 <a class="actions-link"
@@ -931,7 +918,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
                                                             $comentDetail = $row['ocrequest_message'];
                                                             if (strlen((string) $comentDetail) > 25) {
                                                                 echo $newDetail = strlen((string) $comentDetail) > 25 ? substr($comentDetail, 0, 25) . "..." : $comentDetail;
-                                                                ?>
+                                                            ?>
                                                                 <button class="btn btn-view" data-bs-toggle="tooltip"
                                                                     data-placement="top"
                                                                     data-bs-original-title="<?php echo Labels::getLabel('LBL_VIEW_MORE', $siteLangId); ?>"
@@ -983,16 +970,16 @@ $this->includeTemplate('_partial/dashboardNavigation.php'); ?>
 
 <script>
     /******** for tooltip ****************/
-    $('.info--tooltip-js').hover(function () {
+    $('.info--tooltip-js').hover(function() {
         $(this).toggleClass("is-active");
         return false;
-    }, function () {
+    }, function() {
         $(this).toggleClass("is-active");
         return false;
     });
 
-    getCancellationRequestComment = function (recordId) {
-        fcom.updateWithAjax(fcom.makeUrl('Seller', "getCancellationRequestComment"), "recordId=" + recordId, function (
+    getCancellationRequestComment = function(recordId) {
+        fcom.updateWithAjax(fcom.makeUrl('Seller', "getCancellationRequestComment"), "recordId=" + recordId, function(
             t) {
             $.ykmodal(t.html, true);
             fcom.removeLoader();
