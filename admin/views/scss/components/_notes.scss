@@ -27,7 +27,7 @@
                     align-items: center;
                     width: 50px;
                     height: 50px;
-                    background-color: $bg-white;
+                    @include bg-white;
                     border: $border;
                     border-radius: 50%;
 
@@ -44,7 +44,7 @@
                     width: 50px;
                     height: 50px;
                     font-size: 1.2rem;
-                    background-color: $bg-white;
+                    @include bg-white;
                     border: $border;
                     color: $txt-gray;
                     border-radius: 50%;
@@ -56,7 +56,7 @@
                     display: block;
                     border: $border;
                     margin-#{$start-direction}: 12px;
-                    background-color: $bg-white;
+                    @include bg-white;
                     border-radius: 50%;
                 }
             }
@@ -129,7 +129,7 @@
             }
 
             &.notes__item--clean .notes__content {
-                background-color: $bg-white;
+                @include bg-white;
                 padding: 0;
 
                 &:after {

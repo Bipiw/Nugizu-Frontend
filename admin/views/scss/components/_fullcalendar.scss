@@ -610,7 +610,7 @@ TODO: more distinction between this file and common.css
 }
 
 .fc-unthemed .fc-popover {
-    background-color: $bg-white;
+    @include bg-white;
 }
 
 .fc-unthemed .fc-divider,

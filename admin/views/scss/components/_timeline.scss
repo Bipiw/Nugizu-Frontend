@@ -41,7 +41,7 @@
                 margin-top: 0;
 
                 &:before {
-                    background-color: $bg-white;
+                    @include bg-white;
                     position: absolute;
                     display: block;
                     content: "";
@@ -58,7 +58,7 @@
                 margin-bottom: 0;
 
                 &:before {
-                    background-color: $bg-white;
+                    @include bg-white;
                     position: absolute;
                     display: block;
                     content: "";
@@ -103,7 +103,7 @@
 
                 &--light {
                     &:before {
-                        background-color: $bg-white;
+                        @include bg-white;
                     }
                 }
 
@@ -488,7 +488,7 @@
                 width: 23px;
                 height: 23px;
                 border-radius: 50%;
-                background-color: $bg-white;
+                @include bg-white;
                 z-index: 1;
                 top: 0.2rem;
                 #{$start-direction}: 4.25rem;
@@ -596,7 +596,7 @@
 
             &--light {
                 &:before {
-                    background: #ffffff;
+                    @include bg-white;
                 }
             }
 
@@ -648,7 +648,7 @@
             position: sticky;
             top: 0;
             z-index: 2;
-            background-color: $bg-white;
+            @include bg-white;
 
             .tag {
                 text-transform: uppercase;
@@ -785,7 +785,7 @@
 
             &--light {
                 &:before {
-                    background: #ffffff;
+                    @include bg-white;
                 }
             }
 

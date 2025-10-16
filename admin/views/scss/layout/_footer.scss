@@ -7,10 +7,6 @@
     background-position: center center;
     text-align: center;
 
-    [data-theme="dark"] & {
-        background: $bg-gray;
-    }
-
     .copyright,
     .tech-partner {
         a {

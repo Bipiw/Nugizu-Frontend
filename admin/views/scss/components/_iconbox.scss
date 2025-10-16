@@ -62,7 +62,7 @@
             #{$start-direction}: 0;
             #{$end-direction}: 0;
             bottom: 0;
-            background-color: $bg-white;
+            @include bg-white;
             z-index: -1;
         }
 
@@ -96,7 +96,7 @@
             #{$start-direction}: 0;
             #{$end-direction}: 0;
             bottom: 0;
-            background-color: $bg-white;
+            @include bg-white;
             z-index: -1;
         }
 
@@ -129,7 +129,7 @@
                 #{$start-direction}: 0;
                 #{$end-direction}: 0;
                 bottom: 0;
-                background-color: $bg-white;
+                @include bg-white;
                 z-index: -1;
             }
 
@@ -163,7 +163,7 @@
                 #{$start-direction}: 0;
                 #{$end-direction}: 0;
                 bottom: 0;
-                background-color: $bg-white;
+                @include bg-white;
                 z-index: -1;
             }
 
@@ -197,7 +197,7 @@
                 #{$start-direction}: 0;
                 #{$end-direction}: 0;
                 bottom: 0;
-                background-color: $bg-white;
+                @include bg-white;
                 z-index: -1;
             }
 
@@ -231,7 +231,7 @@
                 #{$start-direction}: 0;
                 #{$end-direction}: 0;
                 bottom: 0;
-                background-color: $bg-white;
+                @include bg-white;
                 z-index: -1;
             }
 
@@ -283,6 +283,7 @@
         &.iconbox--animate-fast,
         &.iconbox--animate-faster {
             background-color: rgba(255, 255, 255, 0.07) !important;
+            @include bg-blur-white;
         }
     }
 

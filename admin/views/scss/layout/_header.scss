@@ -269,7 +269,7 @@ $prefix: "yk-";
         &:hover,
         &.show {
             .header__topbar-icon {
-                background-color: rgba(255, 255, 255, 0.1);
+                @include bg-blur-white;
 
                 i {
                     color: #fff !important;
@@ -320,7 +320,7 @@ $prefix: "yk-";
 
             .header__topbar-wrapper {
                 .header__topbar-icon {
-                    background-color: rgba(255, 255, 255, 0.1);
+                    @include bg-blur-white;
 
                     b {
                         font-size: 1.4rem;
@@ -340,7 +340,7 @@ $prefix: "yk-";
             &.show {
                 .header__topbar-wrapper {
                     .header__topbar-icon {
-                        background-color: rgba(255, 255, 255, 0.2);
+                        @include bg-blur-white;
                     }
                 }
             }
@@ -359,7 +359,7 @@ $prefix: "yk-";
 @media (max-width: 1200px) {
     .header__topbar {
         padding: 0 15px;
-        background-color: $bg-white;
+        @include bg-white;
         transition: all 0.3s ease;
         margin-top: 0;
         height: 50px;

@@ -395,23 +395,12 @@
 .table.ver6 th {
   font-size: 12px;
   color: var(--txt-white);
-  ;
   line-height: 1.4;
   text-transform: uppercase;
-  background-color: rgba(255, 255, 255, 0.32);
+  @include bg-blur-white;
 }
 
-.table.ver6 .row100:hover td {
-  background-color: rgba(255, 255, 255, 0.1);
-}
 
-.table.ver6 .hov-column-ver6 {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.table.ver6 .row100 td:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-}
 
 .table--justify {
   tr {

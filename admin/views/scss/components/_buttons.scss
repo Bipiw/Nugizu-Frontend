@@ -55,7 +55,7 @@ $btn-padding: 0 1.25rem;
     }
 
     &-white {
-        background-color: $bg-white;
+        @include bg-white;
         color: $txt-body;
     }
 
@@ -228,7 +228,7 @@ $btn-padding: 0 1.25rem;
     border-radius: 50%;
 
     &:hover {
-        background-color: darken($bg-gray, 05);
+        background-color: var(--bg-gray-dark);
     }
 
     .svg {

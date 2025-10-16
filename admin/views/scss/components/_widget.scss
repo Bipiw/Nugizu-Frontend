@@ -138,7 +138,7 @@ $widget: "widget";
 
             &--light {
                 &:before {
-                    background: #ffffff;
+                    @include bg-white;
                 }
             }
 
@@ -1216,7 +1216,7 @@ $widget: "widget";
                 padding: 2rem;
                 flex: 1;
                 overflow: hidden;
-                background-color: $bg-white;
+                @include bg-white;
                 margin: 0.3rem;
                 box-shadow: 0px 1px 15px 1px rgba(69, 65, 78, 0.06);
                 cursor: pointer;
@@ -1697,15 +1697,15 @@ $widget: "widget";
                 padding: 1rem 2.5rem;
 
                 &:hover {
-                    background-color: $bg-white;
+                    @include bg-white;
                 }
 
                 &:focus {
-                    background-color: $bg-white;
+                    @include bg-white;
                 }
 
                 &:active {
-                    background-color: $bg-white;
+                    @include bg-white;
                 }
             }
         }
@@ -1978,7 +1978,7 @@ $widget: "widget";
     #{$self}__content {
         margin-bottom: 1.25rem;
         padding: 2rem;
-        background-color: $bg-white;
+        @include bg-white;
 
         #{$self}__title {
             font-size: 1.1rem;

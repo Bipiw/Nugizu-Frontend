@@ -63,7 +63,7 @@
 			font-weight: $font-weight-bold;
 			border-radius: $radius;
 			border: $border;
-			//background-color: #fff;
+
 			@include bg-white;
 			@include bg-white;
 			box-shadow: $shadow1;
@@ -172,7 +172,7 @@ $directions-width: 450px;
 		border-bottom-#{$end-direction}-radius: 0 !important;
 
 		&:hover {
-			//background-color: #fff;
+
 			@include bg-white;
 			@include bg-white;
 		}

@@ -169,9 +169,8 @@
   }
 
   &.alert-solid-light {
-    background: rgba(255, 255, 255, 0.1);
+    @include bg-blur-white;
     border-color: transparent;
-    color: #fff;
 
     .alert-icon {
       i {

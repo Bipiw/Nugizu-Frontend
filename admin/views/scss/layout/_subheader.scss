@@ -509,8 +509,8 @@
 
     .subheader__toolbar {
         .btn.subheader__btn-secondary {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.8);
+            @include bg-blur-white;
+
             border-radius: 4px;
 
             &:hover,
@@ -518,8 +518,8 @@
             &:focus,
             &.active {
                 border: 0;
-                background-color: rgba(255, 255, 255, 0.3);
-                color: #fff;
+                @include bg-blur-white;
+
             }
         }
     }
@@ -534,8 +534,7 @@
         .subheader__toolbar {
             .btn.subheader__btn-secondary {
                 border: 0;
-                background-color: rgba(255, 255, 255, 0.3);
-                color: #fff;
+                @include bg-blur-white;
             }
         }
     }

@@ -19,6 +19,7 @@ $padding: 2rem;
   }
 
   &-header {
+    border-color: var(--border-color);
     padding: 1rem $padding;
 
     .close {
@@ -51,6 +52,7 @@ $padding: 2rem;
   }
 
   &-footer {
+    border-color: var(--border-color);
     padding: 1rem $padding;
     //justify-content: inherit;
   }

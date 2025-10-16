@@ -55,7 +55,7 @@
     color: $gray-900;
     text-align: #{$start-direction};
     list-style: none;
-    background-color: $bg-white;
+    @include bg-white;
     background-clip: padding-box;
     border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: $common-radius;
@@ -238,7 +238,7 @@
     color: $bg-white-inverse;
     text-align: inherit;
     white-space: nowrap;
-    background-color: $bg-white;
+    @include bg-white;
     border: 0;
 
     &:focus,

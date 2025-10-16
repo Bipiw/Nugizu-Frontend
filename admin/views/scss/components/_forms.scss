@@ -30,11 +30,10 @@ $bg-form-inverse: #fff;
     transition: 0.3s all ease-in-out;
     appearance: none;
 
-
     &:hover {
         outline: none;
         box-shadow: none;
-        background-color: darken($input-bg, 5%);
+        background-color: var(--bg-gray);
         transition: 0.3s all ease-in-out;
     }
 
@@ -737,7 +736,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         // flex: 0 0 $checkbox-size;
         // max-width: $checkbox-size;
         // transition: all 0.15s ease-out 0s;
-        border: solid 1px darken($border-color, 10);
+        border: $border;
         border-radius: 2px;
         // background-color: transparent;
         cursor: pointer;
@@ -756,7 +755,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         }
 
         &:hover {
-            border-color: darken($border-color, 30);
+            border-color: var(--border-color);
             text-decoration: none !important;
             //box-shadow: $checkbox-hover-shadow;
         }
@@ -942,7 +941,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
 }
 
 .select-language {
-    background-color: darken($input-bg, 5%) !important;
+    background-color: var(--bg-gray);
 }
 
 .form-search {

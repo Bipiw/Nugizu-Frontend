@@ -91,7 +91,7 @@
 //Onboarding
 
 .onboarding {
-    background-color: $bg-white;
+    @include bg-white;
     box-shadow: $shadow4;
 
     @include media-breakpoint-up(xl) {
@@ -157,7 +157,7 @@
 
         &-label {
             font-size: 0.9rem;
-            color: lighten($txt-body, 50);
+            color: $txt-gray;
         }
 
         .completed {
@@ -182,7 +182,7 @@
                     bottom: 0;
                     height: 3px;
                     width: 100%;
-                    //background-color: #fff;
+
                     @include bg-white;
                     // content: "";
                     transform: translateX(10px * $transform-direction) rotate(-45deg);
@@ -213,7 +213,7 @@
     &-main {
         .card-foot {
             z-index: 3;
-            background-color: $bg-white;
+            @include bg-white;
             position: sticky;
             bottom: 0;
         }

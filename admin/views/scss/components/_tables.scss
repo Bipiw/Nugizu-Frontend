@@ -12,13 +12,13 @@
             // position: sticky;
             // top: 0;
             // z-index: 9999;
-            // //background-color: #fff;
+            //
             @include bg-white;
             white-space: nowrap;
             color: $txt-body;
             font-weight: 600;
             //text-transform: uppercase;
-            border-bottom: solid 1px lighten($border-color, 05) !important;
+            border-bottom: solid 1px var(--border-white) !important;
 
             &:first-child {
                 //padding-#{$start-direction}: 0;
@@ -56,7 +56,7 @@
     td {
         padding: 1rem $card-space;
         vertical-align: top;
-        border-top: solid 1px lighten($border-color, 05);
+        border-top: solid 1px var(--border-white);
         color: $txt-gray;
     }
 
@@ -85,11 +85,13 @@
         }
 
         &:hover {
-            background-color: lighten($bg-gray, 2);
+            @include bg-gray;
+
         }
 
         &.selected {
-            background-color: $bg-gray;
+            @include bg-gray;
+            //background-color: $bg-gray;
         }
     }
 
@@ -110,8 +112,8 @@
         .thead-light {
             th {
 
-                background-color: lighten($bg-gray, 2);
-                border-color: lighten($bg-gray, 2);
+                background-color: var(--bg-gray-light);
+                border-color: var(--bg-gray-light);
             }
         }
 
@@ -297,8 +299,7 @@
         tbody {
             tr {
                 &:hover {
-                    color: $gray-900;
-                    background-color: #fafbfc;
+                    @include bg-white;
                 }
             }
         }
@@ -718,7 +719,7 @@
         position: relative;
 
         th {
-            //background-color: #fff;
+
             @include bg-white;
             position: sticky;
             top: 0;
@@ -752,7 +753,7 @@
             tbody {
                 tr {
                     &:nth-of-type(odd) {
-                        background-color: rgba(255, 255, 255, 0.05);
+                        @include bg-blur-white;
                     }
                 }
             }
@@ -763,7 +764,7 @@
                 tr {
                     &:hover {
                         color: #fff;
-                        background-color: rgba(255, 255, 255, 0.075);
+                        @include bg-blur-white;
                     }
                 }
             }
@@ -807,7 +808,7 @@
 
     &-edited {
         .selected-td {
-            background: #fafbfc;
+            @include bg-white;
         }
 
         .input-edited {
@@ -844,7 +845,7 @@
                 td {
                     padding: 1rem 1.2rem;
                     border: none;
-                    //background-color: #fff;
+
                     @include bg-white;
 
                     &:first-child {
@@ -1098,7 +1099,7 @@
 }
 
 .table-processing {
-    background-color: rgba(255, 255, 255, 0.55);
+    @include bg-blur-white;
     position: absolute;
     z-index: 1024;
     top: 0;
@@ -1113,7 +1114,7 @@
     &:after {
         position: absolute;
         content: "";
-        background-color: rgba(255, 255, 255, 0.05);
+        @include bg-blur-white;
         top: 0;
         bottom: 0;
         #{$start-direction}: 0;

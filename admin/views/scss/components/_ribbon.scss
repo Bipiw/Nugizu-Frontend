@@ -247,7 +247,7 @@
 
     &--light {
         .ribbon__target {
-            background-color: $bg-white;
+            @include bg-white;
             color: $dark-color;
 
             &:after {
@@ -255,7 +255,7 @@
             }
 
             >.ribbon__inner {
-                background-color: $bg-white;
+                @include bg-white;
                 color: $dark-color;
 
                 &:after {

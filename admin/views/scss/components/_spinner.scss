@@ -269,7 +269,7 @@
     }
 
     &.loader--light {
-        background-color: $bg-white;
+        @include bg-white;
     }
 
     &.loader--dark {

@@ -48,7 +48,7 @@
 
         .user-card__avatar {
             .badge {
-                background-color: rgba(255, 255, 255, 0.1);
+                @include bg-blur-white;
             }
         }
     }
@@ -660,7 +660,7 @@
             margin-#{$start-direction}: -10px;
             border: 2px solid #fff;
             transition: all 0.3s ease;
-            //background-color: #fff;
+
             @include bg-white;
 
             &:first-child {

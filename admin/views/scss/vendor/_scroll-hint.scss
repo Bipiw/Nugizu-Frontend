@@ -101,7 +101,7 @@
 }
 
 .scroll-hint-icon-white {
-    background-color: $bg-white;
+    @include bg-white;
     box-shadow: 0 4px 5px rgba(0, 0, 0, 0.4);
 }
 

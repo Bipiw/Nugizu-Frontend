@@ -45,7 +45,7 @@ body {
   padding: 13px 20px;
   border-radius: 50px;
   text-decoration: none;
-  //background-color: #fff;
+
   @include bg-white;
   color: #000;
   font-size: 16px;
@@ -1391,7 +1391,7 @@ mark,
 }
 
 .btn-add-acc:hover {
-  background-color: $bg-white;
+  @include bg-white;
   box-shadow: 0 0 18px 0 rgba(0, 0, 0, 0.24);
   transition: all 0.5s;
 }
@@ -1599,7 +1599,7 @@ mark,
   border-radius: 10px;
 
   .btn-grp-select {
-    background-color: $bg-white;
+    @include bg-white;
     padding: 10px 20px;
     color: #000;
 
@@ -1806,7 +1806,7 @@ mark,
     top: 0;
     #{$start-direction}: 25%;
     transform: rotate(112deg);
-    background-color: $bg-white;
+    @include bg-white;
   }
 }
 
@@ -1946,7 +1946,7 @@ mark,
   padding-#{$start-direction}: 35px;
   background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
   background-size: 14px;
-  background-color: $bg-white;
+  @include bg-white;
   background-repeat: no-repeat;
   background-position: calc(10px) center;
 
@@ -2078,7 +2078,7 @@ mark,
     position: sticky;
     bottom: 0;
     z-index: 1025;
-    background-color: $bg-white;
+    @include bg-white;
     padding: 1.5rem 2rem;
   }
 }
@@ -2203,7 +2203,7 @@ mark,
   &:active {
     outline: none;
     background-color: $bg-gray;
-    border-color: darken($bg-gray, 10);
+    border-color: var(--bg-gray-dark);
   }
 }
 
@@ -2234,7 +2234,7 @@ $clipboard-size: 40px;
     //max-width: 248px;
     width: 100%;
     cursor: pointer;
-    background-color: $bg-white;
+    @include bg-white;
     font-size: 0.8rem;
     border: none;
     border-radius: $common-radius;
@@ -2577,7 +2577,7 @@ $clipboard-size: 40px;
     border-radius: 5px;
     width: 140px;
     height: 70px;
-    //background-color: #fff;
+
     @include bg-white;
     box-shadow: $shadow4;
     border: solid 2px transparent;
@@ -2623,7 +2623,7 @@ $clipboard-size: 40px;
     bottom: 0;
     width: 28px;
     height: 28px;
-    background-color: rgba(255, 255, 255, 0.5);
+    @include bg-blur-white;
     border-radius: 50%;
     // border: solid 2px $brand-color;
     color: $brand-color;
@@ -2695,7 +2695,7 @@ $clipboard-size: 40px;
 $header-height: 65px;
 
 .fb-body {
-  background-color: $bg-gray;
+  background-color: var(--bg-canvas);
   flex: 1;
 }
 
@@ -2737,18 +2737,12 @@ $header-height: 65px;
     position: sticky;
     top: 0;
     z-index: $zindex-sticky + 2;
-    // z-index: 1021;
+
     backdrop-filter: blur(7px);
   }
 
-  //height: $header-height;
-  background-color: rgba(255, 255, 255, 0.5);
-
-  // position: fixed;
-  // top: 0;
-  //#{$end-direction}: 0;
-  //#{$start-direction}: 100px;
-  // z-index: 100;
+  background-color: var(--bg-blur-white);
+  color: currentColor;
   box-shadow: 0 10px 30px 0 rgba(82, 63, 105, 0.05);
   // height: 80px;
   display: flex;
@@ -2761,7 +2755,7 @@ $header-height: 65px;
 
     h1 {
       font-size: 1.2rem;
-      color: #000;
+      color: currentColor;
     }
 
     &-sub {
@@ -3068,7 +3062,7 @@ $header-height: 65px;
   span {
     position: relative;
     z-index: 1;
-    background-color: $bg-white;
+    @include bg-white;
     padding: 0 5px;
     letter-spacing: 2px;
     margin: 0 auto;
@@ -3581,7 +3575,7 @@ $header-height: 65px;
     }
 
     &-input {
-      //background-color: #fff;
+
       @include bg-white;
       border-radius: $radius;
       border: $border;
@@ -3773,7 +3767,7 @@ $header-height: 65px;
 
 //reports
 .bg-form {
-  //background-color: #fff;
+
   @include bg-white;
   background-repeat: no-repeat;
   background-size: cover;

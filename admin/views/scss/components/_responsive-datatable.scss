@@ -615,7 +615,7 @@ div.dt-button-info {
     width: 400px;
     margin-top: -100px;
     margin-#{$start-direction}: -200px;
-    //background-color: #fff;
+
     @include bg-white;
     border: 2px solid #111;
     -webkit-box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
@@ -907,7 +907,7 @@ div.dt-autofill-list {
     #{$start-direction}: 50%;
     width: 500px;
     margin-#{$start-direction}: -250px;
-    //background-color: #fff;
+
     @include bg-white;
     border-radius: 6px;
     -webkit-box-shadow: 0 0 5px #555;
@@ -976,7 +976,7 @@ div.dt-autofill-background {
 
 table.DTCR_clonedTable.dataTable {
     position: absolute !important;
-    background-color: rgba(255, 255, 255, 0.7);
+    @include bg-blur-white;
     z-index: 202;
 }
 
@@ -988,7 +988,7 @@ div.DTCR_pointer {
 
 table.DTFC_Cloned {
     tr {
-        //background-color: #fff;
+
         @include bg-white;
         margin-bottom: 0;
     }
@@ -998,7 +998,7 @@ div.DTFC_LeftHeadWrapper {
     table {
         border-bottom: none !important;
         margin-bottom: 0 !important;
-        //background-color: #fff;
+
         @include bg-white;
     }
 }
@@ -1007,7 +1007,7 @@ div.DTFC_RightHeadWrapper {
     table {
         border-bottom: none !important;
         margin-bottom: 0 !important;
-        //background-color: #fff;
+
         @include bg-white;
     }
 }
@@ -1098,7 +1098,7 @@ div.DTFC_LeftFootWrapper {
     table {
         border-top: none;
         margin-top: 0 !important;
-        //background-color: #fff;
+
         @include bg-white;
     }
 }
@@ -1107,25 +1107,25 @@ div.DTFC_RightFootWrapper {
     table {
         border-top: none;
         margin-top: 0 !important;
-        //background-color: #fff;
+
         @include bg-white;
     }
 }
 
 div.DTFC_Blocker {
-    //background-color: #fff;
+
     @include bg-white;
 }
 
 table.dataTable.table-striped.DTFC_Cloned {
     tbody {
-        //background-color: #fff;
+
         @include bg-white;
     }
 }
 
 table.dataTable.fixedHeader-floating {
-    //background-color: #fff;
+
     @include bg-white;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
@@ -1133,7 +1133,7 @@ table.dataTable.fixedHeader-floating {
 }
 
 table.dataTable.fixedHeader-locked {
-    //background-color: #fff;
+
     @include bg-white;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
@@ -1479,7 +1479,7 @@ div.DTS {
 
         table {
             z-index: 2;
-            //background-color: #fff;
+
             @include bg-white;
         }
     }

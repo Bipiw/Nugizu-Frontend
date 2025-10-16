@@ -22,7 +22,7 @@
             content: '';
             height: 7px;
             width: 7px;
-            border: solid 1px $border-color;
+            border: solid 1px currentColor;
             border-width: 1px 1px 0 0;
             transform: rotate(45deg);
 

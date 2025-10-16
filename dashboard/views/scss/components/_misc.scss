@@ -572,7 +572,7 @@ mark,
 }
 
 .processing {
-  background-color: rgba(255, 255, 255, 0.55);
+  @include bg-blur-white;
   position: absolute;
   z-index: 1024;
   top: 0;
@@ -587,7 +587,7 @@ mark,
   &:after {
     position: absolute;
     content: "";
-    background-color: rgba(255, 255, 255, 0.05);
+    @include bg-blur-white;
     top: 0;
     bottom: 0;
     #{$start-direction}: 0;

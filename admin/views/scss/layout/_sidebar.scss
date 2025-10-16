@@ -63,7 +63,7 @@ $space: 25px;
                 height: 100%;
                 border-radius: 2px;
                 transition: $transition-base;
-                //background-color: #fff;
+
                 @include bg-white;
             }
 
@@ -72,7 +72,7 @@ $space: 25px;
                 content: "";
                 position: absolute;
                 height: 0.125rem;
-                //background-color: #fff;
+
                 @include bg-white;
                 #{$start-direction}: 0;
                 transition: $transition-base;
@@ -315,7 +315,7 @@ $space: 25px;
 
                     outline: none;
                     border: none;
-                    // background-color: rgba(255, 255, 255, 0.185);
+
                 }
             }
 

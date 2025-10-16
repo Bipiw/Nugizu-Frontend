@@ -20,6 +20,7 @@ $modal-padding: 1.5rem;
   }
 
   &-header {
+    border-color: var(--border-color);
     padding-inline: $modal-padding;
 
     .close {
@@ -49,6 +50,7 @@ $modal-padding: 1.5rem;
   }
 
   &-footer {
+    border-color: var(--border-color);
     padding-inline: $modal-padding;
     // justify-content: inherit;
   }

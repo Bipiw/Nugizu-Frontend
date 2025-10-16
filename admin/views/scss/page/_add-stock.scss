@@ -88,7 +88,7 @@
 
         &:hover {
             color: currentColor;
-            background-color: lighten($bg-gray, 01);
+            background-color: var(--bg-gray-light);
             text-decoration: none;
         }
     }
@@ -220,7 +220,7 @@
         cursor: move;
 
         .actions li a {
-            //background-color: #fff;
+
             @include bg-white;
         }
     }

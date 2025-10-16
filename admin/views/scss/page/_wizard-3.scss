@@ -169,7 +169,7 @@ $wizard: 'wizard';
 .#{$wizard}-v3 {
     &.#{$wizard}-v3--white {
         .#{$wizard}-v3__wrapper {
-            background-color: $bg-white;
+            @include bg-white;
         }
     }
 }

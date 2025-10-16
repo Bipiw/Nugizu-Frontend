@@ -1,6 +1,6 @@
 .pagination {
     display: flex;
-    background-color: $bg-white;
+    @include bg-white;
     border-radius: $common-radius;
     overflow: hidden;
     margin: 0;

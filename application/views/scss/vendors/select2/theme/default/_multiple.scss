@@ -20,7 +20,7 @@
         position: absolute;
         z-index: 1;
         #{$end-direction}: 8px;
-        background-color: rgba(255, 255, 255, 0.8);
+        @include bg-blur-white;
         aspect-ratio: 1/1;
         text-align: center;
 

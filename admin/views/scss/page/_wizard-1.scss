@@ -310,7 +310,7 @@ $wizard: "wizard";
 .#{$wizard}-v1 {
     &.#{$wizard}-v1--white {
         .#{$wizard}-v1__wrapper {
-            background-color: $bg-white;
+            @include bg-white;
             border-radius: 4px;
         }
     }

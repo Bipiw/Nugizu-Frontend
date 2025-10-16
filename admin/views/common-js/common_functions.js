@@ -1,5 +1,8 @@
 function setSiteDefaultLang(langId) {
-    $.cookie('defaultAdminSiteLang', langId, { expires: 10, path: siteConstants.rooturl });
+    $.cookie("defaultAdminSiteLang", langId, {
+        expires: 10,
+        path: siteConstants.rooturl,
+    });
     fcom.updateWithAjax(
         fcom.makeUrl("Home", "setLanguage", [langId]),
         "",
@@ -22,24 +25,22 @@ function getNotifications(type, obj) {
     }
 
     if (typeof obj != undefined) {
-        $(obj).siblings().removeClass('is-current');
-        $(obj).addClass('is-current');
+        $(obj).siblings().removeClass("is-current");
+        $(obj).addClass("is-current");
     }
 
-    fcom.updateWithAjax(
-        url,
-        "",
-        function (res) {
-            fcom.closeProcessing();
-            fcom.removeLoader();
-            $(".notificationListJS").html(res.html);
-            $('.notifiLinkViewAllJs').attr('href', viewAllUrl);
-            $('.notifiLinkCount').addClass('hide');
-            if (type == 0) {
-                $('.notifiLinkCount').removeClass('hide').text(res.notifyCount + " " + langLbl.unread);
-            }
+    fcom.updateWithAjax(url, "", function (res) {
+        fcom.closeProcessing();
+        fcom.removeLoader();
+        $(".notificationListJS").html(res.html);
+        $(".notifiLinkViewAllJs").attr("href", viewAllUrl);
+        $(".notifiLinkCount").addClass("hide");
+        if (type == 0) {
+            $(".notifiLinkCount")
+                .removeClass("hide")
+                .text(res.notifyCount + " " + langLbl.unread);
         }
-    );
+    });
 }
 
 /* function getHelpCenterContent(controller, action = "") {
@@ -63,14 +64,11 @@ function getNotifications(type, obj) {
   );
 } */
 
-
-
-
 copyText = function (obj, applyToolTipInfo = true) {
     var title = $(obj).data("title");
 
     if (!navigator.clipboard) {
-        console.warn('clipboard API only works on localhost and https');
+        console.warn("clipboard API only works on localhost and https");
         // Clipboard API  only works on localhost anf https as per doc
         return;
     }
@@ -85,7 +83,7 @@ copyText = function (obj, applyToolTipInfo = true) {
 };
 
 tooltipCopyHelper = function (obj, title) {
-    title = 'undefined' == typeof title || '' == title ? '' : ': ' + title;
+    title = "undefined" == typeof title || "" == title ? "" : ": " + title;
     $(obj)
         .tooltip("hide")
         .attr("data-bs-original-title", langLbl.copied + title)
@@ -123,7 +121,9 @@ function googleCaptcha() {
         if (0 < inputObj.length && "undefined" !== typeof grecaptcha) {
             grecaptcha.ready(function () {
                 grecaptcha
-                    .execute(langLbl.captchaSiteKey, { action: inputObj.data("action") })
+                    .execute(langLbl.captchaSiteKey, {
+                        action: inputObj.data("action"),
+                    })
                     .then(function (token) {
                         inputObj.val(token);
                         gCaptcha = true;
@@ -136,7 +136,9 @@ function googleCaptcha() {
 }
 
 getSlugUrl = function (obj, str, extra, pos) {
-    if (pos == undefined) { pos = "pre" };
+    if (pos == undefined) {
+        pos = "pre";
+    }
     var str = str
         .toString()
         .toLowerCase()
@@ -154,11 +156,21 @@ getSlugUrl = function (obj, str, extra, pos) {
 
     $(obj)
         .next()
-        .html('<a target="_blank" href="' + SITE_ROOT_URL + str + '">' + SITE_ROOT_URL + str + '</a>');
+        .html(
+            '<a target="_blank" href="' +
+                SITE_ROOT_URL +
+                str +
+                '">' +
+                SITE_ROOT_URL +
+                str +
+                "</a>"
+        );
 };
 
 getIdentifier = function (obj) {
-    $(obj).next().html(langLbl.systemIdentifier + " : " + obj.value);
+    $(obj)
+        .next()
+        .html(langLbl.systemIdentifier + " : " + obj.value);
 };
 
 Slugify = function (str, str_val_id, is_slugify) {
@@ -171,7 +183,9 @@ Slugify = function (str, str_val_id, is_slugify) {
         .replace(/^-+/, "") /*  Trim - from start of text */
         .replace(/-+$/, "");
     if ($("#" + is_slugify).val() == 0) {
-        $("#" + str_val_id).val(str).keyup();
+        $("#" + str_val_id)
+            .val(str)
+            .keyup();
     }
 };
 
@@ -200,16 +214,18 @@ select2 = function (
     callbackOnSelect = "",
     callbackOnUnSelect = "",
     processResultsCallback = "",
-    data = [],
+    data = []
 ) {
     let ele = $("#" + elmId);
     if (1 > ele.length) {
         return false;
     }
 
-    var obj = ele.closest('form').length ? ele.closest('form') : null;
+    var obj = ele.closest("form").length ? ele.closest("form") : null;
     ele.select2({
-        dropdownParent: ele.data('dropdownparent-id') ? $('#' + ele.data('dropdownparent-id')) : obj,
+        dropdownParent: ele.data("dropdownparent-id")
+            ? $("#" + ele.data("dropdownparent-id"))
+            : obj,
         closeOnSelect: ele.data("closeOnSelect") || true,
         data: data,
         /*dir: layoutDirection,*/
@@ -226,9 +242,9 @@ select2 = function (
                         keyword: params.term, // search term
                         page: params.page,
                         fIsAjax: 1,
-                        fOutMode: 'json'
+                        fOutMode: "json",
                     },
-                    ("function" == typeof postdata ? postdata(ele) : postdata)
+                    "function" == typeof postdata ? postdata(ele) : postdata
                 );
             },
             processResults: function (data, params) {
@@ -251,50 +267,69 @@ select2 = function (
         },
         minimumInputLength: 0,
         dropdownPosition: "below",
-    }).on("select2:selecting", function (e) {
-        if ("function" == typeof callbackOnSelect) {
-            callbackOnSelect(e);
-        }
-    }).on("select2:unselecting", function (e) {
-        if ("function" == typeof callbackOnUnSelect) {
-            callbackOnUnSelect(e);
-        }
-    }).on('select2:open', function (e) {
-        if (ele.attr('multiple') == undefined) {
-            $('#select2-' + elmId + '-results').closest('.select2-dropdown').addClass("custom-select2 custom-select2-single")
-        } else {
-            $('#select2-' + elmId + '-results').closest('.select2-dropdown').addClass("custom-select2 custom-select2-multiple");
-        }
-    });
+    })
+        .on("select2:selecting", function (e) {
+            if ("function" == typeof callbackOnSelect) {
+                callbackOnSelect(e);
+            }
+        })
+        .on("select2:unselecting", function (e) {
+            if ("function" == typeof callbackOnUnSelect) {
+                callbackOnUnSelect(e);
+            }
+        })
+        .on("select2:open", function (e) {
+            if (ele.attr("multiple") == undefined) {
+                $("#select2-" + elmId + "-results")
+                    .closest(".select2-dropdown")
+                    .addClass("custom-select2 custom-select2-single");
+            } else {
+                $("#select2-" + elmId + "-results")
+                    .closest(".select2-dropdown")
+                    .addClass("custom-select2 custom-select2-multiple");
+            }
+        });
 
     var select2Selector = ele.data("select2");
-    var elementName = ele.attr('name').replace('[]', '');
+    var elementName = ele.attr("name").replace("[]", "");
     select2Selector.$container.addClass("custom-select2");
 
-    if ('undefined' != typeof (select2Selector.dropdown)) {
-        $(select2Selector.dropdown.$search).attr({ 'name': elementName + '-select2', 'autocomplete': 'no' });
+    if ("undefined" != typeof select2Selector.dropdown) {
+        $(select2Selector.dropdown.$search).attr({
+            name: elementName + "-select2",
+            autocomplete: "no",
+        });
     }
 
-    if ('undefined' != typeof (select2Selector.selection)) {
-        $(select2Selector.selection.$search).attr({ 'name': elementName + '-select2', 'autocomplete': 'no' });
+    if ("undefined" != typeof select2Selector.selection) {
+        $(select2Selector.selection.$search).attr({
+            name: elementName + "-select2",
+            autocomplete: "no",
+        });
     }
 
-    if (0 < ele.closest(".advancedSearchJs").length || 0 < ele.closest(".form-group").length) {
+    if (
+        0 < ele.closest(".advancedSearchJs").length ||
+        0 < ele.closest(".form-group").length
+    ) {
         select2Selector.$container.addClass("custom-select2-width");
     }
 
-
-    if (ele.attr('multiple') != undefined) {
-        select2Selector.$container.addClass("custom-select2 custom-select2-multiple");
+    if (ele.attr("multiple") != undefined) {
+        select2Selector.$container.addClass(
+            "custom-select2 custom-select2-multiple"
+        );
     } else {
-        select2Selector.$container.addClass("custom-select2 custom-select2-single");
+        select2Selector.$container.addClass(
+            "custom-select2 custom-select2-single"
+        );
     }
     $("." + $.ykmodal.element).removeAttr("tabindex");
 };
 
-$(document).on('select2:open', () => {
+$(document).on("select2:open", () => {
     setTimeout(function () {
-        document.querySelector('.select2-search__field').focus();
+        document.querySelector(".select2-search__field").focus();
     }, 10);
 });
 /**
@@ -302,89 +337,104 @@ $(document).on('select2:open', () => {
  */
 redirectUser = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['user_id'] = id;
+        extraData["user_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('Users'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("Users"), extraData, 0, true);
 };
 
 redirectToShop = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['shop_id'] = id;
+        extraData["shop_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('Shops'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("Shops"), extraData, 0, true);
 };
 
 redirectToProduct = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['product_id'] = id;
+        extraData["product_id"] = id;
     }
-    window.open(fcom.makeUrl('Products', 'form', [id]), "_blank");
+    window.open(fcom.makeUrl("Products", "form", [id]), "_blank");
 };
 
 redirectToProductList = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['product_id'] = id;
+        extraData["product_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('Products'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("Products"), extraData, 0, true);
 };
 
 redirectToSellerProduct = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['selprod_id'] = id;
+        extraData["selprod_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('SellerProducts'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("SellerProducts"), extraData, 0, true);
 };
 
 redirectToShopReport = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['shop_id'] = id;
+        extraData["shop_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('ShopReports'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("ShopReports"), extraData, 0, true);
 };
 
 redirectToProductReviews = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['reviewed_for_id'] = id;
+        extraData["reviewed_for_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('ProductReviews'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("ProductReviews"), extraData, 0, true);
 };
 
 redirectToBlogPosts = function (id, extraData = {}) {
     if (0 < id) {
-        extraData['bpcat_id'] = id;
+        extraData["bpcat_id"] = id;
     }
-    redirectfunc(fcom.makeUrl('BlogPosts'), extraData, 0, true);
+    redirectfunc(fcom.makeUrl("BlogPosts"), extraData, 0, true);
 };
 
 redirectfunc = async function (url, hiddenfields = {}, nid, newTab) {
     newTab = typeof newTab != "undefined" ? newTab : true;
     if (nid > 0) {
         await $.ajax({
-            url: fcom.makeUrl('Notifications', 'updateReadStatus'),
-            type: 'POST',
-            data: { recordId: nid, status: 1, fOutMode: 'json', fIsAjax: 1 },
+            url: fcom.makeUrl("Notifications", "updateReadStatus"),
+            type: "POST",
+            data: { recordId: nid, status: 1, fOutMode: "json", fIsAjax: 1 },
         });
     }
     var target = newTab ? ' target="_blank" ' : " ";
     let inputs = "";
     $.each(hiddenfields, function (index, value) {
-        inputs += '<input type="hidden" name="' + index + '" value="' + value + '">';
+        inputs +=
+            '<input type="hidden" name="' + index + '" value="' + value + '">';
     });
-    $("<form" + target + 'action="' + url + '" method="POST">' + inputs + "</form>").appendTo($(document.body)).submit();
+    $(
+        "<form" +
+            target +
+            'action="' +
+            url +
+            '" method="POST">' +
+            inputs +
+            "</form>"
+    )
+        .appendTo($(document.body))
+        .submit();
 };
-
 
 markNavActive = function (ele) {
     ele.addClass("active");
     var menuLink = ele.parents("li:not(.hasNestedChildJs)").find(".menuLinkJs");
-    menuLink.addClass("active").removeClass('collapsed');
-    var target = menuLink.data('bsTarget');
-    $(target).addClass('show');
+    menuLink.addClass("active").removeClass("collapsed");
+    var target = menuLink.data("bsTarget");
+    $(target).addClass("show");
     ele.parents("li.hasNestedChildJs").find(".collapseJs").addClass("show");
-    $('.sidebarMenuJs').animate({
-        scrollTop: ele.closest('ul').offset().top - $('.sidebarMenuJs').offset().top - 30
-    }, 100);
-
+    $(".sidebarMenuJs").animate(
+        {
+            scrollTop:
+                ele.closest("ul").offset().top -
+                $(".sidebarMenuJs").offset().top -
+                30,
+        },
+        100
+    );
 };
 
 $(document).ready(function () {
@@ -393,8 +443,8 @@ $(document).ready(function () {
 
     $(".sidebarMenuJs .navLinkJs").each(function () {
         var attr = $(this).attr("href");
-        var href = '';
-        if (typeof attr !== 'undefined' && attr !== false) {
+        var href = "";
+        if (typeof attr !== "undefined" && attr !== false) {
             var href = attr.replace(/^\/|\/$/g, "");
         }
 
@@ -402,7 +452,10 @@ $(document).ready(function () {
             markNavActive($(this));
         } else {
             var selectors = $(this).data("selector");
-            if ('undefined' != typeof selectors && -1 != jQuery.inArray(controllerName, selectors)) {
+            if (
+                "undefined" != typeof selectors &&
+                -1 != jQuery.inArray(controllerName, selectors)
+            ) {
                 markNavActive($(this));
             }
         }
@@ -410,14 +463,20 @@ $(document).ready(function () {
     /* Active Sidebar Link. */
 
     /* alert-text close */
-    $(document).on('click', '.closeAlertJs', function () {
-        $.cookie($(this).attr("data-name"), true, { expires: 30, path: siteConstants.rooturl });
+    $(document).on("click", ".closeAlertJs", function () {
+        $.cookie($(this).attr("data-name"), true, {
+            expires: 30,
+            path: siteConstants.rooturl,
+        });
     });
 
     /* alert-text close */
-    $(document).on('click', '.openAlertJs', function () {
+    $(document).on("click", ".openAlertJs", function () {
         if ($(".mainHeaderJs").find(".closeAlertJs").length == 0) {
-            $.cookie($(this).attr("data-name"), false, { expires: 30, path: siteConstants.rooturl });
+            $.cookie($(this).attr("data-name"), false, {
+                expires: 30,
+                path: siteConstants.rooturl,
+            });
             data = "id=" + $(this).attr("data-pageid");
             fcom.updateWithAjax(
                 fcom.makeUrl("PageLanguageData", "displayAlert"),
@@ -433,7 +492,7 @@ $(document).ready(function () {
         }
     });
 
-    $('.dropdown-menu.dropDownMenuBlockClose').on('click', function (e) {
+    $(".dropdown-menu.dropDownMenuBlockClose").on("click", function (e) {
         e.stopPropagation();
     });
 
@@ -449,3 +508,21 @@ $(document).ready(function () {
           }
       });*/
 });
+
+function initThemeSwitch() {
+    const checkbox = document.querySelector(".theme-switch input");
+    const html = document.documentElement; // <html> tag
+
+    // Load saved theme
+    const savedTheme = getCookie("ykThemeMode") || "light";
+    html.setAttribute("data-theme", savedTheme);
+    checkbox.checked = savedTheme === "dark";
+
+    // Listen for toggle
+    checkbox.addEventListener("change", () => {
+        const currentTheme = checkbox.checked ? "dark" : "light";
+        html.setAttribute("data-theme", currentTheme);
+        setCookie("ykThemeMode", currentTheme);
+    });
+}
+document.addEventListener("DOMContentLoaded", initThemeSwitch);

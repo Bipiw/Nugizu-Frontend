@@ -1,7 +1,7 @@
 $card-space: 1.5625rem;
 $card-radius: 1px;
 $card-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.02);
-$card-bg: #fff;
+$card-bg: var(--card-bg);
 $card: "card";
 
 .#{$card} {
@@ -32,6 +32,7 @@ $card: "card";
         position: relative;
         padding: 20px $card-space;
         border-bottom: $border;
+        border-color: var(--border-color);
 
         @include media-breakpoint-down(md) {
             flex-direction: column;
@@ -39,7 +40,6 @@ $card: "card";
         }
 
         &-label {
-            color: $txt-body;
             font-size: 1.2rem;
             font-weight: 500;
             display: flex;
@@ -222,6 +222,7 @@ $card: "card";
         $selfFoot: &;
         padding: $card-space;
         border-top: $border;
+        border-color: var(--border-color);
         border-bottom-left-radius: 4px;
         border-bottom-right-radius: 4px;
 
@@ -580,7 +581,8 @@ $card: "card";
     }
 
     &#{&}-solid-light {
-        background: #ffffff;
+
+        @include bg-white;
 
         #{$selfHead} {
             color: $dark-color;

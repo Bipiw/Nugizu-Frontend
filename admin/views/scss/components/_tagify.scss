@@ -32,7 +32,7 @@
 
         &__wrapper {
             font-size: 0.85rem;
-            background-color: $bg-white;
+            @include bg-white;
             padding: 1rem;
             // @extend .dropdown-menu;
         }
@@ -163,7 +163,7 @@
 }
 
 .custom-tagify {
-    //background-color: #fff;
+
     @include bg-white;
     border: 1px solid $border-color;
     height: auto;

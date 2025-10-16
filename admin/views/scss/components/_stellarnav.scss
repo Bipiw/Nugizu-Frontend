@@ -21,7 +21,7 @@
             position: absolute;
             z-index: 9900;
             display: none;
-            background-color: $bg-white;
+            @include bg-white;
             color: $bg-white-inverse;
             padding: 1rem 0;
             border-radius: 1px;

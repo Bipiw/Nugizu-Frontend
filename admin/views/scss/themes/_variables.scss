@@ -1,35 +1,136 @@
-:root {
-  --brand-color: #0073cf;
-  --brand-color-inverse: #ffffff;
-  --primary-color: #0073cf;
-  --primary-color-inverse: #ffffff;
-  --third-color: #0073cf;
-  --third-color-inverse: #ffffff;
+@mixin theme($theme) {
+    @if $theme ==light {
+
+        // Base Colors
+        --bg-white: hsl(0, 0%, 100%);
+        --bg-white-text: hsl(0, 0%, 10%);
+        --bg-blur-white: rgba(255, 255, 255, 0.75);
+        --bg-black: hsl(0, 17%, 5%);
+        --bg-black-text: hsl(0, 0%, 86%);
+        --bg-blur-black: rgba(0, 0, 0, 0.75);
+        --card-bg: #fff;
+
+        // Text Colors
+        --txt-black: rgba(0, 0, 0, 1);
+        --txt-body: rgba(0, 0, 0, 0.97);
+        --txt-gray: rgba(0, 0, 0, 0.77);
+        --txt-gray-light: rgba(0, 0, 0, 0.60);
+        --text-muted: #888888;
+        --text-secondary: #696969;
+        --txt-white: #fff;
+
+        // Borders
+        --border-color: #dee2e6;
+        --border-white: #fff;
+        --border-black: #000;
+
+        // Background Grays
+        --bg-canvas: #f3f6f9;
+        --bg-gray: #DCDDDE;
+        --bg-gray-light: #edeff1;
+        --bg-gray-dark: #C2C3C4;
+        --bg-sidebar: #f2f7ff;
+
+        // Forms
+        --bg-form: #1770ca;
+        --bg-form-inverse: #fff;
+        --black: rgba(0, 0, 0, 1);
+        --white: rgba(255, 255, 255, 1);
+        --bg-placeholder: rgba(0, 0, 0, 0.03);
+
+        // Checkbox / Switch
+        --checkbox-bg: #000;
+        --checkbox-bg-light: #000;
+        --checkbox-bg-inverse: #fff;
+
+        // Effects
+        --switch-shadow: 0px 0px 10px 3px rgba(0, 0, 0, 0.1) inset;
+        --transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+
+
+        body {
+            color: var(--bg-white-text);
+        }
+    }
+
+    @else if $theme ==dark {
+        // Base Colors
+        --bg-white: hsl(0, 0%, 8%);
+        --bg-white-text: hsl(0, 0%, 90%);
+        --bg-blur-white: rgba(30, 30, 30, 0.75);
+        --bg-black: hsl(0, 0%, 100%);
+        --bg-black-text: hsl(0, 0%, 15%);
+        --bg-blur-black: rgba(255, 255, 255, 0.75);
+        --card-bg: #15171a;
+
+        // Text Colors
+        --txt-black: rgba(255, 255, 255, 1);
+        --txt-body: rgba(255, 255, 255, 0.97);
+        --txt-gray: rgba(255, 255, 255, 0.77);
+        --txt-gray-light: rgba(255, 255, 255, 0.6);
+        --text-muted: #aaaaaa;
+        --text-secondary: #b8b8b8;
+        --txt-white: #000;
+
+        // Borders
+        --border-color: #3a3a3a;
+        --border-white: #000;
+        --border-black: #fff;
+
+        // Background Grays
+        --bg-canvas: #0f0b0b;
+        --bg-gray: #2d2d2d;
+        --bg-gray-light: #3a3a3a;
+        --bg-gray-dark: #1a1a1a;
+        --bg-sidebar: #181a20;
+
+        // Forms
+        --bg-form: #1770ca;
+        --bg-form-inverse: #fff;
+        --black: rgba(255, 255, 255, 1);
+        --white: rgba(0, 0, 0, 1);
+        --bg-placeholder: rgba(255, 255, 255, 0.06);
+
+        // Checkbox / Switch
+        --checkbox-bg: #fff;
+        --checkbox-bg-light: #fff;
+        --checkbox-bg-inverse: #000;
+
+        // Effects
+        --switch-shadow: 0px 0px 10px 3px rgba(255, 255, 255, 0.1) inset;
+        --transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+    }
 }
 
-/* Dark Theme */
-@media (prefers-color-scheme: dark) {
-  body {
-    // background-color: #121212;
-    // color: #e0e0e0;
-  }
+// ---------------------------------------------
+// THEME USAGE
+// ---------------------------------------------
+:root {
+    @include theme(light);
+}
 
-  [data-theme="dark"] {
-    body {
-      // background: var(--bg-gray);
-    }
-  }
+[data-theme="dark"] {
+    @include theme(dark);
+}
 
-  &:root {
-    --txt-body: #fff;
-    --txt-gray: #888;
-    --bg-white: #000;
-    --bg-white-inverse: #fff;
-    --bg-black: #fff;
-    --bg-black-inverse: #000;
-    --bg-gray: #1d1d1d;
-    --border-color: #232323;
-  }
+// ---------------------------------------------
+// BASE VARIABLES
+// ---------------------------------------------
+:root {
+    --brand-color: #0073cf;
+    --brand-color-inverse: #ffffff;
+    --primary-color: #0073cf;
+    --primary-color-inverse: #ffffff;
+    --third-color: #0073cf;
+    --third-color-inverse: #ffffff;
+    // --txt-body: #fff;
+    // --txt-gray: #888;
+    // --bg-white: #000;
+    // --bg-white-inverse: #fff;
+    // --bg-black: #fff;
+    // --bg-black-inverse: #000;
+    // --bg-gray: #1d1d1d;
+    // --border-color: #232323;
 }
 
 //default colors
@@ -39,8 +140,8 @@ $brand-color: #0073cf;
 $brand-color-inverse: #ffffff;
 $primary-color: var(--primary-color);
 $primary-color-inverse: var(--primary-color-inverse);
-//$secondary-color: #6DCDEF;
-// $secondary-color-inverse: #FFFFFF;
+$secondary-color: #6DCDEF;
+$secondary-color-inverse: #FFFFFF;
 $third-color: var(--third-color);
 $third-color-inverse: var(--third-color-inverse);
 
@@ -63,32 +164,42 @@ $gap-sm: 1rem;
 
 //fixed theme colors
 $txt-brand: $brand-color;
-$txt-body: rgba(0, 0, 0, 0.87);
-$txt-gray: rgba(0, 0, 0, 0.67);
-$txt-black: rgba(0, 0, 0, 1);
-$text-muted: #888888;
-$text-secondary: #696969;
-$txt-white: #fff;
+$txt-secondary: $secondary-color;
+$txt-black: var(--txt-black);
+$txt-body: var(--txt-body);
+$txt-gray: var(--txt-gray);
+$txt-gray-light: var(--txt-gray-light);
+$text-muted: var(--text-muted);
+$text-secondary: var(--text-secondary);
+$txt-white: var(--txt-white);
 
-//border colors
-$border-color: #dee2e6;
-$border: solid 1px $border-color;
-$border-light: solid 1px lighten($border-color, 5);
+
+//Border colors
+$border-color: var(--border-color);
+$border: solid 1px var(--border-color);
+$border-black: solid 1px var(--border-black);
+$border-light: solid 1px var(--border-white);
 $border-transparent: solid 1px transparent;
 $focus-outline: 1px solid #888;
-$border-black: solid 1px #000;
 $border-brand: $brand-color;
 
 
-//backgrounds colors
+//Backgrounds colors
 $bg-white: #fff;
 $bg-white-inverse: $txt-body;
+
 $bg-black: #000;
 $bg-black-inverse: #fff;
+
 $bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
+
 $bg-light: #f3f4f5;
-$bg-gray: #f3f6f9;
-$gray-light: #f3f4f5;
+$bg-gray: var(--bg-gray);
+$bg-gray-light: var(--bg-gray-light);
+$bg-gray-dark: var(--bg-gray-dark);
+$bg-canvas: #f3f6f9;
+
+
 $bg-placeholder: rgba(0, 0, 0, 0.03);
 $bg-form: #1770ca;
 $bg-form-inverse: #fff;
@@ -106,11 +217,11 @@ $shadow6: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 $shadow8: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
 $shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-  rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 $shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
-  rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
-  rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
+    rgba(0, 0, 0, 0.09) 0px -3px 5px;
 
 
 
@@ -148,335 +259,345 @@ $avatar-ratio: 1/1;
 
 //Bg brand
 @mixin bg-brand {
-  background-color: $brand-color;
-  color: $brand-color-inverse;
+    background-color: $brand-color;
+    color: $brand-color-inverse;
 }
 
 @mixin bg-brand-light {
-  background-color: $bg-brand-light;
-  color: #000;
+    background-color: $bg-brand-light;
+    color: #000;
 }
 
 @mixin bg-secondary {
-  background-color: $secondary-color;
-  color: $secondary-color-inverse;
+    background-color: $secondary-color;
+    color: $secondary-color-inverse;
 }
 
 @mixin bg-third {
-  background-color: $third-color;
-  color: $third-color-inverse;
+    background-color: $third-color;
+    color: $third-color-inverse;
 }
 
 @mixin bg-white {
-  background-color: #fff;
-  color: #000;
+    background-color: var(--bg-white);
+    color: var(--bg-white-text);
 }
 
 @mixin bg-black {
-  background-color: #000;
-  color: #fff;
+    background-color: var(--bg-black);
+    color: var(--bg-black-text);
 }
 
 @mixin bg-gray {
-  background-color: $bg-gray;
-  color: $txt-body;
+    background-color: $bg-gray;
+    color: $txt-body;
+}
+
+@mixin bg-gray-light {
+    background-color: $bg-gray-light;
+    color: $txt-body;
 }
 
 @mixin bg-gray-dark {
-  background-color: $bg-gray;
-  color: $txt-body;
-}
-
-@mixin bg-form {
-  background-color: $bg-form;
-  color: $bg-form-inverse;
+    background-color: $bg-gray-dark;
+    color: $txt-body;
 }
 
 @mixin bg-blur-white {
-  background-color: rgba(255, 255, 255, 0.75);
-  color: #000;
-  backdrop-filter: blur(7px);
+    background-color: var(--bg-blur-white);
+    color: var(--txt-body);
+    backdrop-filter: blur(10px);
 }
+
+@mixin bg-blur-black {
+    background-color: var(--bg-blur-black);
+    color: var(--txt-white);
+    backdrop-filter: blur(10px);
+}
+
+@mixin bg-form {
+    background-color: var(--bg-form);
+    color: var(--bg-form-inverse);
+}
+
+
 
 
 
 //Bg messages
 @mixin bg-success {
-  background-color: lighten($color: #1dc9b7, $amount: 45);
-  color: darken($color: #1dc9b7, $amount: 10);
+    background-color: lighten($color: #1dc9b7, $amount: 45);
+    color: darken($color: #1dc9b7, $amount: 10);
 }
 
 @mixin bg-warning {
-  background-color: lighten($color: #ffb822, $amount: 45);
-  color: darken($color: #ffb822, $amount: 10);
+    background-color: lighten($color: #ffb822, $amount: 45);
+    color: darken($color: #ffb822, $amount: 10);
 }
 
 @mixin bg-info {
-  background-color: lighten($color: #5578eb, $amount: 25);
-  color: darken($color: #5578eb, $amount: 10);
+    background-color: lighten($color: #5578eb, $amount: 25);
+    color: darken($color: #5578eb, $amount: 10);
 }
 
 @mixin bg-danger {
-  background-color: lighten($color: #fd397a, $amount: 35);
-  color: darken($color: #fd397a, $amount: 10);
+    background-color: lighten($color: #fd397a, $amount: 35);
+    color: darken($color: #fd397a, $amount: 10);
 }
 
 //Blur
 @mixin bg-blur-brand {
-  background-color: rgba(var(--brand-color-alpha), 0.1);
-  color: $brand-color-inverse;
-  backdrop-filter: blur(10px);
+    background-color: rgba(var(--brand-color-alpha), 0.1);
+    color: $brand-color-inverse;
+    backdrop-filter: blur(10px);
 }
 
 @mixin bg-blur-white {
-  background-color: rgba(255, 255, 255, 0.93);
-  color: #000;
-  backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.93);
+    color: #000;
+    backdrop-filter: blur(10px);
 }
 
 @mixin bg-blur-black {
-  background-color: rgba(0, 0, 0, 0.75);
-  color: #fff;
-  backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    backdrop-filter: blur(10px);
 }
 
 @mixin bg-blur-gray {
-  backdrop-filter: blur(8px);
-  background-color: rgba(41, 41, 41, 0.45);
-  color: #fff;
+    backdrop-filter: blur(8px);
+    background-color: rgba(41, 41, 41, 0.45);
+    color: #fff;
 }
 
 //Push auto
 @mixin push--auto {
-  margin: {
-    #{$start-direction}: auto;
-    #{$end-direction}: auto;
-  }
+    margin: {
+        #{$start-direction}: auto;
+        #{$end-direction}: auto;
+    }
 }
 
 //Pseudo
 @mixin pseudo($display: block, $pos: absolute, $content: "") {
-  content: $content;
-  display: $display;
-  position: $pos;
+    content: $content;
+    display: $display;
+    position: $pos;
 }
 
 //Responsive ratio
 @mixin responsive-ratio($x, $y, $pseudo: false) {
-  $padding: unquote(($y / $x) * 100 + "%");
+    $padding: unquote(($y / $x) * 100 + "%");
 
-  @if $pseudo {
-    &:before {
-      @include pseudo($pos: relative);
-      width: 100%;
-      padding-top: $padding;
+    @if $pseudo {
+        &:before {
+            @include pseudo($pos: relative);
+            width: 100%;
+            padding-top: $padding;
+        }
     }
-  }
 
-  @else {
-    padding-top: $padding;
-  }
+    @else {
+        padding-top: $padding;
+    }
 }
 
 // img absolute
 @mixin img-absolute {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  #{$end-direction}: 0;
-  #{$start-direction}: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    #{$end-direction}: 0;
+    #{$start-direction}: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 //Truncate
 @mixin truncate($truncation-boundary) {
-  max-width: $truncation-boundary;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    max-width: $truncation-boundary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 // Image Placeholder 
 @mixin placeholder {
-  background-color: $bg-placeholder;
-  background-image: url(../images/retina/image.svg);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 50% 50%;
+    background-color: $bg-placeholder;
+    background-image: url(../images/retina/image.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 50% 50%;
 }
 
 @-webkit-keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+    0% {
+        background-position: -1200px 0;
+    }
 
-  100% {
-    background-position: 1200px 0;
-  }
+    100% {
+        background-position: 1200px 0;
+    }
 }
 
 @keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+    0% {
+        background-position: -1200px 0;
+    }
 
-  100% {
-    background-position: 1200px 0;
-  }
+    100% {
+        background-position: 1200px 0;
+    }
 }
 
 @mixin underline {
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  transition: background-size 0.2s;
-  text-decoration: none;
-  background-size: 0% 1px;
-  border: none;
+    text-rendering: optimizeLegibility;
+    transition: color 0.3s ease-in-out;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 50% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    transition: background-size 0.2s;
+    text-decoration: none;
+    background-size: 0% 1px;
+    border: none;
 
-  &:is(:hover, :focus, :active) {
-    color: currentColor;
-    text-decoration: none !important;
-    background-size: 100% 1px;
-  }
+    &:is(:hover, :focus, :active) {
+        color: currentColor;
+        text-decoration: none !important;
+        background-size: 100% 1px;
+    }
 }
 
 @mixin btn-hover {
-  background-color: transparent;
-  position: relative;
-  overflow: hidden;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
 
-  &::before {
-    content: "";
-    background: rgba(0, 0, 0, 0.08);
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    #{$start-direction}: 0;
-    #{$end-direction}: 0;
-    opacity: 0;
-    transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
-    //transition: all 0.2s ease;
-    transform: scale(0.75);
-    backface-visibility: hidden;
-    pointer-events: none;
-  }
-
-  &:is(:hover, :focus, :active, .active) {
     &::before {
-      opacity: 1;
-      transform: scale(1);
+        content: "";
+        background: rgba(0, 0, 0, 0.08);
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
+        opacity: 0;
+        transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
+        //transition: all 0.2s ease;
+        transform: scale(0.75);
+        backface-visibility: hidden;
+        pointer-events: none;
     }
-  }
+
+    &:is(:hover, :focus, :active, .active) {
+        &::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
 }
 
 @mixin button {
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
 }
 
 @mixin avatar {
-  @include bg-brand;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  width: 40px;
-  height: 40px;
+    @include bg-brand;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    width: 40px;
+    height: 40px;
 }
 
 @mixin shine {
-  position: relative;
+    position: relative;
 
-  &:before {
-    position: absolute;
-    top: 0;
-    #{$start-direction}: -75%;
-    z-index: 2;
-    display: block;
-    content: "";
-    width: 50%;
-    height: 100%;
-    background: -webkit-linear-gradient(left,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.3) 100%);
-    background: linear-gradient(to right,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.3) 100%);
-    transform: skewX(-25deg);
-  }
-
-  &:hover::before {
-    animation: shine 0.75s;
-  }
-
-  @-webkit-keyframes shine {
-    100% {
-      #{$start-direction}: 125%;
+    &:before {
+        position: absolute;
+        top: 0;
+        #{$start-direction}: -75%;
+        z-index: 2;
+        display: block;
+        content: "";
+        width: 50%;
+        height: 100%;
+        background: -webkit-linear-gradient(left,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 100%);
+        background: linear-gradient(to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 100%);
+        transform: skewX(-25deg);
     }
-  }
 
-  @keyframes shine {
-    100% {
-      #{$start-direction}: 125%;
+    &:hover::before {
+        animation: shine 0.75s;
     }
-  }
+
+    @-webkit-keyframes shine {
+        100% {
+            #{$start-direction}: 125%;
+        }
+    }
+
+    @keyframes shine {
+        100% {
+            #{$start-direction}: 125%;
+        }
+    }
 }
 
 @mixin center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 @mixin zoom {
-  line-height: 1;
-  position: relative;
-  overflow: hidden;
-  will-change: transform;
+    line-height: 1;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
 
-  img {
-    transition: all .4s;
-
-  }
-
-  &:hover {
     img {
-      transform: scale(1.03);
+        transition: all .4s;
+
     }
-  }
+
+    &:hover {
+        img {
+            transform: scale(1.03);
+        }
+    }
 }
 
 @mixin no-button {
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  margin: 0;
-  padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
 }
 
-
-
 @mixin focus-visible {
-  outline: rgb(19, 110, 248) solid 2px;
-  outline-offset: 3px;
-
+    outline: rgb(19, 110, 248) solid 2px;
+    outline-offset: 3px;
 }
 
 @mixin btnScale {
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-
-  &:active {
-    transform: scale(0.96);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
-  }
+
+    &:active {
+        transform: scale(0.96);
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
 }

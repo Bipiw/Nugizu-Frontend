@@ -16,7 +16,7 @@
 
   .close-layer {
     box-shadow: $shadow1;
-    //background-color: #fff;
+
     @include bg-white;
     border-radius: 50%;
     #{$end-direction}: -10px;
@@ -25,7 +25,7 @@
 }
 
 .uploaded-file {
-  background-color: $bg-white;
+  @include bg-white;
   border: $border;
   border-radius: $radius;
   display: flex;
