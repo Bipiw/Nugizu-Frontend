@@ -32,7 +32,7 @@ if ($fld) {
 
     if (0 < $image['afile_id'] && $isVideoAttachment) {
         $href = UrlHelper::getStaticImageUrl($image['afile_physical_path']);
-        $fld->htmlAfterField = '<a class="link-text" href="' . $href . '" data-featherlight="iframe" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666">' . $image['afile_name'] . '</a>';
+        $fld->htmlAfterField = '<a class="link-text" href="' . $href . '" data-featherlight="iframe" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666">' . $image['afile_name'] . '</a></br><span class="form-text text-muted">' . Labels::getLabel('LBL_PLEASE_ADD_THUMBNAIL_TO_UPLOAD_VIDEO_FILE', $siteLangId) . '</span>';
     }
 }
 

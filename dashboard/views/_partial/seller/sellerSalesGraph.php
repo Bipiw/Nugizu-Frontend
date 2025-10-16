@@ -2,17 +2,59 @@
 
 <!-- load Google AJAX API -->
 <script type="text/javascript">
-	$salesKey = <?php echo json_encode(array_keys($dashboardInfo['sales_earnings_chart_data'])); ?>;
-	$salesVal = <?php echo json_encode(array_values($dashboardInfo['sales_earnings_chart_data']));
+	var $salesKey = <?php echo json_encode(array_keys($dashboardInfo['sales_earnings_chart_data'])); ?>;
+	var $salesVal = <?php echo json_encode(array_values($dashboardInfo['sales_earnings_chart_data'])); ?>;
+	var allData = <?php echo json_encode($dashboardInfo['sales_earnings_chart_data']); ?>;
 
-	?>;
+	// 1. Populate the select dynamically with full month names
+	var $monthSelect = $('#monthSelector');
+	$monthSelect.append($('<option>', {
+		value: '',
+		text: '<?php echo labels::getLabel('LBL_ALL_MONTHS', $siteLangId) ?>'
+	})); // default option for all months
+	$.each(Object.keys(allData), function(index, monthKey) {
+		var parts = monthKey.split('-');
+		var monthAbbr = parts[0];
+		var yearSuffix = parts[1];
+		var date = new Date(Date.parse(monthAbbr + " 1, 20" + yearSuffix));
+		var fullMonth = date.toLocaleString('<?php echo strtolower(CommonHelper::getLangCode()) ?>', {
+			month: 'long'
+		});
+		$monthSelect.append($('<option>', {
+			value: monthKey,
+			text: fullMonth
+		}));
+	});
+
+	// 2. Function to filter data by month (if empty, return all)
+	function filterMonth(data, month) {
+		var labels = [];
+		var values = [];
+
+		$.each(data, function(key, value) {
+			if (!month || key === month) {
+				labels.push(key);
+				values.push(value);
+			}
+		});
+
+		// If only one point, add empty labels on both sides to center it
+		if (labels.length === 1) {
+			labels = ["", labels[0], ""]; // add empty labels
+			values = [0, values[0], 0]; // add 0 values for padding
+		}
+
+		return {
+			labels: labels,
+			values: values
+		};
+	}
+
+	// 3. Initialize chart with all months
+	var initialMonthData = filterMonth(allData, '');
 	var chart = new Chartist.Line('#monthlysalesearnings--js', {
-		labels: $salesKey,
-
-		series: [
-			$salesVal,
-
-		]
+		labels: initialMonthData.labels,
+		series: [initialMonthData.values]
 	}, {
 		fullWidth: true,
 		showArea: true,
@@ -20,30 +62,22 @@
 			right: 40
 		}
 	});
+
 	var seq = 0,
 		delays = 80,
 		durations = 500;
 
-	// Once the chart is fully created we reset the sequence
-	chart.on('created', function () {
+	chart.on('created', function() {
 		seq = 0;
 	});
-
-	// On each drawn element by Chartist we use the Chartist.Svg API to trigger SMIL animations
-	chart.on('draw', function (data) {
+	chart.on('draw', function(data) {
 		seq++;
-
 		if (data.type === 'line') {
-			// If the drawn element is a line we do a simple opacity fade in. This could also be achieved using CSS3 animations.
 			data.element.animate({
 				opacity: {
-					// The delay when we like to start the animation
 					begin: seq * delays + 1000,
-					// Duration of the animation
 					dur: durations,
-					// The value where the animation should start
 					from: 0,
-					// The value where it should end
 					to: 1
 				}
 			});
@@ -54,7 +88,6 @@
 					dur: durations,
 					from: data.y + 100,
 					to: data.y,
-					// We can specify an easing function from Chartist.Svg.Easing
 					easing: 'easeOutQuart'
 				}
 			});
@@ -93,7 +126,6 @@
 				}
 			});
 		} else if (data.type === 'grid') {
-			// Using data.axis we get x or y which we can use to construct our animation definition objects
 			var pos1Animation = {
 				begin: seq * delays,
 				dur: durations,
@@ -101,7 +133,6 @@
 				to: data[data.axis.units.pos + '1'],
 				easing: 'easeOutQuart'
 			};
-
 			var pos2Animation = {
 				begin: seq * delays,
 				dur: durations,
@@ -109,7 +140,6 @@
 				to: data[data.axis.units.pos + '2'],
 				easing: 'easeOutQuart'
 			};
-
 			var animations = {};
 			animations[data.axis.units.pos + '1'] = pos1Animation;
 			animations[data.axis.units.pos + '2'] = pos2Animation;
@@ -120,17 +150,17 @@
 				to: 1,
 				easing: 'easeOutQuart'
 			};
-
 			data.element.animate(animations);
 		}
 	});
 
-	// For the sake of the example we update the chart every time it's created with a delay of 10 seconds
-	chart.on('created', function () {
-		if (window.__exampleAnimateTimeout) {
-			clearTimeout(window.__exampleAnimateTimeout);
-			window.__exampleAnimateTimeout = null;
-		}
-		//window.__exampleAnimateTimeout = setTimeout(chart.update.bind(chart), 12000);
+	// 4. Update chart when month changes
+	$monthSelect.on('change', function() {
+		var selectedMonth = $(this).val(); // empty string for all months
+		var filteredData = filterMonth(allData, selectedMonth);
+		chart.update({
+			labels: filteredData.labels,
+			series: [filteredData.values]
+		});
 	});
 </script>
