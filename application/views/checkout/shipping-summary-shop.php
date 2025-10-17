@@ -26,7 +26,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
     }
 } */
 if (count($shippingCharges) > 0) {
-$code = current($shippingCharges)['code'];
+    $code = current($shippingCharges)['code'];
 }
 ?>
 <ul class="list-cart list-cart-checkout list-shippings shipping-shop">
@@ -43,16 +43,20 @@ $code = current($shippingCharges)['code'];
                 <?php if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping /* && $haveslots */) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $productInfo['shop_ship_by_me'] ? $productInfo['shop_id'] : 0); ?>
-                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $productInfo['product_type'];?>,'<?php echo $code; ?>')" data-bs-toggle = 'tooltip' title = "<?php echo Labels::getLabel('LBL_CLICK_TO_CHANGE_DELIVERY_DATE_AND_TIME', $siteLangId); ?>">
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>"
+                        onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $productInfo['product_type']; ?>,'<?php echo $code; ?>')"
+                        data-bs-toggle='tooltip'
+                        title="<?php echo Labels::getLabel('LBL_CLICK_TO_CHANGE_DELIVERY_DATE_AND_TIME', $siteLangId); ?>">
                         <?php $preferredDeliverySlots[$code] = CommonHelper::getSlotData($preferredDeliverySlots, $code);
                         if (!empty($preferredDeliverySlots[$code])) {
                             $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
                             $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
                             <svg class="svg" width="14" height="14">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
                                 </use>
                             </svg>
-                        <?php
+                            <?php
                             echo TimeSlots::displayScheduledDateTime($preferredDeliverySlots[$code]['time_slot_date'], $preferredDeliverySlots[$code]['time_slot_from_time'], $preferredDeliverySlots[$code]['time_slot_to_time']);
                             /* echo FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) . " " . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time'])); */
                         } else {
@@ -68,7 +72,7 @@ $code = current($shippingCharges)['code'];
             <div class="shipping-method">
                 <?php
                 if (count($shippingCharges) > 0 /* && $haveslots */) {
-                    echo '<select class="form-control custom-select" name="shipping_services[' . $code . ']">';
+                    echo '<select class="custom-select" name="shipping_services[' . $code . ']">';
                     foreach ($shippingCharges as $key => $shippingcharge) {
                         $selected = '';
                         if (!empty($orderShippingData)) {
@@ -94,7 +98,7 @@ $code = current($shippingCharges)['code'];
         $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
         $imageWebpUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], 'WEBP' . ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.webp');
         $isValidForCheckout = $product['is_valid_for_checkout'] ?? false;
-    ?>
+        ?>
         <li class="list-cart-item">
             <script type="text/javascript">
                 productData.push({
@@ -175,7 +179,7 @@ $code = current($shippingCharges)['code'];
                                             echo $option['option_name'] . ':'; ?> <span class="text-muted">
                                                 <?php echo $option['optionvalue_name']; ?>
                                             </span>
-                                    <?php }
+                                        <?php }
                                     } ?>
 
                                 </div>
@@ -189,7 +193,8 @@ $code = current($shippingCharges)['code'];
                                     class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
                                     type="button">
                                     <svg class="svg" width="16" height="16">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                         </use>
                                     </svg>
                                 </button>
@@ -201,7 +206,8 @@ $code = current($shippingCharges)['code'];
                                 <button
                                     class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                     <svg class="svg" width="16" height="16">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                         </use>
                                     </svg>
                                 </button>
@@ -236,7 +242,7 @@ $code = current($shippingCharges)['code'];
             </div>
 
         </li>
-    <?php
+        <?php
     }
     ?>
 </ul>

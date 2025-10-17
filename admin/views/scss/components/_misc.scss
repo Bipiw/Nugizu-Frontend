@@ -3824,3 +3824,23 @@ $header-height: 65px;
   top: 6px;
   border-radius: 50%;
 }
+
+.media-type {
+  position: relative;
+
+  .video-icon {
+    background-color: white;
+    border-radius: 50%;
+    padding: 0px;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    #{$start-direction}: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0 auto;
+
+    &:hover {
+      // @include bg-brand;
+    }
+  }
+}

@@ -180,7 +180,6 @@ body.compensate-for-scrollbar {
 .fancybox-content {
 
     @include bg-white;
-    @include bg-white;
     display: inline-block;
     margin: 0 0 6px;
     max-width: 100%;
@@ -289,7 +288,6 @@ body.compensate-for-scrollbar {
 .fancybox-slide--iframe .fancybox-content {
 
     @include bg-white;
-    @include bg-white;
     height: calc(100% - 44px);
     margin-bottom: 44px;
 }
@@ -311,7 +309,6 @@ body.compensate-for-scrollbar {
 
 .fancybox-error {
 
-    @include bg-white;
     @include bg-white;
     cursor: default;
     max-width: 400px;
@@ -769,7 +766,6 @@ body.compensate-for-scrollbar {
 .fancybox-thumbs {
 
     @include bg-white;
-    @include bg-white;
     bottom: 0;
     display: none;
     margin: 0;
@@ -821,7 +817,6 @@ body.compensate-for-scrollbar {
 
 .fancybox-thumbs-y>ul::-webkit-scrollbar-track {
 
-    @include bg-white;
     @include bg-white;
     border-radius: 10px;
     box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);

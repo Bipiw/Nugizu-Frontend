@@ -164,7 +164,7 @@
     }
 
     .banners {
-        background-color: $bg-placeholder;
+
         @include placeholder;
         border: none;
         border-radius: $kart;
@@ -203,7 +203,7 @@
     }
 
     .banners {
-        background-color: $bg-placeholder;
+
         @include placeholder;
         border: none;
         border-radius: $kart;

@@ -45,7 +45,6 @@
 .cropper-drag-box {
 
     @include bg-white;
-    @include bg-white;
     opacity: 0;
 }
 
@@ -132,7 +131,6 @@
 
 .cropper-face {
 
-    @include bg-white;
     @include bg-white;
     #{$start-direction}: 0;
     top: 0;

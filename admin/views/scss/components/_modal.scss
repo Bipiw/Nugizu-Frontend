@@ -111,3 +111,26 @@ button.close {
     }
   }
 }
+
+.btn-close {
+  background-color: var(--bg-gray-light);
+  background-size: 40%;
+  border-radius: 50%;
+
+  &:active {
+    transform: scale(0.96);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+}
+
+.btn-close-start {
+  position: absolute;
+  top: 1rem;
+  #{$start-direction}: 1rem;
+}
+
+.btn-close-end {
+  position: absolute;
+  top: 1rem;
+  #{$end-direction}: 1rem;
+}

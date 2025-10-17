@@ -371,8 +371,7 @@ mark,
   flex-wrap: nowrap;
 
   .btn {
-    background-color: #f1f1f1;
-    color: #000;
+    @include bg-gray-light;
     border: solid 1px transparent;
     padding: 0;
     width: 30px;
@@ -382,6 +381,7 @@ mark,
     display: flex;
     align-items: center;
     justify-content: center;
+
 
     @include media-breakpoint-up(lg) {
       //border: $border-black;
@@ -408,9 +408,6 @@ mark,
     }
 
     &:is(:hover, :focus) {
-      background-color: #000;
-      color: var(--txt-white);
-      ;
       box-shadow: none;
 
       span {}

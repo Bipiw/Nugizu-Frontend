@@ -28,7 +28,8 @@
 
         &:before {
             content: "";
-            background: #eef3f5 url(../images/retina/image.svg) no-repeat center;
+            background-color: $bg-placeholder;
+            background-image: url(../images/retina/image.svg) no-repeat center;
             background-size: 3rem;
             position: absolute;
             height: 100%;

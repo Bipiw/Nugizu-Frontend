@@ -1,7 +1,7 @@
 @charset "UTF-8";
 :root {
     --tagify-dd-color-primary: rgb(53, 149, 246);
-    --tagify-dd-bg-color: white;
+    --tagify-dd-bg-color: var(--bg-white);
 }
 .tagify {
     --tags-disabled-bg: #f1f1f1;
@@ -80,8 +80,20 @@
     padding: 0.3em 0.5em;
     padding: var(--tag-pad);
 }
-.tagify[readonly]:not(.tagify--mix):not(.tagify--select) .tagify__tag > div::before {
-    background: linear-gradient(45deg, var(--tag-bg) 25%, transparent 25%, transparent 50%, var(--tag-bg) 50%, var(--tag-bg) 75%, transparent 75%, transparent) 0/5px 5px;
+.tagify[readonly]:not(.tagify--mix):not(.tagify--select)
+    .tagify__tag
+    > div::before {
+    background: linear-gradient(
+            45deg,
+            var(--tag-bg) 25%,
+            transparent 25%,
+            transparent 50%,
+            var(--tag-bg) 50%,
+            var(--tag-bg) 75%,
+            transparent 75%,
+            transparent
+        )
+        0/5px 5px;
     box-shadow: none;
     filter: brightness(0.95);
 }
@@ -175,7 +187,8 @@
     transition: 120ms ease;
     animation: tags--bump 0.3s ease-out 1;
     box-shadow: 0 0 0 1.1em #e5e5e5 inset;
-    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em) var(--tag-bg, #e5e5e5) inset;
+    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em) var(--tag-bg, #e5e5e5)
+        inset;
 }
 .tagify__tag:focus div::before,
 .tagify__tag:hover:not([readonly]) div::before {
@@ -184,7 +197,8 @@
     bottom: -2px;
     left: -2px;
     box-shadow: 0 0 0 1.1em #d3e2e2 inset;
-    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em) var(--tag-hover, #d3e2e2) inset;
+    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em)
+        var(--tag-hover, #d3e2e2) inset;
 }
 .tagify__tag--loading {
     pointer-events: none;
@@ -233,14 +247,25 @@
 }
 .tagify__tag.tagify--notAllowed:not(.tagify__tag--editable) div::before {
     box-shadow: 0 0 0 1.1em rgba(211, 148, 148, 0.5) inset !important;
-    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em) var(--tag-invalid-bg, rgba(211, 148, 148, 0.5)) inset !important;
+    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em)
+        var(--tag-invalid-bg, rgba(211, 148, 148, 0.5)) inset !important;
     transition: 0.2s;
 }
 .tagify__tag[readonly] .tagify__tag__removeBtn {
     display: none;
 }
 .tagify__tag[readonly] > div::before {
-    background: linear-gradient(45deg, var(--tag-bg) 25%, transparent 25%, transparent 50%, var(--tag-bg) 50%, var(--tag-bg) 75%, transparent 75%, transparent) 0/5px 5px;
+    background: linear-gradient(
+            45deg,
+            var(--tag-bg) 25%,
+            transparent 25%,
+            transparent 50%,
+            var(--tag-bg) 50%,
+            var(--tag-bg) 75%,
+            transparent 75%,
+            transparent
+        )
+        0/5px 5px;
     box-shadow: none;
     filter: brightness(0.95);
 }
@@ -296,7 +321,8 @@
 }
 .tagify__tag__removeBtn:hover + div::before {
     box-shadow: 0 0 0 1.1em rgba(211, 148, 148, 0.3) inset !important;
-    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em) var(--tag-remove-bg, rgba(211, 148, 148, 0.3)) inset !important;
+    box-shadow: 0 0 0 var(--tag-inset-shadow-size, 1.1em)
+        var(--tag-remove-bg, rgba(211, 148, 148, 0.3)) inset !important;
     transition: box-shadow 0.2s;
 }
 .tagify:not(.tagify--mix) .tagify__input br {

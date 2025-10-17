@@ -38,6 +38,7 @@
  		--white: rgba(255, 255, 255, 1);
  		--bg-placeholder: rgba(0, 0, 0, 0.03);
 
+
  		// Checkbox / Switch
  		--checkbox-bg: #000;
  		--checkbox-bg-light: #000;
@@ -192,7 +193,7 @@
  $bg-gray-light: var(--bg-gray-light);
  $bg-gray-dark: var(--bg-gray-dark);
 
- $bg-placeholder: rgba(0, 0, 0, 0.03);
+ $bg-placeholder: var(--bg-placeholder);
  $bg-opacity: #edeff1;
  $bg-main: #eceef0;
  $bg-black: #000;
@@ -507,6 +508,7 @@
  		background: var(--bg-gray-light);
  		position: absolute;
  		//z-index: -1;
+ 		z-index: -1;
  		top: 0;
  		width: 100%;
  		height: 100%;

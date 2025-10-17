@@ -40,16 +40,20 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) /* && $haveslots */ && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>" onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')" data-bs-toggle='tooltip' title="<?php echo Labels::getLabel('LBL_CLICK_TO_CHANGE_DELIVERY_DATE_AND_TIME', $siteLangId); ?>">
+                    <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>"
+                        onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"
+                        data-bs-toggle='tooltip'
+                        title="<?php echo Labels::getLabel('LBL_CLICK_TO_CHANGE_DELIVERY_DATE_AND_TIME', $siteLangId); ?>">
                         <?php $preferredDeliverySlots[$code] = CommonHelper::getSlotData($preferredDeliverySlots, $code);
                         if (!empty($preferredDeliverySlots[$code])) {
                             $slotId = $preferredDeliverySlots[$code]['time_slot_id'];
                             $selectedDate = $preferredDeliverySlots[$code]['time_slot_date']; ?>
                             <svg class="svg" width="14" height="14">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
                                 </use>
                             </svg>
-                        <?php echo TimeSlots::displayScheduledDateTime($preferredDeliverySlots[$code]['time_slot_date'], $preferredDeliverySlots[$code]['time_slot_from_time'], $preferredDeliverySlots[$code]['time_slot_to_time']); /* FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) . " " . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time'])); */
+                            <?php echo TimeSlots::displayScheduledDateTime($preferredDeliverySlots[$code]['time_slot_date'], $preferredDeliverySlots[$code]['time_slot_from_time'], $preferredDeliverySlots[$code]['time_slot_to_time']); /* FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) . " " . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time'])); */
                         } else {
                             echo Labels::getLabel('LBL_SCHEDULE_TIME_SLOT', $siteLangId);
                         } ?>
@@ -62,7 +66,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
                     $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
-                <?php  }
+                <?php }
                 ?>
             </h6>
             <div class="shipping-method">
@@ -70,9 +74,9 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 if ($priceListCount > 0) {
                     if (1 == $priceListCount) {
                         $shippingChrgs = current($rates[$product['selprod_id']]);
-                        echo '<select class="form-control custom-select"><option>' . $shippingChrgs['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingChrgs['cost']) . ' ) </option></select>';
+                        echo '<select class=" custom-select"><option>' . $shippingChrgs['title'] . ' ( ' . CommonHelper::displayMoneyFormat($shippingChrgs['cost']) . ' ) </option></select>';
                     }
-                    echo '<select class="form-control custom-select ' . $dnone . '" name="shipping_services[' . $code . ']">';
+                    echo '<select class=" custom-select ' . $dnone . '" name="shipping_services[' . $code . ']">';
                     foreach ($rates[$product['selprod_id']] as $key => $shippingcharge) {
                         $selected = '';
                         if (!empty($orderShippingData)) {
@@ -151,7 +155,8 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         </div>
                                     <?php }
                                     if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
-                                        <span class="text-muted txt-sm"> <?php echo Labels::getLabel("LBL__/_PER_SLOT", $siteLangId) ?> </span>
+                                        <span class="text-muted txt-sm">
+                                            <?php echo Labels::getLabel("LBL__/_PER_SLOT", $siteLangId) ?> </span>
                                     <?php }
                                     if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) { ?>
                                         <div class="products-price-off">
@@ -161,14 +166,18 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                 </div>
                             <?php }
                             if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) { ?>
-                                <button type="button" class="link link-underline link-brand" onclick="getProductSlots(<?php echo $product['selprod_id'] ?>,'checkout')">
+                                <button type="button" class="link link-underline link-brand"
+                                    onclick="getProductSlots(<?php echo $product['selprod_id'] ?>,'checkout')">
                                     <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . count($product['service_slots']) . ')'; ?>
-                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24" fill="currentColor">
                                         <path fill="none" d="M0 0h24v24H0z"></path>
-                                        <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                                        <path
+                                            d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z">
+                                        </path>
                                     </svg>
                                 </button>
-                            <?php
+                                <?php
                                 $productdata = [
                                     'product' => $product,
                                     'controller' => 'checkout',
@@ -188,7 +197,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         <span class="text-muted">
                                             <?php echo $option['optionvalue_name']; ?>
                                         </span>
-                                <?php }
+                                    <?php }
                                 } ?>
                             </div>
                         </div>
@@ -207,7 +216,8 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
                                         type="button">
                                         <svg class="svg" width="16" height="16">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
+                                            <use
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                             </use>
                                         </svg>
                                     </button>
@@ -219,7 +229,8 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                     <button
                                         class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                         <svg class="svg" width="16" height="16">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                            <use
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                             </use>
                                         </svg>
                                     </button>

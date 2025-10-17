@@ -292,28 +292,14 @@ $space: 25px;
                 align-items: center;
                 border: none;
                 text-decoration: none;
+                @include btn-hover;
 
-                &::before {
-                    background: rgba(255, 255, 255, 0.08);
-                    content: "";
-                    height: 100%;
-                    width: 100%;
-                    //border-radius: $common-radius;
-                    position: absolute;
-                    #{$start-direction}: 0px;
-                    top: 0px;
-                    transform: scale(0.75);
-                    opacity: 0;
-                    transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
+                &:before {
+                    background-color: rgba(255, 255, 255, 0.11);
                 }
 
                 &:hover,
                 &.active {
-                    &::before {
-                        opacity: 1;
-                        transform: scale(1);
-                    }
-
                     outline: none;
                     border: none;
 

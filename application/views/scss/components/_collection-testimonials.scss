@@ -49,7 +49,7 @@
   }
 
   &-user {
-    background-color: $bg-placeholder;
+
     @include placeholder;
 
     @include bg-white;
@@ -160,7 +160,6 @@
 
   .slick-center & {
 
-    @include bg-white;
     @include bg-white;
     color: $txt-body;
   }

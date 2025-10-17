@@ -194,9 +194,9 @@
 
     .selected {
       .btn-option {
-        background-color: $black;
+        @include bg-black;
         border-color: $black;
-        color: var(--txt-white);
+
 
       }
     }
@@ -554,7 +554,6 @@ $sharing-height: 50px;
 
   .owner_logo {
 
-    @include bg-white;
     @include bg-white;
     border-radius: 50%;
     overflow: hidden;

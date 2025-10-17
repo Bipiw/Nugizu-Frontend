@@ -1,7 +1,6 @@
 .back-to-top {
 
     @include bg-white;
-    @include bg-white;
     border-radius: 0;
     border-top-#{$start-direction}-radius: $common-radius;
     border-bottom-#{$start-direction}-radius: $common-radius;

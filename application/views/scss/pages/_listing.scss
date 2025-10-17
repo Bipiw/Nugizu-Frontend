@@ -331,7 +331,6 @@
 .white--bg {
 
     @include bg-white;
-    @include bg-white;
 }
 
 .right-panel {
@@ -403,7 +402,6 @@
     transition: all 0.15s ease;
     user-select: none;
 
-    @include bg-white;
     @include bg-white;
     display: flex;
     align-items: center;

@@ -26,7 +26,7 @@
     height: 100%;
     border: none;
     min-width: 0;
-    background-color: $bg-placeholder;
+
     @include placeholder;
     margin-bottom: 0 !important;
 
@@ -88,7 +88,7 @@
       // margin-top: 10px;
       cursor: pointer;
       aspect-ratio: 1/1;
-      background-color: $bg-placeholder;
+
       @include placeholder;
 
       //@include placeholder;
@@ -161,7 +161,6 @@
     transition: opacity 0.25s;
     cursor: pointer;
 
-    @include bg-white;
     @include bg-white;
 
     &-prev {

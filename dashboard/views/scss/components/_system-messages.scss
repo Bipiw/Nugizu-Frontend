@@ -192,7 +192,6 @@
     content: "";
     //background-color: #fff;
     @include bg-white;
-    @include bg-white;
 }
 
 .system_message .closeMsg:after {
@@ -204,7 +203,6 @@
     position: absolute;
     content: "";
     //background-color: #fff;
-    @include bg-white;
     @include bg-white;
 }
 
