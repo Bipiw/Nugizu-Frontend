@@ -9,7 +9,8 @@
     --bg-black: hsl(0, 17%, 5%);
     --bg-black-text: hsl(0, 0%, 86%);
     --bg-blur-black: rgba(0, 0, 0, 0.75);
-    --card-bg: #fff;
+    --bg-card: #fff;
+    --bg-input: #fff;
 
     // Text Colors
     --txt-black: rgba(0, 0, 0, 1);
@@ -61,7 +62,8 @@
     --bg-black: hsl(0, 0%, 100%);
     --bg-black-text: hsl(0, 0%, 15%);
     --bg-blur-black: rgba(255, 255, 255, 0.75);
-    --card-bg: #15171a;
+    --bg-card: #15171a;
+    --bg-input: #1e252d;
 
     // Text Colors
     --txt-black: rgba(255, 255, 255, 1);
@@ -73,7 +75,7 @@
     --txt-white: #000;
 
     // Borders
-    --border-color: #3a3a3a;
+    --border-color: #1e2328;
     --border-white: #000;
     --border-black: #fff;
 
@@ -316,6 +318,12 @@ $avatar-ratio: 1/1;
   backdrop-filter: blur(10px);
 }
 
+@mixin bg-blur-gray {
+  backdrop-filter: blur(8px);
+  background-color: rgba(41, 41, 41, 0.45);
+  color: #fff;
+}
+
 @mixin bg-form {
   background-color: var(--bg-form);
   color: var(--bg-form-inverse);
@@ -326,13 +334,6 @@ $avatar-ratio: 1/1;
   color: var(--txt-white);
 
 }
-
-@mixin bg-blur-gray {
-  backdrop-filter: blur(8px);
-  background-color: rgba(41, 41, 41, 0.45);
-  color: #fff;
-}
-
 
 //bg messages
 @mixin bg-success {

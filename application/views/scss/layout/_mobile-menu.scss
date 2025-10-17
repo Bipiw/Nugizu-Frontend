@@ -97,7 +97,8 @@
 }
 
 .zeynep ul>li>a:hover {
-  background-color: #efefef;
+  //  background-color: #efefef;
+  background-color: var(--bg-gray);
   border-radius: 3px;
 }
 

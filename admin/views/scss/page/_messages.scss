@@ -167,11 +167,10 @@
     //border-top: $border;
     // box-shadow: inset 0 2rem 2rem -2rem rgba(black, 0.05), inset 0 -2rem 2rem -2rem rgba(black, 0.05);
     .date {
+        @include bg-gray-light;
         font-size: 0.8rem;
-        background: #eee;
         padding: 0.25rem 1rem;
         border-radius: 2rem;
-        color: $txt-gray;
         width: fit-content;
         margin: 0 auto;
     }

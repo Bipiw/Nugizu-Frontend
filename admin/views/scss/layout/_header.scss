@@ -945,7 +945,7 @@ $mykart: "mykart";
             position: relative;
 
             &::before {
-                background: lighten($brand-color, 55);
+                background: var(--bg-gray-light);
                 content: "";
                 height: 20%;
                 width: 20%;

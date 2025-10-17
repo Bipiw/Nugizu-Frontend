@@ -9,6 +9,7 @@ $btn-padding: 0 1.25rem;
     border-radius: $common-radius !important;
     display: inline-flex;
     align-items: center;
+    color: currentColor;
 
     &:focus-visible {
         outline: 1px solid #000;
@@ -218,17 +219,18 @@ $btn-padding: 0 1.25rem;
 
 .btn-back {
     padding: 0;
-    width: 40px;
+    width: 2rem;
     flex-shrink: 0;
-    height: 40px;
+    height: 2rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: $bg-gray;
+    // background-color: $bg-gray;
     border-radius: 50%;
 
-    &:hover {
-        background-color: var(--bg-gray-dark);
+    &:hover,
+    &:focus {
+        background-color: var(--bg-gray-light);
     }
 
     .svg {

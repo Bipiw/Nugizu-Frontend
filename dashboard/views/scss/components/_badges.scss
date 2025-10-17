@@ -12,7 +12,6 @@
     &-default {
         //background-color: #fff;
         @include bg-white;
-        @include bg-white;
         border: $border;
     }
 
@@ -34,22 +33,22 @@
     }
 
     &-success {
-        background: lighten($success-color, 50);
+        background-color: rgba(lighten($success-color, 0%), 0.1);
         color: $success-color;
     }
 
     &-info {
-        background: lighten($info-color, 30);
+        background-color: rgba(lighten($info-color, 0%), 0.1);
         color: $info-color;
     }
 
     &-danger {
-        background: lighten($danger-color, 30);
+        background-color: rgba(lighten($danger-color, 0%), 0.1);
         color: $danger-color;
     }
 
     &-warning {
-        background: lighten($warning-color, 35);
+        background-color: rgba(lighten($warning-color, 0%), 0.1);
         color: $warning-color;
     }
 }

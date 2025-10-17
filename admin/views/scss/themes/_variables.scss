@@ -8,7 +8,8 @@
         --bg-black: hsl(0, 17%, 5%);
         --bg-black-text: hsl(0, 0%, 86%);
         --bg-blur-black: rgba(0, 0, 0, 0.75);
-        --card-bg: #fff;
+        --bg-card: #fff;
+        --bg-input: #f3f6f9;
 
         // Text Colors
         --txt-black: rgba(0, 0, 0, 1);
@@ -29,7 +30,7 @@
         --bg-gray: #DCDDDE;
         --bg-gray-light: #edeff1;
         --bg-gray-dark: #C2C3C4;
-        --bg-sidebar: #f2f7ff;
+        --bg-sidebar: var(--brand-color);
 
         // Forms
         --bg-form: #1770ca;
@@ -61,7 +62,8 @@
         --bg-black: hsl(0, 0%, 100%);
         --bg-black-text: hsl(0, 0%, 15%);
         --bg-blur-black: rgba(255, 255, 255, 0.75);
-        --card-bg: #15171a;
+        --bg-card: #0f1114;
+        --bg-input: #1e252d;
 
         // Text Colors
         --txt-black: rgba(255, 255, 255, 1);
@@ -73,7 +75,7 @@
         --txt-white: #000;
 
         // Borders
-        --border-color: #3a3a3a;
+        --border-color: #1e2328;
         --border-white: #000;
         --border-black: #fff;
 
@@ -321,6 +323,20 @@ $avatar-ratio: 1/1;
 }
 
 
+@mixin bg-blur-brand {
+    background-color: rgba(var(--brand-color-alpha), 0.1);
+    color: $brand-color-inverse;
+    backdrop-filter: blur(10px);
+}
+
+
+@mixin bg-blur-gray {
+    backdrop-filter: blur(8px);
+    background-color: rgba(41, 41, 41, 0.45);
+    color: #fff;
+}
+
+
 
 
 
@@ -345,30 +361,8 @@ $avatar-ratio: 1/1;
     color: darken($color: #fd397a, $amount: 10);
 }
 
-//Blur
-@mixin bg-blur-brand {
-    background-color: rgba(var(--brand-color-alpha), 0.1);
-    color: $brand-color-inverse;
-    backdrop-filter: blur(10px);
-}
 
-@mixin bg-blur-white {
-    background-color: rgba(255, 255, 255, 0.93);
-    color: #000;
-    backdrop-filter: blur(10px);
-}
 
-@mixin bg-blur-black {
-    background-color: rgba(0, 0, 0, 0.75);
-    color: #fff;
-    backdrop-filter: blur(10px);
-}
-
-@mixin bg-blur-gray {
-    backdrop-filter: blur(8px);
-    background-color: rgba(41, 41, 41, 0.45);
-    color: #fff;
-}
 
 //Push auto
 @mixin push--auto {

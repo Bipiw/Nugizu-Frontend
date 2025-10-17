@@ -227,6 +227,7 @@
 
         &-circle {
             border-radius: 50%;
+            flex-shrink: 0;
 
             img {
                 border-radius: 50%;

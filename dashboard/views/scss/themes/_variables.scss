@@ -8,7 +8,8 @@
  		--bg-black: hsl(0, 17%, 5%);
  		--bg-black-text: hsl(0, 0%, 86%);
  		--bg-blur-black: rgba(0, 0, 0, 0.75);
- 		--card-bg: #fff;
+ 		--bg-card: #fff;
+ 		--bg-input: #fff;
 
  		// Text Colors
  		--txt-black: rgba(0, 0, 0, 1);
@@ -66,7 +67,8 @@
  		--bg-black: hsl(0, 0%, 100%);
  		--bg-black-text: hsl(0, 0%, 15%);
  		--bg-blur-black: rgba(255, 255, 255, 0.75);
- 		--card-bg: #15171a;
+ 		--bg-card: #15171a;
+ 		--bg-input: #0f1114;
 
  		// Text Colors
  		--txt-black: rgba(255, 255, 255, 1);
@@ -78,7 +80,7 @@
  		--txt-white: #000;
 
  		// Borders
- 		--border-color: #3a3a3a;
+ 		--border-color: #1e2328;
  		--border-white: #000;
  		--border-black: #fff;
 
@@ -496,11 +498,15 @@
  	position: relative;
  	overflow: hidden;
 
+ 	&:hover {
+ 		color: $brand-color;
+ 	}
+
  	&::before {
  		content: "";
  		background: var(--bg-gray-light);
  		position: absolute;
- 		z-index: -1;
+ 		//z-index: -1;
  		top: 0;
  		width: 100%;
  		height: 100%;

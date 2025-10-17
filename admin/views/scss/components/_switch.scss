@@ -39,7 +39,7 @@
                         transition: all 100ms ease-in;
                         width: 54px;
                         border-radius: 15px;
-                        background-color: #e8ebf1;
+                        background-color: var(--bg-gray);
                     }
 
                     &:after {
@@ -80,7 +80,7 @@
                     }
 
                     &:before {
-                        background-color: #e8ebf1;
+                        background-color: var(--bg-gray);
                     }
                 }
             }
@@ -295,7 +295,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -369,7 +369,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -524,7 +524,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -596,7 +596,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -668,7 +668,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -740,7 +740,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -812,7 +812,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {
@@ -884,7 +884,7 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
 
                             &:after {

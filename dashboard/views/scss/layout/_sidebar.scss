@@ -1,6 +1,8 @@
 $sidebar-width: 280px;
 
 .sidebar {
+  background-color: var(--bg-sidebar);
+  color: var(--txt-body);
   border-top-#{$start-direction}-radius: 4px;
   width: $sidebar-width;
   height: 100%;
@@ -9,8 +11,6 @@ $sidebar-width: 280px;
   transition: all 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-sidebar);
-  color: var(--txt-body);
 
   // // background-color: $bg-white;
   // box-shadow: $shadow-theme;

@@ -8,17 +8,17 @@
 
     //word-break: break-word;
     thead {
+        tr {
+            // border-style: hidden;
+        }
+
         th {
-            // position: sticky;
-            // top: 0;
-            // z-index: 9999;
-            //
-            @include bg-white;
+            background-color: transparent;
+            color: $txt-gray;
             white-space: nowrap;
-            color: $txt-body;
             font-weight: 600;
-            //text-transform: uppercase;
-            border-bottom: solid 1px var(--border-white) !important;
+            border-bottom: solid 1px var(--border-color) !important;
+            padding: 1rem $card-space;
 
             &:first-child {
                 //padding-#{$start-direction}: 0;
@@ -52,12 +52,15 @@
 
     tfoot {}
 
-    th,
+
     td {
+        background-color: transparent;
+        color: $txt-gray;
+        border-top: solid 1px var(--border-color) !important;
+        border: none;
         padding: 1rem $card-space;
         vertical-align: top;
-        border-top: solid 1px var(--border-white);
-        color: $txt-gray;
+
     }
 
     tr {
@@ -84,13 +87,9 @@
             }
         }
 
-        &:hover {
-            @include bg-gray;
-
-        }
 
         &.selected {
-            @include bg-gray;
+            @include bg-gray-light;
             //background-color: $bg-gray;
         }
     }
@@ -983,12 +982,11 @@
             border-radius: $input-border-radius;
 
             &::before {
-                background: lighten($brand-color, 55);
+                background: var(--bg-gray-light);
+                border-radius: $common-radius;
                 content: "";
                 height: 20%;
                 width: 20%;
-                // border-radius: $common-radius;
-                border-radius: $common-radius;
                 position: absolute;
                 z-index: -1;
                 margin: auto;

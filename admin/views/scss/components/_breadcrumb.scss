@@ -4,6 +4,7 @@
     background-color: transparent;
     padding: 0;
     margin: 0;
+
     &-item {
         display: flex;
         align-items: center;
@@ -11,15 +12,16 @@
         font-size: .85rem;
         font-weight: 600;
         position: relative;
+
         &::before {
             font-size: 10px;
             padding-#{$end-direction}: 0.5rem;
         }
+
         a {
             color: #a1a5b7;
         }
-        &:last-child {
-            color: #181c32;
-        }
+
+        &:last-child {}
     }
 }

@@ -9,7 +9,7 @@
         padding-#{$start-direction}: 40px;
         margin: 5px;
         border: $border;
-        background-color: #efefef;
+        background-color: var(--bg-gray);
 
         &.sortableListsOpen {
             .sorting-bar {
@@ -49,9 +49,10 @@
         align-items: center;
 
         .btn {
+            color: var(--txt-gray);
             margin-#{$end-direction}: 0px;
             //background: lighten($bg-gray, 0.1);
-            color: var(--bg-gray-dark);
+
             //color: $brand-color-inverse;
             padding: 10px;
             // width: 30px;

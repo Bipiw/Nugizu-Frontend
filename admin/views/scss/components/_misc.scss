@@ -2035,6 +2035,7 @@ mark,
 }
 
 .help-btn {
+  @include bg-gray;
   box-shadow: 0 0 0 2px rgba(211, 212, 213, 0.8);
   position: fixed;
   z-index: 9;
@@ -2824,10 +2825,16 @@ $header-height: 65px;
 .advanced-trigger {
   display: flex;
   align-items: center;
-  background-color: $bg-gray;
-  border: solid 1px transparent;
+  background-color: $input-bg;
   color: $txt-gray;
+  border: solid 1px transparent;
   margin-#{$start-direction}: 7px !important;
+
+  &:hover,
+  &:focus {
+    color: currentColor;
+    box-shadow: none;
+  }
 
   &:not(.collapsed) {
     border-color: $brand-color;
@@ -2856,7 +2863,7 @@ $header-height: 65px;
   padding-bottom: 0;
 }
 
-.advanced-trigger {}
+
 
 .empty-stats {
   display: flex;

@@ -7,7 +7,7 @@ $input-border-width: 2px;
 $input-border-color: var(--border-color);
 $input-border: none;
 $input-border-radius: 0.25rem;
-$input-bg: transparent;
+$input-bg: var(--bg-input);
 $input-color: var(--txt-body);
 $input-border-focus: #000;
 
@@ -29,18 +29,14 @@ $input-border-focus: #000;
   transition: 0.3s all ease-in-out;
   appearance: none;
 
+  &:focus,
   &:hover {
-    border-color: $input-border-focus;
+    outline: none;
     box-shadow: none;
-  }
-
-  &:focus {
-    border-color: $input-border-focus;
-    box-shadow: none;
+    background-color: $input-bg;
+    color: currentColor;
     transition: 0.3s all ease-in-out;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
-    //outline: 1px solid $input-border-focus;
-    transition: all 0.2s ease;
+    border-color: $border-color;
   }
 
   &:focus-visible {
