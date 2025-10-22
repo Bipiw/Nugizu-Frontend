@@ -120,6 +120,17 @@
     cursor: pointer !important;
   }
 
+  .select2-dropdown {
+    @include bg-white;
+  }
+
+  .select2-selection--single {
+    @include bg-white;
+  }
+
+
+
+
   &.custom-select2-multiple {
     li {
       &[aria-selected="true"] {

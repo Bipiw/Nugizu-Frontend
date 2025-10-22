@@ -153,27 +153,6 @@
     .select2-selection--multiple {
         border-color: $brand-color !important;
     }
-
-    //dark theme
-    &.custom-select2 {
-
-        .select2-dropdown {
-            @include bg-white;
-        }
-
-        .select2-selection--single {
-            @include bg-white;
-        }
-    }
-
-    .select2-dropdown {
-        @include bg-white;
-    }
-
-    .select2-selection--single {
-        @include bg-white;
-    }
-
 }
 
 .custom-select2-single {

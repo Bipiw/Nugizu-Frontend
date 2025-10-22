@@ -62,8 +62,13 @@
         }
     }
 
+    &-top {
+        padding-bottom: 2rem;
+    }
+
     &-bottom {
         border-top: $border;
+        padding-top: 2rem;
 
         &-inner {
             display: flex;
@@ -109,9 +114,7 @@
         }
     }
 
-    &-top {
-        padding-bottom: 2rem;
-    }
+
 
     .footer-layout {
         display: grid;
