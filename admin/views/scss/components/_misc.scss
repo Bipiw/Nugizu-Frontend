@@ -3643,7 +3643,7 @@ $header-height: 65px;
   position: relative;
 
   .video-icon {
-    background-color: white;
+    @include bg-white;
     border-radius: 50%;
     padding: 0px;
     position: absolute;

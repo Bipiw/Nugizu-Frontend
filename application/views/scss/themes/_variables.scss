@@ -282,7 +282,7 @@ $avatar-ratio: 1/1;
 }
 
 @mixin bg-white {
-  background-color: var(--bg-white) !important;
+  background-color: var(--bg-white);
   color: var(--bg-white-text);
 }
 

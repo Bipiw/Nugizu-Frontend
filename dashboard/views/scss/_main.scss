@@ -49,7 +49,6 @@
 @import "components/timeline";
 @import "components/dropzone";
 @import "components/iti";
-@import "components/select2-container";
 @import "components/shipping-zone";
 @import "components/profile-image";
 @import "components/scroll-hint";
@@ -80,6 +79,7 @@
 @import "components/chips";
 @import "components/theme-switch";
 @import "components/dashboard-user";
+@import "components/plugin";
 @import "../../../application/views/scss/components/bg";
 @import "../../../application/views/scss/components/demo";
 @import "../../../application/views/scss/components/product-listing";
@@ -102,6 +102,8 @@
 @import "vendors/intlTelInput.min";
 @import "vendors/flatpikr-custom";
 // @import 'vendors/nouislider.min';
+@import "vendors/select2/core";
+@import "vendors/select2";
 
 //pages
 @import "pages/dashboard";

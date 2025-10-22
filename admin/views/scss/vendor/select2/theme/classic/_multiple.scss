@@ -1,6 +1,5 @@
 .select2-selection--multiple {
-    background-color: white;
-
+    @include bg-white;
     border: 1px solid $border-color;
     border-radius: $border-radius;
 
