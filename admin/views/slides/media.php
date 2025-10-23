@@ -32,7 +32,33 @@ if ($fld) {
 
     if (0 < $image['afile_id'] && $isVideoAttachment) {
         $href = UrlHelper::getStaticImageUrl($image['afile_physical_path']);
-        $fld->htmlAfterField = '<a class="link-text" href="' . $href . '" data-featherlight="iframe" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666">' . $image['afile_name'] . '</a></br><span class="form-text text-muted">' . Labels::getLabel('LBL_PLEASE_ADD_THUMBNAIL_TO_UPLOAD_VIDEO_FILE', $siteLangId) . '</span>';
+        if ($href) {
+
+            $fld->htmlAfterField = '
+            <div class="row">
+        <div class="col-md-12">
+            <div class="field-set">
+                <ul class="uploaded-media uploaded-media-vertical">
+                        <li class="uploaded-media-item">
+                            <div class="uploaded-file">
+                                <span class="uploaded-file-title">
+                                    ' . $image['afile_name'] . '
+                                </span>
+                                <a class="media-type" href="' . $href . '" data-featherlight="iframe" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666"><svg class="svg" width="18" height="18">
+                                            <use
+                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
+                                            </use>
+                                        </svg>
+                                </a>
+                            </div>
+                        </li>
+                    <?php }
+                    ?>
+                </ul>
+            </div>
+        </div>
+    </div>';
+        }
     }
 }
 
@@ -94,6 +120,11 @@ $slideImage->value = "<span id='imageListingJs'>" . HtmlHelper::getfileInputHtml
 
 $slideImage->htmlAfterField = '<span class="form-text text-muted prefDimensionsJs">' . sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), $slideDimensions[ImageDimension::VIEW_DESKTOP]['width'] .
     " x " . $slideDimensions[ImageDimension::VIEW_DESKTOP]['height']) . '</span>';
+
+$fld = $imageFrm->getField('afile_video_attachment');
+if ($fld) {
+    $fld = $slideImage->htmlBeforeField = '<span class="form-text text-muted">' . Labels::getLabel('LBL_PLEASE_ADD_VIDEO_POSTER_TO_UPLOAD_VIDEO_FILE', $siteLangId) . '</span>';
+}
 
 /* Image Form */
 
