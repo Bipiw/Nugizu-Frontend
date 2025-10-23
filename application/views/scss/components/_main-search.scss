@@ -55,6 +55,7 @@ $input-border-focus: #000;
         &-select,
         .btn-select {
             background-color: transparent;
+            color: currentColor;
             border: none;
             border-radius: 0;
             border-#{$end-direction}: solid 1px #c4c4c4;
@@ -86,6 +87,7 @@ $input-border-focus: #000;
     &-input {
         flex: 1;
         background-color: transparent !important;
+        color: currentColor;
         border: none;
         border-radius: 0;
         box-shadow: none;

@@ -27,7 +27,7 @@ $userParentId = $userParentId ?? 0;
                         </h4>
                     </header>
                     <div class="">
-                        <div class="border p-3"> <?php echo $frm->getFormHtml(); ?> </div>
+                        <div class="border p-5"> <?php echo $frm->getFormHtml(); ?> </div>
                     </div>
 
                 </div>

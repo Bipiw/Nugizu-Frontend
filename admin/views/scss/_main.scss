@@ -75,6 +75,7 @@
 @import "components/map-locator";
 @import "components/themes-customize";
 @import "components/theme-switch";
+@import "components/plugin";
 
 //vendor
 @import "vendor/particles";
@@ -83,8 +84,6 @@
 //@import "vendor/flaticon";
 @import "vendor/flaticon2";
 //@import "vendor/socicons";
-@import "vendor/select2/core";
-@import "components/select2";
 @import "vendor/chartist-settings";
 @import "vendor/chartist";
 //@import "vendor/simplebar";
@@ -92,6 +91,8 @@
 //@import "vendor/kanban";
 @import "vendor/jquery-ui";
 @import "vendor/intlTelInput.min";
+@import "vendor/select2/core";
+@import "vendor/select2";
 
 //page
 @import "page/login-v1";

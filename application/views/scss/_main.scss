@@ -109,13 +109,11 @@
 @import "components/alert";
 @import "components/system-messages";
 @import "components/requestquote";
-@import "components/select2";
 @import "components/dropdown-toggle-custom";
-@import "components/plugin";
 @import "components/popover";
 @import "components/slots";
 @import "components/theme-switch";
-
+@import "components/plugin";
 
 //vendors
 @import "vendors/toasts";
@@ -134,6 +132,7 @@
 @import "vendors/intlTelInput.min";
 @import "vendors/nouislider.min";
 @import "vendors/select2/core";
+@import "vendors/select2";
 
 //pages
 @import "pages/offline";

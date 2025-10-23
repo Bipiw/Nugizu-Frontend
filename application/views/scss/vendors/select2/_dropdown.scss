@@ -1,5 +1,5 @@
 .select2-dropdown {
-    background-color: white;
+    @include bg-white;
     border: 1px solid #aaa;
     border-radius: 4px;
     box-sizing: border-box;

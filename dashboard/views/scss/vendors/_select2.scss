@@ -1,6 +1,6 @@
 .select2-container--default {
     .select2-selection--single {
-        border: none;
+        // border: none;
         height: auto;
 
         .select2-selection__clear {
@@ -152,45 +152,5 @@
 .select2-container--focus {
     .select2-selection--multiple {
         border-color: $brand-color !important;
-    }
-
-    //dark theme
-    &.custom-select2 {
-
-        .select2-dropdown {
-            @include bg-white;
-        }
-
-        .select2-selection--single {
-            @include bg-white;
-        }
-    }
-
-    .select2-dropdown {
-        @include bg-white;
-    }
-
-    .select2-selection--single {
-        @include bg-white;
-    }
-
-}
-
-.custom-select2-single {
-    &.error {
-        border: 1px solid $danger-color;
-        background-color: transparent;
-    }
-
-    .select2-dropdown {
-        @include bg-white;
-        //padding: 1rem;
-        border: $border !important;
-        border-radius: $common-radius !important;
-    }
-
-    .select2-search--dropdown {
-        margin: 1rem;
-        padding: 0;
     }
 }
