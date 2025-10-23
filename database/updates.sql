@@ -1095,7 +1095,17 @@ VALUES(
     '1',
     'You can now visit the store to collect your order.',
     '1'
-) ON DUPLICATE KEY UPDATE 
+),(
+    'APP_SLOTS_SUCCESS_MSG', 
+    '1',
+    'Slot added successfully',
+    '2'
+),(
+    'APP_SLOTS_REMOVED_SUCCESS_MSG',
+    '1', 'Slot Removed Successfully', 
+    '2'
+)
+ON DUPLICATE KEY UPDATE 
 label_key = VALUES(label_key), 
 label_lang_id = VALUES(label_lang_id), 
 label_caption = VALUES(label_caption), 
