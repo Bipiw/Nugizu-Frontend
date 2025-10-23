@@ -22,8 +22,9 @@ $product-profile: "product-profile";
         align-items: center;
         overflow: hidden;
         background: $bg-placeholder;
-        box-shadow: $shadow4;
         @include placeholder;
+        box-shadow: $shadow4;
+
 
         &[data-ratio="1:1"] {
             aspect-ratio: 1 / 1;

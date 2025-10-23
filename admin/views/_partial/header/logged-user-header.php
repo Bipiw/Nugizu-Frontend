@@ -19,19 +19,20 @@
                             } ?>
                         </h1>
                         <?php if (isset($pageData['plang_summary'])) { ?>
-                            <span class="page-title-sub"> <?php echo $pageData['plang_summary']; ?> <a
-                                    href="javascript:void(0)" class="openAlertJs"
-                                    data-pageid="<?php echo $pageData['plang_id']; ?>"
-                                    data-name="<?php echo 'alert_' . $pageData['plang_id']; ?>"
-                                    title="<?php echo Labels::getLabel('LBL_ALERT', $siteLangId) ?>">
-                                    <?php if (!empty($pageData['plang_warring_msg'])) { ?>
-                                        <i class="fas fa-exclamation-triangle"></i></a></span>
-                            <?php } ?>
+                        <span class="page-title-sub"> <?php echo $pageData['plang_summary']; ?> <a
+                                href="javascript:void(0)" class="openAlertJs"
+                                data-pageid="<?php echo $pageData['plang_id']; ?>"
+                                data-name="<?php echo 'alert_' . $pageData['plang_id']; ?>"
+                                title="<?php echo Labels::getLabel('LBL_ALERT', $siteLangId) ?>">
+                                <?php if (!empty($pageData['plang_warring_msg'])) { ?>
+                                <i class="fas fa-exclamation-triangle"></i></a></span>
+                        <?php } ?>
                         <?php } ?>
 
                     </div>
                     <div class="main-header-toolbar">
                         <div class="header-action">
+
                             <div class="header-action__item">
                                 <a class="header-action__trigger"
                                     href="<?php echo SiteTourHelper::getUrl(SiteTourHelper::STEP_CONFIGURATION); ?>"
@@ -89,7 +90,7 @@
                                     onclick="getNotifications(0);"
                                     title="<?php echo Labels::getLabel('LBL_NOTIFICATIONS', $siteLangId); ?>">
                                     <?php if (0 < $notificationCount) { ?>
-                                        <span class="dot"></span>
+                                    <span class="dot"></span>
                                     <?php } ?>
                                     <span class="icon">
                                         <svg class="svg" width="20" height="20">
@@ -172,26 +173,26 @@
                                     <div class="separator m-0"></div>
                                     <nav class="nav nav--header-account">
                                         <?php if (1 < count($languages)) { ?>
-                                            <a class="language-selector collapsed" data-bs-toggle="collapse"
-                                                href="#languages" role="button" aria-expanded="false"
-                                                aria-controls="languages">
-                                                <?php echo Labels::getLabel('NAV_LANGUAGES', $siteLangId) ?>
-                                                <span class="selected-language">
-                                                    <?php echo CommonHelper::getLangCode() ?>
-                                                    <span>
-                                                        <img
-                                                            src="<?php echo CONF_WEBROOT_FRONTEND; ?>images/flags/round/<?php echo CommonHelper::getLangCountryCode() ?>.svg"></span>
-                                                </span>
+                                        <a class="language-selector collapsed" data-bs-toggle="collapse"
+                                            href="#languages" role="button" aria-expanded="false"
+                                            aria-controls="languages">
+                                            <?php echo Labels::getLabel('NAV_LANGUAGES', $siteLangId) ?>
+                                            <span class="selected-language">
+                                                <?php echo CommonHelper::getLangCode() ?>
+                                                <span>
+                                                    <img
+                                                        src="<?php echo CONF_WEBROOT_FRONTEND; ?>images/flags/round/<?php echo CommonHelper::getLangCountryCode() ?>.svg"></span>
+                                            </span>
 
-                                            </a>
-                                            <div class="languages collapse" id="languages">
-                                                <?php foreach ($languages as $languageId => $language) { ?>
-                                                    <a class="languages-link <?php echo ($siteLangId == $languageId) ? 'is--active' : ''; ?>"
-                                                        href="javascript:void(0);"
-                                                        onclick="setSiteDefaultLang(<?php echo $languageId; ?>)"><?php echo $language['language_name'] ?? $language; ?></a>
-                                                <?php } ?>
-                                            </div>
-                                            <?php
+                                        </a>
+                                        <div class="languages collapse" id="languages">
+                                            <?php foreach ($languages as $languageId => $language) { ?>
+                                            <a class="languages-link <?php echo ($siteLangId == $languageId) ? 'is--active' : ''; ?>"
+                                                href="javascript:void(0);"
+                                                onclick="setSiteDefaultLang(<?php echo $languageId; ?>)"><?php echo $language['language_name'] ?? $language; ?></a>
+                                            <?php } ?>
+                                        </div>
+                                        <?php
                                         } ?>
                                         <a
                                             href="<?php echo UrlHelper::generateUrl('profile', 'logout'); ?>"><?php echo Labels::getLabel('LBL_LOGOUT', $siteLangId); ?></a>
@@ -205,30 +206,32 @@
             </div>
 
             <?php if (isset($pageData['plang_recommendations']) && !empty($pageData['plang_recommendations'])) { ?>
-                <div class="alert alert-solid-info fade show" role="alert">
-                    <div class="alert-icon"><svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#info">
-                            </use>
-                        </svg></div>
-                    <div class="alert-text"><?php echo nl2br($pageData['plang_recommendations']); ?></div>
-                </div>
+            <div class="alert alert-solid-info fade show" role="alert">
+                <div class="alert-icon"><svg class="svg" width="20" height="20">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#info">
+                        </use>
+                    </svg></div>
+                <div class="alert-text"><?php echo nl2br($pageData['plang_recommendations']); ?></div>
+            </div>
             <?php } ?>
             <?php if (isset($pageData['plang_warring_msg']) && !empty($pageData['plang_warring_msg']) && ('true' != CommonHelper::getCookie('alert_' . $pageData['plang_id']))) { ?>
-                <div class="alert alert-solid-warning fade alertWarningJs show " role="alert">
-                    <div class="alert-icon">
-                        <svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#warning">
-                            </use>
-                        </svg>
-                    </div>
-                    <div class="alert-text"><?php echo nl2br($pageData['plang_warring_msg']); ?></div>
-                    <div class="alert-close">
-                        <button type="button" class="btn-close closeAlertJs <?php echo 'alert_' . $pageData['plang_id']; ?>"
-                            data-bs-dismiss="alert" aria-label="Close"
-                            data-name="<?php echo 'alert_' . $pageData['plang_id']; ?>">
-
-                        </button>
-                    </div>
+            <div class="alert alert-solid-warning fade alertWarningJs show " role="alert">
+                <div class="alert-icon">
+                    <svg class="svg" width="20" height="20">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#warning">
+                        </use>
+                    </svg>
                 </div>
+                <div class="alert-text"><?php echo nl2br($pageData['plang_warring_msg']); ?></div>
+                <div class="alert-close">
+                    <button type="button" class="btn-close closeAlertJs <?php echo 'alert_' . $pageData['plang_id']; ?>"
+                        data-bs-dismiss="alert" aria-label="Close"
+                        data-name="<?php echo 'alert_' . $pageData['plang_id']; ?>">
+
+                    </button>
+                </div>
+            </div>
             <?php } ?>
         </header>

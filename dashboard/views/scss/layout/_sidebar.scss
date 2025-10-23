@@ -234,10 +234,14 @@ $sidebar-width: 280px;
       color: currentColor;
 
       &::before {
-        background-color: rgba(0, 0, 0, 0.22);
+        background-color: rgba(113, 113, 113, 0.22);
         z-index: -1;
         // background-color: darken($bg-body, 02);
         border-radius: 50px;
+      }
+
+      &:hover {
+        color: currentColor;
       }
 
       &.active {
