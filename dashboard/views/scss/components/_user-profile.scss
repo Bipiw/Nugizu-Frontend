@@ -1,6 +1,7 @@
 //user-profile
 .user-profile {
   display: flex;
+
   //align-items: center;
   &_photo {
     margin: 0;
@@ -13,32 +14,40 @@
     position: relative;
     width: 40px;
     height: 40px;
-    > img {
-      border-radius: 50%;
+    @include placeholder;
+    border-radius: 50%;
+
+    >img {
+
       flex-shrink: 0;
       display: inline-block;
-      background: $bg-placeholder;
+
     }
   }
+
   &_data {
     display: flex;
     flex-direction: column;
   }
+
   &_title {
     font-weight: 600;
     font-size: 0.875rem;
     margin: 0;
     color: $txt-body;
+
     &:hover {
       color: $brand-color;
     }
   }
+
   &-sm {
     .user-profile_photo {
       width: 20px;
       height: 20px;
       margin-#{$end-direction}: 0.5rem;
-      > img {
+
+      >img {
         width: 20px;
         height: 20px;
       }

@@ -23,6 +23,7 @@
       //background-color: $bg-gray;
       //background-color: #fff;
       border-bottom: $border !important;
+      border-top: $border !important;
       //border-top: $border !important;
       //text-align: #{$start-direction};
       color: $txt-body;
@@ -368,7 +369,7 @@
 
 $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
-//datatable
+//Datatable
 .datatable {
   &_cell {
     overflow-wrap: break-word;
@@ -505,7 +506,7 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
 
 //table-toolbar
 .table-toolbar {
-  border-bottom: $border;
+  // border-bottom: $border;
   display: flex;
   align-items: center;
   //  justify-content: flex-end;
@@ -514,7 +515,6 @@ $shadow1: 0 0 3px 0 rgba(0, 0, 0, 0.2);
   ul {
     display: flex;
     gap: 10px;
-
 
     li {
       &:first-child {

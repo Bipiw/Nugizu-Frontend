@@ -154,6 +154,7 @@
 
   .poster {
     background: $bg-placeholder;
+    @include placeholder;
     border-radius: $kart;
     text-align: center;
     position: relative;
@@ -187,6 +188,7 @@
 
   .poster {
     background: $bg-placeholder;
+    @include placeholder;
     border-radius: $kart;
     scroll-snap-align: start;
     // scroll-snap-align: none center;
@@ -220,6 +222,7 @@
 
   .poster {
     background: $bg-placeholder;
+    @include placeholder;
     border-radius: $kart;
     scroll-snap-align: start;
     // scroll-snap-align: none center;
@@ -259,6 +262,7 @@
 
   .poster {
     background: $bg-placeholder;
+    @include placeholder;
     border-radius: $kart;
     scroll-snap-align: start;
     // scroll-snap-align: none center;

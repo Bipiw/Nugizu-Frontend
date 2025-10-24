@@ -855,6 +855,7 @@ mark,
   @include bg-brand;
   border-radius: 50px !important;
   gap: 6px;
+  overflow: hidden;
   @include shine;
 
   &:is(:hover, :focus, :active) {

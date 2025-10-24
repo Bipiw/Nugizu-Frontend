@@ -1,5 +1,9 @@
 .popover {
-    // max-width: min-content !important;
+    @include bg-white;
+
+    &-body {
+        color: currentColor;
+    }
 }
 
 .pop-card {
@@ -98,7 +102,6 @@
         }
     }
 }
-
 
 .user-stats {
     word-break: break-word;

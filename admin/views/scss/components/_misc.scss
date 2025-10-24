@@ -1972,12 +1972,13 @@ mark,
     position: relative;
     width: 40px;
     height: 40px;
+    @include placeholder;
+    border-radius: 50%;
 
     >img {
-      border-radius: 50%;
       flex-shrink: 0;
       display: inline-block;
-      background: $bg-placeholder;
+
     }
   }
 
@@ -3543,6 +3544,7 @@ $header-height: 65px;
   @include bg-brand;
   border-radius: 50px !important;
   gap: 6px;
+  overflow: hidden;
   @include shine;
 
   &:is(:hover, :focus, :active) {

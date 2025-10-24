@@ -234,6 +234,7 @@
 
 	.header-dashboard {
 		@include bg-blur-white;
+		background-color: transparent;
 		padding: 10px 1rem;
 		position: sticky;
 		top: 0;
