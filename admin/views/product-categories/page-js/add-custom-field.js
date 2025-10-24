@@ -13,7 +13,7 @@
             return;
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('ProductCategories', 'setupAttr'), data, function (t) {
-            if (t.skipLangTab) {
+            if (t.skipLangTab || t.lang_id == 0) {
                 catCustomFieldForm(catId);
             } else {
                 attrLangForm(t.prodCatId, t.attr_id);

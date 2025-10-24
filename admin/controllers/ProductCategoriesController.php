@@ -1115,12 +1115,20 @@ class ProductCategoriesController extends ListingBaseController
         );
 
         $this->attrLangSetup($record->getMainTableRecordId(), $data, $this->siteLangId);
+        $newTabLangId = 0;
+        $languages = Language::getDropDownList($this->siteLangId);
+        if (0 < count($languages)) {
+            foreach ($languages as $langId => $langName) {
+                $newTabLangId = $langId;
+                break;
+            }
+        }
 
         $this->set('msg', $this->str_update_record);
         $this->set('attr_id', $record->getMainTableRecordId());
         $this->set('attr_grp_id', $attrGrpId);
         $this->set('skipLangTab', $autoUpdateOtherLangsData);
-        $this->set('lang_id', 1);
+        $this->set('lang_id', $newTabLangId);
         $this->set('prodCatId', $prodCatId);
         $this->_template->render(false, false, 'json-success.php');
     }
