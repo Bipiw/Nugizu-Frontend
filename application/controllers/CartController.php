@@ -835,7 +835,7 @@ class CartController extends MyAppController
             LibHelper::exitWithError($cart->getError());
         }
 
-        $this->set('msg', Labels::getLabel("MSG_RECORD_REMOVED_SUCCESSFULLY", $this->siteLangId));
+        $this->set('msg', Labels::getLabel("MSG_SLOT_REMOVED_SUCCESSFULLY", $this->siteLangId));
 
         if (true === MOBILE_APP_API_CALL) {
             $fulfilmentType = FatApp::getPostedData('fulfilmentType', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP);
