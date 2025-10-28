@@ -61,6 +61,12 @@ class Sitemap extends FatModel
             case 'cms':
                 $this->writeCmsSitemap($type);
                 break;
+            case 'blog-categories':
+                $this->writeBlogCategorySitemap($type);
+                break;
+            case 'blogs':
+                $this->writeBlogSitemap($type);
+                break;
         }
     }
 
@@ -237,6 +243,60 @@ class Sitemap extends FatModel
                     $this->writeSitemapUrl(UrlHelper::generateFullUrl('Cms', 'view', array($row['nlink_cpage_id']), CONF_WEBROOT_FRONT_URL, null, false, false, true, $language['language_id']), $file);
                 }
             }
+            $this->endSitemapXml($file);
+            $this->resetSiteMapListInc($type);
+        }
+    }
+
+    private function writeBlogCategorySitemap($type)
+    {
+        foreach ($this->siteMapLanguages as $language) {
+            $this->startSitemapXml();
+            $url = UrlHelper::getUrlScheme();
+
+            $file = $this->sitemapDir;
+            if ($this->defaultLangId != $language['language_id']) {
+                $url .=  '/' . strtolower($language['language_code']);
+                $file .= '/' . strtolower($language['language_code']);
+            }
+            $file .= '/blog-categories';
+            $obj = BlogPostCategory::getSearchObject(false, $language['language_id']);
+            $obj->doNotCalculateRecords();
+            $obj->doNotLimitRecords();
+            $obj->addMultipleFields(array('bpcategory_id'));
+            $rs = $obj->getResultSet();
+            $categoriesArr = FatApp::getDb()->fetchAll($rs);
+            foreach ($categoriesArr as $key => $val) {
+                $this->writeSitemapUrl(UrlHelper::generateFullUrl('blog', 'category', array($val['bpcategory_id']), CONF_WEBROOT_FRONT_URL, null, false, false, true, $language['language_id']), $file);
+            }
+
+            $this->endSitemapXml($file);
+            $this->resetSiteMapListInc($type);
+        }
+    }
+
+    private function writeBlogSitemap($type)
+    {
+        foreach ($this->siteMapLanguages as $language) {
+            $this->startSitemapXml();
+            $url = UrlHelper::getUrlScheme();
+
+            $file = $this->sitemapDir;
+            if ($this->defaultLangId != $language['language_id']) {
+                $url .=  '/' . strtolower($language['language_code']);
+                $file .= '/' . strtolower($language['language_code']);
+            }
+            $file .= '/blogs';
+            $obj = BlogPost::getSearchObject($language['language_id'], true, true, true);
+            $obj->doNotCalculateRecords();
+            $obj->doNotLimitRecords();
+            $obj->addMultipleFields(array('post_id'));
+            $rs = $obj->getResultSet();
+            $blogsArr = FatApp::getDb()->fetchAll($rs);
+            foreach ($blogsArr as $key => $val) {
+                $this->writeSitemapUrl(UrlHelper::generateFullUrl('blog', 'post-detail', array($val['post_id']), CONF_WEBROOT_FRONT_URL, null, false, false, true, $language['language_id']), $file);
+            }
+
             $this->endSitemapXml($file);
             $this->resetSiteMapListInc($type);
         }
@@ -442,7 +502,9 @@ class Sitemap extends FatModel
             'categories',
             'brands',
             'shops',
-            'cms'
+            'cms',
+            'blog-categories',
+            'blogs'
         ];
     }
 
