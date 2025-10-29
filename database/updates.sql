@@ -1104,8 +1104,7 @@ VALUES(
     'APP_SLOTS_REMOVED_SUCCESS_MSG',
     '1', 'Slot Removed Successfully', 
     '2'
-)
-,(
+),(
     'APP_CART_INSTANT_PICKUP_ERROR_MSG',
     '1', 'Some Items Not Available For instant Shipping.', 
     '2'
