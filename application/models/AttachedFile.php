@@ -630,7 +630,9 @@ class AttachedFile extends MyAppModel
 
         if (empty($imageName) || !file_exists($uploadedFilePath . $imageName)) {
             $imagePath = $noImage;
-            $w = $h = 1;
+            if (!UrlHelper::getQueryStringArr('mimg')) {
+                $w = $h = 1;
+            }
         }
 
         $fileMimeType = mime_content_type($imagePath);
@@ -783,7 +785,9 @@ class AttachedFile extends MyAppModel
 
         if (empty($imageName) || !is_file($uploadedFilePath . $imageName) || !file_exists($uploadedFilePath . $imageName)) {
             $imagePath = $noImage;
-            $w = $h = 1;
+            if (!UrlHelper::getQueryStringArr('mimg')) {
+                $w = $h = 1;
+            }
         }
 
         if (strpos($_SERVER['REQUEST_URI'], '?t=') === false) {
@@ -1387,15 +1391,24 @@ class AttachedFile extends MyAppModel
     public static function setTimeParam($dateTime = '')
     {
         if (empty($dateTime)) {
+            if (true === MOBILE_APP_API_CALL) {
+                return '?mimg=1';
+            }
             return;
         }
 
         $time = strtotime($dateTime);
+
+        $suffix = '';
+        if (true === MOBILE_APP_API_CALL) {
+            $suffix = '&mimg=1';
+        }
+
         if (0 < $time) {
-            return '?t=' . $time;
+            return '?t=' . $time . $suffix;
         }
         $time = strtotime(date('Y-m-d'));
-        return '?t=' . $time;
+        return '?t=' . $time . $suffix;
     }
 
     public static function uploadErrorMessage($code, $langId)
