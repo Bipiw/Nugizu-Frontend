@@ -883,7 +883,7 @@ class AccountController extends LoggedUserController
             $uploadedTime = AttachedFile::setTimeParam($userImgUpdatedOn);
             $userImage = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'user', array($this->userId, ImageDimension::VIEW_THUMB, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
 
-            $data = array('userImage' => ""); // made chnage because now we are creating 1px dummy images handled at mobile end
+            $data = array('userImage' => $userImage); // made chnage because now we are creating 1px dummy images handled at mobile end
 
             $this->set('data', $data);
             $this->_template->render();
