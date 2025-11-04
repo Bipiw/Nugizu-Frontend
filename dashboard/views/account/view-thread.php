@@ -3,17 +3,17 @@ $messageDetail = current($threadListing);
 $doNotshowMessages = $doNotshowMessages ?? false;
 ?>
 <?php if (empty($messageDetail)) { ?>
-    <div class="col-md-9">
-        <div class="card card-stretch mb-0">
-            <div class="card-body">
-                <div class="not-found">
-                    <img width="100" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/no-data-cuate.svg" alt="">
-                    <h3><?php echo Labels::getLabel('MSG_SORRY,_NO_MATCHING_RESULT_FOUND'); ?></h3>
-                    <p> <?php echo Labels::getLabel('MSG_TRY_CHECKING_YOUR_SPELLING_OR_USER_MORE_GENERAL_TERMS'); ?> </p>
-                </div>
+<div class="col-md-9">
+    <div class="card card-stretch mb-0">
+        <div class="card-body">
+            <div class="not-found">
+                <img width="100" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/no-data-cuate.svg" alt="">
+                <h3><?php echo Labels::getLabel('MSG_SORRY,_NO_MATCHING_RESULT_FOUND'); ?></h3>
+                <p> <?php echo Labels::getLabel('MSG_TRY_CHECKING_YOUR_SPELLING_OR_USER_MORE_GENERAL_TERMS'); ?> </p>
             </div>
         </div>
     </div>
+</div>
 <?php } else {
     $fromUserId = $messageDetail['message_from_user_id'];
     $fromUserUpdatedOn = $messageDetail['message_from_user_updated_on'];
@@ -33,10 +33,10 @@ $doNotshowMessages = $doNotshowMessages ?? false;
     $uploadedTime = AttachedFile::setTimeParam($fromUserUpdatedOn);
     $userImageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'user', [$fromUserId, ImageDimension::VIEW_THUMB, true], CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
 ?>
-    <div class="communication-content threadJs" data-thread-id="<?php echo $messageDetail['thread_id'] ?>">
-        <div class="card card-stretch mb-0">
-            <div class="card-head">
-                <?php if (Thread::THREAD_TYPE_PRODUCT == $messageDetail['thread_type']) {
+<div class="communication-content threadJs" data-thread-id="<?php echo $messageDetail['thread_id'] ?>">
+    <div class="card card-stretch mb-0">
+        <div class="card-head border-">
+            <?php if (Thread::THREAD_TYPE_PRODUCT == $messageDetail['thread_type']) {
                     $uploadedTime = AttachedFile::setTimeParam($messageDetail['product_updated_on']);
                     $prodUrl = UrlHelper::generateUrl('Products', 'view', array($messageDetail['selprod_id']), CONF_WEBROOT_FRONTEND, useLangCode: true, langId: $siteLangId);
                     $imgSrc = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($messageDetail['selprod_product_id'], ImageDimension::VIEW_SMALL_THUMB, $messageDetail['selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
@@ -46,64 +46,66 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                     $productTitle = isset($messageDetail['selprod_title']) && !empty($messageDetail['selprod_title']) ? $messageDetail['selprod_title'] : $productName;
                     $productTitle = html_entity_decode($productTitle, ENT_QUOTES, 'utf-8');
                 ?>
-                    <div class="profile">
-                        <figure class="product-profile-thumbnail">
-                            <a href="<?php echo $prodUrl; ?>">
-                                <img src="<?php echo $imgSrc; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_SMALL_THUMB); ?> title="<?php echo $productName; ?>"
-                                    alt="<?php echo $productName; ?>">
-                            </a>
-                        </figure>
-                        <div class="product-profile__description">
-                            <div class="product-profile__title prodNameJs">
-                                <a title="<?php echo CommonHelper::renderHtml($productTitle, true); ?>" href="<?php echo $prodUrl; ?>">
-                                    <?php echo CommonHelper::renderHtml($productTitle, true) . '<br>'; ?>
-                                </a>
-                            </div>
-                            <div class="product-profile__sub_title prodNameJs">
-                                <?php echo CommonHelper::renderHtml($productName, true); ?>
-                            </div>
-                            <?php if (!empty($fromUserName)) { ?>
-                                <h6 class="profile-name"><?php echo Labels::getLabel('LBL_BY-', $siteLangId) . $fromUserName; ?></h6>
-                            <?php } ?>
-                            <p class="text-muted">
-                                <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
-                                <?php echo $messageDetail['thread_subject']; ?>
-                            </p>
-                        </div>
+            <div class="product-profile product-profile-lg">
+                <figure class="product-profile-thumbnail">
+                    <a href="<?php echo $prodUrl; ?>">
+                        <img src="<?php echo $imgSrc; ?>"
+                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_SMALL_THUMB); ?>
+                            title="<?php echo $productName; ?>" alt="<?php echo $productName; ?>">
+                    </a>
+                </figure>
+                <div class="product-profile__description">
+                    <div class="product-profile__title prodNameJs">
+                        <a title="<?php echo CommonHelper::renderHtml($productTitle, true); ?>"
+                            href="<?php echo $prodUrl; ?>">
+                            <?php echo CommonHelper::renderHtml($productTitle, true) . '<br>'; ?>
+                        </a>
                     </div>
-                <?php } else { ?>
-                    <div class="profile">
-                        <div class="profile-img">
-                            <img src="<?php echo $userImageUrl; ?>" alt="<?php echo $fromUserName; ?>">
-                        </div>
-                        <div class="profile-detail">
-                            <h6 class="profile-name"><?php echo $fromUserName; ?></h6>
-                            <p class="text-muted">
-                                <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
-                                <?php echo $messageDetail['thread_subject']; ?>
-                            </p>
-                        </div>
+                    <div class="product-profile__sub_title prodNameJs">
+                        <?php echo CommonHelper::renderHtml($productName, true); ?>
                     </div>
-                <?php  } ?>
+                    <?php if (!empty($fromUserName)) { ?>
+                    <p class="text-muted"><?php echo Labels::getLabel('LBL_BY-', $siteLangId) . $fromUserName; ?></p>
+                    <?php } ?>
+                    <p class="text-muted">
+                        <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
+                        <?php echo $messageDetail['thread_subject']; ?>
+                    </p>
+                </div>
             </div>
+            <?php } else { ?>
+            <div class="profile">
+                <div class="profile-img">
+                    <img src="<?php echo $userImageUrl; ?>" alt="<?php echo $fromUserName; ?>">
+                </div>
+                <div class="profile-detail">
+                    <h6 class="profile-name"><?php echo $fromUserName; ?></h6>
+                    <p class="text-muted">
+                        <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
+                        <?php echo $messageDetail['thread_subject']; ?>
+                    </p>
+                </div>
+            </div>
+            <?php  } ?>
+        </div>
 
-            <div class="card-body p-0">
-                <div class="messages">
-                    <?php
+        <div class="card-body p-0">
+            <div class="messages">
+                <?php
                     $lastDate = '';
                     if (false === $doNotshowMessages) {
                         foreach ($threadListing as $sn => $row) {
                             $msgTimeStamp = strtotime($row['message_date']);
                             $date = date('Y-m-d', $msgTimeStamp);
                             if ($lastDate != $date) { ?>
-                                <div class="date">
-                                    <?php
+                <div class="date">
+                    <?php
                                     $lastDate = $date;
                                     echo HtmlHelper::getTheDay($lastDate, $siteLangId);
                                     ?>
-                                </div>
-                            <?php } ?>
-                            <?php
+                </div>
+                <?php } ?>
+                <?php
                             $userName = ($row['thread_started_by'] == $row['message_from_user_id']) ? $fromUserName : $toUserName;
 
                             $class = ($row['thread_started_by'] == $row['message_from_user_id']) ? 'from' : 'to';
@@ -112,30 +114,30 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                                 $userName = ($row['thread_started_by'] == $row['message_from_user_id']) ? $toUserName : $fromUserName;
                             }
                             ?>
-                            <div class="message-wrap message-wrap--<?php echo $class; ?>">
-                                <div class="message-avtar">
-                                    <?php
+                <div class="message-wrap message-wrap--<?php echo $class; ?>">
+                    <div class="message-avtar">
+                        <?php
                                     $rowUploadedTime = AttachedFile::setTimeParam($row['message_from_user_updated_on']);
                                     $rowUserImageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'user', [$row['message_from_user_id'], ImageDimension::VIEW_THUMB, true], CONF_WEBROOT_FRONT_URL) . $rowUploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                                     ?>
-                                    <img src="<?php echo $rowUserImageUrl; ?>" alt="<?php echo $row['message_from_name']; ?>">
+                        <img src="<?php echo $rowUserImageUrl; ?>" alt="<?php echo $row['message_from_name']; ?>">
 
-                                </div>
-                                <div class="message-detail">
-                                    <div class="message">
-                                        <?php echo nl2br($row['message_text']); ?>
-                                    </div>
-                                    <span class="time"><?php echo date('H:i', $msgTimeStamp); ?></span>
-                                </div>
-                            </div>
-                    <?php }
-                    } ?>
+                    </div>
+                    <div class="message-detail">
+                        <div class="message">
+                            <?php echo nl2br($row['message_text']); ?>
+                        </div>
+                        <span class="time"><?php echo date('H:i', $msgTimeStamp); ?></span>
+                    </div>
                 </div>
+                <?php }
+                    } ?>
             </div>
-            <?php if (false === $doNotshowMessages) { ?>
-                <div class="card-foot p-0">
+        </div>
+        <?php if (false === $doNotshowMessages) { ?>
+        <div class="card-foot p-0">
 
-                    <?php
+            <?php
                     $frm->setFormTagAttribute('onSubmit', 'sendMessage(this); return false;');
                     $frm->setFormTagAttribute('class', 'form message-send');
                     $frm->developerTags['colClassPrefix'] = 'col-md-';
@@ -146,25 +148,25 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                     $msgFld->setFieldTagAttribute('placeholder', Labels::getLabel('LBL_COMMENTS', $siteLangId));
                     $msgFld->setFieldTagAttribute('class', 'message-textarea messageBoxJs'); ?>
 
-                    <?php echo $frm->getFormTag(); ?>
-                    <?php echo $frm->getFieldHtml('message_thread_id'); ?>
+            <?php echo $frm->getFormTag(); ?>
+            <?php echo $frm->getFieldHtml('message_thread_id'); ?>
 
-                    <?php
+            <?php
                     $fld = $frm->getField('message_text');
                     $fld->requirements()->setRequired(false);
 
                     echo $frm->getFieldHtml('message_text'); ?>
-                    <button class="btn btn-icon btn-send" type="submit">
-                        <svg class="svg" width="20" height="20">
-                            <use
-                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#submitfly">
-                            </use>
-                        </svg>
-                    </button>
-                    </form>
-                    <?php echo $frm->getExternalJS(); ?>
-                </div>
-            <?php } ?>
+            <button class="btn btn-icon btn-send" type="submit">
+                <svg class="svg" width="20" height="20">
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#submitfly">
+                    </use>
+                </svg>
+            </button>
+            </form>
+            <?php echo $frm->getExternalJS(); ?>
         </div>
+        <?php } ?>
     </div>
+</div>
 <?php } ?>
