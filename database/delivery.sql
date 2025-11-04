@@ -259,3 +259,13 @@ ALTER TABLE `tbl_user_reward_points` ADD INDEX(`urp_user_id`);
 ALTER TABLE `tbl_user_reward_point_breakup` ADD INDEX(`urpbreakup_used`);
 
 ALTER TABLE tbl_order_product_specifics CHANGE ops_booked_slots ops_booked_slots LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL;
+
+-- ----------to update selprod_instant_delivery to SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD i.e. 2 for digital products---
+UPDATE
+    tbl_seller_products sp
+JOIN tbl_products p ON
+    p.product_id = sp.selprod_product_id
+SET
+    sp.selprod_instant_delivery = 2
+WHERE
+    p.product_type = 2;
