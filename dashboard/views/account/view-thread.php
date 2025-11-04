@@ -36,18 +36,6 @@ $doNotshowMessages = $doNotshowMessages ?? false;
     <div class="communication-content threadJs" data-thread-id="<?php echo $messageDetail['thread_id'] ?>">
         <div class="card card-stretch mb-0">
             <div class="card-head">
-                <div class="profile">
-                    <div class="profile-img">
-                        <img src="<?php echo $userImageUrl; ?>" alt="<?php echo $fromUserName; ?>">
-                    </div>
-                    <div class="profile-detail">
-                        <h6 class="profile-name"><?php echo $fromUserName; ?></h6>
-                        <p class="text-muted">
-                            <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
-                            <?php echo $messageDetail['thread_subject']; ?>
-                        </p>
-                    </div>
-                </div>
                 <?php if (Thread::THREAD_TYPE_PRODUCT == $messageDetail['thread_type']) {
                     $uploadedTime = AttachedFile::setTimeParam($messageDetail['product_updated_on']);
                     $prodUrl = UrlHelper::generateUrl('Products', 'view', array($messageDetail['selprod_id']), CONF_WEBROOT_FRONTEND, useLangCode: true, langId: $siteLangId);
@@ -74,9 +62,29 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                             <div class="product-profile__sub_title prodNameJs">
                                 <?php echo CommonHelper::renderHtml($productName, true); ?>
                             </div>
+                            <?php if (!empty($fromUserName)) { ?>
+                                <h6 class="profile-name"><?php echo Labels::getLabel('LBL_BY-', $siteLangId) . $fromUserName; ?></h6>
+                            <?php } ?>
+                            <p class="text-muted">
+                                <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
+                                <?php echo $messageDetail['thread_subject']; ?>
+                            </p>
                         </div>
                     </div>
-                <?php   } ?>
+                <?php } else { ?>
+                    <div class="profile">
+                        <div class="profile-img">
+                            <img src="<?php echo $userImageUrl; ?>" alt="<?php echo $fromUserName; ?>">
+                        </div>
+                        <div class="profile-detail">
+                            <h6 class="profile-name"><?php echo $fromUserName; ?></h6>
+                            <p class="text-muted">
+                                <strong><?php echo Labels::getLabel('LBL_SUBJECT', $siteLangId); ?></strong>:
+                                <?php echo $messageDetail['thread_subject']; ?>
+                            </p>
+                        </div>
+                    </div>
+                <?php  } ?>
             </div>
 
             <div class="card-body p-0">
