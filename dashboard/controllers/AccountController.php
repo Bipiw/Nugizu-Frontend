@@ -2591,6 +2591,7 @@ class AccountController extends LoggedUserController
         $srch->joinMessagePostedToUser();
         $srch->joinShops($this->siteLangId);
         $srch->joinOrderProducts($this->siteLangId);
+        $srch->joinSelProducts($this->siteLangId);
         $srch->addMultipleFields(array(
             'tth.*',
             'ttm.*',

@@ -104,6 +104,17 @@ class MessageSearch extends SearchBase
         }
     }
 
+    public function joinSelProducts($langId = 0)
+    {
+        $this->joinTable(SellerProduct::DB_TBL, 'LEFT OUTER JOIN', 'tth.thread_record_id = op.selprod_id and tth.thread_type = ' . Thread::THREAD_TYPE_PRODUCT, 'op');
+        $this->joinTable(Product::DB_TBL, 'LEFT OUTER JOIN', 'op.selprod_product_id = p.product_id', 'p');
+        if ($langId > 0) {
+            $this->joinTable(SellerProduct::DB_TBL_LANG, 'LEFT OUTER JOIN', 'op_l.selprodlang_selprod_id = op.selprod_id and  op_l.selprodlang_lang_id  = ' . $langId, 'op_l');
+            $this->joinTable(Product::DB_TBL_LANG, 'LEFT OUTER JOIN', 'p_l.productlang_product_id = p.product_id and  p_l.productlang_lang_id  = ' . $langId, 'p_l');
+        }
+        $this->addMultipleFields(['product_updated_on', 'selprod_id', 'selprod_product_id', 'product_identifier', 'selprod_title', 'product_name']);
+    }
+
     public function joinOrderProductStatus($langId = 0)
     {
         if (!$this->joinOrderProducts) {
@@ -118,5 +129,4 @@ class MessageSearch extends SearchBase
             $this->addMultipleFields(array('tops.orderstatus_identifier as orderstatus_name'));
         }
     }
-   
 }

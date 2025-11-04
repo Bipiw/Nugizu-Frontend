@@ -32,7 +32,7 @@ $doNotshowMessages = $doNotshowMessages ?? false;
 
     $uploadedTime = AttachedFile::setTimeParam($fromUserUpdatedOn);
     $userImageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'user', [$fromUserId, ImageDimension::VIEW_THUMB, true], CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-    ?>
+?>
     <div class="communication-content threadJs" data-thread-id="<?php echo $messageDetail['thread_id'] ?>">
         <div class="card card-stretch mb-0">
             <div class="card-head">
@@ -47,9 +47,38 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                             <?php echo $messageDetail['thread_subject']; ?>
                         </p>
                     </div>
-
                 </div>
+                <?php if (Thread::THREAD_TYPE_PRODUCT == $messageDetail['thread_type']) {
+                    $uploadedTime = AttachedFile::setTimeParam($messageDetail['product_updated_on']);
+                    $prodUrl = UrlHelper::generateUrl('Products', 'view', array($messageDetail['selprod_id']), CONF_WEBROOT_FRONTEND, useLangCode: true, langId: $siteLangId);
+                    $imgSrc = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($messageDetail['selprod_product_id'], ImageDimension::VIEW_SMALL_THUMB, $messageDetail['selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $productName = isset($messageDetail['product_name']) && !empty($messageDetail['product_name']) ? $messageDetail['product_name'] : $messageDetail['product_identifier'];
+                    $productName = html_entity_decode($productName, ENT_QUOTES, 'utf-8');
+
+                    $productTitle = isset($messageDetail['selprod_title']) && !empty($messageDetail['selprod_title']) ? $messageDetail['selprod_title'] : $productName;
+                    $productTitle = html_entity_decode($productTitle, ENT_QUOTES, 'utf-8');
+                ?>
+                    <div class="profile">
+                        <figure class="product-profile-thumbnail">
+                            <a href="<?php echo $prodUrl; ?>">
+                                <img src="<?php echo $imgSrc; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_SMALL_THUMB); ?> title="<?php echo $productName; ?>"
+                                    alt="<?php echo $productName; ?>">
+                            </a>
+                        </figure>
+                        <div class="product-profile__description">
+                            <div class="product-profile__title prodNameJs">
+                                <a title="<?php echo CommonHelper::renderHtml($productTitle, true); ?>" href="<?php echo $prodUrl; ?>">
+                                    <?php echo CommonHelper::renderHtml($productTitle, true) . '<br>'; ?>
+                                </a>
+                            </div>
+                            <div class="product-profile__sub_title prodNameJs">
+                                <?php echo CommonHelper::renderHtml($productName, true); ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php   } ?>
             </div>
+
             <div class="card-body p-0">
                 <div class="messages">
                     <?php
@@ -91,7 +120,7 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                                     <span class="time"><?php echo date('H:i', $msgTimeStamp); ?></span>
                                 </div>
                             </div>
-                        <?php }
+                    <?php }
                     } ?>
                 </div>
             </div>
