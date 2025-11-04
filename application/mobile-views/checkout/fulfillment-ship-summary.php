@@ -179,6 +179,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
                         $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                        $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
 
