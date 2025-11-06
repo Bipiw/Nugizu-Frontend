@@ -785,10 +785,11 @@ class BuyerController extends BuyerBaseController
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         $oObj = new Orders();
         foreach ($orders as &$order) {
+            $uploadedTime = AttachedFile::setTimeParam('');
             $charges = $oObj->getOrderProductChargesArr($order['op_id'], MOBILE_APP_API_CALL);
             $order['charges'] = $charges;
             $order['orderstatus_color_code'] = applicationConstants::getClassColor((int) $order['orderstatus_color_class']);
-            $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND);
+            $order['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($order['selprod_product_id'] ?? 0, ImageDimension::VIEW_THUMB, $order['op_selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime;
             if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE && MOBILE_APP_API_CALL) {
                 $data = json_decode($order['ops_booked_slots'], true);
                 $order['ops_booked_slots_count'] = isset($data['booked_slots']) ? count($data['booked_slots']) : 0;

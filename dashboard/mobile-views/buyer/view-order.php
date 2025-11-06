@@ -45,11 +45,12 @@ $reviewAllowed = FatApp::getConfig('CONF_ALLOW_REVIEWS', FatUtility::VAR_INT, 0)
 $canCancelOrder = true;
 $canReturnRefund = true;
 foreach ($childArr as &$childOrder) {
+    $uploadedTime = AttachedFile::setTimeParam('');
     $childOrder['orderstatus_color_code'] = applicationConstants::getClassColor((int)$childOrder['orderstatus_color_class']);
     $rating = isset($childOrder['prod_rating']) ? $childOrder['prod_rating'] : 0;
     $childOrder['prod_rating'] =  (1 == $defaultOrderStatus || (isset($childOrder['spreview_status']) && $childOrder['spreview_status'] == 1)) ? $rating : 0;
     $childOrder['reviewsAllowed'] =  $reviewAllowed;
-    $childOrder['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($childOrder['selprod_product_id'], ImageDimension::VIEW_THUMB, $childOrder['op_selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND);
+    $childOrder['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($childOrder['selprod_product_id'], ImageDimension::VIEW_THUMB, $childOrder['op_selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND).$uploadedTime;
 
     $canReturnRefund = (in_array($childOrder["op_status_id"], (array)Orders::getBuyerAllowedOrderReturnStatuses($childOrder['op_product_type']))) ? 1 : 0;
     if ($childOrder['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
