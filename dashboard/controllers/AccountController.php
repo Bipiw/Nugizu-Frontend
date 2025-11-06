@@ -2501,6 +2501,11 @@ class AccountController extends LoggedUserController
             $srch->addCondition('ttm.message_date', '>=', $date_from . ' 00:00:00');
         }
 
+        $thread_type = FatApp::getPostedData('thread_type', FatUtility::VAR_INT, 0);
+        if (0 < $thread_type) {
+            $srch->addCondition('tth.thread_type', '=', $thread_type);
+        }
+
         $date_to = FatApp::getPostedData('date_to', FatUtility::VAR_DATE, '');
         if (!empty($date_to)) {
             $srch->addCondition('ttm.message_date', '<=', $date_to . ' 23:59:59');
@@ -2546,6 +2551,7 @@ class AccountController extends LoggedUserController
         $this->set("arrListing", $records);
         $this->set('parentAndTheirChildIds', $parentAndTheirChildIds);
         $this->set('postedData', $post);
+        $this->set('langId', $this->siteLangId);
         $this->set('activeTab', $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']);
     }
 
@@ -2801,7 +2807,8 @@ class AccountController extends LoggedUserController
         $frm->addHiddenField('', 'total_record_count', 1);
         $fld = $frm->addTextBox(Labels::getLabel('FRM_KEYWORD', $this->siteLangId), 'keyword');
         $fld->overrideFldType('search');
-
+        $threadType = Thread::getThreadTypeArr($this->siteLangId);
+        $frm->addSelectBox(Labels::getLabel('FRM_SELECT_MESSAGE_TYPE', $this->siteLangId), 'thread_type', $threadType);
         $frm->addDateField(Labels::getLabel('FRM_DATE_FROM', $this->siteLangId), 'date_from', '', array('placeholder' => Labels::getLabel('FRM_DATE_FROM', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'date_to', '', array('placeholder' => Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
 

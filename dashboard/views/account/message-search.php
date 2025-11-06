@@ -49,6 +49,10 @@ if (!empty($arrListing)) {
         $msg = $row['message_text'];
         $msg = 25 < strlen((string)$msg) ? substr($msg, 0, 25) . ' ...' : $msg;
         $data->appendElement('p', [], $msg);
+
+        if (Thread::THREAD_TYPE_PRODUCT == $row['thread_type']) {
+            $msgFrom->appendElement('div', ["class" => "badge badge-brand h-100"], Labels::getLabel('LBL_ENQUIRY', $langId));
+        }
         /* --------- */
 
         /* Message to */

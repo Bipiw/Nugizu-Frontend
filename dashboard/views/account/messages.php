@@ -64,9 +64,17 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn-block');
                                     <div class="form-group">
                                         <label class="label">
                                             <?php
+                                            $fld = $frmSearch->getField('thread_type');
+                                            echo $fld->getCaption();
+                                            ?>
+                                        </label>
+                                        <?php echo $frmSearch->getFieldHtml('thread_type'); ?>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label">
+                                            <?php
                                             $fld = $frmSearch->getField('date_from');
                                             echo $fld->getCaption();
-                                            ;
                                             ?>
                                         </label>
                                         <?php echo $frmSearch->getFieldHtml('date_from'); ?>
@@ -76,7 +84,6 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn-block');
                                             <?php
                                             $fld = $frmSearch->getField('date_to');
                                             echo $fld->getCaption();
-                                            ;
                                             ?>
                                         </label>
                                         <?php echo $frmSearch->getFieldHtml('date_to'); ?>
@@ -106,7 +113,7 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn-block');
             <?php
             $doNotshowMessages = true;
             $threadListing = [current($arrListing)];
-            require_once (CONF_THEME_PATH . 'account/view-thread.php');
+            require_once(CONF_THEME_PATH . 'account/view-thread.php');
             ?>
         </div>
     <?php } ?>
