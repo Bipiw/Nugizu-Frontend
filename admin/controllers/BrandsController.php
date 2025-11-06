@@ -486,7 +486,7 @@ class BrandsController extends ListingBaseController
         $frm->addHTML('', 'banner', '');
         $pluginObj = new Plugin();
         $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_IMAGE_GENERATION, 'plugin_id');
-        
+
         //apinotworking
         // if ($pluginId) {
         //     $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span></div>');
@@ -607,6 +607,22 @@ class BrandsController extends ListingBaseController
         $prodBrandObj->assignValues($arr, false, '', '', true);
         if (!$prodBrandObj->save()) {
             LibHelper::exitWithError($prodBrandObj->getError(), true);
+        }
+
+        $langData = [
+            'brand_name' => 'mysql_func_CONCAT( brand_name,"{deleted}",brandlang_brand_id)'
+        ];
+        $languages = Language::getAllNames();
+        foreach ($languages as $key => $value) {
+            $whr = [
+                'smt' =>
+                'brandlang_brand_id = ? and 
+                brandlang_lang_id = ?',
+                'vals' => array($recordId,$key),
+            ];
+            if (!FatApp::getDb()->updateFromArray(Brand::DB_TBL_LANG, $langData, $whr, true)) {
+                LibHelper::exitWithError($prodBrandObj->getError(), true);
+            }
         }
     }
 
