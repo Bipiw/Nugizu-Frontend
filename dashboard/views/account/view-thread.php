@@ -61,9 +61,6 @@ $doNotshowMessages = $doNotshowMessages ?? false;
                             <?php echo CommonHelper::renderHtml($productTitle, true) . '<br>'; ?>
                         </a>
                     </div>
-                    <div class="product-profile__sub_title prodNameJs">
-                        <?php echo CommonHelper::renderHtml($productName, true); ?>
-                    </div>
                     <?php if (!empty($fromUserName)) { ?>
                     <p class="text-muted"><?php echo Labels::getLabel('LBL_BY-', $siteLangId) . $fromUserName; ?></p>
                     <?php } ?>

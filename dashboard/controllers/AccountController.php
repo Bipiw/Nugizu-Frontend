@@ -2460,6 +2460,7 @@ class AccountController extends LoggedUserController
         $page = FatUtility::int($page);
 
         $srch = new MessageSearch();
+        $srch->joinSelProducts($this->siteLangId);
         $srch->joinThreadLastMessage();
         $srch->joinMessagePostedFromUser(true, $this->siteLangId);
         $srch->joinMessagePostedToUser(true, $this->siteLangId);
