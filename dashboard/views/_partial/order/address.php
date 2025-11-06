@@ -66,9 +66,9 @@
                 </span>
                 <span class="value">
                     <?php
-                    if (Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfillmentType) {
-                        echo FatDate::format($childOrderDetail['opshipping_date']) . ' ';
-                    }
+                    // if (Shipping::FULFILMENT_INSTANT_DELIVERY == $fulfillmentType) {
+                        echo FatDate::format($childOrderDetail['opshipping_date']) . '</br> ';
+                    // }
                     echo date('H:i', strtotime($pickupFromTime)) . ' - ' . date('H:i', strtotime($pickupToTime));
                     ?>
                 </span>
