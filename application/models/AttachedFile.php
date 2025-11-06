@@ -630,7 +630,8 @@ class AttachedFile extends MyAppModel
 
         if (empty($imageName) || !file_exists($uploadedFilePath . $imageName)) {
             $imagePath = $noImage;
-            if (!UrlHelper::getQueryStringArr('mimg')) {
+            $ming = UrlHelper::getQueryStringArr('mimg');
+            if (is_array($ming) || $ming != 1) {
                 $w = $h = 1;
             }
         }
@@ -785,7 +786,8 @@ class AttachedFile extends MyAppModel
 
         if (empty($imageName) || !is_file($uploadedFilePath . $imageName) || !file_exists($uploadedFilePath . $imageName)) {
             $imagePath = $noImage;
-            if (!UrlHelper::getQueryStringArr('mimg')) {
+            $ming = UrlHelper::getQueryStringArr('mimg');
+            if (is_array($ming) || $ming != 1) {
                 $w = $h = 1;
             }
         }

@@ -52,7 +52,7 @@ $card-bg: var(--bg-card);
         margin-bottom: 0;
         color: $txt-body;
         background: none;
-        border-bottom: solid 1px $border-light ;
+        border-bottom: $border-light;
 
         //border-bottom: $border;
         &~.card-body {

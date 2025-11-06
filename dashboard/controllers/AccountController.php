@@ -883,7 +883,7 @@ class AccountController extends LoggedUserController
             $uploadedTime = AttachedFile::setTimeParam($userImgUpdatedOn);
             $userImage = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'user', array($this->userId, ImageDimension::VIEW_THUMB, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
 
-            $data = array('userImage' => ""); // made chnage because now we are creating 1px dummy images handled at mobile end
+            $data = array('userImage' => $userImage); // made chnage because now we are creating 1px dummy images handled at mobile end
 
             $this->set('data', $data);
             $this->_template->render();
@@ -2460,6 +2460,7 @@ class AccountController extends LoggedUserController
         $page = FatUtility::int($page);
 
         $srch = new MessageSearch();
+        $srch->joinSelProducts($this->siteLangId);
         $srch->joinThreadLastMessage();
         $srch->joinMessagePostedFromUser(true, $this->siteLangId);
         $srch->joinMessagePostedToUser(true, $this->siteLangId);
@@ -2591,6 +2592,7 @@ class AccountController extends LoggedUserController
         $srch->joinMessagePostedToUser();
         $srch->joinShops($this->siteLangId);
         $srch->joinOrderProducts($this->siteLangId);
+        $srch->joinSelProducts($this->siteLangId);
         $srch->addMultipleFields(array(
             'tth.*',
             'ttm.*',
@@ -2623,7 +2625,6 @@ class AccountController extends LoggedUserController
         $frm->fill(array('message_thread_id' => $threadId));
         $this->set('frm', $frm);
         $this->set('activeTab', $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']);
-        $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->set('todayUnreadMessageCount', CommonHelper::displayBadgeCount($todayUnreadMessageCount, 9));
         $this->_template->render(false, false, 'json-success.php', true, false);

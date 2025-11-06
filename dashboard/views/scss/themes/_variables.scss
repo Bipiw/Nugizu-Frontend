@@ -22,8 +22,8 @@
 
  		// Borders
  		--border-color: #dee2e6;
- 		--border-white: #fff;
- 		--border-black: #000;
+ 		--border-light: #f3f3f3;
+ 		--border-dark: #000;
 
  		// Background Grays
  		--bg-gray: #DCDDDE;
@@ -60,7 +60,6 @@
  	}
 
  	@else if $theme ==dark {
-
  		// Base Colors
  		--bg-white: #0f1114;
  		--bg-white-text: hsl(0, 0%, 90%);
@@ -82,8 +81,8 @@
 
  		// Borders
  		--border-color: #1e2328;
- 		--border-white: #000;
- 		--border-black: #fff;
+ 		--border-light: #3e3e3e;
+ 		--border-dark: #fff;
 
  		// Background Grays
  		--bg-gray: #2d2d2d;
@@ -176,8 +175,8 @@
  //Border colors
  $border-color: var(--border-color);
  $border: solid 1px var(--border-color);
- $border-black: solid 1px var(--border-black);
- $border-light: solid 1px var(--border-white);
+ $border-dark: solid 1px var(--border-dark);
+ $border-light: solid 1px var(--border-light);
  $border-transparent: solid 1px transparent;
  $focus-outline: 1px solid #888;
 

@@ -17,7 +17,7 @@
         margin-bottom: 2rem;
         padding-bottom: 1rem;
         margin-top: 1rem;
-        border-bottom: $border-black;
+        border-bottom: $border-dark;
 
         @include media-breakpoint-up(md) {
             margin-top: 0;
@@ -162,7 +162,7 @@
 
 .cart-total {
     padding: 2rem;
-    border: $border-black;
+    border: $border-dark;
     border-radius: $common-radius;
     position: relative;
 

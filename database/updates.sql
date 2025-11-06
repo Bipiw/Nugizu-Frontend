@@ -992,8 +992,6 @@ INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`
 
 ALTER TABLE `tbl_orders_status_history` ADD `oshistory_comment_visiblity` TINYINT NOT NULL AFTER `oshistory_comments`;
 
-ALTER TABLE `tbl_attribute_group_attributes` ADD UNIQUE(`attr_prodcat_id`, `attr_identifier`);
-
 INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`, `label_type`) VALUES ('APP_ARE_YOU_SURE_YOU_WANT_TO_MOVE_THIS_ITEM_TO_WISHLIST', '1', 'Are you sure you want to move this cart item to your wishlist?', '2') ON DUPLICATE KEY UPDATE label_key = VALUES(label_key), label_lang_id = VALUES(label_lang_id), label_caption = VALUES(label_caption), label_type = VALUES(label_type);
 INSERT INTO `tbl_language_labels` (`label_key`, `label_lang_id`, `label_caption`, `label_type`) 
 VALUES 
@@ -1018,16 +1016,6 @@ UPDATE `tbl_sms_templates` SET `stpl_body` = 'Hello {user_full_name},\r\nThis is
 ALTER TABLE `tbl_collections` ADD `collection_heading_color` VARCHAR(150) NOT NULL AFTER `collection_display_media_only`, ADD `collection_background_color` VARCHAR(150) NOT NULL AFTER `collection_heading_color`;
 ALTER TABLE `tbl_collections` ADD `collection_show_heading` INT NOT NULL AFTER `collection_background_color`;
 ALTER TABLE `tbl_orders` ADD `order_fulfillment_type` INT NOT NULL AFTER `order_rounding_off`;
-
--- ----------to update selprod_instant_delivery to SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD i.e. 2 for digital products---
-UPDATE
-    tbl_seller_products sp
-JOIN tbl_products p ON
-    p.product_id = sp.selprod_product_id
-SET
-    sp.selprod_instant_delivery = 2
-WHERE
-    p.product_type = 2;
 
 INSERT INTO `tbl_email_templates`(
     `etpl_code`,
