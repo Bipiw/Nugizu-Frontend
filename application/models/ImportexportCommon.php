@@ -960,6 +960,7 @@ class ImportexportCommon extends FatModel
         $arr['user_id'] = Labels::getLabel('LBL_USER_ID', $langId);
         $arr['user_name'] = Labels::getLabel('LBL_NAME', $langId);
         $arr['credential_username'] = Labels::getLabel('LBL_USERNAME', $langId);
+        $arr['credential_email'] = Labels::getLabel('LBL_EMAIL', $langId);
         $arr['user_phone'] = Labels::getLabel('LBL_PHONE', $langId);
         $arr['user_is_buyer'] = Labels::getLabel('LBL_IS_BUYER', $langId);
         $arr['user_is_supplier'] = Labels::getLabel('LBL_IS_SUPPLIER', $langId);
