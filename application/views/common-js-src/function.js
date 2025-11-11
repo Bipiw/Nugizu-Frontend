@@ -1,3 +1,23 @@
+var defaultTheme = getCookie("ykThemeMode");
+if (defaultTheme != "dark") {
+    defaultTheme = "light";
+}
+$("html").attr("data-theme", defaultTheme);
+
+$(function () {
+    function setDataTheme(currentTheme) {
+        setCookie("ykThemeMode", currentTheme);
+        $("html").attr("data-theme", currentTheme);
+    }
+    const btn = document.querySelector(".theme-switch input");
+    btn.addEventListener("click", () => {
+        var currentTheme = $("html").attr("data-theme");
+        currentTheme = currentTheme === "light" ? "dark" : "light";
+        setDataTheme(currentTheme);
+    });
+    setDataTheme($("html").attr("data-theme"));
+});
+
 if (getCookie("screenWidth") != screen.width) {
     $.ajax({
         url: fcom.makeUrl("Custom", "updateScreenResolution", [
@@ -711,7 +731,8 @@ function setCookie(
     cvalue,
     canSetCookie = true,
     exdays = 365,
-    callback = ""
+    callback = "",
+    path = siteConstants.rooturl
 ) {
     if (false == canSetCookie) {
         return false;
@@ -727,7 +748,7 @@ function setCookie(
         expires +
         ";domain=" +
         window.location.hostname +
-        ";path=/";
+        ";path=" + path;
     if ("" != callback) {
         callback();
     }
@@ -1929,18 +1950,5 @@ $(function () {
     $(document).on("click", ".resetAttachmentJs", function () {
         $(".rfqDocumentJs").val("");
         $(".rfqFileNameJs").html("");
-    });
-    var defaultTheme = getCookie("ykThemeMode");
-    if (defaultTheme != "dark") {
-        defaultTheme = "light";
-    }
-    $("html").attr("data-theme", defaultTheme);
-
-    const btn = document.querySelector(".theme-switch input");
-    btn.addEventListener("click", () => {
-        var currentTheme = $("html").attr("data-theme");
-        currentTheme = currentTheme === "light" ? "dark" : "light";
-        setCookie("ykThemeMode", currentTheme);
-        $("html").attr("data-theme", currentTheme);
-    });
+    });    
 });
