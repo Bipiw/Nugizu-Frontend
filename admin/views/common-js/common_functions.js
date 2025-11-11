@@ -1,3 +1,24 @@
+var defaultTheme = getCookie("ykThemeMode");
+if (defaultTheme != "dark") {
+    defaultTheme = "light";
+}
+$("html").attr("data-theme", defaultTheme);
+
+$(function () {
+    function setDataTheme(currentTheme) {
+        setCookie("ykThemeMode", currentTheme);
+        $("html").attr("data-theme", currentTheme);
+    }
+
+    const btn = document.querySelector(".theme-switch input");
+    btn.addEventListener("click", () => {
+        var currentTheme = $("html").attr("data-theme");
+        currentTheme = currentTheme === "light" ? "dark" : "light";
+        setDataTheme(currentTheme);
+    });
+    setDataTheme($("html").attr("data-theme"));
+});
+
 function setSiteDefaultLang(langId) {
     $.cookie("defaultAdminSiteLang", langId, {
         expires: 10,
@@ -524,7 +545,14 @@ function getCookie(cname) {
     return "";
 }
 
-function setCookie(cname, cvalue, canSetCookie = true, exdays = 365, callback = "") {
+function setCookie(
+    cname,
+    cvalue,
+    canSetCookie = true,
+    exdays = 365,
+    callback = "",
+    path = siteConstants.rooturl
+) {
     if (false == canSetCookie) {
         return false;
     }
@@ -539,26 +567,8 @@ function setCookie(cname, cvalue, canSetCookie = true, exdays = 365, callback = 
         expires +
         ";domain=" +
         window.location.hostname +
-        ";path=/";
+        ";path=" + path;
     if ("" != callback) {
         callback();
     }
 }
-
-function initThemeSwitch() {
-    const checkbox = document.querySelector(".theme-switch input");
-    const html = document.documentElement; // <html> tag
-
-    // Load saved theme
-    const savedTheme = getCookie("ykThemeMode") || "light";
-    html.setAttribute("data-theme", savedTheme);
-    checkbox.checked = savedTheme === "dark";
-
-    // Listen for toggle
-    checkbox.addEventListener("change", () => {
-        const currentTheme = checkbox.checked ? "dark" : "light";
-        html.setAttribute("data-theme", currentTheme);
-        setCookie("ykThemeMode", currentTheme);
-    });
-}
-document.addEventListener("DOMContentLoaded", initThemeSwitch);

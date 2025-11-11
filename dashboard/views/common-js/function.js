@@ -1,3 +1,26 @@
+var defaultTheme = getCookie("ykThemeMode");
+if (defaultTheme != "dark") {
+    defaultTheme = "light";
+}
+console.log('default theme- ' + defaultTheme);
+$("html").attr("data-theme", defaultTheme);
+
+$(function () {
+    function setDataTheme(currentTheme) {
+        console.log('ykThemeMode theme- ' + currentTheme);
+        setCookie("ykThemeMode", currentTheme);
+        $("html").attr("data-theme", currentTheme);
+    }
+
+    const btn = document.querySelector(".theme-switch input");
+    btn.addEventListener("click", () => {
+        var currentTheme = $("html").attr("data-theme");
+        currentTheme = currentTheme === "light" ? "dark" : "light";
+        setDataTheme(currentTheme);
+    });
+    setDataTheme($("html").attr("data-theme"));
+});
+
 if (getCookie("screenWidth") != screen.width) {
     $.ajax({
         url: fcom.makeUrl(
@@ -649,8 +672,14 @@ function getGeoAddress(data) {
     );
 }
 
-var canSetCookie = false;
-function setCookie(cname, cvalue, exdays = 365) {
+function setCookie(
+    cname,
+    cvalue,
+    canSetCookie = true,
+    exdays = 365,
+    callback = "",
+    path = siteConstants.rooturl
+) {
     if (false == canSetCookie) {
         return false;
     }
@@ -665,7 +694,7 @@ function setCookie(cname, cvalue, exdays = 365) {
         expires +
         ";domain=" +
         window.location.hostname +
-        ";path=/";
+        ";path=" + path;
     if ("" != callback) {
         callback();
     }
@@ -1450,33 +1479,14 @@ getProductSlots = function (code) {
     );
 };
 
-function setCookie(name, value, days = 365) {
+/* function setCookie(name, value, days = 365) {
     const date = new Date();
     date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
     document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
-}
+} */
 
-function getCookie(name) {
+/* function getCookie(name) {
     const value = `; ${document.cookie}`;
     const parts = value.split(`; ${name}=`);
     if (parts.length === 2) return parts.pop().split(";").shift();
-}
-
-// ---------- Theme Toggle ----------
-function initThemeSwitch() {
-    const checkbox = document.querySelector(".theme-switch input");
-    const html = document.documentElement; // <html> tag
-
-    // Load saved theme
-    const savedTheme = getCookie("ykThemeMode") || "light";
-    html.setAttribute("data-theme", savedTheme);
-    checkbox.checked = savedTheme === "dark";
-
-    // Listen for toggle
-    checkbox.addEventListener("change", () => {
-        const currentTheme = checkbox.checked ? "dark" : "light";
-        html.setAttribute("data-theme", currentTheme);
-        setCookie("ykThemeMode", currentTheme);
-    });
-}
-document.addEventListener("DOMContentLoaded", initThemeSwitch);
+} */

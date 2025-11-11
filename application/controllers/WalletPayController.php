@@ -69,9 +69,9 @@ class WalletPayController extends MyAppController
             CommonHelper::redirectUserReferer();
         }
         $orderPaymentFinancials = $orderObj->getOrderPaymentFinancials($orderId);
-
-        if ($orderPaymentFinancials["order_credits_charge"] > 0) {
-            $orderPaymentObj = new OrderPayment($orderId);
+        $orderPaymentObj = new OrderPayment($orderId);
+        
+        if ($orderPaymentFinancials["order_credits_charge"] > 0) {            
             $orderPaymentObj->chargeUserWallet($orderPaymentFinancials["order_credits_charge"]);
         }
 
