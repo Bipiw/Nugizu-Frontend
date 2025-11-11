@@ -2466,6 +2466,9 @@ class AccountController extends LoggedUserController
         $srch->joinMessagePostedToUser(true, $this->siteLangId);
         $srch->joinThreadStartedByUser();
         $srch->addCondition('ttm.message_deleted', '=', 0);
+        if (true === MOBILE_APP_API_CALL) {
+            $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
+        }
 
         $parentAndTheirChildIds = [];
         switch ($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
@@ -2665,6 +2668,9 @@ class AccountController extends LoggedUserController
         $srch->joinMessagePostedFromUser(true, $this->siteLangId);
         $srch->joinMessagePostedToUser(true, $this->siteLangId);
         $srch->joinThreadStartedByUser();
+        $srch->joinShops($this->siteLangId);
+        $srch->joinOrderProducts($this->siteLangId);
+        $srch->joinSelProducts($this->siteLangId);
         $srch->addMultipleFields(array(
             'tth.*',
             'ttm.message_id',
@@ -2687,7 +2693,24 @@ class AccountController extends LoggedUserController
         $records = FatApp::getDb()->fetchAll($rs, 'message_id');
 
         ksort($records);
+        $message = current($records);
+        $messageDetail = [];
+        if($message['thread_type'] == Thread::THREAD_TYPE_PRODUCT) {
+            $uploadedTime = AttachedFile::setTimeParam($message['product_updated_on']);
+            $productName = isset($message['product_name']) && !empty($message['product_name']) ? $message['product_name'] : $message['product_identifier'];
+            $productName = html_entity_decode($productName, ENT_QUOTES, 'utf-8');
 
+            $productTitle = isset($message['selprod_title']) && !empty($message['selprod_title']) ? $message['selprod_title'] : $productName;
+            $productTitle = html_entity_decode($productTitle, ENT_QUOTES, 'utf-8');
+            $messageDetail = array(
+                'product_name' => $productTitle,
+                'selprod_id' => $message['selprod_id'],
+                'product_image_url' => UrlHelper::generateFullUrl('image', 'product', array($message['selprod_product_id'], ImageDimension::VIEW_SMALL_THUMB, $message['selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime,
+                'subject' => $message['thread_subject']
+            );
+        }
+
+        $this->set("messageDetail", $messageDetail);
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());

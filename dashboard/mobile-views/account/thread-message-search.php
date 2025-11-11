@@ -2,6 +2,7 @@
 
 $data = array(
     'threads' => array_values($arrListing),
+    'messageDetail' => $messageDetail,
     'pageCount' => $pageCount,
     'recordCount' => $recordCount,
     'page' => $page,
