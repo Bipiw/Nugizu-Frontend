@@ -233,6 +233,7 @@ trait CatalogProduct
             $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
             if ($productType == Product::PRODUCT_TYPE_CLASSIFIED) {
                 $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+                $frm->addCheckBox(Labels::getLabel('FRM_SHOW_CONTACT_INFO.', $langId), 'product_show_contact', 1, array(), false, 0);
             }
         }
 

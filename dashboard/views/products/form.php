@@ -653,6 +653,7 @@ if (null != $fld) {
                                 $publishInventory = $frm->getField('selprod_active');
                                 $fld = $frm->getField('product_featured');
                                 $codFld = $frm->getField('product_cod_enabled');
+                                $contactFld = $frm->getField('product_show_contact');
 
                                 if (null != $publishInventory) {
                                     HtmlHelper::configureSwitchForCheckbox($publishInventory);
@@ -662,6 +663,11 @@ if (null != $fld) {
                                 if (null != $fld) {
                                     HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel('FRM_PRODUCT_DISPLAYED_UNDER_FEATURED_ON_STOREFRONT', $langId));
                                     echo null != $fld && $codEnabled ? '<li><div class="form-group"><div class="setting-block">' . $fld->getHtml() . '</div></div></li>' : '<li><div class="setting-block">' . $fld->getHtml() . '</div></li>';
+                                }
+
+                                if (null != $contactFld) {
+                                    HtmlHelper::configureSwitchForCheckbox($contactFld, Labels::getLabel('FRM_PHONE_USED_IN_SHOP_SETUP_WILL_BE_USED.', $langId));
+                                    echo null != $contactFld && $codEnabled ? '<li><div class="form-group"><div class="setting-block">' . $contactFld->getHtml() . '</div></div></li>' : '<li><div class="setting-block">' . $contactFld->getHtml() . '</div></li>';
                                 }
 
                                 if (null != $codFld && $codEnabled) {

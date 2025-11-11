@@ -702,7 +702,8 @@ class ProductsController extends MyAppController
                 'shop_instant_delivery',
                 'shop_phone',
                 'shop_phone_dcode',
-                'selprod_updated_on'
+                'selprod_updated_on',
+                'product_show_contact'
             )
         );
         $productRs = $prodSrch->getResultSet();

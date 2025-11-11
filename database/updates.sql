@@ -1102,3 +1102,5 @@ label_key = VALUES(label_key),
 label_lang_id = VALUES(label_lang_id), 
 label_caption = VALUES(label_caption), 
 label_type = VALUES(label_type);
+
+ALTER TABLE `tbl_products` ADD `product_show_contact` TINYINT(4) NOT NULL AFTER `product_featured`;
