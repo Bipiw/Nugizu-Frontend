@@ -6,8 +6,6 @@ class OrderPayment extends Orders
     public $paymentOrderId;
     public $orderLangId;
     private bool $userIsGuest = false;
-    private $paymentOrderId;
-    private $orderLangId;
 
     public function __construct($orderId = 0, $langId = 0)
     {
