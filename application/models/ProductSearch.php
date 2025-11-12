@@ -405,8 +405,8 @@ class ProductSearch extends SearchBase
             $excludeProdForRfqOnly = true;
         }
 
-        if ($joinSpecialPrice == true) {
-            $now = FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d');
+        $now = FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d');
+        if ($joinSpecialPrice == true) {            
             if ('' == $splPriceForDate) {
                 $splPriceForDate = $now;
             }
@@ -487,6 +487,10 @@ class ProductSearch extends SearchBase
             if ($excludeProdForRfqOnly) {
                 $this->addCondition('sprods.selprod_cart_type', '!=', SellerProduct::CART_TYPE_RFQ_ONLY, 'AND', true);
                 $this->addCondition('sprods.selprod_hide_price', '!=', applicationConstants::YES, 'AND', true);
+            }
+
+            if ($checkAvailableFrom) {
+                $this->addCondition('selprod_available_from', '<=', $now);
             }
 
             $this->joinTable(SellerProduct::DB_TBL, 'INNER JOIN', 'p.product_id = sprods.selprod_product_id ' . $joinCondition . ' and selprod_active = ' . applicationConstants::ACTIVE . ' and selprod_deleted = ' . applicationConstants::NO, 'sprods');
