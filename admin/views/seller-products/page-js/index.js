@@ -58,7 +58,7 @@
             data,
             function (t) {
                 var ans = $.parseJSON(t);
-                $(obj).next().html(ans.msg);
+                $('#linkText').html(ans.msg);
                 if (ans.status == 0) {
                     $(obj)
                         .next()
