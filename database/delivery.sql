@@ -269,3 +269,99 @@ SET
     sp.selprod_instant_delivery = 2
 WHERE
     p.product_type = 2;
+
+UPDATE `tbl_sms_templates` SET `stpl_body` = 'Hello {user_full_name},\r\nThis is to notify you about your request to change your email address to {new_email} on {SITE_NAME}.\r\n\r\n{SITE_NAME} Team' WHERE `tbl_sms_templates`.`stpl_code` = 'user_change_email_request_notification' AND `tbl_sms_templates`.`stpl_lang_id` = 1;
+
+UPDATE `tbl_sms_templates` SET `stpl_body` = 'Hello {user_full_name},\r\nThis is to notify you about your request to change your email address to {new_email} on {SITE_NAME}.\r\n\r\n{SITE_NAME} Team' WHERE `tbl_sms_templates`.`stpl_code` = 'user_change_email_request_notification' AND `tbl_sms_templates`.`stpl_lang_id` = 1;
+-- -------------------------task-137155------------------------- --
+ALTER TABLE `tbl_collections` ADD `collection_heading_color` VARCHAR(150) NOT NULL AFTER `collection_display_media_only`, ADD `collection_background_color` VARCHAR(150) NOT NULL AFTER `collection_heading_color`;
+ALTER TABLE `tbl_collections` ADD `collection_show_heading` INT NOT NULL AFTER `collection_background_color`;
+ALTER TABLE `tbl_orders` ADD `order_fulfillment_type` INT NOT NULL AFTER `order_rounding_off`;
+
+INSERT INTO `tbl_email_templates`(
+    `etpl_code`,
+    `etpl_lang_id`,
+    `etpl_name`,
+    `etpl_subject`,
+    `etpl_body`,
+    `etpl_replacements`,
+    `etpl_priority`,
+    `etpl_status`
+)
+VALUES(
+    'ORDER_READY_TO_PICKUP',
+    '1',
+    'order ready to pickup (delivery partner)',
+    'Order is Ready to Pickup - {order_number}',
+    '<table width=\"600px\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin: 0 auto; table-layout: fixed; background: #ffffff; border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.04)\">\r\n    <tbody>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:20px 0 10px; text-align:center;\">\r\n                <h4\r\n                    style=\"font-weight:normal; text-transform:uppercase; color:#999;margin:0; padding:10px 0; font-size:18px;\">\r\n                </h4>\r\n                <h2 style=\"margin:0; font-size:34px; padding:0;\">Order is Ready to pickup</h2>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:0 30px; text-align:center; color:#999;vertical-align:top;\">\r\n                <table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\r\n                    <tbody>\r\n                        <tr>\r\n                            <td style=\"padding:20px 0 30px;\"><strong style=\"font-size:18px;color:#333;\">Dear {delivery_user_name}\r\n                                </strong><br />\r\n                                The Order with Order Number - {order_number} is ready to Pickup</td>\r\n                        </tr>\r\n                    </tbody>\r\n                </table>\r\n            </td>\r\n        </tr>\r\n    </tbody>\r\n</table>',
+    '{delivery_user_name} delivery user name<br>\r\n{order_number} order number<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>',
+    '5',
+    '1'
+);
+INSERT INTO `tbl_sms_templates`(
+    `stpl_code`,
+    `stpl_lang_id`,
+    `stpl_name`,
+    `stpl_body`,
+    `stpl_replacements`,
+    `stpl_status`
+)
+VALUES(
+    'ORDER_READY_TO_PICKUP',
+    '1',
+    'order ready to pickup (delivery partner)',
+    'Hello {delivery_user_name},\r\nOrder {order_number} is Ready to Pickup.\r\n\r\n{SITE_NAME} Team',
+    '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]',
+    '1'
+);
+
+UPDATE tbl_orders o
+JOIN (
+    SELECT 
+        op.op_order_id,
+        COALESCE(ops.opshipping_fulfillment_type, 2) AS fulfillment_type
+    FROM tbl_order_products op
+    LEFT JOIN tbl_order_product_shipping ops
+        ON ops.opshipping_op_id = op.op_id
+    GROUP BY op.op_order_id
+) AS derived
+    ON o.order_id = derived.op_order_id
+SET o.order_fulfillment_type = derived.fulfillment_type;
+
+INSERT INTO `tbl_language_labels`(
+    `label_key`,
+    `label_lang_id`,
+    `label_caption`,
+    `label_type`
+)
+VALUES(
+    'LBL_TIMELINE_ORDER_STATUS_INSTANT_PICKUP',
+    '1',
+    'Our delivery partner will pick up your order from the store.',
+    '1'
+),(
+    'LBL_TIMELINE_ORDER_STATUS_PICKUP',
+    '1',
+    'You can now visit the store to collect your order.',
+    '1'
+),(
+    'APP_SLOTS_SUCCESS_MSG', 
+    '1',
+    'Slot added successfully',
+    '2'
+),(
+    'APP_SLOTS_REMOVED_SUCCESS_MSG',
+    '1', 'Slot Removed Successfully', 
+    '2'
+),(
+    'APP_CART_INSTANT_PICKUP_ERROR_MSG',
+    '1', 'Some Items Not Available For instant Shipping.', 
+    '2'
+)
+ON DUPLICATE KEY UPDATE 
+label_key = VALUES(label_key), 
+label_lang_id = VALUES(label_lang_id), 
+label_caption = VALUES(label_caption), 
+label_type = VALUES(label_type);
+
+ALTER TABLE `tbl_products` ADD `product_show_contact` TINYINT(4) NOT NULL AFTER `product_featured`;    

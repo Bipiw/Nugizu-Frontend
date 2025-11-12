@@ -1,8 +1,6 @@
 <?php
-
 class Settings
 {
-    
     public function restoreDatabase($backupFile, $concate_path = true)
     {
         $db_server = CONF_DB_SERVER;
@@ -73,8 +71,8 @@ class Settings
         }
         $filename = $download_dir . "/" . $file;
         header('Content-Description: File Transfer');
-        header("Content-Type: application/force-download");       
-        if (strpos($_SERVER ['HTTP_USER_AGENT'], "MSIE") > 0) {
+        header("Content-Type: application/force-download");
+        if (strpos($_SERVER['HTTP_USER_AGENT'], "MSIE") > 0) {
             header('Content-Disposition: attachment; filename="' . rawurlencode(basename($filename)) . '"');
         } else {
             header('Content-Disposition: attachment; filename*=UTF-8\'\'' . rawurlencode(basename($filename)));
@@ -83,7 +81,7 @@ class Settings
         readfile($filename);
         return true;
     }
-    
+
     public function recurse_zip($src, &$zip, $path_length)
     {
         $dir = opendir($src);

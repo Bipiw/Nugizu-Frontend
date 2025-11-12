@@ -11,7 +11,7 @@ class ShippingRate extends MyAppModel
     const CONDITION_TYPE_WEIGHT = 2;
     const CONDITION_TYPE_DISTANCE = 3;
 
-
+    public $db;
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);

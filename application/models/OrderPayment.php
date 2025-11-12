@@ -6,6 +6,8 @@ class OrderPayment extends Orders
     public $paymentOrderId;
     public $orderLangId;
     private bool $userIsGuest = false;
+    private $paymentOrderId;
+    private $orderLangId;
 
     public function __construct($orderId = 0, $langId = 0)
     {
@@ -37,7 +39,7 @@ class OrderPayment extends Orders
     {
         return $this->attributes['plugin_code'];
     }
-    
+
     public function markUserIsGuest(bool $flag = true)
     {
         $this->userIsGuest = $flag;
@@ -168,19 +170,21 @@ class OrderPayment extends Orders
 
             $orderDetails = $this->getOrderById($paymentOrderId);
 
-            if (!FatApp::getDb()->insertFromArray(
-                static::DB_TBL_ORDER_PAYMENTS,
-                array(
-                    'opayment_order_id' => $paymentOrderId,
-                    'opayment_method' => $paymentMethodName,
-                    'opayment_gateway_txn_id' => $txnId,
-                    'opayment_amount' => $amount,
-                    'opayment_txn_status' => $orderPaymentStatus,
-                    'opayment_comments' => $comments,
-                    'opayment_gateway_response' => $response,
-                    'opayment_date' => date('Y-m-d H:i:s')
+            if (
+                !FatApp::getDb()->insertFromArray(
+                    static::DB_TBL_ORDER_PAYMENTS,
+                    array(
+                        'opayment_order_id' => $paymentOrderId,
+                        'opayment_method' => $paymentMethodName,
+                        'opayment_gateway_txn_id' => $txnId,
+                        'opayment_amount' => $amount,
+                        'opayment_txn_status' => $orderPaymentStatus,
+                        'opayment_comments' => $comments,
+                        'opayment_gateway_response' => $response,
+                        'opayment_date' => date('Y-m-d H:i:s')
+                    )
                 )
-            )) {
+            ) {
                 $msg = FatApp::getDb()->getError();
                 if (false !== strpos(strtolower($msg), 'duplicate')) {
                     $msg = Labels::getLabel('ERR_DUPLICATE_TRANSACTION');
