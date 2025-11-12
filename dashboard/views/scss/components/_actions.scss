@@ -38,6 +38,7 @@
     text-decoration: none;
     position: relative;
     @include btn-hover;
+    z-index: 1;
 
 
     &:hover {

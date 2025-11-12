@@ -42,8 +42,8 @@
                         <?php
                         $imageCount = count($productImagesArr);
                         if ($imageCount) { ?>
-                            <div class="photo-gallery">
-                                <?php $image = current($productImagesArr);
+                        <div class="photo-gallery">
+                            <?php $image = current($productImagesArr);
                                 array_shift($productImagesArr);
                                 $vidUrl = null;
                                 $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
@@ -55,27 +55,27 @@
                                     $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
                                 }
                                 ?>
-                                <div class="photo-gallery-main">
-                                    <div class="photo-gallery-block">
-                                        <a class="photo-gallery-link" data-fancybox="gallery"
-                                            href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
-                                            <?php if (!empty($vidUrl)) { ?>
-                                                <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>"
-                                                    allowfullscreen></iframe>
-                                            <?php } else { ?>
-                                                <img loading="lazy" class="photo-gallery-img"
-                                                    title="<?php echo $image['afile_attribute_title']; ?>"
-                                                    alt="<?php echo $image['afile_attribute_alt']; ?>"
-                                                    src="<?php echo $mainImgUrl; ?>"
-                                                    data-xoriginal="<?php echo $originalImgUrl; ?>"
-                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
-                                            <?php } ?>
-                                        </a>
-                                    </div>
+                            <div class="photo-gallery-main">
+                                <div class="photo-gallery-block">
+                                    <a class="photo-gallery-link" data-fancybox="gallery"
+                                        href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                        <?php if (!empty($vidUrl)) { ?>
+                                        <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>"
+                                            allowfullscreen></iframe>
+                                        <?php } else { ?>
+                                        <img loading="lazy" class="photo-gallery-img"
+                                            title="<?php echo $image['afile_attribute_title']; ?>"
+                                            alt="<?php echo $image['afile_attribute_alt']; ?>"
+                                            src="<?php echo $mainImgUrl; ?>"
+                                            data-xoriginal="<?php echo $originalImgUrl; ?>"
+                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                        <?php } ?>
+                                    </a>
                                 </div>
-                                <?php if (1 < $imageCount) { ?>
-                                    <div class="photo-gallery-sub">
-                                        <?php
+                            </div>
+                            <?php if (1 < $imageCount) { ?>
+                            <div class="photo-gallery-sub">
+                                <?php
                                         $imgCount = 0;
                                         foreach ($productImagesArr as $afile_id => $image) {
                                             if ($imgCount > 3) {
@@ -92,100 +92,102 @@
                                                 $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
                                             }
                                         ?>
-                                            <div class="photo-gallery-block">
-                                                <a class="photo-gallery-link" data-fancybox="gallery"
-                                                    href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
-                                                    <?php if (!empty($vidUrl)) { ?>
-                                                        <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>"
-                                                            allowfullscreen></iframe>
-                                                    <?php } else { ?>
-                                                        <img loading="lazy" class="photo-gallery-img"
-                                                            title="<?php echo $image['afile_attribute_title']; ?>"
-                                                            alt="<?php echo $image['afile_attribute_alt']; ?>"
-                                                            src="<?php echo $mainImgUrl; ?>"
-                                                            data-xoriginal="<?php echo $originalImgUrl; ?>"
-                                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
-                                                    <?php } ?>
-                                                </a>
-                                            </div>
-                                        <?php
+                                <div class="photo-gallery-block">
+                                    <a class="photo-gallery-link" data-fancybox="gallery"
+                                        href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                        <?php if (!empty($vidUrl)) { ?>
+                                        <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>"
+                                            allowfullscreen></iframe>
+                                        <?php } else { ?>
+                                        <img loading="lazy" class="photo-gallery-img"
+                                            title="<?php echo $image['afile_attribute_title']; ?>"
+                                            alt="<?php echo $image['afile_attribute_alt']; ?>"
+                                            src="<?php echo $mainImgUrl; ?>"
+                                            data-xoriginal="<?php echo $originalImgUrl; ?>"
+                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                        <?php } ?>
+                                    </a>
+                                </div>
+                                <?php
                                             $imgCount++;
                                         } ?>
-                                    </div>
-                                    <?php if (!empty($productImagesArr)) { ?>
-                                        <ul style="margin:0;list-style:none;display:none;">
-                                            <?php foreach ($productImagesArr as $afile_id => $image) {
+                            </div>
+                            <?php if (!empty($productImagesArr)) { ?>
+                            <ul style="margin:0;list-style:none;display:none;">
+                                <?php foreach ($productImagesArr as $afile_id => $image) {
                                                 $vidUrl = null;
                                                 $uploadedTime = AttachedFile::setTimeParam($image['afile_updated_at']);
                                                 $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                                                 $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_LARGE, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                                                 $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                                             ?>
-                                                <li>
-                                                    <div>
-                                                        <a data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
-                                                            <?php if (!empty($vidUrl)) { ?>
-                                                                <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>"
-                                                                    allowfullscreen></iframe>
-                                                            <?php } else { ?>
-                                                                <img loading="lazy" title="<?php echo $image['afile_attribute_title']; ?>"
-                                                                    alt="<?php echo $image['afile_attribute_alt']; ?>"
-                                                                    src="<?php echo $mainImgUrl; ?>"
-                                                                    data-xoriginal="<?php echo $originalImgUrl; ?>"
-                                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
-                                                            <?php } ?>
-                                                        </a>
-                                                    </div>
-                                                </li>
+                                <li>
+                                    <div>
+                                        <a data-fancybox="gallery" href="<?php echo $vidUrl ?? $mainImgUrl; ?>">
+                                            <?php if (!empty($vidUrl)) { ?>
+                                            <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>"
+                                                allowfullscreen></iframe>
+                                            <?php } else { ?>
+                                            <img loading="lazy" title="<?php echo $image['afile_attribute_title']; ?>"
+                                                alt="<?php echo $image['afile_attribute_alt']; ?>"
+                                                src="<?php echo $mainImgUrl; ?>"
+                                                data-xoriginal="<?php echo $originalImgUrl; ?>"
+                                                <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
                                             <?php } ?>
-                                        </ul>
-                                    <?php } ?>
+                                        </a>
+                                    </div>
+                                </li>
                                 <?php } ?>
-                                <button class="btn-show-all btnShowAllJs" type="button">
-                                    <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
-                                        <path fill-rule="evenodd"
-                                            d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
-                                        </path>
-                                    </svg>
-                                    <?php echo Labels::getLabel('LBL_SHOW_ALL_PHOTOS', $siteLangId); ?>
-                                </button>
-                            </div>
+                            </ul>
+                            <?php } ?>
+                            <?php } ?>
+                            <button class="btn-show-all btnShowAllJs" type="button">
+                                <svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 16 16" aria-hidden="true" role="presentation" focusable="false">
+                                    <path fill-rule="evenodd"
+                                        d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z">
+                                    </path>
+                                </svg>
+                                <?php echo Labels::getLabel('LBL_SHOW_ALL_PHOTOS', $siteLangId); ?>
+                            </button>
+                        </div>
                         <?php } else { ?>
-                            <div class="photo-gallery">
-                                <?php
+                        <div class="photo-gallery">
+                            <?php
                                 $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', [0, ImageDimension::VIEW_LARGE, 0]), CONF_IMG_CACHE_TIME, '.jpg');
                                 $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', [0, ImageDimension::VIEW_ORIGINAL, 0]), CONF_IMG_CACHE_TIME, '.jpg');
                                 $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', [0, ImageDimension::VIEW_THUMB, 0]), CONF_IMG_CACHE_TIME, '.jpg');
                                 ?>
-                                <div class="photo-gallery-main">
-                                    <div class="photo-gallery-block">
-                                        <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $mainImgUrl; ?>">
-                                            <img loading="lazy" class="photo-gallery-img"
-                                                title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
-                                                alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
-                                                src="<?php echo $mainImgUrl; ?>"
-                                                data-xoriginal="<?php echo $originalImgUrl; ?>"
-                                                <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
-                                        </a>
-                                    </div>
+                            <div class="photo-gallery-main">
+                                <div class="photo-gallery-block">
+                                    <a class="photo-gallery-link" data-fancybox="gallery"
+                                        href="<?php echo $mainImgUrl; ?>">
+                                        <img loading="lazy" class="photo-gallery-img"
+                                            title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
+                                            alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
+                                            src="<?php echo $mainImgUrl; ?>"
+                                            data-xoriginal="<?php echo $originalImgUrl; ?>"
+                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                    </a>
                                 </div>
+                            </div>
 
-                                <div class="photo-gallery-sub">
-                                    <?php for ($i = 0; $i < 4; $i++) { ?>
-                                        <div class="photo-gallery-block">
-                                            <a class="photo-gallery-link" data-fancybox="gallery" href="<?php echo $mainImgUrl; ?>">
-                                                <img loading="lazy" class="photo-gallery-img"
-                                                    title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
-                                                    alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
-                                                    src="<?php echo $mainImgUrl; ?>"
-                                                    data-xoriginal="<?php echo $originalImgUrl; ?>"
-                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
-                                            </a>
-                                        </div>
-                                    <?php } ?>
+                            <div class="photo-gallery-sub">
+                                <?php for ($i = 0; $i < 4; $i++) { ?>
+                                <div class="photo-gallery-block">
+                                    <a class="photo-gallery-link" data-fancybox="gallery"
+                                        href="<?php echo $mainImgUrl; ?>">
+                                        <img loading="lazy" class="photo-gallery-img"
+                                            title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
+                                            alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
+                                            src="<?php echo $mainImgUrl; ?>"
+                                            data-xoriginal="<?php echo $originalImgUrl; ?>"
+                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                    </a>
                                 </div>
-                            </div> 
+                                <?php } ?>
+                            </div>
+                        </div>
                         <?php } ?>
                     </div>
                     <div class="classified-content">
@@ -197,8 +199,8 @@
                                     <?php
                                     /* Custom Fields */
                                     if (!empty($attributes) || !empty($productSpecifications)) { ?>
-                                        <ul class="list-classified">
-                                            <?php }
+                                    <ul class="list-classified">
+                                        <?php }
 
                                         if (!empty($attributes) && !empty($productCustomFields)) {
                                             foreach ($attributes as $key => $attribute) {
@@ -206,23 +208,23 @@
                                                     continue;
                                                 }
                                             ?>
-                                                <?php
+                                        <?php
                                                 if (!empty($attribute['attr_group_name'])) { ?>
-                                                    <li class="list-classified-head">
-                                                        <?php echo $attribute['attr_group_name']; ?>
-                                                    </li>
-                                                <?php
+                                        <li class="list-classified-head">
+                                            <?php echo $attribute['attr_group_name']; ?>
+                                        </li>
+                                        <?php
                                                 } ?>
-                                                <?php foreach ($attribute['attributes'] as $attr) {
+                                        <?php foreach ($attribute['attributes'] as $attr) {
                                                     if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
                                                         continue;
                                                     }
                                                 ?>
-                                                    <li class="list-classified-item">
-                                                        <span
-                                                            class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
-                                                        <span class="value">
-                                                            <?php
+                                        <li class="list-classified-item">
+                                            <span
+                                                class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
+                                            <span class="value">
+                                                <?php
                                                             if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
                                                                 echo Labels::getLabel('LBL_N/A', $siteLangId);
                                                             } else {
@@ -253,42 +255,42 @@
                                                                 echo $fullList;
                                                             }
                                                             ?>
-                                                        </span>
-                                                    </li>
-                                                <?php } ?>
-                                            <?php
+                                            </span>
+                                        </li>
+                                        <?php } ?>
+                                        <?php
                                             }
                                         }
                                         /* Specifications */
                                         if (!empty($productSpecifications)) {
                                             $groupName = '';
                                             $rCount = 0; ?>
-                                            <?php foreach ($productSpecifications as $specification) {
+                                        <?php foreach ($productSpecifications as $specification) {
                                                 if ($groupName  != $specification['prodspec_group']) {
                                             ?>
 
-                                                    <?php if (!empty($specification['prodspec_group'])) { ?>
-                                                        <li class="list-classified-head">
-                                                            <?php echo $specification['prodspec_group']; ?>
-                                                        </li>
-                                                <?php
+                                        <?php if (!empty($specification['prodspec_group'])) { ?>
+                                        <li class="list-classified-head">
+                                            <?php echo $specification['prodspec_group']; ?>
+                                        </li>
+                                        <?php
                                                     }
                                                     $groupName = $specification['prodspec_group'];
                                                 }
                                                 ?>
-                                                <li class="list-classified-item">
-                                                    <span
-                                                        class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
-                                                    <span
-                                                        class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
-                                                    </span>
-                                                </li>
-                                            <?php
+                                        <li class="list-classified-item">
+                                            <span
+                                                class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
+                                            <span
+                                                class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
+                                            </span>
+                                        </li>
+                                        <?php
                                                 $rCount++;
                                             } ?>
                                         <?php }
                                         if (!empty($attributes) || !empty($productSpecifications)) { ?>
-                                        </ul>
+                                    </ul>
                                     <?php } ?>
 
                                 </div>
@@ -307,30 +309,30 @@
                                 <?php if (isset($product['selprod_features']) && !empty($product['selprod_features'])) {
                                     $featuresArr = explode(',', $product['selprod_features']);
                                 ?>
-                                    <div class="classified-detail-item">
-                                        <h2 class="classified-detail-head">
-                                            <?php echo Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId); ?>
-                                        </h2>
-                                        <div class="">
-                                            <div class="classified-detail-data">
-                                                <ul class="list-amenities">
-                                                    <?php foreach ($featuresArr as $val) { ?>
-                                                        <li class="list-amenities-item">
-                                                            <div class="list-amenities-tick">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
-                                                                    viewBox="0 0 12 9" fill="none">
-                                                                    <path
-                                                                        d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
-                                                                        fill="#FDFDFE"></path>
-                                                                </svg>
-                                                            </div>
-                                                            <?php echo $val; ?>
-                                                        </li>
-                                                    <?php } ?>
-                                                </ul>
-                                            </div>
+                                <div class="classified-detail-item">
+                                    <h2 class="classified-detail-head">
+                                        <?php echo Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId); ?>
+                                    </h2>
+                                    <div class="">
+                                        <div class="classified-detail-data">
+                                            <ul class="list-amenities">
+                                                <?php foreach ($featuresArr as $val) { ?>
+                                                <li class="list-amenities-item">
+                                                    <div class="list-amenities-tick">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9"
+                                                            viewBox="0 0 12 9" fill="none">
+                                                            <path
+                                                                d="M10.6633 0.000289842C10.4901 0.0054506 10.3257 0.0778367 10.205 0.202113L3.34299 7.06409L1.14768 4.86878C1.08625 4.8048 1.01267 4.75372 0.931251 4.71853C0.849832 4.68334 0.76221 4.66474 0.673516 4.66384C0.584823 4.66294 0.49684 4.67974 0.414722 4.71327C0.332604 4.7468 0.258001 4.79637 0.195282 4.85909C0.132563 4.92181 0.0829883 4.99641 0.0494622 5.07853C0.0159361 5.16065 -0.000867871 5.24863 3.45076e-05 5.33732C0.000936886 5.42602 0.0195273 5.51364 0.0547172 5.59506C0.0899072 5.67648 0.140989 5.75006 0.204971 5.81149L2.87164 8.47816C2.99667 8.60313 3.16621 8.67334 3.34299 8.67334C3.51977 8.67334 3.68932 8.60313 3.81435 8.47816L11.1477 1.14482C11.244 1.05118 11.3098 0.930619 11.3365 0.798939C11.3631 0.667259 11.3493 0.530603 11.297 0.406879C11.2446 0.283156 11.1561 0.178136 11.043 0.105583C10.9299 0.0330305 10.7976 -0.0036704 10.6633 0.000289842Z"
+                                                                fill="#FDFDFE"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <?php echo $val; ?>
+                                                </li>
+                                                <?php } ?>
+                                            </ul>
                                         </div>
                                     </div>
+                                </div>
                                 <?php } ?>
                                 <?php
                                 $youtube_embed_code = '';
@@ -339,17 +341,17 @@
                                 }
                                 if ($youtube_embed_code) {
                                 ?>
-                                    <div class="classified-detail-item">
-                                        <div class="">
-                                            <div class="classified-detail-data">
-                                                <div class="video-wrapper">
-                                                    <iframe width="100%" height="315"
-                                                        src="//www.youtube.com/embed/<?php echo $youtube_embed_code ?>"
-                                                        allowfullscreen></iframe>
-                                                </div>
+                                <div class="classified-detail-item">
+                                    <div class="">
+                                        <div class="classified-detail-data">
+                                            <div class="video-wrapper">
+                                                <iframe width="100%" height="315"
+                                                    src="//www.youtube.com/embed/<?php echo $youtube_embed_code ?>"
+                                                    allowfullscreen></iframe>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
                                 <?php } ?>
                             </div>
                         </div>
@@ -358,10 +360,10 @@
                                 <div class="product-sidebar-head">
                                     <div class="product-heading">
                                         <?php if (!empty($product['brand_name'])) { ?>
-                                            <a class="brand-title"
-                                                href="<?php echo UrlHelper::generateUrl('Brands', 'view', [$product['brand_id']]); ?>">
-                                                <?php echo $product['brand_name']; ?>
-                                            </a>
+                                        <a class="brand-title"
+                                            href="<?php echo UrlHelper::generateUrl('Brands', 'view', [$product['brand_id']]); ?>">
+                                            <?php echo $product['brand_name']; ?>
+                                        </a>
                                         <?php } ?>
                                         <h1 class="product-title">
                                             <?php echo !empty($product['selprod_title']) ? $product['selprod_title'] : $product['product_identifier']; ?>
@@ -370,9 +372,9 @@
                                         $productCondArr = Product::getConditionArr($siteLangId);
                                         unset($productCondArr[Product::CONDITION_NEW]);
                                         if (array_key_exists($product['selprod_condition'], $productCondArr)) { ?>
-                                            <div class="badge badge-info product-type">
-                                                <?php echo $productCondArr[$product['selprod_condition']]; ?>
-                                            </div>
+                                        <div class="badge badge-info product-type">
+                                            <?php echo $productCondArr[$product['selprod_condition']]; ?>
+                                        </div>
                                         <?php
                                         }
                                         $selProdBadge = Badge::getSelprodBadges($siteLangId, [$product['selprod_id']]);
@@ -393,18 +395,18 @@
                                             </li>
                                         </ul>
                                         <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['theprice'] > 0) { ?>
-                                            <div class="price-from"
-                                                aria-label="Current Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>">
-                                                <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>
-                                                <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
-                                                    <del class="products-price-old"
-                                                        aria-label="Original Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?></del>
-                                                    <div class="products-price-off">
-                                                        <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
-                                                    </div>
-                                                <?php } ?>
-                                                <?php /* ?><span class="text-muted txt-sm">per night</span><?php  */ ?>
-                                            </div>
+                                        <div class="price-from"
+                                            aria-label="Current Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>">
+                                            <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>
+                                            <?php if ($product['special_price_found'] && $product['selprod_price'] > $product['theprice']) { ?>
+                                            <del class="price-from-old"
+                                                aria-label="Original Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?>"><?php echo trim(CommonHelper::displayMoneyFormat($product['selprod_price'], true, false, true, false, false, true)); ?></del>
+                                            <span class="price-from-off">
+                                                <?php echo trim(CommonHelper::showProductDiscountedText($product, $siteLangId)); ?>
+                                            </span>
+                                            <?php } ?>
+                                            <?php /* ?><span class="text-muted txt-sm">per night</span><?php  */ ?>
+                                        </div>
                                         <?php } ?>
                                     </div>
                                 </div>
@@ -412,10 +414,10 @@
                                     <?php echo $frmBuyProduct->getFormTag(); ?>
                                     <div class="buy-action">
                                         <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
-                                            <button class="btn btn-add-to-cart" name="inquiry" type="button"
-                                                onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
-                                                <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
-                                            </button>
+                                        <button class="btn btn-add-to-cart" name="inquiry" type="button"
+                                            onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
+                                            <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
+                                        </button>
                                         <?php } ?>
                                     </div>
                                     <?php echo $frmBuyProduct->getFieldHtml('selprod_id'); ?>
@@ -429,15 +431,19 @@
                                         </h6>
                                         <div class="seller-profile py-3">
                                             <div class="seller-profile-img">
-                                                <a href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>"><img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($product['shop_id'], $siteLangId, ImageDimension::VIEW_MINI)); ?>"
-                                                    alt="<?php echo $product['shop_name']; ?>"
-                                                    <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, sizeType: ImageDimension::VIEW_MINI); ?>></a>
-                                                
+                                                <a
+                                                    href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>"><img
+                                                        src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($product['shop_id'], $siteLangId, ImageDimension::VIEW_MINI)); ?>"
+                                                        alt="<?php echo $product['shop_name']; ?>"
+                                                        <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, sizeType: ImageDimension::VIEW_MINI); ?>></a>
+
                                             </div>
                                             <div class="seller-profile-data">
                                                 <a class="link link-underline"
-                                                        href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>"><h6 class="title"><?php echo $product['shop_name']; ?></h6></a>
-                                                
+                                                    href="<?php echo UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id'])); ?>">
+                                                    <h6 class="title"><?php echo $product['shop_name']; ?></h6>
+                                                </a>
+
                                                 <div class="phone-number">
                                                     <?php if ($product['product_show_contact']) { ?>
                                                     <a class="revealed-phone-number"
@@ -451,22 +457,22 @@
                                                             </path>
                                                         </svg>
                                                         <?php echo ValidateElement::formatDialCode($product['shop_phone_dcode']) . ' ' . $product['shop_phone']; ?></a>
-                                                        <?php }?>
+                                                    <?php }?>
                                                 </div>
                                                 <div class="d-flex justify-content-between">
                                                     <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
                                                         $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
-                                                        <div class="product-ratings">
-                                                            <svg class="svg svg-star" width="14" height="14">
-                                                                <use
-                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
-                                                                </use>
-                                                            </svg>
-                                                            <span
-                                                                class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
-                                                            <a href="#itemRatings"
-                                                                class="totals-review"><?php echo $label; ?></a>
-                                                        </div>
+                                                    <div class="product-ratings">
+                                                        <svg class="svg svg-star" width="14" height="14">
+                                                            <use
+                                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
+                                                            </use>
+                                                        </svg>
+                                                        <span
+                                                            class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
+                                                        <a href="#itemRatings"
+                                                            class="totals-review"><?php echo $label; ?></a>
+                                                    </div>
                                                     <?php } ?>
                                                 </div>
 
@@ -495,23 +501,23 @@
     <div class="recentlyViewedProductsSectionJs"></div>
 </main>
 <script>
-    $('[data-fancybox="gallery"]').fancybox({
-        buttons: [
-            "slideShow",
-            "thumbs",
-            "zoom",
-            "fullScreen",
-            "share",
-            "close"
-        ],
-        loop: false,
-        protect: true
+$('[data-fancybox="gallery"]').fancybox({
+    buttons: [
+        "slideShow",
+        "thumbs",
+        "zoom",
+        "fullScreen",
+        "share",
+        "close"
+    ],
+    loop: false,
+    protect: true
+});
+$(document).ready(function() {
+    $('.btnShowAllJs').on('click', function() {
+        $('[data-fancybox="gallery"]').first().trigger('click');
     });
-    $(document).ready(function() {
-        $('.btnShowAllJs').on('click', function() {
-            $('[data-fancybox="gallery"]').first().trigger('click');
-        });
-    });
+});
 </script>
 
 <div class="modal fade" id="socialSharing" role="dialog" aria-modal="true">
