@@ -97,17 +97,12 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn-block');
                     </div>
                     <?php
                     $activeIndex = 0;
-                    require_once (CONF_THEME_PATH . '/account/message-search.php');
-
-                    $lastRecord = current(array_reverse($arrListing));
-                    $data = [
-                        'siteLangId' => $siteLangId,
-                        'postedData' => $postedData,
-                        'page' => $page,
-                        'pageCount' => $pageCount,
-                    ];
-                    $this->includeTemplate('_partial/load-more-pagination.php', $data);
-                    ?>
+                    require_once(CONF_THEME_PATH . '/account/message-search.php');
+                    $postedData['page'] = $page;
+                    $postedData['pageCount'] = $pageCount;
+                    echo FatUtility::createHiddenFormFromData($postedData, array(
+                        'name' => 'frmLoadMoreRecordsPaging'
+                    )); ?>
                 </div>
             </div>
             <?php
@@ -118,3 +113,19 @@ $cancelBtnFld->setFieldTagAttribute('class', 'btn-block');
         </div>
     <?php } ?>
 </div>
+<script>
+    $(document).ready(function() {
+        let isLoading = false;
+        let currentPage = <?php echo $page; ?>;
+        let totalPages = <?php echo $pageCount; ?>;
+        setTimeout(() => {
+            $('#messageRecordJs').on('scroll', function() {
+                let $this = $(this);
+                if (currentPage != totalPages && $this.scrollTop() + $this.innerHeight() >= this.scrollHeight - 10) {
+                    currentPage++;
+                    loadMore();
+                }
+            });
+        }, 500);
+    });
+</script>
