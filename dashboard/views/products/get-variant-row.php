@@ -21,7 +21,7 @@ if (!empty($productOption)) {
     <?php if (false === $hasInventory) { ?>
         <td class="align-right">
             <ul class="actions">
-                <li class="<?php echo $deleteClass; ?> optionsDeleteJs">
+                <li class="<?php echo $deleteClass; ?> actions-link optionsDeleteJs">
                     <a href="javascript:void(0)" class="">
                         <svg class="svg" width="18" height="18">
                             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
@@ -30,7 +30,7 @@ if (!empty($productOption)) {
                     </a>
                 </li>
                 <li>
-                    <a href="javascript:void(0)" class="optionsAddJs">
+                    <a href="javascript:void(0)" class="actions-link optionsAddJs">
                         <svg class="svg" width="18" height="18">
                             <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                             </use>
