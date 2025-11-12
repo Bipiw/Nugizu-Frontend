@@ -365,3 +365,18 @@ label_caption = VALUES(label_caption),
 label_type = VALUES(label_type);
 
 ALTER TABLE `tbl_products` ADD `product_show_contact` TINYINT(4) NOT NULL AFTER `product_featured`;    
+
+INSERT INTO `tbl_plugins`(
+    `plugin_identifier`,
+    `plugin_type`,
+    `plugin_code`,
+    `plugin_active`,
+    `plugin_display_order`
+)
+VALUES(
+    'Meta Pixel Conversion',
+    '19',
+    'MetaPixelConversion',
+    '0',
+    '1'
+);
