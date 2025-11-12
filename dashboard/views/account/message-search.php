@@ -2,7 +2,7 @@
 $activeIndex = $activeIndex ?? '';
 
 if (1 == $page) {
-    $ul = new HtmlElement('ul', ['class' => 'message__list appendRowsJs listingRecordJs']);
+    $ul = new HtmlElement('ul', ['class' => 'message__list appendRowsJs listingRecordJs', 'id' => 'messageRecordJs']);
 }
 
 if (!empty($arrListing)) {
@@ -83,3 +83,8 @@ if (!empty($arrListing)) {
 if (1 == $page) {
     echo $ul->getHtml();
 }
+if ($page == $pageCount) { ?>
+    <script>
+        $('#messageRecordJs').removeAttr('id');
+    </script>
+<?php } ?>
