@@ -616,8 +616,6 @@
     }
 
     &-link {
-
-
         @include bg-white;
         border: solid 1px rgba(0, 0, 0, 0.2);
         overflow: hidden;
@@ -684,8 +682,13 @@
         aspect-ratio: 1/1;
         max-width: 50px;
         width: 100%;
+
         // width: 3rem;
         // height: 3rem;
+        img {
+            background-color: #fff;
+            border-radius: 50%;
+        }
     }
 
     &-block {

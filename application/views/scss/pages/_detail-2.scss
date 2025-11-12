@@ -22,13 +22,11 @@
 
     .btn {
         position: static;
-
         @include bg-white;
         color: $txt-black;
         //border: $border; 
         border: none;
         box-shadow: $shadow2;
-
         border-radius: 10px;
         color: $txt-gray;
         display: flex;
@@ -44,8 +42,6 @@
 
         &:is(:hover, :focus, :active, .is-active) {
             box-shadow: $shadow2;
-
-            @include bg-white;
             @include bg-white;
             //@include bg-brand;
         }
@@ -53,6 +49,14 @@
         .svg {
             width: 16px;
             height: 16px;
+        }
+
+
+    }
+
+    .btn-favourite {
+        &.active {
+            @include bg-secondary;
         }
     }
 
@@ -138,7 +142,21 @@
 
 .price-from {
     font-weight: 600;
-    font-size: 2rem;
+    font-size: 1.5rem;
+
+    &-old {
+        color: $txt-gray;
+        font-weight: 400;
+        font-size: inherit;
+        text-decoration: line-through;
+    }
+
+    &-off {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: var(--secondary-color);
+        white-space: nowrap;
+    }
 }
 
 .classified-content {
