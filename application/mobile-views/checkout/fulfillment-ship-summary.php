@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-
 ksort($shippingRates);
 
 foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
@@ -43,7 +42,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             ];
                         }
                     }
-
+                    $preferredSlots = [];
                     foreach ($productData as $product) {
                         $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
                         $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
@@ -56,8 +55,12 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         }
+                        if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                            $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
+                        }
                         $data['products'][] = $product;
                     }
+                    $data['preferredDeliverySlots'] = $preferredSlots;
                     $data['shipLevel'] = $shipLevel;
 
                     $shippingOptions = $items['shipping_options'] ?? [];
@@ -123,7 +126,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                                 ];
                             }
                         }
-
+                        $preferredSlots = [];
                         foreach ($productData as $product) {
                             $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
                             $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
@@ -136,8 +139,12 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                                 $product['service_slots_count'] = count($product['service_slots']);
                                 $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                             }
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                                $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
+                            }
                             $data['products'][] = $product;
                         }
+                        $data['preferredDeliverySlots'] = $preferredSlots;
                         $data['shipLevel'] = $shipLevel;
                         $data['hasDistanceBasedShipping'] = $hasDistanceBasedShipping;
                         $productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['data'][] = $data;
@@ -176,6 +183,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                                 ];
                             }
                         }
+                        $preferredSlots = [];
                         $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']);
                         $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
@@ -183,8 +191,12 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
+                        if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                            $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
+                        }
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
+                        $data['preferredDeliverySlots'] = $preferredSlots;
 
                         $shippingOptions = $items['shipping_options'][$product['selprod_id']] ?? [];
                         $hasDistanceBasedShipping = 0 < count(array_filter($shippingOptions, function ($arr) {
