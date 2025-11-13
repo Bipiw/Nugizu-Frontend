@@ -193,7 +193,7 @@ body {
   // background-color: transparent;
   border: none;
   border-radius: 20px;
-  @include bg-gray;
+  @include bg-gray-light;
   font-size: 1rem;
   font-weight: $font-weight-bold;
   color: $txt-body;
