@@ -24,7 +24,7 @@ $data = [
     'isShippingAddressSameAsBilling' => $isShippingAddressSameAsBilling,
     'billingAddress' => $billingAddress,
     'cartSummary' => $cartSummary,
-    'productItems' => $productItems,
+    'productItems' => $productItems
 ];
 
 require_once(CONF_THEME_PATH . 'cart/price-detail.php');
