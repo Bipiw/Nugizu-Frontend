@@ -1,7 +1,4 @@
 <?php
-
-require_once CONF_INSTALLATION_PATH . 'vendor/autoload.php';
-
 /**
  * Meta Pixel Conversion (Server + App Event Integration)
  *
@@ -112,11 +109,6 @@ class MetaPixelConversion extends PluginBase
                 ],
                 'access_token' => $this->accessToken
             ];
-
-            $testCode = Helper::getAppConfig("CONF_META_TEST_EVENT_CODE", FatUtility::VAR_STRING, '');
-            if ($testCode !== '') {
-                $payload['test_event_code'] = $testCode;
-            }
         }
 
         return $this->executecurl($payload, $isApiCall);
