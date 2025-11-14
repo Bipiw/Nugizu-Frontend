@@ -70,7 +70,7 @@ $formTitle = Labels::getLabel('LBL_CUSTOM_FIELDS_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');
 ?>
 <div class="form-edit-body loaderContainerJs">
-    <?php echo $langFrm->getFormHtml();
-
-    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
+    <?php echo $langFrm->getFormHtml(); ?>
 </div>
+<?php
+    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
