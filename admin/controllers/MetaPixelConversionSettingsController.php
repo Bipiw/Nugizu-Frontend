@@ -1,6 +1,6 @@
 <?php
 
-class MetaPixelConversionSettingsController extends PaymentMethodSettingsController
+class MetaPixelConversionSettingsController extends PluginSettingController
 {
     public static function form(int $langId)
     {

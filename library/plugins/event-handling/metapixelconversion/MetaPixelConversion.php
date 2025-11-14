@@ -7,6 +7,7 @@
  */
 class MetaPixelConversion extends PluginBase
 {
+    public const KEY_NAME = __CLASS__;
     private string $accessToken = '';
     private string $pixelId = '';
     private string $appId = '';
@@ -137,12 +138,11 @@ class MetaPixelConversion extends PluginBase
         curl_close($ch);
 
         if ($curlError) {
-            error_log("Meta Pixel CURL Error: {$curlError}");
+            SystemLog::system("Meta Pixel CURL Error: {$curlError}", self::KEY_NAME);
             return false;
         }
 
         $decoded = json_decode($response, true);
-
         if (isset($decoded['events_received']) && $decoded['events_received'] > 0) {
             return true;
         }
@@ -152,9 +152,9 @@ class MetaPixelConversion extends PluginBase
         }
 
         if (isset($decoded['error'])) {
-            error_log('Meta Pixel API Error: ' . json_encode($decoded['error']));
+            SystemLog::system('Meta Pixel API Error: ' . json_encode($decoded['error']), self::KEY_NAME);
         } else {
-            error_log('Meta Pixel Unexpected Response: ' . $response);
+            SystemLog::system('Meta Pixel Unexpected Response: ' . $response, self::KEY_NAME);
         }
 
         return false;
