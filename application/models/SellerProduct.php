@@ -1712,7 +1712,7 @@ class SellerProduct extends MyAppModel
                     $validationArr['subscription']['currentStatus'] = $validationArr['subscription']['valid'] ? 1 : 0;
                 }
             }
-            $product = Product::getAttributesById($selProd['selprod_product_id'], ['product_approved', 'product_active', 'product_deleted', 'product_brand_id']);
+            $product = Product::getAttributesById($selProd['selprod_product_id'], ['product_approved', 'product_active', 'product_deleted', 'product_brand_id', 'product_type']);
             if ($product) {
                 $validationArr['product_active']['valid'] = $product['product_active'] === applicationConstants::YES;
                 $validationArr['product_active']['currentStatus'] = $product['product_active'];
@@ -1808,6 +1808,9 @@ class SellerProduct extends MyAppModel
                 $validationArr['selprod_code']['currentStatus']  = 0;
                 $validationArr['selprod_code']['valid'] = empty($selProd['selprod_code']) ? false : true;
                 $validationArr['selprod_code']['currentStatus']  = empty($selProd['selprod_code']) ? false : true;
+            }
+            if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+                unset($validationArr['taxcat_deleted'], $validationArr['taxcat_active']);
             }
         }
 
