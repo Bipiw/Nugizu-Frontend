@@ -1754,6 +1754,73 @@ input.sp-input {
 	border: $border;
 	border-radius: $radius;
 	padding: 0;
+
+	.slick-arrow {
+		@include bg-white;
+		box-shadow: 0px 3px 10px #00000029;
+		border: 1px solid #e4e4e4;
+		border-radius: 50%;
+		width: 3rem;
+		min-width: 3rem;
+		height: 3rem;
+		aspect-ratio: 1 / 1;
+		transition: all 0.2s ease-in-out;
+		position: absolute;
+		z-index: 1;
+		top: 50%;
+		transform: translateY(-50%);
+		text-indent: -999999px;
+		font-size: 0;
+		align-items: center;
+		justify-content: center;
+
+		@include media-breakpoint-down(md) {
+			display: none !important;
+		}
+
+		@include media-breakpoint-up(md) {
+			display: flex;
+		}
+
+		&:before {
+			content: "";
+			display: inline-block;
+			border-#{$end-direction}: 2px solid currentColor;
+			border-bottom: 2px solid currentColor;
+			width: 12px;
+			height: 12px;
+		}
+
+		&.slick-prev {
+			#{$start-direction}: 0;
+
+			@include media-breakpoint-up(xl) {
+				// #{$start-direction}: -10px;
+			}
+
+			&:before {
+				transform: rotate(136deg * $transform-direction);
+				margin-#{$end-direction}: -7px;
+			}
+		}
+
+		&.slick-next {
+			#{$end-direction}: 0;
+
+			@include media-breakpoint-up(xl) {
+				// #{$end-direction}: -10px;
+			}
+
+			&:before {
+				margin-#{$start-direction}: -7px;
+				transform: rotate(-45deg * $transform-direction);
+			}
+		}
+
+		&:hover {
+			@include bg-black;
+		}
+	}
 }
 
 .red-dot {
