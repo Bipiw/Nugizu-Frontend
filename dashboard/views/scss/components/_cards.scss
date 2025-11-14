@@ -6,11 +6,12 @@ $card-bg: var(--bg-card);
 .card {
     //box-shadow: $card-shadow;
     background-color: $card-bg;
+    border: $border;
+    border-radius: $card-radius;
     //box-shadow: $shadow-theme;
     //border: $border;
     //border: none;
     position: relative;
-    border-radius: $card-radius;
     margin-bottom: 1rem;
     //height: 100%;
     //animation: dropdown-menu-fade-in 0.3s ease 1, dropdown-menu-move-up 0.3s ease-out 1;

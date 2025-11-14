@@ -458,3 +458,4 @@
     - Bug-096543 - Custom field section does not appear in case of Marketplace request.
     - Bug-096765 - Php error appears for banner collection on homepage.
     - Bug-095669 - UI disruption on the phone number fields.
+    - Bug-097556 - Seller is able to link classified product as a volume discount.
