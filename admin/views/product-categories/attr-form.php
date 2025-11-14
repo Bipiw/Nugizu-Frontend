@@ -63,9 +63,10 @@ $disbled = ($attrId > 0) ? false : 'disabled';
 require_once(CONF_THEME_PATH . '_partial/listing/form-head.php');
 ?>
 <div class="form-edit-body loaderContainerJs">
-    <?php echo $frm->getFormHtml();
-    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
+    <?php echo $frm->getFormHtml(); ?>
 </div>
+<?php
+    require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 <script>
     $('#attr-type-js').trigger('change');
 </script>
