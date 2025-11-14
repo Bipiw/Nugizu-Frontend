@@ -215,19 +215,20 @@ class RequestForQuotesController extends MyAppController
     {
         $selprodId = FatApp::getPostedData('rfq_selprod_id', FatUtility::VAR_INT, 0);
         $selprodData = $this->getProductDetail($selprodId);
-        if (!$selprodData) {
+        if (!$selprodData && 0 < $selprodId) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
         }
 
         $email = "";
         $isGuest = false;
-        $frm = $this->getForm($selprodId, $selprodData['product_type']);
+        $productType = FatApp::getPostedData('rfq_product_type', FatUtility::VAR_INT, Product::PRODUCT_TYPE_PHYSICAL);
+        $prodType = 0 < $selprodId ? $selprodData['product_type'] : $productType;
+        $frm = $this->getForm($selprodId, $prodType);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         if (false === $post) {
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
 
-        $productType = FatApp::getPostedData('rfq_product_type', FatUtility::VAR_INT, Product::PRODUCT_TYPE_PHYSICAL);
         if (empty($post['rfq_addr_id']) && Product::PRODUCT_TYPE_DIGITAL != $productType) {
             LibHelper::exitWithError(Labels::getLabel('ERR_DELIVERY_ADDRESS_IS_MANDATORY'), true);
         }
