@@ -137,7 +137,8 @@ class ProductsController extends SellerBaseController
             }
 
             $taxData = Tax::getTaxCatByProductId($recordId, $productData['product_seller_id'], $langId);
-            if (false != $taxData && Product::PRODUCT_TYPE_CLASSIFIED != $productData['product_type']) {
+            $prodType = 1 > $productType ? $productData['product_type'] : $productType;
+            if (false != $taxData && Product::PRODUCT_TYPE_CLASSIFIED != $prodType) {
                 $productData['ptt_taxcat_id'] = $taxData[Tax::tblFld('id')];
                 $fld = $frm->getField('ptt_taxcat_id');
                 $fld->options = [$productData['ptt_taxcat_id'] => $taxData[Tax::tblFld('name')] ?? $taxData[Tax::tblFld('identifier')]];
