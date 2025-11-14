@@ -1,31 +1,35 @@
-
-$(document).on('change', '.option-js', function () {
+$(document).on("change", ".option-js", function () {
     var option_id = $(this).val();
-    var product_id = $('#frmCustomProductImage input[name=product_id]').val();
-    var lang_id = $('.language-js').val();
+    var product_id = $("#frmCustomProductImage input[name=product_id]").val();
+    var lang_id = $(".language-js").val();
     productImages(product_id, option_id, lang_id);
 });
 
-$(document).on('change', '.language-js', function () {
+$(document).on("change", ".language-js", function () {
     var lang_id = $(this).val();
-    var product_id = $('#frmCustomProductImage input[name=product_id]').val();
-    var option_id = $('.option-js').val();
+    var product_id = $("#frmCustomProductImage input[name=product_id]").val();
+    var option_id = $(".option-js").val();
     productImages(product_id, option_id, lang_id);
 });
 
-$(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmOptionId', function () {
-    let downloadType = $('#digitalFrmdownloadType').val();
-    let recordId = $('#digitalFrmRecordId').val();
-    let langId = $('#digitalFrmLangId').val();
-    let optionCombi = $('#digitalFrmOptionId').val();
+$(document).on(
+    "change",
+    "#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmOptionId",
+    function () {
+        let downloadType = $("#digitalFrmdownloadType").val();
+        let recordId = $("#digitalFrmRecordId").val();
+        let langId = $("#digitalFrmLangId").val();
+        let optionCombi = $("#digitalFrmOptionId").val();
 
-    getDigitalDownloads(downloadType, recordId, langId, optionCombi);
-});
+        getDigitalDownloads(downloadType, recordId, langId, optionCombi);
+    }
+);
 
 (function () {
-    var runningAjaxMsg = 'some requests already running or this stucked into runningAjaxReq variable value, so try to relaod the page and update the same to WebMaster. ';
+    var runningAjaxMsg =
+        "some requests already running or this stucked into runningAjaxReq variable value, so try to relaod the page and update the same to WebMaster. ";
     var runningAjaxReq = false;
-    var dv = '#listing';
+    var dv = "#listing";
 
     checkRunningAjax = function () {
         if (runningAjaxReq == true) {
@@ -42,11 +46,15 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         /*]*/
         $(dv).prepend(fcom.getLoader());
 
-        fcom.ajax(fcom.makeUrl('Seller', 'searchCatalogProduct'), data, function (res) {
-            fcom.removeLoader();
-            runningAjaxReq = false;
-            $(dv).html(res);
-        });
+        fcom.ajax(
+            fcom.makeUrl("Seller", "searchCatalogProduct"),
+            data,
+            function (res) {
+                fcom.removeLoader();
+                runningAjaxReq = false;
+                $(dv).html(res);
+            }
+        );
     };
 
     goToCatalogProductSearchPage = function (page) {
@@ -56,90 +64,125 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         var frm = document.frmCatalogProductSearchPaging;
         $(frm.page).val(page);
         searchCatalogProducts(frm);
-    }
+    };
 
     productInstructions = function (type) {
-        fcom.ajax(fcom.makeUrl('Seller', 'productTooltipInstruction', [type]), '', function (t) {
-            $.ykmodal(t);
-        });
+        fcom.ajax(
+            fcom.makeUrl("Seller", "productTooltipInstruction", [type]),
+            "",
+            function (t) {
+                $.ykmodal(t);
+            }
+        );
     };
 
     setShippedBySeller = function (product_id) {
-        var data = 'shippedBy=seller&product_id=' + product_id;
-        fcom.updateWithAjax(fcom.makeUrl('Seller', 'setUpshippedBy'), data, function (t) {
-            var frm = document.frmCatalogProductSearchPaging;
-            $(document.frmRecordSearch.page).val($(frm.page).val());
-            searchCatalogProducts(document.frmRecordSearch);
-        });
+        var data = "shippedBy=seller&product_id=" + product_id;
+        fcom.updateWithAjax(
+            fcom.makeUrl("Seller", "setUpshippedBy"),
+            data,
+            function (t) {
+                var frm = document.frmCatalogProductSearchPaging;
+                $(document.frmRecordSearch.page).val($(frm.page).val());
+                searchCatalogProducts(document.frmRecordSearch);
+            }
+        );
     };
 
     setShippedByAdmin = function (product_id) {
-        var data = 'shippedBy=admin&product_id=' + product_id;
-        fcom.updateWithAjax(fcom.makeUrl('Seller', 'setUpshippedBy'), data, function (t) {
-            var frm = document.frmCatalogProductSearchPaging;
-            $(document.frmRecordSearch.page).val($(frm.page).val());
-            searchCatalogProducts(document.frmRecordSearch);
-        });
+        var data = "shippedBy=admin&product_id=" + product_id;
+        fcom.updateWithAjax(
+            fcom.makeUrl("Seller", "setUpshippedBy"),
+            data,
+            function (t) {
+                var frm = document.frmCatalogProductSearchPaging;
+                $(document.frmRecordSearch.page).val($(frm.page).val());
+                searchCatalogProducts(document.frmRecordSearch);
+            }
+        );
     };
 
     sellerShippingForm = function (productId) {
         $(dv).prepend(fcom.getLoader());
 
-        fcom.ajax(fcom.makeUrl('Seller', 'sellerShippingForm', [productId]), '', function (res) {
-            fcom.removeLoader();
-            runningAjaxReq = false;
-            $(dv).html(res);
-        });
-    }
+        fcom.ajax(
+            fcom.makeUrl("Seller", "sellerShippingForm", [productId]),
+            "",
+            function (res) {
+                fcom.removeLoader();
+                runningAjaxReq = false;
+                $(dv).html(res);
+            }
+        );
+    };
 
     addShippingTab = function (id, sellerId) {
         ShipDiv = "#tab_shipping";
-        fcom.ajax(fcom.makeUrl('seller', 'getShippingTab'), 'product_id=' + id, function (t) {
-            try {
-                res = jQuery.parseJSON(t);
-                $.ykmodal(res.msg);
-            } catch (e) {
-
-                $(ShipDiv).html(t);
+        fcom.ajax(
+            fcom.makeUrl("seller", "getShippingTab"),
+            "product_id=" + id,
+            function (t) {
+                try {
+                    res = jQuery.parseJSON(t);
+                    $.ykmodal(res.msg);
+                } catch (e) {
+                    $(ShipDiv).html(t);
+                }
             }
-
-        });
-    }
+        );
+    };
 
     setupSellerShipping = function (frm) {
-        if (!$(frm).validate()) { return; }
+        if (!$(frm).validate()) {
+            return;
+        }
         if (runningAjaxReq == true) {
             console.log(runningAjaxMsg);
             return;
         }
         var data = fcom.frmData(frm);
 
-        fcom.updateWithAjax(fcom.makeUrl('Seller', 'setupSellerShipping'), (data), function (t) {
-            runningAjaxReq = false;
-            productId = t.product_id;
-            searchCatalogProducts(document.frmRecordSearch);
-        });
-    }
+        fcom.updateWithAjax(
+            fcom.makeUrl("Seller", "setupSellerShipping"),
+            data,
+            function (t) {
+                runningAjaxReq = false;
+                productId = t.product_id;
+                searchCatalogProducts(document.frmRecordSearch);
+            }
+        );
+    };
 
     clearSearch = function () {
-        $('input[name="badge_id"], input[name="ribbon_id"], select[name="badge_name"], select[name="ribbon_name"], input[name="product_id"]').val('').trigger('change');
+        $(
+            'input[name="badge_id"], input[name="ribbon_id"], select[name="badge_name"], select[name="ribbon_name"], input[name="product_id"]'
+        )
+            .val("")
+            .trigger("change");
         document.frmRecordSearch.reset();
         searchCatalogProducts(document.frmRecordSearch);
     };
 
     customProductImages = function (productId) {
         var data = "hideButtons=1";
-        fcom.ajax(fcom.makeUrl('Seller', 'customProductImages', [productId]), data, function (t) {
-            productImages(productId);
-            $.ykmodal(t);
-
-        });
+        fcom.ajax(
+            fcom.makeUrl("Seller", "customProductImages", [productId]),
+            data,
+            function (t) {
+                productImages(productId);
+                $.ykmodal(t);
+            }
+        );
     };
 
     productImages = function (product_id, option_id, lang_id) {
-        fcom.ajax(fcom.makeUrl('Seller', 'images', [product_id, option_id, lang_id]), '', function (t) {
-            $('#imageupload_div').html(t);
-        });
+        fcom.ajax(
+            fcom.makeUrl("Seller", "images", [product_id, option_id, lang_id]),
+            "",
+            function (t) {
+                $("#imageupload_div").html(t);
+            }
+        );
     };
 
     setupCustomProductImages = function () {
@@ -148,14 +191,18 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
             $('#frmCustomProductImage').submit(); return true;
         } */
         var data = new FormData();
-        $inputs = $('#frmCustomProductImage input[type=text],#frmCustomProductImage select,#frmCustomProductImage input[type=hidden]');
-        $inputs.each(function () { data.append(this.name, $(this).val()); });
+        $inputs = $(
+            "#frmCustomProductImage input[type=text],#frmCustomProductImage select,#frmCustomProductImage input[type=hidden]"
+        );
+        $inputs.each(function () {
+            data.append(this.name, $(this).val());
+        });
 
-        $.each($('#prod_image')[0].files, function (i, file) {
-            $('#imageupload_div').prepend(fcom.getLoader());
-            data.append('prod_image', file);
+        $.each($("#prod_image")[0].files, function (i, file) {
+            $("#imageupload_div").prepend(fcom.getLoader());
+            data.append("prod_image", file);
             $.ajax({
-                url: fcom.makeUrl('Seller', 'setupCustomProductImages'),
+                url: fcom.makeUrl("Seller", "setupCustomProductImages"),
                 type: "POST",
                 data: data,
                 processData: false,
@@ -168,151 +215,261 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
                     } else {
                         fcom.displayErrorMessage(ans.msg);
                     }
-                    productImages($('#frmCustomProductImage input[name=product_id]').val(), $('.option').val(), $('.language').val());
-                    $('#prod_image').val('');
+                    productImages(
+                        $(
+                            "#frmCustomProductImage input[name=product_id]"
+                        ).val(),
+                        $(".option").val(),
+                        $(".language").val()
+                    );
+                    $("#prod_image").val("");
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     alert("Error Occured.");
-                }
+                },
             });
         });
     };
 
     deleteCustomProductImage = function (productId, image_id) {
         var agree = confirm(langLbl.confirmDelete);
-        if (!agree) { return false; }
-        fcom.ajax(fcom.makeUrl('Seller', 'deleteCustomProductImage', [productId, image_id]), '', function (t) {
-            var ans = $.parseJSON(t);
-            fcom.displaySuccessMessage(ans.msg);
-            if (ans.status == 0) {
-                return;
+        if (!agree) {
+            return false;
+        }
+        fcom.ajax(
+            fcom.makeUrl("Seller", "deleteCustomProductImage", [
+                productId,
+                image_id,
+            ]),
+            "",
+            function (t) {
+                var ans = $.parseJSON(t);
+                fcom.displaySuccessMessage(ans.msg);
+                if (ans.status == 0) {
+                    return;
+                }
+                productImages(
+                    productId,
+                    $(".option").val(),
+                    $(".language").val()
+                );
             }
-            productImages(productId, $('.option').val(), $('.language').val());
-        });
-    }
+        );
+    };
 
     checkIfAvailableForInventory = function (product_id) {
-        fcom.ajax(fcom.makeUrl('Seller', 'checkIfAvailableForInventory', [product_id]), '', function (t) {
-            $res = $.parseJSON(t);
-            if ($res.status == 0) {
-                fcom.displayErrorMessage($res.msg);
-                return false;
+        fcom.ajax(
+            fcom.makeUrl("Seller", "checkIfAvailableForInventory", [
+                product_id,
+            ]),
+            "",
+            function (t) {
+                $res = $.parseJSON(t);
+                if ($res.status == 0) {
+                    fcom.displayErrorMessage($res.msg);
+                    return false;
+                }
+                window.location.href = fcom.makeUrl(
+                    "Seller",
+                    "sellerProductForm",
+                    [product_id]
+                );
             }
-            window.location.href = fcom.makeUrl('Seller', 'sellerProductForm', [product_id]);
-        });
-    }
+        );
+    };
 
     catalogInfo = function (product_id) {
-        fcom.ajax(fcom.makeUrl('Seller', 'catalogInfo', [product_id]), '', function (t) {
-            $.ykmodal(t, true);
-        });
-    }
+        fcom.ajax(
+            fcom.makeUrl("Seller", "catalogInfo", [product_id]),
+            "",
+            function (t) {
+                $.ykmodal(t, true, "modal-lg");
+            }
+        );
+    };
 
     sellerProducts = function (product_id) {
-        window.location.href = fcom.makeUrl('Seller', 'Products', [product_id]);
-    }
+        window.location.href = fcom.makeUrl("Seller", "Products", [product_id]);
+    };
 
     shippingautocomplete = function (shipping_row) {
-        $('input[name="product_shipping[' + shipping_row + '][country_name]"]').focusout(function () {
-            setTimeout(function () { $('.suggestions').hide(); }, 500);
+        $(
+            'input[name="product_shipping[' + shipping_row + '][country_name]"]'
+        ).focusout(function () {
+            setTimeout(function () {
+                $(".suggestions").hide();
+            }, 500);
         });
 
-        $('input[name="product_shipping[' + shipping_row + '][company_name]"]').focusout(function () {
-            setTimeout(function () { $('.suggestions').hide(); }, 500);
+        $(
+            'input[name="product_shipping[' + shipping_row + '][company_name]"]'
+        ).focusout(function () {
+            setTimeout(function () {
+                $(".suggestions").hide();
+            }, 500);
         });
 
-        $('input[name="product_shipping[' + shipping_row + '][processing_time]"]').focusout(function () {
-            setTimeout(function () { $('.suggestions').hide(); }, 500);
+        $(
+            'input[name="product_shipping[' +
+                shipping_row +
+                '][processing_time]"]'
+        ).focusout(function () {
+            setTimeout(function () {
+                $(".suggestions").hide();
+            }, 500);
         });
-        $('input[name="product_shipping[' + shipping_row + '][country_name]"]').autocomplete({
-            minLength: 0,
-            'classes': {
-                "ui-autocomplete": "custom-ui-autocomplete"
-            },
-            'source': function (request, response) {
-                $.ajax({
-                    url: fcom.makeUrl('seller', 'countries_autocomplete'),
-                    data: { keyword: request['term'], fIsAjax: 1, includeEverywhere: true },
-                    dataType: 'json',
-                    type: 'post',
-                    success: function (json) {
-                        response($.map(json['results'], function (item) {
-                            return { label: item['text'], value: item['text'], id: item['id'] };
-                        }));
-                    },
-                });
-            },
-            select: function (event, ui) {
-                $('input[name="product_shipping[' + shipping_row + '][country_name]"]').val(ui.item.label);
-                $('input[name="product_shipping[' + shipping_row + '][country_id]"]').val(ui.item.id);
-            }
-        }).focus(function () {
-            $(this).autocomplete("search", $(this).val());
-        });
+        $('input[name="product_shipping[' + shipping_row + '][country_name]"]')
+            .autocomplete({
+                minLength: 0,
+                classes: {
+                    "ui-autocomplete": "custom-ui-autocomplete",
+                },
+                source: function (request, response) {
+                    $.ajax({
+                        url: fcom.makeUrl("seller", "countries_autocomplete"),
+                        data: {
+                            keyword: request["term"],
+                            fIsAjax: 1,
+                            includeEverywhere: true,
+                        },
+                        dataType: "json",
+                        type: "post",
+                        success: function (json) {
+                            response(
+                                $.map(json["results"], function (item) {
+                                    return {
+                                        label: item["text"],
+                                        value: item["text"],
+                                        id: item["id"],
+                                    };
+                                })
+                            );
+                        },
+                    });
+                },
+                select: function (event, ui) {
+                    $(
+                        'input[name="product_shipping[' +
+                            shipping_row +
+                            '][country_name]"]'
+                    ).val(ui.item.label);
+                    $(
+                        'input[name="product_shipping[' +
+                            shipping_row +
+                            '][country_id]"]'
+                    ).val(ui.item.id);
+                },
+            })
+            .focus(function () {
+                $(this).autocomplete("search", $(this).val());
+            });
 
+        $('input[name="product_shipping[' + shipping_row + '][company_name]"]')
+            .autocomplete({
+                minLength: 0,
+                classes: {
+                    "ui-autocomplete": "custom-ui-autocomplete",
+                },
+                source: function (request, response) {
+                    $.ajax({
+                        url: fcom.makeUrl(
+                            "seller",
+                            "shippingCompanyAutocomplete"
+                        ),
+                        data: { keyword: request["term"], fIsAjax: 1 },
+                        dataType: "json",
+                        type: "post",
+                        success: function (json) {
+                            response(
+                                $.map(json, function (item) {
+                                    return {
+                                        label: item["name"],
+                                        value: item["name"],
+                                        id: item["id"],
+                                    };
+                                })
+                            );
+                        },
+                    });
+                },
+                select: function (event, ui) {
+                    $(
+                        'input[name="product_shipping[' +
+                            shipping_row +
+                            '][company_name]"]'
+                    ).val(ui.item.label);
+                    $(
+                        'input[name="product_shipping[' +
+                            shipping_row +
+                            '][company_id]"]'
+                    ).val(ui.item.id);
+                },
+            })
+            .focus(function () {
+                $(this).autocomplete("search", $(this).val());
+            });
 
-        $('input[name="product_shipping[' + shipping_row + '][company_name]"]').autocomplete({
-            minLength: 0,
-            'classes': {
-                "ui-autocomplete": "custom-ui-autocomplete"
-            },
-            'source': function (request, response) {
-                $.ajax({
-                    url: fcom.makeUrl('seller', 'shippingCompanyAutocomplete'),
-                    data: { keyword: request['term'], fIsAjax: 1 },
-                    dataType: 'json',
-                    type: 'post',
-                    success: function (json) {
-                        response($.map(json, function (item) {
-                            return { label: item['name'], value: item['name'], id: item['id'] };
-                        }));
-                    },
-                });
-            },
-            select: function (event, ui) {
-                $('input[name="product_shipping[' + shipping_row + '][company_name]"]').val(ui.item.label);
-                $('input[name="product_shipping[' + shipping_row + '][company_id]"]').val(ui.item.id);
-            }
-        }).focus(function () {
-            $(this).autocomplete("search", $(this).val());
-        });
-
-        $('input[name="product_shipping[' + shipping_row + '][processing_time]"]').autocomplete({
-            minLength: 0,
-            'classes': {
-                "ui-autocomplete": "custom-ui-autocomplete"
-            },
-            'source': function (request, response) {
-
-                $.ajax({
-                    url: fcom.makeUrl('seller', 'shippingMethodDurationAutocomplete'),
-                    data: { keyword: request['term'], fIsAjax: 1 },
-                    dataType: 'json',
-                    type: 'post',
-                    success: function (json) {
-                        response($.map(json, function (item) {
-                            return { label: item['name'] + '[' + item['duraion'] + ']', value: item['duraion'], id: item['id'] };
-                        }));
-                    },
-                });
-            },
-            select: function (event, ui) {
-                $('input[name="product_shipping[' + shipping_row + '][processing_time]"]').val(ui.item.label);
-                $('input[name="product_shipping[' + shipping_row + '][processing_time_id]"]').val(ui.item.id);
-            }
-        }).focus(function () {
-            $(this).autocomplete("search", $(this).val());
-        });
-    }
-
+        $(
+            'input[name="product_shipping[' +
+                shipping_row +
+                '][processing_time]"]'
+        )
+            .autocomplete({
+                minLength: 0,
+                classes: {
+                    "ui-autocomplete": "custom-ui-autocomplete",
+                },
+                source: function (request, response) {
+                    $.ajax({
+                        url: fcom.makeUrl(
+                            "seller",
+                            "shippingMethodDurationAutocomplete"
+                        ),
+                        data: { keyword: request["term"], fIsAjax: 1 },
+                        dataType: "json",
+                        type: "post",
+                        success: function (json) {
+                            response(
+                                $.map(json, function (item) {
+                                    return {
+                                        label:
+                                            item["name"] +
+                                            "[" +
+                                            item["duraion"] +
+                                            "]",
+                                        value: item["duraion"],
+                                        id: item["id"],
+                                    };
+                                })
+                            );
+                        },
+                    });
+                },
+                select: function (event, ui) {
+                    $(
+                        'input[name="product_shipping[' +
+                            shipping_row +
+                            '][processing_time]"]'
+                    ).val(ui.item.label);
+                    $(
+                        'input[name="product_shipping[' +
+                            shipping_row +
+                            '][processing_time_id]"]'
+                    ).val(ui.item.id);
+                },
+            })
+            .focus(function () {
+                $(this).autocomplete("search", $(this).val());
+            });
+    };
 
     popupImage = function (inputBtn) {
         if (inputBtn.files && inputBtn.files[0]) {
             // $.ykmodal(fcom.getLoader(), '', 'cropper-body');
-            fcom.ajax(fcom.makeUrl('Seller', 'imgCropper'), '', function (t) {
+            fcom.ajax(fcom.makeUrl("Seller", "imgCropper"), "", function (t) {
                 // $.ykmodal(t );
-                $('#cropperBox-js').html(t);
-                $('#cropperBox-js').css("display", "block");
+                $("#cropperBox-js").html(t);
+                $("#cropperBox-js").css("display", "block");
                 $("#mediaForm-js").css("display", "none");
                 var file = inputBtn.files[0];
                 var minWidth = document.imageFrm.min_width.value;
@@ -326,11 +483,11 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
                     minCropBoxWidth: minWidth,
                     minCropBoxHeight: minHeight,
                     toggleDragModeOnDblclick: false,
-                    imageSmoothingQuality: 'high',
+                    imageSmoothingQuality: "high",
                     imageSmoothingEnabled: true,
                 };
-                $(inputBtn).val('');
-                return cropImage(file, options, 'uploadImages', inputBtn);
+                $(inputBtn).val("");
+                return cropImage(file, options, "uploadImages", inputBtn);
             });
         }
     };
@@ -339,19 +496,19 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         var product_id = document.imageFrm.product_id.value;
         var option_id = document.imageFrm.option_id.value;
         var lang_id = document.imageFrm.lang_id.value;
-        formData.append('product_id', product_id);
-        formData.append('option_id', option_id);
-        formData.append('lang_id', lang_id);
+        formData.append("product_id", product_id);
+        formData.append("option_id", option_id);
+        formData.append("lang_id", lang_id);
         $.ajax({
-            url: fcom.makeUrl('Seller', 'setupCustomProductImages'),
-            type: 'post',
-            dataType: 'json',
+            url: fcom.makeUrl("Seller", "setupCustomProductImages"),
+            type: "post",
+            dataType: "json",
             data: formData,
             cache: false,
             contentType: false,
             processData: false,
             beforeSend: function () {
-                $('#loader-js').prepend(fcom.getLoader());
+                $("#loader-js").prepend(fcom.getLoader());
             },
             success: function (ans) {
                 fcom.removeLoader();
@@ -360,39 +517,72 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
                 } else {
                     fcom.displayErrorMessage(ans.msg);
                 }
-                productImages($('#frmCustomProductImage input[name=product_id]').val(), $('.option').val(), $('.language').val());
-                $('#prod_image').val('');
+                productImages(
+                    $("#frmCustomProductImage input[name=product_id]").val(),
+                    $(".option").val(),
+                    $(".language").val()
+                );
+                $("#prod_image").val("");
                 //
-                $('#cropperBox-js').css("display", "none");
+                $("#cropperBox-js").css("display", "none");
                 $("#mediaForm-js").css("display", "block");
             },
             error: function (xhr, ajaxOptions, thrownError) {
-                alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
-            }
-        });
-    }
-
-    fileLinkForm = function (recordId) {
-        fcom.updateWithAjax(fcom.makeUrl('Products', "fileLinkForm", [recordId]), "", function (t) {
-            fcom.removeLoader();
-            $.ykmodal(t.html, false, 'modal-dialog-vertical-md');
-            $.ykmsg.close();
-            getDigitalDownloads(0, recordId);
+                alert(
+                    thrownError +
+                        "\r\n" +
+                        xhr.statusText +
+                        "\r\n" +
+                        xhr.responseText
+                );
+            },
         });
     };
 
-    getDigitalDownloads = function (downloadType, recordId, langId = 0, optionCombi = 0) {
-        let data = { recordId, download_type: downloadType, option_comb: optionCombi, langId: langId, showNoRecordFound: 1 };
+    fileLinkForm = function (recordId) {
+        fcom.updateWithAjax(
+            fcom.makeUrl("Products", "fileLinkForm", [recordId]),
+            "",
+            function (t) {
+                fcom.removeLoader();
+                $.ykmodal(t.html, false, "modal-dialog-vertical-md");
+                $.ykmsg.close();
+                getDigitalDownloads(0, recordId);
+            }
+        );
+    };
+
+    getDigitalDownloads = function (
+        downloadType,
+        recordId,
+        langId = 0,
+        optionCombi = 0
+    ) {
+        let data = {
+            recordId,
+            download_type: downloadType,
+            option_comb: optionCombi,
+            langId: langId,
+            showNoRecordFound: 1,
+        };
         if (downloadType == 1) {
-            fcom.updateWithAjax(fcom.makeUrl('Products', 'getDigitalDownloadLinks'), data, function (res) {
-                $.ykmsg.close();
-                $("#digitalFrmListJs").html(res.html);
-            });
+            fcom.updateWithAjax(
+                fcom.makeUrl("Products", "getDigitalDownloadLinks"),
+                data,
+                function (res) {
+                    $.ykmsg.close();
+                    $("#digitalFrmListJs").html(res.html);
+                }
+            );
         } else {
-            fcom.updateWithAjax(fcom.makeUrl('Products', 'getDigitalDownloadAttachments'), data, function (res) {
-                $.ykmsg.close();
-                $("#digitalFrmListJs").html(res.html);
-            });
+            fcom.updateWithAjax(
+                fcom.makeUrl("Products", "getDigitalDownloadAttachments"),
+                data,
+                function (res) {
+                    $.ykmsg.close();
+                    $("#digitalFrmListJs").html(res.html);
+                }
+            );
         }
     };
 
@@ -402,7 +592,7 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         }
         data = "recordId=" + recordId;
         fcom.updateWithAjax(
-            fcom.makeUrl('Seller', "deleteCatalog"),
+            fcom.makeUrl("Seller", "deleteCatalog"),
             data,
             function (t) {
                 fcom.displaySuccessMessage(t.msg);
@@ -412,13 +602,16 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
     };
 
     productMissingInfo = function (selProdId) {
-        fcom.updateWithAjax(fcom.makeUrl('Seller', 'productMissingInfo'), { recordId: selProdId }, function (t) {
-            fcom.closeProcessing();
-            $.ykmodal(t.html);
-            fcom.removeLoader();
-
-        });
-    }
+        fcom.updateWithAjax(
+            fcom.makeUrl("Seller", "productMissingInfo"),
+            { recordId: selProdId },
+            function (t) {
+                fcom.closeProcessing();
+                $.ykmodal(t.html);
+                fcom.removeLoader();
+            }
+        );
+    };
 
     selectAll = function (element) {
         var obj = $(element);
@@ -431,13 +624,13 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         }
 
         $(".listingRecordJs .selectItemJs").each(function () {
-            var tr = $(this).closest('tr');
+            var tr = $(this).closest("tr");
             if (obj.prop("checked") == false) {
                 $(this).prop("checked", false);
-                tr.removeClass('selected');
-            } else if (!$(this).hasClass('disabled')) {
+                tr.removeClass("selected");
+            } else if (!$(this).hasClass("disabled")) {
                 $(this).prop("checked", true);
-                tr.addClass('selected');
+                tr.addClass("selected");
             }
         });
 
@@ -446,9 +639,13 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
 
     showActionsBtns = function () {
         if (typeof $(".selectItemJs:checked").val() === "undefined") {
-            $(".formActionBtn-js").addClass("btn-outline-gray disabled").removeClass("btn-outline-brand selected");
+            $(".formActionBtn-js")
+                .addClass("btn-outline-gray disabled")
+                .removeClass("btn-outline-brand selected");
         } else {
-            $(".formActionBtn-js").removeClass("btn-outline-gray disabled").addClass("btn-outline-brand selected");
+            $(".formActionBtn-js")
+                .removeClass("btn-outline-gray disabled")
+                .addClass("btn-outline-brand selected");
         }
     };
 
@@ -459,11 +656,14 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
             return false;
         }
 
-        if ('' != confirmMsg && !confirm(confirmMsg)) {
+        if ("" != confirmMsg && !confirm(confirmMsg)) {
             return false;
         }
 
-        $(element).attr("action", fcom.makeUrl(controllerName, "toggleBulkStatusesForCatalogs"));
+        $(element).attr(
+            "action",
+            fcom.makeUrl(controllerName, "toggleBulkStatusesForCatalogs")
+        );
         $(element + " input[name='status']").val(status);
         $(element).submit();
     };
@@ -474,8 +674,8 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
             return false;
         }
 
-        if (0 < $('.listingTableJs').length) {
-            $('.listingTableJs').prepend(fcom.getLoader());
+        if (0 < $(".listingTableJs").length) {
+            $(".listingTableJs").prepend(fcom.getLoader());
         }
 
         data = fcom.frmData(frm);
@@ -486,7 +686,9 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
             $(".selectAllJs").prop("checked", false);
             searchCatalogProducts(document.frmRecordSearch);
             showActionsBtns();
-            $(".toolbarBtnJs").addClass("btn-outline-gray disabled").removeClass("btn-outline-brand selected");
+            $(".toolbarBtnJs")
+                .addClass("btn-outline-gray disabled")
+                .removeClass("btn-outline-brand selected");
         });
     };
 
@@ -498,7 +700,7 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         e.stopPropagation();
 
         var oldStatus = $(obj).attr("data-old-status");
-        $('.listingTableJs').prepend(fcom.getLoader());
+        $(".listingTableJs").prepend(fcom.getLoader());
 
         if (1 > recordId) {
             $(obj).prop("checked", 1 == oldStatus);
@@ -508,20 +710,31 @@ $(document).on('change', '#digitalFrmLangId,#digitalFrmdownloadType,#digitalFrmO
         }
 
         data = "recordId=" + recordId + "&status=" + status;
-        fcom.ajax(fcom.makeUrl(controllerName, "updateCatalogStatus"), data,
+        fcom.ajax(
+            fcom.makeUrl(controllerName, "updateCatalogStatus"),
+            data,
             function (ans) {
                 fcom.removeLoader();
                 fcom.closeProcessing();
                 $(obj).prop("checked", 1 == status);
                 if (ans.status == 1) {
                     fcom.displaySuccessMessage(ans.msg);
-                    $(obj).attr({ onclick: "updateStatus(event, this, " + recordId + ", " + oldStatus + "')", "data-old-status": status });                    
+                    $(obj).attr({
+                        onclick:
+                            "updateStatus(event, this, " +
+                            recordId +
+                            ", " +
+                            oldStatus +
+                            "')",
+                        "data-old-status": status,
+                    });
                 } else {
                     $(obj).prop("checked", 1 == oldStatus);
                     fcom.displayErrorMessage(ans.msg);
                 }
                 fcom.removeLoader();
-            }, { 'fOutMode': 'json' }
+            },
+            { fOutMode: "json" }
         );
     };
 })();

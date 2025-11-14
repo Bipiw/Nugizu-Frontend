@@ -36,6 +36,16 @@
       outline: $border;
     }
 
+    .gallery-thumb {
+      aspect-ratio: 1/1;
+      height: 100%;
+      position: relative;
+
+      iframe {
+        @include img-absolute;
+      }
+    }
+
     .slick-dots {
       background-color: rgba(0, 0, 0, 0.77);
       bottom: 10px;
