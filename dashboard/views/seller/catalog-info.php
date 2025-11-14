@@ -8,17 +8,24 @@
                 <?php if ($productImagesArr) { ?>
                 <div class="js-product-gallery product-gallery" dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                     <?php foreach ($productImagesArr as $afile_id => $image) {
+                            $vidUrl = null;
+                            if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+                                $vidUrl = "//www.youtube.com/embed/" . $image['afile_url'];
+                            }
                             $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, 0, $image['afile_id']), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
                             $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, 0, $image['afile_id']), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg'); ?>
-                    <?php if (isset($imageGallery) && $imageGallery) { ?>
-                    <a href="<?php echo $mainImgUrl; ?>" class="gallery" rel="gallery">
+                            <?php if (isset($imageGallery) && $imageGallery) { ?>
+                                <a href="<?php echo $vidUrl ?? $mainImgUrl; ?>" class="gallery" rel="gallery">
+                                <?php } ?>
+                                <?php if (!empty($vidUrl)) { ?>
+                                    <iframe id="product-video" width="100%" src="<?php echo $vidUrl ?>" allowfullscreen></iframe>
+                                <?php } else { ?>
+                                    <img src="<?php echo $mainImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MEDIUM); ?>>
+                                <?php } ?>
+                                <?php if (isset($imageGallery) && $imageGallery) { ?>
+                                </a>
+                                <?php } ?>
                         <?php } ?>
-                        <img src="<?php echo $mainImgUrl; ?>"
-                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MEDIUM); ?>>
-                        <?php if (isset($imageGallery) && $imageGallery) { ?>
-                    </a>
-                    <?php } ?>
-                    <?php } ?>
                 </div>
                 <?php } else {
                     $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array(0, ImageDimension::VIEW_MEDIUM, 0), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg'); ?>
