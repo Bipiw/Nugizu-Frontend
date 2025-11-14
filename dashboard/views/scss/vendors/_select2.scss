@@ -37,6 +37,13 @@
             background-repeat: no-repeat;
             background-position: calc(100% - 12px) center;
 
+            [dir="rtl"] & {
+                padding-#{$start-direction}: 35px;
+                padding-#{$end-direction}: 0.75rem;
+                text-align: #{$end-direction};
+            }
+
+
             &:hover {
                 cursor: pointer;
             }

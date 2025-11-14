@@ -26,9 +26,9 @@
  		--border-dark: #000;
 
  		// Background Grays
- 		--bg-gray: #DCDDDE;
- 		--bg-gray-light: #edeff1;
- 		--bg-gray-dark: #C2C3C4;
+ 		--bg-gray: #edeef0;
+ 		--bg-gray-light: #f7f7f9;
+ 		--bg-gray-dark: #c9cacf;
 
  		// Forms
  		--bg-form: #1770ca;
@@ -43,6 +43,13 @@
  		--checkbox-bg: #000;
  		--checkbox-bg-light: #000;
  		--checkbox-bg-inverse: #fff;
+
+
+ 		//shadows
+ 		--dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+ 		--dropdown-bg: #ffffff;
+ 		--dropdown-border: rgba(0, 0, 0, 0.08);
+
 
  		// Effects
  		--switch-shadow: 0px 0px 10px 3px rgba(0, 0, 0, 0.1) inset;
@@ -100,6 +107,12 @@
  		--checkbox-bg: #fff;
  		--checkbox-bg-light: #fff;
  		--checkbox-bg-inverse: #000;
+
+ 		//shadows
+ 		--dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+ 		--dropdown-bg: #1f1f1f;
+ 		--dropdown-border: rgba(255, 255, 255, 0.08);
+
 
  		// Effects
  		--switch-shadow: 0px 0px 10px 3px rgba(255, 255, 255, 0.1) inset;
