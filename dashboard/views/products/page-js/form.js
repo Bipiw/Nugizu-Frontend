@@ -1115,7 +1115,7 @@ $(document).on('change', '#image_lang_id', function () {
     let langId = $(this).val();
     let fileType = $('#image_file_type').val();
     let recordId = $('#image_record_id').val();
-    let optionId = $('#image_option_id').val();
+    let optionId = parseInt($('#image_option_id').val()) || 0;
     productImages(recordId, fileType, optionId, langId);
 });
 

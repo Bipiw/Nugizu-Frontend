@@ -461,3 +461,4 @@
     - Bug-097556 - Seller is able to link classified product as a volume discount.
     - Bug-097619 - The AI Image generation option should not be available for the category media.
     - Bug-097628 - All user are appearing with delivery tag.
+    - Bug-097565 - Advance media is not working properly in case of language specific.

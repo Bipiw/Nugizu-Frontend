@@ -812,6 +812,7 @@ class ProductsController extends SellerBaseController
     {
         $recordId = FatUtility::int($recordId);
         $fileType = FatUtility::int($fileType);
+        $optionId = FatUtility::int($optionId);
         if (1 > $recordId) {
             LibHelper::exitWithError($this->str_invalid_request_id, true);
         }
