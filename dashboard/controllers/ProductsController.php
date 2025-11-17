@@ -411,6 +411,42 @@ class ProductsController extends SellerBaseController
         }
 
         /* Save Custom Fields [ */
+        if (!empty($post['num_attributes']) || !empty($post['text_attributes'])) {
+            /* update the values of Attributes to empty whose values not entered [*/
+            $prodCatObj = new ProductCategory($post['ptc_prodcat_id']);
+            $prodCatAttr = $prodCatObj->getAttrDetail($langId, 0) ?? [];
+            $postedAttr = array_merge(array_keys($post['num_attributes'] ?? []), array_keys($post['text_attributes'] ?? []));
+
+            $emptyValAttr = array_filter($prodCatAttr, function($item) use ($postedAttr) {
+                return !in_array($item['attr_attrgrp_id'], $postedAttr);
+            });
+
+            foreach ($emptyValAttr as $attributes) {
+                if($attributes['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT){
+                    $num_data_update_arr = array(
+                        'prodnumattr_product_id' => $recordId,
+                        'prodnumattr_attrgrp_id' => $attributes['attr_attrgrp_id'],
+                         $attributes['attr_fld_name'] => '',
+                    );
+                    if (!$prodObj->addUpdateNumericAttributes($num_data_update_arr)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
+                } else {
+                    $text_data_update = array(
+                        'prodtxtattr_product_id' => $recordId,
+                        'prodtxtattr_attrgrp_id' => $attributes['attr_attrgrp_id'],
+                        $attributes['attr_fld_name'] => '',
+                    );
+                    if (!$prodObj->addUpdateTextualAttributes($text_data_update)) {
+                        $db->rollbackTransaction();
+                        LibHelper::exitWithError($prodObj->getError(), true);
+                    }
+                }
+            }
+            /* ] */
+        }
+
         if (!empty($post['num_attributes'])) {
             for ($i = 1; $i <= 30; $i++) {
                 $numeicKeysArr[] = 'prodnumattr_num_' . $i;

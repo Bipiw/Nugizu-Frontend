@@ -2569,11 +2569,6 @@ END,   special_price_found ) as special_price_found'
 
                         $arr_options = array_filter($arr_options);
                         $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type'), array('data-field-caption' => $caption));
-                        if ($attr[$langId]['attr_display_in_filter']) {
-                            $fld->setFieldTagAttribute('class', 'checkbox-required');
-                            $fld->setFieldTagAttribute('onclick', 'validateCheckbox(this)');
-                            $fld->requirements()->setRequired(true);
-                        }
                         break;
                     case AttrGroupAttribute::ATTRTYPE_TEXT:
                         foreach ($languages as $key => $language) {
@@ -2587,7 +2582,7 @@ END,   special_price_found ) as special_price_found'
                             //$postfix_hint = Labels::getLabel('LBL_Enter_N.A._if_value_not_required.',$key);
                             $postfix_hint = '';
                             if (isset($attr[$key]['attr_postfix']) && $attr[$key]['attr_postfix'] != '') {
-                                $postfix_hint .= '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $key), $caption) . $attr[$key]['attr_postfix'] . ')</span>';
+                                $postfix_hint .= '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $key), $caption . ' ' . $attr[$key]['attr_prefix']) . $attr[$key]['attr_postfix'] . ')</span>';
                             }
 
                             $fld->htmlAfterField = $postfix_hint;
@@ -2597,7 +2592,7 @@ END,   special_price_found ) as special_price_found'
                 if ($attr[$langId]['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT) {
                     if ($attr[$langId]['attr_postfix'] != '') {
                         //$fld->htmlAfterField = '<small>' . $attr[$langId]['attr_postfix'] . ')</small>';
-                        $fld->htmlAfterField = '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $langId), $caption) . $attr[$langId]['attr_postfix'] . ')</span>';
+                        $fld->htmlAfterField = '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $langId), $caption . ' ' . $attr[$langId]['attr_prefix']) . $attr[$langId]['attr_postfix'] . ')</span>';
                     }
                 }
             }
