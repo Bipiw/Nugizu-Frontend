@@ -24,7 +24,7 @@
         </li>
     <?php } ?>
     
-    <?php if (isset($row['user_is_shipping_company'])) { ?>
+    <?php if ($row['user_is_shipping_company']) { ?>
         <li class="chip affiliate">
             <?php echo Labels::getLabel('LBL_DELIVERY', $siteLangId); ?>
         </li>

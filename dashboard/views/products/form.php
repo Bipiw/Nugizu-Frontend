@@ -135,7 +135,9 @@ if (null != $fld) {
                                 </div>
                             <?php }
                             echo HtmlHelper::getFieldHtml($frm, 'selprod_cost', 6);
-                            echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
+                            if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
+                                echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
+                            }
                             echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 12);
                             echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
                             $pluginObj = new Plugin();
@@ -168,9 +170,12 @@ if (null != $fld) {
                         <div class="card-body p-0">
                             <div class="px-4">
                                 <div class="row justify-content-between">
+                                    <?php if ($productType == Product::PRODUCT_TYPE_CLASSIFIED) {
+                                        echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
+                                    }?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
-                                    <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 4); ?>
+                                    <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 6); ?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
                                     <?php

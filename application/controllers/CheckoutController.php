@@ -901,8 +901,7 @@ class CheckoutController extends MyAppController
         }
         $cartSummary = $this->cartObj->getCartFinancialSummary($this->siteLangId);
 
-        $shippingRates = [];
-
+        $shippingRates = $preferredDeliverySlots = [];
         switch ($fulfillmentType) {
             case Shipping::FULFILMENT_PICKUP:
                 $shippingRates = $this->cartObj->getPickupOptions($cartProducts);
@@ -912,6 +911,7 @@ class CheckoutController extends MyAppController
                 break;
             case Shipping::FULFILMENT_INSTANT_DELIVERY:
                 $shippingRates = $this->cartObj->getInstantShippingOptions();
+                $preferredDeliverySlots = $this->cartObj->getPreferredDeliverySlots();
                 break;
         }
 
@@ -942,6 +942,7 @@ class CheckoutController extends MyAppController
         $this->set('cartOrderData', $cartOrderData);
         $this->set('shippingRates', $shippingRates);
         $this->set('headerData', $headerData);
+        $this->set('preferredDeliverySlots', $preferredDeliverySlots);
         $this->_template->addJs('js/scroll-hint.js');
         $this->_template->render();
     }

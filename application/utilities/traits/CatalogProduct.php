@@ -68,15 +68,15 @@ trait CatalogProduct
             $costPrice->requirements()->setPositive();
         }
 
-        if (!in_array($productType, [Product::PRODUCT_TYPE_CLASSIFIED])) {
-            if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-                $lbl = Labels::getLabel('FRM_SELLING_PRICE', $langId);
-            } else {
-                $lbl = Labels::getLabel('FRM_MINIMUM_SELLING_PRICE', $langId);
-            }
-            $fld = $frm->addFloatField($lbl . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'product_min_selling_price', '');
-            $fld->requirements()->setRange('0.01', '99999999.99');
+
+        if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || in_array($productType, [Product::PRODUCT_TYPE_CLASSIFIED])) {
+            $lbl = Labels::getLabel('FRM_SELLING_PRICE', $langId);
+        } else {
+            $lbl = Labels::getLabel('FRM_MINIMUM_SELLING_PRICE', $langId);
         }
+        $fld = $frm->addFloatField($lbl . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'product_min_selling_price', '');
+        $fld->requirements()->setRange('0.01', '99999999.99');
+
 
         if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) {
             if (!in_array($productType, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {

@@ -71,8 +71,8 @@ trait ProductSetup
         }
 
         $fld = $frm->addFloatField(Labels::getLabel('FRM_SELLING_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_price');
-        $fld->requirements()->setRange('0.01', '99999999.99');
-        if (isset($productData['product_min_selling_price'])) {
+        if (isset($productData['product_min_selling_price']) && $productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+            $fld->requirements()->setRange('0.01', '99999999.99');
             $fld->requirements()->setRange($productData['product_min_selling_price'], 99999999.99);
         }
 
@@ -418,6 +418,9 @@ trait ProductSetup
     {
         $isDbObj = ($db instanceof Database);
         $recordObj = new SellerProduct($selProdId);
+        if (!$selProdId) {
+            $post['selprod_added_on'] = date("Y-m-d H:i:s");
+        }
         $recordObj->assignValues($post);
         if (!$recordObj->save()) {
             if ($isDbObj) {

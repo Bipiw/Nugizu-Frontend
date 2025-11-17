@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
-
 ksort($shippingRates);
 $selectedShippingProducts = (object)[];
 if (isset($cartOrderData['shopping_cart']['product_shipping_methods']['product'])) {
@@ -25,7 +24,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                     }
 
                     $data['rates']['totalShippingCost'] = 0;
-                    $data['rates']['data'] = [];
+                    $data['rates']['data'] = $preferredSlots = [];
                     foreach ($productData as $product) {
                         $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', [$product['selprod_id']]);
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
@@ -45,11 +44,15 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         }
+                        if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                            $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
+                        }
 
                         $data['products'][] = $product;
                     }
                     $data['rates']['totalShippingCost'] = CommonHelper::displayMoneyFormat($data['rates']['totalShippingCost']);
                     $data['shipLevel'] = $shipLevel;
+                    $data['preferredDeliverySlots'] = $preferredSlots;
 
                     $productItems[$shippedBy]['data'][] = $data;
                 }
@@ -76,7 +79,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         }
 
                         $data['rates']['totalShippingCost'] = 0;
-                        $data['rates']['data'] = [];
+                        $data['rates']['data'] = $preferredSlots = [];
                         foreach ($productData as $product) {
                             $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', [$product['selprod_id']]);
                             $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
@@ -93,6 +96,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                                 $data['rates']['totalShippingCost'] += $selectedRates['mshipapi_cost'];
                                 $selectedRates['mshipapi_cost'] = CommonHelper::displayMoneyFormat($selectedRates['mshipapi_cost']);
                             }
+                            if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                                $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
+                            }
 
                             $data['rates']['data'][] = (object)$selectedRates;
 
@@ -100,6 +106,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         }
                         $data['rates']['totalShippingCost'] = CommonHelper::displayMoneyFormat($data['rates']['totalShippingCost']);
                         $data['shipLevel'] = $shipLevel;
+                        $data['preferredDeliverySlots'] = $preferredSlots;
 
                         $productItems[$shippedBy . '-' . $shipLevel . '-' . $itemListShopId]['data'][] = $data;
                     }
@@ -108,7 +115,7 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
             case Shipping::LEVEL_PRODUCT:
                 if (isset($items['products']) && !empty($items['products'])) {
                     $data['rates']['totalShippingCost'] = 0;
-                    $data['rates']['data'] = [];
+                    $data['rates']['data'] = $preferredSlots = [];
                     foreach ($items['products'] as $selProdid => $product) {
                         if (!isset($productItems[$shippedBy]['title'])) {
                             $productItems[$shippedBy]['title'] = $product['shop_name'];
@@ -120,8 +127,12 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+                         if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                            $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
+                        }
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;
+                        $data['preferredDeliverySlots'] = $preferredSlots;
                         $selectedRates = isset($selectedShippingProducts[$product['selprod_id']]) ? $selectedShippingProducts[$product['selprod_id']] : (object)[];
                         if (array_key_exists('mshipapi_cost', $selectedRates)) {
                             $data['rates']['totalShippingCost'] += $selectedRates['mshipapi_cost'];

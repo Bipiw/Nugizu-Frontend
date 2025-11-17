@@ -947,7 +947,8 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
 }
 
 .select-language {
-    background-color: var(--bg-gray);
+    border: $border !important;
+    // background-color: var(--bg-gray);
 }
 
 .form-search {

@@ -235,7 +235,8 @@
     flex-direction: column;
 
     .label {
-      color: $txt-gray;
+      color: $txt-body;
+      font-weight: 500;
       padding: 0;
       margin-bottom: 0;
       word-break: keep-all;
@@ -243,8 +244,9 @@
     }
 
     .value {
-      font-weight: 500;
-      color: $txt-body;
+      font-weight: 300;
+      color: $txt-gray;
+      font-size: 0.8rem;
       //font-size: 1rem;
     }
 
@@ -310,9 +312,9 @@
 
     li {
       padding: 0;
-      padding-bottom: 1.5rem;
-      flex: 0 0 45%;
-      max-width: 45%;
+      padding-bottom: 0.5rem;
+      flex: 0 0 calc(50% - 1rem);
+      max-width: calc(50% - 1rem);
     }
   }
 

@@ -346,12 +346,13 @@ class ProductCategoriesController extends ListingBaseController
         $frm->addHiddenField('', 'banner_min_height');
         //$frm->addFileUpload(Labels::getLabel('FRM_CATEGORY_BANNER', $this->siteLangId), 'cat_banner', array('accept' => 'image/*', 'data-frm' => 'frmCategoryBanner'));
         $frm->addHtml('', 'cat_banner', '');
-        if ($pluginId) {
-            $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span></div>');
-            $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword_banner', '', array(), array(), '');
-            $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
-            $fld->requirements()->setRequired();
-        }
+        // commented because AI does not allow 1:4 ratio images.
+        // if ($pluginId) {
+        //     $frm->addHtml('', 'OR', '<div class="or"><span>' . Labels::getLabel('LBL_OR', $this->siteLangId) . '</span></div>');
+        //     $fld = $frm->addTextarea(Labels::getLabel('FRM_PROMPT', $this->siteLangId), 'input_keyword_banner', '', array(), array(), '');
+        //     $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_ENTER_YOUR_PROMPT_TO_GENERATE_IMAGE', $this->siteLangId));
+        //     $fld->requirements()->setRequired();
+        // }
 
         return $frm;
     }

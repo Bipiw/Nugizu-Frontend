@@ -20,7 +20,7 @@ $otherButtons[] = [
     'isDisabled' => false,
 ];
 
-if (!empty($languages)) {
+if (!empty($languages) && 1 < count($languages)) {
     $otherButtons[] = [
         'attr' => [
             'href' => 'javascript:void(0)',

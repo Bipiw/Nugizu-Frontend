@@ -30,7 +30,7 @@
     }
 
     &-block {
-        border: solid 1px #fff;
+        // border: solid 1px #fff;
     }
 
     &-link {
@@ -41,6 +41,7 @@
         display: block;
         width: 100%;
         overflow: hidden;
+        position: relative;
 
         img {
             @include transition;
@@ -49,11 +50,32 @@
             object-fit: cover;
         }
 
+        iframe {
+            @include img-absolute;
+        }
+
         &:hover {
             img {
                 @include transition;
                 // opacity: 0.88;
             }
+
+            &::after {
+                opacity: 0.15;
+                @include transition;
+            }
+        }
+
+        &:after {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            content: "";
+            background-color: black;
+            opacity: 0;
+            @include transition;
+
         }
     }
 
