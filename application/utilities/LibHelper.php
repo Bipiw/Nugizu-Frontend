@@ -596,4 +596,10 @@ class LibHelper extends FatUtility
             return $keyword;
         }
     }
+
+    public static function trackEvent(string $eventName, int $langId,  $isApiCall = false, mixed $value = null, array $data = [])
+    {
+        $plugin = LibHelper::callPlugin('MetaPixelConversion', [$langId], $error, $langId);
+        return $plugin->sendEvent($eventName, $value, $isApiCall, $data);
+    }
 }

@@ -30,6 +30,7 @@ class CustomController extends MyAppController
         $this->set('siteLangId', $this->siteLangId);
         $this->set('termsAndConditionsLinkHref', $termsAndConditionsLinkHref);
         $this->set('privacyPolicyLinkHref', $privacyPolicyLinkHref);
+        LibHelper::trackEvent('contact-us', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render(true, true, 'custom/contact-us.php');
     }
 

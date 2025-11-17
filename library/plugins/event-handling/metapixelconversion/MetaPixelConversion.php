@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Meta Pixel Conversion (Server + App Event Integration)
  *
@@ -144,10 +145,12 @@ class MetaPixelConversion extends PluginBase
 
         $decoded = json_decode($response, true);
         if (isset($decoded['events_received']) && $decoded['events_received'] > 0) {
+            SystemLog::system(json_encode($decoded), self::KEY_NAME, SystemLog::TYPE_SUCCESS);
             return true;
         }
 
         if (isset($decoded['success']) && $decoded['success'] === true) {
+            SystemLog::system(json_encode($decoded), self::KEY_NAME, SystemLog::TYPE_SUCCESS);
             return true;
         }
 

@@ -35,6 +35,7 @@ class CmsController extends MyAppController
 
         $this->set('exculdeMainHeaderDiv', (0 < $cPage['cpage_hide_header_footer']));
         $this->set('exculdeMainFooterElement', (0 < $cPage['cpage_hide_header_footer']));
+        LibHelper::trackEvent('cms-page-view', $this->siteLangId, $isAppUser, $cPageId);
         if ($isAppUser) {
             $this->set('isAppUser', $isAppUser);
             $this->_template->render(false, false);

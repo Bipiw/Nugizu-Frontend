@@ -151,6 +151,8 @@ class ProductsController extends MyAppController
             $et->sendRequest();
         }
 
+        LibHelper::trackEvent('Products-listing-' . $method, $this->siteLangId, MOBILE_APP_API_CALL, null, $get);
+
         if (FatUtility::isAjaxCall() && $viewType != 'popupProduct' && $viewType != 'popup') {
             $this->set('products', $data['products']);
             $this->set('tRightRibbons', $tRightRibbons);
@@ -1265,6 +1267,9 @@ class ProductsController extends MyAppController
                 }
             }
             $et->sendRequest();
+        }
+        if (1 == $page) {
+            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL, $selprod_id);
         }
 
         if (false === MOBILE_APP_API_CALL) {

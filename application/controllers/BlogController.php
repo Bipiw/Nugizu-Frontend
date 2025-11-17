@@ -81,6 +81,7 @@ class BlogController extends MyAppController
         $this->set('featuredPostList', $featuredRecords);
         $this->set('popularPostList', $popularRecords);
         $this->_template->addJs('js/slick.min.js');
+        LibHelper::trackEvent('blogs-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -355,11 +356,12 @@ class BlogController extends MyAppController
         $srchCommentsFrm = $this->getCommentSearchForm($blogPostId);
         $this->set('srchCommentsFrm', $srchCommentsFrm);
 
+        LibHelper::trackEvent('blog-view', $this->siteLangId, MOBILE_APP_API_CALL, $blogPostId);
         if (false === MOBILE_APP_API_CALL) {
             $this->_template->addJs(array('js/masonry.pkgd.js'));
             $this->_template->addJs(array('js/slick.min.js'));
         }
-        $this->_template->render( true, (!CommonHelper::isAppUser()));
+        $this->_template->render(true, (!CommonHelper::isAppUser()));
     }
 
     public function setupPostComment()
