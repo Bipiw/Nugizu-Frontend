@@ -365,6 +365,8 @@ class CartController extends MyAppController
         }
 
         $this->addProductToCart($productsToAdd, $selprod_id, $slotIds, is_wishlist: $wishlist);
+        $eventdata = ['product_id' => $selprod_id, 'quantity' => $quantity, 'service_slots' => $slotIds, 'addons' => $productsToAdd, 'user_id' => $loggedUserId];
+        LibHelper::trackEvent('Add-to-cart', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         $db = FatApp::getDb();
         $wishlistId = FatApp::getPostedData('uwlist_id', FatUtility::VAR_INT, 0);
@@ -1150,6 +1152,7 @@ class CartController extends MyAppController
         $cartObj->clear(true);
         $cartObj->updateUserCart();
         $this->set('cartItems', $cartObj->getRemovedItems());
+        LibHelper::trackEvent('clear-cart', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => UserAuthentication::getLoggedUserId(true)]);
         $this->_template->render(false, false, 'json-success.php');
     }
 }
