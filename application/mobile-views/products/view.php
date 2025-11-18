@@ -337,10 +337,29 @@ if (1 == $page) {
     }
 
     if (!empty($productSpecifications)) {
+        $grouped = [];
+        foreach ($productSpecifications as $item) {
+            $group = $item['prodspec_group'];
+            if (!isset($grouped[$group])) {
+                $grouped[$group] = [
+                    'group' => $group,
+                    'data'  => []
+                ];
+            }
+            $grouped[$group]['data'][] = $item;
+        }
+        $grouped = array_values($grouped);
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_SPECIFICATIONS,
             'title' => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $siteLangId),
-            'content' => $productSpecifications
+            'content' => $grouped
+        ];
+    }
+    if (!empty($groupedCustomFields)) {
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_CUSTOM_FIELDS,
+            'title' => Labels::getLabel('LBL_CUSTOM_FIELDS', $siteLangId),
+            'content' => $groupedCustomFields
         ];
     }
 
