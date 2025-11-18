@@ -89,7 +89,8 @@
                                                         $i = 1;
                                                         if (!empty($selectedOptions)) {
                                                             foreach ($selectedOptions as $option) {
-                                                                $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                                $fullList = ($attr['attr_prefix'] != '') ? $attr['attr_prefix'] . ' ' . $attrOpt[$option] : $attrOpt[$option];
+                                                                $fullList = ($attr['attr_postfix'] != '') ? $fullList . ' ' . $attr['attr_postfix'] : $fullList;
                                                                 if ($i < count($selectedOptions)) {
                                                                     $fullList .= ', ';
                                                                 }
@@ -100,10 +101,12 @@
                                                         }
                                                     } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
                                                         $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
-                                                        $fullList .= $attr['attr_postfix'];
+                                                        $fullList = ($attr['attr_prefix'] != '') ? $attr['attr_prefix'] . ' ' . $fullList : $fullList;
+                                                        $fullList = ($attr['attr_postfix'] != '') ? $fullList . ' ' . $attr['attr_postfix'] : $fullList;
                                                     } else {
                                                         $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
-                                                        $fullList .= $attr['attr_postfix'];
+                                                        $fullList = ($attr['attr_prefix'] != '') ? $attr['attr_prefix'] . ' ' . $fullList : $fullList;
+                                                        $fullList = ($attr['attr_postfix'] != '') ? $fullList . ' ' . $attr['attr_postfix'] : $fullList;
                                                     }
                                                     echo $fullList;
                                                 }
