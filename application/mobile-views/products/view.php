@@ -47,7 +47,7 @@ if (1 == $page) {
         $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         $productImagesArr[$afile_id]['product_image_url'] = $mainImgUrl;
         if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
-            $productImagesArr[$afile_id]['youtube_url'] = "//www.youtube.com/embed/" . $image['afile_url'];
+            $productImagesArr[$afile_id]['youtube_url'] = "https://www.youtube.com/embed/" . $image['afile_url'];
         }
     }
 
