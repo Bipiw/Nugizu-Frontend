@@ -378,13 +378,6 @@ if (1 == $page) {
             'content' => $grouped
         ];
     }
-    if (!empty($groupedCustomFields)) {
-        $data['data'][] = [
-            'type' => Product::CONTENT_TYPE_CUSTOM_FIELDS,
-            'title' => Labels::getLabel('LBL_CUSTOM_FIELDS', $siteLangId),
-            'content' => $groupedCustomFields
-        ];
-    }
 
     if (!empty($volumeDiscountRows)) {
         $data['data'][] = [
