@@ -114,36 +114,54 @@
                                             </span>
                                         </li>
                                     <?php } ?>
-                                <?php
+                                    <?php
                                 }
                             }
                             /* Specifications */
                             if (!empty($productSpecifications)) {
-                                $groupName = '';
-                                $rCount = 0; ?>
-                                <?php foreach ($productSpecifications as $specification) {
-                                    if ($groupName != $specification['prodspec_group']) {
-                                ?>
+                                $normalGroups = [];
+                                $othersGroup = [];
 
-                                        <?php if (!empty($specification['prodspec_group'])) { ?>
-                                            <li class="list-specification-head">
-                                                <?php echo $specification['prodspec_group']; ?>
-                                            </li>
+                                foreach ($productSpecifications as $spec) {
+                                    if (trim($spec['prodspec_group']) == '') {
+                                        $othersGroup[] = $spec;
+                                    } else {
+                                        $normalGroups[] = $spec;
+                                    }
+                                }
+                                $sortedSpecs = array_merge($normalGroups, $othersGroup);
+
+                                $groupName = '';
+                                $rCount = 0;
+
+                                foreach ($sortedSpecs as $specification) {
+                                    if ($groupName != $specification['prodspec_group']) {
+                                        $printGroup = !empty($specification['prodspec_group'])
+                                            ? $specification['prodspec_group']
+                                            : Labels::getLabel('LBL_OTHERS', $siteLangId);
+                                    ?>
+                                        <li class="list-classified-head">
+                                            <?php echo $printGroup; ?>
+                                        </li>
                                     <?php
-                                        }
+
                                         $groupName = $specification['prodspec_group'];
                                     }
                                     ?>
-                                    <li class="list-specification-item">
-                                        <span class="label"><?php echo $specification['prodspec_name'] . ":"; ?></span>
-                                        <span
-                                            class="value"><?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
+
+                                    <li class="list-classified-item">
+                                        <span class="label">
+                                            <?php echo $specification['prodspec_name'] . ":"; ?>
+                                        </span>
+                                        <span class="value">
+                                            <?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
                                         </span>
                                     </li>
+
                                 <?php
                                     $rCount++;
-                                } ?>
-                            <?php }
+                                }
+                            }
                             if (!empty($attributes) || !empty($productSpecifications)) { ?>
                             </ul>
                         </div>

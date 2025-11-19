@@ -339,19 +339,39 @@ if (1 == $page) {
         }
     }
 
-    if (!empty($productSpecifications)) {
+    if (!empty($productSpecifications) || $groupedCustomFields) {
         $grouped = [];
-        foreach ($productSpecifications as $item) {
-            $group = $item['prodspec_group'];
-            if (!isset($grouped[$group])) {
-                $grouped[$group] = [
-                    'group' => $group,
-                    'data'  => []
+        if (!empty($productSpecifications)) {
+            $others = [];
+            foreach ($productSpecifications as $item) {
+                $group = trim($item['prodspec_group']);
+                $mapped = [
+                    'label' => $item['prodspec_name'],
+                    'value' => $item['prodspec_value']
+                ];
+
+                if ($group === '') {
+                    $others[] = $mapped;
+                    continue;
+                }
+
+                if (!isset($grouped[$group])) {
+                    $grouped[$group] = [
+                        'group' => $group,
+                        'data'  => []
+                    ];
+                }
+                $grouped[$group]['data'][] = $mapped;
+            }
+            if (!empty($others)) {
+                $grouped['Others'] = [
+                    'group' => 'Others',
+                    'data'  => $others
                 ];
             }
-            $grouped[$group]['data'][] = $item;
+            $grouped = array_values($grouped);
         }
-        $grouped = array_values($grouped);
+        $grouped = array_merge($groupedCustomFields, $grouped);
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_SPECIFICATIONS,
             'title' => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $siteLangId),
