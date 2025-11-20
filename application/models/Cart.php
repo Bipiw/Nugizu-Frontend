@@ -2712,10 +2712,6 @@ class Cart extends FatModel
         if (empty($slotId)) {
             unset($this->SYSTEM_ARR['shopping_cart']['availability_slots'][$selprod_id]);
             $key = $this->getSelProdIdKey($selprod_id);
-            $this->remove(md5($key));
-            $this->removeUsedRewardPoints();
-            $this->removeProductShippingMethod();
-            $this->removeCartDiscountCoupon();
             $this->updateUserCart();
             return true;
         }
