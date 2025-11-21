@@ -999,3 +999,19 @@ label_key = VALUES(label_key),
 label_lang_id = VALUES(label_lang_id), 
 label_caption = VALUES(label_caption), 
 label_type = VALUES(label_type);
+ALTER TABLE `tbl_addresses` ADD INDEX(`addr_type`, `addr_record_id`);
+ALTER TABLE `tbl_addresses` ADD INDEX(`addr_deleted`);
+ALTER TABLE `tbl_blog_post` ADD INDEX(`post_deleted`);
+ALTER TABLE `tbl_collections` ADD INDEX(`collection_active`, `collection_deleted`);
+ALTER TABLE `tbl_collections` ADD INDEX(`collection_type`);
+ALTER TABLE `tbl_content_pages` ADD INDEX(`cpage_deleted`);
+ALTER TABLE `tbl_extra_pages` ADD INDEX(`epage_active`);
+ALTER TABLE `tbl_navigations` ADD INDEX(`nav_active`, `nav_deleted`);
+ALTER TABLE `tbl_navigation_links` ADD INDEX(`nlink_type`);
+ALTER TABLE `tbl_notifications` ADD INDEX(`notification_record_type`, `notification_record_id`);
+ALTER TABLE `tbl_notifications` ADD INDEX(`notification_deleted`);
+ALTER TABLE `tbl_options` ADD INDEX(`option_type`, `option_deleted`);
+ALTER TABLE `tbl_orders_status` ADD INDEX(`orderstatus_type`);
+ALTER TABLE `tbl_order_product_charges` ADD INDEX(`opcharge_order_type`, `opcharge_type`);
+ALTER TABLE `tbl_products` ADD INDEX(`product_active`, `product_deleted`);
+ALTER TABLE `tbl_seller_products` ADD INDEX(`selprod_active`, `selprod_deleted`);
