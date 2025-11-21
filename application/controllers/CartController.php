@@ -200,7 +200,7 @@ class CartController extends MyAppController
                     $uploadedTime = AttachedFile::setTimeParam();
                     $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                     $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
-                    $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $this->siteLangId)).$uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $this->siteLangId) : '';
                     $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                     $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
@@ -262,6 +262,7 @@ class CartController extends MyAppController
                 $cartObj->validateCheckoutType();
                 $cartObj->setCartCheckoutType($fulfilmentType);
 
+
                 $this->set('cartSelectedBillingAddress', $billingAddressDetail);
                 $this->set('cartSelectedShippingAddress', $shippingddressDetail);
                 $this->set('isShippingSameAsBilling', $cartObj->getShippingAddressSameAsBilling());
@@ -277,9 +278,19 @@ class CartController extends MyAppController
                 $this->set('pickUpProductsCount', $pickUpProductsCount);
                 $this->set('instantProductsCount', $instantProductsCount);
                 $this->set('availableProductsArr', $availableProductsArr);
-            }
 
-            $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId);
+                $cart = new Cart();
+                if (0 < $fulfilmentType) {
+                    $cart->setFulfilmentType($fulfilmentType);
+                    $cart->setCartCheckoutType($fulfilmentType);
+                }
+                if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
+                    $cart->excludeTax();
+                }
+                $cartSummary = $cart->getCartFinancialSummary($this->siteLangId);
+            } else {
+                $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId);
+            }
             $this->set('cartSummary', $cartSummary);
 
             $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId);

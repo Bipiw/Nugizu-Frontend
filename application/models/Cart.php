@@ -1828,7 +1828,7 @@ class Cart extends FatModel
         if ($couponInfo) {
             $discountTotal = 0;
             $cartProducts = $this->getBasketProducts($this->cart_lang_id);
-
+            
             $prodObj = new Product();
 
             /* binded product_ids are not in array, are in string, so converting the same to array[ */
