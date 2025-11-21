@@ -499,9 +499,12 @@ class GuestUserController extends MyAppController
         if (!MOBILE_APP_API_CALL) {
             $frm->expireSecurityToken(FatApp::getPostedData());
         }
-        $eventData = $post;
-        unset($eventData['password1']);
-        unset($eventData['user_password']);
+        $eventData = [
+            'username' => $post['user_username'],
+            'user_phone_dcode' => $post['user_phone_dcode'] ?? '',
+            'user_phone' => $post['user_phone'] ?? '',
+            'credential_email' => $post['credential_email'] ?? '',
+        ];
         LibHelper::trackEvent('register', $this->siteLangId, MOBILE_APP_API_CALL, $userId, $eventData);
 
         $data = [];
