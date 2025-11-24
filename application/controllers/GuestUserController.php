@@ -500,10 +500,7 @@ class GuestUserController extends MyAppController
             $frm->expireSecurityToken(FatApp::getPostedData());
         }
         $eventData = [
-            'username' => $post['user_username'],
-            'user_phone_dcode' => $post['user_phone_dcode'] ?? '',
-            'user_phone' => $post['user_phone'] ?? '',
-            'credential_email' => $post['credential_email'] ?? '',
+            'userId' => $userId
         ];
         LibHelper::trackEvent('register', $this->siteLangId, MOBILE_APP_API_CALL, $userId, $eventData);
 
