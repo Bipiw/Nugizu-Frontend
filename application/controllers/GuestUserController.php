@@ -499,10 +499,7 @@ class GuestUserController extends MyAppController
         if (!MOBILE_APP_API_CALL) {
             $frm->expireSecurityToken(FatApp::getPostedData());
         }
-        $eventData = [
-            'userId' => $userId
-        ];
-        LibHelper::trackEvent('register', $this->siteLangId, MOBILE_APP_API_CALL, $userId, $eventData);
+        LibHelper::trackEvent('register', $this->siteLangId, MOBILE_APP_API_CALL, $userId);
 
         $data = [];
         $emailVerification = FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1);
