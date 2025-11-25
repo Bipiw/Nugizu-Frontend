@@ -61,7 +61,7 @@ class MetaPixelConversion extends PluginBase
         if (!$this->init()) {
             return false;
         }
-
+        $value = is_numeric($value) ? floatval($value) : 0.0;
         $eventId  = uniqid('meta_', true);
         $currency = Currency::getDefaultCurrencyCode();
 
