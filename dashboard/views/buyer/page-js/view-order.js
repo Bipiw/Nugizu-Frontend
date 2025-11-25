@@ -14,7 +14,7 @@ $(document).ready(function () {
 
     fetchTrackingDetail = function (trackingId, opInvoiceId) {
         fcom.displayProcessing();
-        fcom.ajax(fcom.makeUrl('ShippingServices', 'fetchTrackingDetail', [trackingId, opInvoiceId]), '', function (res) {
+        fcom.ajax(fcom.makeUrl('Buyer', 'fetchTrackingDetail', [trackingId, opInvoiceId]), '', function (res) {
             $.ykmsg.close();
             $.ykmodal(res);
         });

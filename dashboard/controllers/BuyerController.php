@@ -2,12 +2,14 @@
 class BuyerController extends BuyerBaseController
 {
     use TrackOrder;
+    use ShippingServices;
     private const DIGITAL_FILES_ZIP = 1;
     private const DIGITAL_LINKS_FILE = 2;
 
     public function __construct($action)
     {
         parent::__construct($action);
+        $this->langId = $this->siteLangId;
     }
 
     public function index()

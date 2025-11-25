@@ -47,7 +47,8 @@ if (1 == $page) {
         $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         $productImagesArr[$afile_id]['product_image_url'] = $mainImgUrl;
         if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
-            $productImagesArr[$afile_id]['youtube_url'] = "https://www.youtube.com/watch?v=" . $image['afile_url'];
+            $productImagesArr[$afile_id]['youtube_url'] = "https://www.youtube.com/watch?v=
+            " . $image['afile_url'];
         }
     }
 
@@ -106,6 +107,10 @@ if (1 == $page) {
 
     $product['product_cart_btn'] = 0;
     $product['product_enquiry_btn'] = 0;
+    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+        $product['shop_ship_by_me'] = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? 1 : 0);
+    }
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
 
