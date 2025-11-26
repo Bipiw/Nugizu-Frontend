@@ -335,6 +335,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 $(rowElement + " .addRowBtn" + day + '-js').removeClass('d-none');
                 $(rowElement + " .removeRowBtn" + day + '-js').removeClass('d-none');
             } else {
+                $(rowElement + " .removeRowBtn" + day + '-js').removeClass('d-none');
                 $(rowElement + " .addRowBtn" + day + '-js').addClass('d-none');
             }
         }
