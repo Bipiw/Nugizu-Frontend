@@ -80,25 +80,6 @@ if (false === $exculdeMainFooterElement) { ?>
                         </div>
                     </div>
                     <div class="footer-layout-col">
-                        <ul>
-                            <?php
-                            $dialCode = FatApp::getConfig('CONF_SITE_PHONE_DCODE', FatUtility::VAR_STRING, '');
-                            $site_conatct = FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, '');
-                            if ($site_conatct) { ?>
-                                <li class="contact-info-item">
-                                    <span
-                                        class="default-ltr"><?php echo (CommonHelper::demoUrl() == true) ? '+1 469 844 3346' : ValidateElement::formatDialCode($dialCode) . $site_conatct; ?></span>
-                                </li>
-                            <?php } ?>
-                            <?php $email_id = (CommonHelper::demoUrl() == true) ? 'sales@fatbit.com' : FatApp::getConfig('CONF_CONTACT_EMAIL', FatUtility::VAR_STRING, '');
-                            if ($email_id) { ?>
-                                <li class="contact-info-item">
-                                    <a class="contact-info-link" href="mailto:<?php echo $email_id; ?>">
-                                        <?php echo $email_id; ?>
-                                    </a>
-                                </li>
-                            <?php } ?>
-                        </ul>
                         <?php $this->includeTemplate('_partial/footerSocialMedia.php'); ?>
                     </div>
                 </div>
@@ -389,7 +370,7 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
         <?php echo Labels::getLabel('LBL_TOP', $siteLangId); ?>
     </span>
 </button>
-<?php include(CONF_THEME_PATH . '_partial/footer-part/fonts.php');?>
+<?php include(CONF_THEME_PATH . '_partial/footer-part/fonts.php'); ?>
 </body>
 
 </html>

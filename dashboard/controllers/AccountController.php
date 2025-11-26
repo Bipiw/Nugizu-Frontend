@@ -1694,6 +1694,15 @@ class AccountController extends LoggedUserController
             }
         }
 
+        $eventdata = ['userId' => $this->userId, 'wishlistId' => $wish_list_id, 'selprod_id' => $selprod_id];
+
+        if ($action == 'A') {
+            LibHelper::trackEvent('Added-to-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
+        if ($action == 'R') {
+            LibHelper::trackEvent('Removed-from-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
+
         $this->updateFavConfTime();
 
         $this->set('productIsInAnyList', $productIsInAnyList);
@@ -2384,9 +2393,13 @@ class AccountController extends LoggedUserController
 
         $this->set('msg', Labels::getLabel('MSG_Product_has_been_marked_as_favourite_successfully', $this->siteLangId));
 
+        $eventdata = ['userId' => $this->userId, 'selprod_id' => $selprodId];
+        LibHelper::trackEvent('Added-to-favourite', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
         }
+
 
         $this->_template->render(false, false, 'json-success.php');
     }
@@ -2411,6 +2424,8 @@ class AccountController extends LoggedUserController
         }
 
         $this->set('msg', Labels::getLabel('MSG_PRODUCT_HAS_BEEN_REMOVED_FROM_FAVOURITE_LIST', $this->siteLangId));
+        $eventdata = ['userId' => $this->userId, 'selprod_id' => $selprodId];
+        LibHelper::trackEvent('removed-from-favourite', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
@@ -2695,7 +2710,7 @@ class AccountController extends LoggedUserController
         ksort($records);
         $message = current($records);
         $messageDetail = [];
-        if($message['thread_type'] == Thread::THREAD_TYPE_PRODUCT) {
+        if ($message['thread_type'] == Thread::THREAD_TYPE_PRODUCT) {
             $uploadedTime = AttachedFile::setTimeParam($message['product_updated_on']);
             $productName = isset($message['product_name']) && !empty($message['product_name']) ? $message['product_name'] : $message['product_identifier'];
             $productName = html_entity_decode($productName, ENT_QUOTES, 'utf-8');

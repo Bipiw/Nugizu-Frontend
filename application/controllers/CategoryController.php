@@ -10,6 +10,7 @@ class CategoryController extends MyAppController
     public function index()
     {
         $headerCategories = ProductCategory::getArray($this->siteLangId, 0, false, true, false, CONF_USE_FAT_CACHE);
+        LibHelper::trackEvent('Category-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->addJs('js/imagesloaded.pkgd.min.js');
         $this->set('categoriesArr', $headerCategories);
         $this->_template->render();
@@ -155,7 +156,7 @@ class CategoryController extends MyAppController
         }
         //print_r($prodCatAttributes);
         //print_r($prodCustomFldsData);
-        
+
 
         $selProdIdsArr = array_column($products, 'selprod_id');
         $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
@@ -185,6 +186,10 @@ class CategoryController extends MyAppController
             'viewType' => $viewType,
             'pageSizeArr' => FilterHelper::getPageSizeArr($this->siteLangId)
         );
+        if (1 == $page) {
+            $eventdata = array_merge($get, ['cat_id' => $categoryId]);
+            LibHelper::trackEvent('Category-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
 
         if (FatUtility::isAjaxCall() && $viewType != 'popupProduct' && $viewType != 'popup') {
             $this->set('products', $products);

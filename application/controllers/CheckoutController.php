@@ -1671,7 +1671,6 @@ class CheckoutController extends MyAppController
             }
             $orderData['order_rounding_off'] = $totalRoundingOff;
             $orderData['order_fulfillment_type'] = $fulfillmentType;
-
         }
         $orderData['order_affiliate_user_id'] = $order_affiliate_user_id;
         $orderData['order_affiliate_total_commission'] = $order_affiliate_total_commission;
@@ -1736,6 +1735,8 @@ class CheckoutController extends MyAppController
         $this->set('orderId', $order_id);
         $this->set('opComments', $opComments);
         $this->set('orderType', $orderData['order_type']);
+
+        LibHelper::trackEvent('proceed-to-checkout', $this->siteLangId, MOBILE_APP_API_CALL, $cartSummary['orderNetAmount'], ['user_id' => $userId, 'order_id' => $order_id]);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->set('products', $cartProducts);

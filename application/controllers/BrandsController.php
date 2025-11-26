@@ -89,6 +89,7 @@ class BrandsController extends MyAppController
         }
         $this->set('layoutDirection', Language::getLayoutDirection($this->siteLangId));
         $this->set('allBrands', $brandsArr);
+        LibHelper::trackEvent('Brands-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -229,6 +230,10 @@ class BrandsController extends MyAppController
             'showBreadcrumb' => true,
             'pageSizeArr' => FilterHelper::getPageSizeArr($this->siteLangId)
         );
+        if ($page = 1) {
+            $eventdata = array_merge($get, ['brand_id' => $brandId]);
+            LibHelper::trackEvent('brand-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
 
         if (FatUtility::isAjaxCall() && $viewType != 'popup') {
             $this->set('products', $products);

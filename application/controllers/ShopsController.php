@@ -13,6 +13,7 @@ class ShopsController extends MyAppController
         $this->set('searchForm', $searchForm);
         $this->_template->addJs('js/slick.min.js');
         $this->set('geoLocation', FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')));
+        LibHelper::trackEvent('shops-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -24,6 +25,7 @@ class ShopsController extends MyAppController
         $this->set('searchForm', $searchForm);
         $this->_template->addJs('js/slick.min.js');
         $this->set('geoLocation', FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')));
+        LibHelper::trackEvent('featured-shops-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -89,7 +91,7 @@ class ShopsController extends MyAppController
         if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
             $srch->addOrder('shop_listing_priority', 'DESC');
         }
-        $srch->addOrder('shop_created_on');        
+        $srch->addOrder('shop_created_on');
         $shopRs = $srch->getResultSet();
         $allShops = $db->fetchAll($shopRs, 'shop_id');
         $totalProdCountToDisplay = 4;
@@ -228,6 +230,8 @@ class ShopsController extends MyAppController
 
         $selProdIdsArr = array_column($data['products'], 'selprod_id');
         $data['tRightRibbons'] = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
+        $eventData = array_merge($get, ['shop_id' => $shop_id]);
+        LibHelper::trackEvent('shops-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventData);
 
         if (false === MOBILE_APP_API_CALL) {
             $frm = $this->getProductSearchForm();

@@ -67,6 +67,10 @@ class HomeController extends MyAppController
         }
 
         $this->set('collections', $collections);
+        $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
+        if ($page == 1) {
+            LibHelper::trackEvent('Homepage', $this->siteLangId, MOBILE_APP_API_CALL);
+        }
 
         if (true === MOBILE_APP_API_CALL) {
             $slides = $this->getSlides();
@@ -796,7 +800,7 @@ class HomeController extends MyAppController
                 $srch->doNotLimitRecords();
             }
             $srch->addOrder('collection_display_order', 'ASC');
-            $srch->addMultipleFields(array('collection_id', 'IFNULL(collection_name,collection_identifier) as collection_name', 'IFNULL( collection_description, "" ) as collection_description', 'IFNULL(collection_link_caption, "") as collection_link_caption', 'collection_link_url', 'collection_layout_type', 'collection_type', 'collection_criteria', 'collection_child_records', 'collection_primary_records', 'collection_display_media_only', 'collection_for_app', 'collection_for_web', 'collection_full_width', 'collection_display_order', 'collection_updated_on', 'collection_background_color', 'collection_heading_color','collection_show_heading'));
+            $srch->addMultipleFields(array('collection_id', 'IFNULL(collection_name,collection_identifier) as collection_name', 'IFNULL( collection_description, "" ) as collection_description', 'IFNULL(collection_link_caption, "") as collection_link_caption', 'collection_link_url', 'collection_layout_type', 'collection_type', 'collection_criteria', 'collection_child_records', 'collection_primary_records', 'collection_display_media_only', 'collection_for_app', 'collection_for_web', 'collection_full_width', 'collection_display_order', 'collection_updated_on', 'collection_background_color', 'collection_heading_color', 'collection_show_heading'));
 
             $applicableForCol = (true === MOBILE_APP_API_CALL) ? 'collection_for_app' : 'collection_for_web';
             $srch->addCondition($applicableForCol, '=', applicationConstants::YES);

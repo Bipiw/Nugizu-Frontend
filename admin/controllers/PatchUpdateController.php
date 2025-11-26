@@ -1,6 +1,16 @@
 <?php
 class PatchUpdateController extends ListingBaseController
 {
+
+    private const FILE_PATHS = [
+        AttachedFile::FILETYPE_PRODCAT_IMAGE_PATH,
+        AttachedFile::FILETYPE_PRODUCT_IMAGE_PATH,
+        AttachedFile::FILETYPE_BLOG_POST_IMAGE_PATH,
+        AttachedFile::FILETYPE_BULK_IMAGES_PATH,
+        AttachedFile::FILETYPE_BADGE_IMAGE_PATH,
+        AttachedFile::FILETYPE_BADGE_REQUEST_IMAGE_PATH
+    ];
+
     public function __construct($action)
     {
         parent::__construct($action);
@@ -834,7 +844,7 @@ class PatchUpdateController extends ListingBaseController
         }
 
         $sSrch = new SearchBase(Orders::DB_TBL, 'o');
-        $sSrch->joinTable(OrderSubscription::DB_TBL, 'INNER JOIN', 'o.order_id = ost.ossubs_order_id and ost.ossubs_type = ' . SellerPackages::ADDON_TYPE,'ost');
+        $sSrch->joinTable(OrderSubscription::DB_TBL, 'INNER JOIN', 'o.order_id = ost.ossubs_order_id and ost.ossubs_type = ' . SellerPackages::ADDON_TYPE, 'ost');
         $sSrch->addMultipleFields(['max(o.order_id) as currentOrderId']);
         $sSrch->addCondition('o.order_type', '=', 'mysql_func_' . Orders::ORDER_SUBSCRIPTION, 'AND', true);
         $sSrch->addCondition('o.order_payment_status', '=',  'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
@@ -914,5 +924,75 @@ class PatchUpdateController extends ListingBaseController
         AND mtl.metalang_lang_id = spl.selprodlang_lang_id;";
         FatApp::getDb()->query($qry);
         echo "done";
+    }
+
+    public function removeUnusedMedia()
+    {
+        $baseDirectory = CONF_UPLOADS_PATH;
+        $includedDirs = array_merge(array_map('strval', range(2017, date('Y'))), ['badge-images', 'blog-post', 'product']);
+        $allFiles = $this->scanDirectoryIncluding($baseDirectory, $includedDirs);
+        foreach ($allFiles as $file) {
+            $data = $this->getFileObject($file);
+            if (empty($data)) {
+                $filePath = CONF_UPLOADS_PATH . $file;
+                if (unlink($filePath)) {
+                    echo "Deleted: $filePath </br>";
+                } else {
+                    echo "Failed to delete: $filePath</br>";
+                }
+            } else {
+                echo "Exists in DB: $file</br>";
+            }
+        }
+    }
+
+    private function getFileObject(string $file): array
+    {
+        $file = str_replace("\\", "/", $file);
+        $file = $this->getRelativePath($file);
+        $file = "'" . $file . "'";
+        $srch = AttachedFile::getSearchObject();
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addMultipleFields(['ta.afile_physical_path', 'ta.afile_id']);
+        $srch->addCondition('ta.afile_physical_path', 'LIKE', 'mysql_func_' . $file, 'AND', true);
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    private function scanDirectoryIncluding($dir, $includedDirs): array
+    {
+        $files = [];
+        $items = scandir($dir);
+        foreach ($items as $item) {
+            if ($item == '.' || $item == '..') continue;
+            $uploadpath = rtrim($dir, '/\\');
+            $path = $uploadpath . DIRECTORY_SEPARATOR . $item;
+            if (is_dir($path) && realpath($dir) == realpath(CONF_UPLOADS_PATH)) {
+                if (!in_array($item, $includedDirs)) {
+                    continue;
+                }
+            }
+            if (!is_dir($path) && realpath($dir) == realpath(CONF_UPLOADS_PATH)) {
+                continue;
+            }
+            if (is_dir($path)) {
+                $files = array_merge($files, $this->scanDirectoryIncluding($path, $includedDirs));
+            } else {
+                $relativePath = str_replace(realpath(CONF_UPLOADS_PATH) . DIRECTORY_SEPARATOR, '', realpath($path));
+                $files[] = $relativePath;
+            }
+        }
+
+        return $files;
+    }
+
+    private function getRelativePath(string $file): string
+    {
+        foreach (self::FILE_PATHS as $path) {
+            if (str_starts_with($file, $path)) {
+                return str_replace($path, '', $file);
+            }
+        }
+        return $file;
     }
 }

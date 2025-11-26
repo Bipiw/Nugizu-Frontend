@@ -31,4 +31,5 @@ require_once(CONF_THEME_PATH . 'cart/price-detail.php');
 
 if (empty($productItems)) {
     $status = applicationConstants::OFF;
+    $msg = Labels::getlabel('LBL_YOUR_CART_IS_EMPTY', $siteLangId);
 }

@@ -2841,7 +2841,6 @@ class Cart extends FatModel
         } else {
             return isset($this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots']) ? $this->SYSTEM_ARR['shopping_cart']['preferred_delivery_slots'] : array();
         }
-        
     }
 
     public function removePreferredDeliverySlots()

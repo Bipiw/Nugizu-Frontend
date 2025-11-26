@@ -365,3 +365,43 @@ label_caption = VALUES(label_caption),
 label_type = VALUES(label_type);
 
 ALTER TABLE `tbl_products` ADD `product_show_contact` TINYINT(4) NOT NULL AFTER `product_featured`;    
+
+INSERT INTO `tbl_plugins`(
+    `plugin_identifier`,
+    `plugin_type`,
+    `plugin_code`,
+    `plugin_active`,
+    `plugin_display_order`
+)
+VALUES(
+    'Meta Pixel Conversion',
+    '19',
+    'MetaPixelConversion',
+    '0',
+    '1'
+);
+
+INSERT INTO `tbl_language_labels`(
+    `label_key`,
+    `label_lang_id`,
+    `label_caption`,
+    `label_type`
+)
+VALUES
+(
+    'APP_MESSAGES_SUGGESTIONS',
+    '1',
+    'Messages and Suggestions',
+    '2'
+),
+(
+    'APP_PICKUP_DATE_AND_TIME',
+    '1',
+    'Pickup Date & Time',
+    '2'
+)
+ON DUPLICATE KEY UPDATE 
+    label_key = VALUES(label_key), 
+    label_lang_id = VALUES(label_lang_id), 
+    label_caption = VALUES(label_caption), 
+    label_type = VALUES(label_type);

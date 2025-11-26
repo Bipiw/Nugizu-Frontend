@@ -196,6 +196,10 @@ class CartController extends MyAppController
                     if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
                         $product['service_slots_count'] = count($product['service_slots']);
                         $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+                            $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+                            $product['shop_ship_by_me'] = 0 < $shipByAdminOnly ? 0 : $product['shop_ship_by_me'];
+                        }
                     }
                     $uploadedTime = AttachedFile::setTimeParam();
                     $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
@@ -377,6 +381,8 @@ class CartController extends MyAppController
         }
 
         $this->addProductToCart($productsToAdd, $selprod_id, $slotIds, is_wishlist: $wishlist);
+        $eventdata = ['product_id' => $selprod_id, 'quantity' => $quantity, 'service_slots' => $slotIds, 'addons' => $productsToAdd, 'user_id' => $loggedUserId];
+        LibHelper::trackEvent('Add-to-cart', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         $db = FatApp::getDb();
         $wishlistId = FatApp::getPostedData('uwlist_id', FatUtility::VAR_INT, 0);
@@ -1162,6 +1168,7 @@ class CartController extends MyAppController
         $cartObj->clear(true);
         $cartObj->updateUserCart();
         $this->set('cartItems', $cartObj->getRemovedItems());
+        LibHelper::trackEvent('clear-cart', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => UserAuthentication::getLoggedUserId(true)]);
         $this->_template->render(false, false, 'json-success.php');
     }
 }

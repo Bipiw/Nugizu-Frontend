@@ -46,6 +46,10 @@ if (1 == $page) {
         $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         $productImagesArr[$afile_id]['product_image_url'] = $mainImgUrl;
+        if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+            $productImagesArr[$afile_id]['youtube_url'] = "https://www.youtube.com/watch?v=
+            " . $image['afile_url'];
+        }
     }
 
     $selectedOptionsArr = $product['selectedOptionValues'];
@@ -103,11 +107,15 @@ if (1 == $page) {
 
     $product['product_cart_btn'] = 0;
     $product['product_enquiry_btn'] = 0;
+    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+        $product['shop_ship_by_me'] = 0 < $shipByAdminOnly ? 0 : $product['shop_ship_by_me'];
+    }
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
 
     if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
-        $transformed = array_values(array_reduce($product['service_slots'] , function ($carry, $slot) {
+        $transformed = array_values(array_reduce($product['service_slots'], function ($carry, $slot) {
             $date = $slot['date'];
             if (!isset($carry[$date])) {
                 $carry[$date] = ['key' => $date, 'value' => []];
@@ -336,11 +344,43 @@ if (1 == $page) {
         }
     }
 
-    if (!empty($productSpecifications)) {
+    if (!empty($productSpecifications) || $groupedCustomFields) {
+        $grouped = [];
+        if (!empty($productSpecifications)) {
+            $others = [];
+            foreach ($productSpecifications as $item) {
+                $group = trim($item['prodspec_group']);
+                $mapped = [
+                    'label' => $item['prodspec_name'],
+                    'value' => $item['prodspec_value']
+                ];
+
+                if ($group === '') {
+                    $others[] = $mapped;
+                    continue;
+                }
+
+                if (!isset($grouped[$group])) {
+                    $grouped[$group] = [
+                        'group' => $group,
+                        'data'  => []
+                    ];
+                }
+                $grouped[$group]['data'][] = $mapped;
+            }
+            if (!empty($others)) {
+                $grouped['Others'] = [
+                    'group' => 'Others',
+                    'data'  => $others
+                ];
+            }
+            $grouped = array_values($grouped);
+        }
+        $grouped = array_merge($groupedCustomFields, $grouped);
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_SPECIFICATIONS,
             'title' => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $siteLangId),
-            'content' => $productSpecifications
+            'content' => $grouped
         ];
     }
 

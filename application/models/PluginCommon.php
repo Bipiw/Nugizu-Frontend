@@ -36,6 +36,7 @@ class PluginCommon extends MyAppModel
     public const TYPE_DATA_MIGRATION = 16;
     public const TYPE_IMAGE_GENERATION = 17;
     public const TYPE_CONTENT_GENERATION = 18;
+    public const TYPE_EVENT_HANDLING = 19;
 
     /* Define here :  if system can activate only one plugin from any group.*/
     public const EITHER_GROUP_TYPE = [
@@ -95,6 +96,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_IMAGE_GENERATION => Labels::getLabel('LBL_GENERATE_IMAGE', $langId),
             self::TYPE_CONTENT_GENERATION => Labels::getLabel('LBL_GENERATE_META_DATA', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('LBL_DATA_MIGRATION', $langId),
+            self::TYPE_EVENT_HANDLING => Labels::getLabel('LBL_META_EVENT_HANDLING', $langId),
         ];
     }
 
@@ -123,6 +125,7 @@ class PluginCommon extends MyAppModel
             self::TYPE_CONTENT_GENERATION => "artificial-intelligence",
             self::TYPE_DATA_MIGRATION => "data-migration",
             self::TYPE_PAYOUTS => "payouts",
+            self::TYPE_EVENT_HANDLING => "event-handling",
         ];
 
         if (array_key_exists($pluginType, $pluginDir)) {
@@ -283,7 +286,10 @@ class PluginCommon extends MyAppModel
                 return 'plugin-image-generation';
                 break;
             case self::TYPE_CONTENT_GENERATION:
-                return 'plugin-meta-generation';;
+                return 'plugin-meta-generation';
+                break;
+            case self::TYPE_EVENT_HANDLING:
+                return 'plugin-event-handling';
                 break;
             default:
                 return 'plugin-default';
@@ -314,7 +320,8 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPMENT_TRACKING => "shipment-tracking",
             self::TYPE_IMAGE_GENERATION => "generate-image",
             self::TYPE_CONTENT_GENERATION => "generate-meta-data",
-            self::TYPE_DATA_MIGRATION => "data-migration"
+            self::TYPE_DATA_MIGRATION => "data-migration",
+            self::TYPE_EVENT_HANDLING => "event-handling"
         ];
     }
 
@@ -341,7 +348,8 @@ class PluginCommon extends MyAppModel
             self::TYPE_SHIPMENT_TRACKING => Labels::getLabel('MSG_SETUP_AUTOMATIC_SHIPMENT_TRACKING', $langId),
             self::TYPE_IMAGE_GENERATION => Labels::getLabel('MSG_GENERATE_IMAGE_USING_AI', $langId),
             self::TYPE_CONTENT_GENERATION => Labels::getLabel('MSG_GENERATE_META_TAGS_USING_AI', $langId),
-            self::TYPE_DATA_MIGRATION => Labels::getLabel('MSG_MIGRATE_DATA_FROM_THIRD-PARTIES', $langId)
+            self::TYPE_DATA_MIGRATION => Labels::getLabel('MSG_MIGRATE_DATA_FROM_THIRD-PARTIES', $langId),
+            self::TYPE_EVENT_HANDLING => Labels::getLabel('MSG_USED_FOR_META_PIXEL_CONVERSION', $langId)
         ];
 
         CacheHelper::create('pluginLabels' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);

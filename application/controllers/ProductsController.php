@@ -151,6 +151,8 @@ class ProductsController extends MyAppController
             $et->sendRequest();
         }
 
+        LibHelper::trackEvent('Products-listing-' . $method, $this->siteLangId, MOBILE_APP_API_CALL, null, $get);
+
         if (FatUtility::isAjaxCall() && $viewType != 'popupProduct' && $viewType != 'popup') {
             $this->set('products', $data['products']);
             $this->set('tRightRibbons', $tRightRibbons);
@@ -1099,6 +1101,9 @@ class ProductsController extends MyAppController
                 $afile_id = !empty($productGroupImages) ? array_keys($productGroupImages)[0] : 0;
                 $this->set('socialShareContent', $this->getOgTags($product, $afile_id));
             }
+            if (true === MOBILE_APP_API_CALL) {
+                $this->set('groupedCustomFields', $this->groupProductCustomfield($prodCatAttributes, $prodCustomFldsData, $this->siteLangId));
+            }
         }
 
         if (1 < $page && true === MOBILE_APP_API_CALL) {
@@ -1265,6 +1270,9 @@ class ProductsController extends MyAppController
                 }
             }
             $et->sendRequest();
+        }
+        if (1 == $page) {
+            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL,null, ['product_id'=>$selprod_id]);
         }
 
         if (false === MOBILE_APP_API_CALL) {
@@ -2884,5 +2892,63 @@ class ProductsController extends MyAppController
         $this->set('controller', FatApp::getPostedData('controller', FatUtility::VAR_STRING, ''));
         $this->set('shopIdForDelSlots', 0 < $shipByAdminOnly ? 0 : (0 < $shopdetails['shop_ship_by_me'] ? $shopdetails['shop_id'] : 0));
         $this->_template->render(false, false, '_partial/service-product-slots-modal.php');
+    }
+
+    private function groupProductCustomfield(array $attributes, array $productCustomFields, int $siteLangId)
+    {
+        if (empty($attributes) || empty($productCustomFields)) {
+            return [];
+        }
+        $result = [];
+        foreach ($attributes as $groupId => $attributeGroup) {
+            if (empty($attributeGroup['attributes'])) {
+                continue;
+            }
+            $groupName = $attributeGroup['attr_group_name'] ?? '';
+            $groupData = [];
+            foreach ($attributeGroup['attributes'] as $attr) {
+                $field = $attr['attr_fld_name'];
+                $attrType = (int) $attr['attr_type'];
+                if (!isset($productCustomFields[$groupId][$field]) || $productCustomFields[$groupId][$field] === '') {
+                    continue;
+                }
+                $rawValue = $productCustomFields[$groupId][$field];
+                $value = '';
+                if (
+                    $attrType === AttrGroupAttribute::ATTRTYPE_SELECT_BOX ||
+                    $attrType === AttrGroupAttribute::ATTRTYPE_CHECKBOXES
+                ) {
+                    $options = array_map('trim', explode("\n", $attr['attr_options']));
+                    $selectedIndexes = explode(',', $rawValue);
+                    $formatted = [];
+                    foreach ($selectedIndexes as $index) {
+                        if (isset($options[$index])) {
+                            $formatted[] = $options[$index] . $attr['attr_postfix'];
+                        }
+                    }
+                    $value = implode(', ', $formatted);
+                    if ($value === '') {
+                        $value = Labels::getLabel('LBL_N/A', $siteLangId);
+                    }
+                } else if ($attrType === AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                    $value = intval($rawValue) . $attr['attr_postfix'];
+                } else {
+                    $value = $rawValue . $attr['attr_postfix'];
+                }
+
+                $groupData[] = [
+                    'label' => $attr['attr_name'] ?: $attr['attr_identifier'],
+                    'value' => $value
+                ];
+            }
+            if (!empty($groupData)) {
+                $result[] = [
+                    'group' => $groupName,
+                    'data'  => $groupData
+                ];
+            }
+        }
+
+        return $result;
     }
 }

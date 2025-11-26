@@ -352,15 +352,13 @@ if (null !== $fld) {
                             </div>
                         </div>
                     </div>
-                    <?php if (null != $selProdHidePricefld) { ?>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <div class="setting-block">
-                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_hide_price'); ?>
-                                </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_hide_price'); ?>
                             </div>
                         </div>
-                    <?php } ?>
+                    </div>
                 </div>
             <?php } ?>
             <div class="row">

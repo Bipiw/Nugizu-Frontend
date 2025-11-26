@@ -462,3 +462,5 @@
     - Bug-097619 - The AI Image generation option should not be available for the category media.
     - Bug-097628 - All user are appearing with delivery tag.
     - Bug-097565 - Advance media is not working properly in case of language specific.
+    - Bug-097700 - Custom fields and specification data got merged into each other.
+    - Bug-097785 - it shows invalid dashboard on track button.

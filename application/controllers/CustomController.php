@@ -30,6 +30,7 @@ class CustomController extends MyAppController
         $this->set('siteLangId', $this->siteLangId);
         $this->set('termsAndConditionsLinkHref', $termsAndConditionsLinkHref);
         $this->set('privacyPolicyLinkHref', $privacyPolicyLinkHref);
+        LibHelper::trackEvent('contact-us', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render(true, true, 'custom/contact-us.php');
     }
 
@@ -437,6 +438,7 @@ class CustomController extends MyAppController
             }
             $cartObj->updateUserCart(); */
         }
+        LibHelper::trackEvent('payment-failed', $this->siteLangId, MOBILE_APP_API_CALL, null, ['order_id' => $cartOrderId]);
         if (CommonHelper::isAppUser()) {
             $this->set('exculdeMainHeaderDiv', true);
             $this->_template->render(false, false);
@@ -564,7 +566,7 @@ class CustomController extends MyAppController
                 $srch->doNotLimitRecords();
 
                 $srch->addMultipleFields(
-                    array('ops.*', 'op_product_type', 'op_invoice_number', 'addr.*', 'ts.*', 'tc.*', 'COALESCE(state_name, state_identifier) as state_name', 'COALESCE(country_name, country_code) as country_name','ops_booked_slots')
+                    array('ops.*', 'op_product_type', 'op_invoice_number', 'addr.*', 'ts.*', 'tc.*', 'COALESCE(state_name, state_identifier) as state_name', 'COALESCE(country_name, country_code) as country_name', 'ops_booked_slots')
                 );
                 $srch->addGroupBy('opshipping_pickup_addr_id');
                 $this->set('orderFulFillmentTypeArr', FatApp::getDb()->fetchAll($srch->getResultSet()));
@@ -611,7 +613,7 @@ class CustomController extends MyAppController
                 $orderInfo['shippingAddress'] = (!empty($address[Orders::SHIPPING_ADDRESS_TYPE]) ? $address[Orders::SHIPPING_ADDRESS_TYPE] : []);
             }
         }
-        $orderInfo['orderProducts'] = $orderObj->getChildOrders(['order_id' => $orderInfo['order_id']], $orderInfo['order_type'], $orderInfo['order_language_id'], true);        
+        $orderInfo['orderProducts'] = $orderObj->getChildOrders(['order_id' => $orderInfo['order_id']], $orderInfo['order_type'], $orderInfo['order_language_id'], true);
         if (UserAuthentication::isGuestUserLogged()) {
             // unset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]);
         }
@@ -626,6 +628,7 @@ class CustomController extends MyAppController
         $this->set('orderInfo', $orderInfo);
         $this->set('showOrderDetails', $showOrderDetails);
 
+        LibHelper::trackEvent('payment-success', $this->siteLangId, MOBILE_APP_API_CALL, null, ['order_id' => $orderId]);
         if (CommonHelper::isAppUser() && false ===  MOBILE_APP_API_CALL) {
             $this->set('exculdeMainHeaderDiv', true);
             $this->_template->render(false, false);
