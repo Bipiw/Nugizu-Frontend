@@ -12,6 +12,7 @@ class DataMigration
     public const SINGLE_VENDOR = 1;
     public const MULTIVENDOR_VENDOR = 2;
     public const TYPE_BRAND = 7;
+    public const TYPE_INVENTORY_LEVEL = 8;
 
     private $langId;
     private $pluginObj;
@@ -93,7 +94,7 @@ class DataMigration
             }
 
             $str = empty($results) ? 'No operations were successful.' : implode(', ', $results);
-            Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
+            // Plugin::updateStatus($pluginData['plugin_type'], Plugin::INACTIVE, $pluginData['plugin_id']);
             return $str;
         } catch (Exception $e) {
             /* deactive  plugin is exception comes so that it doesnt hamper other users */
@@ -114,10 +115,13 @@ class DataMigration
             'plgu'
         );
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'seller_user.user_id = plgu.pu_user_id AND seller_user.user_deleted = ' . applicationConstants::NO, 'seller_user');
+        $srch->joinTable(User::DB_TBL_META, 'LEFT JOIN', 'seller_user_meta.usermeta_user_id = plgu.pu_user_id AND seller_user_meta.usermeta_key =  CONCAT("DATA_MIGRATION_", plugin_code)', 'seller_user_meta');
         $srch->joinTable(User::DB_TBL_CRED, 'INNER JOIN', 'credential_user_id = seller_user.user_id and credential_active = ' . applicationConstants::ACTIVE . ' and credential_verified = ' . applicationConstants::YES, 'seller_user_cred');
         $srch->addOrder(Plugin::DB_TBL_PLUGIN_TO_USER_PREFIX . 'created_at', 'ASC');
         $srch->addFld('pu_user_id');
         $srch->addCondition('pu_active', '=', 1);
+        $cdn = $srch->addCondition('seller_user_meta.usermeta_value', '!=', '{"productPaginationParam":[]}');
+        $cdn->attachCondition('seller_user_meta.usermeta_value', 'is', 'mysql_func_NULL', 'OR', true);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $rs = $srch->getResultSet();
@@ -155,14 +159,12 @@ class DataMigration
         try {
             if ($this->syncProducts()) {
                 echo 'Products Synced';
-                $sellerPluginObj = new SellerPlugin($pluginData['plugin_id'], $userId);
-                $sellerPluginObj->updateStatus(Plugin::INACTIVE);
                 return 'Products Synced';
             }
         } catch (Exception $e) {
             /* deactive  plugin is exception comes so that it doesnt hamper other users */
             $sellerPluginObj = new SellerPlugin($pluginData['plugin_id'], $userId);
-            $sellerPluginObj->updateStatus(Plugin::INACTIVE);
+            // $sellerPluginObj->updateStatus(Plugin::INACTIVE);
             echo 'Message: ' . $e->getMessage();
             return false;
         }
@@ -606,6 +608,49 @@ class DataMigration
         return true;
     }
 
+    public function createSellerWebhooks(int $pluginId, int $userId)
+    {
+        $sellerPlugin = new SellerPlugin($pluginId, $userId);
+        $pluginData = $sellerPlugin->getDefaultPluginData(Plugin::TYPE_DATA_MIGRATION, ['plugin_code', 'plugin_id', 'plugin_type'], $this->langId, false);
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->langId, self::SINGLE_VENDOR], $error, $this->langId, false);
+        $this->pluginObj->setVendorType(self::SINGLE_VENDOR);
+        $this->pluginObj->setUserId($userId);
+        $this->pluginObj->setRecordId($userId);
+        if (false === $this->pluginObj) {
+            $this->error = $error;
+            return false;
+        }
+        if (false === $this->pluginObj->init()) {
+            $this->error = $this->pluginObj->getError();
+            return false;
+        }
+        if (!$this->pluginObj->createWebhooks()) {
+            $this->error =  Labels::getLabel('ERR_UNABLE_TO_CREATE_WEBHOOK', $this->langId);;
+            return false;
+        }
+        return true;
+    }
+
+    public function removeSellerWebhooks(int $pluginId, int $userId)
+    {
+        $sellerPlugin = new SellerPlugin($pluginId, $userId);
+        $pluginData = $sellerPlugin->getDefaultPluginData(Plugin::TYPE_DATA_MIGRATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->langId, self::SINGLE_VENDOR], $error, $this->langId, false);
+        $this->pluginObj->setVendorType(self::SINGLE_VENDOR);
+        $this->pluginObj->setUserId($userId);
+        $this->pluginObj->setRecordId($userId);
+        if (false === $this->pluginObj) {
+            $this->error = $error;
+            return false;
+        }
+        if (false === $this->pluginObj->init()) {
+            $this->error = $this->pluginObj->getError();
+            return false;
+        }
+        $this->pluginObj->removeWebhooks();
+        return true;
+    }
+
     private function syncProducts()
     {
         $products = $this->pluginObj->getProducts();
@@ -635,10 +680,12 @@ class DataMigration
 
             if ($isNewProduct) {
                 $catalog['product_identifier'] = $this->getUniqueProductIdentifier($catalog['product_identifier']);
+                //$catalog['product_cod_enabled'] = 1; // cod enabled for fresh products.
             } else {
                 unset($catalog['product_identifier']);
             }
 
+            $catalog['deleted'] = applicationConstants::NO;
             $catalog['product_added_by_admin_id'] = 1;
             $userId = 0;
             if (!empty($catalog['user_id'])) {
@@ -659,7 +706,7 @@ class DataMigration
                 if (0 < $brandId) {
                     $catalog['product_brand_id'] = $brandId;
                 } else {
-                    $brand=[
+                    $brand[0] = [
                         'brand_identifier' => $catalog['brand_name'],
                         'brand_slug' => $catalog['brand_slug'],
                     ];
@@ -668,6 +715,8 @@ class DataMigration
                     $catalog['product_brand_id'] = $brandId;
                 }
             }
+            //set box to large 
+            $catalog['product_ship_package'] = 3;
 
             if (isset($catalog['product_dimensions']) && !empty($catalog['product_dimensions'])) {
                 $dimensions = $catalog['product_dimensions'];
@@ -715,7 +764,7 @@ class DataMigration
             $productId = $productObj->getMainTableRecordId();
 
             /* Bind Common Tax category. */
-            $productObj->saveProductTax(1);
+             $productObj->saveProductTax(1);
 
             if ($isNewProduct) {
                 $record = new TableRecord(Product::DB_PRODUCT_TO_PLUGIN_PRODUCT);
@@ -734,7 +783,6 @@ class DataMigration
             $productLangData = array(
                 'product_name' => $catalog['product_name'],
                 'product_description' => $catalog['product_description'],
-                'product_short_description' => $catalog['product_short_description'],
                 'product_youtube_video' => $catalog['product_youtube_video'],
             );
 
@@ -744,16 +792,32 @@ class DataMigration
                 return false;
             }
 
-            $productSpecifics = new ProductSpecifics($productId);
-            $productSpecifics->assignValues(array('product_warranty' => $catalog['product_warranty'], 'product_warranty_unit' => $catalog['product_warranty_unit'], 'ps_product_id' => $productId));
-            $data = $productSpecifics->getFlds();
-            if (!$productSpecifics->addNew(array(), $data)) {
-                $db->rollbackTransaction();
-                return false;
+            if (isset($catalog['product_warranty']) &&  $catalog['product_warranty_unit']) {
+
+                $productSpecifics = new ProductSpecifics($productId);
+                $productSpecifics->assignValues(array('product_warranty' => $catalog['product_warranty'], 'product_warranty_unit' => $catalog['product_warranty_unit'], 'ps_product_id' => $productId));
+                $data = $productSpecifics->getFlds();
+                if (!$productSpecifics->addNew(array(), $data)) {
+                    $db->rollbackTransaction();
+                    return false;
+                }
             }
 
             Product::updateMinPrices($productId);
-
+            if (isset($catalog['upc_code']) && !empty($catalog['upc_code'])) {
+                if (!$isNewProduct) {
+                    UpcCode::remove($productId);
+                }
+                $dataToSave = array(
+                    'upc_code' => $catalog['upc_code'],
+                    'upc_product_id' => $productId,
+                    'upc_options' => 0,
+                );
+                if (!$db->insertFromArray(UpcCode::DB_TBL, $dataToSave, false, [], $dataToSave)) {
+                    $db->rollbackTransaction();
+                    LibHelper::exitWithError($db->getError(), true);
+                }
+            }
 
             $productCategoriesArr = $catalog['product_categories_arr'] ?? [];
             if (!empty($productCategoriesArr)) {
@@ -767,9 +831,10 @@ class DataMigration
                         }
                     }
                 }
-            } else {
+            } else if (isset($catalog['product_category'])) {
                 $categoryId = $catalog['product_category'] ?? 0;
-                $catId = $this->getCategoryIdByNameOrId($catalog['category_name'], $categoryId, $this->langId, $catalog['category_slug']);
+                $slug = $catalog['category_slug'] ?? '';
+                $catId = $this->getCategoryIdByNameOrId($catalog['category_name'], $categoryId, $this->langId, $slug);
                 if (0 < $catId) {
                     if (!$productObj->saveProductCategory($catId)) {
                         $this->error = $productObj->getError();
@@ -781,7 +846,7 @@ class DataMigration
             foreach ($product['options'] as &$option) {
                 $optionValIds = [];
                 $option['option_identifier'] = $option['option_name'] . "_" . $catId;
-                $optionId = $this->getOptionId($option['option_identifier'], $option['option_name'], $option['option_is_color'], $option['option_is_color'], $option['option_is_separate_images'], $this->langId);
+                $optionId = $this->getOptionId($option['option_identifier'], $option['option_name'], $option['option_is_color'], $option['option_is_separate_images'], $option['option_display_in_filter'], $catalog['user_id'], $this->langId);
                 if (0 > $optionId) {
                     $this->error = Labels::getLabel('ERR_UNABLE_TO_CREATE_OR_GET_OPTION', $this->langId);
                     $db->rollbackTransaction();
@@ -800,7 +865,20 @@ class DataMigration
                     return false;
                 }
             }
-
+            if (isset($product['specifications']) && !empty($product['specifications'])) {
+                if (!$isNewProduct) {
+                    if (!$db->query('DELETE ps, psl FROM `' . ProdSpecification::DB_TBL . '` AS ps INNER JOIN `' . ProdSpecification::DB_TBL_LANG . '` AS psl ON ps.prodspec_id = psl. prodspeclang_prodspec_id WHERE ps.prodspec_product_id = ' . (int) $productId)) {
+                        $db->rollbackTransaction();
+                    }
+                }
+                foreach ($product['specifications'] as $specifications) {
+                    if (!$productObj->saveProductSpecifications(0, $this->langId, $specifications['name'], $specifications['value'], '')) {
+                        $this->error = $productObj->getError();
+                        $db->rollbackTransaction();
+                        return false;
+                    }
+                }
+            }
 
             $shipProProdData = array(
                 'shippro_shipprofile_id' => ShippingProfile::getDefaultProfileId($userId),
@@ -811,33 +889,6 @@ class DataMigration
             if (!$spObj->addProduct($shipProProdData)) {
                 $db->rollbackTransaction();
                 return false;
-            }
-
-
-            /* [ delete old product images */
-            if (0 < count($product['images'])) {
-                $db->deleteRecords(
-                    AttachedFile::DB_TBL,
-                    array(
-                        'smt' => 'afile_type = ? AND afile_record_id = ?',
-                        'vals' => array(AttachedFile::FILETYPE_PRODUCT_IMAGE, $productId)
-                    )
-                );
-            }
-            /*  delete old product images ] */
-
-            foreach ($product['images'] as $prodImage) {
-                $optionId = 0;
-                $optionValId = 0;
-                if (!empty($prodImage['option']) && !empty($prodImage['optionValue'])) {
-                    $optionId = $this->optionArr[$prodImage['option'] . "_" . $catId] ?? 0;
-                    if (0 < $optionId) {
-                        $optionValId = $this->optionValArr[$optionId . "_" . $prodImage['optionValue']] ?? 0;
-                    }
-                }
-
-                // $this->saveProductImagePath($productId, $optionValId, $prodImage['url']);
-                $this->saveProductImage($productId, $optionValId, $prodImage['url']);
             }
 
             foreach ($product['tags'] as $tag) {
@@ -888,13 +939,14 @@ class DataMigration
 
                 $selProdCode = $sellerProduct['selprod_product_id'] . '_' . implode('_', $selProdOptions);
                 $sellerProduct['selprod_code'] = $selProdCode;
+                $sellerProduct['selprod_deleted'] = applicationConstants::NO;
 
                 $selProdObj = new SellerProduct($selprodId);
                 $selProdObj->assignValues($sellerProduct);
                 if (!$selProdObj->save()) {
                     $this->error = $selProdObj->getError();
                     $db->rollbackTransaction();
-                    return false;
+                    continue;
                 }
                 $selprodId = $selProdObj->getMainTableRecordId();
 
@@ -963,6 +1015,44 @@ class DataMigration
                     $this->error = $selProdObj->getError();
                     $db->rollbackTransaction();
                     return false;
+                }
+            }
+            $totalimages = 0;
+
+            if (!$isNewProduct) {
+                $srch = new SearchBase(AttachedFile::DB_TBL);
+                $srch->addCondition('afile_type', '=', AttachedFile::FILETYPE_PRODUCT_IMAGE);
+                $srch->addCondition('afile_record_id', '=', $productId);
+                $srch->addFld('count(*) as total');
+                $srch->doNotLimitRecords();
+                $srch->doNotCalculateRecords();
+                $rs = $srch->getResultSet();
+                $productImages = FatApp::getDb()->fetch($rs);
+                $totalimages = $productImages['total'];
+            }
+
+            /* [ delete old product images */
+            if (0 < count($product['images']) && $totalimages != count($product['images'])) {
+                $db->deleteRecords(
+                    AttachedFile::DB_TBL,
+                    array(
+                        'smt' => 'afile_type = ? AND afile_record_id = ?',
+                        'vals' => array(AttachedFile::FILETYPE_PRODUCT_IMAGE, $productId)
+                    )
+                );
+
+                /*  delete old product images ] */
+
+                foreach ($product['images'] as $prodImage) {
+                    $optionId = 0;
+                    $optionValId = 0;
+                    if (!empty($prodImage['option']) && !empty($prodImage['optionValue'])) {
+                        $optionId = $this->optionArr[$prodImage['option'] . "_" . $catId] ?? 0;
+                        if (0 < $optionId) {
+                            $optionValId = $this->optionValArr[$optionId . "_" . $prodImage['optionValue']] ?? 0;
+                        }
+                    }
+                    $this->saveProductImage($productId, $optionValId, $prodImage['url']);
                 }
             }
         }
@@ -1344,6 +1434,7 @@ class DataMigration
         if (empty($categoryName) && empty($categoryId)) {
             return 0;
         }
+        $categoryNameSmall = strtolower($categoryName);
         if (isset($this->productCatArr[$categoryName])) {
             return $this->productCatArr[$categoryName];
         }
@@ -1354,6 +1445,11 @@ class DataMigration
         $cnd = $srch->addCondition('prodcat_id', "=", $categoryId);
         $cnd->attachCondition('prodcat_identifier', "=", $categoryName);
         $cnd->attachCondition('prodcat_name', '=', $categoryName);
+        $cnd->attachCondition('prodcat_name', '=', $categoryNameSmall);
+        if (!empty($slug)) {
+
+            $cnd->attachCondition('prodcat_identifier', "=", $slug);
+        }
         $rs = $srch->getResultSet();
         $row = FatApp::getDb()->fetch($rs);
         $productCatObj = new ProductCategory();
@@ -1475,7 +1571,7 @@ class DataMigration
         return $identifier;
     }
 
-    private function getOptionId(string $identifier, string $name, int $isColor, int $hasSeparateImages, int $displayInFilter, int $langId)
+    private function getOptionId(string $identifier, string $name, int $isColor, int $hasSeparateImages, int $displayInFilter, int $user_id, int $langId)
     {
         if (isset($this->optionArr[$identifier])) {
             return $this->optionArr[$identifier];
@@ -1486,13 +1582,31 @@ class DataMigration
         $cnd = $srch->addCondition('option_identifier', "=", $identifier);
         $rs = $srch->getResultSet();
         $row = FatApp::getDb()->fetch($rs);
+        if ($row && !empty($row['option_id'])) {
+            $optionId = (int)$row['option_id'];
+            if ($optionId > 0) {
+                $dataToUpdate = [
+                    'option_is_color' => (int)$isColor,
+                    'option_is_separate_images' => (int)$hasSeparateImages,
+                    'option_display_in_filter' => (int)$displayInFilter,
+                ];
+                $db = FatApp::getDb();
+                $db->updateFromArray(
+                    Option::DB_TBL,
+                    $dataToUpdate,
+                    ['smt' => 'option_id = ?', 'vals' => [$optionId]]
+                );
+            }
+
+            return $this->optionArr[$identifier] = $optionId;
+        }
         if (empty($row)) {
             $optionData = array(
                 'option_identifier' => $identifier,
                 'option_is_color' => $isColor,
                 'option_is_separate_images' => $hasSeparateImages,
                 'option_display_in_filter' => $displayInFilter,
-                'option_seller_id' => $displayInFilter,
+                'option_seller_id' => $user_id,
                 'option_type' => Option::OPTION_TYPE_SELECT,
             );
             $optionObj = new Option();
@@ -1604,6 +1718,81 @@ class DataMigration
         AttachedFile::getImageName($url, $fileAttr);
     }
 
+    public function deleteProductViaWebhook($userId, $pluginCode, $product)
+    {
+        $this->pluginObj = LibHelper::callPlugin($pluginCode, [$this->langId, DataMigration::SINGLE_VENDOR], $error, $this->langId, false);
+        $this->pluginObj->setVendorType(DataMigration::SINGLE_VENDOR);
+        $this->pluginObj->setUserId($userId);
+        $this->pluginObj->setRecordId($userId);
+        if (false === $this->pluginObj) {
+            $this->error = $error;
+            return false;
+        }
+        if (false === $this->pluginObj->init()) {
+            $this->error = $this->pluginObj->getError();
+            return false;
+        }
+        $productId = Product::getProdIdByPlugin($this->pluginObj->settings['plugin_id'], $product->id);
+        $product = new Product($productId);
+        $product->assignValues(
+            [
+                $product::tblFld('deleted') => applicationConstants::YES,
+                $product::tblFld('identifier') => 'mysql_func_CONCAT(' . $product::tblFld('identifier') . ',"{deleted}",' . $product::tblFld('id') . ')'
+            ],
+            false,
+            '',
+            '',
+            true
+        );
+        if (!$product->save()) {
+            $this->error = $product->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public function saveProductViaWebhook($userId, $pluginCode, $product)
+    {
+        $this->pluginObj = LibHelper::callPlugin($pluginCode, [$this->langId, DataMigration::SINGLE_VENDOR], $error, $this->langId, false);
+        $this->pluginObj->setVendorType(DataMigration::SINGLE_VENDOR);
+        $this->pluginObj->setUserId($userId);
+        $this->pluginObj->setRecordId($userId);
+        if (false === $this->pluginObj) {
+            $this->error = $error;
+            return false;
+        }
+        if (false === $this->pluginObj->init()) {
+            $this->error = $this->pluginObj->getError();
+            return false;
+        }
+        if (!$this->deleteSellerProducts($this->pluginObj->settings['plugin_id'], $product->id)) {
+            return false;
+        }
+        $products = $this->pluginObj->getMappedProduct($product);
+        if (0 < count($products)) {
+            if (!$this->saveProductsData($products)) {
+                return false;
+            }
+        }
+        return (0 < count($products));
+    }
+
+    private function deleteSellerProducts($pluginId, $productId)
+    {
+        $productId = Product::getProdIdByPlugin($pluginId, $productId);
+        $db = FatApp::getDb();
+        $dataToSave = array(
+            'selprod_deleted' => applicationConstants::YES,
+            'selprod_code' => 'mysql_func_CONCAT(selprod_code,"{deleted}",selprod_id)'
+        );
+        $where = array('smt' => 'selprod_product_id = ? and selprod_deleted = ?', 'vals' => array($productId, applicationConstants::NO));
+        if (!$db->updateFromArray(SellerProduct::DB_TBL, $dataToSave, $where, true)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        return true;
+    }
+
 
     protected function getUserIdFromUserMeta($pluginCode, $pluginUserId, $type = User::USER_TYPE_BUYER): int
     {
@@ -1626,6 +1815,47 @@ class DataMigration
             return 0;
         }
         return $this->userIdByUserMetaArr[$key] = $row['usermeta_user_id'];
+    }
+
+    public static function UpdateStock(int $selProdId, int $stock, int $langId)
+    {
+        $data = SellerProduct::getPluginDetailsByProdId($selProdId);
+        if (!$data) {
+            return true;
+        }
+
+        if ($response = (new self)->UpdateLiveStock($selProdId, $stock, $langId) !== false) {
+
+            return $response;
+        }
+    }
+
+    protected function UpdateLiveStock(int $selProdId, int $stock, int $langId)
+    {
+        $data = SellerProduct::getPluginDetailsByProdId($selProdId);
+        $userId = SellerProduct::getAttributesById($selProdId, 'selprod_user_id');
+        $plugin = Plugin::getAttributesById($data['spps_plugin_id']);
+        $row = SellerPlugin::getAttributesByCode($userId, $plugin['plugin_code']);
+        if (!$row) {
+            return true;
+        }
+
+        $pluginObj = new Plugin();
+        $this->pluginObj = LibHelper::callPlugin($plugin['plugin_code'], [$langId, DataMigration::SINGLE_VENDOR], $error, $langId, false);
+        $this->pluginObj->setVendorType(DataMigration::SINGLE_VENDOR);
+        $this->pluginObj->setUserId($userId);
+        $this->pluginObj->setRecordId($userId);
+        if (false === $this->pluginObj) {
+            return false;
+        }
+        if (false === $this->pluginObj->init()) {
+            return false;
+        }
+
+        if (!$this->pluginObj->updateLiveStock($selProdId, $stock)) {
+            return false;
+        }
+        return true;
     }
 
     private function getSelProdDataById($selProdId, $langId)
@@ -1686,15 +1916,5 @@ class DataMigration
         if (CONF_DEVELOPMENT_MODE) {
             print_r($this->getError());
         }
-    }
-
-    public static function getUserIdFromEmail($userEmail)
-    {
-        if (!$userEmail) {
-            return false;
-        }
-        $userObj = new User();
-        $userArr = $userObj->checkUserByEmailOrUserName('', $userEmail);
-        return $userArr['user_id'];
     }
 }

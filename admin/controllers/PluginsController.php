@@ -40,6 +40,7 @@ class PluginsController extends ListingBaseController
     public function index($activeTab = Plugin::TYPE_CURRENCY_CONVERTER)
     {
         $tabs = Plugin::getTypeArr($this->siteLangId);
+
         if (!array_key_exists($activeTab, $tabs)) {
             $activeTab = Plugin::TYPE_CURRENCY_CONVERTER;
         }
@@ -95,7 +96,6 @@ class PluginsController extends ListingBaseController
 
         $sortOrder = applicationConstants::getSortOrder(FatApp::getPostedData('sortOrder', FatUtility::VAR_STRING));
 
-
         $searchForm = $this->getSearchForm($fields);
         $postedData = FatApp::getPostedData();
         $post = $searchForm->getFormDataFromArray($postedData);
@@ -136,6 +136,8 @@ class PluginsController extends ListingBaseController
         }
 
         $pluginTypes = Plugin::getTypeArr($this->siteLangId);
+        // added to disable the plugins from admin end.
+        unset($pluginTypes[Plugin::TYPE_DATA_MIGRATION]);
         $groupType = Plugin::getGroupType($type);
         $otherPluginTypes = '';
         if (!empty($groupType)) {
