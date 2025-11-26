@@ -173,6 +173,9 @@
     border-radius: 2rem;
     width: fit-content;
     margin: 0 auto;
+    position: sticky;
+    top: 0;
+    z-index: 1;
   }
 
   .message-wrap {
