@@ -1694,13 +1694,13 @@ class AccountController extends LoggedUserController
             }
         }
 
-        $eventdata = ['userId' => $this->userId, 'wishlistId' => $wish_list_id];
+        $eventdata = ['userId' => $this->userId, 'wishlistId' => $wish_list_id, 'selprod_id' => $selprod_id];
 
         if ($action == 'A') {
-            LibHelper::trackEvent('Added-to-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, $selprod_id, $eventdata);
+            LibHelper::trackEvent('Added-to-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
         }
         if ($action == 'R') {
-            LibHelper::trackEvent('Removed-from-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, $selprod_id, $eventdata);
+            LibHelper::trackEvent('Removed-from-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
         }
 
         $this->updateFavConfTime();
@@ -2393,8 +2393,8 @@ class AccountController extends LoggedUserController
 
         $this->set('msg', Labels::getLabel('MSG_Product_has_been_marked_as_favourite_successfully', $this->siteLangId));
 
-        $eventdata = ['userId' => $this->userId];
-        LibHelper::trackEvent('Added-to-favourite', $this->siteLangId, MOBILE_APP_API_CALL, $selprodId, $eventdata);
+        $eventdata = ['userId' => $this->userId, 'selprod_id' => $selprodId];
+        LibHelper::trackEvent('Added-to-favourite', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
@@ -2424,8 +2424,8 @@ class AccountController extends LoggedUserController
         }
 
         $this->set('msg', Labels::getLabel('MSG_PRODUCT_HAS_BEEN_REMOVED_FROM_FAVOURITE_LIST', $this->siteLangId));
-        $eventdata = ['userId' => $this->userId];
-        LibHelper::trackEvent('removed-from-favourite', $this->siteLangId, MOBILE_APP_API_CALL, $selprodId, $eventdata);
+        $eventdata = ['userId' => $this->userId, 'selprod_id' => $selprodId];
+        LibHelper::trackEvent('removed-from-favourite', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();

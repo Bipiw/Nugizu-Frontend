@@ -231,7 +231,8 @@ class BrandsController extends MyAppController
             'pageSizeArr' => FilterHelper::getPageSizeArr($this->siteLangId)
         );
         if ($page = 1) {
-            LibHelper::trackEvent('brand-view', $this->siteLangId, MOBILE_APP_API_CALL, $brandId, $get);
+            $eventdata = array_merge($get, ['brand_id' => $brandId]);
+            LibHelper::trackEvent('brand-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
         }
 
         if (FatUtility::isAjaxCall() && $viewType != 'popup') {

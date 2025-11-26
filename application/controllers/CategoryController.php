@@ -187,7 +187,8 @@ class CategoryController extends MyAppController
             'pageSizeArr' => FilterHelper::getPageSizeArr($this->siteLangId)
         );
         if (1 == $page) {
-            LibHelper::trackEvent('Category-view', $this->siteLangId, MOBILE_APP_API_CALL, $categoryId, $get);
+            $eventdata = array_merge($get, ['cat_id' => $categoryId]);
+            LibHelper::trackEvent('Category-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
         }
 
         if (FatUtility::isAjaxCall() && $viewType != 'popupProduct' && $viewType != 'popup') {

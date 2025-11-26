@@ -61,7 +61,7 @@ class MetaPixelConversion extends PluginBase
         if (!$this->init()) {
             return false;
         }
-        $value = is_numeric($value) ? floatval($value) : 0.0;
+        $value = FatUtility::float($value);
         $eventId  = uniqid('meta_', true);
         $currency = Currency::getDefaultCurrencyCode();
 
@@ -145,12 +145,12 @@ class MetaPixelConversion extends PluginBase
 
         $decoded = json_decode($response, true);
         if (isset($decoded['events_received']) && $decoded['events_received'] > 0) {
-            SystemLog::system(json_encode($decoded), self::KEY_NAME, SystemLog::TYPE_SUCCESS);
+            //SystemLog::system(json_encode($decoded), self::KEY_NAME, SystemLog::TYPE_SUCCESS);
             return true;
         }
 
         if (isset($decoded['success']) && $decoded['success'] === true) {
-            SystemLog::system(json_encode($decoded), self::KEY_NAME, SystemLog::TYPE_SUCCESS);
+            //SystemLog::system(json_encode($decoded), self::KEY_NAME, SystemLog::TYPE_SUCCESS);
             return true;
         }
 

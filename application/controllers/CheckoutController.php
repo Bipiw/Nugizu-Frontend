@@ -1736,7 +1736,7 @@ class CheckoutController extends MyAppController
         $this->set('opComments', $opComments);
         $this->set('orderType', $orderData['order_type']);
 
-        LibHelper::trackEvent('proceed-to-checkout', $this->siteLangId, MOBILE_APP_API_CALL, $order_id, ['user_id' => $userId]);
+        LibHelper::trackEvent('proceed-to-checkout', $this->siteLangId, MOBILE_APP_API_CALL, $cartSummary['orderNetAmount'], ['user_id' => $userId, 'order_id' => $order_id]);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->set('products', $cartProducts);

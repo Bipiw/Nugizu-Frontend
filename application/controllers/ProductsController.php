@@ -1272,7 +1272,7 @@ class ProductsController extends MyAppController
             $et->sendRequest();
         }
         if (1 == $page) {
-            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL, $selprod_id);
+            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL,null, ['product_id'=>$selprod_id]);
         }
 
         if (false === MOBILE_APP_API_CALL) {

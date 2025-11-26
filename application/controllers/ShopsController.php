@@ -230,8 +230,8 @@ class ShopsController extends MyAppController
 
         $selProdIdsArr = array_column($data['products'], 'selprod_id');
         $data['tRightRibbons'] = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
-
-        LibHelper::trackEvent('shops-view', $this->siteLangId, MOBILE_APP_API_CALL, $shop_id, $get);
+        $eventData = array_merge($get, ['shop_id' => $shop_id]);
+        LibHelper::trackEvent('shops-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventData);
 
         if (false === MOBILE_APP_API_CALL) {
             $frm = $this->getProductSearchForm();

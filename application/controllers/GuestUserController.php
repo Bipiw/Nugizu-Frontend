@@ -202,7 +202,7 @@ class GuestUserController extends MyAppController
                 $this->appToken = $token;
                 $this->setUserPushNotificationToken(true);
             }
-            LibHelper::trackEvent('login', $this->siteLangId, MOBILE_APP_API_CALL, $userId, ['user_type' => $userType]);
+            LibHelper::trackEvent('login', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $userId, 'user_type' => $userType]);
 
             $userInfo = $uObj->getUserInfo(array('user_name', 'user_id', 'user_phone_dcode', 'user_phone', 'credential_email'), true, true, true);
             $appSessionId = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();
@@ -499,7 +499,7 @@ class GuestUserController extends MyAppController
         if (!MOBILE_APP_API_CALL) {
             $frm->expireSecurityToken(FatApp::getPostedData());
         }
-        LibHelper::trackEvent('user-register', $this->siteLangId, MOBILE_APP_API_CALL, $userId);
+        LibHelper::trackEvent('user-register', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $userId]);
 
         $data = [];
         $emailVerification = FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1);
@@ -1318,7 +1318,7 @@ class GuestUserController extends MyAppController
             if (!UserAuthentication::updateFcmDeviceToken($values, $where)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE_FCM_TOKEN', $this->siteLangId));
             }
-            LibHelper::trackEvent('logout', $this->siteLangId, MOBILE_APP_API_CALL, $user_id, ['user_type' => $userType]);
+            LibHelper::trackEvent('logout', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $user_id, 'user_type' => $userType]);
             $this->_template->render();
         }
 
