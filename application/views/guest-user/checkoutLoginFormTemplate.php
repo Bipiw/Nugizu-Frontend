@@ -8,10 +8,14 @@ $onSubmitFunctionName = isset($onSubmitFunctionName) ? $onSubmitFunctionName : '
         <div id="" class="tabz--checkout-login tabs--flat-js">
             <ul>
                 <li class="is-active"><a href="#user-1"> <i class="icn"><svg class="svg">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick" href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick"></use>
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick"
+                                    href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick">
+                                </use>
                             </svg></i><?php echo Labels::getLabel('LBL_Existing_User', $siteLangId); ?> </a></li>
                 <li><a href="#user-2"> <i class="icn"><svg class="svg">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick" href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick"></use>
+                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick"
+                                    href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#tick">
+                                </use>
                             </svg></i><?php echo Labels::getLabel('LBL_Guest_User', $siteLangId); ?> </a></li>
             </ul>
         </div>
@@ -56,22 +60,23 @@ $onSubmitFunctionName = isset($onSubmitFunctionName) ? $onSubmitFunctionName : '
         <div class="row justify-content-center">
             <div class="col-lg-12 ">
                 <div class=""><span class="or"><?php echo Labels::getLabel('LBL_Or', $siteLangId); ?></span></div>
-
                 <ul class="buttons-list buttons-list-checkout">
                     <?php
                     if (!empty($socialLoginApis) && 0 < count($socialLoginApis)) {
                         foreach ($socialLoginApis as $plugin) { ?>
                             <li class="buttons-list-item">
-                                <a class="buttons-list-link" href="<?php echo UrlHelper::generateUrl($plugin['plugin_code']); ?>">
+                                <a class="buttons-list-link"
+                                    href="<?php echo UrlHelper::generateUrl($plugin['plugin_code']); ?>">
                                     <span class="buttons-list-wrap">
                                         <span class="buttons-list-icon btn-social btn-<?php echo $plugin['plugin_code']; ?>">
-                                            <img class="svg" width="30" height="30" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/<?php echo $plugin['plugin_code']; ?>.svg">
+                                            <img class="svg" width="30" height="30"
+                                                src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/<?php echo $plugin['plugin_code']; ?>.svg">
                                         </span>
-                                        <?php echo  Labels::getLabel('LBL_Sign_in_with_Facebook'); ?>
+                                        <?php echo Labels::getLabel('LBL_Sign_in_with_Facebook'); ?>
                                     </span>
                                 </a>
                             </li>
-                    <?php }
+                        <?php }
                     } ?>
                 </ul>
 
@@ -79,8 +84,13 @@ $onSubmitFunctionName = isset($onSubmitFunctionName) ? $onSubmitFunctionName : '
         </div>
         <div class="gap"></div>
         <div class="term">
-            <?php if ($showSignUpLink) { ?><p class="text--dark"> <a href="" class="text text--uppercase"></a></p><?php } ?>
-            <h6><?php echo sprintf(Labels::getLabel('LBL_New_to', $siteLangId), FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId)); ?>? <a href="<?php echo UrlHelper::generateUrl('GuestUser', 'RegistrationForm'); ?>" class="link"><?php echo Labels::getLabel('LBL_Sign_Up', $siteLangId); ?></a></h6>
+            <?php if ($showSignUpLink) { ?>
+                <p class="text--dark"> <a href="" class="text text--uppercase"></a></p>
+            <?php } ?>
+            <h6><?php echo sprintf(Labels::getLabel('LBL_New_to', $siteLangId), FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId)); ?>?
+                <a href="<?php echo UrlHelper::generateUrl('GuestUser', 'RegistrationForm'); ?>"
+                    class="link"><?php echo Labels::getLabel('LBL_Sign_Up', $siteLangId); ?></a>
+            </h6>
             <!-- <p>If this is your first time shopping with us, please enter an email address to use as your Newegg ID and create a password for your account. Your Newegg account allows you to conveniently place orders, create wishlists, check the status of your recent orders and much more.</p> -->
         </div>
     </div>
@@ -88,11 +98,11 @@ $onSubmitFunctionName = isset($onSubmitFunctionName) ? $onSubmitFunctionName : '
 
 <script>
     /*Tabs*/
-    $(function() {
+    $(function () {
         $(".tabs-content-js").hide();
         $(".tabs--flat-js li:first").addClass("is-active").show();
         $(".tabs-content-js:first").show();
-        $(".tabs--flat-js li").on('click', function() {
+        $(".tabs--flat-js li").on('click', function () {
             $(".tabs--flat-js li").removeClass("is-active");
             $(this).addClass("is-active");
             $(".tabs-content-js").hide();
