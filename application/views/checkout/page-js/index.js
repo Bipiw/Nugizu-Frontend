@@ -216,7 +216,7 @@ $("document").ready(function () {
                         if (
                             $(frm.addr_id).val() != 0 &&
                             $(frm.shipping_addr_id).val() ==
-                                $(frm.addr_id).val()
+                            $(frm.addr_id).val()
                         ) {
                             setUpAddressSelection(t.addr_id);
                             $.ykmodal.close();
@@ -229,9 +229,11 @@ $("document").ready(function () {
                             }, 1000);
                         }
                     } else {
-                        showShippingSummaryDiv(t.addr_id);
-                        setUpAddressSelection(t.addr_id);
-                        $.ykmodal.close();
+                        // to not select the address when we edit it.
+                        // showShippingSummaryDiv(t.addr_id);
+                        // setUpAddressSelection(t.addr_id);
+                        loadAddressDiv(address_type);
+                        // $.ykmodal.close();
                     }
                 }
             }
@@ -382,7 +384,7 @@ $("document").ready(function () {
         fcom.ajax(
             fcom.makeUrl("Checkout", "removeShippingSummary"),
             "",
-            function () {}
+            function () { }
         );
     };
 
