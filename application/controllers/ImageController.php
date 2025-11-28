@@ -42,7 +42,7 @@ class ImageController extends FatController
 
     public function customProduct($recordId, $sizeType, $afile_id = 0, $lang_id = 0, $fileType = 0)
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
         $recordId = FatUtility::int($recordId);
         $afile_id = FatUtility::int($afile_id);
         $lang_id = FatUtility::int($lang_id);
@@ -157,7 +157,7 @@ class ImageController extends FatController
 
     public function shopLogo($recordId, $lang_id = 0, $sizeType = '', $afile_id = 0, $displayUniversalImage = true)
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
 
         $recordId = FatUtility::int($recordId);
         $afile_id = FatUtility::int($afile_id);
@@ -216,7 +216,7 @@ class ImageController extends FatController
 
     public function promotionMedia($recordId, $lang_id = 0, $sizeType = '', $afile_id = 0)
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
 
         $recordId = FatUtility::int($recordId);
         $afile_id = FatUtility::int($afile_id);
@@ -320,7 +320,7 @@ class ImageController extends FatController
      */
     public function paymentMethod($recordId, $sizeType = '', $afile_id = 0)
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
 
         $recordId = FatUtility::int($recordId);
         $afile_id = FatUtility::int($afile_id);
@@ -374,7 +374,7 @@ class ImageController extends FatController
 
     public function shopLayout($recordId, $sizeType = '')
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
 
         $recordId = FatUtility::int($recordId);
         $filePath = LayoutTemplate::LAYOUTTYPE_SHOP_IMAGE_PATH;
@@ -927,7 +927,7 @@ class ImageController extends FatController
 
     public function plugin($recordId, $sizeType = '', $displayUniversalImage = true)
     {
-        $default_image = 'product_default_image.jpg';
+        $default_image = 'product_default_image.png';
         $recordId = FatUtility::int($recordId);
         $file_row = AttachedFile::getAttachment(AttachedFile::FILETYPE_PLUGIN_LOGO, $recordId, 0, 0, $displayUniversalImage);
         $image_name = (isset($file_row['afile_physical_path']) && 0 < $file_row['afile_id']) ? $file_row['afile_physical_path'] : '';

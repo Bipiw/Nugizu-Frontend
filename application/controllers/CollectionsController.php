@@ -12,7 +12,8 @@ class CollectionsController extends MyAppController
         $collectionSrch = Collections::getSearchObject(true, $this->siteLangId);
         $collectionSrch->addMultipleFields(
             array(
-                'collection_id', 'IFNULL(collection_name, collection_identifier) as collection_name'
+                'collection_id',
+                'IFNULL(collection_name, collection_identifier) as collection_name'
             )
         );
         $collectionSrch->doNotCalculateRecords();
@@ -106,9 +107,29 @@ class CollectionsController extends MyAppController
         $productSrchObj->addCondition('selprod_deleted', '=', applicationConstants::NO);
         $productSrchObj->addMultipleFields(
             array(
-                'product_id', 'selprod_id', 'IFNULL(product_name, product_identifier) as product_name', 'COALESCE(selprod_title, product_name, product_identifier) as selprod_title',
-                'special_price_found', 'splprice_display_list_price', 'splprice_display_dis_val', 'splprice_display_dis_type',
-                'theprice', 'selprod_price', 'selprod_stock', 'IF(selprod_stock > 0, 1, 0) AS in_stock', 'selprod_condition', 'prodcat_id', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'selprod_sold_count', 'product_updated_on', 'shop_id', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'shop_rfq_enabled','product_type'
+                'product_id',
+                'selprod_id',
+                'IFNULL(product_name, product_identifier) as product_name',
+                'COALESCE(selprod_title, product_name, product_identifier) as selprod_title',
+                'special_price_found',
+                'splprice_display_list_price',
+                'splprice_display_dis_val',
+                'splprice_display_dis_type',
+                'theprice',
+                'selprod_price',
+                'selprod_stock',
+                'IF(selprod_stock > 0, 1, 0) AS in_stock',
+                'selprod_condition',
+                'prodcat_id',
+                'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name',
+                'selprod_sold_count',
+                'product_updated_on',
+                'shop_id',
+                'selprod_min_order_qty',
+                'selprod_cart_type',
+                'selprod_hide_price',
+                'shop_rfq_enabled',
+                'product_type'
             )
         );
 
@@ -163,10 +184,11 @@ class CollectionsController extends MyAppController
                         $product['ribbons'] = $selProdRibbons;
 
                         if (true === MOBILE_APP_API_CALL) {
+                            $uploadedTime = AttachedFile::setTimeParam();
                             $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $this->siteLangId) : '';
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
-                            $product['product_image_url'] = UrlHelper::generateFullUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_CLAYOUT3, $product['selprod_id'], 0, $this->siteLangId));
+                            $product['product_image_url'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_CLAYOUT3, $product['selprod_id'], 0, $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         }
                     }
 
@@ -229,8 +251,15 @@ class CollectionsController extends MyAppController
                     $shopObj->addCondition('shop_id', 'IN', array_keys($shopIds));
                     $shopObj->addMultipleFields(
                         array(
-                            'shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'IFNULL(shop_name, shop_identifier) as shop_name', 'shop_description',
-                            'shop_country_l.country_name as country_name', 'shop_state_l.state_name as state_name', 'shop_city',
+                            'shop_id',
+                            'shop_user_id',
+                            'shop_ltemplate_id',
+                            'shop_created_on',
+                            'IFNULL(shop_name, shop_identifier) as shop_name',
+                            'shop_description',
+                            'shop_country_l.country_name as country_name',
+                            'shop_state_l.state_name as state_name',
+                            'shop_city',
                             'IFNULL(ufs.ufs_id, 0) as is_favorite'
                         )
                     );
@@ -250,8 +279,9 @@ class CollectionsController extends MyAppController
                         $products = $db->fetchAll($prodRs);
 
                         if (true === MOBILE_APP_API_CALL) {
-                            $val['shop_logo'] = UrlHelper::generateFullUrl('image', 'shopLogo', array($val['shop_id'], $this->siteLangId, ImageDimension::VIEW_THUMB));
-                            $val['shop_banner'] = UrlHelper::generateFullUrl('image', 'shopBanner', array($val['shop_id'], $this->siteLangId, ImageDimension::VIEW_MOBILE));
+                            $uploadedTime = AttachedFile::setTimeParam();
+                            $val['shop_logo'] = UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('image', 'shopLogo', array($val['shop_id'], $this->siteLangId, ImageDimension::VIEW_THUMB)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                            $val['shop_banner'] = UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('image', 'shopBanner', array($val['shop_id'], $this->siteLangId, ImageDimension::VIEW_MOBILE)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                             array_walk($products, function (&$value, $key) {
                                 $uploadedTime = AttachedFile::setTimeParam($value['product_updated_on']);
                                 $value['product_image_url'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($value['product_id'], ImageDimension::VIEW_THUMB, $value['selprod_id'], 0, $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
@@ -299,7 +329,8 @@ class CollectionsController extends MyAppController
                     unset($brandSearchTempObj);
                     if (true === MOBILE_APP_API_CALL) {
                         array_walk($collectionsArr, function (&$value, $key) {
-                            $value['brand_image'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'brand', array($value['brand_id'], $this->siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                            $uploadedTime = AttachedFile::setTimeParam();
+                            $value['brand_image'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'brand', array($value['brand_id'], $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         });
                         $this->set('collections', $collectionsArr);
                     } else {
@@ -340,7 +371,8 @@ class CollectionsController extends MyAppController
                     unset($blogSearchTempObj);
                     if (true === MOBILE_APP_API_CALL) {
                         array_walk($collectionsArr, function (&$value, $key) {
-                            $value['post_image'] = UrlHelper::generateFullUrl('Image', 'blogPostFront', array($value['post_id'], $this->siteLangId, ImageDimension::VIEW_LAYOUT2));
+                            $uploadedTime = AttachedFile::setTimeParam();
+                            $value['post_image'] = UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Image', 'blogPostFront', array($value['post_id'], $this->siteLangId, ImageDimension::VIEW_LAYOUT2)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         });
                         $this->set('collections', $collectionsArr);
                     } else {
