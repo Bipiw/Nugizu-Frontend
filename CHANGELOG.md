@@ -471,3 +471,5 @@
     - Bug-097925 - Specification title appears even if there is no data.
     - Bug-097920 - Product price does not reflect on the detail page.
     - Bug-097825 - Slots are not appearing properly o the congratulations page.
+    - Bug-097849 - Buyer >> Product Features and extra comments data Not Appearing on Classified Product Detail Page.
+    - Bug-097956 - Write a review section should not appear on the detail page.

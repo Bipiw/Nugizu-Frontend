@@ -325,8 +325,8 @@
                                         </div>
                                     </div>
                                 <?php }
-                                if (isset($product['selprod_features']) && !empty($product['selprod_features'])) {
-                                    $featuresArr = explode(',', $product['selprod_features']);
+                                if (isset($product['selprodFeatures']) && !empty($product['selprodFeatures'])) {
+                                    $featuresArr = explode('|', $product['selprodFeatures']);
                                 ?>
                                     <div class="classified-detail-item">
                                         <h2 class="classified-detail-head">
@@ -352,8 +352,30 @@
                                             </div>
                                         </div>
                                     </div>
-                                <?php } ?>
-                                <?php
+                                <?php }
+                                if (!empty($product['selprodComments'])) { ?>
+                                    <div class="descriptions-item accordianSectionJs">
+                                        <h2 class="descriptions-head <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                                            data-bs-toggle="collapse" data-bs-target="#extra_comments" aria-expanded="true">
+                                            <?php echo Labels::getLabel('LBL_Extra_comments', $siteLangId); ?>
+                                            <svg class="svg plus toggleAccordianJs" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                                </use>
+                                            </svg>
+                                        </h2>
+                                        <div id="extra_comments" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                                            data-bs-parent="#accordionExample">
+                                            <div class="descriptions-data">
+                                                <div class="cms">
+                                                    <p>
+                                                        <?php echo CommonHelper::displayNotApplicable($siteLangId, nl2br($product['selprodComments'])); ?>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php }
                                 $youtube_embed_code = '';
                                 if (!empty($product["product_youtube_video"])) {
                                     $youtube_embed_code = UrlHelper::parseYoutubeUrl($product["product_youtube_video"]);
@@ -479,7 +501,7 @@
                                                     <?php } ?>
                                                 </div>
                                                 <div class="d-flex justify-content-between">
-                                                    <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
+                                                    <?php /* if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
                                                         $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
                                                         <div class="product-ratings">
                                                             <svg class="svg svg-star" width="14" height="14">
@@ -492,7 +514,7 @@
                                                             <a href="#itemRatings"
                                                                 class="totals-review"><?php echo $label; ?></a>
                                                         </div>
-                                                    <?php } ?>
+                                                    <?php  } */ ?>
                                                 </div>
 
                                             </div>
@@ -509,11 +531,11 @@
     </section>
     <div class="relatedProductsSectionJs"></div>
     <div class="recommendedProductsSectionJs"></div>
-    <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && (!empty($reviews) || $canSubmitFeedback)) {
+    <?php /* if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && (!empty($reviews) || $canSubmitFeedback)) {
         echo $frmReviewSearch->getFormHtml();
         $product_id = $product['product_id'];
         include(CONF_THEME_PATH . '_partial/product-reviews.php');
-    } ?>
+    } */ ?>
     <!-- Banners -->
     <?php include('banners.php'); ?>
     <!-- Banners -->
