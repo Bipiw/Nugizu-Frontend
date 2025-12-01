@@ -637,16 +637,16 @@ $widget: "widget";
 
     &#{$self}--skin-light {
         #{$self}__desc {
-            color: #fff;
+            color: var(--txt-white);
         }
 
         #{$self}__info {
             #{$self}__username {
-                color: #fff;
+                color: var(--txt-white);
             }
 
             #{$self}__time {
-                color: #fff;
+                color: var(--txt-white);
                 opacity: 0.8;
             }
         }
@@ -1875,11 +1875,11 @@ $widget: "widget";
                         background-color: transparent;
 
                         >span {
-                            color: #fff;
+                            color: var(--txt-white);
                             transition: color 0.3s ease;
 
                             >i {
-                                color: #fff;
+                                color: var(--txt-white);
                                 transition: color 0.3s ease;
                             }
                         }
@@ -1889,11 +1889,11 @@ $widget: "widget";
                         background-color: transparent;
 
                         >span {
-                            color: #fff;
+                            color: var(--txt-white);
                             transition: color 0.3s ease;
 
                             >i {
-                                color: #fff;
+                                color: var(--txt-white);
                                 transition: color 0.3s ease;
                             }
                         }
@@ -1903,11 +1903,11 @@ $widget: "widget";
                         background-color: transparent;
 
                         >span {
-                            color: #fff;
+                            color: var(--txt-white);
                             transition: color 0.3s ease;
 
                             >i {
-                                color: #fff;
+                                color: var(--txt-white);
                                 transition: color 0.3s ease;
                             }
                         }
@@ -1919,11 +1919,11 @@ $widget: "widget";
                     background-color: transparent;
 
                     >span {
-                        color: #fff;
+                        color: var(--txt-white);
                         transition: color 0.3s ease;
 
                         >i {
-                            color: #fff;
+                            color: var(--txt-white);
                             transition: color 0.3s ease;
                         }
                     }
@@ -3037,7 +3037,7 @@ $widget: "widget";
 
                     >.btn-label-warning {
                         &:hover {
-                            color: #fff;
+                            color: var(--txt-white);
                         }
                     }
 

@@ -1377,7 +1377,7 @@ mark,
 
 .login_add_content .create-acc {
   font-size: 14px;
-  color: #fff;
+  color: var(--txt-white);
 }
 
 .login_add_content .create-acc span {
@@ -1386,7 +1386,7 @@ mark,
 
 .btn-add-acc {
   background-color: $danger-color;
-  color: #fff;
+  color: var(--txt-white);
   border-radius: 20px;
 }
 
@@ -1582,7 +1582,7 @@ mark,
 }
 
 .text-white {
-  color: #fff;
+  color: var(--txt-white);
 }
 
 .pd-0 {
@@ -1620,7 +1620,7 @@ mark,
 
   .active {
     background-color: $danger-color;
-    color: #fff;
+    color: var(--txt-white);
   }
 }
 

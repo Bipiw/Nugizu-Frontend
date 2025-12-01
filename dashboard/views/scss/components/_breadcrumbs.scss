@@ -65,7 +65,7 @@
     }
 
     &-right {
-        color: #fff;
+        color: var(--txt-white);
 
         ul {
             justify-content: flex-end;
@@ -73,7 +73,7 @@
     }
 
     &-white {
-        color: #fff;
+        color: var(--txt-white);
 
         ul {
             li {

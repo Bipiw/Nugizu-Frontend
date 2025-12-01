@@ -2109,7 +2109,7 @@ a.ui-button:active,
 
 .ui-datepicker td.ui-datepicker-current-day {
     background: #333;
-    color: #fff;
+    color: var(--txt-white);
 }
 
 .ui-datepicker td.ui-datepicker-current-day a {

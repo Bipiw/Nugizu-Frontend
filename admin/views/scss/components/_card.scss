@@ -851,7 +851,7 @@ $card: "card";
         #{$selfHead} {
             #{$selfHead}-label {
                 #{$selfHead}-title {
-                    color: #fff;
+                    color: var(--txt-white);
 
                     small {
                         color: rgba(255, 255, 255, 0.8);
@@ -869,7 +869,7 @@ $card: "card";
         }
 
         #{$selfBody} {
-            color: #fff;
+            color: var(--txt-white);
         }
     }
 

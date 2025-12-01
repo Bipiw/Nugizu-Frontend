@@ -68,7 +68,6 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
 
         &:hover {
             border-width: 2px;
-
             border-color: $checkbox-bg;
             text-decoration: none !important;
             box-shadow: $checkbox-hover-shadow;
@@ -107,8 +106,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
             }
 
             &:after {
-                background-color: #000;
-                color: var(--txt-white);
+                @include bg-black;
                 content: "";
                 display: block;
                 position: relative;

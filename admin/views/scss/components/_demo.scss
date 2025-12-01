@@ -31,7 +31,7 @@ $right-space: 3rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover {
-        color: #fff;
+        color: var(--txt-white);
         width: 50px;
     }
 
@@ -269,7 +269,7 @@ $right-space: 3rem;
     .sticker-Btn {
         background-color: transparent;
         border: none;
-        color: #fff;
+        color: var(--txt-white);
         font-size: 14px;
         display: inline-block;
         padding: 11px 15px;

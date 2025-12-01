@@ -171,7 +171,7 @@ $dropzone-height: 160px;
 
                 li {
                     a {
-                        color: #fff;
+                        color: var(--txt-white);
 
                         &:hover {
                             color: $brand-color;
@@ -319,7 +319,7 @@ $dropzone-height: 160px;
 
             &:hover {
                 background: $danger-color;
-                color: #fff;
+                color: var(--txt-white);
                 border-color: $danger-color;
                 box-shadow: 0 2px 8px rgb(187, 187, 187);
             }

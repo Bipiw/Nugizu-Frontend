@@ -75,7 +75,7 @@
     justify-content: center;
     text-align: center;
     position: relative;
-    color: #fff;
+    color: var(--txt-white);
 
     &:after {
         background: rgba(36, 40, 56, 0.75);

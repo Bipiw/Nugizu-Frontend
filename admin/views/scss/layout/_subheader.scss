@@ -468,7 +468,7 @@
         .subheader__title {
             font-size: 1.8rem;
             margin-bottom: 0.5rem;
-            color: #fff;
+            color: var(--txt-white);
         }
 
         .subheader__desc {
@@ -485,7 +485,7 @@
                 &:hover,
                 &.subheader__breadcrumbs-home--active {
                     >i {
-                        color: #fff;
+                        color: var(--txt-white);
                     }
                 }
             }
@@ -495,7 +495,7 @@
 
                 &:hover,
                 &.subheader__breadcrumbs-link--active {
-                    color: #fff;
+                    color: var(--txt-white);
                 }
             }
 

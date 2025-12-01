@@ -429,7 +429,7 @@
                             &-arrpw,
                             &-icon,
                             &-text {
-                                color: #fff;
+                                color: var(--txt-white);
                             }
 
                             &-bullet {
@@ -455,7 +455,7 @@
                                 &-arrow,
                                 &-icon,
                                 &-text {
-                                    color: #fff;
+                                    color: var(--txt-white);
                                 }
 
                                 &-bullet.nav__link-bullet {
@@ -568,7 +568,7 @@
                     }
 
                     &:hover:not(.nav__item-disabled):not(.nav__item-sub):not(.nav__item-active)>.nav__link .nav__link-text {
-                        color: #fff;
+                        color: var(--txt-white);
                     }
                 }
             }
