@@ -26,7 +26,11 @@
             </div>
             <div class="review-block-body" role="cell">
                 <address class="address delivery-address">
-                    <p><?php echo $addresses['addr_name'] . ', ' . $addresses['addr_address1']; ?>
+                    <p><?php
+                        if (array_key_first($addresses) === 0) {
+                            $addresses = current($addresses);
+                        }
+                        echo $addresses['addr_name'] . ', ' . $addresses['addr_address1']; ?>
                         <?php if (strlen((string)$addresses['addr_address2']) > 0) {
                             echo ", " . $addresses['addr_address2']; ?>
                         <?php } ?>
@@ -145,7 +149,7 @@
     $(document).on('click', '.remove-chip', function() {
         const $li = $(this).closest('li.chip');
         const Key = $li.data('key');
-        const slotId = $li.data('slot-id')+'|'+$li.data('date');
-        cart.removeSlot(Key,slotId,'checkout')
+        const slotId = $li.data('slot-id') + '|' + $li.data('date');
+        cart.removeSlot(Key, slotId, 'checkout')
     });
 </script>
