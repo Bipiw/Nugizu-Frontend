@@ -465,3 +465,4 @@
     - Bug-097700 - Custom fields and specification data got merged into each other.
     - Bug-097785 - it shows invalid dashboard on track button.
     - Bug-097883 - Ux issue on edit address screen.
+    - Bug-095393 - it shows a multiple php errors for shipping address.
