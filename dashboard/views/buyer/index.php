@@ -198,7 +198,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                                 </td>
                                                 <td>
                                                     <ul class="actions">
-                                                        <li><a title="<?php echo Labels::getLabel('LBL_View_Order', $siteLangId); ?>"
+                                                        <li class="actions-item"><a class="actions-link" title="<?php echo Labels::getLabel('LBL_View_Order', $siteLangId); ?>"
                                                                 href="<?php echo $orderDetailUrl; ?>"><svg class="svg"
                                                                     width="18" height="18">
                                                                     <use
@@ -206,7 +206,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                                                     </use>
                                                                 </svg></a></li>
                                                         <?php if ($canCancelOrder) { ?>
-                                                            <li><a href="<?php echo UrlHelper::generateUrl('buyer', 'orderCancellationRequest', array($row['op_id'])); ?>"
+                                                            <li class="actions-item"><a class="actions-link" href="<?php echo UrlHelper::generateUrl('buyer', 'orderCancellationRequest', array($row['op_id'])); ?>"
                                                                     title="<?php echo Labels::getLabel('LBL_Cancel_Order', $siteLangId); ?>"><svg
                                                                         class="svg btn-icon-start" width="18" height="18">
                                                                         <use
@@ -214,7 +214,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                                                         </use>
                                                                     </svg></a></li> <?php } ?>
                                                         <?php if ($canSubmitFeedback && $isValidForReview) { ?>
-                                                            <li><a href="<?php echo UrlHelper::generateUrl('Buyer', 'orderFeedback', array($row['op_id'])); ?>"
+                                                            <li class="actions-item"><a class="actions-link" href="<?php echo UrlHelper::generateUrl('Buyer', 'orderFeedback', array($row['op_id'])); ?>"
                                                                     title="<?php echo Labels::getLabel('LBL_Feedback', $siteLangId); ?>">
                                                                     <svg class="svg" width="18" height="18">
                                                                         <use
@@ -222,7 +222,7 @@ $this->includeTemplate('_partial/dashboardNavigation.php');
                                                                         </use>
                                                                     </svg></a>
                                                             </li> <?php } ?>         <?php if ($canReturnRefund) { ?>
-                                                            <li><a href="<?php echo UrlHelper::generateUrl('Buyer', 'orderReturnRequest', array($row['op_id'])); ?>"
+                                                            <li class="actions-item"><a class="actions-link" href="<?php echo UrlHelper::generateUrl('Buyer', 'orderReturnRequest', array($row['op_id'])); ?>"
                                                                     title="<?php echo Labels::getLabel('LBL_Refund', $siteLangId); ?>"><svg
                                                                         class="svg btn-icon-start" width="18" height="18">
                                                                         <use
