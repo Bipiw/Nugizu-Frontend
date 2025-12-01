@@ -18,7 +18,7 @@ $btnSubmitFld->setFieldTagAttribute('class', 'btn btn-brand btn-wide');
     <section class="section" data-section="section">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-7 bg-gray rounded p-5">
+                <div class="col-lg-7 bg-gray-lightest rounded p-5">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>
             </div>

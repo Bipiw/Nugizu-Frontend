@@ -237,6 +237,7 @@ $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
 $bg-gray: var(--bg-gray);
 $bg-gray-light: var(--bg-gray-light);
 $bg-gray-lightest: var(--bg-gray-lightest);
+
 $bg-gray-dark: var(--bg-gray-dark);
 $bg-gray-darkest: var(--bg-gray-darkest);
 
@@ -337,27 +338,27 @@ $avatar-ratio: 1/1;
 }
 
 @mixin bg-gray {
-  background-color: $bg-gray;
+  background-color: var(--bg-gray);
   color: $txt-body;
 }
 
 @mixin bg-gray-light {
-  background-color: $bg-gray-light;
+  background-color: var(--bg-gray-light);
   color: $txt-body;
 }
 
 @mixin bg-gray-lightest {
-  background-color: $bg-gray-lightest;
+  background-color: var(--bg-gray-lightest);
   color: $txt-body;
 }
 
 @mixin bg-gray-dark {
-  background-color: $bg-gray-dark;
+  background-color: var(--bg-gray-dark);
   color: $txt-body;
 }
 
 @mixin bg-gray-darkest {
-  background-color: $bg-gray-darkest;
+  background-color: var(--bg-gray-darkest);
   color: $txt-body;
 }
 

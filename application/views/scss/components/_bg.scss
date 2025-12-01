@@ -28,8 +28,20 @@
   @include bg-gray;
 }
 
+.bg-gray-light {
+  @include bg-gray-light;
+}
+
+.bg-gray-lightest {
+  @include bg-gray-lightest;
+}
+
 .bg-gray-dark {
   @include bg-gray-dark;
+}
+
+.bg-gray-darkest {
+  @include bg-gray-darkest;
 }
 
 .bg-beige {
