@@ -59,7 +59,7 @@
     text-align: #{$start-direction};
     padding: 20px 60px 20px 60px;
     position: relative;
-    color: #fff;
+    color: var(--txt-white);
     /*font-size: 0;*/
     line-height: normal;
     background: url(../images/icon--attention.svg) no-repeat 15px 15px $danger-color;
@@ -78,14 +78,14 @@
 }
 
 .div_error li a {
-    color: #fff;
+    color: var(--txt-white);
     text-decoration: underline;
 }
 
 .div_info {
     font-weight: normal;
     position: relative;
-    color: #fff;
+    color: var(--txt-white);
     background: url(../images/icon--info.svg) no-repeat 15px 15px #02b4d1;
     background-size: 30px;
 }
@@ -101,7 +101,7 @@
 .div_info li a {
     font-weight: normal;
     text-decoration: none;
-    color: #fff;
+    color: var(--txt-white);
     cursor: default;
 }
 
@@ -109,7 +109,7 @@
     font-weight: normal;
     padding: 20px 40px 20px 60px;
     position: relative;
-    color: #fff;
+    color: var(--txt-white);
     background: url(../images/icon--success.svg) no-repeat 15px 15px #00b6ad;
     background-size: 30px;
 }
@@ -135,7 +135,7 @@
             font-weight: normal;
             font-size: 13px;
             text-decoration: none;
-            color: #fff;
+            color: var(--txt-white);
             cursor: default;
         }
     }

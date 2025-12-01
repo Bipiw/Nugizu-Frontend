@@ -325,7 +325,7 @@ $prefix: "yk-";
                     b {
                         font-size: 1.4rem;
                         font-weight: 500;
-                        color: #fff;
+                        color: var(--txt-white);
                     }
                 }
 
@@ -561,7 +561,7 @@ $head: "head";
 
     &.head--skin-dark {
         .#{$head}__title {
-            color: #fff;
+            color: var(--txt-white);
         }
 
         .#{$head}__sub {
@@ -582,10 +582,10 @@ $head: "head";
 
                         &:hover,
                         &.active {
-                            color: #fff;
+                            color: var(--txt-white);
 
                             >i {
-                                color: #fff;
+                                color: var(--txt-white);
                             }
                         }
                     }
@@ -771,7 +771,7 @@ $mykart: "mykart";
 
             .#{$mykart}__title {
                 padding-#{$start-direction}: 1rem;
-                color: #fff;
+                color: var(--txt-white);
                 font-size: 1.3rem;
                 font-weight: 500;
                 margin: 0;
@@ -848,7 +848,7 @@ $mykart: "mykart";
                             padding-top: 0.1rem;
 
                             &:hover {
-                                color: #fff;
+                                color: var(--txt-white);
                             }
                         }
                     }

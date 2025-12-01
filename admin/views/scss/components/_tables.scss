@@ -102,7 +102,7 @@
     & {
         .thead-dark {
             th {
-                color: #fff;
+                color: var(--txt-white);
                 background-color: $gray-800;
                 border-color: #454d55;
             }
@@ -727,7 +727,7 @@
     }
 
     &-dark {
-        color: #fff;
+        color: var(--txt-white);
         background-color: $gray-800;
 
         th {
@@ -762,7 +762,7 @@
             tbody {
                 tr {
                     &:hover {
-                        color: #fff;
+                        color: var(--txt-white);
                         @include bg-blur-white;
                     }
                 }

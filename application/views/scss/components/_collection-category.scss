@@ -580,12 +580,6 @@
         }
 
         &.slick-prev {
-            #{$start-direction}: 0;
-
-            @include media-breakpoint-up(xl) {
-                // #{$start-direction}: -10px;
-            }
-
             &:before {
                 transform: rotate(136deg * $transform-direction);
                 margin-#{$end-direction}: -7px;
@@ -593,11 +587,8 @@
         }
 
         &.slick-next {
-            #{$end-direction}: 0;
 
-            @include media-breakpoint-up(xl) {
-                // #{$end-direction}: -10px;
-            }
+
 
             &:before {
                 margin-#{$start-direction}: -7px;
@@ -608,6 +599,8 @@
         &:hover {
             @include bg-black;
         }
+
+
     }
 
     &-item {

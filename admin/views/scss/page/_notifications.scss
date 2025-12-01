@@ -74,7 +74,7 @@
             transform: translate(-50%, -50%);
             pointer-events: none;
             content: attr(data-title);
-            color: #fff;
+            color: var(--txt-white);
         }
     }
 

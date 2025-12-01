@@ -53,16 +53,16 @@
   &.alert-brand {
     background: #366cf3;
     border: 1px solid #366cf3;
-    color: #fff;
+    color: var(--txt-white);
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
 
       hr {
         border-top-color: #fff;
@@ -72,7 +72,7 @@
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -149,21 +149,21 @@
 
   &.alert-outline-light {
     border: 1px solid #fff;
-    color: #fff;
+    color: var(--txt-white);
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
     }
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -174,17 +174,17 @@
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
     }
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -192,16 +192,16 @@
   &.alert-dark {
     background: #282a3c;
     border: 1px solid #282a3c;
-    color: #fff;
+    color: var(--txt-white);
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
 
       hr {
         border-top-color: #fff;
@@ -211,7 +211,7 @@
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -262,16 +262,16 @@
   &.alert-primary {
     background: #5867dd;
     border: 1px solid #5867dd;
-    color: #fff;
+    color: var(--txt-white);
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
 
       hr {
         border-top-color: #fff;
@@ -281,7 +281,7 @@
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -332,16 +332,16 @@
   &.alert-success {
     background: #1dc9b7;
     border: 1px solid #1dc9b7;
-    color: #fff;
+    color: var(--txt-white);
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
 
       hr {
         border-top-color: #fff;
@@ -351,7 +351,7 @@
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -402,16 +402,16 @@
   &.alert-info {
     background: #5578eb;
     border: 1px solid #5578eb;
-    color: #fff;
+    color: var(--txt-white);
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
 
       hr {
         border-top-color: #fff;
@@ -421,7 +421,7 @@
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -540,18 +540,18 @@
   }
 
   &.alert-danger {
-    color: #fff;
+    color: var(--txt-white);
     background: $danger-color;
     border: 1px solid $danger-color;
 
     .alert-icon {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
 
     .alert-text {
-      color: #fff;
+      color: var(--txt-white);
 
       hr {
         border-top-color: #fff;
@@ -561,7 +561,7 @@
 
     .alert-close {
       i {
-        color: #fff;
+        color: var(--txt-white);
       }
     }
   }
@@ -648,7 +648,7 @@
     &:before {
       content: "";
       font-size: 1.1rem;
-      color: #fff;
+      color: var(--txt-white);
       opacity: 0.7;
       transition: all 0.3s;
     }

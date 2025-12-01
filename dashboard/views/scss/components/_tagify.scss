@@ -51,7 +51,7 @@
 
                 i {
                     background-color: #dc3545;
-                    color: #fff;
+                    color: var(--txt-white);
                 }
             }
         }
@@ -68,7 +68,7 @@
             border-radius: 50%;
 
             &:hover {
-                color: #fff;
+                color: var(--txt-white);
                 background-color: $txt-body;
             }
         }

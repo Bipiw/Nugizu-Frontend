@@ -376,7 +376,7 @@ $avatar-ratio: 1/1;
 @mixin bg-blur-gray {
   backdrop-filter: blur(8px);
   background-color: rgba(41, 41, 41, 0.45);
-  color: #fff;
+  color: var(--txt-white);
 }
 
 @mixin bg-form {
