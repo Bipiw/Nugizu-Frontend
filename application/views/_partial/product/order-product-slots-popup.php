@@ -31,7 +31,7 @@ if (!empty($bookedSlots['booked_slots'])) {
         </path>
     </svg>
 </button>
-        <div class="dropdown-menu" id="quantity-' . $order['op_qty'] . '">
+        <div class="dropdown-menu dropdown-slotes" id="quantity-' . $order['op_qty'] . '">
             <div class="booked-slotes">
                 <div class="booked-slotes-head">
                     <h6 class="h6">' . Labels::getLabel('LBL_SLOTS:') . '</h6>

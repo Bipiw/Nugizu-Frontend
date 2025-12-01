@@ -4,7 +4,7 @@
         <li class="time-slot-item">
             <input type="radio" class="control-input" name="timeSlot" id="<?php echo $slot['tslot_id'] ?>" onclick="selectTimeSlot(this, '<?php echo $code; ?>');" <?php echo ($slotId == $slot['tslot_id']) ? 'checked=checked' : ''; ?>>
             <label class="control-label" for="<?php echo $slot['tslot_id'] ?>">
-                <span class="time"><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?> - <?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?> </span>
+                <span class="time"><span><?php echo date('H:i', strtotime($slot['tslot_from_time'])); ?></span> - <span><?php echo date('H:i', strtotime($slot['tslot_to_time'])); ?> </span></span>
             </label>
         </li>
     <?php }

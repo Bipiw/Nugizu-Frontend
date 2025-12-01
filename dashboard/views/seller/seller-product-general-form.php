@@ -243,12 +243,12 @@ if (null !== $fld) {
                 </div>
             <?php } ?>
 
-            <?php if (!in_array($product_type,[Product::PRODUCT_TYPE_DIGITAL,Product::PRODUCT_TYPE_CLASSIFIED])) {
+            <?php if (!in_array($product_type, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 $col = 6;
                 if ($hidden && $product_type == Product::PRODUCT_TYPE_SERVICE) {
                     $col = 12;
                 }
-            ?>
+                ?>
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
@@ -289,7 +289,7 @@ if (null !== $fld) {
             <?php } ?>
 
             <div class="row">
-                <?php if (!in_array($product_type,[Product::PRODUCT_TYPE_SERVICE,Product::PRODUCT_TYPE_CLASSIFIED])) { ?>
+                <?php if (!in_array($product_type, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) { ?>
                     <div class="selprod_cod_enabled_fld col-md-6">
                         <div class="field-set">
                             <div class="caption-wraper"><label
@@ -390,7 +390,7 @@ if (null !== $fld) {
                                         <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
                                             title="<?php echo $selPriceTitle; ?>"></i>
                                     </th>
-                                    <?php if (!in_array($product_type,[Product::PRODUCT_TYPE_SERVICE,Product::PRODUCT_TYPE_CLASSIFIED])) { ?>
+                                    <?php if (!in_array($product_type, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) { ?>
                                         <th style="min-width:100px;">
                                             <?php echo Labels::getLabel('LBL_Quantity', $siteLangId); ?>
                                             <i class="fa fa-info-circle" data-bs-toggle="tooltip" data-placement="right"
@@ -443,10 +443,10 @@ if (null !== $fld) {
                                                 </button>
                                             </td>
                                         </tr>
-                                    <?php
+                                        <?php
                                         $i++;
                                     } ?>
-                                <?php
+                                    <?php
                                 } else { ?>
                                     <tr>
                                         <?php if (!empty($optionValues)) { ?>
@@ -457,7 +457,7 @@ if (null !== $fld) {
                                         </td>
                                         <td><?php echo $frmSellerProduct->getFieldHtml('selprod_price'); ?>
                                         </td>
-                                        <?php if (!in_array($product_type,[Product::PRODUCT_TYPE_SERVICE,Product::PRODUCT_TYPE_CLASSIFIED])) { ?>
+                                        <?php if (!in_array($product_type, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) { ?>
                                             <td><?php echo $frmSellerProduct->getFieldHtml('selprod_stock'); ?>
                                             </td>
 
@@ -504,7 +504,7 @@ if (null !== $fld) {
                         </div>
                     </div>
                 </div>
-            <?php
+                <?php
             }
             $languages = Language::getAllNames();
             unset($languages[$siteLangId]);
@@ -622,11 +622,12 @@ if (null !== $fld) {
                                     <h5 class="card-title">
                                         <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                                     </h5>
-                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
+
                                 </div>
                             </div>
                             <div class="card-body" id="unAvailableDates">
-                                <div class="">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_unavilable_date_type'); ?>
+                                <div class="mt-3">
                                     <div class="flatpikr-custom-calendar flatpikr-custom-calendar-lg">
                                         <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
                                     </div>
@@ -685,14 +686,14 @@ if (null !== $fld) {
     var PRODUCT_TYPE_DIGITAL = <?php echo Product::PRODUCT_TYPE_DIGITAL; ?>;
     var PRODUCT_TYPE_SERVICE = <?php echo Product::PRODUCT_TYPE_SERVICE; ?>;
     var productType = <?php echo $product_type; ?>;
-    $("document").ready(function() {
+    $("document").ready(function () {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
         var INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
         var shippedBySeller = <?php echo $shippedBySeller; ?>;
         if (productType == PRODUCT_TYPE_DIGITAL || shippedBySeller == 0) {
             $(".selprod_cod_enabled_fld").hide();
         }
-        $("input[name='selprod_track_inventory']").change(function() {
+        $("input[name='selprod_track_inventory']").change(function () {
             if ($(this).prop("checked") == false) {
                 $("input[name='selprod_threshold_stock_level']").val(0);
                 $("input[name='selprod_threshold_stock_level']").attr("disabled", "disabled");
@@ -703,7 +704,7 @@ if (null !== $fld) {
 
         $("input[name='selprod_track_inventory']").trigger('change');
 
-        $("input[name='use_shop_policy']").change(function() {
+        $("input[name='use_shop_policy']").change(function () {
             if ($(this).is(":checked")) {
                 $('.use-shop-policy').addClass('hidden');
             } else {
@@ -711,11 +712,11 @@ if (null !== $fld) {
             }
         });
 
-        $(document).on('keyup', ".optionFld-js input", function() {
+        $(document).on('keyup', ".optionFld-js input", function () {
             var currentObj = $(this);
             var showCopyBtn = true;
             if (currentObj.val().length > 0) {
-                currentObj.parent().parent().find('input').each(function() {
+                currentObj.parent().parent().find('input').each(function () {
                     if ($(this).parent().hasClass('fldSku') && CONF_PRODUCT_SKU_MANDATORY !=
                         1) {
                         return;
@@ -728,13 +729,13 @@ if (null !== $fld) {
                 currentObj.removeClass('error');
             } else {
                 var allEmpty = true;
-                currentObj.parent().parent().find('input').each(function() {
+                currentObj.parent().parent().find('input').each(function () {
                     if ($(this).val().length > 0) {
                         allEmpty = false;
                     }
                 });
                 if (allEmpty) {
-                    currentObj.parent().parent().find('input').each(function() {
+                    currentObj.parent().parent().find('input').each(function () {
                         $(this).removeClass('error');
                         showCopyBtn = false;
                     });
@@ -753,9 +754,9 @@ if (null !== $fld) {
         });
 
 
-        copyRowData = function(btn) {
+        copyRowData = function (btn) {
             var copiedData = '';
-            $(btn).parent().parent().find('input').each(function() {
+            $(btn).parent().parent().find('input').each(function () {
                 copiedData = copiedData + $(this).val() + '\t';
             });
 
@@ -773,13 +774,13 @@ if (null !== $fld) {
     });
 
 
-    $(document).on('paste', '.optionFld-js input', function(e) {
+    $(document).on('paste', '.optionFld-js input', function (e) {
         e.preventDefault();
         var pastedData = e.originalEvent.clipboardData.getData('text');
         var pastedDataArr = pastedData.split('\t');
         if (1 < pastedDataArr.length) {
             var count = 0;
-            $(this).parent().parent().find('input').each(function() {
+            $(this).parent().parent().find('input').each(function () {
                 $(this).val('')
                 $(this).val(pastedDataArr[count])
                 count = parseInt(count) + 1;
@@ -797,7 +798,7 @@ if (null !== $fld) {
     let unavilableDates = {};
 
     <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
-        $(document).ready(function() {
+        $(document).ready(function () {
             const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
             unavilableDates[selectedType] =
                 <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
@@ -807,7 +808,7 @@ if (null !== $fld) {
                 minDate: "today",
                 inline: true,
                 defaultDate: unavilableDates[selectedType],
-                onChange: function(selectedDates, dateStr, instance) {
+                onChange: function (selectedDates, dateStr, instance) {
                     const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
                     unavilableDates[type] = selectedDates.map(date =>
                         instance.formatDate(date, "Y-m-d")
@@ -815,7 +816,7 @@ if (null !== $fld) {
                 }
             });
 
-            $('input[name="selprod_unavilable_date_type"]').on('change', function() {
+            $('input[name="selprod_unavilable_date_type"]').on('change', function () {
                 const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)')
                     .val(); // optional
                 const newType = $(this).val();

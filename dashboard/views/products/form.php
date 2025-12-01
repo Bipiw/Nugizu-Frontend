@@ -125,8 +125,11 @@ if (null != $fld) {
                                                 </button>
                                                 <div class="dropdown-menu dropdown-menu-end">
                                                     <?php foreach ($warrantTypes as $type => $name) { ?>
-                                                        <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
-                                                            data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
+                                                        <div class="dropdown-menu-item">
+                                                            <a class="dropdown-menu-link warrantyTypeJs"
+                                                                href="javascript:void(0)"
+                                                                data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
+                                                        </div>
                                                     <?php } ?>
                                                 </div>
                                             </div>
@@ -172,7 +175,7 @@ if (null != $fld) {
                                 <div class="row justify-content-between">
                                     <?php if ($productType == Product::PRODUCT_TYPE_CLASSIFIED) {
                                         echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
-                                    }?>
+                                    } ?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 6); ?>
@@ -452,11 +455,10 @@ if (null != $fld) {
                                     <h5 class="card-title">
                                         <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                                     </h5>
-
                                 </div>
-                                <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                             </div>
                             <div class="card-body" id="unAvailableDates">
+                                <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                                 <div class="">
                                     <div class="flatpikr-custom-calendar">
                                         <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>

@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (!empty($zones)) { ?>
-    <ul class="list-group list-shipping">
+    <ul class="list-shipping">
         <?php foreach ($zones as $zone) {
             $zoneId = $zone['shipzone_id'];
             $locationData = (isset($zoneLocations[$zoneId])) ? $zoneLocations[$zoneId] : array();
@@ -12,54 +12,65 @@
             }
             $shipProZoneId = $zone['shipprozone_id'];
             $shipRates = (isset($shipRatesData[$shipProZoneId])) ? $shipRatesData[$shipProZoneId] : array(); ?>
-            <li class="list-group-item zoneRates-js">
-                <div class="row justify-content-between">
-                    <div class="col">
-                        <div class="shipping-states">
-                            <span class="box-icon"><i class="fa fa-globe"> </i></span>
-                            <div class="detail">
-                                <h6><?php echo $zone['shipzone_name'] ?></h6>
-                                <p><span><?php echo implode(', ', $countryNames); ?></span></p>
+            <li class="list-shipping-item zoneRates-js">
+                <div class="list-shipping-head">
+                    <div class="row justify-content-between">
+                        <div class="col">
+                            <div class="shipping-states">
+                                <span class="box-icon"><i class="fa fa-globe"> </i></span>
+                                <div class="detail">
+                                    <h6 class="h6"><?php echo $zone['shipzone_name'] ?></h6>
+                                    <p><span><?php echo implode(', ', $countryNames); ?></span></p>
+                                </div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col"></div>
                             </div>
                         </div>
-                        <div class="row no-gutters">
-                            <div class="col"></div>
+                        <div class="col-auto">
+                            <?php if ($canEdit) { ?>
+                                <ul class="actions">
+                                    <li class="actions-item">
+                                        <a class="actions-link" href="javascript:void(0);"
+                                            onclick="zoneForm(<?php echo $profile_id; ?>, <?php echo $zone['shipzone_id'] ?>)"
+                                            title="<?php echo Labels::getLabel("LBL_Edit_Zone", $siteLangId); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <li class="actions-item">
+                                        <a class="actions-link" href="javascript:void(0);"
+                                            onclick="deleteZone(<?php echo $shipProZoneId ?>)"
+                                            title="<?php echo Labels::getLabel("LBL_Delete_Zone", $siteLangId); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <li class="actions-item">
+                                        <a class="actions-link" href="javascript:void(0)"
+                                            title="<?php echo Labels::getLabel("LBL_Add_Rates", $siteLangId); ?>"
+                                            onclick="addEditShipRates(<?php echo $shipProZoneId; ?>, 0);">
+                                            <svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                </ul>
+                            <?php } ?>
                         </div>
-                    </div>
-                    <div class="col-auto">
-                        <?php if ($canEdit) { ?>
-                            <ul class="actions">
-                                <li class="actions-item">
-                                    <a class="actions-link" href="javascript:void(0);" onclick="zoneForm(<?php echo $profile_id; ?>, <?php echo $zone['shipzone_id'] ?>)" title="<?php echo Labels::getLabel("LBL_Edit_Zone", $siteLangId); ?>">
-                                        <svg class="svg" width="18" height="18">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#edit">
-                                            </use>
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li class="actions-item">
-                                    <a class="actions-link" href="javascript:void(0);" onclick="deleteZone(<?php echo $shipProZoneId ?>)" title="<?php echo Labels::getLabel("LBL_Delete_Zone", $siteLangId); ?>">
-                                        <svg class="svg" width="18" height="18">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
-                                            </use>
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li class="actions-item">
-                                    <a class="actions-link" href="javascript:void(0)" title="<?php echo Labels::getLabel("LBL_Add_Rates", $siteLangId); ?>" onclick="addEditShipRates(<?php echo $shipProZoneId; ?>, 0);">
-                                        <svg class="svg" width="18" height="18">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
-                                            </use>
-                                        </svg>
-                                    </a>
-                                </li>
-                            </ul>
-                        <?php } ?>
                     </div>
                 </div>
                 <?php if (!empty($shipRates)) { ?>
                     <div class="js-scrollable table-wrap table-responsive">
-                        <table class="table table-justified table-rates mt-3">
+                        <table class="table table-justified table-rates">
                             <thead>
                                 <tr>
                                     <th><?php echo Labels::getLabel("LBL_Rate_Name", $siteLangId); ?>
@@ -78,7 +89,8 @@
                                 foreach ($shipRates as $rate) { ?>
                                     <tr>
                                         <td><?php echo $rate['shiprate_rate_name']; ?>
-                                        <td><?php echo $conditionTypes[$rate['shiprate_condition_type']] ?? Labels::getLabel('LBL_N/A', $siteLangId); ?> </td>
+                                        <td><?php echo $conditionTypes[$rate['shiprate_condition_type']] ?? Labels::getLabel('LBL_N/A', $siteLangId); ?>
+                                        </td>
                                         </td>
                                         <td>
                                             <?php if ($rate['shiprate_condition_type'] > 0) {
@@ -98,17 +110,23 @@
                                             <?php if ($canEdit) { ?>
                                                 <ul class="actions">
                                                     <li class="actions-item">
-                                                        <a class="actions-link" href="javascript:void(0);" onclick="addEditShipRates(<?php echo $rate['shiprate_shipprozone_id'] ?>, <?php echo $rate['shiprate_id'] ?>);" title="<?php echo Labels::getLabel("LBL_Edit", $siteLangId); ?>">
+                                                        <a class="actions-link" href="javascript:void(0);"
+                                                            onclick="addEditShipRates(<?php echo $rate['shiprate_shipprozone_id'] ?>, <?php echo $rate['shiprate_id'] ?>);"
+                                                            title="<?php echo Labels::getLabel("LBL_Edit", $siteLangId); ?>">
                                                             <svg class="svg" width="18" height="18">
-                                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#edit">
+                                                                <use
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#edit">
                                                                 </use>
                                                             </svg>
                                                         </a>
                                                     </li>
                                                     <li class="actions-item">
-                                                        <a class="actions-link" href="javascript:void(0);" onclick="deleteRate(<?php echo $rate['shiprate_id'] ?>)" title="<?php echo Labels::getLabel("LBL_Delete", $siteLangId); ?>">
+                                                        <a class="actions-link" href="javascript:void(0);"
+                                                            onclick="deleteRate(<?php echo $rate['shiprate_id'] ?>)"
+                                                            title="<?php echo Labels::getLabel("LBL_Delete", $siteLangId); ?>">
                                                             <svg class="svg" width="18" height="18">
-                                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
+                                                                <use
+                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
                                                                 </use>
                                                             </svg>
                                                         </a>

@@ -289,14 +289,12 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 
     &-link {
-
         @include bg-white;
-
         font-size: 14px;
         font-weight: $font-weight-bold;
         border-radius: 10px;
         border: $border;
-        border-color: rgb(168, 168, 168);
+        //  border-color: rgb(168, 168, 168);
         // box-shadow: 1px 1px 1px grey;
         padding: 0.4rem 1rem;
         display: flex;
@@ -307,9 +305,9 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
         &:focus,
         &:active {
             color: currentColor;
-            border-color: currentColor;
+            border-color: var(--border-dark);
             text-decoration: none;
-            box-shadow: $btn-hover-shadow;
+            //  box-shadow: $btn-hover-shadow;
             cursor: pointer;
         }
 

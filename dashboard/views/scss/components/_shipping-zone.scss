@@ -1,7 +1,18 @@
 //Shipping Zone
 .list-shipping {
-  .list-group-item {
+  &-head {
+    @include bg-gray-dark;
+    border-radius: $common-radius;
     padding: 1rem;
+    margin: 1rem;
+  }
+
+  &-item {
+    padding: 0;
+
+    &+& {
+      border-top: $border;
+    }
   }
 
   .shipping-states {
@@ -15,12 +26,13 @@
     }
 
     .detail {
-      h6 {
+      .h6 {
         margin: 0;
         font-size: 0.85rem;
       }
 
       p {
+        color: $txt-gray;
         font-size: 0.75rem;
       }
     }
@@ -30,7 +42,8 @@
 
     th,
     td {
-      padding: 0.6rem 0;
+      padding-block: 10px;
+      //padding: 0.6rem 0;
     }
   }
 }

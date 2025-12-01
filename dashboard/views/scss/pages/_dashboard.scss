@@ -235,6 +235,8 @@
 	.header-dashboard {
 		@include bg-blur-white;
 		background-color: transparent;
+		backdrop-filter: blur(7px);
+		border-bottom: $border-light;
 		padding: 10px 1rem;
 		position: sticky;
 		top: 0;
@@ -250,8 +252,6 @@
 		// // background-color: $bg-white;
 		// box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21%);
 		//box-shadow: $shadow-theme;
-		backdrop-filter: blur(7px);
-		border-bottom: $border;
 
 		@include media-breakpoint-up(lg) {
 			border-top-#{$end-direction}-radius: 4px;

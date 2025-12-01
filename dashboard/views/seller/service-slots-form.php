@@ -99,8 +99,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                     </td>
                                     <td class="align-right">
                                         <ul class="actions">
-                                            <li class="addRowBtn<?php echo $i; ?>-js d-none">
-                                                <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')" class="">
+                                            <li class="actions-item addRowBtn<?php echo $i; ?>-js d-none">
+                                                <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')" class="actions-link">
                                                     <svg class="svg" width="16" height="16">
                                                         <use
                                                             xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
@@ -109,8 +109,8 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                                 </a>
                                             </li>
                                             <?php if ($key != 0) { ?>
-                                                <li class="btn-remove-row-js removeRowBtn<?php echo $i; ?>-js d-none" data-day="<?php echo $i; ?>">
-                                                    <a href="javascript:void(0)" class="">
+                                                <li class="actions-item btn-remove-row-js removeRowBtn<?php echo $i; ?>-js d-none" data-day="<?php echo $i; ?>">
+                                                    <a href="javascript:void(0)" class="actions-link">
                                                         <svg class="svg" width="16" height="16">
                                                             <use
                                                                 xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#delete">
@@ -157,9 +157,9 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                                 </td>
                                 <td class="align-right">
                                     <ul class="actions">
-                                        <li class="addRowBtn<?php echo $i; ?>-js d-none">
+                                        <li class="actions-item addRowBtn<?php echo $i; ?>-js d-none">
                                             <a href="javascript:void(0)" onclick="addRow('<?php echo $i; ?>')"
-                                                class=""><svg class="svg" width="16" height="16">
+                                                class="actions-link"><svg class="svg" width="16" height="16">
                                                     <use
                                                         xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                     </use>
@@ -189,7 +189,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
     var ADD = "<?php echo Labels::getLabel('BTN_ADD', $siteLangId); ?>";
     var NOSLOTS = "<?php echo Labels::getLabel('LBL_NO_SLOTS_SELECTED', $siteLangId); ?>";
     var SHOPSLOTS = "<?php echo Labels::getLabel('LBL_SHOP`s_AVALIBILITY_SLOTS_WILL_BE_USED', $siteLangId); ?>";
-    
+
     $(document).ready(function() {
 
         $(document).on("click", ".btn-remove-row-js", function() {
@@ -210,13 +210,13 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
             rowHtml += '<td>' + fromTimeHtml + '</td>';
             rowHtml += '<td>' + toTimeHtml + '</td>';
             rowHtml += '<td class="align-right"><ul class="actions">';
-            rowHtml += '<li class="d-none addRowBtn' + day +
+            rowHtml += '<li class="actions-item d-none addRowBtn' + day +
                 '-js"><a href="javascript:void(0)" onclick="addRow(' + day +
-                ')" class=""><svg class="svg" width="16" height="16"><use xlink:href="' + siteConstants
+                ')" class="actions-link"><svg class="svg" width="16" height="16"><use xlink:href="' + siteConstants
                 .webroot + 'images/retina/sprite-actions.svg#add"></use> </svg></a></li>';
-            rowHtml += '<li class="btn-remove-row-js removeRowBtn' + day +
+            rowHtml += '<li class="actions-item btn-remove-row-js removeRowBtn' + day +
                 '-js" data-day=' + day +
-                '><a href="javascript:void(0)" > <svg class="svg" width="16" height="16"> <use xlink:href="' +
+                '><a href="javascript:void(0)" class="actions-link"> <svg class="svg" width="16" height="16"> <use xlink:href="' +
                 siteConstants.webroot + 'images/retina/sprite-actions.svg#delete"> </use></svg></a></li>';
             rowHtml += '</td>';
 
@@ -323,6 +323,7 @@ $slotTypeFld->setFieldTagAttribute('class', 'availabilityType-js');
                 $(rowElement + " .addRowBtn" + day + '-js').removeClass('d-none');
                 $(rowElement + " .removeRowBtn" + day + '-js').removeClass('d-none');
             } else {
+                $(rowElement + " .removeRowBtn" + day + '-js').removeClass('d-none');
                 $(rowElement + " .addRowBtn" + day + '-js').addClass('d-none');
             }
         }
