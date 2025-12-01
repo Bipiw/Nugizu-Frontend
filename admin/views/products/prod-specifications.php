@@ -27,7 +27,7 @@ foreach ($productSpecifications as  $specification) {
         switch ($key) {
             case 'action':
                 $ul = new HtmlElement("ul", array('class' => 'actions'));
-                $li = $ul->appendElement('li');
+                $li = $ul->appendElement('li', ['class' => 'actions-item']);
                 $li->appendElement(
                     'input',
                     [
@@ -41,6 +41,7 @@ foreach ($productSpecifications as  $specification) {
                     'a',
                     [
                         'href' => 'javascript:void(0)',
+                        'class' => 'actions-link',
                         'title' => Labels::getLabel('BTN_EDIT', $langId),
                         'onclick' => "editProdSpec(this)"
                     ],
@@ -52,13 +53,14 @@ foreach ($productSpecifications as  $specification) {
                     true
                 );
 
-                $li = $ul->appendElement('li');
+                $li = $ul->appendElement('li', ['class' => 'actions-item']);
                 $li->appendElement(
                     'a',
                     [
                         'href' => 'javascript:void(0)',
                         'title' => Labels::getLabel('BTN_DELETE', $langId),
                         'onclick' => "deleteProdSpec(this)",
+                        'class' => 'actions-link',
                         'data-id' => $prodSpecId,
                         'data-lang-id' => $langId,
                     ],

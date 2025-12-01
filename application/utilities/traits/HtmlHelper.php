@@ -533,4 +533,29 @@ class HtmlHelper
                 break;
         }
     }
+
+    public static function hasHtmlContent(string|null $html): bool
+    {
+        $html = $html ?? '';
+        if ($html === '') {
+            return false;
+        }
+        $decoded = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $noBr = preg_replace('/<br\s*\/?>/i', '', $decoded);
+
+        $noBr = preg_replace('/&lt;\s*br\b[^&]*&gt;/i', '', $noBr);
+        $clean = strip_tags($noBr);
+        $clean = str_replace(
+            ['&nbsp;', "\xc2\xa0", "\u{00A0}", "\u{200B}", "\u{FEFF}"],
+            '',
+            $clean
+        );
+
+        $clean = preg_replace('/[\x00-\x1F\x7F]+/u', '', $clean);
+        $clean = preg_replace('/\s+/u', ' ', $clean);
+
+        $clean = trim($clean);
+
+        return ($clean !== '');
+    }
 }

@@ -369,15 +369,15 @@ $(document).ready(function () {
         html += '<td class="valueJs text-break">' + value + '<input type="hidden" name="specifications[' + rowCount + '][value]" value="' + value + '" data-fatreq="{&quot;required&quot;:false}" /> </td>';
         html += '<td class="groupJs text-break">' + group + '<input type="hidden" name="specifications[' + rowCount + '][group]"  value="' + group + '" data-fatreq="{&quot;required&quot;:false}" /> </td>';
         html += '<td class="align-right"><ul class="actions">' +
-            '<li><input type="hidden" name="specifications[' + rowCount + '][id]" value="' + prodSpecId + '"  data-fatreq="{&quot;required&quot;:false}"/>' +
-            '<a href="javascript:void(0)"  onclick="editProdSpec(this)">' +
+            '<li class ="actions-item"><input type="hidden" name="specifications[' + rowCount + '][id]" value="' + prodSpecId + '"  data-fatreq="{&quot;required&quot;:false}"/>' +
+            '<a href="javascript:void(0)"  class="actions-link", onclick="editProdSpec(this)">' +
             '<svg class="svg" width="18" height="18">' +
             '<use xlink:href="' + siteConstants.webroot + 'images/retina/sprite-actions.svg#edit">' +
             '</use>' +
             '</svg>' +
             '</a></li>' +
-            '<li>' +
-            '<a href="javascript:void(0)" onclick="deleteProdSpec(this)">' +
+            '<li class ="actions-item">' +
+            '<a href="javascript:void(0)" class="actions-link" onclick="deleteProdSpec(this)">' +
             '<svg class="svg" width="18" height="18">' +
             '<use xlink:href="' + siteConstants.webroot + 'images/retina/sprite-actions.svg#delete">' +
             '</use>' +

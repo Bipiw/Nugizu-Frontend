@@ -194,11 +194,11 @@
                         <div class="classified-content-start">
                             <div class="classified-detail">
                                 <div class="classified-detail-item">
-                                    <h2 class="classified-detail-head">
-                                        <?php echo Labels::getLabel('LBL_Specifications', $siteLangId); ?></h2>
                                     <?php
                                     /* Custom Fields */
                                     if (!empty($attributes) || !empty($productSpecifications)) { ?>
+                                        <h2 class="classified-detail-head">
+                                            <?php echo Labels::getLabel('LBL_Specifications', $siteLangId); ?></h2>
                                         <ul class="list-classified">
                                             <?php }
 
@@ -311,19 +311,21 @@
                                     <?php } ?>
 
                                 </div>
-                                <div class="classified-detail-item">
-                                    <h2 class="classified-detail-head">
-                                        <?php echo Labels::getLabel('LBL_Description', $siteLangId); ?>
-                                    </h2>
-                                    <div class="">
-                                        <div class="classified-detail-data">
-                                            <div class="cms">
-                                                <?php echo CommonHelper::renderHtml($product['product_description'], true); ?>
+                                <?php if (HtmlHelper::hasHtmlContent($product['product_description'])) { ?>
+                                    <div class="classified-detail-item">
+                                        <h2 class="classified-detail-head">
+                                            <?php echo Labels::getLabel('LBL_Description', $siteLangId); ?>
+                                        </h2>
+                                        <div class="">
+                                            <div class="classified-detail-data">
+                                                <div class="cms">
+                                                    <?php echo CommonHelper::renderHtml($product['product_description'], true); ?>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <?php if (isset($product['selprod_features']) && !empty($product['selprod_features'])) {
+                                <?php }
+                                if (isset($product['selprod_features']) && !empty($product['selprod_features'])) {
                                     $featuresArr = explode(',', $product['selprod_features']);
                                 ?>
                                     <div class="classified-detail-item">
