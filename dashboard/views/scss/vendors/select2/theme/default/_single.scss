@@ -1,5 +1,4 @@
 .select2-selection--single {
-
     @include bg-white;
     border: 1px solid #aaa;
     border-radius: 4px;
@@ -24,12 +23,9 @@
 
     .select2-selection__arrow {
         height: 26px;
-
         position: absolute;
-
         top: 1px;
         #{$end-direction}: 1px;
-
         width: 20px;
 
         b {
