@@ -206,7 +206,7 @@ class ProductSearch extends SearchBase
 
         if ($this->langId) {
             $this->joinTable(SellerProduct::DB_TBL_LANG, 'LEFT OUTER JOIN', 'msellprod.selprod_id = sprods_l.selprodlang_selprod_id AND sprods_l.selprodlang_lang_id = ' . $this->langId, 'sprods_l');
-            $fields2 = array('selprod_title', 'selprod_warranty', 'selprod_return_policy', 'sprods_l.selprod_comments as selprodComments');
+            $fields2 = array('selprod_title', 'selprod_warranty', 'selprod_return_policy', 'sprods_l.selprod_comments as selprodComments', 'sprods_l.selprod_features as selprodFeatures');
         }
 
         if (isset($criteria['optionvalue']) && $criteria['optionvalue'] != '') {
@@ -406,7 +406,7 @@ class ProductSearch extends SearchBase
         }
 
         $now = FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d');
-        if ($joinSpecialPrice == true) {            
+        if ($joinSpecialPrice == true) {
             if ('' == $splPriceForDate) {
                 $splPriceForDate = $now;
             }
@@ -416,7 +416,7 @@ class ProductSearch extends SearchBase
             $fields2 = array();
             if ($this->langId) {
                 $srch->joinTable(SellerProduct::DB_TBL_LANG, 'LEFT OUTER JOIN', 'sprods.selprod_id = sprods_l.selprodlang_selprod_id AND sprods_l.selprodlang_lang_id = ' . $this->langId, 'sprods_l');
-                $fields2 = array('selprod_title', 'selprod_warranty', 'selprod_return_policy', 'sprods_l.selprod_comments as selprodComments');
+                $fields2 = array('selprod_title', 'selprod_warranty', 'selprod_return_policy', 'sprods_l.selprod_comments as selprodComments', 'sprods_l.selprod_features as selprodFeatures');
             }
 
             $srch->joinTable(

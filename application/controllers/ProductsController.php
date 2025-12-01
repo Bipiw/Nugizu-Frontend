@@ -661,6 +661,7 @@ class ProductsController extends MyAppController
                 'selprod_warranty',
                 'selprod_return_policy',
                 'selprodComments',
+                'selprodFeatures',
                 'theprice',
                 'selprod_stock',
                 'selprod_threshold_stock_level',
@@ -1272,7 +1273,7 @@ class ProductsController extends MyAppController
             $et->sendRequest();
         }
         if (1 == $page) {
-            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL,null, ['product_id'=>$selprod_id]);
+            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL, null, ['product_id' => $selprod_id]);
         }
 
         if (false === MOBILE_APP_API_CALL) {
