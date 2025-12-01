@@ -36,15 +36,17 @@ $canSendSms = $canSendSms ?? false;
 
         if (((!empty($socialLoginApis) && 0 < count($socialLoginApis)) || 0 < $canSendSms)) {
             $socialDisplay = (0 < $signInWithPhone || 0 < $signInWithEmail) ? 'style="display: none;"' : '';
-            ?>
+        ?>
             <div class="socialSigninJs" <?php echo $socialDisplay; ?>>
                 <ul class="buttons-list">
                     <?php foreach ($socialLoginApis as $plugin) { ?>
                         <li class="buttons-list-item">
                             <a class="buttons-list-link" href="<?php echo UrlHelper::generateUrl($plugin['plugin_code']); ?>">
                                 <span class="buttons-list-wrap"> <span class="buttons-list-icon">
-                                        <img class="svg" width="42" height="42" alt=""
-                                            src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/<?php echo $plugin['plugin_code']; ?>.svg">
+                                        <svg class="svg" width="18" height="18">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#<?php echo $plugin['plugin_code']; ?>">
+                                            </use>
+                                        </svg>
                                     </span>
                                     <?php echo $plugin['plugin_name']; ?>
                                 </span>
@@ -55,8 +57,10 @@ $canSendSms = $canSendSms ?? false;
                         <li class="buttons-list-item">
                             <a class="buttons-list-link" href="javascript:void(0);" onclick="signInWithPhone(this, 1);">
                                 <span class="buttons-list-wrap"> <span class="buttons-list-icon">
-                                        <img class="svg" width="42" height="42" alt=""
-                                            src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/phone.svg">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor">
+                                            <path d="M0 0h24v24H0V0z" fill="none" />
+                                            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" />
+                                        </svg>
                                     </span><?php echo Labels::getLabel('LBL_SIGN_IN_WITH_PHONE'); ?>
                                 </span>
                             </a>
@@ -80,7 +84,7 @@ $canSendSms = $canSendSms ?? false;
                     </li>
                 </ul>
             </div>
-            <?php
+        <?php
             $display = (0 < $signInWithPhone || 0 < $signInWithEmail) ? '' : 'style="display: none;"';
         } ?>
         <div class="localSigninJs" <?php echo $display; ?>>
