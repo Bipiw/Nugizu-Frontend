@@ -279,13 +279,15 @@
  //fixed theme colors
  $txt-brand: $brand-color;
  $txt-secondary: $secondary-color;
- $txt-black: var(--txt-black);
+
  $txt-body: var(--txt-body);
  $txt-gray: var(--txt-gray);
  $txt-gray-light: var(--txt-gray-light);
+ $txt-gray-lightest: var(--txt-gray-lightest);
  $text-muted: var(--text-muted);
  $text-secondary: var(--text-secondary);
  $txt-white: var(--txt-white);
+ $txt-black: var(--txt-black);
 
  //Font weight
  $font-weight-light: 300;
@@ -455,17 +457,6 @@
  	color: $txt-body;
  }
 
- @mixin bg-blur-white {
- 	background-color: var(--bg-blur-white);
- 	color: var(--txt-body);
- 	backdrop-filter: blur(10px);
- }
-
- @mixin bg-blur-black {
- 	background-color: var(--bg-blur-black);
- 	color: var(--txt-white);
- 	backdrop-filter: blur(10px);
- }
 
  @mixin bg-form {
  	background-color: var(--bg-form);
@@ -476,6 +467,25 @@
  	background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
  	color: var(--txt-white);
 
+ }
+
+ //Blur
+ @mixin bg-blur-brand {
+ 	background-color: rgba(var(--brand-color-alpha), 0.1);
+ 	color: $brand-color-inverse;
+ 	backdrop-filter: blur(10px);
+ }
+
+ @mixin bg-blur-white {
+ 	background-color: var(--bg-blur-white);
+ 	color: var(--txt-body);
+ 	backdrop-filter: blur(10px);
+ }
+
+ @mixin bg-blur-black {
+ 	background-color: var(--bg-blur-black);
+ 	color: var(--txt-white);
+ 	backdrop-filter: blur(10px);
  }
 
  @mixin bg-blur-gray {
@@ -506,12 +516,7 @@
  	color: darken($color: #fd397a, $amount: 10);
  }
 
- //Blur
- @mixin bg-blur-brand {
- 	background-color: rgba(var(--brand-color-alpha), 0.1);
- 	color: $brand-color-inverse;
- 	backdrop-filter: blur(10px);
- }
+
 
  //Display
  @mixin display($flex, $center, $space-between, $gap) {

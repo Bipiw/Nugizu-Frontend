@@ -30,21 +30,15 @@
 
     .select2-selection__arrow {
         background-color: #ddd;
-
         border: none;
         border-left: 1px solid $border-color;
         border-top-right-radius: $border-radius;
         border-bottom-right-radius: $border-radius;
-
         height: 26px;
-
         position: absolute;
-
         top: 1px;
         #{$end-direction}: 1px;
-
         width: 20px;
-
         @include gradient-vertical(#eeeeee, #cccccc, 50%, 100%);
 
         b {
