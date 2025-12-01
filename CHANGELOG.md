@@ -466,3 +466,5 @@
     - Bug-097785 - it shows invalid dashboard on track button.
     - Bug-097883 - Ux issue on edit address screen.
     - Bug-095393 - it shows a multiple php errors for shipping address.
+    - Bug-097924 - No proper space between action button on the setup form.
+    - Bug-93526 - it shows disrupted Ui for Congratulation page while adding amount into wallet.
