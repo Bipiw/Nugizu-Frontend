@@ -6,7 +6,7 @@
     box-sizing: border-box;
     display: block;
     position: absolute;
-    #{$start-direction}: -100000px;
+    left: -100000px;
     width: 100%;
     z-index: 999;
 }
@@ -23,7 +23,6 @@
 
 .select2-results__option {
     padding: 6px;
-
     user-select: none;
 }
 
@@ -32,7 +31,7 @@
 }
 
 .select2-container--open .select2-dropdown {
-    #{$start-direction}: 0;
+    left: 0;
 }
 
 .select2-container--open .select2-dropdown--above {
