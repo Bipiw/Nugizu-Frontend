@@ -247,7 +247,6 @@ trait ProductSetup
         $cartType = FatApp::getPostedData('selprod_cart_type', Fatutility::VAR_INT, 0);
 
         $postedData['selprod_hide_price'] = (SellerProduct::CART_TYPE_RFQ_ONLY != $cartType ? 0 : FatApp::getPostedData('selprod_hide_price', FatUtility::VAR_INT, 0));
-
         if (0 < $prodId || $return) {
             $productSellerId = $postedData['product_seller_id'] ?? $this->userParentId ?? 0;
             $postedData['selprod_user_shop_name'] = $productSellerId;
@@ -322,6 +321,7 @@ trait ProductSetup
             $post['selprod_url_keyword'] =  $postedData['product_name'] ?? $postedData['selprod_title'];
             $post['selprod_active'] = $postedData['product_active'] ?? $post['selprod_active'];
             $post['selprod_features'] = $postedData['selprod_features'] ?? '';
+            $post['selprod_price'] = $postedData['product_min_selling_price'] ?? 0;
         }
 
         $selprod_stock =  $post['selprod_stock'];

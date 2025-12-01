@@ -468,3 +468,6 @@
     - Bug-095393 - it shows a multiple php errors for shipping address.
     - Bug-097924 - No proper space between action button on the setup form.
     - Bug-93526 - it shows disrupted Ui for Congratulation page while adding amount into wallet.
+    - Bug-097925 - Specification title appears even if there is no data.
+    - Bug-097920 - Product price does not reflect on the detail page.
+    - Bug-097825 - Slots are not appearing properly o the congratulations page.
