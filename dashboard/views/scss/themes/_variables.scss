@@ -21,16 +21,32 @@
  		--txt-white: #fff;
 
  		// Borders
- 		--border-color: #dee2e6;
- 		--border-light: #f3f3f3;
- 		--border-dark: #000;
+ 		--border-color: #e5e7eb;
+ 		/* gray-300 */
+ 		--border-light: #f3f4f6;
+ 		/* gray-100 */
+ 		--border-lightest: #f9fafb;
+ 		/* gray-50 */
+ 		--border-dark: #9ca3af;
+ 		/* gray-400 */
+ 		--border-darkest: #6b7280;
+ 		/* gray-500 */
+ 		--border-white: #ffffff;
+ 		/* white */
+ 		--border-black: #000000;
+ 		/* black */
 
  		// Background Grays
- 		--bg-gray: #edeef0;
- 		--bg-gray-light: #f7f7f9;
- 		--bg-gray-lightest: #f7f7f9;
- 		--bg-gray-dark: #c9cacf;
- 		--bg-gray-darkest: #c9cacf;
+ 		--bg-gray: #e5e7eb;
+ 		/* gray-200 */
+ 		--bg-gray-light: #f3f4f6;
+ 		/* gray-100 */
+ 		--bg-gray-lightest: #f9fafb;
+ 		/* gray-50 */
+ 		--bg-gray-dark: #d1d5db;
+ 		/* gray-300 */
+ 		--bg-gray-darkest: #9ca3af;
+ 		/* gray-400 */
 
  		// Forms
  		--bg-form: #1770ca;
@@ -129,16 +145,32 @@
  		--txt-white: #000;
 
  		// Borders
- 		--border-color: #1e2328;
- 		--border-light: #3e3e3e;
- 		--border-dark: #fff;
+ 		--border-color: #2e3032;
+ 		/* gray-600 */
+ 		--border-light: #374151;
+ 		/* gray-700 */
+ 		--border-lightest: #1f2937;
+ 		/* gray-800 */
+ 		--border-dark: #6b7280;
+ 		/* gray-500 */
+ 		--border-darkest: #9ca3af;
+ 		/* gray-400 */
+ 		--border-white: #f9fafb;
+ 		/* gray-50 (white in dark mode) */
+ 		--border-black: #000000;
+ 		/* black */
 
  		// Background Grays
- 		--bg-gray: #2d2d2d;
- 		--bg-gray-light: #3a3a3a;
- 		--bg-gray-lightest: #3a3a3a;
- 		--bg-gray-dark: #1a1a1a;
- 		--bg-gray-darkest: #1a1a1a;
+ 		--bg-gray: #1f2937;
+ 		/* gray-800 */
+ 		--bg-gray-light: #111827;
+ 		/* gray-900 */
+ 		--bg-gray-lightest: #0f172a;
+ 		/* slate-950 (deepest background) */
+ 		--bg-gray-dark: #374151;
+ 		/* gray-700 */
+ 		--bg-gray-darkest: #4b5563;
+ 		/* gray-600 */
 
  		// Forms
  		--bg-form: #1770ca;
@@ -270,10 +302,16 @@
  //Border colors
  $border-color: var(--border-color);
  $border: solid 1px var(--border-color);
- $border-dark: solid 1px var(--border-dark);
  $border-light: solid 1px var(--border-light);
+ $border-lightest: solid 1px var(--border-lightest);
+ $border-dark: solid 1px var(--border-dark);
+ $border-darkest: solid 1px var(--border-darkest);
+ $border-white: solid 1px var(--border-white);
+ $border-black: solid 1px var(--border-black);
+
  $border-transparent: solid 1px transparent;
  $focus-outline: 1px solid #888;
+
 
  //Backgrounds colors
  $bg-body: #f2f7ff;
@@ -285,7 +323,9 @@
 
  $bg-gray: var(--bg-gray);
  $bg-gray-light: var(--bg-gray-light);
+ $bg-gray-lightest: var(--bg-gray-lightest);
  $bg-gray-dark: var(--bg-gray-dark);
+ $bg-gray-darkest: var(--bg-gray-darkest);
 
  $bg-placeholder: var(--bg-placeholder);
  $bg-opacity: #edeff1;
@@ -400,8 +440,18 @@
  	color: $txt-body;
  }
 
+ @mixin bg-gray-lightest {
+ 	background-color: $bg-gray-lightest;
+ 	color: $txt-body;
+ }
+
  @mixin bg-gray-dark {
  	background-color: $bg-gray-dark;
+ 	color: $txt-body;
+ }
+
+ @mixin bg-gray-darkest {
+ 	background-color: $bg-gray-darkest;
  	color: $txt-body;
  }
 

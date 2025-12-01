@@ -1,5 +1,16 @@
 .popover {
+    @include bg-white;
+
+    &-arrow {
+        &:after {
+            border-left-color: $bg-white !important;
+        }
+    }
+
     // max-width: min-content !important;
+    &-body {
+        color: currentColor;
+    }
 }
 
 .pop-card {

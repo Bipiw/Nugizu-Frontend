@@ -1,0 +1,13 @@
+.popover {
+    @include bg-white;
+
+    &-arrow {
+        &:after {
+            border-left-color: $bg-white !important;
+        }
+    }
+
+    &-body {
+        color: currentColor;
+    }
+}
