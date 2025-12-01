@@ -1076,7 +1076,8 @@ body .ui-tooltip {
 
 .ui-widget-content {
     border: 1px solid #dddddd;
-    @include bg-white;
+    background-color: #fff;
+    color: #333333;
 }
 
 .ui-widget-content a {
@@ -1172,7 +1173,8 @@ a.ui-button:active,
 .ui-icon-background,
 .ui-state-active .ui-icon-background {
     border: #003eff;
-    @include bg-white;
+    // @include bg-white;
+    background-color: #fff;
 }
 
 .ui-state-active a,
@@ -2119,7 +2121,7 @@ a.ui-button:active,
 .ui-datepicker td.ui-datepicker-today {
     // background-color: $brand-color;
     // color:  lighten($brand-color, 55%);
-    @include bg-brand();
+    @include bg-brand;
     font-weight: 600;
 }
 
