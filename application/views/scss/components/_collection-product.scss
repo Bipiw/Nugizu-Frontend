@@ -198,12 +198,12 @@
         }
 
         &-foot {
-
             @include bg-white;
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: flex-start;
+            align-items: center;
             flex-direction: column;
             // padding: 0;
             min-height: 50%;
@@ -325,13 +325,6 @@
             img {
                 border: none;
                 margin: auto;
-                max-width: 100%;
-                width: 100%;
-                position: absolute;
-                #{$start-direction}: 0;
-                #{$end-direction}: 0;
-                top: 0;
-                bottom: 0;
                 //  mix-blend-mode: multiply;
                 object-fit: cover;
             }

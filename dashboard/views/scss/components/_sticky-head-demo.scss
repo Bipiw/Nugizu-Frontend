@@ -54,7 +54,7 @@
                 flex-direction: column;
 
                 justify-content: center;
-                color: #fff;
+                color: var(--txt-white);
                 text-align: center;
                 white-space: nowrap;
                 background-color: $brand-color;
@@ -225,7 +225,7 @@
         text-align: center;
         text-overflow: ellipsis;
         text-transform: uppercase;
-        color: #fff;
+        color: var(--txt-white);
         background: #666;
         text-decoration: none;
         font-size: 2rem;

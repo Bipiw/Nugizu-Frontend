@@ -1173,7 +1173,8 @@ a.ui-button:active,
 .ui-icon-background,
 .ui-state-active .ui-icon-background {
     border: #003eff;
-    @include bg-white;
+
+    background-color: #fff;
 }
 
 .ui-state-active a,
@@ -2110,7 +2111,7 @@ a.ui-button:active,
 
 .ui-datepicker td.ui-datepicker-current-day {
     background: #333;
-    color: #fff;
+    color: var(--txt-white);
 }
 
 .ui-datepicker td.ui-datepicker-current-day a {
@@ -2118,7 +2119,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today {
-    @include bg-success;
+    @include bg-brand;
     font-weight: 600;
 }
 
@@ -2136,10 +2137,7 @@ a.ui-button:active,
     position: relative;
 }
 
-.ui-datepicker td.ui-datepicker-today .ui-state-active {
-    /*//background-color: #fff;
-@include bg-white;*/
-}
+.ui-datepicker td.ui-datepicker-today .ui-state-active {}
 
 .ui-datepicker td.ui-datepicker-today .ui-state-active:before {
     display: none;

@@ -133,7 +133,7 @@ $bg-form-inverse: #fff;
     }
 
     &-fieldset {
-        border: solid 1px #ebebeb;
+        border: $border;
         background-color: transparent;
         padding: 1rem;
 
@@ -143,6 +143,7 @@ $bg-form-inverse: #fff;
     }
 
     &-legend {
+
         font-size: 1rem;
         color: $txt-black;
         font-weight: 500;

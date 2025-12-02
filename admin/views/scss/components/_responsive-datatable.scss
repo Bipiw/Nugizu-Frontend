@@ -329,7 +329,7 @@ table.dataTable {
         }
 
         td.selected {
-            color: #fff;
+            color: var(--txt-white);
 
             a {
                 color: #a2d4ed;
@@ -337,7 +337,7 @@ table.dataTable {
         }
 
         th.selected {
-            color: #fff;
+            color: var(--txt-white);
 
             a {
                 color: #a2d4ed;
@@ -345,7 +345,7 @@ table.dataTable {
         }
 
         tr.selected {
-            color: #fff;
+            color: var(--txt-white);
 
             a {
                 color: #a2d4ed;
@@ -1184,7 +1184,7 @@ table.dataTable.dtr-inline.collapsed {
                         align-items: center;
                         justify-content: center;
                         position: absolute;
-                        color: #fff;
+                        color: var(--txt-white);
                         border-radius: 50%;
                         content: "+";
                         background-color: #0275d8;
@@ -1205,7 +1205,7 @@ table.dataTable.dtr-inline.collapsed {
                         width: 14px;
                         display: block;
                         position: absolute;
-                        color: #fff;
+                        color: var(--txt-white);
                         border: 2px solid #fff;
                         border-radius: 14px;
                         -webkit-box-shadow: 0 0 3px #444;
@@ -1299,7 +1299,7 @@ table.dataTable.dtr-column {
                     margin-#{$start-direction}: -10px;
                     display: block;
                     position: absolute;
-                    color: #fff;
+                    color: var(--txt-white);
                     border: 2px solid #fff;
                     border-radius: 14px;
                     -webkit-box-shadow: 0 0 3px #444;
@@ -1328,7 +1328,7 @@ table.dataTable.dtr-column {
                     margin-#{$start-direction}: -10px;
                     display: block;
                     position: absolute;
-                    color: #fff;
+                    color: var(--txt-white);
                     border: 2px solid #fff;
                     border-radius: 14px;
                     -webkit-box-shadow: 0 0 3px #444;

@@ -43,7 +43,6 @@ $switch-radius: 20px;
     transition: all 0.15s ease-out 0s;
     border: solid 1px $border-color;
     border-radius: $checkbox-radius;
-
     cursor: pointer;
     display: inline-block;
     padding: 0 !important;
@@ -69,7 +68,6 @@ $switch-radius: 20px;
 
     &:hover {
       border-width: 2px;
-
       border-color: $bg-form;
       text-decoration: none !important;
       box-shadow: $checkbox-hover-shadow;
@@ -87,7 +85,7 @@ $switch-radius: 20px;
     &:checked {
       @include bg-form;
       //color: $bg-form;
-      border-color: $bg-form;
+      border-color: var(--bg-form);
 
       &:before {
         height: 10px;
@@ -98,17 +96,17 @@ $switch-radius: 20px;
         font-size: 1rem;
         text-align: center;
         line-height: 1rem;
-        border-right: 2px solid #fff;
-        border-bottom: 2px solid #fff;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
         transform: rotate(45deg);
         #{$start-direction}: 50%;
         top: 50%;
-        margin: -7px 0 0 -3px;
+        margin-#{$start-direction}: -3px;
+        margin-top: -7px;
       }
 
       &:after {
-        background-color: #000;
-        color: #fff;
+        @include bg-black;
         content: "";
         display: block;
         position: relative;

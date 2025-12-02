@@ -22,6 +22,12 @@ html {
   }
 }
 
+body {
+  @include media-breakpoint-down(md) {
+    overflow-x: hidden;
+  }
+}
+
 html,
 body {
   :focus-visible {

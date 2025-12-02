@@ -43,7 +43,7 @@
 
     &.user-card--skin-dark {
         .user-card__name {
-            color: #fff;
+            color: var(--txt-white);
         }
 
         .user-card__avatar {

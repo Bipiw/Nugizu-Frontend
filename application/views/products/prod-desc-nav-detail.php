@@ -13,7 +13,7 @@
             <?php }
 
             $firstIsVisible = false;
-            if ('' != trim((string) $product['product_description'])) { ?>
+            if (HtmlHelper::hasHtmlContent($product['product_description'])) { ?>
                 <div class="descriptions-item accordianSectionJs">
                     <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
                         data-bs-toggle="collapse" data-bs-target="#description" aria-expanded="true">

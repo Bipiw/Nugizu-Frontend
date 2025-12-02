@@ -239,7 +239,7 @@ $("document").ready(function () {
             $(this).prop("checked", false);
         });
 
-        obj.parent().siblings("li").find(".selectItem--js").prop("checked", true);
+        obj.closest('.products-body').find('.selectItem--js').prop('checked', true);
 
         addSelectedToCart(event, isWishlist);
     };
@@ -252,6 +252,7 @@ $("document").ready(function () {
         } else {
             var data = $("#favtlistForm").serialize();
         }
+        console.log(data);
         fcom.updateWithAjax(
             fcom.makeUrl("cart", "addSelectedToCart", [], siteConstants.webrootfront),
             data,

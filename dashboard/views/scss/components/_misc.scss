@@ -116,7 +116,7 @@ mark,
 }
 
 .txt-white {
-  color: #fff;
+  color: var(--txt-white);
 }
 
 .dragHandle {
@@ -254,7 +254,7 @@ mark,
 .block-social {
   height: auto;
   background-color: transparent;
-  color: #fff;
+  color: var(--txt-white);
   border: none;
   width: 100%;
   display: flex;
@@ -262,7 +262,7 @@ mark,
   padding: 2rem 1rem;
 
   &:hover {
-    color: #fff;
+    color: var(--txt-white);
   }
 
   .svg {

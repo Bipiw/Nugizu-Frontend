@@ -15,7 +15,7 @@ if (!empty($bookedSlots['booked_slots'])) {
         $slots .= '<span class="key">' . date('d M Y', strtotime($date)) . '</span>';
         $slots .= '<span class="value">';
         foreach ($timeRanges as $val) {
-            $slots .= '<span class="time"> (' . $val . ')</span>';
+            $slots .= '<span class="time"> ' . $val . '</span>';
         }
         $slots .= '</span>';
         $slots .= '</div>';
@@ -23,7 +23,7 @@ if (!empty($bookedSlots['booked_slots'])) {
 
     echo '<button type="button" class="link link-underline link-brand" type="button" data-bs-toggle="dropdown"
     aria-expanded="false" data-bs-auto-close="outside">
-    ' . Labels::getLabel("LBL_BOOKED_SLOTS") . ' <svg class="svg" width="16" height="16"
+    ' . Labels::getLabel("LBL_BOOKED_SLOTS") . '(' . count($bookedSlots['booked_slots']) . ') <svg class="svg" width="16" height="16"
         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
         <path fill="none" d="M0 0h24v24H0z"></path>
         <path
@@ -31,7 +31,7 @@ if (!empty($bookedSlots['booked_slots'])) {
         </path>
     </svg>
 </button>
-        <div class="dropdown-menu" id="quantity-' . $order['op_qty'] . '">
+        <div class="dropdown-menu dropdown-slotes" id="quantity-' . $order['op_qty'] . '">
             <div class="booked-slotes">
                 <div class="booked-slotes-head">
                     <h6 class="h6">' . Labels::getLabel('LBL_SLOTS:') . '</h6>

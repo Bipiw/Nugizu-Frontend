@@ -464,3 +464,19 @@
     - Bug-097565 - Advance media is not working properly in case of language specific.
     - Bug-097700 - Custom fields and specification data got merged into each other.
     - Bug-097785 - it shows invalid dashboard on track button.
+    - Bug-097883 - Ux issue on edit address screen.
+    - Bug-095393 - it shows a multiple php errors for shipping address.
+    - Bug-097924 - No proper space between action button on the setup form.
+    - Bug-93526 - it shows disrupted Ui for Congratulation page while adding amount into wallet.
+    - Bug-097925 - Specification title appears even if there is no data.
+    - Bug-097920 - Product price does not reflect on the detail page.
+    - Bug-097825 - Slots are not appearing properly o the congratulations page.
+    - Bug-097849 - Buyer >> Product Features and extra comments data Not Appearing on Classified Product Detail Page.
+    - Bug-097956 - Write a review section should not appear on the detail page.
+    - Bug-097821 - Ui of selected slots not appearing properly.
+    - Bug-097818 - No proper space between
+    - Bug-097970 - No proper spacing between icons.
+    - Bug-097946 - Seller >> PHP warning message appears on the Order Detail page when canceling an order.
+    - Bug-097575 - It shows an error when user tries to add a product into the cart.
+    - Bug-097979 - Booked slots count does not appear on the congratulations page.
+    - Bug-097990 - + icon appear as open in case of "extra comment for buyer".

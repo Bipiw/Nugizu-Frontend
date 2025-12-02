@@ -69,7 +69,7 @@
       margin-#{$start-direction}: auto;
 
       .messages-chat-bubble {
-        color: #fff;
+        color: var(--txt-white);
         background-color: var(--bg-gray-dark);
         border-bottom-right-radius: 0;
       }

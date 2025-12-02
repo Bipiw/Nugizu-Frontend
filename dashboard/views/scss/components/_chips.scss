@@ -7,7 +7,7 @@
   .chip {
     // background-color: $bg-white;
     @include bg-white;
-    border: $border;
+    border: $border-light;
     border-radius: $radius;
     color: $txt-gray;
     font-size: 0.8rem;

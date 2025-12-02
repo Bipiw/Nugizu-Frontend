@@ -580,12 +580,6 @@
         }
 
         &.slick-prev {
-            #{$start-direction}: 0;
-
-            @include media-breakpoint-up(xl) {
-                // #{$start-direction}: -10px;
-            }
-
             &:before {
                 transform: rotate(136deg * $transform-direction);
                 margin-#{$end-direction}: -7px;
@@ -593,11 +587,8 @@
         }
 
         &.slick-next {
-            #{$end-direction}: 0;
 
-            @include media-breakpoint-up(xl) {
-                // #{$end-direction}: -10px;
-            }
+
 
             &:before {
                 margin-#{$start-direction}: -7px;
@@ -608,6 +599,8 @@
         &:hover {
             @include bg-black;
         }
+
+
     }
 
     &-item {
@@ -617,7 +610,7 @@
 
     &-link {
         @include bg-white;
-        border: solid 1px rgba(0, 0, 0, 0.2);
+        border: $border;
         overflow: hidden;
         padding: 2rem;
         margin: 1rem auto;
@@ -680,6 +673,7 @@
         @include placeholder;
         border-radius: 50%;
         aspect-ratio: 1/1;
+        min-width: 50px;
         max-width: 50px;
         width: 100%;
 

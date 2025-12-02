@@ -1,3 +1,7 @@
+.wrapper {
+  // overflow-x: hidden;
+}
+
 $header-height: 122px;
 
 .header {
@@ -120,7 +124,7 @@ $header-height: 122px;
   .middle-bar {
     padding: 10px 0;
 
-    @include media-breakpoint-up(lg) {
+    @include media-breakpoint-up(md) {
       display: none;
     }
   }

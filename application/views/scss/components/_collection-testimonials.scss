@@ -49,9 +49,7 @@
   }
 
   &-user {
-
     @include placeholder;
-
     @include bg-white;
     object-fit: cover;
     margin: auto;
@@ -111,6 +109,7 @@
     min-width: 48px;
     height: 48px;
     background-color: transparent;
+    color: #000;
     border: none;
     transition: all 0.2s ease-in-out;
     position: absolute;

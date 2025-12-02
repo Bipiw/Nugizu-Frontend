@@ -1486,6 +1486,7 @@ class SellerController extends SellerBaseController
         }
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderShop(false, true);
         $srch->addStatusCondition(unserialize(FatApp::getConfig("CONF_VENDOR_ORDER_STATUS")));
         $srch->joinOrderProductShipment();
         $srch->joinOrderProductSpecifics();
@@ -1543,6 +1544,7 @@ class SellerController extends SellerBaseController
                 'op_shipping_durations',
                 'op_status_id',
                 'op_refund_qty',
+                'op_shop_id',
                 'op_refund_amount',
                 'op_refund_commission',
                 'op_other_charges',
@@ -1566,6 +1568,7 @@ class SellerController extends SellerBaseController
                 'op_selprod_price',
                 'op_tax_after_discount',
                 'ops_booked_slots',
+                'os_id',
                 'order_fulfillment_type'
             )
         );

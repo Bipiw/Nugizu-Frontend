@@ -1,9 +1,11 @@
 .accordion {
     &-item {
+        @include bg-white;
         border: $border;
     }
 
     &-button {
+        @include bg-white;
         padding: 20px 1.5625rem;
         font-size: 0.9rem;
         font-weight: $font-weight-regular;

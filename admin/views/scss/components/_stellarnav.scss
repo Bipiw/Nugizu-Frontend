@@ -40,7 +40,7 @@
                         @include bg-brand();
                         // color:  lighten($brand-color, 55%);
                         @include bg-brand();
-                        color: #fff;
+                        color: var(--txt-white);
 
                         [data-theme="dark"] & {
                             background: $bg-black;
@@ -81,7 +81,7 @@
     >ul {
         >li {
             >a {
-                color: #fff;
+                color: var(--txt-white);
                 border-radius: 4px;
 
                 &:hover {
@@ -154,7 +154,7 @@
         background: rgba(0, 0, 0, 1);
 
         a {
-            color: #fff;
+            color: var(--txt-white);
         }
 
         ul {
@@ -165,7 +165,7 @@
 
         li {
             a {
-                color: #fff;
+                color: var(--txt-white);
             }
         }
     }

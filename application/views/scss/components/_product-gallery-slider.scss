@@ -176,11 +176,11 @@
 
       span {
         display: inline-block;
-        border-right: 1px solid currentColor;
+        border-#{$end-direction}: 1px solid currentColor;
         border-bottom: 1px solid currentColor;
         width: 10px;
         height: 10px;
-        transform: rotate(-225deg);
+        transform: rotate(-225deg * $transform-direction);
         margin-#{$end-direction}: -7px;
       }
     }
@@ -190,11 +190,11 @@
 
       span {
         display: inline-block;
-        border-right: 1px solid currentColor;
+        border-#{$end-direction}: 1px solid currentColor;
         border-bottom: 1px solid currentColor;
         width: 10px;
         height: 10px;
-        transform: rotate(-45deg);
+        transform: rotate(-45deg * $transform-direction);
         margin-#{$start-direction}: -7px;
       }
     }

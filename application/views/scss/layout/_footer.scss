@@ -240,9 +240,10 @@
 
             &.is-active {
                 .list-options-link {
+                    border-color: $border-dark;
                     // border-color: $brand-color;
                     // color: $brand-color;
-                    border-color: #000;
+
                     color: currentColor;
                 }
             }

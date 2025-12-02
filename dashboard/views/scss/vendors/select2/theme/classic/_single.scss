@@ -30,21 +30,15 @@
 
     .select2-selection__arrow {
         background-color: #ddd;
-
         border: none;
         border-left: 1px solid $border-color;
         border-top-right-radius: $border-radius;
         border-bottom-right-radius: $border-radius;
-
         height: 26px;
-
         position: absolute;
-
         top: 1px;
         #{$end-direction}: 1px;
-
         width: 20px;
-
         @include gradient-vertical(#eeeeee, #cccccc, 50%, 100%);
 
         b {
@@ -75,11 +69,9 @@
         .select2-selection__arrow {
             border: none;
             border-right: 1px solid $border-color;
-
             border-radius: 0;
             border-top-left-radius: $border-radius;
             border-bottom-left-radius: $border-radius;
-
             #{$start-direction}: 1px;
             #{$end-direction}: auto;
         }
@@ -92,7 +84,6 @@
 
         .select2-selection__arrow {
             background: transparent;
-
             border: none;
 
             b {
@@ -107,7 +98,6 @@
             border-top: none;
             border-top-left-radius: 0;
             border-top-right-radius: 0;
-
             @include gradient-vertical($selection-opened-bg-bottom-color, $selection-opened-bg-top-color, 0%, 50%);
         }
     }

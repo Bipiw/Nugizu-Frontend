@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<ul class="list-stats">
+<ul class="list-stats list-stats-double">
     <li class="list-stats-item">
         <span class="label"><?php echo Labels::getLabel('LBL_CONTACT_NAME', $siteLangId); ?> </span>
         <span class="value"><?php echo $address['oua_name']; ?></span>
@@ -44,7 +44,8 @@
     <?php if ($address['oua_phone'] != '') { ?>
         <li class="list-stats-item">
             <span class="label"><?php echo Labels::getLabel('LBL_PHONE', $siteLangId); ?> </span>
-            <span class="value"><span class="default-ltr"><?php echo ValidateElement::formatDialCode($address['oua_phone_dcode']) . $address['oua_phone']; ?></span></span>
+            <span class="value"><span
+                    class="default-ltr"><?php echo ValidateElement::formatDialCode($address['oua_phone_dcode']) . $address['oua_phone']; ?></span></span>
         </li>
     <?php } ?>
 </ul>

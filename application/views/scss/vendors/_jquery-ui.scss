@@ -370,10 +370,10 @@ button.ui-button::-moz-focus-inner {
   top: 3px;
   width: 1.8em;
   height: 1.8em;
-  background-color: $bg-gray;
+  // background-color: $bg-gray;
 
   &:hover {
-    background-color: $bg-gray;
+    // background-color: $bg-gray;
   }
 }
 
@@ -1082,7 +1082,8 @@ body .ui-tooltip {
 
 .ui-widget-content {
   border: 1px solid #dddddd;
-  @include bg-white;
+
+  background-color: #fff;
   color: #333333;
 }
 
@@ -1180,7 +1181,8 @@ a.ui-button:active,
 .ui-icon-background,
 .ui-state-active .ui-icon-background {
   border: #003eff;
-  @include bg-white;
+
+  background-color: #ffffff;
 }
 
 .ui-state-active a,
@@ -2117,9 +2119,6 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-current-day {
-  background: #333;
-  color: var(--txt-white);
-  ;
   @include bg-form;
 }
 
@@ -2128,8 +2127,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today {
-  @include bg-success;
-
+  @include bg-form;
   font-weight: $font-weight-bold;
 }
 

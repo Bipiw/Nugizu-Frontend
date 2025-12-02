@@ -113,7 +113,7 @@
 
         &:hover {
             >div {
-                color: #fff;
+                color: var(--txt-white);
 
                 &:before {
                     box-shadow: none;

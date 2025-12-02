@@ -104,8 +104,10 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                                 </button>
                                                 <div class="dropdown-menu dropdown-menu-end">
                                                     <?php foreach ($warrantTypes as $type => $name) { ?>
-                                                        <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
-                                                            data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
+                                                        <div class="dropdown-menu-item"><a
+                                                                class="dropdown-menu-link warrantyTypeJs"
+                                                                href="javascript:void(0)"
+                                                                data-type="<?php echo $type; ?>"><?php echo $name; ?></a></div>
                                                     <?php } ?>
                                                 </div>
                                             </div>
@@ -643,7 +645,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
-        <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
+    <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
                 '<?php echo $productData['product_prodcat_id']; ?>');
         <?php } ?>
         tagifyProducts();

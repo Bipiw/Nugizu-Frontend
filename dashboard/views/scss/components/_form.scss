@@ -10,6 +10,8 @@ $input-border-radius: 0.25rem;
 $input-bg: var(--bg-input);
 $input-color: var(--txt-body);
 $input-border-focus: #000;
+$form-bg: #1770ca;
+$form-bg-inverse: #fff;
 
 
 @mixin input {
@@ -88,6 +90,7 @@ $input-border-focus: #000;
   background-position: calc(100% - 12px) center;
 
   [data-theme="dark"] & {
+    // filter: invert(1) grayscale(100%) brightness(200%);
     background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
   }
 
@@ -158,6 +161,28 @@ $input-border-focus: #000;
     }
   }
 
+  &-fieldset {
+    border: $border;
+    background-color: transparent;
+    padding: 1rem;
+
+    &+& {
+      margin-top: 1rem;
+    }
+  }
+
+
+  &-legend {
+
+    font-size: 1rem;
+    color: $txt-black;
+    font-weight: 500;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 5px;
+  }
+
   &-label,
   .field_label,
   .label {
@@ -203,11 +228,13 @@ $input-border-focus: #000;
 
       &::-webkit-search-cancel-button {
         -webkit-appearance: none;
-        height: 1.25em;
-        width: 1.25em;
+        height: 1.25rem;
+        width: 1.25rem;
         border-radius: 50em;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath d='M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z'/%3E%3C/svg%3E") no-repeat 50% 50%;
-        background-size: contain;
+        background-size: 0.75rem;
+        @include bg-gray-dark;
+        padding: 0;
 
         &:hover {
           cursor: pointer;
@@ -265,6 +292,7 @@ $input-border-focus: #000;
       }
 
       [data-theme="dark"] & {
+        //  filter: invert(1) grayscale(100%) brightness(200%);
         background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI2ZmZiI+DQogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+DQogICAgPHBhdGggZD0iTTIwIDNoLTFWMWgtMnYySDdWMUg1djJINGMtMS4xIDAtMiAuOS0yIDJ2MTZjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY1YzAtMS4xLS45LTItMi0yem0wIDE4SDRWMTBoMTZ2MTF6bTAtMTNINFY1aDE2djN6Ii8+DQo8L3N2Zz4=");
       }
     }

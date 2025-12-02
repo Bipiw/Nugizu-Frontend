@@ -186,19 +186,16 @@ $slick-opacity-not-active: 0.25 !default;
 .slick-next {
     position: absolute;
     top: 50%;
-
     display: block;
     padding: 0;
     height: 20px;
     width: 20px;
-
     line-height: 0;
     font-size: 0;
     cursor: pointer;
     background: transparent;
     color: transparent;
     border: none;
-
     transform: translate(0, -50%);
 
     // Hover and focus states
@@ -244,13 +241,21 @@ $slick-opacity-not-active: 0.25 !default;
     }
 }
 
+.slick-arrow {
+    &.slick-disabled {
+        //  filter: invert(1) grayscale(100%) brightness(200%);
+        opacity: 0.5;
+    }
+}
+
 // Previous button
 .slick-prev {
     #{$start-direction}: -25px;
 
+
     [dir="rtl"] & {
-        #{$start-direction}: auto;
-        #{$end-direction}: -25px;
+        // #{$start-direction}: auto;
+        //  #{$end-direction}: -25px;
     }
 
     .slick-prev-icon {
@@ -268,9 +273,10 @@ $slick-opacity-not-active: 0.25 !default;
 .slick-next {
     #{$end-direction}: -25px;
 
+
     [dir="rtl"] & {
-        #{$start-direction}: -25px;
-        #{$end-direction}: auto;
+        // #{$start-direction}: -25px;
+        // #{$end-direction}: auto;
     }
 
     .slick-next-icon {

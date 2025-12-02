@@ -234,10 +234,6 @@
     overflow: hidden;
     margin-bottom: 0 !important;
 
-    @include media-breakpoint-up(lg) {
-        aspect-ratio: 10/3.33;
-    }
-
     &-fixed {
         border-radius: $kart;
         margin-top: $section-space;
@@ -261,6 +257,8 @@
     }
 
     &-media {
+        aspect-ratio: 16/9;
+        overflow: hidden;
         @include placeholder;
         overflow: hidden;
 

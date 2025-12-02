@@ -319,7 +319,7 @@
 
             .node {
                 background-color: $success-color;
-                color: #fff;
+                color: var(--txt-white);
             }
         }
 
@@ -328,7 +328,7 @@
 
             .node {
                 background-color: $danger-color;
-                color: #fff;
+                color: var(--txt-white);
             }
         }
     }

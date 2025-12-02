@@ -10,7 +10,7 @@
     </h5>
 </div>
 
-<div class="modal-body form-edit">
+<div class="modal-body">
     <div class="loaderContainerJs">
         <form class="form">
             <div class="row">

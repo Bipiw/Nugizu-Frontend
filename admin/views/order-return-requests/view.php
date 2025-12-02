@@ -13,14 +13,15 @@ echo $msgsSrchForm->getFormHtml(); ?>
                             <h3 class="card-head-title">
                                 <a class="btn-back" href="<?php echo UrlHelper::generateUrl('OrderReturnRequests'); ?>">
                                     <svg class="svg" width="24" height="24">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                                         </use>
                                     </svg>
                                 </a>
                                 <?php
                                 $str = Labels::getLabel('LBL_REFERENCE_NO_#{REFERENCE-NO}', $siteLangId);
                                 echo CommonHelper::replaceStringData($str, ['{REFERENCE-NO}' => $order['orrequest_reference']])
-                                ?>
+                                    ?>
                             </h3>
                         </div>
                         <div class="card-head-toolbar">
@@ -36,7 +37,9 @@ echo $msgsSrchForm->getFormHtml(); ?>
                                         <th><?php echo Labels::getLabel('LBL_QTY', $siteLangId); ?></th>
                                         <th><?php echo Labels::getLabel('LBL_STATUS', $siteLangId); ?></th>
                                         <th><?php echo Labels::getLabel('LBL_REFUND_AMOUNT', $siteLangId); ?></th>
-                                        <th class="align-right"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $siteLangId); ?></th>
+                                        <th class="align-right">
+                                            <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $siteLangId); ?>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -44,7 +47,8 @@ echo $msgsSrchForm->getFormHtml(); ?>
                                         <td><?php $this->includeTemplate('_partial/product/order-product-info-card.php', ['order' => $order, 'siteLangId' => $siteLangId, 'horizontalAlignOptions' => true], false); ?>
                                         </td>
                                         <td><?php echo $order["orrequest_qty"]; ?></td>
-                                        <td><?php echo OrderReturnRequest::getStatusHtml($siteLangId, $order['orrequest_status']); ?></td>
+                                        <td><?php echo OrderReturnRequest::getStatusHtml($siteLangId, $order['orrequest_status']); ?>
+                                        </td>
                                         <td>
                                             <?php
                                             $returnDataArr = CommonHelper::getOrderProductRefundAmtArr($order);
@@ -100,9 +104,13 @@ echo $msgsSrchForm->getFormHtml(); ?>
                             </h3>
                         </div>
                         <div class="card-toolbar">
-                            <a href="javascript:void(0);" class="btn btn-icon btn-outline-brand btn-add" onclick="addNewComment(<?php echo $orrequestId; ?>)" title="<?php echo Labels::getLabel('LBL_NEW_COMMENT', $siteLangId); ?>" data-bs-toggle='tooltip' data-placement='top'>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-outline-brand btn-add"
+                                onclick="addNewComment(<?php echo $orrequestId; ?>)"
+                                title="<?php echo Labels::getLabel('LBL_NEW_COMMENT', $siteLangId); ?>"
+                                data-bs-toggle='tooltip' data-placement='top'>
                                 <svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                     </use>
                                 </svg>
                                 <span><?php echo Labels::getLabel('LBL_NEW', $siteLangId); ?></span>
@@ -144,14 +152,16 @@ echo $msgsSrchForm->getFormHtml(); ?>
                             <ul class="list-stats">
                                 <?php if (!empty($order['user_name'])) { ?>
                                     <li class="list-stats-item">
-                                        <span class="lable"><?php echo Labels::getLabel('LBL_CUSTOMER_NAME', $siteLangId); ?>:</span>
+                                        <span
+                                            class="lable"><?php echo Labels::getLabel('LBL_CUSTOMER_NAME', $siteLangId); ?>:</span>
                                         <span class="value"><?php echo $order['user_name']; ?></span>
                                     </li>
                                 <?php } ?>
 
                                 <?php if (!empty($order['credential_username'])) { ?>
                                     <li class="list-stats-item">
-                                        <span class="lable"><?php echo Labels::getLabel('LBL_CUSTOMER_USERNAME', $siteLangId); ?>:</span>
+                                        <span
+                                            class="lable"><?php echo Labels::getLabel('LBL_CUSTOMER_USERNAME', $siteLangId); ?>:</span>
                                         <span class="value"><?php echo $order['credential_username']; ?></span>
                                     </li>
                                 <?php } ?>
@@ -166,7 +176,8 @@ echo $msgsSrchForm->getFormHtml(); ?>
                                 <?php if (!empty($order['user_phone'])) { ?>
                                     <li class="list-stats-item">
                                         <span class="lable"><?php echo Labels::getLabel('LBL_PHONE', $siteLangId); ?>:</span>
-                                        <span class="value"><span class="default-ltr"><?php echo ValidateElement::formatDialCode($order['user_phone_dcode']) . $order['user_phone']; ?></span></span>
+                                        <span class="value"><span
+                                                class="default-ltr"><?php echo ValidateElement::formatDialCode($order['user_phone_dcode']) . $order['user_phone']; ?></span></span>
                                     </li>
                                 <?php } ?>
                             </ul>
@@ -177,7 +188,8 @@ echo $msgsSrchForm->getFormHtml(); ?>
                 <!-- Seller Information -->
                 <?php if (!empty($order['op_shop_name']) || !empty($order['seller_name']) || !empty($order['seller_email']) || !empty($order['seller_phone'])) { ?>
                     <div class="card card-toggle">
-                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block1" aria-expanded="false" aria-controls="order-block1">
+                        <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
+                            data-bs-target="#order-block1" aria-expanded="false" aria-controls="order-block1">
                             <div class="card-head-label">
                                 <h3 class="card-head-title">
                                     <?php echo Labels::getLabel('LBL_SELLER_INFORMATION', $siteLangId); ?>
@@ -186,17 +198,19 @@ echo $msgsSrchForm->getFormHtml(); ?>
                             <i class="dropdown-toggle-custom-arrow"></i>
                         </div>
                         <div class="card-body collapse" id="order-block1">
-                            <ul class="list-stats">
+                            <ul class="list-stats list-stats-double">
                                 <?php if (!empty($order['op_shop_name'])) { ?>
                                     <li class="list-stats-item">
-                                        <span class="lable"><?php echo Labels::getLabel('LBL_SHOP_NAME', $siteLangId); ?>:</span>
+                                        <span
+                                            class="lable"><?php echo Labels::getLabel('LBL_SHOP_NAME', $siteLangId); ?>:</span>
                                         <span class="value"><?php echo $order['op_shop_name']; ?></span>
                                     </li>
                                 <?php } ?>
 
                                 <?php if (!empty($order['seller_name'])) { ?>
                                     <li class="list-stats-item">
-                                        <span class="lable"><?php echo Labels::getLabel('LBL_SELLER_NAME', $siteLangId); ?>:</span>
+                                        <span
+                                            class="lable"><?php echo Labels::getLabel('LBL_SELLER_NAME', $siteLangId); ?>:</span>
                                         <span class="value"><?php echo $order['seller_name']; ?></span>
                                     </li>
                                 <?php } ?>

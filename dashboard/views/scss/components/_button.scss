@@ -36,6 +36,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 
   &:hover {
+    color: currentColor;
     text-decoration: none !important;
     box-shadow: $btn-hover-shadow;
   }
@@ -130,7 +131,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   &-outline-white {
     background: none;
     border-color: #fff;
-    color: #fff;
+    color: var(--txt-white);
   }
 
   &-gray {

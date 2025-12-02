@@ -18,7 +18,8 @@ $langFld->addFieldTagAttribute('autocomplete', "off"); ?>
                     <?php echo $frm->getFormTag(); ?>
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_PROFILE_NAME', $siteLangId); ?></h3>
+                            <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_PROFILE_NAME', $siteLangId); ?>
+                            </h3>
                         </div>
                         <div class="add-stock-column-head-action">
                             <div class="input-group">
@@ -41,12 +42,16 @@ $langFld->addFieldTagAttribute('autocomplete', "off"); ?>
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_PRODUCTS', $siteLangId); ?></h3>
+                            <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_PRODUCTS', $siteLangId); ?>
+                            </h3>
                         </div>
                         <div class="card-toolbar">
-                            <a class="btn btn-icon btn-outline-brand btn-add" href="javascript:void(0);" onclick="profileProductForm(<?php echo $profile_id; ?>)" title="<?php echo Labels::getLabel("LBL_Edit", $siteLangId); ?>">
+                            <a class="btn btn-icon btn-outline-brand btn-add" href="javascript:void(0);"
+                                onclick="profileProductForm(<?php echo $profile_id; ?>)"
+                                title="<?php echo Labels::getLabel("LBL_Edit", $siteLangId); ?>">
                                 <svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                     </use>
                                 </svg>
                                 <span><?php echo Labels::getLabel('LBL_NEW', $siteLangId); ?></span>
@@ -63,12 +68,16 @@ $langFld->addFieldTagAttribute('autocomplete', "off"); ?>
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_Shipping_to', $siteLangId); ?></h3>
+                            <h3 class="card-head-title"><?php echo Labels::getLabel('LBL_Shipping_to', $siteLangId); ?>
+                            </h3>
                         </div>
                         <div class="card-toolbar">
-                            <a class="btn btn-icon btn-outline-brand btn-add" href="javascript:void(0);" onclick="zoneForm(<?php echo $profile_id; ?>, 0)" title="<?php echo Labels::getLabel("LBL_Edit", $siteLangId); ?>">
+                            <a class="btn btn-icon btn-outline-brand btn-add" href="javascript:void(0);"
+                                onclick="zoneForm(<?php echo $profile_id; ?>, 0)"
+                                title="<?php echo Labels::getLabel("LBL_Edit", $siteLangId); ?>">
                                 <svg class="svg btn-icon-start" width="18" height="18">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                     </use>
                                 </svg>
                                 <span><?php echo Labels::getLabel('LBL_NEW', $siteLangId); ?></span>

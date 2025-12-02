@@ -406,6 +406,43 @@ ON DUPLICATE KEY UPDATE
     label_caption = VALUES(label_caption), 
     label_type = VALUES(label_type);
 
+INSERT INTO `tbl_language_labels`(
+    `label_key`,
+    `label_lang_id`,
+    `label_caption`,
+    `label_type`
+)
+VALUES
+('APP_INQUIRY_FORM', 1, 'Inquiry Form', 2),
+('APP_ADD_SLOTS', 1, 'Add Slots', 2),
+('APP_EDIT_SLOTS', 1, 'Edit Slots', 2),
+('APP_BOOKED_SLOTS', 1, 'Booked Slots', 2),
+('APP_BOOK_SLOTS', 1, 'Book Slots', 2),
+('APP_SELECT_AVAILABLE_SLOTS', 1, 'Select available slots', 2),
+('APP_SLOTS_SUCCESS_MSG', 1, 'Slots added successfully', 2),
+('APP_PLEASE_BOOK_SLOTS', 1, 'Please Book Slots', 2),
+('APP_PER_SLOT', 1, 'per slot', 2),
+('APP_PRODUCT_INQUIRY', 1, 'Product inquiry', 2),
+('APP_CONTACT_SELLER', 1, 'Contact the seller directly about this product', 2),
+('APP_FROM_NEW', 1, 'From', 2),
+('APP_TO_NEW', 1, 'To', 2),
+('APP_MANAGE_SLOTS', 1, 'Manage slots', 2),
+('APP_INQUIRY', 1, 'Inquiry', 2),
+('APP_MESSAGE_PRODUCT', 1, 'Message Product', 2),
+('APP_ORDER_MESSAGE_SHOP', 1, 'Order Message Shop', 2),
+('APP_MESSAGE_ORDER', 1, 'Message Order', 2),
+('APP_START_DATE', 1, 'Start Date', 2),
+('APP_END_DATE', 1, 'End Date', 2),
+('APP_SLOT', 1, 'Slot', 2),
+('APP_INSTANT_DELIVERY_SLOT_DETAILS', 1, 'Instant Delivery Slot Details', 2),
+('APP_CLASSIFIED', 1, 'Classified', 2)
+ON DUPLICATE KEY UPDATE 
+    label_key = VALUES(label_key), 
+    label_lang_id = VALUES(label_lang_id), 
+    label_caption = VALUES(label_caption), 
+    label_type = VALUES(label_type);
+
+
     INSERT INTO `tbl_plugins`(
     `plugin_identifier`,
     `plugin_type`,

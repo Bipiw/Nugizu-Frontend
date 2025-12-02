@@ -86,7 +86,7 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                ?>
+                    ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
@@ -117,7 +117,7 @@ if (null != $fld) {
 
                 if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {
                     echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
-                } 
+                }
                 echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 12);
                 echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
 
@@ -288,7 +288,7 @@ if (null != $fld) {
                     </div>
                 </div>
             </div>
-        </div>        
+        </div>
     <?php } ?>
     <div class="card card-toggle" id="media">
         <div class="card-head dropdown-toggle-custom show" data-bs-toggle="collapse" data-bs-target="#stock-block2"
@@ -439,9 +439,10 @@ if (null != $fld) {
                         </h3>
 
                     </div>
-                    <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
+
                 </div>
                 <div class="card-body" id="unAvailableDates">
+                    <?php echo $frm->getFieldHtml('selprod_unavilable_date_type'); ?>
                     <div class="">
                         <div class="flatpikr-custom-calendar">
                             <div class="js-datepicker calendar-pickup" id="datepickerJs"></div>
@@ -672,7 +673,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-        ?>
+            ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">

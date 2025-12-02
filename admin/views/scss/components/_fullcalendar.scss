@@ -290,7 +290,7 @@ temporary rendered events).
 
 .fc-event,
 .fc-event:hover {
-    color: #fff;
+    color: var(--txt-white);
     /* default TEXT color */
     text-decoration: none;
     /* if <a> has an href */
@@ -759,13 +759,13 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
 /* "primary" coloring */
 
 .fc-button-primary {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #2c3e50;
     border-color: #2c3e50;
 }
 
 .fc-button-primary:hover {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #1e2b37;
     border-color: #1a252f;
 }
@@ -776,14 +776,14 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
 }
 
 .fc-button-primary:disabled {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #2c3e50;
     border-color: #2c3e50;
 }
 
 .fc-button-primary:not(:disabled):active,
 .fc-button-primary:not(:disabled).fc-button-active {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #1a252f;
     border-color: #151e27;
 }

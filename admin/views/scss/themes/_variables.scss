@@ -1,6 +1,5 @@
 @mixin theme($theme) {
     @if $theme ==light {
-
         // Base Colors
         --bg-white: hsl(0, 0%, 100%);
         --bg-white-text: hsl(0, 0%, 10%);
@@ -22,14 +21,29 @@
 
         // Borders
         --border-color: #dee2e6;
-        --border-white: #fff;
-        --border-black: #000;
+        /* gray-300 */
+        --border-light: #f3f4f6;
+        /* gray-100 */
+        --border-lightest: #f9fafb;
+        /* gray-50 */
+        --border-dark: #9ca3af;
+        /* gray-400 */
+        --border-darkest: #6b7280;
+        /* gray-500 */
+        --border-white: #ffffff;
+        /* white */
+        --border-black: #000000;
+        /* black */
 
         // Background Grays
         --bg-canvas: #f3f6f9;
         --bg-gray: #DCDDDE;
         --bg-gray-light: #edeff1;
+        /* gray-100 */
+        --bg-gray-lightest: #f9fafb;
         --bg-gray-dark: #C2C3C4;
+        --bg-gray-darkest: #9ca3af;
+        /* gray-400 */
         --bg-sidebar: var(--brand-color);
 
         // Forms
@@ -52,6 +66,41 @@
         body {
             color: var(--bg-white-text);
         }
+
+        // new colors
+        --black: #000;
+        --blackrgb: 0,
+        0,
+        0;
+        --grey0: #1d1d1d;
+        --grey1: #333;
+        --grey1rgb: 33,
+        33,
+        33;
+        --grey2: #3d3d3d;
+        --grey3: #474747;
+        --grey4: #515151;
+        --grey5: #686868;
+        --grey6: #7f7f7f;
+        --grey7: #979797;
+        --grey8: #aeaeae;
+        --grey9: #c5c5c5;
+        --grey10: #dcdcdc;
+        --grey11: #e1e1e1;
+        --grey12: #eaeaea;
+        --grey13: #f9f9f9;
+        --grey13rgb: 249,
+        249,
+        249;
+        --grey14: #fbfbfb;
+        --white: #fff;
+        --whitergb: 255,
+        255,
+        255;
+        --red: #f02525;
+        --darkerRed: #C50202;
+        --yellow: #FFDC15;
+        --green: #30CF43;
     }
 
     @else if $theme ==dark {
@@ -76,14 +125,29 @@
 
         // Borders
         --border-color: #1e2328;
-        --border-white: #000;
-        --border-black: #fff;
+        /* gray-600 */
+        --border-light: #374151;
+        /* gray-700 */
+        --border-lightest: #1f2937;
+        /* gray-800 */
+        --border-dark: #6b7280;
+        /* gray-500 */
+        --border-darkest: #9ca3af;
+        /* gray-400 */
+        --border-white: #f9fafb;
+        /* gray-50 (white in dark mode) */
+        --border-black: #000000;
+        /* black */
 
         // Background Grays
         --bg-canvas: #0f0b0b;
         --bg-gray: #2d2d2d;
         --bg-gray-light: #3a3a3a;
+        /* gray-900 */
+        --bg-gray-lightest: #0f172a;
         --bg-gray-dark: #1a1a1a;
+        --bg-gray-darkest: #4b5563;
+        /* gray-600 */
         --bg-sidebar: #181a20;
 
         // Forms
@@ -101,6 +165,42 @@
         // Effects
         --switch-shadow: 0px 0px 10px 3px rgba(255, 255, 255, 0.1) inset;
         --transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+
+        // new colors
+        --black: #000;
+        --blackrgb: 0, 0, 0;
+
+        --grey0: #0d0d0d;
+        /* darkest grey */
+        --grey1: #1a1a1a;
+        --grey1rgb: 26, 26, 26;
+        --grey2: #242424;
+        --grey3: #2e2e2e;
+        --grey4: #383838;
+        --grey5: #434343;
+        --grey6: #505050;
+        --grey7: #5d5d5d;
+        --grey8: #6a6a6a;
+        --grey9: #7a7a7a;
+        --grey10: #8a8a8a;
+        --grey11: #9b9b9b;
+        --grey12: #ababab;
+        --grey13: #bdbdbd;
+        --grey13rgb: 189, 189, 189;
+        --grey14: #d0d0d0;
+        /* lightest grey */
+
+        --white: #e5e5e5;
+        /* softer white for dark mode */
+        --whitergb: 229, 229, 229;
+
+        --red: #ff4a4a;
+        /* brighter for contrast on dark */
+        --darkerRed: #b30000;
+        --yellow: #ffd84a;
+        --green: #36e24c;
+
+
     }
 }
 
@@ -139,14 +239,30 @@
 $dark-color: #888;
 //dynamic theme colors
 $brand-color: #0073cf;
-$brand-color-inverse: #ffffff;
+$brand-color-inverse: #fff;
+$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
+
 $primary-color: var(--primary-color);
 $primary-color-inverse: var(--primary-color-inverse);
+
 $secondary-color: #6DCDEF;
 $secondary-color-inverse: #FFFFFF;
+
 $third-color: var(--third-color);
 $third-color-inverse: var(--third-color-inverse);
 
+//fixed theme colors
+$txt-brand: $brand-color;
+$txt-secondary: $secondary-color;
+
+$txt-body: var(--txt-body);
+$txt-gray: var(--txt-gray);
+$txt-gray-light: var(--txt-gray-light);
+$txt-gray-lightest: var(--txt-gray-lightest);
+$text-muted: var(--text-muted);
+$text-secondary: var(--text-secondary);
+$txt-white: var(--txt-white);
+$txt-black: var(--txt-black);
 
 //font family
 //$font-family: 'DM Sans';
@@ -164,30 +280,23 @@ $gap: 1.5rem;
 $gap-sm: 1rem;
 
 
-//fixed theme colors
-$txt-brand: $brand-color;
-$txt-secondary: $secondary-color;
-$txt-black: var(--txt-black);
-$txt-body: var(--txt-body);
-$txt-gray: var(--txt-gray);
-$txt-gray-light: var(--txt-gray-light);
-$text-muted: var(--text-muted);
-$text-secondary: var(--text-secondary);
-$txt-white: var(--txt-white);
-
-
 //Border colors
 $border-color: var(--border-color);
 $border: solid 1px var(--border-color);
 $border-black: solid 1px var(--border-black);
-$border-light: solid 1px var(--border-white);
+$border-light: solid 1px var(--border-light);
+$border-lightest: solid 1px var(--border-lightest);
+$border-dark: solid 1px var(--border-dark);
+$border-darkest: solid 1px var(--border-darkest);
 $border-transparent: solid 1px transparent;
-$focus-outline: 1px solid #888;
 $border-brand: $brand-color;
+$focus-outline: 1px solid #888;
+
+
 
 
 //Backgrounds colors
-$bg-white: #fff;
+$bg-white: var(--bg-white);
 $bg-white-inverse: $txt-body;
 
 $bg-black: #000;
@@ -198,7 +307,9 @@ $bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
 $bg-light: #f3f4f5;
 $bg-gray: var(--bg-gray);
 $bg-gray-light: var(--bg-gray-light);
+$bg-gray-lightest: var(--bg-gray-lightest);
 $bg-gray-dark: var(--bg-gray-dark);
+$bg-gray-darkest: var(--bg-gray-darkest);
 $bg-canvas: #f3f6f9;
 
 
@@ -300,8 +411,18 @@ $avatar-ratio: 1/1;
     color: $txt-body;
 }
 
+@mixin bg-gray-lightest {
+    background-color: $bg-gray-lightest;
+    color: $txt-body;
+}
+
 @mixin bg-gray-dark {
     background-color: $bg-gray-dark;
+    color: $txt-body;
+}
+
+@mixin bg-gray-darkest {
+    background-color: $bg-gray-darkest;
     color: $txt-body;
 }
 
@@ -329,11 +450,16 @@ $avatar-ratio: 1/1;
     backdrop-filter: blur(10px);
 }
 
-
 @mixin bg-blur-gray {
     backdrop-filter: blur(8px);
     background-color: rgba(41, 41, 41, 0.45);
-    color: #fff;
+    color: var(--txt-white);
+}
+
+@mixin bg-gradient {
+    background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+    color: var(--txt-white);
+
 }
 
 
