@@ -2031,4 +2031,18 @@ class SellerProduct extends MyAppModel
             return false;
         }
     }
+
+    public static function getPluginDetailsByProdId(int $SelProdId)
+    {
+        $srch = new SearchBase(static::DB_SELLER_PROD_TO_PLUGIN_SELLER_PROD);
+        $srch->addCondition(static::DB_SELLER_PROD_TO_PLUGIN_SELLER_PROD_PREFIX . 'selprod_id', '=', 'mysql_func_' . $SelProdId, 'AND', true);
+        $srch->addMultipleFields(['spps_plugin_id', 'spps_plugin_selprod_id']);
+        $srch->doNotCalculateRecords();
+        $rs = $srch->getResultSet();
+        $records = FatApp::getDb()->fetch($rs);
+        if (!$records) {
+            return false;
+        }
+        return $records;
+    }
 }

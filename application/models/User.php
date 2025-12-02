@@ -3264,6 +3264,15 @@ class User extends MyAppModel
         return true;
     }
 
+    public function deleteUserMetaData(string $keyValue, &$error = '')
+    {
+        if (!FatApp::getDb()->deleteRecords(static::DB_TBL_META, array('smt' => 'usermeta_user_id = ? AND usermeta_key = ?', 'vals' => array($this->mainTableRecordId, $keyValue)))) {
+            $error = FatApp::getDb()->getError();
+            return false;
+        }
+        return true;
+    }
+
     public function saveUserCookiesPreferences($statisticalCookies, $personaliseCookies)
     {
         if (1 > $this->mainTableRecordId) {

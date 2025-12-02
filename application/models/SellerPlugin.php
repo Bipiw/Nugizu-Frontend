@@ -13,10 +13,10 @@ class SellerPlugin extends PluginCommon
             array('plugin_code')
         );
     }
-    
+
     public static function getAllowedTypeArr($langId)
     {
-        $pluginsType = [         
+        $pluginsType = [
             self::TYPE_SHIPPING_SERVICES => Labels::getLabel('LBL_SHIPPING_SERVICES', $langId),
             self::TYPE_DATA_MIGRATION => Labels::getLabel('LBL_DATA_MIGRATION', $langId),
         ];
@@ -134,7 +134,7 @@ class SellerPlugin extends PluginCommon
             $this->error = Labels::getLabel('ERR_INVALID_PLUGIN_TYPE', CommonHelper::getLangId());
             return false;
         }
-        
+
         $customCols = !empty($attr) ? true : false;
         $srch = static::pluginTypeSrchObj($this->userId, $typeId, $langId, $customCols, true);
 
@@ -246,7 +246,37 @@ class SellerPlugin extends PluginCommon
                 $this->error = $db->getError();
                 return false;
             }
+            if (self::TYPE_DATA_MIGRATION == $typeId) {
+                $dataMigrate = new DataMigration($langId);
+
+                if ($pluginKey == 'Woocommerce') {
+                    $updateData = [
+                        'pluginsetting_plugin_id' => $this->mainTableRecordId,
+                        'pluginsetting_record_id' =>  $this->userId,
+                        'pluginsetting_key' => 'webhook_secret',
+                        'pluginsetting_value' =>  bin2hex(random_bytes(16)),
+                    ];
+
+                    if (!FatApp::getDb()->insertFromArray(PluginSetting::DB_TBL, $updateData, false, [], $updateData)) {
+                        $this->error = FatApp::getDb()->getError();
+                        return false;
+                    }
+                }
+                if (!$dataMigrate->createSellerWebhooks($this->mainTableRecordId, $this->userId)) {
+                    SystemLog::system("Error_" . $dataMigrate->getError());
+                }
+            }
         } else {
+            if (self::TYPE_DATA_MIGRATION == $typeId) {
+
+                $dataMigrate = new DataMigration($langId);
+                if (!$dataMigrate->removeSellerWebhooks($this->mainTableRecordId, $this->userId)) {
+                    SystemLog::system("Error_" . $dataMigrate->getError());
+                }
+
+                $userObj = new User($this->userId);
+                $userObj->deleteUserMetaData('DATA_MIGRATION_' . strtoupper($pluginKey));
+            }
             if (!$db->deleteRecords(self::DB_TBL_PLUGIN_TO_USER, array('smt' => 'pu_plugin_id = ? AND pu_user_id = ?', 'vals' => array($this->mainTableRecordId, $this->userId)))) {
                 $this->error = $db->getError();
                 return false;

@@ -1,7 +1,6 @@
 <?php
 
 use Automattic\WooCommerce\Client;
-use phpDocumentor\Reflection\Types\Null_;
 
 class Woocommerce extends DataMigrationBase
 {
@@ -9,8 +8,6 @@ class Woocommerce extends DataMigrationBase
     public const KEY_NAME = __CLASS__;
 
     public $requiredKeys;
-
-    private const API_VERSION = '2021-01';
 
     private $nextLink = [];
 
@@ -51,7 +48,7 @@ class Woocommerce extends DataMigrationBase
             return false;
         }
 
-        $this->requiredKeys = ['shop_url', 'consumer_key', 'consumer_secret'];
+        $this->requiredKeys = ['shop_url', 'consumer_key', 'consumer_secret', 'conversion_rate'];
         return $this->validateSettings();
     }
 
@@ -89,7 +86,7 @@ class Woocommerce extends DataMigrationBase
                 'user_is_supplier' => 0,
                 'user_is_advertiser' => 0,
                 'credential_username' => '',
-                'id' => $user->id 
+                'id' => $user->id
             );
 
             $mappedAddress[] = array(
@@ -187,7 +184,7 @@ class Woocommerce extends DataMigrationBase
         }
         $mappedBrands = [];
         foreach ($brands as $key => $brand) {
-            $url ='';
+            $url = '';
             if (!empty($brand->image)) {
                 $url = $brand->image->src;
             }
@@ -241,7 +238,7 @@ class Woocommerce extends DataMigrationBase
 
         if ($this->isSyncCompleted($paginationParam)) {
             return [];
-        } 
+        }
 
         $paginationParam = $paginationParam === null ? 1 :  $paginationParam;
         $this->nextLink = $paginationParam;
@@ -384,6 +381,67 @@ class Woocommerce extends DataMigrationBase
         return $mappedOrders;
     }
 
+    public function createWebhooks()
+    {
+        try {
+            $woocommerce = $this->sendSingleVendorGetRequest();
+            $returnAddress = UrlHelper::generateFullUrl('', '', [], CONF_WEBROOT_FRONTEND);
+            $webhooks = [
+                [
+                    'name'   => 'Product Created Webhook',
+                    'topic'  => 'product.created',
+                    'delivery_url' => $returnAddress . 'data/product-callback?pluginCode=' . self::KEY_NAME . '&action=create&userId=' . $this->userId,
+                    'status' => 'active',
+                    'secret' => $this->settings['webhook_secret'],
+                ],
+                [
+                    'name'   => 'Product Deleted Webhook',
+                    'topic'  => 'product.deleted',
+                    'delivery_url' => $returnAddress . 'data/product-callback?pluginCode=' . self::KEY_NAME . '&action=delete&userId=' . $this->userId,
+                    'status' => 'active',
+                    'secret' => $this->settings['webhook_secret'],
+                ],
+                [
+                    'name'   => 'Product Updated Webhook',
+                    'topic'  => 'product.updated',
+                    'delivery_url' => $returnAddress . 'data/product-callback?pluginCode=' . self::KEY_NAME . '&action=update&userId=' . $this->userId,
+                    'status' => 'active',
+                    'secret' => $this->settings['webhook_secret'],
+                ],
+            ];
+
+            foreach ($webhooks as $wh) {
+                $result = $woocommerce->post('webhooks', $wh);
+
+                if (!empty($result->id)) {
+                    SystemLog::system("Webhook created: {$wh['topic']} (ID {$result->id})", self::KEY_NAME, SystemLog::TYPE_INFO);
+                } else {
+                    SystemLog::system("Failed to create webhook: {$wh['topic']}", self::KEY_NAME);
+                }
+            }
+        } catch (Exception $e) {
+            SystemLog::system("Webhook error: " . $e->getMessage(), self::KEY_NAME);
+        }
+    }
+
+    public function removeWebhooks()
+    {
+        try {
+            $woocommerce = $this->sendSingleVendorGetRequest();
+            $webhooks = $woocommerce->get('webhooks');
+            foreach ($webhooks as $wh) {
+                $id = $wh->id ?? null;
+                $deliveryUrl = $wh->delivery_url ?? '';
+                if ($id && strpos($deliveryUrl, 'pluginCode=' . self::KEY_NAME) !== false) {
+                    $woocommerce->delete('webhooks/' . $id, ['force' => true]);
+                    SystemLog::system("Plugin webhook moved to trash: ID {$id} | URL: {$deliveryUrl}", self::KEY_NAME);
+                }
+            }
+        } catch (Exception $e) {
+            SystemLog::system("Delete plugin webhook error: " . $e->getMessage(), self::KEY_NAME);
+        }
+    }
+
     public function savePaginationData($type, $userId = 0)
     {
         $paginationSavedString = $this->getPaginationStringName($type);
@@ -399,11 +457,74 @@ class Woocommerce extends DataMigrationBase
         }
         return false;
     }
+    public function updateLiveStock($selProdId, $stock)
+    {
+        if ($selProdId < 1 || $stock < 1) {
+            return false;
+        }
+
+        $woocommerce = $this->sendSingleVendorGetRequest();
+
+        $data = SellerProduct::getPluginDetailsByProdId($selProdId);
+        $product_id = SellerProduct::getAttributesById($selProdId, 'selprod_product_id');
+        $productData = Product::getPluginDetailsByProdId($product_id);
+
+        $variantId = $data['spps_plugin_selprod_id'];
+        $pluginProductId = $productData['ptpp_plugin_product_id'];
+
+        try {
+            // Case 1: Simple product (no separate variant)
+            if ($data['spps_plugin_id'] == $productData['ptpp_plugin_id'] && $variantId == $pluginProductId) {
+                $product = $woocommerce->get("products/{$pluginProductId}");
+
+                if (empty($product->manage_stock) || !$product->manage_stock) {
+                    // Manage stock not enabled — nothing to update
+                    return true;
+                }
+
+                $currentStock = $product->stock_quantity ?? 0;
+                $newStock = max(0, $currentStock - $stock);
+
+                $response = $woocommerce->put("products/{$pluginProductId}", [
+                    'manage_stock'   => true,
+                    'stock_quantity' => $newStock,
+                ]);
+
+                return isset($response->id);
+            }
+
+            // Case 2: Product variation
+            $variation = $woocommerce->get("products/{$pluginProductId}/variations/{$variantId}");
+
+            if (empty($variation->manage_stock) || !$variation->manage_stock) {
+                return true;
+            }
+
+            $currentStock = $variation->stock_quantity ?? 0;
+            $newStock = max(0, $currentStock - $stock);
+
+            $response = $woocommerce->put("products/{$pluginProductId}/variations/{$variantId}", [
+                'manage_stock'   => true,
+                'stock_quantity' => $newStock,
+            ]);
+
+            return isset($response->id);
+        } catch (\Exception $e) {
+            SystemLog::plugin('WooCommerce Stock Update Failed: ', $e->getMessage(), 'woocommerce');
+            return false;
+        }
+    }
+
+    public function getMappedProduct($product)
+    {
+        return $this->mappedProducts([$product]);
+    }
 
     private function mappedProducts($products)
     {
-        $userId =  DataMigration::getUserIdFromEmail(self::SELLER_EMAIL_ID);
+        $userId =  $this->userId;
         $mappedProducts = [];
+        $conversion_rate = (float)($this->settings['conversion_rate'] > 0 ? $this->settings['conversion_rate'] : 1);
         foreach ($products as $product) {
             $product_type = Product::PRODUCT_TYPE_PHYSICAL;
 
@@ -432,6 +553,11 @@ class Woocommerce extends DataMigrationBase
                 $metaKeywords = preg_replace('/\s+?(\S+)?$/', '', substr($metaTitle, 0, 100));
             }
 
+            //below mentioned code can be used if clinet does not want to list the draft products.
+            // if ($product->status != 'publish') {
+            //     continue;
+            // }
+
 
             $catalog = [
                 'id' => $product->id,
@@ -440,9 +566,10 @@ class Woocommerce extends DataMigrationBase
                 'product_type' => $product_type,
                 'brand_name' => $brandData->name ?? '',
                 'brand_slug' => $brandData->slug ?? '',
+                'upc_code' => $product->global_unique_id ?? '',
                 'category_name' => !empty($categoryData) ? $categoryData->name : '',
                 'category_slug' => !empty($categoryData) ? $categoryData->slug : '',
-                'product_min_selling_price' => (0 < $product->price ? $product->price : 1),
+                'product_min_selling_price' => round((0 < (float)$product->price ? (float)$product->price * $conversion_rate : $conversion_rate), 2),
                 'product_approved' => 1,
                 'product_active' => ($product->status == 'publish') ? 1 : 0,
                 'product_fulfillment_type' => 2, /* Ship Only */
@@ -451,14 +578,11 @@ class Woocommerce extends DataMigrationBase
                 'product_short_description' => $product->short_description,
                 'product_category' => !empty($categoryData) ? $categoryData->id : '',
                 'user_id' => $this->userId,
-                /**Use $userId if you want to create catalog for selller**/
-                'product_weight_unit' => $weightUnit,
-                'product_weight' => $product->weight,
+                'product_weight_unit' => applicationConstants::WEIGHT_KILOGRAM,
+                'product_weight' => $product->weight != 0 ? $product->weight : 1,
                 'product_youtube_video' => '',
-                // 'product_brand_id' => self::BRAND_ID,
                 'product_warranty' => 0,
                 'product_warranty_unit' => 0,
-                // 'product_categories_arr' => $product->categories,
                 'product_meta_data' => [
                     'meta_title' => $metaTitle,
                     'meta_description' => $metaDescription,
@@ -474,36 +598,63 @@ class Woocommerce extends DataMigrationBase
             }
 
             $mappedOptions = [];
-
+            $mappedSpecifications = [];
             if (!empty($product->attributes)) {
-                foreach ($product->attributes as $option) {
-                    if ($option->variation == 1) {
-                        $values = [];
-                        foreach ($option->options as $value) {
-                            $values[] = $value;
-                        }
+                $colorSpellings = ['color', 'colour'];
 
-                        $mappedOptions[$option->name] = array('option_name' => $option->name, 'option_is_color' => 0, 'option_is_separate_images' => 0, 'option_display_in_filter' => 1, 'values' => $values);
+                foreach ($product->attributes as $option) {
+                    if ($option->variation == true) {
+
+                        $normalizedName = $option->name;
+
+                        $isColor = in_array($normalizedName, $colorSpellings, true);
+                        if ($isColor) {
+                            $colorOption = $option->name;
+                        }
+                        $values = $option->options;
+
+                        $mappedOptions[$option->name] = [
+                            'option_name'              => $option->name,
+                            'option_is_color'          => $isColor ? 1 : 0,
+                            'option_is_separate_images' => $isColor ? 1 : 0,
+                            'option_display_in_filter' => 1,
+                            'values'                   => $values,
+                        ];
+                    } else {
+                        $mappedSpecifications[$option->name] = [
+                            'name' => $option->name,
+                            'value' => implode(", ", $option->options),
+                        ];
+                    }
+                }
+                if (empty($colorOption)) {
+                    foreach ($product->attributes as $option) {
+                        if ($option->variation == true) {
+                            $colorOption = $option->name;
+                            if (isset($mappedOptions[$colorOption])) {
+                                $mappedOptions[$colorOption]['option_is_color'] = 1;
+                                $mappedOptions[$colorOption]['option_is_separate_images'] = 1;
+                            }
+                            break;
+                        }
                     }
                 }
             }
 
             $sellerProducts = [];
             $productImages = [];
-
             if (!empty($product->images)) {
                 foreach ($product->images as $image) {
                     $productImages[$image->id] = ['url' => $image->src, 'option' => '', 'optionValue' => ''];
                 }
             }
-
+            $fulfilmenttype = Shop::getAttributesByUserId($userId, 'shop_fulfillment_type');
             if (!empty($product->variations)) {
 
                 foreach ($product->variations as $varientId) {
 
                     $woocommerce = $this->sendSingleVendorGetRequest();
                     $varientInfo = $woocommerce->get('products/' . $product->id . '/variations/' . $varientId);
-
                     $productQtyStock = 0;
                     if ($product->stock_status == 'instock') {
                         $productQtyStock  = 1;
@@ -513,13 +664,15 @@ class Woocommerce extends DataMigrationBase
                         'id' => $varientId,
                         'selprod_title' => $product->name,
                         'selprod_url_keyword' => $product->name . '-' . $varientId,
-                        'selprod_subtract_stock' => ($product->status == 'publish') ? 1 : 0,
+                        'selprod_subtract_stock' => isset($varientInfo->stock_quantity) ? 1 : 0,
+                        'selprod_threshold_stock_level' => isset($varientInfo->low_stock_amount) ? $varientInfo->low_stock_amount : 0,
+                        'selprod_track_inventory' => isset($varientInfo->stock_quantity) ? 1 : 0,
                         'selprod_active' => ($product->status == 'publish') ? 1 : 0,
                         'selprod_available_from' => date('Y-m-d'),
                         'selprod_condition' => Product::CONDITION_NEW,
-                        'selprod_fulfillment_type' => 0,
-                        'selprod_cost' => $varientInfo->regular_price,
-                        'selprod_price' => ($varientInfo->sale_price) ? $varientInfo->sale_price : $varientInfo->regular_price,
+                        'selprod_fulfillment_type' => $fulfilmenttype,
+                        'selprod_cost' => round(((float)$varientInfo->regular_price * $conversion_rate), 2),
+                        'selprod_price' => ($varientInfo->sale_price) ? round(((float)$varientInfo->sale_price * $conversion_rate), 2) : round(((float)$varientInfo->regular_price * $conversion_rate), 2),
                         'selprod_stock' => ($varientInfo->stock_quantity) ? $varientInfo->stock_quantity : $productQtyStock,
                         'selprod_sku' => $varientInfo->sku,
                         'selprod_min_order_qty' => 1,
@@ -528,9 +681,6 @@ class Woocommerce extends DataMigrationBase
                         'static_seller_id' => $userId,
                     ];
 
-                    if (!empty($varientInfo->image)) {
-                        $productImages[$varientInfo->image->id] = ['url' => $varientInfo->image->src, 'option' => '', 'optionValue' => ''];
-                    }
 
                     $combination = [];
                     if (0 < count($mappedOptions)) {
@@ -539,7 +689,31 @@ class Woocommerce extends DataMigrationBase
                             $combination[$option->name] = $option->option;
                         }
                     }
+                    if (!$colorOption) {
+                        $colorOption = array_key_first($combination);
+                        $mappedOptions[$colorOption]['option_is_color'] = 1;
+                        $mappedOptions[$colorOption]['option_is_separate_images'] = 1;
+                    }
+                    $imageUrl = '';
+                    $imageId = 0;
 
+                    if (!empty($varientInfo->image) && isset($varientInfo->image->id)) {
+                        $imageId = $varientInfo->image->id;
+                        $imageUrl = $varientInfo->image->src;
+                    } elseif (!empty($product->images)) {
+                        $firstImage = reset($product->images);
+                        $imageId = $firstImage->id;
+                        $imageUrl = $firstImage->src;
+                    }
+
+                    if ($imageUrl) {
+                        $optionValue = $colorOption && isset($combination[$colorOption]) ? $combination[$colorOption] : '';
+                        $productImages[$imageId] = [
+                            'url' => $imageUrl,
+                            'option' => $colorOption ?? '',
+                            'optionValue' => $optionValue
+                        ];
+                    }
                     $sellerProducts[$inventory['id']] = $inventory + ['combination' => $combination];
                 }
             } else {
@@ -547,15 +721,16 @@ class Woocommerce extends DataMigrationBase
                     'id' => $product->id,
                     'selprod_title' => $product->name,
                     'selprod_url_keyword' => trim(str_replace($this->settings['shop_url'], '', $product->permalink), '/'),
-                    'selprod_subtract_stock' => 0,
-                    'selprod_track_inventory' => 0,
+                    'selprod_subtract_stock' => isset($product->stock_quantity) ? 1 : 0,
+                    'selprod_threshold_stock_level' => isset($product->low_stock_amount) ? $product->low_stock_amount : 0,
+                    'selprod_track_inventory' => isset($product->stock_quantity) ? 1 : 0,
                     'selprod_active' => ($product->status == 'publish') ? 1 : 0,
                     'selprod_available_from' => date('Y-m-d'),
                     'selprod_condition' => Product::CONDITION_NEW,
-                    'selprod_fulfillment_type' => 0,
-                    'selprod_cost' => $product->regular_price,
-                    'selprod_price' => ($product->sale_price) ? $product->sale_price : $product->regular_price,
-                    'selprod_stock' => (isset($product->stock_quantity) && 0 < $product->stock_quantity ? $product->stock_quantity : 1),
+                    'selprod_fulfillment_type' => $fulfilmenttype,
+                    'selprod_cost' => round(((float)$product->regular_price * $conversion_rate), 2),
+                    'selprod_price' => ($product->sale_price) ? round(((float)$product->sale_price * $conversion_rate), 2) : round(((float)$product->regular_price * $conversion_rate), 2),
+                    'selprod_stock' => (isset($product->stock_quantity) ? $product->stock_quantity : 1),
                     'selprod_sku' => $product->sku,
                     'selprod_min_order_qty' => 1,
                     'selprod_comments' => '',
@@ -567,9 +742,8 @@ class Woocommerce extends DataMigrationBase
                 $sellerProducts[$inventory['id']] = $inventory + ['combination' => $combination];
             }
 
-            $mappedProducts[] = ['catalog' => $catalog, 'options' => $mappedOptions, 'images' => $productImages, 'sellerProducts' => $sellerProducts, 'tags' => $tags];
+            $mappedProducts[] = ['catalog' => $catalog, 'options' => $mappedOptions, 'images' => $productImages, 'sellerProducts' => $sellerProducts, 'tags' => $tags, 'specifications' => $mappedSpecifications];
         }
-
         return $mappedProducts;
     }
 
@@ -581,6 +755,9 @@ class Woocommerce extends DataMigrationBase
             $this->settings['consumer_secret'],
             [
                 'version' => 'wc/v3',
+                'verify_ssl' => true,
+                'wp_api' => true,
+                'query_string_auth' => true
             ]
         );
 
