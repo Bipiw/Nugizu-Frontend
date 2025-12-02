@@ -480,3 +480,4 @@
     - Bug-097575 - It shows an error when user tries to add a product into the cart.
     - Bug-097979 - Booked slots count does not appear on the congratulations page.
     - Bug-097990 - + icon appear as open in case of "extra comment for buyer".
+    - Bug-097997 - Woocommerce Data sync: The tax category assigned by the admin to a product is removed when the product is updated from the WooCommerce dashboard

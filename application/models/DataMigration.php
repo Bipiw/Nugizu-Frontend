@@ -764,10 +764,10 @@ class DataMigration
             }
             $productId = $productObj->getMainTableRecordId();
 
-            /* Bind Common Tax category. */
-            $productObj->saveProductTax(1);
 
             if ($isNewProduct) {
+                /* Bind Common Tax category. */
+                $productObj->saveProductTax(1);
                 $record = new TableRecord(Product::DB_PRODUCT_TO_PLUGIN_PRODUCT);
                 $pluginToProductArr = array(
                     'ptpp_product_id' => $productId,
