@@ -106,7 +106,7 @@ if (null != $fld) {
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                                ?>
+                            ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -244,58 +244,60 @@ if (null != $fld) {
                             </div>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                         </div>
-                        <div class="card-body collapse" id="stock-block1">
-                            <?php
-                            if (0 < $recordId) {
-                                echo HtmlHelper::getErrorMessageHtml(Labels::getLabel("ERR_IF_INVENTORY_IS_ALREADY_ADDED_THEN_YOU_CANNOT_BIND_FURTHER_OPTIONS."));
-                            }
-                            ?>
-                            <div class="js-scrollable table-wrap table-responsive">
-                                <table class="table listingTableJs" id="variantsJs" data-autoColumnWidth="0">
-                                    <thead class="tableHeadJs">
-                                        <tr>
-                                            <th width="40%"><?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?></th>
-                                            <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?>
-                                            </th>
-                                            <?php if (false === $hasInventory) { ?>
-                                                <th class="align-right" width="15%">
-                                                    <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?>
+                        <div class="collapse" id="stock-block1">
+                            <div class="card-body">
+                                <?php
+                                if (0 < $recordId) {
+                                    echo HtmlHelper::getErrorMessageHtml(Labels::getLabel("ERR_IF_INVENTORY_IS_ALREADY_ADDED_THEN_YOU_CANNOT_BIND_FURTHER_OPTIONS."));
+                                }
+                                ?>
+                                <div class="js-scrollable table-wrap table-responsive">
+                                    <table class="table listingTableJs" id="variantsJs" data-autoColumnWidth="0">
+                                        <thead class="tableHeadJs">
+                                            <tr>
+                                                <th width="40%"><?php echo Labels::getLabel('FRM_OPTIONS', $langId) ?></th>
+                                                <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?>
                                                 </th>
-                                            <?php } ?>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
-                                        $optionCount = count($productOptions);
-                                        for ($i = 0; $i <= (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
-                                            $prodOption = $productOptions[$i] ?? [];
-                                            $this->includeTemplate('products/get-variant-row.php', ['langId' => $langId, 'index' => $i, 'hasInventory' => $hasInventory, 'productOption' => $prodOption]);
-                                        }
-                                        ?>
-                                    </tbody>
-                                </table>
-                                <?php if ($productType != Product::PRODUCT_TYPE_SERVICE) { ?>
-                                    <div class="separator separator-dashed my-4"></div>
-                                    <div class="form-group">
-                                        <div class="form-group px-4">
-                                            <div class="col">
-                                                <label
-                                                    class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
-                                            </div>
-                                            <div class="col-auto">
-                                                <?php
-                                                $fld = $frm->getField('upc_type');
-                                                HtmlHelper::configureSwitchForRadio($fld);
-                                                $fld->addOptionListTagAttribute('class', 'list-radio');
-                                                $fld->addFieldTagAttribute('onchange', 'upcType()');
-                                                $fld->addFieldTagAttribute('class', 'upc_type');
-                                                echo $fld->getHtml();
-                                                ?>
+                                                <?php if (false === $hasInventory) { ?>
+                                                    <th class="align-right" width="15%">
+                                                        <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?>
+                                                    </th>
+                                                <?php } ?>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php
+                                            $optionCount = count($productOptions);
+                                            for ($i = 0; $i <= (1 > $optionCount ? 0 : $optionCount - 1); $i++) {
+                                                $prodOption = $productOptions[$i] ?? [];
+                                                $this->includeTemplate('products/get-variant-row.php', ['langId' => $langId, 'index' => $i, 'hasInventory' => $hasInventory, 'productOption' => $prodOption]);
+                                            }
+                                            ?>
+                                        </tbody>
+                                    </table>
+                                    <?php if ($productType != Product::PRODUCT_TYPE_SERVICE) { ?>
+                                        <div class="separator separator-dashed my-4"></div>
+                                        <div class="form-group">
+                                            <div class="form-group px-4">
+                                                <div class="col">
+                                                    <label
+                                                        class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <?php
+                                                    $fld = $frm->getField('upc_type');
+                                                    HtmlHelper::configureSwitchForRadio($fld);
+                                                    $fld->addOptionListTagAttribute('class', 'list-radio');
+                                                    $fld->addFieldTagAttribute('onchange', 'upcType()');
+                                                    $fld->addFieldTagAttribute('class', 'upc_type');
+                                                    echo $fld->getHtml();
+                                                    ?>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div id="variantsListJs"></div>
-                                <?php } ?>
+                                        <div id="variantsListJs"></div>
+                                    <?php } ?>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -690,7 +692,7 @@ if (null != $fld) {
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                        ?>
+                    ?>
                         <div class="card">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -743,70 +745,70 @@ if (null != $fld) {
     var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
     var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
     var product_type = <?php echo $productType; ?>;
-    $(function () {
+    $(function() {
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
-    <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
-                '<?php echo $productData['product_prodcat_id']; ?>');
-        <?php } ?>
-        tagifyProducts();
-        productDefaultImages();
-        var langId = getCurrentFrmLangId();
-        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
-            brand_active: 1,
-            langId: langId
-        });
-        select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
-            langId
-        });
+        <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
+            '<?php echo $productData['product_prodcat_id']; ?>');
+    <?php } ?>
+    tagifyProducts();
+    productDefaultImages();
+    var langId = getCurrentFrmLangId();
+    select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
+        brand_active: 1,
+        langId: langId
+    });
+    select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
+        langId
+    });
 
-        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
-            .webrootfront), {
-            langId
-        });
-        select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
-            langId
-        });
+    select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+        .webrootfront), {
+        langId
+    });
+    select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
+        langId
+    });
 
-        $('#addProductfrm .optionsJs').each(function (index) {
-            var selectedOptionData = [];
-            if (index in productOptions) {
-                let optionName = productOptions[index]['option_name'];
-                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
-                }
-                selectedOptionData = [{
-                    selected: true,
-                    id: productOptions[index]['option_id'],
-                    text: optionName,
-                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
-                }]
+    $('#addProductfrm .optionsJs').each(function(index) {
+        var selectedOptionData = [];
+        if (index in productOptions) {
+            let optionName = productOptions[index]['option_name'];
+            if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                optionName += '(' + productOptions[index]['option_identifier'] + ')';
             }
-            select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
-                resetOptionValuesTag,
-                resetOptionValuesTag,
-                '',
-                selectedOptionData
-            );
-            $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
-        });
+            selectedOptionData = [{
+                selected: true,
+                id: productOptions[index]['option_id'],
+                text: optionName,
+                option_is_separate_images: productOptions[index]['option_is_separate_images'],
+            }]
+        }
+        select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
+            resetOptionValuesTag,
+            resetOptionValuesTag,
+            '',
+            selectedOptionData
+        );
+        $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
+    });
 
 
-        $('#addProductfrm .optionValuesJs').each(function (index) {
-            tagifyOptionValue("#" + $(this).attr('id'));
-        });
-        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-        <?php } ?>
-        upcType();
-        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
-            fixTableColumnWidth();
-        })
+    $('#addProductfrm .optionValuesJs').each(function(index) {
+        tagifyOptionValue("#" + $(this).attr('id'));
+    });
+    <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+    <?php } ?>
+    upcType();
+    document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+        fixTableColumnWidth();
+    })
 
     });
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#product_fulfillment_type').trigger('change');
         var attachmentWithInventory = $('.attachmentWithInventoryJs:checked').val();
         <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
@@ -827,7 +829,7 @@ if (null != $fld) {
             $('#inventory').removeClass('d-none');
         }
     });
-    $(document).on('change', '.attachmentWithInventoryJs', function () {
+    $(document).on('change', '.attachmentWithInventoryJs', function() {
         if (prodTypeDigital == $('.productTypeJs').find(":selected").val()) {
             if (1 == $(this).val()) {
                 $('.digitalDownloadSectionJS').addClass('hidden');
@@ -837,9 +839,9 @@ if (null != $fld) {
         }
     });
 
-    $(window).on('load', function () {
+    $(window).on('load', function() {
         if (null != document.getElementById('stock-block1')) {
-            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
+            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
                 fixTableColumnWidth();
             });
         }
@@ -848,7 +850,7 @@ if (null != $fld) {
     var unavilableDates = {};
 
     <?php if ($productType == Product::PRODUCT_TYPE_SERVICE) { ?>
-        $(document).ready(function () {
+        $(document).ready(function() {
             const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
             unavilableDates = {};
             unavilableDates[selectedType] = <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
@@ -859,7 +861,7 @@ if (null != $fld) {
                 inline: true,
                 locate: '<?php echo strtolower(Language::getAttributesById($langId, 'language_code')); ?>',
                 defaultDate: unavilableDates[selectedType],
-                onChange: function (selectedDates, dateStr, instance) {
+                onChange: function(selectedDates, dateStr, instance) {
                     const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
                     unavilableDates[type] = selectedDates.map(date =>
                         instance.formatDate(date, "Y-m-d")
@@ -867,7 +869,7 @@ if (null != $fld) {
                 }
             });
 
-            $('input[name="selprod_unavilable_date_type"]').on('change', function () {
+            $('input[name="selprod_unavilable_date_type"]').on('change', function() {
                 const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)')
                     .val(); // optional
                 const newType = $(this).val();

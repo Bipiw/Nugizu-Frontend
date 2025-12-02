@@ -481,3 +481,4 @@
     - Bug-097979 - Booked slots count does not appear on the congratulations page.
     - Bug-097990 - + icon appear as open in case of "extra comment for buyer".
     - Bug-097997 - Woocommerce Data sync: The tax category assigned by the admin to a product is removed when the product is updated from the WooCommerce dashboard
+    - Bug-097817 - Ux of product setup page is not proper in option varinat section
