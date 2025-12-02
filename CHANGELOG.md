@@ -473,3 +473,8 @@
     - Bug-097825 - Slots are not appearing properly o the congratulations page.
     - Bug-097849 - Buyer >> Product Features and extra comments data Not Appearing on Classified Product Detail Page.
     - Bug-097956 - Write a review section should not appear on the detail page.
+    - Bug-097821 - Ui of selected slots not appearing properly.
+    - Bug-097818 - No proper space between
+    - Bug-097970 - No proper spacing between icons.
+    - Bug-097946 - Seller >> PHP warning message appears on the Order Detail page when canceling an order.
+    - Bug-097575 - It shows an error when user tries to add a product into the cart.
