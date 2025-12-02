@@ -478,3 +478,5 @@
     - Bug-097970 - No proper spacing between icons.
     - Bug-097946 - Seller >> PHP warning message appears on the Order Detail page when canceling an order.
     - Bug-097575 - It shows an error when user tries to add a product into the cart.
+    - Bug-097979 - Booked slots count does not appear on the congratulations page.
+    - Bug-097990 - + icon appear as open in case of "extra comment for buyer".

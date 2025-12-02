@@ -355,7 +355,7 @@
                                 <?php }
                                 if (!empty($product['selprodComments'])) { ?>
                                     <div class="descriptions-item accordianSectionJs">
-                                        <h2 class="descriptions-head <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                                        <h2 class="descriptions-head collapsed"
                                             data-bs-toggle="collapse" data-bs-target="#extra_comments" aria-expanded="true">
                                             <?php echo Labels::getLabel('LBL_Extra_comments', $siteLangId); ?>
                                             <svg class="svg plus toggleAccordianJs" width="16" height="16">
@@ -364,7 +364,7 @@
                                                 </use>
                                             </svg>
                                         </h2>
-                                        <div id="extra_comments" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                                        <div id="extra_comments" class="collapse"
                                             data-bs-parent="#accordionExample">
                                             <div class="descriptions-data">
                                                 <div class="cms">
