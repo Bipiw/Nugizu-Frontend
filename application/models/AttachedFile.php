@@ -632,8 +632,8 @@ class AttachedFile extends MyAppModel
             $imagePath = $noImage;
             $ming = UrlHelper::getQueryStringArr('mimg');
             if (is_array($ming) || $ming != 1) {
-                $imagePath = 'images/defaults/blank.png';
-                // $w = $h = 1;
+                // $imagePath = 'images/defaults/blank.png';
+                $w = $h = 1;
             }
         }
 
@@ -790,10 +790,9 @@ class AttachedFile extends MyAppModel
             $ming = UrlHelper::getQueryStringArr('mimg');
             if (is_array($ming) || $ming != 1) {
                 $imagePath = 'images/defaults/blank.png';
-                // $w = $h = 1;
+                $w = $h = 1;
             }
         }
-
         if (strpos($_SERVER['REQUEST_URI'], '?t=') === false) {
             $filemtime = filemtime($imagePath);
             $_SERVER['REQUEST_URI'] = rtrim($_SERVER['REQUEST_URI'], '/') . '/?t=' . $filemtime;
