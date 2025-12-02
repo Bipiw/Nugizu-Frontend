@@ -25,6 +25,7 @@ class DataMigration
     protected $optionArr;
     protected $optionValArr;
     protected $userIdByUserMetaArr;
+    protected $tagArr;
 
     public function __construct(int $langId = 0)
     {
@@ -764,7 +765,7 @@ class DataMigration
             $productId = $productObj->getMainTableRecordId();
 
             /* Bind Common Tax category. */
-             $productObj->saveProductTax(1);
+            $productObj->saveProductTax(1);
 
             if ($isNewProduct) {
                 $record = new TableRecord(Product::DB_PRODUCT_TO_PLUGIN_PRODUCT);
