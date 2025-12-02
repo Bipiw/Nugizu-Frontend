@@ -476,3 +476,4 @@
     - Bug-097821 - Ui of selected slots not appearing properly.
     - Bug-097818 - No proper space between
     - Bug-097970 - No proper spacing between icons.
+    - Bug-097946 - Seller >> PHP warning message appears on the Order Detail page when canceling an order.
