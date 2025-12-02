@@ -632,7 +632,8 @@ class AttachedFile extends MyAppModel
             $imagePath = $noImage;
             $ming = UrlHelper::getQueryStringArr('mimg');
             if (is_array($ming) || $ming != 1) {
-                $w = $h = 1;
+                $imagePath = 'images/defaults/blank.png';
+                // $w = $h = 1;
             }
         }
 
@@ -788,7 +789,8 @@ class AttachedFile extends MyAppModel
             $imagePath = $noImage;
             $ming = UrlHelper::getQueryStringArr('mimg');
             if (is_array($ming) || $ming != 1) {
-                $w = $h = 1;
+                $imagePath = 'images/defaults/blank.png';
+                // $w = $h = 1;
             }
         }
 
