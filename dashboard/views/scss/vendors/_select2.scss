@@ -44,7 +44,7 @@
             [dir="rtl"] & {
                 padding-#{$start-direction}: 35px;
                 padding-#{$end-direction}: 0.75rem;
-                text-align: #{$end-direction};
+                // text-align: #{$end-direction};
             }
 
 
@@ -55,7 +55,7 @@
             .main[dir="rtl"] & {
                 padding-#{$start-direction}: 35px;
                 padding-#{$end-direction}: 0.75rem;
-                text-align: #{$end-direction};
+                // text-align: #{$end-direction};
             }
 
             .main[dir="ltr"] & {
