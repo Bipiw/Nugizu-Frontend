@@ -29,7 +29,8 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
 <div class="my-account dropstart">
     <button class="my-account-btn dropdown-toggle no-after" data-bs-toggle="dropdown" data-bs-auto-close="outside"
         type="button" id="my-account-target" aria-expanded="false">
-        <img class="my-account-avatar" src="<?php echo $profilePicUrl; ?>" alt="<?php echo $userName; ?>">
+        <img class="my-account-avatar" width="40" height="40" src="<?php echo $profilePicUrl; ?>"
+            alt="<?php echo $userName; ?>">
     </button>
     <div class="dropdown-menu dropdown-menu-fit dropdown-menu-anim my-account-target"
         aria-labelledby="my-account-target">
