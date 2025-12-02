@@ -484,3 +484,4 @@
     - Bug-097997 - Woocommerce Data sync: The tax category assigned by the admin to a product is removed when the product is updated from the WooCommerce dashboard
     - Bug-097817 - Ux of product setup page is not proper in option varinat section
     - Bug-098023 - it shows php error on some products.
+    - Bug-098022 - Classified product should not be linked as buy together product.

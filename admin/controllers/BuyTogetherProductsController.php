@@ -215,6 +215,10 @@ class BuyTogetherProductsController extends ListingBaseController
             $srch->addDirectCondition("(case WHEN brand_id > 0 THEN (tb.brand_active = " . applicationConstants::YES . " AND tb.brand_deleted = " . applicationConstants::NO . ") else TRUE end)");
         }
 
+        if (isset($post['buyTogether']) && $post['buyTogether']) {
+            $srch->addCondition(Product::DB_TBL_PREFIX . 'type', '!=', Product::PRODUCT_TYPE_CLASSIFIED);
+        }
+
         $srch->addOrder('product_name');
         if (isset($post['keyword']) && '' != $post['keyword']) {
             $cnd = $srch->addCondition('product_name', 'LIKE', '%' . $post['keyword'] . '%');
