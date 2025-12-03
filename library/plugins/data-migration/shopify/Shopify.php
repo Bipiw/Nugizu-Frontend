@@ -528,7 +528,7 @@ class Shopify extends DataMigrationBase
                 'product_identifier' => $product->handle,
                 'product_type' => $product_type,
                 'brand_name' => '',
-                'category_name' => $product->product_type ?? '',
+                'category_name' =>$product->category->name ?? '',
                 'product_min_selling_price' => 0.01,
                 'product_approved' => 1,
                 'product_active' => ($isSingleVendor ? ($product->status == 'active' ? 1 : 0) : $product->active),
