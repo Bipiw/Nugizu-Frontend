@@ -417,16 +417,16 @@ class ProductsController extends SellerBaseController
             $prodCatAttr = $prodCatObj->getAttrDetail($langId, 0) ?? [];
             $postedAttr = array_merge(array_keys($post['num_attributes'] ?? []), array_keys($post['text_attributes'] ?? []));
 
-            $emptyValAttr = array_filter($prodCatAttr, function($item) use ($postedAttr) {
+            $emptyValAttr = array_filter($prodCatAttr, function ($item) use ($postedAttr) {
                 return !in_array($item['attr_attrgrp_id'], $postedAttr);
             });
 
             foreach ($emptyValAttr as $attributes) {
-                if($attributes['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT){
+                if ($attributes['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT) {
                     $num_data_update_arr = array(
                         'prodnumattr_product_id' => $recordId,
                         'prodnumattr_attrgrp_id' => $attributes['attr_attrgrp_id'],
-                         $attributes['attr_fld_name'] => '',
+                        $attributes['attr_fld_name'] => '',
                     );
                     if (!$prodObj->addUpdateNumericAttributes($num_data_update_arr)) {
                         $db->rollbackTransaction();
@@ -1028,9 +1028,13 @@ class ProductsController extends SellerBaseController
         $frm = $this->getCatalogForm($langId, $productType, $recordId);
         $shippingObj = new Shipping($this->userParentId);
         $profileFld = $frm->getField('shipping_profile');
+
+        $shipBySeller = Product::isProductShippedBySeller($recordId, $this->userParentId, $this->userParentId);
+
         if (null != $profileFld) {
-            $shopInfo = Shop::getAttributesByUserId($this->userParentId, array('shop_ship_by_me', 'shop_use_manual_shipping_rates'), false);
-            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates'] && !FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) || (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'])) {
+            /* $shopInfo = Shop::getAttributesByUserId($this->userParentId, array('shop_ship_by_me', 'shop_use_manual_shipping_rates'), false);
+            if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0) || ($shippingObj->getShippingApiObj($this->userParentId) && !$shopInfo['shop_use_manual_shipping_rates'] && !FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 1)) || (isset($shopInfo['shop_ship_by_me']) && !$shopInfo['shop_ship_by_me'])) { */
+            if (!$shipBySeller) {
                 $frm->removeField($profileFld);
             } else {
                 $profileFld->options = ShippingProfile::getProfileArr($langId, $this->userParentId, true, true);
@@ -1043,8 +1047,6 @@ class ProductsController extends SellerBaseController
 
         if (!in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fulfillmentType = -1;
-            $shipBySeller = Product::isProductShippedBySeller($recordId, $this->userParentId, $this->userParentId);
-
             if ($shipBySeller && !FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $fulfillmentType = Shop::getAttributesByUserId($this->userParentId, 'shop_fulfillment_type');
                 $shopDetails = Shop::getAttributesByUserId($this->userParentId, null, false);
