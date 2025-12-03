@@ -38,8 +38,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
             <h6 class="shop-title">
                 <?php echo $product['shop_name']; ?>
                 <?php if ((0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && $hasDistanceBasedShipping) /* && $haveslots */ && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
-                    $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
-                    $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
+                    $shopIdForDelSlots = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']); ?>
                     <date class="delivery-slot-time shopSlotJs<?php echo $code; ?>"
                         onclick="displaySlots(<?php echo $shopIdForDelSlots; ?>,<?php echo $product['product_type']; ?>,'<?php echo $code; ?>')"
                         data-bs-toggle='tooltip'
@@ -53,7 +52,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                     xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#calendar-day">
                                 </use>
                             </svg>
-                            <?php echo TimeSlots::displayScheduledDateTime($preferredDeliverySlots[$code]['time_slot_date'], $preferredDeliverySlots[$code]['time_slot_from_time'], $preferredDeliverySlots[$code]['time_slot_to_time']); /* FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) . " " . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time'])); */
+                        <?php echo TimeSlots::displayScheduledDateTime($preferredDeliverySlots[$code]['time_slot_date'], $preferredDeliverySlots[$code]['time_slot_from_time'], $preferredDeliverySlots[$code]['time_slot_to_time']); /* FatDate::format($preferredDeliverySlots[$code]['time_slot_date']) . " " . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_from_time'])) . "-" . date('H:i', strtotime($preferredDeliverySlots[$code]['time_slot_to_time'])); */
                         } else {
                             echo Labels::getLabel('LBL_SCHEDULE_TIME_SLOT', $siteLangId);
                         } ?>
@@ -65,7 +64,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                 <?php }
                 if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
                     $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
-                    $shopIdForDelSlots = 0 < $shipByAdminOnly ? 0 : (0 < $product['shop_ship_by_me'] ? $product['shop_id'] : 0); ?>
+                    $shopIdForDelSlots = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']); ?>
                 <?php }
                 ?>
             </h6>
@@ -177,7 +176,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         </path>
                                     </svg>
                                 </button>
-                                <?php
+                            <?php
                                 $productdata = [
                                     'product' => $product,
                                     'controller' => 'checkout',
@@ -197,7 +196,7 @@ if (0 < FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 
                                         <span class="text-muted">
                                             <?php echo $option['optionvalue_name']; ?>
                                         </span>
-                                    <?php }
+                                <?php }
                                 } ?>
                             </div>
                         </div>

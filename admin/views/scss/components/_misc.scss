@@ -37,6 +37,7 @@ body {
 }
 
 .skip-link {
+  @include bg-white;
   min-width: 200px;
   position: fixed;
   top: 50px;
@@ -45,9 +46,6 @@ body {
   padding: 13px 20px;
   border-radius: 50px;
   text-decoration: none;
-
-  @include bg-white;
-  color: #000;
   font-size: 16px;
   text-shadow: 0 0 #27272d;
   opacity: 0;

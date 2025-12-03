@@ -492,3 +492,6 @@
     - Bug-098005 - Video title is not appearing on the detail page. 
     - Bug-098007 - Expand / collapse icon is missing for Description, specification, product fetures.
     - Bug-098027 - UI issues on custom fields listing.
+    - Bug-098011 - Shopify Data Sync: The inventory stock is not updating on the Shopify dashboard.
+    - Bug-097575 - It shows an error when user tries to add a product into the cart.
+    - Bug-097920 - Product price does not reflect on the detail page.
