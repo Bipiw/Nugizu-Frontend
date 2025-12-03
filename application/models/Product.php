@@ -1243,12 +1243,7 @@ class Product extends MyAppModel
         }
 
         $productId = FatUtility::int($productId);
-        $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
-        if (0 < FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-            return false;
-        }
-
-        $productId = FatUtility::int($productId);
+        $productAddedBySellerId = FatUtility::int($productAddedBySellerId);       
         $selProdSellerId = FatUtility::int($selProdSellerId);
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
@@ -2654,5 +2649,18 @@ END,   special_price_found ) as special_price_found'
             return false;
         }
         return $records;
+    }
+
+    public static function getShopIdForSlots($shopId, $shipBySeller)
+    {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            return 0;
+        }
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && 0 == $shipBySeller) {
+            return 0;
+        }
+
+        return $shopId;
     }
 }
