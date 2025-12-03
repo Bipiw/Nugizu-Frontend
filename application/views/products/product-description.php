@@ -28,7 +28,7 @@
     <?php $selectedOptionsArr = $product['selectedOptionValues'] ?? [];
         $count = 0;
         foreach ($optionRows as $key => $option) {
-            $selectedOptionValue = [];
+            $selectedOptionValue = '';
             $selectedOptionColor = [];
             if (array_key_exists($key, $selectedOptionsArr)) {
                 $selectedOptionValue = $option['values'][$selectedOptionsArr[$key]]['optionvalue_name'] ?? [];

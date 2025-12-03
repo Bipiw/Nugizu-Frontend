@@ -354,7 +354,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                     </span>
                                 </h6>
                                 <div id="collapseOne<?php echo $langId; ?>" class="collapse collapse-js-<?php echo $langId; ?>"
-                                    aria-labelledby="headingOne" data-parent="#specification-accordion">
+                                    aria-labelledby="headingOne" data-bs-parent="#specification-accordion">
                                     <div class="p-4 mb-4 bg-gray rounded" dir="<?php echo $layout; ?>">
                                         <div class="row">
                                             <div class="col-md-12">
@@ -399,7 +399,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                 <?php echo Labels::getLabel('LBL_AVAILABLE_SLOTS', $siteLangId); ?>
                             </h6>
                             <div id="availableSlots" class="collapse" aria-labelledby="headingOne"
-                                data-parent="#available-slots">
+                                data-bs-parent="#available-slots">
                                 <div class="p-4 mb-4 bg-gray rounded">
                                     <?php
                                     $btnData['listTopButtons'] = [
@@ -434,7 +434,7 @@ $fld->setFieldTagAttribute('onclick', 'clearInvOptionForm()');
                                 <?php echo Labels::getLabel('LBL_BOOKABLE_DATES', $siteLangId); ?>
                             </h6>
                             <div id="unAvailableDates" class="collapse" aria-labelledby="headingOne"
-                                data-parent="#unavailable-dates">
+                                data-bs-parent="#unavailable-dates">
                                 <div class="p-4 mb-4 bg-gray rounded">
                                     <div class="row">
                                         <div class="col-md-4">

@@ -537,7 +537,7 @@ if (null !== $fld) {
                                     <?php echo $langName; ?>
                                 </h6>
                                 <div id="collapseOne<?php echo $langId; ?>" class="collapse collapse-js-<?php echo $langId; ?>"
-                                    aria-labelledby="headingOne" data-parent="#specification-accordion">
+                                    aria-labelledby="headingOne" data-bs-parent="#specification-accordion">
                                     <div class="p-4 mb-4 bg-gray rounded" dir="<?php echo $layout; ?>">
                                         <div class="row">
                                             <div class="col-md-12">

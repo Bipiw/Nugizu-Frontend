@@ -52,7 +52,7 @@
                                                 </button>
                                                 <div class="collapse <?php echo ($i == 0 ? 'show' : ''); ?>"
                                                     id="faqCollapse<?php echo $faqId; ?>"
-                                                    data-parent="#faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
+                                                    data-bs-parent="#faqCollapseParent<?php echo $faqCatId . $collection['collection_id']; ?>">
                                                     <p class="faq_data">
                                                         <?php echo FatUtility::decodeHtmlEntities($faq['faq_content']); ?>
                                                     </p>

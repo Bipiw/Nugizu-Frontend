@@ -190,6 +190,7 @@ class GuestUserController extends MyAppController
                 LibHelper::dieJsonResponse($resp);
             }
         }
+        LibHelper::trackEvent('login', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $userId, 'user_type' => $userType]);
 
         if (true === MOBILE_APP_API_CALL) {
             $uObj = new User($userId);
@@ -202,7 +203,6 @@ class GuestUserController extends MyAppController
                 $this->appToken = $token;
                 $this->setUserPushNotificationToken(true);
             }
-            LibHelper::trackEvent('login', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $userId, 'user_type' => $userType]);
 
             $userInfo = $uObj->getUserInfo(array('user_name', 'user_id', 'user_phone_dcode', 'user_phone', 'credential_email'), true, true, true);
             $appSessionId = isset($_SERVER['HTTP_X_APP_SESSION_ID']) && !empty($_SERVER['HTTP_X_APP_SESSION_ID']) ? $_SERVER['HTTP_X_APP_SESSION_ID'] : session_id();
@@ -1299,6 +1299,7 @@ class GuestUserController extends MyAppController
     {
         $user_id = UserAuthentication::getLoggedUserId();
         UserAuthentication::logout();
+        LibHelper::trackEvent('logout', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $user_id]);
         if (true === MOBILE_APP_API_CALL) {
             $fcmToken = FatApp::getPostedData('fcmToken', FatUtility::VAR_STRING, '');
             $userType = FatApp::getPostedData('userType', FatUtility::VAR_INT, User::USER_TYPE_BUYER);
@@ -1318,7 +1319,6 @@ class GuestUserController extends MyAppController
             if (!UserAuthentication::updateFcmDeviceToken($values, $where)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE_FCM_TOKEN', $this->siteLangId));
             }
-            LibHelper::trackEvent('logout', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $user_id, 'user_type' => $userType]);
             $this->_template->render();
         }
 

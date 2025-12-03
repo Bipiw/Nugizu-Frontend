@@ -441,3 +441,25 @@ ON DUPLICATE KEY UPDATE
     label_lang_id = VALUES(label_lang_id), 
     label_caption = VALUES(label_caption), 
     label_type = VALUES(label_type);
+
+
+INSERT INTO `tbl_plugins`(
+    `plugin_identifier`,
+    `plugin_type`,
+    `plugin_code`,
+    `plugin_active`,
+    `plugin_display_order`
+)
+VALUES(
+    'Woocommerce',
+    '16',
+    'Woocommerce',
+    '0',
+    '1'
+)
+ON DUPLICATE KEY
+UPDATE
+    plugin_identifier =
+VALUES(plugin_identifier), plugin_code =
+VALUES(plugin_code), plugin_active =
+VALUES(plugin_active);

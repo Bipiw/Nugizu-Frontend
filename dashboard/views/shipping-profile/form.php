@@ -57,7 +57,7 @@ $submitBtnFld->developerTags['noCaptionTag'] = true;
                                     <?php echo Labels::getLabel('LBL_Language_Data', $siteLangId); ?>
                                 </h6>
                                 <div id="collapse-1" class="collapse collapse-js" aria-labelledby="headingOne"
-                                    data-parent="#specification-accordion">
+                                    data-bs-parent="#specification-accordion">
                                     <div class="p-4 mb-4 bg-gray rounded">
                                         <div class="row">
                                             <?php

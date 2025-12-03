@@ -1158,7 +1158,7 @@ class Product extends MyAppModel
         $deleteQuery = "DELETE FROM tbl_product_stock_hold WHERE pshold_added_on < DATE_SUB(NOW(), INTERVAL " . $intervalInMinutes . " MINUTE)";
         FatApp::getDb()->query($deleteQuery);
         /* ] */
-        
+
         $srch = new SearchBase('tbl_product_stock_hold');
         $srch->doNotCalculateRecords();
         $srch->addOrder('pshold_id', 'ASC');
@@ -2640,5 +2640,19 @@ END,   special_price_found ) as special_price_found'
         }
         $distance = (new Shipping(CommonHelper::getLangId()))->calculateDistance($shopData['shop_lat'], $shopData['shop_lng'], $addressData['addr_lat'], $addressData['addr_lng'], 'K');
         return ($deliveryRadius >= ceil($distance));
+    }
+
+    public static function getPluginDetailsByProdId(int $ProdId)
+    {
+        $srch = new SearchBase(static::DB_PRODUCT_TO_PLUGIN_PRODUCT);
+        $srch->addCondition(static::DB_PRODUCT_TO_PLUGIN_PRODUCT_PREFIX . 'product_id', '=', 'mysql_func_' . $ProdId, 'AND', true);
+        $srch->addMultipleFields(['ptpp_plugin_id', 'ptpp_plugin_product_id']);
+        $srch->doNotCalculateRecords();
+        $rs = $srch->getResultSet();
+        $records = FatApp::getDb()->fetch($rs);
+        if (!$records) {
+            return false;
+        }
+        return $records;
     }
 }

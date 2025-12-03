@@ -9,7 +9,7 @@ class Shopify extends DataMigrationBase
 
     public $requiredKeys;
 
-    private const API_VERSION = '2021-01';
+    private const API_VERSION = '2023-04';
 
     private $nextLink;
     private $prevLink;
@@ -463,9 +463,9 @@ class Shopify extends DataMigrationBase
 
     private function mappedProducts($products)
     {
-
         $isSingleVendor = $this->vendorType === DataMigration::SINGLE_VENDOR;
         $collectionArr = [];
+        $conversion_rate = (float)($this->settings['conversion_rate'] > 0 ? $this->settings['conversion_rate'] : 1);
         if (!$isSingleVendor) {
             $collectionsCache = FatCache::get('ShopifyCollectionsCache', CONF_IMG_CACHE_TIME, '.txt');
             if ($collectionsCache) {
@@ -484,10 +484,15 @@ class Shopify extends DataMigrationBase
         $mappedProducts = [];
 
         foreach ($products as $product) {
-            $product_type = Product::PRODUCT_TYPE_DIGITAL;
+            $product_type = Product::PRODUCT_TYPE_PHYSICAL;
             foreach ($product->variants as $variant) {
-                if ($variant->requires_shipping == 1) {
-                    $product_type = Product::PRODUCT_TYPE_PHYSICAL;
+                $requiresShipping = true;
+                if (property_exists($variant, 'requires_shipping')) {
+                    $requiresShipping = filter_var($variant->requires_shipping, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+                    $requiresShipping = $requiresShipping !== null ? $requiresShipping : true;
+                }
+                if ($requiresShipping === false) {
+                    $product_type = Product::PRODUCT_TYPE_DIGITAL;
                     break;
                 }
             }
@@ -514,7 +519,10 @@ class Shopify extends DataMigrationBase
                     }
                 }
             }
-
+           //This cab be used if clinet does not want to get the inactive or draft products on the platform.
+            // if ($product->status != 'active') {
+            //     continue;
+            // }
             $catalog = [
                 'id' => $isSingleVendor ? $product->id : $product->shopify_product_id,
                 'product_identifier' => $product->handle,
@@ -524,7 +532,7 @@ class Shopify extends DataMigrationBase
                 'product_min_selling_price' => 0.01,
                 'product_approved' => 1,
                 'product_active' => ($isSingleVendor ? ($product->status == 'active' ? 1 : 0) : $product->active),
-                'product_fulfillment_type' => '',
+                'product_fulfillment_type' => Shipping::FULFILMENT_SHIP_AND_PICKUP,
                 'product_name' => ($isSingleVendor ? $product->title : $product->product_name) ?? '',
                 'product_description' => ($isSingleVendor ? $product->body_html : $product->product_description) ?? '',
                 'product_category' => $product->product_type,
@@ -570,13 +578,12 @@ class Shopify extends DataMigrationBase
 
             $sellerProducts = [];
             $productImages = [];
-
-            if (!$isSingleVendor) {
-                foreach ($product->images as $image) {
-                    $productImages[$image->id] = ['url' => $image->img_url, 'option' => '', 'optionValue' => ''];
-                }
+            // if (!$isSingleVendor) {
+            foreach ($product->images as $image) {
+                $productImages[$image->id] = ['url' => $image->src, 'option' => '', 'optionValue' => ''];
             }
-
+            // }
+            $fulfilmenttype = Shop::getAttributesByUserId($this->userId, 'shop_fulfillment_type');
             foreach ($product->variants as $variant) {
                 $inventory = [
                     'id' => $isSingleVendor ? $variant->id : $variant->shopify_variant_id,
@@ -586,9 +593,9 @@ class Shopify extends DataMigrationBase
                     'selprod_active' => ($isSingleVendor ? ($product->status == 'active' ? 1 : 0) : $product->active),
                     'selprod_available_from' => date('Y-m-d'),
                     'selprod_condition' => Product::CONDITION_NEW,
-                    'selprod_fulfillment_type' => 0,
-                    'selprod_cost' => $variant->price,
-                    'selprod_price' => $variant->price,
+                    'selprod_fulfillment_type' => $fulfilmenttype,
+                    'selprod_cost' => round(((float)$variant->price * $conversion_rate), 2),
+                    'selprod_price' => round(((float)$variant->price * $conversion_rate), 2),
                     'selprod_stock' => ($isSingleVendor ? $variant->inventory_quantity : $variant->quantity) ?? 0,
                     'selprod_sku' => $variant->sku ?? '',
                     'selprod_min_order_qty' => 1,
@@ -615,64 +622,63 @@ class Shopify extends DataMigrationBase
                     }
                 }
 
-                if (!$isSingleVendor) {
-                    if (isset($productImages[$variant->image_id])) {
-                        $optionName = '';
-                        $optionValue = '';
-                        if (count($combination) == 1) {
-                            $optionName = array_key_first($combination);
-                            $optionValue = current($combination);
-                        } elseif (isset($combination['Color'])) {
-                            $optionName = 'Color';
-                            $optionValue = $combination['Color'];
-                            if (0 < count($mappedOptions)) {
-                                $mappedOptions[$optionName]['option_is_color'] = 1;
-                            }
-                        } elseif (count($combination) > 1) {
-                            foreach ($combination as $key => $val) {
-                                if ($key !== 'Size') {
-                                    $optionName = $key;
-                                    $optionValue = $val;
-                                    break;
-                                }
-                            }
-                        }
-                        if (0 < count($mappedOptions)) {
-                            $mappedOptions[$optionName]['option_is_separate_images'] = 1;
-                        }
-                        $productImages[$variant->image_id]['option'] = $optionName;
-                        $productImages[$variant->image_id]['optionValue'] = $optionValue;
-                    }
-                }
-                $sellerProducts[$inventory['id']] = $inventory + ['combination' => $combination];
-            }
-
-            if ($isSingleVendor) {
-                foreach ($product->images as $image) {
-                    $productImage = ['url' => $image->src, 'option' => '', 'optionValue' => ''];
+                if (isset($productImages[$variant->image_id])) {
                     $optionName = '';
                     $optionValue = '';
-                    foreach ($mappedOptions as $op => $opV) {
-                        if (0 < count($image->variant_ids)) {
-                            $optionName = $op;
-                            $sellerProduct = $sellerProducts[current($image->variant_ids)];
 
-                            $sellerProdCombination = $sellerProduct['combination'];
-                            $optionValue = $sellerProdCombination[$op];
-                            if ($op == 'Color') {
+                    // Normalize combination keys for safe comparison
+                    $normalizedCombination = [];
+                    foreach ($combination as $k => $v) {
+                        $normalizedCombination[$k] = $v; // lowercase keys
+                    }
+
+                    // List of all possible color keys
+                    $colorKeys = ['color', 'Color', 'COLOR', 'colour', 'shade', 'hue', 'tint', 'variant_color'];
+
+                    // Find if any color option exists
+                    $foundColorKey = null;
+                    foreach ($normalizedCombination as $key => $value) {
+                        if (in_array($key, $colorKeys, true)) {
+                            $foundColorKey = $key;
+                            break;
+                        }
+                    }
+
+                    // Single option
+                    if (count($normalizedCombination) == 1) {
+                        $optionName = array_key_first($normalizedCombination);
+                        $optionValue = current($normalizedCombination);
+                    }
+                    // Color option found
+                    elseif ($foundColorKey) {
+                        $optionName = $foundColorKey; // maintain original case
+                        $optionValue = $normalizedCombination[$foundColorKey];
+                        if (0 < count($mappedOptions) && isset($mappedOptions[$optionName])) {
+                            $mappedOptions[$optionName]['option_is_color'] = 1;
+                        }
+                    }
+                    // Multiple options, pick first non-size
+                    elseif (count($normalizedCombination) > 1) {
+                        foreach ($normalizedCombination as $key => $val) {
+                            if ($key !== 'size') {
+                                $optionName = $key;
+                                $optionValue = $val;
                                 break;
                             }
                         }
                     }
-                    $productImage['option'] = $optionName;
-                    $productImage['optionValue'] = $optionValue;
-                    $productImages[] = $productImage;
-                }
-            }
 
+                    $productImages[$variant->image_id]['option'] = $optionName;
+                    $productImages[$variant->image_id]['optionValue'] = $optionValue;
+
+                    if (!empty($optionName) && isset($mappedOptions[$optionName])) {
+                        $mappedOptions[$optionName]['option_is_separate_images'] = 1;
+                    }
+                }
+                $sellerProducts[$inventory['id']] = $inventory + ['combination' => $combination];
+            }
             $mappedProducts[] = ['catalog' => $catalog, 'options' => $mappedOptions, 'images' => $productImages, 'sellerProducts' => $sellerProducts, 'tags' => $tags];
         }
-
         return $mappedProducts;
     }
 
@@ -725,6 +731,12 @@ class Shopify extends DataMigrationBase
         }
     }
 
+
+    public function getMappedProduct($product)
+    {
+        return $this->mappedProducts([$product]);
+    }
+
     private function castString($array)
     {
         if (!is_object($array))
@@ -746,6 +758,91 @@ class Shopify extends DataMigrationBase
         return $string;
     }
 
+    public function updateLiveStock($selProdId, $quantity)
+    {
+        if ($selProdId < 1 || $quantity < 1) {
+            return false;
+        }
+
+        $data = SellerProduct::getPluginDetailsByProdId($selProdId);
+        $product_id = SellerProduct::getAttributesById($selProdId, 'selprod_product_id');
+        $productData = Product::getPluginDetailsByProdId($product_id);
+
+        $variantId = $data['spps_plugin_selprod_id'];
+        $productId = $productData['ptpp_plugin_product_id'];
+
+
+        if ($productId < 1 || $variantId < 1 || $quantity < 1) {
+            return false;
+        }
+
+        try {
+            $url = $this->generateUrl(DataMigration::TYPE_PRODUCT, ['ids' => $productId]);
+            $productData = $this->sendSingleVendorGetRequest($url);
+
+            if (empty($productData->products[0]->variants)) {
+                return true;
+            }
+
+            $variantData = null;
+            foreach ($productData->products[0]->variants as $v) {
+                if ($v->id == $variantId) {
+                    $variantData = $v;
+                    break;
+                }
+            }
+
+            if (!$variantData || $variantData->inventory_management !== 'shopify') {
+                return true;
+            }
+
+            $inventoryItemId = $variantData->inventory_item_id;
+
+            $url = $this->generateUrl(DataMigration::TYPE_INVENTORY_LEVEL, ['inventory_item_ids' => $inventoryItemId]);
+            $levelsData = $this->sendSingleVendorGetRequest($url);
+
+            if (empty($levelsData->inventory_levels)) {
+                return true;
+            }
+            $locationId = $levelsData->inventory_levels[0]->location_id;
+
+            $adjustUrl = $this->settings['shop_url'] . '/admin/api/' . self::API_VERSION . '/inventory_levels/adjust.json';
+            $postData = [
+                'location_id' => $locationId,
+                'inventory_item_id' => $inventoryItemId,
+                'available_adjustment' => -abs($quantity)
+            ];
+
+            $adjustResponse = $this->sendSingleVendorPostRequest($adjustUrl, $postData);
+
+            return isset($adjustResponse->inventory_level);
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    private function sendSingleVendorPostRequest($url, $data = [])
+    {
+        $curl = new Curl();
+        $curl->setHeader('X-Shopify-Access-Token', $this->settings['password']);
+        $curl->setHeader('Content-Type', 'application/json');
+
+        // Execute POST request
+        $curl->post($url, json_encode($data));
+
+        if ($curl->error) {
+            if (isset($curl->response->errors)) {
+                $message = $this->castString($curl->response->errors);
+                throw new Exception($message, $curl->errorCode);
+            }
+            throw new Exception($curl->errorMessage, $curl->errorCode);
+        } else {
+            $responseHeaders = $curl->getResponseHeaders();
+            $this->getLinks($responseHeaders);
+            return $curl->response;
+        }
+    }
+
     private function generateUrl($type, $urlParams = array())
     {
         switch ($type) {
@@ -764,13 +861,16 @@ class Shopify extends DataMigrationBase
             case DataMigration::TYPE_ORDER:
                 $urlType = 'orders';
                 break;
+            case DataMigration::TYPE_INVENTORY_LEVEL:
+                $urlType = 'inventory_levels';
+                break;
         }
 
         if ($this->vendorType === DataMigration::MULTIVENDOR_VENDOR && in_array($type, [DataMigration::TYPE_SELLER, DataMigration::TYPE_PRODUCT, DataMigration::TYPE_PRODUCT_TAG])) {
             return self::MULTIVENDOR_API_URL . DIRECTORY_SEPARATOR . 'api/' . self::MULTIVENDOR_API_VERSION . DIRECTORY_SEPARATOR . $urlType . '.json' . (!empty($urlParams) ? '?' . http_build_query($urlParams) : '');
         }
 
-        return $this->settings['shop_url'] . DIRECTORY_SEPARATOR . 'admin/api/' . self::API_VERSION . DIRECTORY_SEPARATOR . $urlType . '.json' . (!empty($urlParams) ? '?' . http_build_query($urlParams) : '');
+        return $this->settings['shop_url'] . '/admin/api/' . self::API_VERSION . '/' . $urlType . '.json' . (!empty($urlParams) ? '?' . http_build_query($urlParams) : '');
     }
 
     private function getLinks($responseHeaders)
@@ -854,6 +954,120 @@ class Shopify extends DataMigrationBase
     private function getNextLink()
     {
         return $this->nextLink;
+    }
+
+    public function createWebhooks()
+    {
+        $url = $this->settings['shop_url'] . "/admin/api/" . self::API_VERSION . "/webhooks.json";
+        $webhooks = [];
+        $curl = new Curl();
+        $curl->setHeader('Content-Type', 'application/json');
+        $curl->setHeader('X-Shopify-Access-Token', $this->settings['password']);
+
+
+        $curl->get($url);
+        $existingWebhooks = [];
+        if (!$curl->error && isset($curl->response->webhooks)) {
+            foreach ($curl->response->webhooks as $wh) {
+                $existingWebhooks[$wh->topic][$wh->address] = $wh->id;
+            }
+        }
+
+        foreach ($this->getWebhooks() as $type) {
+            $topic = $type['webhook']['topic'];
+            $address = $type['webhook']['address'];
+
+            if (isset($existingWebhooks[$topic][$address])) {
+                SystemLog::plugin('create webhooks', "Webhook already exists for topic $topic", 'shopify');
+                continue;
+            }
+
+            $curl->post($url, json_encode($type));
+
+            if ($curl->error) {
+                SystemLog::plugin('create webhooks', "HTTP Error: {$curl->errorMessage}", 'shopify');
+                continue;
+            }
+
+            if (isset($curl->response->errors)) {
+                SystemLog::plugin('create webhooks', "Shopify Error: " . json_encode($curl->response->errors), 'shopify');
+                continue;
+            }
+
+            $webhooks[] = $curl->response;
+        }
+
+        return $webhooks;
+    }
+
+
+
+    public function removeWebhooks()
+    {
+        $url = $this->settings['shop_url'] . "/admin/api/" . self::API_VERSION . "/webhooks.json";
+        $curl = new Curl();
+        $curl->setHeader('Content-Type', 'application/json');
+        $curl->setHeader('X-Shopify-Access-Token', $this->settings['password']);
+
+        $curl->get($url);
+        if ($curl->error) {
+            SystemLog::plugin('getwebhooks', $curl->errorMessage, 'shopify');
+            return false;
+        }
+
+        if (!isset($curl->response->webhooks)) {
+            SystemLog::plugin('getwebhooks', " No webhooks found or invalid response", 'shopify');
+            return false;
+        }
+
+        foreach ($curl->response->webhooks as $webhook) {
+            $deleteUrl = $this->settings['shop_url'] . "/admin/api/" . self::API_VERSION . "/webhooks/" . $webhook->id . ".json";
+            $curl->delete($deleteUrl);
+            if ($curl->error) {
+                SystemLog::plugin('getwebhooks', "Failed to delete webhook ID {$webhook->id}: " . $curl->errorMessage, 'shopify');
+            } else {
+                SystemLog::plugin('getwebhooks', "Deleted webhook ID {$webhook->id}", 'shopify', SystemLog::TYPE_SUCCESS);
+            }
+        }
+
+        return true;
+    }
+
+    private function getWebhooks()
+    {
+        $returnAddress = UrlHelper::generateFullUrl('', '', [], CONF_WEBROOT_FRONTEND);
+        $webhooks = [
+            [
+                'webhook' => [
+                    'address' => $returnAddress . '/data/product-callback?pluginCode=' . self::KEY_NAME . '&action=create&userId=' . $this->userId,
+                    'topic' => 'products/create',
+                    "format" => "json",
+                ],
+            ],
+            [
+                'webhook' => [
+                    'address' => $returnAddress . '/data/product-callback?pluginCode=' . self::KEY_NAME . '&action=delete&userId=' . $this->userId,
+                    'topic' => 'products/delete',
+                    "format" => "json",
+                ],
+            ],
+            [
+                'webhook' => [
+                    'address' => $returnAddress . '/data/product-callback?pluginCode=' . self::KEY_NAME . '&action=update&userId=' . $this->userId,
+                    'topic' => 'products/update',
+                    "format" => "json",
+                ],
+            ],
+            [
+                'webhook' => [
+                    'address' => $returnAddress . '/data/fulfillment-callback?pluginCode=' . self::KEY_NAME . '&action=update&userId=' . $this->userId,
+                    'topic' => 'fulfillment_events/create',
+                    "format" => "json",
+                ],
+            ],
+        ];
+
+        return $webhooks;
     }
 
     /**

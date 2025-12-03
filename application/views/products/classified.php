@@ -192,148 +192,178 @@
                     </div>
                     <div class="classified-content">
                         <div class="classified-content-start">
-                            <div class="classified-detail">
-                                <div class="classified-detail-item">
-                                    <?php
-                                    /* Custom Fields */
-                                    if (!empty($attributes) || !empty($productSpecifications)) { ?>
-                                        <h2 class="classified-detail-head">
-                                            <?php echo Labels::getLabel('LBL_Specifications', $siteLangId); ?></h2>
-                                        <ul class="list-classified">
-                                            <?php }
-
-                                        if (!empty($attributes) && !empty($productCustomFields)) {
-                                            foreach ($attributes as $key => $attribute) {
-                                                if (empty($attribute['attributes'])) {
-                                                    continue;
-                                                }
-                                            ?>
-                                                <?php
-                                                if (!empty($attribute['attr_group_name'])) { ?>
-                                                    <li class="list-classified-head">
-                                                        <?php echo $attribute['attr_group_name']; ?>
-                                                    </li>
-                                                <?php
-                                                } ?>
-                                                <?php foreach ($attribute['attributes'] as $attr) {
-                                                    if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
-                                                        continue;
-                                                    }
-                                                ?>
-                                                    <li class="list-classified-item">
-                                                        <span
-                                                            class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
-                                                        <span class="value">
-                                                            <?php
-                                                            if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
-                                                                echo Labels::getLabel('LBL_N/A', $siteLangId);
-                                                            } else {
-                                                                $fullList = '';
-                                                                if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
-                                                                    $attrOpt = explode("\n", $attr['attr_options']);
-                                                                    $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
-                                                                    $selectedOptions = explode(',', $selectedOptions);
-                                                                    $i = 1;
-                                                                    if (!empty($selectedOptions)) {
-                                                                        foreach ($selectedOptions as $option) {
-                                                                            $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
-                                                                            if ($i < count($selectedOptions)) {
-                                                                                $fullList .= ', ';
-                                                                            }
-                                                                            $i++;
-                                                                        }
-                                                                    } else {
-                                                                        $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
-                                                                    }
-                                                                } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
-                                                                    $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
-                                                                    $fullList .= $attr['attr_postfix'];
-                                                                } else {
-                                                                    $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
-                                                                    $fullList .= $attr['attr_postfix'];
-                                                                }
-                                                                echo $fullList;
-                                                            }
-                                                            ?>
-                                                        </span>
-                                                    </li>
-                                                <?php } ?>
-                                                <?php
-                                            }
-                                        }
-                                        /* Specifications */
-                                        if (!empty($productSpecifications)) {
-                                            $normalGroups = [];
-                                            $othersGroup = [];
-
-                                            foreach ($productSpecifications as $spec) {
-                                                if (trim($spec['prodspec_group']) == '') {
-                                                    $othersGroup[] = $spec;
-                                                } else {
-                                                    $normalGroups[] = $spec;
-                                                }
-                                            }
-                                            $sortedSpecs = array_merge($normalGroups, $othersGroup);
-
-                                            $groupName = '';
-                                            $rCount = 0;
-
-                                            foreach ($sortedSpecs as $specification) {
-                                                if ($groupName != $specification['prodspec_group']) {
-                                                    $printGroup = !empty($specification['prodspec_group'])
-                                                        ? $specification['prodspec_group']
-                                                        : Labels::getLabel('LBL_OTHERS', $siteLangId);
-                                                ?>
-                                                    <li class="list-classified-head">
-                                                        <?php echo $printGroup; ?>
-                                                    </li>
-                                                <?php
-
-                                                    $groupName = $specification['prodspec_group'];
-                                                }
-                                                ?>
-
-                                                <li class="list-classified-item">
-                                                    <span class="label">
-                                                        <?php echo $specification['prodspec_name'] . ":"; ?>
-                                                    </span>
-                                                    <span class="value">
-                                                        <?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
-                                                    </span>
-                                                </li>
-
-                                            <?php
-                                                $rCount++;
-                                            }
-                                        }
-                                        if (!empty($attributes) || !empty($productSpecifications)) { ?>
-                                        </ul>
-                                    <?php } ?>
-
-                                </div>
-                                <?php if (HtmlHelper::hasHtmlContent($product['product_description'])) { ?>
-                                    <div class="classified-detail-item">
-                                        <h2 class="classified-detail-head">
-                                            <?php echo Labels::getLabel('LBL_Description', $siteLangId); ?>
+                            <div class="classified-detail" id="accordionClassified">
+                                <?php
+                                $firstIsVisible = false;
+                                /* Custom Fields */
+                                if (!empty($attributes) || !empty($productSpecifications)) { ?>
+                                    <div class="descriptions-item accordianSectionJs">
+                                        <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                                            data-bs-toggle="collapse" data-bs-target="#specification" aria-expanded="true">
+                                            <?php echo Labels::getLabel('LBL_SPECIFICATIONS', $siteLangId); ?>
+                                            <svg class="svg plus toggleAccordianJs" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                                </use>
+                                            </svg>
                                         </h2>
-                                        <div class="">
-                                            <div class="classified-detail-data">
+                                        <div id="specification" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                                            data-bs-parent="#accordionClassified">
+                                            <div class="descriptions-data">
+                                                <ul class="list-classified">
+                                                    <?php }
+
+                                                if (!empty($attributes) && !empty($productCustomFields)) {
+                                                    foreach ($attributes as $key => $attribute) {
+                                                        if (empty($attribute['attributes'])) {
+                                                            continue;
+                                                        }
+                                                    ?>
+                                                        <?php
+                                                        if (!empty($attribute['attr_group_name'])) { ?>
+                                                            <li class="list-classified-head">
+                                                                <?php echo $attribute['attr_group_name']; ?>
+                                                            </li>
+                                                        <?php
+                                                        } ?>
+                                                        <?php foreach ($attribute['attributes'] as $attr) {
+                                                            if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                                continue;
+                                                            }
+                                                        ?>
+                                                            <li class="list-classified-item">
+                                                                <span
+                                                                    class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>
+                                                                <span class="value">
+                                                                    <?php
+                                                                    if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
+                                                                        echo Labels::getLabel('LBL_N/A', $siteLangId);
+                                                                    } else {
+                                                                        $fullList = '';
+                                                                        if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
+                                                                            $attrOpt = explode("\n", $attr['attr_options']);
+                                                                            $selectedOptions = $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                            $selectedOptions = explode(',', $selectedOptions);
+                                                                            $i = 1;
+                                                                            if (!empty($selectedOptions)) {
+                                                                                foreach ($selectedOptions as $option) {
+                                                                                    $fullList .= $attrOpt[$option] . ' ' . $attr['attr_postfix'];
+                                                                                    if ($i < count($selectedOptions)) {
+                                                                                        $fullList .= ', ';
+                                                                                    }
+                                                                                    $i++;
+                                                                                }
+                                                                            } else {
+                                                                                $fullList .= Labels::getLabel('LBL_N/A', $siteLangId);
+                                                                            }
+                                                                        } else if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                                                                            $fullList .= intval($productCustomFields[$key][$attr['attr_fld_name']]);
+                                                                            $fullList .= $attr['attr_postfix'];
+                                                                        } else {
+                                                                            $fullList .= $productCustomFields[$key][$attr['attr_fld_name']];
+                                                                            $fullList .= $attr['attr_postfix'];
+                                                                        }
+                                                                        echo $fullList;
+                                                                    }
+                                                                    ?>
+                                                                </span>
+                                                            </li>
+                                                        <?php } ?>
+                                                        <?php
+                                                    }
+                                                }
+                                                /* Specifications */
+                                                if (!empty($productSpecifications)) {
+                                                    $normalGroups = [];
+                                                    $othersGroup = [];
+
+                                                    foreach ($productSpecifications as $spec) {
+                                                        if (trim($spec['prodspec_group']) == '') {
+                                                            $othersGroup[] = $spec;
+                                                        } else {
+                                                            $normalGroups[] = $spec;
+                                                        }
+                                                    }
+                                                    $sortedSpecs = array_merge($normalGroups, $othersGroup);
+
+                                                    $groupName = '';
+                                                    $rCount = 0;
+
+                                                    foreach ($sortedSpecs as $specification) {
+                                                        if ($groupName != $specification['prodspec_group']) {
+                                                            $printGroup = !empty($specification['prodspec_group'])
+                                                                ? $specification['prodspec_group']
+                                                                : Labels::getLabel('LBL_OTHERS', $siteLangId);
+                                                        ?>
+                                                            <li class="list-classified-head">
+                                                                <?php echo $printGroup; ?>
+                                                            </li>
+                                                        <?php
+
+                                                            $groupName = $specification['prodspec_group'];
+                                                        }
+                                                        ?>
+
+                                                        <li class="list-classified-item">
+                                                            <span class="label">
+                                                                <?php echo $specification['prodspec_name'] . ":"; ?>
+                                                            </span>
+                                                            <span class="value">
+                                                                <?php echo CommonHelper::renderHtml(htmlspecialchars($specification['prodspec_value']), true); ?>
+                                                            </span>
+                                                        </li>
+
+                                                    <?php
+                                                        $rCount++;
+                                                    }
+                                                }
+                                                if (!empty($attributes) || !empty($productSpecifications)) { ?>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php $firstIsVisible = true;
+                                                } ?>
+
+                                <?php
+                                if (HtmlHelper::hasHtmlContent($product['product_description'])) { ?>
+                                    <div class="descriptions-item accordianSectionJs">
+                                        <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                                            data-bs-toggle="collapse" data-bs-target="#description" aria-expanded="true">
+                                            <?php echo Labels::getLabel('LBL_Description', $siteLangId); ?>
+                                            <svg class="svg plus toggleAccordianJs" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                                </use>
+                                            </svg>
+                                        </h2>
+                                        <div id="description" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                                            data-bs-parent="#accordionClassified">
+                                            <div class="descriptions-data">
                                                 <div class="cms">
-                                                    <?php echo CommonHelper::renderHtml($product['product_description'], true); ?>
+                                                    <p><?php echo CommonHelper::renderHtml($product['product_description'], true); ?></p>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                <?php }
+                                <?php $firstIsVisible = true;
+                                }
                                 if (isset($product['selprodFeatures']) && !empty($product['selprodFeatures'])) {
                                     $featuresArr = explode('|', $product['selprodFeatures']);
                                 ?>
-                                    <div class="classified-detail-item">
-                                        <h2 class="classified-detail-head">
+                                    <div class="descriptions-item accordianSectionJs">
+                                        <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                                            data-bs-toggle="collapse" data-bs-target="#features" aria-expanded="true">
                                             <?php echo Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId); ?>
+                                            <svg class="svg plus toggleAccordianJs" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                                </use>
+                                            </svg>
                                         </h2>
-                                        <div class="">
-                                            <div class="classified-detail-data">
+                                        <div id="features" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                                            data-bs-parent="#accordionClassified">
+                                            <div class="descriptions-data">
                                                 <ul class="list-amenities">
                                                     <?php foreach ($featuresArr as $val) { ?>
                                                         <li class="list-amenities-item">
@@ -365,7 +395,7 @@
                                             </svg>
                                         </h2>
                                         <div id="extra_comments" class="collapse"
-                                            data-bs-parent="#accordionExample">
+                                            data-bs-parent="#accordionClassified">
                                             <div class="descriptions-data">
                                                 <div class="cms">
                                                     <p>
@@ -380,18 +410,30 @@
                                 if (!empty($product["product_youtube_video"])) {
                                     $youtube_embed_code = UrlHelper::parseYoutubeUrl($product["product_youtube_video"]);
                                 }
-                                if ($youtube_embed_code) {
-                                ?>
-                                    <div class="classified-detail-item">
-                                        <div class="">
-                                            <div class="classified-detail-data">
-                                                <div class="video-wrapper">
-                                                    <iframe width="100%" height="315"
-                                                        src="//www.youtube.com/embed/<?php echo $youtube_embed_code ?>"
-                                                        allowfullscreen></iframe>
+                                if ($youtube_embed_code) { ?>
+                                    <div class="descriptions-item accordianSectionJs">
+                                        <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
+                                            data-bs-toggle="collapse" data-bs-target="#video" aria-expanded="true">
+                                            <?php echo Labels::getLabel('LBL_Video', $siteLangId); ?>
+                                            <svg class="svg plus toggleAccordianJs" width="16" height="16">
+                                                <use
+                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                                </use>
+                                            </svg>
+                                        </h2>
+                                        <?php if ($youtube_embed_code != "") { ?>
+                                            <div id="video" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
+                                                data-bs-parent="#accordionExample">
+                                                <div class="descriptions-data">
+                                                    <div class="mb-4 video-wrapper">
+                                                        <iframe width="100%" height="315"
+                                                            src="//www.youtube.com/embed/<?php echo $youtube_embed_code ?>"
+                                                            allowfullscreen></iframe>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        <?php $firstIsVisible = true;
+                                        } ?>
                                     </div>
                                 <?php } ?>
                             </div>
@@ -501,20 +543,33 @@
                                                     <?php } ?>
                                                 </div>
                                                 <div class="d-flex justify-content-between">
-                                                    <?php /* if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) {
-                                                        $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
+                                                    <?php
+                                                    $shopTotalReviews = SelProdReview::getSellerTotalReviews($product['selprod_user_id'], true);
+                                                    if ($shopTotalReviews > 0 && FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
+                                                        $shop_rating = SelProdRating::getSellerRating($product['selprod_user_id'], true);
+                                                    ?>
                                                         <div class="product-ratings">
                                                             <svg class="svg svg-star" width="14" height="14">
-                                                                <use
-                                                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
+                                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
                                                                 </use>
                                                             </svg>
-                                                            <span
-                                                                class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
-                                                            <a href="#itemRatings"
-                                                                class="totals-review"><?php echo $label; ?></a>
+                                                            <?php
+                                                            $shop_rating = 0;
+                                                            if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
+                                                                $shop_rating = SelProdRating::getSellerRating($product['selprod_user_id'], true);
+                                                            ?>
+                                                                <span class="rate">
+                                                                    <?php echo round($shop_rating, 1); ?>
+                                                                </span>
+                                                            <?php
+                                                            }
+                                                            ?>
+                                                            <a href="<?php echo UrlHelper::generateUrl('reviews', 'shop', array($product['shop_id'])); ?>" class="totals-review">
+                                                                <?php echo $shopTotalReviews; ?>
+                                                                <?php echo Labels::getLabel('LBL_REVIEWS', $siteLangId); ?>
+                                                            </a>
                                                         </div>
-                                                    <?php  } */ ?>
+                                                    <?php } ?>
                                                 </div>
 
                                             </div>

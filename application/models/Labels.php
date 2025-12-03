@@ -272,7 +272,7 @@ class Labels extends MyAppModel
 
     public static function isAPCUcacheAvailable()
     {
-        return (extension_loaded('apcu') && ini_get('apcu.enabled'));
+        return (extension_loaded('apcu') && (ini_get('apc.enabled') || ini_get('apcu.enabled')));
     }
 
     public static function getAPCUcacheKey($key, $langId)
@@ -328,6 +328,15 @@ class Labels extends MyAppModel
 
                 $records = static::fetchAllAssoc($langId, array('label_key', 'label_caption'), $type, $row['keyfilename']);
                 $records = empty($records) ? (object) array() : $records;
+
+                $cacheAvailable = static::isAPCUcacheAvailable();
+                if ($cacheAvailable) {
+                    foreach ($records as $key => $val) {
+                        $cacheKey = static::getAPCUcacheKey(strtoupper($key), $langId);
+                        apcu_store($cacheKey, $val);
+                    }
+                }
+
                 if (!FatUtility::convertToJson($records, JSON_UNESCAPED_UNICODE)) {
                     continue;
                 }
@@ -343,6 +352,15 @@ class Labels extends MyAppModel
         if ((!file_exists($langFile) || (filemtime($langFile) < $lastLabelsUpdatedAt) || 1 > filesize($langFile)) && $updateForceFully == false) {
             $records = static::fetchAllAssoc($langId, array('label_key', 'label_caption'), $type, $keyFileName);
             $records = empty($records) ? (object) array() : $records;
+
+            $cacheAvailable = static::isAPCUcacheAvailable();
+            if ($cacheAvailable) {
+                foreach ($records as $key => $val) {
+                    $cacheKey = static::getAPCUcacheKey(strtoupper($key), $langId);
+                    apcu_store($cacheKey, $val);
+                }
+            }
+
             if (!FatUtility::convertToJson($records, JSON_UNESCAPED_UNICODE)) {
                 return false;
             }
