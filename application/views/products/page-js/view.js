@@ -66,7 +66,7 @@ $(window).on("load", function () {
     $("#detail .main-img-slider").slick({
         rtl: "rtl" == langLbl.layoutDirection ? true : false,
         slidesToShow: 1,
-        slidesToScroll: "rtl" == langLbl.layoutDirection ? -1 : 1,
+        slidesToScroll: 1,
         infinite: false,
         arrows: true,
         fade: true,

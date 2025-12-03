@@ -535,7 +535,7 @@ class Shopify extends DataMigrationBase
                 'product_fulfillment_type' => Shipping::FULFILMENT_SHIP_AND_PICKUP,
                 'product_name' => ($isSingleVendor ? $product->title : $product->product_name) ?? '',
                 'product_description' => ($isSingleVendor ? $product->body_html : $product->product_description) ?? '',
-                'product_category' => $product->product_type,
+                'product_category' => $product->category->name ?? '',
                 'user_id' => ($isSingleVendor ? $this->userId : $product->seller_id),
                 'product_weight_unit' => $weightUnit,
                 'product_weight' => $weight, /* shopify has different weight for each variants */

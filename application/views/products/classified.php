@@ -18,7 +18,7 @@
                                 $title = ($product['is_in_any_wishlist']) ? Labels::getLabel('LBL_REMOVE_FROM_WISHLIST', $siteLangId) : Labels::getLabel('LBL_ADD_TO_WISHLIST', $siteLangId);
                             }
                             ?>
-                            <button class="btn btn-favourite" type="button"
+                            <button class="btn btn-favourite <?php echo $isActive ?>" type="button"
                                 data-id="<?php echo $product['selprod_id']; ?>" onclick="<?php echo $jsFunc; ?>"
                                 title="<?php echo $title; ?>" aria-label="Add to Favorite">
                                 <svg class="svg" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
