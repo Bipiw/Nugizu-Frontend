@@ -103,8 +103,8 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
             <?php } ?>
         </div>
         <?php if (isset($order) && $order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
-            $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
-            $bookedSlots = json_decode($decodedJson, true); ?>
+            // $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+            // $bookedSlots = json_decode($decodedJson, true); ?>
             <button type="button" class="link link-underline link-brand"
                 onclick="getProductSlots(<?php echo $order['op_id'] ?>)">
                 <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . ' (' . $order['op_qty'] . ')'; ?>
