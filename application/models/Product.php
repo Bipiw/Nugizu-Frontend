@@ -1243,7 +1243,7 @@ class Product extends MyAppModel
         }
 
         $productId = FatUtility::int($productId);
-        $productAddedBySellerId = FatUtility::int($productAddedBySellerId);       
+        $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
         $selProdSellerId = FatUtility::int($selProdSellerId);
 
         if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
@@ -1859,6 +1859,9 @@ END,   special_price_found ) as special_price_found'
                     if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && FatApp::getConfig('CONF_PRODUCT_GEO_LOCATION', FatUtility::VAR_INT, 0) != applicationConstants::BASED_ON_CURRENT_LOCATION && !Plugin::isActiveByType(Plugin::TYPE_SHIPPING_SERVICES)) {
                         $srch->addOrder('availableInLocation', 'DESC');
                     }
+                    if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                        $srch->addOrder('shop_listing_priority', 'DESC');
+                    }
                     $srch->addOrder('selprod_sold_count', $sortOrder);
                     break;
                 case 'discounted':
@@ -1878,7 +1881,7 @@ END,   special_price_found ) as special_price_found'
             $srch->addOrder('keywordmatched', 'desc');
         }
 
-        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0) && !in_array($sortBy, array('popularity'))) {
             $srch->addOrder('shop_listing_priority', 'DESC');
         }
         $srch->addOrder('selprod_id', 'DESC');
