@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="row justify-content-center">
     <div class="col-lg-7">
-        <div class="descriptions" id="accordionExample">
+        <div class="descriptions" id="accordionProductDetail">
             <?php
             $youtube_embed_code = '';
             if (!empty($product["product_youtube_video"])) {
@@ -25,7 +25,7 @@
                         </svg>
                     </h2>
                     <div id="description" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
-                        data-bs-parent="#accordionExample">
+                        data-bs-parent="#accordionProductDetail">
                         <div class="descriptions-data">
                             <div class="cms">
                                 <p><?php echo CommonHelper::renderHtml($product['product_description'], true); ?></p>
@@ -49,7 +49,7 @@
                         </svg>
                     </h2>
                     <div id="specification" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
-                        data-bs-parent="#accordionExample">
+                        data-bs-parent="#accordionProductDetail">
                         <div class="descriptions-data">
 
                             <ul class="list-specification">
@@ -182,7 +182,7 @@
                     </h2>
                     <?php if ($youtube_embed_code != "") { ?>
                         <div id="video" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
-                            data-bs-parent="#accordionExample">
+                            data-bs-parent="#accordionProductDetail">
                             <div class="descriptions-data">
                                 <div class="mb-4 video-wrapper">
                                     <iframe width="100%" height="315"
@@ -207,7 +207,7 @@
                         </svg>
                     </h2>
                     <div id="policies" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
-                        data-bs-parent="#accordionExample">
+                        data-bs-parent="#accordionProductDetail">
                         <div class="descriptions-data">
                             <div class="cms">
                                 <?php if ($shop['shop_payment_policy'] != '') { ?>
@@ -245,7 +245,7 @@
                         </svg>
                     </h2>
                     <div id="extra_comments" class="collapse <?php echo (false === $firstIsVisible ? 'show' : ''); ?>"
-                        data-bs-parent="#accordionExample">
+                        data-bs-parent="#accordionProductDetail">
                         <div class="descriptions-data">
                             <div class="cms">
                                 <p>
