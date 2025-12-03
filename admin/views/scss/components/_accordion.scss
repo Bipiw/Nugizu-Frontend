@@ -17,9 +17,7 @@
             color: currentColor;
             font-weight: $font-weight-bold;
 
-            &::after {
-                //background-image: none;
-            }
+            &::after {}
         }
 
         &:focus {
@@ -27,6 +25,12 @@
             outline: none;
 
             box-shadow: none;
+        }
+
+        &::after {
+            [data-theme="dark"] & {
+                filter: invert(1) grayscale(100%) brightness(200%);
+            }
         }
     }
 
