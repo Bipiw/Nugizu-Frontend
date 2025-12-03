@@ -3660,3 +3660,123 @@ $header-height: 65px;
     }
   }
 }
+
+//.btn-started
+.btn-started {
+  //@include bg-brand;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+  background: linear-gradient(90deg, #495fff, #18c6ff 114.68%);
+  color: #fff;
+  //border-radius: 10px 0 10px 0;
+  border-radius: 50%;
+  position: fixed;
+  z-index: $zindex-fixed + 2;
+  #{$end-direction}: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0;
+  height: auto;
+  line-height: normal;
+  transition: 0.5s ease all;
+  width: 3rem;
+  height: 3rem;
+  @include center;
+  aspect-ratio: 1/1;
+  // animation: fadeFromTransparent 1000ms;
+
+  @include media-breakpoint-up(lg) {
+    //bottom: 10px;
+  }
+
+
+  /* Makes the tappable area bigger */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    #{$end-direction}: -16px;
+    bottom: -16px;
+    #{$start-direction}: -16px;
+    pointer-event: auto;
+  }
+
+  &::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+  }
+
+  /* Effect 1 */
+  & {
+    --R: 50;
+    --G: 150;
+    --B: 255;
+    animation: double-pulse 1.5s linear infinite;
+  }
+
+  @keyframes double-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(var(--R), var(--G), var(--B), 0.1), 0 0 0 0 rgba(0, 184, 255, 0);
+    }
+
+    25% {
+      box-shadow: 0 0 0 30px rgba(var(--R), var(--G), var(--B), 0.08), 0 0 0 0 rgba(var(--R), var(--G), var(--B), 0.12);
+    }
+
+    75% {
+      box-shadow: 0 0 0 60px rgba(var(--R), var(--G), var(--B), 0.04), 0 0 0 48px rgba(var(--R), var(--G), var(--B), 0.08);
+    }
+
+    100% {
+      box-shadow: 0 0 0 80px rgba(var(--R), var(--G), var(--B), 0), 0 0 0 72px rgba(var(--R), var(--G), var(--B), 0);
+    }
+  }
+
+  .svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  &-txt {
+    display: none;
+    align-items: center;
+    flex-direction: row;
+    gap: 5px;
+    //transform: rotate(90deg);
+  }
+
+  &:hover {
+    //@include bg-black;
+    color: #fff;
+    animation-duration: 3s !important;
+
+  }
+
+  .button__icon-wrapper {
+    flex-shrink: 0;
+    width: 1.85rem;
+    height: 1.85rem;
+    position: relative;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+
+  .button__icon-svg--copy {
+    position: absolute;
+    transform: translate(-150%, 150%);
+  }
+
+  &:hover .button__icon-svg:first-child {
+    transition: transform 0.3s ease-in-out;
+    transform: translate(150%, -150%);
+  }
+
+  &:hover .button__icon-svg--copy {
+    transition: transform 0.3s ease-in-out 0.1s;
+    transform: translate(0);
+  }
+
+
+}

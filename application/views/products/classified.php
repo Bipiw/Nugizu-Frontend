@@ -192,7 +192,7 @@
                     </div>
                     <div class="classified-content">
                         <div class="classified-content-start">
-                            <div class="classified-detail">
+                            <div class="classified-detail" id="accordionClassified">
                                 <?php
                                 $firstIsVisible = false;
                                 /* Custom Fields */

@@ -263,9 +263,8 @@
 		.header-icons-group {
 			display: flex;
 			align-items: center;
-			gap: 5px;
+			gap: 0.55rem;
 			justify-content: flex-end;
-			color: #fff;
 			margin-#{$start-direction}: auto;
 		}
 
@@ -291,20 +290,20 @@
 			}
 
 			.h-badge {
+				background-color: $brand-color;
+				color: $brand-color-inverse;
 				position: absolute;
-				#{$end-direction}: 5px;
-				top: 3px;
+				#{$end-direction}: 6px;
+				top: 4px;
 				text-align: center;
 				border-radius: 50%;
-				font-size: 9px;
-				width: 18px;
-				height: 18px;
-				line-height: 18px;
+				font-size: 0;
+				width: 6px;
+				height: 6px;
+				line-height: 6px;
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				background-color: $brand-color;
-				color: $brand-color-inverse;
 			}
 		}
 
