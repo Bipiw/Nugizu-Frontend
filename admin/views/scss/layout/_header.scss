@@ -965,8 +965,8 @@ $mykart: "mykart";
     .dot {
         background-color: $brand-color;
         position: absolute;
-        top: 10px;
-        #{$end-direction}: 10px;
+        top: 6px;
+        #{$end-direction}: 8px;
         border-radius: 30px;
         width: 8px;
         height: 8px;
@@ -1062,12 +1062,13 @@ $mykart: "mykart";
 }
 
 .language-selector {
-    padding-#{$end-direction}: 0 !important;
+    @include bg-white;
+    //  padding-#{$end-direction}: 0 !important;
     position: relative;
 }
 
 .selected-language {
-    @include bg-white;
+    @include bg-gray-lightest;
     margin-#{$start-direction}: auto;
     display: flex;
     align-items: center;
@@ -1089,10 +1090,10 @@ $mykart: "mykart";
 }
 
 .languages {
-    position: relative;
-    background-color: $bg-gray;
-    flex: 0 0 100%;
+    @include bg-gray-lightest;
     border-radius: $common-radius;
+    position: relative;
+    flex: 0 0 100%;
     //padding: 10px 15px;
     margin-top: 8px;
 
