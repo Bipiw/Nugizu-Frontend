@@ -1686,9 +1686,9 @@ class DataMigration
                 return false;
             }
 
-            return $this->tagArr[$name] = $recordObj->getId();
+            return $recordObj->getId();
         }
-        return $this->tagArr[$name] = $row['tag_id'];
+        return $row['tag_id'];
     }
 
     private function saveProductImage($productId, $optionValId, $url)

@@ -495,3 +495,6 @@
     - Bug-098011 - Shopify Data Sync: The inventory stock is not updating on the Shopify dashboard.
     - Bug-097575 - It shows an error when user tries to add a product into the cart.
     - Bug-097920 - Product price does not reflect on the detail page.
+    - Bug-098040 - Shopify Data Sync: An invalid tag appears, and the UI also gets distorted on the product setup page for shopify imported products.
+    - Bug-098002 - Shopify Data sync: A Warning appears at the top of the product setup form for a newly imported product from Shopify.
+    - Bug-097565 - Advance media is not working properly in case of language specific

@@ -620,7 +620,8 @@ $(document).ready(function () {
 
         data += '&keyword=' + keyword;
         fcom.updateWithAjax(fcom.makeUrl('Products', 'generateImage', []), data, function (t) {
-            productImages(t.recordId, t.fileType, t.optionId, t.langId);
+            let optionId = t.optionId || 0;
+            productImages(t.recordId, t.fileType, optionId, t.langId);
             productDefaultImages();
         });
         return;
