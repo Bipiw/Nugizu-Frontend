@@ -23,7 +23,7 @@ $action = strtolower($action);
                 <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
             <?php } ?>
         </button>
-        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-orders" aria-labelledby="" data-parent="#dashboard-menu">
+        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-orders" aria-labelledby="" data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'deliveryStaff' && ($action == 'newOrders')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('DeliveryStaff', 'newOrders', [], CONF_WEBROOT_DASHBOARD); ?>">
                     <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("NAV_NEW_ORDERS", $siteLangId); ?></span>
@@ -57,7 +57,7 @@ $action = strtolower($action);
                 <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
             <?php } ?>
         </button>
-        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-general" aria-labelledby="" data-parent="#dashboard-menu">
+        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-general" aria-labelledby="" data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'account' && $action == 'profileinfo') ? 'is-active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo'); ?>">
                     <span class="menu-item__title navTextJs"><?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></span>

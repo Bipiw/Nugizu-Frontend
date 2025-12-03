@@ -292,7 +292,7 @@ if (isset($options) && $options) { ?>
                                     <?php echo $attr['attr_name']; ?>
                                 </div>
                                 <div class="sidebar-widget-body collapse show" id="attributes_<?php echo $attKey; ?>"
-                                    data-parent="#collection-sidebar">
+                                    data-bs-parent="#collection-sidebar">
                                     <div class="toggle-target">
                                         <ul class="list-vertical">
                                             <?php foreach ($attrOpts as $key => $attrOpt) {

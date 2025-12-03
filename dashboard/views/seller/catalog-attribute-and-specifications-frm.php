@@ -117,7 +117,7 @@ $warrantyFld->htmlAfterField = '<br/><small>' . Labels::getLabel('LBL_WARRANTY_I
                         <?php echo $data . " ";
                         echo Labels::getLabel('LBL_Language_Specification', $siteLangId); ?>
                     </h6>
-                    <div id="collapse-<?php echo $langId; ?>" class="collapse collapse-js-<?php echo $langId; ?>" aria-labelledby="headingOne" data-parent="#specification-accordion-<?php echo $langId; ?>">
+                    <div id="collapse-<?php echo $langId; ?>" class="collapse collapse-js-<?php echo $langId; ?>" aria-labelledby="headingOne" data-bs-parent="#specification-accordion-<?php echo $langId; ?>">
                         <div class="specifications-form-<?php echo $langId; ?>"></div>
                         <div class="specifications-list-<?php echo $langId; ?>"></div>
                     </div>
