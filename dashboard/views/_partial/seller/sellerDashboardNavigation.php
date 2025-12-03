@@ -6,7 +6,7 @@ $controller = strtolower($controller);
 $action = strtolower($action);
 $plugin = new Plugin();
 ?>
-<ul class="dashboard-menu <?php echo $quickSearchUlClass; ?>">
+<ul class="dashboard-menu accordion <?php echo $quickSearchUlClass; ?>" id="dashboard-menu">
     <?php if (
         $userPrivilege->canViewShop(UserAuthentication::getLoggedUserId(), true) ||
         $userPrivilege->canViewProducts(UserAuthentication::getLoggedUserId(), true) ||
@@ -29,7 +29,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-shop" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-shop" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewShop(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && $action == 'shop') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Manage_Shop', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'shop'); ?>">
@@ -130,7 +130,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-shipping" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-shipping" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php
                 if ($shippingProfileEnabled) {
                 ?>
@@ -188,7 +188,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-sales" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-sales" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'sales' || $action == 'track')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Orders', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'Sales'); ?>">
@@ -253,7 +253,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-promotions" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-promotions" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewSpecialPrice(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && $action == 'specialprice') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Special_Price', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'specialPrice'); ?>">
@@ -329,7 +329,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-channel" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-channel" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php
                 foreach ($marketPlaceChannels as $channel) {
                     $fileData = AttachedFile::getAttachment(AttachedFile::FILETYPE_PLUGIN_LOGO, $channel['plugin_id']);
@@ -369,7 +369,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-seo" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-seo" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewMetaTags(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && $action == 'productseo') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Meta_Tags', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'productSeo'); ?>">
@@ -404,7 +404,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-subscription" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-subscription" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <li class="menu-sub-item navItemJs">
                     <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'subscriptions' || $action == 'viewsubscriptionorder')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_My_Subscriptions', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'subscriptions'); ?>">
                         <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_My_Subscriptions", $siteLangId); ?></span></a>
@@ -451,7 +451,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-sales-report" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-sales-report" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewSalesReport(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'reports' && $action == 'salesreport') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Sales_Over_Time', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Reports', 'SalesReport'); ?>">
@@ -484,7 +484,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow">
                     </i>
                 </button>
-                <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-financial-report" aria-labelledby="" data-parent="#dashboard-menu">
+                <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-financial-report" aria-labelledby="" data-bs-parent="#dashboard-menu">
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'productprofitreport' && $action == 'index') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Profit_by_products', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('ProductProfitReport'); ?>">
                             <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel('LBL_Profit_by_products', $siteLangId); ?></span>
@@ -519,7 +519,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-inventory-report" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-inventory-report" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if ($userPrivilege->canViewInventoryReport(UserAuthentication::getLoggedUserId(), true)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'reports' && $action == 'productsinventory') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Products_Inventory', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Reports', 'productsInventory'); ?>">
@@ -558,7 +558,7 @@ $plugin = new Plugin();
             <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow">
             </i>
         </button>
-        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-profile" aria-labelledby="" data-parent="#dashboard-menu">
+        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-profile" aria-labelledby="" data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'account' && $action == 'profileinfo') ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_My_Account', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Account', 'ProfileInfo'); ?>">
                     <span class="menu-sub-title navTextJs"><?php echo Labels::getLabel("LBL_My_Account", $siteLangId); ?></span>
@@ -635,7 +635,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-plugins" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-plugins" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php foreach (SellerPlugin::getAllowedTypeArr($siteLangId) as $type => $name) {
                     if (SellerPlugin::TYPE_SHIPPING_SERVICES == $type && false == Shop::canAccessShippingPlugins(UserAuthentication::getLoggedUserId())) {
                         continue;
@@ -671,7 +671,7 @@ $plugin = new Plugin();
                     <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
                 <?php } ?>
             </button>
-            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-import-export" aria-labelledby="" data-parent="#dashboard-menu">
+            <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-import-export" aria-labelledby="" data-bs-parent="#dashboard-menu">
                 <?php if (FatApp::getConfig('CONF_ENABLE_IMPORT_EXPORT', FatUtility::VAR_INT, 0)) { ?>
                     <li class="menu-sub-item navItemJs">
                         <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'importexport' && ($action == 'index')) ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_IMPORT_EXPORT', $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('ImportExport'); ?>">

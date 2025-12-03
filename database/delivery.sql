@@ -443,7 +443,7 @@ ON DUPLICATE KEY UPDATE
     label_type = VALUES(label_type);
 
 
-    INSERT INTO `tbl_plugins`(
+INSERT INTO `tbl_plugins`(
     `plugin_identifier`,
     `plugin_type`,
     `plugin_code`,

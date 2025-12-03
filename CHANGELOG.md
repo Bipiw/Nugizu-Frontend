@@ -485,3 +485,5 @@
     - Bug-097817 - Ux of product setup page is not proper in option varinat section
     - Bug-098023 - it shows php error on some products.
     - Bug-098022 - Classified product should not be linked as buy together product.
+    - Bug-097508 - Unnecessary space cause bad ux
+    - Bug-098013 - It shows PHP error in shipping popup
