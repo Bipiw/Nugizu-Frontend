@@ -302,10 +302,12 @@
 
 //pickup-modal
 .pickup-modal {
+  border: $border;
+  border-radius: 6px;
   display: flex;
-  gap: 1.5rem;
+  gap: 0;
   flex-direction: column;
-  padding: 2rem 0;
+  margin: 1.5rem 0;
 
   @include media-breakpoint-up(lg) {
     flex-direction: row;
@@ -317,6 +319,13 @@
 
   &-address {
     flex: 1;
+    padding: 1.5rem;
+    border-bottom: $border-light;
+
+    @include media-breakpoint-up(lg) {
+      border: none;
+      border-#{$end-direction}: $border-light;
+    }
 
     &-list {
       display: flex;
@@ -326,15 +335,14 @@
       overflow-y: auto;
 
       &-item {
-        flex: 1;
-        background-color: transparent;
-        border: $border;
+        @include bg-gray-lightest;
         border-radius: $radius;
+        flex: 1;
 
         &:hover,
         &.is-active {
           @include bg-form;
-          border-color: $bg-form;
+          //border-color: $bg-form;
         }
       }
     }
@@ -348,17 +356,27 @@
 
   &-calendar {
     flex: 1;
+    padding: 1.5rem;
+    border-bottom: $border-light;
+
+    @include media-breakpoint-up(lg) {
+      border: none;
+      border-#{$end-direction}: $border-light;
+    }
   }
 
   &-slots {
     flex: 1;
-    max-width: 190px;
+    padding: 1.5rem;
+    max-width: 220px;
 
     .time-slot {
       display: grid;
       grid-template-columns: 1fr;
       flex-wrap: wrap;
       grid-gap: 0.5rem;
+      max-height: 300px;
+      overflow-y: auto;
 
       &-item {
         //padding-#{$end-direction}: 10px;
@@ -377,18 +395,17 @@
 
           &:checked+.control-label {
             @include bg-form;
-            border-color: $bg-form;
+
 
           }
         }
 
         .control-label {
+          @include bg-gray-lightest;
+          border: none;
+          border-radius: $common-radius;
           cursor: pointer;
           display: block;
-
-          @include bg-white;
-          border: $border;
-          border-radius: $common-radius;
           position: relative;
           font-size: 12px;
           text-align: center;
@@ -417,6 +434,16 @@
 
     td .ui-state-default {
       padding: 0.5rem;
+      color: currentColor;
+    }
+
+    .ui-datepicker-today {
+      @include bg-black;
+      opacity: 1;
+    }
+
+    .ui-datepicker-current-day {
+      @include bg-form;
     }
   }
 }
@@ -1128,7 +1155,7 @@
 
 .address {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 //shipping-comments

@@ -2132,7 +2132,7 @@ a.ui-button:active,
 }
 
 .ui-datepicker td.ui-datepicker-today a {
-  color: inherit;
+  color: currentColor;
 }
 
 /*.ui-datepicker td.ui-datepicker-current-day:before{position: absolute;left: -4px; top: -4px;#{$end-direction}: -4px;bottom: -4px;content: "";background: #54d1f1;box-shadow:0 0 15px 5px rgba(0, 0, 0, 0.1);}*/

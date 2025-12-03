@@ -239,7 +239,7 @@ $sidebar-width: 280px;
         // background-color: rgba(113, 113, 113, 0.22);
         // background-color: $bg-gray-dark;
         background: none;
-        background-image: linear-gradient(90deg, $bg-gray 0%, #00000000 100%);
+        background-image: linear-gradient(90deg * $transform-direction, $bg-gray 0%, #00000000 100%);
         z-index: -1;
         // background-color: darken($bg-body, 02);
         border-radius: 50px;
