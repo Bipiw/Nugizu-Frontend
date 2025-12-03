@@ -197,8 +197,7 @@ class CartController extends MyAppController
                         $product['service_slots_count'] = count($product['service_slots']);
                         $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
                         if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
-                            $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
-                            $product['shop_ship_by_me'] = 0 < $shipByAdminOnly ? 0 : $product['shop_ship_by_me'];
+                            $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
                         }
                     }
                     $uploadedTime = AttachedFile::setTimeParam();

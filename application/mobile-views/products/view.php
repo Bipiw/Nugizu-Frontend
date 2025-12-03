@@ -109,7 +109,7 @@ if (1 == $page) {
     $product['product_enquiry_btn'] = 0;
     if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
         $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
-        $product['shop_ship_by_me'] = 0 < $shipByAdminOnly ? 0 : $product['shop_ship_by_me'];
+        $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
     }
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
