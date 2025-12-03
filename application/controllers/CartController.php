@@ -477,10 +477,16 @@ class CartController extends MyAppController
         if (!empty($selprod_id_arr) && is_array($selprod_id_arr)) {
             $successCount = 0;
             $hasError = false;
+            $classified = false;
             foreach ($selprod_id_arr as $selprod_id) {
-                $sellerProductRow = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_min_order_qty', 'selprod_user_id', 'selprod_cart_type'], false);
+                $sellerProductRow = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_min_order_qty', 'selprod_user_id', 'selprod_cart_type', 'selprod_product_id'], false);
                 if (empty($sellerProductRow)) {
                     $hasError = true;
+                    continue;
+                }
+                $productType = Product::getAttributesById($sellerProductRow['selprod_product_id'], 'product_type');
+                if ($productType == Product::PRODUCT_TYPE_CLASSIFIED) {
+                    $classified = $hasError = true;
                     continue;
                 }
 
@@ -511,7 +517,13 @@ class CartController extends MyAppController
             }
 
             if (true === $hasError) {
-                if ($rfqOnly) {
+                if ($classified) {
+                    if (0 < $successCount) {
+                        $msg = Labels::getLabel('ERR_SOME_OF_THE_PRODUCTS_ARE_CLASSIFIED_SO_CANNOT_BE_ADDED_TO_CART');
+                    } else {
+                        $msg = Labels::getLabel('ERR_CLASSIFIED_PRODUCTS_CANNOT_BE_ADDED_TO_CART');
+                    }
+                } else if ($rfqOnly) {
                     if (0 < $successCount) {
                         $msg = Labels::getLabel('ERR_SOME_OF_THE_ITEMS_ARE_RFQ_ONLY_SO_CANNOT_BE_ADDED_TO_CART');
                     } else {

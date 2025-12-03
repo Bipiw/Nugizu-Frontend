@@ -34,19 +34,19 @@ if (!empty($languages) && 1 < count($languages)) {
 $formTitle = Labels::getLabel('LBL_CUSTOM_FIELDS_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . '_partial/listing/form-head.php'); ?>
 <div class="form-edit-body" id="attr_form">
-    <div class="accordion" id="accordionExample">
+    <div class="accordion" id="accordionCustomField">
         <?php foreach ($attributes as $grp => $data) { ?>
 
             <div class="accordion-item" data-id="<?php echo CommonHelper::createSlug(strtolower($grp)); ?>">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                     data-bs-target="#collapseOne<?php echo CommonHelper::createSlug(strtolower($grp)); ?>"
-                    aria-expanded="true"
+                    aria-expanded="false"
                     aria-controls="collapseOne<?php echo CommonHelper::createSlug(strtolower($grp)); ?>">
                     <?php echo $grp; ?>
                 </button>
                 <div class="accordion-collapse collapse"
                     id="collapseOne<?php echo CommonHelper::createSlug(strtolower($grp)); ?>"
-                    data-bs-parent="#accordionExample"
+                    data-bs-parent="#accordionCustomField"
                     id="fields-<?php echo CommonHelper::createSlug(strtolower($grp)); ?>">
                     <div class="table-responsive">
                         <table class="table">

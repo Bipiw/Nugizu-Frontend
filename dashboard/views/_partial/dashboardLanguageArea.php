@@ -19,7 +19,7 @@ if ($languages && count($languages) > 1) { ?>
         <?php } ?>
     </button>
     <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-language" aria-labelledby=""
-        data-parent="#dashboard-menu">
+        data-bs-parent="#dashboard-menu">
         <?php foreach ($languages as $langId => $language) { ?>
         <li class="menu-sub-item navItemJs">
             <a class="menu-sub-link noCollapseJs navLinkJs <?php echo (false === $quickSearch && $siteLangId == $langId) ? 'active' : ''; ?>"
@@ -53,7 +53,7 @@ if ($currencies && count($currencies) > 1) { ?>
         <?php } ?>
     </button>
     <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-currency" aria-labelledby=""
-        data-parent="#dashboard-menu">
+        data-bs-parent="#dashboard-menu">
         <?php foreach ($currencies as $currencyId => $currency) { ?>
         <li class="menu-sub-item navItemJs">
             <a class="menu-sub-link noCollapseJs navLinkJs <?php echo (false === $quickSearch && CommonHelper::getCurrencyId() == $currencyId) ? 'active' : ''; ?>"

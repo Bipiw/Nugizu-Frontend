@@ -25,7 +25,7 @@ $action = strtolower($action); ?>
             <?php } ?>
         </button>
         <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-orders" aria-labelledby=""
-            data-parent="#dashboard-menu">
+            data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'buyer' && ($action == 'orders' || $action == 'vieworder' || $action == 'track')) ? 'active' : ''; ?>"
                     title="<?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>"
@@ -87,7 +87,7 @@ $action = strtolower($action); ?>
             <?php } ?>
         </button>
         <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-offers" aria-labelledby=""
-            data-parent="#dashboard-menu">
+            data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'buyer' && $action == 'offers') ? 'active' : ''; ?>"
                     title="<?php echo Labels::getLabel("LBL_My_Offers", $siteLangId); ?>"
@@ -146,7 +146,7 @@ $action = strtolower($action); ?>
             <?php } ?>
         </button>
         <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-general" aria-labelledby=""
-            data-parent="#dashboard-menu">
+            data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'account' && ($action == 'messages' || strtolower($action) == 'viewmessages')) ? 'active' : ''; ?>"
                     title="<?php echo Labels::getLabel("LBL_Messages", $siteLangId); ?>"
@@ -207,7 +207,7 @@ $action = strtolower($action); ?>
             <?php } ?>
         </button>
         <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-profile" aria-labelledby=""
-            data-parent="#dashboard-menu">
+            data-bs-parent="#dashboard-menu">
             <li class="menu-sub-item navItemJs">
                 <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'account' && $action == 'profileinfo') ? 'active' : ''; ?>"
                     title="<?php echo Labels::getLabel("LBL_Account_Settings", $siteLangId); ?>"

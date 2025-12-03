@@ -51,7 +51,7 @@ if (!empty($arrListing)) {
         $data->appendElement('p', [], $msg);
 
         if (Thread::THREAD_TYPE_PRODUCT == $row['thread_type']) {
-            $msgFrom->appendElement('div', ["class" => "badge badge-brand h-100"], Labels::getLabel('LBL_ENQUIRY', $langId));
+            $msgFrom->appendElement('div', ["class" => "badge badge-success h-100"], Labels::getLabel('LBL_ENQUIRY', $langId));
         }
         /* --------- */
 
