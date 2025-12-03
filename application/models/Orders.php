@@ -1687,7 +1687,7 @@ class Orders extends MyAppModel
         if (in_array($opStatusId, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS"))) && $notify) {
             $emailNotificationObj->orderStatusUpdateBuyer($commentId, $childOrderInfo['order_language_id'], $childOrderInfo['order_user_id']);
         }
-        
+
         if ($opStatusId == FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0) && $childOrderInfo['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
             $emailNotificationObj->orderStatusUpdateForPickup($langId, $childOrderInfo);
         }
@@ -1739,6 +1739,11 @@ class Orders extends MyAppModel
 
                 /* Stock subtraction */
                 $db->query("UPDATE tbl_seller_products SET selprod_stock = (selprod_stock - " . (int) $childOrderInfo['op_qty'] . "),selprod_sold_count = (selprod_sold_count + " . (int) $childOrderInfo['op_qty'] . ") WHERE selprod_id = '" . (int) $opSelprodId . "' AND selprod_subtract_stock = '1'");
+
+                if (!DataMigration::UpdateStock((int) $opSelprodId, (int) $childOrderInfo['op_qty'], $langId)) {
+                    $this->error = Labels::getLabel("ERR_UNABLE_TO_UPDATE_DATA", $langId);
+                    return false;
+                }
 
                 $sellProdInfo = SellerProduct::getAttributesById($opSelprodId, array('selprod_stock', 'selprod_subtract_stock', 'selprod_track_inventory', 'selprod_threshold_stock_level'));
                 if ($sellProdInfo && ($sellProdInfo["selprod_threshold_stock_level"] >= $sellProdInfo["selprod_stock"]) && ($sellProdInfo["selprod_track_inventory"] == 1)) {

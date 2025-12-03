@@ -487,3 +487,4 @@
     - Bug-098022 - Classified product should not be linked as buy together product.
     - Bug-097508 - Unnecessary space cause bad ux
     - Bug-098013 - It shows PHP error in shipping popup
+    - Bug-098012 - Woocommerce Data Sync: The inventory stock is not updating on the woocommerce dashboard.

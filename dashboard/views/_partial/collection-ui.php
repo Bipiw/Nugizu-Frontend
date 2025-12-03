@@ -39,7 +39,7 @@ if ($showAddToFavorite) {
         <ul class="actions-wishlist">
             <?php if ($product['in_stock'] && time() >= strtotime($product['selprod_available_from']) && 0 == $isOutOfMinOrderQty) { ?>
 
-                <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && SellerProduct::CART_TYPE_RFQ_ONLY != $product['selprod_cart_type']) { ?>
+                <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && SellerProduct::CART_TYPE_RFQ_ONLY != $product['selprod_cart_type'] && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) { ?>
                     <li class="actions-wishlist-item">
                         <button class="actions-wishlist-link" type="button" data-bs-toggle="tooltip" data-bs-title="Default tooltip"
                             onclick="addToCart( $(this), event , <?php echo $isWishList; ?>);"
