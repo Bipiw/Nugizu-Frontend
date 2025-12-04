@@ -110,7 +110,25 @@
                                             </div>
                                         <?php
                                             $imgCount++;
-                                        } ?>
+                                        }
+                                        if ($imgCount < 4) {
+                                            $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', [0, ImageDimension::VIEW_LARGE, 0]), CONF_IMG_CACHE_TIME, '.jpg');
+                                            $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', [0, ImageDimension::VIEW_ORIGINAL, 0]), CONF_IMG_CACHE_TIME, '.jpg');
+                                            $thumbImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', [0, ImageDimension::VIEW_THUMB, 0]), CONF_IMG_CACHE_TIME, '.jpg'); ?>
+                                            <?php for ($i = $imgCount; $i < 4; $i++) { ?>
+                                                <div class="photo-gallery-block">
+                                                    <a class="photo-gallery-link" data-fancybox="gallery"
+                                                        href="<?php echo $mainImgUrl; ?>">
+                                                        <img loading="lazy" class="photo-gallery-img"
+                                                            title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
+                                                            alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>"
+                                                            src="<?php echo $mainImgUrl; ?>"
+                                                            data-xoriginal="<?php echo $originalImgUrl; ?>"
+                                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
+                                                    </a>
+                                                </div>
+                                            <?php } ?>
+                                        <?php } ?>
                                     </div>
                                     <?php if (!empty($productImagesArr)) { ?>
                                         <ul style="margin:0;list-style:none;display:none;">
