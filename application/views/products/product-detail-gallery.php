@@ -1,6 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="product-detail-gallery">
     <?php
+    $prodImagesCount = count($productImagesArr);
     /* Get Ribbon */
     $data['product'] = $product;
     $data['productImagesArr'] = $productImagesArr;
@@ -43,7 +44,14 @@
                                 <img loading="lazy" class="img-fluid" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" data-xoriginal="<?php echo $originalImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_ORIGINAL); ?>>
                             <?php } ?>
                         </a>
-                    <?php
+                        <?php
+                    }
+                    if ($prodImagesCount < 5) {
+                        for ($i = $prodImagesCount; $i < 5; $i++) { ?>
+                            <a class="gallery-thumb" data-fancybox="gallery" href="#<?php ?>">
+                                <img loading="lazy" class="img-fluid" title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>" alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>" src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array(0, ImageDimension::VIEW_THUMB, 0)), CONF_IMG_CACHE_TIME, '.jpg'); ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?> />
+                            </a>
+                    <?php }
                     }
                 } else {
                     $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array(0, ImageDimension::VIEW_LARGE, 0)), CONF_IMG_CACHE_TIME, '.jpg');
@@ -64,8 +72,14 @@
                         <div class="thumb-nav-item">
                             <img width="110" height="110" title="<?php echo $image['afile_attribute_title']; ?>" alt="<?php echo $image['afile_attribute_alt']; ?>" src="<?php echo $mainImgUrl; ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?> />
                         </div>
-                    <?php } ?>
-
+                        <?php }
+                    if ($prodImagesCount < 5) {
+                        for ($i = $prodImagesCount; $i < 5; $i++) { ?>
+                            <div class="thumb-nav-item">
+                                <img width="110" height="110" title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>" alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>" src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array(0, ImageDimension::VIEW_THUMB, 0)), CONF_IMG_CACHE_TIME, '.jpg'); ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?> />
+                            </div>
+                    <?php }
+                    } ?>
                 <?php } else { ?>
                     <div class="thumb-nav-item">
                         <img width="110" height="110" title="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>" alt="<?php echo Labels::getLabel('LBL_DUMMY_IMAGE', $siteLangId); ?>" src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array(0, ImageDimension::VIEW_THUMB, 0)), CONF_IMG_CACHE_TIME, '.jpg'); ?>" <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB); ?> />
@@ -75,3 +89,9 @@
         </div>
     </div>
 </div>
+<style>
+    /* Fix Slick RTL track movement when slidesToShow < totalSlides */
+    html[dir="rtl"] .slick-slider .slick-track {
+        transform: translate3d(0, 0, 0) !important;
+    }
+</style>
