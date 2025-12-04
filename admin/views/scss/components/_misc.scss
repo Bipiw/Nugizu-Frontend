@@ -1971,9 +1971,10 @@ mark,
     width: 40px;
     height: 40px;
     aspect-ratio: 1/1;
-    overflow: hidden;
+    // overflow: hidden;
 
     >img {
+      border-radius: 50%;
       flex-shrink: 0;
       display: inline-block;
 
