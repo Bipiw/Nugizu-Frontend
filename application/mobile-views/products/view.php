@@ -398,7 +398,7 @@ if (1 == $page) {
     }
 
     if (isset($product['selprodFeatures']) && !empty($product['selprodFeatures'])) {
-        $featuresArr = explode('|', $product['selprodFeatures']);
+        $featuresArr = $features = array_map('trim', explode('|', $product['selprodFeatures']));
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_PRODUCT_FEATURES,
             'title' => Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId),
