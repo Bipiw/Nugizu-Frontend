@@ -102,15 +102,15 @@ $(window).on("load", function () {
     /* Thumbnail/alternates slider for product page */
     $(".thumb-nav").slick({
         rtl: "rtl" == langLbl.layoutDirection ? true : false,
-        slidesToShow: 5,
-        slidesToScroll: "rtl" == langLbl.layoutDirection ? -1 : 1,
+        slidesToShow: 4,
+        slidesToScroll: 1,
         infinite: false,
         centerMode: true,
         centerPadding: "0px",
         asNavFor: ".main-img-slider",
         dots: false,
         arrows: false,
-        draggable: true,
+        draggable: false,
         speed: 200,
         focusOnSelect: true,
         vertical: true,
@@ -122,14 +122,13 @@ $(window).on("load", function () {
                 breakpoint: 1600,
                 settings: {
                     slidesToShow: 4,
-                    slidesToScroll: "rtl" == langLbl.layoutDirection ? -1 : 1,
+                    slidesToScroll: 1,
                 },
             },
-
             {
                 breakpoint: 1024,
                 settings: {
-                    slidesToScroll: "rtl" == langLbl.layoutDirection ? -1 : 1,
+                    slidesToScroll: 1,
                     settings: "unslick",
                 },
             },
@@ -239,7 +238,7 @@ function setupReviewAbuse(frm) {
         fcom.ajax(
             fcom.makeUrl("Products", "logWeightage"),
             data,
-            function (_res) {}
+            function (_res) { }
         );
     };
 
@@ -274,7 +273,7 @@ function setupReviewAbuse(frm) {
                     $(dv).append(ans.html);
                     $("#reviewEndIndex").html(
                         Number($("#reviewEndIndex").html()) +
-                            ans.recordsToDisplay
+                        ans.recordsToDisplay
                     );
                 } else {
                     $(dv).html(ans.html);
