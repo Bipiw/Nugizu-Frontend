@@ -500,3 +500,4 @@
     - Bug-097565 - Advance media is not working properly in case of language specific
     - Bug-097923 - placeholder images not appearing for classified product.
     - Bug-097971 - issue related to custom field. 
+    - Bug-097831 - Seller >> Warranty Days Dropdown option Not Visible Properly in Dark Mode on the produt setup page.

@@ -86,29 +86,23 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                    ?>
+                ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
                             $warrantTypes = Product::getWarrantyUnits($langId);
                             ?>
-                            <label class="label"><?php echo $fld->getCaption(); ?><span
+                            <label class="form-label"><?php echo $fld->getCaption(); ?><span
                                     class="spn_must_field">*</span></label>
                             <div class="input-group">
                                 <?php echo $fld->getHtml(); ?>
-                                <div class="input-group-append">
-                                    <button type="button" class="btn btn-input dropdown-toggle warrantyTypeButtonJs"
-                                        data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true"
-                                        aria-expanded="true">
-                                        <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-end">
-                                        <?php foreach ($warrantTypes as $type => $name) { ?>
-                                            <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
-                                                data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
-                                        <?php } ?>
-                                    </div>
-                                </div>
+                                <select class="warrantyTypeButtonJs form-select" style="max-width:120px"> <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
+                                    <?php foreach ($warrantTypes as $type => $name) { ?>
+                                        <option value="<?php echo $type; ?>">
+                                            <?php echo $name; ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -673,7 +667,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-            ?>
+        ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">

@@ -1122,10 +1122,9 @@ function optionDataCallback(ele) {
     };
 }
 
-$(document).on('click', '.warrantyTypeJs', function () {
-    let type = $(this).data('type');
-    $(this).closest('div').siblings('.warrantyTypeButtonJs').text($(this).text());
-    $("#product_warranty_unit").val(type);
+$(document).on('change', '.warrantyTypeButtonJs', function () {
+    console.log($(this).val());
+    $("#product_warranty_unit").val($(this).val());
 });
 
 $(document).on('change', '#product_fulfillment_type', function () {
