@@ -415,7 +415,11 @@ class ProductsController extends SellerBaseController
             /* update the values of Attributes to empty whose values not entered [*/
             $prodCatObj = new ProductCategory($post['ptc_prodcat_id']);
             $prodCatAttr = $prodCatObj->getAttrDetail($langId, 0) ?? [];
-            $postedAttr = array_merge(array_keys($post['num_attributes'] ?? []), array_keys($post['text_attributes'] ?? []));
+            $postedAttr = [];
+            if (!empty($prodCatAttr)) {
+                $textattribues = fatApp::getpostedData('text_attributes', null, []);
+                $postedAttr = array_merge(array_keys($post['num_attributes'] ?? []), array_keys($textattribues));
+            }
 
             $emptyValAttr = array_filter($prodCatAttr, function ($item) use ($postedAttr) {
                 return !in_array($item['attr_attrgrp_id'], $postedAttr);

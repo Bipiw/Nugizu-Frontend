@@ -368,9 +368,12 @@ if (1 == $page) {
                 }
                 $grouped[$group]['data'][] = $mapped;
             }
+            $otherLbl = (0 == count($grouped)) ? '' : Labels::getLabel('LBL_OTHERS', $siteLangId);
+
+
             if (!empty($others)) {
                 $grouped['Others'] = [
-                    'group' => 'Others',
+                    'group' => $otherLbl,
                     'data'  => $others
                 ];
             }
@@ -381,6 +384,23 @@ if (1 == $page) {
             'type' => Product::CONTENT_TYPE_SPECIFICATIONS,
             'title' => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $siteLangId),
             'content' => $grouped
+        ];
+    }
+
+    if (!empty($product['selprodComments'])) {
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_SELLER_COMMENTS,
+            'title' => Labels::getLabel('LBL_Extra_comments', $siteLangId),
+            'content' => $product['selprodComments'],
+        ];
+    }
+
+    if (isset($product['selprodFeatures']) && !empty($product['selprodFeatures'])) {
+        $featuresArr = explode('|', $product['selprodFeatures']);
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_PRODUCT_FEATURES,
+            'title' => Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId),
+            'content' => $featuresArr,
         ];
     }
 

@@ -502,8 +502,8 @@ class ProductsController extends ListingBaseController
             $fld->requirements()->setRequired();
         }
 
-        if($productType == Product::PRODUCT_TYPE_CLASSIFIED && 0 == FatApp::getPostedData('product_seller_id', FatUtility::VAR_INT, 0)){
-            LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_ASSIGN_A_SELLER_FOR_CLASSIFIED_PRODUCT_TYPE',$langId), true);
+        if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && 0 == FatApp::getPostedData('product_seller_id', FatUtility::VAR_INT, 0)) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_ASSIGN_A_SELLER_FOR_CLASSIFIED_PRODUCT_TYPE', $langId), true);
         }
 
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
@@ -686,18 +686,22 @@ class ProductsController extends ListingBaseController
             /* update the values of Attributes to empty whose values not entered [*/
             $prodCatObj = new ProductCategory($post['ptc_prodcat_id']);
             $prodCatAttr = $prodCatObj->getAttrDetail($langId, 0) ?? [];
-            $postedAttr = array_merge(array_keys($post['num_attributes'] ?? []), array_keys($post['text_attributes'] ?? []));
+            $postedAttr = [];
+            if (!empty($prodCatAttr)) {
+                $textattribues = fatApp::getpostedData('text_attributes', null, []);
+                $postedAttr = array_merge(array_keys($post['num_attributes'] ?? []), array_keys($textattribues));
+            }
 
-            $emptyValAttr = array_filter($prodCatAttr, function($item) use ($postedAttr) {
+            $emptyValAttr = array_filter($prodCatAttr, function ($item) use ($postedAttr) {
                 return !in_array($item['attr_attrgrp_id'], $postedAttr);
             });
 
             foreach ($emptyValAttr as $attributes) {
-                if($attributes['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT){
+                if ($attributes['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT) {
                     $num_data_update_arr = array(
                         'prodnumattr_product_id' => $recordId,
                         'prodnumattr_attrgrp_id' => $attributes['attr_attrgrp_id'],
-                         $attributes['attr_fld_name'] => '',
+                        $attributes['attr_fld_name'] => '',
                     );
                     if (!$prodObj->addUpdateNumericAttributes($num_data_update_arr)) {
                         $db->rollbackTransaction();

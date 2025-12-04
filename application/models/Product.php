@@ -102,6 +102,8 @@ class Product extends MyAppModel
     public const CONTENT_TYPE_PRODUCT_POLICIES = 14;
     public const CONTENT_TYPE_PRODUCT_DESCRIPTION = 15;
     public const CONTENT_TYPE_DIGITAL_FILES_AND_LINKS = 16;
+    public const CONTENT_TYPE_SELLER_COMMENTS = 17;
+    public const CONTENT_TYPE_PRODUCT_FEATURES = 18;
     /* ------------------------------------------- */
 
     /* For API */
