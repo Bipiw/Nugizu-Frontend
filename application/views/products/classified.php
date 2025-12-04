@@ -236,19 +236,18 @@
                                                         if (empty($attribute['attributes'])) {
                                                             continue;
                                                         }
-                                                    ?>
-                                                        <?php
-                                                        if (!empty($attribute['attr_group_name'])) { ?>
-                                                            <li class="list-classified-head">
-                                                                <?php echo $attribute['attr_group_name']; ?>
-                                                            </li>
-                                                        <?php
-                                                        } ?>
-                                                        <?php foreach ($attribute['attributes'] as $attr) {
+                                                        $isFirst = true;
+                                                        foreach ($attribute['attributes'] as $attr) {
                                                             if (!isset($productCustomFields[$key][$attr['attr_fld_name']]) || $productCustomFields[$key][$attr['attr_fld_name']] == '') {
                                                                 continue;
                                                             }
-                                                        ?>
+                                                            if (!empty($attribute['attr_group_name']) && $isFirst) { ?>
+                                                                <li class="list-classified-head">
+                                                                    <?php echo $attribute['attr_group_name']; ?>
+                                                                </li>
+                                                            <?php
+                                                            }
+                                                            $isFirst = false; ?>
                                                             <li class="list-classified-item">
                                                                 <span
                                                                     class="label"><?php echo ($attr['attr_name'] != '') ? $attr['attr_name'] : $attr['attr_identifier']; ?>:</span>

@@ -1003,6 +1003,8 @@ class ProductCategoriesController extends ListingBaseController
         $attrGrpId = FatUtility::int($post['attr_attrgrp_id']);
         $attrId = FatUtility::int($post['attr_id']);
 
+        $post['attr_options'][$this->siteLangId] = implode("\n", array_filter(array_map('trim', explode("\n", $post['attr_options'][$this->siteLangId]))));
+
         if (0 < $attrId) {
             $attrData = AttrGroupAttribute::getAttributesById($attrId, array('attr_fld_name', 'attr_identifier', 'attr_type', 'attr_attrgrp_id'));
             if ($attrData === false) {
