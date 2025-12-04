@@ -101,6 +101,8 @@ if (1 == $page) {
 
     $product['selprod_return_policies'] = !empty($product['selprod_return_policies']) ? $product['selprod_return_policies'] : (object) array();
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
+
+    $product['product_description'] = HtmlHelper::hasHtmlContent($product['product_description']);
     $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
     $product['product_description'] = preg_replace('/<img\s+([^>]*?)style="[^"]*"\s*([^>]*)>/i', '<img $1$2>', $product['product_description']);
@@ -368,9 +370,12 @@ if (1 == $page) {
                 }
                 $grouped[$group]['data'][] = $mapped;
             }
+            $otherLbl = (0 == count($grouped)) ? '' : Labels::getLabel('LBL_OTHERS', $siteLangId);
+
+
             if (!empty($others)) {
                 $grouped['Others'] = [
-                    'group' => 'Others',
+                    'group' => $otherLbl,
                     'data'  => $others
                 ];
             }
@@ -381,6 +386,23 @@ if (1 == $page) {
             'type' => Product::CONTENT_TYPE_SPECIFICATIONS,
             'title' => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $siteLangId),
             'content' => $grouped
+        ];
+    }
+
+    if (!empty($product['selprodComments'])) {
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_SELLER_COMMENTS,
+            'title' => Labels::getLabel('LBL_Extra_comments', $siteLangId),
+            'content' => $product['selprodComments'],
+        ];
+    }
+
+    if (isset($product['selprodFeatures']) && !empty($product['selprodFeatures'])) {
+        $featuresArr = explode('|', $product['selprodFeatures']);
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_PRODUCT_FEATURES,
+            'title' => Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId),
+            'content' => $featuresArr,
         ];
     }
 
