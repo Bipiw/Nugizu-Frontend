@@ -3642,8 +3642,9 @@ class Importexport extends ImportexportCommon
                 } else {
                     switch ($columnKey) {
                         case 'attr_id':
-                            if (!$colValue) {
+                            if (!$colValue || 1 > $colValue) {
                                 $invalid = true;
+                                break;
                             }
                             /* [ check for custom field and field category */
                             $attributeData = AttrGroupAttribute::getAttributesById($colValue, array('attr_prodcat_id', 'attr_type', 'attr_fld_name', 'attr_attrgrp_id'));
@@ -3678,66 +3679,69 @@ class Importexport extends ImportexportCommon
                         $errorInRow = true;
                         $errMsg = str_replace('{column-name}', $columnTitle, Labels::getLabel("MSG_Invalid_{column-name}.", $langId));
                         CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($colIndex + 1), $errMsg));
+                        continue;
                     } else {
                         $customFldsArr[$columnKey] = $colValue;
                         /* unset($customFldsArr['attr_identifier']); */
                     }
                 }
             }
-            $attributeCategoryId = (empty($attributeData)) ? 0 : $attributeData['attr_prodcat_id'];
-            if (empty($productCategories) || (!in_array($attributeCategoryId, $productCategories))) {
-                $errorInRow = true;
-                $errMsg = Labels::getLabel("LBL_Invalid_Custom_Field", $langId);
-                CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
-            }
-
-
-            if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
-                $columnVal = (int)$customFldsArr['field_value'];
-                if ($columnVal <= "0" || $columnVal > "99999999999") {
+            if (false == $errorInRow) {
+                $attributeCategoryId = (empty($attributeData)) ? 0 : $attributeData['attr_prodcat_id'];
+                if (empty($productCategories) || (!in_array($attributeCategoryId, $productCategories))) {
                     $errorInRow = true;
-                    $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
+                    $errMsg = Labels::getLabel("LBL_Invalid_Custom_Field", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
-            }
 
-            if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
-                $columnVal = (float)$customFldsArr['field_value'];
-                if (!filter_var($columnVal, FILTER_VALIDATE_FLOAT) !== false) {
-                    $errorInRow = true;
-                    $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
-                    CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+
+                if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
+                    $columnVal = (int)$customFldsArr['field_value'];
+                    if ($columnVal <= "0" || $columnVal > "99999999999") {
+                        $errorInRow = true;
+                        $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                    }
                 }
-            }
 
-            if (($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) && false === $errorInRow) {
-                if (empty($attributeLangData['attr_options']) && $customFldsArr['field_value'] != '') {
-                    $errorInRow = true;
-                    $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
-                    CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
+                    $columnVal = (float)$customFldsArr['field_value'];
+                    if (!filter_var($columnVal, FILTER_VALIDATE_FLOAT) !== false) {
+                        $errorInRow = true;
+                        $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                    }
                 }
-                $attrOptions = isset($attributeLangData['attr_options']) ? explode("\n", $attributeLangData['attr_options']) : [];
-                $attrOptions = array_map(
-                    function ($item) {
-                        return trim(strtolower($item));
-                    },
-                    $attrOptions
-                );
-                $fldVal = trim(strtolower($customFldsArr['field_value']));
-                $optionKey = array_search($fldVal, $attrOptions);
 
-                /* if (!is_numeric($optionKey)) {                    
+                if (($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) && false === $errorInRow) {
+                    if (empty($attributeLangData['attr_options']) && $customFldsArr['field_value'] != '') {
+                        $errorInRow = true;
+                        $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                    }
+                    $attrOptions = isset($attributeLangData['attr_options']) ? explode("\n", $attributeLangData['attr_options']) : [];
+                    $attrOptions = array_map(
+                        function ($item) {
+                            return trim(strtolower($item));
+                        },
+                        $attrOptions
+                    );
+                    $fldVal = trim(strtolower($customFldsArr['field_value']));
+                    $optionKey = array_search($fldVal, $attrOptions);
+
+                    /* if (!is_numeric($optionKey)) {                    
                     $errorInRow = true;
                     $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId) . 'ht';
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 } */
-                $customFldsArr['field_value'] = $optionKey;
-            }
-            if (0 < $userId) {
-                if (false === $errorInRow && $productData['product_seller_id'] != $userId) {
-                    $errorInRow = true;
-                    $errMsg = Labels::getLabel("LBL_You_can_import_custom_fields_with_your_catalog_only", $langId);
-                    CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                    $customFldsArr['field_value'] = $optionKey;
+                }
+                if (0 < $userId) {
+                    if (false === $errorInRow && $productData['product_seller_id'] != $userId) {
+                        $errorInRow = true;
+                        $errMsg = Labels::getLabel("LBL_You_can_import_custom_fields_with_your_catalog_only", $langId);
+                        CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
+                    }
                 }
             }
             if (false === $errorInRow && count($customFldsArr)) {
@@ -7075,7 +7079,7 @@ class Importexport extends ImportexportCommon
         $srch->addOrder('u.user_id', 'DESC');
         $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
         $srch->doNotCalculateRecords();
-        $srch->addFld(array('user_is_buyer', 'user_is_supplier', 'user_is_advertiser', 'user_is_affiliate', 'user_registered_initially_for', 'credential_email','credential_username'));
+        $srch->addFld(array('user_is_buyer', 'user_is_supplier', 'user_is_advertiser', 'user_is_affiliate', 'user_registered_initially_for', 'credential_email', 'credential_username'));
         if (isset($offset) && isset($noOfRows)) {
             $srch->setPageNumber($offset);
             $srch->setPageSize($noOfRows);

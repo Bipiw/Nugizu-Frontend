@@ -501,3 +501,4 @@
     - Bug-097923 - placeholder images not appearing for classified product.
     - Bug-097971 - issue related to custom field. 
     - Bug-097831 - Seller >> Warranty Days Dropdown option Not Visible Properly in Dark Mode on the produt setup page.
+    - Bug-097682 - A warning is displayed when the admin attempts to import product custom field data with the Field ID column left blank.
