@@ -152,9 +152,9 @@ $dropzone-height: 160px;
         justify-content: center;
 
         &-action {
+            @include bg-blur-black;
             opacity: 0;
             visibility: hidden;
-            background-color: rgba(0, 0, 0, 0.7);
             backdrop-filter: blur(7px);
             top: 0;
             bottom: 0;

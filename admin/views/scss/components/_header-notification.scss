@@ -80,6 +80,7 @@
     margin-bottom: 1.25rem;
 
     &__img {
+        @include placeholder;
         max-width: 40px;
         flex: 0 0 40px;
         width: 40px;
@@ -88,7 +89,6 @@
         align-items: center;
         justify-content: center;
         border-radius: .25rem;
-        background-color: #f8f8f8;
         margin-#{$end-direction}: .75rem;
 
         svg {
