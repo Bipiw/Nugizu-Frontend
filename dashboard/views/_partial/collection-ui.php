@@ -21,14 +21,15 @@ if (!isset($isOutOfMinOrderQty)) {
 
 if ($showAddToFavorite) {
     /* Get Ribbon */ ?>
-    <div class="badges-wrap">
-        <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
-        if ((!isset($includeRibbon) || true === $includeRibbon) && !empty($selProdRibbons)) {
+    <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
+    if ((!isset($includeRibbon) || true === $includeRibbon) && !empty($selProdRibbons)) { ?>
+        <div class="badges-wrap">
+            <?php
             foreach ($selProdRibbons as $ribbRow) {
                 $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-            }
-        } ?>
-    </div>
+            } ?>
+        </div>
+    <?php } ?>
     <?php if (true == $showActionBtns) { ?>
         <div class="select-cart">
             <label class="checkbox">
@@ -87,7 +88,7 @@ if ($showAddToFavorite) {
         if (false == $showActionBtns) {
             if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
                 $jsFunc = 0 < $product['ufp_id'] ? 'removeFromFavorite(' . $product['selprod_id'] . ')' : 'markAsFavorite(' . $product['selprod_id'] . ')';
-                ?>
+        ?>
                 <div class="favourite heart-wrapper <?php echo ($product['ufp_id']) ? 'is-active' : ''; ?>"
                     onclick="<?php echo $jsFunc; ?>" data-id="<?php echo $product['selprod_id']; ?>">
                     <button type="button" data-bs-toggle="tooltip" data-bs-title="Default tooltip"
@@ -104,7 +105,7 @@ if ($showAddToFavorite) {
 
                     </button>
                 </div>
-            <?php }
+        <?php }
         } ?>
         <div class="dropdown">
             <a class="no-after share-icon" data-display="static" type="button" data-bs-toggle="dropdown"
@@ -167,5 +168,5 @@ if ($showAddToFavorite) {
                 </ul>
             </div>
         </div>
-    <?php }
+<?php }
 }

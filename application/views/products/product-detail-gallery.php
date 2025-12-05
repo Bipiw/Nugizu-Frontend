@@ -7,8 +7,9 @@
     $data['productImagesArr'] = $productImagesArr;
     $data['imageGallery'] = true; ?>
     <div class="product-gallery" id="detail">
+        <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false); ?>
         <div class="badges-wrap">
-            <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
+            <?php
             if (!empty($selProdRibbons)) {
                 foreach ($selProdRibbons as $ribbRow) {
                     $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);

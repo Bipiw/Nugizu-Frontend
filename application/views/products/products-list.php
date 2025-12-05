@@ -28,14 +28,15 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                             <?php if ($product['in_stock'] == 0) { ?>
                                 <div class="out-of-stock-txt"><?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?></div>
                             <?php } ?>
-                            <div class="badges-wrap">
-                                <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
-                                if (!empty($selProdRibbons)) {
+                            <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
+                            if (!empty($selProdRibbons)) { ?>
+                                <div class="badges-wrap">
+                                    <?php
                                     foreach ($selProdRibbons as $ribbRow) {
                                         $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-                                    }
-                                } ?>
-                            </div>
+                                    } ?>
+                                </div>
+                            <?php } ?>
                             <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
                                 <div class="not-available">
                                     <svg class="svg" width="14" height="14">

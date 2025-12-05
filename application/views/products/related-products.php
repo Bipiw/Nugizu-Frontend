@@ -33,14 +33,15 @@ if ($relatedProductsRs) { ?>
                         <div class="js-carousel-item">
                             <div class="products">
                                 <div class="products-body">
-                                    <div class="badges-wrap">
-                                        <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $rProduct['product_type'], 'siteLangId' => $siteLangId], false);
-                                        if (!empty($selProdRibbons)) {
+                                    <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $rProduct['product_type'], 'siteLangId' => $siteLangId], false);
+                                    if (!empty($selProdRibbons)) { ?>
+                                        <div class="badges-wrap">
+                                            <?php
                                             foreach ($selProdRibbons as $ribbRow) {
                                                 $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-                                            }
-                                        } ?>
-                                    </div>
+                                            } ?>
+                                        </div>
+                                    <?php } ?>
                                     <?php $uploadedTime = AttachedFile::setTimeParam($rProduct['product_updated_on']); ?>
                                     <div class="products-img">
                                         <a title="<?php echo CommonHelper::renderHtml($rProduct['selprod_title'], true); ?>"
