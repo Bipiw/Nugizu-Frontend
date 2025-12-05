@@ -10,7 +10,8 @@ if (!empty($res) && 0 < $res['afile_id']) {
 
 $rfqData['attachment_url'] = $url;
 $rfqData['attachment_name'] = $attachment_name;
-$rfqData['product_image'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($rfqData['rfq_product_id'], ImageDimension::VIEW_MEDIUM, $rfqData['rfq_selprod_id'], 0), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
+$uploadedTime = AttachedFile::setTimeParam();
+$rfqData['product_image'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($rfqData['rfq_product_id'], ImageDimension::VIEW_MEDIUM, $rfqData['rfq_selprod_id'], 0), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
 
 $data = array(
     'statusArr' => $statusArr,
