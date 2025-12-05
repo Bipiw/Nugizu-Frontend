@@ -748,7 +748,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
 
             $shopRfqEnabled = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_rfq_enabled');
             $unsetKeyArr = array();
-            if (1 > $shopRfqEnabled) {
+            if (1 > $shopRfqEnabled && (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0))) {
                 $unsetKeyArr = [SellerProduct::CART_TYPE_BOTH, SellerProduct::CART_TYPE_RFQ_ONLY];
             }
 
@@ -823,8 +823,8 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
         }
-        if (!in_array($productData['product_type'], [ Product::PRODUCT_TYPE_CLASSIFIED])) {
-           $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED])) {
+            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
         }
 
