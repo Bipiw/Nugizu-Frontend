@@ -6,10 +6,13 @@ if (0 < count($link['children'])) {
     $childHtml = $this->includeTemplate('_partial/navigation/mobile-nav-item-cat-level.php', ['prodcatId' => $link['prodcat_id'], 'level' => 2, 'children' => $link['children'], 'selectorClass' => $selectorClass], false, true);
 }
 $caption = $link['prodcat_name'];
+$imageDimensions = ImageDimension::getData(ImageDimension::TYPE_CATEGORY_ICON, ImageDimension::VIEW_MINI);
+$uploadedTime = AttachedFile::setTimeParam($link['prodcat_updated_on']);
 ?>
 
 <li class="grouping-item groupingItemJs">
     <span class="grouping-section groupingSectionJs">
+        <?php echo '<img class="cat-sidebar-img" data-aspect-ratio = "' . $imageDimensions[ImageDimension::VIEW_MINI]['aspectRatio'] . '" title="' . $link['prodcat_name'] . '" alt="' . $link['prodcat_name'] . '" src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('category', 'icon', array($link['prodcat_id'], $siteLangId, ImageDimension::VIEW_MINI), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg') . '">'; ?>
         <a class="grouping-title level-1 groupingLinkJs" href="<?php echo $href; ?>" title="<?php echo $caption; ?>"><?php echo $caption; ?></a>
         <?php if (0 < count($link['children'])) { ?>
             <button class="grouping-arrow dropdown-toggle-custom collapseBtnJs collapsed" type="button"

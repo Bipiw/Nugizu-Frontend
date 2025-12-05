@@ -728,7 +728,8 @@ class ImageDimension extends FatUtility
         $arr =  [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_COLLECTION_PAGE => [self::WIDTH => 48, self::HEIGHT => 48],
-            self::VIEW_DEFAULT => [self::WIDTH => 100, self::HEIGHT => 100]
+            self::VIEW_DEFAULT => [self::WIDTH => 100, self::HEIGHT => 100],
+            self::VIEW_MINI => [self::WIDTH => 35, self::HEIGHT => 35]
         ];
 
         return self::returnData($arr, self::VIEW_THUMB, $sizeType);
