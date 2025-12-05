@@ -506,3 +506,4 @@
     - Bug-098001 - Woocommerce Data sync: Media added to a multi-variant product in WooCommerce is not visible on the Seller Dashboard on yokart.
     - Bug-097996 - Woocommerce Data sync: The same variant is being linked to a product multiple times for newly imported products from WooCommerce.
     - Bug-097992 - order type options are not appearing on the admin end
+    - Bug-097503 - Date available field is not working properly.
