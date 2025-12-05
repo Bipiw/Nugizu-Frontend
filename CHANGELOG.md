@@ -507,3 +507,4 @@
     - Bug-097996 - Woocommerce Data sync: The same variant is being linked to a product multiple times for newly imported products from WooCommerce.
     - Bug-097992 - order type options are not appearing on the admin end
     - Bug-097503 - Date available field is not working properly.
+    - Bug-098106 - Product listing is not correct when the admin clear the search filter.
