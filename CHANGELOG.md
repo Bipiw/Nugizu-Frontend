@@ -502,4 +502,6 @@
     - Bug-097971 - issue related to custom field. 
     - Bug-097831 - Seller >> Warranty Days Dropdown option Not Visible Properly in Dark Mode on the produt setup page.
     - Bug-097682 - A warning is displayed when the admin attempts to import product custom field data with the Field ID column left blank.
-    - bug-098052 - Ux issue in inquiry submission flow.
+    - Bug-098052 - Ux issue in inquiry submission flow.
+    - Bug-098001 - Woocommerce Data sync: Media added to a multi-variant product in WooCommerce is not visible on the Seller Dashboard on yokart.
+    - Bug-097996 - Woocommerce Data sync: The same variant is being linked to a product multiple times for newly imported products from WooCommerce.
