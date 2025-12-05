@@ -30,6 +30,13 @@
     top: calc(#{$header-height} + 30px);
     display: flex;
     flex-direction: column;
+
+    .product-type {
+      top: auto;
+      bottom: 0.5rem;
+      #{$end-direction}: 0.5rem;
+      #{$start-direction}: auto;
+    }
   }
 }
 

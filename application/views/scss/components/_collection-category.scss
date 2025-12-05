@@ -580,18 +580,19 @@
         }
 
         &.slick-prev {
+            #{$start-direction}: 0;
+
             &:before {
                 transform: rotate(136deg * $transform-direction);
-                margin-#{$end-direction}: -7px;
+                margin-#{$end-direction}: -6px;
             }
         }
 
         &.slick-next {
-
-
+            #{$end-direction}: 0;
 
             &:before {
-                margin-#{$start-direction}: -7px;
+                margin-#{$start-direction}: -6px;
                 transform: rotate(-45deg * $transform-direction);
             }
         }
