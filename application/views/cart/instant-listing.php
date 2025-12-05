@@ -246,7 +246,7 @@ $pickupItemsCount = count($pickupItems);
                             <?php if (Product::PRODUCT_TYPE_SERVICE != $product['product_type']) { ?>
                                 <div class="product-quantity">
                                     <div class="quantity quantity-sm" data-stock="<?php echo $product['selprod_stock']; ?>">
-                                        <button
+                                        <button type="button"
                                             class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
                                             type="button">
                                             <svg class="svg" width="10" height="10">
@@ -261,7 +261,7 @@ $pickupItemsCount = count($pickupItems);
                                                 class="qty-input cartQtyTextBox productQty-js"
                                                 value="<?php echo $product['quantity']; ?>" type="text" />
                                         </div>
-                                        <button
+                                        <button type="button"
                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                             <svg class="svg" width="10" height="10">
                                                 <use

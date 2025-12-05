@@ -207,7 +207,7 @@
                                                             <?php echo $_SESSION['offer_checkout']['offer_quantity_unit']; ?>
                                                         </div>
                                                     <?php } else { ?>
-                                                        <button
+                                                        <button type="button"
                                                             class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
                                                             type="button">
                                                             <svg class="svg" width="16" height="16">
@@ -222,7 +222,7 @@
                                                             name="qty_<?php echo md5($product['key']); ?>"
                                                             data-key="<?php echo md5($product['key']); ?>"
                                                             value="<?php echo $product['quantity']; ?>">
-                                                        <button
+                                                        <button type="button"
                                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                                             <svg class="svg" width="16" height="16">
                                                                 <use
@@ -339,7 +339,7 @@
                                                             <?php echo $_SESSION['offer_checkout']['offer_quantity_unit']; ?>
                                                         </div>
                                                     <?php } else { ?>
-                                                        <button
+                                                        <button 
                                                             class="decrease decrease-js <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
                                                             type="button">
                                                             <svg class="svg" width="16" height="16">
@@ -354,7 +354,7 @@
                                                             name="qty_<?php echo md5($product['key']); ?>"
                                                             data-key="<?php echo md5($product['key']); ?>"
                                                             value="<?php echo $product['quantity']; ?>">
-                                                        <button
+                                                        <button type="button"
                                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                                             <svg class="svg" width="16" height="16">
                                                                 <use

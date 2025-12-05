@@ -246,7 +246,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                                 <?php echo $_SESSION['offer_checkout']['offer_quantity_unit']; ?>
                                             </div>
                                         <?php } else { ?>
-                                            <button
+                                            <button type="button"
                                                 class="decrease decrease-js shipProductsCount <?php echo ($product['quantity'] <= $product['selprod_min_order_qty']) ? 'disabled' : ''; ?>"
                                                 type="button">
                                                 <svg class="svg" width="10" height="10">
@@ -261,7 +261,7 @@ $instantDeliveryItemsCount = count($instantDeliveryItems);
                                                     class="qty-input cartQtyTextBox productQty-js"
                                                     value="<?php echo $product['quantity']; ?>" type="text" />
                                             </div>
-                                            <button
+                                            <button type="button"
                                                 class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                                 <svg class="svg" width="10" height="10">
                                                     <use

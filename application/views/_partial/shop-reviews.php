@@ -91,8 +91,6 @@ if (!empty($reviews)) {
                                                         <span class="totals">
                                                             <?php echo $totReviews . ' ' . Labels::getLabel("LBL_REVIEWS", $siteLangId); ?>
                                                         </span>
-                                                        <span
-                                                            class="totals"><?php echo $totReviews . ' ' . Labels::getLabel("LBL_REVIEWS", $siteLangId); ?></span>
                                                     </div>
                                                 </div>
                                             </div>

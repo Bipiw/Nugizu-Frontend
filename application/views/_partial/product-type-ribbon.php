@@ -8,6 +8,6 @@ if (in_array($productType, [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE
             <use
                 xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-<?php echo $productType ?>">
             </use>
-        </svg> <span class="product-type-txt">Service</span>
+        </svg> <span class="product-type-txt"><?php echo $prodTypeToolTip ?></span>
     </div>
 <?php }

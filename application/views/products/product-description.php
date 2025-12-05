@@ -133,7 +133,7 @@
                                 <div class="qty-input-wrapper" data-stock="<?php echo $product['selprod_stock']; ?>">
                                     <?php echo $frmBuyProduct->getFieldHtml('quantity'); ?>
                                 </div>
-                                <button
+                                <button type="button"
                                     class="increase increase-js <?php echo $product['selprod_stock'] <= $product['selprod_min_order_qty'] ? 'disabled' : ''; ?>"
                                     aria-label="Increase Quantity">
                                     <svg class="svg" width="16" height="16">
@@ -350,7 +350,7 @@
                                                     data-lang="addons[<?php echo $usproduct['selprod_id'] ?>]"
                                                     name="addons[<?php echo $usproduct['selprod_id'] ?>]">
                                             </div>
-                                            <button
+                                            <button type="button"
                                                 class="increase increase-js <?php echo $usproduct['selprod_stock'] <= $usproduct['selprod_min_order_qty'] ? 'disabled' : ''; ?>"
                                                 aria-label="Increase Quantity">
                                                 <svg class="svg" width="16" height="16">

@@ -261,7 +261,7 @@ $pickupItemsCount = count($pickupItems);
                                                     class="qty-input cartQtyTextBox productQty-js"
                                                     value="<?php echo $product['quantity']; ?>" type="text" />
                                             </div>
-                                            <button
+                                            <button type="button"
                                                 class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
                                                 <svg class="svg" width="16" height="16">
                                                     <use
