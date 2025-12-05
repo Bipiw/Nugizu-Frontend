@@ -306,7 +306,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
             }
         });
         $('.select2-hidden-accessible').val('').trigger('change');
-        searchRecords(document.frmRecordSearch, 0);
+        searchRecords(document.frmRecordSearch, 1);
 
     };
 
