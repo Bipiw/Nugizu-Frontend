@@ -25,17 +25,19 @@ if (AttachedFile::FILE_ATTACHMENT_TYPE_SVG == $fileData['afile_attachment_type']
         </div>
         <div class="card-sign_body">
             <?php $this->includeTemplate('guest-user/registerationFormTemplate.php', $registerdata, false); ?>
+            <div class="more-links">
+                <?php if (isset($registerdata['signUpWithPhone']) && true === $smsPluginStatus) {
+                    if (0 == $registerdata['signUpWithPhone']) { ?>
+                        <a class="link-underline link-brand otp-link" href="javaScript:void(0)" onClick="signUpWithPhone()"><?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?></a>
+                    <?php } else { ?>
+                        <a class="link-underline link-brand otp-link" href="javaScript:void(0)" onClick="signUpWithEmail()"><?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?></a>
+                    <?php } ?>
+                <?php } ?>
+            </div>
         </div>
         <div class="card-sign_foot">
             <h6><?php echo Labels::getLabel('LBL_ALREADY_HAVE_AN_ACCOUNT?', $siteLangId); ?></h6>
             <div class="more-links">
-                <?php if (isset($registerdata['signUpWithPhone']) && true === $smsPluginStatus) {
-                    if (0 == $registerdata['signUpWithPhone']) { ?>
-                        <a class="link-underline otp-link" href="javaScript:void(0)" onClick="signUpWithPhone()"><?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD_?', $siteLangId); ?></a>
-                    <?php } else { ?>
-                        <a class="link-underline otp-link" href="javaScript:void(0)" onClick="signUpWithEmail()"><?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD_?', $siteLangId); ?></a>
-                    <?php } ?>
-                <?php } ?>
 
                 <a class="link-underline loginRegBtn--js" href="<?php echo UrlHelper::generateUrl('GuestUser', 'LoginForm'); ?>">
                     <?php echo Labels::getLabel('LBL_SIGN_IN_NOW', $siteLangId); ?>

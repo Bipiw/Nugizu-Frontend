@@ -211,7 +211,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         <?php if (true == $canViewBillingAddress) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block2" aria-expanded="false" aria-controls="order-block2">
-                    <?php echo Labels::getLabel('LBL_Billing_ADDRESS', $siteLangId); ?>: <i class="dropdown-toggle-custom-arrow"></i></h4>
+                    <?php echo Labels::getLabel('LBL_Billing_ADDRESS', $siteLangId); ?> <i class="dropdown-toggle-custom-arrow"></i></h4>
                 <div class="collapse" id="order-block2">
                     <div class="order-block-data">
                         <?php
@@ -227,7 +227,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         <?php if ($primaryOrder && !empty($orderDetail['pickupAddress'])) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block3" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_PICKUP_ADDRESS', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_PICKUP_ADDRESS', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block3">
@@ -249,7 +249,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block7" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_PICKUP_TIMING', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_PICKUP_TIMING', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block7">
@@ -309,7 +309,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             } ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block5" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_PAYMENT_METHOD', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_PAYMENT_METHOD', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block5">
@@ -333,7 +333,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block4" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_BANK_DETAIL', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_BANK_DETAIL', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block4">
@@ -388,7 +388,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         <?php if (!empty($shippingUserDetail)) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block-shippping-user" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_DELIVERY_USER', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_DELIVERY_USER', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block-shippping-user">
@@ -412,7 +412,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         <?php if (!empty($orderDetail['payments'])) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block6" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_Payment_History', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_Payment_History', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block6">

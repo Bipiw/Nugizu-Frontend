@@ -87,7 +87,7 @@ $data['otherButtons'][] = [
                 if (!empty($address)) { ?>
                     <div class="order-block">
                         <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block1" aria-expanded="false" aria-controls="order-block1">
-                            <?php echo Labels::getLabel('LBL_SHIPPING_ADDRESS', $siteLangId); ?>: <i class="dropdown-toggle-custom-arrow"></i>
+                            <?php echo Labels::getLabel('LBL_SHIPPING_ADDRESS', $siteLangId); ?> <i class="dropdown-toggle-custom-arrow"></i>
                         </h4>
                         <div class="collapse" id="order-block1">
                             <div class="address-info">
@@ -98,7 +98,7 @@ $data['otherButtons'][] = [
                 <?php } ?>
                 <div class="order-block">
                     <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block2" aria-expanded="false" aria-controls="order-block2">
-                        <?php echo Labels::getLabel('LBL_BILLING_ADDRESS', $siteLangId); ?>: <i class="dropdown-toggle-custom-arrow"></i>
+                        <?php echo Labels::getLabel('LBL_BILLING_ADDRESS', $siteLangId); ?> <i class="dropdown-toggle-custom-arrow"></i>
                     </h4>
                     <div class="collapse" id="order-block2">
                         <div class="address-info">
