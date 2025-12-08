@@ -70,6 +70,7 @@ $header-height: 122px;
   .top-bar {
     fill: currentColor;
     transition: all 300ms linear 0s;
+    padding-block: 0.5rem;
 
     @include media-breakpoint-up(lg) {
       //border-bottom: $border;
@@ -83,7 +84,7 @@ $header-height: 122px;
       gap: $gap;
 
       @include media-breakpoint-up(lg) {
-        padding-top: 1rem;
+        //  padding-top: 1rem;
         //grid-template-columns: auto;
       }
     }
@@ -228,10 +229,10 @@ $header-height: 122px;
 
   .btn-cta-outline,
   .btn-rfq {
-    @include bg-brand;
+    // @include bg-brand;
     border-radius: 50%;
     aspect-ratio: 1/1;
-    padding: 6px;
+    //padding: 6px;
     height: auto;
     line-height: 1;
   }

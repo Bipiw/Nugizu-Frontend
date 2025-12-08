@@ -77,7 +77,7 @@ $input-border-focus: var(--border-color);
     &.error {
         outline-color: $danger-color ;
         border-color: $danger-color;
-        background-color: transparent;
+        // background-color: transparent;
     }
 }
 

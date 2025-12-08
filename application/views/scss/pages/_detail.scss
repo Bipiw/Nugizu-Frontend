@@ -1,8 +1,10 @@
 .detail-page {
   .breadcrumb {
+    display: none;
     margin: 1rem 0;
 
     @include media-breakpoint-up(lg) {
+      display: block;
       margin: 2rem 0;
     }
   }
@@ -20,8 +22,10 @@
   position: relative;
   margin-bottom: 2rem;
   min-width: 0;
+  padding-block: 0.75rem;
 
   @include media-breakpoint-up(lg) {
+    padding: 0;
     margin-bottom: 4rem;
   }
 
