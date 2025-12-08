@@ -73,7 +73,7 @@
                                         </a>
                                     </div>
                                 </div>
-                                <?php if (1 < $imageCount) { ?>
+                                <?php if (1 <= $imageCount) { ?>
                                     <div class="photo-gallery-sub">
                                         <?php
                                         $imgCount = 0;
