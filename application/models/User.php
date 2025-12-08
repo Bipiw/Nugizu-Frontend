@@ -550,6 +550,16 @@ class User extends MyAppModel
         return $arr;
     }
 
+    public static function getSupplierReqClassArr()
+    {
+        $arr = array(
+            static::SUPPLIER_REQUEST_PENDING => static::CLASS_PENDING,
+            static::SUPPLIER_REQUEST_APPROVED => static::CLASS_APPROVED,
+            static::SUPPLIER_REQUEST_CANCELLED => static::CLASS_CANCELLED
+        );
+        return $arr;
+    }
+
     public static function getCatalogRequestClassArr()
     {
         return array(
