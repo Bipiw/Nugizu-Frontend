@@ -1608,6 +1608,10 @@ $(function () {
     $(document).on("blur", ".productQty-js", function () {
         var key = $(this).attr("data-key");
         var page = $(this).attr("data-page");
+        
+        if ($(this).attr("data-value") == $(this).val()) {
+            return;
+        }
         if (page == "product-view") {
             return false;
         }

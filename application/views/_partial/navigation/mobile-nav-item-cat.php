@@ -7,7 +7,7 @@ if (0 < count($link['children'])) {
 }
 $caption = $link['prodcat_name'];
 $imageDimensions = ImageDimension::getData(ImageDimension::TYPE_CATEGORY_ICON, ImageDimension::VIEW_MINI);
-$uploadedTime = AttachedFile::setTimeParam($link['prodcat_updated_on']);
+$uploadedTime = AttachedFile::setTimeParam();
 ?>
 
 <li class="grouping-item groupingItemJs">

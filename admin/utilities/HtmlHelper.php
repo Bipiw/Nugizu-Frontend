@@ -718,7 +718,8 @@ class HtmlHelper
     public static function getImgDimParm(int $dimensionType, string $sizeType)
     {
         $dimensions = ImageDimension::getData($dimensionType, $sizeType);
-        return ' data-aspect-ratio="' . $dimensions[$sizeType]['aspectRatio'] . '"  width="' . $dimensions[ImageDimension::WIDTH] . '" hieght="' . $dimensions[ImageDimension::HEIGHT] . '"';
+        return ' data-aspect-ratio="' . $dimensions[$sizeType]['aspectRatio']. '"';
+        // return ' data-aspect-ratio="' . $dimensions[$sizeType]['aspectRatio'] . '"  width="' . $dimensions[ImageDimension::WIDTH] . '" hieght="' . $dimensions[ImageDimension::HEIGHT] . '"';
     }
 
     public static function getHtml($tplPath = '', $data = '')

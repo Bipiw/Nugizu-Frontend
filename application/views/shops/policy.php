@@ -19,22 +19,22 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-12">
-                        <?php if (!empty(trim($description['description']))) { ?>
+                        <?php if (!empty($description['description']) && !empty(trim($description['description']))) { ?>
                             <div class="cms">
                                 <h4><?php echo $description['title']; ?></h4>
                                 <p><?php echo !empty($description['description']) ? nl2br($description['description']) : ''; ?>
                                 </p>
                             </div>
+                            <div class="gap"></div>
                         <?php } ?>
-                        <div class="gap"></div>
                         <?php if (!empty($paymentPolicy)) { ?>
                             <div class="cms">
                                 <h4><?php echo $paymentPolicy['title']; ?></h4>
                                 <p><?php echo !empty($paymentPolicy['description']) ? nl2br($paymentPolicy['description']) : ''; ?>
                                 </p>
                             </div>
+                            <div class="gap"></div>
                         <?php } ?>
-                        <div class="gap"></div>
 
                         <?php if (!empty($deliveryPolicy)) { ?>
                             <div class="cms">

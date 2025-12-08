@@ -463,3 +463,41 @@ UPDATE
 VALUES(plugin_identifier), plugin_code =
 VALUES(plugin_code), plugin_active =
 VALUES(plugin_active);
+
+INSERT INTO `tbl_email_templates`(
+    `etpl_code`,
+    `etpl_lang_id`,
+    `etpl_name`,
+    `etpl_subject`,
+    `etpl_body`,
+    `etpl_replacements`,
+    `etpl_priority`,
+    `etpl_status`
+)
+VALUES(
+    'unable_to_renew_subscription_email',
+    '1',
+    'Unable to Renew Subscriptions (sellers)',
+    'Unable to Renew Subscription.',
+    '<table id=\"body\" width=\"100%\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"padding: 30px 40px 50px 40px; text-align: center\">                \r\n				<h1 style=\"font-size: 40px; letter-spacing: -0.4px; margin: 0 0 30px 0; font-weight: 700; color: #212529\">                    Unable To Renew Subscription\r\n                </h1>                \r\n				<p style=\"font-size: 16px; line-height: 1.5; letter-spacing: -0.32px; color: #212529; margin: 0 0 10px 0\">                    Hello {user_name},\r\n                </p>                \r\n				<p style=\"opacity: 0.6; font-size: 14px; letter-spacing: -0.28px; color: #212529; line-height: 1.71; margin: 0 0 20px 0\">                    We are Unable to Renew your subscription. <br/> The reason is mentioned below. </p>    \r\n                {error_message}\r\n                <br/>\r\n                \r\n				<p style=\"opacity: 0.6; font-size: 14px; letter-spacing: -0.28px; color: #212529; line-height: 1.71; margin: 0 0 20px 0\">                    If you require any assistance in using our site, or have any feedback or suggestions, please email us at\r\n                    {CONTACT-EMAIL}\r\n                </p>                \r\n				<p style=\"font-size: 14px; line-height: 1.71; letter-spacing: -0.28px; color: #212529; margin: 0\"> Thank\r\n                    You<br />\r\n					                    Team {website_name}\r\n                </p>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>',
+    '{user_name} Name of the email receiver<br>\r\n{website_name} Name of our website<br>\r\n{website_url} URL of our website<br>\r\n{reset_url} URL to reset the password<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>\r\n{error_message} Error Message HTML',
+    '5',
+    '1'
+);
+
+INSERT INTO `tbl_sms_templates`(
+    `stpl_code`,
+    `stpl_lang_id`,
+    `stpl_name`,
+    `stpl_body`,
+    `stpl_replacements`,
+    `stpl_status`
+)
+VALUES(
+    'unable_to_renew_subscription_email',
+    '1',
+    'Unable to Renew Subscriptions (sellers)',
+    'Hello {user_full_name},\r\nWe are Unable to Auto Renew your subscription.\r\nPlease try manually.\r\n\r\n{SITE_NAME} Team',
+    '[{\"title\":\"User Full Name\", \"variable\":\"{user_full_name}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]',
+    '1'
+);

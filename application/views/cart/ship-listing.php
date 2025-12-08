@@ -258,6 +258,7 @@ $pickupItemsCount = count($pickupItems);
                                             <div class="qty-input-wrapper" data-stock="<?php echo $product['selprod_stock']; ?>">
                                                 <input name="qty_<?php echo md5($product['key']); ?>"
                                                     data-key="<?php echo md5($product['key']); ?>"
+                                                    data-value="<?php echo $product['quantity']; ?>" 
                                                     class="qty-input cartQtyTextBox productQty-js"
                                                     value="<?php echo $product['quantity']; ?>" type="text" />
                                             </div>

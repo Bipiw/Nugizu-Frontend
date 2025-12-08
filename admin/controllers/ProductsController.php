@@ -502,6 +502,10 @@ class ProductsController extends ListingBaseController
             $fld->requirements()->setRequired();
         }
 
+        if($productType == Product::PRODUCT_TYPE_CLASSIFIED && 0 == FatApp::getPostedData('product_seller_id', FatUtility::VAR_INT, 0) && 0 < $recordId){
+            LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_SELECT_DIFFERENT_PRODUCT_TYPE', $langId), true);
+        }
+
         if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && 0 == FatApp::getPostedData('product_seller_id', FatUtility::VAR_INT, 0)) {
             LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_ASSIGN_A_SELLER_FOR_CLASSIFIED_PRODUCT_TYPE', $langId), true);
         }
