@@ -221,6 +221,7 @@
                                                             data-page="checkout" type="text"
                                                             name="qty_<?php echo md5($product['key']); ?>"
                                                             data-key="<?php echo md5($product['key']); ?>"
+                                                            data-value="<?php echo $product['quantity']; ?>" 
                                                             value="<?php echo $product['quantity']; ?>">
                                                         <button type="button"
                                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
@@ -353,6 +354,7 @@
                                                             data-page="checkout" type="text"
                                                             name="qty_<?php echo md5($product['key']); ?>"
                                                             data-key="<?php echo md5($product['key']); ?>"
+                                                            data-value="<?php echo $product['quantity']; ?>"  
                                                             value="<?php echo $product['quantity']; ?>">
                                                         <button type="button"
                                                             class="increase increase-js <?php echo ($product['selprod_stock'] <= $product['quantity']) ? 'disabled' : ''; ?>">
