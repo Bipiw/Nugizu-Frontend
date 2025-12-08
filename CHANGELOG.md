@@ -508,3 +508,6 @@
     - Bug-097992 - order type options are not appearing on the admin end
     - Bug-097503 - Date available field is not working properly.
     - Bug-098106 - Product listing is not correct when the admin clear the search filter.
+    - Bug-097583 - unnecessary elements in issing info popup.
+    - Bug-097506 - Admin is able to setup classified as a master product
+    - Bug-095914 - No info, msg is there while enabling and disabling the "Ship by shop only"
