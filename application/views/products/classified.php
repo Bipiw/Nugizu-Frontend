@@ -252,7 +252,9 @@
                                         </div>
                                     </div>
                                 <?php }
-                                if (!empty($attributes) || !empty($productSpecifications)) { ?>
+                                if (!empty($attributes) || !empty($productSpecifications)) {
+                                    $hasCustomFields = false;
+                                    ?>
                                     <div class="descriptions-item accordianSectionJs">
                                         <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
                                             data-bs-toggle="collapse" data-bs-target="#specification" aria-expanded="true">
@@ -270,6 +272,7 @@
                                                     <?php }
 
                                                 if (!empty($attributes) && !empty($productCustomFields)) {
+                                                    $hasCustomFields = true;
                                                     foreach ($attributes as $key => $attribute) {
                                                         if (empty($attribute['attributes'])) {
                                                             continue;
@@ -346,7 +349,7 @@
 
                                                     foreach ($sortedSpecs as $specification) {
                                                         if ($groupName != $specification['prodspec_group']) {
-                                                            $printGroup = !empty($specification['prodspec_group'])
+                                                            $printGroup = !empty($specification['prodspec_group']) && $hasCustomFields
                                                                 ? $specification['prodspec_group']
                                                                 : Labels::getLabel('LBL_OTHERS', $siteLangId);
                                                         ?>

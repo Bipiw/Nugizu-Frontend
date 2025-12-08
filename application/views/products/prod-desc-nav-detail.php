@@ -56,12 +56,14 @@
                                 <?php }
 
                             if (!empty($attributes) && !empty($productCustomFields)) {
+                                $hasCustomFields = false;
                                 foreach ($attributes as $key => $attribute) {
                                     if (empty($attribute['attributes'])) {
                                         continue;
                                     }
                                 ?>
                                     <?php
+                                    $hasCustomFields = true;
                                     if (!empty($attribute['attr_group_name'])) { ?>
                                         <li class="list-specification-head">
                                             <?php echo $attribute['attr_group_name']; ?>
@@ -136,7 +138,7 @@
 
                                 foreach ($sortedSpecs as $specification) {
                                     if ($groupName != $specification['prodspec_group']) {
-                                        $printGroup = !empty($specification['prodspec_group'])
+                                        $printGroup = !empty($specification['prodspec_group']) && $hasCustomFields
                                             ? $specification['prodspec_group']
                                             : Labels::getLabel('LBL_OTHERS', $siteLangId);
                                     ?>
