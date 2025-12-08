@@ -246,9 +246,11 @@
         </div>
     <?php } ?>
     <?php if (strtotime($product['selprod_available_from']) > strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
-        <button type="button" disabled="disabled" class="btn btn-add-to-cart mt-3">
-            <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
-        </button>
+        <div class="buy-action">
+            <button type="button" disabled="disabled" class="btn btn-add-to-cart mt-3">
+                <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
+            </button>
+        </div>
         <p class="form-text text-muted">
             <?php echo str_replace('{available-date}', FatDate::Format($product['selprod_available_from']), Labels::getLabel('LBL_This_item_will_be_available_from_{available-date}', $siteLangId)); ?>
         </p>
