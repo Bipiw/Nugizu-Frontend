@@ -662,6 +662,9 @@ class SubscriptionCheckoutController extends LoggedUserController
             $rCommissionRate = $activeSub['spackage_commission_rate'];
             $rlistingPriority = $activeSub['spackage_listing_priority'];
             $renewalCharges = $activeSub['spplan_price'];
+            if (!UserPrivilege::canSellerUpgradeOrDowngradePlan($userId, $activeSub['ossubs_plan_id'], $this->siteLangId)) {
+                FatUtility::dieWithError(Message::getHtml());
+            }
         } else {
             $rImagesPerProduct = $activeSub['ossubs_images_allowed'];
             $rProductsAllowed = $activeSub['ossubs_products_allowed'];

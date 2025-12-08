@@ -2853,6 +2853,31 @@ class EmailHandler extends FatModel
         return true;
     }
 
+    public function sendUnableToRenewSubscriptionNotification($langId, $userId, $SubError)
+    {
+        $userId = FatUtility::int($userId);
+        $langId = FatUtility::int($langId);
+        $userObj = new User($userId);
+        $userInfo = $userObj->getUserInfo(array('user_name', 'user_phone_dcode', 'user_phone', 'credential_email'));
+        $arrReplacements = array(
+            '{user_name}' => trim($userInfo["user_name"]),
+            '{error_message}' => $SubError,
+        );
+        $sendEmail = false;
+        if (!empty($userInfo["credential_email"])) {
+            $sendEmail = (new FatMailer($langId, 'unable_to_renew_subscription_email'))
+                ->setTo($userInfo["credential_email"])
+                ->setVariables($arrReplacements)
+                ->send();
+        }
+        $phone = !empty($userInfo['user_phone']) ? ValidateElement::formatDialCode($userInfo['user_phone_dcode']) . $userInfo['user_phone'] : '';
+        $sendSms = $this->sendSms("unable_to_renew_subscription_email", $phone, $arrReplacements, $langId);
+        if (false === $sendEmail && false === $sendSms) {
+            return false;
+        }
+        return true;
+    }
+
     public static function sendPromotionStatusChangeNotification($langId, $userId, $d)
     {
         $tpl = 'promotion_request_status_change';
