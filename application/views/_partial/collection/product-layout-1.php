@@ -26,9 +26,8 @@
             <?php
             $displayCount = (0 < $collection['collection_primary_records']) ? $collection['collection_primary_records'] : 4;
             $slidesCount = (Collections::TYPE_PRODUCT_LAYOUT6 == $collection['collection_layout_type']) ? '6,3,3,2,2' : min($displayCount, 6) . ',3,2,2';
-            $sizeType = ( $displayCount == 4) ? ImageDimension::VIEW_CLAYOUT5 : ImageDimension::VIEW_CLAYOUT1
             ?>
-           
+
             <div class="section-body">
                 <div class="js-carousel product-layout-1" id="product-listing-<?php echo $collection['collection_id']; ?>"
                     data-slides="<?php echo $slidesCount; ?>" data-view="<?php echo $displayCount; ?>" data-arrows="true"
@@ -42,7 +41,7 @@
                         if (array_key_exists($product['selprod_id'], $tRightRibbons)) {
                             $selProdRibbons[] = $tRightRibbons[$product['selprod_id']];
                         }
-                        ?>
+                    ?>
                         <div class="js-carousel-item">
                             <?php
                             $displayProductNotAvailableLable = false;
