@@ -116,7 +116,7 @@ $(function () {
         removePaginationFromLink();
         reloadProductListing(frm);
     });
-   
+
     $(document).on("change", "input[name=types]", function () {
         var id = $(this).parent().parent().find("label").attr("id");
         if ($(this).is(":checked")) {
@@ -763,7 +763,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         }
         var data = fcom.frmData(frm);
         var currUrl = getSearchQueryUrl(true);
-        
+
         fcom.ajax(currUrl, data, function (res) {
             fcom.removeLoader();
             $("#productsList").replaceWith(res);
@@ -848,6 +848,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         url = url.replace(/\/?$/, "/");
 
         var data = fcom.frmData(frm);
+        data += '&prodTypeArr=' + $prodTypeArr;       
         fcom.ajax(url, data, function (res) {
             $(".productFiltersJs").html(res);
             fcom.removeLoader();
