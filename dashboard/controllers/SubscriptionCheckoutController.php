@@ -663,7 +663,7 @@ class SubscriptionCheckoutController extends LoggedUserController
             $rlistingPriority = $activeSub['spackage_listing_priority'];
             $renewalCharges = $activeSub['spplan_price'];
             if (!UserPrivilege::canSellerUpgradeOrDowngradePlan($userId, $activeSub['ossubs_plan_id'], $this->siteLangId)) {
-                FatUtility::dieWithError(Message::getHtml());
+                FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
             }
         } else {
             $rImagesPerProduct = $activeSub['ossubs_images_allowed'];
