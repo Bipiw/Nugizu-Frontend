@@ -26,6 +26,7 @@
             <?php
             $displayCount = (0 < $collection['collection_primary_records']) ? $collection['collection_primary_records'] : 4;
             $slidesCount = (Collections::TYPE_PRODUCT_LAYOUT6 == $collection['collection_layout_type']) ? '6,3,3,2,2' : min($displayCount, 6) . ',3,2,2';
+            $sizeType = ( $displayCount == 4) ? ImageDimension::VIEW_CLAYOUT5 : ImageDimension::VIEW_CLAYOUT1
             ?>
            
             <div class="section-body">

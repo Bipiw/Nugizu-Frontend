@@ -6,15 +6,6 @@
                 <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
             </div>
         <?php } ?>
-        <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
-        if (!empty($selProdRibbons)) { ?>
-            <div class="badges-wrap">
-                <?php
-                foreach ($selProdRibbons as $ribbRow) {
-                    $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-                } ?>
-            </div>
-        <?php } ?>
         <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
             <div class="not-available">
                 <svg class="svg">

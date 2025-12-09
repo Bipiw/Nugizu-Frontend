@@ -60,6 +60,7 @@ class ImageDimension extends FatUtility
     public const VIEW_SMALL_THUMB = 'SMALLTHUMB';
     public const VIEW_MINI_THUMB = 'MINITHUMB';
 
+    public const VIEW_CLAYOUT5 = 'CLAYOUT5';
     public const VIEW_CLAYOUT4 = 'CLAYOUT4';
     public const VIEW_CLAYOUT3 = 'CLAYOUT3';
     public const VIEW_CLAYOUT2 = 'CLAYOUT2';
@@ -249,6 +250,7 @@ class ImageDimension extends FatUtility
             self::VIEW_CLAYOUT1 => [self::WIDTH => 341, self::HEIGHT => 341],
             self::VIEW_CLAYOUT3 => [self::WIDTH => 300, self::HEIGHT => 300],
             self::VIEW_CLAYOUT4 => [self::WIDTH => 478, self::HEIGHT => 478],
+            self::VIEW_CLAYOUT5 => [self::WIDTH => 375, self::HEIGHT => 375],
             self::VIEW_MOBILE => [self::WIDTH => 180, self::HEIGHT => 180],
             self::VIEW_TABLET => [self::WIDTH => 346, self::HEIGHT => 346],
 
@@ -766,6 +768,8 @@ class ImageDimension extends FatUtility
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
             self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 500],
+            self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 500],
+            self::VIEW_CLAYOUT2 => [self::WIDTH => 500, self::HEIGHT => 125]
         ];
 
         return self::returnData($arr, self::VIEW_THUMB, $sizeType);
