@@ -102,7 +102,7 @@ if (1 == $page) {
     $product['selprod_return_policies'] = !empty($product['selprod_return_policies']) ? $product['selprod_return_policies'] : (object) array();
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
 
-    $product['product_description'] = HtmlHelper::hasHtmlContent($product['product_description']) ? $product['product_description']: '';
+    $product['product_description'] = HtmlHelper::hasHtmlContent($product['product_description']) ? $product['product_description'] : '';
     $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
     $product['product_description'] = preg_replace('/<img\s+([^>]*?)style="[^"]*"\s*([^>]*)>/i', '<img $1$2>', $product['product_description']);
@@ -483,8 +483,9 @@ if (1 == $page) {
 
     $productDetailPageBanner = [];
     if (!empty($banners) && $banners['blocation_active'] && count($banners['banners'])) {
+        $uploadedTime = AttachedFile::setTimeParam();
         foreach ($banners['banners'] as &$val) {
-            $val['banner_image_url'] = UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, 'PRODUCTLAYOUT'));
+            $val['banner_image_url'] = UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, 'PRODUCTLAYOUT')) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             $urlTypeData = CommonHelper::getUrlTypeData($val['banner_url']);
             if (false === $urlTypeData) {
                 $urlTypeData = array(
