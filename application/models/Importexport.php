@@ -3380,7 +3380,6 @@ class Importexport extends ImportexportCommon
                 }
                 break;
         }
-
         $rs = $srch->getResultSet();
         $sheetData = array();
         /* Sheet Heading Row [ */
@@ -3693,9 +3692,8 @@ class Importexport extends ImportexportCommon
                     $errMsg = Labels::getLabel("LBL_Invalid_Custom_Field", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
-
-
-                if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
+                
+                if (isset($attributeData['attr_type']) && $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
                     $columnVal = (int)$customFldsArr['field_value'];
                     if ($columnVal <= "0" || $columnVal > "99999999999") {
                         $errorInRow = true;
@@ -3704,7 +3702,7 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
-                if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
+                if (isset($attributeData['attr_type']) &&  $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
                     $columnVal = (float)$customFldsArr['field_value'];
                     if (!filter_var($columnVal, FILTER_VALIDATE_FLOAT) !== false) {
                         $errorInRow = true;
@@ -3713,12 +3711,13 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
-                if (($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) && false === $errorInRow) {
+                if (isset($attributeData['attr_type']) && ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) && false === $errorInRow) {
                     if (empty($attributeLangData['attr_options']) && $customFldsArr['field_value'] != '') {
                         $errorInRow = true;
                         $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
                         CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                     }
+
                     $attrOptions = isset($attributeLangData['attr_options']) ? explode("\n", $attributeLangData['attr_options']) : [];
                     $attrOptions = array_map(
                         function ($item) {
@@ -3727,8 +3726,14 @@ class Importexport extends ImportexportCommon
                         $attrOptions
                     );
                     $fldVal = trim(strtolower($customFldsArr['field_value']));
-                    $optionKey = array_search($fldVal, $attrOptions);
 
+                    if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
+                        $fldVal = explode("\n", $fldVal);
+                        $optionKey = array_keys(array_intersect($attrOptions, $fldVal));
+                        $optionKey = implode(',', $optionKey);
+                    } else {
+                        $optionKey = array_search($fldVal, $attrOptions);
+                    }
                     /* if (!is_numeric($optionKey)) {                    
                     $errorInRow = true;
                     $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId) . 'ht';
@@ -7377,12 +7382,15 @@ class Importexport extends ImportexportCommon
                     $attributeVal = (isset($numericAttributes[$attr['attr_attrgrp_id']][$fldName])) ? $numericAttributes[$attr['attr_attrgrp_id']][$fldName] : "";
                     if ($attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attr['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) {
                         $options = explode("\n", $attr['attr_options']);
-                        $attributeVal = intval($attributeVal);
-                        if (array_key_exists($attributeVal, $options)) {
-                            $attributeVal = $options[$attributeVal];
-                        } else {
-                            $attributeVal = '';
+                        $attributeValArr = explode(",", $attributeVal);
+                        $attributeVal = '';
+                        foreach ($attributeValArr as $val) {
+                            $val = intval($val);
+                            if (array_key_exists($val, $options)) {
+                                $attributeVal .= $options[$val] . "\n";
+                            }
                         }
+                        $attributeVal = (!empty($attributeVal)) ? rtrim($attributeVal, "\n") : '';
                     }
                 }
             }
