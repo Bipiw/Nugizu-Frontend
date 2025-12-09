@@ -254,7 +254,7 @@
                                 <?php }
                                 if (!empty($attributes) || !empty($productSpecifications)) {
                                     $hasCustomFields = false;
-                                    ?>
+                                ?>
                                     <div class="descriptions-item accordianSectionJs">
                                         <h2 class="descriptions-head  <?php echo ($firstIsVisible ? 'collapsed' : ''); ?>"
                                             data-bs-toggle="collapse" data-bs-target="#specification" aria-expanded="true">
@@ -344,14 +344,14 @@
                                                     }
                                                     $sortedSpecs = array_merge($normalGroups, $othersGroup);
 
-                                                    $groupName = '';
+                                                    $groupName = ' ';
                                                     $rCount = 0;
 
                                                     foreach ($sortedSpecs as $specification) {
                                                         if ($groupName != $specification['prodspec_group']) {
-                                                            $printGroup = !empty($specification['prodspec_group']) && $hasCustomFields
+                                                            $printGroup = !empty($specification['prodspec_group'])
                                                                 ? $specification['prodspec_group']
-                                                                : Labels::getLabel('LBL_OTHERS', $siteLangId);
+                                                                : ($hasCustomFields || 0 < count($normalGroups) ? Labels::getLabel('LBL_OTHERS', $siteLangId) : '');
                                                         ?>
                                                             <li class="list-classified-head">
                                                                 <?php echo $printGroup; ?>
