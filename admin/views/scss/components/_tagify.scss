@@ -163,7 +163,6 @@
 }
 
 .custom-tagify {
-
     @include bg-white;
     border: 1px solid $border-color;
     height: auto;
@@ -177,5 +176,17 @@
     .tagify__input {
         border: none;
         padding-top: 6px;
+    }
+
+    .tagify__input::before {
+        color: currentColor;
+    }
+
+    .tagify__input:focus:empty::before {
+        color: currentColor;
+    }
+
+    .tagify__input::after {
+        color: currentColor;
     }
 }
