@@ -54,9 +54,9 @@
 
                             <ul class="list-specification">
                                 <?php }
-
+                            $hasCustomFields = false;
                             if (!empty($attributes) && !empty($productCustomFields)) {
-                                $hasCustomFields = false;
+
                                 foreach ($attributes as $key => $attribute) {
                                     if (empty($attribute['attributes'])) {
                                         continue;

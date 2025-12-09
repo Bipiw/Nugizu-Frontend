@@ -45,8 +45,8 @@
 }
 
 .bg-beige {
-  background-color: #f6f5f4;
-  color: #000;
+  background-color: var(-bg-beige);
+  color: $txt-black;
 }
 
 .bg-dots {

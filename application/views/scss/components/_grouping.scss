@@ -68,7 +68,7 @@ $space: 1rem;
         font-size: 0.85rem;
         //opacity: 0.2;
         margin: 0;
-        padding: 0.45rem 1rem;
+        padding: 0.75rem 1rem;
         @include btn-hover;
 
         &:focus {
@@ -93,6 +93,7 @@ $space: 1rem;
         aspect-ratio: 1/1;
         flex-shrink: 0;
         padding: 5px;
+        margin-#{$end-direction}: 0.5rem;
     }
 
     &-arrow {
@@ -140,8 +141,7 @@ $space: 1rem;
 
     &-title {
         flex: 1;
-        padding: 0 0.5rem;
-        padding-#{$end-direction}: 0;
+
         display: block;
         @include truncate(100%);
 
@@ -162,11 +162,13 @@ $space: 1rem;
                     content: "";
                     width: 5px;
                     height: 5px;
+                    aspect-ratio: 1/1;
+                    flex-shrink: 0;
                     background: currentColor;
                     display: block;
                     position: absolute;
-                    #{$start-direction}: 1.5625rem;
-                    top: 0.9rem;
+                    #{$start-direction}: 1.125rem;
+                    top: 1.125rem;
                     border-radius: 50%;
                 }
             }
@@ -179,3 +181,20 @@ $space: 1rem;
 }
 
 .level-2 {}
+
+.category-accordion {
+    .cat-filter-noicn {
+        padding-block: 0.5rem;
+    }
+
+    .grouping-section {
+        padding: 0;
+        padding-block: 0.5rem;
+        border-bottom: none;
+    }
+
+    ul li::after {
+        #{$start-direction}: 0.5rem;
+        top: 1rem;
+    }
+}

@@ -411,13 +411,16 @@ class PatchUpdateController extends ListingBaseController
                 'tbl_rfq_to_sellers',
                 'tbl_rfq_offers',
                 'tbl_rfq_latest_offers',
-                'tbl_rfq_offer_messages'
+                'tbl_rfq_offer_messages',
+                'tbl_order_shops',
+                'tbl_delivery_coordinates',
+                'tbl_order_product_booked_slots'
             );
             FatApp::getDb()->query('UPDATE `tbl_seller_products` SET `selprod_sold_count` = 0 WHERE 1');
 
             FatApp::getDb()->query("DELETE FROM `tbl_attached_files` WHERE `afile_type` in (60)");
         } else if ($type == 'products') {
-            $tables = array('tbl_ads_batch_products', 'tbl_abandoned_cart', 'tbl_attribute_group_attributes', 'tbl_attribute_group_attributes_lang', 'tbl_attribute_groups', 'tbl_brands', 'tbl_brands_lang', 'tbl_catalog_request_messages',  'tbl_content_block_to_category', 'tbl_coupon_to_category', 'tbl_coupon_to_plan', 'tbl_coupon_to_products', 'tbl_coupon_to_category', 'tbl_coupon_to_plan', 'tbl_coupon_to_seller', 'tbl_extra_attribute_groups', 'tbl_extra_attribute_groups_lang', 'tbl_extra_attributes', 'tbl_extra_attributes_lang',  'tbl_filter_groups', 'tbl_filter_groups_lang', 'tbl_filters', 'tbl_filters_lang',  'tbl_product_category_relations', 'tbl_coupon_to_brands', 'tbl_coupon_to_shops', 'tbl_meta_tags', 'tbl_order_product_settings', 'tbl_seller_products', 'tbl_seller_products_lang', 'tbl_seller_products_temp_ids', 'tbl_seller_product_options', 'tbl_seller_product_policies', 'tbl_seller_product_rating', 'tbl_seller_product_reviews', 'tbl_seller_product_reviews_abuse', 'tbl_seller_product_reviews_helpful', 'tbl_recommendation_activity_browsing', 'tbl_related_products', 'tbl_rewards_on_purchase', 'tbl_search_items', 'tbl_seller_brand_requests', 'tbl_seller_brand_requests_lang', 'tbl_seller_catalog_requests', 'tbl_polling_to_category', 'tbl_polling_to_products', 'tbl_product_categories', 'tbl_product_categories_lang', 'tbl_product_groups', 'tbl_product_groups_lang', 'tbl_product_numeric_attributes', 'tbl_product_product_recommendation', 'tbl_product_shipping_rates', 'tbl_product_special_prices', 'tbl_product_specifications', 'tbl_product_specifications_lang', 'tbl_product_stock_hold', 'tbl_product_text_attributes', 'tbl_product_to_category', 'tbl_product_to_groups', 'tbl_product_to_options', 'tbl_product_to_tags', 'tbl_product_to_tax', 'tbl_product_volume_discount', 'tbl_products', 'tbl_products_browsing_history', 'tbl_products_lang', 'tbl_products_shipped_by_seller', 'tbl_products_shipping', 'tbl_products_temp_ids', 'tbl_collection_to_records', 'tbl_product_requests', 'tbl_product_requests_lang', 'tbl_product_saved_search', 'tbl_product_specifics', 'tbl_shop_collection_products', 'tbl_products_to_plugin_product', 'tbl_products_min_price', 'tbl_seller_product_specifics', 'tbl_shipping_profile_products', 'tbl_seller_products_to_plugin_selprod', 'tbl_product_digital_data_relation', 'tbl_product_digital_links', 'tbl_prodcat_rating_types', 'tbl_smart_products_weightage', 'tbl_smart_remommended_products', 'tbl_tag_product_recommendation', 'tbl_upc_codes', 'tbl_upsell_products', 'tbl_user_favourite_products', 'tbl_user_product_recommendation', 'tbl_user_wish_list_products', 'tbl_calculative_data');
+            $tables = array('tbl_ads_batch_products', 'tbl_abandoned_cart', 'tbl_attribute_group_attributes', 'tbl_attribute_group_attributes_lang', 'tbl_attribute_groups', 'tbl_brands', 'tbl_brands_lang', 'tbl_catalog_request_messages',  'tbl_content_block_to_category', 'tbl_coupon_to_category', 'tbl_coupon_to_plan', 'tbl_coupon_to_products', 'tbl_coupon_to_category', 'tbl_coupon_to_plan', 'tbl_coupon_to_seller', 'tbl_extra_attribute_groups', 'tbl_extra_attribute_groups_lang', 'tbl_extra_attributes', 'tbl_extra_attributes_lang',  'tbl_filter_groups', 'tbl_filter_groups_lang', 'tbl_filters', 'tbl_filters_lang',  'tbl_product_category_relations', 'tbl_coupon_to_brands', 'tbl_coupon_to_shops', 'tbl_meta_tags', 'tbl_order_product_settings', 'tbl_seller_products', 'tbl_seller_products_lang', 'tbl_seller_products_temp_ids', 'tbl_seller_product_options', 'tbl_seller_product_policies', 'tbl_seller_product_rating', 'tbl_seller_product_reviews', 'tbl_seller_product_reviews_abuse', 'tbl_seller_product_reviews_helpful', 'tbl_recommendation_activity_browsing', 'tbl_related_products', 'tbl_rewards_on_purchase', 'tbl_search_items', 'tbl_seller_brand_requests', 'tbl_seller_brand_requests_lang', 'tbl_seller_catalog_requests', 'tbl_polling_to_category', 'tbl_polling_to_products', 'tbl_product_categories', 'tbl_product_categories_lang', 'tbl_product_groups', 'tbl_product_groups_lang', 'tbl_product_numeric_attributes', 'tbl_product_product_recommendation', 'tbl_product_shipping_rates', 'tbl_product_special_prices', 'tbl_product_specifications', 'tbl_product_specifications_lang', 'tbl_product_stock_hold', 'tbl_product_text_attributes', 'tbl_product_to_category', 'tbl_product_to_groups', 'tbl_product_to_options', 'tbl_product_to_tags', 'tbl_product_to_tax', 'tbl_product_volume_discount', 'tbl_products', 'tbl_products_browsing_history', 'tbl_products_lang', 'tbl_products_shipped_by_seller', 'tbl_products_shipping', 'tbl_products_temp_ids', 'tbl_collection_to_records', 'tbl_product_requests', 'tbl_product_requests_lang', 'tbl_product_saved_search', 'tbl_product_specifics', 'tbl_shop_collection_products', 'tbl_products_to_plugin_product', 'tbl_products_min_price', 'tbl_seller_product_specifics', 'tbl_shipping_profile_products', 'tbl_seller_products_to_plugin_selprod', 'tbl_product_digital_data_relation', 'tbl_product_digital_links', 'tbl_prodcat_rating_types', 'tbl_smart_products_weightage', 'tbl_smart_remommended_products', 'tbl_tag_product_recommendation', 'tbl_upc_codes', 'tbl_upsell_products', 'tbl_user_favourite_products', 'tbl_user_product_recommendation', 'tbl_user_wish_list_products', 'tbl_calculative_data', 'tbl_order_shops',             'tbl_delivery_coordinates', 'tbl_attribute_groups_lang', 'tbl_reserved_dates', 'tbl_order_product_booked_slots');
             FatApp::getDb()->query("INSERT INTO `tbl_meta_tags`(`meta_controller`, `meta_action`, `meta_record_id`, `meta_subrecord_id`, `meta_default`, `meta_advanced`) VALUES 
             ('', '', 0, 0, 1, 0),
             ('Brands', 'index', 0, 0, 1, 0),
@@ -706,7 +709,15 @@ class PatchUpdateController extends ListingBaseController
                 'tbl_shop_specifics',
                 'tbl_shop_stats',
                 'tbl_order_gift_cards',
-                'tbl_calculative_data'
+                'tbl_calculative_data',
+                'tbl_shipping_users_fee',
+                'tbl_order_shops',
+                'tbl_shipping_users_conf',
+                'tbl_delivery_zip_codes',
+                'tbl_delivery_coordinates',
+                'tbl_attribute_groups_lang',
+                'tbl_reserved_dates',
+                'tbl_order_product_booked_slots'
             );
             FatApp::getDb()->query("DELETE FROM `tbl_attached_files` WHERE `afile_type` in (1,2,3,4,5,7,8,9,10,11,12,13,14,22,23,24,25,26,27,28,29,30,32,33,41,42,43,48,50,52,53,60,63)");
 
