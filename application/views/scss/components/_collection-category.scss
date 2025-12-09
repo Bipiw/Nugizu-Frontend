@@ -147,8 +147,14 @@
 .category-layout-2 {
     display: grid;
     grid-gap: 1rem;
-    grid-auto-flow: column;
-    overflow-x: scroll;
+    // grid-auto-flow: column;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+
+    @include media-breakpoint-down(md) {
+        grid-auto-flow: column;
+        overflow-x: scroll;
+    }
 
     @include media-breakpoint-up(xl) {
         grid-gap: $gap;
@@ -163,11 +169,9 @@
     }
 
     .category {
-        font-size: 0.8rem;
-
         @include bg-white;
         border-radius: $common-radius;
-        color: $txt-body;
+        font-size: 0.8rem;
         display: flex;
         flex-direction: column;
         min-width: 200px;
