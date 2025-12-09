@@ -2004,6 +2004,14 @@ class CommonHelper extends FatUtility
         return (strpos($_SERVER['SERVER_NAME'], 'demo.yo-kart.com') !== false);
     }
 
+
+    public static function isTestUrl()
+    {
+        return (strpos($_SERVER['SERVER_NAME'], '4livedemo.com') !== false);
+    }
+
+
+
     public static function jsonEncodeUnicode($data, $convertToType = false)
     {
         if (true === $convertToType) {

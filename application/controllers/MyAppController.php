@@ -407,7 +407,7 @@ class MyAppController extends FatController
         $frm = new Form('frmLogin');
         $userName = '';
         $pass = '';
-        if (CommonHelper::demoUrl()) {
+        if (CommonHelper::demoUrl() || CommonHelper::isTestUrl()) {
             $userName = (false === $signInWithPhone) ? 'login@dummyid.com' : '';
             $pass = 'kanwar@123';
         }

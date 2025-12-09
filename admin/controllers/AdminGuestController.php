@@ -343,7 +343,7 @@ class AdminGuestController extends FatController
     {
         $userName = '';
         $pass = '';
-        if (CommonHelper::demoUrl()) {
+        if (CommonHelper::demoUrl() || CommonHelper::isTestUrl()) {
             $userName = 'admin';
             $pass = 'admin@123';
         }
