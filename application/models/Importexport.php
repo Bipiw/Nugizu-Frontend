@@ -3692,9 +3692,8 @@ class Importexport extends ImportexportCommon
                     $errMsg = Labels::getLabel("LBL_Invalid_Custom_Field", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
-
-
-                if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
+                
+                if (isset($attributeData['attr_type']) && $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
                     $columnVal = (int)$customFldsArr['field_value'];
                     if ($columnVal <= "0" || $columnVal > "99999999999") {
                         $errorInRow = true;
@@ -3703,7 +3702,7 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
-                if ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
+                if (isset($attributeData['attr_type']) &&  $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_DECIMAL && false === $errorInRow) {
                     $columnVal = (float)$customFldsArr['field_value'];
                     if (!filter_var($columnVal, FILTER_VALIDATE_FLOAT) !== false) {
                         $errorInRow = true;
@@ -3712,7 +3711,7 @@ class Importexport extends ImportexportCommon
                     }
                 }
 
-                if (($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) && false === $errorInRow) {
+                if (isset($attributeData['attr_type']) && ($attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_SELECT_BOX || $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_CHECKBOXES) && false === $errorInRow) {
                     if (empty($attributeLangData['attr_options']) && $customFldsArr['field_value'] != '') {
                         $errorInRow = true;
                         $errMsg = Labels::getLabel("LBL_Invalid_field_value", $langId);
