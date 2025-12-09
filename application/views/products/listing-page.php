@@ -254,7 +254,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
     $(function() {
         $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
         $productSearchPageType = '<?php echo $productSearchPageType; ?>';
-        $prodTypeArr = '<?php echo implode(',', $prodTypeArr); ?>';
+        $prodTypeArr = '<?php echo isset($prodTypeArr) ? implode(',', $prodTypeArr) : ''; ?>';
         $recordId = <?php echo $recordId; ?>;
         /* bannerAdds('<?php //echo $bannerListigUrl; 
                         ?>'); */

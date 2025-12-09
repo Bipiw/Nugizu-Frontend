@@ -848,8 +848,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         url = url.replace(/\/?$/, "/");
 
         var data = fcom.frmData(frm);
-        data += '&prodTypeArr=' + $prodTypeArr;
-        console.log(data);
+        data += '&prodTypeArr=' + $prodTypeArr;       
         fcom.ajax(url, data, function (res) {
             $(".productFiltersJs").html(res);
             fcom.removeLoader();
