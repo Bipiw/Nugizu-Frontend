@@ -188,8 +188,8 @@ class ProductsController extends MyAppController
         $data['tRightRibbons'] = $tRightRibbons;
         $data['tRightRibbons'] = $tRightRibbons;
         $data['showBreadcrumb'] = true;
+        $data['prodTypeArr'] = $get['type'] ?? [];
         $this->set('data', $data);
-
         $this->includeProductPageJsCss();
         $this->_template->addJs('js/slick.min.js');
         $this->_template->render(true, true, 'products/index.php');
@@ -272,6 +272,11 @@ class ProductsController extends MyAppController
             $catProdSrchObj = $this->getFilterSearchObj($langIdForKeywordSeach, $catCriteria);
             $catProdSrchObj->doNotCalculateRecords();
             $catProdSrchObj->removeFld('1 as availableInLocation');
+
+            $prodType =  FatApp::getPostedData('prodTypeArr', FatUtility::VAR_STRING, '');
+            if (!empty($prodType)) {
+                $catProdSrchObj->addCondition('product_type', 'in', [$prodType]);
+            }
             $categoriesArr = FilterHelper::getCategories($this->siteLangId, $categoryId, $catProdSrchObj, $cacheKey);
         }
         /* ] */
