@@ -142,7 +142,7 @@
                                             ? $specification['prodspec_group']
                                             : ($hasCustomFields || 0 < count($normalGroups) ? Labels::getLabel('LBL_OTHERS', $siteLangId) : '');
                                     ?>
-                                        <li class="list-classified-head">
+                                        <li class="list-specification-head">
                                             <?php echo $printGroup; ?>
                                         </li>
                                     <?php
@@ -151,7 +151,7 @@
                                     }
                                     ?>
 
-                                    <li class="list-classified-item">
+                                    <li class="list-specification-item">
                                         <span class="label">
                                             <?php echo $specification['prodspec_name'] . ":"; ?>
                                         </span>

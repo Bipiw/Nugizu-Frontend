@@ -890,7 +890,7 @@ class ProductsController extends MyAppController
                     $codEnabled = true;
                 }
             }
-
+            
             $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product['product_id'], $isProductShippedBySeller, $product['product_seller_id'], $product['selprod_fulfillment_type'], $product['selprod_id']);
             /* $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {

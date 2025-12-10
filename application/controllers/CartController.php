@@ -45,37 +45,7 @@ class CartController extends MyAppController
             Shipping::FULFILMENT_INSTANT_DELIVERY => [],
         ];
         foreach ($productsArr as $product) {
-            $deliveryType = SellerProduct::getDeliveryType($product);
-            switch ($product['fulfillment_type']) {
-                case Shipping::FULFILMENT_SHIP:
-                    if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                    } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                    } else {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                    }
-                    break;
-                case Shipping::FULFILMENT_PICKUP:
-                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                    break;
-                case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                    break;
-                default: /* Ship + pickup */
-                    if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                    } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                    } else {
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                    }
-                    break;
-            }
+            Shipping::setShipmentType($product, $fulfillmentProdArr, $product['fulfillment_type']);
         }
 
         $shipProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]);
@@ -160,38 +130,7 @@ class CartController extends MyAppController
                     }
                 }
 
-                $deliveryType = SellerProduct::getDeliveryType($product);
-                switch ($product['fulfillment_type']) {
-                    case Shipping::FULFILMENT_SHIP:
-                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                        } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        } else {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                        }
-                        break;
-                    case Shipping::FULFILMENT_PICKUP:
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        break;
-                    case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                        $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                        break;
-                    default: /* Ship + pickup */
-                        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        } else {
-                            $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                            $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
-                        }
-                        break;
-                }
+                Shipping::setShipmentType($product, $fulfillmentProdArr, $product['fulfillment_type']);
 
                 if (true === MOBILE_APP_API_CALL) {
                     if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
