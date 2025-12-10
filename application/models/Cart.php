@@ -2287,6 +2287,29 @@ class Cart extends FatModel
 
             $slots = $cartInfo['shopping_cart']['availability_slots'][$selprod_id] ?? [];
             $oldSlots = $cartObj->getServiceSlots($selprod_id);
+            foreach ($oldSlots as $key => $old) {
+                $slot = explode('|', $old);
+                $slotdate = DateTime::createFromFormat('Y-m-d', $slot[1]);
+                $today    = new DateTime('today');
+                $slotDateStr = $slotdate->format('Y-m-d');
+                $todayStr    = $today->format('Y-m-d');
+                if ($slotDateStr < $todayStr) {
+                    unset($oldSlots[$key]);
+                    continue;
+                }
+                if ($todayStr === $todayStr) {
+                    $slotData = TimeSlot::getAttributesById($slot[0]);
+                    if (!$slotData) {
+                        unset($oldSlots[$key]);
+                        continue;
+                    }
+                    if (date("H:i:s", strtotime('+1 hour')) <= $slotData['tslot_to_time']) {
+                        unset($oldSlots[$key]);
+                        continue;
+                    }
+                    continue;
+                }
+            }
             $slots = array_unique(array_merge($slots, $oldSlots));
 
             $cartObj->add($selprod_id, $quantity, $prodgroup_id, false, $slots);
