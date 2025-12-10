@@ -51,6 +51,7 @@ $frm->developerTags['fld_default_col'] = 5;
     <?php require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 </div>
 <script>
+    <?php $langCode = strtolower(CommonHelper::getLangCode()); ?>
     var flatpickrInstance;
     var unavilableDates = {};
     $(document).ready(function() {
@@ -61,6 +62,7 @@ $frm->developerTags['fld_default_col'] = 5;
             mode: "multiple",
             dateFormat: "Y-m-d",
             minDate: "today",
+            locale: "<?php echo $langCode ?>",
             inline: true,
             defaultDate: unavilableDates[selectedType],
             onChange: function(selectedDates, dateStr, instance) {
