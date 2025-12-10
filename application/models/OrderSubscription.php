@@ -276,11 +276,34 @@ class OrderSubscription extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addCondition('order_user_id', '=', $userId);
-        /* $srch->addCondition('ossubs_status_id', '=', OrderSubscription::ACTIVE_SUBSCRIPTION); */
+        $srch->addCondition('ossubs_type', '!=', SellerPackages::ADDON_TYPE);
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
+        $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());
+        $srch->addMultipleFields(['order_date_added', 'ossubs_from_date', 'ossubs_till_date']);
+        $res = FatApp::getDb()->fetch($srch->getResultSet());
+        if (empty($res)) {
+            return [];
+        }
+
+        $srch = new SearchBase(OrderSubscription::DB_TBL);
+        $srch->joinTable(Orders::DB_TBL, 'INNER JOIN', 'order_id = ossubs_order_id and order_type = ' . Orders::ORDER_SUBSCRIPTION);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('order_user_id', '=', $userId);
+        $srch->addDirectCondition("CASE WHEN ossubs_type = '" . SellerPackages::ADDON_TYPE . "' THEN ossubs_from_date >= '" . $res['ossubs_from_date'] . "' and ossubs_status_id != " . FatApp::getConfig('CONF_SUBSCRIPTION_INACTIVE_ORDER_STATUS', FatUtility::VAR_INT, 10) . " ELSE ossubs_till_date >= '" . date("Y-m-d") . "' and ossubs_status_id in (" . implode(',', Orders::getActiveSubscriptionStatusArr()) . ")  END");
+
+        $srch->addMultipleFields(["max(CASE WHEN ossubs_till_date >= '" . date("Y-m-d") . "' and ossubs_status_id in (" . implode(',', Orders::getActiveSubscriptionStatusArr()) . ") THEN ossubs_listing_priority ELSE 0 END) as ossubs_listing_priority", 'sum(ossubs_rfq_offers_allowed) as ossubs_rfq_offers_allowed', 'order_date_added']);
+        $srch->addCondition(Orders::DB_TBL_PREFIX . 'payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);
+
+        /* $srch = new SearchBase(OrderSubscription::DB_TBL);
+        $srch->joinTable(Orders::DB_TBL, 'INNER JOIN', 'order_id = ossubs_order_id and order_type = ' . Orders::ORDER_SUBSCRIPTION);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('order_user_id', '=', $userId);       
         $srch->addCondition('ossubs_till_date', '>=', date("Y-m-d 00:00:00"));
         $srch->addMultipleFields(['max(ossubs_listing_priority) as ossubs_listing_priority', 'sum(ossubs_rfq_offers_allowed) as ossubs_rfq_offers_allowed','order_date_added']);
         $srch->addCondition(Orders::DB_TBL_PREFIX . 'payment_status', '=', 'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);       
-        $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr()); 
+        $srch->addCondition('ossubs_status_id', 'IN ', Orders::getActiveSubscriptionStatusArr());  */
         return (array) FatApp::getDb()->fetch($srch->getResultSet());
     }
 }
