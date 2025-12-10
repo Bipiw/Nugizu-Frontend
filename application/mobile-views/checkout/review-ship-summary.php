@@ -26,9 +26,10 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                     $data['rates']['totalShippingCost'] = 0;
                     $data['rates']['data'] = $preferredSlots = [];
                     foreach ($productData as $product) {
+                        $uploadedTime = AttachedFile::setTimeParam();
                         $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', [$product['selprod_id']]);
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
-                        $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                        $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
@@ -81,9 +82,10 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $data['rates']['totalShippingCost'] = 0;
                         $data['rates']['data'] = $preferredSlots = [];
                         foreach ($productData as $product) {
+                            $uploadedTime = AttachedFile::setTimeParam();
                             $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', [$product['selprod_id']]);
                             $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
-                            $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                            $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                             $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
@@ -120,14 +122,14 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         if (!isset($productItems[$shippedBy]['title'])) {
                             $productItems[$shippedBy]['title'] = $product['shop_name'];
                         }
-
+                        $uploadedTime = AttachedFile::setTimeParam();
                         $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
-                        $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                        $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
-                         if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                             $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
                         }
                         $data['products'] = [$product];
@@ -150,10 +152,10 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         if (!isset($productItems[$shippedBy]['title'])) {
                             $productItems[$shippedBy]['title'] = $product['shop_name'];
                         }
-
+                        $uploadedTime = AttachedFile::setTimeParam();
                         $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                         $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
-                        $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                        $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);

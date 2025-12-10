@@ -33,7 +33,9 @@ if (!empty($product['service_slots'])) {
             <div>
                 <h5 class="title"><?php echo Labels::getLabel('LBL_BOOKED_SLOTS:'); ?></h5>
                 <h6 class="desc">
-                    <?php echo Labels::getLabel('LBL_BOOKED_SLOTS_DESCRIPITION:'); ?>
+                    <?php if ($controller === "checkout" || $controller === "cart") {
+                        echo Labels::getLabel('LBL_BOOKED_SLOTS_DESCRIPITION:');
+                    } ?>
                 </h6>
             </div>
             <?php if ($controller === "checkout" || $controller === "cart") { ?>

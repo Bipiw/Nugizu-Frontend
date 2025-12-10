@@ -287,6 +287,7 @@ class ShopsController extends MyAppController
         }
 
         if (true === MOBILE_APP_API_CALL && true === $includeShopData) {
+            $uploadedTime = AttachedFile::setTimeParam();
             $shopInfo = $this->shopPoliciesData($this->getShopInfo($shop_id));
             $data['shop'] = array_merge($data['shop'], $shopInfo);
             $data['shop']['rating'] = 0;
@@ -294,7 +295,7 @@ class ShopsController extends MyAppController
                 $data['shop']['rating'] = SelProdRating::getSellerRating($data['shop']['shop_user_id'], true);
             }
             $data['shop']['shop_logo'] = UrlHelper::generateFullUrl('image', 'shopLogo', array($data['shop']['shop_id'], $this->siteLangId));
-            $data['shop']['shop_banner'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'shopBanner', array($data['shop']['shop_id'], $this->siteLangId, ImageDimension::VIEW_MOBILE, 0, applicationConstants::SCREEN_MOBILE)), CONF_IMG_CACHE_TIME, '.jpg');
+            $data['shop']['shop_banner'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'shopBanner', array($data['shop']['shop_id'], $this->siteLangId, ImageDimension::VIEW_MOBILE, 0, applicationConstants::SCREEN_MOBILE)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         }
 
         /* Shop and SelProd Badge */

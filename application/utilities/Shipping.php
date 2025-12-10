@@ -1189,9 +1189,9 @@ class Shipping
     public static function getSelProdFulFillmentType(int $langId, int $productId = 0, int $shipBySeller = 0, $sellerId = 0, $fulfillmentType = -1, $selProdId = 0): int
     {
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-            $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
+            $defaultFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
 
-            if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $defaultFulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
             }
 
@@ -1276,5 +1276,48 @@ class Shipping
             $fulfillmentType = -1;
         }
         return $fulfillmentType;
+    }
+
+    public static function setShipmentType(array $product, array &$fulfillmentProdArr, int $fulFillmentType = -1)
+    {
+        $fulFillmentType = $product['fulfillment_type'] ?? $fulFillmentType;
+        $deliveryType = SellerProduct::getDeliveryType($product);
+        switch ($fulFillmentType) {
+            case Shipping::FULFILMENT_SHIP:
+                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                } else {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                }
+                break;
+            case Shipping::FULFILMENT_PICKUP:
+                $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                break;
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                break;
+            default: /* Ship + pickup */
+                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
+                    if ($product['selprod_fulfillment_type'] == Shipping::FULFILMENT_SHIP) {
+                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                    } else if ($product['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP) {
+                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                    } else {
+                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                    }
+                } else {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                }
+                break;
+        }
     }
 }

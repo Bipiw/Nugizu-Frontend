@@ -890,7 +890,7 @@ class ProductsController extends MyAppController
                     $codEnabled = true;
                 }
             }
-
+            
             $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product['product_id'], $isProductShippedBySeller, $product['product_seller_id'], $product['selprod_fulfillment_type'], $product['selprod_id']);
             /* $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
@@ -2896,7 +2896,7 @@ class ProductsController extends MyAppController
         $product['selprod_id'] = $selprodId;
         $this->set('product', $product);
         $this->set('controller', FatApp::getPostedData('controller', FatUtility::VAR_STRING, ''));
-        $this->set('shopIdForDelSlots', 0 < $shipByAdminOnly ? 0 : (0 < $shopdetails['shop_ship_by_me'] ? $shopdetails['shop_id'] : 0));
+        $this->set('shopIdForDelSlots',Product::getShopIdForSlots($shopdetails['shop_id'],$shopdetails['shop_ship_by_me']));
         $this->_template->render(false, false, '_partial/service-product-slots-modal.php');
     }
 

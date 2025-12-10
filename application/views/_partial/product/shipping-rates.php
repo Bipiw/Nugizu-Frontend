@@ -41,32 +41,22 @@
         </li>
     <?php } ?>
 
-    <?php if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type']) { ?>
-        <?php
-        /* $product['shop_ship_by_me'] = Product::isProductShippedBySeller($product['product_id'], $product['product_seller_id'], $product['selprod_user_id'], $fulfillmentType); */
-        $deliveryType = SellerProduct::getDeliveryType($product);
-        switch ($fulfillmentType) {
-            case Shipping::FULFILMENT_SHIP:
-                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
-                    $lbl = Labels::getLabel('LBL_INSTANT_ONLY', $siteLangId);
-                } else {
-                    $lbl = Labels::getLabel('LBL_SHIPPED_ONLY', $siteLangId);
-                }
-                break;
-            case Shipping::FULFILMENT_PICKUP:
-                $lbl = Labels::getLabel('LBL_PICKUP_ONLY', $siteLangId);
-                break;
-            case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                $lbl = Labels::getLabel('LBL_SHIPPED_ONLY', $siteLangId);
-                break;
-            case Shipping::FULFILMENT_SHIP_AND_PICKUP:
-                $lbl = Labels::getLabel('LBL_SHIP_AND_PICKUP_ONLY', $siteLangId);
-                break;
-            default:
-
-                break;
+    <?php if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type']) {
+        $fulfillmentProdArr = [
+            Shipping::FULFILMENT_SHIP => [],
+            Shipping::FULFILMENT_PICKUP => [],
+            Shipping::FULFILMENT_INSTANT_DELIVERY => [],
+        ];
+        Shipping::setShipmentType($product, $fulfillmentProdArr, $fulfillmentType);
+        if ((!empty($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]) && !empty($fulfillmentProdArr[Shipping::FULFILMENT_SHIP])) || !empty($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY])) {
+            $lbl = Labels::getLabel('LBL_SHIP_AND_PICKUP_ONLY', $siteLangId);
+        } else if (!empty($fulfillmentProdArr[Shipping::FULFILMENT_SHIP])) {
+            $lbl = Labels::getLabel('LBL_SHIPPED_ONLY', $siteLangId);
+        } else if (!empty($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP])) {
+            $lbl = Labels::getLabel('LBL_PICKUP_ONLY', $siteLangId);
         }
-        ?>
+
+    ?>
         <li title="<?php echo $lbl; ?>">
             <?php $icon = $fulfillmentType == Shipping::FULFILMENT_PICKUP ? 'item_pickup' : 'freeshipping'; ?>
             <?php echo $lbl; ?>
