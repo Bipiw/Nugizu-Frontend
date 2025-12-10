@@ -30,6 +30,8 @@
       display: block;
 
       &-inner {
+        @include bg-white;
+        border-top: solid 1px $bg-gray-lightest;
         position: absolute;
         top: 100%;
         #{$start-direction}: 0;
@@ -42,8 +44,6 @@
         visibility: hidden;
         padding: 0;
 
-        @include bg-white;
-        border-top: solid 1px #f6f6f6;
         z-index: 998;
         transition: all 0.3s ease-in-out 0s;
         box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
@@ -387,7 +387,6 @@
         width: 100%;
 
         &-inner {
-
           @include bg-white;
           border-top: none;
           box-shadow: none;

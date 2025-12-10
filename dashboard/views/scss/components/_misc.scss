@@ -966,15 +966,21 @@ mark,
   font-weight: 600;
   align-items: center;
 
+  &-img {
+    @include placeholder;
+    border: $border;
+    width: 30px;
+    height: 30px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+
+  }
+
   &-td {
     background-color: $bg-gray !important;
     padding-block: 0.5rem !important;
     line-height: 1;
   }
 
-  img {
-    width: 30px;
-    border-radius: 50%;
-    border: $border;
-  }
+
 }
