@@ -26,6 +26,12 @@
     grid-template-columns: minmax(auto, 24%) 1fr;
   }
 
+  &-start {
+    .sticky-md-top {
+      top: 180px;
+    }
+  }
+
   &-end {
     position: relative;
   }
