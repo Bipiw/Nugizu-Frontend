@@ -30,6 +30,8 @@
                     border-radius: 15px;
 
                     &:before {
+                        border-radius: 15px;
+                        background-color: $input-bg;
                         position: absolute;
                         display: block;
                         top: 0;
@@ -38,8 +40,7 @@
                         content: " ";
                         transition: all 100ms ease-in;
                         width: 54px;
-                        border-radius: 15px;
-                        background-color: var(--bg-gray);
+
                     }
 
                     &:after {
@@ -80,7 +81,8 @@
                     }
 
                     &:before {
-                        background-color: var(--bg-gray);
+
+                        background-color: $input-bg;
                     }
                 }
             }

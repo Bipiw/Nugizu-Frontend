@@ -1,4 +1,14 @@
 .modal {
+  &-backdrop {
+    position: fixed;
+    top: 0;
+    #{$start-direction}: 0;
+    z-index: 1040;
+    width: 100vw;
+    height: 100vh;
+    @include backdrop;
+  }
+
   &-content {
     @include bg-white;
     border-radius: $common-radius;
@@ -113,8 +123,7 @@ button.close {
 }
 
 .btn-close {
-  //background-color: var(--bg-gray-light);
-  background-color: #999;
+  background-color: oklab(0.92 0 -0.03 / 0.57);
   background-size: 40%;
   border-radius: 50%;
 

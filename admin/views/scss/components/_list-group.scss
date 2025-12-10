@@ -129,14 +129,14 @@
     .radio,
     .checkbox {
         padding: 10px 1rem;
-        background-color: $bg-gray;
+        background-color: $input-bg;
         height: $input-height;
         border-radius: $input-border-radius;
         display: flex;
         align-items: center;
 
         &:hover {
-            background-color: var(--bg-gray-dark);
+            background-color: $input-bg;
         }
     }
 }

@@ -13,9 +13,10 @@
 
  		// Text Colors
  		--txt-black: rgba(0, 0, 0, 1);
- 		--txt-body: rgba(0, 0, 0, 0.97);
- 		--txt-gray: rgba(0, 0, 0, 0.77);
- 		--txt-gray-light: rgba(0, 0, 0, 0.60);
+ 		--txt-body: rgba(0, 0, 0, 0.9);
+ 		--txt-gray: rgba(0, 0, 0, 0.8);
+ 		--txt-gray-light: rgba(0, 0, 0, 0.7);
+ 		--txt-gray-lightest: rgba(0, 0, 0, 0.6);
  		--text-muted: #888888;
  		--text-secondary: #696969;
  		--txt-white: #fff;
@@ -137,9 +138,10 @@
 
  		// Text Colors
  		--txt-black: rgba(255, 255, 255, 1);
- 		--txt-body: rgba(255, 255, 255, 0.97);
- 		--txt-gray: rgba(255, 255, 255, 0.77);
- 		--txt-gray-light: rgba(255, 255, 255, 0.6);
+ 		--txt-body: rgba(255, 255, 255, 0.9);
+ 		--txt-gray: rgba(255, 255, 255, 0.8);
+ 		--txt-gray-light: rgba(255, 255, 255, 0.7);
+ 		--txt-gray-lightest: rgba(255, 255, 255, 0.6);
  		--text-muted: #aaaaaa;
  		--text-secondary: #b8b8b8;
  		--txt-white: #000;
@@ -883,4 +885,11 @@
  	border-radius: $radius;
  	border-color: $bg-form;
 
+ }
+
+ @mixin backdrop {
+ 	opacity: 1 !important;
+ 	//background-color: var(--bg-blur-black);
+ 	background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+ 	backdrop-filter: blur(32px);
  }
