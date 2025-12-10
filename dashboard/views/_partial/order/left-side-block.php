@@ -206,9 +206,12 @@ $displayShopName = $displayShopName ?? true;
                         <tr>
                             <td class="text-start sold_by-td" colspan="<?php echo $isShipped ? 2 : 4; ?>">
                                 <div class="sold_by">
-                                    <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($childOrder['op_shop_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONTEND); ?>"
-                                        alt="<?php echo $childOrder['op_shop_name']; ?>"
-                                        <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>>
+                                    <div class="sold_by-img"> <img
+                                            src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($childOrder['op_shop_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONTEND); ?>"
+                                            alt="<?php echo $childOrder['op_shop_name']; ?>"
+                                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>>
+                                    </div>
+
                                     <?php echo $childOrder['op_shop_name']; ?>
                                 </div>
                             </td>
