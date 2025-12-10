@@ -1828,7 +1828,7 @@ class Cart extends FatModel
         if ($couponInfo) {
             $discountTotal = 0;
             $cartProducts = $this->getBasketProducts($this->cart_lang_id);
-            
+
             $prodObj = new Product();
 
             /* binded product_ids are not in array, are in string, so converting the same to array[ */
@@ -2285,7 +2285,11 @@ class Cart extends FatModel
                 $prodgroup_id = FatUtility::int($str);
             }
 
-            $cartObj->add($selprod_id, $quantity, $prodgroup_id);
+            $slots = $cartInfo['shopping_cart']['availability_slots'][$selprod_id] ?? [];
+            $oldSlots = $cartObj->getServiceSlots($selprod_id);
+            $slots = array_unique(array_merge($slots, $oldSlots));
+
+            $cartObj->add($selprod_id, $quantity, $prodgroup_id, false, $slots);
 
             $db->deleteRecords('tbl_user_cart', array('smt' => '`usercart_user_id`=? and usercart_type=?', 'vals' => array($tempUserId, CART::TYPE_PRODUCT)));
         }
