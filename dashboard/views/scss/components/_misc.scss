@@ -792,6 +792,50 @@ mark,
   }
 }
 
+//product-type
+.product-type {
+  @include bg-gradient;
+  z-index: 1;
+  position: absolute;
+  #{$start-direction}: 0.5rem;
+  bottom: 0.5rem;
+  border-radius: 15px;
+  border: none;
+  aspect-ratio: 1/1;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 5px;
+  line-height: 1.5;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  @include transition;
+
+  .svg {
+    flex-shrink: 0;
+  }
+
+  &-txt {
+    position: absolute;
+    opacity: 0;
+  }
+
+  &:hover {
+
+    padding: 5px 8px;
+    width: auto;
+
+    .product-type-txt {
+
+      position: static;
+      opacity: 1;
+    }
+  }
+}
+
 .badges-wrap {
   z-index: 1;
   position: absolute;
@@ -809,6 +853,8 @@ mark,
     font-weight: 600;
   }
 }
+
+
 
 .badge-wrap {
   .badges-wrap {

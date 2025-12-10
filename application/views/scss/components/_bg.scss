@@ -49,6 +49,11 @@
   color: $txt-black;
 }
 
+.bg-full {
+  background-color: #000;
+  background-image: radial-gradient(circle at 66% 34%, #4ec6b14d 0, #4ec6b14d 4%, #4ec6b140 12%, #4ec6b129 28%, #4ec6b100 55%), radial-gradient(circle at 30% 36%, #2b98cd80 0, #2b98cd78 9%, #2b98cd69 16%, #2b98cd24, #2b98cd00 60%);
+}
+
 .bg-dots {
   --black: #0b1012;
   --accent-transparent: #8ac0ff44;

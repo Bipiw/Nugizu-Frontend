@@ -116,25 +116,7 @@
     }
 }
 
-.product-type {
-    gap: 2px;
-
-    .radio {
-        padding: 10px 1rem;
-        background-color: $bg-gray;
-        height: $input-height;
-        border-radius: $input-border-radius;
-        display: flex;
-        align-items: center;
-
-        &:hover {
-            background-color: var(--bg-gray-dark);
-        }
-    }
-}
-
 //media
-
 .uploaded-stocks {
     display: grid;
     grid-gap: 1rem;
