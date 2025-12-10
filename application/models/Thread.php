@@ -34,7 +34,7 @@ class Thread extends MyAppModel
         return array(
             static::THREAD_TYPE_PRODUCT => Labels::getLabel('LBL_Message_Product', $langId),
             static::THREAD_TYPE_SHOP => Labels::getLabel('LBL_Order_Message_Shop', $langId),
-            static::THREAD_TYPE_ORDER_PRODUCT => Labels::getLabel('LBL_Message_Order', $langId),
+         //   static::THREAD_TYPE_ORDER_PRODUCT => Labels::getLabel('LBL_Message_Order', $langId),
         );
     }
 

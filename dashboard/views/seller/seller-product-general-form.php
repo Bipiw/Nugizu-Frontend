@@ -799,7 +799,9 @@ if (null !== $fld) {
     let flatpickrInstance;
     let unavilableDates = {};
 
-    <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE) { ?>
+    <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE) {
+        $langCode = strtolower(CommonHelper::getLangCode())
+        ?>
         $(document).ready(function() {
             const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
             unavilableDates[selectedType] =
@@ -808,6 +810,7 @@ if (null !== $fld) {
                 mode: "multiple",
                 dateFormat: "Y-m-d ",
                 minDate: "today",
+                locale: "<?php echo $langCode ?>",
                 inline: true,
                 defaultDate: unavilableDates[selectedType],
                 onChange: function(selectedDates, dateStr, instance) {

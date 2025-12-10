@@ -513,3 +513,4 @@
     - Bug-095914 - No info, msg is there while enabling and disabling the "Ship by shop only"
     - Bug-098101 - On the frontend, inventories are displayed beyond the allowed package limit.
     - Bug-Bug-098147 - A blank page appears with a validation message when a seller tries to renew a plan that has been downgraded by the admin. 
+    - Bug-097728 - Slots got removed from the cart page when a guest user logs in

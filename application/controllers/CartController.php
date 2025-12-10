@@ -114,7 +114,7 @@ class CartController extends MyAppController
                     $uploadedTime = AttachedFile::setTimeParam();
                     $arr['discount'] = ($arr['selprod_price'] > $arr['theprice']) ? CommonHelper::showProductDiscountedText($arr, $this->siteLangId) : '';
                     $arr['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($arr['selprod_id']));
-                    $arr['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($arr['product_id'], ImageDimension::VIEW_THUMB, $arr['selprod_id'], 0, $this->siteLangId)). $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    $arr['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($arr['product_id'], ImageDimension::VIEW_THUMB, $arr['selprod_id'], 0, $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     $arr['theprice'] = CommonHelper::displayMoneyFormat($arr['theprice']);
                     $arr['selprod_price'] = CommonHelper::displayMoneyFormat($arr['selprod_price']);
                     $availableProductsArr['saveForLater'][] = $arr;
@@ -822,10 +822,14 @@ class CartController extends MyAppController
     }
 
     //onlyfor mobile if user is not logged in.
+
+
     public function setServiceSlot()
     {
-        $code = FatApp::getPostedData('code', FatUtility::VAR_INT, 0);
-
+        $code = FatApp::getPostedData('code', FatUtility::VAR_INT, '');
+        $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
+        $date = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+        $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
         if (MOBILE_APP_API_CALL) {
             $slotIds = json_decode(FatApp::getPostedData('slotId', Null, []));
             if (1 > $code || 0 == count($slotIds)) {
@@ -838,6 +842,18 @@ class CartController extends MyAppController
             $cart->updateUserCart();
             $this->_template->render();
         }
+        if (1 > $code || empty($slotId) || empty($date)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $slotIds = $slotId . "|" . $date;
+        if (!$cart->setServiceSlot($code, $slotIds)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $this->_template->render(false, false, 'json-success.php');
     }
 
     public function removeGroup()
