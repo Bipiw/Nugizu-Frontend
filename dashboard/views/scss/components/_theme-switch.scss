@@ -1,166 +1,77 @@
-///
-.theme-switch {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: fixed;
-  z-index: $zindex-fixed;
-  bottom: 6.5rem;
-  #{$start-direction}: 1rem;
+:root {
+  --switch-bg: #f4f4f4;
+  --switch-bg-hover: #e2e2e2;
+  --switch-icon-color: #333;
 }
-
-.theme-switch .checkbox {
-  opacity: 0;
-  position: absolute;
-}
-
-.theme-switch .label {
-  background-color: var(--bg-blur-white);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px;
-  border-radius: 50px;
-  position: relative;
-  height: 40px;
-  width: 80px;
-  cursor: pointer;
-  box-shadow: var(--switch-shadow);
-  transition: var(--transition);
-}
-
-.theme-switch .label:hover .moon,
-.theme-switch .label:hover .sun {
-  transform: rotate(360deg);
-}
-
-.theme-switch .ball {
-  transition: var(--transition);
-  background-color: var(--bg-black);
-  position: absolute;
-  border-radius: 50%;
-  top: 5px;
-  left: 5px;
-  height: 30px;
-  width: 30px;
-}
-
-.theme-switch .moon {
-  color: #f1c40f;
-  transform-origin: center center;
-  transition: all 0.5s cubic-bezier(0.76, 0, 0.24, 1);
-  transform: rotate(0);
-}
-
-.theme-switch .sun {
-  color: #ff6b00;
-  transform-origin: center center;
-  transition: all 0.5s cubic-bezier(0.76, 0, 0.24, 1);
-  transform: rotate(0);
-}
-
-.theme-switch .ball {
-  transform: translatex(0);
-}
-
 
 [data-theme="dark"] {
-  .theme-switch .ball {
-    transform: translatex(40px);
-  }
+  --switch-bg-dark: #444;
+  --switch-icon-dark: #fff;
 }
 
-@media (prefers-color-scheme: dark) {
-  .theme-switch .ball {
-    transform: translatex(40px);
-  }
-
-  [data-theme="light"] .theme-switch .ball {
-    transform: translatex(0);
-  }
-}
-
-/* switch settings 👇 */
-
-.ui-switch {
-  /* switch */
-  --switch-bg: rgb(135, 150, 165);
-  --switch-width: 48px;
-  --switch-height: 20px;
-  /* circle */
-  --circle-diameter: 32px;
-  --circle-bg: rgb(0, 56, 146);
-  --circle-inset: calc((var(--circle-diameter) - var(--switch-height)) / 2);
-}
-
-.ui-switch input {
-  display: none;
-}
-
-.slider {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  width: var(--switch-width);
-  height: var(--switch-height);
-  background: var(--switch-bg);
-  border-radius: 999px;
+.theme-switch {
+  padding: 0 !important;
   position: relative;
-  cursor: pointer;
-}
-
-.slider .circle {
-  top: calc(var(--circle-inset) * -1);
-  left: 0;
-  width: var(--circle-diameter);
-  height: var(--circle-diameter);
-  position: absolute;
-  background: var(--circle-bg);
-  border-radius: inherit;
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTkuMzA1IDEuNjY3VjMuNzVoMS4zODlWMS42NjdoLTEuMzl6bS00LjcwNyAxLjk1bC0uOTgyLjk4Mkw1LjA5IDYuMDcybC45ODItLjk4Mi0xLjQ3My0xLjQ3M3ptMTAuODAyIDBMMTMuOTI3IDUuMDlsLjk4Mi45ODIgMS40NzMtMS40NzMtLjk4Mi0uOTgyek0xMCA1LjEzOWE0Ljg3MiA0Ljg3MiAwIDAwLTQuODYyIDQuODZBNC44NzIgNC44NzIgMCAwMDEwIDE0Ljg2MiA0Ljg3MiA0Ljg3MiAwIDAwMTQuODYgMTAgNC44NzIgNC44NzIgMCAwMDEwIDUuMTM5em0wIDEuMzg5QTMuNDYyIDMuNDYyIDAgMDExMy40NzEgMTBhMy40NjIgMy40NjIgMCAwMS0zLjQ3MyAzLjQ3MkEzLjQ2MiAzLjQ2MiAwIDAxNi41MjcgMTAgMy40NjIgMy40NjIgMCAwMTEwIDYuNTI4ek0xLjY2NSA5LjMwNXYxLjM5aDIuMDgzdi0xLjM5SDEuNjY2em0xNC41ODMgMHYxLjM5aDIuMDg0di0xLjM5aC0yLjA4NHpNNS4wOSAxMy45MjhMMy42MTYgMTUuNGwuOTgyLjk4MiAxLjQ3My0xLjQ3My0uOTgyLS45ODJ6bTkuODIgMGwtLjk4Mi45ODIgMS40NzMgMS40NzMuOTgyLS45ODItMS40NzMtMS40NzN6TTkuMzA1IDE2LjI1djIuMDgzaDEuMzg5VjE2LjI1aC0xLjM5eiIgLz4KPC9zdmc+");
-  background-repeat: no-repeat;
-  background-position: center center;
-  -webkit-transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, -webkit-transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  -o-transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, -webkit-transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
+  display: inline-flex;
   align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
-  box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
-  ;
-}
+  cursor: pointer;
 
-.slider .circle::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.75);
-  border-radius: inherit;
-  -webkit-transition: all 500ms;
-  -o-transition: all 500ms;
-  transition: all 500ms;
-  opacity: 0;
-}
+  // Hide the checkbox visually but keep it accessible
+  .checkbox {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
 
-/* actions */
+  .label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    //box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
 
-.ui-switch input:checked+.slider .circle {
-  left: calc(100% - var(--circle-diameter));
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTQuMiAyLjVsLS43IDEuOC0xLjguNyAxLjguNy43IDEuOC42LTEuOEw2LjcgNWwtMS45LS43LS42LTEuOHptMTUgOC4zYTYuNyA2LjcgMCAxMS02LjYtNi42IDUuOCA1LjggMCAwMDYuNiA2LjZ6IiAvPgo8L3N2Zz4=");
-}
+    &:hover {
+      // background-color: var(--switch-bg-hover, #e0e0e0);
+    }
 
-.ui-switch input:active+.slider .circle::before {
-  -webkit-transition: 0s;
-  -o-transition: 0s;
-  transition: 0s;
-  opacity: 1;
-  width: 0;
-  height: 0;
+    svg {
+      position: absolute;
+      //width: 1rem;
+      //height: 1rem;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      stroke: currentColor;
+
+      &.sun {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+
+      &.moon {
+        opacity: 0;
+        transform: scale(0.6) rotate(-90deg);
+      }
+    }
+  }
+
+  // When the checkbox is checked (dark mode)
+  .checkbox:checked+.label {
+
+
+    svg.sun {
+      opacity: 0;
+      transform: scale(0.6) rotate(90deg);
+    }
+
+    svg.moon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
 }

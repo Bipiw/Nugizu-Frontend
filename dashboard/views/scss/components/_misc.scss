@@ -493,12 +493,12 @@ mark,
 
 .contenteditable,
 .click-to-edit {
+  border: solid 1px transparent;
+  border-radius: 3px;
+  background-color: $bg-gray-lightest;
   display: inline-block;
   white-space: nowrap;
   padding: 4px;
-  border: solid 1px transparent;
-  border-radius: 3px;
-  background-color: $bg-gray;
   cursor: text;
 
   &:hover,

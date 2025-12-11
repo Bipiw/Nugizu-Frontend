@@ -201,10 +201,9 @@
         }
 
         .message {
-            box-sizing: border-box;
+            background: $bg-gray-light;
             padding: 0.5rem 1rem;
             font-size: 0.875rem;
-            background: $bg-gray;
             border-radius: 1.125rem 1.125rem 1.125rem 0;
             min-height: 2.25rem;
             width: fit-content;
