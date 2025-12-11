@@ -854,6 +854,15 @@ trait SellerProducts
         $minSellingPrice = $prodInfo['product_min_selling_price'] ?? 0;
         $productCount = SellerProduct::getActiveCount($this->userParentId);
 
+        $data_to_be_save['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
+        $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
+        $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
+        if ($prodInfo['product_type'] == Product::PRODUCT_TYPE_SERVICE && $data_to_be_save['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+            Message::addErrorMessage(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId));
+            FatUtility::dieWithError(Message::getHtml());
+        }
+
+
         $keywordSlug = '';
         if (empty($post['selprod_title' . $this->siteLangId])) {
             $productLangRow = Product::getProductDataById($this->siteLangId, $productId, array('product_identifier', 'product_name'));
