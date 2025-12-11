@@ -92,7 +92,8 @@
     <div class="header-icons-group">
         <div class="theme-switch c-header-icon">
             <input type="checkbox" class="checkbox" id="checkbox" />
-            <label for="checkbox" class="label">
+            <label for="checkbox" class="label"
+                    data-bs-toggle="tooltip" title="<?php echo Labels::getLabel('LBL_SWITCH_THEME', $siteLangId); ?>">
                 <svg class="moon" width="24" height="24" stroke-width="1.5" viewBox="0 0 24 24" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -127,11 +128,12 @@
         <?php if ($userPrivilege->canViewMessages(0, true)) {
             if ($activeTab == 'B' || $activeTab == 'S') {
                 $getOrgUrl = (CONF_DEVELOPMENT_MODE) ? true : false;
-                ?>
+        ?>
                 <a class="c-header-icon bell"
                     data-org-url="<?php echo UrlHelper::generateUrl('Account', 'Messages', array(), '', null, false, $getOrgUrl); ?>"
                     href="<?php echo UrlHelper::generateUrl('Account', 'Messages'); ?>"
-                    title="<?php echo Labels::getLabel('LBL_Messages', $siteLangId); ?>">
+                    title="<?php echo Labels::getLabel('LBL_Messages', $siteLangId); ?>"
+                    data-bs-toggle="tooltip">
                     <svg class="svg " width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="currentColor">
                         <path fill="none" d="M0 0h24v24H0z"></path>
@@ -143,7 +145,7 @@
                         <span class="h-badge msg-count"></span>
                     <?php } ?>
                 </a>
-            <?php }
+        <?php }
         } ?>
         <?php $this->includeTemplate('_partial/headerUserArea.php', ['layoutType' => applicationConstants::SCREEN_DESKTOP]); ?>
     </div>
@@ -154,7 +156,7 @@
     $aspectRatioArr = AttachedFile::getRatioTypeArray($siteLangId);
     ?>
     <img <?php if ($fileData['afile_aspect_ratio'] > 0) { ?>
-            data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
         src="<?php echo UrlHelper::generateFullUrl('Image', 'invoiceLogo', array($siteLangId), CONF_WEBROOT_FRONTEND); ?>"
         alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
         title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">

@@ -5329,6 +5329,12 @@ class SellerController extends SellerBaseController
                 $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features' . $langId);
             }
         }
+
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+            $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
+            $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
+        }
         $frm->addHiddenField('', 'selprod_product_id', $product_id);
         $frm->addHiddenField('', 'selprod_urlrewrite_id');
         $frm->addHiddenField('', 'selprod_id', $selprod_id);

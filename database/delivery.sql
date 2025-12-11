@@ -571,3 +571,8 @@ ALTER TABLE `tbl_calculative_data` ADD INDEX(`cd_type`);
 ALTER TABLE `tbl_catalog_request_messages` ADD INDEX(`scatrequestmsg_scatrequest_id`);
 ALTER TABLE `tbl_collections` ADD INDEX(`collection_display_order`);
 ALTER TABLE `tbl_configurations` ADD INDEX(`conf_common`);
+
+ALTER TABLE
+    `tbl_seller_products` ADD `selprod_has_location` TINYINT NOT NULL AFTER `selprod_sold_count`,
+    ADD `selprod_lng` VARCHAR(255) NULL AFTER `selprod_has_location`,
+    ADD `selprod_lat` VARCHAR(255) NULL AFTER `selprod_lng`;

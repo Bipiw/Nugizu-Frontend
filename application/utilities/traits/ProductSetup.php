@@ -324,6 +324,14 @@ trait ProductSetup
             $post['selprod_price'] = $postedData['product_min_selling_price'] ?? 0;
         }
 
+        $post['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
+        $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
+        $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
+        if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+            Message::addErrorMessage(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId));
+            FatUtility::dieWithError(Message::getHtml());
+        }
+
         $selprod_stock =  $post['selprod_stock'];
         $selprod_min_order_qty = $post['selprod_min_order_qty'];
         $selprod_threshold_stock_level = $post['selprod_threshold_stock_level'] = FatApp::getPostedData('selprod_threshold_stock_level', FatUtility::VAR_INT, 0);

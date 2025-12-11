@@ -294,7 +294,7 @@ class SellerProductsController extends ListingBaseController
 
         $frmSellerProduct->fill($sellerProductRow);
 
-        $productRow = Product::getAttributesById($sellerProductRow['selprod_product_id'], ['product_min_selling_price', 'product_seller_id']);
+        $productRow = Product::getAttributesById($sellerProductRow['selprod_product_id'], ['product_min_selling_price', 'product_seller_id', 'product_type']);
 
         $shippedBySeller = 0;
         if (Product::isProductShippedBySeller($sellerProductRow['selprod_product_id'], $productRow['product_seller_id'], $sellerProductRow['selprod_user_id'])) {
@@ -307,6 +307,7 @@ class SellerProductsController extends ListingBaseController
         $this->set('frm', $frmSellerProduct);
         $this->set('recordId', $selProdId);
         $this->set('productMinSellingPrice', $productRow['product_min_selling_price']);
+        $this->set('product_type', $productRow['product_type']);
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }

@@ -70,6 +70,13 @@ if (null !== ($fld)) {
     $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_USE_POLICY_CONFIGURED_AT_SHOP_SETUP", $siteLangId) . '</span>';
 }
 
+
+$fld = $frmSellerProduct->getField('selprod_has_location');
+if (null !== ($fld)) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_ADD_LOCATION_FOR_PRODUCT", $siteLangId) . '</span>';
+}
+
 $selProdHidePricefld = $frmSellerProduct->getField('selprod_hide_price');
 if (null !== $selProdHidePricefld) {
     HtmlHelper::configureSwitchForCheckbox($selProdHidePricefld);
@@ -638,7 +645,40 @@ if (null !== $fld) {
                         </div>
                     </div>
                 </div>
-            <?php } ?>
+                <?php if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+                    <div class="row  mt-4">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="setting-block">
+                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_has_location'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="serviceMapDivJS">
+                        <div class="col">
+                            <div class="map-start">
+                                <div class="address-map map-locator">
+                                    <div class="delivery-map" id="map" style="height: 620px;"></div>
+
+                                    <div class="form-on-map">
+                                        <label class="field_label" for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
+                                        <div class="form-on-map-group">
+                                            <div class="form-on-map-field">
+                                                <input class="form-on-map-input pac-target-input" id="pac-input" type="text"
+                                                    placeholder="<?php echo Labels::getLabel('LBL_SEARCH_SERVICE_LOCATION', $siteLangId); ?>">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            <?php
+                    echo $frmSellerProduct->getFieldHtml('selprod_lng');
+                    echo $frmSellerProduct->getFieldHtml('selprod_lat');
+                }
+            } ?>
             <div class="row">
                 <div class="col-6">
                     <div class="field-set">
@@ -692,6 +732,14 @@ if (null !== $fld) {
         var INVENTORY_TRACK = <?php echo Product::INVENTORY_TRACK; ?>;
         var INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
         var shippedBySeller = <?php echo $shippedBySeller; ?>;
+
+        <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+            var lng = $('#selprod_lng').val() ?? 0;
+            var lat = $('#selprod_lat').val() ?? 0;
+            $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
+                initMap(lat, lng); // Example Chandigarh coordinates
+            });
+        <?php } ?>
         if (productType == PRODUCT_TYPE_DIGITAL || shippedBySeller == 0) {
             $(".selprod_cod_enabled_fld").hide();
         }
@@ -713,6 +761,15 @@ if (null !== $fld) {
                 $('.use-shop-policy').removeClass('hidden');
             }
         });
+
+        $("input[name='selprod_has_location']").change(function() {
+            if ($(this).is(":checked")) {
+                $('#serviceMapDivJS').removeClass('hidden');
+            } else {
+                $('#serviceMapDivJS').addClass('hidden');
+            }
+        });
+        $("input[name='selprod_has_location']").trigger("change");
 
         $(document).on('keyup', ".optionFld-js input", function() {
             var currentObj = $(this);
@@ -801,7 +858,7 @@ if (null !== $fld) {
 
     <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE) {
         $langCode = strtolower(CommonHelper::getLangCode())
-        ?>
+    ?>
         $(document).ready(function() {
             const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
             unavilableDates[selectedType] =
@@ -840,4 +897,5 @@ if (null !== $fld) {
             });
         });
     <?php } ?>
+
 </script>

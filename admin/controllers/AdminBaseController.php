@@ -836,11 +836,19 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $this->siteLangId) . ' </span>';
         }
 
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+            $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
+            $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
+        }
+
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && 1 < count($languageArr)) {
             $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_OTHER_LANGUAGES_DATA', $this->siteLangId), 'auto_update_other_langs_data', 1, array(), false, 0);
         }
+
+
 
         $frm->addHiddenField('', 'selprod_product_id', $product_id);
         $frm->addHiddenField('', 'selprod_id');

@@ -711,7 +711,10 @@ class ProductsController extends MyAppController
                 'shop_phone',
                 'shop_phone_dcode',
                 'selprod_updated_on',
-                'product_show_contact'
+                'product_show_contact',
+                'selprod_lng',
+                'selprod_lat',
+                'selprod_has_location'
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -890,7 +893,7 @@ class ProductsController extends MyAppController
                     $codEnabled = true;
                 }
             }
-            
+
             $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product['product_id'], $isProductShippedBySeller, $product['product_seller_id'], $product['selprod_fulfillment_type'], $product['selprod_id']);
             /* $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
@@ -1013,7 +1016,7 @@ class ProductsController extends MyAppController
             $srch->setDefinedCriteria($this->siteLangId);
             $srch->doNotCalculateRecords();
             $srch->addMultipleFields(
-                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city')
+                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city', 'shop_lng', 'shop_lat')
             );
             $srch->addCondition('shop_id', '=', $product['shop_id']);
             $srch->setPageSize(1);
@@ -2896,7 +2899,7 @@ class ProductsController extends MyAppController
         $product['selprod_id'] = $selprodId;
         $this->set('product', $product);
         $this->set('controller', FatApp::getPostedData('controller', FatUtility::VAR_STRING, ''));
-        $this->set('shopIdForDelSlots',Product::getShopIdForSlots($shopdetails['shop_id'],$shopdetails['shop_ship_by_me']));
+        $this->set('shopIdForDelSlots', Product::getShopIdForSlots($shopdetails['shop_id'], $shopdetails['shop_ship_by_me']));
         $this->_template->render(false, false, '_partial/service-product-slots-modal.php');
     }
 

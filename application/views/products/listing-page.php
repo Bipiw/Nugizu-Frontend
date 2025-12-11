@@ -4,7 +4,7 @@ if (empty($products)) {
     $pSrchFrm = Common::getSiteSearchForm();
     // $pSrchFrm->fill(array('btnSiteSrchSubmit' => Labels::getLabel('LBL_Submit', $siteLangId)));        
     $pSrchFrm->setFormTagAttribute('onsubmit', 'submitSiteSearch(this); return(false);');
-    $this->includeTemplate('_partial/no-product-found.php', array('pSrchFrm' => $pSrchFrm, 'siteLangId' => $siteLangId, 'postedData' => $postedData, 'keyword' => $keyword), true);
+    $this->includeTemplate('_partial/no-product-found.php', array('pSrchFrm' => $pSrchFrm, 'siteLangId' => $siteLangId, 'postedData' => $postedData, 'keyword' => $keyword ?? ''), true);
     return;
 }
 
