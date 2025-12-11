@@ -722,3 +722,17 @@ $avatar-ratio: 1/1;
         transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 }
+
+@mixin bg-selected {
+    @include bg-form;
+    border-radius: $radius;
+    border-color: $bg-form;
+
+}
+
+@mixin backdrop {
+    opacity: 1 !important;
+    //background-color: var(--bg-blur-black);
+    background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+    backdrop-filter: blur(32px);
+}

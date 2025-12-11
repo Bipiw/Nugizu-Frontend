@@ -1389,10 +1389,10 @@ class AttachedFile extends MyAppModel
         $client->registerStreamWrapper();
     }
 
-    public static function setTimeParam($dateTime = '')
+    public static function setTimeParam($dateTime = '', $getoriginal = false)
     {
         if (empty($dateTime)) {
-            if (true === MOBILE_APP_API_CALL) {
+            if (true === MOBILE_APP_API_CALL || $getoriginal) {
                 return '?mimg=1';
             }
             return;
@@ -1401,7 +1401,7 @@ class AttachedFile extends MyAppModel
         $time = strtotime($dateTime);
 
         $suffix = '';
-        if (true === MOBILE_APP_API_CALL) {
+        if (true === MOBILE_APP_API_CALL || $getoriginal) {
             $suffix = '&mimg=1';
         }
 

@@ -3433,15 +3433,7 @@ $header-height: 65px;
   font-weight: 600;
 }
 
-.offcanvas-backdrop {
-  position: fixed;
-  top: 0;
-  #{$start-direction}: 0;
-  z-index: 1040;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.7);
-}
+
 
 //distance-map
 .distance-map {

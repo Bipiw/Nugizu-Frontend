@@ -270,13 +270,15 @@
 
 		.c-header-icon {
 			background-color: transparent;
-			border: none;
+			border: $border-light;
 			display: flex;
 			align-items: center;
 			justify-content: center;
 			margin: 0;
 			padding: 0.6rem;
 			aspect-ratio: 1/1;
+			width: 2.5rem;
+			height: 2.5rem;
 			position: relative;
 			color: $txt-gray;
 			@include btn-hover;
@@ -375,9 +377,9 @@
 			display: none;
 			overflow: hidden;
 			border-radius: 50%;
-			min-width: 42px;
-			width: 42px;
-			height: 42px;
+			flex-shrink: 0;
+			width: 2.5rem;
+			height: 2.5rem;
 			box-shadow: $shadow1;
 			border: solid 1px transparent;
 			padding: 0;
