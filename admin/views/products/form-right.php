@@ -194,7 +194,37 @@ if (null != $fld) {
                             echo '<div class="col-md-6 selprodHidePriceBlockJs" style="display:none;"><div class="form-group mb-0 mt-3"><div class="setting-block">' . $fld->getHtml() . '</div></div></div>';
                         } ?>
                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12);
-                        echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId)); ?>
+                        echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId));
+                        $fld = $frm->getField('selprod_has_location');
+                        if (null !== ($fld)) {
+                            HtmlHelper::configureSwitchForCheckbox($fld);
+                            $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_ADD_LOCATION_FOR_PRODUCT", $siteLangId) . '</span>';
+                        }
+                        if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="setting-block">
+                                        <?php echo $frm->getFieldHtml('selprod_has_location'); ?>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="distance-map" id="serviceMapDivJS">
+                                <div class="distance-map-body">
+                                    <div class="delivery-map" id="map" style="height: 620px; width: 620px;"></div>
+                                    <div class="form-on-map">
+                                        <div class="form-on-map-group">
+                                            <div class="form-on-map-field">
+                                                <input class="form-on-map-input pac-target-input" id="pac-input" type="text" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php
+                            echo $frm->getFieldHtml('selprod_lng');
+                            echo $frm->getFieldHtml('selprod_lat');
+                        } ?>
+
                     </div>
                 </div>
             </div>

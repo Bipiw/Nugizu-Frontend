@@ -147,29 +147,47 @@ if (0 < $recordId) {
         });
 
         $(document).ready(function() {
-            var attachmentWithInventory = $('.attachmentWithInventoryJs:checked').val();
-            <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
-                var attachmentWithInventory = $('.attachmentWithInventoryJs').val();
-            <?php } ?>
-            if ($('.productTypeJs').find(":selected").val() == prodTypeClassified) {
-                $('.taxShipSectionJS,.variantsSectionJs').addClass('hide');
-                if (isWithoutVariants) {
-                    $('.inventorySectionJs').removeClass('hide');
-                }
+        var attachmentWithInventory = $('.attachmentWithInventoryJs:checked').val();
+        <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
+            var attachmentWithInventory = $('.attachmentWithInventoryJs').val();
+        <?php } ?>
+        if ($('.productTypeJs').find(":selected").val() == prodTypeClassified) {
+            $('.taxShipSectionJS,.variantsSectionJs').addClass('hide');
+            if (isWithoutVariants) {
+                $('.inventorySectionJs').removeClass('hide');
+            }
+        } else {
+            if (0 == isWithoutVariants) {
+                $('.inventorySectionJs').addClass('hide');
             } else {
-                if (0 == isWithoutVariants) {
-                    $('.inventorySectionJs').addClass('hide');
-                } else {
-                    $('.inventorySectionJs').removeClass('hide');
-                }
-                $('.taxShipSectionJS,.variantsSectionJs').removeClass('hide');
+                $('.inventorySectionJs').removeClass('hide');
             }
+            $('.taxShipSectionJS,.variantsSectionJs').removeClass('hide');
+        }
 
-            if (prodTypeDigital == $('.productTypeJs').find(":selected").val() && 0 == attachmentWithInventory) {
-                $('.digitalDownloadSectionJS').removeClass('hide');
-            } else if (!$('.digitalDownloadSectionJS').hasClass('hide')) {
-                $('.digitalDownloadSectionJS').addClass('hide');
+        if (prodTypeDigital == $('.productTypeJs').find(":selected").val() && 0 == attachmentWithInventory) {
+            $('.digitalDownloadSectionJS').removeClass('hide');
+        } else if (!$('.digitalDownloadSectionJS').hasClass('hide')) {
+            $('.digitalDownloadSectionJS').addClass('hide');
+        }
+
+        <?php if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+            var lng = $('#selprod_lng').val() ?? 0;
+            var lat = $('#selprod_lat').val() ?? 0;
+            $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
+                initMap(lat, lng); // Example Chandigarh coordinates
+            });
+        <?php } ?>
+
+        $("input[name='selprod_has_location']").change(function() {
+            if ($(this).is(":checked")) {
+                $('#serviceMapDivJS').removeClass('hidden');
+            } else {
+                $('#serviceMapDivJS').addClass('hidden');
             }
+        });
+        $("input[name='selprod_has_location']").trigger("change");
+
         });
 
         $(document).on('change', '.attachmentWithInventoryJs', function() {

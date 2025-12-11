@@ -164,7 +164,7 @@ if (null != $fld) {
                             <div class="form-on-map">
                                 <div class="form-on-map-group">
                                     <div class="form-on-map-field">
-                                        <input class="form-on-map-input pac-target-input" id="pac-input" type="text" placeholder="' . Labels::getLabel('LBL_SEARCH_SERVICE_LOCATION', $siteLangId) . '">
+                                        <input class="form-on-map-input pac-target-input" id="pac-input" type="text" placeholder="' . Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId) . '">
                                     </div>
                                 </div>
                             </div>

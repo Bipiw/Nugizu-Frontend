@@ -1223,3 +1223,49 @@ $(document).on('change', '#prod_upload_type', function () {
         $('.form-edit-foot').removeClass('hide');
     }
 });
+
+function initMap(lat, lng) {
+    lat = parseFloat(lat);
+    lng = parseFloat(lng);
+    var map = new google.maps.Map(document.getElementById("map"), {
+        center: {
+            lat: lat,
+            lng: lng
+        },
+        zoom: 12,
+        fullscreenControl: false
+    });
+
+    var marker = new google.maps.Marker({
+        position: {
+            lat: lat,
+            lng: lng
+        },
+        map: map,
+        draggable: true
+    });
+
+    google.maps.event.addListener(marker, "dragend", function (e) {
+        $('#selprod_lng').val(e.latLng.lng());
+        $('#selprod_lat').val(e.latLng.lat());
+    });
+
+    var input = document.getElementById("pac-input");
+    var searchBox = new google.maps.places.SearchBox(input);
+
+    map.addListener("bounds_changed", function () {
+        searchBox.setBounds(map.getBounds());
+    });
+    searchBox.addListener("places_changed", function () {
+        const places = searchBox.getPlaces();
+        if (!places || places.length === 0) return;
+
+        const place = places[0];
+
+        marker.setPosition(place.geometry.location);
+
+        map.panTo(place.geometry.location);
+        $('#selprod_lng').val(place.geometry.location.lng());
+        $('#selprod_lat').val(place.geometry.location.lat());
+    });
+}

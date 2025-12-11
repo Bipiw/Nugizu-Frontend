@@ -645,39 +645,39 @@ if (null !== $fld) {
                         </div>
                     </div>
                 </div>
-                <?php if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
-                    <div class="row  mt-4">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <div class="setting-block">
-                                    <?php echo $frmSellerProduct->getFieldHtml('selprod_has_location'); ?>
-                                </div>
+            <?php }
+            if (in_array($product_type, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+                <div class="row  mt-4">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="setting-block">
+                                <?php echo $frmSellerProduct->getFieldHtml('selprod_has_location'); ?>
                             </div>
                         </div>
                     </div>
-                    <div class="row" id="serviceMapDivJS">
-                        <div class="col">
-                            <div class="map-start">
-                                <div class="address-map map-locator">
-                                    <div class="delivery-map" id="map" style="height: 620px;"></div>
+                </div>
+                <div class="row" id="serviceMapDivJS">
+                    <div class="col">
+                        <div class="map-start">
+                            <div class="address-map map-locator">
+                                <div class="delivery-map" id="map" style="height: 620px;"></div>
 
-                                    <div class="form-on-map">
-                                        <label class="field_label" for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
-                                        <div class="form-on-map-group">
-                                            <div class="form-on-map-field">
-                                                <input class="form-on-map-input pac-target-input" id="pac-input" type="text"
-                                                    placeholder="<?php echo Labels::getLabel('LBL_SEARCH_SERVICE_LOCATION', $siteLangId); ?>">
-                                            </div>
+                                <div class="form-on-map">
+                                    <label class="field_label" for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
+                                    <div class="form-on-map-group">
+                                        <div class="form-on-map-field">
+                                            <input class="form-on-map-input pac-target-input" id="pac-input" type="text"
+                                                placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
             <?php
-                    echo $frmSellerProduct->getFieldHtml('selprod_lng');
-                    echo $frmSellerProduct->getFieldHtml('selprod_lat');
-                }
+                echo $frmSellerProduct->getFieldHtml('selprod_lng');
+                echo $frmSellerProduct->getFieldHtml('selprod_lat');
             } ?>
             <div class="row">
                 <div class="col-6">
@@ -733,7 +733,7 @@ if (null !== $fld) {
         var INVENTORY_NOT_TRACK = <?php echo Product::INVENTORY_NOT_TRACK; ?>;
         var shippedBySeller = <?php echo $shippedBySeller; ?>;
 
-        <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+        <?php if (in_array($product_type, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
             var lng = $('#selprod_lng').val() ?? 0;
             var lat = $('#selprod_lat').val() ?? 0;
             $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
@@ -897,5 +897,4 @@ if (null !== $fld) {
             });
         });
     <?php } ?>
-
 </script>

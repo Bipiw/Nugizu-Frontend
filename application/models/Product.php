@@ -2568,7 +2568,7 @@ END,   special_price_found ) as special_price_found'
                         }
 
                         $arr_options = array_filter($arr_options);
-                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes product-type'), array('data-field-caption' => $caption));
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes'), array('data-field-caption' => $caption));
                         break;
                     case AttrGroupAttribute::ATTRTYPE_TEXT:
                         foreach ($languages as $key => $language) {

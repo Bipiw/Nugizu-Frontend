@@ -223,6 +223,11 @@ trait ProductSetup
         }
         if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
             $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+            if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+                $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
+                $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
+            }
         }
 
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
@@ -267,7 +272,7 @@ trait ProductSetup
             }
             LibHelper::exitWithError(current($frm->getValidationErrors()), true);
         }
-
+        $post['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
         if (0 < $prodId) {
             $post['selprod_product_id'] = $productId = $prodId;
         }

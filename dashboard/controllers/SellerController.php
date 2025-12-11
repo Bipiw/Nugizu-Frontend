@@ -5330,7 +5330,7 @@ class SellerController extends SellerBaseController
             }
         }
 
-        if ($productData['product_type'] == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+        if (in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
             $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
             $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
             $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
