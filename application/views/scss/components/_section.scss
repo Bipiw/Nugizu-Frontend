@@ -1,12 +1,17 @@
 .section {
+  padding: calc(1rem + 1.5vw) 0;
 
-  padding: calc(1rem + 4vw) 0;
+  @include media-breakpoint-up(xl) {
+    padding: calc(1rem + 2vw) 0;
+  }
 
-  @include media-breakpoint-down(sm) {
+  @include media-breakpoint-up(xxl) {
     padding: calc(1rem + 3vw) 0;
   }
 
-
+  @media (min-width: 1800px) {
+    padding: calc(1rem + 4vw) 0;
+  }
 
   &-head {
     width: 100%;

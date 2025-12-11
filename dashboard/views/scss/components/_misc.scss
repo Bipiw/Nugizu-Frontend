@@ -585,16 +585,6 @@ mark,
   align-items: center;
   justify-content: center;
 
-  &:after {
-    // position: absolute;
-    // content: "";
-    // @include bg-blur-white;
-    // top: 0;
-    // bottom: 0;
-    // #{$start-direction}: 0;
-    // #{$end-direction}: 0;
-    // z-index: 1;
-  }
 }
 
 .skeleton {
