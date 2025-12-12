@@ -480,7 +480,7 @@
                                                     var lat = <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
                                                     var lng = <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
                                                     $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
-                                                        initMap(lat, lng);
+                                                        initProductMap(lat, lng);
                                                     });
                                                 </script>
                                             <?php } ?>
