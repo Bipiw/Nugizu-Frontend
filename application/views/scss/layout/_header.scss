@@ -230,9 +230,10 @@ $header-height: 122px;
   .btn-cta-outline,
   .btn-rfq {
     // @include bg-brand;
-    border-radius: 50%;
-    aspect-ratio: 1/1;
-    //padding: 6px;
+    //border-radius: 50%;
+    //aspect-ratio: 1/1;
+    padding: 5px 10px;
+    border-radius: 30px;
     height: auto;
     line-height: 1;
   }
