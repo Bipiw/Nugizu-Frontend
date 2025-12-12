@@ -421,6 +421,18 @@ if (1 == $page) {
             'content' => $upsellProducts,
         ];
     }
+    if (in_array($product['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
+        $address = [
+            'lng' => $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng'],
+            'lat' => $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat'],
+        ];
+
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_PRODUCT_LOCATION,
+            'title' => Labels::getLabel('LBL_PRODUCT_LOCATION', $siteLangId),
+            'content' => $address,
+        ];
+    }
 
     if (!empty($shop)) {
         $shop['shopTotalReviews'] = $shopTotalReviews;
