@@ -224,7 +224,7 @@ if (null !== ($fld)) {
                                     <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_comments', 12);
                                     echo HtmlHelper::getFieldHtml($frm, 'selprod_features', 12, [], Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $langId)); ?>
 
-                                    <?php if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+                                    <?php if (((FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <div class="setting-block">
@@ -856,7 +856,7 @@ if (null !== ($fld)) {
             $('#inventory').removeClass('d-none');
         }
 
-        <?php if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+        <?php if (((FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
             var lng = $('#selprod_lng').val() ?? 0;
             var lat = $('#selprod_lat').val() ?? 0;
             $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {

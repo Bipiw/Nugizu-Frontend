@@ -200,7 +200,7 @@ if (null != $fld) {
                             HtmlHelper::configureSwitchForCheckbox($fld);
                             $fld->htmlAfterField = '<span class="form-text">' . Labels::getLabel("FRM_ADD_LOCATION_FOR_PRODUCT", $siteLangId) . '</span>';
                         }
-                        if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+                        if (((FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <div class="setting-block">

@@ -221,7 +221,7 @@ trait ProductSetup
                 $cartTypeFld->requirements()->addOnChangerequirementUpdate(SellerProduct::CART_TYPE_RFQ_ONLY, 'ne', 'selprod_hide_price', $hidePriceUnReqFld);
             }
         }
-        if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+        if (in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
             $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
             if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
                 $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
@@ -332,7 +332,7 @@ trait ProductSetup
         $post['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
         $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
         $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
-        if ($productRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+        if (in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE]) && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
             Message::addErrorMessage(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId));
             FatUtility::dieWithError(Message::getHtml());
         }

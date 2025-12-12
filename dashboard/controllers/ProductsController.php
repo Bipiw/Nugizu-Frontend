@@ -365,7 +365,7 @@ class ProductsController extends SellerBaseController
             $post['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
             $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
             $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
-            if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+            if (($productType == Product::PRODUCT_TYPE_CLASSIFIED || $productType == Product::PRODUCT_TYPE_SERVICE) && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
                 $db->rollbackTransaction();
                 LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId), true);
             }
