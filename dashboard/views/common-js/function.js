@@ -2,12 +2,10 @@ var defaultTheme = getCookie("ykThemeMode");
 if (defaultTheme != "dark") {
     defaultTheme = "light";
 }
-console.log('default theme- ' + defaultTheme);
 $("html").attr("data-theme", defaultTheme);
 
 $(function () {
     function setDataTheme(currentTheme) {
-        console.log('ykThemeMode theme- ' + currentTheme);
         setCookie("ykThemeMode", currentTheme);
         $("html").attr("data-theme", currentTheme);
     }
