@@ -962,10 +962,6 @@ ALTER TABLE `tbl_badge_link_conditions` ADD INDEX(`blinkcond_position`);
 ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_display_order`);
 ALTER TABLE `tbl_attached_files` ADD INDEX(`afile_screen`);
 
-INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'DeepSeek', '18', 'DeepSeek', '0', '1')
-ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
-INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'DeepAI', '17', 'DeepAI', '0', '1')
-ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
 ALTER TABLE tbl_user_notifications ADD unotification_sent_to_app TINYINT(4) NOT NULL AFTER `unotification_data`;
 UPDATE tbl_user_notifications set unotification_sent_to_app = 1;
 INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'APP Push Notifications', 'Notifications/triggerNotification', '2', 1);

@@ -576,3 +576,10 @@ ALTER TABLE
     `tbl_seller_products` ADD `selprod_has_location` TINYINT NOT NULL AFTER `selprod_sold_count`,
     ADD `selprod_lng` VARCHAR(255) NULL AFTER `selprod_has_location`,
     ADD `selprod_lat` VARCHAR(255) NULL AFTER `selprod_lng`;
+
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'DeepSeek', '18', 'DeepSeek', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'DeepAI', '17', 'DeepAI', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
+
+INSERT INTO `tbl_cron_schedules` (`cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES ('clearCache', 'Cronjob/clearCache', '10080', '1');
