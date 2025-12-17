@@ -109,8 +109,7 @@
 
 .hero-banner {
     padding: 2rem 0;
-    color: var(--txt-white);
-    ;
+    color: #fff;
     background-position: center;
     position: relative;
     background-attachment: fixed;
@@ -127,9 +126,8 @@
         z-index: 0;
         content: "";
         opacity: 0.6;
-        background: #232526;
-        background: -webkit-gradient(linear, left top, right top, from(#414345), to(#232526));
-        background: linear-gradient(to right, #414345, #232526);
+        background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+        backdrop-filter: blur(32px);
     }
 
     .container {

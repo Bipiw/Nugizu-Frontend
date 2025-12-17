@@ -5329,6 +5329,12 @@ class SellerController extends SellerBaseController
                 $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features' . $langId);
             }
         }
+
+        if (in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+            $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
+            $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
+        }
         $frm->addHiddenField('', 'selprod_product_id', $product_id);
         $frm->addHiddenField('', 'selprod_urlrewrite_id');
         $frm->addHiddenField('', 'selprod_id', $selprod_id);
@@ -6824,6 +6830,10 @@ class SellerController extends SellerBaseController
         } else if ($action == 'userPermissions') {
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
             $this->nodes[] = array('title' => Labels::getLabel('LBL_USERS'), 'href' => UrlHelper::generateUrl("Seller", "users"));
+            $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action, $this->siteLangId)));
+        } else if ($action == 'catalog') {
+            $action = str_replace('-', '_', FatUtility::camel2dashed($action));
+            $this->nodes[] = array('title' => Labels::getLabel('LBL_PRODUCTS'), 'href' => UrlHelper::generateUrl("Seller", "products"));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action, $this->siteLangId)));
         } else if ($action == 'track') {
             $pageTitle = Labels::getLabel('LBL_ORDER', $this->siteLangId);

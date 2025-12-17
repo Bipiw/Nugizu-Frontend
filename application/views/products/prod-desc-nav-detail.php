@@ -260,6 +260,23 @@
             <?php } ?>
         </div>
     </div>
+    <div class="col-lg-12">
+        <?php
+        if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+            <div class="service-map p-1">
+                <div class="service-map-body">
+                    <div class="service-map-item" id="map" style="height: 600px;"></div>
+                </div>
+            </div>
+            <script>
+                var lat = <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
+                var lng = <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
+                $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
+                    initProductMap(lat, lng);
+                });
+            </script>
+        <?php } ?>
+    </div>
 </div>
 <script>
     $(function() {

@@ -156,6 +156,11 @@ trait CatalogProduct
                 $fld->requirements()->setInt();
             } else {
                 $frm->addHiddenField(Labels::getLabel('FRM_MINIMUM_PURCHASE_QUANTITY', $this->siteLangId), 'selprod_min_order_qty', 1);
+                if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+                    $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+                    $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
+                    $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
+                }
             }
 
             if ($productType != Product::PRODUCT_TYPE_CLASSIFIED) {

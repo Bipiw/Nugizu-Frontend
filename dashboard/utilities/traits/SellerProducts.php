@@ -580,12 +580,21 @@ trait SellerProducts
         $minOrderQty = FatApp::getPostedData('selprod_min_order_qty', FatUtility::VAR_INT, 1);
         $post['selprod_min_order_qty'] = 0 < $minOrderQty ? $minOrderQty : 1;
 
+
         // $siteDefaultLangId = FatApp::getConfig('conf_default_site_lang', FatUtility::VAR_INT, 1);
         $siteDefaultLangId = $this->siteLangId;
 
         $keywordSlug = '';
         $productId = (1 > $selprod_id) ? $productId : SellerProduct::getAttributesById($selprod_id, 'selprod_product_id', false);
         $prodInfo = Product::getAttributesById($productId, ['product_type']);
+
+        $post['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
+        $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
+        $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
+        if (in_array($prodInfo['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+            Message::addErrorMessage(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId));
+            FatUtility::dieWithError(Message::getHtml());
+        }
 
         if (empty($post['selprod_title' . $siteDefaultLangId])) {
             $productLangRow = Product::getProductDataById($this->siteLangId, $productId, array('product_identifier', 'product_name'));
@@ -844,6 +853,15 @@ trait SellerProducts
         $prodInfo = Product::getAttributesById($productId, ['product_min_selling_price', 'product_type']);
         $minSellingPrice = $prodInfo['product_min_selling_price'] ?? 0;
         $productCount = SellerProduct::getActiveCount($this->userParentId);
+
+        $data_to_be_save['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
+        $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
+        $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
+        if (in_array($prodInfo['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && $data_to_be_save['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+            Message::addErrorMessage(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId));
+            FatUtility::dieWithError(Message::getHtml());
+        }
+
 
         $keywordSlug = '';
         if (empty($post['selprod_title' . $this->siteLangId])) {

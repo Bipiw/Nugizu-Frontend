@@ -514,3 +514,4 @@
     - Bug-098101 - On the frontend, inventories are displayed beyond the allowed package limit.
     - Bug-Bug-098147 - A blank page appears with a validation message when a seller tries to renew a plan that has been downgraded by the admin. 
     - Bug-097728 - Slots got removed from the cart page when a guest user logs in
+    - Bug-098279 - An "Invalid Order" error appears when a guest user attempts to place an order for a service.

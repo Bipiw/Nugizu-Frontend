@@ -502,7 +502,7 @@ class ProductsController extends ListingBaseController
             $fld->requirements()->setRequired();
         }
 
-        if($productType == Product::PRODUCT_TYPE_CLASSIFIED && 0 == FatApp::getPostedData('product_seller_id', FatUtility::VAR_INT, 0) && 0 < $recordId){
+        if ($productType == Product::PRODUCT_TYPE_CLASSIFIED && 0 == FatApp::getPostedData('product_seller_id', FatUtility::VAR_INT, 0) && 0 < $recordId) {
             LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_SELECT_DIFFERENT_PRODUCT_TYPE', $langId), true);
         }
 
@@ -638,6 +638,13 @@ class ProductsController extends ListingBaseController
         ], $langId);
 
         if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) || Product::PRODUCT_TYPE_CLASSIFIED == $productType) {
+            $post['selprod_has_location'] = FatApp::getPostedData('selprod_has_location', FatUtility::VAR_INT, 0);
+            $selprod_lat = FatApp::getPostedData('selprod_lng', FatUtility::VAR_STRING, '');
+            $selprod_lng = FatApp::getPostedData('selprod_lat', FatUtility::VAR_STRING, '');
+            if (($productType == Product::PRODUCT_TYPE_CLASSIFIED || $productType == Product::PRODUCT_TYPE_SERVICE) && $post['selprod_has_location'] && (empty($selprod_lat) || empty($selprod_lng))) {
+                $db->rollbackTransaction();
+                LibHelper::exitWithError(Labels::getLabel('LBL_PLEASE_CONFIGURE_LOCATION', $this->siteLangId), true);
+            }
             $selProdId = $this->setupInventory($recordId, $db);
             if (1 > $selProdId) {
                 $db->rollbackTransaction();

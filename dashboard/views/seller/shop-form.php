@@ -74,7 +74,7 @@ if ($fld != null) {
 ?>
 <div class="card-body ">
     <?php echo $shopFrm->getFormHtml(); ?>
-    <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) { ?>
+    <?php if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
         <div class="g-map" id="map" style="height:500px;display:none;"></div>
         <script>
             var lat = (!$('#lat').val()) ? 40.72 : $('#lat').val();

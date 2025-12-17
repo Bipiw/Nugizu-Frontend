@@ -504,10 +504,9 @@ class CustomController extends MyAppController
 
         $user_id = User::getUserParentId(UserAuthentication::getLoggedUserId(true));
         $orderId = $orderInfo['order_id'];
-
         $user = [];
         if ($orderInfo['order_user_id'] > 0) {
-            if (0 < UserAuthentication::getLoggedUserId(true) && $orderInfo['order_user_id'] != $user_id) {
+            if (0 < UserAuthentication::getLoggedUserId(true) && ($orderInfo['order_user_id'] != $user_id && $orderInfo['order_type'] == Orders::ORDER_SUBSCRIPTION)) {
                 $message = Labels::getLabel("ERR_INVALID_ORDER", $this->siteLangId);
                 if (true === MOBILE_APP_API_CALL) {
                     LibHelper::dieJsonError($message);
@@ -544,7 +543,6 @@ class CustomController extends MyAppController
                 $cartObj->updateUserCart();
             }
         }
-
         if ($orderInfo['order_type'] == Orders::ORDER_PRODUCT) {
             if (!empty($user)) {
                 $searchReplaceArray = array(

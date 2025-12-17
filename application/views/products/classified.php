@@ -466,6 +466,28 @@
                                     </div>
                                 <?php } ?>
                             </div>
+                            <div class="classified-detail">
+                                <div class="classified-detail-item">
+                                    <h2 class="classified-detail-head">
+                                        <?php echo Labels::getLabel('LBL_PRODUCT_LOCATION', $siteLangId) ?>
+                                    </h2>
+                                    <div class="">
+                                        <div class="classified-detail-data">
+                                            <?php
+                                            if (!empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+                                                <div class="classified-detail-map" id="map" style="height: 600px;"></div>
+                                                <script>
+                                                    var lat = <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
+                                                    var lng = <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
+                                                    $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
+                                                        initProductMap(lat, lng);
+                                                    });
+                                                </script>
+                                            <?php } ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="classified-content-end">
                             <div class="product-sidebar">

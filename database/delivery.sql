@@ -513,7 +513,7 @@ ALTER TABLE `tbl_shops` ADD INDEX(`shop_lat`, `shop_lng`);
 ALTER TABLE `tbl_products` DROP INDEX `product_active`;
 ALTER TABLE `tbl_products` ADD INDEX(`product_active`, `product_approved`, `product_deleted`);
 ALTER TABLE `tbl_seller_products` DROP INDEX `selprod_user_id`;
-ALTER TABLE `tbl_seller_products` DROP INDEX `selprod_user_id_2`;
+ALTER TABLE `tbl_seller_products` DROP INDEX IF EXISTS `selprod_user_id_2`;
 ALTER TABLE `tbl_seller_products` ADD INDEX(`selprod_user_id`, `selprod_code`);
 ALTER TABLE `tbl_seller_products` DROP INDEX `selprod_product_id`;
 ALTER TABLE `tbl_seller_products` ADD INDEX(`selprod_product_id`, `selprod_available_from`);
@@ -523,7 +523,7 @@ ALTER TABLE `tbl_tax_rule_locations` ADD INDEX(`taxruleloc_taxrule_id`);
 ALTER TABLE `tbl_tax_structure` ADD INDEX(`taxstr_parent`, `taxstr_is_combined`);
 ALTER TABLE `tbl_user_auth_token` ADD INDEX(`uauth_fcm_id`);
 ALTER TABLE `tbl_user_auth_token` ADD INDEX(`uauth_device_os`);
-ALTER TABLE `tbl_admin_auth_token` DROP INDEX `admrm_admin_id`;
+ALTER TABLE `tbl_admin_auth_token` DROP INDEX IF EXISTS `admrm_admin_id`;
 ALTER TABLE `tbl_admin_auth_token` ADD INDEX(`admauth_admin_id`, `admauth_expiry`);
 ALTER TABLE `tbl_navigation_links` ADD INDEX(`nlink_nav_id`, `nlink_deleted`);
 ALTER TABLE `tbl_notifications` ADD INDEX(`notification_user_id`);
@@ -558,16 +558,28 @@ ALTER TABLE `tbl_banners` ADD INDEX(`banner_type`, `banner_record_id`);
 ALTER TABLE `tbl_banners` ADD INDEX(`banner_blocation_id`);
 ALTER TABLE `tbl_banner_locations` ADD INDEX(`blocation_collection_id`, `blocation_active`);
 ALTER TABLE `tbl_blog_contributions` ADD INDEX(`bcontributions_status`, `bcontributions_user_id`);
-ALTER TABLE `tbl_blog_post` DROP INDEX `post_deleted`;
+ALTER TABLE `tbl_blog_post` DROP INDEX IF EXISTS `post_deleted`;
 ALTER TABLE `tbl_blog_post` ADD INDEX(`post_published`, `post_deleted`);
 ALTER TABLE `tbl_blog_post_categories` ADD INDEX(`bpcategory_active`, `bpcategory_deleted`);
 ALTER TABLE `tbl_blog_post_comments` ADD INDEX(`bpcomment_approved`, `bpcomment_deleted`);
 ALTER TABLE `tbl_blog_post_comments` ADD INDEX(`bpcomment_post_id`);
-ALTER TABLE `tbl_brands` DROP INDEX `brand_deleted`;
-ALTER TABLE `tbl_brands` DROP INDEX `brand_active`;
+ALTER TABLE `tbl_brands` DROP INDEX IF EXISTS `brand_deleted`;
+ALTER TABLE `tbl_brands` DROP INDEX IF EXISTS `brand_active`;
 ALTER TABLE `tbl_brands` ADD INDEX(`brand_active`, `brand_deleted`);
 ALTER TABLE `tbl_brands` ADD INDEX(`brand_status`);
 ALTER TABLE `tbl_calculative_data` ADD INDEX(`cd_type`);
 ALTER TABLE `tbl_catalog_request_messages` ADD INDEX(`scatrequestmsg_scatrequest_id`);
 ALTER TABLE `tbl_collections` ADD INDEX(`collection_display_order`);
 ALTER TABLE `tbl_configurations` ADD INDEX(`conf_common`);
+
+ALTER TABLE
+    `tbl_seller_products` ADD `selprod_has_location` TINYINT NOT NULL AFTER `selprod_sold_count`,
+    ADD `selprod_lng` VARCHAR(255) NULL AFTER `selprod_has_location`,
+    ADD `selprod_lat` VARCHAR(255) NULL AFTER `selprod_lng`;
+
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'DeepSeek', '18', 'DeepSeek', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'DeepAI', '17', 'DeepAI', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
+
+INSERT INTO `tbl_cron_schedules` (`cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES ('clearCache', 'Cronjob/clearCache', '10080', '1');

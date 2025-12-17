@@ -46,7 +46,7 @@ $plugin = new Plugin();
                     }
                 ?>
                     <li class="menu-sub-item navItemJs">
-                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'catalog' || $action == 'products')) ||  $controller == 'products' ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Products', $siteLangId); ?>" href="<?php echo $prodUrl; ?>">
+                        <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'seller' && ($action == 'catalog' || $action == 'products')) ||  $controller == 'products' ? 'active' : ''; ?>" title="<?php echo Labels::getLabel('LBL_Shop_Inventory', $siteLangId); ?>" href="<?php echo $prodUrl; ?>">
                             <span class="menu-sub-title navTextJs">
                                 <?php echo Labels::getLabel('LBL_Shop_Inventory', $siteLangId); ?></span>
                         </a>
