@@ -31,6 +31,7 @@
 		border: $border;
 		border-radius: $common-radius;
 		display: block;
+		min-width: 100px;
 
 		img {
 			max-width: 100px;

@@ -96,6 +96,11 @@ $space: 1rem;
         margin-#{$end-direction}: 0.5rem;
     }
 
+    .cat-sidebar-img {
+        background-color: #fff;
+        border-radius: 50%;
+    }
+
     &-arrow {
         width: 20px;
         height: 20px;

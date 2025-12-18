@@ -487,9 +487,6 @@ $avatar-ratio: 1/1;
     color: darken($color: #fd397a, $amount: 10);
 }
 
-
-
-
 //Push auto
 @mixin push--auto {
     margin: {
@@ -727,7 +724,6 @@ $avatar-ratio: 1/1;
     @include bg-form;
     border-radius: $radius;
     border-color: $bg-form;
-
 }
 
 @mixin backdrop {

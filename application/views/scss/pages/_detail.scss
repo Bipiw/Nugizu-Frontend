@@ -1138,3 +1138,12 @@ $sharing-height: 50px;
 .contact-seller {
   padding: 2.5rem;
 }
+
+.service-map {
+  position: relative;
+
+  &-body {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+}

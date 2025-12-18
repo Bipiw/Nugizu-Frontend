@@ -12,7 +12,7 @@ class HomeController extends MyAppController
             foreach ($sponsoredProdsInCollection as $indexId => $collectionId) {
                 $ind = $collectionId;
                 if (true === MOBILE_APP_API_CALL) {
-                    $ind =  array_search(Collections::COLLECTION_TYPE_SPONSORED_PRODUCTS, array_column($collections, 'collection_type'));
+                    $ind = array_search(Collections::COLLECTION_TYPE_SPONSORED_PRODUCTS, array_column($collections, 'collection_type'));
                 }
                 $sponsoredProds = $this->getSponsoredProducts($loggedUserId);
 
@@ -52,7 +52,7 @@ class HomeController extends MyAppController
             foreach ($sponsoredShopsInCollection as $indexId => $collectionId) {
                 $recordId = $collectionId;
                 if (true === MOBILE_APP_API_CALL) {
-                    $recordId =  array_search(Collections::COLLECTION_TYPE_SPONSORED_SHOPS, array_column($collections, 'collection_type'));
+                    $recordId = array_search(Collections::COLLECTION_TYPE_SPONSORED_SHOPS, array_column($collections, 'collection_type'));
                 }
                 $sponsoredShops = $this->getSponsoredShops();
 
@@ -1038,7 +1038,7 @@ class HomeController extends MyAppController
                     $productCatSrchTempObj->addCondition('prodcat_deleted', '=', applicationConstants::NO);
                     $basedOnItemCountArr = Collections::displayRecordsCount($collection['collection_layout_type']);
                     if (!empty($basedOnItemCountArr)) {
-                        $pageSize =  $collection['collection_primary_records'];
+                        $pageSize = $collection['collection_primary_records'];
                     } else {
                         $pageSize = Collections::getLayoutLimit($collection['collection_layout_type']);
                     }
@@ -1122,7 +1122,7 @@ class HomeController extends MyAppController
 
                             $basedOnItemCountArr = Collections::displayRecordsCount($collection['collection_layout_type']);
                             if (!empty($basedOnItemCountArr)) {
-                                $limit =  $collection['collection_primary_records'];
+                                $limit = $collection['collection_primary_records'];
                             } else {
                                 $limit = Collections::getLayoutLimit($collection['collection_layout_type']);
                             }

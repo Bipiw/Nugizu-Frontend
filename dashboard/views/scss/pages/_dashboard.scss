@@ -1836,6 +1836,7 @@ input.sp-input {
 
 
 .pac-container {
+	@include bg-white;
 	font-family: inherit;
 	box-shadow: $shadow1;
 	// z-index: 1060;
@@ -1844,10 +1845,19 @@ input.sp-input {
 	border-radius: 4px;
 
 	.pac-item {
+		color: currentColor;
 		text-align: start !important;
 		cursor: pointer;
 		padding: 8px 10px;
 		border-top: $border !important;
+
+		&:hover {
+			@include bg-gray;
+		}
+	}
+
+	.pac-item-query {
+		color: currentColor;
 	}
 
 	.pac-icon {

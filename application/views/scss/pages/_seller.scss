@@ -118,6 +118,8 @@
     //background-color: var(--brand-color);
     // color: var(--brand-color-inverse);
     &:after {
+        background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+        // backdrop-filter: blur(8px);
         position: absolute;
         top: 0;
         #{$start-direction}: 0;
@@ -126,8 +128,7 @@
         z-index: 0;
         content: "";
         opacity: 0.6;
-        background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
-        backdrop-filter: blur(32px);
+
     }
 
     .container {
