@@ -65,4 +65,54 @@ class CacheHelper extends FatCache
     {
         return FatCache::get($key, $expiry, $extension);
     }
+
+    public static function isAPCUcacheAvailable()
+    {
+        return (extension_loaded('apcu') && (ini_get('apc.enabled') || ini_get('apcu.enabled')));
+    }
+
+    public static function isAvailable()
+    {
+        if (RedisHelper::isAvailable()) {
+            return true;
+        }
+
+        return self::isAPCUcacheAvailable();
+    }
+
+    public static function getData($key)
+    {
+        if (RedisHelper::isAvailable()) {
+            return RedisHelper::get($key);
+        }
+
+        if (self::isAPCUcacheAvailable()) {
+            if (apcu_exists($key)) {
+                return apcu_fetch($key);
+            }
+        }
+
+        return null;
+    }
+
+    public static function setData($key, $val, $time)
+    {
+        if (RedisHelper::isAvailable()) {
+            RedisHelper::set($key, $val, $time);
+        } else if (self::isAPCUcacheAvailable()) {
+            apcu_store($key, $val);
+        }
+    }
+
+    public static function getkey($key, $langId)
+    {
+        return $_SERVER['SERVER_NAME'] . '_' . strtoupper($key) . '_' . $langId;
+    }
+
+    public static function clearData()
+    {
+        if (self::isAPCUcacheAvailable()) {
+            apcu_clear_cache();
+        }
+    }
 }

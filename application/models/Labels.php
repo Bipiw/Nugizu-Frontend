@@ -23,6 +23,8 @@ class Labels extends MyAppModel
 
     private const DIR_LENGTH = 2;
 
+    public const CACHE_TIME  = 28800;
+
     public function __construct($labelId = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $labelId);
@@ -139,11 +141,12 @@ class Labels extends MyAppModel
         $keyOriginal = $key;
         $key = strtoupper($key);
 
-        $cacheAvailable = static::isAPCUcacheAvailable();
+        $cacheAvailable = CacheHelper::isAvailable();
         if ($cacheAvailable) {
-            $cacheKey = static::getAPCUcacheKey($key, $langId);
-            if (apcu_exists($cacheKey)) {
-                return nl2br(strip_tags(trim(apcu_fetch($cacheKey))));
+            $cacheKey = CacheHelper::getkey($key, $langId);
+            $cacheData = CacheHelper::getData($cacheKey);
+            if ($cacheData != null) {
+                return nl2br(strip_tags(trim($cacheData)));
             }
         }
 
@@ -209,7 +212,7 @@ class Labels extends MyAppModel
         }
 
         if ($cacheAvailable) {
-            apcu_store($cacheKey, $str);
+            CacheHelper::setData($cacheKey, $str, static::CACHE_TIME);
             return nl2br(strip_tags($str));
         }
 
@@ -261,23 +264,13 @@ class Labels extends MyAppModel
         $labelsUpdatedAt = array('conf_name' => 'CONF_LANG_LABELS_UPDATED_AT', 'conf_val' => time());
         FatApp::getDb()->insertFromArray('tbl_configurations', $labelsUpdatedAt, false, array(), $labelsUpdatedAt);
 
-        $cacheAvailable = static::isAPCUcacheAvailable();
+        $cacheAvailable = CacheHelper::isAvailable();
         if ($cacheAvailable) {
-            $cacheKey = static::getAPCUcacheKey($data['label_key'], $data['label_lang_id']);
-            apcu_store($cacheKey, $data['label_caption']);
+            $cacheKey = CacheHelper::getkey($data['label_key'], $data['label_lang_id']);
+            CacheHelper::setData($cacheKey, $data['label_caption'], static::CACHE_TIME);
         }
 
         return true;
-    }
-
-    public static function isAPCUcacheAvailable()
-    {
-        return (extension_loaded('apcu') && (ini_get('apc.enabled') || ini_get('apcu.enabled')));
-    }
-
-    public static function getAPCUcacheKey($key, $langId)
-    {
-        return $_SERVER['SERVER_NAME'] . '_' . $key . '_' . $langId;
     }
 
     public static function updateDataToFile($langId, $langCode = '', $type = Labels::TYPE_WEB, $updateForceFully = false, $key = '')
@@ -329,11 +322,11 @@ class Labels extends MyAppModel
                 $records = static::fetchAllAssoc($langId, array('label_key', 'label_caption'), $type, $row['keyfilename']);
                 $records = empty($records) ? (object) array() : $records;
 
-                $cacheAvailable = static::isAPCUcacheAvailable();
+                $cacheAvailable = CacheHelper::isAvailable();
                 if ($cacheAvailable) {
                     foreach ($records as $key => $val) {
-                        $cacheKey = static::getAPCUcacheKey(strtoupper($key), $langId);
-                        apcu_store($cacheKey, $val);
+                        $cacheKey = CacheHelper::getkey($key, $langId);
+                        CacheHelper::setData($cacheKey, $val, static::CACHE_TIME);
                     }
                 }
 
@@ -353,11 +346,11 @@ class Labels extends MyAppModel
             $records = static::fetchAllAssoc($langId, array('label_key', 'label_caption'), $type, $keyFileName);
             $records = empty($records) ? (object) array() : $records;
 
-            $cacheAvailable = static::isAPCUcacheAvailable();
+            $cacheAvailable = CacheHelper::isAvailable();
             if ($cacheAvailable) {
                 foreach ($records as $key => $val) {
-                    $cacheKey = static::getAPCUcacheKey(strtoupper($key), $langId);
-                    apcu_store($cacheKey, $val);
+                    $cacheKey = CacheHelper::getkey($key, $langId);
+                    CacheHelper::setData($cacheKey, $val, static::CACHE_TIME);
                 }
             }
 

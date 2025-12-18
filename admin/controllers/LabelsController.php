@@ -248,9 +248,9 @@ class LabelsController extends ListingBaseController
                 LibHelper::exitWithError($obj->getError(), true);
             }
 
-            if (Labels::isAPCUcacheAvailable()) {
-                $cacheKey = Labels::getAPCUcacheKey($labelKey, $langId);
-                apcu_store($cacheKey, $keyValue);
+            if (CacheHelper::isAvailable()) {
+                $cacheKey = CacheHelper::getkey($labelKey, $langId);
+                CacheHelper::setData($cacheKey, $keyValue, Labels::CACHE_TIME);
             }
         }
         $this->updateJsonFile(Labels::TYPE_WEB);

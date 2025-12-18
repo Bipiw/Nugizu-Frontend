@@ -34,6 +34,10 @@ define('S3_KEY', '');
 define('S3_SECRET', '');
 define('S3_REGION', 'us-east-2');
 
+define('CONF_REDIS_HOST', '');
+define('CONF_REDIS_PORT', '');
+define('CONF_REDIS_PASS', '');
+
 /*CDN sub domain url which points to site document root*/
 define('CDN_DOMAIN_URL', '');
 

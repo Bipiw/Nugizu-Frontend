@@ -408,7 +408,7 @@ class HomeController extends ListingBaseController
                         case 'VISITORS_STATS':
                             $result = $analytics->getVisitsByDate();
                             break;
-                        /* case 'TOP_PRODUCTS':
+                            /* case 'TOP_PRODUCTS':
                         $statsObj = new Statistics();
                         $result = $statsObj->getTopProducts($interval, $this->siteLangId, 10);
                         break; */
@@ -437,9 +437,7 @@ class HomeController extends ListingBaseController
     {
         CommonHelper::recursiveDelete(CONF_UPLOADS_PATH . "caching");
         FatCache::clearAll();
-        if (Labels::isAPCUcacheAvailable()) {
-            apcu_clear_cache();
-        }
+        CacheHelper::clearData();
 
         $languages = Language::getAllNames();
         foreach ($languages as $langId => $lang) {
