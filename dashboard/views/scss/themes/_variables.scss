@@ -889,7 +889,11 @@
 
  @mixin backdrop {
  	opacity: 1 !important;
- 	//background-color: var(--bg-blur-black);
+ 	background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+ 	backdrop-filter: blur(32px);
+ }
+
+ @mixin btn-backdrop {
  	background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
  	backdrop-filter: blur(32px);
  }

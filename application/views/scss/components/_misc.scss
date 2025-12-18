@@ -377,7 +377,8 @@ mark,
   flex-wrap: nowrap;
 
   .btn {
-    @include bg-gray-light;
+    // @include bg-gray-light;
+    @include btn-backdrop;
     border: solid 1px transparent;
     padding: 0;
     width: 30px;
@@ -387,7 +388,6 @@ mark,
     display: flex;
     align-items: center;
     justify-content: center;
-
 
     @include media-breakpoint-up(lg) {
       //border: $border-dark;
@@ -400,7 +400,7 @@ mark,
       width: 8px;
       height: 8px;
       transform: rotate(136deg * $transform-direction);
-      margin-#{$end-direction}: -3px;
+      margin-#{$end-direction}: -4px;
     }
 
     &-next span {
@@ -410,7 +410,7 @@ mark,
       width: 8px;
       height: 8px;
       transform: rotate(-45deg * $transform-direction);
-      margin-#{$start-direction}: -3px;
+      margin-#{$start-direction}: -4px;
     }
 
     &:is(:hover, :focus) {

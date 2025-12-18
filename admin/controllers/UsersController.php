@@ -2,6 +2,7 @@
 
 class UsersController extends ListingBaseController
 {
+    protected $pageKey = 'MANAGE_USERS';
     public function __construct($action)
     {
         parent::__construct($action);

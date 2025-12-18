@@ -6831,6 +6831,10 @@ class SellerController extends SellerBaseController
             $action = str_replace('-', '_', FatUtility::camel2dashed($action));
             $this->nodes[] = array('title' => Labels::getLabel('LBL_USERS'), 'href' => UrlHelper::generateUrl("Seller", "users"));
             $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action, $this->siteLangId)));
+        } else if ($action == 'catalog') {
+            $action = str_replace('-', '_', FatUtility::camel2dashed($action));
+            $this->nodes[] = array('title' => Labels::getLabel('LBL_PRODUCTS'), 'href' => UrlHelper::generateUrl("Seller", "products"));
+            $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action, $this->siteLangId)));
         } else if ($action == 'track') {
             $pageTitle = Labels::getLabel('LBL_ORDER', $this->siteLangId);
 
