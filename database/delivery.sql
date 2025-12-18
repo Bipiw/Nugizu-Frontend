@@ -583,3 +583,5 @@ INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plu
 ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
 
 INSERT INTO `tbl_cron_schedules` (`cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES ('clearCache', 'Cronjob/clearCache', '10080', '1');
+
+UPDATE `tbl_states` SET `state_code` = 'UK' WHERE `tbl_states`.`state_id` = 1493
