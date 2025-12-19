@@ -10,9 +10,27 @@ class BrandsController extends MyAppController
     public function index()
     {
         $brandSrch = Brand::getListingObj($this->siteLangId, array('brand_id', 'IFNULL(TRIM(brand_name), TRIM(brand_identifier)) as brand_name'), true);
-        $brandSrch->doNotCalculateRecords();
-        $brandSrch->doNotLimitRecords();
         $brandSrch->addOrder('brand_name', 'asc');
+
+        if (true === MOBILE_APP_API_CALL) {
+            $data = FatApp::getPostedData();
+            $page = (empty($data['page']) || FatUtility::int($data['page']) <= 0) ? 1 : FatUtility::int($data['page']);
+            $pageSize = FatApp::getPostedData('pageSize', FatUtility::VAR_INT, 20);
+
+            $data['page'] = $page;
+            $data['pageSize'] = $pageSize;
+            $this->setRecordCount(clone $brandSrch, $data['pageSize'], $data['page'], $data);
+
+            $brandSrch->doNotCalculateRecords();
+            $brandSrch->setPageNumber($page);
+            if ($pageSize) {
+                $brandSrch->setPageSize($pageSize);
+            }
+        } else {
+            $brandSrch->doNotCalculateRecords();
+            $brandSrch->doNotLimitRecords();
+        }
+
         $brandRs = $brandSrch->getResultSet();
         $brandsArr = FatApp::getDb()->fetchAll($brandRs);
         if (true === MOBILE_APP_API_CALL) {
@@ -106,7 +124,6 @@ class BrandsController extends MyAppController
 
         $brandSrch = Brand::getListingObj($this->siteLangId, array('brand_id', 'IFNULL(brand_name, brand_identifier) as brand_name'), true);
         $brandSrch->addCondition('brand_id', '=', $brandId);
-        $brandSrch->addOrder('brand_name', 'asc');
         $brandSrch->doNotCalculateRecords();
         $brandSrch->setPageSize(1);
         $brandRs = $brandSrch->getResultSet();
