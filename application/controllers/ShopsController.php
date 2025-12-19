@@ -68,7 +68,9 @@ class ShopsController extends MyAppController
             'shop_country_l.country_name as country_name',
             'shop_state_l.state_name as state_name',
             'shop_city',
-            'shop_updated_on'
+            'shop_updated_on',
+            'shop_avg_rating as shopRating',
+            'shop_total_reviews as shopTotalReviews',
         ];
         $srch->addMultipleFields($flds);
 
@@ -148,11 +150,11 @@ class ShopsController extends MyAppController
                 $allShops[$val['shop_id']]['totalProducts'] = 0;
             }
 
-            $allShops[$val['shop_id']]['shopRating'] = 0;
+            /* $allShops[$val['shop_id']]['shopRating'] = 0;
             if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
-                $allShops[$val['shop_id']]['shopRating'] = SelProdRating::getSellerRating($val['shop_user_id'], true);
-            }
-            $allShops[$val['shop_id']]['shopTotalReviews'] = SelProdReview::getSellerTotalReviews($val['shop_user_id'], true);
+               echo  $allShops[$val['shop_id']]['shopRating'] = SelProdRating::getSellerRating($val['shop_user_id'], true); exit;
+            } */
+            /* $allShops[$val['shop_id']]['shopTotalReviews'] = SelProdReview::getSellerTotalReviews($val['shop_user_id'], true); */
             $uploadedTime = AttachedFile::setTimeParam($val['shop_updated_on']);
             $allShops[$val['shop_id']]['shop_logo'] = UrlHelper::generateFullUrl('image', 'shopLogo', [$val['shop_id'], $this->siteLangId, 'SMALL']) . $uploadedTime;
 
