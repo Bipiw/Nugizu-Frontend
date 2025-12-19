@@ -712,18 +712,20 @@ class ProductsController extends MyAppController
             $row['shop_country_name'] = '';
 
             $shopSpecific = ShopSpecifics::getAttributesById($row['shop_id'], ['shop_return_age',  'shop_cancellation_age']);
-            if ($shopSpecific) {
-                $row = array_merge($row, $shopSpecific);
-            }
-            $prodSpecific = ProductSpecifics::getAttributesById($row['product_id'], ['product_warranty', 'product_warranty_unit']);
-            if ($prodSpecific) {
-                $row = array_merge($row, $prodSpecific);
-            }
-            $selProdSpecific = SellerProductSpecifics::getAttributesById($row['selprod_id'], ['selprod_return_age', 'selprod_cancellation_age']);
-            if ($selProdSpecific) {
-                $row = array_merge($row, $selProdSpecific);
+            if (!$shopSpecific) {
+                $shopSpecific = ['shop_return_age' => 0, 'shop_cancellation_age' => 0];
             }
 
+            $prodSpecific = ProductSpecifics::getAttributesById($row['product_id'], ['product_warranty', 'product_warranty_unit']);
+            if (!$prodSpecific) {
+                $prodSpecific = ['product_warranty' => 0, 'product_warranty_unit' => 0];
+            }
+            $selProdSpecific = SellerProductSpecifics::getAttributesById($row['selprod_id'], ['selprod_return_age', 'selprod_cancellation_age']);
+            if (!$selProdSpecific) {
+                $selProdSpecific = ['selprod_return_age' => 0, 'selprod_cancellation_age' => 0];
+            }
+
+            $row = array_merge($row, $shopSpecific, $prodSpecific, $selProdSpecific);
             $row['user_name'] = User::getAttributesById($row['selprod_user_id'], 'user_name');
 
             $state = States::getSearchObject(true, $this->siteLangId);
