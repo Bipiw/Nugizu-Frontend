@@ -1,7 +1,7 @@
 //flatpikr
 .flatpikr-custom-calendar {
+    @include bg-white;
     width: fit-content;
-    background-color: transparent;
     border-radius: $radius;
     border: $border;
     padding: 1rem;
@@ -65,14 +65,21 @@
 
     .flatpickr-monthDropdown-months,
     input.numInput {
-        @include bg-white;
         background-image: none !important;
-        border: $border;
+        background-color: $input-bg;
+        color: $input-color;
+        border: $input-border-style 0 $input-border-color;
         border-radius: 2px;
         font-size: 0.88rem;
         padding: 3px 6px;
         vertical-align: top;
         height: 32px;
+
+        &:hover {
+            background-color: $input-bg;
+            color: $input-color;
+            border: $input-border-style 0 $input-border-color;
+        }
     }
 
     .flatpickr-calendar {
