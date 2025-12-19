@@ -1834,7 +1834,7 @@ input.sp-input {
 	border-radius: 50%;
 }
 
-
+//google locations
 .pac-container {
 	@include bg-white;
 	font-family: inherit;
@@ -1843,15 +1843,20 @@ input.sp-input {
 	z-index: $zindex-popover;
 	border: $border !important;
 	border-radius: 4px;
+	padding: 1rem;
 
 	.pac-item {
 		color: currentColor;
 		text-align: start !important;
 		cursor: pointer;
 		padding: 8px 10px;
-		border-top: $border !important;
+		//border-top: $border !important;
+		border-top: none !important;
+		border-radius: 4px;
+		@include btn-hover;
 
-		&:hover {
+		&:hover,
+		&-selected {
 			@include bg-gray;
 		}
 	}
@@ -1866,9 +1871,13 @@ input.sp-input {
 		background-repeat: no-repeat;
 		background-color: transparent;
 		background-position: center;
+
+		[data-theme="dark"] & {
+			filter: invert(1) grayscale(100%) brightness(200%);
+		}
 	}
 
-	.pac-logo {
+	&.pac-logo {
 		&:after {
 			content: normal !important;
 		}

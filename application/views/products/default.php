@@ -19,37 +19,37 @@
             <?php include('prod-desc-nav-detail.php'); ?>
         </div>
     </section>
-    <div class="divider"></div>
-    <section class="section" data-section="service-map">
-        <div class="container">
-            <header class="section-head">
-                <div class="section-heading">
-                    <h2><?php echo Labels::getLabel('LBL_Where_you_will_be', $siteLangId); ?></h2>
-                </div>
-            </header>
-            <div class="row">
-                <div class="col-lg-12">
-                    <?php
-                    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
-                    <div class="service-map">
-                        <div class="service-map-body" id="map" style="height: 600px;"></div>
+    <?php if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+        <div class="divider"></div>
+        <section class="section" data-section="service-map">
+            <div class="container">
+                <header class="section-head">
+                    <div class="section-heading">
+                        <h2><?php echo Labels::getLabel('LBL_Where_you_will_be', $siteLangId); ?></h2>
                     </div>
-                    <script>
-                    var lat =
-                        <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
-                    var lng =
-                        <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
-                    $.getScript(
-                        "https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places",
-                        function() {
-                            initProductMap(lat, lng);
-                        });
-                    </script>
-                    <?php } ?>
+                </header>
+                <div class="row">
+                    <div class="col-lg-12">
+
+                        <div class="service-map">
+                            <div class="service-map-body" id="map" style="height: 600px;"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+        <script>
+            var lat =
+                <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
+            var lng =
+                <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
+            $.getScript(
+                "https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places",
+                function() {
+                    initProductMap(lat, lng);
+                });
+        </script>
+    <?php } ?>
     <div class="relatedProductsSectionJs"></div>
     <div class="recommendedProductsSectionJs"></div>
     <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && (!empty($reviews) || $canSubmitFeedback)) {
