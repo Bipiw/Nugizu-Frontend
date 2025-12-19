@@ -34,9 +34,14 @@ class ShopSearch extends SearchBase
         }
     }
 
-    public function setDefinedCriteria($langId = 0, $isActive = true)
+    public function setDefinedCriteria($langId = 0, $isActive = true, $doNotJoinUser = false)
     {
-        $this->joinShopOwner($isActive);
+        if (false == $doNotJoinUser) {
+            $this->joinShopOwner($isActive);
+        } else {
+            $this->addCondition('shop_user_valid', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+            $this->addCondition('shop_supplier_display_status', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
+        }
         $this->joinShopCountry($langId, $isActive);
         $this->joinShopState($langId, $isActive);
     }

@@ -48,14 +48,14 @@ class ShopsController extends MyAppController
         $prodShopSrch = new ProductSearch(0);
         $prodShopSrch->addMultipleFields(array('distinct(shop_id)'));
         $prodShopSrch->setGeoAddress();
-        $prodShopSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true]);
+        $prodShopSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true]);
         $prodShopSrch->validateAndJoinDeliveryLocation();
         $prodShopSrch->joinProductToCategory();
         $prodShopSrch->doNotCalculateRecords();
         $prodShopSrch->doNotLimitRecords();
 
         $srch = new ShopSearch($this->siteLangId);
-        $srch->setDefinedCriteria($this->siteLangId);
+        $srch->setDefinedCriteria($this->siteLangId, true, true);
         $srch->joinTable('(' . $prodShopSrch->getQuery() . ')', 'INNER JOIN', 'temp.shop_id = s.shop_id', 'temp');
 
         $flds = [
