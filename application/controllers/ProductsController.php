@@ -612,7 +612,7 @@ class ProductsController extends MyAppController
         $prodSrch = clone $prodSrchObj;
         $prodSrch->setLocationBasedInnerJoin(false);
         $prodSrch->setGeoAddress();
-        $prodSrch->setDefinedCriteria(0, 0, array('product_id' => $productId), false);
+        $prodSrch->setDefinedCriteria(0, 0, array('product_id' => $productId, 'doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true), false);
         $prodSrch->joinProductToCategory();
         $prodSrch->joinShopSpecifics();
         $prodSrch->joinProductSpecifics();
@@ -631,13 +631,7 @@ class ProductsController extends MyAppController
         if (UserAuthentication::isUserLogged()) {
             $loggedUserId = UserAuthentication::getLoggedUserId();
         }
-        if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
-            $prodSrch->joinFavouriteProducts($loggedUserId);
-            $prodSrch->addFld('IFNULL(ufp_id, 0) as ufp_id');
-        } else {
-            $prodSrch->joinUserWishListProducts($loggedUserId);
-            $prodSrch->addFld('COALESCE(uwlp.uwlp_selprod_id, 0) as is_in_any_wishlist');
-        }
+
         $prodSrch->addCondition('selprod_code', 'IS NOT', 'mysql_func_null', 'and', true);
         $prodSrch->addMultipleFields(
             array(
@@ -674,7 +668,6 @@ class ProductsController extends MyAppController
                 'brand_id',
                 'COALESCE(brand_name, brand_identifier) as brand_name',
                 'brand_short_description',
-                'user_name',
                 'shop_id',
                 'COALESCE(shop_name, shop_identifier) as shop_name',
                 'splprice_display_dis_type',
@@ -697,8 +690,6 @@ class ProductsController extends MyAppController
                 'product_fulfillment_type',
                 'product_attachements_with_inventory',
                 'selprod_product_id',
-                'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name',
-                'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name',
                 'selprod_condition',
                 'product_warranty_unit',
                 'shop_rfq_enabled',
@@ -714,14 +705,60 @@ class ProductsController extends MyAppController
                 'product_show_contact',
                 'selprod_lng',
                 'selprod_lat',
-                'selprod_has_location'
+                'selprod_has_location',
+                'shop_country_id',
+                'shop_state_id',
             )
         );
+
         $productRs = $prodSrch->getResultSet();
         $row = FatApp::getDb()->fetch($productRs);
         $row = (is_array($row) ? $row : []);
 
         if (!empty($row)) {
+            $row['is_in_any_wishlist'] = 0;
+            $row['ufp_id'] = 0;
+            $row['shop_state_name'] = '';
+            $row['shop_country_name'] = '';
+
+            $row['user_name'] = User::getAttributesById($row['selprod_user_id'], 'user_name');
+
+            $state = States::getSearchObject(true, $this->siteLangId);
+            $state->joinTable(Countries::DB_TBL, 'INNER JOIN', 'state_country_id=country_id', 'c');
+            $state->joinTable(Countries::DB_TBL_LANG, 'LEFT JOIN', 'countrylang_country_id=country_id', 'cl');
+            $state->doNotCalculateRecords();
+            $state->doNotLimitRecords();
+            $state->addMultipleFields(['COALESCE(state_name,state_identifier) as shop_state_name', 'COALESCE(country_name,country_code) as shop_country_name']);
+            $state->addCondition('country_id', '=', $row['shop_country_id']);
+            $state->addCondition('state_id', '=', $row['shop_state_id']);
+            $state->addCondition('countrylang_lang_id', '=', $this->siteLangId);
+            $res = FatApp::getDb()->fetch($state->getResultSet());
+            $row['shop_state_name'] = $res['shop_state_name'] ?? '';
+            $row['shop_country_name'] = $res['shop_country_name'] ?? '';
+
+            if ($loggedUserId) {
+                if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
+                    $favSrch = new SearchBase(Product::DB_TBL_PRODUCT_FAVORITE);
+                    $favSrch->doNotCalculateRecords();
+                    $favSrch->doNotLimitRecords();
+                    $favSrch->addCondition('ufp_selprod_id', '=', 'mysql_func_' . $row['selprod_id'], 'AND', true);
+                    $favSrch->addCondition('ufp_user_id', '=', 'mysql_func_' . $loggedUserId, 'AND', true);
+                    $favSrch->addMultipleFields(array('ufp_id'));
+                    $res = FatApp::getDb()->fetch($favSrch->getResultSet());
+                    $row['ufp_id'] = $res['ufp_id'] ?? 0;
+                } else {
+                    $wislistPSrchObj = new UserWishListProductSearch();
+                    $wislistPSrchObj->joinWishLists();
+                    $wislistPSrchObj->doNotCalculateRecords();
+                    $wislistPSrchObj->doNotLimitRecords();
+                    $wislistPSrchObj->addCondition('uwlist_user_id', '=', 'mysql_func_' . $loggedUserId, 'AND', true);
+                    $wislistPSrchObj->addCondition('uwlp_selprod_id', '=', 'mysql_func_' . $row['selprod_id'], 'AND', true);
+                    $wislistPSrchObj->addMultipleFields(array('uwlp_selprod_id', 'uwlp_uwlist_id'));
+                    $res = FatApp::getDb()->fetch($wislistPSrchObj->getResultSet());
+                    $row['is_in_any_wishlist'] = (isset($res['uwlp_selprod_id']) && $res['uwlp_selprod_id'] > 0) ? 1 : 0;
+                }
+            }
+
             $selProdReviewObj = $this->getSelProdReviewObj();
             $selProdReviewObj->addCondition('spr.spreview_product_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $selProdReviewObj->addCondition('spreview_product_id', '=', $row['product_id']);
