@@ -4,6 +4,7 @@ class SellerProductSpecifics extends MyAppModel
 {
     public const DB_TBL = 'tbl_seller_product_specifics';
     public const DB_TBL_PREFIX = 'sps_';
+    public const DB_TBL_FOREIGN_PREFIX = 'selprod_';
 
     public function __construct($id = 0)
     {

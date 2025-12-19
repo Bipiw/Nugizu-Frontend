@@ -614,9 +614,6 @@ class ProductsController extends MyAppController
         $prodSrch->setGeoAddress();
         $prodSrch->setDefinedCriteria(0, 0, array('product_id' => $productId, 'doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true), false);
         $prodSrch->joinProductToCategory();
-        $prodSrch->joinShopSpecifics();
-        $prodSrch->joinProductSpecifics();
-        $prodSrch->joinSellerProductSpecifics();
         $prodSrch->joinSellerSubscription();
         $prodSrch->addSubscriptionValidCondition();
         $prodSrch->validateAndJoinDeliveryLocation(false);
@@ -680,18 +677,12 @@ class ProductsController extends MyAppController
                 'selprod_available_from',
                 'selprod_min_order_qty',
                 'product_updated_on',
-                'product_warranty',
-                'selprod_return_age',
-                'selprod_cancellation_age',
-                'shop_return_age',
-                'shop_cancellation_age',
                 'selprod_fulfillment_type',
                 'shop_fulfillment_type',
                 'product_fulfillment_type',
                 'product_attachements_with_inventory',
                 'selprod_product_id',
                 'selprod_condition',
-                'product_warranty_unit',
                 'shop_rfq_enabled',
                 'selprod_cart_type',
                 'selprod_hide_price',
@@ -710,7 +701,6 @@ class ProductsController extends MyAppController
                 'shop_state_id',
             )
         );
-
         $productRs = $prodSrch->getResultSet();
         $row = FatApp::getDb()->fetch($productRs);
         $row = (is_array($row) ? $row : []);
@@ -721,6 +711,21 @@ class ProductsController extends MyAppController
             $row['shop_state_name'] = '';
             $row['shop_country_name'] = '';
 
+            $shopSpecific = ShopSpecifics::getAttributesById($row['shop_id'], ['shop_return_age',  'shop_cancellation_age']);
+            if (!$shopSpecific) {
+                $shopSpecific = ['shop_return_age' => 0, 'shop_cancellation_age' => 0];
+            }
+
+            $prodSpecific = ProductSpecifics::getAttributesById($row['product_id'], ['product_warranty', 'product_warranty_unit']);
+            if (!$prodSpecific) {
+                $prodSpecific = ['product_warranty' => 0, 'product_warranty_unit' => 0];
+            }
+            $selProdSpecific = SellerProductSpecifics::getAttributesById($row['selprod_id'], ['selprod_return_age', 'selprod_cancellation_age']);
+            if (!$selProdSpecific) {
+                $selProdSpecific = ['selprod_return_age' => 0, 'selprod_cancellation_age' => 0];
+            }
+
+            $row = array_merge($row, $shopSpecific, $prodSpecific, $selProdSpecific);
             $row['user_name'] = User::getAttributesById($row['selprod_user_id'], 'user_name');
 
             $state = States::getSearchObject(true, $this->siteLangId);
@@ -984,7 +989,7 @@ class ProductsController extends MyAppController
             /* ] */
 
             $optionSrchObj = new ProductSearch($this->siteLangId);
-            $optionSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true]);
+            $optionSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true]);
             $optionSrchObj->doNotCalculateRecords();
             $optionSrchObj->doNotLimitRecords();
             $optionSrchObj->joinTable(SellerProduct::DB_TBL_SELLER_PROD_OPTIONS, 'LEFT OUTER JOIN', 'selprod_id = tspo.selprodoption_selprod_id', 'tspo');
@@ -1050,10 +1055,10 @@ class ProductsController extends MyAppController
 
         if (1 == $page || false === MOBILE_APP_API_CALL) {
             $srch = new ShopSearch($this->siteLangId);
-            $srch->setDefinedCriteria($this->siteLangId);
+            $srch->setDefinedCriteria($this->siteLangId, true, true);
             $srch->doNotCalculateRecords();
             $srch->addMultipleFields(
-                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city', 'shop_lng', 'shop_lat')
+                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city', 'shop_lng', 'shop_lat', 'shop_avg_rating', 'shop_total_reviews')
             );
             $srch->addCondition('shop_id', '=', $product['shop_id']);
             $srch->setPageSize(1);
@@ -1062,7 +1067,7 @@ class ProductsController extends MyAppController
 
             $shop_rating = 0;
             if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
-                $shop_rating = SelProdRating::getSellerRating($shop['shop_user_id'], true);
+                $shop_rating = $shop['shop_avg_rating'] ?? SelProdRating::getSellerRating($shop['shop_user_id'], true);
             }
 
 
@@ -1127,7 +1132,7 @@ class ProductsController extends MyAppController
             $this->set('product', $product);
             $this->set('shop_rating', $shop_rating);
             $this->set('shop', $shop);
-            $this->set('shopTotalReviews', SelProdReview::getSellerTotalReviews($shop['shop_user_id'], true));
+            $this->set('shopTotalReviews', $shop['shop_total_reviews'] ?? SelProdReview::getSellerTotalReviews($shop['shop_user_id'], true));
             $this->set('productImagesArr', $productGroupImages);
 
 
