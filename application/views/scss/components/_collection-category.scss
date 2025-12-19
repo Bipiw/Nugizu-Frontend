@@ -9,11 +9,15 @@
 
     &-banner {
         @include placeholder;
+        border-radius: $radius;
+        overflow: hidden;
 
         @include media-breakpoint-up(xl) {
             max-width: 278px;
             flex: 0 0 278px;
         }
+
+        img {}
     }
 
     &-grid {
@@ -21,7 +25,6 @@
         grid-column-gap: 1px;
         grid-row-gap: 1px;
         background-color: $border-color;
-
         display: grid;
         border: $border;
         border-radius: $kart;
@@ -35,8 +38,6 @@
     }
 
     &-item {
-
-
         @include bg-white;
         padding: $gap;
         min-width: 0;
@@ -46,7 +47,7 @@
     &-head {
         font-size: 1rem;
         color: $txt-body;
-        margin-bottom: 0.5rem;
+        margin-bottom: 1rem;
         @include truncate(100%);
         display: block;
     }
@@ -63,7 +64,7 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 0.5rem;
 
         a {
             @include truncate(100%);
@@ -80,6 +81,7 @@
     &-product {
         @include placeholder;
         aspect-ratio: $product-ratio;
+        border-radius: $radius;
         width: 100%;
         max-width: 128px;
         display: block;
@@ -353,11 +355,9 @@
     }
 
     &-item {
-
-
         @include bg-white;
         border-radius: $kart;
-        border: 1px solid #ebebeb;
+        border: 1px solid oklch(0.9401 0 0);
         padding: $gap;
         // border: $border;
     }

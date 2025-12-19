@@ -414,6 +414,7 @@ mark,
     }
 
     &:is(:hover, :focus) {
+      @include bg-brand;
       box-shadow: none;
 
       span {}
