@@ -821,6 +821,7 @@ class CustomController extends MyAppController
         $srch->addMultipleFields($dbFlds);
 
         $srch->addCondition('rfq_id', '=', $rfqId);
+        $srch->doNotCalculateRecords();
         $this->set("rfqData", FatApp::getDb()->fetch($srch->getDataResultSet()));
         $this->_template->render();
     }
