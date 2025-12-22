@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($collection['categories']) && count($collection['categories'])) {
     $recordCount = count($collection['categories']);
-?>
+    ?>
     <section class="section" data-collection="collection-categories">
         <div class="container">
             <div class="section-body">
@@ -10,7 +10,7 @@
                     foreach ($collection['categories'] as $category) {
                         $rootParentId = FatUtility::int(current(explode('_', $category['prodcat_code'])));
                         $rootParentId = (1 > $rootParentId) ? $category['prodcat_id'] : $rootParentId;
-                    ?>
+                        ?>
                         <div class="catalog-carousal-item">
                             <?php
                             $image = AttachedFile::getAttachment(AttachedFile::FILETYPE_CATEGORY_THUMB, $category['prodcat_id']);
@@ -40,13 +40,13 @@
                 </div>
             </div>
             <?php /*if (count($collection['categories']) > Collections::LIMIT_CATEGORY_LAYOUT3) { ?>
-       <div class="section-foot">
-           <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
-               class="link-underline">
-               <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
-           </a>
-       </div>
-       <?php } */ ?>
+      <div class="section-foot">
+          <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+              class="link-underline">
+              <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+          </a>
+      </div>
+      <?php } */ ?>
         </div>
         <script>
             $('.industryCarousalJs').not('.slick-initialized').slick({
@@ -58,23 +58,23 @@
                 prevArrow: '<button class="slick-arrow slick-prev"><span></span> </button>',
                 nextArrow: '<button class="slick-arrow slick-next"><span></span> </button>',
                 responsive: [{
-                        breakpoint: 1180,
-                        settings: {
-                            slidesToShow: 8,
-                        }
-                    },
-                    {
-                        breakpoint: 769,
-                        settings: {
-                            slidesToShow: 5,
-                        }
-                    },
-                    {
-                        breakpoint: 480,
-                        settings: {
-                            slidesToShow: 4,
-                        }
+                    breakpoint: 1180,
+                    settings: {
+                        slidesToShow: 8,
                     }
+                },
+                {
+                    breakpoint: 769,
+                    settings: {
+                        slidesToShow: 5,
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow: 4,
+                    }
+                }
                 ]
             })
         </script>

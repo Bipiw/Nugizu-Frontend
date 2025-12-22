@@ -2,7 +2,7 @@
 <?php if (isset($collection['categories']) && count($collection['categories'])) {
     $displayIcon = (Collections::TYPE_CATEGORY_LAYOUT7 == $collection['collection_layout_type']) ? true : false;
     ?>
-    <section class="section" data-collection="collection-categories">
+    <section class="section section-sm" data-collection="collection-categories-industry">
         <div class="container">
             <div class="section-body">
                 <div class="js-carousel industry-carousal" data-slides="8,6,4,4,4" data-arrows="true" data-slickdots="true"

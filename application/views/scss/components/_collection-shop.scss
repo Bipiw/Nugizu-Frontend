@@ -210,9 +210,9 @@
     }
 
     &-item {
-        background-color: var(--bg-gray-lightest);
+        background-color: var(--bg-beige);
         border-radius: $kart;
-        padding: 1px;
+        padding: 0;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -220,10 +220,12 @@
 
     &-head {
         padding: $gap;
-
         @include bg-white;
+        border-radius: 7px;
         display: flex;
         align-items: center;
+        border: solid 1px var(--bg-beige);
+        border-bottom: none;
     }
 
     &-body {
