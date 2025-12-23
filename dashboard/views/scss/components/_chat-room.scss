@@ -12,13 +12,14 @@
   }
 
   &-foot {
+    @include bg-white;
+    border-top: $border;
     padding: 1.5rem 2rem;
     position: sticky;
     bottom: 0;
     z-index: 1;
     //background-color: #fff;
-    @include bg-white;
-    border-top: $border;
+
     display: flex;
     flex-flow: row wrap;
     gap: 0.5rem;
@@ -56,7 +57,7 @@
       margin-#{$end-direction}: auto;
 
       .messages-chat-bubble {
-        background-color: var(--bg-gray-dark);
+        @include bg-gray;
         border-bottom-left-radius: 0;
       }
 
@@ -69,8 +70,8 @@
       margin-#{$start-direction}: auto;
 
       .messages-chat-bubble {
-        color: var(--txt-white);
-        background-color: var(--bg-gray-dark);
+
+        @include bg-gray;
         border-bottom-right-radius: 0;
       }
 

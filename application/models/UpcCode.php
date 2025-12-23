@@ -30,6 +30,7 @@ class UpcCode extends MyAppModel
         $srch->addCondition(self::DB_TBL_PREFIX . 'product_id', '=', 'mysql_func_' . $product_id, 'AND', true);
         $srch->addCondition(self::DB_TBL_PREFIX . 'options', '=', 'mysql_func_' . $optionvalue_id, 'AND', true);
         $srch->addFld('upc_code');
+        $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         $code = $db->fetch($rs);
         if (empty($code)) {

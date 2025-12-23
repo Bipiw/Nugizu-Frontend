@@ -1001,6 +1001,19 @@ class MyAppController extends FatController
             $pageRecordCount = FilterHelper::decrypt($post['pageRecordCount']);
         }
 
+        if (MOBILE_APP_API_CALL == true) {
+            $maxRecordCount = ($page * $pageSize) + 1;
+            $initilSrch = clone $recordCountSrch;
+            $initilSrch->addFld('1');
+            $initilSrch->doNotCalculateRecords();
+            $initilSrch->setPageSize(1);
+            $initilSrch->setPageNumber($maxRecordCount);
+            $res = FatApp::getDb()->fetch($initilSrch->getResultSet());
+            if (!empty($res)) {
+                $pageRecordCount = $maxRecordCount;
+            }
+        }
+
         if (0 < $pageRecordCount) {
             $this->setPageRecord($pageRecordCount, $pageSize, $page);
             return;

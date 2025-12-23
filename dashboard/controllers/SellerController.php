@@ -6963,7 +6963,7 @@ class SellerController extends SellerBaseController
         }
 
         /* [ if shipping not handled by seller then seller can not update status to ship and delived */
-        if (!CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id']) && $opRow['op_product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+        if (!CommonHelper::canAvailShippingChargesBySeller($opRow['op_selprod_user_id'], $opRow['opshipping_by_seller_user_id']) &&  0 == FatApp::getConfig('CONF_CAN_SELLER_GENERATE_LABEL', FatUtility::VAR_INT, 0) && $opRow['op_product_type'] != Product::PRODUCT_TYPE_SERVICE) {
             $this->processingStatuses = array_diff($this->processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS"));
             if ($pickupOrder) {
                 $this->processingStatuses = [];

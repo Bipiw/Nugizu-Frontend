@@ -529,6 +529,7 @@
   }
 }
 
+//.rewards
 .rewards {
   background-color: $bg-gray;
   border-radius: $common-radius;
@@ -585,6 +586,7 @@
   }
 }
 
+//.list-addresses 
 .list-addresses {
   display: grid;
   grid-gap: 3rem;
@@ -654,6 +656,7 @@
   }
 }
 
+//.addresses
 .addresses {
   display: block;
 
@@ -857,7 +860,6 @@
   }
 
 
-
   //address-selected
   .address-selected {
     border-radius: $radius;
@@ -875,7 +877,6 @@
     font-size: 0.85rem;
     flex: 1;
   }
-
 
 }
 
@@ -1184,10 +1185,8 @@
   }
 }
 
-
 //.shippings-head
 .shippings-head {
-
   @include bg-white;
   //border-bottom: $border;
   border-bottom: none;
@@ -1249,6 +1248,4 @@
       // background-color: transparent;
     }
   }
-
-
 }
