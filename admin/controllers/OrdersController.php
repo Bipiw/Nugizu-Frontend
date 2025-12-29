@@ -1155,8 +1155,8 @@ class OrdersController extends ListingBaseController
             }
         }
 
-        if (!empty($this->error) && isset($data['op_invoice_number'])) {
-            LibHelper::exitWithError($data['op_invoice_number'] . '-' . $this->error, true);
+        if (!empty($this->error)) {
+            LibHelper::exitWithError($this->error, true);
         }
 
         $this->set('msg', $this->str_update_record);
