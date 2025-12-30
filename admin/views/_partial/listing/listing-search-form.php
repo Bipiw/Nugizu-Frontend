@@ -78,7 +78,7 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) {
                                 $fld = $frmSearch->getField('keyword');
                                 $fld->setFieldtagAttribute('autocomplete', 'off');
                                 $fld->setFieldtagAttribute('title', $fld->getFieldtagAttribute('placeholder'));
-                                // echo $frmSearch->getFieldHtml('keyword');
+                                echo $frmSearch->getFieldHtml('keyword');
                             } else {
                                 $fld = $frmSearch->getField($firstElement['name']);
                                 $fld->setFieldtagAttribute('autocomplete', 'off');
