@@ -52,7 +52,7 @@ foreach ($arrListing as $sn => $row) {
                 }
                 $imagePluginDimensions = ImageDimension::getData(ImageDimension::TYPE_PLUGIN_IMAGE, ImageDimension::VIEW_ICON);
                 $imageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'plugin', array($row['plugin_id'], ImageDimension::VIEW_ICON), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                $imgHtm = '<img data-aspect-ratio = "' . $imagePluginDimensions[ImageDimension::VIEW_ICON]['aspectRatio'] . '" src="' . $imageUrl . '" data-ratio="' . $aspectRatio . '">';
+                $imgHtm = '<div class="placeholder-thumb"><img data-aspect-ratio = "' . $imagePluginDimensions[ImageDimension::VIEW_ICON]['aspectRatio'] . '" src="' . $imageUrl . '" data-ratio="' . $aspectRatio . '"></div>';
                 $td->appendElement('plaintext', $tdAttr, $imgHtm, true);
                 break;
             case 'plugin_name':
@@ -74,7 +74,7 @@ foreach ($arrListing as $sn => $row) {
                         $fn = 'redirectToTrackingCodeRelation()';
                     }
                 }
-                
+
                 $statusAct = ($canEdit) ? 'updateStatus(event, this, ' . $row['plugin_id'] . ', ' . ((int) !$row[$key]) . ', \'' . $fn . '\')' : 'return false;';
                 if (!empty($otherPluginTypes) && $canEdit) {
                     if (empty($msg)) {
@@ -164,8 +164,8 @@ $frm->addHiddenField('', 'status'); ?>
             $msg = Labels::getLabel("MSG_TURNING_ON_{PLUGIN-TYPE}_WILL_TURN_OFF_{OTHER-PLUGIN-TYPE}_PLUGINS._DO_YOU_WANT_TO_CONTINUE_?", $siteLangId);
             $msg = CommonHelper::replaceStringData($msg, ['{PLUGIN-TYPE}' => $pluginTypes[$row['plugin_type']], '{OTHER-PLUGIN-TYPE}' => $otherPluginTypes]);
             $data['msg'] = $msg;
-        } 
-        
+        }
+
         if ($pluginType == Plugin::TYPE_TAX_SERVICES) {
             $plugin = new Plugin();
             if ($plugin->getDefaultPluginData(Plugin::TYPE_TAX_SERVICES, 'plugin_id')) {
