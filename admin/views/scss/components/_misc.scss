@@ -3753,7 +3753,6 @@ $header-height: 65px;
     overflow: hidden;
   }
 
-
   .button__icon-svg--copy {
     position: absolute;
     transform: translate(-150%, 150%);
@@ -3768,6 +3767,10 @@ $header-height: 65px;
     transition: transform 0.3s ease-in-out 0.1s;
     transform: translate(0);
   }
+}
 
-
+.placeholder-thumb {
+  @include placeholder;
+  // aspect-ratio: 1/1;
+  //display: inline-flex;
 }

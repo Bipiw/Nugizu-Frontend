@@ -53,7 +53,7 @@ foreach ($arrListing as $sn => $row) {
                 $statusAct = ($canEdit) ? 'updateApprovalStatus(event, this, ' . $row['brand_id'] . ', ' . ((int) !$row[$key]) . ')' : 'return false;';
                 $statusClass = ($canEdit) ? '' : 'disabled';
                 $checked = applicationConstants::ACTIVE == $row[$key] ? 'checked' : '';
-                $str =  '<label class="switch switch-sm switch-icon"  data-bs-toggle="tooltip" data-placement="top">
+                $str = '<label class="switch switch-sm switch-icon"  data-bs-toggle="tooltip" data-placement="top">
                             <input type="checkbox" data-old-status="' . $row[$key] . '" value="' . $row['brand_id'] . '" ' . $checked . ' onclick="' . $statusAct . '" ' . $statusClass . '>
                             <span class="input-helper"></span>
                         </label>';
