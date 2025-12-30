@@ -86,7 +86,7 @@ class FatMailer extends FatModel
         if (empty($path) || empty($name)) {
             return $this;
         }
-        
+
         array_push($this->attachments, ['path' => $path, 'name' => $name]);
         return $this;
     }
@@ -134,7 +134,7 @@ class FatMailer extends FatModel
 
         if (empty($this->fromEmail)) {
             if ($this->isDemoUrlMail()) {
-                $this->fromEmail = (FatApp::getConfig('CONF_SEND_SMTP_EMAIL'))? FatApp::getConfig("CONF_SMTP_USERNAME"): DEMO_FROM_EMAIL;
+                $this->fromEmail = (FatApp::getConfig('CONF_SEND_SMTP_EMAIL')) ? FatApp::getConfig("CONF_SMTP_USERNAME") : DEMO_FROM_EMAIL;
             } else {
                 $this->fromEmail = FatApp::getConfig("CONF_FROM_EMAIL");
             }
@@ -420,8 +420,8 @@ class FatMailer extends FatModel
                     <img alt="' . $title . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_SOCIAL_PLATFORM, ImageDimension::VIEW_NORMAL) . ' style="margin:1px auto 0; display:block;" src = "' . $imgSrc . '"/>
                 </a>';
             } /* elseif ($row['splatform_icon_class'] != '') {
-                $imgSrc = UrlHelper::generateFullUrl('', '', array(), CONF_WEBROOT_FRONT_URL) . 'images/' . $row['splatform_icon_class'] . '.png';
-            } */
+             $imgSrc = UrlHelper::generateFullUrl('', '', array(), CONF_WEBROOT_FRONT_URL) . 'images/' . $row['splatform_icon_class'] . '.png';
+         } */
         }
 
 
