@@ -9,16 +9,16 @@
   .color-swatch {
     input {
       //border: none !important;
-      border: $border !important;
+      border: solid 1px #fff !important;
       background-color: transparent;
-      //box-shadow: $shadow1;
+      box-shadow: none;
       cursor: pointer;
       padding: 0;
       outline: none;
       height: 40px;
       width: 40px;
       aspect-ratio: 1/1;
-      border-radius: 50%;
+      // border-radius: 50%;
     }
   }
 

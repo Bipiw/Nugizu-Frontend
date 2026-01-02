@@ -63,6 +63,11 @@ $bg-form-inverse: #fff;
     }
 }
 
+.error {
+    border: 1px solid $danger-color;
+    background-color: transparent;
+}
+
 @mixin select {
     @include input;
     padding-#{$end-direction}: 30px;
