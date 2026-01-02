@@ -56,7 +56,8 @@ foreach ($arrListing as $sn => $row) {
                         $href = UrlHelper::getStaticImageUrl($icon['afile_physical_path']);
                     }
     
-                    $slideImage = '<a class="media-type" href="' . $href . '" data-featherlight="' . $featherLightFn . '" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666"><img data-aspect-ratio = "' . $imageSlideDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'] . '" class="banner-thumb"  title="' . $row['slide_title'] . '" alt="' . $row['slide_title'] . '" src="' . $url . '">' . $videoIcon . '</a>';
+                    $slideImage = '<div class="placeholder-thumb" style="width: 200px; height
+                    :112px;"><a class="media-type" href="' . $href . '" data-featherlight="' . $featherLightFn . '" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666"><img data-aspect-ratio = "' . $imageSlideDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'] . '" class="banner-thumb"  title="' . $row['slide_title'] . '" alt="' . $row['slide_title'] . '" src="' . $url . '">' . $videoIcon . '</a></div>';
                     $td->appendElement('plaintext', $tdAttr, $slideImage, true);
                     break;
                 $icon = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $row['slide_id'], 0, $siteLangId);
