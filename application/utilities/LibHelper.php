@@ -579,8 +579,8 @@ class LibHelper extends FatUtility
     public static function correctMisspelled($keyword)
     {
         $pluginObj = new Plugin();
-        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
-        if (!empty($pluginData)) {
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type', 'plugin_active']);
+        if (!empty($pluginData) && $pluginData['plugin_active'] == applicationConstants::YES) {
             $langId = CommonHelper::getLangId();
             $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
             if (false === $pluginObj->init()) {
