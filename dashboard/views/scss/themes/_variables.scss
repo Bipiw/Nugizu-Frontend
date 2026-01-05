@@ -1,6 +1,5 @@
  @mixin theme($theme) {
  	@if $theme ==light {
-
  		// Base Colors
  		--bg-white: hsl(0, 0%, 100%);
  		--bg-white-text: hsl(0, 0%, 10%);
