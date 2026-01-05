@@ -442,7 +442,7 @@ if (null != $fld) {
                     }).on("select2:unselecting", function(e) {
                         clearSearch();
                     }).on('select2:open', function(e) {
-                        $('#categoryJs').data("select2").$dropdown.addClass("custom-select2 custom-select2-single");
+                        $('#categoryJs').data("select2").$dropdown.addClass("custom-select2 custom-select2-single custom-select2-width");
                     })
                     .data("select2").$container.addClass("custom-select2 custom-select2-single");
             }
