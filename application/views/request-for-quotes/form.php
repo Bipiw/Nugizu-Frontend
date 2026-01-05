@@ -251,21 +251,21 @@ if (null != $fld) {
                 </div>
             <?php } ?>
             <div class="row mt-4">
-                    <div class="col-md-6">
-                        <div class="quote-for-qty">
-                            <div class="qty-wrap input-group">
-                                <label class="label">
-                                    <?php echo Labels::getLabel('LBL_REQUIRED_QUANTITY'); ?>
-                                    <span class="spn_must_field">*</span>
-                                </label>
-                                <div class="input-group groupFieldsJs">
-                                    <?php echo $frm->getFieldHtml('rfq_quantity');
-                                    echo $frm->getFieldHtml('rfq_quantity_unit');
-                                    ?>
-                                </div>
+                <div class="col-md-6">
+                    <div class="quote-for-qty">
+                        <div class="qty-wrap input-group">
+                            <label class="label">
+                                <?php echo Labels::getLabel('LBL_REQUIRED_QUANTITY'); ?>
+                                <span class="spn_must_field">*</span>
+                            </label>
+                            <div class="input-group groupFieldsJs">
+                                <?php echo $frm->getFieldHtml('rfq_quantity');
+                                echo $frm->getFieldHtml('rfq_quantity_unit');
+                                ?>
                             </div>
                         </div>
                     </div>
+                </div>
                 <div class="col-lg-6">
                     <div class="form-group">
                         <div class="field-set">
@@ -414,32 +414,37 @@ if (null != $fld) {
             var categorySelector = $("#categoryJs");
             if (0 < categorySelector.length) {
                 categorySelector.select2({
-                    tags: true,
-                    closeOnSelect: true,
-                    allowClear: true,
-                    dir: langLbl.layoutDirection,
-                    placeholder: categorySelector.attr('placeholder'),
-                    dropdownParent: categorySelector.closest('form'),
-                    ajax: {
-                        url: fcom.makeUrl('Products', 'linksAutocomplete'),
-                        dataType: 'json',
-                        delay: 250,
-                        method: 'post',
-                        data: function(params) {
-                            return {
-                                keyword: params.term,
-                                langId: <?php echo $siteLangId; ?>
-                            };
+                        tags: true,
+                        closeOnSelect: true,
+                        allowClear: true,
+                        dir: langLbl.layoutDirection,
+                        placeholder: categorySelector.attr('placeholder'),
+                        dropdownParent: categorySelector.closest('form'),
+                        ajax: {
+                            url: fcom.makeUrl('Products', 'linksAutocomplete'),
+                            dataType: 'json',
+                            delay: 250,
+                            method: 'post',
+                            data: function(params) {
+                                return {
+                                    keyword: params.term,
+                                    langId: <?php echo $siteLangId; ?>
+                                };
+                            },
+                            processResults: function(data, params) {
+                                return {
+                                    results: data.results
+                                };
+                            },
+                            cache: true
                         },
-                        processResults: function(data, params) {
-                            return {
-                                results: data.results
-                            };
-                        },
-                        cache: true
-                    },
-                    minimumInputLength: 0,
-                });
+                        minimumInputLength: 0,
+                    }).on("select2:unselecting", function(e) {
+                        clearSearch();
+                    }).on('select2:open', function(e) {
+                        $('#categoryJs').data("select2").$dropdown.addClass("custom-select2 custom-select2-single");
+                    })
+                    .data("select2").$container.addClass("custom-select2 custom-select2-single");
             }
 
             $(document).on('change', '#rfqProductTypeJs', function() {
