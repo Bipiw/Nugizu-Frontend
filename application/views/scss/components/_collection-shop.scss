@@ -106,6 +106,10 @@
             grid-template-columns: repeat(4, 1fr);
         }
 
+        &[data-view="5"] {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
         &[data-view="6"] {
             grid-template-columns: repeat(6, 1fr);
         }
