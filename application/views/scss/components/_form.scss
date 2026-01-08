@@ -583,30 +583,6 @@ $input-border-focus: var(--border-color);
     }
 }
 
-.list-radio {
-    display: flex;
-    gap: 2px;
-
-    li {
-        list-style-type: none;
-    }
-
-    .radio,
-    .checkbox {
-        padding: 10px 1rem;
-        background-color: $bg-gray;
-        height: $input-height;
-        border-radius: $input-border-radius;
-        display: flex;
-        align-items: center;
-
-        &:hover {
-            background-color: var(--bg-gray-dark);
-        }
-    }
-}
-
-
 .list-radio-group {
     background-color: $bg-gray;
     background-color: #f3f3f4;

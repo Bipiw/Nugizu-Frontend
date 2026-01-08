@@ -100,3 +100,95 @@
 
     }
 }
+
+//
+
+.list-radio {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    flex-wrap: wrap;
+
+    li {
+        margin: 0;
+    }
+
+    /* Hide native radio */
+    input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    label.radio {
+        @include bg-white;
+        border: $border;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px 10px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        user-select: none;
+        transition: background 0.25s ease,
+            color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.15s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+        /* Check icon */
+        &::before {
+            @include bg-form;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='rgba(255,255,255,1)'%3E%3Cpath fill='none' d='M0 0h24v24H0z'%3E%3C/path%3E%3Cpath d='M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: 13px;
+            background-position: center;
+            background-repeat: no-repeat;
+            content: "";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+
+        /* Hover */
+        &:hover {
+            background-color: transparent;
+            border-color: $bg-form;
+            color: $bg-form ;
+        }
+
+        /* Active press */
+        &:active {
+            transform: scale(0.96);
+        }
+
+        /* Selected state */
+        &:has(input:checked) {
+            //background: $primary-soft;
+            border-color: $bg-form;
+            color: $bg-form ;
+            // box-shadow: 0 6px 16px rgba($primary, 0.18);
+
+            &::before {
+                width: 1.125rem;
+                height: 1.125rem;
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    }
+}
