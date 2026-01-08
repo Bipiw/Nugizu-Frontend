@@ -80,6 +80,7 @@
     white-space: nowrap;
     @include bg-white;
     border: 0;
+    gap: 5px;
 
     &:focus,
     &:hover {

@@ -87,6 +87,7 @@
 
     //multiple
     .select2-selection--multiple {
+        @include bg-white;
         padding-bottom: 17px;
         border: $border !important;
 
