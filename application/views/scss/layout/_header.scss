@@ -123,7 +123,7 @@ $header-height: 122px;
 
   //middle-bar
   .middle-bar {
-    padding: 10px 0;
+    padding-block: 0.5rem;
 
     @include media-breakpoint-up(md) {
       display: none;
@@ -132,11 +132,14 @@ $header-height: 122px;
 
   .logo {
     width: 120px;
-    margin: 10px 0;
+    margin: 0;
     // margin-#{$end-direction}: 1.5rem;
     display: flex;
     justify-content: center;
 
+    @include media-breakpoint-up(md) {
+      margin: 10px 0;
+    }
 
     @include media-breakpoint-down(lg) {
       max-width: 100px;
