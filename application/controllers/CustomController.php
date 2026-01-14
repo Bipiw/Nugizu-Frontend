@@ -438,7 +438,7 @@ class CustomController extends MyAppController
             }
             $cartObj->updateUserCart(); */
         }
-        LibHelper::trackEvent('payment-failed', $this->siteLangId, MOBILE_APP_API_CALL, null, ['order_id' => $cartOrderId]);
+        LibHelper::trackEvent('payment-failed', $this->siteLangId, MOBILE_APP_API_CALL);
         if (CommonHelper::isAppUser()) {
             $this->set('exculdeMainHeaderDiv', true);
             $this->_template->render(false, false);
