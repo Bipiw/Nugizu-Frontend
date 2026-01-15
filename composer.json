@@ -26,7 +26,8 @@
         "aws/aws-sdk-php": "^3.281",
         "phpjuice/paypal-checkout-sdk": "^3.2",
         "automattic/woocommerce": "^3.0",
-        "deepseek-php/deepseek-php-client": "^2.0.3"
+        "deepseek-php/deepseek-php-client": "^2.0.3",
+        "authorizenet/authorizenet": "^2.0"
     },
     "config": {
         "platform": {
