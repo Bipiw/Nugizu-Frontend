@@ -146,8 +146,9 @@ class AuthorizeAimPayController extends PaymentController
         }
     }
 
-    public function response($orderId)
+     public function response($orderId)
     {
+        sleep(5); // so that all the prcoess should be completed at the backend
         $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
         $merchantAuthentication->setName($this->settings['login_id']);
         $merchantAuthentication->setTransactionKey($this->settings['transaction_key']);
@@ -167,15 +168,18 @@ class AuthorizeAimPayController extends PaymentController
 
                 $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
                 if ($transaction->getInvoiceNumber() == $orderPaymentObj->getOrderNo()) {
-                    $orderPaymentObj->addOrderPayment(
-                        $this->settings['plugin_code'],
-                        $transaction->getTransId(),
-                        $transaction->getSettleAmount(),
-                        "Verified via API",
-                        json_encode($response)
-                    );
-
-                    FatApp::redirectUser(UrlHelper::generateUrl('custom', 'paymentSuccess', array($orderPaymentObj->getOrderNo())));
+                    $status = $transaction->getTransactionStatus();
+                    if ($status == 'capturedPendingSettlement' || $status == 'settledSuccessfully') {
+                        $orderPaymentObj->addOrderPayment(
+                            $this->settings['plugin_code'],
+                            $transaction->getTransId(),
+                            $transaction->getSettleAmount(),
+                            "Verified via API",
+                            json_encode($response)
+                        );
+                        FatApp::redirectUser(UrlHelper::generateUrl('custom', 'paymentSuccess', [$orderPaymentObj->getOrderNo()]));
+                        exit;
+                    }
                 }
             }
         }
