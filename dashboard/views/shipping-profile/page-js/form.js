@@ -44,7 +44,7 @@ $(document).ready(function () {
         fcom.ajax(fcom.makeUrl('shippingProfileProducts', 'search', [profileId]), data, function (res) {
             fcom.removeLoader();
             $(dv).html(res);
-            document.frmProfileProducts.reset();
+            document.frmRecordSearch.reset();
         });
     };
 
@@ -72,7 +72,7 @@ $(document).ready(function () {
         fcom.updateWithAjax(fcom.makeUrl('shippingProfileProducts', 'setup'), data, function (t) {
             var profileId = $('input[name="profile_id"]').val();
             searchProducts(profileId);
-
+            $.ykmodal.close();
         });
     };
 
@@ -225,12 +225,12 @@ $(document).ready(function () {
                 submitBtn.removeAttr('disabled');
             }
         }, 3000);
-    }; 
+    };
 
-    editRateLangForm = function (zoneId, rateId, langId ,autoFillLangData = 0) {
+    editRateLangForm = function (zoneId, rateId, langId, autoFillLangData = 0) {
 
-        fcom.ajax(fcom.makeUrl('shippingZoneRates', 'langForm', [zoneId, rateId, langId,autoFillLangData]), '', function (t) {
-           
+        fcom.ajax(fcom.makeUrl('shippingZoneRates', 'langForm', [zoneId, rateId, langId, autoFillLangData]), '', function (t) {
+
             fcom.closeProcessing();
             $.ykmodal(t);
             fcom.removeLoader();
@@ -306,6 +306,14 @@ $(document).ready(function () {
             $('.selectedStateCount--js_' + countryid).html(0);
         }
     }
+
+    profileProductForm = function (profileId) {
+        fcom.updateWithAjax(fcom.makeUrl('shippingProfileProducts', 'form', [profileId]), '', function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, false);
+            fcom.removeLoader();
+        });
+    };
 })();
 
 $(document).ready(function () {
@@ -365,6 +373,7 @@ $(document).on('keyup', "input[name='product_name']", function () {
     if ('' != currObj.val()) {
         currObj.siblings('ul.dropdown-menu').remove();
         currObj.autocomplete({
+            'appendTo': currObj.closest('.modal'),
             'source': function (request, response) {
                 $.ajax({
                     url: fcom.makeUrl('ShippingProfileProducts', 'autoCompleteProducts'),

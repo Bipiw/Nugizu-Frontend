@@ -13,7 +13,7 @@ class WalletPayController extends MyAppController
         $isAjaxCall = FatUtility::isAjaxCall();
         $sessionOrderId = $_SESSION['shopping_cart']["order_id"] ?? '';
         $subsSessionOrderId = $_SESSION['subscription_shopping_cart']["order_id"] ?? '';
-
+       
         if (!$orderId || (false === MOBILE_APP_API_CALL && ((!empty($sessionOrderId) && $orderId != $sessionOrderId) && (!empty($subsSessionOrderId) && $orderId != $subsSessionOrderId)))) {
             $message = Labels::getLabel('ERR_INVALID_ACCESS', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
@@ -53,9 +53,10 @@ class WalletPayController extends MyAppController
             $cond =   $srch->addCondition('order_type', '=', Orders::ORDER_PRODUCT);
             $cond->attachCondition('order_type', '=', Orders::ORDER_GIFT_CARD);
         }
-       
+
         $rs = $srch->getResultSet();
         $orderInfo = FatApp::getDb()->fetch($rs);
+       
         if (!$orderInfo) {
             $message = Labels::getLabel('ERR_INVALID_ACCESS.', $this->siteLangId);
             if (true === MOBILE_APP_API_CALL) {
@@ -68,9 +69,9 @@ class WalletPayController extends MyAppController
             CommonHelper::redirectUserReferer();
         }
         $orderPaymentFinancials = $orderObj->getOrderPaymentFinancials($orderId);
-
-        if ($orderPaymentFinancials["order_credits_charge"] > 0) {
-            $orderPaymentObj = new OrderPayment($orderId);
+        $orderPaymentObj = new OrderPayment($orderId);
+        
+        if ($orderPaymentFinancials["order_credits_charge"] > 0) {            
             $orderPaymentObj->chargeUserWallet($orderPaymentFinancials["order_credits_charge"]);
         }
 
@@ -83,7 +84,7 @@ class WalletPayController extends MyAppController
             $cartObj->clear();
             $cartObj->updateUserCart();
         }
-
+        
         if (true === MOBILE_APP_API_CALL) {
             $this->set('msg', Labels::getLabel("MSG_PAYMENT_FROM_WALLET_MADE_SUCCESSFULLY", $this->siteLangId));
             $this->_template->render();
@@ -147,7 +148,7 @@ class WalletPayController extends MyAppController
         }
 
         $loggedUserId = UserAuthentication::getLoggedUserId();
-        
+
         $srch = Orders::getSearchObject();
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();

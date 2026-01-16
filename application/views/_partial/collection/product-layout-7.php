@@ -33,12 +33,8 @@
                     data-view="<?php echo $displayCount; ?>" data-arrows="true" data-slickdots="false"
                     data-arrowcontainer="<?php echo $collection['collection_id']; ?>" data-dotscontainer="" data-customarrow="true" dir="<?php echo CommonHelper::getLayoutDirection(); ?>">
                     <?php
-                    $tRightRibbons = $collection['tRightRibbons'];
                     foreach ($collection['products'] as $product) {
                         $selProdRibbons = [];
-                        if (array_key_exists($product['selprod_id'], $tRightRibbons)) {
-                            $selProdRibbons[] = $tRightRibbons[$product['selprod_id']];
-                        }
                     ?>
                         <div class="js-carousel-item">
                             <?php

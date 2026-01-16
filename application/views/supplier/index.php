@@ -19,21 +19,27 @@ if (!empty($slogan)) {
 }
 ?>
 
-<div id="body" class="body" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<main id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <div class="hero-banner" style="<?php echo $bgImageUrl; ?>">
         <div class="container">
             <div class="hero-banner-inner">
                 <div class="seller-slogan">
                     <div class="seller-slogan-txt">
                         <?php if (isset($slogan['epage_label'])) { ?>
-                            <h3><?php echo $slogan['epage_label']; ?></h3>
+                            <h3>
+                                <?php echo $slogan['epage_label']; ?>
+                            </h3>
                         <?php } ?>
 
-                        <p><?php echo $pageContent; ?></p>
+                        <p>
+                            <?php echo $pageContent; ?>
+                        </p>
                     </div>
                 </div>
                 <div class="seller-register-form">
-                    <h2><?php echo Labels::getLabel('L_Register_Today', $siteLangId); ?></h2>
+                    <h2>
+                        <?php echo Labels::getLabel('L_Register_Today', $siteLangId); ?>
+                    </h2>
                     <?php $sellerFrm->developerTags['colClassPrefix'] = 'col-lg-12';
                     $sellerFrm->developerTags['fld_default_col'] = 12;
                     echo $sellerFrm->getFormHtml(); ?>
@@ -70,7 +76,9 @@ if (!empty($slogan)) {
                     <div class="col-lg-8">
                         <header class="section-head section-head-center">
                             <div class="section-heading">
-                                <h2><?php echo Labels::getLabel('LBL_Frequently_Asked_Questions', $siteLangId); ?></h2>
+                                <h2>
+                                    <?php echo Labels::getLabel('LBL_Frequently_Asked_Questions', $siteLangId); ?>
+                                </h2>
                             </div>
                         </header>
                         <div class="section-body">
@@ -78,7 +86,8 @@ if (!empty($slogan)) {
                                 <form name="frmSearchFaqs" method="post" onsubmit="searchFaqsListing(this); return(false);"
                                     class="form" action="javascript:void(0);">
                                     <input placeholder="<?php echo Labels::getLabel('FRM_SEARCH', $siteLangId); ?>"
-                                        class="faq-input no-focus" id="faqQuestionJs" type="search" name="question" value="">
+                                        class="faq-input no-focus" id="faqQuestionJs" type="search" name="question"
+                                        value="">
                                 </form>
                             </div>
                         </div>
@@ -86,7 +95,6 @@ if (!empty($slogan)) {
                 </div>
             </div>
         </section>
-
         <section class="section pt-0">
             <div class="container">
                 <div class="row justify-content-center">
@@ -106,7 +114,9 @@ if (!empty($slogan)) {
             <div class="align-center">
                 <header class="section-head section-head-center">
                     <div class="section-heading">
-                        <h2><?php echo Labels::getLabel('LBL_Still_need_help?', $siteLangId) ?> </h2>
+                        <h2>
+                            <?php echo Labels::getLabel('LBL_Still_need_help?', $siteLangId) ?>
+                        </h2>
                     </div>
                 </header>
                 <a href="<?php echo UrlHelper::generateUrl('custom', 'contact-us'); ?>"
@@ -115,7 +125,7 @@ if (!empty($slogan)) {
             </div>
         </div>
     </section>
-</div>
+</main>
 <script>
     var faqsSearchStringLength = '<?php echo Faq::FAQS_SEARCH_STRING_LENGTH; ?>';
 </script>

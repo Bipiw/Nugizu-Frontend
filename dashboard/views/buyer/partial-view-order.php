@@ -1,36 +1,36 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage . ');
 if (!empty($digitalDownloads)) { ?>
-    <div class="mt-5">
-        <h6>
-            <?php echo Labels::getLabel('LBL_Downloads', $siteLangId); ?>
-        </h6>
-        <div class="js-scrollable table-wrap table-responsive">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_#', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_File', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Language', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Download_times', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Downloaded_count', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Expired_on', $siteLangId); ?>
-                        </th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php $sr_no = 1;
+<div class="mt-5">
+    <h6>
+        <?php echo Labels::getLabel('LBL_Downloads', $siteLangId); ?>
+    </h6>
+    <div class="js-scrollable table-wrap table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_#', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_File', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Language', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Download_times', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Downloaded_count', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Expired_on', $siteLangId); ?>
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $sr_no = 1;
                     foreach ($digitalDownloads as $key => $row) {
                         $lang_name = Labels::getLabel('LBL_All', $siteLangId);
                         if ($row['afile_lang_id'] > 0) {
@@ -61,69 +61,69 @@ if (!empty($digitalDownloads)) { ?>
                         if ($row['downloadable_count'] != -1) {
                             $downloadableCount = $row['downloadable_count'];
                         } ?>
-                        <tr>
-                            <td>
-                                <?php echo $sr_no; ?>
-                            </td>
-                            <td>
-                                <?php echo '<div class="actions-downloads">' . $fileName . '</div>'; ?>
-                            </td>
-                            <td>
-                                <?php echo $lang_name; ?>
-                            </td>
-                            <td>
-                                <?php echo $downloadableCount; ?>
-                            </td>
-                            <td>
-                                <?php echo $row['afile_downloaded_times']; ?>
-                            </td>
-                            <td>
-                                <?php echo $expiry; ?>
-                            </td>
-                            <td>
-                                <?php if ($row['downloadable']) { ?>
-                                    <ul class="actions">
-                                        <?php echo $downloads; ?>
-                                    </ul>
-                                <?php } ?>
-                            </td>
-                        </tr>
-                    <?php $sr_no++;
+                <tr>
+                    <td>
+                        <?php echo $sr_no; ?>
+                    </td>
+                    <td>
+                        <?php echo '<div class="actions-downloads">' . $fileName . '</div>'; ?>
+                    </td>
+                    <td>
+                        <?php echo $lang_name; ?>
+                    </td>
+                    <td>
+                        <?php echo $downloadableCount; ?>
+                    </td>
+                    <td>
+                        <?php echo $row['afile_downloaded_times']; ?>
+                    </td>
+                    <td>
+                        <?php echo $expiry; ?>
+                    </td>
+                    <td>
+                        <?php if ($row['downloadable']) { ?>
+                        <ul class="actions">
+                            <?php echo $downloads; ?>
+                        </ul>
+                        <?php } ?>
+                    </td>
+                </tr>
+                <?php $sr_no++;
                     } ?>
-                </tbody>
-            </table>
-        </div>
+            </tbody>
+        </table>
     </div>
+</div>
 <?php } ?>
 
 <?php if (!empty($digitalDownloadLinks)) { ?>
-    <div class="mt-5">
-        <h6>
-            <?php echo Labels::getLabel('LBL_DOWNLOAD_LINKS', $siteLangId); ?>
-        </h6>
-        <div class="js-scrollable table-wrap table-responsive">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_#', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Link', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Download_times', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Downloaded_count', $siteLangId); ?>
-                        </th>
-                        <th>
-                            <?php echo Labels::getLabel('LBL_Expired_on', $siteLangId); ?>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php $sr_no = 1;
+<div class="mt-5">
+    <h6>
+        <?php echo Labels::getLabel('LBL_DOWNLOAD_LINKS', $siteLangId); ?>
+    </h6>
+    <div class="js-scrollable table-wrap table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_#', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Link', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Download_times', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Downloaded_count', $siteLangId); ?>
+                    </th>
+                    <th>
+                        <?php echo Labels::getLabel('LBL_Expired_on', $siteLangId); ?>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $sr_no = 1;
                     foreach ($digitalDownloadLinks as $key => $row) {
                         $expiry = Labels::getLabel('LBL_N/A', $siteLangId);
                         if ($row['expiry_date'] != '') {
@@ -139,43 +139,45 @@ if (!empty($digitalDownloads)) { ?>
                         $linkUrl = ($row['downloadable'] != 1) ? 'javascript:void(0)' : $row['opddl_downloadable_link'];
                         $linkOnClick = ($row['downloadable'] != 1) ? '' : 'return increaseDownloadedCount(' . $row['opddl_link_id'] . ',' . $row['op_id'] . '); ';
                         $linkTitle = ($row['downloadable'] != 1) ? '' : Labels::getLabel('LBL_Click_to_download', $siteLangId); ?>
-                        <tr>
-                            <td>
-                                <?php echo $sr_no; ?>
-                            </td>
-                            <td>
-                                <div class="actions-downloads">
-                                    <a class="file-name" title="<?php echo $linkUrl; ?>" data-bs-toggle="tooltip" target="_blank" onclick="<?php echo $linkOnClick; ?> " href="<?php echo $linkUrl; ?>" data-link="<?php echo $linkUrl; ?>" title="<?php echo $linkTitle; ?>">
-                                        <?php echo $link; ?>
-                                    </a>
-                                </div>
-                            </td>
-                            <td>
-                                <?php echo $downloadableCount; ?>
-                            </td>
-                            <td>
-                                <?php echo $row['opddl_downloaded_times']; ?>
-                            </td>
-                            <td>
-                                <?php echo $expiry; ?>
-                            </td>
-                        </tr>
-                    <?php $sr_no++;
+                <tr>
+                    <td>
+                        <?php echo $sr_no; ?>
+                    </td>
+                    <td>
+                        <div class="actions-downloads">
+                            <a class="file-name" title="<?php echo $linkUrl; ?>" data-bs-toggle="tooltip"
+                                target="_blank" onclick="<?php echo $linkOnClick; ?> " href="<?php echo $linkUrl; ?>"
+                                data-link="<?php echo $linkUrl; ?>" title="<?php echo $linkTitle; ?>">
+                                <?php echo $link; ?>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <?php echo $downloadableCount; ?>
+                    </td>
+                    <td>
+                        <?php echo $row['opddl_downloaded_times']; ?>
+                    </td>
+                    <td>
+                        <?php echo $expiry; ?>
+                    </td>
+                </tr>
+                <?php $sr_no++;
                     } ?>
-                </tbody>
-            </table>
-        </div>
+            </tbody>
+        </table>
     </div>
+</div>
 <?php } ?>
 
 <?php
 if (!$orderDetail['order_deleted'] && !$primaryOrder && !$orderDetail["order_payment_status"] && 'TransferBank' == $orderDetail['plugin_code']) { ?>
-    <div class="mt-5">
-        <h6>
-            <?php echo Labels::getLabel('LBL_ORDER_PAYMENTS', $siteLangId); ?>
-        </h6>
-        <div class="info-order">
-            <?php
+<div class="mt-5">
+    <h6>
+        <?php echo Labels::getLabel('LBL_ORDER_PAYMENTS', $siteLangId); ?>
+    </h6>
+    <div class="info-order">
+        <?php
             $frm->setFormTagAttribute('onsubmit', 'updatePayment(this); return(false);');
             $frm->setFormTagAttribute('class', 'form');
             $frm->developerTags['colClassPrefix'] = 'col-md-';
@@ -196,6 +198,6 @@ if (!$orderDetail['order_deleted'] && !$primaryOrder && !$orderDetail["order_pay
             $submitFld->addFieldTagAttribute('class', 'btn btn-brand');
             $submitFld->value = Labels::getLabel("LBL_SUBMIT_REQUEST", $siteLangId);
             echo $frm->getFormHtml(); ?>
-        </div>
     </div>
+</div>
 <?php } ?>

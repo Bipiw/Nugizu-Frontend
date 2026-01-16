@@ -39,6 +39,12 @@
     .card {
         margin-bottom: 1rem;
         height: auto;
+
+        &-head {
+            &[aria-expanded="false"] {
+                border-bottom: none;
+            }
+        }
     }
 
     .dropdown-toggle-custom-arrow {
@@ -82,7 +88,7 @@
 
         &:hover {
             color: currentColor;
-            background-color: lighten($bg-gray, 01);
+            background-color: var(--bg-gray-light);
             text-decoration: none;
         }
     }
@@ -110,25 +116,7 @@
     }
 }
 
-.product-type {
-    gap: 2px;
-
-    .radio {
-        padding: 10px 1rem;
-        background-color: $bg-gray;
-        height: $input-height;
-        border-radius: $input-border-radius;
-        display: flex;
-        align-items: center;
-
-        &:hover {
-            background-color: darken($bg-gray, 10);
-        }
-    }
-}
-
 //media
-
 .uploaded-stocks {
     display: grid;
     grid-gap: 1rem;
@@ -149,22 +137,23 @@
         }
 
         .browse-button {
+            background-color: transparent;
+            color: currentColor;
+            border: none;
             width: 100%;
             height: 100%;
             position: absolute;
-            left: 0;
-            right: 0;
+            #{$start-direction}: 0;
+            #{$end-direction}: 0;
             bottom: 0;
             top: 0;
-            background: none;
-            border: none;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
 
             &:hover {
-                background: $bg-gray;
+                background-color: $bg-gray;
             }
 
             strong {
@@ -174,33 +163,31 @@
 
         &:hover {
             border-style: solid;
-            border-color: darken($border-color, 20);
+            border-color: $border-color;
         }
     }
 
     &-item {
-        --aspect-ratio1: 1/1;
-        --aspect-ratio2: 4/3;
-        --aspect-ratio3: 3/4;
-        --aspect-ratio4: 16/9;
-        background: $bg-placeholder;
-        height: 100%;
+        //height: 100%;
         position: relative;
+        @include placeholder;
 
         &[data-ratio="1:1"] {
-            padding-bottom: calc(100% / (var(--aspect-ratio1)));
+            aspect-ratio: 1/1;
+
         }
 
         &[data-ratio="4:3"] {
-            padding-bottom: calc(100% / (var(--aspect-ratio2)));
+            aspect-ratio: 4/3;
+
         }
 
         &[data-ratio="3:4"] {
-            padding-bottom: calc(100% / (var(--aspect-ratio3)));
+            aspect-ratio: 3/4;
         }
 
         &[data-ratio="16:9"] {
-            padding-bottom: calc(100% / (var(--aspect-ratio4)));
+            aspect-ratio: 16/9;
         }
 
         &:hover {
@@ -212,7 +199,7 @@
     }
 
     &-img {
-        @include img-absolute;
+        // @include img-absolute;
     }
 
     &-actions {
@@ -221,8 +208,8 @@
         background-color: rgba(0, 0, 0, 0.7);
         top: 0;
         bottom: 0;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         position: absolute;
         z-index: 1;
         display: flex;
@@ -231,7 +218,9 @@
         cursor: move;
 
         .actions li a {
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
+            @include bg-white;
         }
     }
 }

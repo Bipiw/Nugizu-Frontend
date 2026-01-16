@@ -21,7 +21,7 @@ $fld->developerTags['col'] = 12;
 <script>
     ykevents.contactUs();
 </script>
-<div id="body" class="body">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_GET_IN_TOUCH', $siteLangId), 'subHeadLabel' => Labels::getLabel('LBL_GET_IN_TOUCH_TXT', $siteLangId)]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -39,19 +39,22 @@ $fld->developerTags['col'] = 12;
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('name');
+                                        <?php $fld = $contactFrm->getField('name'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
-                                        </label> <?php echo $contactFrm->getFieldHtml('name'); ?>
+                                        </label>
+                                        <?php echo $contactFrm->getFieldHtml('name'); ?>
 
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('email');
+                                        <?php $fld = $contactFrm->getField('email'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -64,9 +67,9 @@ $fld->developerTags['col'] = 12;
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('phone');
+                                        <?php $fld = $contactFrm->getField('phone'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -81,8 +84,9 @@ $fld->developerTags['col'] = 12;
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label class="form-label">
-                                            <?php $fld = $contactFrm->getField('message');
+                                        <?php $fld = $contactFrm->getField('message'); ?>
+                                        <label class="form-label" for="<?php echo $fld->setId(); ?>">
+                                            <?php
                                             echo $fld->getCaption();
                                             ?>
                                             <span class="spn_must_field">*</span>
@@ -131,7 +135,8 @@ $fld->developerTags['col'] = 12;
                                 <?php
                                 ?>
                                 <div class="contact-address-item">
-                                    <h6><?php echo Labels::getLabel('LBL_GENERAL_INQUIRY', $siteLangId); ?>
+                                    <h6>
+                                        <?php echo Labels::getLabel('LBL_GENERAL_INQUIRY', $siteLangId); ?>
                                     </h6>
                                     <ul class="list-contact">
                                         <?php
@@ -147,7 +152,8 @@ $fld->developerTags['col'] = 12;
                                                     </svg>
                                                 </span>
                                                 <span class="label">
-                                                    <span class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_PHONE_DCODE', FatUtility::VAR_STRING, '');
+                                                    <span
+                                                        class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_PHONE_DCODE', FatUtility::VAR_STRING, '');
                                                         echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_PHONE', FatUtility::VAR_INT, ''); ?></span>
                                                 </span>
                                             </li>
@@ -164,7 +170,8 @@ $fld->developerTags['col'] = 12;
                                                     </svg>
                                                 </span>
                                                 <span class="label">
-                                                    <span class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_FAX_DCODE', FatUtility::VAR_STRING, '');
+                                                    <span
+                                                        class="default-ltr"><?php $dialCode = FatApp::getConfig('CONF_SITE_FAX_DCODE', FatUtility::VAR_STRING, '');
                                                         echo ValidateElement::formatDialCode($dialCode) . FatApp::getConfig('CONF_SITE_FAX', FatUtility::VAR_STRING, ''); ?></span>
                                                 </span>
                                             </li>
@@ -183,7 +190,8 @@ $fld->developerTags['col'] = 12;
                                 </div>
                                 <?php if (!empty(FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRING, ''))) { ?>
                                     <div class="contact-address-item">
-                                        <h6><?php echo Labels::getLabel('LBL_Address', $siteLangId); ?>
+                                        <h6>
+                                            <?php echo Labels::getLabel('LBL_Address', $siteLangId); ?>
                                         </h6>
                                         <p>
                                             <?php echo nl2br(FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRING, '')); ?>
@@ -204,11 +212,11 @@ $fld->developerTags['col'] = 12;
             <?php echo FatApp::getConfig('CONF_MAP_IFRAME_CODE', FatUtility::VAR_STRING); ?>
         </section>
     <?php } ?>
-</div>
+</main>
 <?php
 $siteKey = FatApp::getConfig('CONF_RECAPTCHA_SITEKEY', FatUtility::VAR_STRING, '');
 $secretKey = FatApp::getConfig('CONF_RECAPTCHA_SECRETKEY', FatUtility::VAR_STRING, '');
 if (!empty($siteKey) && !empty($secretKey)) { ?>
-    <script defer
-        src='https://www.google.com/recaptcha/api.js?onload=googleCaptcha&render=<?php echo $siteKey; ?>'></script>
+    <script defer src='https://www.google.com/recaptcha/api.js?onload=googleCaptcha&render=<?php echo $siteKey; ?>'>
+    </script>
 <?php } ?>

@@ -3,7 +3,7 @@ if (0 < $withPhone) {
     $frm->setFormTagAttribute('onsubmit', 'getOtpForm(this); return(false);');
 }
 ?>
-<div id="body" class="body enter-page forgotPwForm">
+<div id="main" class="main enter-page forgotPwForm">
     <div id="otpFom" class="form-sign">
         <?php
         $imgDataType = '';
@@ -20,7 +20,10 @@ if (0 < $withPhone) {
         }
         ?>
         <a class="form-sign-logo" href="<?php echo UrlHelper::generateFullFileUrl(); ?>" <?php echo $imgDataType; ?>>
-            <img src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" <?php echo $logoWidth; ?>>
+            <img src="<?php echo $siteLogo; ?>"
+                alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                <?php echo $logoWidth; ?>>
         </a>
         <div class="form-sign-body">
             <div class="card-sign">
@@ -36,11 +39,13 @@ if (0 < $withPhone) {
                         } ?>
                         <?php if (isset($smsPluginStatus) && true === $smsPluginStatus) {
                             if (isset($withPhone) && 1 > $withPhone) { ?>
-                                <a class="link-underline" href="javaScript:void(0)" onClick="forgotPwdForm(<?php echo applicationConstants::YES; ?>)">
+                                <a class="link-underline" href="javaScript:void(0)"
+                                    onClick="forgotPwdForm(<?php echo applicationConstants::YES; ?>)">
                                     <?php echo Labels::getLabel('LBL_USE_PHONE_NUMBER_INSTEAD', $siteLangId); ?>
                                 </a>
                             <?php } else { ?>
-                                <a class="link-underline" href="javaScript:void(0)" onClick="forgotPwdForm(<?php echo applicationConstants::NO; ?>)">
+                                <a class="link-underline" href="javaScript:void(0)"
+                                    onClick="forgotPwdForm(<?php echo applicationConstants::NO; ?>)">
                                     <?php echo Labels::getLabel('LBL_USE_EMAIL_INSTEAD', $siteLangId); ?>
                                 </a>
                             <?php } ?>
@@ -65,10 +70,7 @@ if (0 < $withPhone) {
                 } else {
                     $frmFld = $frm->getField('user_phone');
                 }
-                $frmFld->developerTags['noCaptionTag'] = true;
-
                 $frmFld = $frm->getField('btn_submit');
-                $frmFld->developerTags['noCaptionTag'] = true;
                 echo $frm->getFormHtml(); ?>
             </div>
             <div class="card-sign_foot">

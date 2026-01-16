@@ -8,7 +8,7 @@
         'preq_status' => Labels::getLabel('LBL_Status', $siteLangId),
     );
     if ($canEdit) {
-        $arr_flds['action'] = '';
+        $arr_flds['action'] = Labels::getLabel('LBL_ACTIONS', $siteLangId);
     }
     $tableClass = '';
     if (0 < count($arrListing)) {
@@ -31,7 +31,7 @@
                     $td->appendElement('plaintext', array(), $sr_no, true);
                     break;
                 case 'product_identifier':
-                    $html = '<div class="product-profile"><figure class="product-profile__pic"><img src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'CustomProduct', array($row['preq_id'], $siteLangId, ImageDimension::VIEW_SMALL, 0), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg') . '" title="' . $row['product_name'] . '" alt="' . $row['product_name'] . '"></figure>
+                    $html = '<div class="product-profile"><figure class="product-profile-thumbnail"><img src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'CustomProduct', array($row['preq_id'], ImageDimension::VIEW_SMALL_THUMB, $siteLangId, 0), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg') . '" title="' . $row['product_name'] . '" alt="' . $row['product_name'] . '"></figure>
                                 <div class="product-profile__description">
                                     <div class="product-profile__title">' . $row['product_name'] . '</div>
                                     <div class="product-profile__sub_title"> (' . $row[$key] . ') </div>
@@ -50,35 +50,31 @@
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     if ($row['preq_status'] == ProductRequest::STATUS_PENDING) {
                         $li->appendElement(
                             'a',
-                            array('href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])), 'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            array('href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])), 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
 
                         /* $li = $ul->appendElement("li");
                     $li->appendElement("a", array('title' => Labels::getLabel('LBL_Product_Images', $siteLangId), 'onclick' => 'customCatalogProductImages('.$row['preq_id'].')', 'href'=>'javascript:void(0)'), '<i class="fas fa-images"></i>', true); */
                     }
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
-                        array('href' => 'javascript:void(0)', 'onclick' => 'customCatalogInfo(' . $row['preq_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_product_Info', $siteLangId), true),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        array('href' => 'javascript:void(0)', 'onclick' => 'customCatalogInfo(' . $row['preq_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_product_Info', $siteLangId), true),
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
                     break;

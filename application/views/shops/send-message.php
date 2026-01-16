@@ -42,7 +42,7 @@ if (isset($product)) {
     $productFld->value = $productFldHTML->getHtml();
 }
 ?>
-<div id="body" class="body template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<div id="main" class="main template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php
     $this->includeTemplate('shops/_breadcrumb.php');
     $variables = array('shop' => $shop, 'siteLangId' => $siteLangId, 'template_id' => $template_id, 'action' => $action, 'shopTotalReviews' => $shopTotalReviews, 'shopRating' => $shopRating, 'socialPlatforms' => $socialPlatforms, 'userParentId' => $userParentId);

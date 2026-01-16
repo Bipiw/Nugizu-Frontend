@@ -52,10 +52,12 @@ $submitBtnFld->developerTags['noCaptionTag'] = true;
                         </div>
                         <?php if (!empty($languages) && count($languages) > 1) { ?>
                             <div class="accordion my-4" id="specification-accordion">
-                                <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#collapse-1" aria-expanded="true" aria-controls="collapse-1">
+                                <h6 class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#collapse-1"
+                                    aria-expanded="true" aria-controls="collapse-1">
                                     <?php echo Labels::getLabel('LBL_Language_Data', $siteLangId); ?>
                                 </h6>
-                                <div id="collapse-1" class="collapse collapse-js" aria-labelledby="headingOne" data-parent="#specification-accordion">
+                                <div id="collapse-1" class="collapse collapse-js" aria-labelledby="headingOne"
+                                    data-bs-parent="#specification-accordion">
                                     <div class="p-4 mb-4 bg-gray rounded">
                                         <div class="row">
                                             <?php
@@ -64,7 +66,7 @@ $submitBtnFld->developerTags['noCaptionTag'] = true;
                                                     continue;
                                                 }
                                                 $layout = Language::getLayoutDirection($langId);
-                                            ?>
+                                                ?>
                                                 <div class="col-md-6" dir="<?php echo $layout; ?>">
                                                     <div class="field-set">
                                                         <div class="caption-wraper">
@@ -109,16 +111,19 @@ $submitBtnFld->developerTags['noCaptionTag'] = true;
                             </div>
                             <div class="action">
                                 <?php if ($canEdit) { ?>
-                                    <a class="btn btn-outline-gray btn-icon " href="javascript:void(0);" onclick="zoneForm(<?php echo $profile_id; ?>, 0)" title="<?php echo Labels::getLabel('LBL_ADD_ZONE', $siteLangId); ?>">
+                                    <a class="btn btn-outline-gray btn-icon " href="javascript:void(0);"
+                                        onclick="zoneForm(<?php echo $profile_id; ?>, 0)"
+                                        title="<?php echo Labels::getLabel('LBL_ADD_ZONE', $siteLangId); ?>">
                                         <svg class="svg btn-icon-start" width="18" height="18">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                                            <use
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                             </use>
                                         </svg><?php echo Labels::getLabel('LBL_ADD', $siteLangId); ?>
                                     </a>
                                 <?php } ?>
                             </div>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body p-0">
                             <input type="hidden" name="profile_id" value="<?php echo $profile_id; ?>">
                             <div id="listing-zones"></div>
                         </div>

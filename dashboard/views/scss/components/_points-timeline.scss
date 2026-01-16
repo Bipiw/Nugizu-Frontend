@@ -8,7 +8,7 @@
     &:before {
         content: "";
         position: absolute;
-        left: -1px;
+        #{$start-direction}: -1px;
         top: 5px;
         bottom: 0;
         width: 1px;
@@ -16,8 +16,8 @@
     }
 
     @include media-breakpoint-down(sm) {
-        margin-left: 1.5rem;
-        margin-right: 1.5rem;
+        margin-#{$start-direction}: 1.5rem;
+        margin-#{$end-direction}: 1.5rem;
         padding-#{$start-direction}: 30px;
         padding-#{$end-direction}: 0;
     }
@@ -96,7 +96,9 @@
             height: 10px;
             display: block;
             border-radius: 50%;
-            background-color: #fff;
+            //background-color: #fff;
+            @include bg-white;
+            @include bg-white;
             border: solid 2px $txt-body;
 
             @include media-breakpoint-down(sm) {

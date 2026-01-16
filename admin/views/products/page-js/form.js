@@ -26,19 +26,80 @@ $(document).ready(function () {
     };
 
     setup = function (frm) {
-        if (!$(frm).validate()) {
+        /* if (!$(frm).validate()) {
             $('html,body').stop().animate({
                 scrollTop: $('.error:first').offset().top - ($('.mainHeaderJs').height() + 50),
             });
             return;
-        }
+        } */
         var data = fcom.frmData(frm);
+        if (product_type === PRODUCT_TYPE_SERVICE && 0 != isWithoutVariants) {
+            var slotdata = getServiceSlopsData();
+            var unavilableData = getBookableDatesData();
+            var extraData = $.param($.extend({}, slotdata, unavilableData)); // Convert objects to query string
+            data += '&' + extraData;
+        }
         fcom.updateWithAjax(fcom.makeUrl('Products', 'setup'), data, function (t) {
             $(".cartTypeJs").trigger('change');
             fcom.displaySuccessMessage(t.msg);
             langForm(t.langId, 0, t.recordId);
         });
     };
+
+    function getServiceSlopsData() {
+        var tslotAvailability = $('#tslot_availability').val();
+
+        var result = {
+            'tslot_availability': tslotAvailability
+        };
+
+        var usedDays = [];
+
+        $('#shopSettingsBlock .chip').each(function () {
+            var $chip = $(this);
+            var day = $chip.data('day');
+            var from = $chip.data('from');
+            var to = $chip.data('to');
+
+            if (typeof day === 'undefined') return;
+
+            day = parseInt(day);
+            if (!usedDays.includes(day)) {
+                usedDays.push(day);
+                result[`tslot_day[${usedDays.length - 1}]`] = [String(day)];
+            }
+
+            if (!result[`tslot_from_time[${day}]`]) {
+                result[`tslot_from_time[${day}]`] = [];
+                result[`tslot_to_time[${day}]`] = [];
+            }
+
+            result[`tslot_from_time[${day}]`].push(from);
+            result[`tslot_to_time[${day}]`].push(to);
+        });
+
+        for (var i = 0; i < 7; i++) {
+            if (!result[`tslot_from_time[${i}]`]) {
+                result[`tslot_from_time[${i}]`] = [''];
+                result[`tslot_to_time[${i}]`] = [''];
+            }
+        }
+
+        return result;
+    }
+
+    function getBookableDatesData() {
+        var result = {};
+
+        if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+            result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+                return flatpickrInstance.formatDate(date, "Y-m-d");
+            });
+        }
+
+        return result;
+    }
+
 
     langForm = function (langId = 0, autoFillLangData = 0, recordId = 0) {
         recordId = recordId || getCurrentFrmRecordId();
@@ -61,6 +122,39 @@ $(document).ready(function () {
             $('.mainJs').replaceWith(res.html);
         });
     };
+
+    getDescription = function () {
+
+        if (0 < $(".getDescriptionJs").length) {
+            $.ykmodal.show();
+        } else {
+            var productName = $("#addProductfrm [name='product_name']").val();
+            var data = 'input_keyword=' + productName;
+            fcom.updateWithAjax(fcom.makeUrl('Products', "getDescriptionForm"), data, function (t) {
+                fcom.closeProcessing();
+                $.ykmodal(t.html, true, 'getDescriptionJs');
+                fcom.removeLoader();
+            });
+        }
+    };
+
+    generateDescription = function () {
+        var frm = document.descrFrm;
+        var data = fcom.frmData(frm);
+        $('#dv-product_description').prepend(fcom.getLoader(false));
+        var keyword = $(frm.input_keyword).val();
+        if (keyword.length == 0) {
+            keyword = $.trim($("input[name=product_name]").val())
+        }
+        var lang_id = $('select[name="lang_id"]').find(":selected").val();
+        data += '&keyword=' + keyword + '&lang_id=' + lang_id;
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'generateDescription', []), data, function (t) {
+            oUtil.obj.putHTML(t.content);
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal.close();
+        });
+    }
 
     addBrand = function () {
         fcom.resetEditorInstance();
@@ -112,7 +206,7 @@ $(document).ready(function () {
         if (1 > product_id || '' == tag_id) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Products', 'removeProductTag'), 'product_id=' + product_id + '&tag_id=' + tag_id, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'removeProductTag'), 'product_id=' + product_id + '&tag_id=' + tag_id, function () {
             fcom.closeProcessing();
         });
         tagifyProducts();
@@ -149,6 +243,109 @@ $(document).ready(function () {
         }).on('add', addTagData).on('remove', removeTagData).on('input', getTagsAutoComplete).on('dropdown:select', addTagData).on('focus', getTagsAutoComplete);
     };
 
+    serviceSlotsForm = function (selProdId) {
+        fcom.displayProcessing();
+        var slotdata = getServiceSlopsData();
+        var data = jQuery.param(slotdata);
+        fcom.updateWithAjax(fcom.makeUrl('SellerProducts', 'serviceSlotsForm', [selProdId, 0]), data, function (t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, false, "modal-dialog-vertical-md");
+            fcom.removeLoader();
+            setTimeout(function () { $('.fromTime-js').change(); }, 400);
+        });
+    };
+    setupServiceSlots = function (frm) {
+        if (!$(frm).validate()) {
+            return;
+        }
+        if (1 == $(".availabilityType-js:checked").val()) {
+            if (
+                $(".fromTime-js:not(:disabled) option:selected").val() == '' ||
+                $(".toTime-js:not(:disabled) option:selected").val() == ''
+            ) {
+                $.ykmsg.error(langLbl.invalidTimeSlot);
+                return false;
+            }
+        } else {
+            if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
+                $.ykmsg.error(langLbl.invalidTimeSlot);
+                return false;
+            }
+        }
+        var data = fcom.frmData(frm);
+        var params = new URLSearchParams(data);
+        var availability = params.get('tslot_availability');
+        var slotData = {};
+        params.forEach(function (value, key) {
+            let cleanedKey = key.replace(/\[\]$/, '');
+            if (!slotData[cleanedKey]) {
+                slotData[cleanedKey] = [];
+            }
+            slotData[cleanedKey].push(value);
+        });
+        var html = `<input type="hidden" name="tslot_availability" id="tslot_availability" value=${availability}></input>
+		 <div class="js-scrollable table-wrap table-responsive">`;
+        let hasSlots = Object.keys(slotData).some(function (key) {
+            return key.startsWith('tslot_from_time') && slotData[key].some(v => v !== '');
+        });
+        var tslotDays = [];
+        $.each(slotData, function (key, value) {
+            var match = key.match(/^tslot_day\[(\d+)\]$/);
+            if (match && value[0] !== '') {
+                tslotDays.push(value[0]);
+            }
+        });
+        if (!hasSlots || tslotDays.length === 0) {
+            html += `<div class="not-found">
+        <div width="200"><img src="/images/noslots.png"></div>
+        <div class="align-center">
+            <h5>${NOSLOTS}</h5>
+            <p>${SHOPSLOTS}</p>
+        </div>
+    </div>`;
+        } else {
+            html += `<table class="table">
+					<thead>
+						<tr>
+							<th>Days</th>
+							<th>Timing</th>
+						</tr>
+					</thead>
+					<tbody>`;
+            $.each(tslotDays, function (index, day) {
+                var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
+                var toTimes = slotData[`tslot_to_time[${day}]`] || [];
+                if (fromTimes.length === 0 || toTimes.length === 0 || toTimes.every(v => v === '') || fromTimes.every(v => v === '')) {
+                    return true;
+                }
+                html += `<tr>
+						<td>${availability == 2 ? ALL : daysArr[day]}</td>
+						<td><span class="chips">`;
+                $.each(fromTimes, function (i, fromTime) {
+                    var toTime = toTimes[i];
+                    if (fromTime && toTime) {
+                        html += `<span class="chip" data-day="${day}" data-from="${fromTime}" data-to="${toTime}">
+          			 ${fromTime} - ${toTime}
+        			 </span>`;
+                    }
+                });
+                html += `</span></td></tr>`;
+                if (availability == 2) {
+                    return false;
+                }
+            });
+            html += `</tbody></table>`;
+        }
+        html += `</div>`;
+        $('#shopSettingsBlock').html(html);
+        $('#addSlotBtn').text(EDIT);
+        if (!hasSlots || tslotDays.length === 0) {
+            $('#addSlotBtn').text(ADD);
+        }
+        $.ykmodal.close();
+
+    };
+
     addSpecification = function () {
         let appendEle = $('#specificationsListJs');
 
@@ -172,15 +369,15 @@ $(document).ready(function () {
         html += '<td class="valueJs text-break">' + value + '<input type="hidden" name="specifications[' + rowCount + '][value]" value="' + value + '" data-fatreq="{&quot;required&quot;:false}" /> </td>';
         html += '<td class="groupJs text-break">' + group + '<input type="hidden" name="specifications[' + rowCount + '][group]"  value="' + group + '" data-fatreq="{&quot;required&quot;:false}" /> </td>';
         html += '<td class="align-right"><ul class="actions">' +
-            '<li><input type="hidden" name="specifications[' + rowCount + '][id]" value="' + prodSpecId + '"  data-fatreq="{&quot;required&quot;:false}"/>' +
-            '<a href="javascript:void(0)"  onclick="editProdSpec(this)">' +
+            '<li class ="actions-item"><input type="hidden" name="specifications[' + rowCount + '][id]" value="' + prodSpecId + '"  data-fatreq="{&quot;required&quot;:false}"/>' +
+            '<a href="javascript:void(0)"  class="actions-link", onclick="editProdSpec(this)">' +
             '<svg class="svg" width="18" height="18">' +
             '<use xlink:href="' + siteConstants.webroot + 'images/retina/sprite-actions.svg#edit">' +
             '</use>' +
             '</svg>' +
             '</a></li>' +
-            '<li>' +
-            '<a href="javascript:void(0)" onclick="deleteProdSpec(this)">' +
+            '<li class ="actions-item">' +
+            '<a href="javascript:void(0)" class="actions-link" onclick="deleteProdSpec(this)">' +
             '<svg class="svg" width="18" height="18">' +
             '<use xlink:href="' + siteConstants.webroot + 'images/retina/sprite-actions.svg#delete">' +
             '</use>' +
@@ -242,6 +439,23 @@ $(document).ready(function () {
         }, { fOutMode: 'json' });
     };
 
+    loadCustomFields = function (catId) {
+        var recordId = getCurrentFrmRecordId();
+        var langId = $("#addProductfrm [name='lang_id']").val();
+
+        fcom.ajax(fcom.makeUrl('Products', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
+            if (res.hasCustomFields) {
+                $('#customFields').show();
+                $('.customFldSectionJs').show()
+                $('#customFieldsListJs').html(res.html);
+            } else {
+                $('#customFields').hide();
+                $('.customFldSectionJs').hide();
+            }
+            fixTableColumnWidth();
+        }, { fOutMode: 'json' });
+    };
+
     editProdSpec = function (el) {
         let trEle = $(el).closest('tr');
         let prodSpecId = parseInt(trEle.data('id'));
@@ -291,7 +505,8 @@ $(document).ready(function () {
 
     getShippingProfileOptions = function (userId) {
         let langId = getCurrentFrmLangId();
-        fcom.ajax(fcom.makeUrl('Products', 'getShippingProfileOptions'), { userId, langId }, function (t) {
+        let recordId = getCurrentFrmRecordId();
+        fcom.ajax(fcom.makeUrl('Products', 'getShippingProfileOptions'), { userId, langId, recordId }, function (t) {
             if (t.showShippingProfile == 0) {
                 $('#shipping_profile').data('showShippingProfile', t.showShippingProfile);
                 $('#shipping_profile').html('').parent().parent().addClass('hide');
@@ -315,12 +530,33 @@ $(document).ready(function () {
         }, { fOutMode: 'json' });
     };
 
+    setupUrl = function (frm) {
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        var data = fcom.frmData(frm);
+        $("." + $.ykmodal.element + ' .submitBtnJs').attr('disabled', 'disabled');
+        fcom.ajax(fcom.makeUrl('Products', 'setupUrl'), data, function (t) {
+            $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading').removeAttr('disabled');
+            fcom.removeLoader();
+            if (0 == t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return;
+            }
+            if ('undefined' != typeof t.msg) {
+                fcom.displaySuccessMessage(t.msg);
+            }
+            imageForm();
+            productDefaultImages();
+        }, { fOutMode: 'json' });
+    };
+
+
     imageForm = function () {
         let recordId = getCurrentFrmRecordId();
         let tempProductId = getCurrentFrmTempProductId();
         if (1 > recordId) {
             if (tempProductId == undefined) {
-                console.warn('temp product id is manatory');
+                console.warn('temp product id is mandatory');
                 return;
             }
         }
@@ -346,7 +582,7 @@ $(document).ready(function () {
                     ${forAllOptionsLbl}
                     </option>`);
 
-                    $.each(optionValueData, function (index, opval) {
+                    $.each(optionValueData, function (_index, opval) {
                         optionIdEl.append(`<option value="${opval.id}">
                             ${opval.value}
                             </option>`);
@@ -367,6 +603,30 @@ $(document).ready(function () {
 
     };
 
+    generateAiImage = function () {
+        var frm = document.imageFrm;
+        var data = fcom.frmData(frm);
+
+        var product_name = $.trim($("input[name=product_name]").val());
+        var keyword = $(frm.input_keyword).val();
+        var optionId = $(frm.option_id).val();
+
+        if (keyword.length == 0) {
+            keyword += product_name
+            if (optionId > 0) {
+                keyword += " " + $.trim($('#image_option_id option:selected').text());
+            }
+        }
+
+        data += '&keyword=' + keyword;
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'generateImage', []), data, function (t) {
+            let optionId = t.optionId || 0;
+            productImages(t.recordId, t.fileType, optionId, t.langId);
+            productDefaultImages();
+        });
+        return;
+    };
+
     productImages = function (product_id, file_type, option_id = 0, lang_id = 0) {
         fcom.updateWithAjax(fcom.makeUrl('Products', 'images', [product_id, file_type, option_id, lang_id]), '', function (t) {
             fcom.closeProcessing();
@@ -379,7 +639,6 @@ $(document).ready(function () {
                     });
 
                     var sort = mysortarr.join('-');
-                    var lang_id = $('.language-js').val();
                     var record_id = $('#image_record_id').val();
                     var option_id = $('#image_option_id').val();
                     var option_id = $('#image_option_id').val();
@@ -413,7 +672,7 @@ $(document).ready(function () {
         });
     };
 
-    optionValuesChanges = function (e) {
+    optionValuesChanges = function () {
         upcType();
     }
 
@@ -433,7 +692,7 @@ $(document).ready(function () {
             langId: getCurrentFrmLangId()
         }, function (t) {
             var ans = JSON.parse(t);
-            $(ans['results']).each(function (id, val) {
+            $(ans['results']).each(function (_id, val) {
                 list.push({
                     "id": val.id,
                     "value": val.text,
@@ -512,7 +771,7 @@ $(document).ready(function () {
 
                     productOptions[optionData.id] = { option_id: optionData.id, option_name: optionData.text, optionValues: {} };
 
-                    $.each(optionValueData, function (index, opval) {
+                    $.each(optionValueData, function (_index, opval) {
                         productOptions[optionData.id]['optionValues'][opval.id] = opval.value;
                     });
                 });
@@ -562,9 +821,8 @@ $(document).ready(function () {
 
     mediaUpload = function (formData) {
         var frmName = formData.get("frmName");
-        var frm = document.forms[frmName];
         var other_data = $('form[name="' + frmName + '"]').serializeArray();
-        $.each(other_data, function (key, input) {
+        $.each(other_data, function (_key, input) {
             formData.append(input.name, input.value);
         });
 
@@ -592,7 +850,7 @@ $(document).ready(function () {
                 }
                 fcom.removeLoader();
             },
-            error: function (xhr, ajaxOptions, thrownError) {
+            error: function (xhr, _ajaxOptions, thrownError) {
                 fcom.displayErrorMessage(
                     thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText
                 );
@@ -653,7 +911,7 @@ $(document).ready(function () {
             data.append(this.name, $(this).val());
         });
 
-        frm.find('input[type=file]').each(function (i, v) {
+        frm.find('input[type=file]').each(function (_i, v) {
             data.append(v.name, v.files[0]);
         });
 
@@ -672,7 +930,7 @@ $(document).ready(function () {
                     return;
                 }
                 fcom.displaySuccessMessage(t.msg);
-                frm.find('input[type=file],input[type=text]').each(function (i, v) {
+                frm.find('input[type=file],input[type=text]').each(function (_i, v) {
                     $(v).val('');
                 });
                 digitalDownloadsForm(t.downloadType, function () {
@@ -682,7 +940,7 @@ $(document).ready(function () {
                 })
 
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function () {
                 alert("Error Occurred.");
             }
         });
@@ -848,7 +1106,7 @@ function optionDataCallback(ele) {
     let selectedSiblingOption = [];
     let hasSiblingWithImageOption = 0;
     ele.closest('.rowJs').siblings().find('.optionsJs')
-        .each(function (i) {
+        .each(function () {
             let data = $(this).select2('data');
             if (data.length) {
                 data = data[0];
@@ -864,10 +1122,9 @@ function optionDataCallback(ele) {
     };
 }
 
-$(document).on('click', '.warrantyTypeJs', function () {
-    let type = $(this).data('type');
-    $(this).closest('div').siblings('.warrantyTypeButtonJs').text($(this).text());
-    $("#product_warranty_unit").val(type);
+$(document).on('change', '.warrantyTypeButtonJs', function () {
+    console.log($(this).val());
+    $("#product_warranty_unit").val($(this).val());
 });
 
 $(document).on('change', '#product_fulfillment_type', function () {
@@ -934,7 +1191,7 @@ $(document).on('change', '#image_lang_id', function () {
     let langId = $(this).val();
     let fileType = $('#image_file_type').val();
     let recordId = $('#image_record_id').val();
-    let optionId = $('#image_option_id').val();
+    let optionId = $('#image_option_id').val() || 0;
     productImages(recordId, fileType, optionId, langId);
 });
 
@@ -954,7 +1211,61 @@ $(document).on('change', '#digitalFrmOptionId', function () {
     getDigitalDownloads(downloadType, recordId, langId, optionCombi);
 });
 
-$(document).on('click', '.stockNavJs > ul > li a', function (e) {
+$(document).on('click', '.stockNavJs > ul > li a', function () {
     $(this).closest('li').siblings().removeClass('is-active');
     $(this).closest('li').addClass('is-active');
 });
+
+$(document).on('change', '#prod_upload_type', function () {
+    if ($(this).val() == 1) {
+        $('.form-edit-foot').addClass('hide');
+    } else {
+        $('.form-edit-foot').removeClass('hide');
+    }
+});
+
+function initMap(lat, lng) {
+    lat = parseFloat(lat);
+    lng = parseFloat(lng);
+    var map = new google.maps.Map(document.getElementById("map"), {
+        center: {
+            lat: lat,
+            lng: lng
+        },
+        zoom: 12,
+        fullscreenControl: false
+    });
+
+    var marker = new google.maps.Marker({
+        position: {
+            lat: lat,
+            lng: lng
+        },
+        map: map,
+        draggable: true
+    });
+
+    google.maps.event.addListener(marker, "dragend", function (e) {
+        $('#selprod_lng').val(e.latLng.lng());
+        $('#selprod_lat').val(e.latLng.lat());
+    });
+
+    var input = document.getElementById("pac-input");
+    var searchBox = new google.maps.places.SearchBox(input);
+
+    map.addListener("bounds_changed", function () {
+        searchBox.setBounds(map.getBounds());
+    });
+    searchBox.addListener("places_changed", function () {
+        const places = searchBox.getPlaces();
+        if (!places || places.length === 0) return;
+
+        const place = places[0];
+
+        marker.setPosition(place.geometry.location);
+
+        map.panTo(place.geometry.location);
+        $('#selprod_lng').val(place.geometry.location.lng());
+        $('#selprod_lat').val(place.geometry.location.lat());
+    });
+}

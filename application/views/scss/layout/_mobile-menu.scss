@@ -70,7 +70,7 @@
 
 /* zeynepjs menu styles */
 .zeynep {
-  background-color: #ffffff;
+  @include bg-white;
   color: #404143;
   width: 295px;
 }
@@ -97,7 +97,8 @@
 }
 
 .zeynep ul>li>a:hover {
-  background-color: #efefef;
+  //  background-color: #efefef;
+  background-color: var(--bg-gray);
   border-radius: 3px;
 }
 
@@ -118,7 +119,7 @@
 
 /* zeynepjs submenu styles */
 .zeynep .submenu {
-  background-color: #ffffff;
+  @include bg-white;
   #{$start-direction}: 295px;
 }
 
@@ -192,7 +193,7 @@ body {
   // background-color: transparent;
   border: none;
   border-radius: 20px;
-  @include bg-gray;
+  @include bg-gray-light;
   font-size: 1rem;
   font-weight: $font-weight-bold;
   color: $txt-body;

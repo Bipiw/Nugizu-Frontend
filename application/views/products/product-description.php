@@ -1,12 +1,15 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
 <div class="product-description">
-    <?php include(CONF_THEME_PATH . 'products/product-info.php'); ?>
+    <div class="product-description-head">
+        <?php include(CONF_THEME_PATH . 'products/product-info.php'); ?>
+    </div>
     <?php if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $product['prod_rating'] > 0) { ?>
         <?php $label = (round($product['prod_rating']) > 0) ? round($product['totReviews'], 1) . ' ' . Labels::getLabel('LBL_Reviews', $siteLangId) : Labels::getLabel('LBL_No_Reviews', $siteLangId); ?>
         <div class="product-ratings">
             <svg class="svg svg-star" width="14" height="14">
-                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
                 </use>
             </svg>
             <span class="rate"><?php echo round($product['prod_rating'], 1); ?></span>
@@ -21,12 +24,11 @@
     <?php } ?>
 
     <!-- Option block -->
-
     <?php if (!empty($optionRows)) { ?>
         <?php $selectedOptionsArr = $product['selectedOptionValues'] ?? [];
         $count = 0;
         foreach ($optionRows as $key => $option) {
-            $selectedOptionValue = [];
+            $selectedOptionValue = '';
             $selectedOptionColor = [];
             if (array_key_exists($key, $selectedOptionsArr)) {
                 $selectedOptionValue = $option['values'][$selectedOptionsArr[$key]]['optionvalue_name'] ?? [];
@@ -39,7 +41,9 @@
         ?>
             <div class="options-block">
                 <div class="options-block-head">
-                    <h6 class="h6"><?php echo $option['option_name']; ?></h6>
+                    <h6 class="h6">
+                        <?php echo $option['option_name'] . ': <span class="options-block-value text-muted">' . $selectedOptionValue . '</span>'; ?>
+                    </h6>
                 </div>
                 <?php if ($option['values']) { ?>
                     <div class="options-block-body">
@@ -75,7 +79,8 @@
                             ?>
                                 <li
                                     class="select-options-item <?php echo (in_array($opVal['optionvalue_id'], $product['selectedOptionValues'])) ? 'selected' : ''; ?>">
-                                    <a class="btn-option <?php echo (!$optionUrl) ? ' is-disabled' : ''; ?>"
+                                    <a data-bs-toggle="tooltip" data-bs-title="Tooltip"
+                                        class="btn-option <?php echo (!$optionUrl) ? ' is-disabled' : ''; ?>"
                                         data-optionValueId="<?php echo $opVal['optionvalue_id']; ?>"
                                         data-selectedOptionValues="<?php echo implode("_", $selectedOptionsArr); ?>"
                                         title="<?php echo $title; ?>"
@@ -111,25 +116,29 @@
             $qtyField->value = $product['selprod_min_order_qty'];
             $qtyField->addFieldTagAttribute('data-min-qty', $product['selprod_min_order_qty']);
             $qtyFieldName =  $qtyField->getCaption();
+
             if (strtotime($product['selprod_available_from']) <= strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
                 <div class="options-block">
-                    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
+                    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) { ?>
                         <div class="options-block-head">
                             <h6 class="h6"><?php echo $qtyFieldName; ?></h6>
                             <div class="quantity" data-stock="<?php echo $product['selprod_stock']; ?>">
-                                <button class="decrease decrease-js disabled" type="button">
+                                <button class="decrease decrease-js disabled" type="button" aria-label="Decrease Quantity">
                                     <svg class="svg" width="16" height="16">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                         </use>
                                     </svg>
                                 </button>
                                 <div class="qty-input-wrapper" data-stock="<?php echo $product['selprod_stock']; ?>">
                                     <?php echo $frmBuyProduct->getFieldHtml('quantity'); ?>
                                 </div>
-                                <button
-                                    class="increase increase-js <?php echo $product['selprod_stock'] <= $product['selprod_min_order_qty'] ? 'disabled' : ''; ?>">
+                                <button type="button"
+                                    class="increase increase-js <?php echo $product['selprod_stock'] <= $product['selprod_min_order_qty'] ? 'disabled' : ''; ?>"
+                                    aria-label="Increase Quantity">
                                     <svg class="svg" width="16" height="16">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                         </use>
                                     </svg>
                                 </button>
@@ -141,50 +150,63 @@
                         </span>
                     <?php } ?>
                 </div>
+                <?php
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+                    $shopIdForDelSlots = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']);
+                    include('prod-slots.php'); ?>
+
+                <?php } ?>
                 <div class="buy-action">
                     <?php
                     $fromDate = strtotime($product['selprod_available_from']);
                     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
 
-                    if (
-                        $fromDate <= $currentDate &&
-                        false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
-                        (
-                            SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
-                        )
-                    ) {
-                        echo $frmBuyProduct->getFieldHtml('btnAddToCart');
-                    }
-                    echo $frmBuyProduct->getFieldHtml('selprod_id');
-
                     /* if (0 < $acceptedOfferId) { ?>
-        <a class="btn btn-outline-brand btn-block btn-rfq"
+        <a class="btn btn-add-to-cart"
             href="<?php echo UrlHelper::generateUrl('RfqOffers', 'checkout', [$product['selprod_id'], $acceptedOfferId], CONF_WEBROOT_DASHBOARD); ?>"
             title="<?php echo Labels::getLabel('BTN_BUY_NOW'); ?>">
             <?php echo Labels::getLabel('BTN_BUY_NOW'); ?>
             <svg class="svg" width="20" height="20">
-                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/procurenet/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-arrow-tr">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/procurenet/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-arrow-tr">
                 </use>
             </svg>
         </a>
         <?php } else { */
                     if (
-                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+                        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
                     ) { ?>
-                        <button class="btn btn-outline-brand btn-block btn-rfq" name="requestForQuote" type="button"
+                        <button class="btn btn-add-to-cart" name="requestForQuote" type="button"
                             onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
                             <?php echo Labels::getLabel('BTN_REQUEST_FOR_QUOTE'); ?>
                         </button>
                     <?php //}
                     } ?>
+
+                    <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']))) { ?>
+                        <button class="btn btn-add-to-cart" name="inquiry" type="button"
+                            onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
+                            <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
+                        </button>
+                    <?php }
+
+                    if (
+                        $fromDate <= $currentDate && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
+                        (
+                            SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+                        ) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED
+                    ) {
+                        echo $frmBuyProduct->getFieldHtml('btnAddToCart');
+                    } ?>
                 </div>
+                <?php echo $frmBuyProduct->getFieldHtml('selprod_id'); ?>
             <?php } ?>
         <?php echo '</form>' . $frmBuyProduct->getExternalJs();
         }
     } else { ?>
         <div class="buy-action">
             <?php if (!RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])) { ?>
-                <button type="button" disabled="disabled" class="btn btn-brand btn-block mt-3">
+                <button type="button" disabled="disabled" class="btn btn-add-to-cart mt-3">
                     <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
                 </button>
             <?php } else { ?>
@@ -192,19 +214,20 @@
             <?php }
 
             /* if (0 < $acceptedOfferId) { ?>
-        <a class="btn btn-brand btn-block btn-rfq"
+        <a class="btn btn-add-to-cart"
             href="<?php echo UrlHelper::generateUrl('RfqOffers', 'checkout', [$product['selprod_id'], $acceptedOfferId], CONF_WEBROOT_DASHBOARD); ?>"
             title="<?php echo Labels::getLabel('BTN_BUY_NOW'); ?>">
             <?php echo Labels::getLabel('BTN_BUY_NOW'); ?>
             <svg class="svg" width="20" height="20">
-                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/procurenet/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-arrow-tr">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/procurenet/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-arrow-tr">
                 </use>
             </svg>
         </a>
         <?php } else { */
             echo $frmBuyProduct->getFieldHtml('selprod_id');
-            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])) { ?>
-                <button class="btn btn-outline-brand btn-block btn-rfq" name="requestForQuote" type="button"
+            if (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && $product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED && $product['product_type'] != Product::PRODUCT_TYPE_SERVICE) { ?>
+                <button class="btn btn-add-to-cart" name="requestForQuote" type="button"
                     onclick="requestForQuoteFn('<?php echo $product['selprod_id']; ?>');">
                     <?php echo Labels::getLabel('BTN_REQUEST_FOR_QUOTE'); ?>
                 </button>
@@ -213,13 +236,21 @@
                 </span>
             <?php //}
             } ?>
+
+            <?php if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) { ?>
+                <button class="btn btn-add-to-cart" name="inquiry" type="button"
+                    onclick="contactSeller('<?php echo $product['shop_id']; ?>','<?php echo $product['selprod_id']; ?>');">
+                    <?php echo Labels::getLabel('BTN_INQUIRY_NOW', $siteLangId); ?>
+                </button>
+            <?php } ?>
         </div>
     <?php } ?>
-
     <?php if (strtotime($product['selprod_available_from']) > strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'))) { ?>
-        <button type="button" disabled="disabled" class="btn btn-brand btn-block mt-3">
-            <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
-        </button>
+        <div class="buy-action">
+            <button type="button" disabled="disabled" class="btn btn-add-to-cart mt-3">
+                <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
+            </button>
+        </div>
         <p class="form-text text-muted">
             <?php echo str_replace('{available-date}', FatDate::Format($product['selprod_available_from']), Labels::getLabel('LBL_This_item_will_be_available_from_{available-date}', $siteLangId)); ?>
         </p>
@@ -230,7 +261,10 @@
     <!-- Social Sharing -->
 
     <!-- More Sellers -->
-    <?php include('more-sellers.php');  ?>
+    <?php
+    if ($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+        include('more-sellers.php');
+    } ?>
     <!-- More Sellers -->
 
     <?php if ($product['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) { ?>
@@ -286,7 +320,7 @@
                         <li
                             class="list-addons-item addon--js <?php echo $cancelClass; ?> <?php echo ($usproduct['selprod_stock'] <= 0) ? 'out-of-stock' : ''; ?>">
                             <div class="product-profile">
-                                <figure class="product-profile__pic">
+                                <figure class="product-profile-thumbnail">
                                     <a title="<?php echo $usproduct['selprod_title']; ?>"
                                         href="<?php echo UrlHelper::generateUrl('products', 'view', array($usproduct['selprod_id'])) ?>">
                                         <img src="<?php echo UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'product', array($usproduct['product_id'], ImageDimension::VIEW_MINI, $usproduct['selprod_id'])), CONF_IMG_CACHE_TIME, '.jpg'); ?>"
@@ -302,9 +336,11 @@
                                             <?php echo CommonHelper::displayMoneyFormat($usproduct['theprice'], true, false, true, false, false, true); ?>
                                         </div>
                                         <div class="quantity quantity-2" data-stock="<?php echo $usproduct['selprod_stock']; ?>">
-                                            <button class="decrease decrease-js disabled" type="button">
+                                            <button class="decrease decrease-js disabled" type="button"
+                                                aria-label="Decrease Quantity">
                                                 <svg class="svg" width="16" height="16">
-                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
+                                                    <use
+                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#minus">
                                                     </use>
                                                 </svg>
                                             </button>
@@ -316,10 +352,12 @@
                                                     data-lang="addons[<?php echo $usproduct['selprod_id'] ?>]"
                                                     name="addons[<?php echo $usproduct['selprod_id'] ?>]">
                                             </div>
-                                            <button
-                                                class="increase increase-js <?php echo $usproduct['selprod_stock'] <= $usproduct['selprod_min_order_qty'] ? 'disabled' : ''; ?>">
+                                            <button type="button"
+                                                class="increase increase-js <?php echo $usproduct['selprod_stock'] <= $usproduct['selprod_min_order_qty'] ? 'disabled' : ''; ?>"
+                                                aria-label="Increase Quantity">
                                                 <svg class="svg" width="16" height="16">
-                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
+                                                    <use
+                                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#plus">
                                                     </use>
                                                 </svg>
                                             </button>

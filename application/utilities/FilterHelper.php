@@ -34,7 +34,10 @@ class FilterHelper extends FatUtility
         $prodSrchObj->unsetDefaultLangForJoins();
         // $prodSrchObj->joinSellers();
         $prodSrchObj->setGeoAddress();
-        $prodSrchObj->joinShops($langId, true, true, 0, true);
+        
+        $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
+
+        $prodSrchObj->joinShops($langId, true, true, $shopId, true);
         /* $prodSrchObj->joinShopCountry();
         $prodSrchObj->joinShopState(); */
         $prodSrchObj->joinBrands($langId);
@@ -47,8 +50,7 @@ class FilterHelper extends FatUtility
             $joinWithRelationTableInstead = $headerFormParamsAssocArr['joinWithRelationTableInstead'] ?? false;
             $prodSrchObj->addCategoryCondition($post['category'], $joinWithRelationTableInstead);
         }
-
-        $shopId = FatApp::getPostedData('shop_id', FatUtility::VAR_INT, 0);
+        
         if (0 < $shopId) {
             $prodSrchObj->addShopIdCondition($shopId);
         }
@@ -381,5 +383,22 @@ class FilterHelper extends FatUtility
         $key = hash('sha256', self::ENCRYPTION_KEY);
         $iv = substr(hash('sha256', self::ENCRYPTION_IV), 0, 16);
         return openssl_decrypt(base64_decode($string), "AES-256-CBC", $key, 0, $iv);
+    }
+
+    public static function selectedAttributes(array $post): array
+    {
+        $attrCheckedArr = array();
+        if (array_key_exists('attributes', $post)) {
+            foreach ($post['attributes'] as $group => $attributes) {
+                $attributesData = unserialize($attributes);
+                foreach ($attributesData as $key => $attrValueArr) {
+                    $keyArr = explode('_', $key);
+                    foreach ($attrValueArr as $attrValue) {
+                        $attrCheckedArr[] = $keyArr[1] . '_' . $keyArr[2] . '_' . $group . '_' . $attrValue;
+                    }
+                }
+            }
+        }
+        return $attrCheckedArr;
     }
 }

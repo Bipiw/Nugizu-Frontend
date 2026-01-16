@@ -31,14 +31,20 @@ $includeBackBtn = $includeBackBtn ?? true;
         <?php echo Labels::getLabel('LBL_ADD_SHIPPING_ADDRESS'); ?>
     </h5>
 </div>
-<div class="modal-body form-edit">
-    <div class="form-edit-body loaderContainerJs">
+<div class="modal-body">
+    <div class="loaderContainerJs">
         <?php echo $addressFrm->getFormHtml(); ?>
     </div>
-    <?php require_once(CONF_THEME_PATH . '_partial/sidebar/form-edit-foot.php'); ?>
+</div>
+<div class="modal-footer">
+    <div class="buttons-group">
+        <?php echo HtmlHelper::addButtonHtml(Labels::getLabel('LBL_RESET', $siteLangId), 'button', 'btn_reset_form', 'btn btn-outline-gray btn-wide resetModalFormJs'); ?>
+        <?php echo HtmlHelper::addButtonHtml(Labels::getLabel('LBL_SAVE', $siteLangId), 'button', 'btn_save', 'btn btn-brand btn-wide submitBtnJs'); ?>
+    </div>
+</div>
 </div>
 <script>
-$(document).ready(function() {
-    getCountryStates($("#addr_country_id").val(), 0, '#addr_state_id');
-});
+    $(document).ready(function() {
+        getCountryStates($("#addr_country_id").val(), 0, '#addr_state_id');
+    });
 </script>

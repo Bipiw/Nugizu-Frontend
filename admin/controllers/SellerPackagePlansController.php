@@ -33,7 +33,7 @@ class SellerPackagePlansController extends ListingBaseController
 
     public function list(int $spackageId)
     {
-        $packageData =  SellerPackages::getAttributesByLangId($this->siteLangId, $spackageId, ['spackage_name', 'spackage_identifier'], applicationConstants::JOIN_RIGHT);
+        $packageData =  SellerPackages::getAttributesByLangId($this->siteLangId, $spackageId, ['spackage_name', 'spackage_identifier', 'spackage_type'], applicationConstants::JOIN_RIGHT);
 
         if ($packageData === false) {
             Message::addErrorMessage($this->str_invalid_request_id);
@@ -51,7 +51,6 @@ class SellerPackagePlansController extends ListingBaseController
         $actionItemsData = HtmlHelper::getDefaultActionItems($fields, $this->modelObj);
         $actionItemsData['statusButtons'] = true;
         $actionItemsData['performBulkAction'] = true;
-
         $actionItemsData['newRecordBtnAttrs'] = [
             'attr' => [
                 'onclick' => 'addNewPlan(' . $spackageId . ')',
@@ -199,6 +198,9 @@ class SellerPackagePlansController extends ListingBaseController
         $frm->addHiddenField('', SellerPackagePlans::tblFld('id'));
         $frm->addHiddenField('', SellerPackagePlans::tblFld('spackage_id'));
 
+        $pkgType = SellerPackages::getAttributesById($spackageId, SellerPackages::tblFld('type'));
+
+        // if ($pkgType != SellerPackages::ADDON_TYPE) {
         $subsPeriodOption = SellerPackagePlans::getSubscriptionPeriods($this->siteLangId);
         $subsPeriodFld = $frm->addSelectBox(Labels::getLabel('FRM_PERIOD', $this->siteLangId), 'spplan_frequency', $subsPeriodOption, '', ['class' => 'fieldsVisibilityJs'], '');
 
@@ -211,8 +213,9 @@ class SellerPackagePlansController extends ListingBaseController
 
         $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'eq', 'spplan_interval', $intervalFld);
         $subsPeriodFld->requirements()->addOnChangerequirementUpdate(SellerPackagePlans::SUBSCRIPTION_PERIOD_UNLIMITED, 'ne', 'spplan_interval', $reqIntervalFld);
+        // }
 
-        if (SellerPackages::getAttributesById($spackageId, SellerPackages::tblFld('type'))  != SellerPackages::FREE_TYPE) {
+        if ($pkgType  != SellerPackages::FREE_TYPE) {
             $frm->addFloatField(Labels::getLabel('FRM_PRICE', $this->siteLangId), 'spplan_price')->requirements()->setRange('0.01', '9999999999');
             $fldPckPrice = $frm->getField('spplan_price');
             $fldPckPrice->setWrapperAttribute('class', 'package_price');
@@ -249,8 +252,9 @@ class SellerPackagePlansController extends ListingBaseController
             $data[SellerPackagePlans::DB_TBL_PREFIX . 'trial_interval'] = 0;
             $data[SellerPackagePlans::DB_TBL_PREFIX . 'price'] = 0;
         }
+        $spplan_id = FatApp::getPostedData('spplan_id', FatUtility::VAR_INT, 0);
 
-        $record = new SellerPackagePlans($post['spplan_id']);
+        $record = new SellerPackagePlans($spplan_id);
         $record->assignValues($data);
         if (!$record->save()) {
             LibHelper::exitWithError($record->getError(), true);

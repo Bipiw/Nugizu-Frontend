@@ -1,6 +1,6 @@
 .collection-shops {
     &-item {
-        background-color: #fff;
+        @include bg-white;
         display: flex;
         flex-flow: row wrap;
         justify-content: space-between;
@@ -84,7 +84,7 @@
 
     .ft-pro {
         position: relative;
-        background-color: #fff;
+        @include bg-white;
 
         .tag--soldout {
             top: auto;
@@ -159,7 +159,7 @@
             }
 
             .products-price {
-                justify-content: center;
+                // justify-content: center;
             }
         }
     }
@@ -198,11 +198,12 @@
         }
 
         &-foot {
-            background: $bg-white;
+            @include bg-white;
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: flex-start;
+            align-items: center;
             flex-direction: column;
             // padding: 0;
             min-height: 50%;
@@ -244,10 +245,12 @@
                 @include media-breakpoint-up(lg) {
                     max-width: 234px;
                     width: 100%;
-                    background-color: #fff;
+
+                    @include bg-white;
+                    @include bg-white;
                     position: absolute;
                     bottom: 0;
-                    right: 0;
+                    #{$end-direction}: 0;
                 }
             }
         }
@@ -287,6 +290,7 @@
 
     .products-title {
         width: 100%;
+        text-align: center;
     }
 }
 
@@ -309,7 +313,7 @@
 
     .products {
         &-img {
-            background: $bg-placeholder;
+            @include placeholder;
             display: block;
             margin: 0;
             padding: 0;
@@ -321,14 +325,7 @@
             img {
                 border: none;
                 margin: auto;
-                max-width: 100%;
-                width: 100%;
-                position: absolute;
-                #{$start-direction}: 0;
-                #{$end-direction}: 0;
-                top: 0;
-                bottom: 0;
-                mix-blend-mode: multiply;
+                //  mix-blend-mode: multiply;
                 object-fit: cover;
             }
         }
@@ -338,8 +335,8 @@
             align-items: flex-end;
             padding: 1rem;
             position: absolute;
-            left: 0;
-            right: 0;
+            #{$start-direction}: 0;
+            #{$end-direction}: 0;
             bottom: 0;
             // height: 50%;
             z-index: 0;
@@ -347,11 +344,10 @@
         }
 
         &-price {
+            @include bg-blur-white;
             display: inline-block;
             padding: 0.2rem 0.8rem;
-            background-color: rgba(255, 255, 255, 1);
             box-shadow: $shadow2;
-            color: $txt-body;
             font-weight: $font-weight-bold;
             border-radius: 30px;
         }
@@ -360,6 +356,7 @@
     .product-item {
         position: relative;
         background: $bg-placeholder;
+        @include placeholder;
         overflow: hidden;
         transition: all 0.2s linear;
         //border-radius: $radius;
@@ -411,7 +408,8 @@
 }
 
 .content-details {
-    color: #fff;
+    color: var(--txt-white);
+    ;
     position: absolute;
     z-index: 1;
     text-align: center;

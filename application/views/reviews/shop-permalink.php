@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="body" class="body" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<main id="main" class="main" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php
     echo $frmReviewSearch->getFormHtml();
     $this->includeTemplate('_partial/shop-reviews.php', [
@@ -12,7 +12,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
         'shopRating' => $shopRating
     ], false);
     ?>
-</div>
+</main>
 <script>
     var $linkMoreText = '<?php echo Labels::getLabel('Lbl_SHOW_MORE', $siteLangId); ?>';
     var $linkLessText = '<?php echo Labels::getLabel('Lbl_SHOW_LESS', $siteLangId); ?>';

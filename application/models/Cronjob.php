@@ -480,8 +480,12 @@ class Cronjob extends FatModel
             $prChargeSummary->addCondition('picharge_id', '>', $pVal['end_click_id']);
             $prChargeSummary->addMultipleFields(
                 array(
-                    "sum(picharge_cost) as total_cost", "min(picharge_id) as start_click_id", "max(picharge_id) as end_click_id", "MIN(picharge_datetime) as start_click_date",
-                    "MAX(picharge_datetime) as end_click_date",    "count(picharge_id) as total_clicks",
+                    "sum(picharge_cost) as total_cost",
+                    "min(picharge_id) as start_click_id",
+                    "max(picharge_id) as end_click_id",
+                    "MIN(picharge_datetime) as start_click_date",
+                    "MAX(picharge_datetime) as end_click_date",
+                    "count(picharge_id) as total_clicks",
                 )
             );
             $prChargeSummary->addGroupBy('pclick_promotion_id');
@@ -582,12 +586,13 @@ class Cronjob extends FatModel
         $srch->addCondition('ossubs_status_id', 'in', $statusArr);
         $srch->addCondition('ossubs_till_date', '<=', $endDate);
         $srch->addCondition('ossubs_till_date', '!=', '0000-00-00');
-        $srch->addCondition('ossubs_type', '=', 'mysql_func_' . SellerPackages::PAID_TYPE, 'AND', true);
+        $srch->addCondition('ossubs_type', '!=', SellerPackages::FREE_TYPE);
         $srch->addCondition('user_autorenew_subscription', '=', 1);
-        $srch->addMultipleFields(array('order_user_id', 'order_language_id', 'order_language_code', 'order_currency_id', 'order_id', 'order_number', 'ossubs_id', 'spackage_type', 'spplan_price', 'spackage_images_per_product', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'ossubs_plan_id', 'spplan_interval', 'spplan_frequency', 'spackage_commission_rate', 'ossubs_price'));
+        $srch->addMultipleFields(array('order_user_id', 'order_language_id', 'order_language_code', 'order_currency_id', 'order_id', 'order_number', 'ossubs_id', 'spackage_type', 'spackage_images_per_product', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'ossubs_plan_id', 'spplan_price', 'spplan_interval', 'spplan_frequency', 'spackage_commission_rate', 'spackage_override', 'spackage_listing_priority', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_listing_priority', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission', 'ossubs_type'));
 
         /* $srch->addGroupBy('order_user_id');  */
-        $srch->addOrder('ossubs_id', 'desc');
+        $srch->addOrder('ossubs_type', 'ASC');
+        $srch->addOrder('ossubs_id', 'DESC');
 
         $rs = $srch->getResultSet();
         $activeSusbscriptions = FatApp::getDb()->fetchAll($rs, 'ossubs_id');
@@ -600,9 +605,45 @@ class Cronjob extends FatModel
             $userId = $activeSub['order_user_id'];
             $userBalance = User::getUserBalance($userId);
 
-            if ($userBalance < $activeSub['spplan_price']) {
+            if ($activeSub['spackage_type'] == SellerPackages::ADDON_TYPE && !UserPrivilege::isUserHasValidSubsription($userId)) {
+                continue;
+            }
+
+            if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+                $activeSub['ossubs_rfq_offers_allowed'] = 0;
+                $activeSub['spackage_rfq_offers_allowed'] = 0;
+            }
+
+            if ($activeSub['spackage_override']) {
+                $rImagesPerProduct = $activeSub['spackage_images_per_product'];
+                $rProductsAllowed = $activeSub['spackage_products_allowed'];
+                $rInventoriesAllowed = $activeSub['spackage_inventory_allowed'];
+                $rRfqAllowed = $activeSub['spackage_rfq_offers_allowed'];
+                $rInterval = $activeSub['spplan_interval'];
+                $rFrequency = $activeSub['spplan_frequency'];
+                $rCommissionRate = $activeSub['spackage_commission_rate'];
+                $rlistingPriority = $activeSub['spackage_listing_priority'];
+                $renewalCharges = $activeSub['spplan_price'];
+                if (!UserPrivilege::canSellerUpgradeOrDowngradePlan($userId, $activeSub['ossubs_plan_id'], $activeSub['order_language_id'])) {
+                    $emailObj = new EmailHandler();
+                    $emailObj->sendUnableToRenewSubscriptionNotification($activeSub['order_language_id'], $userId, Message::getHtml());
+                    continue;
+                }
+            } else {
+                $rImagesPerProduct = $activeSub['ossubs_images_allowed'];
+                $rProductsAllowed = $activeSub['ossubs_products_allowed'];
+                $rInventoriesAllowed = $activeSub['ossubs_inventory_allowed'];
+                $rRfqAllowed = $activeSub['ossubs_rfq_offers_allowed'];
+                $rInterval = $activeSub['ossubs_interval'];
+                $rFrequency = $activeSub['ossubs_frequency'];
+                $rCommissionRate = $activeSub['ossubs_commission'];
+                $rlistingPriority = $activeSub['ossubs_listing_priority'];
+                $renewalCharges = $activeSub['ossubs_price'];
+            }
+
+            if ($userBalance < $renewalCharges) {
                 $emailObj = new EmailHandler();
-                $emailObj->sendLowBalanceSubscriptionNotification($activeSub['order_language_id'], $userId, $activeSub['ossubs_price']);
+                $emailObj->sendLowBalanceSubscriptionNotification($activeSub['order_language_id'], $userId, $renewalCharges);
                 continue;
                 //Send Less Balance Email
             }
@@ -611,18 +652,12 @@ class Cronjob extends FatModel
             /* add Order Data[ */
             $order_id = 0;
 
-
             $orderData['order_id'] = $order_id;
             $orderData['order_number'] = false;
             $orderData['order_user_id'] = $userId;
-            /* $orderData['order_user_name'] = $userDataArr['user_name'];
-            $orderData['order_user_email'] = $userDataArr['credential_email'];
-            $orderData['order_user_phone'] = $userDataArr['user_phone']; */
             $orderData['order_payment_status'] = Orders::ORDER_PAYMENT_PENDING;
             $orderData['order_date_added'] = date('Y-m-d H:i:s');
             $orderData['order_type'] = Orders::ORDER_SUBSCRIPTION;
-
-
 
             /* order extras[ */
             $orderData['extra'] = array(
@@ -666,11 +701,8 @@ class Cronjob extends FatModel
             $orderData['order_reward_point_used'] = 0;
             $orderData['order_reward_point_value'] = 0;
 
-
-
-
-            $orderData['order_net_amount'] = $activeSub['spplan_price'];
-            $orderData['order_wallet_amount_charge'] = $activeSub['spplan_price'];
+            $orderData['order_net_amount'] = $renewalCharges;
+            $orderData['order_wallet_amount_charge'] = $renewalCharges;
 
             // Discussin Required
             $orderData['order_cart_data'] = '';
@@ -684,39 +716,28 @@ class Cronjob extends FatModel
             $subscriptionLangData = array();
             foreach ($allLanguages as $lang_id => $language_name) {
                 $subscriptionInfo = OrderSubscription::getAttributesByLangId($lang_id, $activeSub['ossubs_id']);
-
-
-                $op_subscription_title = $subscriptionInfo['ossubs_subscription_name'];
-
-
-
                 $subscriptionLangData[$lang_id] = array(
                     'ossubslang_lang_id' => $lang_id,
-                    'ossubs_subscription_name' => $op_subscription_title,
+                    'ossubs_subscription_name' => $subscriptionInfo['ossubs_subscription_name'],
                 );
             }
 
             $orderData['subscriptions'][SubscriptionCart::SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT . $activeSub['ossubs_plan_id']] = array(
 
-
-                OrderSubscription::DB_TBL_PREFIX . 'price' => $activeSub['spplan_price'],
-                OrderSubscription::DB_TBL_PREFIX . 'images_allowed' => $activeSub['spackage_images_per_product'],
-                OrderSubscription::DB_TBL_PREFIX . 'inventory_allowed' => $activeSub['spackage_inventory_allowed'],
-                OrderSubscription::DB_TBL_PREFIX . 'products_allowed' => $activeSub['spackage_products_allowed'],
-                OrderSubscription::DB_TBL_PREFIX . 'rfq_offers_allowed' => $activeSub['spackage_rfq_offers_allowed'],
+                OrderSubscription::DB_TBL_PREFIX . 'price' => $renewalCharges,
+                OrderSubscription::DB_TBL_PREFIX . 'images_allowed' => $rImagesPerProduct,
+                OrderSubscription::DB_TBL_PREFIX . 'inventory_allowed' => $rInventoriesAllowed,
+                OrderSubscription::DB_TBL_PREFIX . 'products_allowed' => $rProductsAllowed,
+                OrderSubscription::DB_TBL_PREFIX . 'rfq_offers_allowed' => $rRfqAllowed,
                 OrderSubscription::DB_TBL_PREFIX . 'plan_id' => $activeSub['ossubs_plan_id'],
                 OrderSubscription::DB_TBL_PREFIX . 'type' => $activeSub['spackage_type'],
-                OrderSubscription::DB_TBL_PREFIX . 'interval' => $activeSub['spplan_interval'],
-                OrderSubscription::DB_TBL_PREFIX . 'frequency' => $activeSub['spplan_frequency'],
-                OrderSubscription::DB_TBL_PREFIX . 'commission' => $activeSub['spackage_commission_rate'],
+                OrderSubscription::DB_TBL_PREFIX . 'interval' => $rInterval,
+                OrderSubscription::DB_TBL_PREFIX . 'frequency' => $rFrequency,
+                OrderSubscription::DB_TBL_PREFIX . 'commission' => $rCommissionRate,
+                OrderSubscription::DB_TBL_PREFIX . 'listing_priority' => $rlistingPriority,
                 OrderSubscription::DB_TBL_PREFIX . 'status_id' => FatApp::getConfig("CONF_DEFAULT_ORDER_STATUS"),
                 'subscriptionsLangData' => $subscriptionLangData,
             );
-
-            $adjustAmount = 0;
-            $discount = 0;
-            $rewardPoints = 0;
-            $usedRewardPoint = 0;
 
             //CommonHelper::printArray($cartSubscription); die();
             $orderData['subscrCharges'][SubscriptionCart::SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT . $activeSub['ossubs_plan_id']] = array(
@@ -738,9 +759,14 @@ class Cronjob extends FatModel
             $orderObj = new Orders();
 
             if ($orderObj->addUpdateOrder($orderData, $activeSub['order_language_id'])) {
+                if (SellerPackages::ADDON_TYPE == $activeSub['ossubs_type']) {
+                    $where = array('smt' => 'ossubs_id = ?', 'vals' => array($activeSub['ossubs_id']));
+                    FatApp::getDb()->updateFromArray(OrderSubscription::DB_TBL, ['ossubs_status_id' => OrderSubscription::INACTIVE_SUBSCRIPTION], $where);
+                }
+
                 $order_id = $orderObj->getOrderId();
                 $orderPaymentObj = new OrderPayment($order_id);
-                $orderPaymentObj->chargeUserWallet($activeSub['spplan_price']);
+                $orderPaymentObj->chargeUserWallet($renewalCharges);
             }
         }
     }
@@ -1005,6 +1031,13 @@ class Cronjob extends FatModel
         return Labels::getLabel('MSG_UNABLE_TO_UPDATE_SITEMAP.');
     }
 
+    public static function clearCache()
+    {
+        CommonHelper::recursiveDelete(CONF_UPLOADS_PATH . "caching");
+        FatCache::clearAll();
+        echo 'Done';
+    }
+
     public static function updateValidSubscription()
     {
         if (1 > FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
@@ -1013,6 +1046,7 @@ class Cronjob extends FatModel
         }
 
         $sSrch = new SearchBase(Orders::DB_TBL, 'o');
+        $sSrch->joinTable(OrderSubscription::DB_TBL, 'INNER JOIN', 'o.order_id = ost.ossubs_order_id and ost.ossubs_type != ' . SellerPackages::ADDON_TYPE, 'ost');
         $sSrch->addMultipleFields(['max(o.order_id) as currentOrderId']);
         $sSrch->addCondition('o.order_type', '=', 'mysql_func_' . Orders::ORDER_SUBSCRIPTION, 'AND', true);
         $sSrch->addCondition('o.order_payment_status', '=',  'mysql_func_' . Orders::ORDER_PAYMENT_PAID, 'AND', true);

@@ -274,7 +274,7 @@ class SellerOrdersController extends ListingBaseController
         if ($opRow["opshipping_fulfillment_type"] == Shipping::FULFILMENT_PICKUP) {
             $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS", FatUtility::VAR_INT, 0));
             // $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS"));
-        } else {
+        } else if ($opRow["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY){
             $processingStatuses = array_diff($processingStatuses, (array) FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS", FatUtility::VAR_INT, 0));
         }
 
@@ -582,12 +582,29 @@ class SellerOrdersController extends ListingBaseController
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
 
+        $srch = new OrderProductSearch($this->siteLangId, true, true);
+        $srch->joinOrderProductShipment();
+        $srch->joinPaymentMethod();
+        $srch->joinShippingUsers();
+        $srch->joinShippingCharges();
+        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
+        $srch->joinOrderUser();
+        $srch->addCondition('op_id', '=', $op_id);
+        $srch->addMultipleFields(['op.*', 'pm.*', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $orderDetail = FatApp::getDb()->fetch($srch->getResultSet());
+
+        if (empty($orderDetail)) {
+            LibHelper::exitWithError($this->str_invalid_request, true);
+        }
+
         $shippingApiObj = (new Shipping($this->siteLangId))->getShippingApiObj() ?? NULL;
 
         $status = FatApp::getPostedData('op_status_id', FatUtility::VAR_INT, 0);
         $manualShipping = FatApp::getPostedData('manual_shipping', FatUtility::VAR_INT, 0);
         $trackingNumber = FatApp::getPostedData('tracking_number', FatUtility::VAR_STRING, '');
-        if ($status ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && empty($shippingApiObj)) {
+        if ($orderDetail['opshipping_fulfillment_type'] != Shipping::FULFILMENT_INSTANT_DELIVERY && $status ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && empty($trackingNumber) && 1 > $manualShipping && empty($shippingApiObj)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_PLEASE_SELECT_SELF_SHIPPING', $this->siteLangId), true);
         }
 
@@ -602,29 +619,6 @@ class SellerOrdersController extends ListingBaseController
         }
 
         $orderObj = new Orders();
-
-        $srch = new OrderProductSearch($this->siteLangId, true, true);
-        $srch->joinOrderProductShipment();
-        $srch->joinPaymentMethod();
-        $srch->joinShippingUsers();
-        //$srch->joinSellerProducts();
-        $srch->joinShippingCharges();
-        $srch->joinTable(Plugin::DB_TBL, 'LEFT OUTER JOIN', 'ops.opshipping_plugin_id = ops_plugin.plugin_id', 'ops_plugin');
-        $srch->joinOrderUser();
-        $srch->addCondition('op_id', '=', $op_id);
-        $srch->addMultipleFields(['op.*', 'pm.*', 'order_language_id', 'ops_plugin.plugin_code as opshipping_plugin_code']);
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
-        $rs = $srch->getResultSet();
-        $orderDetail = array();
-        if ($rs) {
-            $orderDetail = FatApp::getDb()->fetch($rs);
-        }
-
-        if (empty($orderDetail)) {
-            LibHelper::exitWithError($this->str_invalid_request, true);
-        }
-
         if ($orderDetail['plugin_code'] == 'CashOnDelivery') {
             $processingStatuses = $orderObj->getAdminAllowedUpdateOrderStatuses(true);
         } else if ($orderDetail['plugin_code'] == 'PayAtStore') {

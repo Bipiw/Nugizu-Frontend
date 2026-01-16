@@ -406,7 +406,13 @@ class ShipRocket extends ShippingServicesBase
      */
     private function getPickupLocation(int $shopId)
     {
-        if (0 < $this->orderDetail['opshipping_by_seller_user_id']) {
+
+        $user_id = $this->orderDetail['opshipping_by_seller_user_id'];
+
+        if (1 == $this->settings['use_shop_address']) {
+            $user_id  = $this->orderDetail['op_selprod_user_id'];
+        }
+        if (0 < $user_id) {
             $updatedOn = Shop::getAttributesById($shopId, 'shop_updated_on');
             $pickupLocationId = $shopId . date('ym', strtotime($updatedOn));
         } else {
@@ -477,8 +483,12 @@ class ShipRocket extends ShippingServicesBase
      */
     private function addPickupLocation($pickupLocationId)
     {
-        $address = $this->getShopAddress($this->orderDetail['opshipping_by_seller_user_id']);
+        $user_id = $this->orderDetail['opshipping_by_seller_user_id'];
 
+        if (1 == $this->settings['use_shop_address']) {
+            $user_id  = $this->orderDetail['op_selprod_user_id'];
+        }
+        $address = $this->getShopAddress($user_id);
         $requestParam = [
             'pickup_location' => FatUtility::convertToType($pickupLocationId, FatUtility::VAR_STRING),
             'name' => $address['shop_name'],

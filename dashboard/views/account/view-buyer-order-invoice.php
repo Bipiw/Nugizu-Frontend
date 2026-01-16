@@ -209,7 +209,7 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
                             <tr>
                                 <td><strong><?php echo Labels::getLabel('LBL_Order', $siteLangId); ?>:</strong> <?php echo $childOrder['order_number']; ?><br><strong><?php echo Labels::getLabel('LBL_Invoice_Number', $siteLangId); ?>:</strong> <?php echo $childOrder['op_invoice_number']; ?><br><strong><?php echo Labels::getLabel('LBL_Payment_Method', $siteLangId); ?>:</strong> <?php echo $paymentMethodName; ?>
                                 </td>
-                                <td><strong><?php echo Labels::getLabel('LBL_Order_Date', $siteLangId); ?>:</strong> <?php echo FatDate::format($childOrder['order_date_added']); ?><br>
+                                <td><strong><?php echo Labels::getLabel('LBL_Order_Date', $siteLangId); ?>:</strong> <?php echo FatDate::format($childOrder['order_date_added']); ?><br><strong><?php echo Labels::getLabel('LBL_FulFillment_Type', $siteLangId); ?>:</strong> <?php echo $fulFillmentArr[$orderDetail['order_fulfillment_type']]; ?><br>
                                     <?php if (!empty($childOrder['opship_tracking_number'])) { ?>
                                         <strong><?php echo Labels::getLabel('LBL_Tracking_ID', $siteLangId); ?>:</strong><?php echo $childOrder['opship_tracking_number']; ?>
                                     <?php } ?>
@@ -226,12 +226,12 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
                             <tr>
                                 <th width="<?php echo ($col6) ? '35%' : '55%'; ?>" style="padding:10px;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?> border-bottom:1px solid #ddd;font-size:12px; background-color:#ddd;"><?php echo Labels::getLabel('LBL_Item', $siteLangId); ?></th>
                                 <th width="15%" style="padding:10px;text-align: center; border-bottom:1px solid #ddd;font-size:12px; background-color:#ddd;"><?php echo Labels::getLabel('LBL_Price', $siteLangId); ?></th>
-                                <th width="10%" style="padding:10px;text-align: center; border-bottom:1px solid #ddd;font-size:12px; background-color:#ddd;"><?php echo Labels::getLabel('LBL_Qty', $siteLangId); ?></th>
+                                <th width="10%" style="padding:10px;text-align: center; border-bottom:1px solid #ddd;font-size:12px; background-color:#ddd;"><?php echo Labels::getLabel('LBL_QTY/SLOTS', $siteLangId); ?></th>
                                 <?php if ($col6) { ?>
                                     <th width="15%" style="padding:10px;text-align: center; border-bottom:1px solid #ddd;font-size:12px; background-color:#ddd;">
-                                        <?php if (isset($childOrder['op_tax_code']) && FatApp::getConfig('CONF_TAX_CATEGORIES_CODE', FatUtility::VAR_INT, 1)) {
-                                            echo $childOrder['op_tax_code'] . ' (' . Labels::getLabel('LBL_Tax', $siteLangId) . ')'; ?>
-                                        <?php } else {
+                                        <?php if (FatApp::getConfig('CONF_TAX_CATEGORIES_CODE', FatUtility::VAR_INT, 1) && isset($childOrder['op_tax_code'])) {
+                                            echo $childOrder['op_tax_code'] . ' (' . Labels::getLabel('LBL_Tax', $siteLangId) . ')';
+                                        } else {
                                             echo Labels::getLabel('LBL_Tax', $siteLangId);
                                         } ?>
                                     </th>
@@ -317,7 +317,7 @@ if ($orderDetail['order_is_wallet_selected'] > 0) {
                                     </tr>
                                 <?php }
                             }
-                            if ($childOrder['op_product_type'] != Product::PRODUCT_TYPE_DIGITAL && $childOrder['opshipping_fulfillment_type'] == Shipping::FULFILMENT_SHIP && 0 < CommonHelper::orderProductAmount($childOrder, 'shipping')) {  ?>
+                            if ($childOrder['op_product_type'] != Product::PRODUCT_TYPE_DIGITAL && $childOrder['opshipping_fulfillment_type'] != Shipping::FULFILMENT_PICKUP && 0 < CommonHelper::orderProductAmount($childOrder, 'shipping')) {  ?>
                                 <tr>
                                     <td style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>border-top:1px solid #ddd;border-left:1px solid #ddd;" colspan="2"><?php echo Labels::getLabel('LBL_Delivery_Charges', $siteLangId) ?></td>
                                     <td style="padding:10px;text-align: right;border-top:1px solid #ddd;border-left:1px solid #ddd;" colspan="1"><?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($childOrder, 'shipping'), true, false, true, false, true); ?></td>

@@ -11,12 +11,9 @@ class SellerPackagePlans extends MyAppModel
     public const SUBSCRIPTION_PERIOD_YEAR = 'Y';
     public const SUBSCRIPTION_PERIOD_UNLIMITED = 'U';
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject()
@@ -25,7 +22,7 @@ class SellerPackagePlans extends MyAppModel
     }
 
 
-    public static function getSellerVisiblePackagePlans($packageId = 0)
+    public static function getSellerVisiblePackagePlans($packageId = 0, $pkgType = [])
     {
         $srch = new SellerPackagePlansSearch();
         $srch->joinPackage();
@@ -34,6 +31,9 @@ class SellerPackagePlans extends MyAppModel
             $srch->addCondition(SellerPackagePlans::DB_TBL_PREFIX . 'spackage_id', '=', $packageId);
         }
         $srch->addCondition('spp.spplan_active', '=', applicationConstants::YES);
+        if (!empty($pkgType)) {
+            $srch->addCondition('sp.spackage_type', 'in', $pkgType);
+        }
         $srch->addOrder('spp.spplan_display_order', 'ASC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());

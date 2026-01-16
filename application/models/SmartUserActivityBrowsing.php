@@ -4,8 +4,6 @@ class SmartUserActivityBrowsing extends MyAppModel
 {
     public const DB_TBL = 'tbl_smart_user_activity_browsing';
     public const DB_TBL_PREFIX = 'uab_';
-    private $db;
-
     public const TYPE_PRODUCT = 1;
     public const TYPE_BRAND = 2;
     public const TYPE_CATEGORY = 3;
@@ -14,7 +12,6 @@ class SmartUserActivityBrowsing extends MyAppModel
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public function addUpdate($recordId, $recordType)
@@ -33,11 +30,11 @@ class SmartUserActivityBrowsing extends MyAppModel
         }
 
         $data = array(
-        'uab_session_id' => session_id(),
-        'uab_user_id' => $userId,
-        'uab_record_id' => $recordId,
-        'uab_record_type' => $recordType,
-        'uab_last_action_datetime' => date('Y-m-d H:i:s'),
+            'uab_session_id' => session_id(),
+            'uab_user_id' => $userId,
+            'uab_record_id' => $recordId,
+            'uab_record_type' => $recordType,
+            'uab_last_action_datetime' => date('Y-m-d H:i:s'),
         );
         $record = new TableRecord(static::DB_TBL);
         $record->assignValues($data);

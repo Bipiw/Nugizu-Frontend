@@ -1,12 +1,12 @@
 button:focus,
 .btn:focus,
 .btn:active {
-  outline: none;
+  //outline: none;
   box-shadow: none;
 }
 
 $btn-padding: 0 1.25rem;
-$btn-height: 3rem;
+$btn-height: 2.5rem;
 $btn-border: solid 1px transparent;
 $btn-radius: 4px;
 $btn-font-size: 0.85rem;
@@ -31,6 +31,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   font-weight: $btn-font-weight;
   line-height: $btn-line-height;
   white-space: nowrap;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 
   &:hover {
     text-decoration: none !important;
@@ -38,12 +39,20 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &:focus {
-    outline: none !important;
+    @include focus-visible;
+    //  outline: none !important;
     box-shadow: $btn-focus-shadow;
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+
   }
 
   &:active {
     box-shadow: $btn-active-shadow;
+    transform: scale(0.96);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
   }
 
   &-brand {
@@ -66,9 +75,9 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
     }
   }
 
+
   &-white {
-    background-color: #fff;
-    color: #000;
+    @include bg-white;
 
     &:hover {
       color: currentColor;
@@ -77,8 +86,8 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
 
   &-outline-white {
     background-color: transparent;
-    border-color: #fff;
-    color: #fff;
+    border-color: var(--border-white);
+    color: var(--txt-white);
 
     &:hover {
       color: currentColor;
@@ -106,23 +115,29 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-black {
-    background-color: #000;
-    border-color: #000;
-    color: #fff;
+    @include bg-black;
+    border-color: var(--border-black);
 
     &:hover {
-      color: #fff;
+      color: var(--txt-white);
+
     }
   }
 
   &-outline-black {
     background-color: transparent;
-    border-color: #000;
+    border-color: var(--border-black);
     color: $txt-body;
 
     &:hover {
       @include bg-black;
     }
+  }
+
+  &-gray {
+    background-color: $bg-gray;
+    border-color: $bg-gray;
+    color: $txt-body;
   }
 
   &-outline-gray {
@@ -141,9 +156,11 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-wide {
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
+    padding-#{$start-direction}: 2rem !important;
+    padding-#{$end-direction}: 2rem !important;
+
   }
+
   &-dropdown {
     padding-#{$end-direction}: 3rem;
 
@@ -181,6 +198,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-link {
+    @include button;
     text-decoration: none;
     color: $txt-body;
     padding: 0;
@@ -227,18 +245,21 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
 
 //.btn-back
 .btn-back {
+  color: $txt-body;
   padding: 0;
-  width: 40px;
+  width: 2rem;
   flex-shrink: 0;
-  height: 40px;
+  height: 2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: $bg-gray;
   border-radius: 50%;
-  &:hover {
-    background-color: darken($bg-gray, 05);
+
+  &:hover,
+  &:focus {
+    background-color: var(--bg-gray-light);
   }
+
   .svg {
     [dir="rtl"] & {
       transform: scaleX(-1);

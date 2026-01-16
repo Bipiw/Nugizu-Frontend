@@ -13,6 +13,7 @@ class ShopsController extends MyAppController
         $this->set('searchForm', $searchForm);
         $this->_template->addJs('js/slick.min.js');
         $this->set('geoLocation', FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')));
+        LibHelper::trackEvent('shops-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -24,6 +25,7 @@ class ShopsController extends MyAppController
         $this->set('searchForm', $searchForm);
         $this->_template->addJs('js/slick.min.js');
         $this->set('geoLocation', FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')));
+        LibHelper::trackEvent('featured-shops-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -46,14 +48,14 @@ class ShopsController extends MyAppController
         $prodShopSrch = new ProductSearch(0);
         $prodShopSrch->addMultipleFields(array('distinct(shop_id)'));
         $prodShopSrch->setGeoAddress();
-        $prodShopSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true]);
+        $prodShopSrch->setDefinedCriteria(0, 0, ['doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true]);
         $prodShopSrch->validateAndJoinDeliveryLocation();
         $prodShopSrch->joinProductToCategory();
         $prodShopSrch->doNotCalculateRecords();
         $prodShopSrch->doNotLimitRecords();
 
         $srch = new ShopSearch($this->siteLangId);
-        $srch->setDefinedCriteria($this->siteLangId);
+        $srch->setDefinedCriteria($this->siteLangId, true, true);
         $srch->joinTable('(' . $prodShopSrch->getQuery() . ')', 'INNER JOIN', 'temp.shop_id = s.shop_id', 'temp');
 
         $flds = [
@@ -66,7 +68,9 @@ class ShopsController extends MyAppController
             'shop_country_l.country_name as country_name',
             'shop_state_l.state_name as state_name',
             'shop_city',
-            'shop_updated_on'
+            'shop_updated_on',
+            'shop_avg_rating as shopRating',
+            'shop_total_reviews as shopTotalReviews',
         ];
         $srch->addMultipleFields($flds);
 
@@ -86,6 +90,9 @@ class ShopsController extends MyAppController
 
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            $srch->addOrder('shop_listing_priority', 'DESC');
+        }
         $srch->addOrder('shop_created_on');
         $shopRs = $srch->getResultSet();
         $allShops = $db->fetchAll($shopRs, 'shop_id');
@@ -143,11 +150,11 @@ class ShopsController extends MyAppController
                 $allShops[$val['shop_id']]['totalProducts'] = 0;
             }
 
-            $allShops[$val['shop_id']]['shopRating'] = 0;
+            /* $allShops[$val['shop_id']]['shopRating'] = 0;
             if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
-                $allShops[$val['shop_id']]['shopRating'] = SelProdRating::getSellerRating($val['shop_user_id'], true);
-            }
-            $allShops[$val['shop_id']]['shopTotalReviews'] = SelProdReview::getSellerTotalReviews($val['shop_user_id'], true);
+               echo  $allShops[$val['shop_id']]['shopRating'] = SelProdRating::getSellerRating($val['shop_user_id'], true); exit;
+            } */
+            /* $allShops[$val['shop_id']]['shopTotalReviews'] = SelProdReview::getSellerTotalReviews($val['shop_user_id'], true); */
             $uploadedTime = AttachedFile::setTimeParam($val['shop_updated_on']);
             $allShops[$val['shop_id']]['shop_logo'] = UrlHelper::generateFullUrl('image', 'shopLogo', [$val['shop_id'], $this->siteLangId, 'SMALL']) . $uploadedTime;
 
@@ -225,6 +232,8 @@ class ShopsController extends MyAppController
 
         $selProdIdsArr = array_column($data['products'], 'selprod_id');
         $data['tRightRibbons'] = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
+        $eventData = array_merge($get, ['shop_id' => $shop_id]);
+        LibHelper::trackEvent('shops-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventData);
 
         if (false === MOBILE_APP_API_CALL) {
             $frm = $this->getProductSearchForm();
@@ -280,6 +289,7 @@ class ShopsController extends MyAppController
         }
 
         if (true === MOBILE_APP_API_CALL && true === $includeShopData) {
+            $uploadedTime = AttachedFile::setTimeParam();
             $shopInfo = $this->shopPoliciesData($this->getShopInfo($shop_id));
             $data['shop'] = array_merge($data['shop'], $shopInfo);
             $data['shop']['rating'] = 0;
@@ -287,7 +297,7 @@ class ShopsController extends MyAppController
                 $data['shop']['rating'] = SelProdRating::getSellerRating($data['shop']['shop_user_id'], true);
             }
             $data['shop']['shop_logo'] = UrlHelper::generateFullUrl('image', 'shopLogo', array($data['shop']['shop_id'], $this->siteLangId));
-            $data['shop']['shop_banner'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'shopBanner', array($data['shop']['shop_id'], $this->siteLangId, ImageDimension::VIEW_MOBILE, 0, applicationConstants::SCREEN_MOBILE)), CONF_IMG_CACHE_TIME, '.jpg');
+            $data['shop']['shop_banner'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'shopBanner', array($data['shop']['shop_id'], $this->siteLangId, ImageDimension::VIEW_MOBILE, 0, applicationConstants::SCREEN_MOBILE)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         }
 
         /* Shop and SelProd Badge */
@@ -346,7 +356,7 @@ class ShopsController extends MyAppController
         }
 
         $srch = new ShopSearch($this->siteLangId);
-        $srch->setDefinedCriteria($this->siteLangId);        
+        $srch->setDefinedCriteria($this->siteLangId);
         $srch->doNotCalculateRecords();
         $srch->joinTable('tbl_users', 'LEFT OUTER JOIN', 'tu.user_id = shop_user_id', 'tu');
         $loggedUserId = 0;
@@ -632,7 +642,7 @@ class ShopsController extends MyAppController
         $this->_template->render(true, true, 'shops/view.php');
     }
 
-    public function sendMessage($shop_id, $selprod_id = 0)
+    public function sendMessage($shop_id, $selprod_id = 0, $productEnquiry = false)
     {
         UserAuthentication::checkLogin();
         $shop_id = FatUtility::int($shop_id);
@@ -656,7 +666,10 @@ class ShopsController extends MyAppController
             $srch = SellerProduct::getSearchObject($this->siteLangId);
             $srch->joinTable(Product::DB_TBL, 'INNER JOIN', 'p.product_id = sp.selprod_product_id', 'p');
             $srch->joinTable(Product::DB_TBL_LANG, 'LEFT OUTER JOIN', 'p.product_id = p_l.productlang_product_id AND p_l.productlang_lang_id = ' . $this->siteLangId, 'p_l');
-            $srch->addMultipleFields(array('IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title'));
+            $srch->joinTable(Product::DB_TBL_PRODUCT_TO_CATEGORY, 'LEFT OUTER JOIN', 'ptc.ptc_product_id = product_id', 'ptc');
+            $srch->joinTable(ProductCategory::DB_TBL, 'LEFT OUTER JOIN', 'c.prodcat_id = ptc.ptc_prodcat_id', 'c');
+            $srch->joinTable(ProductCategory::DB_TBL_LANG, 'LEFT OUTER JOIN', 'c.prodcat_id = pc_l.prodcatlang_prodcat_id AND pc_l.prodcatlang_lang_id = ' . $this->siteLangId, 'pc_l');
+            $srch->addMultipleFields(array('IFNULL(selprod_title  ,IFNULL(product_name, product_identifier)) as selprod_title', 'IFNULL(prodcat_name, prodcat_identifier) as prodcat_name', 'product_id', 'selprod_id', 'product_updated_on'));
             $srch->addCondition('selprod_id', '=', $selprod_id);
             $srch->doNotCalculateRecords();
             $srch->setPageSize(1);
@@ -670,8 +683,13 @@ class ShopsController extends MyAppController
         $frm->fill($frmData);
         $this->set('frm', $frm);
         $this->set('loggedUserData', $loggedUserData);
-        //$this->set('shop', $shop);
-        $this->_template->render();
+        if ($productEnquiry) {
+            $this->_template->render(false, false, 'shops/send-message-enquiry.php');
+        } else {
+
+            //$this->set('shop', $shop);
+            $this->_template->render();
+        }
     }
 
     public function setUpSendMessage()
@@ -748,7 +766,7 @@ class ShopsController extends MyAppController
                 LibHelper::dieJsonError($emailObj->getError());
             }
         }
-        $this->set('msg', Labels::getLabel('MSG_MESSAGE_SUBMITTED_SUCCESSFULLY!', $this->siteLangId));
+        $this->set('msg', Labels::getLabel('MSG_MESSAGE_SUBMITTED_SUCCESSFULLY!_PLEASE_REFER_TO_MESSAGES_SECTION', $this->siteLangId));
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
         }
@@ -986,12 +1004,11 @@ class ShopsController extends MyAppController
 
         $fld = $frm->addHtml(Labels::getLabel('FRM_FROM', $langId), 'send_message_from', '');
         $frm->addHtml(Labels::getLabel('FRM_TO', $langId), 'send_message_to', '');
-        $frm->addHtml(Labels::getLabel('FRM_ABOUT_PRODUCT', $langId), 'about_product', '');
         $frm->addRequiredField(Labels::getLabel('FRM_SUBJECT', $langId), 'thread_subject');
         $fld = $frm->addTextArea(Labels::getLabel('FRM_YOUR_MESSAGE', $langId), 'message_text');
         $fld->requirements()->setRequired();
         $frm->addHiddenField('', 'product_id');
-        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SEND', $langId));
+        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Labels::getLabel('BTN_SEND', $langId), ['type' => 'button']);
         return $frm;
     }
 

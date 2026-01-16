@@ -9,7 +9,7 @@
 
     signUpWithEmail = function () {
         $('#sign-up').prepend(fcom.getLoader());
-        fcom.ajax(fcom.makeUrl('GuestUser', 'signUpWithEmail'), '', function (t) {
+        fcom.ajax(fcom.makeUrl('GuestUser', 'signUpWithEmail'), '', function (t) {            
             fcom.removeLoader();
             $('#sign-up').html(t);
         });

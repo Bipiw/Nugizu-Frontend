@@ -32,7 +32,7 @@ $canSendSms = $canSendSms ?? false;
     <div class="card-sign_body">
         <?php
         $display = '';
-        $fnc =  (0 < $signInWithPhone) ? 'signInWithPhone(this, 0);' : 'showSignInForm()';
+        $fnc = (0 < $signInWithPhone) ? 'signInWithPhone(this, 0);' : 'showSignInForm()';
 
         if (((!empty($socialLoginApis) && 0 < count($socialLoginApis)) || 0 < $canSendSms)) {
             $socialDisplay = (0 < $signInWithPhone || 0 < $signInWithEmail) ? 'style="display: none;"' : '';
@@ -43,7 +43,10 @@ $canSendSms = $canSendSms ?? false;
                         <li class="buttons-list-item">
                             <a class="buttons-list-link" href="<?php echo UrlHelper::generateUrl($plugin['plugin_code']); ?>">
                                 <span class="buttons-list-wrap"> <span class="buttons-list-icon">
-                                        <img class="svg" width="42" height="42" alt="" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/<?php echo $plugin['plugin_code']; ?>.svg">
+                                        <svg class="svg" width="18" height="18">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#<?php echo $plugin['plugin_code']; ?>">
+                                            </use>
+                                        </svg>
                                     </span>
                                     <?php echo $plugin['plugin_name']; ?>
                                 </span>
@@ -54,8 +57,11 @@ $canSendSms = $canSendSms ?? false;
                         <li class="buttons-list-item">
                             <a class="buttons-list-link" href="javascript:void(0);" onclick="signInWithPhone(this, 1);">
                                 <span class="buttons-list-wrap"> <span class="buttons-list-icon">
-                                        <img class="svg" width="42" height="42" alt="" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/phone.svg">
-                                    </span><?php echo  Labels::getLabel('LBL_SIGN_IN_WITH_PHONE'); ?>
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor">
+                                            <path d="M0 0h24v24H0V0z" fill="none" />
+                                            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" />
+                                        </svg>
+                                    </span><?php echo Labels::getLabel('LBL_SIGN_IN_WITH_PHONE'); ?>
                                 </span>
                             </a>
                         </li>
@@ -64,7 +70,9 @@ $canSendSms = $canSendSms ?? false;
                     <li class="buttons-list-item">
                         <a class="buttons-list-link" href="javascript:void(0);" onclick="<?php echo $fnc; ?>;">
                             <span class="buttons-list-wrap"> <span class="buttons-list-icon">
-                                    <img class="svg" width="42" height="42" alt="" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/social-icons/email.svg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
+                                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z" />
+                                    </svg>
                                 </span>
                                 <?php echo Labels::getLabel('LBL_SIGN_IN_WITH_EMAIL'); ?>
                             </span>
@@ -83,7 +91,8 @@ $canSendSms = $canSendSms ?? false;
             } ?>
             <?php if (((!empty($socialLoginApis) && 0 < count($socialLoginApis)) || 0 < $canSendSms)) { ?>
                 <div class="text-center">
-                    <a href="javascript:void(0);" onclick="hideSignInForm()" class="link-underline"><?php echo Labels::getLabel('LBL_ALL_SIGN_IN_OPTIONS'); ?></a>
+                    <a href="javascript:void(0);" onclick="hideSignInForm()"
+                        class="link-underline"><?php echo Labels::getLabel('LBL_ALL_SIGN_IN_OPTIONS'); ?></a>
                 </div>
             <?php } ?>
             <?php echo $loginFrm->getExternalJS(); ?>
@@ -101,7 +110,8 @@ $canSendSms = $canSendSms ?? false;
                     <?php echo sprintf(Labels::getLabel('LBL_REGISTER_NOW', $siteLangId), FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId)); ?>
                 </a>
             <?php } else { ?>
-                <a class="link-underline loginRegBtn--js" href="<?php echo UrlHelper::generateUrl('GuestUser', 'RegistrationForm'); ?>">
+                <a class="link-underline loginRegBtn--js"
+                    href="<?php echo UrlHelper::generateUrl('GuestUser', 'RegistrationForm'); ?>">
                     <?php echo Labels::getLabel('LBL_REGISTER_NOW', $siteLangId); ?>
                 </a>
             <?php } ?>

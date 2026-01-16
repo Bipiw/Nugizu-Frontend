@@ -1,131 +1,104 @@
-a.link {
-  color: $brand-color;
-  position: relative;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.3s;
+ .link {
+   @include button;
+   display: inline-flex;
+   gap: 5px;
+   align-items: center;
 
-  &:after {
-    //content: "";
-    position: absolute;
-    height: 1px;
-    bottom: -2px;
-    #{$start-direction}: 0;
-    #{$end-direction}: 0;
-    background-color: $brand-color;
-    color: $brand-color-inverse;
-    transform-origin: bottom left;
-    transform: scaleX(1);
-    transition: transform 0.3s ease-in-out;
-    transition: transform 0.3s ease-in-out, -webkit-transform 0.3s ease-in-out;
-  }
+   &-underline {
+     background-color: transparent;
+     border: none;
+     padding: 0;
+     color: $txt-body;
+     position: relative;
+     font-size: 0.875rem;
+     font-weight: 600;
+     white-space: nowrap;
+     text-rendering: optimizeLegibility;
+     transition: color 0.3s ease-in-out;
+     text-decoration: underline;
+     text-decoration-color: currentColor !important;
 
-  &:hover {
-    text-decoration: none;
-    background-size: 100% 1px;
-  }
-}
-a.link-arrow {
-  color: $brand-color;
-  position: relative;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.3s;
-  display: inline-flex;
-  align-items: center;
+     &:is(:hover, :focus, :active) {
+       color: $txt-body;
+       text-decoration: underline;
+     }
+   }
 
-  &:after {
-    transition: all 0.5s ease;
-    position: absolute;
-    right: -0.5rem;
-    opacity: 0;
-    content: "→";
-  }
+   &-black {
+     background-color: transparent;
+     border: none;
+     color: $black;
+     font-weight: 600;
+   }
 
-  &:hover {
-    color: $brand-color;
-    text-decoration: none;
+   &-brand {
+     background-color: transparent;
+     border: none;
+     color: $txt-brand;
+     font-weight: 600;
+   }
 
-    &:after {
-      transition: all 0.5s ease;
-      right: -1rem;
-      width: auto;
-      opacity: 1;
-    }
-  }
+   &-arrow {
+     color: $txt-body;
+     position: relative;
+     font-size: 0.8rem;
+     font-weight: 600;
+     white-space: nowrap;
+     text-rendering: optimizeLegibility;
+     transition: color 0.3s ease-in-out;
+     display: flex;
+     align-items: center;
 
-  &--inline {
-    display: inline-flex;
-  }
-}
-.link-text {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.9rem;
-  color: $primary-color;
+     &:after {
+       transition: all 0.5s ease;
+       position: absolute;
+       #{$end-direction}: -0.5rem;
+       opacity: 0;
+       content: "→";
+     }
 
-  .icn {
-    width: 12px;
-    height: 12px;
-    display: block;
-    margin-#{$end-direction}: 8px;
+     &:hover {
+       color: $txt-body;
+       text-decoration: none;
 
-    .svg {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      fill: currentColor;
-    }
-  }
-}
-.link-underline {
-  padding: 0;
-  color: currentColor;
-  position: relative;
-  font-size: 0.875rem;
-  font-weight: $font-weight-normal;
-  white-space: nowrap;
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  transition: background-size 0.3s;
-  text-decoration: none;
-  background-size: 100% 2px;
-  border: none;
-  &:hover,
-  &:focus,
-  &:active {
-    color: currentColor;
-    text-decoration: none !important;
-    background-size: 95% 2px;
-  }
+       &:after {
+         transition: all 0.5s ease;
+         #{$end-direction}: -1rem;
+         width: auto;
+         opacity: 1;
+       }
+     }
+   }
 
-  &-black {
-    color: $black;
-  }
-}
-.link-more {
-}
-.link-dotted {
-  text-decoration: dotted underline;
-  text-underline-offset: 4px;
+   &-inline {
+     display: inline-flex;
+   }
 
-  &:hover {
-    color: $brand-color;
-  }
-}
+   &-text {
+     display: inline-flex;
+     align-items: center;
+     color: $txt-body;
+     font-weight: 500;
+   }
+
+   &-dotted {
+     text-decoration: dotted underline;
+     text-underline-offset: 4px;
+
+     &:hover {
+       color: $txt-body;
+     }
+   }
+
+   &-add {
+     background-color: transparent;
+     border: none;
+     color: $txt-body;
+     font-weight: 600;
+     padding: 0;
+     margin: 0;
+     display: flex;
+     align-items: center;
+     gap: 10px;
+   }
+ }

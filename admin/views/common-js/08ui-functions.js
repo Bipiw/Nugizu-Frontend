@@ -10,7 +10,6 @@ $(document).ready(function () {
     $("body")
         .find("*[data-trigger]")
         .click(function () {
-
             var targetElmId = $(this).data("trigger");
             var elmToggleClass = targetElmId + "--on";
             if ($("body").hasClass(elmToggleClass)) {
@@ -40,15 +39,18 @@ $(document).ready(function () {
             .find("*[data-close-on-click-outside]")
             .each(function (idx, elm) {
                 var slctr = $(elm);
-                if (!slctr.is(event.target) && !$.contains(slctr[0], event.target)) {
-                    $("body").removeClass(slctr.data("close-on-click-outside") + "--on");
+                if (
+                    !slctr.is(event.target) &&
+                    !$.contains(slctr[0], event.target)
+                ) {
+                    $("body").removeClass(
+                        slctr.data("close-on-click-outside") + "--on"
+                    );
                 }
             });
     });
 
-
-
-    new ScrollHint('.js-scrollable');
+    new ScrollHint(".js-scrollable");
 });
 
 $(function () {
@@ -58,46 +60,13 @@ $(function () {
         position: "left",
     });
 
-    let currentTheme = localStorage.getItem("data-theme");
-    if (currentTheme == "dark") {
-        $("html").attr("data-theme", "dark");
-        $(".theme-switch").removeClass("light").addClass("dark");
-        $("#dark").hide();
-        $("#light").show();
-    } else {
-        $("html").attr("data-theme", "light");
-        $(".theme-switch").removeClass("dark").addClass("light");
-        $("#dark").show();
-        $("#light").hide();
-    }
-
     //console.log(currentTheme);
 });
 
-function switchTheme(e) {
-    if ($(".theme-switch").hasClass("dark")) {
-        $("html").attr("data-theme", "light");
-        localStorage.setItem("data-theme", "light");
-        $(".theme-switch").removeClass("dark").addClass("light");
-        $("#dark").show();
-        $("#light").hide();
-    } else {
-        $("html").attr("data-theme", "dark");
-        localStorage.setItem("data-theme", "dark");
-        $(".theme-switch").removeClass("light").addClass("dark");
-        $("#dark").hide();
-        $("#light").show();
-    }
-}
-
-$(".theme-switch").on("click", function (e) {
-    switchTheme();
-});
-
-$(document).on('click', '.dropdown-menu', function (e) {
+$(document).on("click", ".dropdown-menu", function (e) {
     e.stopPropagation();
 });
 
-$(document).on('click', '.collapse', function (e) {
+$(document).on("click", ".collapse", function (e) {
     e.stopPropagation();
 });

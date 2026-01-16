@@ -37,27 +37,34 @@ $op = current($order['items']); ?>
                 <span class="lable"><?php echo Labels::getLabel('LBL_SUBSCRIPTION_AMOUNT', $siteLangId); ?>:</span>
                 <span class="value"><?php echo CommonHelper::displayMoneyFormat($op['ossubs_price']); ?></span>
             </li>
-            <li class="list-stats-item">
-                <span class="lable"><?php echo Labels::getLabel('LBL_PRODUCT_UPLOAD_LIMIT', $siteLangId); ?>:</span>
-                <span class="value"><?php echo $op['ossubs_products_allowed']; ?></span>
-            </li>
-            <li class="list-stats-item">
-                <span class="lable"><?php echo Labels::getLabel('LBL_INVENTORY_UPLOAD_LIMIT', $siteLangId); ?>:</span>
-                <span class="value"><?php echo $op['ossubs_inventory_allowed']; ?></span>
-            </li>
-            <li class="list-stats-item">
-                <span class="lable"><?php echo Labels::getLabel('LBL_IMAGES_LIMIT', $siteLangId); ?>:</span>
-                <span class="value"><?php echo $op['ossubs_images_allowed']; ?></span>
-            </li>
+            <?php if ($op['ossubs_type'] != SellerPackages::ADDON_TYPE) { ?>
+                <li class="list-stats-item">
+                    <span class="lable"><?php echo Labels::getLabel('LBL_PRODUCT_UPLOAD_LIMIT', $siteLangId); ?>:</span>
+                    <span class="value"><?php echo $op['ossubs_products_allowed']; ?></span>
+                </li>
+                <li class="list-stats-item">
+                    <span class="lable"><?php echo Labels::getLabel('LBL_INVENTORY_UPLOAD_LIMIT', $siteLangId); ?>:</span>
+                    <span class="value"><?php echo $op['ossubs_inventory_allowed']; ?></span>
+                </li>
+                <li class="list-stats-item">
+                    <span class="lable"><?php echo Labels::getLabel('LBL_IMAGES_LIMIT', $siteLangId); ?>:</span>
+                    <span class="value"><?php echo $op['ossubs_images_allowed']; ?></span>
+                </li>
+            <?php } ?>
             <li class="list-stats-item">
                 <span class="lable"><?php echo Labels::getLabel('LBL_RFQ_OFFERS_LIMIT', $siteLangId); ?>:</span>
                 <span class="value"><?php echo $op['ossubs_rfq_offers_allowed']; ?></span>
             </li>
             <li class="list-stats-item">
-                <span class="lable"><?php echo Labels::getLabel('LBL_Commision_rate', $siteLangId); ?>:</span>
-                <span class="value"><?php echo $op['ossubs_commission'] . "%"; ?></span>
+                <span class="lable"><?php echo Labels::getLabel('LBL_LISTING_PRIORITY', $siteLangId); ?>:</span>
+                <span class="value"><?php echo $op['ossubs_listing_priority']; ?></span>
             </li>
-
+            <?php if ($op['ossubs_type'] != SellerPackages::ADDON_TYPE) { ?>
+                <li class="list-stats-item">
+                    <span class="lable"><?php echo Labels::getLabel('LBL_Commision_rate', $siteLangId); ?>:</span>
+                    <span class="value"><?php echo $op['ossubs_commission'] . "%"; ?></span>
+                </li>
+            <?php } ?>
             <li class="list-stats-item">
                 <span class="lable"><?php echo Labels::getLabel('LBL_TOTAL', $siteLangId); ?>:</span>
                 <span class="value"><?php echo CommonHelper::displayMoneyFormat($order['order_net_amount'], true, true, true, false, true); ?></span>

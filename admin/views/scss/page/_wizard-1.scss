@@ -1,14 +1,18 @@
 $wizard: "wizard";
+
 .#{$wizard}-v1 {
     flex-direction: column;
+
     & &__nav {
         border-bottom: $border;
+
         .#{$wizard}-v1__nav-items {
             display: flex;
             align-items: center;
             justify-content: center;
             width: 70%;
             margin: 0 auto;
+
             .#{$wizard}-v1__nav-item {
                 display: flex;
                 align-items: center;
@@ -17,6 +21,7 @@ $wizard: "wizard";
                 flex: 1;
                 cursor: pointer;
             }
+
             .#{$wizard}-v1__nav-item {
                 &:after {
                     font-family: Flaticon2;
@@ -34,11 +39,13 @@ $wizard: "wizard";
                     margin-#{$start-direction}: 0.5rem;
                     margin-#{$end-direction}: 0.5rem;
                 }
+
                 &:last-child {
                     &:after {
                         content: none;
                     }
                 }
+
                 .#{$wizard}-v1__nav-body {
                     flex: 1;
                     display: flex;
@@ -48,16 +55,19 @@ $wizard: "wizard";
                     justify-content: center;
                     padding: 2rem 1rem;
                     text-align: center;
+
                     .#{$wizard}-v1__nav-icon {
                         font-size: 3.7rem;
                         color: #a2a5b9;
                         margin-bottom: 0.5rem;
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: #a2a5b9;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -66,6 +76,7 @@ $wizard: "wizard";
                             }
                         }
                     }
+
                     .#{$wizard}-v1__nav-label {
                         font-size: 1.1rem;
                         font-weight: 500;
@@ -73,19 +84,23 @@ $wizard: "wizard";
                     }
                 }
             }
+
             .#{$wizard}-v1__nav-item[data-ktwizard-state="done"] {
                 &:after {
                     color: $brand-color;
                 }
+
                 .#{$wizard}-v1__nav-body {
                     .#{$wizard}-v1__nav-icon {
                         color: $brand-color;
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: $brand-color;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -94,24 +109,29 @@ $wizard: "wizard";
                             }
                         }
                     }
+
                     .#{$wizard}-v1__nav-label {
                         color: $brand-color;
                     }
                 }
             }
+
             .#{$wizard}-v1__nav-item[data-ktwizard-state="current"] {
                 &:after {
                     color: $brand-color;
                 }
+
                 .#{$wizard}-v1__nav-body {
                     .#{$wizard}-v1__nav-icon {
                         color: $brand-color;
+
                         g {
                             [fill] {
                                 transition: fill 0.3s ease;
                                 fill: $brand-color;
                             }
                         }
+
                         &:hover {
                             g {
                                 [fill] {
@@ -120,6 +140,7 @@ $wizard: "wizard";
                             }
                         }
                     }
+
                     .#{$wizard}-v1__nav-label {
                         color: $brand-color;
                     }
@@ -146,16 +167,19 @@ $wizard: "wizard";
                 flex-direction: column;
                 align-items: flex-start;
                 padding: 2rem 0;
+
                 .#{$wizard}-v1__nav-item {
                     -webkit-box-flex: 0;
                     -ms-flex: 0 0 100%;
                     flex: 0 0 100%;
                     position: relative;
                     width: 100%;
+
                     &:after {
                         position: absolute;
-                        right: 2rem;
+                        #{$end-direction}: 2rem;
                     }
+
                     &:last-child {
                         &:after {
                             content: "\f105";
@@ -165,11 +189,13 @@ $wizard: "wizard";
                             color: #a2a5b9;
                         }
                     }
+
                     .#{$wizard}-v1__nav-body {
                         flex-direction: row;
                         justify-content: flex-start;
                         flex: 0 0 100%;
                         padding: 0.5rem 2rem;
+
                         .#{$wizard}-v1__nav-icon {
                             font-size: 1.5rem;
                             margin-#{$end-direction}: 1rem;
@@ -187,29 +213,36 @@ $wizard: "wizard";
         display: flex;
         justify-content: center;
         background-color: #f9fafc;
+
         .form {
             width: 60%;
             padding: 4rem 0 5rem;
+
             .#{$wizard}-v1__content {
                 padding-bottom: 2rem;
                 margin-bottom: 2rem;
                 border-bottom: $border;
+
                 .#{$wizard}-v1__form {
                     margin-top: 3rem;
                 }
+
                 .#{$wizard}-v1__review {
                     .#{$wizard}-v1__review-item {
                         padding-bottom: 1rem;
                         margin-bottom: 1rem;
                         border-bottom: $border;
+
                         .#{$wizard}-v1__review-title {
                             font-weight: 600;
                             font-size: 1.1rem;
                             margin-bottom: 0.7rem;
                         }
+
                         .#{$wizard}-v1__review-content {
                             line-height: 1.8rem;
                         }
+
                         &:last-child {
                             border-bottom: none;
                             margin-bottom: 0;
@@ -218,13 +251,16 @@ $wizard: "wizard";
                     }
                 }
             }
+
             .form__actions {
                 display: flex;
                 flex-direction: row;
                 justify-content: space-between;
+
                 [data-ktwizard-type="action-prev"] {
                     margin-#{$end-direction}: auto;
                 }
+
                 [data-ktwizard-type="action-next"] {
                     margin: auto 0 auto auto;
                 }
@@ -240,12 +276,15 @@ $wizard: "wizard";
                 .form__actions {
                     flex-wrap: wrap;
                     justify-content: center;
+
                     [data-ktwizard-type="action-prev"] {
                         margin-#{$end-direction}: 0.5rem;
                     }
+
                     [data-ktwizard-type="action-next"] {
                         margin: 0 0 1rem;
                     }
+
                     .btn {
                         margin: 0 0.5rem 1rem;
                     }
@@ -259,6 +298,7 @@ $wizard: "wizard";
     .#{$wizard}-v1 {
         & &__wrapper {
             padding: 2rem;
+
             .form {
                 width: 100%;
                 padding: 2rem 1rem 4rem;
@@ -270,7 +310,7 @@ $wizard: "wizard";
 .#{$wizard}-v1 {
     &.#{$wizard}-v1--white {
         .#{$wizard}-v1__wrapper {
-            background-color: $bg-white;
+            @include bg-white;
             border-radius: 4px;
         }
     }
@@ -280,21 +320,27 @@ $wizard: "wizard";
     [data-ktwizard-type="step-info"] {
         display: none;
     }
+
     [data-ktwizard-type="step-info"][data-ktwizard-state="current"] {
         display: block;
     }
+
     [data-ktwizard-type="step-content"] {
         display: none;
     }
+
     [data-ktwizard-type="step-content"][data-ktwizard-state="current"] {
         display: block;
     }
+
     [data-ktwizard-type="action-prev"] {
         display: none;
     }
+
     [data-ktwizard-type="action-next"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: none;
     }
@@ -304,9 +350,11 @@ $wizard: "wizard";
     [data-ktwizard-type="action-prev"] {
         display: none;
     }
+
     [data-ktwizard-type="action-next"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: none;
     }
@@ -316,9 +364,11 @@ $wizard: "wizard";
     [data-ktwizard-type="action-prev"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-next"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: none;
     }
@@ -328,9 +378,11 @@ $wizard: "wizard";
     [data-ktwizard-type="action-prev"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-next"] {
         display: none;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: inline-block;
     }

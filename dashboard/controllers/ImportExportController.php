@@ -194,7 +194,7 @@ class ImportExportController extends SellerBaseController
         $title = $options[$actionType];
 
         switch ($actionType) {
-                /* case Importexport::TYPE_CATEGORIES:         */
+            /* case Importexport::TYPE_CATEGORIES:         */
             case Importexport::TYPE_BRANDS:
             case Importexport::TYPE_PRODUCTS:
             case Importexport::TYPE_SELLER_PRODUCTS:
@@ -770,7 +770,7 @@ class ImportExportController extends SellerBaseController
         $importExport = new ImportexportCommon();
         $sheetName = Labels::getLabel('FRM_INVENTORY_UPDATE_ERROR', $this->siteLangId);
         $CSVfileObj = $importExport->openCSVfileToWrite($sheetName, $this->siteLangId, true);
-        while (($dataArray = fgetcsv($fileHandle)) !== false) {
+        while (($dataArray = fgetcsv($fileHandle, escape: '\\')) !== false) {
             $row++;
             $selprod_id = FatUtility::int($dataArray[0]);
             $selprod_sku = $dataArray[1];

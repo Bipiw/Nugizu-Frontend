@@ -3,9 +3,11 @@
   --btn-height: 50px;
 }
 
+//.header-checkout
 .header-checkout {
   min-height: var(--header-height);
-  background: $bg-white;
+
+  @include bg-white;
   background-size: cover;
   border-bottom: $border;
   display: flex;
@@ -59,15 +61,18 @@
   }
 }
 
+//.checkout-page
 .checkout-page {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-gap: 5rem;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: auto;
+  grid-gap: 1rem;
 
-  @include media-breakpoint-down(lg) {
-    display: block;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 2fr 1fr;
+    grid-gap: 5rem;
+
   }
 
   &-single {
@@ -76,17 +81,21 @@
     margin: auto;
   }
 
-  &_main {
+  &-main {
     position: relative;
     padding: 0;
-    margin-bottom: 2rem;
+
   }
 
-  &_aside {
+  &-aside {
     flex: 1;
 
     @include media-breakpoint-down(lg) {
       //display: none;
+    }
+
+    .sticky-summary {
+      top: 80px;
     }
   }
 }
@@ -97,19 +106,19 @@
   flex-direction: column;
   width: 100%;
 
-  &_section~&_section {
+  &-section~&-section {
     margin-top: 3rem;
     // &:last-child {
     //     margin: 0;
     // }
   }
 
-  &_head {
+  &-head {
     color: $txt-gray;
     display: flex;
     justify-content: space-between;
 
-    &_section~&_section {
+    &-section~&-section {
       margin-top: 3rem;
       // &:last-child {
       //     margin: 0;
@@ -120,18 +129,18 @@
     margin-bottom: 1rem;
   }
 
-  &_title {
+  &-title {
     font-size: 1.2rem;
     margin: 0;
     font-weight: $font-weight-bold;
     color: $txt-body;
   }
 
-  &_body {
+  &-body {
     flex: 1;
   }
 
-  &_foot {
+  &-foot {
     gap: 1rem;
     margin-top: 2rem;
     padding: 2rem 0;
@@ -227,6 +236,7 @@
   }
 }
 
+//.shipping-methods
 .shipping-methods {
   width: 100%;
   display: flex;
@@ -272,7 +282,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 50%;
+    #{$start-direction}: 50%;
     background: #efefef;
     width: 1px;
   }
@@ -296,81 +306,86 @@
   }
 }
 
-.pick-section {
-  .pickup-option {
-    grid-gap: 2rem;
-    padding: 3rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+//pickup-modal
+.pickup-modal {
+  border: $border;
+  border-radius: 6px;
+  display: flex;
+  gap: 0;
+  flex-direction: column;
+  margin: 1.5rem 0;
 
-    @include media-breakpoint-down(md) {
-      flex-direction: column;
+  @include media-breakpoint-up(lg) {
+    flex-direction: row;
+  }
+
+  .h6 {
+    font-size: 0.85rem;
+  }
+
+  &-address {
+    flex: 1;
+    padding: 1.5rem;
+    border-bottom: $border-light;
+
+    @include media-breakpoint-up(lg) {
+      border: none;
+      border-#{$end-direction}: $border-light;
     }
 
-    &__list {
-      overflow-y: auto;
-      max-height: 300px;
-      flex: 1;
+    &-list {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.5rem;
+      max-height: 350px;
+      overflow-y: auto;
 
-      li {
-        .radio {
-          padding: 20px;
-          display: flex;
-          border-radius: $common-radius;
+      &-item {
+        @include bg-gray-lightest;
+        border-radius: $radius;
+        flex: 1;
 
-          // border: solid 2px $border-color;
-          &:hover {
-            border-color: $brand-color;
-            background-color: $bg-brand-light;
-          }
-        }
-
+        &:hover,
         &.is-active {
-          .radio {
-            border-color: $brand-color;
-            background-color: $bg-brand-light;
-
-            .lb-txt {
-              font-weight: $font-weight-normal;
-            }
-          }
+          @include bg-form;
+          //border-color: $bg-form;
         }
       }
     }
 
-    .pickup-time {
-      flex: 1;
+    &-radio {
+      padding: 1rem;
+      cursor: pointer;
     }
 
-    .lb-txt {
-      line-height: 1.5;
-      font-size: 0.8rem;
-      margin-top: -4px;
-      color: $txt-body;
-      margin-#{$start-direction}: 12px;
+  }
+
+  &-calendar {
+    flex: 1;
+    padding: 1.5rem;
+    border-bottom: $border-light;
+
+    @include media-breakpoint-up(lg) {
+      border: none;
+      border-#{$end-direction}: $border-light;
     }
   }
 
-  .pickup-time {
-    .calendar {
-      margin-bottom: 1.2rem;
-
-      .xdsoft_datetimepicker .xdsoft_datepicker {
-        width: 256px;
-      }
-    }
+  &-slots {
+    flex: 1;
+    padding: 1.5rem;
+    max-width: 220px;
 
     .time-slot {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr;
       flex-wrap: wrap;
-      grid-gap: 1rem;
+      grid-gap: 0.5rem;
+      max-height: 300px;
+      padding: 0 3px;
+      overflow-y: auto;
 
-      li {
+      &-item {
         //padding-#{$end-direction}: 10px;
         position: relative;
 
@@ -380,23 +395,25 @@
 
         .control-input {
           position: absolute;
-          opacity: 0;
-          z-index: -1;
+
+          &:focus+.control-label {
+            @include focus-visible;
+          }
 
           &:checked+.control-label {
-            background: $brand-color;
-            border-color: $brand-color;
-            color: $brand-color-inverse;
+            @include bg-form;
+
+
           }
         }
 
         .control-label {
-          display: block;
-          background: $bg-white;
-          border: $border;
+          @include bg-gray-lightest;
+          border: none;
           border-radius: $common-radius;
-          position: relative;
           cursor: pointer;
+          display: block;
+          position: relative;
           font-size: 12px;
           text-align: center;
           transition: all 0.2s ease;
@@ -407,57 +424,38 @@
             text-align: center;
             white-space: nowrap;
           }
+
+
         }
       }
 
-      .control-input {
-        position: absolute;
-        opacity: 0;
-        z-index: -1;
-
-        &:checked+.control-label {
-          background: $brand-color;
-          border-color: $brand-color;
-          color: $brand-color-inverse;
-        }
-      }
-
-      .control-label {
-        display: block;
-        background: $bg-white;
-        border: $border;
-        border-radius: $common-radius;
-        position: relative;
-        cursor: pointer;
-        font-size: 12px;
-        text-align: center;
-        transition: all 0.2s ease;
-
-        .time {
-          padding: 0.5rem 0.7rem;
-          display: block;
-          text-align: center;
-          white-space: nowrap;
-        }
-      }
     }
   }
 
-  .calendar-pickup {
-    .ui-datepicker {
-      min-width: auto;
-      border: $border !important;
-      border-radius: $common-radius !important;
-      box-shadow: none;
-      font-size: 0.8rem;
+  .ui-datepicker {
+    min-width: auto;
+    border: $border !important;
+    border-radius: $common-radius !important;
+    box-shadow: none;
+    font-size: 0.8rem;
 
-      td .ui-state-default {
-        padding: 5px;
-      }
+    td .ui-state-default {
+      padding: 0.5rem;
+      color: currentColor;
+    }
+
+    .ui-datepicker-today {
+      @include bg-black;
+      opacity: 1;
+    }
+
+    .ui-datepicker-current-day {
+      @include bg-form;
     }
   }
 }
 
+//.payment-area 
 .payment-area {
   border: $border;
   border-radius: $common-radius;
@@ -537,6 +535,7 @@
   }
 }
 
+//.rewards
 .rewards {
   background-color: $bg-gray;
   border-radius: $common-radius;
@@ -559,7 +558,8 @@
         border-radius: $common-radius;
         padding: 1rem;
         border: $border;
-        background-color: $bg-white;
+
+        @include bg-white;
 
         p {
           font-size: 0.8rem;
@@ -582,7 +582,7 @@
 }
 
 .earn-points {
-  background: $bg-gray;
+  background-color: $bg-gray;
   border-radius: $common-radius;
   padding: 0.7rem;
   text-align: center;
@@ -592,6 +592,7 @@
   }
 }
 
+//.list-addresses 
 .list-addresses {
   display: grid;
   grid-gap: 3rem;
@@ -634,7 +635,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 42%;
+    max-width: 100px;
   }
 
   .btn-add-address {
@@ -646,12 +647,13 @@
     justify-content: center;
     padding: 2.5rem 2rem;
     width: 100%;
+    color: currentColor;
 
     &:hover,
     &:focus,
     &:active {
-      border-color: $secondary-color;
-      color: $secondary-color;
+      @include bg-form;
+      border-color: $bg-form;
     }
 
     .svg {
@@ -660,6 +662,7 @@
   }
 }
 
+//.addresses
 .addresses {
   display: block;
 
@@ -676,6 +679,7 @@
     justify-content: space-evenly;
 
     .btn-addresses {
+      color: currentColor;
       border: none;
       height: auto;
       width: 100%;
@@ -830,18 +834,20 @@
   }
 }
 
+//.list-shippings
 .list-shippings {
   margin-bottom: 1.5rem;
   font-size: 0.8125rem;
 
   &+& {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
   }
 
-  &-head {
-    flex-direction: column;
-    border: none;
-    padding: 0;
+
+
+  &-body {
+
+    @include bg-white;
   }
 
   .shop-detail {
@@ -859,105 +865,27 @@
     }
   }
 
-  .shipping-method {
-    .shop-title {
-      margin: 0;
-      padding: 0;
-      font-size: 1rem;
-      color: $txt-body;
-      position: relative;
-      display: flex;
-      align-items: center;
 
-      &:after {
-        // content: "";
-        // background: $secondary-color;
-        // height: 2px;
-        // width: 1rem;
-        // position: absolute;
-        // bottom: -1px;
-        // #{$start-direction}: 0;
-      }
-
-      .svg {
-        width: 1rem;
-        height: 1rem;
-        margin-#{$end-direction}: 8px;
-        fill: $secondary-color;
-      }
-    }
-  }
-
-  .shop-selected {
+  //address-selected
+  .address-selected {
+    border-radius: $radius;
+    padding: 1.125rem;
     display: flex;
-    gap: 1rem;
+    gap: 1.5rem;
     flex-flow: row wrap;
-    align-items: center;
-    margin-top: 1.5rem;
+    //  align-items: center;
+    margin-top: 1rem;
+    border: solid 1px transparent;
+    @include bg-selected;
   }
 
   .shop-address {
-    background-color: $bg-brand-light;
-    border-radius: 2px;
-    padding: 2rem;
     font-size: 0.85rem;
     flex: 1;
-    color: $txt-body;
   }
 
-  .shipping-method {
-
-    // position: absolute;
-    // top: auto;
-    // #{$end-direction}: 0;
-    &_messages {
-      font-size: inherit;
-    }
-
-    .form-control {
-      height: 50px;
-      border: $border;
-      font-size: inherit;
-      //border-radius: 0;
-      // padding: 0;
-      // padding-#{$start-direction}: 10px;
-      // padding-#{$end-direction}: 2rem;
-      //height: auto;
-      // background-color: transparent;
-    }
-  }
 }
 
-.form-inline {
-  position: relative;
-
-  input {
-    &[type="text"] {
-      width: 100%;
-    }
-  }
-
-  .btn-submit {
-    background: none;
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0;
-    color: $brand-color;
-    font-weight: $font-weight-normal;
-    border: none;
-
-    &:focus {
-      outline: none;
-      border: none;
-    }
-
-    &:hover,
-    &:focus,
-    &:active {
-      box-shadow: none;
-    }
-  }
-}
 
 .transfer-payment-detail {
   display: flex;
@@ -1060,17 +988,19 @@
 }
 
 .phone-list {
-  margin-top: 1rem;
+  margin-top: 0.4rem;
   display: flex;
   gap: 2rem;
   flex-flow: row wrap;
 
   &-item {
+    align-items: center;
     display: flex;
-    gap: 7px;
+    gap: 5px;
   }
 
   span {
+    line-height: 1;
     max-width: none;
   }
 }
@@ -1083,7 +1013,7 @@
 
 .review-total {
   padding: 2rem;
-  border: $border-black;
+  border: $border-dark;
 
   &-head {
     padding-bottom: 1rem;
@@ -1112,8 +1042,8 @@
   //@include bg-brand;
   // position: fixed;
   // bottom: 0;
-  // left: 0;
-  // right: 0;
+  //#{$start-direction}: 0;
+  //#{$end-direction}: 0;
   border: none;
   display: flex;
   justify-content: space-between;
@@ -1233,22 +1163,95 @@
 
 .address {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 //shipping-comments
-
 .shipping-comments {
-  margin-bottom: 1rem;
+  background-color: transparent;
+  // border-radius: $radius;
+  border-top: $border;
+  margin-top: 1rem;
+  padding-top: 1rem;
 
   .btn-dropdown {
     background-color: transparent;
+    color: currentColor;
     border: none;
     font-weight: $font-weight-bold;
     padding-#{$start-direction}: 0;
   }
 
   .form-textarea {
+    //
+    @include bg-white;
+    background-color: $bg-gray-light;
+    border: none;
     margin-top: 1rem;
+  }
+}
+
+//.shippings-head
+.shippings-head {
+  @include bg-white;
+  //border-bottom: $border;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-flow: row wrap;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  //    margin-bottom: 1rem;
+
+  .shop-title {
+    flex: 1;
+    padding: 0;
+    margin: 0;
+    color: $txt-black;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .delivery-slot-time {
+    cursor: pointer;
+    white-space: nowrap;
+    @include bg-form;
+    //background-color: $bg-gray-light;
+    //color: $txt-gray;
+    border-radius: 99px;
+    padding: 0.6rem 1rem;
+    line-height: 1.2;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .shipping-method {
+    display: flex;
+    //flex-direction: column;
+    //align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-#{$start-direction}: auto;
+
+    .custom-select {
+      background-color: $bg-gray;
+      border: $border;
+      border-color: transparent !important;
+      height: auto;
+      line-height: 2;
+      font-size: inherit;
+      max-width: 200px;
+      //border-radius: 0;
+      // padding: 0;
+      // padding-#{$start-direction}: 10px;
+      // padding-#{$end-direction}: 2rem;
+      //height: auto;
+      // background-color: transparent;
+    }
   }
 }

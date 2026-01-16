@@ -5,12 +5,12 @@
         "taxjar/taxjar-php": "1.10.4",
         "avalara/avataxclient": "23.11.0",
         "php-curl-class/php-curl-class": "9.14.1",
-        "google/apiclient": "2.12.6",
+        "google/apiclient": "^2.18",
         "stripe/stripe-php": "9.9.0",
         "league/oauth2-client": "2.6.0",
         "twilio/sdk": "6.43.2",
         "pay-now/paynow-php-sdk": "2.2.1",
-        "nyholm/psr7": "1.5.1",
+        "nyholm/psr7": "1.8.0",
         "php-http/curl-client": "2.2.1",
         "phpunit/phpunit": "9.5.26",
         "khipu/khipu-api-client": "2.9.1",
@@ -24,11 +24,13 @@
         "omise/omise-php": "dev-master",
         "guzzlehttp/guzzle": "7.8.0",
         "aws/aws-sdk-php": "^3.281",
-        "phpjuice/paypal-checkout-sdk": "^3.2"
+        "phpjuice/paypal-checkout-sdk": "^3.2",
+        "automattic/woocommerce": "^3.0",
+        "deepseek-php/deepseek-php-client": "^2.0.3"
     },
     "config": {
         "platform": {
-            "php": "8.1"
+            "php": "8.3"
         },
         "allow-plugins": {
             "php-http/discovery": true

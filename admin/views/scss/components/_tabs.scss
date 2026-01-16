@@ -5,15 +5,18 @@
     overflow: hidden;
     overflow-x: auto;
     flex-wrap: nowrap;
+
     .nav-item {
-        + .nav-item {
+        +.nav-item {
             padding-#{$start-direction}: 2rem;
         }
     }
+
     .nav-link {
         background-position: 50% 100%;
         background-repeat: no-repeat;
         background-size: 0% 1px;
+        background-color: transparent;
         transition: background-size 0.3s;
         border: transparent;
         position: relative;
@@ -24,23 +27,29 @@
         margin: 0 1rem;
         top: 1px;
         white-space: nowrap;
+
         &.active {
+            background-color: transparent;
             color: $brand-color;
             background-image: linear-gradient(currentColor, currentColor);
             text-decoration: none;
             background-size: 100% 1px;
             text-decoration: none;
         }
+
         &:first-child {
             margin-#{$start-direction}: 0;
         }
+
         &:last-child {
             margin-#{$end-direction}: 0;
         }
     }
-    &.dropdown-menu{
+
+    &.dropdown-menu {
         display: none;
-        &.show{
+
+        &.show {
             display: block;
         }
     }

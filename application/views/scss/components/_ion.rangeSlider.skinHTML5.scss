@@ -42,7 +42,7 @@
 .irs-bar {
     height: 6px;
     top: 35px;
-    background: $brand-color;
+    background-color: $brand-color;
     color: $brand-color-inverse;
     /*  background: linear-gradient(to top, rgba(66,139,202,1) 0%,rgba(127,195,232,1) 100%);  W3C */
 }
@@ -91,7 +91,9 @@
 /*
 
 .irs-slider.state_hover, .irs-slider:hover {
-    background-color: #fff;
+   
+@include bg-white;
+    @include bg-white;
 }
 */
 
@@ -116,7 +118,8 @@
 .irs-from,
 .irs-to,
 .irs-single {
-    color: #fff;
+    color: var(--txt-white);
+    ;
     font-size: 12px;
     line-height: 1.333;
     text-shadow: none;

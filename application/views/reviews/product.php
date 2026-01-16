@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="body" class="body">
+<main id="main" class="main">
     <?php
     echo $frmReviewSearch->getFormHtml();
     $this->includeTemplate('_partial/product-reviews.php', [
@@ -11,4 +11,4 @@
         'product' => $product
     ], false);
     ?>
-</div>
+</main>

@@ -13,13 +13,31 @@ $aClass = ($layoutType == applicationConstants::SCREEN_MOBILE) ? 'account-nav-li
 $html = ($layoutType == applicationConstants::SCREEN_MOBILE) ? '<i class="icon icon-arrow-right"></i>' : '';
 
 ?>
-<li class="<?php echo $liClass; ?>">
-    <a class="<?php echo $aClass; ?>" href="<?php echo UrlHelper::generateUrl('Buyer', 'Orders', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>
+<div class="<?php echo $liClass; ?>">
+    <a class="<?php echo $aClass; ?>"
+        href="<?php echo UrlHelper::generateUrl('Buyer', 'Orders', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><svg
+                class="svg" width="18" height="18">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-orders">
+                </use>
+            </svg><?php echo Labels::getLabel("LBL_Orders", $siteLangId); ?>
         <?php echo $html; ?></a>
-</li>
-<li class="<?php echo $liClass; ?>">
-    <a class="<?php echo $aClass; ?>" href="<?php echo UrlHelper::generateUrl('Account', 'credits', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel('LBL_My_Credits', $siteLangId); ?><?php echo $html; ?></a>
-</li>
-<li class="<?php echo $liClass; ?>">
-    <a class="<?php echo $aClass; ?>" href="<?php echo UrlHelper::generateUrl('Account', 'myAddresses', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_Manage_Addresses", $siteLangId); ?><?php echo $html; ?></a>
-</li>
+</div>
+<div class="<?php echo $liClass; ?>">
+    <a class="<?php echo $aClass; ?>"
+        href="<?php echo UrlHelper::generateUrl('Account', 'credits', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><svg
+                class="svg" width="18" height="18">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-credits">
+                </use>
+            </svg><?php echo Labels::getLabel('LBL_My_Credits', $siteLangId); ?><?php echo $html; ?></a>
+</div>
+<div class="<?php echo $liClass; ?>">
+    <a class="<?php echo $aClass; ?>"
+        href="<?php echo UrlHelper::generateUrl('Account', 'myAddresses', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><svg
+                class="svg" width="18" height="18">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-addresses">
+                </use>
+            </svg><?php echo Labels::getLabel("LBL_Manage_Addresses", $siteLangId); ?><?php echo $html; ?></a>
+</div>

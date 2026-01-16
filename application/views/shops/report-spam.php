@@ -13,7 +13,7 @@ if (null != $btnFld) {
 $userParentId = $userParentId ?? 0;
 ?>
 
-<div id="body" class="body template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<div id="main" class="main template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php
     $variables = array('shop' => $shop, 'siteLangId' => $siteLangId, 'template_id' => $template_id, 'action' => $action, 'shopTotalReviews' => $shopTotalReviews, 'shopRating' => $shopRating, 'socialPlatforms' => $socialPlatforms, 'userParentId' => $userParentId);
     $this->includeTemplate('shops/templates/' . $template_id . '.php', $variables, false);
@@ -27,7 +27,7 @@ $userParentId = $userParentId ?? 0;
                         </h4>
                     </header>
                     <div class="">
-                        <div class="border p-3"> <?php echo $frm->getFormHtml(); ?> </div>
+                        <div class="border p-5"> <?php echo $frm->getFormHtml(); ?> </div>
                     </div>
 
                 </div>

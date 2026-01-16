@@ -9,12 +9,10 @@ class CategoryRequest extends MyAppModel
     public const CATEGORY_REQUEST_PENDING = 0;
     public const CATEGORY_REQUEST_APPROVED = 1;
     public const CATEGORY_REQUEST_CANCELLED = 2;
-    private $db;
 
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
     }
 
     public static function getSearchObject($langId = 0)
@@ -66,7 +64,7 @@ class CategoryRequest extends MyAppModel
             $assignValues,
             array('smt' => 'scategoryreq_id = ? ', 'vals' => array((int)$srequest_id))
         )) {
-            $this->error = $this->db->getError();
+            $this->error = FatApp::getDb()->getError();
             return false;
         }
         return true;

@@ -4,18 +4,17 @@ $pixelId = FatApp::getConfig("CONF_FACEBOOK_PIXEL_ID", FatUtility::VAR_STRING, '
 if ('' != $pixelId) { ?>
     <img alt="Facebook Pixel" height="1" width="1" style="display:none"
         src="https://www.facebook.com/tr?id=<?php echo $pixelId; ?>&ev=PageView&noscript=1" />
-<?php } ?>
+<?php }
 
-<?php if (FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 0)) { ?>
+if (FatApp::getConfig('CONF_ENABLE_NEWSLETTER_SUBSCRIPTION', FatUtility::VAR_INT, 0)) { ?>
     <section class="section bg-newsletter no-print">
         <?php
         $this->includeTemplate('_partial/footerNewsLetterForm.php'); ?>
     </section>
-<?php } ?>
-<?php
+<?php }
+
 $exculdeMainFooterElement = $exculdeMainFooterElement ?? false;
-if (false === $exculdeMainFooterElement) {
-?>
+if (false === $exculdeMainFooterElement) { ?>
     <footer class="footer section no-print" id="footer">
         <section class="footer-top">
             <div class="container">
@@ -62,8 +61,7 @@ if (false === $exculdeMainFooterElement) {
 
                         <?php
                         $this->includeTemplate('_partial/headerLanguageArea.php');
-                        if (!empty(CommonHelper::getTechPartner())) {
-                        ?>
+                        if (!empty(CommonHelper::getTechPartner())) { ?>
                             <div class="payment mt-3">
                                 <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36"
                                     height="23" alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
@@ -78,20 +76,13 @@ if (false === $exculdeMainFooterElement) {
                     </div>
                     <div class="footer-layout-col">
                         <div class="row">
-                            <?php
-                            $this->includeTemplate('_partial/footerNavigation.php'); ?>
+                            <?php $this->includeTemplate('_partial/footerNavigation.php'); ?>
                         </div>
                     </div>
-
                     <div class="footer-layout-col">
-                        <?php
-                        $this->includeTemplate('_partial/footerSocialMedia.php'); ?>
-
+                        <?php $this->includeTemplate('_partial/footerSocialMedia.php'); ?>
                     </div>
                 </div>
-
-
-
             </div>
         </section>
         <section class="footer-bottom">
@@ -100,8 +91,7 @@ if (false === $exculdeMainFooterElement) {
                     <div class="copyright">
                         <?php echo CommonHelper::getCopyRight($siteLangId); ?>
                     </div>
-                    <?php if (empty(CommonHelper::getTechPartner())) {
-                    ?>
+                    <?php if (empty(CommonHelper::getTechPartner())) { ?>
                         <div class="payment">
                             <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36" height="23"
                                 alt="<?php echo Labels::getLabel('LBL_PAYMENT_OPTIONS', $siteLangId); ?>">
@@ -121,16 +111,15 @@ if (false === $exculdeMainFooterElement) {
             </div>
         </section>
 
-        <?php
-        $this->includeTemplate('_partial/footerMetaContent.php');
+        <?php $this->includeTemplate('_partial/footerMetaContent.php');
         if (CommonHelper::demoUrl()) { ?>
             <section class="footer-cta">
                 <div class="container">
                     <div class="footer-cta-inner">
                         <h4 class="footer-cta-title"><?php echo Labels::getLabel('MSG_FOOTER_CTA_CONTENT', $siteLangId); ?></h4>
                         <a class="footer-cta-link btn btn-brand"
-                            href="https://www.yo-kart.com/contact-us.html?q=demo-footer">Get Started</a>
-
+                            href="https://www.yo-kart.com/contact-us.html?q=demo-footer">Get Started
+                        </a>
                     </div>
                 </div>
             </section>
@@ -146,7 +135,8 @@ if (false === $exculdeMainFooterElement) {
                     <a class="mobile-actions-link <?php echo (rtrim($currentUrl, '/') == rtrim(UrlHelper::generateFullUrl(), '/') ? 'active' : '') ?>"
                         href="<?php echo UrlHelper::generateUrl(); ?>">
                         <svg class="svg" width="24" height="24">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-home">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-home">
                             </use>
                         </svg>
                         <span class="txt"><?php echo Labels::getLabel("NAV_HOME", $siteLangId); ?></span>
@@ -158,7 +148,8 @@ if (false === $exculdeMainFooterElement) {
                         type="button" data-bs-toggle="offcanvas" data-bs-target="#categories-menu"
                         aria-controls="categories-menu" onclick="openMobileMenu();">
                         <svg class="svg" width="24" height="24">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-category">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-category">
                             </use>
                         </svg>
                         <span class="txt"><?php echo Labels::getLabel("NAV_MENU", $siteLangId); ?></span>
@@ -167,7 +158,8 @@ if (false === $exculdeMainFooterElement) {
                 <div class="mobile-actions-item">
                     <button class="mobile-actions-link wishListJs">
                         <svg class="svg" width="24" height="24">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-wishlist">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-wishlist">
                             </use>
                         </svg>
                         <span class="txt"><?php echo Labels::getLabel('NAV_WISHLIST', $siteLangId); ?></span>
@@ -177,15 +169,23 @@ if (false === $exculdeMainFooterElement) {
                     <?php if ((!UserAuthentication::isUserLogged() && UserAuthentication::isGuestUserLogged()) || UserAuthentication::isUserLogged()) { ?>
                         <button class="mobile-actions-link" type="button" data-bs-toggle="offcanvas"
                             data-bs-target="#offcanvas-account">
-                        <?php } else { ?>
-                            <button class="mobile-actions-link sign-in-popup-js" type="button">
-                            <?php } ?>
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-account">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-account">
                                 </use>
                             </svg>
                             <span class="txt"><?php echo Labels::getLabel("LBL_Account", $siteLangId); ?></span>
-                            </button>
+                        </button>
+                    <?php } else { ?>
+                        <button class="mobile-actions-link sign-in-popup-js" type="button">
+                            <svg class="svg" width="24" height="24">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-account">
+                                </use>
+                            </svg>
+                            <span class="txt"><?php echo Labels::getLabel("LBL_Account", $siteLangId); ?></span>
+                        </button>
+                    <?php } ?>
                 </div>
 
                 <?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
@@ -193,7 +193,8 @@ if (false === $exculdeMainFooterElement) {
                         <button class="mobile-actions-link" type="button" data-bs-toggle="offcanvas"
                             data-bs-target="#offcanvas-gps-location">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-location">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mbl-location">
                                 </use>
                             </svg>
                             <span class="txt"><?php echo Labels::getLabel("NAV_LOCATION", $siteLangId); ?></span>
@@ -203,8 +204,9 @@ if (false === $exculdeMainFooterElement) {
             </div>
         <?php } ?>
     </footer>
-<?php } ?>
-<?php if (
+<?php }
+
+if (
     FatApp::getConfig('CONF_ENABLE_COOKIES', FatUtility::VAR_INT, 1) &&
     !CommonHelper::getUserCookiesEnabled() &&
     FatApp::getConfig('CONF_COOKIES_TEXT_' . $siteLangId, FatUtility::VAR_STRING, '')
@@ -235,15 +237,19 @@ if (false === $exculdeMainFooterElement) {
         });
     </script>
 <?php }
+
 if (!isset($_SESSION['geo_location']) && FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '') != '') { ?>
     <script
-        src="https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places&callback=initMap" loading="async" defer>
+        src="https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places&callback=initMap"
+        loading="async" defer>
     </script>
 <?php }
+
 if (FatApp::getConfig('CONF_ENABLE_LIVECHAT', FatUtility::VAR_STRING, '')) {
     echo FatApp::getConfig('CONF_LIVE_CHAT_CODE', FatUtility::VAR_STRING, '');
-} ?>
-<?php if (FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '') /* && User::checkStatisticalCookiesEnabled() == true */) {
+}
+
+if (FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '') /* && User::checkStatisticalCookiesEnabled() == true */) {
     echo FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '');
 }
 
@@ -258,6 +264,7 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
         });
     </script>
 <?php } ?>
+
 <div class="no-print">
     <?php if (CommonHelper::demoUrl()) { ?>
         <!--Start of Tawk.to Script-->
@@ -331,12 +338,13 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
             });
         </script>
         <!--End of Tawk.to Script-->
-    <?php
+        <?php
         if (FatApp::getConfig('CONF_AUTO_RESTORE_ON', FatUtility::VAR_INT, 1) && CommonHelper::demoUrl()) {
             $this->includeTemplate('restore-system/page-content.php');
         }
-    } ?>
-    <?php if (FatApp::getConfig('CONF_PWA_SERVICE_WORKER', FatUtility::VAR_INT, 1)) { ?>
+    }
+
+    if (FatApp::getConfig('CONF_PWA_SERVICE_WORKER', FatUtility::VAR_INT, 1)) { ?>
         <script>
             $(function() {
                 if ('serviceWorker' in navigator) {
@@ -354,10 +362,13 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
 <?php include(CONF_THEME_PATH . '_partial/footer-part/offcanvas-elements.php'); ?>
 <button class="back-to-top no-print" aria-label="back to top">
     <svg class="svg" width="16" height="16">
-        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#up-arrow"></use>
+        <use
+            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#up-arrow">
+        </use>
     </svg>
     <span>
-        <?php echo Labels::getLabel('LBL_TOP', $siteLangId); ?></span>
+        <?php echo Labels::getLabel('LBL_TOP', $siteLangId); ?>
+    </span>
 </button>
 <?php include(CONF_THEME_PATH . '_partial/footer-part/fonts.php'); ?>
 </body>

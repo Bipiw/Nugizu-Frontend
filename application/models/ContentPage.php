@@ -158,7 +158,7 @@ class ContentPage extends MyAppModel
 
         );
         if (!FatApp::getDb()->insertFromArray(static::DB_TBL_CONTENT_PAGES_BLOCK_LANG, $assignValues, '', array(), $assignValues)) {
-            $this->error = $this->db->getError();
+            $this->error = FatApp::getDb()->getError();
             FatApp::getDb()->rollbackTransaction();
             return false;
         }

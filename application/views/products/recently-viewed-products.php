@@ -13,7 +13,7 @@ if ($recentViewedProducts) { ?>
                     </h2>
                 </div>
                 <div class="section-action">
-                <div class="slider-controls recentlyviewed">
+                    <div class="slider-controls recentlyviewed">
                         <button class="btn btn-prev slick-arrow arrow-prev" type="button" aria-label="Previous">
                             <span></span>
                         </button>
@@ -23,7 +23,7 @@ if ($recentViewedProducts) { ?>
                     </div>
                 </div>
             </header>
-            <div class="section-body">            
+            <div class="section-body">
                 <div class="js-carousel recently-viewed-products" id="product-listing-rvp" data-slides="5,4,3,2,2"
                     data-arrows="true" data-slickdots="false" data-custom="#product-listing-rvp" data-dots="false"
                     data-customarrow="true" data-arrowcontainer="recentlyviewed" data-dotscontainer=""
@@ -37,16 +37,17 @@ if ($recentViewedProducts) { ?>
                         }
                         $productUrl = UrlHelper::generateUrl('Products', 'View', array($rProduct['selprod_id'])); ?>
                         <div class="js-carousel-item">
-                            <div class="products">
+                            <div class="products products-effect-zoom">
                                 <div class="products-body">
-                                    <div class="badges-wrap">
-                                        <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $rProduct['product_type'], 'siteLangId' => $siteLangId], false);
-                                        if (!empty($selProdRibbons)) {
+                                    <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $rProduct['product_type'], 'siteLangId' => $siteLangId], false);
+                                    if (!empty($selProdRibbons)) { ?>
+                                        <div class="badges-wrap">
+                                            <?php
                                             foreach ($selProdRibbons as $ribbRow) {
                                                 $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-                                            }
-                                        } ?>
-                                    </div>
+                                            } ?>
+                                        </div>
+                                    <?php } ?>
                                     <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $rProduct) && 0 == $rProduct['availableInLocation']) { ?>
                                         <div class="not-available">
                                             <svg class="svg">
@@ -78,7 +79,8 @@ if ($recentViewedProducts) { ?>
                                 </div>
                                 <div class="products-foot">
                                     <a class="products-category"
-                                        href="<?php echo UrlHelper::generateUrl('Category', 'View', array($rProduct['prodcat_id'])); ?>" title="<?php echo CommonHelper::renderHtml($rProduct['prodcat_name'], true); ?>"><?php echo CommonHelper::renderHtml($rProduct['prodcat_name'], true); ?>
+                                        href="<?php echo UrlHelper::generateUrl('Category', 'View', array($rProduct['prodcat_id'])); ?>"
+                                        title="<?php echo CommonHelper::renderHtml($rProduct['prodcat_name'], true); ?>"><?php echo CommonHelper::renderHtml($rProduct['prodcat_name'], true); ?>
                                     </a>
                                     <a class="products-title"
                                         title="<?php echo CommonHelper::renderHtml($rProduct['selprod_title'], true); ?>"
@@ -93,10 +95,10 @@ if ($recentViewedProducts) { ?>
             </div>
         </div>
     </section>
-    <?php
+<?php
 } ?>
 <script>
-    $(document).ready(function() {        
+    $(document).ready(function() {
         loadSlickSlider();
     });
 </script>

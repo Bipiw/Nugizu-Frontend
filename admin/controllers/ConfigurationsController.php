@@ -2,7 +2,7 @@
 class ConfigurationsController extends ListingBaseController
 {
     /* these variables must be only those which will store array type data and will saved as serialized array [*/
-    private array $serializeArrayValues = ['CONF_VENDOR_ORDER_STATUS', 'CONF_BUYER_ORDER_STATUS', 'CONF_PROCESSING_ORDER_STATUS', 'CONF_COMPLETED_ORDER_STATUS', 'CONF_REVIEW_READY_ORDER_STATUS', 'CONF_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_DIGITAL_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_RETURN_EXCHANGE_READY_ORDER_STATUS', 'CONF_DIGITAL_RETURN_READY_ORDER_STATUS', 'CONF_ENABLE_DIGITAL_DOWNLOADS', 'CONF_PURCHASE_ORDER_STATUS', 'CONF_BUYING_YEAR_REWARD_ORDER_STATUS', 'CONF_SUBSCRIPTION_ORDER_STATUS', 'CONF_SELLER_SUBSCRIPTION_STATUS', /* 'CONF_BADGE_COUNT_ORDER_STATUS', */ 'CONF_PRODUCT_IS_ON_ORDER_STATUSES', 'CONF_ALLOW_FILES_TO_ADD_WITH_ORDER_STATUSES'];
+    private array $serializeArrayValues = ['CONF_VENDOR_ORDER_STATUS', 'CONF_BUYER_ORDER_STATUS', 'CONF_DELIVERY_USER_ORDER_STATUS', 'CONF_PROCESSING_ORDER_STATUS', 'CONF_COMPLETED_ORDER_STATUS', 'CONF_REVIEW_READY_ORDER_STATUS', 'CONF_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_DIGITAL_ALLOW_CANCELLATION_ORDER_STATUS', 'CONF_RETURN_EXCHANGE_READY_ORDER_STATUS', 'CONF_DIGITAL_RETURN_READY_ORDER_STATUS', 'CONF_ENABLE_DIGITAL_DOWNLOADS', 'CONF_PURCHASE_ORDER_STATUS', 'CONF_BUYING_YEAR_REWARD_ORDER_STATUS', 'CONF_SUBSCRIPTION_ORDER_STATUS', 'CONF_SELLER_SUBSCRIPTION_STATUS', /* 'CONF_BADGE_COUNT_ORDER_STATUS', */ 'CONF_PRODUCT_IS_ON_ORDER_STATUSES', 'CONF_ALLOW_FILES_TO_ADD_WITH_ORDER_STATUSES'];
     /* ] */
     protected $pageKey = 'GENERAL_CONFIGURATION';
 
@@ -438,8 +438,7 @@ class ConfigurationsController extends ListingBaseController
                 $sellerCategoriesArr = FaqCategory::getSellerPageCategories();
 
                 /* $frm->addSelectBox(Labels::getLabel('FRM_FAQ_PAGE_MAIN_CATEGORY', $langId), 'CONF_FAQ_PAGE_MAIN_CATEGORY', $faqCategoriesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
-                $frm->addSelectBox(Labels::getLabel('FRM_SELLER_PAGE_MAIN_FAQ_CATEGORY', $langId), 'CONF_SELLER_PAGE_MAIN_CATEGORY', $sellerCategoriesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
- */
+                $frm->addSelectBox(Labels::getLabel('FRM_SELLER_PAGE_MAIN_FAQ_CATEGORY', $langId), 'CONF_SELLER_PAGE_MAIN_CATEGORY', $sellerCategoriesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));*/
                 /* $fld3 = $frm->addTextBox(Labels::getLabel("FRM_ADMIN_DEFAULT_ITEMS_PER_PAGE", $langId), "CONF_ADMIN_PAGESIZE");
                 $fld3->requirements()->setInt();
                 $fld3->requirements()->setRange('1', '2000');
@@ -670,7 +669,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel("FRM_SET_THE_LEVEL_AT_WHICH_THE_LOCATION-BASED_PRODUCT_LISTING_WILL_APPEAR._(NOTE:_THIS_SETTING_WILL_ONLY_BE_CONFIGURABLE_WHEN_THE_PRODUCT_LISTING_IS_BASED_ON_THE_DELIVERY_OR_CURRENT_LOCATION.)", $langId));
 
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_RADIUS_MAX_DISTANCE_IN_MILES', $langId), 'CONF_RADIUS_DISTANCE_IN_MILES');
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_RADIUS_MAX_DISTANCE_IN_KM', $langId), 'CONF_RADIUS_DISTANCE_IN_MILES');
                 $fld->requirements()->setInt();
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_MAXIMUM_RADIUS_FOR_THE_RADIUS-BASED_PRODUCT_LISTING_AT_THE_FRONTEND._(NOTE:_THIS_SETTING_WILL_ONLY_BE_CONFIGURABLE_WHEN_THE_PRODUCT_LISTING_IS_BASED_ON_THE_RADIUS.)", $langId) . "</span>";
                 if (FatApp::getConfig('CONF_PRODUCT_GEO_LOCATION', FatUtility::VAR_INT, 0) != applicationConstants::BASED_ON_RADIUS) {
@@ -818,11 +817,11 @@ class ConfigurationsController extends ListingBaseController
 
                 $fld = $frm->addHtml('', 'pickup', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_PICKUP', $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
-                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CONFIGURE_THE_SETTINGS_RELATED_TO_THE_ORDER_PICKUP_SLOTS_AT_THE_CHECKOUT.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CONFIGURE_THE_SETTINGS_RELATED_TO_THE_ORDER_PICKUP_SLOTS_AT_THE_CHECKOUT.", $langId) . "</span>";
 
-                $fld = $frm->addTextBox(Labels::getLabel('FRM_DISPLAY_TIME_SLOTS_AFTER_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 2);
+                $fld = $frm->addTextBox(Labels::getLabel('FRM_PACKAGING_TIME_FOR_ORDER', $langId) . ' [' . Labels::getLabel('FRM_HOURS', $langId) . ']', 'CONF_TIME_SLOT_ADDITION', 1);
                 $fld->requirements()->setInt();
-                $fld->requirements()->setRange('2', '9999999999');
+                $fld->requirements()->setRange('1', '9999999999');
                 $fld->requirements()->setRequired(true);
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SHOP_PICKUP_INTERVAL_INFO", $langId) . "</span>";
 
@@ -866,8 +865,11 @@ class ConfigurationsController extends ListingBaseController
                     HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_RETURN_SHIPPING_CHARGES_TO_CUSTOMER", $langId));
                 }
 
-                $fld = $frm->addCheckBox(Labels::getLabel("FRM_SHIPPED_BY_ADMIN_ONLY", $langId), 'CONF_SHIPPED_BY_ADMIN_ONLY', 1, array(), false, 0);
-                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_SHIPPING_CHARGES_MANGED_BY_ADMIN_ONLY", $langId));
+                $shipByAdmin = $frm->addCheckBox(Labels::getLabel("FRM_SHIPPED_BY_ADMIN_ONLY", $langId), 'CONF_SHIPPED_BY_ADMIN_ONLY', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($shipByAdmin, Labels::getLabel("FRM_ON_ENABLING_SHIPPING_CHARGES_MANGED_BY_ADMIN_ONLY", $langId));
+
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_ALLOW_SELLER_TO_GENERATE_LABEL", $langId), 'CONF_CAN_SELLER_GENERATE_LABEL', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_ON_ENABLING_IF_SHIPPING_IS_MANAGED_BY_ADMIN_SELLER_WILL_BE_ABLE_TO_GENERATE_LABEL", $langId));
 
                 $fld = $frm->addHtml('', 'cprocess', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel('FRM_ORDER_STATUSES', $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
@@ -881,7 +883,7 @@ class ConfigurationsController extends ListingBaseController
                     array(),
                     ''
                 );
-                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_STATUS_TO_APPLY_TO_THE_ORDER_WHEN_THE_ORDER_IS_CONFIRMED.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_STATUS_TO_APPLY_TO_THE_ORDER_WHEN_THE_ORDER_IS_CONFIRMED.", $langId) . "</span>";
 
                 $fld = $frm->addSelectBox(
                     Labels::getLabel("FRM_DEFAULT_PAID_ORDER_STATUS", $langId),
@@ -995,7 +997,15 @@ class ConfigurationsController extends ListingBaseController
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
                 $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
-                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER's_order_must_reach_before_the_order_starts_displaying_to_Buyers.", $langId) . "</span>";
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_CUSTOMER'S_ORDER_MUST_REACH_BEFORE_THE_ORDER_STARTS_DISPLAYING_TO_BUYERS.", $langId) . "</span>";
+
+                if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+                    $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_DELIVERY_USER_ORDER_STATUSES", $langId), 'CONF_DELIVERY_USER_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
+                    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+                    $fld->developerTags['cbLabelAttributes'] = ['class' => 'checkbox'];
+                    $fld->developerTags['cbHtmlBeforeCheckbox'] = '';
+                    $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SET_THE_ORDER_STATUS_THE_DELIVERY_USER'S_ORDER_MUST_REACH_BEFORE_THE_ORDER_STARTS_DISPLAYING_TO_BUYERS.", $langId) . "</span>";
+                }
 
                 $fld = $frm->addCheckBoxes(Labels::getLabel("FRM_SELECT_STATUS(ES)_FOR_ORDER_PROCESSING_THAT_WILL_TRIGGER_STOCK_DEDUCTION_FROM_INVENTORY", $langId), 'CONF_PROCESSING_ORDER_STATUS', $orderStatusArr, [], array('class' => 'list-checkboxes'));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
@@ -1534,8 +1544,7 @@ class ConfigurationsController extends ListingBaseController
                     '',
                     array('class' => 'list-radio')
                 );
-                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_REWARD_BUYERS_BASED_ON_THEIR_YEARLY_PURCHASES_FROM_THEIR_REGISTRATION_DATE._TO_EARN_POINTS,FRM_SELECT_'YES'_TO_ACTIVATE_THE_REFERRAL_PROGRAM_FOR_WEB_USERS.", $langId) . "</span>";
-
+                HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel("FRM_REWARD_BUYERS_BASED_ON_THEIR_YEARLY_PURCHASES_FROM_THEIR_REGISTRATION_DATE._TO_EARN_POINTS,FRM_SELECT_'YES'_TO_ACTIVATE_THE_REFERRAL_PROGRAM_FOR_WEB_USERS.", $langId));
                 $fld = $frm->addIntegerField(Labels::getLabel("FRM_REFERRER_URL/Link_Validity_Period", $langId), 'CONF_REFERRER_URL_VALIDITY');
                 $fld->requirements()->setIntPositive();
                 $string = Labels::getLabel("FRM_DAYS,_after_which_Referrer_Url_is_Expired.", $langId);
@@ -1632,6 +1641,15 @@ class ConfigurationsController extends ListingBaseController
                 );
                 HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel('FRM_SUBSCRIPTION_PAYMENT_WILL_BE_ADJUSTED_WHILE_UPGRADING/downgrading_plan', $langId));
 
+                $fld = $frm->addRadioButtons(
+                    Labels::getLabel('FRM_ENABLE_SUBSCRIPTION_ADDON_MODULE', $langId),
+                    'CONF_ENABLE_SELLER_ADDON_MODULE',
+                    applicationConstants::getYesNoArr($langId),
+                    '',
+                    array('class' => 'list-radio')
+                );
+                HtmlHelper::configureSwitchForRadio($fld, Labels::getLabel('FRM_SELLER_CAN_PURCHASE_ADDITIONAL_ADD_ON_PLANS', $langId));
+
                 $orderSubscriptionStatusArr = Orders::getOrderSubscriptionStatusArr($langId);
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_REMINDER_EMAIL_BEFORE_SUBSCRIPTION_EXPIRE_DAYS", $langId), 'CONF_BEFORE_EXIPRE_SUBSCRIPTION_REMINDER_EMAIL_DAYS');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_BEFORE_HOW_MANY_DAYS_EMAIL_NEEDS_TO_BE_SENT_TO_USER_BEFORE_ENDING_SUBSCRIPTION.", $langId) . "</span>";
@@ -1710,6 +1728,10 @@ class ConfigurationsController extends ListingBaseController
                 HtmlHelper::configureSwitchForCheckbox($fld);
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_SINGLE_SELLER_CART_INFO", $langId) . '.</span>';
 
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_USE_CUSTOM_FIELDS", $langId), 'CONF_USE_CUSTOM_FIELDS', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_USE_CUSTOM_FIELDS_INFO", $langId) . '.</span>';
+
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_WITHOUT_PRODUCT_VARIANTS", $langId), 'CONF_WITHOUT_PROD_VARIANTS', 1, array(), false, 0);
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_IT_WILL_MERGE_PROD_ADD_FORM_&_REMOVE_PROD_VARIANTS", $langId) . '.</span>';
                 HtmlHelper::configureSwitchForCheckbox($fld);
@@ -1720,6 +1742,44 @@ class ConfigurationsController extends ListingBaseController
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_MAINTENANCE_TEXT_INFO", $langId) . '.</span>';
 
                 break;
+            case Configurations::FORM_DELIVERY_SETTINGS:
+                $distanceFld = $frm->addCheckBox(Labels::getLabel("FRM_DISTANCE_BASED_SHIPPING", $langId), 'CONF_DISTANCE_SHIPPING_ENABLE', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($distanceFld);
+
+                $broadcastfld = $frm->addCheckBox(Labels::getLabel("FRM_ENABLE_ORDER_BROADCASTING", $langId), 'CONF_ORDER_BROADCASTING', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($broadcastfld);
+
+                $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
+                $fld =  $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $langId), 'CONF_DELIVERY_TYPE', $deliveryTypeArr, applicationConstants::NO, array(), '');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_WHEN_DELIVERY_HANDLED_BY_ADMIN", $langId) . '</span>';
+
+                $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
+                $handlingTypeFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_DELIVERY_HANDLING_TYPE_DESCRIPTION", $langId) . '</span>';
+
+                $fld = $frm->addRequiredField(Labels::getLabel('FRM_ORDER_BROADCASTING_RADIUS', $langId), 'CONF_DELIVERY_RADIUS');
+                $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("FRM_DELIVERY_RADIUS_FOR_INSTANT_DELIVERY_IN_KMS", $langId) . '.</span>';
+                $fld->requirements()->setInt();
+
+                $fld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
+                $fld1->setRequired(false);
+                $reqFld1 = new FormFieldRequirement('CONF_DELIVERY_RADIUS', Labels::getLabel('FRM_COMPANY_TOKEN', $langId));
+                $reqFld1->setRequired(true);
+                $reqFld1->setRange(1, 100);
+
+                if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+                    $fld = $frm->addFloatField(Labels::getLabel("LBL_Minimum_Wallet_Amount_Limit_for_Delivery_staff", $langId) . ' [' . CommonHelper::getCurrencyCode() . ']', 'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', '');
+                    $fld->htmlAfterField = "<small class='form-text text-muted'>" . Labels::getLabel("TXT_This_is_the_minimum_Wallet_Amount_Balance_for_Delivery_staff", $langId) . "</small>";
+                }
+
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_RADIUS, 'eq', 'CONF_DELIVERY_RADIUS', $reqFld1);
+                $handlingTypeFld->requirements()->addOnChangerequirementUpdate(Shipping::DLV_HANDLING_TYPE_ZIP, 'eq', 'CONF_DELIVERY_RADIUS', $fld1);
+
+                $dsApprovalfld = $frm->addCheckBox(Labels::getLabel("FRM_ACTIVATE_ADMIN_APPROVAL_AFTER_REGISTRATION", $langId), 'CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', 1, array(), false, 0);
+
+                HtmlHelper::configureSwitchForCheckbox($dsApprovalfld, Labels::getLabel("FRM_ON_ENABLING_THIS_FEATURE,_ADMIN_NEED_TO_APPROVE_AFTER_REGISTRATION", $langId));
+
+                break;
+
             case Configurations::FORM_PPC:
                 $fld = $frm->addFloatField(Labels::getLabel('FRM_MINIMUM_WALLET_BALANCE', $langId), 'CONF_PPC_MIN_WALLET_BALANCE');
                 $fld->requirements()->setPositive();

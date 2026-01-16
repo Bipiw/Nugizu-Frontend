@@ -1,22 +1,16 @@
-<div class="products <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
+<div
+    class="products products-effect-4 <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
     <div class="products-body">
         <?php if ($product['selprod_stock'] <= 0) { ?>
             <div class="out-of-stock-txt">
                 <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
             </div>
-        <?php  } ?>
-        <div class="badges-wrap">
-            <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
-            if (!empty($selProdRibbons)) {
-                foreach ($selProdRibbons as $ribbRow) {
-                    $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-                }
-            } ?>
-        </div>
+        <?php } ?>
         <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
             <div class="not-available">
                 <svg class="svg">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#linkedinfo">
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#linkedinfo">
                     </use>
                 </svg>
                 <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
@@ -25,7 +19,8 @@
 
         <?php $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']); ?>
         <div class="products-img">
-            <a href="<?php echo !isset($product['promotion_id']) ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id'])) : UrlHelper::generateUrl('Products', 'track', array($product['promotion_record_id'])); ?>" aria-label="<?php echo $product['selprod_title']; ?>">
+            <a href="<?php echo !isset($product['promotion_id']) ? UrlHelper::generateUrl('Products', 'View', array($product['selprod_id'])) : UrlHelper::generateUrl('Products', 'track', array($product['promotion_record_id'])); ?>"
+                aria-label="<?php echo $product['selprod_title']; ?>">
                 <?php
                 $pictureAttr = [
                     'webpImageUrl' => [
@@ -49,7 +44,7 @@
             </a>
         </div>
     </div>
-    <?php $selprod_condition = true;  ?>
+    <?php $selprod_condition = true; ?>
     <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
         <div class="products-foot">
             <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>

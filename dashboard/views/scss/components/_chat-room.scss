@@ -12,12 +12,14 @@
   }
 
   &-foot {
+    @include bg-white;
+    border-top: $border;
     padding: 1.5rem 2rem;
     position: sticky;
     bottom: 0;
     z-index: 1;
-    background-color: #fff;
-    border-top: $border;
+    //background-color: #fff;
+
     display: flex;
     flex-flow: row wrap;
     gap: 0.5rem;
@@ -55,7 +57,7 @@
       margin-#{$end-direction}: auto;
 
       .messages-chat-bubble {
-        background-color: darken($bg-gray, 05);
+        @include bg-gray;
         border-bottom-left-radius: 0;
       }
 
@@ -68,8 +70,8 @@
       margin-#{$start-direction}: auto;
 
       .messages-chat-bubble {
-        color: #fff;
-        background-color: darken($bg-gray, 40);
+
+        @include bg-gray;
         border-bottom-right-radius: 0;
       }
 
@@ -92,7 +94,7 @@
 
   .date {
     font-size: 0.8rem;
-    background: $bg-gray;
+    background-color: $bg-gray;
     padding: 0.25rem 1rem;
     border-radius: 2rem;
     color: $txt-body;
@@ -125,7 +127,7 @@
 
     &:is(:hover, :focus, :active) {
       cursor: pointer;
-      background-color: darken($bg-gray, 05);
+      background-color: var(--bg-gray-dark);
       border: none;
       outline: none;
     }
@@ -175,7 +177,7 @@
     flex: 1;
 
     &:is(:hover, :focus, :active) {
-      background-color: darken($bg-gray, 05);
+      background-color: var(--bg-gray-dark);
       border: none;
       outline: none;
     }
@@ -226,7 +228,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(255, 255, 255, 0.6);
+    @include bg-blur-white;
     border-radius: 50%;
     border: none;
     position: absolute;
@@ -237,7 +239,7 @@
     min-width: 32px;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.9);
+      @include bg-blur-white;
     }
   }
 }

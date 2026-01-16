@@ -30,6 +30,7 @@ class CustomController extends MyAppController
         $this->set('siteLangId', $this->siteLangId);
         $this->set('termsAndConditionsLinkHref', $termsAndConditionsLinkHref);
         $this->set('privacyPolicyLinkHref', $privacyPolicyLinkHref);
+        LibHelper::trackEvent('contact-us', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render(true, true, 'custom/contact-us.php');
     }
 
@@ -437,6 +438,7 @@ class CustomController extends MyAppController
             }
             $cartObj->updateUserCart(); */
         }
+        LibHelper::trackEvent('payment-failed', $this->siteLangId, MOBILE_APP_API_CALL);
         if (CommonHelper::isAppUser()) {
             $this->set('exculdeMainHeaderDiv', true);
             $this->_template->render(false, false);
@@ -502,10 +504,9 @@ class CustomController extends MyAppController
 
         $user_id = User::getUserParentId(UserAuthentication::getLoggedUserId(true));
         $orderId = $orderInfo['order_id'];
-
         $user = [];
         if ($orderInfo['order_user_id'] > 0) {
-            if (0 < UserAuthentication::getLoggedUserId(true) && $orderInfo['order_user_id'] != $user_id) {
+            if (0 < UserAuthentication::getLoggedUserId(true) && ($orderInfo['order_user_id'] != $user_id && $orderInfo['order_type'] == Orders::ORDER_SUBSCRIPTION)) {
                 $message = Labels::getLabel("ERR_INVALID_ORDER", $this->siteLangId);
                 if (true === MOBILE_APP_API_CALL) {
                     LibHelper::dieJsonError($message);
@@ -542,7 +543,6 @@ class CustomController extends MyAppController
                 $cartObj->updateUserCart();
             }
         }
-
         if ($orderInfo['order_type'] == Orders::ORDER_PRODUCT) {
             if (!empty($user)) {
                 $searchReplaceArray = array(
@@ -558,35 +558,36 @@ class CustomController extends MyAppController
                 $srch = new OrderProductSearch($this->siteLangId);
                 $srch->joinShippingCharges();
                 $srch->joinAddress();
+                $srch->joinOrderProductSpecifics();
                 $srch->addCondition('op_order_id', '=', $orderId);
                 $srch->doNotCalculateRecords();
                 $srch->doNotLimitRecords();
 
                 $srch->addMultipleFields(
-                    array('ops.*', 'op_product_type', 'op_invoice_number', 'addr.*', 'ts.*', 'tc.*', 'COALESCE(state_name, state_identifier) as state_name', 'COALESCE(country_name, country_code) as country_name')
+                    array('ops.*', 'op_product_type', 'op_invoice_number', 'addr.*', 'ts.*', 'tc.*', 'COALESCE(state_name, state_identifier) as state_name', 'COALESCE(country_name, country_code) as country_name', 'ops_booked_slots')
                 );
                 $srch->addGroupBy('opshipping_pickup_addr_id');
                 $this->set('orderFulFillmentTypeArr', FatApp::getDb()->fetchAll($srch->getResultSet()));
             }
         } elseif ($orderInfo['order_type'] == Orders::ORDER_SUBSCRIPTION) {
             $searchReplaceArray = array(
-                '{account}' => '<a href="' . UrlHelper::generateUrl('seller', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link">' . Labels::getLabel('MSG_My_Account', $this->siteLangId) . '</a>',
-                '{subscription}' => '<a href="' . UrlHelper::generateUrl('seller', 'subscriptions', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link">' . Labels::getLabel('MSG_MY_SUBSCRIPTION', $this->siteLangId) . '</a>',
+                '{account}' => '<a href="' . UrlHelper::generateUrl('seller', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_My_Account', $this->siteLangId) . '</a>',
+                '{subscription}' => '<a href="' . UrlHelper::generateUrl('seller', 'subscriptions', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_MY_SUBSCRIPTION', $this->siteLangId) . '</a>',
             );
             $textMessage = Labels::getLabel('MSG_SUBSCRIPTION_SUCCESS_ORDER_{account}_{subscription}', $this->siteLangId);
             $textMessage = str_replace(array_keys($searchReplaceArray), array_values($searchReplaceArray), $textMessage);
         } elseif ($orderInfo['order_type'] == Orders::ORDER_WALLET_RECHARGE) {
             $searchReplaceArray = array(
-                '{account}' => '<a href="' . UrlHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link">' . Labels::getLabel('MSG_MY_ACCOUNT', $this->siteLangId) . '</a>',
-                '{credits}' => '<a href="' . UrlHelper::generateUrl('account', 'credits', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link">' . Labels::getLabel('MSG_MY_CREDITS', $this->siteLangId) . '</a>',
+                '{account}' => '<a href="' . UrlHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_MY_ACCOUNT', $this->siteLangId) . '</a>',
+                '{credits}' => '<a href="' . UrlHelper::generateUrl('account', 'credits', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_MY_CREDITS', $this->siteLangId) . '</a>',
             );
             $textMessage = Labels::getLabel('MSG_WALLET_SUCCESS_ORDER_{account}_{credits}', $this->siteLangId);
             $textMessage = str_replace(array_keys($searchReplaceArray), array_values($searchReplaceArray), $textMessage);
         } elseif ($orderInfo['order_type'] == Orders::ORDER_GIFT_CARD) {
 
             $searchReplaceArray = array(
-                '{account}' => '<a href="' . UrlHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link">' . Labels::getLabel('MSG_MY_ACCOUNT', $this->siteLangId) . '</a>',
-                '{credits}' => '<a href="' . UrlHelper::generateUrl('buyer', 'giftCards', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link">' . Labels::getLabel('MSG_MY_GIFT_CARDS', $this->siteLangId) . '</a>',
+                '{account}' => '<a href="' . UrlHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_MY_ACCOUNT', $this->siteLangId) . '</a>',
+                '{credits}' => '<a href="' . UrlHelper::generateUrl('buyer', 'giftCards', [], CONF_WEBROOT_DASHBOARD, null, false, false, false) . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_MY_GIFT_CARDS', $this->siteLangId) . '</a>',
             );
             $textMessage = Labels::getLabel('MSG_GIFT_CARDS_SUCCESS_ORDER_{account}_{credits}', $this->siteLangId);
             $textMessage = str_replace(array_keys($searchReplaceArray), array_values($searchReplaceArray), $textMessage);
@@ -599,7 +600,7 @@ class CustomController extends MyAppController
         }
 
         if (!UserAuthentication::isUserLogged() && !UserAuthentication::isGuestUserLogged()) {
-            $textMessage = str_replace('{contactus}', '<a href="' . UrlHelper::generateUrl('custom', 'contactUs') . '" class="link">' . Labels::getLabel('MSG_Store_Owner', $this->siteLangId) . '</a>', Labels::getLabel('MSG_GUEST_SUCCESS_ORDER_{contactus}', $this->siteLangId));
+            $textMessage = str_replace('{contactus}', '<a href="' . UrlHelper::generateUrl('custom', 'contactUs') . '" class="link link-underline link-brand">' . Labels::getLabel('MSG_Store_Owner', $this->siteLangId) . '</a>', Labels::getLabel('MSG_GUEST_SUCCESS_ORDER_{contactus}', $this->siteLangId));
         }
 
         $orderObj = new Orders();
@@ -611,7 +612,6 @@ class CustomController extends MyAppController
             }
         }
         $orderInfo['orderProducts'] = $orderObj->getChildOrders(['order_id' => $orderInfo['order_id']], $orderInfo['order_type'], $orderInfo['order_language_id'], true);
-
         if (UserAuthentication::isGuestUserLogged()) {
             // unset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]);
         }
@@ -626,6 +626,7 @@ class CustomController extends MyAppController
         $this->set('orderInfo', $orderInfo);
         $this->set('showOrderDetails', $showOrderDetails);
 
+        LibHelper::trackEvent('payment-success', $this->siteLangId, MOBILE_APP_API_CALL, null, ['order_id' => $orderId]);
         if (CommonHelper::isAppUser() && false ===  MOBILE_APP_API_CALL) {
             $this->set('exculdeMainHeaderDiv', true);
             $this->_template->render(false, false);
@@ -685,7 +686,7 @@ class CustomController extends MyAppController
         $frm->addEmailField(Labels::getLabel('FRM_YOUR_EMAIL', $this->siteLangId), 'email', '');
 
         $frm->addHiddenField('', 'phone_dcode');
-        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_YOUR_PHONE', $this->siteLangId), 'phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_YOUR_PHONE', $this->siteLangId), 'phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $fld_phn->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $fld_phn->requirements()->setCustomErrorMessage(Labels::getLabel('ERR_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
 
@@ -820,6 +821,7 @@ class CustomController extends MyAppController
         $srch->addMultipleFields($dbFlds);
 
         $srch->addCondition('rfq_id', '=', $rfqId);
+        $srch->doNotCalculateRecords();
         $this->set("rfqData", FatApp::getDb()->fetch($srch->getDataResultSet()));
         $this->_template->render();
     }

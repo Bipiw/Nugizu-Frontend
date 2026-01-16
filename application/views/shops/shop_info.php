@@ -23,7 +23,9 @@
             <?php if (0 < FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0) && $shopTotalReviews > 0) { ?>
             <div class="product-ratings">
                 <svg class="svg svg-star" width="14" height="14">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow"></use>
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#star-yellow">
+                    </use>
                 </svg>
                 <span class="rate">
                     <?php echo round($shopRating, 1), ' ', Labels::getLabel('Lbl_Out_of', $siteLangId), ' ', '5'; ?>
@@ -38,12 +40,14 @@
     <div class="shop-information-end">
         <ul class="contact-social">
             <li class="contact-social-item">
-                <a class="contact-social-link" href="javascript:void(0)" data-bs-toggle="modal"
-                    data-bs-target="#shareIcon">
+                <button type="button" class="contact-social-link" data-bs-toggle="modal" data-bs-target="#shareIcon"
+                    aria-label="Share">
                     <svg class="svg" width="20" height="20">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#share"></use>
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#share">
+                        </use>
                     </svg>
-                </a>
+                </button>
             </li>
             <?php $showAddToFavorite = true;
                 if (UserAuthentication::isUserLogged() && (!User::isBuyer())) {
@@ -52,12 +56,14 @@
                 ?>
             <?php if ($showAddToFavorite) { ?>
             <li class="contact-social-item">
-                <a class="contact-social-link <?php echo ($shop['is_favorite']) ? 'active' : ''; ?>"
+                <a class="contact-social-link <?php echo ($shop['is_favorite']) ? 'active' : ''; ?>" href="javascript:void(0)"
                     title="<?php echo ($shop['is_favorite']) ? Labels::getLabel('Lbl_Unfavorite_Shop', $siteLangId) : Labels::getLabel('Lbl_Favorite_Shop', $siteLangId); ?>"
                     onclick="toggleShopFavorite(<?php echo $shop['shop_id']; ?>);"
                     id="shop_<?php echo $shop['shop_id']; ?>">
                     <svg class="svg" width="20" height="20">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#heart"></use>
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#heart">
+                        </use>
                     </svg>
                 </a>
             </li>
@@ -74,7 +80,9 @@
                     href="<?php echo UrlHelper::generateUrl('Shops', 'ReportSpam', array($shop['shop_id'])); ?>"
                     title="<?php echo Labels::getLabel('Lbl_Report_Spam', $siteLangId); ?>">
                     <svg class="svg" width="20" height="20">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#report"></use>
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#report">
+                        </use>
                     </svg>
 
                 </a>
@@ -86,7 +94,9 @@
                     href="<?php echo UrlHelper::generateUrl('shops', 'sendMessage', array($shop['shop_id'])); ?>"
                     title="<?php echo Labels::getLabel('Lbl_Send_Message', $siteLangId); ?>">
                     <svg class="svg" width="20" height="20">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#send-msg"></use>
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#send-msg">
+                        </use>
                     </svg> </a>
             </li>
             <?php } ?>
@@ -96,7 +106,8 @@
                     foreach ($socialPlatforms as $row) { ?>
             <li class="contact-social-item">
                 <a class="contact-social-link" <?php if ($row['splatform_url'] != '') { ?> target="_blank" <?php } ?>
-                    href="<?php echo ($row['splatform_url'] != '') ? $row['splatform_url'] : 'javascript:void(0)'; ?>">
+                    href="<?php echo ($row['splatform_url'] != '') ? $row['splatform_url'] : 'javascript:void(0)'; ?>"
+                    title="<?php echo $row['splatform_icon_class']; ?>">
                     <svg class="svg" width="20" height="20">
                         <use
                             xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#<?php echo $row['splatform_icon_class']; ?>">
@@ -114,7 +125,6 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header border-bottom-0">
-                <h5 class="modal-title"> </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -122,37 +132,45 @@
                     <h6><?php echo Labels::getLabel('Lbl_Share_this_via', $siteLangId); ?></h6>
                     <ul class="social-sharing">
                         <li class="social-facebook">
-                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="facebook"
-                                data-url="<?php echo UrlHelper::generateFullUrl('Shops', 'view', array($shop['shop_id'])); ?>/">
+                            <button type="button" class="social-link st-custom-button" data-network="facebook"
+                                data-url="<?php echo UrlHelper::generateFullUrl('Shops', 'view', array($shop['shop_id'])); ?>/"
+                                aria-label="Facebook">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#facebook">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#facebook">
                                     </use>
                                 </svg>
-                            </a>
+                            </button>
                         </li>
                         <li class="social-twitter">
-                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="twitter">
+                            <button type="button" class="social-link st-custom-button" data-network="twitter"
+                                aria-label="Twitter">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#twitter">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#twitter">
                                     </use>
                                 </svg>
-                            </a>
+                            </button>
                         </li>
                         <li class="social-pintrest">
-                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="pinterest">
+                            <button type="button" class="social-link st-custom-button" data-network="pinterest"
+                                aria-label="pinterest">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.#pinterest">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#pinterest">
                                     </use>
                                 </svg>
-                            </a>
+                            </button>
                         </li>
                         <li class="social-email">
-                            <a href="javascript:void(0)" class="social-link st-custom-button" data-network="email">
+                            <button type="button" class="social-link st-custom-button" data-network="email"
+                                aria-label="Email">
                                 <svg class="svg" width="20" height="20">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#envelope">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#envelope">
                                     </use>
                                 </svg>
-                            </a>
+                            </button>
                         </li>
                     </ul>
                     <div class="gap"></div>
@@ -162,7 +180,8 @@
                             class="copy-input clipboardTextJs"><?php echo UrlHelper::generateFullUrl('shops', 'view', array($shop['shop_id']), CONF_WEBROOT_FRONT_URL); ?></span>
                         <button class="copy-btn" type="button" onclick="copyText(this, true)" data-bs-toggle="tooltip"
                             data-placement="top"
-                            title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
+                            title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>"
+                            aria-label="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
                             <svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="<?php echo  CONF_WEBROOT_FRONTEND; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#copy-to-all">

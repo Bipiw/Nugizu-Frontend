@@ -193,10 +193,12 @@ class AdminBaseController extends FatController
                     'systemIdentifier' => Labels::getLabel('LBL_SYSTEM_IDENTIFIER', $this->siteLangId),
                     'clickToHide' => Labels::getLabel('LBL_CLICK_TO_HIDE', $this->siteLangId),
                     'clickToExpand' => Labels::getLabel('LBL_CLICK_TO_EXPAND', $this->siteLangId),
+                    'geoLocationNotSupported' => Labels::getLabel('FRM_GEO_LOCATION_NOT_SUPPORTED', $this->siteLangId),
                     'total' => Labels::getLabel('LBL_TOTAL', $this->siteLangId),
                     'enableRfqModule' => Labels::getLabel('LBL_PLEASE_ENABLE_RFQ_MODULE_FIRST.', $this->siteLangId),
                     'disableHidePriceSettings' => Labels::getLabel('LBL_PLEASE_DISABLE_HIDE_PRICE_SETTING_FIRST.', $this->siteLangId),
                     'confirmDisableRfq' => Labels::getLabel('LBL_ARE_YOU_SURE?_GLOBAL_RFQ_MODULE_WILL_BE_DISABLED', $this->siteLangId),
+                    'enableShipbyAdmin' => Labels::getLabel('LBL_PLEASE_ENABLE_SHIP_BY_ADMIN_ONLY_SETTINGS_FIRST', $this->siteLangId),
                 );
                 foreach ($languages as $val) {
                     if (empty($val)) {
@@ -344,7 +346,7 @@ class AdminBaseController extends FatController
         $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city');
 
         switch ($userType) {
-            case User::USER_TYPE_SHIPPING_COMPANY:
+            case User::USER_TYPE_DELIVERY_STAFF:
                 $frm->addTextBox(Labels::getLabel('FRM_TRACKING_SITE_URL', $this->siteLangId), 'user_order_tracking_url');
                 break;
         }
@@ -594,7 +596,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         return $frm;
     }
 
-    protected function getSellerProductForm($product_id, $type = 'SELLER_PRODUCT')
+    protected function getSellerProductForm($product_id, $selProdUserId = 0, $type = 'SELLER_PRODUCT')
     {
         $frm = new Form('frmSellerProduct');
         $defaultProductCond = '';
@@ -627,7 +629,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         } else {
             $productData = Product::getAttributesById($product_id, array('product_type', 'product_min_selling_price', 'if(product_seller_id > 0, 1, 0) as sellerProduct', 'product_seller_id'));
 
-            if ($productData['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
+            if (in_array($productData['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 $defaultProductCond = Product::CONDITION_NEW;
             }
 
@@ -646,31 +648,37 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $frm->addRequiredField(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title');
         }
 
-        $isPickupEnabled = applicationConstants::NO;
+        /* $fulfillmentType = applicationConstants::NO;
         if ($productData['sellerProduct'] > 0) {
-            $isPickupEnabled = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_fulfillment_type');
+            $fulfillmentType = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_fulfillment_type');
+            if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                $fulfillmentType = -1;
+            }
         } else {
-            $isPickupEnabled = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
-        }
-
+            $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+        } */
+        $shipBySeller = Product::isProductShippedBySeller($product_id, $productData['product_seller_id'], $selProdUserId);
+        $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $selProdUserId);
         $frm->addHiddenField('', 'selprod_user_id');
         $frm->addTextBox(Labels::getLabel('FRM_URL_KEYWORD', $this->siteLangId), 'selprod_url_keyword');
 
-        $costPrice = $frm->addFloatField(Labels::getLabel('FRM_COST_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_cost');
-        $costPrice->requirements()->setPositive();
+        if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+            $costPrice = $frm->addFloatField(Labels::getLabel('FRM_COST_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_cost');
+            $costPrice->requirements()->setPositive();
 
-        $fld = $frm->addFloatField(Labels::getLabel('FRM_SELLING_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_price');
-        $fld->requirements()->setRange('0.01', '99999999.99');
-        if (isset($productData['product_min_selling_price'])) {
-            $fld->requirements()->setRange($productData['product_min_selling_price'], 99999999.99);
+            $fld = $frm->addFloatField(Labels::getLabel('FRM_SELLING_PRICE', $this->siteLangId) . ' [' . CommonHelper::getCurrencySymbol(true) . ']', 'selprod_price');
+            $fld->requirements()->setRange('0.01', '99999999.99');
+            if (isset($productData['product_min_selling_price'])) {
+                $fld->requirements()->setRange($productData['product_min_selling_price'], 99999999.99);
+            }
         }
 
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_AVAILABLE_QUANTITY', $this->siteLangId), 'selprod_stock');
             $fld->requirements()->setPositive();
 
             $fld_sku = $frm->addTextBox(Labels::getLabel('FRM_PRODUCT_SKU', $this->siteLangId), 'selprod_sku');
-            if (FatApp::getConfig("CONF_PRODUCT_SKU_MANDATORY", FatUtility::VAR_INT, 1)) {
+            if (FatApp::getConfig("CONF_PRODUCT_SKU_MANDATORY", FatUtility::VAR_INT, 1) && !in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
                 $fld_sku->requirements()->setRequired();
             }
 
@@ -687,13 +695,17 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
 
             $fld1 = $frm->addIntegerField(Labels::getLabel('FRM_DOWNLOAD_VALIDITY_(days)', $this->siteLangId), 'selprod_download_validity_in_days');
             $fld1->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_-1_for_unlimited', $this->siteLangId) . '</span>';
-            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
-        } else {
+        }/* else {
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRODUCT_CONDITION', $this->siteLangId), 'selprod_condition', Product::getConditionArr($this->siteLangId), '', array(), Labels::getLabel('FRM_SELECT_CONDITION', $this->siteLangId));
             $fld->requirements()->setRequired();
-        }
+        } */
 
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_DIGITAL) {
+        if ($productData['product_type'] != Product::PRODUCT_TYPE_PHYSICAL) {
+            $frm->addHiddenField('', 'selprod_condition', $defaultProductCond);
+        }
+        $frm->addHiddenField('', 'product_type', $productData['product_type']);
+
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
             $codFld = $frm->addSelectBox(Labels::getLabel('FRM_AVAILABLE_FOR_COD', $this->siteLangId), 'selprod_cod_enabled', applicationConstants::getYesNoArr($this->siteLangId), '0', array(), '');
             $paymentMethod = new PaymentMethods();
             if (!$paymentMethod->cashOnDeliveryIsActive()) {
@@ -701,15 +713,46 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
                 $codFld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_COD_OPTION_IS_DISABLED_IN_PAYMENT_GATEWAY_SETTINGS', $this->siteLangId) . '</span>';
             }
 
-            $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $isPickupEnabled);
+            $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId, $fulfillmentType);
             $fld = $frm->addSelectBox(Labels::getLabel('FRM_FULFILLMENT_METHOD', $this->siteLangId), 'selprod_fulfillment_type', $fulFillmentArr, applicationConstants::NO, array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
             $fld->requirement->setRequired(true);
+
+            if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                $shopId = 0;
+                if ($productData['product_seller_id']) {
+                    $shopData = Shop::getAttributesByUserId($productData['product_seller_id'], ['shop_id', 'shop_ship_by_me', 'shop_fulfillment_type', 'shop_instant_delivery']);
+                    $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr($this->siteLangId, $shopData['shop_ship_by_me'], $shopData['shop_instant_delivery']);
+                    $shopId = $shopData['shop_id'] ?? 0;
+                } else {
+                    $deliveryTypeArr =  SellerProduct::getDeliveryTypeArr($this->siteLangId);
+                }
+
+                if (!empty($deliveryTypeArr)) {
+                    $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product_id, $shipBySeller, $selProdUserId);
+                    /* $address = new Address(0, $this->siteLangId);
+                    $addresses = $address->getData(Address::TYPE_SHOP_PICKUP, $shopId);
+
+                    $fulfillmentType = empty($addresses) ? Shipping::FULFILMENT_SHIP : $fulfillmentType; */
+
+                    if ($fulfillmentType != Shipping::FULFILMENT_PICKUP) {
+                        $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $this->siteLangId), 'selprod_instant_delivery', $deliveryTypeArr, current($deliveryTypeArr), array(), '');
+                        $fld->requirements()->setRequired();
+                    }
+                }
+            }
         }
 
-        $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', '', array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
-        
-        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0)) {
-            $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType(), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
+        $frm->addDateField(Labels::getLabel('FRM_DATE_AVAILABLE', $this->siteLangId), 'selprod_available_from', date('Y-m-d'), array('readonly' => 'readonly', 'class' => 'field--calender'))->requirements()->setRequired();
+
+        if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 1 > FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0) && !in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
+
+            $shopRfqEnabled = Shop::getAttributesByUserId($productData['product_seller_id'], 'shop_rfq_enabled');
+            $unsetKeyArr = array();
+            if (1 > $shopRfqEnabled && (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0))) {
+                $unsetKeyArr = [SellerProduct::CART_TYPE_BOTH, SellerProduct::CART_TYPE_RFQ_ONLY];
+            }
+
+            $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType($this->siteLangId, $unsetKeyArr), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
             $cartTypeFld->requirements()->setRequired();
             $frm->addCheckBox(Labels::getLabel("FRM_HIDE_PRICE", $this->siteLangId), 'selprod_hide_price', 1, array(), false, 0);
 
@@ -725,7 +768,7 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $cartTypeFld->requirements()->addOnChangerequirementUpdate(SellerProduct::CART_TYPE_RFQ_ONLY, 'ne', 'selprod_hide_price', $hidePriceUnReqFld);
         }
 
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $frm->addCheckBox(Labels::getLabel('FRM_SYSTEM_SHOULD_MAINTAIN_STOCK_LEVELS', $this->siteLangId), 'selprod_subtract_stock', applicationConstants::YES, array(), false, 0);
             $fld = $frm->addCheckBox(Labels::getLabel('FRM_SYSTEM_SHOULD_TRACK_PRODUCT_INVENTORY', $this->siteLangId), 'selprod_track_inventory', Product::INVENTORY_TRACK, ['class' => 'fieldsVisibilityJs'], false, 0);
 
@@ -742,49 +785,70 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
             $fld->requirements()->setInt();
         }
 
-        $useShopPolicy = $frm->addCheckBox(Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId), 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+        if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+            $label = Labels::getLabel('FRM_USE_SHOP_RETURN_AND_CANCELLATION_AGE_POLICY', $this->siteLangId);
+            if ($productData['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $label = Labels::getLabel('FRM_USE_SHOP_CANCELLATION_AGE_POLICY', $this->siteLangId);
+            }
 
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+            $useShopPolicy = $frm->addCheckBox($label, 'use_shop_policy', 1, ['id' => 'use_shop_policy'], false, 0);
+        }
+
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId), 'selprod_return_age');
             $orderReturnAgeReqFld = new FormFieldRequirement('selprod_return_age', Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId));
             $orderReturnAgeReqFld->setRequired(true);
             $orderReturnAgeReqFld->setPositive();
-            $orderReturnAgeReqFld->htmlAfterField = '<br/><small>' . Labels::getLabel('FRM_WARRANTY_IN_DAYS', $this->siteLangId) . ' </small>';
+            //$orderReturnAgeReqFld->htmlAfterField = '<br/><small>' . Labels::getLabel('FRM_WARRANTY_IN_DAYS', $this->siteLangId) . ' </small>';
 
             $orderReturnAgeUnReqFld = new FormFieldRequirement('selprod_return_age', Labels::getLabel('FRM_PRODUCT_ORDER_RETURN_PERIOD_(Days)', $this->siteLangId));
             $orderReturnAgeUnReqFld->setRequired(false);
             $orderReturnAgeUnReqFld->setPositive();
         }
 
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
-        $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_PERIOD_IN_DAYS', $this->siteLangId) . ' </span>';
+        if ($productData['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED) {
+            $fld = $frm->addIntegerField(Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId), 'selprod_cancellation_age');
+            $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('FRM_PERIOD_IN_DAYS', $this->siteLangId) . ' </span>';
 
-        $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
-        $orderCancellationAgeReqFld->setRequired(true);
-        $orderCancellationAgeReqFld->setPositive();
+            $orderCancellationAgeReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
+            $orderCancellationAgeReqFld->setRequired(true);
+            $orderCancellationAgeReqFld->setPositive();
 
-        $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_PRODUCT_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
-        $orderCancellationAgeUnReqFld->setRequired(false);
-        $orderCancellationAgeUnReqFld->setPositive();
+            $orderCancellationAgeUnReqFld = new FormFieldRequirement('selprod_cancellation_age', Labels::getLabel('FRM_ORDER_CANCELLATION_PERIOD_(Days)', $this->siteLangId));
+            $orderCancellationAgeUnReqFld->setRequired(false);
+            $orderCancellationAgeUnReqFld->setPositive();
+        }
 
-        if ($productData['product_type'] != Product::PRODUCT_TYPE_SERVICE) {
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED])) {
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_return_age', $orderReturnAgeUnReqFld);
             $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_return_age', $orderReturnAgeReqFld);
         }
-
-        $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
-        $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
-
+        if (!in_array($productData['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED])) {
+            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'eq', 'selprod_cancellation_age', $orderCancellationAgeUnReqFld);
+            $useShopPolicy->requirements()->addOnChangerequirementUpdate(Shop::USE_SHOP_POLICY, 'ne', 'selprod_cancellation_age', $orderCancellationAgeReqFld);
+        }
 
         $frm->addCheckBox(Labels::getLabel('FRM_PUBLISH_INVENTORY', $this->siteLangId), 'selprod_active', applicationConstants::ACTIVE, [], false, applicationConstants::INACTIVE);
 
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
+        if ($productData['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $fld = $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+            $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $this->siteLangId) . ' </span>';
+        }
+
+        if (in_array($productData['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+            $fld = $frm->addCheckBox(Labels::getLabel('FRM_USE_PRODUCT_LOCATION', $this->siteLangId), 'selprod_has_location', applicationConstants::ACTIVE, array(), false, applicationConstants::INACTIVE);
+            $frm->addHiddenField('', 'selprod_lat', '', ['id' => "selprod_lat"]);
+            $frm->addHiddenField('', 'selprod_lng', '', ['id' => "selprod_lng"]);
+        }
 
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && 1 < count($languageArr)) {
             $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_OTHER_LANGUAGES_DATA', $this->siteLangId), 'auto_update_other_langs_data', 1, array(), false, 0);
         }
+
+
 
         $frm->addHiddenField('', 'selprod_product_id', $product_id);
         $frm->addHiddenField('', 'selprod_id');
@@ -823,6 +887,63 @@ $frm->addTextBox('ISBN Code','product_isbn'); */
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
+    public function removeBg()
+    {
+        if (!is_uploaded_file($_FILES['image']['tmp_name'])) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_PLEASE_SELECT_A_FILE", $this->siteLangId), true);
+        }
+
+        if (getimagesize($_FILES['image']['tmp_name']) === false) {
+            LibHelper::exitWithError(Labels::getLabel("ERR_UNRECOGNISED_IMAGE_FILE", $this->siteLangId), true);
+        }
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(PluginCommon::TYPE_IMAGE_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+
+        if (empty($pluginData)) {
+            LibHelper::exitWithError($this->str_invalid_request_id, true);
+        }
+
+        $this->pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$this->siteLangId], $error, $this->siteLangId);
+
+        if (false === $this->pluginObj->init()) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        /* $path = CONF_UPLOADS_PATH;
+        $fileType = AttachedFile::FILETYPE_TEMP_IMAGE
+
+        $path = $this->fileLocToSave($fileType, $path);
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        if (!move_uploaded_file($_FILES['image']['tmp_name'], $path . $saveName)) {
+            $this->error = Labels::getLabel('ERR_COULD_NOT_SAVE_FILE', $defaultLangIdForErrors);
+            return false;
+        }
+
+        $uploadDir = "uploads/";
+        $filePath = $uploadDir . basename($_FILES["file"]["name"]); */
+
+        $imageFile = new CURLFile($_FILES["image"]["tmp_name"]);
+        $imageData = $this->pluginObj->removeBg($imageFile);
+
+        if (empty($imageData) || $imageData['status'] == false) {
+            LibHelper::exitWithError($this->pluginObj->getError(), true);
+        }
+
+        /* $recordId = microtime();
+        $fileHandlerObj = new AttachedFile();
+        if (!$res = $fileHandlerObj->saveImage($_FILES['image']['tmp_name'], AttachedFile::FILETYPE_TEMP_IMAGE, $recordId, 0, $_FILES['image']['name'], -1, $unique_record = false, 0)) {
+            FatUtility::dieJsonError($fileHandlerObj->getError());
+        } */
+
+        //$this->set('imgUrl', 'http://yokart.local.4livedemo.com/image/slide/38/1/1/DESKTOP?t=1660907045');
+        $this->set('imgUrl', $imageData['data']['image_url'] ?? '');
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
     public function recordInfoSection()
     {
         $this->_template->render(false, false, '_partial/record-info-section.php');

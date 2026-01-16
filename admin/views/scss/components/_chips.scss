@@ -2,6 +2,7 @@
     display: flex;
     flex-direction: column;
     list-style: none;
+
     .chip {
         font-size: 0.8rem;
         padding-#{$start-direction}: 1rem;
@@ -22,25 +23,44 @@
             border-radius: 100%;
             background-color: $bg-gray;
         }
+
         &.buyer {
             &:before {
                 background-color: $success-color;
             }
         }
+
         &.supplier {
             &:before {
                 background-color: $info-color;
             }
         }
+
         &.advertiser {
             &:before {
                 background-color: $warning-color;
             }
         }
+
         &.affiliate {
             &:before {
                 background-color: $danger-color;
             }
         }
+    }
+}
+
+.chips-slots {
+    display: flex;
+    gap: 4px;
+    align-items: flex-start;
+    flex-flow: row wrap;
+
+    &-item {
+        background-color: transparent;
+        border: $border;
+        border-radius: 20px;
+        padding: 4px 8px;
+        font-size: 0.75rem;
     }
 }

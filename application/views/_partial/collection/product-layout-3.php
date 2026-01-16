@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (isset($collection['products']) && count($collection['products']) > 0) { ?>
-    <section class="section bg-gray" data-section="section">
+    <section class="section bg-gray-light" data-section="section">
         <div class="container">
             <header class="section-head">
                 <div class="section-heading">
@@ -36,6 +36,14 @@ if (isset($collection['products']) && count($collection['products']) > 0) { ?>
                     } ?>
                 </div>
             </div>
+            <?php if ($collection['totProducts'] > $collection['collection_primary_records']) { ?>
+                <div class="section-foot">
+                    <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+                        class="link-underline">
+                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+                    </a>
+                </div>
+            <?php } ?>
         </div>
     </section>
 <?php }

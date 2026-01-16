@@ -40,14 +40,20 @@ $fld->addFieldTagAttribute('class', 'rememberFldJs');
             ?>
             <div class="logo" <?php echo $imgDataType; ?>>
                 <a href="<?php echo UrlHelper::generateUrl(); ?>">
-                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> title="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>" src="<?php echo $imgUrl; ?>" alt="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>" <?php echo $logoWidth; ?>>
+                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
+                        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                        title="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>"
+                        src="<?php echo $imgUrl; ?>"
+                        alt="<?php echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId); ?>"
+                        <?php echo $logoWidth; ?>>
                 </a>
             </div>
             <div class="card">
                 <div class="card-head">
                     <div class="title">
                         <h2><?php echo Labels::getlabel('FRM_SIGN_IN', $siteLangId); ?></h2>
-                        <p class="text-muted"><?php echo Labels::getlabel('MSG_PLEASE_ENTER_YOUR_LOGIN_CREDENTIALS', $siteLangId); ?> </p>
+                        <p class="text-muted">
+                            <?php echo Labels::getlabel('MSG_PLEASE_ENTER_YOUR_LOGIN_CREDENTIALS', $siteLangId); ?> </p>
                     </div>
                 </div>
                 <div class="card-body">
@@ -61,14 +67,15 @@ $fld->addFieldTagAttribute('class', 'rememberFldJs');
                         <div class="input-group">
                             <?php echo $passwordFld->getHTML('password'); ?>
                             <div class="input-group-append">
-                                <span class="input-group-text field-password" id="showPass"></span>
+                                <button type="button" class="input-group-text field-password" id="showPass"></button>
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="switch switch-sm switch-icon remember-me">
                             <?php echo $frm->getFieldHTML('rememberme'); ?>
-                            <span class="input-helper"></span><?php echo Labels::getlabel('FRM_REMEMBER_ME', $siteLangId); ?>
+                            <span
+                                class="input-helper"></span><?php echo Labels::getlabel('FRM_REMEMBER_ME', $siteLangId); ?>
                         </label>
                     </div>
                     <div class="form-group">
@@ -80,14 +87,17 @@ $fld->addFieldTagAttribute('class', 'rememberFldJs');
                 </div>
                 <div class="card-foot">
                     <ul class="other-links">
-                        <li><a href="<?php echo UrlHelper::generateUrl('adminGuest', 'forgotPasswordForm'); ?>" class="link"><?php echo Labels::getLabel('LBL_FORGOT_PASSWORD?', $siteLangId); ?></a></li>
+                        <li><a href="<?php echo UrlHelper::generateUrl('adminGuest', 'forgotPasswordForm'); ?>"
+                                class="link"><?php echo Labels::getLabel('LBL_FORGOT_PASSWORD?', $siteLangId); ?></a>
+                        </li>
                     </ul>
                 </div>
             </div>
-            <p class="version"><?php $this->includeTemplate('_partial/footer/copyright-text.php', $this->variables, false); ?></p>
+            <p class="version">
+                <?php $this->includeTemplate('_partial/footer/copyright-text.php', $this->variables, false); ?></p>
         </div>
     </div>
     <script>
-        var hideTxt = '<?php echo Labels::getlabel('FRM_HIDE', $siteLangId); ?>';
-        var showTxt = '<?php echo Labels::getlabel('FRM_SHOW', $siteLangId); ?>';
+    var hideTxt = '<?php echo Labels::getlabel('FRM_HIDE', $siteLangId); ?>';
+    var showTxt = '<?php echo Labels::getlabel('FRM_SHOW', $siteLangId); ?>';
     </script>

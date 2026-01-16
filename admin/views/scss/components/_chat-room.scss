@@ -16,7 +16,8 @@
 		position: sticky;
 		bottom: 0;
 		z-index: 1;
-		background-color: #fff;
+
+		@include bg-white;
 		border-top: $border;
 		display: flex;
 		flex-flow: row wrap;
@@ -55,7 +56,7 @@
 			margin-#{$end-direction}: auto;
 
 			.messages-chat-bubble {
-				background-color: darken($bg-gray, 05);
+				background-color: var(--bg-gray-dark);
 				border-bottom-left-radius: 0;
 			}
 
@@ -69,7 +70,7 @@
 
 			.messages-chat-bubble {
 				color: #fff;
-				background-color: darken($bg-gray, 40);
+				background-color: var(--bg-gray-dark);
 				border-bottom-right-radius: 0;
 			}
 
@@ -125,7 +126,7 @@
 
 		&:is(:hover, :focus, :active) {
 			cursor: pointer;
-			background-color: darken($bg-gray, 05);
+			background-color: var(--bg-gray-dark);
 			border: none;
 			outline: none;
 		}
@@ -175,7 +176,7 @@
 		flex: 1;
 
 		&:is(:hover, :focus, :active) {
-			background-color: darken($bg-gray, 05);
+			background-color: var(--bg-gray-dark);
 			border: none;
 			outline: none;
 		}
@@ -226,7 +227,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background-color: rgba(255, 255, 255, 0.6);
+		@include bg-blur-white;
 		border-radius: 50%;
 		border: none;
 		position: absolute;
@@ -237,7 +238,7 @@
 		min-width: 32px;
 
 		&:hover {
-			background-color: rgba(255, 255, 255, 0.9);
+			@include bg-blur-white;
 		}
 	}
 }

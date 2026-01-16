@@ -39,13 +39,14 @@
   flex-wrap: wrap;
   margin-top: 2rem;
 
-  > li {
+  >li {
     /*flex: 0 0 50%;
           max-width: 50%;*/
     flex: 1;
     padding: 2rem;
     margin: -1px;
-    background: $bg-white;
+    // background-color: $bg-white;
+    @include bg-white;
     outline: $border;
 
     @include media-breakpoint-down(lg) {
@@ -75,18 +76,22 @@
     font-size: 0.9rem;
   }
 
-  .preferred-shipping-list {
-    max-height: 200px;
-    overflow-y: auto;
 
-    li {
-      background-color: $bg-gray;
-      border-radius: $radius2;
-      padding: 5px 8px;
-      margin-bottom: 5px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
+}
+
+.preferred-shipping-list {
+  list-style-type: decimal;
+  list-style-position: inside;
+  // max-height: 200px;
+  // overflow-y: auto;
+
+  li {
+    // background-color: $bg-gray;
+    border-radius: $radius2;
+    padding: 0.5rem 0;
+    margin-bottom: 5px;
+    font-size: 0.75rem;
+    font-weight: $font-weight-bold;
   }
 }
 
@@ -99,6 +104,7 @@
 }
 
 .badge-image {
+  @include placeholder;
   aspect-ratio: 1/1;
   border: $border;
   display: flex;

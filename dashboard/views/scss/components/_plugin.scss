@@ -1,0 +1,9 @@
+//plugin
+
+
+//tagify
+.tagify__dropdown {
+    .tagify__dropdown__wrapper {
+        @include bg-white;
+    }
+}

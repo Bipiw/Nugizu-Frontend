@@ -12,22 +12,22 @@ class AffiliateController extends AffiliateBaseController
     {
         $twitter = new Twitter($this->siteLangId);
         $this->set('twitterUrl', $twitter->getAuthUrl());
-        
+
         $usrObj = new User();
         $loggedUserId = UserAuthentication::getLoggedUserId();
         $userInfo = User::getAttributesById($loggedUserId, array('user_fb_access_token', 'user_referral_code'));
 
         /*
-        * Referred User Listing
-        */
+         * Referred User Listing
+         */
         $srch = $usrObj->referredByAffilates($loggedUserId);
         $srch->setPageSize(applicationConstants::DASHBOARD_PAGE_SIZE);
         $rs = $srch->getResultSet();
         $user_listing = FatApp::getDb()->fetchAll($rs);
 
         /*
-        * Transactions Listing
-        */
+         * Transactions Listing
+         */
         $srch = Transactions::getUserTransactionsObj($loggedUserId);
         $srch->setPageSize(applicationConstants::DASHBOARD_PAGE_SIZE);
         $rs = $srch->getResultSet();
@@ -57,7 +57,7 @@ class AffiliateController extends AffiliateBaseController
     {
         $get = FatApp::getQueryStringData();
 
-        if (!empty($get['oauth_verifier']) && !empty($_SESSION['oauth_token']) && !empty($_SESSION['oauth_token_secret'])) {            
+        if (!empty($get['oauth_verifier']) && !empty($_SESSION['oauth_token']) && !empty($_SESSION['oauth_token_secret'])) {
             $referralLink = CommonHelper::affiliateReferralTrackingUrl(UserAuthentication::getLoggedUserAttribute('user_referral_code'));
 
             $urlapi = "http://tinyurl.com/api-create.php?url=" . $referralLink;
@@ -74,9 +74,13 @@ class AffiliateController extends AffiliateBaseController
             $imagePath = CONF_UPLOADS_PATH . $imagePath;
 
             $twitter = new Twitter($this->siteLangId);
-            $response = $twitter->postTweet($get['oauth_verifier'], $imagePath, array(
-                'Name' => FatApp::getConfig("CONF_WEBSITE_NAME_" . $this->siteLangId), 
-                'status' => $message)
+            $response = $twitter->postTweet(
+                $get['oauth_verifier'],
+                $imagePath,
+                array(
+                    'Name' => FatApp::getConfig("CONF_WEBSITE_NAME_" . $this->siteLangId),
+                    'status' => $message
+                )
             );
 
             $this->set('errors', (false === $response) ? $twitter->getError() : false);
@@ -303,7 +307,7 @@ class AffiliateController extends AffiliateBaseController
         $frm->addHiddenField('', 'total_record_count', '');
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
 
         return $frm;
     }

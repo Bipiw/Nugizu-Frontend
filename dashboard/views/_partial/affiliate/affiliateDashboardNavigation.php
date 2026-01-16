@@ -8,7 +8,7 @@ $action = strtolower($action);
 
 <ul class="dashboard-menu <?php echo $quickSearchUlClass; ?>">
     <li class="dashboard-menu-item dropdownJs">
-        <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?> data-bs-toggle="collapse" data-bs-target="#nav-general" aria-expanded="true" aria-controls="collapseOne" <?php } ?> title="">
+        <button class="dashboard-menu-btn menuLinkJs dropdown-toggle-custom collapsed" type="button" <?php if (false === $quickSearch) { ?> data-bs-toggle="collapse" data-bs-target="#nav-general" aria-expanded="false" aria-controls="collapseOne" <?php } ?> title="">
             <span class="dashboard-menu-icon">
                 <svg class="svg" width="18" height="18">
                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-sidebar.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#saved-searches">
@@ -23,7 +23,7 @@ $action = strtolower($action);
                 <i class="dashboard-menu-arrow dropdown-toggle-custom-arrow"></i>
             <?php } ?>
         </button>
-        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-general" aria-labelledby="" data-parent="#dashboard-menu">
+        <ul class="menu-sub menu-sub-accordion <?php echo $collapseClass; ?>" id="nav-general" aria-labelledby="" data-bs-parent="#dashboard-menu">
             <?php if (User::canViewAffiliateTab()) { ?>
                 <li class="menu-sub-item navItemJs">
                     <a class="menu-sub-link navLinkJs <?php echo (false === $quickSearch && $controller == 'affiliate' && $action == 'referredbyme') ? 'is-active' : ''; ?>" title="<?php echo Labels::getLabel("LBL_Sharing", $siteLangId); ?>" href="<?php echo UrlHelper::generateUrl('Affiliate', 'ReferredByMe'); ?>">

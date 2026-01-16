@@ -295,9 +295,10 @@ class RequestForQuote extends MyAppModel
      * Generates a form for a Request for Quote (RFQ) with fields for the user's name, email, phone number, quantity, unit, expected delivery date, and comments for the seller.
      *
      * @param bool $isUserLogged Whether the user is logged in or not
+     * @param int $productType Product Type
      * @return Form The generated form
      */
-    public static function getForm($isUserLogged = true): Form
+    public static function getForm($isUserLogged = true, $productType = 0): Form
     {
         $frm = new Form('frm');
         // $frm->addHiddenField('', self::DB_TBL_PREFIX . 'id');
@@ -306,21 +307,28 @@ class RequestForQuote extends MyAppModel
             $fld = $frm->addEmailField(Labels::getLabel('FRM_EMAIL', CommonHelper::getLangId()), 'user_email', '', array('placeholder' => Labels::getLabel('LBL_EMAIL_ADDRESS', CommonHelper::getLangId())));
             $fld->requirement->setRequired(true);
             $frm->addHiddenField('', 'user_phone_dcode');
-            $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'class' => 'phone-js'));
+            $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', CommonHelper::getLangId()), 'class' => 'phoneJs'));
         }
 
         $frm->addHiddenField('', self::DB_TBL_PREFIX . 'product_id');
         $frm->addHiddenField('', self::DB_TBL_PREFIX . 'addr_id');
 
-        $fld = $frm->addIntegerField(Labels::getLabel('FRM_REQUIRED_QUANTITY'), self::DB_TBL_PREFIX . 'quantity');
-        $fld->requirement->setRequired(true);
-        $fld->requirement->setPositive();
-        $fld->requirement->setRange(1, 9999999999);
+        $expectedDateLabel = Labels::getLabel('FRM_EXPECTED_DELIVERY_DATE');
+        if (Product::PRODUCT_TYPE_SERVICE == $productType) {
+            $frm->addHiddenField('', self::DB_TBL_PREFIX . 'quantity', 1);
+            $frm->addHiddenField('', self::DB_TBL_PREFIX . 'quantity_unit', applicationConstants::WEIGHT_SLOT);
+            $expectedDateLabel = Labels::getLabel('FRM_EXPECTED_BOOKING_DATE');
+        } else {
+            $fld = $frm->addIntegerField(Labels::getLabel('FRM_REQUIRED_QUANTITY'), self::DB_TBL_PREFIX . 'quantity');
+            $fld->requirement->setRequired(true);
+            $fld->requirement->setPositive();
+            $fld->requirement->setRange(1, 9999999999);
 
-        $weightUnitsArr = applicationConstants::getWeightUnitsArr(CommonHelper::getLangId());
-        $frm->addSelectBox(Labels::getLabel('FRM_UNIT'), self::DB_TBL_PREFIX . 'quantity_unit', $weightUnitsArr, '', [], Labels::getLabel('FRM_SELECT'))->requirements()->setRequired();
+            $weightUnitsArr = applicationConstants::getWeightUnitsArr(CommonHelper::getLangId());
+            $frm->addSelectBox(Labels::getLabel('FRM_UNIT'), self::DB_TBL_PREFIX . 'quantity_unit', $weightUnitsArr, '', [], Labels::getLabel('FRM_SELECT'))->requirements()->setRequired();
+        }
 
-        $frm->addDateField(Labels::getLabel('FRM_EXPECTED_DELIVERY_DATE'), self::DB_TBL_PREFIX . 'delivery_date', '', ['class' => 'field--calender', 'readonly' => 'readonly']);
+        $frm->addDateField($expectedDateLabel, self::DB_TBL_PREFIX . 'delivery_date', '', ['class' => 'field--calender', 'readonly' => 'readonly']);
         $fld = $frm->addTextArea(Labels::getLabel('FRM_COMMENTS_FOR_SELLER'), self::DB_TBL_PREFIX . 'description');
         $fld->addFieldTagAttribute('maxlength', 300);
         $fld->requirement->setRequired(true);

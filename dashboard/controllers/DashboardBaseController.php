@@ -206,10 +206,13 @@ class DashboardBaseController extends FatController
                     'maxLengthValidator' => CommonHelper::replaceStringData(Labels::getLabel('FRM_USED_{charsTyped}_of_{charsTotal}_CHAR', $this->siteLangId), ["{charsTyped}" => "%charsTyped%", "{charsTotal}" => "%charsTotal%"]), /* Used By Maxlength bootstrap validator. */
                     'fieldNotFound' => Labels::getLabel('LBL_{field}_NOT_FOUND', $this->siteLangId),
                     'savePrefilledValues' => Labels::getLabel('LBL_SAVE_PREFILLED_VALUES_FIRST.', $this->siteLangId),
+                    'online' => Labels::getLabel('LBL_ONLINE', $this->siteLangId),
+                    'offline' => Labels::getLabel('LBL_OFFLINE', $this->siteLangId),
                     'total' => Labels::getLabel('LBL_TOTAL', $this->siteLangId),
                     'confirmDeleteAddress' => Labels::getLabel('LBL_ARE_YOU_SURE?_IT_CAN_AFFECT_YOUR_RFQ_ORDERS_IF_LINKED.', $this->siteLangId),
                     'subscriptionRenew' => Labels::getLabel('LBL_ARE_YOU_SURE?_PLEASE_MAINTAIN_WALLET_BALANCE_TO_RENEW.', $this->siteLangId),
                     'remove' => Labels::getLabel('LBL_REMOVE', $this->siteLangId),
+                    'copiedToClipboard' => Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);
@@ -265,8 +268,6 @@ class DashboardBaseController extends FatController
             session_id($_SERVER['HTTP_X_APP_SESSION_ID']);
             session_start();
         }
-
-        $this->db = FatApp::getDb();
         $post = FatApp::getPostedData();
 
         $this->appToken = CommonHelper::getAppToken();
@@ -312,13 +313,6 @@ class DashboardBaseController extends FatController
         $this->set('currencySymbol', $this->currencySymbol);
 
         $user_id = $this->getAppLoggedUserId();
-        /* $userObj = new User($user_id);
-        $srch = $userObj->getUserSearchObj();
-        $srch->doNotCalculateRecords();
-        $srch->addMultipleFields(array('u.*'));
-        $srch->setPageSize(1);
-        $rs = $srch->getResultSet();
-        $this->user_details = $this->db->fetch($rs, 'user_id'); */
 
         $this->totalFavouriteItems = UserFavorite::getUserFavouriteItemCount($user_id);
         $this->set('totalFavouriteItems', $this->totalFavouriteItems);
@@ -484,7 +478,7 @@ class DashboardBaseController extends FatController
         if (0 < $signUpWithPhone) {
             $frm->addHiddenField('', 'signUpWithPhone', 1);
             $frm->addHiddenField('', 'user_phone_dcode');
-            $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $siteLangId), 'class' => 'phone-js'));
+            $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $siteLangId), 'class' => 'phoneJs'));
         } else {
             $fld = $frm->addEmailField(Labels::getLabel('FRM_EMAIL', $siteLangId), 'user_email', '', array('placeholder' => Labels::getLabel('FRM_EMAIL', $siteLangId)));
             if (false === MOBILE_APP_API_CALL) {
@@ -534,29 +528,31 @@ class DashboardBaseController extends FatController
         $siteLangId = FatUtility::int($siteLangId);
         $frm = new Form('frmAddress');
         $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $siteLangId), 'lang_id', Language::getAllNames(), $siteLangId, array(), '');
+        $frm->addRequiredField(Labels::getLabel('FRM_NAME', $siteLangId), 'addr_name');
         $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_TITLE', $siteLangId), 'addr_title');
         $fld->requirement->setRequired(true);
         $fld->setFieldTagAttribute('maxlength', Address::ADDRESS_TITLE_LENGTH);
         $fld->setFieldTagAttribute('placeholder', Labels::getLabel('FRM_E.g:_My_Office_Address', $siteLangId));
-        $frm->addRequiredField(Labels::getLabel('FRM_NAME', $siteLangId), 'addr_name');
-        $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $siteLangId), 'addr_address1');
-        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LINE2', $siteLangId), 'addr_address2');
+        $frm->addRequiredField(Labels::getLabel('FRM_ADDRESS_LINE1', $siteLangId), 'addr_address1', '', ['class' => 'addrLine1Js']);
+        $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LINE2', $siteLangId), 'addr_address2', '', ['class' => 'addrLine2Js']);
 
         $countryObj = new Countries();
         $countriesArr = $countryObj->getCountriesAssocArr($siteLangId);
-        $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $siteLangId), 'addr_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY'), array(), Labels::getLabel('FRM_SELECT', $siteLangId));
+        $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $siteLangId), 'addr_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY'), ['class' => 'addrCountryJs'], Labels::getLabel('FRM_SELECT', $siteLangId));
         $fld->requirement->setRequired(true);
 
-        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $siteLangId), 'addr_state_id', array(), '', array(), Labels::getLabel('FRM_SELECT', $siteLangId))->requirement->setRequired(true);
-        $frm->addRequiredField(Labels::getLabel('FRM_CITY', $siteLangId), 'addr_city');
+        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $siteLangId), 'addr_state_id', array(), '', ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $siteLangId))->requirement->setRequired(true);
+        $frm->addRequiredField(Labels::getLabel('FRM_CITY', $siteLangId), 'addr_city', '', ['class' => 'addrCityJs']);
 
-        $zipFld = $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'addr_zip');
-
+        
         $frm->addHiddenField('', 'addr_phone_dcode');
-        $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE', $siteLangId), 'addr_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE', $siteLangId), 'addr_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $phnFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $phnFld->requirements()->setCustomErrorMessage(Labels::getLabel('MSG_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
-
+        $frm->addRequiredField(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'addr_zip', '', ['class' => 'addrPostCodeJs']);
+        
+        $frm->addHiddenField('', 'addr_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'addr_lng', '', ['id' => 'lng']);
         $frm->addHiddenField('', 'addr_id');
         return $frm;
     }

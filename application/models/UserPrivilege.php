@@ -39,6 +39,7 @@ class UserPrivilege
     public const SECTION_MARKETPLACE_CHANNEL = 37;
     public const SECTION_REQUEST_FOR_QUOTE = 38;
     public const SECTION_RFQ_OFFERS = 39;
+    public const SECTION_SHIPPING_COMPANY_USERS = 89;
     public const SECTION_SUBSCRIPTION = 40;
 
     public const MODULE_SHOP = 1;
@@ -563,10 +564,14 @@ class UserPrivilege
         if (1 > $userId || $spPlanId < 1) {
             return false;
         }
-        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $userId, array(OrderSubscription::DB_TBL_PREFIX . 'id'));
-        $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'] : 0;
 
         $allowedLimit = SellerPackagePlans::getSubscriptionPlanDataByPlanId($spPlanId, $langId);
+        if ($allowedLimit['spackage_type'] == SellerPackages::ADDON_TYPE) {
+            return true;
+        }
+
+        $currentPlanData = OrderSubscription::getUserCurrentActivePlanDetails($langId, $userId, array(OrderSubscription::DB_TBL_PREFIX . 'id'));
+        $currentActivePlanId = is_array($currentPlanData) && isset($currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id']) ? $currentPlanData[OrderSubscription::DB_TBL_PREFIX . 'id'] : 0;
 
         $totalActiveInventories = SellerProduct::getActiveCount($userId);
         if (!$currentActivePlanId) {
@@ -756,6 +761,22 @@ class UserPrivilege
             return $this->returnFalseOrDie($returnResult);
         }
         return $this->checkPermission($sellerId, static::SECTION_SHIPPING_PROFILE, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canViewShippingCompanyUsers($sellerId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($sellerId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    public function canEditShippingCompanyUsers($sellerId = 0, $returnResult = false)
+    {
+        if (FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) != applicationConstants::YES) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        return $this->checkPermission($sellerId, static::SECTION_SHIPPING_COMPANY_USERS, static::PRIVILEGE_WRITE, $returnResult);
     }
 
     public function canEditShippingProfiles($sellerId = 0, $returnResult = false)
@@ -978,11 +999,28 @@ class UserPrivilege
 
     public function canViewRequestForQuote($sellerId = 0, $returnResult = false)
     {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+        $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
+        if (1 > $shopRfqEnabled && (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0))) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
         return $this->checkPermission($sellerId, static::SECTION_REQUEST_FOR_QUOTE, static::PRIVILEGE_READ, $returnResult);
     }
 
     public function canEditRequestForQuote($sellerId = 0, $returnResult = false)
     {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
+        $shopRfqEnabled = Shop::getAttributesByUserId($sellerId, 'shop_rfq_enabled');
+        if (1 > $shopRfqEnabled) {
+            return $this->returnFalseOrDie($returnResult);
+        }
+
         return $this->checkPermission($sellerId, static::SECTION_REQUEST_FOR_QUOTE, static::PRIVILEGE_WRITE, $returnResult);
     }
 

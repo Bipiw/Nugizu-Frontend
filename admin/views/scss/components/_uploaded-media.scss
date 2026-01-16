@@ -1,0 +1,59 @@
+.uploaded-media {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  &-item {
+    list-style: none;
+  }
+
+  .file-remove {
+    // position: absolute;
+    // top: 0;
+    // #{$end-direction}: 0;
+  }
+
+  .close-layer {
+    box-shadow: $shadow1;
+
+    @include bg-white;
+    border-radius: 50%;
+    #{$end-direction}: -10px;
+    top: -10px;
+  }
+}
+
+.uploaded-file {
+  @include bg-white;
+  border: $border;
+  border-radius: $radius;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  //width: 100px;
+  //height: 80px;
+  padding: 10px;
+  position: relative;
+  color: $txt-body;
+
+  &-title {
+    flex: 1;
+    font-size: 0.8rem;
+  }
+
+  &-download {
+    color: currentColor;
+  }
+
+  .uploaded-file__thumb {
+    aspect-ratio: 1/1;
+
+    img {
+      width: 50px;
+      height: 50px;
+      max-width: none;
+      object-fit: cover;
+    }
+  }
+}

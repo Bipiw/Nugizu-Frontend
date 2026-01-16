@@ -8,12 +8,9 @@ class ProdSpecification extends MyAppModel
     public const DB_TBL_LANG = 'tbl_product_specifications_lang';
     public const DB_TBL_LANG_PREFIX = 'prodspeclang_';
 
-    private $db;
-
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
     }
     public static function getSearchObject($langId = 0, $bothLanguageData = true)
     {
@@ -84,11 +81,12 @@ class ProdSpecification extends MyAppModel
         $langSrch->addMultipleFields(['count(1) as record']);
         $langRs = $langSrch->getResultSet();
         $row = FatApp::getDb()->fetch($langRs);
+        $db = FatApp::getDb();
         if (false == $row || $row['record'] == 0) {
-            $this->db->deleteRecords(Product::DB_PRODUCT_SPECIFICATION, array('smt' => 'prodspec_id = ? ', 'vals' => [$this->getMainTableRecordId()]));
-            $this->db->deleteRecords(Product::DB_PRODUCT_LANG_SPECIFICATION, array('smt' => 'prodspeclang_prodspec_id = ?', 'vals' => [$this->getMainTableRecordId()]));
+            $db->deleteRecords(Product::DB_PRODUCT_SPECIFICATION, array('smt' => 'prodspec_id = ? ', 'vals' => [$this->getMainTableRecordId()]));
+            $db->deleteRecords(Product::DB_PRODUCT_LANG_SPECIFICATION, array('smt' => 'prodspeclang_prodspec_id = ?', 'vals' => [$this->getMainTableRecordId()]));
         } else {
-            $this->db->deleteRecords(Product::DB_PRODUCT_LANG_SPECIFICATION, array('smt' => 'prodspeclang_prodspec_id = ? and prodspeclang_lang_id = ?', 'vals' => [$this->getMainTableRecordId(), $langId]));
+            $db->deleteRecords(Product::DB_PRODUCT_LANG_SPECIFICATION, array('smt' => 'prodspeclang_prodspec_id = ? and prodspeclang_lang_id = ?', 'vals' => [$this->getMainTableRecordId(), $langId]));
         }
         return true;
     }

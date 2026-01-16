@@ -4,7 +4,23 @@
 > Android APP release :- 3.-.2
 > System API version : 2.3
 
+## Enhancements:
+    - Task-116794 delivery user management.
+    - Task-116743 Delivery Slots & Fees Management.    
+    - Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
+    - Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
+
 ## New Features : 
+    - Task-131489- added video upload funcionality in slider.
+    - Task-131489- added Youtube video link in advance media for product.    
+    - Task-130927- AI integration
+    - WooCommerce plugin to sync product data from WooCommerce.
+    - Task-133671- Classified product addition.
+    - Task-133671- Sellers addon subscription packages.
+    - Task-133155- Custom Field management.
+
+## Known issue:
+    - Import/Export with custom fields for categories and products.
     
 ## Standard RFQ module
     - RFQ submission at product level (RFQs submitted by buyers will be assigned to all sellers selling any variants of the product catalog).
@@ -185,11 +201,84 @@
     - Bug-087658 - <<Branch 1>> The master product requested by any seller appears in the My Product after approval instead of the marketplace products listing
     - Bug-087657 - << Branch 1 >> UI issue on the master product request setup form
     - Bug-087541 - Offer listing page's design should get some enhancements
+    - Bug-085699 - Distance Based Delivery: The error occurs when the seller tries to change the shop location
+    - Bug-085601 - Distance-Based Delivery: A warning appears in the console when the guest user tries to place an order
+    - Bug-086621 - Order status update form should be refreshed once the order is marked as delivered
+    - Bug-084664 - Add inventory button is not working properly.
+    - Bug-084668 - it shows wrong information text.
+    - Bug-084662 - Offer acceptance flow is not proper in some cases
+    - Bug-084643 - it shows an invalid validation message.
+    - Bug-084638 - It shows unnecessary accept button and if clikced them creates a conflict.
+    - Bug-084644 - platform non registered product's name should not be clickable.
+    - Bug-084640 - Looking for field's options are not proeprly visible in mobile and tablet devices
+    - Bug-084639 - Category field's ui is not proper in global RFQ form
+    - Bug-084742 - All Data should appear in the downloaded RFQ details
+    - Bug-084727 - Email template is not proper in case of global RFQ.
+    - Bug-084726 - RFQ title should not appear as bold and clickable.
+    - Bug-084724 - Calender field's is not properly clickable
+    - Bug-084722 - Admin is able to assign any seller in case if Buyer had selected only one while filling form
+    - Bug-084718 - Favourite option is not coming even if a guest user have added the shop in fav
+    - Bug-084716 - Seller is unable to see that which inventory has been linked with the RFQ.
+    - Bug-084709 - Back button Redirection is not proper from GLobal RFQ offer detail page
+    - Bug-084700 - Attachment acess is not working properly
+    - Bug-084712 - There is no option to remove the atached file in the rfq form
+    - Bug-084775 - Content missing for No data found while searching Brand name.
+    - Bug-084685 - Dropdown suggestions still shows selected seller name.
+    - Bug-084686 - User is still able to activate the disabled field from console. 
+    - Bug-085023 - Global RFQ flow is not working properly
+    - Bug-085117 - Address Label Field Exceeds Character Limit in Shipping Address Form
+    - Bug-085115 - 'Duplicate offer with same quantity' error still appears when admin tries to add an offer for the same seller after deleting the previous offer.
+    - Bug-085113 - The admin can accept the buyer's offer on behalf of the seller when the seller has not linked the product's inventory
+    - Bug-085132 - issue on 'RFQ detail' page of buyer and seller account
+    - Bug-085112 - 'New' button does not appear for the RFQ sent to a particular seller.
+    - Bug-085196 - 'Reject' button should appear to buyer when seller has given the offer while the 'Buyer can negotiate the offer' toggle button is disabled.
+    - Bug-085191 - RFQ >> suggestion >> 'New' button should be replaced with 'Offer' text.
+    - Bug-085186 - RFQ >> Suggestion >> A validation message should be displayed to the seller when they attempt to accept the buyer's counteroffer without linking the inventory
+    - Bug-085183 - 'Accept' button still appears for the seller's offer to the buyer even when seller has accepted the counter offer
+    - Bug-085177 - 'Final Acceptance button does not appear to seller when buyer accepts the offer of seller
+    - Bug-085157 - 'Request for Quote' button is displayed on the bottom of the home page also
+    - Bug-085127 - Global RFQ form, "Invite To" validation workflow
+    - Bug-085820 - RFQ >> The product image and the 'By' field should not appear in emails when a global RFQ request is submitted by the buyer or received by the seller
+    - Bug-085716 - RFQ >> Previous RFQs are also displayed to the recently registered seller
+    - Bug-085657 - Distance-Based Delivery: The buyer can order instant delivery products with the Pickup fulfillment method
+    - Bug-085610 - Distance Based Delivery: Suggestion: The assign staff button should appear disabled if the delivery user is assigned OR change the label to View assigned staff if assigned
+    - Bug-085573 - Distance-Based Delivery: The fulfillment type in Delivery options for the instant delivery of products is incorrect on the product details page
+    - Bug-085581 - Distance-based Delivery: UI issue in the status history section on the order details page at the seller end
+    - Bug-085568 - Distance-based delivery: The admin/seller can add the delivery radius value to zero
+    - Bug-085530 - Distance Base delivery: The product is not available for shipping error occurs on the checkout page for seller-added products
+    - Bug-087847 - Distance base Delivery>> Nothing happens by clicking on the remove icon on the delivery staff registration page
+    - Bug-087845 - <<Distance base Delivery>> Distance unit is not the same on the Settings and shipping profile setup page
+    - Bug-085517 - Distance-based delivery: Issue in the delivery speed field on inventory setup when the ship-by-shop-only setting is off.
+    - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
+    - Bug-088003 - <<Delivery>> Two buy again button used to appear on the order detail page
+    - Bug-087959 - <<Delivery>> DOB calender is not working properly on the delivery staff registeration form
+    - Bug-087987 - <<Delivery>>Shipping profile binding have an issue
+    - Bug-087976 - Multiple issues on the order details page on the seller's end
+    - Bug-087966 - Pickup slots are missing on the order details page
+    - Bug-087973 - Default location is not getting fetched properly on the delivery registeration page and Delivery setting module.
+    - Bug-087970 - Duplicate emails get triggered in case of delivery sign up
+    - Bug-087968 - Sign up as delivery staff not working as required
+    - Bug-088050 - Suggestion: To display the unit value for which the conditions are added on the shipping profile setup page
+    - Bug-088048 - Suggestion: The currency symbol or code is missing with the amount on the delivery settings on admin and seller
+    - Bug-087964 - <<Delivery>> Map address selection is not in sync between admin and delivery staff
+    - Bug-088079 - Image upload is not working on the category and brand setup form
+    - Bug-088071 - <<Delivery>> The delivery speed field is missing on the product setup form
     - Bug-087739 - The edit button does not work when the seller tries to edit the sent RFQ offer
     - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
+    - Bug-087938 - <<RFQ+DBD>> Custom shipping is not working in case of instant shipping
+    - Bug-088088 - <<RFQ+ BRanch1>> wrong infomation appears
+    - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection
     - Bug-088118 - The homepage slides are not working properly when added multiple times in the collection
     - Bug-088212 - <<RFQ>> link inventory icon does not appear in a condition
     - Bug-088131 - << RFQ Collections >> Extra spacing appears in the category banner on the category collection 2 layout
+    - Bug-087875 - Cart is not properly maintaing itself in case of reorder
+    - Bug-087917 - <<Distance base Delivery>> The error occurs on the payment page when the delivery user tries to add money to the wallet
+    - Bug-087915 - << Distance Base Delivery>> The select current location button is not working on the Delivery settings page on the driver dashboard
+    - Bug-087912 - Digital checkout is not working properly
+    - Bug-088256 - Shipping selection option not coming when user move the save later producty into the cart
+    - Bug-087897 - << Distance Base Delivery>> A fatal error occurs when the buyer tries to place a COD order
+    - Bug-087874 - It creates a invalid duplicate entry in PIckup chekout
+    - Bug-087924 - << Distance base Delivery>> The cancellation age field is missing on the inventory setup form for the service product
     - Bug-088263 - UI issue on the subscription order details page on the admin end.
     - Bug-088262 - The discount coupon appears applied on the order details page even if the seller has not applied any discount on the subscription order.
     - Bug-088170 - << Branch 1>> Deprecation appears on the special price listing page on the seller's end.
@@ -263,9 +352,168 @@
     - Bug-089263 - it shows wrong validation related to Minimum order quantity.
     - Bug-089818 - wrong notification in case of the transaction details sent to admin.
     - Bug-089896 - Lable not maneged properly.
+    - Bug-087864 - delivery slot selection got remove if user updates the quantity.
+
+    -----------------------------------
+    - 085598 - Distance-based Delivery: Seller default order-level shipping profile should get linked with master products when the Ship By Shop Only Setting is enabled.
+    - Bug-091929 - Slots are not appearing in a case.
+    - Bug-091941 - Multiple issues on the checkout page.
+    - Bug-092015 - The tracking number added by the seller is not visible on the order details page on the buyer's end.
     - Bug-092470 - wrong pickcup details are appearing on the Buyer order receipt.
     - Bug-092716 - Fulfillment Type Options Not Reflecting Admin Settings on Seller Product Setup Form.
     - Bug-092731 - It shows duplicate record found while creating a product inventory.
     - Bug-089776 - RFQ offer limit flow not handled in case of DIsabled RFQ.
+    - Bug-093530 - Inconsistnecy in label related to Mile and KM
+    - Bug-093808 - It shows an error message while binding an delivery partner.
+    - Bug-093781 - {site name} is not appearing in SMS template for email change. 
+    - Bug-093802 - It shows a fatal error on the checkout page.
+    - Bug-094682 - The slots define while adding all inventories does not appear on single inventory setup form.
+    - Bug-093828 - Mandatory validation messages appear for custom fields, but the product form still gets saved successfully.
+    - Bug-094166 - Location selection on the map in shipping address does not work properly.
+    - Bug-094682 - The slots define while adding all inventories does not appear on single inventory setup form.
     - Bug-094808 - Shipping rates are appearing as null for Service and digital products.
     - Bug-094716 - Shipping API charges are not being deducted from the admin account when the buyer selects Stripe Connect as the payment method. 
+    - Bug-094883 - Slot selection Ui is not looking good on the product detail page.
+    - Bug-094884 - Booked slots does not remains as maintained when user logs in on checkout.
+    - Bug-094719 - Slot addition and selection on the inventory setup form is not proper.
+    - Bug-094878 - Content and spelling is wrong.
+    - Bug-094880 - Date selection field always appears as blank and also the title is wrong
+    - Bug-094746 - Field becomes non functional while selecting availabilty/unavailability date.
+    - Bug-094736 - Need to change the default time gap between slot selection. 
+    - Bug-094733 - Available SLot selection dropdown's UI is not proper.
+    - Bug-094734 - The slot fields becomes non-editable in a scenario.
+    - Bug-094738 - Added Slots does not appear when user clicks on add button to see the slots
+    - Bug-094759 - Edit button does not appear. while creating availability slots.
+    - Bug-094737 - User is not able to edit slots added by him
+    - Bug-094679 - There is no option to edit the selcted slots on the inventory level.
+    - Bug-095021 - The validation message displayed when the admin attempts to add a commission is incorrect.
+    - Bug-095017 - Map selection does not appear according to the selected radius
+    - Bug-095032 - An error message appears on the Inventory Setup form when the "RFQ" option is disabled from the Manage Shop page.
+    - Bug-095023 - it shows Ajex error while editing a inventory.
+    - Bug-095037 - The seller's shop and products are not appearing on the frontend, despite all necessary conditions being met for the listings.
+    - Bug-095104 - Warning appear in the tax details pop-up on the order details page
+    - Bug-095050 - Detect current location icon does not work.
+    - Bug-095110 - UI issue on the return request page
+    - Bug-095090 - it shows Php error or return request listing page on admin and seller end.
+    - Bug-095108 - An error occurs because the shipping company user needs to be online when the admin attempts to assign an order to the delivery staff
+    - Bug-095010 - Two logos are appearing on the Otp verification screen.
+    - Bug-093784 - Delivery Zip code field is not clickable on admin end.
+    - Bug-095187 - Pagination not workingin shipping user profile on admin end.
+    - Bug-095208 - PHP Error Displayed on Feedback Review Setup Form (Buyer Panel)
+    - Bug-095206 - PHP Error Displayed on Return Request Detail Page (Seller/Buyer Panel)
+    - Bug-095232 - Issue while selecting slot on product detail page
+    - Bug-095170 - The RFQ offer limit details are missing on the thank you page after purchasing an add-on package.
+    - Bug-095150 - Issue: Seller cannot access Product Listings When Downgrading Subscription
+    - Bug-095308 - Add to cart option appears in case of variant and cataog.
+    - Bug-095239 - Price per slot not indicated on service detail page, causing user confusion.
+    - Bug-095239 - Price per slot not indicated on service detail page, causing user confusion.
+    - Bug-095518 - User is able to add multiple quantity for service product.
+    - Bug-095347 - It shows quantity instead of slots or cart and checkout.
+    - Bug-095369 - It shows Quantity instead of Slots on the order detail page of a service.
+    - Bug-095380 - IT shows Quantity count in case of Service product on the listing pages.
+    - Bug-095517 - user is unable to remove a physical product from cart
+    - Bug-095345 - Cart calaculation are non user friendly.
+    - Bug-095969 - it shows "instant delivery" instead of "shedule time slot".
+    - Bug-095947 - Seller is unable to mark the order as shipped even if the seller is handling the shipping.
+    - Bug-095945 - Issue on the slot selection checkout page.
+    - Bug-095940 - previous days slots are stil appearing.
+    - Bug-095407 - A warning appears on the thank-you page when the seller purchases any subscription plan.
+    - Bug-095415 - A warning appears when the seller tries to purchase the subscription package.
+    - Bug-095810 - stripe connect is not working.
+    - Bug-095846 - Copy functionality is not working.
+    - Bug-095847 - Checkout flow is not working properly.
+    - Bug-095874 - All payment gateways are appearing along with stripe connect.
+    - Bug-095881 - UI issue in product info popup
+    - Bug-095520 - Seller Can Upload Media Beyond the Allowed Limit in susbscripton package using plugin.
+    - Bug-095509 - Loader not visible during description generation.
+    - Bug-095505 - The "Generate Description" popup opens from the wrong direction.
+    - Bug-095504 - The auto-generated product description is not being saved.
+    - Bug-095914 - No info, msg is there while enabling and disabling the "Ship by shop only".
+    - Bug-096088 - Delivery type field is appearing unnecessary.
+    - Bug-096097 - IT sows invalid request while setuping a banner collection layout 4
+    - Bug-096135 - Page is not getting refreshed.
+    - Bug-096146 - Validation content is not proper and also no proper space.
+    - Bug-096187 - No indication about instant or standard shipping ,pickup order on the order listing page
+    - Bug-095416 - UI issue on the product details page
+    - Bug-096262 - Copy icon should be there on inventory setup page.
+    - Bug-096196 - Flow related correction in case of Not available products under any of the
+    - Bug-096194 - Validation prompt for "Not available Products" on the Cart Page for different Order Delivery Types
+    - Bug-096259 - unnecessary validation appears for digital product in instant delivery.
+    - Bug-096178 - Continent/States linking while configuring the Shipping Profiles.
+    - Bug-096371 - unnecessary validation appears for service product in instant delivery.
+    - Bug-096372 - Invalid UX and Unnecessary validation appears for digital and service product in pickup cart type.
+    - Bug-096387 - it still shows the slot as selected on the detail page in case of product removal.
+    - Bug-096342 - An auto system check for the DOB field at Seller>Shipping>Shipping Company User>Creation of a new delivery Partner
+    - Bug-096393 - Actions Column title and icons on order listing page or RFQ listing page do not appear. 
+    - Bug-096457 - Email missing in case of Status change (specially for Delivery Agents) 
+    - Bug-096262 - Copy icon should be there on inventory setup page.
+    - Bug-096187 - No indication about instant or standard shipping ,pickup order on the order listing page
+    - Bug-096395 - NO proper spacing between Action icons and font issue. 
+    - Bug-096514 - Download icon and cross icons overlapping each other.
+    - Bug-096501 - Wallet does not appear as payment gateway.
+    - Bug-096521 - Info. content is not visible under "Ready for Pickup" status
+    - Bug-095945 - Issue on the slot selection checkout page.
+    - Bug-096530 - Bulk selection option appears in case of no result found.
+    - Bug-096547 - Default currency sign is missing while crediting or debiting transactions.
+    - Bug-096543 - Custom field section does not appear in case of Marketplace request.
+    - Bug-096765 - Php error appears for banner collection on homepage.
+    - Bug-095669 - UI disruption on the phone number fields.
+    - Bug-097556 - Seller is able to link classified product as a volume discount.
+    - Bug-097619 - The AI Image generation option should not be available for the category media.
+    - Bug-097628 - All user are appearing with delivery tag.
+    - Bug-097565 - Advance media is not working properly in case of language specific.
+    - Bug-097700 - Custom fields and specification data got merged into each other.
+    - Bug-097785 - it shows invalid dashboard on track button.
+    - Bug-097883 - Ux issue on edit address screen.
+    - Bug-095393 - it shows a multiple php errors for shipping address.
+    - Bug-097924 - No proper space between action button on the setup form.
+    - Bug-93526 - it shows disrupted Ui for Congratulation page while adding amount into wallet.
+    - Bug-097925 - Specification title appears even if there is no data.
+    - Bug-097920 - Product price does not reflect on the detail page.
+    - Bug-097825 - Slots are not appearing properly o the congratulations page.
+    - Bug-097849 - Buyer >> Product Features and extra comments data Not Appearing on Classified Product Detail Page.
+    - Bug-097956 - Write a review section should not appear on the detail page.
+    - Bug-097821 - Ui of selected slots not appearing properly.
+    - Bug-097818 - No proper space between
+    - Bug-097970 - No proper spacing between icons.
+    - Bug-097946 - Seller >> PHP warning message appears on the Order Detail page when canceling an order.
+    - Bug-097575 - It shows an error when user tries to add a product into the cart.
+    - Bug-097979 - Booked slots count does not appear on the congratulations page.
+    - Bug-097990 - + icon appear as open in case of "extra comment for buyer".
+    - Bug-097966 - Ship ratings are not appearing on the classified product detail page.
+    - Bug-097997 - Woocommerce Data sync: The tax category assigned by the admin to a product is removed when the product is updated from the WooCommerce dashboard
+    - Bug-097817 - Ux of product setup page is not proper in option varinat section
+    - Bug-098023 - it shows php error on some products.
+    - Bug-098022 - Classified product should not be linked as buy together product.
+    - Bug-097508 - Unnecessary space cause bad ux
+    - Bug-098013 - It shows PHP error in shipping popup
+    - Bug-098012 - Woocommerce Data Sync: The inventory stock is not updating on the woocommerce dashboard.
+    - Bug-098009 - Need to add space between ribbon and tag.
+    - Bug-098005 - Video title is not appearing on the detail page. 
+    - Bug-098007 - Expand / collapse icon is missing for Description, specification, product fetures.
+    - Bug-098027 - UI issues on custom fields listing.
+    - Bug-098011 - Shopify Data Sync: The inventory stock is not updating on the Shopify dashboard.
+    - Bug-097575 - It shows an error when user tries to add a product into the cart.
+    - Bug-097920 - Product price does not reflect on the detail page.
+    - Bug-098040 - Shopify Data Sync: An invalid tag appears, and the UI also gets distorted on the product setup page for shopify imported products.
+    - Bug-098002 - Shopify Data sync: A Warning appears at the top of the product setup form for a newly imported product from Shopify.
+    - Bug-097565 - Advance media is not working properly in case of language specific
+    - Bug-097923 - placeholder images not appearing for classified product.
+    - Bug-097971 - issue related to custom field. 
+    - Bug-097831 - Seller >> Warranty Days Dropdown option Not Visible Properly in Dark Mode on the produt setup page.
+    - Bug-097682 - A warning is displayed when the admin attempts to import product custom field data with the Field ID column left blank.
+    - Bug-098052 - Ux issue in inquiry submission flow.
+    - Bug-098001 - Woocommerce Data sync: Media added to a multi-variant product in WooCommerce is not visible on the Seller Dashboard on yokart.
+    - Bug-097996 - Woocommerce Data sync: The same variant is being linked to a product multiple times for newly imported products from WooCommerce.
+    - Bug-097992 - order type options are not appearing on the admin end
+    - Bug-097503 - Date available field is not working properly.
+    - Bug-098106 - Product listing is not correct when the admin clear the search filter.
+    - Bug-097583 - unnecessary elements in issing info popup.
+    - Bug-097506 - Admin is able to setup classified as a master product
+    - Bug-095914 - No info, msg is there while enabling and disabling the "Ship by shop only"
+    - Bug-098101 - On the frontend, inventories are displayed beyond the allowed package limit.
+    - Bug-Bug-098147 - A blank page appears with a validation message when a seller tries to renew a plan that has been downgraded by the admin. 
+    - Bug-097728 - Slots got removed from the cart page when a guest user logs in
+    - Bug-098279 - An "Invalid Order" error appears when a guest user attempts to place an order for a service.
+    - Bug-098314 - The “Allow seller to generate label” setting is not working
+    - Bug-098565 - No validation appears in case of direct "Deliered".

@@ -52,7 +52,7 @@ foreach ($arrListing as $sn => $row) {
             case 'banner_img':
                 $uploadedTime = AttachedFile::setTimeParam($row['banner_updated_on']);
                 $imagebannerDimensions = ImageDimension::getData(ImageDimension::TYPE_BANNER, ImageDimension::VIEW_THUMB);
-                $img = '<img data-aspect-ratio = "'.$imagebannerDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'].'" src="' . UrlHelper::generateFullUrl('Banner', 'BannerImage', array($row['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime . '" />';
+                $img = '<div class="placeholder-image " data-aspect-ratio = "' . $imagebannerDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'] . '"><img data-aspect-ratio = "' . $imagebannerDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'] . '" src="' . UrlHelper::generateFullUrl('Banner', 'BannerImage', array($row['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime . '" /><div>';
                 $td->appendElement('plaintext', $tdAttr, $img, true);
                 break;
             case 'action':
@@ -75,7 +75,7 @@ foreach ($arrListing as $sn => $row) {
         }
     }
 }
-include (CONF_THEME_PATH . '_partial/listing/no-record-found.php');
+include(CONF_THEME_PATH . '_partial/listing/no-record-found.php');
 
 $languages = $languages ?? [];
 unset($languages[CommonHelper::getDefaultFormLangId()]);

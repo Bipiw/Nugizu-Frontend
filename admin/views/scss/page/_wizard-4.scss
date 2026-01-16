@@ -1,12 +1,15 @@
-$wizard:'wizard';
+$wizard: 'wizard';
+
 .#{$wizard}-v4 {
     flex-direction: column;
+
     & &__nav {
         .#{$wizard}-v4__nav-items {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
             flex-wrap: wrap;
+
             .#{$wizard}-v4__nav-item {
                 display: flex;
                 align-items: center;
@@ -18,6 +21,7 @@ $wizard:'wizard';
                 border-top-left-radius: 0.5rem;
                 border-top-right-radius: 0.5rem;
                 cursor: pointer;
+
                 .#{$wizard}-v4__nav-body {
                     flex: 1;
                     display: flex;
@@ -25,6 +29,7 @@ $wizard:'wizard';
                     flex-wrap: wrap;
                     color: #959cb6;
                     padding: 2rem 2.5rem;
+
                     .#{$wizard}-v4__nav-number {
                         font-size: 1.3rem;
                         font-weight: 600;
@@ -39,9 +44,11 @@ $wizard:'wizard';
                         margin-#{$end-direction}: 1rem;
                         border-radius: 0.5rem;
                     }
+
                     .#{$wizard}-v4__nav-label {
                         display: flex;
                         flex-direction: column;
+
                         .#{$wizard}-v4__nav-label-title {
                             font-size: 1.1rem;
                             font-weight: 600;
@@ -49,13 +56,16 @@ $wizard:'wizard';
                     }
                 }
             }
+
             .#{$wizard}-v4__nav-item[data-ktwizard-state="current"] {
-                background-color: $bg-white;
+                @include bg-white;
+
                 .#{$wizard}-v4__nav-body {
                     .#{$wizard}-v4__nav-number {
                         color: #ffffff;
                         background-color: $brand-color;
                     }
+
                     .#{$wizard}-v4__nav-label {
                         .#{$wizard}-v4__nav-label-title {
                             color: $brand-color;
@@ -65,32 +75,40 @@ $wizard:'wizard';
             }
         }
     }
+
     & &__wrapper {
         display: flex;
         justify-content: center;
+
         .form {
             width: 60%;
             padding: 4rem 0 5rem;
+
             .#{$wizard}-v4__content {
                 padding-bottom: 2rem;
                 margin-bottom: 2rem;
                 border-bottom: $border;
+
                 .#{$wizard}-v4__form {
                     margin-top: 3rem;
                 }
+
                 .#{$wizard}-v4__review {
                     .#{$wizard}-v4__review-item {
                         padding-bottom: 1rem;
                         margin-bottom: 1rem;
                         border-bottom: $border;
+
                         .#{$wizard}-v4__review-title {
                             font-weight: 600;
                             font-size: 1.1rem;
                             margin-bottom: 0.7rem;
                         }
+
                         .#{$wizard}-v4__review-content {
                             line-height: 1.8rem;
                         }
+
                         &:last-child {
                             border-bottom: none;
                             margin-bottom: 0;
@@ -99,37 +117,47 @@ $wizard:'wizard';
                     }
                 }
             }
+
             .form__actions {
                 display: flex;
                 flex-direction: row;
                 justify-content: space-between;
+
                 [data-ktwizard-type="action-prev"] {
                     margin-#{$end-direction}: auto;
                 }
+
                 [data-ktwizard-type="action-next"] {
                     margin: auto 0 auto auto;
                 }
             }
         }
     }
+
     [data-ktwizard-type="step-info"] {
         display: none;
     }
+
     [data-ktwizard-type="step-info"][data-ktwizard-state="current"] {
         display: block;
     }
+
     [data-ktwizard-type="step-content"] {
         display: none;
     }
+
     [data-ktwizard-type="step-content"][data-ktwizard-state="current"] {
         display: block;
     }
+
     [data-ktwizard-type="action-prev"] {
         display: none;
     }
+
     [data-ktwizard-type="action-next"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: none;
     }
@@ -139,9 +167,11 @@ $wizard:'wizard';
     [data-ktwizard-type="action-prev"] {
         display: none;
     }
+
     [data-ktwizard-type="action-next"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: none;
     }
@@ -151,9 +181,11 @@ $wizard:'wizard';
     [data-ktwizard-type="action-prev"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-next"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: none;
     }
@@ -163,9 +195,11 @@ $wizard:'wizard';
     [data-ktwizard-type="action-prev"] {
         display: inline-block;
     }
+
     [data-ktwizard-type="action-next"] {
         display: none;
     }
+
     [data-ktwizard-type="action-submit"] {
         display: inline-block;
     }
@@ -193,10 +227,12 @@ $wizard:'wizard';
             .#{$wizard}-v4__nav-items {
                 flex-direction: column;
                 align-items: flex-start;
+
                 .#{$wizard}-v4__nav-item {
                     flex: 0 0 100%;
                     position: relative;
                     width: 100%;
+
                     .#{$wizard}-v4__nav-body {
                         justify-content: flex-start;
                         flex: 0 0 100%;
@@ -205,8 +241,10 @@ $wizard:'wizard';
                 }
             }
         }
+
         .#{$wizard}-v4__wrapper {
             padding: 2rem;
+
             .form {
                 width: 100%;
                 padding: 2rem 1rem 4rem;
@@ -222,12 +260,15 @@ $wizard:'wizard';
                 .form__actions {
                     flex-wrap: wrap;
                     justify-content: center;
+
                     .btn {
                         margin: 0 0.5rem 1rem;
                     }
+
                     [data-ktwizard-type="action-prev"] {
                         margin-#{$end-direction}: 0.5rem;
                     }
+
                     [data-ktwizard-type="action-next"] {
                         margin: 0 0 1rem;
                     }

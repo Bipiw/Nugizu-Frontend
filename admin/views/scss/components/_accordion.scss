@@ -1,0 +1,41 @@
+.accordion {
+    &-item {
+        @include bg-white;
+        border: $border;
+    }
+
+    &-button {
+        @include bg-white;
+        padding: 20px 1.5625rem;
+        font-size: 0.9rem;
+        font-weight: $font-weight-regular;
+
+        &:not(.collapsed) {
+            // border-bottom: $border;
+            box-shadow: none;
+            background-color: transparent;
+            color: currentColor;
+            font-weight: $font-weight-bold;
+
+            &::after {}
+        }
+
+        &:focus {
+            border: none;
+            outline: none;
+
+            box-shadow: none;
+        }
+
+        &::after {
+            [data-theme="dark"] & {
+                filter: invert(1) grayscale(100%) brightness(200%);
+            }
+        }
+    }
+
+    &-body {
+        background-color: $bg-gray;
+        // padding: 1rem 0;
+    }
+}

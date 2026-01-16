@@ -2,11 +2,7 @@
 
 class SearchItem extends MyAppModel
 {
-    protected $db = '';
-    public function __construct()
-    {
-        $this->db = FatApp::getDb();
-    }
+    public function __construct() {}
 
     public function addSearchResult($data = array())
     {
@@ -17,7 +13,7 @@ class SearchItem extends MyAppModel
             'searchitem_date' => date('Y-m-d'),
         );
         $onDuplicateKeyUpdate = array_merge($assign_fields, array('searchitem_count' => 'mysql_func_searchitem_count+1'));
-        $this->db->insertFromArray('tbl_search_items', $assign_fields, true, array(), $onDuplicateKeyUpdate);
+        FatApp::getDb()->insertFromArray('tbl_search_items', $assign_fields, true, array(), $onDuplicateKeyUpdate);
     }
 
     public static function getTopSearchedKeywords()
@@ -78,7 +74,8 @@ class SearchItem extends MyAppModel
                         $arr_url_params['collection_id'] = $valueString;
                         break;
                     case 'keyword':
-                        $arr_url_params[$keyString] = str_replace('++', '&', $valueString);
+                        $keyword = str_replace('++', '&', $valueString);
+                        $arr_url_params[$keyString] = $keyword;
                         break;
                     case 'page':
                     case 'category':
@@ -109,9 +106,26 @@ class SearchItem extends MyAppModel
                             array_push($arr_url_params[$keyString], $id);
                         }
                         break;
+                    case 'num':
+                        $attrVal = explode('-', $val);
+                        $arrKey = 'prodnumattr_' . $attrVal[0] . '_' . $attrVal[1];
+                        if (!empty($arr_url_params['attributes'][$attrVal[2]])) {
+                            $availableArr = unserialize($arr_url_params['attributes'][$attrVal[2]]);
+                            $newValue = array($attrVal[3]);
+                            if (array_key_exists($arrKey, $availableArr)) {
+                                $newValue = array_merge($availableArr[$arrKey], $newValue);
+                            }
+                            $availableArr[$arrKey] = $newValue;
+                        } else {
+                            $availableArr = array($arrKey => array($attrVal[3]));
+                        }
+                        $arr_url_params['attributes'][$attrVal[2]] = serialize($availableArr);
+                        break;
                     case 'prodcat':
                     case 'optionvalue':
                     case 'condition':
+                    case 'type':
+                    case 'stype':
                         $dashPosition = strpos($valueString, '-');
                         $id = substr($valueString, 0, $dashPosition);
                         $valueString = substr($valueString, $dashPosition + 1);

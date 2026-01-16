@@ -1,8 +1,6 @@
 <?php
-
 class MyAppModel extends FatModel
 {
-
     /**
      *
      * @var TableRecord
@@ -235,14 +233,14 @@ class MyAppModel extends FatModel
         return $row;
     }
 
-    public static function getAttributesByLangId($langId, $recordId, $attr = null, int $primaryTableJoinType = NULL, $active = NULL, $deleted =  NULL)
+    public static function getAttributesByLangId($langId, $recordId, $attr = null, ?int $primaryTableJoinType = NULL, $active = NULL, $deleted =  NULL)
     {
         $recordId = FatUtility::convertToType($recordId, FatUtility::VAR_INT);
         $langId = FatUtility::convertToType($langId, FatUtility::VAR_INT);
         $prefix = substr(static::DB_TBL_PREFIX, 0, -1);
 
         $db = FatApp::getDb();
-
+        
         if (NULL !== $primaryTableJoinType) {
             $srch = new SearchBase(static::DB_TBL, 'm');
             $primaryTableJoinType = ($primaryTableJoinType == applicationConstants::JOIN_INNER) ? applicationConstants::JOIN_INNER : applicationConstants::JOIN_LEFT;

@@ -6,11 +6,14 @@ $quantity-size: 26px;
   align-items: center;
   padding: 0;
   font-size: 0.7rem;
+
+
   .decrease,
   .increase {
-    background-color: $bg-white;
+
+    @include bg-white;
     color: $txt-gray;
-    border: $border-black;
+    border: $border-dark;
     border-radius: 50%;
     padding: 0;
     margin: 0;
@@ -26,31 +29,37 @@ $quantity-size: 26px;
     &:hover,
     &:focus,
     &:active {
-      background-color: $secondary-color;
-      color: $secondary-color-inverse;
+      @include bg-form;
       border-color: currentColor;
     }
+
     &:focus {
-      color: #fff;
-      outline: none !important;
+      color: var(--txt-white);
+      ;
+      // outline: none !important;
       box-shadow: $btn-focus-shadow;
     }
+
     &:active {
       box-shadow: $btn-active-shadow;
     }
+
     &.disabled {
       color: $txt-gray;
       pointer-events: none;
       background-color: transparent;
       opacity: 0.5;
     }
+
     .svg {
       width: 10px;
       height: 10px;
     }
   }
+
   .qty-input {
     background-color: transparent;
+    color: currentColor;
     border: none;
     text-align: center;
     padding: 0 8px;
@@ -59,19 +68,23 @@ $quantity-size: 26px;
     max-width: 50px;
     font-size: 0.85rem;
   }
+
   &-sm {
     max-width: 100px;
     height: $quantity-height - 10px;
+
     .svg {
       width: 10px;
       height: 10px;
     }
   }
+
   &-2 {
     max-width: 90px;
     //height: 24px;
     padding: 0;
     border: none;
+
     span {
       width: 24px;
       height: 24px;

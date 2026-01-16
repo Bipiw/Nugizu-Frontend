@@ -2,13 +2,9 @@
 
 class AppReleaseVersionSearch extends SearchBase
 {
-
-    private $db;
-
     public function __construct()
     {
         parent::__construct(AppReleaseVersion::DB_TBL, 'arv');
-        $this->db = FatApp::getDb();
     }
 
     public function joinWithAdminUsers()
@@ -61,15 +57,15 @@ class AppReleaseVersionSearch extends SearchBase
         $this->addOrder('arv_app_name', 'ASC');
         $this->addOrder('arv_app_type', 'ASC');
         $this->doNotCalculateRecords();
-        return $this->db->fetchAll($this->getResultSet());
+        return FatApp::getDb()->fetchAll($this->getResultSet());
     }
 
     public function searchVersions(array $data): array
     {
         $this->applyConditions($data);
         $this->doNotCalculateRecords();
-        $this->setPageSize(1);  
-        $record = $this->db->fetch($this->getResultSet());
+        $this->setPageSize(1);
+        $record = FatApp::getDb()->fetch($this->getResultSet());
         return (!empty($record)) ? $record : [];
     }
 
@@ -90,5 +86,4 @@ class AppReleaseVersionSearch extends SearchBase
         $record = FatApp::getDb()->fetch($srch->getResultSet());
         return (!empty($record)) ? $record : [];
     }
-
 }

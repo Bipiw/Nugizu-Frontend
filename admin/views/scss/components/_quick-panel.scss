@@ -1,5 +1,5 @@
 .quick-panel {
-    background-color: $bg-white;
+    @include bg-white;
     box-shadow: 0px 0px 28px 0px rgba(82, 63, 105, 0.13);
     padding: 0;
     z-index: 1001;
@@ -12,12 +12,13 @@
     -webkit-backface-visibility: hidden;
     width: 425px !important;
     transition: left 0.3s ease, right 0.3s ease;
-    right: -445px;
+    #{$end-direction}: -445px;
     height: 100%;
+
     .quick-panel__close {
         position: absolute;
         z-index: 1;
-        right: 1.5rem;
+        #{$end-direction}: 1.5rem;
         top: 1rem;
         display: flex;
         justify-content: center;
@@ -28,31 +29,37 @@
         transition: all 0.3s;
         border: none;
         border-radius: 4px;
+
         i {
             transition: all 0.3s;
             font-size: 0.8rem;
             color: $txt-gray;
         }
+
         &:hover {
             transition: all 0.3s;
             // background-color: $brand-color;
-        // color:  lighten($brand-color, 55%); 
-        @include bg-brand();
+            // color:  lighten($brand-color, 55%); 
+            @include bg-brand();
+
             & i {
                 transition: all 0.3s;
                 color: #ffffff;
             }
         }
     }
+
     .quick-panel__nav {
         display: flex;
         position: relative;
         padding: 1.5rem 0 0 0;
         align-items: center;
+
         .nav {
             width: 100%;
             padding: 0 1.5rem;
             margin: 0;
+
             .nav-item {
                 .nav-link {
                     font-size: 1rem;
@@ -61,11 +68,14 @@
             }
         }
     }
+
     .quick-panel__content {
         padding: 1.5rem 0;
         height: 100%;
+
         .tab-content {
             height: inherit;
+
             >.tab-pane {
                 height: calc(inherit - 100px);
             }
@@ -78,10 +88,11 @@
         transition: left 0.3s ease, right 0.3s ease;
         #{$end-direction}: 0;
     }
+
     &.quick-panel--right {
         .quick-panel-close {
-            left: auto;
-            right: 399px;
+            #{$start-direction}: auto;
+            #{$end-direction}: 399px;
         }
     }
 }
@@ -101,11 +112,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    left: -25px;
+    #{$start-direction}: -25px;
+
     >i {
         line-height: 0;
         font-size: 1.4rem;
     }
+
     &:hover {
         text-decoration: none;
     }
@@ -120,20 +133,24 @@
 @media (max-width: 1024px) {
     .quick-panel {
         .quick-panel__close {
-            right: 0.5rem;
+            #{$end-direction}: 0.5rem;
             top: 0.5rem;
             width: 24px;
             height: 24px;
+
             i {
                 font-size: 0.8rem;
             }
         }
+
         .quick-panel__nav {
             padding: 1rem 0;
+
             .nav {
                 .nav-item {
                     margin-#{$end-direction}: 1rem;
                 }
+
                 .nav-link {
                     padding-top: 0.5rem;
                     padding-bottom: 0.5rem;
@@ -142,14 +159,17 @@
                     text-transform: uppercase;
                 }
             }
+
             .quick-panel__close {
                 i {
                     font-size: 1.1rem;
                 }
             }
         }
+
         .quick-panel__content {
             padding: 1rem 0.5rem 1rem 1rem;
+
             .tab-pane {
                 padding-#{$end-direction}: 0.5rem;
             }

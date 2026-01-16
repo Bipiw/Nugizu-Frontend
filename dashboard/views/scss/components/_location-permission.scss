@@ -11,21 +11,25 @@
     background-size: contain;
     padding-top: 30px;
     padding-bottom: 100px;
+
     &_head {
         max-width: 450px;
         margin: 0 auto;
         padding: 0 3rem;
+
         h5 {
             font-weight: 500;
             margin-bottom: 1rem;
             line-height: 1.5;
         }
+
         p {
             font-size: 0.89rem;
             margin-bottom: 2rem;
             color: $txt-gray;
         }
     }
+
     &_body {
         .default {
             border: $border;
@@ -39,6 +43,7 @@
             position: relative;
             min-width: 300px;
             font-weight: 300;
+
             &:after {
                 position: absolute;
                 #{$end-direction}: 1.2rem;
@@ -51,39 +56,48 @@
                 border-top: 2px solid $brand-color;
                 border-right: 2px solid $brand-color;
                 transform: rotate(45deg);
+
                 [dir="rtl"] & {
                     #{$start-direction}: 1.2rem;
                     transform: rotate(-135deg);
                 }
             }
+
             .icn {
                 max-width: 30px;
                 margin-#{$end-direction}: 1rem;
             }
+
             .location-name {
                 font-size: 0.85rem;
+
                 strong {
                     font-weight: 600;
                     color: $txt-body;
                 }
             }
+
             &:hover {
                 border-color: $brand-color;
             }
         }
+
         .or {
             max-width: none;
             margin: 1.5rem auto;
             font-weight: 400;
+
             &:after,
             &:before {
                 width: 45%;
                 background: $border-color;
             }
         }
+
         .location-search {
             max-width: 300px;
             margin: 0 auto;
+
             input {
                 font-size: 0.8rem;
                 background-image: url(images/retina/magni-gray.svg);
@@ -92,6 +106,7 @@
                 background-size: 20px;
                 padding: 1.5rem;
                 padding-#{$start-direction}: 45px;
+
                 [dir="rtl"] & {
                     padding-#{$end-direction}: 45px;
                     background-position: calc(100% - 10px) center;

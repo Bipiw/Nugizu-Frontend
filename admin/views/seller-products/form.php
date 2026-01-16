@@ -2,7 +2,9 @@
 
 HtmlHelper::formatFormFields($frm);
 $fld = $frm->getField('use_shop_policy');
-$fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
+if ($fld) {
+    $fld->setFieldTagAttribute('class', "fieldsVisibilityJs");
+}
 
 
 if ($productOptions) {
@@ -11,13 +13,13 @@ if ($productOptions) {
         end($productOptions);
         $colVal = 6;
     }
-    
+
     foreach ($productOptions as $key => $option) {
         $option_name = ($option['option_name'] != '') ? $option['option_name'] : $option['option_identifier'];
         $fld = $frm->getField('selprodoption_optionvalue_id[' . $option['option_id'] . ']');
         $fld->developerTags['colWidthValues'] = [null, 6, null, null];
     }
-    
+
     $fld = $frm->getField('selprod_user_shop_name');
     $fld->developerTags['colWidthValues'] = [null, $colVal, null, null];
 }
@@ -32,14 +34,19 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('selprod_cost');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if ($fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 
 $fld = $frm->getField('selprod_price');
+if (null != $fld) {
+    $selPriceTitle = (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) ? Labels::getLabel('LBL_THIS_PRICE_IS_INCLUDING_THE_TAX_RATES.', $siteLangId) : Labels::getLabel('LBL_THIS_PRICE_IS_EXCLUDING_THE_TAX_RATES.', $siteLangId);
+    $selPriceTitle .= ' ' . Labels::getLabel('LBL_MIN_SELLING_PRICE', $siteLangId) . ' ' . CommonHelper::displayMoneyFormat($productMinSellingPrice, true, true);
 
-$selPriceTitle = (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) ? Labels::getLabel('LBL_THIS_PRICE_IS_INCLUDING_THE_TAX_RATES.', $siteLangId) : Labels::getLabel('LBL_THIS_PRICE_IS_EXCLUDING_THE_TAX_RATES.', $siteLangId);
-$selPriceTitle .= ' ' . Labels::getLabel('LBL_MIN_SELLING_PRICE', $siteLangId) . ' ' . CommonHelper::displayMoneyFormat($productMinSellingPrice, true, true);
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
-HtmlHelper::addFieldLabelInfo($frm, 'selprod_price', $selPriceTitle);
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+    HtmlHelper::addFieldLabelInfo($frm, 'selprod_price', $selPriceTitle);
+}
+
 
 $fld = $frm->getField('selprod_stock');
 if (null != $fld) {
@@ -53,11 +60,13 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('selprod_available_from');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 
 $fld = $frm->getField('selprod_active');
-HtmlHelper::configureSwitchForCheckbox($fld);
 if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
     $fld->developerTags['noCaptionTag'] = true;
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 }
@@ -92,6 +101,10 @@ if (null != $fld) {
 }
 
 $fld = $frm->getField('selprod_condition');
+if (null != $fld) {
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
+$fld = $frm->getField('selprod_instant_delivery');
 if (null != $fld) {
     $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 }
@@ -140,10 +153,32 @@ if (null != $fld) {
     $fld->addFieldtagAttribute('id', 'selprod_track_inventory');
 }
 
+$fld = $frm->getField('selprod_has_location');
+if (null != $fld) {
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['noCaptionTag'] = true;
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+    $fld->htmlAfterField = '<div class="distance-map" id="serviceMapDivJS">
+                        <div class="distance-map-body">
+                        <div class="delivery-map" id="map" style="height: 400px; width: 400px;"></div>
+                            <div class="form-on-map">
+                                <div class="form-on-map-group">
+                                    <div class="form-on-map-field">
+                                        <input class="form-on-map-input pac-target-input" id="pac-input" type="text" placeholder="' . Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId) . '">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>';
+}
+
 $fld = $frm->getField('selprod_url_keyword');
 if (null != $fld) {
     $fld->setFieldTagAttribute('id', "urlrewrite_custom");
-    $fld->htmlAfterField = '<span class="form-text text-muted">' . HtmlHelper::seoFriendlyUrl(UrlHelper::generateFullUrl('Products', 'View', array($recordId), CONF_WEBROOT_FRONT_URL)) . '</span>';
+    $fld->htmlAfterField = '<div class="form-text text-muted d-flex justify-content-between"><span id="linkText">' . HtmlHelper::seoFriendlyUrl(UrlHelper::generateFullUrl('Products', 'View', array($recordId), CONF_WEBROOT_FRONT_URL)) . '</span> <a href="javascript:void(0)" id="copyBtn"><svg class="svg" width="20" height="20">
+    <use xlink:href="images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#copy-to-all">
+    </use>
+</svg></a></div>';
     $fld->setFieldTagAttribute('onkeyup', "getUniqueSlugUrl(this,this.value,$recordId)");
 }
 
@@ -158,5 +193,79 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         <?php } ?>
         $("#selprod_track_inventory").trigger('change');
         var includeEditor = false;
+        <?php if ($product_type == Product::PRODUCT_TYPE_SERVICE && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+            var lng = $('#selprod_lng').val() ?? 0;
+            var lat = $('#selprod_lat').val() ?? 0;
+            initMap(lat, lng);
+        <?php } ?>
+        $("input[name='selprod_has_location']").change(function() {
+            if ($(this).is(":checked")) {
+                $('#serviceMapDivJS').removeClass('hidden');
+            } else {
+                $('#serviceMapDivJS').addClass('hidden');
+            }
+        });
+        $("input[name='selprod_has_location']").trigger("change");
     });
+    $(document).on("click", "#copyBtn", function(e) {
+        var textToCopy = $("#linkText a").attr("href") || $("#linkText").text();
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy);
+            fcom.displaySuccessMessage("<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>");
+        } else {
+            var temp = $("<input>");
+            $("body").append(temp);
+            temp.val(textToCopy).select();
+            document.execCommand("copy");
+            fcom.displaySuccessMessage("<?php echo Labels::getLabel('LBL_COPIED_TO_CLIPBOARD', $siteLangId); ?>");
+            temp.remove();
+        }
+    });
+
+    function initMap(lat, lng) {
+        lat = parseFloat(lat);
+        lng = parseFloat(lng);
+        var map = new google.maps.Map(document.getElementById("map"), {
+            center: {
+                lat: lat,
+                lng: lng
+            },
+            zoom: 12,
+            fullscreenControl: false
+        });
+
+        var marker = new google.maps.Marker({
+            position: {
+                lat: lat,
+                lng: lng
+            },
+            map: map,
+            draggable: true
+        });
+
+        google.maps.event.addListener(marker, "dragend", function(e) {
+            $('#selprod_lng').val(e.latLng.lng());
+            $('#selprod_lat').val(e.latLng.lat());
+        });
+
+        var input = document.getElementById("pac-input");
+        var searchBox = new google.maps.places.SearchBox(input);
+
+        map.addListener("bounds_changed", function() {
+            searchBox.setBounds(map.getBounds());
+        });
+        searchBox.addListener("places_changed", function() {
+            const places = searchBox.getPlaces();
+            if (!places || places.length === 0) return;
+
+            const place = places[0];
+
+            marker.setPosition(place.geometry.location);
+
+            map.panTo(place.geometry.location);
+            $('#selprod_lng').val(place.geometry.location.lng());
+            $('#selprod_lat').val(place.geometry.location.lat());
+        });
+    }
 </script>

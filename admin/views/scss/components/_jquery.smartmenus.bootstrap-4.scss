@@ -13,19 +13,22 @@
             font-size: 1.25rem;
             line-height: 1.2em;
             text-align: center;
+
             &:before {
                 content: "+";
             }
         }
+
         .show {
-            > a {
-                > .sub-arrow {
+            >a {
+                >.sub-arrow {
                     &:before {
                         content: "-";
                     }
                 }
             }
         }
+
         .navbar-dark & {
             .nav-link {
                 .sub-arrow {
@@ -98,7 +101,7 @@
 .navbar-nav .scroll-down-arrow {
     position: absolute;
     top: -2px;
-    left: 50%;
+    #{$start-direction}: 50%;
     margin-#{$start-direction}: -8px;
     width: 0;
     height: 0;
@@ -125,6 +128,6 @@
     white-space: normal;
 }
 
-.navbar-nav:not(.sm-collapsible) .sm-nowrap > li > .dropdown-item {
+.navbar-nav:not(.sm-collapsible) .sm-nowrap>li>.dropdown-item {
     white-space: nowrap;
 }

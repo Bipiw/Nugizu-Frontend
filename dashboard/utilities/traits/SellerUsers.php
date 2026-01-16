@@ -48,6 +48,7 @@ trait SellerUsers
             $cnd->attachCondition('credential_username', 'LIKE', '%' . $keyword . '%');
             $cnd->attachCondition('credential_email', 'LIKE', '%' . $keyword . '%');
         }
+        $srch->addCondition('u.user_is_shipping_company', '=', applicationConstants::NO);
         $this->setRecordCount(clone $srch, $pageSize, $page, $post);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields(array('user_id', 'user_name', 'credential_username', 'credential_email', 'credential_active'));
@@ -67,12 +68,12 @@ trait SellerUsers
         $fld->setUnique('tbl_user_credentials', 'credential_username', 'credential_user_id', 'user_id', 'user_id');
         $fld->requirements()->setRequired();
         $fld->requirements()->setUsername();
-        $fld = $frm->addEmailField(Labels::getLabel('FRM_USER_EMAIL', $this->siteLangId), 'user_email', '');
-        $fld->setUnique('tbl_user_credentials', 'credential_email', 'credential_user_id', 'user_id', 'user_id');
         $frm->addHiddenField('', 'user_phone_dcode');
         $phoneFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone');
         $phoneFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $phoneFld->requirements()->setCustomErrorMessage(Labels::getLabel('ERR_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
+        $fld = $frm->addEmailField(Labels::getLabel('FRM_USER_EMAIL', $this->siteLangId), 'user_email', '');
+        $fld->setUnique('tbl_user_credentials', 'credential_email', 'credential_user_id', 'user_id', 'user_id');
         if ($userId == 0) {
             $fld = $frm->addPasswordField(Labels::getLabel('FRM_PASSWORD', $this->siteLangId), 'user_password');
             $fld->requirements()->setRequired();

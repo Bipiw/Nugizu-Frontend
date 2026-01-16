@@ -1,8 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.');
 $uwlist_id = $uwlist_id ?? 0;
+$wishlist = $wishlist ?? false;
 if (isset($products) && 0 < count($products)) {
     $function = (true == $isWishList) ? 'removeSelectedFromWishlist(' . $uwlist_id . ', event)' : 'removeSelectedFromFavtlist(event)';
-    ?>
+?>
     <ul class="wishlist-toolbars">
         <li title="<?php echo Labels::getLabel('LBL_SELECT_ALL_ITEMS', $siteLangId); ?>" data-bs-toggle="tooltip"
             data-bs-placement="top">
@@ -11,6 +12,17 @@ if (isset($products) && 0 < count($products)) {
                 <span> <?php echo Labels::getLabel('LBL_SELECT_ALL', $siteLangId); ?></span>
             </label>
         </li>
+        <?php if (true == $wishlist) { ?>
+            <li title='<?php echo Labels::getLabel('LBL_ADD_NEW_WISHLIST', $siteLangId); ?>' data-bs-toggle="tooltip"
+                data-placement="top">
+                <button class="btn btn-outline-gray btn-icon " onclick="newForm()">
+                    <svg class="svg btn-icon-start" width="18" height="18">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                        </use>
+                    </svg>
+                    <span class="btn-txt"><?php echo Labels::getLabel('LBL_ADD', $siteLangId); ?></span></button>
+            </li>
+        <?php } ?>
 
         <?php if (true == $isWishList) { ?>
             <li title="<?php echo Labels::getLabel('LBL_MOVE_TO_OTHER_WISHLIST', $siteLangId); ?>" data-bs-toggle="tooltip"
@@ -48,16 +60,17 @@ if (isset($products) && 0 < count($products)) {
                 </svg>
                 <span class="btn-txt"><?php echo Labels::getLabel('LBL_REMOVE', $siteLangId); ?></span></button>
         </li>
-
-        <?php if (true == $isWishList) { ?>
-            <li title="<?php echo Labels::getLabel('LBL_Back', $siteLangId); ?>" data-bs-toggle="tooltip" data-placement="top">
-                <button class="btn btn-outline-gray btn-icon" onclick="searchWishList()">
-                    <svg class="svg btn-icon-start" width="18" height="18">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
-                        </use>
-                    </svg>
-                    <span class="txt"><?php echo Labels::getLabel('LBL_Back', $siteLangId); ?></span></button>
-            </li>
-        <?php } ?>
+    </ul>
+<?php } elseif (true == $wishlist) { ?>
+    <ul class="wishlist-toolbars">
+        <li title='<?php echo Labels::getLabel('LBL_ADD_NEW_WISHLIST', $siteLangId); ?>' data-bs-toggle="tooltip"
+            data-placement="top">
+            <button class="btn btn-outline-gray btn-icon" onclick="newForm()">
+                <svg class="svg btn-icon-start" width="18" height="18">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
+                    </use>
+                </svg>
+                <span class="btn-txt"><?php echo Labels::getLabel('LBL_ADD', $siteLangId); ?></span></button>
+        </li>
     </ul>
 <?php } ?>

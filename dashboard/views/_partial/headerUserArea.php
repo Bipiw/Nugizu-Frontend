@@ -29,16 +29,17 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
 <div class="my-account dropstart">
     <button class="my-account-btn dropdown-toggle no-after" data-bs-toggle="dropdown" data-bs-auto-close="outside"
         type="button" id="my-account-target" aria-expanded="false">
-        <img class="my-account-avatar" src="<?php echo $profilePicUrl; ?>" alt="<?php echo $userName; ?>">
+        <img class="my-account-avatar" src="<?php echo $profilePicUrl; ?>"
+            alt="<?php echo $userName; ?>">
     </button>
-    <div class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim my-account-target"
+    <div class="dropdown-menu dropdown-menu-fit dropdown-menu-anim my-account-target"
         aria-labelledby="my-account-target">
         <div class="profile">
             <div class="profile-img">
                 <img alt="<?php echo $userName; ?>" src="<?php echo $profilePicUrl; ?>">
             </div>
             <div class="profile-detail">
-                <h6 class="h6">
+                <h6 class="profile-name">
                     <?php echo Labels::getLabel('LBL_HI,', $siteLangId) . ' ' . htmlspecialchars($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['user_name'], ENT_QUOTES, 'utf-8'); ?>
                 </h6>
                 <span class="text-muted">
@@ -46,54 +47,65 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
                 </span>
             </div>
         </div>
-        <li class="divider"></li>
-        <li class="dropdown-menu-item">
+        <div class="divider"></div>
+        <div class="dropdown-menu-item">
             <a class="dropdown-menu-link" href="<?php echo $dashboardOrgUrl; ?>">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard"></use>
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-dashboard">
+                    </use>
                 </svg><?php echo Labels::getLabel("NAV_DASHBOARD", $siteLangId); ?>
             </a>
-        </li>
-        <li class="dropdown-menu-item">
+        </div>
+        <div class="dropdown-menu-item">
             <a class="dropdown-menu-link" target="_blank"
                 href="<?php echo UrlHelper::generateUrl('', '', [], CONF_WEBROOT_FRONTEND); ?>"> <svg class="svg"
                     width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-home"></use>
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-home">
+                    </use>
                 </svg>
                 <?php echo Labels::getLabel("NAV_HOME", $siteLangId); ?>
             </a>
-        </li>
+        </div>
         <?php if ($isShopActive && $shop_id > 0 && $activeTab == 'S') { ?>
-        <li class="dropdown-menu-item"> <a class="dropdown-menu-link"
+        <div class="dropdown-menu-item"> <a class="dropdown-menu-link"
                 title="<?php echo Labels::getLabel('NAV_SHOP', $siteLangId); ?>" target="_blank"
                 href="<?php echo UrlHelper::generateUrl('Shops', 'view', array($shop_id), CONF_WEBROOT_FRONTEND); ?>">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-shop">
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-shop">
                     </use>
                 </svg><?php echo Labels::getLabel("NAV_SHOP", $siteLangId); ?>
-            </a> </li>
+            </a> </div>
         <?php } ?>
-        <li class="dropdown-menu-item"><a class="dropdown-menu-link"
+        <div class="dropdown-menu-item"><a class="dropdown-menu-link"
                 href="<?php echo UrlHelper::generateUrl('account', 'profileInfo', [], CONF_WEBROOT_DASHBOARD); ?>">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-user"></use>
-                </svg><?php echo Labels::getLabel("NAV_PROFILE", $siteLangId); ?></a> </li>
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-user">
+                    </use>
+                </svg><?php echo Labels::getLabel("NAV_PROFILE", $siteLangId); ?></a> </div>
 
-        <li class="dropdown-menu-item"> <a class="dropdown-menu-link"
+        <div class="dropdown-menu-item"> <a class="dropdown-menu-link"
                 href="<?php echo UrlHelper::generateUrl('Account', 'changeEmailPassword'); ?>">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-update"></use>
-                </svg><?php echo Labels::getLabel('NAV_UPDATE_CREDENTIALS', $siteLangId); ?></a> </li>
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-update">
+                    </use>
+                </svg><?php echo Labels::getLabel('NAV_UPDATE_CREDENTIALS', $siteLangId); ?></a> </div>
 
-        <li class="divider"></li>
-        <li class="dropdown-menu-item">
+        <div class="divider"></div>
+        <div class="dropdown-menu-item">
             <a class="logout-btn"
                 href="<?php echo UrlHelper::generateUrl('GuestUser', 'logout', [], CONF_WEBROOT_FRONTEND, null, false, false, true, $siteLangId); ?>">
                 <svg class="svg" width="18" height="18">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-logout"></use>
+                    <use
+                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-logout">
+                    </use>
                 </svg>
                 <?php echo Labels::getLabel('NAV_LOGOUT', $siteLangId); ?></a>
-        </li>
+        </div>
     </div>
 </div>
 <?php
@@ -105,10 +117,12 @@ if ($layoutType == applicationConstants::SCREEN_DESKTOP) { ?>
     </div>
     <div class="offcanvas-body p-0">
         <div class="profile">
-            <div class="profile-image">
-                <img class="profile-avatar" width="80" height="80" src="<?php echo $profilePicUrl; ?>" alt="">
+            <div class="profile-img">
+                <div class="profile-avatar">
+                    <img src="<?php echo $profilePicUrl; ?>" alt="">
+                </div>
             </div>
-            <div class="profile-data">
+            <div class="profile-detail">
                 <h6 class="profile-name"><?php echo $userName; ?> </h6>
                 <p class="profile-email"><?php echo $userEmail; ?></p>
                 <?php

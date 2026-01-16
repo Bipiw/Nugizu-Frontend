@@ -32,6 +32,7 @@
         display: inline-block;
       }
     }
+
     &:before {
       @include media-breakpoint-up(lg) {
         content: "";
@@ -41,12 +42,15 @@
         z-index: 0;
         width: 12.9rem;
         height: 12.9rem;
-        background: $brand-color;
+        background-color: $brand-color;
         border-top-#{$start-direction}-radius: 100px;
       }
     }
   }
+
   &-user {
+    @include placeholder;
+    @include bg-white;
     object-fit: cover;
     margin: auto;
     border-radius: $kart;
@@ -81,6 +85,7 @@
   }
 
   &-text {
+
     //max-width: 512px;
     p {
       font-size: 1rem;
@@ -104,6 +109,7 @@
     min-width: 48px;
     height: 48px;
     background-color: transparent;
+    color: #000;
     border: none;
     transition: all 0.2s ease-in-out;
     position: absolute;
@@ -133,7 +139,7 @@
 
       &:before {
         transform: rotate(136deg * $transform-direction);
-        margin-right: -7px;
+        margin-#{$end-direction}: -7px;
       }
     }
 
@@ -145,14 +151,15 @@
       }
 
       &:before {
-        margin-left: -7px;
+        margin-#{$start-direction}: -7px;
         transform: rotate(-45deg * $transform-direction);
       }
     }
   }
 
   .slick-center & {
-    background-color: #fff;
+
+    @include bg-white;
     color: $txt-body;
   }
 }
@@ -163,12 +170,15 @@
   overflow-x: auto;
   grid-auto-columns: calc(100% - 4rem);
   grid-auto-flow: column;
+
   @include media-breakpoint-up(lg) {
     grid-template-columns: repeat(4, 1fr);
     overflow-x: unset;
   }
+
   .testimonial-card {
-    background-color: $bg-white;
+
+    @include bg-white;
     border: $border;
     border-radius: $kart;
     display: flex;
@@ -184,20 +194,22 @@
     height: 100%;
     width: 100%;
 
-    @include media-breakpoint-up(lg) {
-    }
+    @include media-breakpoint-up(lg) {}
 
     &-head {
       background-color: $bg-placeholder;
+      @include placeholder;
       aspect-ratio: 1/1;
       max-width: 170px;
       width: 100%;
       border-radius: 50%;
       overflow: hidden;
+
       @include media-breakpoint-down(sm) {
         max-width: 100px;
       }
     }
+
     &-body {
       flex: 1;
       margin-bottom: 1rem;
@@ -210,6 +222,7 @@
         text-wrap: balance;
       }
     }
+
     &-foot {
       h5 {
         font-size: 1.1rem;

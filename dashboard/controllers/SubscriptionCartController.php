@@ -81,10 +81,13 @@ class SubscriptionCartController extends DashboardBaseController
         }
         /* ] */
 
-        $subsObj = new SubscriptionCart($user_id);
+        $planData = SellerPackagePlans::getSubscriptionPlanDataByPlanId($spplan_id, 'spackage_type');
 
+        $subsObj = new SubscriptionCart($user_id);
         $subsObj->add($spplan_id);
-        $subsObj->adjustPreviousPlan($this->siteLangId);
+        if (isset($planData['spackage_type']) && $planData['spackage_type'] != SellerPackages::ADDON_TYPE) {
+            $subsObj->adjustPreviousPlan($this->siteLangId);
+        }
 
         Message::addMessage(Labels::getLabel('MSG_SUCCESS_SUBSCRIPTION_CART_ADD', $this->siteLangId));
 

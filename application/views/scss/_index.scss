@@ -15,6 +15,7 @@
 
 @import "components/grouping";
 @import "components/main-search";
+@import "components/custom-dropdown";
 @import "components/carousels";
 @import "components/accordion";
 @import "components/auto-complete";
@@ -24,6 +25,7 @@
 
 @import "components/form";
 @import "components/checkbox";
+@import "components/switch";
 @import "components/button";
 @import "components/link";
 @import "components/side-cart";
@@ -39,7 +41,7 @@
 //@import "components/media";
 //@import "components/message";
 @import "components/modal";
-@import "components/toaster";
+
 @import "components/offcanvas";
 @import "components/demo";
 //@import "components/multi-list";
@@ -58,7 +60,6 @@
 @import "components/tabs";
 @import "components/wrap-drop";
 @import "components/cards";
-//@import "components/switch";
 //@import "components/print";
 //@import "components/progress-checkout";
 @import "components/list-group";
@@ -78,6 +79,7 @@
 //@import "components/share-this";
 @import "components/cart-summary";
 @import "components/list-cart";
+@import "components/block-cart";
 @import "components/product-profile";
 @import "components/collection-cms";
 @import "components/collection-product";
@@ -100,10 +102,16 @@
 @import "components/misc";
 @import "components/system-messages";
 @import "components/requestquote";
-@import "components/select2";
+
 @import "components/dropdown-toggle-custom";
+@import "components/popover";
+@import "components/slots";
+@import "components/theme-switch";
 @import "components/plugin";
-//
+
+
+// Vendors
+@import "vendors/toasts";
 //@import "vendors/animate";
 //@import "vendors/fontawesome";
 //@import "vendors/chartist";
@@ -118,7 +126,9 @@
 //@import "vendors/tagify";
 @import "vendors/intlTelInput.min";
 //@import "vendors/nouislider.min";
-@import "vendors/select2/core";
+
+@import "vendors/select2";
+@import "vendors/select2-custom";
 //
 
 @import "pages/offline";
@@ -142,29 +152,44 @@
 
 .hero-banners {
     display: grid;
-    grid-template-columns: 68% 1fr;
     gap: 6px;
 
+    @include media-breakpoint-down(md) {
+        grid-auto-columns: calc(100% - 4rem);
+        grid-auto-flow: column;
+        overflow-x: auto;
+    }
+
     @include media-breakpoint-up(lg) {
+        grid-template-columns: 68% 1fr;
         gap: $gap;
     }
 
     .banners {
-        background-color: $bg-placeholder;
+        @include placeholder;
         border: none;
         border-radius: $kart;
-        aspect-ratio: 10/3.33;
+        aspect-ratio: 16/9;
         width: 100%;
         overflow: hidden;
 
-        &:first-of-type {
-            grid-row-start: 1;
-            grid-row-end: 3;
+        @include media-breakpoint-up(md) {
+            aspect-ratio: 16/9;
+        }
+
+        @include media-breakpoint-up(lg) {
+            aspect-ratio: 10/3;
+
+            &:first-of-type {
+                grid-row-start: 1;
+                grid-row-end: 3;
+            }
         }
 
         img {
-            height: 100%;
-            width: 100%;
+            @include imgSize;
+            // height: 100%;
+            // width: 100%;
         }
     }
 }
@@ -179,7 +204,8 @@
     }
 
     .banners {
-        background-color: $bg-placeholder;
+
+        @include placeholder;
         border: none;
         border-radius: $kart;
         aspect-ratio: 10/4;
@@ -208,10 +234,6 @@
     overflow: hidden;
     margin-bottom: 0 !important;
 
-    @include media-breakpoint-up(lg) {
-        aspect-ratio: 10/3.33;
-    }
-
     &-fixed {
         border-radius: $kart;
         margin-top: $section-space;
@@ -222,6 +244,7 @@
     }
 
     &-item {
+        @include placeholder;
         position: relative;
         height: 100%;
         position: relative;
@@ -234,17 +257,28 @@
     }
 
     &-media {
-        background-color: $bg-gray;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        @include placeholder;
         overflow: hidden;
 
+        @include media-breakpoint-up(lg) {
+            aspect-ratio: 10/3.33;
+        }
+
         img {
+            @include imgSize;
             margin: 0 auto;
             width: 100%;
             display: block;
             margin: auto;
-            width: 100%;
             transition: all 1s cubic-bezier(0.7, 0, 0.3, 1);
             /* transform: scale(1.2); */
+        }
+
+        video {
+            width: 100%;
+            display: block;
         }
     }
 
@@ -270,13 +304,15 @@
     }
 
     .slick-prev {
-        background: #ffffff url(../images/arrow-left.png) no-repeat center;
+        @include bg-white;
+        background: url(../images/arrow-left.png) no-repeat center;
         background-size: 36px;
         #{$start-direction}: calc(50% - 38vw);
     }
 
     .slick-next {
-        background: #ffffff url(../images/arrow-right.png) no-repeat center;
+        @include bg-white;
+        background: url(../images/arrow-right.png) no-repeat center;
         background-size: 36px;
         #{$end-direction}: calc(50% - 38vw);
     }
@@ -292,7 +328,7 @@
             #{$end-direction}: 0;
             margin: 0 auto;
             text-align: center;
-            background-color: #fff;
+            @include bg-white;
             box-shadow: $shadow3;
             border-radius: 20px;
             display: inline-block;
@@ -318,7 +354,9 @@
             }
 
             &.slick-active {
-                background-color: #fff;
+
+
+                @include bg-white;
                 border-color: var(--brand-color);
             }
         }
@@ -403,14 +441,14 @@
             }
 
             &-foot {
+                color: var(--txt-white);
                 position: absolute;
-                left: 0;
-                right: 0;
+                #{$start-direction}: 0;
+                #{$end-direction}: 0;
                 top: 0;
                 bottom: 0;
                 padding: 2rem;
                 transition: all 0.4s ease-in-out 0s;
-                color: #fff;
                 display: flex;
                 justify-content: center;
                 flex-direction: column;
@@ -426,8 +464,8 @@
                     content: "";
                     background: rgba(0, 0, 0, 0.7);
                     position: absolute;
-                    left: 0;
-                    right: 0;
+                    #{$start-direction}: 0;
+                    #{$end-direction}: 0;
                     bottom: 0;
                     top: 0;
                     opacity: 0;

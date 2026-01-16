@@ -51,7 +51,7 @@ $(document).on("click", ".headerColumnJs", function (e) {
 
 $(function () {
     $("#sortable").sortable({
-		handle: ".handleJs",
+        handle: ".handleJs",
         stop: function () {
             reloadList();
         }
@@ -270,7 +270,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         document.frmRecordSearch.submit();
     };
 
-    exportForm = function (displayInPopup = false, dialogClass = ''){
+    exportForm = function (displayInPopup = false, dialogClass = '') {
         if (false === checkControllerName()) {
             return false;
         }
@@ -281,7 +281,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         });
     }
 
-    setBatch = function (frm){
+    setBatch = function (frm) {
         if ("undefined" == typeof frm) {
             return;
         }
@@ -306,7 +306,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
             }
         });
         $('.select2-hidden-accessible').val('').trigger('change');
-        searchRecords(document.frmRecordSearch, 0);
+        searchRecords(document.frmRecordSearch, 1);
 
     };
 
@@ -463,7 +463,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
                 editLangData(t.recordId, t.langId, 0, extraLangTabClass);
             } else if ("openMediaForm" in t) {
                 mediaForm(t.recordId);
-            } else if("banners" in t){
+            } else if ("banners" in t) {
                 banners(t.recordId);
             } else if ("recordForm" in t) {
                 recordForm(t.recordId, frm.collection_type.value);
@@ -504,7 +504,7 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
 
             if (t.langId > 0) {
                 let extraLangTabClass = $('.modalDialogJs').hasClass('modal-dialog-vertical-md') ? 'modal-dialog-vertical-md' : '';
-                editLangData(t.recordId, t.langId, 0 , extraLangTabClass);
+                editLangData(t.recordId, t.langId, 0, extraLangTabClass);
             } else if ("openMediaForm" in t) {
                 mediaForm(t.recordId);
             }
@@ -649,14 +649,75 @@ $(document).on("hidden.bs.modal", "#modalBoxJs", function () {
         $.ykmodal.close();
     };
 
-    loadImageCropper = function (inputBtn) {
+    async function loadImageToFileInput(imageUrl) {
+        try {
+            // Fetch the image from URL
+            const response = await fetch(imageUrl);
+            console.log(response);
+            const blob = await response.blob(); // Convert to Blob
+            const mimeType = blob.type; // Get MIME type
+
+            // Create a File object
+            const file = new File([blob], "image-from-url." + mimeType.split('/')[1], { type: mimeType });
+            return file;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    async function getRemovedBgurl(file) {
+        try {
+            /* const formData = new FormData();
+            formData.append('image', file);
+
+            const resp = await fetch('https://api.deepai.org/api/background-remover', {
+                method: 'POST',
+                headers: {
+                    'api-key': 'api-key'
+                },
+                body: formData
+            });
+            const data = await resp.json();
+            return data?.output_url; */
+            const data = await resp.json();
+            const formData = new FormData();
+            formData.append("image", file); // Append file
+            formData.append("fIsAjax", 1);
+
+            let result = await fetch(fcom.makeUrl(controllerName, "removeBg"), {
+                method: 'POST',
+                body: formData
+            })
+            data = await result.json();
+            return data?.imgUrl;
+        } catch {
+            return false;
+        }
+    }
+
+    loadImageCropper = async function (inputBtn, imgUrl) {
         if (false === checkControllerName()) {
             return false;
         }
+
+        if (typeof imgUrl != "undefined") {
+            var file = imgUrl;
+        }
+
         if (inputBtn.files && inputBtn.files[0]) {
             var file = inputBtn.files[0];
             if (!validateFileUpload(file)) {
                 return;
+            }
+
+            if ($('#remove_bg').is(":checked")) {
+                removedBgImgUrl = await getRemovedBgurl(file);
+                if (removedBgImgUrl) {
+                    var fileData = await loadImageToFileInput(removedBgImgUrl);
+                    if (false != fileData) {
+                        var file = fileData;
+                    }
+                }
             }
             loadCropperSkeleton();
             $("#modalBoxJs .modal-title").text($(inputBtn).attr('data-name'));

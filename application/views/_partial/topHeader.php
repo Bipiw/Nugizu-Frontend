@@ -32,10 +32,10 @@
                         <div class="logo" <?php echo $imgDataType; ?>>
                             <a href="<?php echo UrlHelper::generateUrl('', '', [], CONF_WEBROOT_FRONTEND); ?>">
                                 <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
-                                    data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>"
-                                    <?php } ?> src="<?php echo $siteLogo; ?>"
+                                        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>"
                                     alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
-                                    title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>" <?php echo $logoWidth; ?> />
+                                    title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
+                                    <?php echo $logoWidth; ?> />
                             </a>
                         </div>
                         <?php
@@ -59,7 +59,7 @@
                                         if (empty($geoAddress)) {
                                             $geoAddress = Labels::getLabel("LBL_Location", $siteLangId);
                                         }
-                                        $geoAddress =  isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $geoAddress;
+                                        $geoAddress = isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $geoAddress;
                                         ?>
                                         <button class="button-geo-location geo-location_trigger" type="button"
                                             onclick="setGeoLocation()">
@@ -77,17 +77,28 @@
                                     </div>
                                 </div>
                             </div>
-                        <?php }
-                        $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php', ['openSerachForm' => true]);
-                        ?>
+                        <?php } ?>
+                        <div class="open-search">
+                            <?php
+                            $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php', ['openSerachForm' => true]);
+                            ?>
+                            <div id="search-suggestions-js" class="search-suggestions-js"> </div>
+                        </div>
+                        <input type="hidden" name="product_type" id="selectedProductType" value="0">
                     </div>
                     <div class="top-bar__right">
                         <ul class="quick-nav">
 
                             <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0) && (User::isBuyer(true) || !UserAuthentication::isUserLogged())) { ?>
                                 <li class="quick-nav-item item-mobile">
-                                    <button class="btn btn-brand btn-rfq" type="button" onclick="requestForQuoteFn(0);">
-                                        <?php echo Labels::getLabel('LBL_REQUEST_FOR_QUOTE', $siteLangId); ?>
+                                    <button class="quick-nav-link btn-rfq" type="button" onclick="requestForQuoteFn(0);">
+                                        <svg class="svg" width="20" height="20" aria-hidden="true">
+                                            <use
+                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#rfq">
+                                            </use>
+                                        </svg>
+                                        <span class="txt">
+                                            <?php echo Labels::getLabel('LBL_REQUEST_FOR_QUOTE', $siteLangId); ?></span>
                                     </button>
                                 </li>
                             <?php } ?>
@@ -103,20 +114,21 @@
                                         class="txt"><?php echo FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) ? Labels::getLabel('NAV_WISHLIST', $siteLangId) : Labels::getLabel('LBL_FAVORITES', $siteLangId); ?></span>
                                 </button>
                             </li>
-                            <?php $this->includeTemplate('_partial/headerUserArea.php', ['layoutType' => applicationConstants::SCREEN_DESKTOP]); ?>
-                            <li class="quick-nav-item item-mobile">
-                                <button class="quick-nav-link btn-mega-search toggle--search" role="button"
-                                    data-bs-backdrop="true" data-bs-toggle="offcanvas" data-bs-target="#mega-nav-search"
-                                    aria-label="search">
-                                    <svg class="svg" width="20" height="20" aria-hidden="true">
-                                        <use
-                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#magnifying">
-                                        </use>
-                                    </svg>
-                                </button>
-                            </li>
+                            <?php $this->includeTemplate('_partial/headerUserArea.php', ['layoutType' => applicationConstants::SCREEN_DESKTOP]); /* ?>
+<!-- <li class="quick-nav-item item-mobile">
+<button class="quick-nav-link btn-mega-search toggle--search" role="button"
+data-bs-backdrop="true" data-bs-toggle="offcanvas" data-bs-target="#mega-nav-search"
+aria-label="search">
+<svg class="svg" width="20" height="20" aria-hidden="true">
+<use
+xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#magnifying">
+</use>
+</svg>
+</button>
+</li> -->
 
-                            <?php if ($controllerName != 'Cart' && (User::isBuyer(true) || (!UserAuthentication::isUserLogged()))) { ?>
+<?php */
+                            if ($controllerName != 'Cart' && (User::isBuyer(true) || (!UserAuthentication::isUserLogged()))) { ?>
                                 <li class="quick-nav-item" id="cartSummaryJs">
                                     <button class="quick-nav-link button-cart" type="button" data-bs-toggle="offcanvas"
                                         data-bs-target="#sideCartJs" aria-label="Cart">
@@ -141,7 +153,7 @@
                             <?php }
 
                             if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VAR_STRING, '') && UserAuthentication::getLoggedUserId(true) > 0) {
-                            ?>
+                                ?>
                                 <li class="quick-nav-item">
                                     <div class="btn-engagespot" id="engagespotUI"></div>
                                 </li>
@@ -152,6 +164,12 @@
                 </div>
             </div>
         </div>
+        <div class="middle-bar no-print">
+            <div class="container">
+                <?php $this->includeTemplate('_partial/footer-part/headerSearchFormArea.php', ['openSerachForm' => true]); ?>
+            </div>
+        </div>
+
         <div class="main-bar no-print">
             <div class="container">
                 <div class="main-bar__inner">
@@ -168,10 +186,10 @@
                         <?php if ($layoutType == applicationConstants::SCREEN_DESKTOP) {
                             if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0) && (User::isBuyer(true) || !UserAuthentication::isUserLogged())) { ?>
 
-                                <button class="btn btn-brand btn-rfq" type="button" onclick="requestForQuoteFn(0);">
+                                <button class="btn btn-brand btn-rfq-sm" type="button" onclick="requestForQuoteFn(0);">
                                     <?php echo Labels::getLabel('LBL_REQUEST_FOR_QUOTE', $siteLangId); ?>
                                 </button>
-                        <?php }
+                            <?php }
                         } ?>
                     </div>
                 </div>

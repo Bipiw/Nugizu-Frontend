@@ -53,7 +53,8 @@
                 <div class="section-foot">
                     <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
                         class="link-underline">
-                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?></a>
+                        <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+                    </a>
                 </div>
             <?php } ?>
         </div>

@@ -4,11 +4,14 @@ class Address extends MyAppModel
 {
     public const DB_TBL = 'tbl_addresses';
     public const DB_TBL_PREFIX = 'addr_';
+    public const DB_TBL_DELIVERY_ZIP_CODES = 'tbl_delivery_zip_codes';
 
     public const TYPE_USER = 1;
     public const TYPE_SHOP_PICKUP = 2;
     public const TYPE_SHOP_REUTRN = 3;
     public const TYPE_ADMIN_PICKUP = 4;
+    public const TYPE_SHOP_DELIVERY = 5;
+    public const TYPE_PROD_AVAILABILITY = 6;
 
     public const ADDRESS_TYPE_BILLING = 1;
     public const ADDRESS_TYPE_SHIPPING = 2;
@@ -16,6 +19,10 @@ class Address extends MyAppModel
     public const ADDRESS_TITLE_LENGTH = 20;
 
     private const GOOGLE_GEOCODE_URL = 'https://maps.googleapis.com/maps/api/geocode/json?';
+
+    public const DLV_ZIP_CODE_FOR_SHOP = 1;
+    public const DLV_ZIP_CODE_FOR_DELIVERY_USER = 2;
+
     private $langId;
 
     /**
@@ -258,7 +265,12 @@ class Address extends MyAppModel
 
     public static function getYkGeoData($address = [])
     {
-        if (!FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+        $geoLocationEnabled = false;
+        if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            $geoLocationEnabled = true;
+        }
+
+        if (false == $geoLocationEnabled && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
             return [];
         }
 
@@ -266,7 +278,7 @@ class Address extends MyAppModel
             $address = $address;
         } else {
             if (false === MOBILE_APP_API_CALL) {
-                if (FatApp::getConfig('CONF_DEFAULT_GEO_LOCATION', FatUtility::VAR_INT, 0)) {
+                if (FatApp::getConfig('CONF_DEFAULT_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
                     $address = [
                         'ykGeoLat' => isset($_COOKIE['_ykGeoLat']) ? $_COOKIE['_ykGeoLat'] : FatApp::getConfig('CONF_GEO_DEFAULT_LAT', FatUtility::VAR_INT, 40.72),
                         'ykGeoLng' => isset($_COOKIE['_ykGeoLng']) ? $_COOKIE['_ykGeoLng'] : FatApp::getConfig('CONF_GEO_DEFAULT_LNG', FatUtility::VAR_INT, -73.96),
@@ -288,7 +300,7 @@ class Address extends MyAppModel
             }
 
             if (true === MOBILE_APP_API_CALL) {
-                if (FatApp::getConfig('CONF_DEFAULT_GEO_LOCATION', FatUtility::VAR_INT, 0)) {
+                if (FatApp::getConfig('CONF_DEFAULT_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
                     $address = [
                         'ykGeoLat' => isset($_SERVER['HTTP_X_YK_LAT']) ? $_SERVER['HTTP_X_YK_LAT'] : FatApp::getConfig('CONF_GEO_DEFAULT_LAT', FatUtility::VAR_INT, 40.72),
                         'ykGeoLng' => isset($_SERVER['HTTP_X_YK_LNG']) ? $_SERVER['HTTP_X_YK_LNG'] : FatApp::getConfig('CONF_GEO_DEFAULT_LNG', FatUtility::VAR_INT, -73.96),

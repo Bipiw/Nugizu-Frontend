@@ -1,7 +1,7 @@
 button:focus,
 .btn:focus,
 .btn:active {
-  outline: none;
+  // outline: none;
   box-shadow: none;
 }
 
@@ -25,25 +25,37 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   padding: $btn-padding;
   height: $btn-height;
   font-size: $btn-font-size;
+  color: currentColor;
   line-height: $btn-line-height;
   border-width: 1px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   font-weight: $btn-font-weight;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 
   &:hover {
+    color: currentColor;
     text-decoration: none !important;
     box-shadow: $btn-hover-shadow;
   }
 
   &:focus {
-    outline: none !important;
+    @include focus-visible;
+    // outline: none !important;
     box-shadow: $btn-focus-shadow;
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+
   }
 
   &:active {
     box-shadow: $btn-active-shadow;
+    transform: scale(0.96);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
   }
 
   &-brand {
@@ -70,6 +82,26 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
     }
   }
 
+  &-neutral {
+    background-color: #f3f4f6;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #e5e7eb;
+    }
+
+    &:active {
+      background-color: #d1d5db;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
   &-secondary {
     background-color: var(--secondary-color);
     color: var(--secondary-color-inverse);
@@ -90,7 +122,8 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-white {
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     border-color: #fff;
     color: #000;
   }
@@ -98,7 +131,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   &-outline-white {
     background: none;
     border-color: #fff;
-    color: #fff;
+    color: var(--txt-white);
   }
 
   &-gray {
@@ -119,8 +152,9 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-wide {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-#{$start-direction}: 2rem;
+    padding-#{$end-direction}: 2rem;
+
   }
 
   &-icon {
@@ -224,18 +258,19 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
 }
 
 .btn-back {
+  color: $txt-body;
   padding: 0;
-  width: 40px;
+  width: 2rem;
   flex-shrink: 0;
-  height: 40px;
+  height: 2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: $bg-gray;
   border-radius: 50%;
 
-  &:hover {
-    background-color: darken($bg-gray, 05);
+  &:hover,
+  &:focus {
+    background-color: var(--bg-gray-light);
   }
 
   .svg {
@@ -245,35 +280,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 }
 
-.link-underline {
-  padding: 0;
-  color: $brand-color;
-  position: relative;
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  transition: background-size 0.3s;
-  text-decoration: none;
-  background-size: 100% 1px;
-  border: none;
 
-  &:hover,
-  &:focus {
-    color: $secondary-color;
-    text-decoration: none !important;
-    background-size: 95% 1px;
-  }
-
-  &-black {
-    color: $black;
-  }
-}
 
 @-webkit-keyframes moltinShake {
   12.5% {
@@ -339,8 +346,8 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
   }
 
   &-link {
-    background-color: #fff;
-    color: rgba(0, 0, 0, 0.54);
+    //background-color: #fff;
+    @include bg-white;
     font-size: 14px;
     font-weight: 600;
     border-radius: 10px;
@@ -353,7 +360,7 @@ $btn-active-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
     justify-content: center;
 
     &:hover {
-      color: rgba(0, 0, 0, 1);
+      color: currentColor;
       border-color: currentColor;
       text-decoration: none;
       box-shadow: $btn-hover-shadow;

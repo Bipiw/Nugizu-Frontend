@@ -138,7 +138,7 @@ class Tax extends MyAppModel
      */
     public function addUpdateProductTaxCat(array $data): bool
     {
-        if (0 >= Fatutility::int($data['ptt_product_id']) || 0 >= Fatutility::int($data['ptt_taxcat_id'])) {
+        if (0 >= Fatutility::int($data['ptt_product_id']) || 0 == Fatutility::int($data['ptt_taxcat_id'])) {
             return false;
         }
         if (!FatApp::getDb()->insertFromArray(static::DB_TBL_PRODUCT_TO_TAX, $data, false, array(), $data)) {
@@ -418,7 +418,8 @@ class Tax extends MyAppModel
         $taxCatCode = !empty($taxCategoryRow['taxcat_code']) ? $taxCategoryRow['taxcat_code'] : $taxCatName;
         $taxCategoryRow['taxcat_code'] = $taxCatCode;
 
-        if (0 < $activatedTaxServiceId && !empty($extraInfo) && !empty($extraInfo['shippingAddress'])) {
+        $shippingAddress = isset($extraInfo['shippingAddress']) && is_array($extraInfo['shippingAddress']) ? current($extraInfo['shippingAddress']) : '';
+        if (0 < $activatedTaxServiceId && !empty($extraInfo) && !empty($shippingAddress)) {
             global $taxRatesArr;
 
             $arr  = [
@@ -560,7 +561,7 @@ class Tax extends MyAppModel
         }
 
         if (0 < $activatedTaxServiceId) {
-            SystemLog::system(Labels::getLabel('MSG_INVALID_TAX_CATEGORY', $langId), '( Product Id-' . $productId . ')');
+            //SystemLog::system(Labels::getLabel('MSG_INVALID_TAX_CATEGORY', $langId), '( Product Id-' . $productId . ')');
             $status = (!CONF_DEVELOPMENT_MODE) ? true : false;
 
             return $data = [
@@ -834,7 +835,7 @@ class Tax extends MyAppModel
      * @param  int $plugInId
      * @return array
      */
-    public static function getAttributesByCode(string $code, array $attr = null, int $plugInId = 0): array
+    public static function getAttributesByCode(string $code, ?array $attr = null, int $plugInId = 0): array
     {
         $code = FatUtility::convertToType($code, FatUtility::VAR_STRING);
         $plugInId = FatUtility::convertToType($plugInId, FatUtility::VAR_INT);

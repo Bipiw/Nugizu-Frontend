@@ -5,7 +5,8 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  color: #fff;
+  color: var(--txt-white);
+  ;
 
   &:after {
     background: transparent linear-gradient(80deg,
@@ -18,8 +19,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
-    right: 0;
+    #{$start-direction}: 0;
+    #{$end-direction}: 0;
     z-index: 0;
   }
 
@@ -34,21 +35,30 @@
 }
 
 .cms {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: $txt-gray;
+
   &-center {
     text-align: center;
   }
 
   h1 {
     font-weight: $font-weight-regular;
+    max-inline-size: 50ch;
+    text-wrap: balance;
+    font-size: clamp(1.7rem, 1.5vw, 3rem);
+    margin: 0;
   }
 
   h2 {
+    font-size: 1.7rem;
     font-weight: $font-weight-regular;
   }
 
   h3 {
     font-size: 1.5rem;
-    color: #000;
+    color: currentColor;
     font-weight: $font-weight-regular;
   }
 
@@ -134,6 +144,10 @@
   background-color: $bg-gray;
   border-radius: 20px;
   padding: calc(1rem + 4vw) 1rem;
+
+  .section:has(&) {
+    padding-block: 0;
+  }
 }
 
 .stats {
@@ -145,7 +159,7 @@
   gap: 1rem;
 
   @include media-breakpoint-up(lg) {
-    max-width: 800px;
+    max-width: 900px;
   }
 
   &-block {
@@ -172,7 +186,7 @@
 
 .content-wrap {
   .content-block {
-    padding: calc(1rem + 3vw) 0;
+    padding: calc(1rem + 1vw) 0;
     display: flex;
     align-items: center;
     flex-flow: row wrap;
@@ -183,14 +197,23 @@
       gap: 5rem;
     }
 
-    &-img {
-      border-radius: 10px;
-     /*  overflow: hidden; */
-      aspect-ratio: 16/9;
-      background-color: $bg-placeholder;
+    &:first-child {
+      padding-top: 0;
+    }
 
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &-img {
+      background-color: $bg-placeholder;
+      @include placeholder;
+      border-radius: 10px;
+      overflow: hidden;
+
+      //  aspect-ratio: 16/9;
       @include media-breakpoint-up(md) {
-        flex: 0 1 50%;
+        flex: 0 1 45%;
       }
 
       img {
@@ -324,9 +347,9 @@
   }
 }
 
-.listing--check {
+.listing-check {
   li {
-    color: #666;
+
     overflow: hidden;
     padding: 0;
     position: relative;
@@ -335,7 +358,7 @@
     margin: 0.5rem 0;
 
     a {
-      color: #666;
+
       font-size: 14px;
       padding: 0;
       padding-#{$start-direction}: 30px;
@@ -358,7 +381,7 @@
     &.is-active {
       a {
         &:before {
-          background: $brand-color;
+          background-color: $brand-color;
           color: $brand-color-inverse;
           border-color: $brand-color;
         }
@@ -374,6 +397,7 @@
           line-height: 16px;
           border-right: 2px solid currentColor;
           border-bottom: 2px solid currentColor;
+          color: $brand-color-inverse;
           transform: rotate(45deg);
           #{$start-direction}: 6px;
           top: 2px;
@@ -383,7 +407,7 @@
   }
 }
 
-.listing--bullet {
+.listing-bullet {
   li {
     position: relative;
     line-height: 30px;
@@ -414,7 +438,7 @@
   }
 }
 
-.listing--icons {
+.listing-icons {
   li {
     padding: 10px 1rem;
     display: flex;
@@ -501,4 +525,13 @@ span.subheading {
 
 .txt-sm {
   font-size: 0.8rem;
+}
+
+.bg-page-head {
+  @include bg-black;
+  padding: 2.125rem 0;
+
+  .section-head {
+    margin: 0;
+  }
 }

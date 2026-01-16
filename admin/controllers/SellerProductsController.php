@@ -78,8 +78,8 @@ class SellerProductsController extends ListingBaseController
         $this->set('canEdit', $this->objPrivilege->canEditSellerProducts($this->admin_id, true));
         $this->set("frmSearch", $frmSearch);
         $this->set('includeEditor', true);
-        $this->_template->addJs(array('js/select2.js', 'seller-products/page-js/index.js'));
-        $this->_template->addCss(array('css/select2.min.css'));
+        $this->_template->addJs(array('js/select2.js', 'seller-products/page-js/index.js', 'js/jquery.datetimepicker.js', 'js/flatpickr.min.js', 'js/flatpickr-lang.js'));
+        $this->_template->addCss(array('css/select2.min.css', 'css/jquery.datetimepicker.css', 'css/flatpickr.min.css'));
         $this->includeFeatherLightJsCss();
         $this->_template->render();
     }
@@ -263,7 +263,7 @@ class SellerProductsController extends ListingBaseController
             $sellerProductRow = array_merge($sellerProductRow, $sellerProductLangRow);
         }
 
-        $frmSellerProduct = $this->getSellerProductForm($sellerProductRow['selprod_product_id']);
+        $frmSellerProduct = $this->getSellerProductForm($sellerProductRow['selprod_product_id'], $sellerProductRow['selprod_user_id']);
 
         $urlSrch = UrlRewrite::getSearchObject();
         $urlSrch->doNotCalculateRecords();
@@ -294,7 +294,7 @@ class SellerProductsController extends ListingBaseController
 
         $frmSellerProduct->fill($sellerProductRow);
 
-        $productRow = Product::getAttributesById($sellerProductRow['selprod_product_id'], ['product_min_selling_price', 'product_seller_id']);
+        $productRow = Product::getAttributesById($sellerProductRow['selprod_product_id'], ['product_min_selling_price', 'product_seller_id', 'product_type']);
 
         $shippedBySeller = 0;
         if (Product::isProductShippedBySeller($sellerProductRow['selprod_product_id'], $productRow['product_seller_id'], $sellerProductRow['selprod_user_id'])) {
@@ -307,6 +307,7 @@ class SellerProductsController extends ListingBaseController
         $this->set('frm', $frmSellerProduct);
         $this->set('recordId', $selProdId);
         $this->set('productMinSellingPrice', $productRow['product_min_selling_price']);
+        $this->set('product_type', $productRow['product_type']);
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
@@ -375,6 +376,10 @@ class SellerProductsController extends ListingBaseController
             $frm->addRequiredField(Labels::getLabel('FRM_TITLE', $this->siteLangId), 'selprod_title');
         }
         $frm->addTextArea(Labels::getLabel('FRM_ANY_EXTRA_COMMENT_FOR_BUYER', $this->siteLangId), 'selprod_comments');
+        if (Product::getAttributesById(SellerProduct::getAttributesById($recordId, 'selprod_product_id'), 'product_type') == Product::PRODUCT_TYPE_CLASSIFIED) {
+            $fld = $frm->addTextArea(Labels::getLabel('FRM_PRODUCT_FEATURES', $this->siteLangId), 'selprod_features');
+            $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel('MSG_ADD_|_SEPARTED_VALUES', $this->siteLangId) . ' </span>';
+        }
         return $frm;
     }
 
@@ -1532,6 +1537,7 @@ class SellerProductsController extends ListingBaseController
 
         $srch = Product::getSearchObject($this->siteLangId);
         $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT OUTER JOIN', 'product_attrgrp_id = attrgrp_id', 'attrgrp');
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $this->siteLangId);
         //$cnd = $srch->addCondition( 'product_seller_id', '=',0);
         /* if( User::canAddCustomProduct() ){
           $cnd->attachCondition( 'product_seller_id', '=',UserAuthentication::getLoggedUserId(),'OR');
@@ -2648,6 +2654,194 @@ class SellerProductsController extends ListingBaseController
         $this->set('infoArr', SellerProduct::getProdMissingInfo($selProdId, $this->siteLangId));
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function serviceSlotsForm($selprodId, $isInventory)
+    {
+        if ($isInventory) {
+            $postData = $this->getServiceSlotData($selprodId);
+        }
+        if (!$isInventory) {
+            $postData = FatApp::getPostedData();
+            if (isset($postData['tslot_availability']) && $postData['tslot_availability'] == 2) {
+                $postData['tslot_day'] = range(0, 6);
+                $baseFromTime = $postData['tslot_from_time'][0] ?? [];
+                $baseToTime = $postData['tslot_to_time'][0] ?? [];
+                for ($i = 0; $i < 7; $i++) {
+                    $postData['tslot_from_time'][$i] = $baseFromTime;
+                    $postData['tslot_to_time'][$i] = $baseToTime;
+                }
+            }
+            if (0 == FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 0)) {
+                $postData['tslot_availability'] = TimeSlot::DAY_ALL_DAYS;
+            }
+        }
+        $frm = $this->getServiceSlotsForm($selprodId);
+        $this->set('slotData', $postData);
+        $frm->fill($postData);
+        $this->set('frm', $frm);
+        $this->set('selprod_id', $selprodId);
+        $this->set('isInventory', $isInventory);
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    private function getServiceSlotsForm($selprodId = 0)
+    {
+        $frm = new Form('frmServiceSlots');
+        $frm->addHiddenField('', 'selprod_id', $selprodId);
+        $slotTimingsTypeArr = TimeSlot::getSlotTypeArr($this->siteLangId);
+        $frm->addRadioButtons(Labels::getLabel('FRM_SLOT_TIMINGS', $this->siteLangId), 'tslot_availability', $slotTimingsTypeArr, TimeSlot::DAY_INDIVIDUAL_DAYS);
+
+        $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+        for ($i = 0; $i < count($daysArr); $i++) {
+            $frm->addCheckBox($daysArr[$i], 'tslot_day[' . $i . ']', $i, array(), false);
+            $frm->addSelectBox(Labels::getLabel('FRM_FROM', $this->siteLangId), 'tslot_from_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
+            $frm->addSelectBox(Labels::getLabel('FRM_TO', $this->siteLangId), 'tslot_to_time[' . $i . '][]', TimeSlot::getTimeSlotsArr(), '', array(), Labels::getLabel('FRM_SELECT', $this->siteLangId));
+        }
+
+        return $frm;
+    }
+
+    private function getServiceSlotData($selprod_id)
+    {
+        $timeSlotObj = new TimeSlot();
+        $timeSlots = $timeSlotObj->timeSlotsBySelprodId($selprod_id);
+        $slotData = [];
+        if (!empty($timeSlots)) {
+            $slotData['tslot_availability'] = current($timeSlots)['tslot_availability'] ?? TimeSlot::DAY_INDIVIDUAL_DAYS;
+            foreach ($timeSlots as $slot) {
+                $slotData['tslot_day'][$slot['tslot_day']] = $slot['tslot_day'];
+                $slotData['tslot_from_time'][$slot['tslot_day']][] = $slot['tslot_from_time'];
+                $slotData['tslot_to_time'][$slot['tslot_day']][] = $slot['tslot_to_time'];
+            }
+        }
+        return $slotData;
+    }
+
+    public function setupServiceSlot()
+    {
+        if (FatApp::getPostedData('tslot_type', FatUtility::VAR_INT, 0) == Address::TYPE_PROD_AVAILABILITY) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
+        }
+
+        $frm = $this->getServiceSlotsForm();
+        $post = FatApp::getPostedData();
+        $postedData = $frm->getFormDataFromArray($post);
+        if (false == $postedData) {
+            LibHelper::exitWithError(current($frm->getValidationErrors()), true);
+        }
+        $slotDays = $post['tslot_day'] ?? [];
+        $slotFromTime = $post['tslot_from_time'];
+        $slotToTime = $post['tslot_to_time'];
+        $selprodId = $post['selprod_id'];
+        $availability = FatApp::getPostedData('tslot_availability', FatUtility::VAR_INT, 1);
+        if ($availability == TimeSlot::DAY_ALL_DAYS && !isset($slotFromTime[TimeSlot::DAY_SUNDAY])) {
+            LibHelper::dieJsonError($this->str_invalid_request);
+        }
+
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL, array('smt' => 'tslot_type = ? and tslot_record_id = ?', 'vals' => array(Address::TYPE_PROD_AVAILABILITY,  $selprodId)))) {
+            LibHelper::dieJsonError(FatApp::getDb()->getError());
+        }
+
+        if (!empty($slotDays) && $availability == TimeSlot::DAY_INDIVIDUAL_DAYS) {
+            foreach ($slotDays as $day) {
+                foreach ($slotFromTime[$day] as $key => $fromTime) {
+                    if (!empty($fromTime) && !empty($slotToTime[$day][$key])) {
+                        $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                        $slotData['tslot_availability'] = $availability;
+                        $slotData['tslot_record_id'] = $selprodId;
+                        $slotData['tslot_day'] = $day;
+                        $slotData['tslot_from_time'] = $fromTime;
+                        $slotData['tslot_to_time'] = $post['tslot_to_time'][$day][$key];
+                        $timeSlot = new TimeSlot();
+                        $timeSlot->assignValues($slotData);
+                        if (!$timeSlot->save()) {
+                            LibHelper::dieJsonError($timeSlot->getError());
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!empty($slotDays) && $availability == TimeSlot::DAY_ALL_DAYS) {
+            $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+            foreach ($daysArr as $day => $label) {
+                foreach ($slotFromTime[TimeSlot::DAY_SUNDAY] as $key => $fromTime) {
+                    if (!empty($fromTime) && !empty($slotToTime[TimeSlot::DAY_SUNDAY][$key])) {
+                        $slotData['tslot_type'] = Address::TYPE_PROD_AVAILABILITY;
+                        $slotData['tslot_availability'] = $availability;
+                        $slotData['tslot_record_id'] =  $selprodId;
+                        $slotData['tslot_day'] = $day;
+                        $slotData['tslot_from_time'] = $fromTime;
+                        $slotData['tslot_to_time'] = $post['tslot_to_time'][TimeSlot::DAY_SUNDAY][$key];
+                        $timeSlot = new TimeSlot();
+                        $timeSlot->assignValues($slotData);
+                        if (!$timeSlot->save()) {
+                            LibHelper::dieJsonError($timeSlot->getError());
+                        }
+                    }
+                }
+            }
+        }
+        $this->set('msg', Labels::getLabel('MSG_SERVICE_SLOTS_DETAILS_UPDATED_SUCCESSFULLY', $this->siteLangId));
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function setupBookableDates()
+    {
+        $frm = $this->getUnavailableDatesForm();
+        $post = FatApp::getPostedData();
+        $postedData = $frm->getFormDataFromArray($post);
+        $selprod_id = $postedData['selprod_id'];
+        if (1 >  $selprod_id) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_ACTION_NOT_ALLOWED', $this->siteLangId), true);
+        }
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array(TimeSlot::DATES_AVAILABLE, $selprod_id)))) {
+            LibHelper::dieJsonError(FatApp::getDb()->getError());
+        }
+        if (!FatApp::getDb()->deleteRecords(TimeSlot::DB_TBL_RES_DATE, array('smt' => 'rdate_type = ? and rdate_record_id = ?', 'vals' => array(TimeSlot::DATES_UNAVAILABLE, $selprod_id)))) {
+            LibHelper::dieJsonError(FatApp::getDb()->getError());
+        }
+        $dates =  $post['bookable_dates'] ?? [];
+        if (!empty($dates)) {
+            foreach ($dates as $date) {
+                $dateData['rdate_type'] = $post['selprod_unavilable_date_type'];
+                $dateData['rdate_record_id'] = $selprod_id;
+                $dateData['rdate_date'] = $date;
+                $record = new TableRecord(TimeSlot::DB_TBL_RES_DATE);
+                $record->assignValues($dateData);
+                if (!$record->addNew(array(), $dateData)) {
+                    LibHelper::exitWithError(Labels::getLabel('LBL_UNABLE_TO_UPDATE_RECORDS', $this->siteLangId), true);
+                }
+            }
+        }
+        $this->set('msg', Labels::getLabel('MSG_UNAVAILABLE_DATES_UPDATED_SUCCESSFULLY', $this->siteLangId));
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function bookableDatesForm($selprodId)
+    {
+        $frm = $this->getUnavailableDatesForm($selprodId);
+        $data['selprod_unavilable_date_type'] = TimeSlot::getReservedTypeBySelprodId($selprodId);
+        $frm->fill($data);
+        $this->set('frm', $frm);
+        $this->set('selprod_id', $selprodId);
+        $this->set('unavilableDates', TimeSlot::getReservedDatesBySelProdId($selprodId));
+        $this->set('html', $this->_template->render(false, false, NULL, true));
+        $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    private function getUnavailableDatesForm($selprodId = 0)
+    {
+        $frm = new Form('frmUnavailableDates');
+        $frm->addHiddenField('', 'selprod_id', $selprodId);
+        $dateType = TimeSlot::getDateTypeArray($this->siteLangId);
+        $fld = $frm->addRadioButtons(Labels::getLabel('FRM_DATE_TYPE', $this->siteLangId), 'selprod_unavilable_date_type', $dateType, '', array('class' => 'list-radio'));
+        $fld->requirements()->setRequired(false);
+        HtmlHelper::configureSwitchForRadio($fld);
+
+        return $frm;
     }
 
     protected function getFormColumns(): array

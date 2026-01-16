@@ -24,40 +24,46 @@ $fulfillmentType = $cartObj->getCartCheckoutType();
                 }
                 ?>
                 <a class="logo" href="<?php echo UrlHelper::generateUrl(); ?>">
-                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?> data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?> src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>" title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>" <?php echo $logoWidth; ?>>
+                    <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
+                        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                        src="<?php echo $siteLogo; ?>"
+                        alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>"
+                        title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>"
+                        <?php echo $logoWidth; ?>>
                 </a>
                 <ul class="checkout-progress">
                     <?php
                     if ('walletpay' == strtolower($controllerName) && 'recharge' == $action) { ?>
-                        <li id="step1" class="checkout-progress-step  payment-js">
-                            <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
-                        </li>
+                    <li id="step1" class="checkout-progress-step  payment-js">
+                        <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
+                    </li>
                     <?php } elseif ('checkout' == strtolower($controllerName) && 'giftCharge' == $action) {
-                    ?>
-                        <li id="step1" class="checkout-progress-step  payment-js">
-                            <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
-                        </li>
+                        ?>
+                    <li id="step1" class="checkout-progress-step  payment-js">
+                        <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
+                    </li>
                     <?php
                     } else { ?>
-                        <li id="step1" class="checkout-progress-step checkoutNav-js">
-                            <a href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
-                                <?php echo Labels::getLabel('LBL_CART', $siteLangId); ?>
-                            </a>
-                        </li>
-                        <li id="step2" class="checkout-progress-step checkoutNav-js shipping-js">
-                            <?php
-                            if ($fulfillmentType == Shipping::FULFILMENT_SHIP && $cartObj->hasPhysicalProduct()) {
+                    <li id="step1" class="checkout-progress-step checkoutNav-js">
+                        <a class="checkout-progress-link" href="<?php echo UrlHelper::generateUrl('Cart'); ?>">
+                            <?php echo Labels::getLabel('LBL_CART', $siteLangId); ?>
+                        </a>
+                    </li>
+                    <li id="step2" class="checkout-progress-step">
+                        <button type="button" class="checkout-progress-link checkoutNav-js shipping-js"> <?php
+                            if ($fulfillmentType != Shipping::FULFILMENT_PICKUP && $cartObj->hasPhysicalProduct()) {
                                 echo Labels::getLabel('LBL_Shipping', $siteLangId);
                             } else if ($cartObj->hasPhysicalProduct()) {
                                 echo Labels::getLabel('LBL_PICKUP', $siteLangId);
                             } else {
                                 /* Not In Use. Need Discussion */
                                 echo Labels::getLabel('LBL_REVIEW', $siteLangId);
-                            } ?>
-                        </li>
-                        <li id="step3" class="checkout-progress-step checkoutNav-js payment-js">
-                            <?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?>
-                        </li>
+                            } ?></button>
+                    </li>
+                    <li id="step3" class="checkout-progress-step">
+                        <button type="button"
+                            class="checkout-progress-link checkoutNav-js payment-js"><?php echo Labels::getLabel('LBL_PAYMENT', $siteLangId); ?></button>
+                    </li>
                     <?php } ?>
                 </ul>
             </div>

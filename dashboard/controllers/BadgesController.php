@@ -58,7 +58,7 @@ class BadgesController extends SellerBaseController
 
         $badgeType = $post['badge_type'];
         if (!empty($badgeType)) {
-            $srch->addCondition(Badge::DB_TBL_PREFIX . 'type', '=',  $badgeType);
+            $srch->addCondition(Badge::DB_TBL_PREFIX . 'type', '=', $badgeType);
         }
 
         $approval = FatApp::getPostedData('badge_required_approval');
@@ -81,7 +81,7 @@ class BadgesController extends SellerBaseController
                 WHEN ' . Badge::DB_TBL_PREFIX . 'type = ' . Badge::TYPE_BADGE . ' AND ' . Badge::DB_TBL_PREFIX . 'trigger_type = ' . Badge::COND_AUTO . '
                 THEN 0
                 WHEN SUM(
-                    IF(' . Badge::DB_TBL_PREFIX . 'required_approval = ' . Badge::APPROVAL_REQUIRED  . ' AND ' . BadgeLinkCondition::DB_TBL_PREFIX . 'id > 0 AND ' . BadgeRequest::DB_TBL_PREFIX . 'id IS NULL AND ' .  BadgeLinkCondition::DB_TBL_PREFIX . 'user_id = ' . $userId . ', 1, 0)
+                    IF(' . Badge::DB_TBL_PREFIX . 'required_approval = ' . Badge::APPROVAL_REQUIRED . ' AND ' . BadgeLinkCondition::DB_TBL_PREFIX . 'id > 0 AND ' . BadgeRequest::DB_TBL_PREFIX . 'id IS NULL AND ' . BadgeLinkCondition::DB_TBL_PREFIX . 'user_id = ' . $userId . ', 1, 0)
                     ) > 0
                 THEN 1
                 WHEN SUM(
@@ -130,7 +130,7 @@ class BadgesController extends SellerBaseController
         }
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -169,7 +169,7 @@ class BadgesController extends SellerBaseController
         $badgeType = current(FatApp::getParameters());
         $className = Badge::TYPE_BADGE == $badgeType ? Labels::getLabel('LBL_BADGES', $this->siteLangId) : Labels::getLabel('LBL_RIBBONS', $this->siteLangId);
 
-        $action = str_replace('-', '_', FatUtility::camel2dashed($action));        
+        $action = str_replace('-', '_', FatUtility::camel2dashed($action));
         $this->nodes[] = array('title' => ucwords($className));
         $this->nodes[] = array('title' => ucwords(Labels::getLabel('BCN_' . $action)));
         return $this->nodes;

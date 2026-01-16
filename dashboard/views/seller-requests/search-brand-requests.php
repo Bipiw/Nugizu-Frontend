@@ -8,7 +8,7 @@
         'brand_status' => Labels::getLabel('LBL_STATUS', $siteLangId),
     );
     if ($canEdit) {
-        $arr_flds['action'] = '';
+        $arr_flds['action'] = Labels::getLabel('LBL_ACTIONS', $siteLangId);
     }
     $tableClass = '';
     if (0 < count($arrListing)) {
@@ -39,7 +39,7 @@
                     $brandImage = '<img data-aspect-ratio = "' . $imageBrandDimensions[ImageDimension::VIEW_MINI_THUMB]['aspectRatio'] . '" width="' . $imageBrandDimensions['width'] . '" height="' . $imageBrandDimensions['height'] . '" title="' . $row['brand_name'] . '" alt="' . $row['brand_name'] . '" src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'brand', array($row['brand_id'], $siteLangId, ImageDimension::VIEW_MINI_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg') . '">';
 
                     $html = '<div class="product-profile">
-                                <figure class="product-profile__pic">
+                                <figure class="product-profile-thumbnail">
                                     ' . $brandImage . '
                                 </figure>
                                 <div class="product-profile__description">
@@ -61,18 +61,16 @@
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     if ($row['brand_status'] == Brand::BRAND_REQUEST_PENDING) {
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'onclick' => "addBrandReqForm(" . $row['brand_id'] . ")", 'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            array('href' => 'javascript:void(0)', 'onclick' => "addBrandReqForm(" . $row['brand_id'] . ")", 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
                     }

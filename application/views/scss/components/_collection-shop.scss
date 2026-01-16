@@ -1,7 +1,7 @@
 .shop {
     min-width: 200px;
     text-align: center;
-    background-color: $gray-light;
+    background-color: $bg-gray-light;
     position: relative;
     display: flex;
     align-items: center;
@@ -45,7 +45,10 @@
     }
 
     &-logo {
-        background-color: #fff;
+
+
+        @include bg-white;
+        @include placeholder;
         border-radius: 50%;
         overflow: hidden;
         width: 142px;
@@ -66,8 +69,9 @@
         }
 
         img {
-            width: 100%;
-            height: 100%;
+            @include imgSize;
+            // width: 100%;
+            // height: 100%;
             object-fit: cover;
         }
     }
@@ -100,6 +104,10 @@
 
         &[data-view="4"] {
             grid-template-columns: repeat(4, 1fr);
+        }
+
+        &[data-view="5"] {
+            grid-template-columns: repeat(5, 1fr);
         }
 
         &[data-view="6"] {
@@ -149,17 +157,26 @@
         }
 
         &-body {
+            background-color: $bg-gray;
             border-radius: $kart;
+            @include placeholder;
             aspect-ratio: 1/1;
             width: 100%;
             flex: 1;
             box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
 
             img {
+                @include imgSize;
                 border-radius: $kart;
+                // width: 100%;
+                // height: 100%;
+                object-fit: cover;
+            }
+
+            >a {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
+                display: block;
             }
         }
 
@@ -197,9 +214,9 @@
     }
 
     &-item {
-        background-color: #f6f5f4;
+        background-color: var(--bg-beige);
         border-radius: $kart;
-        padding: 1px;
+        padding: 0;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -207,9 +224,12 @@
 
     &-head {
         padding: $gap;
-        background-color: #fff;
+        @include bg-white;
+        border-radius: 7px;
         display: flex;
         align-items: center;
+        border: solid 1px var(--bg-beige);
+        border-bottom: none;
     }
 
     &-body {

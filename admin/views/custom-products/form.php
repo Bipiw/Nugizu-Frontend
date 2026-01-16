@@ -57,78 +57,81 @@ $displayDigitalDownloadList = $displayDigitalDownloadAddBtn && 1 > $productData[
             $('#productWrapper').prepend(fcom.getLoader());
             prodSpecifications();
             tagifyProducts();
-            productDefaultImages();
-            var langId = getCurrentFrmLangId();
-            select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete'), {
-                brand_active: 1,
-                langId: langId
-            });
-            select2('ptc_prodcat_id', fcom.makeUrl('ProductCategories', 'autoComplete'), {
-                langId
-            });
-            select2('ptt_taxcat_id', fcom.makeUrl('TaxCategories', 'autoComplete'), {
-                langId
-            });
-            select2('product_ship_package', fcom.makeUrl('shippingPackages', 'autoComplete'), {
-                langId
-            });
-            select2('ps_from_country_id', fcom.makeUrl('Countries', 'autoComplete'), {
-                langId
-            });
-
-            $('#addProductfrm .optionsJs').each(function(index) {
-                var selectedOptionData = [];
-                if (index in productOptions) {
-                    let optionName = productOptions[index]['option_name'];
-                    if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                        optionName += '(' + productOptions[index]['option_identifier'] + ')';
-                    }
-                    selectedOptionData = [{
-                        selected: true,
-                        id: productOptions[index]['option_id'],
-                        text: optionName,
-                        option_is_separate_images: productOptions[index]['option_is_separate_images'],
-                    }]
-                }
-                select2($(this).attr('id'), fcom.makeUrl('Options', 'autoComplete'), optionDataCallback,
-                    resetOptionValuesTag,
-                    resetOptionValuesTag,
-                    '',
-                    selectedOptionData
-                );
-                $(this).data("select2").$container.addClass("custom-select2 custom-select2-width");
-
-            });
-
-
-            $('#addProductfrm .optionValuesJs').each(function(index) {
-                tagifyOptionValue("#" + $(this).attr('id'));
-            });
-
-
-            <?php
-            if (isset($isProductAddedByAdmin)  && isset($isSelProdCreatedBySeller)) {
-                if ($isProductAddedByAdmin  && !$isSelProdCreatedBySeller) { ?>
-                    select2('product_seller_id', fcom.makeUrl('Users', 'autoComplete'), {
-                        joinShop: 1,
-                        user_is_supplier: 1,
-                        langId
-                    }, function(e) {
-                        getShippingProfileOptions(e.params.args.data.id)
-                    });
-                <?php } else { ?>
-                    $('select[name=\'product_seller_id\']').attr('disabled', true);
-            <?php }
-            } ?>
-
-            <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-                getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-                getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-            <?php } ?>
-            upcType();
-            fixTableColumnWidth();
+            <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
+                '<?php echo $productData['product_prodcat_id']; ?>');
+        <?php } ?>
+        productDefaultImages();
+        var langId = getCurrentFrmLangId();
+        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete'), {
+            brand_active: 1,
+            langId: langId
         });
-        
+        select2('ptc_prodcat_id', fcom.makeUrl('ProductCategories', 'autoComplete'), {
+            langId
+        });
+        select2('ptt_taxcat_id', fcom.makeUrl('TaxCategories', 'autoComplete'), {
+            langId
+        });
+        select2('product_ship_package', fcom.makeUrl('shippingPackages', 'autoComplete'), {
+            langId
+        });
+        select2('ps_from_country_id', fcom.makeUrl('Countries', 'autoComplete'), {
+            langId
+        });
+
+        $('#addProductfrm .optionsJs').each(function(index) {
+            var selectedOptionData = [];
+            if (index in productOptions) {
+                let optionName = productOptions[index]['option_name'];
+                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
+                }
+                selectedOptionData = [{
+                    selected: true,
+                    id: productOptions[index]['option_id'],
+                    text: optionName,
+                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
+                }]
+            }
+            select2($(this).attr('id'), fcom.makeUrl('Options', 'autoComplete'), optionDataCallback,
+                resetOptionValuesTag,
+                resetOptionValuesTag,
+                '',
+                selectedOptionData
+            );
+            $(this).data("select2").$container.addClass("custom-select2 custom-select2-width");
+
+        });
+
+
+        $('#addProductfrm .optionValuesJs').each(function(index) {
+            tagifyOptionValue("#" + $(this).attr('id'));
+        });
+
+
+        <?php
+        if (isset($isProductAddedByAdmin)  && isset($isSelProdCreatedBySeller)) {
+            if ($isProductAddedByAdmin  && !$isSelProdCreatedBySeller) { ?>
+                select2('product_seller_id', fcom.makeUrl('Users', 'autoComplete'), {
+                    joinShop: 1,
+                    user_is_supplier: 1,
+                    langId
+                }, function(e) {
+                    getShippingProfileOptions(e.params.args.data.id)
+                });
+            <?php } else { ?>
+                $('select[name=\'product_seller_id\']').attr('disabled', true);
+        <?php }
+        } ?>
+
+        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+        <?php } ?>
+        upcType();
+        fixTableColumnWidth();
+        });
+
         $(document).ready(function() {
             if (prodTypeDigital == $('.productTypeJs:checked').val() && 0 == $('.attachmentWithInventoryJs:checked').val()) {
                 $('.digitalDownloadSectionJS').removeClass('hide');

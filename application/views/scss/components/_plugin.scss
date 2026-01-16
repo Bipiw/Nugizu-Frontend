@@ -1,17 +1,35 @@
 //plugin
+
+
 //google locations
 .pac-container {
+  @include bg-white;
   font-family: inherit;
   box-shadow: $shadow1;
   // z-index: 1060;
   z-index: $zindex-popover;
   border: $border !important;
   border-radius: 4px;
+  padding: 1rem;
 
   .pac-item {
+    color: currentColor;
+    text-align: start !important;
     cursor: pointer;
     padding: 8px 10px;
-    border-top: $border !important;
+    //border-top: $border !important;
+    border-top: none !important;
+    border-radius: 4px;
+    @include btn-hover;
+
+    &:hover,
+    &-selected {
+      @include bg-gray;
+    }
+  }
+
+  .pac-item-query {
+    color: currentColor;
   }
 
   .pac-icon {
@@ -20,9 +38,13 @@
     background-repeat: no-repeat;
     background-color: transparent;
     background-position: center;
+
+    [data-theme="dark"] & {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
   }
 
-  .pac-logo {
+  &.pac-logo {
     &:after {
       content: normal !important;
     }
@@ -49,7 +71,7 @@
         visibility: hidden;
         opacity: 0;
         position: absolute;
-        left: 10px;
+        #{$start-direction}: 10px;
         top: calc(50% - 3px);
         content: "";
         display: block;
@@ -76,78 +98,9 @@
     }
   }
 }
-.custom-select2 {
-  .select2-selection__clear {
-    font-size: 1rem !important;
-  }
 
-  .select2-search__field {
-    margin: 0;
-    padding: 0;
-    border: $border;
-    height: 40px;
-    appearance: none;
-    padding-#{$start-direction}: 40px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
-    background-size: 14px;
-    background-repeat: no-repeat;
-    background-position: calc(13px) center;
-    background-color: $bg-gray;
-    border: none;
-    margin: 0;
 
-    &:focus,
-    &:hover,
-    &:focus-visible {
-      outline: none !important;
-      border: none !important;
-    }
 
-    .main[dir="rtl"] & {
-      padding-#{$end-direction}: 40px;
-    }
-
-    [dir="rtl"] & {
-      background-position: calc(100% - 13px) center;
-    }
-  }
-
-  .select2-results__option--highlighted {
-    background-color: $brand-color !important;
-    color: $brand-color-inverse !important;
-    cursor: pointer !important;
-  }
-
-  &.custom-select2-multiple {
-    li {
-      &[aria-selected="true"] {
-        background: #eee;
-      }
-    }
-  }
-}
-
-.custom-select2-width {
-  width: 100% !important;
-}
-
-.custom-select2-single {
-  &.error {
-    border: 1px solid $danger-color;
-    background-color: transparent;
-  }
-
-  .select2-dropdown {
-    //padding: 1rem;
-    border: $border !important;
-    border-radius: $common-radius !important;
-  }
-
-  .select2-search--dropdown {
-    margin: 1rem;
-    padding: 0;
-  }
-}
 [dir="rtl"] .default-ltr {
   direction: ltr;
   display: inline-flex;
@@ -182,41 +135,5 @@
 
   strong {
     font-weight: $font-weight-bold;
-  }
-}
-//phone code
-.iti {
-  // width: 100%;
-  // height: $input-height;
-  font-size: 0.8rem;
-
-  &__selected-flag {
-    background-color: $input-bg;
-    border-radius: $input-border-radius;
-    margin-#{$end-direction}: 10px !important;
-  }
-
-  &[dir="ltr"] {
-    .iti__flag-container {
-      right: auto !important;
-      left: 0 !important;
-    }
-
-    .iti__country-list {
-      left: 0;
-      text-align: left;
-    }
-  }
-
-  &[dir="rtl"] {
-    .iti__flag-container {
-      right: 0 !important;
-      left: auto !important;
-    }
-
-    .iti__country-list {
-      text-align: right;
-      right: 0;
-    }
   }
 }

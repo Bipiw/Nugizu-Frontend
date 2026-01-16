@@ -190,12 +190,18 @@ class GuestUserController extends MyAppController
                 LibHelper::dieJsonResponse($resp);
             }
         }
+        LibHelper::trackEvent('login', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $userId, 'user_type' => $userType]);
 
         if (true === MOBILE_APP_API_CALL) {
             $uObj = new User($userId);
-            if (!$token = $uObj->setMobileAppToken()) {
+            if (!$token = $uObj->setMobileAppToken(clearAll: (User::USER_TYPE_DELIVERY_STAFF == $userType))) {
                 $resp = LibHelper::formatResponse(applicationConstants::FAILURE, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
                 LibHelper::dieJsonResponse($resp);
+            }
+
+            if (User::USER_TYPE_DELIVERY_STAFF == $userType) {
+                $this->appToken = $token;
+                $this->setUserPushNotificationToken(true);
             }
 
             $userInfo = $uObj->getUserInfo(array('user_name', 'user_id', 'user_phone_dcode', 'user_phone', 'credential_email'), true, true, true);
@@ -217,35 +223,20 @@ class GuestUserController extends MyAppController
         }
         setcookie('uc_id', $userId, time() + 3600 * 24 * 30, CONF_WEBROOT_URL);
 
-        $data = User::getAttributesById($userId, array('user_preferred_dashboard', 'user_registered_initially_for'));
+        $data = User::getAttributesById($userId, array('user_preferred_dashboard', 'user_registered_initially_for', 'user_is_buyer'));
 
         $preferredDashboard = 0;
         if ($data != false) {
-            $preferredDashboard = $data['user_preferred_dashboard'];
+            $preferredDashboard = ($data['user_is_buyer']) ? $data['user_preferred_dashboard'] : $data['user_registered_initially_for'];
         }
+        $userPreferedDashboardType = ($preferredDashboard) ? $preferredDashboard : $data['user_registered_initially_for'];
+        User::setUserActiveTab($userPreferedDashboardType);
 
         $redirectUrl = '';
 
         if (isset($_SESSION['referer_page_url'])) {
             $redirectUrl = $_SESSION['referer_page_url'];
             unset($_SESSION['referer_page_url']);
-
-            $userPreferedDashboardType = ($data['user_preferred_dashboard']) ? $data['user_preferred_dashboard'] : $data['user_registered_initially_for'];
-
-            switch ($userPreferedDashboardType) {
-                case User::USER_TYPE_BUYER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
-                    break;
-                case User::USER_TYPE_SELLER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'S';
-                    break;
-                case User::USER_TYPE_AFFILIATE:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
-                    break;
-                case User::USER_TYPE_ADVERTISER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
-                    break;
-            }
         }
 
         if ($redirectUrl == '') {
@@ -260,7 +251,7 @@ class GuestUserController extends MyAppController
         $this->_template->render(false, false, 'json-success.php');
     }
 
-    public function setUserPushNotificationToken()
+    public function setUserPushNotificationToken(bool $return  = false, int $userId = 0)
     {
         $fcmToken = FatApp::getPostedData('deviceToken', FatUtility::VAR_STRING, '');
         $deviceOs = FatApp::getPostedData('deviceOs', FatUtility::VAR_INT, 0);
@@ -269,17 +260,24 @@ class GuestUserController extends MyAppController
             FatUtility::dieJSONError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
         }
 
-        if (!UserAuthentication::isUserLogged()) {
+        if (!UserAuthentication::isUserLogged() && 1 > $userId) {
             if (!User::setGuestFcmToken($userType, $fcmToken, $deviceOs, $this->getAppTempUserId())) {
                 FatUtility::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE.', $this->siteLangId));
             }
         } else {
-            $userId = UserAuthentication::getLoggedUserId();
+            if (1 > $userId) {
+                $userId = UserAuthentication::getLoggedUserId();
+            }
             $uObj = new User($userId);
             if (!$uObj->setPushNotificationToken($this->appToken, $fcmToken, $userType, $deviceOs)) {
                 FatUtility::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE', $this->siteLangId));
             }
         }
+
+        if ($return) {
+            return;
+        }
+
         $this->set('msg', Labels::getLabel('MSG_SUCCESSFULLY_UPDATED', $this->siteLangId));
         $this->_template->render();
     }
@@ -501,7 +499,7 @@ class GuestUserController extends MyAppController
         if (!MOBILE_APP_API_CALL) {
             $frm->expireSecurityToken(FatApp::getPostedData());
         }
-
+        LibHelper::trackEvent('user-register', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $userId]);
 
         $data = [];
         $emailVerification = FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1);
@@ -521,6 +519,7 @@ class GuestUserController extends MyAppController
                     if (!$token = $userObj->setMobileAppToken()) {
                         LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
                     }
+                    $uploadedTime = AttachedFile::setTimeParam();
                     $data = [
                         'user_name' => $post['user_name'],
                         'user_id' => $userId,
@@ -528,7 +527,7 @@ class GuestUserController extends MyAppController
                         'user_phone' => $post['user_phone'] ?? '',
                         'credential_email' => $post['credential_email'] ?? '',
                         'token' => $token,
-                        'user_image' => UrlHelper::generateFullUrl('image', 'user', array($userId, ImageDimension::VIEW_THUMB))
+                        'user_image' => UrlHelper::generateFullUrl('image', 'user', array($userId, ImageDimension::VIEW_THUMB)) . $uploadedTime
                     ];
                 } else {
                     $redirectUrl = UrlHelper::generateUrl('Buyer', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);
@@ -893,10 +892,10 @@ class GuestUserController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'forgotPasswordForm', [], CONF_WEBROOT_FRONTEND));
         }
 
-        if ($row['user_is_shipping_company'] == applicationConstants::YES) {
+        /* if ($row['user_is_shipping_company'] == applicationConstants::YES) {
             LibHelper::exitWithError(Labels::getLabel('ERR_SHIPPING_USER_ARE_NOT_ALLOWED_TO_PLACE_FORGOT_PASSWORD_REQUEST', $this->siteLangId), false, true);
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'forgotPasswordForm', [], CONF_WEBROOT_FRONTEND));
-        }
+        } */
 
         if (1 > $withPhone && $userAuthObj->checkUserPwdResetRequest($row['user_id'])) {
             LibHelper::exitWithError($userAuthObj->getError(), false, true);
@@ -1174,9 +1173,8 @@ class GuestUserController extends MyAppController
         }
     }
 
-    public function otpForm($userId = 0)
+    public function otpForm(int $userId = 0, bool $formOnly = false)
     {
-        $userId = FatUtility::int($userId);
         if (1 > $userId && !isset($_SESSION[UserAuthentication::TEMP_SESSION_ELEMENT_NAME]['otpUserId'])) {
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'loginForm', [], CONF_WEBROOT_FRONTEND));
         }
@@ -1186,6 +1184,7 @@ class GuestUserController extends MyAppController
         $frm = $this->getOtpForm();
         $frm->fill(['user_id' => $userId]);
         $this->set('frm', $frm);
+        $this->set('formOnly', $formOnly);
         $json['html'] = $this->_template->render(false, false, 'guest-user/otp-form.php', true, false);
         FatUtility::dieJsonSuccess($json);
     }
@@ -1299,10 +1298,19 @@ class GuestUserController extends MyAppController
 
     public function logout()
     {
+        $user_id = UserAuthentication::getLoggedUserId();
         UserAuthentication::logout();
+        LibHelper::trackEvent('logout', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => $user_id]);
         if (true === MOBILE_APP_API_CALL) {
             $fcmToken = FatApp::getPostedData('fcmToken', FatUtility::VAR_STRING, '');
             $userType = FatApp::getPostedData('userType', FatUtility::VAR_INT, User::USER_TYPE_BUYER);
+            if ($userType == User::USER_TYPE_DELIVERY_STAFF) {
+                $db = FatApp::getDb();
+                $data = ['suc_user_id' => $user_id, 'suc_online' => 0];
+                if (!$db->insertFromArray(User::DB_TBL_SHIPPING_USR_CONF, $data, false, [], $data)) {
+                    LibHelper::exitWithError($db->getError(), true);
+                }
+            }
             if (empty($fcmToken)) {
                 LibHelper::dieJSONError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
             }
@@ -1312,7 +1320,6 @@ class GuestUserController extends MyAppController
             if (!UserAuthentication::updateFcmDeviceToken($values, $where)) {
                 LibHelper::dieJsonError(Labels::getLabel('ERR_UNABLE_TO_UPDATE_FCM_TOKEN', $this->siteLangId));
             }
-
             $this->_template->render();
         }
 
@@ -1327,7 +1334,7 @@ class GuestUserController extends MyAppController
             $frm->addRequiredField(Labels::getLabel('FRM_ENTER_YOUR_EMAIL_ADDRESS', $this->siteLangId), 'user_email_username');
         } else {
             $frm->addHiddenField('', 'user_phone_dcode');
-            $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phone-js'));
+            $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phoneJs'));
             $phnFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         }
 
@@ -1563,6 +1570,407 @@ class GuestUserController extends MyAppController
         return $userId;
     }
 
+    private function getDeliveryStaffRegistrationForm($showNewsLetterCheckBox = true, $signUpWithPhone = 0)
+    {
+        if (UserAuthentication::isUserLogged()) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_USER_ALREADY_LOGGEDIN', $this->siteLangId), false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl('account', '', [], CONF_WEBROOT_DASHBOARD));
+        }
+        $frm = $this->getRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
+        $minYearRange = User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION;
+        $fld = $frm->addDateField(
+            Labels::getLabel('LBL_DATE_OF_BIRTH', $this->siteLangId),
+            'user_dob',
+            '',
+            array(
+                'class' => 'js-datepicker',
+                'readonly' => 'readonly',
+                'yearrange' => "-80:-" . $minYearRange,
+                'placeholder' => Labels::getLabel('LBL_DATE_OF_BIRTH', $this->siteLangId)
+            )
+        );
+        $fld->requirements()->setRequired();
+
+
+        $frm->addHiddenField('', 'user_phone_dcode');
+        $frm->addHtml(Labels::getLabel('LBL_Phone', $this->siteLangId), 'user_phone_dcode_html', '<span id="user_phone_dcode_html"></span>');
+
+        $phnFld = $frm->addRequiredField(Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'user_phone', '', array('placeholder' => Labels::getLabel('FRM_PHONE_NUMBER', $this->siteLangId), 'class' => 'phoneJs'));
+        $phnFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
+
+        $frm->addFileUpload(Labels::getLabel('LBL_DOCUMENTS', $this->siteLangId), 'user_documents_upload[]', array('class' => 'user_documents_upload'));
+        $frm->addHtml('', 'add_remove_document', '<button class="add_document btn btn-outline-gray" type="button"  onclick="addDocument(this);"><svg class="svg" width="16" height="16">
+        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#plus">
+        </use></svg></button>');
+
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId), 'user_address1', '', ['class' => 'addrLine1Js', 'placeholder' => Labels::getLabel('FRM_ADDRESS_LINE1', $this->siteLangId)]);
+        $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
+
+        $countryObj = new Countries();
+        $countriesArr = $countryObj->getCountriesAssocArr($this->siteLangId);
+        $fld = $frm->addSelectBox(Labels::getLabel('FRM_COUNTRY', $this->siteLangId), 'user_country_id', $countriesArr, FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), array('class' => 'addrCountryJs'), Labels::getLabel('FRM_SELECT', $this->siteLangId));
+        $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
+
+        $stateObj = new States();
+        $statesArr = $stateObj->getStatesByCountryId(FatApp::getConfig('CONF_COUNTRY', FatUtility::VAR_INT, 223), $this->siteLangId);
+        $frm->addSelectBox(Labels::getLabel('FRM_STATE', $this->siteLangId), 'user_state_id', $statesArr, FatApp::getConfig('CONF_STATE', FatUtility::VAR_INT, 0), ['class' => 'addrStateJs'], Labels::getLabel('FRM_SELECT', $this->siteLangId))->requirement->setRequired((!MOBILE_APP_API_CALL));
+        $frm->addTextBox(Labels::getLabel('FRM_CITY', $this->siteLangId), 'user_city', '', ['class' => 'addrCityJs', 'placeholder' => Labels::getLabel('FRM_CITY', $this->siteLangId)]);
+
+        $fld = $frm->addTextBox(Labels::getLabel('FRM_POSTALCODE', $this->siteLangId), 'user_zip', '', ['class' => 'addrPostCodeJs', 'placeholder' => Labels::getLabel('FRM_POSTALCODE', $this->siteLangId)]);
+        $fld->requirement->setRequired((!MOBILE_APP_API_CALL));
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) {
+            $frm->addTextBox(Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $this->siteLangId), 'user_dlv_zip_codes');
+        }
+
+        $frm->addHiddenField('', 'user_delivery_lat', '', ['id' => 'lat']);
+        $frm->addHiddenField('', 'user_delivery_lng', '', ['id' => 'lng']);
+        return $frm;
+    }
+
+    public function deliveryStaffRegistrationForm()
+    {
+        if (1 > FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            CommonHelper::redirectUserReferer();
+        }
+
+        if (UserAuthentication::isUserLogged()) {
+            LibHelper::exitWithError(Labels::getLabel('LBL_YOU_ARE_ALREADY_LOGGED_IN_PLEASE_LOGOUT_AND_REGISTER_FOR_DELIVERY_STAFF', $this->siteLangId), redirect: true);
+            FatApp::redirectUser(UrlHelper::generateUrl('Account', '', [], CONF_WEBROOT_DASHBOARD));
+        }
+        $this->set('exculdeMainHeaderDiv', true);
+
+        $this->deliveryStaffSignUpWithEmail(1);
+
+        $this->_template->addCss(array('css/jquery.datetimepicker.css', 'css/tagify.min.css'));
+        $this->_template->addJs(['js/jquery.datetimepicker.js', 'js/tagify.min.js', 'js/tagify.polyfills.min.js']);
+        $this->_template->render(true, false, 'guest-user/delivery-staff-registration-form.php');
+    }
+
+    public function deliveryStaffSignUpWithPhone()
+    {
+        $registerFrm = $this->getDeliveryStaffRegistrationForm(true, 1);
+        // $registerFrm->addSecurityToken();
+        $this->set('frm', $registerFrm);
+
+        $this->set('canSignUpWithPhone', SmsArchive::canSendSms(SmsTemplate::LOGIN));
+        $cpageId = ContentPage::getAttributesById(FatApp::getConfig('CONF_TERMS_AND_CONDITIONS_PAGE', FatUtility::VAR_INT, 0), 'cpage_id');
+        $this->set('cpageId', $cpageId);
+
+        $this->set('signUpWithPhone', 1);
+        $this->_template->render(false, false, 'guest-user/delivery-staff-register-form-detail.php');
+    }
+
+    public function deliveryStaffSignUpWithEmail(int $return = 0)
+    {
+        $registerFrm = $this->getDeliveryStaffRegistrationForm(true, 0);
+        // $registerFrm->addSecurityToken();
+        $this->set('frm', $registerFrm);
+
+        $this->set('canSignUpWithPhone', SmsArchive::canSendSms(SmsTemplate::LOGIN));
+
+        $cpageId = ContentPage::getAttributesById(FatApp::getConfig('CONF_TERMS_AND_CONDITIONS_PAGE', FatUtility::VAR_INT, 0), 'cpage_id');
+        $this->set('cpageId', $cpageId);
+
+        $this->set('signUpWithPhone', 0);
+        if ($return) {
+            return;
+        }
+        $this->_template->render(false, false, 'guest-user/delivery-staff-register-form-detail.php');
+    }
+
+    public function validateDocument()
+    {
+        $maxUploadLimit = CommonHelper::getMaxfileUploadSize();
+        if ($_FILES['document']['size'] > $maxUploadLimit) {
+            $msg = CommonHelper::replaceStringData(Labels::getLabel('ERR_FILE_SIZE_EXCEED_THAN_LIMIT_{LIMIT}', $this->siteLangId), ['{LIMIT}' => Common::formatSizeUnits($maxUploadLimit)]);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $attachedFile = new AttachedFile();
+        if (false === $attachedFile->validateFile($_FILES['document']['tmp_name'], $_FILES['document']['name'], $this->siteLangId)) {
+            LibHelper::exitWithError($attachedFile->getError(), true);
+        }
+        FatUtility::dieJsonSuccess(Labels::getLabel('LBL_SUCCESS'));
+    }
+
+    public function deliveryStaffRegister()
+    {
+        if (1 > FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            $msg = Labels::getLabel('ERR_DISTANCE_SHIPPING_IS_DISABLED', $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $post = FatApp::getPostedData();
+        if (count($post) < 1) {
+            $msg = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $signUpWithPhone = FatApp::getPostedData('signUpWithPhone', FatUtility::VAR_INT, 0);
+        $showNewsLetterCheckBox = true;
+        if (1 === $signUpWithPhone) {
+            $showNewsLetterCheckBox = false;
+            if (false === SmsArchive::canSendSms(SmsTemplate::LOGIN)) {
+                $msg = Labels::getLabel('LBL_Signup_with_phone_not_available', $this->siteLangId);
+                LibHelper::exitWithError($msg, true);
+            }
+        }
+        $frm = $this->getDeliveryStaffRegistrationForm($showNewsLetterCheckBox, $signUpWithPhone);
+
+        $phoneNumber = $post['user_phone'];
+        if (true === MOBILE_APP_API_CALL) {
+            $post['user_id'] = 0;
+        }
+
+        $post = $frm->getFormDataFromArray($post);
+        if ($post === false) {
+            $msg = current($frm->getValidationErrors());
+            LibHelper::exitWithError($msg, true);
+        }
+        $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
+        /* validate phone */
+        $post['signUpWithPhone'] = $signUpWithPhone;
+        $dialCode = FatApp::getPostedData('user_phone_dcode', FatUtility::VAR_STRING, '');
+        $countryIso = FatApp::getPostedData('user_country_iso', FatUtility::VAR_STRING, '');
+        $phoneNumber = isset($post['user_phone']) ? FatUtility::convertToType($post['user_phone'], FatUtility::VAR_STRING) : '';
+
+        if (0 < $signUpWithPhone && (empty($phoneNumber) || empty($dialCode))) {
+            $msg = Labels::getLabel("MSG_INVALID_PHONE_NUMBER", $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $errorMsgKey = '';
+        if (false === CommonHelper::validateDob($post['user_dob'], User::MIN_AGE_FOR_DELIVERY_STAFF_REGISTRATION, $errorMsgKey)) {
+            $msg = Labels::getLabel($errorMsgKey, $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        if (
+            !isset($_FILES['user_documents_upload'])
+            || ((isset($_FILES['user_documents_upload']['name']) && count(array_filter($_FILES['user_documents_upload']['name'])) == 0))
+        ) {
+            $msg = Labels::getLabel('ERR_PLEASE_UPLOAD_ATLEAST_ONE_FILE', $this->siteLangId);
+            LibHelper::exitWithError($msg, true);
+        }
+
+        if (isset($_FILES['user_documents_upload']) && (isset($_FILES['user_documents_upload']['name']) && count(array_filter($_FILES['user_documents_upload']['name'])) > 0)) {
+            $totalFileSize = array_sum($_FILES['user_documents_upload']['size']);
+            $maxUploadLimit = CommonHelper::getMaxfileUploadSize();
+            if ($totalFileSize > $maxUploadLimit) {
+                $msg = sprintf(Labels::getLabel('ERR_File_size_exceed_than_limit_%s', $this->siteLangId), Common::formatSizeUnits($maxUploadLimit));
+                LibHelper::exitWithError($msg, true);
+            }
+        }
+
+        /* if (MOBILE_APP_API_CALL == false) {
+            $frm->expireSecurityToken(FatApp::getPostedData());
+        } */
+
+        $userObj = new User();
+
+        $post['user_is_shipping_company'] = applicationConstants::YES;
+        $post['user_preferred_dashboard'] = User::USER_DELIVERY_STAFF_DASHBOARD;
+        $post['user_registered_initially_for'] = User::USER_TYPE_DELIVERY_STAFF;
+        $post['user_phone'] = $phoneNumber;
+        $post['user_phone_dcode'] = $dialCode;
+        $post['verify_phone'] = SmsArchive::canSendSms(SmsTemplate::LOGIN);
+
+        // $post['user_country_iso'] = $countryIso;
+
+        $approvalRequired = FatApp::getConfig('CONF_ADMIN_APPROVAL_DELIVERY_STAFF_REGISTRATION', FatUtility::VAR_INT, 1);
+        $post['user_active'] = 0;
+        if (0 === $approvalRequired) {
+            $post['user_active'] = 1;
+        }
+
+        $post['user_verify'] = 0;
+        $verificationRequired = true;
+        if (0 === FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION', FatUtility::VAR_INT, 1)) {
+            $post['user_verify'] = 1;
+            $verificationRequired = false;
+        }
+        $post['files'] = $_FILES;
+        if (!$userObj->saveUserData($post)) {
+            $msg = $userObj->getError();
+            LibHelper::exitWithError($msg, true);
+        }
+
+        $userId = $userObj->getMainTableRecordId();
+
+        $userZipCodes = FatApp::getPostedData('user_dlv_zip_codes', FatUtility::VAR_STRING, '');
+        if (!empty($userZipCodes) && 0 < $userId) {
+            $userZipCodes = json_decode($userZipCodes, true);
+            foreach ($userZipCodes as $zipCode) {
+                $linkData = array(
+                    'dz_zip_code' => $zipCode['value'],
+                    'dz_record_type' => Address::DLV_ZIP_CODE_FOR_DELIVERY_USER,
+                    'dz_record_id' => $userId
+                );
+                $db = FatApp::getDb();
+                if (!$db->insertFromArray(Address::DB_TBL_DELIVERY_ZIP_CODES, $linkData, false, [], $linkData)) {
+                    LibHelper::exitWithError($db->getError(), true);
+                }
+            }
+        }
+
+        if (!empty($countryIso)) {
+            $userObj->updateUserMeta('user_country_iso', $countryIso);
+        }
+
+        //Send notification to admin
+        $notificationData = array(
+            'notification_record_type' => Notification::TYPE_USER,
+            'notification_record_id' => $userId,
+            'notification_user_id' => $userId,
+            'notification_label_key' => Notification::NEW_USER_REGISTERATION_NOTIFICATION,
+            'notification_added_on' => date('Y-m-d H:i:s'),
+        );
+        Notification::saveNotifications($notificationData);
+
+        $msg = '';
+        $data = array();
+        if (true === $verificationRequired && 1 == $approvalRequired) {
+            if ($signUpWithPhone == 1) {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_AND_SENT_FOR_APPROVAL._PLEASE_VERIFY_YOUR_PHONE',
+                    $this->siteLangId
+                );
+                $data = array(
+                    'data' => array(
+                        'userId' => $userObj->getMainTableRecordId()
+                    )
+                );
+            } else {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_SENT_FOR_APPROVAL_AND_ALSO_PLEASE_VERIFY_YOUR_EMAIL',
+                    $this->siteLangId
+                );
+            }
+        } elseif (1 == $approvalRequired) {
+            if ($signUpWithPhone == 1) {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_REQUEST_SENT_FOR_APPROVAL',
+                    $this->siteLangId
+                );
+            } else {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_REQUEST_SENT_FOR_APPROVAL',
+                    $this->siteLangId
+                );
+            }
+        } elseif (true === $verificationRequired) {
+            if ($signUpWithPhone == 1) {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_VERIFY_YOUR_PHONE',
+                    $this->siteLangId
+                );
+                $data = array(
+                    'data' => array(
+                        'userId' => $userObj->getMainTableRecordId()
+                    )
+                );
+            } else {
+                $msg = Labels::getLabel(
+                    'LBL_REGISTRATION_SUCCESSFULL_VERIFY_YOUR_EMAIL',
+                    $this->siteLangId
+                );
+            }
+        } else {
+            $msg = Labels::getLabel(
+                'LBL_REGISTRATION_SUCCESSFULL',
+                $this->siteLangId
+            );
+        }
+
+        if (true === MOBILE_APP_API_CALL) {
+            if (!$token = $userObj->setMobileAppToken()) {
+                LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+            }
+
+            $this->appToken = $token;
+            $this->setUserPushNotificationToken(true, $userId);
+
+            $data = [
+                'user_name' => $post['user_name'],
+                'user_id' => $userId,
+                'user_phone_dcode' => $post['user_phone_dcode'] ?? '',
+                'user_phone' => $post['user_phone'] ?? '',
+                'credential_email' => $post['credential_email'] ?? '',
+                'token' => $token,
+                'user_image' => UrlHelper::generateFullUrl('image', 'user', array($userId, ImageDimension::VIEW_THUMB))
+            ];
+
+            if (0 < $signUpWithPhone && true === $verificationRequired) {
+                $data = array_merge($data, ['user_id' => $userId]);
+                $this->set('data', $data);
+                $this->set('msg', Labels::getLabel('MSG_OTP_SENT!_PLEASE_CHECK_YOUR_PHONE.', $this->siteLangId));
+            } else {
+                $this->set('data', $data);
+                $this->set('msg', $msg);
+            }
+            $this->_template->render();
+        }
+
+        if (0 < $signUpWithPhone && true === $verificationRequired) {
+            $this->otpForm($userId, true);
+        }
+
+        $this->set('msg', $msg);
+        $this->set('status', applicationConstants::SUCCESS);
+        $this->set('redirectUrl', UrlHelper::generateUrl('GuestUser', 'registrationSuccess'));
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function getZipCode()
+    {
+        $loggedUserId = UserAuthentication::getLoggedUserId(true);
+
+        $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES, 'dz');
+        $srch->doNotLimitRecords();
+        $srch->doNotCalculateRecords();
+        $keyword = FatApp::getPostedData('keyword', FatUtility::VAR_STRING, '');
+        if (!empty($keyword)) {
+            $srch->addCondition('dz_zip_code', 'LIKE', '%' . $keyword . '%');
+        }
+
+        $srch->joinTable(Shop::DB_TBL, 'LEFT JOIN', 'dz.dz_record_id = s.shop_id ', 's');
+        if (0 < $loggedUserId) {
+            $userParent = User::getAttributesById($loggedUserId, 'user_parent');
+            if (0 < $userParent) {
+                $shopId = Shop::getAttributesByUserId($userParent, 'shop_id');
+                $srch->addCondition('dz_record_id', '=', $shopId);
+                $srch->addCondition('shop_ship_by_me', '=', applicationConstants::YES);
+            }
+        }
+
+        $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+        $srch->addMultipleFields(['dz_id as id', 'dz_zip_code as value']);
+        $srch->addGroupBy('dz_zip_code');
+        $json = FatApp::getDb()->fetchAll($srch->getResultSet());
+        if (true === MOBILE_APP_API_CALL) {
+            if (empty($json)) {
+                $json = LibHelper::formatResponse(
+                    applicationConstants::FAILURE,
+                    Labels::getLabel('MSG_NOT_FOUND', $this->siteLangId),
+                    [
+                        'zipCodes' => []
+                    ],
+                    LibHelper::RC_NOT_FOUND
+                );
+            } else {
+                $json = LibHelper::formatResponse(
+                    applicationConstants::SUCCESS,
+                    Labels::getLabel('MSG_SUCCESS', $this->siteLangId),
+                    [
+                        'zipCodes' => $json
+                    ],
+                    LibHelper::RC_OK
+                );
+            }
+        }
+        die(json_encode($json));
+    }
     public function appversion()
     {
         $deviceType = isset($_SERVER['HTTP_DEVICETYPE']) ? $_SERVER['HTTP_DEVICETYPE'] : '';
@@ -1590,5 +1998,33 @@ class GuestUserController extends MyAppController
         ];
         $this->set('versionDetails', $getAppVersionDetail);
         $this->_template->render();
+    }
+
+    public function checkUniqueEmail()
+    {
+        $emailAddress = FatApp::getPostedData('email', FatUtility::VAR_STRING, '');
+        if (empty($emailAddress)) {
+            $resp = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), [], LibHelper::RC_UNAUTHORIZED);
+            LibHelper::dieJsonResponse($resp);
+        }
+
+        $uObj = new User();
+        $data = (array) $uObj->checkUserByEmailOrUserName('', $emailAddress);
+        if (empty($data)) {
+            $resp = LibHelper::formatResponse(applicationConstants::SUCCESS, Labels::getLabel('MSG_NO_RESULT_FOUND', $this->siteLangId), [
+                'found' => 0
+            ], LibHelper::RC_OK);
+            LibHelper::dieJsonResponse($resp);
+        }
+
+        $resp = LibHelper::formatResponse(
+            applicationConstants::FAILURE,
+            Labels::getLabel('MSG_RESULT_FOUND', $this->siteLangId),
+            [
+                'found' => 1
+            ],
+            LibHelper::RC_OK
+        );
+        LibHelper::dieJsonResponse($resp);
     }
 }

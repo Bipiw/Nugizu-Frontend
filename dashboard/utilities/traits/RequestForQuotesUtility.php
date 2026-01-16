@@ -16,7 +16,7 @@ trait RequestForQuotesUtility
             'rfq_approved' => Labels::getLabel('LBL_APPROVAL', $this->siteLangId),
             'rfq_status' => Labels::getLabel('LBL_STATUS', $this->siteLangId),
             'rfq_added_on' => Labels::getLabel('LBL_REQUESTED_ON', $this->siteLangId),
-            'action' => '',
+            'action' => Labels::getLabel('LBL_Action', $this->siteLangId),
         );
     }
 
@@ -64,7 +64,7 @@ trait RequestForQuotesUtility
 
         $frm->addHiddenField('', 'total_record_count');
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm);/*clearBtn*/
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');/*clearBtn*/
         return $frm;
     }
 

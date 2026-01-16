@@ -57,8 +57,10 @@ class ImageDimension extends FatUtility
     public const VIEW_EXTRA_SMALL = 'EXTRA-SMALL';
     public const VIEW_THUMB = 'THUMB';
     public const VIEW_MINI = 'MINI';
+    public const VIEW_SMALL_THUMB = 'SMALLTHUMB';
     public const VIEW_MINI_THUMB = 'MINITHUMB';
 
+    public const VIEW_CLAYOUT5 = 'CLAYOUT5';
     public const VIEW_CLAYOUT4 = 'CLAYOUT4';
     public const VIEW_CLAYOUT3 = 'CLAYOUT3';
     public const VIEW_CLAYOUT2 = 'CLAYOUT2';
@@ -248,11 +250,13 @@ class ImageDimension extends FatUtility
             self::VIEW_CLAYOUT1 => [self::WIDTH => 341, self::HEIGHT => 341],
             self::VIEW_CLAYOUT3 => [self::WIDTH => 300, self::HEIGHT => 300],
             self::VIEW_CLAYOUT4 => [self::WIDTH => 478, self::HEIGHT => 478],
+            self::VIEW_CLAYOUT5 => [self::WIDTH => 375, self::HEIGHT => 375],
             self::VIEW_MOBILE => [self::WIDTH => 180, self::HEIGHT => 180],
             self::VIEW_TABLET => [self::WIDTH => 346, self::HEIGHT => 346],
 
-            self::VIEW_THUMB => [self::WIDTH => 110, self::HEIGHT => 110],
+            self::VIEW_THUMB => [self::WIDTH => 140, self::HEIGHT => 140],
             self::VIEW_MINI => [self::WIDTH => 50, self::HEIGHT => 50],
+            self::VIEW_SMALL_THUMB => [self::WIDTH => 80, self::HEIGHT => 80],
             self::VIEW_EXTRA_SMALL => [self::WIDTH => 60, self::HEIGHT => 60],
             self::VIEW_SMALL => [self::WIDTH => 230, self::HEIGHT => 230],
             self::VIEW_MEDIUM => [self::WIDTH => 500, self::HEIGHT => 500],
@@ -284,11 +288,13 @@ class ImageDimension extends FatUtility
 
         $arr[AttachedFile::RATIO_TYPE_RECTANGULAR] =  [
             self::VIEW_THUMB => [self::WIDTH => 62, self::HEIGHT => 35],
+            self::VIEW_MINI => [self::WIDTH => 80, self::HEIGHT => 45],
             self::VIEW_DEFAULT => [self::WIDTH => 500, self::HEIGHT => 280],
         ];
 
         $arr[AttachedFile::RATIO_TYPE_SQUARE] =  [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 200],
+            self::VIEW_MINI => [self::WIDTH => 80, self::HEIGHT => 80],
             self::VIEW_DEFAULT => [self::WIDTH => 500, self::HEIGHT => 500],
         ];
 
@@ -724,7 +730,8 @@ class ImageDimension extends FatUtility
         $arr =  [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_COLLECTION_PAGE => [self::WIDTH => 48, self::HEIGHT => 48],
-            self::VIEW_DEFAULT => [self::WIDTH => 100, self::HEIGHT => 100]
+            self::VIEW_DEFAULT => [self::WIDTH => 100, self::HEIGHT => 100],
+            self::VIEW_MINI => [self::WIDTH => 35, self::HEIGHT => 35]
         ];
 
         return self::returnData($arr, self::VIEW_THUMB, $sizeType);
@@ -757,10 +764,12 @@ class ImageDimension extends FatUtility
     {
         $arr =  [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
-            self::VIEW_MEDIUM => [self::WIDTH => 300, self::HEIGHT => 75],
+            self::VIEW_MEDIUM => [self::WIDTH => 400, self::HEIGHT => 100],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
             self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 500],
+            self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 500],
+            self::VIEW_CLAYOUT2 => [self::WIDTH => 500, self::HEIGHT => 125]
         ];
 
         return self::returnData($arr, self::VIEW_THUMB, $sizeType);

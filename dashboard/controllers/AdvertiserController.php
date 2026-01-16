@@ -345,7 +345,7 @@ class AdvertiserController extends AdvertiserBaseController
             'notification_label_key' => Notification::PROMOTION_APPROVAL_NOTIFICATION,
             'notification_added_on' => date('Y-m-d H:i:s')
         );
-
+        
         if (!Notification::saveNotifications($notificationData)) {
             FatUtility::dieJsonError(Labels::getLabel("ERR_NOTIFICATION_COULD_NOT_BE_SENT", $this->siteLangId));
         }
@@ -353,9 +353,6 @@ class AdvertiserController extends AdvertiserBaseController
         if ($post['promotion_type'] == Promotion::TYPE_SHOP || $post['promotion_type'] == Promotion::TYPE_PRODUCT) {
             $this->set('noMediaTab', 'noMediaTab');
         }
-
-
-
         $this->_template->render(false, false, 'json-success.php');
     }
 
@@ -882,7 +879,7 @@ class AdvertiserController extends AdvertiserBaseController
             FatUtility::dieWithError(Labels::getLabel('Lbl_Invalid_request', $this->siteLangId));
         }
         $promotionType = $promotionDetails['promotion_type'];
-        
+
         $mediaFrm = $this->getPromotionMediaForm($recordId, $promotionType, $promotionDetails['collection_layout_type']);
         $bannerWidth = '';
         $bannerHeight = '';
@@ -1026,6 +1023,8 @@ class AdvertiserController extends AdvertiserBaseController
 
         $srch = new ProductSearch($this->siteLangId);
         $srch->joinSellerProducts();
+        $srch->joinBrands();
+        $srch->joinProductToTax();
         $srch->joinProductToCategory();
         $srch->joinSellerSubscription($this->siteLangId, true);
         $srch->addSubscriptionValidCondition();
@@ -1477,7 +1476,7 @@ class AdvertiserController extends AdvertiserBaseController
         $frm->addHiddenField('', 'page');
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -1503,7 +1502,7 @@ class AdvertiserController extends AdvertiserBaseController
             'onclick' => 'clearPromotionSearch();'
         )); */
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
 
         $frm->addHiddenField('', 'page');
         $frm->addHiddenField('', 'promotion_id');

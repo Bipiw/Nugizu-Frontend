@@ -14,76 +14,79 @@
     justify-content: flex-end;
   }
 
-  li {
-    a {
-      width: 3rem;
-      line-height: 3rem;
-      text-align: center;
-      height: 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      color: $txt-body;
-      border: none;
-      border: $border;
-      border-radius: $common-radius;
-      position: relative;
-      overflow: hidden;
-      margin: 0 3px;
+  &-item {}
 
-      &:hover,
-      &:focus,
-      &:active {
-        text-decoration: none;
-        @include bg-black;
-        border-color: #000;
+  .selected {
+    .pagination-link {
+      @include bg-black;
+      border-color: #000;
+    }
+  }
+
+  .disabled {
+    opacity: 0.4;
+
+    .pagination-link {
+      cursor: not-allowed;
+    }
+  }
+
+  .prev {
+    .pagination-link {
+      &:before {
+        width: 12px;
+        height: 12px;
+        border-#{$start-direction}: 2px solid #333;
+        border-bottom: 2px solid #333;
+        position: absolute;
+        #{$start-direction}: calc(50% - 3px);
+        top: calc(50% - 6px);
+        transform: rotate(45deg);
       }
     }
+  }
 
-    &.selected {
-      a {
-        @include bg-black;
-        border-color: #000;
+  .next {
+    .pagination-link {
+      &:before {
+        width: 12px;
+        height: 12px;
+        border-#{$end-direction}: 2px solid currentColor;
+        border-top: 2px solid currentColor;
+        position: absolute;
+        #{$start-direction}: calc(50% - 8px);
+        top: calc(50% - 6px);
+        transform: rotate(45deg);
       }
     }
+  }
 
-    &.disabled {
-      opacity: 0.4;
 
-      a {
-        cursor: not-allowed;
-      }
-    }
+  &-link {
+    @include bg-white;
+    border: none;
+    border: $border;
+    border-radius: $common-radius;
+    width: $btn-height;
+    aspect-ratio: 1/1;
+    height: $btn-height;
+    line-height: $btn-line-height;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    position: relative;
+    overflow: hidden;
+    margin: 0 3px;
+    padding: 12px;
 
-    &.prev {
-      a {
-        &:before {
-          width: 12px;
-          height: 12px;
-          border-#{$start-direction}: 2px solid #333;
-          border-bottom: 2px solid #333;
-          position: absolute;
-          #{$start-direction}: calc(50% - 3px);
-          top: calc(50% - 6px);
-          transform: rotate(45deg);
-        }
-      }
-    }
-
-    &.next {
-      a {
-        &:before {
-          width: 12px;
-          height: 12px;
-          border-#{$end-direction}: 2px solid currentColor;
-          border-top: 2px solid currentColor;
-          position: absolute;
-          #{$start-direction}: calc(50% - 8px);
-          top: calc(50% - 6px);
-          transform: rotate(45deg);
-        }
-      }
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none;
+      @include bg-black;
+      border-color: #000;
     }
   }
 

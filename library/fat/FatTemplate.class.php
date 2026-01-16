@@ -115,7 +115,7 @@ class FatTemplate
                 if (SYSTEM_LANG_ID  != FatApp::getConfig('CONF_DEFAULT_SITE_LANG', FatUtility::VAR_INT, 1)) {
                     $langCode = strtolower(LANG_CODES_ARR[SYSTEM_LANG_ID]) . '/';
                 }
-
+                
                 if ($displaylangId  != FatApp::getConfig('CONF_DEFAULT_SITE_LANG', FatUtility::VAR_INT, 1)) {
                     $redirectLangCode = strtolower(LANG_CODES_ARR[$displaylangId]) . '/';
                 }

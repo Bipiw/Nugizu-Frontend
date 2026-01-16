@@ -28,13 +28,18 @@ if ($isCodOrPayAtStore && true === $otpVerification) { ?>
             <p class="d-none" id="codCodeSentOnInfo">
                 <?php
                 $msg = Labels::getLabel('LBL_VERIFICATION_CODE_SENT_TO_{EMAIL}', $siteLangId);
+                $userEmail = (string)(isset($userData['credential_email']) && !empty($userData['credential_email']) ? $userData['credential_email'] : '');
                 if (true == $canSendSms) {
                     $phone = $userData['user_phone'];
-                    $msg = Labels::getLabel('LBL_VERIFICATION_CODE_SENT_TO_{PHONE}_AND_{EMAIL}', $siteLangId);
+                    if (empty($userEmail))  {
+                        $msg = Labels::getLabel('LBL_VERIFICATION_CODE_SENT_TO_{PHONE}', $siteLangId);
+                    } else {
+                        $msg = Labels::getLabel('LBL_VERIFICATION_CODE_SENT_TO_{PHONE}_AND_{EMAIL}', $siteLangId);
+                    }
                     $maskedPhoneNumber = LibHelper::phoneNumberMasking(ValidateElement::formatDialCode($userData['user_phone_dcode']) . $phone);
                     $msg =  CommonHelper::replaceStringData($msg, ['{PHONE}' => '<br><strong class="default-ltr">' . $maskedPhoneNumber . '</strong>']);
                 }
-                $maskedEmail = LibHelper::emailAddressMasking($userData['credential_email']);
+                $maskedEmail = LibHelper::emailAddressMasking($userEmail);
                 echo CommonHelper::replaceStringData($msg, ['{EMAIL}' => '<strong>' . $maskedEmail . '</strong>']);
                 ?>
             </p>

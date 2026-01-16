@@ -7,8 +7,8 @@
     .svg {
         position: absolute;
         top: 0;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         fill: $brand-color;
         width: 100%;
         height: 100%;
@@ -40,7 +40,7 @@
 
     &-2 {
         top: 3px;
-        right: 3px;
+        #{$end-direction}: 3px;
         width: 70px;
         height: 70px;
 
@@ -48,8 +48,8 @@
             font-weight: $font-weight-bold;
             transform: rotate(45deg);
             position: absolute;
-            left: 20px;
-            right: 0;
+            #{$start-direction}: 20px;
+            #{$end-direction}: 0;
             top: 10px;
             line-height: 30px;
             text-transform: uppercase;
@@ -81,12 +81,12 @@
 
         .text {
             transform: rotate(45deg);
-            left: 10px;
-            right: 0;
+            #{$start-direction}: 10px;
+            #{$end-direction}: 0;
             line-height: 30px;
             width: 55px;
             top: 8px;
-            margin-left: 0;
+            margin-#{$start-direction}: 0;
         }
 
         &.badges-left {
@@ -96,7 +96,7 @@
 
     &-5 {
         top: 1rem;
-        right: 1rem;
+        #{$end-direction}: 1rem;
         width: 60px;
         height: 60px;
         display: flex;
@@ -115,13 +115,13 @@
     }
 
     &-left {
-        left: 10px;
+        #{$start-direction}: 10px;
         top: 10px;
     }
 
     &-right {
-        right: 10px;
-        top: 10px;
+        // #{$end-direction}: 10px;
+        // top: 10px;
         // svg {
         //     transform: scaleX($transform-direction);
         // }
@@ -132,7 +132,7 @@
     .badges {
         &-4 {
             .text {
-                left: -10px;
+                #{$start-direction}: -10px;
                 top: 6px;
                 // transform: rotate(-45deg);
             }
@@ -144,7 +144,7 @@
 
         &-2 {
             .text {
-                left: 0px;
+                #{$start-direction}: 0px;
                 top: 10px;
                 // transform: rotate( -45deg);
             }
@@ -153,17 +153,19 @@
 }
 
 .badge {
-    font-size: 0.75rem;
-    font-weight: 400;
-    padding: 4px 8px;
     text-align: center;
     white-space: nowrap;
     display: inline-block;
-    border-radius: 0;
+    vertical-align: top;
+    border-radius: 2px;
+    padding: 1px 3px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
 
     //border-radius: $common-radius;
     &-default {
-        background-color: #fff;
+        @include bg-white;
         border: $border;
     }
 
@@ -185,22 +187,22 @@
     }
 
     &-success {
-        background: lighten($success-color, 50);
+        background-color: rgba(lighten($success-color, 0%), 0.1);
         color: $success-color;
     }
 
     &-info {
-        background: lighten($info-color, 30);
+        background-color: rgba(lighten($info-color, 0%), 0.1);
         color: $info-color;
     }
 
     &-danger {
-        background: lighten($danger-color, 30);
+        background-color: rgba(lighten($danger-color, 0%), 0.1);
         color: $danger-color;
     }
 
     &-warning {
-        background: lighten($warning-color, 35);
+        background-color: rgba(lighten($warning-color, 0%), 0.1);
         color: $warning-color;
     }
 }

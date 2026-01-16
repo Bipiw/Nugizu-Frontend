@@ -14,6 +14,10 @@ if (CommonHelper::demoUrl()) {
 ?>
 
 <body class="<?php echo $bodyClass; ?> ">
+    <a href="#main" class="skip-link">
+        <?php echo Labels::getLabel('LBL_SKIP_TO_CONTENT', $siteLangId); ?> <div class="enter" aria-hidden="true"><span class="icn">↵</span>
+            <?php echo Labels::getLabel('LBL_ENTER', $siteLangId); ?></div>
+    </a>
     <script>
         <?php
         if (Message::getInfoCount() > 0 || Message::getDialogCount() > 0) { ?>

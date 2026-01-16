@@ -54,16 +54,16 @@ $(function () {
             if ($("#" + id).length == 0) {
                 $("ul.brandFilter-js").prepend(
                     '<li><label class="checkbox brand" id="brand_' +
-                    val +
-                    '"><input name="brands" data-id="brand_' +
-                    val +
-                    '" value="' +
-                    val +
-                    '" data-title="' +
-                    title +
-                    '" type="checkbox" checked="true"><i class="input-helper">' +
-                    title +
-                    "</i><label></li>"
+                        val +
+                        '"><input name="brands" data-id="brand_' +
+                        val +
+                        '" value="' +
+                        val +
+                        '" data-title="' +
+                        title +
+                        '" type="checkbox" checked="true"><i class="input-helper">' +
+                        title +
+                        "</i><label></li>"
                 );
             }
 
@@ -106,6 +106,30 @@ $(function () {
     });
 
     $(document).on("change", "input[name=conditions]", function () {
+        var id = $(this).parent().parent().find("label").attr("id");
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, false);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+    });
+
+    $(document).on("change", "input[name=types]", function () {
+        var id = $(this).parent().parent().find("label").attr("id");
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, false);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+    });
+
+    $(document).on("change", "input[name=stype]", function () {
         var id = $(this).parent().parent().find("label").attr("id");
         if ($(this).is(":checked")) {
             addFilter(id, this);
@@ -255,6 +279,18 @@ $(function () {
             });
         }
     }
+
+    $(document).on("change", "input[name=attributes]", function () {
+        var id = $(this).parent().parent().find("label").attr("id");
+        if ($(this).is(":checked")) {
+            addFilter(id, this);
+            addToSearchQueryString(id, this);
+        } else {
+            removeFilter(id, this);
+        }
+        removePaginationFromLink();
+        reloadProductListing(frm);
+    });
 });
 
 $(document).on("mouseover mouseout", ".productsListItemsJs", function (e) {
@@ -366,14 +402,14 @@ function addFilter(id, obj) {
     if (!$(".selectedFiltersJs").find("a").hasClass(id)) {
         $(".selectedFiltersJs").prepend(
             "<span class='chip'>" +
-            $filterVal +
-            " <a href='javascript:void(0);' data-yk='" +
-            id +
-            "' class='remove btn-close text-reset " +
-            id +
-            "' " +
-            click +
-            "></a></span>"
+                $filterVal +
+                " <a href='javascript:void(0);' data-yk='" +
+                id +
+                "' class='remove btn-close text-reset " +
+                id +
+                "' " +
+                click +
+                "></a></span>"
         );
     }
     showSelectedFilters();
@@ -642,14 +678,14 @@ function addPricefilter(reloadPage) {
     if (!$(".selectedFiltersJs").find("a").hasClass("price")) {
         $(".selectedFiltersJs").prepend(
             "<span class='chip'> " +
-            currencySymbolLeft +
-            $("input[name=priceFilterMinValue]").val() +
-            currencySymbolRight +
-            " - " +
-            currencySymbolLeft +
-            $("input[name=priceFilterMaxValue]").val() +
-            currencySymbolRight +
-            " <a href='javascript:void(0);' data-yk='price' class='remove price btn-close text-reset' onclick='removePriceFilter(this)'> </a></span>"
+                currencySymbolLeft +
+                $("input[name=priceFilterMinValue]").val() +
+                currencySymbolRight +
+                " - " +
+                currencySymbolLeft +
+                $("input[name=priceFilterMaxValue]").val() +
+                currencySymbolRight +
+                " <a href='javascript:void(0);' data-yk='price' class='remove price btn-close text-reset' onclick='removePriceFilter(this)'> </a></span>"
         );
     }
     searchArr["price_min_range"] = $("input[name=priceFilterMinValue]").val();
@@ -718,7 +754,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
             page = 0;
         }
 
-        $("#productsList").html(fcom.getLoader());
+        $("#productsList").prepend(fcom.getLoader());
         if (0 < page) {
             addPaginationInlink(page);
         } else {
@@ -811,6 +847,7 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         url = url.replace(/\/?$/, "/");
 
         var data = fcom.frmData(frm);
+        data += "&prodTypeArr=" + $prodTypeArr;
         fcom.ajax(url, data, function (res) {
             $(".productFiltersJs").html(res);
             fcom.removeLoader();
@@ -902,6 +939,16 @@ function updatePriceFilter(minPrice, maxPrice, addPriceFilter) {
         });
         if (conditions.length) {
             data = data + "&condition=" + [conditions];
+        }
+        var types = [];
+        $("input:checkbox[name=types]:checked").each(function () {
+            var id = $(this).parent().parent().find("label").attr("id");
+            addToSearchQueryString(id, this);
+            addFilter(id, this);
+            types.push($(this).val());
+        });
+        if (types.length) {
+            data = data + "&type=" + [types];
         }
         /* ] */
 

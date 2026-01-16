@@ -61,10 +61,24 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 	}
 
 	setUpSellerProduct = function (frm) {
-		if (!$(frm).validate()) { return; }
+		if (!$(frm).validate()) {
+			$('html, body').stop().animate({
+				scrollTop: $('.error:first').offset().top - ($(window).height() / 2) + ($('.error:first').outerHeight() / 2)
+			});
+			return;
+		}
 		ykevents.customizeProduct();
 		runningAjaxReq = true;
 		var data = fcom.frmData(frm);
+		if (typeof data === 'string') {
+			data = Object.fromEntries(new URLSearchParams(data));
+		}
+		if (productType === PRODUCT_TYPE_SERVICE) {
+			var slotdata = getServiceSlopsData();
+			var unavilableData = getUnavailableDatesData();
+			data = $.extend(data, slotdata, unavilableData);
+		}
+		var data = jQuery.param(data);
 		fcom.updateWithAjax(fcom.makeUrl('Seller', 'setUpSellerProduct'), data, function (t) {
 			runningAjaxReq = false;
 			if (productType === PRODUCT_TYPE_DIGITAL) {
@@ -138,8 +152,12 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			var final = {};
 			$.extend(final, data, chunk);
 			final.varients = [];
+			if (productType === PRODUCT_TYPE_SERVICE) {
+				var slotdata = getServiceSlopsData();
+				var unavilableData = getUnavailableDatesData();
+				final = $.extend(final, slotdata, unavilableData);
+			}
 			var data = jQuery.param(final);
-
 			$('.optionFld-js').each(function () {
 				var $this = $(this);
 				var errorInRow = false;
@@ -314,7 +332,7 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 		var data = { url_keyword: str, recordId: recordId }
 		fcom.ajax(fcom.makeUrl('Seller', 'isProductRewriteUrlUnique'), data, function (t) {
 			var ans = $.parseJSON(t);
-			$(obj).next().html(ans.msg);
+			$('#linkText').html(ans.msg);
 			if (ans.status == 0) {
 				$(obj).next().addClass('text-danger').removeClass('text-muted');
 			} else {
@@ -322,6 +340,165 @@ $(document).on('change', '.selprodoption_optionvalue_id', function () {
 			}
 		});
 	};
+
+	serviceSlotsForm = function (selprod_id) {
+		fcom.displayProcessing();
+		var slotdata = getServiceSlopsData();
+		var data = jQuery.param(slotdata);
+		fcom.ajax(fcom.makeUrl('seller', 'serviceSlotsForm', [selprod_id]), data, function (t) {
+			fcom.closeProcessing();
+			$.ykmodal(t, false, "modal-dialog-vertical-md");
+			setTimeout(function () { $('.fromTime-js').change(); }, 400);
+		});
+	};
+
+	setupServiceSlots = function (frm) {
+		if (!$(frm).validate()) {
+			return;
+		}
+		if (1 == $(".availabilityType-js:checked").val()) {
+			if (
+				$(".fromTime-js:not(:disabled) option:selected").val() == '' ||
+				$(".toTime-js:not(:disabled) option:selected").val() == ''
+			) {
+				$.ykmsg.error(langLbl.invalidTimeSlot);
+				return false;
+			}
+		} else {
+			if ('' == $(".fromTime-js option:selected").val() || '' == $(".toTime-js option:selected").val()) {
+				$.ykmsg.error(langLbl.invalidTimeSlot);
+				return false;
+			}
+		}
+		var data = fcom.frmData(frm);
+		var params = new URLSearchParams(data);
+		var availability = params.get('tslot_availability');
+		var slotData = {};
+		params.forEach(function (value, key) {
+			let cleanedKey = key.replace(/\[\]$/, '');
+			if (!slotData[cleanedKey]) {
+				slotData[cleanedKey] = [];
+			}
+			slotData[cleanedKey].push(value);
+		});
+		var html = `<input type="hidden" name="tslot_availability" id="tslot_availability" value=${availability}></input>
+		 <div class="js-scrollable table-wrap table-responsive">`;
+		let hasSlots = Object.keys(slotData).some(function (key) {
+			return key.startsWith('tslot_from_time') && slotData[key].some(v => v !== '');
+		});
+		var tslotDays = [];
+		$.each(slotData, function (key, value) {
+			var match = key.match(/^tslot_day\[(\d+)\]$/);
+			if (match && value[0] !== '') {
+				tslotDays.push(value[0]);
+			}
+		});
+		if (!hasSlots || tslotDays.length === 0) {
+			html += `<div class="empty-state">
+        <div class="media"><img src="/images/noslots.png"></div>
+        <div class="align-center">
+            <h5>${NOSLOTS}</h5>
+            <p>${SHOPSLOTS}</p>
+        </div>
+    </div>`;
+		} else {
+			html += `<table class="table">
+					<thead>
+						<tr>
+							<th>Days</th>
+							<th>Timing</th>
+						</tr>
+					</thead>
+					<tbody>`;
+			$.each(tslotDays, function (index, day) {
+				var fromTimes = slotData[`tslot_from_time[${day}]`] || [];
+				var toTimes = slotData[`tslot_to_time[${day}]`] || [];
+				if (fromTimes.length === 0 || toTimes.length === 0 || toTimes.every(v => v === '') || fromTimes.every(v => v === '')) {
+					return true;
+				}
+				html += `<tr>
+						<td>${availability == 2 ? ALL : daysArr[day]}</td>
+						<td><span class="chips">`;
+				$.each(fromTimes, function (i, fromTime) {
+					var toTime = toTimes[i];
+					if (fromTime && toTime) {
+						html += `<span class="chip" data-day="${day}" data-from="${fromTime}" data-to="${toTime}">
+          			 ${fromTime} - ${toTime}
+        			 </span>`;
+					}
+				});
+				html += `</span></td></tr>`;
+				if (availability == 2) {
+					return false;
+				}
+			});
+			html += `</tbody></table>`;
+		}
+		html += `</div>`;
+		$('#shopSettingsBlock').html(html);
+		$('#addSlotBtn').text(EDIT);
+		if (!hasSlots || tslotDays.length === 0) {
+			$('#addSlotBtn').text(ADD);
+		}
+		$.ykmodal.close();
+
+	};
+
+	function getServiceSlopsData() {
+		var tslotAvailability = $('#tslot_availability').val();
+
+		var result = {
+			'tslot_availability': tslotAvailability
+		};
+
+		var usedDays = [];
+
+		$('#shopSettingsBlock .chip').each(function () {
+			var $chip = $(this);
+			var day = $chip.data('day');
+			var from = $chip.data('from');
+			var to = $chip.data('to');
+
+			if (typeof day === 'undefined') return;
+
+			day = parseInt(day);
+			if (!usedDays.includes(day)) {
+				usedDays.push(day);
+				result[`tslot_day[${day}]`] = [String(day)];
+			}
+
+			if (!result[`tslot_from_time[${day}]`]) {
+				result[`tslot_from_time[${day}]`] = [];
+				result[`tslot_to_time[${day}]`] = [];
+			}
+
+			result[`tslot_from_time[${day}]`].push(from);
+			result[`tslot_to_time[${day}]`].push(to);
+		});
+
+		for (var i = 0; i < 7; i++) {
+			if (!result[`tslot_from_time[${i}]`]) {
+				result[`tslot_from_time[${i}]`] = [''];
+				result[`tslot_to_time[${i}]`] = [''];
+			}
+		}
+
+		return result;
+	}
+
+	function getUnavailableDatesData() {
+		var result = {};
+
+		if (flatpickrInstance && flatpickrInstance.selectedDates.length > 0) {
+			result['unavailable_dates[]'] = flatpickrInstance.selectedDates.map(function (date) {
+				return flatpickrInstance.formatDate(date, "Y-m-d");
+			});
+		}
+
+		return result;
+	}
+
+
 })();
 
 $(document).on('click', '.tabs_001', function () {
@@ -552,3 +729,65 @@ $(document).on('click', '.tabs_002', function () {
 	};
 
 })();
+
+$(document).on("click", "#copyBtn", function (e) {
+	var textToCopy = $("#linkText").text();
+
+	if (navigator.clipboard && window.isSecureContext) {
+		navigator.clipboard.writeText(textToCopy);
+		fcom.displaySuccessMessage(langLbl.copiedToClipboard);
+	} else {
+		var temp = $("<input>");
+		$("body").append(temp);
+		temp.val(textToCopy).select();
+		document.execCommand("copy");
+		fcom.displaySuccessMessage(langLbl.copiedToClipboard);
+		temp.remove();
+	}
+});
+
+function initMap(lat, lng) {
+	lat = parseFloat(lat);
+	lng = parseFloat(lng);
+	var map = new google.maps.Map(document.getElementById("map"), {
+		center: {
+			lat: lat,
+			lng: lng
+		},
+		zoom: 12,
+		fullscreenControl: false
+	});
+
+	var marker = new google.maps.Marker({
+		position: {
+			lat: lat,
+			lng: lng
+		},
+		map: map,
+		draggable: true
+	});
+
+	google.maps.event.addListener(marker, "dragend", function (e) {
+		$('#selprod_lng').val(e.latLng.lng());
+		$('#selprod_lat').val(e.latLng.lat());
+	});
+
+	var input = document.getElementById("pac-input");
+	var searchBox = new google.maps.places.SearchBox(input);
+
+	map.addListener("bounds_changed", function () {
+		searchBox.setBounds(map.getBounds());
+	});
+	searchBox.addListener("places_changed", function () {
+		const places = searchBox.getPlaces();
+		if (!places || places.length === 0) return;
+
+		const place = places[0];
+
+		marker.setPosition(place.geometry.location);
+
+		map.panTo(place.geometry.location);
+		$('#selprod_lng').val(place.geometry.location.lng());
+		$('#selprod_lat').val(place.geometry.location.lat());
+	});
+}

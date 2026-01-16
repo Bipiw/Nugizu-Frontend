@@ -10,7 +10,7 @@
         'prodcat_status' => Labels::getLabel('LBL_STATUS', $siteLangId),
     );
     if ($canEdit) {
-        $arr_flds['action'] = '';
+        $arr_flds['action'] = Labels::getLabel('LBL_ACTIONS', $siteLangId);
     }
     $tableClass = '';
     if (0 < count($arrListing)) {
@@ -32,13 +32,13 @@
                 case 'listserial':
                     $td->appendElement('plaintext', array(), $sr_no, true);
                     break;
-                case 'prodcat_name':  
+                case 'prodcat_name':
                     $imageDimensions = ImageDimension::getData(ImageDimension::TYPE_CATEGORY_ICON, ImageDimension::VIEW_THUMB);
                     $uploadedTime = AttachedFile::setTimeParam($row['prodcat_updated_on']);
                     $image = '<img data-aspect-ratio = "' . $imageDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'] . '" title="' . $row['prodcat_name'] . '" alt="' . $row['prodcat_name'] . '" src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('category', 'icon', array($row['prodcat_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg') . '">';
 
                     $html = '<div class="product-profile">
-                                <figure class="product-profile__pic">
+                                <figure class="product-profile-thumbnail">
                                     ' . $image . '
                                 </figure>
                                 <div class="product-profile__description">
@@ -46,7 +46,7 @@
                                     <div class="product-profile__sub_title"> (' . $row['prodcat_identifier'] . ') </div>
                                 </div>
                             </div>';
-                    $td->appendElement('plaintext', array(), $html, true);                   
+                    $td->appendElement('plaintext', array(), $html, true);
 
                     break;
                 case 'prodcat_parent':
@@ -66,18 +66,16 @@
                     break;
                 case 'action':
                     $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     if ($row['prodcat_status'] == ProductCategory::REQUEST_PENDING) {
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'onclick' => "addCategoryReqForm(" . $row['prodcat_id'] . ")", 'class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            array('href' => 'javascript:void(0)', 'onclick' => "addCategoryReqForm(" . $row['prodcat_id'] . ")", 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
                             true
                         );
                     }

@@ -10,9 +10,27 @@ class BrandsController extends MyAppController
     public function index()
     {
         $brandSrch = Brand::getListingObj($this->siteLangId, array('brand_id', 'IFNULL(TRIM(brand_name), TRIM(brand_identifier)) as brand_name'), true);
-        $brandSrch->doNotCalculateRecords();
-        $brandSrch->doNotLimitRecords();
         $brandSrch->addOrder('brand_name', 'asc');
+
+        if (true === MOBILE_APP_API_CALL) {
+            $data = FatApp::getPostedData();
+            $page = (empty($data['page']) || FatUtility::int($data['page']) <= 0) ? 1 : FatUtility::int($data['page']);
+            $pageSize = FatApp::getPostedData('pageSize', FatUtility::VAR_INT, 20);
+
+            $data['page'] = $page;
+            $data['pageSize'] = $pageSize;
+            $this->setRecordCount(clone $brandSrch, $data['pageSize'], $data['page'], $data);
+
+            $brandSrch->doNotCalculateRecords();
+            $brandSrch->setPageNumber($page);
+            if ($pageSize) {
+                $brandSrch->setPageSize($pageSize);
+            }
+        } else {
+            $brandSrch->doNotCalculateRecords();
+            $brandSrch->doNotLimitRecords();
+        }
+
         $brandRs = $brandSrch->getResultSet();
         $brandsArr = FatApp::getDb()->fetchAll($brandRs);
         if (true === MOBILE_APP_API_CALL) {
@@ -89,6 +107,7 @@ class BrandsController extends MyAppController
         }
         $this->set('layoutDirection', Language::getLayoutDirection($this->siteLangId));
         $this->set('allBrands', $brandsArr);
+        LibHelper::trackEvent('Brands-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -105,7 +124,6 @@ class BrandsController extends MyAppController
 
         $brandSrch = Brand::getListingObj($this->siteLangId, array('brand_id', 'IFNULL(brand_name, brand_identifier) as brand_name'), true);
         $brandSrch->addCondition('brand_id', '=', $brandId);
-        $brandSrch->addOrder('brand_name', 'asc');
         $brandSrch->doNotCalculateRecords();
         $brandSrch->setPageSize(1);
         $brandRs = $brandSrch->getResultSet();
@@ -229,6 +247,10 @@ class BrandsController extends MyAppController
             'showBreadcrumb' => true,
             'pageSizeArr' => FilterHelper::getPageSizeArr($this->siteLangId)
         );
+        if ($page = 1) {
+            $eventdata = array_merge($get, ['brand_id' => $brandId]);
+            LibHelper::trackEvent('brand-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
 
         if (FatUtility::isAjaxCall() && $viewType != 'popup') {
             $this->set('products', $products);

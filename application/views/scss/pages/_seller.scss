@@ -37,7 +37,8 @@
 
 .short-nav {
     @include media-breakpoint-down(md) {
-        background-color: #fff;
+
+        @include bg-white;
         box-shadow: 0px 0px 28px 0px rgba(0, 0, 0, 0.05);
         z-index: 1050;
         position: fixed;
@@ -58,7 +59,7 @@
         }
 
         &--on & {
-            background: $gray-light;
+            background: $bg-gray-light;
             padding: 0;
             #{$start-direction}: 0;
             visibility: visible;
@@ -117,6 +118,8 @@
     //background-color: var(--brand-color);
     // color: var(--brand-color-inverse);
     &:after {
+        background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+        // backdrop-filter: blur(8px);
         position: absolute;
         top: 0;
         #{$start-direction}: 0;
@@ -125,9 +128,7 @@
         z-index: 0;
         content: "";
         opacity: 0.6;
-        background: #232526;
-        background: -webkit-gradient(linear, left top, right top, from(#414345), to(#232526));
-        background: linear-gradient(to right, #414345, #232526);
+
     }
 
     .container {
@@ -185,10 +186,9 @@
 }
 
 .seller-register-form {
+    @include bg-white;
     //margin: 3.125rem 0;
     padding: 2rem;
-    background: rgba(255, 255, 255, 0.95);
-    color: $txt-body;
     width: 100%;
     border-radius: $common-radius;
     position: relative;
@@ -244,7 +244,7 @@
         }
 
         p {
-            color: lighten($txt-body, 50%);
+            color: $txt-gray;
         }
     }
 }
@@ -318,7 +318,8 @@
         flex-direction: column;
         border-radius: 20px;
         box-shadow: 0px 0px 12px #00000029;
-        background-color: #fff;
+
+        @include bg-white;
 
         h4 {
             font-size: 2rem;
@@ -368,7 +369,7 @@
                 &:after {
                     content: "";
                     bottom: 0;
-                    background: $brand-color;
+                    background-color: $brand-color;
                     color: $brand-color-inverse;
                     height: 2px;
                     width: 0;
@@ -395,7 +396,9 @@
 .yk-login--wrapper {
     @include media-breakpoint-down(md) {
         & {
-            background-color: #fff;
+
+            @include bg-white;
+            @include bg-white;
             box-shadow: 0px 0px 28px 0px rgba(0, 0, 0, 0.05);
             z-index: 1050;
             position: fixed;

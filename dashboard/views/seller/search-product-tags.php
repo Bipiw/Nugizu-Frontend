@@ -68,14 +68,14 @@ $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
     <script>
         var productsArr = [<?php echo '"' . implode('","', $productsArr) . '"' ?>];
         var langId = <?php echo $langId; ?>;
-        $("document").ready(function() {
-            getTagsAutoComplete = function(e) {
+        $("document").ready(function () {
+            getTagsAutoComplete = function (e) {
                 var keyword = e.detail.value;
                 var list = [];
                 fcom.ajax(fcom.makeUrl('Seller', 'tagsAutoComplete'), {
                     keyword: keyword,
                     langId: langId
-                }, function(t) {
+                }, function (t) {
                     var ans = $.parseJSON(t);
                     for (i = 0; i < ans.length; i++) {
                         list.push({
@@ -88,24 +88,25 @@ $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
                 });
             }
 
-            $.each(productsArr, function(index, value) {
-                tagify = new Tagify(document.querySelector('input[name=tag_name' + value + ']'), {
-                        whitelist: [],
-                        delimiters: "#",
-                        editTags: false,
-                        backspace: false
-                    })
-                    .on('dropdown:select', attachTag).on('add', addTagData).on('remove', removeTagData)
-                    .on('input', getTagsAutoComplete).on('focus', getTagsAutoComplete);
-            });
-
-            $.each(productsArr, function(index, value) {
+            $.each(productsArr, function (index, value) {
                 tagify = new Tagify(document.querySelector('input[name=tag_name' + value + ']'), {
                     whitelist: [],
                     delimiters: "#",
                     editTags: false,
                     backspace: false
-                }).on('focus', getTagsAutoComplete).on('dropdown:select', addTagData).on('remove', removeTagData).on('input', getTagsAutoComplete);
+                })
+                    .on('dropdown:select', attachTag).on('add', addTagData).on('remove', removeTagData)
+                    .on('input', getTagsAutoComplete).on('focus', getTagsAutoComplete);
+            });
+
+            $.each(productsArr, function (index, value) {
+                tagify = new Tagify(document.querySelector('input[name=tag_name' + value + ']'), {
+                    whitelist: [],
+                    delimiters: "#",
+                    editTags: false,
+                    backspace: false
+                }).on('focus', getTagsAutoComplete).on('dropdown:select', addTagData).on('remove',
+                    removeTagData).on('input', getTagsAutoComplete);
             });
 
         });

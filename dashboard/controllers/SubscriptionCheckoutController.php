@@ -55,12 +55,16 @@ class SubscriptionCheckoutController extends LoggedUserController
         $prodSrch->joinPackage();
 
         $prodSrch->addCondition('spplan_id', '=', $spplan_id);
-        $fields = array('spplan_id', 'spplan_price', 'spackage_images_per_product', 'spackage_type', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'spplan_interval', 'spplan_frequency', 'spackage_commission_rate');
+        $fields = array('spplan_id', 'spplan_price', 'spackage_images_per_product', 'spackage_type', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'spplan_interval', 'spplan_frequency', 'spackage_commission_rate', 'spackage_listing_priority');
         $prodSrch->addMultipleFields($fields);
         $prodSrch->doNotCalculateRecords();
         $prodSrch->setPageSize(1);
         $rs = $prodSrch->getResultSet();
-        return  FatApp::getDb()->fetch($rs);
+        $res =  FatApp::getDb()->fetch($rs);
+        if (!empty($res) && !FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $res['spackage_rfq_offers_allowed'] = 0;
+        }
+        return $res;
     }
 
     private function getSubscriptionCartLangData($spplan_id, $lang_id)
@@ -202,6 +206,7 @@ class SubscriptionCheckoutController extends LoggedUserController
                     OrderSubscription::DB_TBL_PREFIX . 'plan_id' => $subscriptionInfo['spplan_id'],
                     OrderSubscription::DB_TBL_PREFIX . 'interval' => $subscriptionInfo['spplan_interval'],
                     OrderSubscription::DB_TBL_PREFIX . 'frequency' => $subscriptionInfo['spplan_frequency'],
+                    OrderSubscription::DB_TBL_PREFIX . 'listing_priority' => $subscriptionInfo['spackage_listing_priority'],
                     OrderSubscription::DB_TBL_PREFIX . 'commission' => $subscriptionInfo['spackage_commission_rate'],
                     OrderSubscription::DB_TBL_PREFIX . 'status_id' => FatApp::getConfig("CONF_DEFAULT_SUBSCRIPTION_ORDER_STATUS"),
                     'subscriptionsLangData' => $subscriptionLangData,
@@ -246,7 +251,6 @@ class SubscriptionCheckoutController extends LoggedUserController
         }
         /* ] */
         /* ] */
-
         $orderObj = new Orders();
         if ($orderObj->addUpdateOrder($orderData, $this->siteLangId)) {
             $order_id = $orderObj->getOrderId();
@@ -481,7 +485,6 @@ class SubscriptionCheckoutController extends LoggedUserController
             LibHelper::dieJsonError(Labels::getLabel("LBL_Invalid_Payment_method,_Please_contact_Webadmin.", $this->siteLangId));
         }
 
-
         if ($cartSummary['cartWalletSelected'] && $cartSummary['orderPaymentGatewayCharges'] == 0) {
             LibHelper::dieJsonError(Labels::getLabel('ERR_TRY_TO_PAY_USING_WALLET_BALANCE_AS_AMOUNT_FOR_PAYMENT_GATEWAY_IS_NOT_ENOUGH.', $this->siteLangId));
         }
@@ -533,7 +536,7 @@ class SubscriptionCheckoutController extends LoggedUserController
     {
         $orderId = $_SESSION['subscription_shopping_cart']["order_id"] ?? '';
         $this->set('couponsList', DiscountCoupons::getValidSubscriptionCoupons($this->userParentId, $this->siteLangId, '', $orderId));
-        
+
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->_template->render(false, false, 'json-success.php', true, false);
     }
@@ -610,22 +613,23 @@ class SubscriptionCheckoutController extends LoggedUserController
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'subscriptions'));
         }
         $statusArr = Orders::getActiveSubscriptionStatusArr();
-        // $endDate = date("Y-m-d");
+
         $srch = new OrderSubscriptionSearch();
         $srch->joinOrders();
         $srch->joinOrderUser();
+        $srch->joinSubscription();
+        $srch->joinPackage();
         $srch->addCondition('order_payment_status', '=', ORDERS::ORDER_PAYMENT_PAID);
         $srch->addCondition('ossubs_status_id', 'in', $statusArr);
         $srch->addCondition('ossubs_id', '=', $ossubs_id);
-        $srch->addCondition('ossubs_type', '=', SellerPackages::PAID_TYPE);
-        $srch->addCondition('order_user_id', '=', $this->userParentId);
-        // $srch->addCondition('ossubs_till_date', '<=', $endDate);
+        $srch->addCondition('ossubs_type', '!=', SellerPackages::FREE_TYPE);
         $srch->addCondition('ossubs_till_date', '!=', '0000-00-00');
-        //$srch->addCondition('user_autorenew_subscription', '!=', 1);
-        $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_plan_id', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission'));  
+        $srch->addMultipleFields(array('order_user_id', 'order_id', 'order_number', 'ossubs_id', 'spackage_type', 'spackage_images_per_product', 'spackage_products_allowed', 'spackage_inventory_allowed', 'spackage_rfq_offers_allowed', 'spackage_commission_rate', 'spackage_listing_priority', 'ossubs_plan_id', 'ossubs_type', 'ossubs_price', 'ossubs_images_allowed', 'ossubs_products_allowed', 'ossubs_inventory_allowed', 'ossubs_rfq_offers_allowed', 'ossubs_interval', 'ossubs_frequency', 'ossubs_commission', 'ossubs_listing_priority', 'spplan_interval', 'spplan_frequency', 'spplan_price', 'spackage_override'));
+
+        $srch->addCondition('order_user_id', '=', $this->userParentId);
         $srch->addOrder('ossubs_id', 'desc');
         $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);     
+        $srch->setPageSize(1);
         $activeSub = (array) FatApp::getDb()->fetch($srch->getResultSet(), 'ossubs_id');
 
         if (empty($activeSub) && count($activeSub) == 0) {
@@ -633,10 +637,47 @@ class SubscriptionCheckoutController extends LoggedUserController
             FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'subscriptions'));
         }
 
+        if ($activeSub['spackage_type'] == SellerPackages::ADDON_TYPE) {
+            if (!UserPrivilege::isUserHasValidSubsription($this->userParentId)) {
+                Message::addInfo(Labels::getLabel("MSG_PLEASE_BUY_SUBSCRIPTION", $this->siteLangId));
+                FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
+            }
+        }
+
         $userId = $activeSub['order_user_id'];
         $userBalance = User::getUserBalance($userId);
 
-        if ($userBalance < $activeSub['ossubs_price']) {
+        if (!FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0)) {
+            $activeSub['ossubs_rfq_offers_allowed'] = 0;
+            $activeSub['spackage_rfq_offers_allowed'] = 0;
+        }
+
+        if ($activeSub['spackage_override']) {
+            $rImagesPerProduct = $activeSub['spackage_images_per_product'];
+            $rProductsAllowed = $activeSub['spackage_products_allowed'];
+            $rInventoriesAllowed = $activeSub['spackage_inventory_allowed'];
+            $rRfqAllowed = $activeSub['spackage_rfq_offers_allowed'];
+            $rInterval = $activeSub['spplan_interval'];
+            $rFrequency = $activeSub['spplan_frequency'];
+            $rCommissionRate = $activeSub['spackage_commission_rate'];
+            $rlistingPriority = $activeSub['spackage_listing_priority'];
+            $renewalCharges = $activeSub['spplan_price'];
+            if (!UserPrivilege::canSellerUpgradeOrDowngradePlan($userId, $activeSub['ossubs_plan_id'], $this->siteLangId)) {
+                FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'Packages'));
+            }
+        } else {
+            $rImagesPerProduct = $activeSub['ossubs_images_allowed'];
+            $rProductsAllowed = $activeSub['ossubs_products_allowed'];
+            $rInventoriesAllowed = $activeSub['ossubs_inventory_allowed'];
+            $rRfqAllowed = $activeSub['ossubs_rfq_offers_allowed'];
+            $rInterval = $activeSub['ossubs_interval'];
+            $rFrequency = $activeSub['ossubs_frequency'];
+            $rCommissionRate = $activeSub['ossubs_commission'];
+            $rlistingPriority = $activeSub['ossubs_listing_priority'];
+            $renewalCharges = $activeSub['ossubs_price'];
+        }
+
+        if ($userBalance < $renewalCharges) {
             $low_bal_msg = str_replace("{clickhere}", '<a href="' . UrlHelper::generateUrl('account', 'credits') . '">' . Labels::getLabel('LBL_Click_Here', $this->siteLangId) . '</a>', Labels::getLabel('MSG_Please_Maintain_your_wallet_balance_to_renew_subscription_{clickhere}', $this->siteLangId));
 
             Message::addErrorMessage($low_bal_msg);
@@ -649,9 +690,6 @@ class SubscriptionCheckoutController extends LoggedUserController
         $orderData['order_id'] = $order_id;
         $orderData['order_number'] = false;
         $orderData['order_user_id'] = $userId;
-        /* $orderData['order_user_name'] = $userDataArr['user_name'];
-        $orderData['order_user_email'] = $userDataArr['credential_email'];
-        $orderData['order_user_phone'] = $userDataArr['user_phone']; */
         $orderData['order_payment_status'] = Orders::ORDER_PAYMENT_PENDING;
         $orderData['order_date_added'] = date('Y-m-d H:i:s');
         $orderData['order_type'] = Orders::ORDER_SUBSCRIPTION;
@@ -696,13 +734,13 @@ class SubscriptionCheckoutController extends LoggedUserController
         $orderData['order_admin_comments'] = '';
         $orderData['order_reward_point_used'] = 0;
         $orderData['order_reward_point_value'] = 0;
-        $orderData['order_net_amount'] = $activeSub['ossubs_price'];
-        $orderData['order_wallet_amount_charge'] = $activeSub['ossubs_price'];
+        $orderData['order_net_amount'] = $renewalCharges;
+        $orderData['order_wallet_amount_charge'] = $renewalCharges;
 
         // Discussin Required
         $orderData['order_cart_data'] = '';
 
-        $allLanguages = Language::getAllNames();   
+        $allLanguages = Language::getAllNames();
 
         $orderLangData = array();
         $orderData['orderLangData'] = $orderLangData;
@@ -718,20 +756,21 @@ class SubscriptionCheckoutController extends LoggedUserController
         }
 
         $orderData['subscriptions'][SubscriptionCart::SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT . $activeSub['ossubs_plan_id']] = array(
-            OrderSubscription::DB_TBL_PREFIX . 'price' => $activeSub['ossubs_price'],
-            OrderSubscription::DB_TBL_PREFIX . 'images_allowed' => $activeSub['ossubs_images_allowed'],
-            OrderSubscription::DB_TBL_PREFIX . 'products_allowed' => $activeSub['ossubs_products_allowed'],
-            OrderSubscription::DB_TBL_PREFIX . 'inventory_allowed' => $activeSub['ossubs_inventory_allowed'],
-            OrderSubscription::DB_TBL_PREFIX . 'rfq_offers_allowed' => $activeSub['ossubs_rfq_offers_allowed'],
+            OrderSubscription::DB_TBL_PREFIX . 'price' => $renewalCharges,
+            OrderSubscription::DB_TBL_PREFIX . 'images_allowed' => $rImagesPerProduct,
+            OrderSubscription::DB_TBL_PREFIX . 'products_allowed' => $rProductsAllowed,
+            OrderSubscription::DB_TBL_PREFIX . 'inventory_allowed' => $rInventoriesAllowed,
+            OrderSubscription::DB_TBL_PREFIX . 'rfq_offers_allowed' => $rRfqAllowed,
+            OrderSubscription::DB_TBL_PREFIX . 'listing_priority' => $rlistingPriority,
             OrderSubscription::DB_TBL_PREFIX . 'plan_id' => $activeSub['ossubs_plan_id'],
             OrderSubscription::DB_TBL_PREFIX . 'type' => $activeSub['ossubs_type'],
-            OrderSubscription::DB_TBL_PREFIX . 'interval' => $activeSub['ossubs_interval'],
-            OrderSubscription::DB_TBL_PREFIX . 'frequency' => $activeSub['ossubs_frequency'],
-            OrderSubscription::DB_TBL_PREFIX . 'commission' => $activeSub['ossubs_commission'],
+            OrderSubscription::DB_TBL_PREFIX . 'interval' => $rInterval,
+            OrderSubscription::DB_TBL_PREFIX . 'frequency' => $rFrequency,
+            OrderSubscription::DB_TBL_PREFIX . 'commission' => $rCommissionRate,
             OrderSubscription::DB_TBL_PREFIX . 'status_id' => FatApp::getConfig("CONF_DEFAULT_ORDER_STATUS"),
             'subscriptionsLangData' => $subscriptionLangData,
         );
-       
+
         $orderData['subscrCharges'][SubscriptionCart::SUBSCRIPTION_CART_KEY_PREFIX_PRODUCT . $activeSub['ossubs_plan_id']] = array(
 
             OrderProduct::CHARGE_TYPE_DISCOUNT => array(
@@ -748,13 +787,13 @@ class SubscriptionCheckoutController extends LoggedUserController
         /* [ Add order Type[ */
         $orderData['order_type'] = Orders::ORDER_SUBSCRIPTION;
         $orderData['order_renew'] = 1;
-   
+
         $orderObj = new Orders();
         if ($orderObj->addUpdateOrder($orderData, $this->siteLangId)) {
             $order_id = $orderObj->getOrderId();
 
             $orderPaymentObj = new OrderPayment($order_id);
-            if ($orderPaymentObj->chargeUserWallet($activeSub['ossubs_price'])) {
+            if ($orderPaymentObj->chargeUserWallet($renewalCharges)) {
                 Message::addMessage(Labels::getLabel("MSG_Subscription_Successfully_renewed", $this->siteLangId));
                 FatApp::redirectUser(UrlHelper::generateUrl('Seller', 'subscriptions'));
             }

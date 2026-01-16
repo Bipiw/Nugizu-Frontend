@@ -260,8 +260,8 @@ temporary rendered events).
 
 /* TODO: move to timegrid/daygrid */
 
-.fc-scroller > .fc-day-grid,
-.fc-scroller > .fc-time-grid {
+.fc-scroller>.fc-day-grid,
+.fc-scroller>.fc-time-grid {
     position: relative;
     /* re-scope all positions */
     width: 100%;
@@ -290,7 +290,7 @@ temporary rendered events).
 
 .fc-event,
 .fc-event:hover {
-    color: #fff;
+    color: var(--txt-white);
     /* default TEXT color */
     text-decoration: none;
     /* if <a> has an href */
@@ -341,7 +341,7 @@ temporary rendered events).
     z-index: 9999;
     /* user of this util can scope within a lower z-index */
     top: 50%;
-    left: 50%;
+    #{$start-direction}: 50%;
     width: 40px;
     height: 40px;
     margin-#{$start-direction}: -20px;
@@ -365,9 +365,9 @@ temporary rendered events).
     /* same z-index as fc-bg, behind text */
     /* overcome the borders */
     top: -1px;
-    right: -1px;
+    #{$end-direction}: -1px;
     bottom: -1px;
-    left: -1px;
+    #{$start-direction}: -1px;
     /* darkening effect */
     background: #000;
     opacity: 0.25;
@@ -430,7 +430,7 @@ temporary rendered events).
 .fc-ltr .fc-h-event .fc-start-resizer,
 .fc-rtl .fc-h-event .fc-end-resizer {
     cursor: w-resize;
-    left: -1px;
+    #{$start-direction}: -1px;
     /* overcome border */
 }
 
@@ -439,7 +439,7 @@ temporary rendered events).
 .fc-ltr .fc-h-event .fc-end-resizer,
 .fc-rtl .fc-h-event .fc-start-resizer {
     cursor: e-resize;
-    right: -1px;
+    #{$end-direction}: -1px;
     /* overcome border */
 }
 
@@ -497,12 +497,12 @@ be a descendant of the grid when it is being dragged.
     padding: 0 1px;
 }
 
-tr:first-child > td > .fc-day-grid-event {
+tr:first-child>td>.fc-day-grid-event {
     margin-top: 2px;
     /* a little bit more space before the first event */
 }
 
-.fc-mirror-skeleton tr:first-child > td > .fc-day-grid-event {
+.fc-mirror-skeleton tr:first-child>td>.fc-day-grid-event {
     margin-top: 0;
     /* except for mirror skeleton */
 }
@@ -610,7 +610,7 @@ TODO: more distinction between this file and common.css
 }
 
 .fc-unthemed .fc-popover {
-    background-color: $bg-white;
+    @include bg-white;
 }
 
 .fc-unthemed .fc-divider,
@@ -635,8 +635,7 @@ from https://feathericons.com/ and built with IcoMoon
 
 @font-face {
     font-family: "fcicons";
-    src: url("data:application/x-font-ttf;charset=utf-8;base64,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")
-        format("truetype");
+    src: url("data:application/x-font-ttf;charset=utf-8;base64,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") format("truetype");
     font-weight: normal;
     font-style: normal;
 }
@@ -760,13 +759,13 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
 /* "primary" coloring */
 
 .fc-button-primary {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #2c3e50;
     border-color: #2c3e50;
 }
 
 .fc-button-primary:hover {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #1e2b37;
     border-color: #1a252f;
 }
@@ -777,14 +776,14 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
 }
 
 .fc-button-primary:disabled {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #2c3e50;
     border-color: #2c3e50;
 }
 
 .fc-button-primary:not(:disabled):active,
 .fc-button-primary:not(:disabled).fc-button-active {
-    color: #fff;
+    color: var(--txt-white);
     background-color: #1a252f;
     border-color: #151e27;
 }
@@ -813,33 +812,33 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
     vertical-align: middle;
 }
 
-.fc-button-group > .fc-button {
+.fc-button-group>.fc-button {
     position: relative;
 
     -ms-flex: 1 1 auto;
     flex: 1 1 auto;
 }
 
-.fc-button-group > .fc-button:hover {
+.fc-button-group>.fc-button:hover {
     z-index: 1;
 }
 
-.fc-button-group > .fc-button:focus,
-.fc-button-group > .fc-button:active,
-.fc-button-group > .fc-button.fc-button-active {
+.fc-button-group>.fc-button:focus,
+.fc-button-group>.fc-button:active,
+.fc-button-group>.fc-button.fc-button-active {
     z-index: 1;
 }
 
-.fc-button-group > .fc-button:not(:first-child) {
+.fc-button-group>.fc-button:not(:first-child) {
     margin-#{$start-direction}: -1px;
 }
 
-.fc-button-group > .fc-button:not(:last-child) {
+.fc-button-group>.fc-button:not(:last-child) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
 
-.fc-button-group > .fc-button:not(:first-child) {
+.fc-button-group>.fc-button:not(:first-child) {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
 }
@@ -880,7 +879,7 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
 
 /* inner content */
 
-.fc-toolbar > * > :not(:first-child) {
+.fc-toolbar>*> :not(:first-child) {
     margin-#{$start-direction}: 0.75em;
 }
 
@@ -908,7 +907,7 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
 }
 
 .fc-view,
-.fc-view > table {
+.fc-view>table {
     /* so dragged elements can be above the view's main element */
     position: relative;
     z-index: 1;
@@ -918,6 +917,7 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
     .fc {
         max-width: 100% !important;
     }
+
     /* Global Event Restyling
   --------------------------------------------------------------------------------------------------*/
     .fc-event {
@@ -925,9 +925,11 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
         color: #000 !important;
         page-break-inside: avoid;
     }
+
     .fc-event .fc-resizer {
         display: none;
     }
+
     /* Table & Day-Row Restyling
   --------------------------------------------------------------------------------------------------*/
     .fc th,
@@ -939,6 +941,7 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
         border-color: #ccc !important;
         background: #fff !important;
     }
+
     /* kill the overlaid, absolutely-positioned components */
     /* common... */
     .fc-bg,
@@ -951,6 +954,7 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
     .fc-mirror-container {
         display: none;
     }
+
     /* don't force a min-height on rows (for DayGrid) */
     .fc tbody .fc-row {
         height: auto !important;
@@ -958,48 +962,58 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
         min-height: 0 !important;
         /* undo the min-height from each view's specific stylesheet */
     }
+
     .fc tbody .fc-row .fc-content-skeleton {
         position: static;
         /* undo .fc-rigid */
         padding-bottom: 0 !important;
         /* use a more border-friendly method for this... */
     }
+
     .fc tbody .fc-row .fc-content-skeleton tbody tr:last-child td {
         /* only works in newer browsers */
         padding-bottom: 1em;
         /* ...gives space within the skeleton. also ensures min height in a way */
     }
+
     .fc tbody .fc-row .fc-content-skeleton table {
         /* provides a min-height for the row, but only effective for IE, which exaggerates this value,
        making it look more like 3em. for other browers, it will already be this tall */
         height: 1em;
     }
+
     /* Undo month-view event limiting. Display all events and hide the "more" links
   --------------------------------------------------------------------------------------------------*/
     .fc-more-cell,
     .fc-more {
         display: none !important;
     }
+
     .fc tr.fc-limited {
         display: table-row !important;
     }
+
     .fc td.fc-limited {
         display: table-cell !important;
     }
+
     .fc-popover {
         display: none;
         /* never display the "more.." popover in print mode */
     }
+
     /* TimeGrid Restyling
   --------------------------------------------------------------------------------------------------*/
     /* undo the min-height 100% trick used to fill the container's height */
     .fc-time-grid {
         min-height: 0 !important;
     }
+
     /* don't display the side axis at all ("all-day" and time cells) */
     .fc-timeGrid-view .fc-axis {
         display: none;
     }
+
     /* don't display the horizontal lines */
     .fc-slats,
     .fc-time-grid hr {
@@ -1007,18 +1021,22 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
         display: none !important;
         /* important overrides inline declaration */
     }
+
     /* let the container that holds the events be naturally positioned and create real height */
     .fc-time-grid .fc-content-skeleton {
         position: static;
     }
+
     /* in case there are no events, we still want some height */
     .fc-time-grid .fc-content-skeleton table {
         height: 4em;
     }
+
     /* kill the horizontal spacing made by the event container. event margins will be done below */
     .fc-time-grid .fc-event-container {
         margin: 0 !important;
     }
+
     /* TimeGrid *Event* Restyling
   --------------------------------------------------------------------------------------------------*/
     /* naturally position events, vertically stacking them */
@@ -1026,35 +1044,43 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
         position: static !important;
         margin: 3px 2px !important;
     }
+
     /* for events that continue to a future day, give the bottom border back */
     .fc-time-grid .fc-event.fc-not-end {
         border-bottom-width: 1px !important;
     }
+
     /* indicate the event continues via "..." text */
     .fc-time-grid .fc-event.fc-not-end:after {
         content: "...";
     }
+
     /* for events that are continuations from previous days, give the top border back */
     .fc-time-grid .fc-event.fc-not-start {
         border-top-width: 1px !important;
     }
+
     /* indicate the event is a continuation via "..." text */
     .fc-time-grid .fc-event.fc-not-start:before {
         content: "...";
     }
+
     /* time */
     /* undo a previous declaration and let the time text span to a second line */
     .fc-time-grid .fc-event .fc-time {
         white-space: normal !important;
     }
+
     /* hide the the time that is normally displayed... */
     .fc-time-grid .fc-event .fc-time span {
         display: none;
     }
+
     /* ...replace it with a more verbose version (includes AM/PM) stored in an html attribute */
     .fc-time-grid .fc-event .fc-time:after {
         content: attr(data-full);
     }
+
     /* Vertical Scroller & Containers
   --------------------------------------------------------------------------------------------------*/
     /* kill the scrollbars and allow natural height */
@@ -1065,11 +1091,13 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
         overflow: visible !important;
         height: auto !important;
     }
+
     /* kill the horizontal border/padding used to compensate for scrollbars */
     .fc-row {
         border: 0 !important;
         margin: 0 !important;
     }
+
     /* Button Controls
   --------------------------------------------------------------------------------------------------*/
     .fc-button-group,
@@ -1157,7 +1185,7 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
     text-align: center;
 }
 
-.fc-dayGrid-view td.fc-week-number > * {
+.fc-dayGrid-view td.fc-week-number>* {
     /* work around the way we do column resizing and ensure a minimum width */
     display: inline-block;
     min-width: 1.25em;
@@ -1347,12 +1375,12 @@ Lots taken from Flatly (MIT): https://bootswatch.com/4/flatly/bootstrap.css
     border: 0 hidden transparent;
 }
 
-.fc-time-grid > .fc-bg {
+.fc-time-grid>.fc-bg {
     z-index: 1;
 }
 
 .fc-time-grid .fc-slats,
-.fc-time-grid > hr {
+.fc-time-grid>hr {
     /* the <hr> TimeGridView injects when grid is shorter than scroller */
     position: relative;
     z-index: 2;
@@ -1574,7 +1602,7 @@ be a descendant of the grid when it is being dragged.
     border-color: inherit;
     background: #fff;
     /* horizontally center */
-    left: 50%;
+    #{$start-direction}: 50%;
     margin-#{$start-direction}: -5px;
     /* center on the bottom edge */
     bottom: -5px;
@@ -1680,7 +1708,7 @@ be a descendant of the grid when it is being dragged.
     width: 10px;
     border-radius: 50%;
     top: 0.7rem;
-    left: 0.75rem;
+    #{$start-direction}: 0.75rem;
 }
 
 .fc-unthemed .fc-event.fc-not-start.fc-end .fc-content,
@@ -1707,7 +1735,7 @@ be a descendant of the grid when it is being dragged.
     font-weight: normal;
 }
 
-.fc-unthemed .fc-list-item-title > a {
+.fc-unthemed .fc-list-item-title>a {
     font-size: 1rem;
     font-weight: 500;
 }
@@ -1814,7 +1842,7 @@ be a descendant of the grid when it is being dragged.
     content: "";
 }
 
-.fc-unthemed .fc-axis > span {
+.fc-unthemed .fc-axis>span {
     font-size: 0.9rem;
 }
 
@@ -1829,6 +1857,7 @@ be a descendant of the grid when it is being dragged.
     .fc-unthemed .fc-toolbar {
         margin-bottom: 1.5rem;
     }
+
     .fc-unthemed .fc-toolbar .fc-left,
     .fc-unthemed .fc-toolbar .fc-right,
     .fc-unthemed .fc-toolbar .fc-center {
@@ -1837,26 +1866,30 @@ be a descendant of the grid when it is being dragged.
         margin-bottom: 1rem;
         text-align: center;
     }
+
     .fc-unthemed .fc-toolbar .fc-left h2,
     .fc-unthemed .fc-toolbar .fc-right h2,
     .fc-unthemed .fc-toolbar .fc-center h2 {
         text-align: center;
         float: none;
     }
-    .fc-unthemed .fc-toolbar .fc-left > .fc-button-group,
-    .fc-unthemed .fc-toolbar .fc-right > .fc-button-group,
-    .fc-unthemed .fc-toolbar .fc-center > .fc-button-group {
+
+    .fc-unthemed .fc-toolbar .fc-left>.fc-button-group,
+    .fc-unthemed .fc-toolbar .fc-right>.fc-button-group,
+    .fc-unthemed .fc-toolbar .fc-center>.fc-button-group {
         display: inline-block;
         float: none;
     }
-    .fc-unthemed .fc-toolbar .fc-left > .fc-button-group > .fc-button,
-    .fc-unthemed .fc-toolbar .fc-right > .fc-button-group > .fc-button,
-    .fc-unthemed .fc-toolbar .fc-center > .fc-button-group > .fc-button {
+
+    .fc-unthemed .fc-toolbar .fc-left>.fc-button-group>.fc-button,
+    .fc-unthemed .fc-toolbar .fc-right>.fc-button-group>.fc-button,
+    .fc-unthemed .fc-toolbar .fc-center>.fc-button-group>.fc-button {
         float: none;
     }
-    .fc-unthemed .fc-toolbar .fc-left > .fc-button,
-    .fc-unthemed .fc-toolbar .fc-right > .fc-button,
-    .fc-unthemed .fc-toolbar .fc-center > .fc-button {
+
+    .fc-unthemed .fc-toolbar .fc-left>.fc-button,
+    .fc-unthemed .fc-toolbar .fc-right>.fc-button,
+    .fc-unthemed .fc-toolbar .fc-center>.fc-button {
         float: none;
     }
 }
@@ -1914,7 +1947,7 @@ be a descendant of the grid when it is being dragged.
     color: $txt-gray;
 }
 
-.fc-unthemed .fc-list-item-title > a[href]:hover {
+.fc-unthemed .fc-list-item-title>a[href]:hover {
     color: $brand-color;
     text-decoration: none;
 }
@@ -2505,8 +2538,8 @@ be a descendant of the grid when it is being dragged.
     color: #ffffff;
 }
 
-.fc-unthemed th.fc-day-header > a,
-.fc-unthemed th.fc-day-header > span {
+.fc-unthemed th.fc-day-header>a,
+.fc-unthemed th.fc-day-header>span {
     color: $txt-gray;
 }
 

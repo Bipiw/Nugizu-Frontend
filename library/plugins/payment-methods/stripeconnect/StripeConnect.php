@@ -21,12 +21,12 @@ class StripeConnect extends PaymentMethodBase
     private $connectedAccounts = [];
     private $customerInfo = [];
     public $userId = 0;
-
     private $payoutScheduleInterval = 'daily';
     private $payoutScheduleDelayDays = '';
     private $payoutScheduleWeekly = '';
     private $payoutScheduleMonthly = '';
     private $loadBankForm = 0;
+    private $env = 0;
 
     public $requiredKeys = [
         'env',

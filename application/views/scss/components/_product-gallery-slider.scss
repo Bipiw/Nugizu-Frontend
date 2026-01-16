@@ -3,11 +3,14 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
+
   @include media-breakpoint-up(lg) {
     flex-direction: row;
   }
+
   //grid-template-columns: 1fr 20%;
   grid-gap: 4rem;
+
   & figure,
   & a,
   & img {
@@ -22,26 +25,71 @@
     width: 100%;
     height: 100%;
     border: none;
-
     min-width: 0;
-    background-color: $bg-placeholder;
+    @include placeholder;
+    margin-bottom: 0 !important;
+
     //@include placeholder;
     @include media-breakpoint-up(lg) {
       order: 2;
       outline: $border;
     }
+
+    .gallery-thumb {
+      aspect-ratio: 1/1;
+      height: 100%;
+      position: relative;
+
+      iframe {
+        @include img-absolute;
+      }
+    }
+
+    .slick-dots {
+      background-color: rgba(0, 0, 0, 0.77);
+      bottom: 10px;
+      display: flex;
+      width: auto;
+      #{$start-direction}: 50%;
+      #{$end-direction}: auto;
+      margin: 0 auto;
+      transform: translateX(-50%);
+      border-radius: 20px;
+      padding: 5px;
+
+      li {
+        @include transition;
+        @include bg-blur-white;
+        border-radius: 20px;
+        width: 6px;
+        height: 6px;
+        margin: 0 3px;
+
+        &.slick-active {
+          width: 10px;
+          @include bg-blur-white;
+        }
+      }
+    }
   }
+
   & .thumb-nav {
     //margin: -10px auto;
     margin: auto;
     padding: 0;
     min-width: 0;
     display: none;
+
     @include media-breakpoint-up(xxl) {
       max-width: 80px;
       flex: 0 0 80px;
       display: block;
     }
+
+    .slick-track {
+      // transform: translate3d(0, 0, 0);
+    }
+
     //max-width: 600px;
     &-item {
       display: block;
@@ -49,7 +97,9 @@
       // margin-top: 10px;
       cursor: pointer;
       aspect-ratio: 1/1;
-      background-color: $bg-placeholder;
+
+      @include placeholder;
+
       //@include placeholder;
       img {
         padding: 0;
@@ -62,28 +112,32 @@
         border: none;
         outline: $border;
       }
+
       &.slick-current img {
-        outline: $border-black;
+        outline: $border-dark;
         //outline-width: 2px;
         //border-color: $secondary-color;
         //box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
       }
+
       &:hover,
       &:focus {
         opacity: 0.8;
       }
     }
+
     .btn-prev {
       top: 0;
-      left: 0;
-      right: 0;
+      #{$start-direction}: 0;
+      #{$end-direction}: 0;
       margin: 0 auto;
       transform: rotate(90deg);
     }
+
     .btn-next {
       bottom: 0;
-      left: 0;
-      right: 0;
+      #{$start-direction}: 0;
+      #{$end-direction}: 0;
       top: auto;
       margin: 0 auto;
       transform: rotate(90deg);
@@ -96,6 +150,7 @@
     @include media-breakpoint-up(lg) {
       //border: $border;
     }
+
     padding: 0;
     width: 42px;
     height: 42px;
@@ -114,36 +169,41 @@
     opacity: 0.6;
     transition: opacity 0.25s;
     cursor: pointer;
-    background: #ffffff;
+    @include bg-white;
+
     &-prev {
-      left: 0;
+      #{$start-direction}: 0;
+
       span {
         display: inline-block;
-        border-right: 1px solid currentColor;
+        border-#{$end-direction}: 1px solid currentColor;
         border-bottom: 1px solid currentColor;
         width: 10px;
         height: 10px;
-        transform: rotate(-225deg);
+        transform: rotate(-225deg * $transform-direction);
         margin-#{$end-direction}: -7px;
       }
     }
 
     &-next {
-      right: 0;
+      #{$end-direction}: 0;
+
       span {
         display: inline-block;
-        border-right: 1px solid currentColor;
+        border-#{$end-direction}: 1px solid currentColor;
         border-bottom: 1px solid currentColor;
         width: 10px;
         height: 10px;
-        transform: rotate(-45deg);
+        transform: rotate(-45deg * $transform-direction);
         margin-#{$start-direction}: -7px;
       }
     }
+
     &:hover {
       opacity: 1;
     }
   }
+
   .slick-disabled {
     opacity: 0.1;
     cursor: not-allowed;

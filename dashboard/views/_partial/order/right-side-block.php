@@ -2,11 +2,14 @@
 $canViewShippingCharges = isset($canViewShippingCharges) ? $canViewShippingCharges : false;
 $canViewTaxCharges = isset($canViewTaxCharges) ? $canViewTaxCharges : false;
 $primaryOrder = isset($primaryOrder) ? $primaryOrder : true;
+$canViewBillingAddress = isset($canViewBillingAddress) ? $canViewBillingAddress : true;
 $sellerView = isset($sellerView) ? $sellerView : false;
 
 $transferBank = (isset($orderDetail['plugin_code']) && 'TransferBank' == $orderDetail['plugin_code']);
 $cartTotal = $shippingCharges = $totalTax = $selProdTotalSpecialPrice = 0;
 $taxableAmount = 0;
+$deliveryStaff = $deliveryStaff ?? false;
+$shippingUserDetail = $childOrderDetail['shippingUserDetail'] ?? [];
 foreach ($arr as $childOrder) {
     $selProdTotalSpecialPrice += $childOrder['op_special_price'] * $childOrder["op_qty"];
     $cartTotal = $cartTotal + CommonHelper::orderProductAmount($childOrder, 'cart_total');
@@ -18,7 +21,6 @@ foreach ($arr as $childOrder) {
 $discount = true === $primaryOrder ? abs(CommonHelper::orderProductAmount($childOrderDetail, 'DISCOUNT')) : $orderDetail['order_discount_total'];
 $volDiscount = true === $primaryOrder ? abs(CommonHelper::orderProductAmount($childOrderDetail, 'VOLUME_DISCOUNT')) : $orderDetail['order_volume_discount_total'];
 $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
-
 ?>
 <div class="col-md-4">
     <div class="ml-md-4">
@@ -27,11 +29,11 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             <div class="cart-summary">
                 <ul>
                     <li>
-                        <span class="lable"><?php echo Labels::getLabel('MSG_Order_Created', $siteLangId); ?> </span>
+                        <span class="lable"><?php echo Labels::getLabel('MSG_ORDER_CREATED', $siteLangId); ?> </span>
                         <span class="value"><?php echo FatDate::format($orderDetail['order_date_added']); ?></span>
                     </li>
                     <li>
-                        <span class="lable"><?php echo Labels::getLabel('Lbl_Cart_Total', $siteLangId) ?></span>
+                        <span class="lable"><?php echo Labels::getLabel('LBL_CART_TOTAL', $siteLangId) ?></span>
                         <span class="value"><?php echo CommonHelper::displayMoneyFormat($cartTotal, true, false, true, false, true); ?></span>
                     </li>
                     <?php if (0 < $volDiscount) { ?>
@@ -42,7 +44,8 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             </span>
                         </li>
                     <?php } ?>
-                    <?php if (!$isSellerDashboardView && $childOrder['op_tax_after_discount']) {
+                    <?php
+                    if (!$isSellerDashboardView && true === $primaryOrder && $childOrderDetail['op_tax_after_discount']) {
                         if (0 < $discount) { ?>
                             <li class="discounted">
                                 <span class="lable"><?php echo Labels::getLabel('LBL_Discount', $siteLangId) ?></span>
@@ -69,21 +72,24 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                         </li>
                         <li>
                             <span class="lable">
-                                <?php if (true === $primaryOrder) { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>',<?php echo OrderProduct::CHARGE_TYPE_TAX; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
-                                    </a>
-
+                                <?php if (true == $deliveryStaff) { ?>
+                                    <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
                                 <?php } else { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_TAX; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
-                                    </a>
+                                    <?php if (true === $primaryOrder) { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>',<?php echo OrderProduct::CHARGE_TYPE_TAX; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } else { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpTaxCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_TAX; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Tax_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } ?>
                                 <?php } ?>
                             </span>
                             <span class="value"><?php echo CommonHelper::displayMoneyFormat($totalTax, true, false, true, false, true); ?></span>
                         </li>
                     <?php } ?>
-                    <?php if (!$isSellerDashboardView && !$childOrder['op_tax_after_discount']) {
+                    <?php if (!$isSellerDashboardView && true === $primaryOrder && !$childOrderDetail['op_tax_after_discount']) {
                         if (0 < $discount) {
                     ?>
                             <li class="discounted">
@@ -107,14 +113,18 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                     <?php if (0 < $shippingCharges && true == $canViewShippingCharges) { ?>
                         <li>
                             <span class="lable">
-                                <?php if (true === $primaryOrder) { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
-                                    </a>
+                                <?php if (true == $deliveryStaff) { ?>
+                                    <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
                                 <?php } else { ?>
-                                    <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>)">
-                                        <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
-                                    </a>
+                                    <?php if (true === $primaryOrder) { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>,<?php echo $childOrderDetail['op_id']; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } else { ?>
+                                        <a class="link-dotted" href="javascript:void(0)" onclick="loadOpShippingCharges('<?php echo $orderDetail['order_id']; ?>', <?php echo OrderProduct::CHARGE_TYPE_SHIPPING; ?>)">
+                                            <?php echo Labels::getLabel('LBL_Shipping_Charges', $siteLangId); ?>
+                                        </a>
+                                    <?php } ?>
                                 <?php } ?>
                             </span>
                             <span class="value">
@@ -145,6 +155,20 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                             ?>
                         </span>
                     </li>
+                    <?php if ($deliveryStaff && false === $primaryOrder) {
+                        $deliveryFee = OrderShop::deliveryFee($orderDetail['order_id'], $userParentId, $shippingCharges);
+                        if ($deliveryFee) {
+                    ?>
+                            <li class="highlighted">
+                                <span class="lable"><?php echo Labels::getLabel('LBL_DELIVERY_BOY_FEE', $siteLangId) ?></span>
+                                <span class="value">
+                                    <?php
+                                    echo CommonHelper::displayMoneyFormat($deliveryFee, true, false, true, false, true);
+                                    ?>
+                                </span>
+                            </li>
+                    <?php }
+                    } ?>
                 </ul>
             </div>
 
@@ -183,25 +207,27 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                 </div>
             </div>
         <?php } ?>
-        <div class="order-block">
-            <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block2" aria-expanded="false" aria-controls="order-block2">
-                <?php echo Labels::getLabel('LBL_Billing_ADDRESS', $siteLangId); ?>: <i class="dropdown-toggle-custom-arrow"></i></h4>
-            <div class="collapse" id="order-block2">
-                <div class="order-block-data">
-                    <?php
-                    $data = $this->variables + [
-                        'address' => $orderDetail['billingAddress'],
-                    ];
-                    $this->includeTemplate('_partial/order/address.php', $data, false);
-                    ?>
+
+        <?php if (true == $canViewBillingAddress) { ?>
+            <div class="order-block">
+                <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block2" aria-expanded="false" aria-controls="order-block2">
+                    <?php echo Labels::getLabel('LBL_Billing_ADDRESS', $siteLangId); ?> <i class="dropdown-toggle-custom-arrow"></i></h4>
+                <div class="collapse" id="order-block2">
+                    <div class="order-block-data">
+                        <?php
+                        $data = $this->variables + [
+                            'address' => $orderDetail['billingAddress'],
+                        ];
+                        $this->includeTemplate('_partial/order/address.php', $data, false);
+                        ?>
+                    </div>
                 </div>
             </div>
-
-        </div>
+        <?php } ?>
         <?php if ($primaryOrder && !empty($orderDetail['pickupAddress'])) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block3" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_PICKUP_ADDRESS', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_PICKUP_ADDRESS', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block3">
@@ -223,7 +249,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block7" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_PICKUP_TIMING', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_PICKUP_TIMING', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block7">
@@ -245,7 +271,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             </div>
         <?php } ?>
 
-        <?php if (!empty($childOrderDetail['op_comments'])) { ?>
+        <?php if (isset($childOrderDetail['op_comments']) && !empty(trim($childOrderDetail['op_comments']))) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block-comments" aria-expanded="false" aria-controls="order-block2">
                     <?php echo Labels::getLabel('LBL_CUSTOMER_COMMENTS', $siteLangId); ?>
@@ -283,7 +309,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
             } ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block5" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_PAYMENT_METHOD', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_PAYMENT_METHOD', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block5">
@@ -307,7 +333,7 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
         ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block4" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_BANK_DETAIL', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_BANK_DETAIL', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block4">
@@ -358,10 +384,35 @@ $totalSaving = $selProdTotalSpecialPrice + $discount + $volDiscount;
                 </div>
             </div>
         <?php } ?>
+
+        <?php if (!empty($shippingUserDetail)) { ?>
+            <div class="order-block">
+                <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block-shippping-user" aria-expanded="false" aria-controls="order-block3">
+                    <?php echo Labels::getLabel('LBL_DELIVERY_USER', $siteLangId); ?>
+                    <i class="dropdown-toggle-custom-arrow"></i>
+                </h4>
+                <div class="collapse" id="order-block-shippping-user">
+                    <div class="order-block-data">
+                        <ul class="list-stats list-stats-double">
+                            <li class="list-stats-item">
+                                <span class="label"><?php echo Labels::getLabel('LBL_NAME', $siteLangId); ?> </span>
+                                <span class="value"><?php echo $shippingUserDetail['user_name']; ?></span>
+                            </li>
+                            <li class="list-stats-item">
+                                <span class="label"><?php echo Labels::getLabel('LBL_PHONE', $siteLangId); ?> </span>
+                                <span class="value"><?php echo ValidateElement::formatDialCode($shippingUserDetail['user_phone_dcode']) . $shippingUserDetail['user_phone']; ?></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+
+
         <?php if (!empty($orderDetail['payments'])) { ?>
             <div class="order-block">
                 <h4 class="dropdown-toggle-custom collapsed" data-bs-toggle="collapse" data-bs-target="#order-block6" aria-expanded="false" aria-controls="order-block3">
-                    <?php echo Labels::getLabel('LBL_Payment_History', $siteLangId); ?>:
+                    <?php echo Labels::getLabel('LBL_Payment_History', $siteLangId); ?>
                     <i class="dropdown-toggle-custom-arrow"></i>
                 </h4>
                 <div class="collapse" id="order-block6">

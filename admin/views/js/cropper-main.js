@@ -1,6 +1,6 @@
 var cropper;
 (function () {
-   
+
     systemImgCropper = function (url, aspectRatio, callback, inputBtn) {
         if (inputBtn.files && inputBtn.files[0]) {
             fcom.ajax(url, '', function (t) {
@@ -25,7 +25,7 @@ var cropper;
     };
 
     cropImage = function (file, options, callback, inputBtn) {
-        $('#loader-js').remove();       
+        $('#loader-js').remove();
         var uploadedImageType = '';
         var container = document.querySelector('.img-container');
         if (/^image\/\w+/.test(file.type)) {
@@ -34,6 +34,7 @@ var cropper;
             $('#new-img').attr('src', URL.createObjectURL(file));
             var image = container.getElementsByTagName('img').item(0);
         } else if (typeof file.src != 'undefined') {
+            console.log('b');
             var image = file;
             var uploadedImageType = 'image/png';
             var uploadedImageName = 'cropped.png';
@@ -88,9 +89,9 @@ var cropper;
                             console.log(e.message);
                         }
                     }
-                }            
+                }
                 switch (data.method) {
-                 
+
                     case 'rotate':
                         if (cropped && options.viewMode > 0) {
                             cropper.clear();
@@ -99,12 +100,12 @@ var cropper;
                         break;
 
                     case 'getCroppedCanvas':
-                        $('.mediaCropButtonsJs').find('[data-method="getCroppedCanvas"]').prop("disabled",true);                       
+                        $('.mediaCropButtonsJs').find('[data-method="getCroppedCanvas"]').prop("disabled", true);
                         $('.imgContainerJs').prepend(fcom.getLoader());
                         try {
                             data.option = JSON.parse(data.option);
                         } catch (e) {
-                            
+
                         }
 
                         if (uploadedImageType === 'image/jpeg') {
@@ -152,9 +153,9 @@ var cropper;
                                         formData.append("file_type", fileType);
                                     }
                                     window[callback](formData);
-                                    setTimeout(function(){
-                                        $('.mediaCropButtonsJs').find('[data-method="getCroppedCanvas"]').prop("disabled",false);
-                                    }, 1000);                                    
+                                    setTimeout(function () {
+                                        $('.mediaCropButtonsJs').find('[data-method="getCroppedCanvas"]').prop("disabled", false);
+                                    }, 1000);
                                 }, uploadedImageType);
                             }, uploadedImageType);
                         }

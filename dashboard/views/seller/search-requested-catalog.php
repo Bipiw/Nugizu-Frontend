@@ -44,45 +44,33 @@
                         break;
                     case 'action':
                         $ul = $td->appendElement("ul", array('class' => 'actions'), '', true);
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'onclick' => 'viewRequestedCatalog(' . $row['scatrequest_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_View', $siteLangId)),
-                            '<i class="icn">
-                        <svg class="svg" width="18" height="18">
-                            <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
-                            </use>
-                        </svg>
-                    </i>',
+                            array('href' => 'javascript:void(0)', 'onclick' => 'viewRequestedCatalog(' . $row['scatrequest_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view"></use>
+                            </svg>',
                             true
                         );
                         if ($row['scatrequest_status'] == User::CATALOG_REQUEST_PENDING) {
-                            $li = $ul->appendElement("li");
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
                             $li->appendElement(
                                 'a',
-                                array('href' => 'javascript:void(0)', 'onclick' => 'deleteRequestedCatalog(' . $row['scatrequest_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_Delete', $siteLangId)),
-                                '<i class="icn">
-                        <svg class="svg" width="18" height="18">
-                            <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
-                            </use>
-                        </svg>
-                    </i>',
+                                array('href' => 'javascript:void(0)', 'onclick' => 'deleteRequestedCatalog(' . $row['scatrequest_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Delete', $siteLangId)),
+                                '<svg class="svg" width="18" height="18">
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete"></use>
+                                </svg>',
                                 true
                             );
                         }
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'onclick' => 'messageForm(' . $row['scatrequest_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_Messages', $siteLangId)),
-                            '<i class="icn">
-                        <svg class="svg" width="18" height="18">
-                            <use
-                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-message">
-                            </use>
-                        </svg>
-                    </i>',
+                            array('href' => 'javascript:void(0)', 'onclick' => 'messageForm(' . $row['scatrequest_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Messages', $siteLangId)),
+                            '<svg class="svg" width="18" height="18">
+                                <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-message"></use>
+                            </svg>',
                             true
                         );
                         break;

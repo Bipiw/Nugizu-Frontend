@@ -8,39 +8,48 @@
     }
 
     &-nav {
-        background-color: $bg-white;
+        @include bg-white;
         grid-area: nav;
+
         // background-color: $bg-gray;
         @include media-breakpoint-down(lg) {
             margin-bottom: 1rem;
         }
     }
+
     &-content {
         grid-area: content;
+        height: 100%;
+
         @include media-breakpoint-down(lg) {
             margin-bottom: 1rem;
         }
-        height: 100%;
+
         .card {
             height: 100%;
         }
     }
+
     &-sidebar {
         grid-area: sidebar;
         // background-color: $bg-gray;
     }
+
     &-search {
         border-bottom: $border;
-        padding: 10px 0;
+        padding: 10px;
+
         .omni-search {
             border: none !important;
+
             &:focus,
             &:focus-visible {
-                outline: none !important;
-                border: none !important;
+                // outline: none !important;
+                // border: none !important;
             }
         }
     }
+
     &-filter {
         padding: 1.5rem;
         min-width: 20rem;
@@ -51,6 +60,7 @@
     min-height: calc(100vh - 280px);
     max-height: calc(100vh - 380px);
     overflow-y: auto;
+
     &-item {
         display: flex;
         flex-direction: column;
@@ -58,29 +68,36 @@
         border-bottom: $border;
         cursor: pointer;
         position: relative;
+
         &:hover {
             color: currentColor;
-            background-color: lighten($bg-gray, 01);
+            background-color: var(--bg-gray-light);
             text-decoration: none;
         }
+
         &.is-active {
             // // background-color: $brand-color;
             // color:  lighten($brand-color, 55%);
             @include bg-brand();
             // color:  lighten($brand-color, 55%);
             @include bg-brand();
+
             .message-to {
                 background: #00000054;
             }
         }
+
         &:last-child {
             border-bottom: 0;
         }
+
         .message-from {
             display: flex;
             margin-bottom: 0.5rem;
+
             .message-media {
                 flex: 0 0 55px;
+
                 img {
                     width: 50px;
                     height: 50px;
@@ -88,22 +105,26 @@
                     background-color: $bg-gray;
                 }
             }
+
             .message-data {
                 margin-#{$start-direction}: 0.75rem;
                 color: currentColor;
                 flex: 1;
+
                 h4 {
                     font-size: 0.875rem;
                     font-weight: 500;
                     margin-bottom: 0.25rem;
                     letter-spacing: 0.25px;
                 }
+
                 p {
                     font-size: 0.75rem;
                     margin: 0;
                 }
             }
         }
+
         .message-to {
             display: flex;
             background: #f1f1f1;
@@ -114,10 +135,13 @@
             padding: 0.125rem;
             align-items: center;
             width: auto;
+
             .message-media {
                 display: flex;
+
                 .user {
                     margin: 0;
+
                     img {
                         width: 22px;
                         height: 22px;
@@ -138,59 +162,68 @@
     max-height: calc(100vh - 380px);
     flex-shrink: 2;
     overflow-y: auto;
+
     //border-top: $border;
     // box-shadow: inset 0 2rem 2rem -2rem rgba(black, 0.05), inset 0 -2rem 2rem -2rem rgba(black, 0.05);
     .date {
+        @include bg-gray-light;
         font-size: 0.8rem;
-        background: #eee;
         padding: 0.25rem 1rem;
         border-radius: 2rem;
-        color: $txt-gray;
         width: fit-content;
         margin: 0 auto;
     }
+
     .message-wrap {
         margin: 1rem;
         display: flex;
         align-items: flex-end;
+
         .message-avtar {
             flex: 0 0 50px;
             margin-bottom: 0.75rem;
+
             img {
                 width: 36px;
                 height: 36px;
                 max-width: 36px;
             }
         }
+
         .message-detail {
             flex: 1;
         }
+
         .time {
             font-size: 0.75rem;
             display: block;
             margin-top: 0.25rem;
         }
+
         .message {
-            box-sizing: border-box;
+            background: $bg-gray-light;
             padding: 0.5rem 1rem;
             font-size: 0.875rem;
-            background: $bg-gray;
             border-radius: 1.125rem 1.125rem 1.125rem 0;
             min-height: 2.25rem;
             width: fit-content;
             max-width: 66%;
             // box-shadow: 0 0 2rem rgba(black, 0.075), 0rem 1rem 1rem -1rem rgba(black, 0.1);
         }
+
         &--to {
             margin-#{$start-direction}: auto;
             flex-direction: row-reverse;
+
             .message-avtar {
                 text-align: #{$end-direction};
             }
+
             .message {
                 border-radius: 1.125rem 1.125rem 0 1.125rem;
                 margin-#{$start-direction}: auto;
             }
+
             .time {
                 text-align: #{$end-direction};
             }
@@ -203,12 +236,14 @@
         display: flex;
         justify-content: center;
         margin-bottom: 1rem;
+
         img {
             width: 100px;
             height: 100px;
             max-width: 100px;
         }
     }
+
     &-name {
         font-size: 1.25rem;
         color: $txt-body;
@@ -219,12 +254,14 @@
 
 .message-user__detail {
     margin-#{$start-direction}: 1rem;
+
     h3 {
         color: $txt-gray;
         font-size: 1rem;
         font-weight: 500;
         margin: 0;
     }
+
     p {
         color: $txt-body;
         font-size: 0.75rem;
@@ -234,11 +271,13 @@
 
 .list__group {
     margin-top: 2.5rem;
+
     &-item {
         display: flex;
         align-items: center;
         margin-bottom: 0.85rem;
     }
+
     &-icon {
         width: 40px;
         height: 40px;
@@ -249,13 +288,16 @@
         border-radius: 8px;
         background: $bg-gray;
         margin-#{$end-direction}: 0.85rem;
+
         svg {
             width: 1.25em;
             height: 1.25em;
         }
     }
+
     &-title {
         flex: 1;
+
         h4 {
             font-size: 0.85rem;
             font-weight: 500;

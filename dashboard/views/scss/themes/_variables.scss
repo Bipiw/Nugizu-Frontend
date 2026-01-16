@@ -1,312 +1,898 @@
-// Variables
+ @mixin theme($theme) {
+ 	@if $theme ==light {
+ 		// Base Colors
+ 		--bg-white: hsl(0, 0%, 100%);
+ 		--bg-white-text: hsl(0, 0%, 10%);
+ 		--bg-blur-white: rgba(255, 255, 255, 0.75);
+ 		--bg-black: hsl(0, 17%, 5%);
+ 		--bg-black-text: hsl(0, 0%, 86%);
+ 		--bg-blur-black: rgba(0, 0, 0, 0.75);
+ 		--bg-card: #fff;
+ 		--bg-input: #fff;
 
-//default colors
-$dark-color: #888;
-$blue: var(--brand-color);
-$primary: #ff3a59;
-//dynamic theme colors
-$brand-color: var(--brand-color);
-$brand-color-inverse: var(--brand-color-inverse);
-$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
+ 		// Text Colors
+ 		--txt-black: rgba(0, 0, 0, 1);
+ 		--txt-body: rgba(0, 0, 0, 0.9);
+ 		--txt-gray: rgba(0, 0, 0, 0.8);
+ 		--txt-gray-light: rgba(0, 0, 0, 0.7);
+ 		--txt-gray-lightest: rgba(0, 0, 0, 0.6);
+ 		--text-muted: #888888;
+ 		--text-secondary: #696969;
+ 		--txt-white: #fff;
 
-$primary-color: var(--primary-color);
-$primary-color-inverse: var(--primary-color-inverse);
+ 		// Borders
+ 		--border-color: #e5e7eb;
+ 		/* gray-300 */
+ 		--border-light: #f3f4f6;
+ 		/* gray-100 */
+ 		--border-lightest: #f9fafb;
+ 		/* gray-50 */
+ 		--border-dark: #9ca3af;
+ 		/* gray-400 */
+ 		--border-darkest: #6b7280;
+ 		/* gray-500 */
+ 		--border-white: #ffffff;
+ 		/* white */
+ 		--border-black: #000000;
+ 		/* black */
 
-$secondary-color: #6dcdef;
-$secondary-color-inverse: #ffffff;
+ 		// Background Grays
+ 		--bg-gray: #e5e7eb;
+ 		/* gray-200 */
+ 		--bg-gray-light: #f3f4f6;
+ 		/* gray-100 */
+ 		--bg-gray-lightest: #f9fafb;
+ 		/* gray-50 */
+ 		--bg-gray-dark: #d1d5db;
+ 		/* gray-300 */
+ 		--bg-gray-darkest: #9ca3af;
+ 		/* gray-400 */
 
-$third-color: var(--third-color);
-$third-color-inverse: var(--third-color-inverse);
-
-//fixed theme colors
-$txt-brand: $brand-color;
-$txt-secondary: $secondary-color;
-$txt-black: rgba(0, 0, 0, 1);
-$txt-body: rgba(0, 0, 0, 0.97);
-$txt-gray: rgba(0, 0, 0, 0.77);
-$text-muted: #888888 !default;
-$txt-white: #fff;
-
-//Font weight
-$font-weight-light: 300;
-$font-weight-regular: 400;
-$font-weight-normal: 500;
-$font-weight-bold: 600;
-$font-weight-boldest: 800;
-
-//border colors
-$border-color: #dee2e6;
-$border: solid 1px $border-color;
-$border-light: solid 1px lighten($border-color, 5);
-$border-transparent: solid 1px transparent;
-$focus-outline: 1px solid #888;
-$border-black: solid 1px #000;
-
-//backgrounds colors
-$bg-body: #f2f7ff;
-$bg-white: #fff;
-$bg-white-inverse: $txt-body;
-$bg-brand: $brand-color;
-$bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
-$bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
-$bg-light: #f3f4f5;
-$bg-gray: #f2f7ff;
-$gray-light: #f3f4f5;
-$bg-placeholder: rgba(0, 0, 0, 0.03);
-
-//shadow
-$shadow-rgb: var(--shadow-rgb);
-$shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1),
-  0 1px 3px rgba(40, 51, 65, 0.1);
-$shadow0: rgba(149, 157, 165, 0.2) 0px 8px 24px;
-$shadow1: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-$shadow2: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-$shadow3: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-$shadow4: rgba(0, 0, 0, 0.16) 0px 1px 4px;
-$shadow5: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-$shadow6: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-$shadow7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-$shadow8: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
-$shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-  rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-$shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
-$shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
-  rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
-  rgba(0, 0, 0, 0.09) 0px -3px 5px;
-
-//Radius
-$common-radius: 4px;
-$radius4: 4px;
-$radius3: 3px;
-$radius2: 2px;
-$radius1: 1px;
-$radius: 4px;
-$kart: 6px;
-
-//Space
-$space: 24px !default;
-$gap: 1.5rem !default;
-$gap-sm: 1rem !default;
-
-//Messages
-$success-color: #1dc9b7;
-$warning-color: #ffb822;
-$info-color: #5578eb;
-$danger-color: #fd397a;
-
-//Aspect ratio
-$product-ratio: 1/1 !default;
-$category-ratio: 1/1 !default;
-$seller-ratio: 1/1 !default;
-$category-mobile-ratio: 16/9 !default;
-$category-tablet-ratio: 16/9 !default;
-$shop-ratio: 1/1 !default;
-$shop-banner-ratio: 4/1 !default;
-$shop-banner-mobile-ratio: 4/3 !default;
-$hero-ratio: 10/3.33 !default;
-$video-ratio: 16/9 !default;
-$avatar-ratio: 1/1 !default;
+ 		// Forms
+ 		--bg-form: #1770ca;
+ 		--bg-form-inverse: #fff;
+ 		--black: rgba(0, 0, 0, 1);
+ 		--white: rgba(255, 255, 255, 1);
+ 		--bg-placeholder: rgba(0, 0, 0, 0.03);
 
 
-// Mixins
+ 		// Checkbox / Switch
+ 		--checkbox-bg: #000;
+ 		--checkbox-bg-light: #000;
+ 		--checkbox-bg-inverse: #fff;
 
-//Bg brand
-@mixin bg-brand {
-  background-color: $brand-color;
-  color: $brand-color-inverse;
-}
 
-@mixin bg-brand-light {
-  background-color: $bg-brand-light;
-  color: #000;
-}
+ 		//shadows
+ 		--dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+ 		--dropdown-bg: #ffffff;
+ 		--dropdown-border: rgba(0, 0, 0, 0.08);
 
-@mixin bg-secondary {
-  background-color: $secondary-color;
-  color: $secondary-color-inverse;
-}
 
-@mixin bg-third {
-  background-color: $third-color;
-  color: $third-color-inverse;
-}
+ 		// Effects
+ 		--switch-shadow: 0px 0px 10px 3px rgba(0, 0, 0, 0.1) inset;
+ 		--transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
 
-@mixin bg-white {
-  background-color: #fff;
-  color: #000;
-}
+ 		//Table
+ 		--bg-thead: #f9fafb;
+ 		--bg-trow: #f9fafb;
 
-@mixin bg-black {
-  background-color: #000;
-  color: #fff;
-}
 
-@mixin bg-gray {
-  background-color: $bg-gray;
-  color: $txt-body;
-}
+ 		//
+ 		--bg-dashboard: #dae2f4;
+ 		--bg-sidebar: #f2f7ff;
 
-@mixin bg-gray-dark {
-  background-color: $bg-gray;
-  color: $txt-body;
-}
 
-//Push auto
-@mixin push--auto {
-  margin: {
-    left: auto;
-    right: auto;
-  }
-}
+ 		body {
+ 			background-color: var(--bg-white);
+ 			color: var(--bg-white-text);
+ 		}
 
-//Pseudo
-@mixin pseudo($display: block, $pos: absolute, $content: "") {
-  content: $content;
-  display: $display;
-  position: $pos;
-}
+ 		// new colors
+ 		--black: #000;
+ 		--blackrgb: 0,
+ 		0,
+ 		0;
+ 		--grey0: #1d1d1d;
+ 		--grey1: #333;
+ 		--grey1rgb: 33,
+ 		33,
+ 		33;
+ 		--grey2: #3d3d3d;
+ 		--grey3: #474747;
+ 		--grey4: #515151;
+ 		--grey5: #686868;
+ 		--grey6: #7f7f7f;
+ 		--grey7: #979797;
+ 		--grey8: #aeaeae;
+ 		--grey9: #c5c5c5;
+ 		--grey10: #dcdcdc;
+ 		--grey11: #e1e1e1;
+ 		--grey12: #eaeaea;
+ 		--grey13: #f9f9f9;
+ 		--grey13rgb: 249,
+ 		249,
+ 		249;
+ 		--grey14: #fbfbfb;
+ 		--white: #fff;
+ 		--whitergb: 255,
+ 		255,
+ 		255;
+ 		--red: #f02525;
+ 		--darkerRed: #C50202;
+ 		--yellow: #FFDC15;
+ 		--green: #30CF43;
 
-//Responsive ratio
-@mixin responsive-ratio($x, $y, $pseudo: false) {
-  $padding: unquote(($y / $x) * 100 + "%");
+ 	}
 
-  @if $pseudo {
-    &:before {
-      @include pseudo($pos: relative);
-      width: 100%;
-      padding-top: $padding;
-    }
-  }
+ 	@else if $theme ==dark {
+ 		// Base Colors
+ 		--bg-white: #0f1114;
+ 		--bg-white-text: hsl(0, 0%, 90%);
+ 		--bg-blur-white: rgba(0, 0, 0, 0.75);
+ 		--bg-black: hsl(0, 0%, 100%);
+ 		--bg-black-text: hsl(0, 0%, 15%);
+ 		--bg-blur-black: rgba(255, 255, 255, 0.75);
+ 		--bg-card: #15171a;
+ 		--bg-input: #0f1114;
 
-  @else {
-    padding-top: $padding;
-  }
-}
+ 		// Text Colors
+ 		--txt-black: rgba(255, 255, 255, 1);
+ 		--txt-body: rgba(255, 255, 255, 0.9);
+ 		--txt-gray: rgba(255, 255, 255, 0.8);
+ 		--txt-gray-light: rgba(255, 255, 255, 0.7);
+ 		--txt-gray-lightest: rgba(255, 255, 255, 0.6);
+ 		--text-muted: #aaaaaa;
+ 		--text-secondary: #b8b8b8;
+ 		--txt-white: #000;
 
-// Img absolute
-@mixin img-absolute {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+ 		// Borders
+ 		--border-color: #2e3032;
+ 		/* gray-600 */
+ 		--border-light: #151719;
+ 		/* gray-700 */
+ 		--border-lightest: #1f2937;
+ 		/* gray-800 */
+ 		--border-dark: #6b7280;
+ 		/* gray-500 */
+ 		--border-darkest: #9ca3af;
+ 		/* gray-400 */
+ 		--border-white: #f9fafb;
+ 		/* gray-50 (white in dark mode) */
+ 		--border-black: #000000;
+ 		/* black */
 
-//Truncate
-@mixin truncate($truncation-boundary) {
-  max-width: $truncation-boundary;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+ 		// Background Grays
+ 		--bg-gray: #2d2d2d;
+ 		/* gray-800 */
+ 		--bg-gray-light: #2c2c2c;
+ 		/* gray-900 */
+ 		--bg-gray-lightest: #0f172a;
+ 		/* slate-950 (deepest background) */
+ 		--bg-gray-dark: #374151;
+ 		/* gray-700 */
+ 		--bg-gray-darkest: #4b5563;
+ 		/* gray-600 */
 
-@mixin placeholder {
-  animation: placeholderShimmer 2s linear;
-  animation-iteration-count: infinite;
-  background-color: #fff;
-  background-image: -webkit-gradient(linear,
-      left top,
-      right top,
-      from(rgba(0, 0, 0, 0.08)),
-      color-stop(15%, rgba(0, 0, 0, 0.15)),
-      color-stop(30%, rgba(0, 0, 0, 0.08)));
-  background-image: -webkit-linear-gradient(left,
-      rgba(0, 0, 0, 0.08) 0,
-      rgba(0, 0, 0, 0.15) 15%,
-      rgba(0, 0, 0, 0.08) 30%);
-  background-image: linear-gradient(to right,
-      rgba(0, 0, 0, 0.08) 0,
-      rgba(0, 0, 0, 0.15) 15%,
-      rgba(0, 0, 0, 0.08) 30%);
-  background-size: 1200px 100%;
-}
+ 		// Forms
+ 		--bg-form: #1770ca;
+ 		--bg-form-inverse: #fff;
+ 		--black: rgba(255, 255, 255, 1);
+ 		--white: rgba(0, 0, 0, 1);
+ 		--bg-placeholder: rgba(255, 255, 255, 0.06);
 
-@-webkit-keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
+ 		// Checkbox / Switch
+ 		--checkbox-bg: #fff;
+ 		--checkbox-bg-light: #fff;
+ 		--checkbox-bg-inverse: #000;
 
-  100% {
-    background-position: 1200px 0;
-  }
-}
+ 		//shadows
+ 		--dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+ 		--dropdown-bg: #1f1f1f;
+ 		--dropdown-border: rgba(255, 255, 255, 0.08);
 
-@keyframes placeholderShimmer {
-  0% {
-    background-position: -1200px 0;
-  }
 
-  100% {
-    background-position: 1200px 0;
-  }
-}
+ 		// Effects
+ 		--switch-shadow: 0px 0px 10px 3px rgba(255, 255, 255, 0.1) inset;
+ 		--transition: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
 
-@mixin underline {
-  text-rendering: optimizeLegibility;
-  transition: color 0.3s ease-in-out;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  transition: background-size 0.2s;
-  text-decoration: none;
-  background-size: 0% 1px;
-  border: none;
+ 		//Table
+ 		--bg-thead: #11182733;
+ 		--bg-trow: #11182733;
 
-  &:is(:hover, :focus, :active) {
-    color: currentColor;
-    text-decoration: none !important;
-    background-size: 100% 1px;
-  }
-}
+ 		//
+ 		--bg-dashboard: #0f0b0b;
+ 		--bg-sidebar: #181a20;
 
-@mixin btn-hover {
-  background-color: transparent;
-  position: relative;
-  overflow: hidden;
+ 		// new colors
+ 		--black: #000;
+ 		--blackrgb: 0, 0, 0;
 
-  &::before {
-    content: "";
-    background: rgba(0, 0, 0, 0.08);
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    right: 0;
-    opacity: 0;
-    transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
-    //transition: all 0.2s ease;
-    transform: scale(0.75);
-    backface-visibility: hidden;
-    pointer-events: none;
-  }
+ 		--grey0: #0d0d0d;
+ 		/* darkest grey */
+ 		--grey1: #1a1a1a;
+ 		--grey1rgb: 26, 26, 26;
+ 		--grey2: #242424;
+ 		--grey3: #2e2e2e;
+ 		--grey4: #383838;
+ 		--grey5: #434343;
+ 		--grey6: #505050;
+ 		--grey7: #5d5d5d;
+ 		--grey8: #6a6a6a;
+ 		--grey9: #7a7a7a;
+ 		--grey10: #8a8a8a;
+ 		--grey11: #9b9b9b;
+ 		--grey12: #ababab;
+ 		--grey13: #bdbdbd;
+ 		--grey13rgb: 189, 189, 189;
+ 		--grey14: #d0d0d0;
+ 		/* lightest grey */
 
-  &:is(:hover, :focus, :active, .active) {
-    &::before {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-}
+ 		--white: #e5e5e5;
+ 		/* softer white for dark mode */
+ 		--whitergb: 229, 229, 229;
 
-@mixin button {
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-}
+ 		--red: #ff4a4a;
+ 		/* brighter for contrast on dark */
+ 		--darkerRed: #b30000;
+ 		--yellow: #ffd84a;
+ 		--green: #36e24c;
 
-@mixin avatar {
-  @include bg-brand;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  width: 40px;
-  height: 40px;
-}
+ 	}
+ }
+
+ // ---------------------------------------------
+ // THEME USAGE
+ // ---------------------------------------------
+ :root {
+ 	@include theme(light);
+ }
+
+ [data-theme="dark"] {
+ 	@include theme(dark);
+ }
+
+ // ---------------------------------------------
+ // BASE VARIABLES
+ // ---------------------------------------------
+ :root {
+ 	--bs-gutter-x: 1rem;
+ 	--bs-gutter-y: 1rem;
+ }
+
+ //Default colors
+ $dark-color: #888;
+ $blue: var(--brand-color);
+ $primary: #ff3a59;
+ //dynamic theme colors
+ $brand-color: var(--brand-color);
+ $brand-color-inverse: var(--brand-color-inverse);
+ $bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
+
+ $primary-color: var(--primary-color);
+ $primary-color-inverse: var(--primary-color-inverse);
+
+ $secondary-color: #6dcdef;
+ $secondary-color-inverse: #ffffff;
+
+ $third-color: var(--third-color);
+ $third-color-inverse: var(--third-color-inverse);
+
+ //fixed theme colors
+ $txt-brand: $brand-color;
+ $txt-secondary: $secondary-color;
+
+ $txt-body: var(--txt-body);
+ $txt-gray: var(--txt-gray);
+ $txt-gray-light: var(--txt-gray-light);
+ $txt-gray-lightest: var(--txt-gray-lightest);
+ $text-muted: var(--text-muted);
+ $text-secondary: var(--text-secondary);
+ $txt-white: var(--txt-white);
+ $txt-black: var(--txt-black);
+
+ //Font weight
+ $font-weight-light: 300;
+ $font-weight-regular: 400;
+ $font-weight-normal: 500;
+ $font-weight-bold: 600;
+ $font-weight-boldest: 800;
+
+
+ //space
+ $gap: 1.5rem;
+ $gap-sm: 1rem;
+
+ //Border colors
+ $border-color: var(--border-color);
+ $border: solid 1px var(--border-color);
+ $border-light: solid 1px var(--border-light);
+ $border-lightest: solid 1px var(--border-lightest);
+ $border-dark: solid 1px var(--border-dark);
+ $border-darkest: solid 1px var(--border-darkest);
+ $border-white: solid 1px var(--border-white);
+ $border-black: solid 1px var(--border-black);
+
+ $border-transparent: solid 1px transparent;
+ $focus-outline: 1px solid #888;
+
+
+ //Backgrounds colors
+ $bg-body: #f2f7ff;
+ $bg-white: #fff;
+ $bg-white-inverse: $txt-body;
+ $bg-brand: $brand-color;
+ $bg-brand-light: rgba(var(--brand-color-alpha), 0.1);
+ $bg-secondary-light: rgba(var(--secondary-color-alpha), 0.1);
+
+ $bg-gray: var(--bg-gray);
+ $bg-gray-light: var(--bg-gray-light);
+ $bg-gray-lightest: var(--bg-gray-lightest);
+ $bg-gray-dark: var(--bg-gray-dark);
+ $bg-gray-darkest: var(--bg-gray-darkest);
+
+ $bg-placeholder: var(--bg-placeholder);
+ $bg-opacity: #edeff1;
+ $bg-main: #eceef0;
+ $bg-black: #000;
+ $bg-form: #2b2b2b;
+ $bg-form-inverse: #fff;
+
+ //Shadow
+ $shadow-rgb: var(--shadow-rgb);
+ $shadow-theme: 0 0 1px rgba(40, 51, 65, 0.1), 0 1px 2px rgba(40, 51, 65, 0.1),
+ 	0 1px 3px rgba(40, 51, 65, 0.1);
+ $shadow0: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+ $shadow1: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+ $shadow2: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+ $shadow3: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+ $shadow4: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+ $shadow5: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+ $shadow6: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+ $shadow7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+ $shadow8: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
+ $shadow9: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+ 	rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+ $shadow10: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+ $shadow11: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
+ 	rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
+ 	rgba(0, 0, 0, 0.09) 0px -3px 5px;
+
+ //Radius
+ $radius-xl: 16px;
+ $radius-lg: 12px;
+ $radius-md: 8px;
+ $radius-sm: 4px;
+ $theme-radius: 24px;
+ $card-radius: 8px;
+ $common-radius: 4px;
+ $radius4: 4px;
+ $radius3: 3px;
+ $radius2: 2px;
+ $radius1: 1px;
+ $radius: 4px;
+ $kart: 6px;
+
+ //Space
+ $space: 24px !default;
+ $gap: 1.5rem !default;
+ $gap-sm: 1rem !default;
+
+ //Messages
+ $success-color: #1dc9b7;
+ $warning-color: #ffb822;
+ $info-color: #5578eb;
+ $danger-color: #fd397a;
+
+ //Aspect ratio
+ $product-ratio: 1/1 !default;
+ $category-ratio: 1/1 !default;
+ $seller-ratio: 1/1 !default;
+ $category-mobile-ratio: 16/9 !default;
+ $category-tablet-ratio: 16/9 !default;
+ $shop-ratio: 1/1 !default;
+ $shop-banner-ratio: 4/1 !default;
+ $shop-banner-mobile-ratio: 4/3 !default;
+ $hero-ratio: 10/3.33 !default;
+ $video-ratio: 16/9 !default;
+ $avatar-ratio: 1/1 !default;
+
+
+
+ // ---------------------------------------------
+ // HELPER MIXINS (shortened list)
+ // ---------------------------------------------
+
+ //Bg brand
+ @mixin bg-brand {
+ 	background-color: $brand-color;
+ 	color: $brand-color-inverse;
+ }
+
+ @mixin bg-brand-light {
+ 	background-color: $bg-brand-light;
+ 	color: #000;
+ }
+
+ @mixin bg-secondary {
+ 	background-color: $secondary-color;
+ 	color: $secondary-color-inverse;
+ }
+
+ @mixin bg-third {
+ 	background-color: $third-color;
+ 	color: $third-color-inverse;
+ }
+
+ @mixin bg-white {
+ 	background-color: var(--bg-white);
+ 	color: var(--bg-white-text);
+ }
+
+ @mixin bg-black {
+ 	background-color: var(--bg-black);
+ 	color: var(--bg-black-text);
+ }
+
+ @mixin bg-gray {
+ 	background-color: $bg-gray;
+ 	color: $txt-body;
+ }
+
+ @mixin bg-gray-light {
+ 	background-color: $bg-gray-light;
+ 	color: $txt-body;
+ }
+
+ @mixin bg-gray-lightest {
+ 	background-color: $bg-gray-lightest;
+ 	color: $txt-body;
+ }
+
+ @mixin bg-gray-dark {
+ 	background-color: $bg-gray-dark;
+ 	color: $txt-body;
+ }
+
+ @mixin bg-gray-darkest {
+ 	background-color: $bg-gray-darkest;
+ 	color: $txt-body;
+ }
+
+
+ @mixin bg-form {
+ 	background-color: var(--bg-form);
+ 	color: var(--bg-form-inverse);
+ }
+
+ @mixin bg-gradient {
+ 	background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+ 	color: #fff;
+
+ }
+
+ //Blur
+ @mixin bg-blur-brand {
+ 	background-color: rgba(var(--brand-color-alpha), 0.1);
+ 	color: $brand-color-inverse;
+ 	backdrop-filter: blur(10px);
+ }
+
+ @mixin bg-blur-white {
+ 	background-color: var(--bg-blur-white);
+ 	color: var(--txt-body);
+ 	backdrop-filter: blur(10px);
+ }
+
+ @mixin bg-blur-black {
+ 	background-color: var(--bg-blur-black);
+ 	color: var(--txt-white);
+ 	backdrop-filter: blur(10px);
+ }
+
+ @mixin bg-blur-gray {
+ 	backdrop-filter: blur(8px);
+ 	background-color: rgba(41, 41, 41, 0.45);
+ 	color: #fff;
+ }
+
+
+ //Bg messages
+ @mixin bg-success {
+ 	background-color: lighten($color: #1dc9b7, $amount: 45);
+ 	color: darken($color: #1dc9b7, $amount: 10);
+ }
+
+ @mixin bg-warning {
+ 	background-color: lighten($color: #ffb822, $amount: 45);
+ 	color: darken($color: #ffb822, $amount: 10);
+ }
+
+ @mixin bg-info {
+ 	background-color: lighten($color: #5578eb, $amount: 25);
+ 	color: darken($color: #5578eb, $amount: 10);
+ }
+
+ @mixin bg-danger {
+ 	background-color: lighten($color: #fd397a, $amount: 35);
+ 	color: darken($color: #fd397a, $amount: 10);
+ }
+
+
+
+ //Display
+ @mixin display($flex, $center, $space-between, $gap) {
+ 	display: $flex;
+ 	align-items: $center;
+ 	justify-content: $space-between;
+ 	gap: $gap;
+ }
+
+ //Push auto
+ @mixin push--auto {
+ 	margin: {
+ 		left: auto;
+ 		right: auto;
+ 	}
+ }
+
+ //Pseudo
+ @mixin pseudo($display: block, $pos: absolute, $content: "") {
+ 	content: $content;
+ 	display: $display;
+ 	position: $pos;
+ }
+
+ //Responsive ratio
+ @mixin responsive-ratio($x, $y, $pseudo: false) {
+ 	$padding: unquote(($y / $x) * 100 + "%");
+
+ 	@if $pseudo {
+ 		&:before {
+ 			@include pseudo($pos: relative);
+ 			width: 100%;
+ 			padding-top: $padding;
+ 		}
+ 	}
+
+ 	@else {
+ 		padding-top: $padding;
+ 	}
+ }
+
+ // No button
+ @mixin no-button {
+ 	background-color: transparent;
+ 	border: none;
+ 	border-radius: 0;
+ 	margin: 0;
+ 	padding: 0;
+ }
+
+ // Img absolute
+ @mixin img-absolute {
+ 	position: absolute;
+ 	top: 0;
+ 	bottom: 0;
+ 	right: 0;
+ 	left: 0;
+ 	width: 100%;
+ 	height: 100%;
+ 	object-fit: cover;
+ }
+
+ //Truncate
+ @mixin truncate($truncation-boundary) {
+ 	max-width: $truncation-boundary;
+ 	white-space: nowrap;
+ 	overflow: hidden;
+ 	text-overflow: ellipsis;
+ }
+
+ // Image Placeholder
+ @mixin placeholder {
+ 	// animation: placeholderShimmer 2s linear;
+ 	// animation-iteration-count: infinite;
+ 	//  // background-color: $bg-white;
+ 	@include bg-white;
+ 	// background-image: -webkit-gradient(linear, left top, right top, from(rgba(0, 0, 0, 0.08)), color-stop(15%, rgba(0, 0, 0, 0.15)), color-stop(30%, rgba(0, 0, 0, 0.08)));
+ 	// background-image: -webkit-linear-gradient(left, rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.15) 15%, rgba(0, 0, 0, 0.08) 30%);
+ 	// background-image: linear-gradient(to right, rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.15) 15%, rgba(0, 0, 0, 0.08) 30%);
+ 	// background-size: 1200px 100%;
+ 	background-color: $bg-placeholder;
+ 	background-image: url(../dashboard/images/retina/image.svg);
+ 	background-position: center;
+ 	background-repeat: no-repeat;
+ 	background-size: 50% 50%;
+ }
+
+ @-webkit-keyframes placeholderShimmer {
+ 	0% {
+ 		background-position: -1200px 0;
+ 	}
+
+ 	100% {
+ 		background-position: 1200px 0;
+ 	}
+ }
+
+ @keyframes placeholderShimmer {
+ 	0% {
+ 		background-position: -1200px 0;
+ 	}
+
+ 	100% {
+ 		background-position: 1200px 0;
+ 	}
+ }
+
+ @mixin underline {
+ 	text-rendering: optimizeLegibility;
+ 	transition: color 0.3s ease-in-out;
+ 	background-image: linear-gradient(currentColor, currentColor);
+ 	background-position: 50% 100%;
+ 	background-repeat: no-repeat;
+ 	background-color: transparent;
+ 	transition: background-size 0.2s;
+ 	text-decoration: none;
+ 	background-size: 0% 1px;
+ 	border: none;
+
+ 	&:is(:hover, :focus, :active) {
+ 		color: currentColor;
+ 		text-decoration: none !important;
+ 		background-size: 100% 1px;
+ 	}
+ }
+
+ @mixin btn-hover {
+ 	background-color: transparent;
+ 	position: relative;
+ 	overflow: hidden;
+
+ 	&:hover {
+ 		color: $brand-color;
+ 	}
+
+ 	&::before {
+ 		content: "";
+ 		background: var(--bg-gray-light);
+ 		position: absolute;
+ 		//z-index: -1;
+ 		z-index: -1;
+ 		top: 0;
+ 		width: 100%;
+ 		height: 100%;
+ 		left: 0;
+ 		right: 0;
+ 		opacity: 0;
+ 		transition: all 0.2s cubic-bezier(0.2, 0.91, 0.85, 0.96) 0s;
+ 		//transition: all 0.2s ease;
+ 		transform: scale(0.75);
+ 		backface-visibility: hidden;
+ 		pointer-events: none;
+ 	}
+
+ 	&:is(:hover, :focus, :active, .active) {
+ 		&::before {
+ 			opacity: 1;
+ 			transform: scale(1);
+ 		}
+ 	}
+ }
+
+ @mixin button {
+ 	background-color: transparent;
+ 	border: none;
+ 	border-radius: 0;
+ 	padding: 0;
+ }
+
+ @mixin avatar {
+ 	@include bg-brand;
+ 	border-radius: 50%;
+ 	display: flex;
+ 	align-items: center;
+ 	justify-content: center;
+ 	font-size: 1rem;
+ 	width: 40px;
+ 	height: 40px;
+ }
+
+ @mixin shine {
+ 	position: relative;
+
+ 	&:before {
+ 		pointer-events: none;
+ 		position: absolute;
+ 		top: 0;
+ 		left: -75%;
+ 		z-index: 2;
+ 		display: block;
+ 		content: "";
+ 		width: 50%;
+ 		height: 100%;
+ 		background: -webkit-linear-gradient(left,
+ 				rgba(255, 255, 255, 0) 0%,
+ 				rgba(255, 255, 255, 0.3) 100%);
+ 		background: linear-gradient(to right,
+ 				rgba(255, 255, 255, 0) 0%,
+ 				rgba(255, 255, 255, 0.3) 100%);
+ 		transform: skewX(-25deg);
+ 	}
+
+ 	&:hover::before {
+ 		animation: shine 0.75s;
+ 	}
+
+ 	@-webkit-keyframes shine {
+ 		100% {
+ 			left: 125%;
+ 		}
+ 	}
+
+ 	@keyframes shine {
+ 		100% {
+ 			left: 125%;
+ 		}
+ 	}
+ }
+
+ @mixin center {
+ 	display: flex;
+ 	align-items: center;
+ 	justify-content: center;
+ }
+
+ @mixin zoom {
+ 	line-height: 1;
+ 	position: relative;
+ 	overflow: hidden;
+ 	will-change: transform;
+
+ 	img {
+ 		transition: all .4s;
+
+ 	}
+
+ 	&:hover {
+ 		img {
+ 			transform: scale(1.03);
+ 		}
+ 	}
+ }
+
+ @mixin hover-zoom {
+ 	line-height: 1;
+ 	position: relative;
+ 	overflow: hidden;
+ 	will-change: transform;
+
+ 	img {
+ 		@include transition;
+ 		transform: scale(1);
+
+ 	}
+
+ 	&:hover {
+ 		img {
+ 			@include transition;
+ 			transform: scale(1.1);
+ 		}
+ 	}
+ }
+
+ @mixin focus-visible {
+ 	outline: rgb(19, 110, 248) solid 2px;
+ 	outline-offset: 3px;
+
+ }
+
+ @mixin box {
+ 	border: $border;
+ 	border-radius: $radius;
+ 	box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 16px;
+ }
+
+ @mixin imgSize {
+ 	//width: 100%;
+ 	//height: 100%;
+ }
+
+ @mixin flash-move {
+ 	position: relative;
+
+ 	&:after {
+ 		position: absolute;
+ 		content: "";
+ 		opacity: 0;
+ 		top: 0;
+ 		left: 0;
+ 		z-index: 1;
+ 		background: linear-gradient(to right, #fff0, #ffffff08 1%, #fff9 30%, #ffffffd9 50% 70%, #ffffffd9 71%, #fff0);
+ 		width: 15%;
+ 		height: 100%;
+ 		transform: skew(-10deg);
+ 		animation: move 1.5s;
+ 		animation-iteration-count: infinite;
+ 		animation-delay: 1s;
+ 	}
+ }
+
+ @-webkit-keyframes move {
+ 	0% {
+ 		left: 0;
+ 		opacity: 0;
+ 	}
+
+ 	5% {
+ 		opacity: 0;
+ 	}
+
+ 	48% {
+ 		opacity: 0.2;
+ 	}
+
+ 	80% {
+ 		opacity: 0;
+ 	}
+
+ 	100% {
+ 		left: 82%;
+ 	}
+ }
+
+ @keyframes move {
+ 	0% {
+ 		left: 0;
+ 		opacity: 0;
+ 	}
+
+ 	5% {
+ 		opacity: 0;
+ 	}
+
+ 	48% {
+ 		opacity: 0.2;
+ 	}
+
+ 	80% {
+ 		opacity: 0;
+ 	}
+
+ 	100% {
+ 		left: 82%;
+ 	}
+ }
+
+ @mixin btnScale {
+ 	transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+ 	&:active {
+ 		transform: scale(0.96);
+ 		transition: transform 0.1s ease, box-shadow 0.1s ease;
+ 	}
+ }
+
+ @keyframes fadeFromTransparent {
+ 	from {
+ 		opacity: 0;
+ 	}
+ }
+
+ @mixin bg-selected {
+ 	@include bg-form;
+ 	border-radius: $radius;
+ 	border-color: $bg-form;
+
+ }
+
+ @mixin backdrop {
+ 	opacity: 1 !important;
+ 	background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+ 	backdrop-filter: blur(32px);
+ }
+
+ @mixin btn-backdrop {
+ 	background-color: oklab(0.709792 -0.00417995 -0.0269528 / 0.5);
+ 	backdrop-filter: blur(32px);
+ }

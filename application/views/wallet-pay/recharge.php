@@ -1,5 +1,5 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage'); ?>
-<?php $gatewayCount = 0;
+<?php defined('SYSTEM_INIT') or die('Invalid Usage');
+$gatewayCount = 0;
 foreach ($paymentMethods as $key => $val) {
     if (in_array($val['plugin_code'], $excludePaymentGatewaysArr[applicationConstants::CHECKOUT_ADD_MONEY_TO_WALLET])) {
         unset($paymentMethods[$key]);
@@ -13,12 +13,14 @@ foreach ($paymentMethods as $key => $val) {
             <div class="col-lg-8">
                 <header class="section-head section-head-center">
                     <div class="section-heading">
-                        <h2><?php echo Labels::getLabel('LBL_ADD_MONEY_TO_WALLET', $siteLangId); ?></h2>
+                        <h2>
+                            <?php echo Labels::getLabel('LBL_ADD_MONEY_TO_WALLET', $siteLangId); ?>
+                        </h2>
                     </div>
                 </header>
                 <div class="section-body">
-                    <?php if ($orderInfo['order_net_amount']) { ?>
-                        <?php if ($gatewayCount > 0) { ?>
+                    <?php if ($orderInfo['order_net_amount']) {
+                        if ($gatewayCount > 0) { ?>
                             <div class="col-md-8">
                                 <h5 class="h5">
                                     <?php echo Labels::getLabel('LBL_Net_Payable', $siteLangId); ?> :
@@ -59,7 +61,6 @@ foreach ($paymentMethods as $key => $val) {
                                         </ul>
                                     </div>
                                 </div>
-
                             </div>
                         <?php } else {
                             echo Labels::getLabel("LBL_PAYMENT_METHOD_IS_NOT_AVAILABLE._PLEASE_CONTACT_YOUR_ADMINISTRATOR.", $siteLangId);

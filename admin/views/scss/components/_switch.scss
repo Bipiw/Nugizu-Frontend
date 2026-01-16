@@ -4,6 +4,7 @@
     align-items: center;
     font-size: 0.85rem;
     cursor: pointer;
+
     input {
         &:empty {
             margin-#{$start-direction}: -999px;
@@ -12,6 +13,7 @@
             overflow: hidden;
             position: absolute;
             opacity: 0;
+
             ~ {
                 .input-helper {
                     display: inline-block;
@@ -26,7 +28,10 @@
                     height: 30px;
                     width: 57px;
                     border-radius: 15px;
+
                     &:before {
+                        border-radius: 15px;
+                        background-color: $input-bg;
                         position: absolute;
                         display: block;
                         top: 0;
@@ -35,9 +40,9 @@
                         content: " ";
                         transition: all 100ms ease-in;
                         width: 54px;
-                        border-radius: 15px;
-                        background-color: #e8ebf1;
+
                     }
+
                     &:after {
                         position: absolute;
                         display: block;
@@ -58,11 +63,12 @@
                         text-align: center;
                         //vertical-align: middle;
                         color: #f8f9fb;
-                        background-color: $bg-white;
+                        @include bg-white;
                     }
                 }
             }
         }
+
         &:checked {
             ~ {
                 .input-helper {
@@ -73,22 +79,28 @@
                         @include bg-brand();
                         color: #ffffff;
                     }
+
                     &:before {
-                        background-color: #e8ebf1;
+
+                        background-color: $input-bg;
                     }
                 }
             }
         }
     }
+
     input[disabled] {
         cursor: not-allowed;
+
         ~ {
             .input-helper {
                 cursor: not-allowed;
+
                 &:after {
                     cursor: not-allowed;
                     opacity: 0.7;
                 }
+
                 &:before {
                     cursor: not-allowed;
                     opacity: 0.7;
@@ -96,13 +108,14 @@
             }
         }
     }
+
     &#{&}-icon {
         input {
             &:empty {
                 ~ {
                     .input-helper {
                         &:after {
-                            font-family: "LineAwesome";
+                            //font-family: "LineAwesome";
                             text-decoration: inherit;
                             text-rendering: optimizeLegibility;
                             text-transform: none;
@@ -112,24 +125,30 @@
                     }
                 }
             }
+
             &:checked {
                 ~ {
                     .input-helper {
                         &:after {
-                            content: "\f17b";
+                            //  content: "\f17b";
+                            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='rgba(255,255,255,1)'%3E%3Cpath fill='none' d='M0 0h24v24H0z'%3E%3C/path%3E%3Cpath d='M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z'%3E%3C/path%3E%3C/svg%3E");
+                            background-size: 12px;
+                            background-repeat: no-repeat;
+                            background-position: center;
                         }
                     }
                 }
             }
         }
     }
+
     &#{&}-icon-check {
         input {
             &:checked {
                 ~ {
                     .input-helper {
                         &:after {
-                            font-family: "LineAwesome";
+                            // font-family: "LineAwesome";
                             text-decoration: inherit;
                             text-rendering: optimizeLegibility;
                             text-transform: none;
@@ -141,6 +160,7 @@
             }
         }
     }
+
     &#{&}-lg {
         input {
             &:empty {
@@ -151,10 +171,12 @@
                         height: 40px;
                         width: 75px;
                         border-radius: 20px;
+
                         &:before {
                             width: 72px;
                             border-radius: 20px;
                         }
+
                         &:after {
                             width: 72px;
                             border-radius: 20px;
@@ -171,6 +193,7 @@
                     }
                 }
             }
+
             &:checked {
                 ~ {
                     .input-helper {
@@ -182,6 +205,7 @@
             }
         }
     }
+
     &#{&}-sm {
         input {
             &:empty {
@@ -193,11 +217,13 @@
                         width: 40px;
                         min-width: 40px;
                         border-radius: 12px;
+
                         //margin-#{$start-direction}: 10px;
                         &:before {
                             width: 38px;
                             border-radius: 12px;
                         }
+
                         &:after {
                             width: 38px;
                             border-radius: 12px;
@@ -214,6 +240,7 @@
                     }
                 }
             }
+
             &:checked {
                 ~ {
                     .input-helper {
@@ -225,6 +252,7 @@
             }
         }
     }
+
     &#{&}-brand {
         &:not(.switch-outline) {
             input {
@@ -236,14 +264,16 @@
                                 // color:  lighten($brand-color, 55%);
                                 @include bg-brand();
                             }
+
                             &:after {
                                 color: $brand-color;
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 0.4;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
@@ -252,6 +282,7 @@
                                 // color:  lighten($brand-color, 55%);
                                 @include bg-brand();
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -261,6 +292,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-brand {
             input {
@@ -269,20 +301,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 // background-color: $brand-color;
                                 // color:  lighten($brand-color, 55%);
@@ -295,6 +330,7 @@
             }
         }
     }
+
     &#{&}-light {
         &:not(.switch-outline) {
             input {
@@ -302,8 +338,9 @@
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 color: #ffffff;
                                 background-color: $dark-color;
@@ -312,12 +349,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -327,6 +366,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-light {
             input {
@@ -335,22 +375,25 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: $dark-color;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $dark-color;
                             }
+
                             &:after {
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 1;
                             }
                         }
@@ -359,6 +402,7 @@
             }
         }
     }
+
     &#{&}-dark {
         &:not(.switch-outline) {
             input {
@@ -368,20 +412,23 @@
                             &:before {
                                 background-color: $dark-color;
                             }
+
                             &:after {
                                 color: $dark-color;
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 0.4;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $dark-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -390,6 +437,7 @@
                 }
             }
         }
+
         &--outline {
             input {
                 &:empty {
@@ -399,6 +447,7 @@
                                 border: 2px solid $dark-color;
                                 background-color: transparent;
                             }
+
                             &:after {
                                 background-color: $dark-color;
                                 width: 14px;
@@ -406,11 +455,13 @@
                                 top: 3px;
                                 margin-#{$start-direction}: 4px;
                             }
+
                             &:hover {
                                 &:before {
                                     background-color: lighten($dark-color, 20%);
                                     border-color: lighten($dark-color, 20%);
                                 }
+
                                 &::after {
                                     background-color: $bg-light;
                                 }
@@ -418,6 +469,7 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
@@ -427,11 +479,13 @@
                                 @include bg-brand();
                                 border-color: $brand-color;
                             }
+
                             &:after {
                                 background-color: lighten($brand-color, 55%);
                                 opacity: 1;
                                 margin-#{$start-direction}: 20px;
                             }
+
                             &:hover {
                                 &:before {
                                     // background-color: $brand-color;
@@ -439,6 +493,7 @@
                                     @include bg-brand();
                                     border-color: $brand-color;
                                 }
+
                                 &::after {
                                     background-color: lighten($brand-color, 55%);
                                 }
@@ -446,6 +501,7 @@
                         }
                     }
                 }
+
                 &:disabled {
                     ~ {
                         .input-helper {
@@ -454,6 +510,7 @@
                                     background-color: transparent;
                                     border-color: currentColor;
                                 }
+
                                 &::after {
                                     background-color: $dark-color;
                                 }
@@ -464,6 +521,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-dark {
             input {
@@ -472,20 +530,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 background-color: $dark-color;
                                 opacity: 1;
@@ -496,6 +557,7 @@
             }
         }
     }
+
     &#{&}-primary {
         &:not(.switch-outline) {
             input {
@@ -505,20 +567,23 @@
                             &:before {
                                 background-color: $primary-color;
                             }
+
                             &:after {
                                 color: $primary-color;
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 0.4;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $primary-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -528,6 +593,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-primary {
             input {
@@ -536,20 +602,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 background-color: $primary-color;
                                 opacity: 1;
@@ -560,6 +629,7 @@
             }
         }
     }
+
     &#{&}-success {
         &:not(.switch-outline) {
             input {
@@ -569,20 +639,23 @@
                             &:before {
                                 background-color: $success-color;
                             }
+
                             &:after {
                                 color: $success-color;
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 0.4;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $success-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -592,6 +665,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-success {
             input {
@@ -600,20 +674,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 background-color: $success-color;
                                 opacity: 1;
@@ -624,6 +701,7 @@
             }
         }
     }
+
     &#{&}-info {
         &:not(.switch-outline) {
             input {
@@ -633,20 +711,23 @@
                             &:before {
                                 background-color: $info-color;
                             }
+
                             &:after {
                                 color: $info-color;
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 0.4;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $info-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -656,6 +737,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-info {
             input {
@@ -664,20 +746,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 background-color: $info-color;
                                 opacity: 1;
@@ -688,6 +773,7 @@
             }
         }
     }
+
     &#{&}-warning {
         &:not(.switch-outline) {
             input {
@@ -697,6 +783,7 @@
                             &:before {
                                 background-color: $warning-color;
                             }
+
                             &:after {
                                 color: $warning-color;
                                 background-color: #111111;
@@ -705,12 +792,14 @@
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $warning-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -720,6 +809,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-warning {
             input {
@@ -728,20 +818,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #111111;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: #111111;
                             }
+
                             &:after {
                                 background-color: $warning-color;
                                 opacity: 1;
@@ -752,6 +845,7 @@
             }
         }
     }
+
     &#{&}-danger {
         &:not(.switch-outline) {
             input {
@@ -761,20 +855,23 @@
                             &:before {
                                 background-color: $danger-color;
                             }
+
                             &:after {
                                 color: $danger-color;
-                                background-color: $bg-white;
+                                @include bg-white;
                                 opacity: 0.4;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
                                 background-color: $danger-color;
                             }
+
                             &:after {
                                 opacity: 1;
                             }
@@ -784,6 +881,7 @@
             }
         }
     }
+
     &#{&}-outline {
         &.switch-danger {
             input {
@@ -792,20 +890,23 @@
                         .input-helper {
                             &:before {
                                 border: 2px solid #dee3eb;
-                                background-color: #e8ebf1;
+                                background-color: var(--bg-gray);
                             }
+
                             &:after {
                                 color: #ffffff;
                             }
                         }
                     }
                 }
+
                 &:checked {
                     ~ {
                         .input-helper {
                             &:before {
-                                background-color: $bg-white;
+                                @include bg-white;
                             }
+
                             &:after {
                                 background-color: $danger-color;
                                 opacity: 1;
@@ -816,6 +917,7 @@
             }
         }
     }
+
     &#{&}-inline {
         display: inline-flex;
     }
@@ -824,11 +926,13 @@
 .form-group.row {
     .switch {
         margin-top: 0.15rem;
+
         &.switch-lg {
             margin-top: 0rem;
             position: relative;
             top: -0.3rem;
         }
+
         &.switch-sm {
             margin-top: 0.3rem;
         }
@@ -837,18 +941,69 @@
 
 .switch-tab {
     position: relative;
+
     .btn-group {
         position: relative;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
         button {
             font-size: 1rem;
             padding: 0.5rem 3rem;
         }
+
         .is-active {
             opacity: 1 !important;
         }
+
         .btn-brand {
             opacity: 0.5;
         }
+    }
+}
+
+//.switch-toggle
+.switch-toggle {
+    @include bg-gray;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 0.4rem;
+    border-radius: 40px;
+
+    .btn-check {
+        clip: rect(0, 0, 0, 0);
+        height: 1px;
+        width: 1px;
+        border: 0;
+        overflow: hidden;
+
+        &:checked+label {
+            @include transition;
+            @include bg-white;
+            color: $txt-black;
+            box-shadow: $shadow4;
+            // font-weight: 600;
+        }
+    }
+
+    &-label {
+        min-width: 100px;
+        border-radius: 40px;
+        color: $txt-gray;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+        transition: all 0.1s ease-in-out;
+        @include transition;
+
+        &:hover {
+            cursor: pointer;
+        }
+
     }
 }

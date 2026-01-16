@@ -18,7 +18,6 @@ class ShipStationShipping extends ShippingServicesBase
     private const REQUEST_WAREHOUSES_LIST = 8;
     private const REQUEST_CREATE_WAREHOUSE = 9;
     private const REQUEST_UPDATE_WAREHOUSE = 10;
-
     private $resp;
     private $endpoint = '';
     private $ssOrder = [];
@@ -26,7 +25,10 @@ class ShipStationShipping extends ShippingServicesBase
     private $shopSellerId = 0;
     private $warehouseId = 0;
     private bool $updateWarehouse = false;
-
+    public $address = [];
+    public $weight = [];
+    public $dimensions = [];
+    
     public $requiredKeys = [
         'api_key',
         'api_secret_key'

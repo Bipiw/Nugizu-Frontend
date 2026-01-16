@@ -1,6 +1,6 @@
 .xdsoft_datetimepicker {
   box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.506);
-  background: #ffffff;
+  @include bg-white;
   border-bottom: 1px solid #bbbbbb;
   border-#{$start-direction}: 1px solid #cccccc;
   border-#{$end-direction}: 1px solid #cccccc;
@@ -12,7 +12,6 @@
   padding-top: 2px;
   position: absolute;
   z-index: 9999;
-
   box-sizing: border-box;
   display: none;
 }
@@ -208,7 +207,9 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: bold;
-  background-color: #fff;
+
+  @include bg-white;
+  @include bg-white;
   float: left;
   width: 182px;
   text-align: center;
@@ -230,7 +231,9 @@
   top: 30px;
   z-index: 101;
   display: none;
-  background-color: #fff;
+
+  @include bg-white;
+  @include bg-white;
   max-height: 160px;
   overflow-y: hidden;
 }
@@ -244,7 +247,8 @@
 }
 
 .xdsoft_datetimepicker .xdsoft_label>.xdsoft_select>div>.xdsoft_option:hover {
-  color: #fff;
+  color: var(--txt-white);
+
   background: #ff8000;
 }
 
@@ -257,7 +261,8 @@
   background: #33aaff;
   -webkit-box-shadow: #178fe5 0 1px 3px 0 inset;
   box-shadow: #178fe5 0 1px 3px 0 inset;
-  color: #fff;
+  color: var(--txt-white);
+
   font-weight: $font-weight-boldest;
 }
 
@@ -322,7 +327,7 @@
   background: #33aaff;
   -webkit-box-shadow: #178fe5 0 1px 3px 0 inset;
   box-shadow: #178fe5 0 1px 3px 0 inset;
-  color: #fff;
+  color: var(--txt-white);
   font-weight: $font-weight-boldest;
 }
 
@@ -340,7 +345,7 @@
 
 .xdsoft_datetimepicker .xdsoft_calendar td:hover,
 .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box>div>div:hover {
-  color: #fff !important;
+  color: var(--txt-white);
   background: #ff8000 !important;
   -webkit-box-shadow: none !important;
   box-shadow: none !important;

@@ -1,14 +1,15 @@
 .select2-selection--multiple {
-    background-color: white;
+    @include bg-white;
     border: 1px solid #aaa;
     border-radius: 4px;
     cursor: text;
     padding-bottom: 5px;
-    padding-right: 5px;
+    padding-#{$end-direction}: 5px;
     position: relative;
 
     &.select2-selection--clearable {
-        padding-right: 25px;
+        padding-#{$end-direction}: 25px;
+
     }
 
     .select2-selection__clear {
@@ -19,7 +20,7 @@
         position: absolute;
         z-index: 1;
         #{$end-direction}: 8px;
-        background-color: rgba(255, 255, 255, 0.8);
+        @include bg-blur-white;
         aspect-ratio: 1/1;
         text-align: center;
 
@@ -36,10 +37,10 @@
         border-radius: 4px;
         box-sizing: border-box;
         display: inline-block;
-        margin-left: 5px;
+        margin-#{$start-direction}: 5px;
         margin-top: 5px;
         padding: 0;
-        padding-left: 20px;
+        padding-#{$start-direction}: 20px;
 
         position: relative;
 
@@ -53,8 +54,9 @@
     .select2-selection__choice__display {
         cursor: default;
 
-        padding-left: 2px;
-        padding-right: 5px;
+        padding-#{$start-direction}: 2px;
+        padding-#{$end-direction}: 5px;
+
     }
 
     .select2-selection__choice__remove {
@@ -70,6 +72,7 @@
         padding: 0 4px;
         position: absolute;
         top: 0;
+
         &:hover,
         &:focus {
             background-color: #f1f1f1;
@@ -82,13 +85,14 @@
 &[dir="rtl"] {
     .select2-selection--multiple {
         .select2-selection__choice {
-            margin-left: 5px;
-            margin-right: auto;
+            margin-#{$start-direction}: 5px;
+            margin-#{$end-direction}: auto;
         }
 
         .select2-selection__choice__display {
-            padding-left: 5px;
-            padding-right: 2px;
+            padding-#{$start-direction}: 5px;
+            padding-#{$end-direction}: 2px;
+
         }
 
         .select2-selection__choice__remove {
@@ -102,8 +106,8 @@
 
         .select2-selection__clear {
             //float: left;
-            margin-left: 10px;
-            margin-right: auto;
+            margin-#{$start-direction}: 10px;
+            margin-#{$end-direction}: auto;
         }
     }
 }

@@ -14,6 +14,8 @@ class AccountController extends LoggedUserController
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
             } elseif (User::isAffiliate() || User::isSigningUpAffiliate()) {
                 $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
+            } elseif (User::isDeliveryStaff() || User::isSigningUpDeliveryStaff()) {
+                $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'D';
             }
         }
     }
@@ -36,6 +38,9 @@ class AccountController extends LoggedUserController
                 break;
             case 'AFFILIATE':
                 FatApp::redirectUser(UrlHelper::generateUrl('affiliate', '', [], CONF_WEBROOT_DASHBOARD));
+                break;
+            case 'D':
+                FatApp::redirectUser(UrlHelper::generateUrl('DeliveryStaff', '', [], CONF_WEBROOT_DASHBOARD));
                 break;
             default:
                 FatApp::redirectUser(UrlHelper::generateUrl('', '', [], CONF_WEBROOT_DASHBOARD));
@@ -252,15 +257,17 @@ class AccountController extends LoggedUserController
 
         $fileHandlerObj->deleteFile($fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE, $this->userId, 0, $field_id);
 
-        if (!$res = $fileHandlerObj->saveAttachment(
-            $_FILES['file']['tmp_name'],
-            $fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE,
-            $this->userId,
-            $field_id,
-            $_FILES['file']['name'],
-            -1,
-            false
-        )) {
+        if (
+            !$res = $fileHandlerObj->saveAttachment(
+                $_FILES['file']['tmp_name'],
+                $fileHandlerObj::FILETYPE_SELLER_APPROVAL_FILE,
+                $this->userId,
+                $field_id,
+                $_FILES['file']['name'],
+                -1,
+                false
+            )
+        ) {
             /* Message::addErrorMessage($fileHandlerObj->getError()); */
             FatUtility::dieJsonError($fileHandlerObj->getError());
         }
@@ -871,12 +878,12 @@ class AccountController extends LoggedUserController
         }
 
         $this->set('msg', Labels::getLabel('MSG_Profile_Image_Removed_Successfully', $this->siteLangId));
-        if (true ===  MOBILE_APP_API_CALL) {
+        if (true === MOBILE_APP_API_CALL) {
             $userImgUpdatedOn = User::getAttributesById($this->userId, 'user_updated_on');
             $uploadedTime = AttachedFile::setTimeParam($userImgUpdatedOn);
             $userImage = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'user', array($this->userId, ImageDimension::VIEW_THUMB, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
 
-            $data = array('userImage' => $userImage);
+            $data = array('userImage' => $userImage); // made chnage because now we are creating 1px dummy images handled at mobile end
 
             $this->set('data', $data);
             $this->_template->render();
@@ -924,13 +931,24 @@ class AccountController extends LoggedUserController
             $srch->addCondition('product_type', '=', 'mysql_func_' . Product::PRODUCT_TYPE_DIGITAL, 'AND', true);
             $srch->setPageSize(1);
             $rs = $srch->getResultSet();
-            $row = $this->db->fetch($rs);
+            $row = FatApp::getDb()->fetch($rs);
             if (!empty($row) && 0 < count($row)) {
                 $hasDigitalProducts = 1;
             }
             $splitPaymentMethods = Plugin::getDataByType(Plugin::TYPE_SPLIT_PAYMENT_METHOD, $this->siteLangId);
             $this->loadBankInfoForm();
             $personalInfo = $this->personalInfo();
+            $deliveryLat = $personalInfo['user_delivery_lat'] ?? '';
+            $deliveryLng = $personalInfo['user_delivery_lng'] ?? '';
+            $personalInfo['user_delivery_radius'] = CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS);
+            $personalInfo['user_delivery_formatted_address'] = '';
+            if (!empty($deliveryLat) && !empty($deliveryLng)) {
+                $address = new Address();
+                $geoData = $address->getGeoData($deliveryLat, $deliveryLng);
+                if ($geoData['status']) {
+                    $personalInfo['user_delivery_formatted_address'] = $geoData['data']['formatted_address'];
+                }
+            }
             $personalInfo['userImage'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'user', array($this->userId, ImageDimension::VIEW_SMALL, true), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             $this->set('personalInfo', empty($personalInfo) ? (object) array() : $personalInfo);
             $this->set('privacyPolicyLink', FatApp::getConfig('CONF_PRIVACY_POLICY_PAGE', FatUtility::VAR_STRING, ''));
@@ -1415,7 +1433,7 @@ class AccountController extends LoggedUserController
         $srch = $userObj->getUserSearchObj(array('user_id', 'credential_password', 'credential_email', 'user_name', 'user_phone_dcode', 'user_phone'));
         $data = FatApp::getDb()->fetch($srch->getResultSet(), 'user_id');
 
-        if ($data === false ||  !empty($data['credential_email'])) {
+        if ($data === false || !empty($data['credential_email'])) {
             $message = Labels::getLabel('MSG_INVALID_REQUEST', $this->siteLangId);
             FatUtility::dieJsonError($message);
         }
@@ -1463,6 +1481,7 @@ class AccountController extends LoggedUserController
 
         $cartObj = new Cart($this->userId, $this->siteLangId, $this->app_user['temp_user_id']);
         $key = md5(base64_encode(json_encode(Cart::CART_KEY_PREFIX_PRODUCT . $selProdId)));
+        $cartObj->validateDeliveryType(false);
         if (!$cartObj->remove($key)) {
             LibHelper::dieJsonError($cartObj->getError());
         }
@@ -1493,6 +1512,14 @@ class AccountController extends LoggedUserController
         $this->set('wishLists', $wishLists);
         $this->set('selprod_id', $selprod_id);
         $this->_template->render(false, false);
+    }
+
+    public function wishListForm()
+    {
+        $frm = $this->getCreateWishListForm();
+        $this->set('frm', $frm);
+        $this->set('html', $this->_template->render(false, false, 'account/wish-list-form.php', true, false));
+        $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
     public function setupWishList()
@@ -1667,6 +1694,15 @@ class AccountController extends LoggedUserController
             }
         }
 
+        $eventdata = ['userId' => $this->userId, 'wishlistId' => $wish_list_id, 'selprod_id' => $selprod_id];
+
+        if ($action == 'A') {
+            LibHelper::trackEvent('Added-to-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
+        if ($action == 'R') {
+            LibHelper::trackEvent('Removed-from-wishlist', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
+
         $this->updateFavConfTime();
 
         $this->set('productIsInAnyList', $productIsInAnyList);
@@ -1810,10 +1846,8 @@ class AccountController extends LoggedUserController
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
         }
-
-        $frm = $this->getCreateWishListForm();
-        $this->set('frm', $frm);
-        $this->_template->render(false, false);
+        $this->set('html', $this->_template->render(false, false, NULL, true, false));
+        $this->_template->render(false, false, 'json-success.php', true, false);
     }
 
     public function searchWishListItems()
@@ -2359,9 +2393,13 @@ class AccountController extends LoggedUserController
 
         $this->set('msg', Labels::getLabel('MSG_Product_has_been_marked_as_favourite_successfully', $this->siteLangId));
 
+        $eventdata = ['userId' => $this->userId, 'selprod_id' => $selprodId];
+        LibHelper::trackEvent('Added-to-favourite', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
         }
+
 
         $this->_template->render(false, false, 'json-success.php');
     }
@@ -2386,6 +2424,8 @@ class AccountController extends LoggedUserController
         }
 
         $this->set('msg', Labels::getLabel('MSG_PRODUCT_HAS_BEEN_REMOVED_FROM_FAVOURITE_LIST', $this->siteLangId));
+        $eventdata = ['userId' => $this->userId, 'selprod_id' => $selprodId];
+        LibHelper::trackEvent('removed-from-favourite', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         if (true === MOBILE_APP_API_CALL) {
             $this->_template->render();
@@ -2435,11 +2475,15 @@ class AccountController extends LoggedUserController
         $page = FatUtility::int($page);
 
         $srch = new MessageSearch();
+        $srch->joinSelProducts($this->siteLangId);
         $srch->joinThreadLastMessage();
         $srch->joinMessagePostedFromUser(true, $this->siteLangId);
         $srch->joinMessagePostedToUser(true, $this->siteLangId);
         $srch->joinThreadStartedByUser();
         $srch->addCondition('ttm.message_deleted', '=', 0);
+        if (true === MOBILE_APP_API_CALL) {
+            $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
+        }
 
         $parentAndTheirChildIds = [];
         switch ($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
@@ -2473,6 +2517,11 @@ class AccountController extends LoggedUserController
         $date_from = FatApp::getPostedData('date_from', FatUtility::VAR_DATE, '');
         if (!empty($date_from)) {
             $srch->addCondition('ttm.message_date', '>=', $date_from . ' 00:00:00');
+        }
+
+        $thread_type = FatApp::getPostedData('thread_type', FatUtility::VAR_INT, 0);
+        if (0 < $thread_type) {
+            $srch->addCondition('tth.thread_type', '=', $thread_type);
         }
 
         $date_to = FatApp::getPostedData('date_to', FatUtility::VAR_DATE, '');
@@ -2520,6 +2569,7 @@ class AccountController extends LoggedUserController
         $this->set("arrListing", $records);
         $this->set('parentAndTheirChildIds', $parentAndTheirChildIds);
         $this->set('postedData', $post);
+        $this->set('langId', $this->siteLangId);
         $this->set('activeTab', $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']);
     }
 
@@ -2566,6 +2616,7 @@ class AccountController extends LoggedUserController
         $srch->joinMessagePostedToUser();
         $srch->joinShops($this->siteLangId);
         $srch->joinOrderProducts($this->siteLangId);
+        $srch->joinSelProducts($this->siteLangId);
         $srch->addMultipleFields(array(
             'tth.*',
             'ttm.*',
@@ -2598,7 +2649,6 @@ class AccountController extends LoggedUserController
         $frm->fill(array('message_thread_id' => $threadId));
         $this->set('frm', $frm);
         $this->set('activeTab', $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']);
-        $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->set('html', $this->_template->render(false, false, NULL, true));
         $this->set('todayUnreadMessageCount', CommonHelper::displayBadgeCount($todayUnreadMessageCount, 9));
         $this->_template->render(false, false, 'json-success.php', true, false);
@@ -2633,6 +2683,9 @@ class AccountController extends LoggedUserController
         $srch->joinMessagePostedFromUser(true, $this->siteLangId);
         $srch->joinMessagePostedToUser(true, $this->siteLangId);
         $srch->joinThreadStartedByUser();
+        $srch->joinShops($this->siteLangId);
+        $srch->joinOrderProducts($this->siteLangId);
+        $srch->joinSelProducts($this->siteLangId);
         $srch->addMultipleFields(array(
             'tth.*',
             'ttm.message_id',
@@ -2655,7 +2708,24 @@ class AccountController extends LoggedUserController
         $records = FatApp::getDb()->fetchAll($rs, 'message_id');
 
         ksort($records);
+        $message = current($records);
+        $messageDetail = [];
+        if ($message['thread_type'] == Thread::THREAD_TYPE_PRODUCT) {
+            $uploadedTime = AttachedFile::setTimeParam($message['product_updated_on']);
+            $productName = isset($message['product_name']) && !empty($message['product_name']) ? $message['product_name'] : $message['product_identifier'];
+            $productName = html_entity_decode($productName, ENT_QUOTES, 'utf-8');
 
+            $productTitle = isset($message['selprod_title']) && !empty($message['selprod_title']) ? $message['selprod_title'] : $productName;
+            $productTitle = html_entity_decode($productTitle, ENT_QUOTES, 'utf-8');
+            $messageDetail = array(
+                'product_name' => $productTitle,
+                'selprod_id' => $message['selprod_id'],
+                'product_image_url' => UrlHelper::generateFullUrl('image', 'product', array($message['selprod_product_id'], ImageDimension::VIEW_SMALL_THUMB, $message['selprod_id'], 0, $this->siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime,
+                'subject' => $message['thread_subject']
+            );
+        }
+
+        $this->set("messageDetail", $messageDetail);
         $this->set("arrListing", $records);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
@@ -2775,12 +2845,13 @@ class AccountController extends LoggedUserController
         $frm->addHiddenField('', 'total_record_count', 1);
         $fld = $frm->addTextBox(Labels::getLabel('FRM_KEYWORD', $this->siteLangId), 'keyword');
         $fld->overrideFldType('search');
-
+        $threadType = Thread::getThreadTypeArr($this->siteLangId);
+        $frm->addSelectBox(Labels::getLabel('FRM_SELECT_MESSAGE_TYPE', $this->siteLangId), 'thread_type', $threadType);
         $frm->addDateField(Labels::getLabel('FRM_DATE_FROM', $this->siteLangId), 'date_from', '', array('placeholder' => Labels::getLabel('FRM_DATE_FROM', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'date_to', '', array('placeholder' => Labels::getLabel('FRM_DATE_TO', $this->siteLangId), 'readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -2924,7 +2995,7 @@ class AccountController extends LoggedUserController
         $frm->addRequiredField(Labels::getLabel('FRM_CUSTOMER_NAME', $this->siteLangId), 'user_name');
         $frm->addDateField(Labels::getLabel('FRM_DATE_OF_BIRTH', $this->siteLangId), 'user_dob', '', array('readonly' => 'readonly'));
         $frm->addHiddenField('', 'user_phone_dcode');
-        $phoneFld = $frm->addTextBox(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $phoneFld = $frm->addTextBox(Labels::getLabel('FRM_PHONE', $this->siteLangId), 'user_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $phoneFld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $phoneFld->requirements()->setCustomErrorMessage(Labels::getLabel('FRM_PLEASE_ENTER_VALID_PHONE_NUMBER_FORMAT.', $this->siteLangId));
 
@@ -2951,8 +3022,7 @@ class AccountController extends LoggedUserController
         $parent = User::getAttributesById(UserAuthentication::getLoggedUserId(true), 'user_parent');
         if (User::isAdvertiser() && $parent == 0) {
             $fld = $frm->addTextBox(Labels::getLabel('FRM_COMPANY', $this->siteLangId), 'user_company');
-            $fld = $frm->addTextArea(Labels::getLabel('FRM_BRIEF_PROFILE', $this->siteLangId), 'user_profile_info');
-            $fld->html_after_field = '<small>' . Labels::getLabel('FRM_PLEASE_TELL_US_SOMETHING_ABOUT_YOURSELF', $this->siteLangId) . '</small>';
+            $fld = $frm->addTextArea(Labels::getLabel('FRM_PLEASE_TELL_US_SOMETHING_ABOUT_YOURSELF', $this->siteLangId), 'user_profile_info');
             $frm->addTextArea(Labels::getLabel('FRM_WHAT_KIND_PRODUCTS_SERVICES_ADVERTISE', $this->siteLangId), 'user_products_services');
         }
 
@@ -3080,7 +3150,7 @@ class AccountController extends LoggedUserController
 
                 case User::USER_FIELD_TYPE_PHONE:
                     $frm->addHiddenField('', $fieldName . '_dcode');
-                    $fld = $frm->addTextBox($field['sformfield_caption'], $fieldName, '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+                    $fld = $frm->addTextBox($field['sformfield_caption'], $fieldName, '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
                     $fld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
                     break;
             }
@@ -3100,15 +3170,17 @@ class AccountController extends LoggedUserController
     {
         if (is_uploaded_file($_FILES['photo']['tmp_name'])) {
             $attachment = new AttachedFile();
-            if ($attachment->saveImage(
-                $_FILES['photo']['tmp_name'],
-                AttachedFile::FILETYPE_USER_IMAGE,
-                $this->userId,
-                0,
-                $_FILES['photo']['name'],
-                0,
-                false
-            )) {
+            if (
+                $attachment->saveImage(
+                    $_FILES['photo']['tmp_name'],
+                    AttachedFile::FILETYPE_USER_IMAGE,
+                    $this->userId,
+                    0,
+                    $_FILES['photo']['name'],
+                    0,
+                    false
+                )
+            ) {
                 Message::addMessage(Labels::getLabel('MSG_PROFILE_PICTURE_UPDATED', $this->siteLangId));
             } else {
                 Message::addErrorMessage($attachment->getError());
@@ -3256,7 +3328,7 @@ class AccountController extends LoggedUserController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $langId), 'date_to', '', array('readonly' => 'readonly', 'class' => 'field--calender'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -3635,7 +3707,7 @@ class AccountController extends LoggedUserController
             }
         }
 
-        $this->sendOtp($this->userId, $dialCode,  $phoneNumber);
+        $this->sendOtp($this->userId, $dialCode, $phoneNumber);
 
         $this->set('msg', Labels::getLabel('MSG_OTP_SENT!_PLEASE_CHECK_YOUR_PHONE.', $this->siteLangId));
         if (true === MOBILE_APP_API_CALL) {
@@ -3871,6 +3943,7 @@ class AccountController extends LoggedUserController
         $template->set('orderDetail', $orderDetail);
         $template->set('childOrderDetail', $childOrderDetail);
         $template->set('opId', $opId);
+        $template->set('fulFillmentArr', Shipping::getOrderFulFillmentArr($this->siteLangId));
 
         require_once CONF_INSTALLATION_PATH . 'vendor/autoload.php';
         $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
@@ -3912,13 +3985,15 @@ class AccountController extends LoggedUserController
             'conf_name' => 'LAST_FAV_MARK_TIME',
             'conf_val' => time()
         ];
-        if (!FatApp::getDb()->insertFromArray(
-            'tbl_configurations',
-            $arrToUpdate,
-            false,
-            array(),
-            $arrToUpdate
-        )) {
+        if (
+            !FatApp::getDb()->insertFromArray(
+                'tbl_configurations',
+                $arrToUpdate,
+                false,
+                array(),
+                $arrToUpdate
+            )
+        ) {
             echo "2424";
         }
     }
@@ -4028,5 +4103,23 @@ class AccountController extends LoggedUserController
             LibHelper::exitWithError($userObj->getError(), true);
         }
         FatUtility::dieJsonSuccess(Labels::getLabel("MSG_VERIFICATION_EMAIL_SENT!", $this->siteLangId));
+    }
+
+    public function getProductOrderSlots($opId = 0)
+    {
+        if (0 >= $opId) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+        $srch = new OrderProductSearch($this->siteLangId, joinSettings: false);
+        $srch->joinOrderProductSpecifics();
+        $srch->addCondition('op_id', '=', $opId);
+        $srch->addMultipleFields(array('op_id', 'ops_booked_slots'));
+        $orders = FatApp::getDb()->fetch($srch->getResultSet());
+
+        if (empty($orders['ops_booked_slots'])) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
+        }
+        $this->set('orders', $orders);
+        $this->_template->render(false, false, '_partial/product/order-product-slots-modal.php');
     }
 }

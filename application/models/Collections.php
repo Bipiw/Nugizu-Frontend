@@ -67,6 +67,10 @@ class Collections extends MyAppModel
     public const TYPE_BANNER_LAYOUT2 = 12;
     public const TYPE_BANNER_LAYOUT4 = 36;
     public const TYPE_BANNER_LAYOUT5 = 38;
+    public const TYPE_BANNER_LAYOUT6 = 43;
+    public const TYPE_BANNER_LAYOUT7 = 44;
+    public const TYPE_BANNER_LAYOUT8 = 45;
+    public const TYPE_BANNER_LAYOUT9 = 46;
     // public const TYPE_BANNER_LAYOUT3 = 13; /* Applicable For Apps only. */
     public const TYPE_FAQ_LAYOUT1 = 14;
     public const TYPE_TESTIMONIAL_LAYOUT1 = 15;
@@ -146,6 +150,16 @@ class Collections extends MyAppModel
         self::TYPE_BRAND_LAYOUT3,
         self::TYPE_PRODUCT_LAYOUT5,
     ];
+    public const COLLECTIONS_WITH_COLOR_PICKER = [
+        self::TYPE_BANNER_LAYOUT7,
+        self::TYPE_BANNER_LAYOUT8,
+        self::TYPE_BANNER_LAYOUT9
+    ];
+    public const COLLECTIONS_WITH_HEADING_OPTION = [
+        self::TYPE_BANNER_LAYOUT7,
+        self::TYPE_BANNER_LAYOUT8,
+        self::TYPE_BANNER_LAYOUT9
+    ];
 
     public const COLLECTIONS_FOR_WEB_ONLY = [
         self::TYPE_CATEGORY_LAYOUT2,
@@ -184,6 +198,7 @@ class Collections extends MyAppModel
         self::TYPE_PRODUCT_LAYOUT1,
         self::TYPE_BRAND_LAYOUT1,
         self::TYPE_BANNER_LAYOUT2,
+        self::TYPE_BANNER_LAYOUT6
     ];
 
     /**
@@ -312,6 +327,10 @@ class Collections extends MyAppModel
             self::TYPE_BANNER_LAYOUT2 => Labels::getLabel('LBL_BANNER_LAYOUT2', $langId),
             self::TYPE_BANNER_LAYOUT4 => Labels::getLabel('LBL_BANNER_LAYOUT4', $langId),
             self::TYPE_BANNER_LAYOUT5 => Labels::getLabel('LBL_BANNER_LAYOUT5', $langId),
+            self::TYPE_BANNER_LAYOUT6 => Labels::getLabel('LBL_BANNER_LAYOUT6', $langId),
+            self::TYPE_BANNER_LAYOUT7 => Labels::getLabel('LBL_BANNER_LAYOUT7', $langId),
+            self::TYPE_BANNER_LAYOUT8 => Labels::getLabel('LBL_BANNER_LAYOUT8', $langId),
+            self::TYPE_BANNER_LAYOUT9 => Labels::getLabel('LBL_BANNER_LAYOUT9', $langId),
             // self::TYPE_BANNER_LAYOUT3 => Labels::getLabel('LBL_MOBILE_BANNER_LAYOUT', $langId),
             self::TYPE_FAQ_LAYOUT1 => Labels::getLabel('LBL_FAQ_LAYOUT1', $langId),
             self::TYPE_TESTIMONIAL_LAYOUT1 => Labels::getLabel('LBL_TESTIMONIAL_LAYOUT1', $langId),
@@ -340,6 +359,10 @@ class Collections extends MyAppModel
                 self::TYPE_BANNER_LAYOUT2 => Labels::getLabel('LBL_BANNER_LAYOUT2', $langId),
                 self::TYPE_BANNER_LAYOUT4 => Labels::getLabel('LBL_BANNER_LAYOUT4', $langId),
                 self::TYPE_BANNER_LAYOUT5 => Labels::getLabel('LBL_BANNER_LAYOUT5', $langId),
+                self::TYPE_BANNER_LAYOUT6 => Labels::getLabel('LBL_BANNER_LAYOUT6', $langId),
+                self::TYPE_BANNER_LAYOUT7 => Labels::getLabel('LBL_BANNER_LAYOUT7', $langId),
+                self::TYPE_BANNER_LAYOUT8 => Labels::getLabel('LBL_BANNER_LAYOUT8', $langId),
+                self::TYPE_BANNER_LAYOUT9 => Labels::getLabel('LBL_BANNER_LAYOUT9', $langId),
                 // self::TYPE_BANNER_LAYOUT3 => Labels::getLabel('LBL_MOBILE_BANNER_LAYOUT', $langId),
             ],
             self::COLLECTION_TYPE_BRAND => [
@@ -416,6 +439,10 @@ class Collections extends MyAppModel
             self::TYPE_BANNER_LAYOUT2 => 2,
             self::TYPE_BANNER_LAYOUT4 => 3,
             self::TYPE_BANNER_LAYOUT5 => 3,
+            self::TYPE_BANNER_LAYOUT6 => 2,
+            self::TYPE_BANNER_LAYOUT7 => 6,
+            self::TYPE_BANNER_LAYOUT8 => 14,
+            self::TYPE_BANNER_LAYOUT9 => 6,
             // self::TYPE_BANNER_LAYOUT3 => 1
         ];
     }
@@ -454,7 +481,72 @@ class Collections extends MyAppModel
                 ],
                 applicationConstants::SCREEN_MOBILE => [
                     'width' => 640,
-                    'height' => 360
+                    'height' => 480
+                ],
+
+            ],
+            self::TYPE_BANNER_LAYOUT6 => [
+                applicationConstants::SCREEN_DESKTOP => [
+                    'width' => 920,
+                    'height' => 690
+                ],
+
+                applicationConstants::SCREEN_IPAD => [
+                    'width' => 660,
+                    'height' => 198
+                ],
+                applicationConstants::SCREEN_MOBILE => [
+                    'width' => 640,
+                    'height' => 480
+                ],
+
+            ],
+            self::TYPE_BANNER_LAYOUT7 => [
+                applicationConstants::SCREEN_DESKTOP => [
+                    'width' => 300,
+                    'height' => 510
+                ],
+
+                applicationConstants::SCREEN_IPAD => [
+                    'width' => 300,
+                    'height' => 510
+                ],
+                applicationConstants::SCREEN_MOBILE => [
+                    'width' => 300,
+                    'height' => 510
+
+                ],
+
+            ],
+            self::TYPE_BANNER_LAYOUT8 => [
+                applicationConstants::SCREEN_DESKTOP => [
+                    'width' => 210,
+                    'height' => 303
+                ],
+
+                applicationConstants::SCREEN_IPAD => [
+                    'width' => 210,
+                    'height' => 303
+                ],
+                applicationConstants::SCREEN_MOBILE => [
+                    'width' => 210,
+                    'height' => 303
+                ],
+
+            ],
+            self::TYPE_BANNER_LAYOUT9 => [
+                applicationConstants::SCREEN_DESKTOP => [
+                    'width' => 384,
+                    'height' => 576
+                ],
+
+                applicationConstants::SCREEN_IPAD => [
+                   'width' => 384,
+                    'height' => 576
+                ],
+                applicationConstants::SCREEN_MOBILE => [
+                    'width' => 384,
+                    'height' => 576
                 ],
 
             ],
@@ -508,6 +600,10 @@ class Collections extends MyAppModel
             self::TYPE_SPONSORED_SHOP_LAYOUT => 'Sponsored-Shops.png',
             self::TYPE_BANNER_LAYOUT1 => 'Banner-Layout-1.png',
             self::TYPE_BANNER_LAYOUT2 => 'Banner-Layout-2.png',
+            self::TYPE_BANNER_LAYOUT6 => 'Banner-Layout-2.png',
+            self::TYPE_BANNER_LAYOUT7 => 'Banner-Layout-7.png',
+            self::TYPE_BANNER_LAYOUT8 => 'Banner-Layout-8.png',
+            self::TYPE_BANNER_LAYOUT9 => 'Banner-Layout-9.png',
             self::TYPE_BANNER_LAYOUT4 => 'Banner-Layout-4.png',
             self::TYPE_BANNER_LAYOUT5 => 'Banner-Layout-5.png',
             // self::TYPE_BANNER_LAYOUT3 => 'Banner-Layout-2.png',
@@ -986,6 +1082,35 @@ class Collections extends MyAppModel
         return (array) FatApp::getDb()->fetchAllAssoc($rs);
     }
 
+    // this function will be used if clinet will require multiple hero slider.
+    /**
+     * getSlides
+     *
+     * @param  int $collectionId
+     * @param  int $langId
+     * @return array
+     */
+    // public static function getSlides(int $collectionId, int $langId): array
+    // {
+    //     if (!$collectionId || !$langId) {
+    //         trigger_error(Labels::getLabel("ERR_ARGUMENTS_NOT_SPECIFIED.", $langId), E_USER_ERROR);
+    //         return false;
+    //     }
+
+    //     $srch = new SearchBase(static::DB_TBL_COLLECTION_TO_RECORDS);
+    //     $srch->doNotLimitRecords();
+    //     $srch->doNotCalculateRecords();
+    //     $srch->addCondition(static::DB_TBL_COLLECTION_TO_RECORDS_PREFIX . 'collection_id', '=', $collectionId);
+
+    //     $srch->joinTable(Slides::DB_TBL, 'INNER JOIN', Slides::DB_TBL_PREFIX . 'id = ' . static::DB_TBL_COLLECTION_TO_RECORDS_PREFIX . 'record_id');
+
+    //     $srch->joinTable(Slides::DB_TBL_LANG, 'LEFT JOIN', 'lang.slidelang_slide_id = ' . Slides::DB_TBL_PREFIX . 'id AND slidelang_lang_id = ' . $langId, 'lang');
+    //     $srch->addMultipleFields(array('slide_id as id', 'IFNULL(slide_title, slide_identifier) as text'));
+    //     $srch->addOrder('ctr_display_order', 'ASC');
+    //     $rs = $srch->getResultSet();
+    //     return (array) FatApp::getDb()->fetchAllAssoc($rs);
+    // }
+
     /**
      * saveLangData
      *
@@ -1104,6 +1229,10 @@ class Collections extends MyAppModel
             self::TYPE_SPONSORED_SHOP_LAYOUT => 'sponsored-shop-layout',
             self::TYPE_BANNER_LAYOUT1 => 'banner-layout-1',
             self::TYPE_BANNER_LAYOUT2 => 'banner-layout-2',
+            self::TYPE_BANNER_LAYOUT6 => 'banner-layout-6',
+            self::TYPE_BANNER_LAYOUT7 => 'banner-layout-7',
+            self::TYPE_BANNER_LAYOUT8 => 'banner-layout-8',
+            self::TYPE_BANNER_LAYOUT9 => 'banner-layout-9',
             self::TYPE_BANNER_LAYOUT4 => 'banner-layout-4',
             self::TYPE_BANNER_LAYOUT5 => 'banner-layout-5',
             // self::TYPE_BANNER_LAYOUT3 => 'banner-layout-3',
@@ -1147,6 +1276,9 @@ class Collections extends MyAppModel
                 $range = range(5, 8);
                 break;
             case self::TYPE_BANNER_LAYOUT2:
+                $range = range(2, 3);
+                break;
+            case self::TYPE_BANNER_LAYOUT6:
                 $range = range(2, 3);
                 break;
         }
@@ -1229,6 +1361,15 @@ class Collections extends MyAppModel
                 break;
             case self::TYPE_BLOG_LAYOUT1:
                 $limit = self::LIMIT_BLOG_LAYOUT1;
+                break;
+            case self::TYPE_BANNER_LAYOUT8:
+                $limit = 14;
+                break;
+            case self::TYPE_BANNER_LAYOUT7:
+                $limit = 6;
+                break;
+            case self::TYPE_BANNER_LAYOUT9:
+                $limit = 6;
                 break;
         }
         return $limit;

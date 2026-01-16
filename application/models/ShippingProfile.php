@@ -2,7 +2,6 @@
 
 class ShippingProfile extends MyAppModel
 {
-
     const DB_TBL = 'tbl_shipping_profile';
     const DB_TBL_PREFIX = 'shipprofile_';
     public const DB_TBL_LANG = 'tbl_shipping_profile_lang';
@@ -215,7 +214,7 @@ class ShippingProfile extends MyAppModel
 
         if (0 < $shippingProfileId && true == $createDefaultShipProfile) {
             $srch = new ProductSearch(CommonHelper::getLangId(), null, null, false, false);
-            $srch->joinProductShippedBySeller($userId);
+            $srch->joinProductShippedBySeller($userId, false);
             if (User::canAddCustomProduct()) {
                 $srch->addDirectCondition('((product_seller_id = 0 AND product_added_by_admin_id = ' . applicationConstants::YES . ' and psbs.psbs_user_id = ' . $userId . ') OR product_seller_id = ' . $userId . ')');
             } else {
@@ -251,12 +250,26 @@ class ShippingProfile extends MyAppModel
             $tmpQry = $srch->getQuery();
 
             $qry = "INSERT INTO " . ShippingProfileProduct::DB_TBL . " (shippro_user_id, shippro_shipprofile_id, shippro_product_id) SELECT * FROM (" . $tmpQry . ") AS t ON DUPLICATE KEY UPDATE shippro_user_id = t.user_id, shippro_shipprofile_id = t.shipprofile_id, shippro_product_id = t.product_id";
-
             FatApp::getDb()->query($qry);
             return $shippingProfileId;
         }
         return $row['shipprofile_id'];
     }
+/* 
+    public static function linkShipByShopProducts($userId)
+    {
+        $srch = new ProductSearch(CommonHelper::getLangId(), null, null, false, false);
+        $srch->joinProductShippedBySeller($userId, false);
+
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addGroupBy('product_id');
+        $tmpQry = $srch->getQuery();
+
+        $tmpQry = $srch->getQuery();
+        $qry = "INSERT INTO " . ShippingProfileProduct::DB_TBL . " (shippro_user_id, shippro_shipprofile_id, shippro_product_id) SELECT * FROM (" . $tmpQry . ") AS t ON DUPLICATE KEY UPDATE shippro_user_id = t.user_id, shippro_shipprofile_id = t.shipprofile_id, shippro_product_id = t.product_id";
+        FatApp::getDb()->query($qry);
+    } */
 
     public function getZones($profileIds)
     {

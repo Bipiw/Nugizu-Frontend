@@ -8,7 +8,7 @@
         'total'     =>    Labels::getLabel('LBL_Total', $siteLangId),
         'opshipping_by_seller_user_id'     =>    Labels::getLabel('LBL_FULLFILED_BY', $siteLangId),
         'status'    =>    Labels::getLabel('LBL_Status', $siteLangId),
-        'action'    =>    '',
+        'action'    =>    Labels::getLabel('LBL_ACTION', $siteLangId),
     );
     $tableClass = '';
     if (0 < count($orders)) {
@@ -22,6 +22,7 @@
     $sr_no = 0;
     $orderObj = new Orders();
     $notAllowedCancelStatuses = $orderObj->getNotAllowedOrderCancellationStatuses();
+    $fulfilmentArray = Shipping::getOrderFulFillmentArr($siteLangId);
     foreach ($orders as $sn => $order) {
         $sr_no++;
         $tr = $tbl->appendElement('tr', array('class' => ''));
@@ -31,9 +32,9 @@
             $td = $tr->appendElement('td');
             switch ($key) {
                 case 'order_id':
-                    $txt = '<a title="' . Labels::getLabel('LBL_VIEW_ORDER_DETAIL', $siteLangId) . '" href="' . $orderDetailUrl . '">';
+                    $txt = '<div class="d-flex gap-2">' . CommonHelper::getFullfilmentIcon($order['order_fulfillment_type'], $siteLangId) . '<a title="' . Labels::getLabel('LBL_VIEW_ORDER_DETAIL', $siteLangId) . '" href="' . $orderDetailUrl . '">';
                     $txt .= $order['op_invoice_number'];
-                    $txt .= '</a><br/>' . FatDate::format($order['order_date_added']);
+                    $txt .= '<br/>' . FatDate::format($order['order_date_added']) . '</a><div>';
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
                 case 'product':
@@ -46,22 +47,19 @@
                     break;
                 case 'opshipping_by_seller_user_id':
                     $label = (0 == $order[$key] ? Labels::getLabel('LBL_ADMIN', $siteLangId) : Labels::getLabel('LBL_ME', $siteLangId));
-                    $class = (0 == $order[$key] ? 'badge-warning' : 'badge-success');
                     if (Product::PRODUCT_TYPE_DIGITAL == $order['op_product_type']) {
                         $label = Labels::getLabel('LBL_N/A', $siteLangId);
-                        $class = 'badge-danger';
                     } else if (Product::PRODUCT_TYPE_SERVICE == $order['op_product_type']) {
                         $label = Labels::getLabel('LBL_ME', $siteLangId);
-                        $class = 'badge-success';
                     }
-                    $htm = '<span class="badge ' . $class . '">' . $label . '</span>';
+                    $htm = '<span>' . $label . '</span>';
 
                     $td->appendElement('plaintext', array(), $htm, true);
                     break;
                 case 'status':
                     if (Orders::ORDER_PAYMENT_CANCELLED == $order["order_payment_status"]) {
                         $txt = Labels::getLabel('LBL_CANCELLED', $siteLangId);
-                        $labelClass = 'label-danger';
+                        $labelClass = 'badge-danger';
                     } else {
                         $txt = $order['orderstatus_name'];
                         if (FatApp::getConfig("CONF_DEFAULT_CANCEL_ORDER_STATUS") != $order['orderstatus_id'] && isset($order['plugin_code']) && (isset($order['plugin_code']) && in_array(strtolower($order['plugin_code']), ['cashondelivery', 'payatstore']))) {
@@ -74,40 +72,54 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions"), '', true);
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
                             'href' => $orderDetailUrl,
-                            'class' => '',
+                            'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_View_Order', $siteLangId)
                         ),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
 
                     if (!in_array($order['orderstatus_id'], $notAllowedCancelStatuses) && $canEdit) {
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
                             array(
                                 'href' => UrlHelper::generateUrl('seller', 'cancelOrder', array($order['op_id'])),
-                                'class' => '',
+                                'class' => 'actions-link',
                                 'title' => Labels::getLabel('LBL_Cancel_Order', $siteLangId)
                             ),
-                            '<i class="icn">
-                            <svg class="svg" width="18" height="18">
+                            '<svg class="svg" width="18" height="18">
                                 <use
                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#close">
                                 </use>
-                            </svg>
-                        </i>',
+                            </svg>',
+                            true
+                        );
+                    }
+
+                    if ($order["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS') && $order["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                        $li->appendElement(
+                            'a',
+                            array(
+                                'class' => 'actions-link',
+                                'href' => UrlHelper::generateUrl('Seller', 'track', [$order['os_id']]),
+                                'title' => Labels::getLabel('LBL_TRACK', $siteLangId)
+                            ),
+                            '<svg class="svg" width="18" height="18">
+                                <use
+                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#truck">
+                                </use>
+                            </svg>',
                             true
                         );
                     }

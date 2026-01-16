@@ -1,5 +1,5 @@
 .wrapper {
-  overflow-x: hidden;
+  // overflow-x: hidden;
 }
 
 $header-height: 122px;
@@ -11,7 +11,8 @@ $header-height: 122px;
   width: 100%;
   font-weight: $font-weight-regular;
   font-size: 0.875rem;
-  background: $bg-white;
+
+  @include bg-white;
   border-bottom: $border;
 
   @include media-breakpoint-up(lg) {
@@ -69,6 +70,7 @@ $header-height: 122px;
   .top-bar {
     fill: currentColor;
     transition: all 300ms linear 0s;
+    padding-block: 0.5rem;
 
     @include media-breakpoint-up(lg) {
       //border-bottom: $border;
@@ -82,7 +84,7 @@ $header-height: 122px;
       gap: $gap;
 
       @include media-breakpoint-up(lg) {
-        padding-top: 1rem;
+        //  padding-top: 1rem;
         //grid-template-columns: auto;
       }
     }
@@ -119,12 +121,25 @@ $header-height: 122px;
     }
   }
 
+  //middle-bar
+  .middle-bar {
+    padding-block: 0.5rem;
+
+    @include media-breakpoint-up(md) {
+      display: none;
+    }
+  }
+
   .logo {
     width: 120px;
-    margin: 10px 0;
+    margin: 0;
     // margin-#{$end-direction}: 1.5rem;
     display: flex;
     justify-content: center;
+
+    @include media-breakpoint-up(md) {
+      margin: 10px 0;
+    }
 
     @include media-breakpoint-down(lg) {
       max-width: 100px;
@@ -159,7 +174,8 @@ $header-height: 122px;
       border: none;
       background-color: transparent;
       border-radius: 0;
-      color: #fff;
+      color: var(--txt-white);
+      ;
       font-size: 0.875rem;
       background-image: url("../images/icon__map.svg");
       background-repeat: no-repeat;
@@ -168,27 +184,32 @@ $header-height: 122px;
 
       &::-webkit-input-placeholder {
         /* Chrome/Opera/Safari */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &::-moz-placeholder {
         /* Firefox 19+ */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &:-ms-input-placeholder {
         /* IE 10+ */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &:-moz-placeholder {
         /* Firefox 18- */
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
 
       &:focus {
         background-color: transparent;
-        color: #fff;
+        color: var(--txt-white);
+        ;
       }
     }
 
@@ -211,10 +232,21 @@ $header-height: 122px;
 
   .btn-cta-outline,
   .btn-rfq {
-    border-radius: 30px;
+    // @include bg-brand;
+    //border-radius: 50%;
+    //aspect-ratio: 1/1;
     padding: 5px 10px;
+    border-radius: 30px;
     height: auto;
-    line-height: normal;
+    line-height: 1;
+  }
+
+  .btn-rfq-sm {
+    height: auto;
+    padding: 5px 10px;
+    border-radius: 30px;
+    line-height: 1;
+
   }
 }
 
@@ -275,9 +307,10 @@ $quick-nav-gap: 1.5rem;
   &-link {
     margin: 0;
     padding: 6px 0;
-    background: none;
+    background-color: transparent;
     border: none;
     font-weight: $font-weight-normal;
+    color: currentColor;
     line-height: 1;
     display: flex;
     align-items: center;
@@ -334,10 +367,11 @@ $quick-nav-gap: 1.5rem;
 
 .nav-more {
   position: absolute;
-  left: 0;
-  right: 0;
+  #{$start-direction}: 0;
+  #{$end-direction}: 0;
   top: 58px;
-  background-color: #fff;
+
+  @include bg-white;
   border-bottom: $border;
   padding: 3rem 2rem;
 
@@ -397,5 +431,50 @@ $quick-nav-gap: 1.5rem;
 
   .section-banner+.section-banner {
     padding-top: $section-space;
+  }
+}
+
+//Profile
+.profile {
+  background-color: transparent;
+  padding: 0 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+
+  &-img {
+    @include placeholder;
+    // margin-#{$end-direction}: 0.875rem;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    max-width: 50px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1/1;
+  }
+
+  &-detail {
+    .text-muted {
+      font-size: 0.75rem;
+    }
+  }
+
+  &-name {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  &-email {
+    font-size: 0.8rem;
+  }
+
+  &-phone {
+    color: $txt-gray;
+    font-size: 0.8rem;
   }
 }

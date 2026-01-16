@@ -8,6 +8,7 @@ if (!isset($tbody)) {
 }
 
 $serialNo = ($page - 1) * $pageSize + 1;
+$statusClass = User::getSupplierReqClassArr();
 foreach ($arrListing as $sn => $row) {
     $cls = (($serialNo % 2) == 0) ? 'even' : 'odd';
     $tr = $tbody->appendElement('tr', ['class' => $cls, 'data-row' => $serialNo, 'id' => $row['usuprequest_id']]);
@@ -28,7 +29,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', $tdAttr, '<div class="user-profile">' . $str . '</div>', true);
                 break;
             case 'usuprequest_status':
-                $td->appendElement('plaintext', array(), $reqStatusArr[FatUtility::int($row['usuprequest_status'])], true);
+                $td->appendElement('span', array('class'=>"badge badge-{$statusClass[$row['usuprequest_status']]}"), $reqStatusArr[FatUtility::int($row['usuprequest_status'])], true);
                 break;
             case 'action':
                 $data = [

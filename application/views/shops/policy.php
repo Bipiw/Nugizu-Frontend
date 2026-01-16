@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage'); ?>
 
-<div id="body" class="body template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
+<div id="main" class="main template-<?php echo $template_id; ?>" <?php echo (CommonHelper::getLayoutDirection() == 'rtl' ? 'dir="rtl"' : '') ?>>
     <?php
     $this->includeTemplate('shops/_breadcrumb.php');
     $userParentId = (isset($userParentId)) ? $userParentId : 0;
@@ -19,22 +19,22 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-12">
-                        <?php if (!empty($description)) { ?>
+                        <?php if (!empty($description['description']) && !empty(trim($description['description']))) { ?>
                             <div class="cms">
                                 <h4><?php echo $description['title']; ?></h4>
                                 <p><?php echo !empty($description['description']) ? nl2br($description['description']) : ''; ?>
                                 </p>
                             </div>
+                            <div class="gap"></div>
                         <?php } ?>
-                        <div class="gap"></div>
                         <?php if (!empty($paymentPolicy)) { ?>
                             <div class="cms">
                                 <h4><?php echo $paymentPolicy['title']; ?></h4>
                                 <p><?php echo !empty($paymentPolicy['description']) ? nl2br($paymentPolicy['description']) : ''; ?>
                                 </p>
                             </div>
+                            <div class="gap"></div>
                         <?php } ?>
-                        <div class="gap"></div>
 
                         <?php if (!empty($deliveryPolicy)) { ?>
                             <div class="cms">

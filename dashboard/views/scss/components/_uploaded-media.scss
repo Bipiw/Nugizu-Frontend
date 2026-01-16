@@ -6,7 +6,8 @@
     border: $border;
     padding: 0.45rem 1rem;
     border-radius: 0.25rem;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     //margin: .875rem 0;
     font-size: 0.8rem;
 
@@ -54,17 +55,22 @@
         flex-flow: row wrap;
     }
 
-    &-item {}
+    &-item {
+        margin: 2px 0;
+    }
 
     .uploaded-file {
+        @include bg-white;
         box-shadow: $shadow1;
-        background-color: #fff;
         display: flex;
         align-items: center;
         border: $border;
         border-radius: $common-radius;
-        padding: 5px;
+        padding: 0.85rem;
         position: relative;
+        font-size: 0.85rem;
+
+
     }
 
     .uploaded-file__thumb {
@@ -79,21 +85,21 @@
     }
 
     .file-remove {
+        @include bg-blur-white;
+        border-radius: 50%;
+        border: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: rgba(255, 255, 255, 0.6);
-        border-radius: 50%;
-        border: none;
         position: absolute;
-        top: 0;
-        #{$end-direction}: 0;
-        width: 32px;
-        height: 32px;
-        min-width: 32px;
+        top: 0.5rem;
+        #{$end-direction}: 0.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        min-width: 1.5rem;
 
         &:hover {
-            background-color: rgba(255, 255, 255, 0.9);
+            @include bg-blur-white;
         }
     }
 

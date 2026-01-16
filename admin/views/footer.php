@@ -1,7 +1,7 @@
 <?php if ($isAdminLogged) {
     $this->includeTemplate('_partial/footer/loggeduser-footer.php', $this->variables, false);
 } /* else {
-    $this->includeTemplate('_partial/footer/non-loggeduser-footer.php', $this->variables, false);
+$this->includeTemplate('_partial/footer/non-loggeduser-footer.php', $this->variables, false);
 } */
 echo $this->getJsCssIncludeHtml(!CONF_DEVELOPMENT_MODE, false, true, false, false); ?>
 </div>
@@ -11,7 +11,7 @@ echo $this->getJsCssIncludeHtml(!CONF_DEVELOPMENT_MODE, false, true, false, fals
         <script type="text/javascript">
             var Tawk_API = Tawk_API || {},
                 Tawk_LoadStart = new Date();
-            (function() {
+            (function () {
                 var s1 = document.createElement("script"),
                     s0 = document.getElementsByTagName("script")[0];
                 s1.async = true;
@@ -26,8 +26,10 @@ echo $this->getJsCssIncludeHtml(!CONF_DEVELOPMENT_MODE, false, true, false, fals
 <?php } ?>
 </div>
 
-<?php if (!isset($_SESSION['geo_location']) && FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '') != '') { ?>
-    <script type="text/javascript" src='https://maps.google.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places&callback=initMap'></script>
+<?php $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
+if (!empty($mapApiKey)) { ?>
+    <script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places&callback=loadMap">
+    </script>
 <?php }
 
 $msgStrJs = '';
@@ -51,13 +53,10 @@ foreach (Message::getData() as $type => $errors) {
 }
 ?>
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         <?php echo $msgStrJs; ?>
     });
 </script>
-
-
-
 </body>
 
 </html>

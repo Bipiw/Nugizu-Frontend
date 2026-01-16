@@ -17,7 +17,7 @@ if (null != $fld) {
 $fld = $frm->getField('badgelink_record_id');
 if (null != $fld) {
     $fld->developerTags['col'] = 8;
-    $fld->htmlAfterField = '<div class="recordsContainer--js p-0 box--scroller"></div>';
+    $fld->htmlAfterField = '<div class="recordsContainer--js p-0 box-scroller"></div>';
 }
 
 $fld = $frm->getField('breq_message');
@@ -60,7 +60,9 @@ if (null != $fld) {
 
 ?>
 <div class="modal-header">
-    <h5 class="modal-title"><?php echo Labels::getLabel('LBL_REQUEST_TO_BIND_BADGE', $siteLangId) ?></h5>
+    <h5 class="modal-title">
+        <?php echo Labels::getLabel('LBL_REQUEST_TO_BIND_BADGE', $siteLangId) ?>
+    </h5>
 </div>
 <div class="modal-body form-edit">
     <?php if (!empty($approvalRequiredBadges)) { ?>
@@ -74,7 +76,7 @@ if (null != $fld) {
         <div class="form-edit-body loaderContainerJs">
             <?php echo HtmlHelper::getErrorMessageHtml(Labels::getLabel('LBL_NO_BADGE_FOUND_TO_BIND', $siteLangId)); ?>
         </div>
-    <?php }  ?>
+    <?php } ?>
 </div>
 <script>
     var RECORD_TYPE_PRODUCT = <?php echo BadgeLinkCondition::RECORD_TYPE_PRODUCT; ?>;

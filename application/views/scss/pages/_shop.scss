@@ -3,7 +3,7 @@
 }
 
 .shop-bar {
-    background-color: $bg-gray;
+    background-color: $bg-gray-light;
     border-bottom: $border;
 }
 
@@ -14,17 +14,22 @@
     text-align: center;
     background: $bg-placeholder;
     @include placeholder;
-    @include responsive-ratio(4, 1);
+    // @include responsive-ratio(4, 1);
+    aspect-ratio: 16/9;
     position: relative;
 
+    @include media-breakpoint-up(lg) {
+        aspect-ratio: 4/1;
+    }
+
     img {
-        @include img-absolute;
+        // @include img-absolute;
         //opacity: 0.2;
     }
 }
 
 .bg-shop-info {
-    //background: $brand-color;
+    //background-color: $brand-color;
     background-image: linear-gradient($brand-color, $brand-color);
     background-position: 50% 100%;
     background-repeat: no-repeat;
@@ -65,11 +70,13 @@
     }
 
     &-logo {
-        border: $border-black;
+        border: $border-dark;
         border-radius: $common-radius;
         width: 75px;
         margin: 0;
-        background-color: #fff;
+
+        @include bg-white;
+        @include placeholder;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -82,10 +89,11 @@
         }
 
         img {
-            width: 100%;
-            height: 100%;
+            @include imgSize;
+            // width: 100%;
+            // height: 100%;
             object-fit: cover;
-            padding: 10px;
+
         }
     }
 
@@ -126,17 +134,19 @@
     }
 
     &-link {
-        background-color: #fff;
+        @include bg-white;
         border: $border;
         border-radius: 2px;
-        color: currentColor;
         font-size: 1rem;
         position: relative;
         height: 2.5rem;
         width: 2.5rem;
-        line-height: 2.5rem;
+        aspect-ratio: 1/1;
+        //line-height: 2.5rem;
         text-align: center;
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         transition: all 0.4s ease;
         overflow: hidden;
         cursor: pointer;
@@ -159,8 +169,7 @@
     }
 
     .active {
-        background-color: $brand-color;
-        color: $brand-color-inverse;
+        @include bg-brand;
     }
 }
 

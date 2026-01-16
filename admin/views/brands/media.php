@@ -22,6 +22,13 @@ $fld = $logoFrm->getField('logo');
 $fld->htmlAfterField = '<span class="form-text text-muted logoPreferredDimensionsJs">' . sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), '' . $getBrandRequestLogoSquare['width'] . ' x ' . $getBrandRequestLogoSquare['height'] . '') . '</span>';
 $fld->value = '<span id="logoListingJs"></span>';
 
+$fld = $logoFrm->getField('input_keyword');
+if (null != $fld) {
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
+
 // $ratioFld->attachField($fld);
 
 /* Logo Image */
@@ -38,6 +45,13 @@ $fld->value = '<h5>' . Labels::getLabel('LBL_BANNER', $siteLangId) . '</h5>';
 $fld = $imageFrm->getField('banner');
 $fld->htmlAfterField = '<span class="form-text text-muted prefDimensionsJs">' . sprintf(Labels::getLabel('LBL_Preferred_Dimensions_%s', $siteLangId), '' . $getBrandRequestLogoRactangle['width'] . ' x ' . $getBrandRequestLogoRactangle['height'] . '') . '</span>';
 $fld->value = '<span id="imageListingJs"></span>';
+
+$fld = $imageFrm->getField('input_keyword');
+if (null != $fld) {
+    $aiBtnLabel = Labels::getLabel('LBL_GENERATE_IMAGE', $siteLangId);
+    $onClickAction = 'generateAiImage(this)';
+    $fld->htmlAfterField = $this->includeTemplate('_partial/ai-generate-img-button.php', ['aiBtnLabel' => $aiBtnLabel, 'siteLangId' => $siteLangId, 'onClickAction' => $onClickAction], false, true);
+}
 
 $imageLangFld = $imageFrm->getField('lang_id');
 $imageLangFld->addFieldTagAttribute('id', 'brandBannerLanguageJs');

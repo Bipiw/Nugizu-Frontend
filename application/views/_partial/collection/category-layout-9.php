@@ -28,7 +28,8 @@
                             <a class="catalog-carousal-link" title="<?php echo $category['prodcat_name']; ?>"
                                 href="<?php echo $prodCatUrl; ?>">
                                 <div class="catalog-carousal-block">
-                                    <img class="catalog-carousal-icon" src="<?php echo $catIconUrl; ?>" alt="<?php echo $category['prodcat_name']; ?>">
+                                    <div class="catalog-carousal-icon"><img class="" src="<?php echo $catIconUrl; ?>"
+                                            alt="<?php echo $category['prodcat_name']; ?>"></div>
                                     <div class="catalog-carousal-name"><?php echo $category['prodcat_name']; ?>
                                     </div>
                                 </div>
@@ -39,13 +40,13 @@
                 </div>
             </div>
             <?php /*if (count($collection['categories']) > Collections::LIMIT_CATEGORY_LAYOUT3) { ?>
-       <div class="section-foot">
-           <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
-               class="link-underline">
-               <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
-           </a>
-       </div>
-       <?php } */ ?>
+      <div class="section-foot">
+          <a href="<?php echo UrlHelper::generateUrl('Collections', 'View', array($collection['collection_id'])); ?>"
+              class="link-underline">
+              <?php echo Labels::getLabel('LBL_VIEW_ALL', $siteLangId); ?>
+          </a>
+      </div>
+      <?php } */ ?>
         </div>
         <script>
             $('.industryCarousalJs').not('.slick-initialized').slick({

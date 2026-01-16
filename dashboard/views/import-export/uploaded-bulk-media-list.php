@@ -46,30 +46,26 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions actions--centered"));
 
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'href' => 'javascript:void(0)', 'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "removeDir('" . base64_encode($row['afile_physical_path']) . "')"
                         ),
-                        '<i class="icn">
-                    <svg class="svg" width="18" height="18">
-                        <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
-                        </use>
-                    </svg>
-                </i>',
+                        '<svg class="svg" width="18" height="18">
+                            <use
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
+                            </use>
+                        </svg>',
                         true
                     );
-                    $li = $ul->appendElement("li");
-                    $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Labels::getLabel('LBL_Download', $siteLangId), "onclick" => "downloadPathsFile('" . base64_encode($fullPath) . "')"), '<i class="icn">
-                <svg class="svg" width="18" height="18">
-                    <use
-                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-download">
-                    </use>
-                </svg>
-            </i>', true);
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                    $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Download', $siteLangId), "onclick" => "downloadPathsFile('" . base64_encode($fullPath) . "')"), '<svg class="svg" width="18" height="18">
+                        <use
+                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-download">
+                        </use>
+                    </svg>', true);
                     break;
                 default:
                     $td->appendElement('plaintext', array(), $row[$key], true);

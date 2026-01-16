@@ -36,7 +36,7 @@
     position: absolute;
     z-index: 1;
     top: 0;
-    right: 0;
+    #{$end-direction}: 0;
     -ms-transform-origin: 0 0;
     -webkit-transform-origin: 0 0;
     -webkit-transform-style: preserve-3d;
@@ -55,8 +55,8 @@
 }
 
 .noUi-txt-dir-rtl.noUi-horizontal .noUi-origin {
-    left: 0;
-    right: auto;
+    #{$start-direction}: 0;
+    #{$end-direction}: auto;
 }
 
 .noUi-vertical .noUi-origin {
@@ -95,7 +95,7 @@
 .noUi-horizontal .noUi-handle {
     width: 20px;
     height: 20px;
-    right: -10px;
+    #{$end-direction}: -10px;
     top: -6px;
 }
 
@@ -106,13 +106,13 @@
 .noUi-vertical .noUi-handle {
     width: 28px;
     height: 34px;
-    right: -6px;
+    #{$end-direction}: -6px;
     top: -17px;
 }
 
 .noUi-txt-dir-rtl.noUi-horizontal .noUi-handle {
-    left: -10px;
-    right: auto;
+    #{$start-direction}: -10px;
+    #{$end-direction}: auto;
 }
 
 .noUi-target {
@@ -127,7 +127,7 @@
 }
 
 .noUi-connect {
-    background: $brand-color;
+    background-color: $brand-color;
 }
 
 .noUi-draggable {
@@ -141,7 +141,8 @@
 .noUi-handle {
     border: 1px solid #d9d9d9;
     border-radius: 50%;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     cursor: default;
     box-shadow: inset 0 0 1px #fff, inset 0 1px 7px #ebebeb, 0 3px 6px -3px #bbb;
 }
@@ -158,19 +159,19 @@
     height: 14px;
     width: 1px;
     background: #e8e7e6;
-    left: 14px;
+    #{$start-direction}: 14px;
     top: 6px;
 }
 
 .noUi-handle:after {
-    left: 17px;
+    #{$start-direction}: 17px;
 }
 
 .noUi-vertical .noUi-handle:after,
 .noUi-vertical .noUi-handle:before {
     width: 14px;
     height: 1px;
-    left: 6px;
+    #{$start-direction}: 6px;
     top: 14px;
 }
 
@@ -227,7 +228,7 @@
     padding: 10px 0;
     height: 80px;
     top: 100%;
-    left: 0;
+    #{$start-direction}: 0;
     width: 100%;
 }
 
@@ -242,7 +243,7 @@
 }
 
 .noUi-marker-horizontal.noUi-marker {
-    margin-left: -1px;
+    margin-#{$start-direction}: -1px;
     width: 1px;
     height: 5px;
 }
@@ -259,13 +260,13 @@
     padding: 0 10px;
     height: 100%;
     top: 0;
-    left: 100%;
+    #{$start-direction}: 100%;
 }
 
 .noUi-value-vertical {
     -webkit-transform: translate(0, -50%);
     transform: translate(0, -50%);
-    padding-left: 25px;
+    padding-#{$start-direction}: 25px;
 }
 
 .noUi-rtl .noUi-value-vertical {
@@ -292,7 +293,8 @@
     position: absolute;
     border: 1px solid #d9d9d9;
     border-radius: $radius3;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     color: #000;
     padding: 5px;
     text-align: center;
@@ -302,7 +304,7 @@
 .noUi-horizontal .noUi-tooltip {
     -webkit-transform: translate(-50%, 0);
     transform: translate(-50%, 0);
-    /* left: 50%;*/
+    /*#{$start-direction}: 50%;*/
     bottom: 120%;
 }
 
@@ -310,7 +312,7 @@
     -webkit-transform: translate(0, -50%);
     transform: translate(0, -50%);
     top: 50%;
-    right: 120%;
+    #{$end-direction}: 120%;
 }
 
 .noUi-tooltip {

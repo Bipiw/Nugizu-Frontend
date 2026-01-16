@@ -42,24 +42,31 @@ class CartController extends MyAppController
         $fulfillmentProdArr = [
             Shipping::FULFILMENT_SHIP => [],
             Shipping::FULFILMENT_PICKUP => [],
+            Shipping::FULFILMENT_INSTANT_DELIVERY => [],
         ];
         foreach ($productsArr as $product) {
-            switch ($product['fulfillment_type']) {
-                case Shipping::FULFILMENT_SHIP:
-                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                    break;
-                case Shipping::FULFILMENT_PICKUP:
-                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                    break;
-                default:
-                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                    break;
+            Shipping::setShipmentType($product, $fulfillmentProdArr, $product['fulfillment_type']);
+        }
+
+        $shipProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]);
+        $pickUpProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]);
+        $instantProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY]);
+
+        $defaultFulFillmentType = Shipping::FULFILMENT_SHIP;
+        if (1 == count($productsArr) && ($cartObj->hasDigitalProduct() || $cartObj->hasServiceProduct())) {
+            $currProduct = current($productsArr);
+            if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $currProduct['shop_instant_delivery']) {
+                $defaultFulFillmentType = Shipping::FULFILMENT_INSTANT_DELIVERY;
+                $cartObj->setCartCheckoutType($defaultFulFillmentType);
             }
         }
 
-        $this->set('shipProductsCount', count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]));
-        $this->set('pickUpProductsCount', count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]));
+        $this->set('defaultFulFillmentType', $defaultFulFillmentType);
+        $this->set('hasDigitalProduct', $cartObj->hasDigitalProduct());
+        $this->set('hasServiceProduct', $cartObj->hasServiceProduct());
+        $this->set('shipProductsCount', $shipProductsCount);
+        $this->set('pickUpProductsCount', $pickUpProductsCount);
+        $this->set('instantProductsCount', $instantProductsCount);
         $this->set('total', $cartObj->countProducts());
         $this->set('hasPhysicalProduct', $cartObj->hasPhysicalProduct());
         $this->set('cartItemsCount', $cartObj->countProducts());
@@ -77,15 +84,18 @@ class CartController extends MyAppController
         }
         $cartObj->unsetCartCheckoutType();
         $cartObj->invalidateCheckoutType();
+
+        $productsArr = $cartObj->getProducts($this->siteLangId, false);
+
         if (MOBILE_APP_API_CALL) {
             $cartObj->setFulfilmentType($fulfilmentType);
         }
 
-        $productsArr = $cartObj->getProducts($this->siteLangId, false);
         $prodGroupIds = array();
         $fulfillmentProdArr = [
             Shipping::FULFILMENT_SHIP => [],
             Shipping::FULFILMENT_PICKUP => [],
+            Shipping::FULFILMENT_INSTANT_DELIVERY => [],
         ];
 
         $saveForLaterProducts = UserWishList::savedForLaterItems($loggedUserId, $this->siteLangId);
@@ -101,9 +111,10 @@ class CartController extends MyAppController
                 $arr['options'] = SellerProduct::getSellerProductOptions($arr['selprod_id'], true, $this->siteLangId);
 
                 if (true === MOBILE_APP_API_CALL) {
+                    $uploadedTime = AttachedFile::setTimeParam();
                     $arr['discount'] = ($arr['selprod_price'] > $arr['theprice']) ? CommonHelper::showProductDiscountedText($arr, $this->siteLangId) : '';
                     $arr['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($arr['selprod_id']));
-                    $arr['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($arr['product_id'], ImageDimension::VIEW_THUMB, $arr['selprod_id'], 0, $this->siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                    $arr['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($arr['product_id'], ImageDimension::VIEW_THUMB, $arr['selprod_id'], 0, $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     $arr['theprice'] = CommonHelper::displayMoneyFormat($arr['theprice']);
                     $arr['selprod_price'] = CommonHelper::displayMoneyFormat($arr['selprod_price']);
                     $availableProductsArr['saveForLater'][] = $arr;
@@ -111,26 +122,28 @@ class CartController extends MyAppController
             }
         }
         /* ] */
-
         if (0 < count($productsArr) || true === MOBILE_APP_API_CALL || 0 < count($saveForLaterProducts)) {
             foreach ($productsArr as &$product) {
-                switch ($product['fulfillment_type']) {
-                    case Shipping::FULFILMENT_SHIP:
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        break;
-                    case Shipping::FULFILMENT_PICKUP:
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        break;
-                    default:
-                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
-                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
-                        break;
+                if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                    if ($fulfilmentType == Shipping::FULFILMENT_PICKUP) {
+                        continue;
+                    }
                 }
 
+                Shipping::setShipmentType($product, $fulfillmentProdArr, $product['fulfillment_type']);
+
                 if (true === MOBILE_APP_API_CALL) {
+                    if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+                        $product['service_slots_count'] = count($product['service_slots']);
+                        $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                        if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+                            $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
+                        }
+                    }
+                    $uploadedTime = AttachedFile::setTimeParam();
                     $product['productUrl'] = UrlHelper::generateFullUrl('Products', 'View', array($product['selprod_id']));
                     $product['shopUrl'] = UrlHelper::generateFullUrl('Shops', 'View', array($product['shop_id']));
-                    $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $this->siteLangId)), CONF_IMG_CACHE_TIME, '.jpg');
+                    $product['imageUrl'] = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_THUMB, $product['selprod_id'], 0, $this->siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $this->siteLangId) : '';
                     $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                     $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
@@ -138,11 +151,34 @@ class CartController extends MyAppController
                     $type = '';
 
                     /* Cart Page tab selection. */
-                    if ($fulfilmentType == Shipping::FULFILMENT_SHIP) {
-                        $type = $product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP ? 'available' : 'notAvailable';
+                    $type = 'notAvailable';
+                    if ($fulfilmentType == Shipping::FULFILMENT_PICKUP) {
+                        if ($product['fulfillment_type'] != Shipping::FULFILMENT_SHIP) {
+                            $type = 'available';
+                        }
+                    } else if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        if (in_array($product['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_DIGITAL]) || ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_STANDARD_ONLY)) {
+                            $type = 'available';
+                        }
                     } else {
-                        $type = $product['fulfillment_type'] != Shipping::FULFILMENT_SHIP ? 'available' : 'notAvailable';
+                        if ($product['fulfillment_type'] != Shipping::FULFILMENT_PICKUP && $product['selprod_instant_delivery'] != SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                            $type = 'available';
+                        }
                     }
+
+                    /* if ($fulfilmentType == Shipping::FULFILMENT_SHIP) {
+                        $type = 'notAvailable';
+                        if (in_array($product['fulfillment_type'], [Shipping::FULFILMENT_SHIP, Shipping::FULFILMENT_SHIP_AND_PICKUP]) && SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
+                            $type = 'available';
+                        }
+                    } else if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                        $type = SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == SellerProduct::getDeliveryType($product) ? 'available' : 'notAvailable';
+                    } else {
+                        $type = 'notAvailable';
+                        if (in_array($product['fulfillment_type'], [Shipping::FULFILMENT_PICKUP, Shipping::FULFILMENT_SHIP_AND_PICKUP]) && SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
+                            $type = 'available';
+                        }
+                    } */
 
                     $availableProductsArr[$type][] = $product;
                 }
@@ -169,6 +205,7 @@ class CartController extends MyAppController
                 $cartObj->validateCheckoutType();
                 $cartObj->setCartCheckoutType($fulfilmentType);
 
+
                 $this->set('cartSelectedBillingAddress', $billingAddressDetail);
                 $this->set('cartSelectedShippingAddress', $shippingddressDetail);
                 $this->set('isShippingSameAsBilling', $cartObj->getShippingAddressSameAsBilling());
@@ -176,16 +213,31 @@ class CartController extends MyAppController
                 $this->set('selectedShippingAddressId', $shippingAddressId);
 
                 $this->set('cartProductsCount', count($productsArr));
-                $this->set('shipProductsCount', count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]));
-                $this->set('pickUpProductsCount', count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]));
-                $this->set('availableProductsArr', $availableProductsArr);
-            }
+                $shipProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_SHIP]);
+                $pickUpProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_PICKUP]);
+                $instantProductsCount = count($fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY]);
 
-            $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId);
+                $this->set('shipProductsCount', $shipProductsCount);
+                $this->set('pickUpProductsCount', $pickUpProductsCount);
+                $this->set('instantProductsCount', $instantProductsCount);
+                $this->set('availableProductsArr', $availableProductsArr);
+
+                $cart = new Cart();
+                if (0 < $fulfilmentType) {
+                    $cart->setFulfilmentType($fulfilmentType);
+                    $cart->setCartCheckoutType($fulfilmentType);
+                }
+                if (FatApp::getConfig("CONF_PRODUCT_INCLUSIVE_TAX", FatUtility::VAR_INT, 0)) {
+                    $cart->excludeTax();
+                }
+                $cartSummary = $cart->getCartFinancialSummary($this->siteLangId);
+            } else {
+                $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId);
+            }
             $this->set('cartSummary', $cartSummary);
 
             $fulFillmentArr = Shipping::getFulFillmentArr($this->siteLangId);
-            if (!array_key_exists($fulfilmentType, $fulFillmentArr)) {
+            if (!array_key_exists($fulfilmentType, $fulFillmentArr) && $fulfilmentType != Shipping::FULFILMENT_INSTANT_DELIVERY) {
                 $fulfilmentType = Shipping::FULFILMENT_SHIP;
             }
 
@@ -199,6 +251,8 @@ class CartController extends MyAppController
             $templateName = 'cart/ship-listing.php';
             if ($fulfilmentType == Shipping::FULFILMENT_PICKUP) {
                 $templateName = 'cart/pickup-listing.php';
+            } else if ($fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                $templateName = 'cart/instant-listing.php';
             }
         } else {
             $srch = EmptyCartItems::getSearchObject($this->siteLangId);
@@ -252,16 +306,25 @@ class CartController extends MyAppController
 
         if (true === MOBILE_APP_API_CALL) {
             $productsToAdd = isset($post['addons']) ? json_decode($post['addons'], true) : array();
+            $slotIds = isset($post['slotid']) ? json_decode($post['slotid'], true) : array();
         } else {
             $productsToAdd = isset($post['addons']) ? $post['addons'] : array();
+            $slotIds = FatApp::getPostedData('slotid', null, []);
         }
         $productsToAdd[$selprod_id] = $quantity;
 
-        $this->addProductToCart($productsToAdd, $selprod_id);
+        $wishlist = false;
+        $rowAction = FatApp::getPostedData('rowAction', FatUtility::VAR_INT, 0); // 1 = Remove From Wishlist / 0 = Add To Wishlist
+        if (1 == $rowAction) {
+            $wishlist = true;
+        }
+
+        $this->addProductToCart($productsToAdd, $selprod_id, $slotIds, is_wishlist: $wishlist);
+        $eventdata = ['product_id' => $selprod_id, 'quantity' => $quantity, 'service_slots' => $slotIds, 'addons' => $productsToAdd, 'user_id' => $loggedUserId];
+        LibHelper::trackEvent('Add-to-cart', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
 
         $db = FatApp::getDb();
         $wishlistId = FatApp::getPostedData('uwlist_id', FatUtility::VAR_INT, 0);
-        $rowAction = FatApp::getPostedData('rowAction', FatUtility::VAR_INT, 0); // 1 = Remove From Wishlist / 0 = Add To Wishlist
         if (0 < $wishlistId) {
             $srch = UserWishList::getSearchObject($loggedUserId);
             $srch->addMultipleFields(array('uwlist_id'));
@@ -290,7 +353,7 @@ class CartController extends MyAppController
             }
         }
 
-        $ufpId  = FatApp::getPostedData('ufp_id', FatUtility::VAR_INT, 0);
+        $ufpId = FatApp::getPostedData('ufp_id', FatUtility::VAR_INT, 0);
         if (0 < $ufpId) {
             if (0 < $rowAction) {
                 if (!$db->deleteRecords(Product::DB_TBL_PRODUCT_FAVORITE, array('smt' => 'ufp_user_id = ? AND ufp_id = ?', 'vals' => array($loggedUserId, $ufpId)))) {
@@ -353,10 +416,16 @@ class CartController extends MyAppController
         if (!empty($selprod_id_arr) && is_array($selprod_id_arr)) {
             $successCount = 0;
             $hasError = false;
+            $classified = false;
             foreach ($selprod_id_arr as $selprod_id) {
-                $sellerProductRow = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_min_order_qty', 'selprod_user_id', 'selprod_cart_type'], false);
+                $sellerProductRow = SellerProduct::getAttributesById($selprod_id, ['selprod_stock', 'selprod_min_order_qty', 'selprod_user_id', 'selprod_cart_type', 'selprod_product_id'], false);
                 if (empty($sellerProductRow)) {
                     $hasError = true;
+                    continue;
+                }
+                $productType = Product::getAttributesById($sellerProductRow['selprod_product_id'], 'product_type');
+                if ($productType == Product::PRODUCT_TYPE_CLASSIFIED) {
+                    $classified = $hasError = true;
                     continue;
                 }
 
@@ -375,19 +444,25 @@ class CartController extends MyAppController
 
                 $tempHoldStock = Product::tempHoldStockCount($selprod_id);
                 $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
-                $isOutOfMinOrderQty = ((int)($minQty > $availableStock));
+                $isOutOfMinOrderQty = ((int) ($minQty > $availableStock));
                 if (0 < $isOutOfMinOrderQty) {
                     $hasError = true;
                     continue;
                 }
 
                 $productsToAdd = [$selprod_id => $minQty];
-                $this->addProductToCart($productsToAdd, $selprod_id, false);
+                $this->addProductToCart($productsToAdd, $selprod_id, logMessage: false, is_wishlist: true);
                 $successCount++;
             }
 
             if (true === $hasError) {
-                if ($rfqOnly) {
+                if ($classified) {
+                    if (0 < $successCount) {
+                        $msg = Labels::getLabel('ERR_SOME_OF_THE_PRODUCTS_ARE_CLASSIFIED_SO_CANNOT_BE_ADDED_TO_CART');
+                    } else {
+                        $msg = Labels::getLabel('ERR_CLASSIFIED_PRODUCTS_CANNOT_BE_ADDED_TO_CART');
+                    }
+                } else if ($rfqOnly) {
                     if (0 < $successCount) {
                         $msg = Labels::getLabel('ERR_SOME_OF_THE_ITEMS_ARE_RFQ_ONLY_SO_CANNOT_BE_ADDED_TO_CART');
                     } else {
@@ -424,7 +499,7 @@ class CartController extends MyAppController
         }
     }
 
-    private function addProductToCart($productsToAdd, $selprod_id, $logMessage = true)
+    private function addProductToCart($productsToAdd, $selprod_id, $slotIds = [], $logMessage = true, $is_wishlist = false)
     {
         $productAdd = true;
         $selprod_id = FatUtility::int($selprod_id);
@@ -485,7 +560,7 @@ class CartController extends MyAppController
             $srch->joinProductToCategory();
             $srch->addCondition('pricetbl.selprod_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $srch->addCondition('selprod_deleted', '=', 'mysql_func_' . applicationConstants::NO, 'AND', true);
-            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled'));
+            $srch->addMultipleFields(array('selprod_id', 'selprod_code', 'selprod_min_order_qty', 'selprod_cart_type', 'selprod_hide_price', 'selprod_stock', 'COALESCE(product_name, product_identifier) as product_name', 'prodcat_name', 'brand_name', 'selprod_title', 'selprod_price', 'COALESCE(splprice_price, selprod_price) as theprice', 'shop_rfq_enabled', 'product_type'));
             $srch->doNotCalculateRecords();
             $srch->setPageSize(1);
             $rs = $srch->getResultSet();
@@ -504,6 +579,29 @@ class CartController extends MyAppController
                 }
             }
             $productId = $sellerProductRow['selprod_id'];
+
+            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+                $productAdd = false;
+                $message = Labels::getLabel('MSG_CLASSIFIED_PRODUCTS_CANNOT_BE_ADDED_TO_CART_{PRODUCT-NAME}', $this->siteLangId);
+                $message = CommonHelper::replaceStringData($message, ['{PRODUCT-NAME}' => FatUtility::decodeHtmlEntities($sellerProductRow['product_name'])]);
+                /* if (true === MOBILE_APP_API_CALL) {
+                    FatUtility::dieJsonError($message);
+                } */
+                if ($productId != $selprod_id) {
+                    $productErr['addon'][$productId] = $message;
+                } else {
+                    $productErr['product'] = $message;
+                }
+            }
+
+            if ($sellerProductRow['product_type'] == Product::PRODUCT_TYPE_SERVICE && empty($slotIds) && !$is_wishlist) {
+                $productAdd = false;
+                $message = Labels::getLabel('ERR_PLEASE_CHOOSE_TIME_SLOTS', $this->siteLangId);
+                if ($productId == $selprod_id) {
+                    $productErr['product'] = $message;
+                }
+            }
+
             /* cannot add, out of stock products in cart[ */
             if ($sellerProductRow['selprod_stock'] <= 0) {
                 $productAdd = false;
@@ -522,7 +620,7 @@ class CartController extends MyAppController
 
             $tempHoldStock = Product::tempHoldStockCount($sellerProductRow['selprod_id']);
             $availableStock = $sellerProductRow['selprod_stock'] - $tempHoldStock;
-            $isOutOfMinOrderQty = ((int)($sellerProductRow['selprod_min_order_qty'] > $availableStock));
+            $isOutOfMinOrderQty = ((int) ($sellerProductRow['selprod_min_order_qty'] > $availableStock));
             if (0 < $isOutOfMinOrderQty) {
                 $productAdd = false;
                 $message = Labels::getLabel('MSG_MIN_ORDER_QUANTITY_OF_{PRODUCT-NAME}_IS_HIGHER_THAN_AVAILABLE_STOCK._CANNOT_BE_ADDED_TO_CART', $this->siteLangId);
@@ -553,7 +651,7 @@ class CartController extends MyAppController
                 }
             }
             /* ] */
-            
+
 
             /* cannot add quantity more than stock of the product[ */
             $selprod_stock = $sellerProductRow['selprod_stock'] - Product::tempHoldStockCount($productId);
@@ -573,11 +671,15 @@ class CartController extends MyAppController
             /* ] */
 
             $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
-            
+
             if ($productAdd) {
                 $cObj = clone $cartObj;
                 $returnUserId = (true === MOBILE_APP_API_CALL) ? true : false;
-                $cartUserId = $cObj->add($productId, $quantity, 0, $returnUserId);
+                $slots = $slotIds;
+                if ($productId != $selprod_id) {
+                    $slots = [];
+                }
+                $cartUserId = $cObj->add($productId, $quantity, 0, $returnUserId, $slots);
                 if ($advanceEcommerce) {
                     if (0 == $ga4) {
                         $et = new EcommerceTracking(Labels::getLabel('MSG_PRODUCT_DETAIL', $this->siteLangId), UserAuthentication::getLoggedUserId(true));
@@ -609,6 +711,7 @@ class CartController extends MyAppController
             $msg .= !empty($msg) ? $lineSeparator : '';
             $msg = !empty($addons) ? $msg . implode($lineSeparator, $addons) : $msg;
             $this->set('msg', $msg);
+            $this->set('errror', true);
         } else {
             $strProduct = '<a href="' . UrlHelper::generateUrl('Products', 'view', array($selprod_id)) . '">' . strip_tags(html_entity_decode($sellerProductRow['product_name'], ENT_QUOTES, 'UTF-8')) . '</a>';
             $strCart = '<a href="' . UrlHelper::generateUrl('Cart') . '">' . Labels::getLabel('MSG_SHOPPING_CART', $this->siteLangId) . '</a>';
@@ -682,6 +785,74 @@ class CartController extends MyAppController
         }
         $this->set('cartItems', $cartObj->getRemovedItems());
         $this->set('total', $total);
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    public function removeSlots()
+    {
+        $key = FatApp::getPostedData('key', FatUtility::VAR_STRING, '');
+        if (empty($key)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
+
+        $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
+
+        if (!$cart->unsetServiceSlots($key, $slotId)) {
+            LibHelper::exitWithError($cart->getError());
+        }
+
+        $this->set('msg', Labels::getLabel("MSG_SLOT_REMOVED_SUCCESSFULLY", $this->siteLangId));
+
+        if (true === MOBILE_APP_API_CALL) {
+            $fulfilmentType = FatApp::getPostedData('fulfilmentType', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP);
+            $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id'], Cart::PAGE_TYPE_CART);
+            $cart->setFulfilmentType($fulfilmentType);
+            $cart->setCartCheckoutType($fulfilmentType);
+            $productsArr = $cart->getProducts($this->siteLangId);
+            $cartSummary = $cart->getCartFinancialSummary($this->siteLangId);
+            $this->set('products', $productsArr);
+            $this->set('cartSummary', $cartSummary);
+            $this->_template->render();
+        }
+
+        $this->_template->render(false, false, 'json-success.php');
+    }
+
+    //onlyfor mobile if user is not logged in.
+
+
+    public function setServiceSlot()
+    {
+        $code = FatApp::getPostedData('code', FatUtility::VAR_INT, '');
+        $slotId = FatApp::getPostedData('slotId', FatUtility::VAR_STRING, '');
+        $date = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+        $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
+        if (MOBILE_APP_API_CALL) {
+            $slotIds = json_decode(FatApp::getPostedData('slotId', Null, []));
+            if (1 > $code || 0 == count($slotIds)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            }
+            $cart = new Cart(UserAuthentication::getLoggedUserId(), $this->siteLangId, $this->app_user['temp_user_id']);
+            if (!$cart->setServiceSlots($code, $slotIds)) {
+                LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId));
+            }
+            $cart->updateUserCart();
+            $this->_template->render();
+        }
+        if (1 > $code || empty($slotId) || empty($date)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
+        $slotIds = $slotId . "|" . $date;
+        if (!$cart->setServiceSlot($code, $slotIds)) {
+            $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
+            LibHelper::exitWithError($message, false, true);
+            FatApp::redirectUser(UrlHelper::generateUrl());
+        }
         $this->_template->render(false, false, 'json-success.php');
     }
 
@@ -871,8 +1042,9 @@ class CartController extends MyAppController
             $cartObj->excludeTax();
         }
         $cartObj->invalidateCheckoutType();
-        $productsArr = $cartObj->getProducts($this->siteLangId);
-        $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId);
+        $cartObj->validateDeliveryType(false);
+        $productsArr = $cartObj->getProducts($this->siteLangId, false);
+        $cartSummary = $cartObj->getCartFinancialSummary($this->siteLangId, false);
         $this->set('siteLangId', $this->siteLangId);
         $this->set('products', $productsArr);
         $this->set('cartSummary', $cartSummary);
@@ -896,29 +1068,14 @@ class CartController extends MyAppController
         LibHelper::exitWithSuccess($jsonData, true);
     }
 
-    public function removePickupOnlyProducts()
+    public function removeNotAvailableProducts(int $currentFulfillmentType)
     {
         $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
-        if (!$cart->removePickupOnlyProducts()) {
+        if (!$cart->removeNotAvailableProducts($currentFulfillmentType)) {
             LibHelper::exitWithError($cart->getError(), true);
         }
 
-        $this->set('msg', Labels::getLabel("MSG_PICKUP_ONLY_ITEMS_REMOVED_FROM_CART", $this->siteLangId));
-        if (true === MOBILE_APP_API_CALL) {
-            $this->set('data', ['cartItemsCount' => $cart->countProducts()]);
-            $this->_template->render();
-        }
-        $this->_template->render(false, false, 'json-success.php');
-    }
-
-    public function removeShippedOnlyProducts()
-    {
-        $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
-        if (!$cart->removeShippedOnlyProducts()) {
-            LibHelper::exitWithError($cart->getError(), true);
-        }
-
-        $this->set('msg', Labels::getLabel("MSG_SHIPPED_ONLY_ITEMS_REMOVED_FROM_CART", $this->siteLangId));
+        $this->set('msg', Labels::getLabel("MSG_NOT_AVAILABLE_ITEMS_REMOVED_FROM_CART", $this->siteLangId));
         if (true === MOBILE_APP_API_CALL) {
             $this->set('data', ['cartItemsCount' => $cart->countProducts()]);
             $this->_template->render();
@@ -930,11 +1087,7 @@ class CartController extends MyAppController
     {
         $loggedUserId = UserAuthentication::getLoggedUserId(true);
         $cart = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
-        if (!$cart->hasPhysicalProduct()) {
-            $type = Shipping::FULFILMENT_SHIP;
-        } else {
-            $type = FatApp::getPostedData('type', FatUtility::VAR_INT, 0);
-        }
+        $type = FatApp::getPostedData('type', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP);
         $cart = new Cart(UserAuthentication::getLoggedUserId(true), $this->siteLangId, $this->app_user['temp_user_id']);
         $cart->setCartCheckoutType($type);
         if (true === MOBILE_APP_API_CALL) {
@@ -982,6 +1135,7 @@ class CartController extends MyAppController
         $cartObj->clear(true);
         $cartObj->updateUserCart();
         $this->set('cartItems', $cartObj->getRemovedItems());
+        LibHelper::trackEvent('clear-cart', $this->siteLangId, MOBILE_APP_API_CALL, null, ['user_id' => UserAuthentication::getLoggedUserId(true)]);
         $this->_template->render(false, false, 'json-success.php');
     }
 }

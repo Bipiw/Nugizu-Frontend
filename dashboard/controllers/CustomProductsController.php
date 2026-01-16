@@ -173,7 +173,8 @@ class CustomProductsController extends SellerBaseController
                 'product_type' => $productData['product_type'],
                 'product_seller_id' => $productData['preq_user_id'],
                 'product_attachements_with_inventory' => ($productData['product_attachements_with_inventory'] ?? 0),
-                'preq_submitted_for_approval' => $productData['preq_submitted_for_approval']
+                'preq_submitted_for_approval' => $productData['preq_submitted_for_approval'],
+                'product_prodcat_id' => $productData['ptc_prodcat_id']
             ]);
 
             /* to select product type in get */
@@ -210,6 +211,7 @@ class CustomProductsController extends SellerBaseController
         $this->set("codEnabled", $codEnabled);
         $this->set("canEditTags",  $this->userPrivilege->canEditProducts(0, true));
         $this->set("langId", $langId);
+        $this->set("productType", $productType);
         $this->set("recordId", $recordId);
         $this->set('productOptions', $productOptions);
         $this->set('formLayout', Language::getLayoutDirection($langId));
@@ -323,11 +325,64 @@ class CustomProductsController extends SellerBaseController
             $post['upc_type'],
         );
 
+        /* Save Custom Fields [ */
+        $num_attributes = [];
+        if (!empty($post['num_attributes'])) {
+            for ($i = 1; $i <= 30; $i++) {
+                $numeicKeysArr[] = 'prodnumattr_num_' . $i;
+            }
+            foreach ($post['num_attributes'] as $key => $attributes) {
+                $updatedKeys = [];
+                foreach ($attributes as $numericKey => $attr) {
+                    $num_data_update_arr = array(
+                        'prodnumattr_product_id' => $recordId,
+                        'prodnumattr_attrgrp_id' => $key,
+                        $numericKey => (is_array($attr)) ? implode(',', $attr) : $attr,
+                    );
+                    $updatedKeys[] = $numericKey;
+                    $num_attributes[] = $num_data_update_arr;
+                }
+            }
+        }
+        unset($post['num_attributes']);
+        $text_attributes = [];
+        if (!empty($post['text_attributes'])) {
+            foreach ($post['text_attributes'] as $key => $textAttributes) {
+                foreach ($textAttributes as $langId => $attributes) {
+                    $text_data_update = array(
+                        'prodtxtattr_product_id' => $recordId,
+                        'prodtxtattr_attrgrp_id' => $key,
+                        'prodtxtattr_lang_id' => $langId,
+                    );
+                    $text_data_update = array_merge($text_data_update, $attributes);
+                    $text_attributes[] = $text_data_update;
+
+                    $autoUpdateOtherLangsData = FatApp::getPostedData('auto_update_other_langs_data', FatUtility::VAR_INT, 0);
+                    if (0 < $autoUpdateOtherLangsData) {
+                        $languages = Language::getAllNames(false);
+                        unset($languages[$langId]);
+                        foreach ($languages as $toLangId => $langData) {
+                            $translateLangobj = new TranslateLangData(Product::DB_TEXT_ATTRIBUTES_TBL);
+                            $translatedData = $translateLangobj->directTranslate($attributes, $toLangId);
+                            if (isset($translatedData[$toLangId]) && !empty($translatedData[$toLangId])) {
+                                $translatedData = $translatedData[$toLangId];
+                                $translatedData['prodtxtattr_product_id'] = $recordId;
+                                $translatedData['prodtxtattr_attrgrp_id'] = $key;
+                                $text_attributes[] = $translatedData;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        unset($post['text_attributes']);
+        $data['preq_content']['text_attributes'] = $text_attributes;
+        $data['preq_content']['num_attributes'] = $num_attributes;
+
         $data['preq_content']['shipping_profile'] = array_key_first(ShippingProfile::getProfileArr($langId, 0, true, true));
-        $data['preq_content'] = array_merge($data['preq_content'], array_diff_key($post, $langData, $data));
+        $data['preq_content'] = array_merge($data['preq_content'], array_diff_key($post, $langData, $data),);
         $data['preq_content'] = json_encode($data['preq_content']);
         $data['preq_status'] = $requestStatus;
-
         if ($isNewProduct) {
             $data['preq_added_on'] = date('Y-m-d H:i:s');
             $data['preq_user_id'] = $userId;
@@ -380,6 +435,71 @@ class CustomProductsController extends SellerBaseController
         $this->set('msg', $this->str_setup_successful);
         $this->_template->render(false, false, 'json-success.php');
     }
+
+    public function prodCustomFields()
+    {
+        $productId = FatApp::getPostedData('recordId', FatUtility::VAR_INT, 0);
+        $prodCat = FatApp::getPostedData('catId', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
+
+        $prod = new Product();
+        $prodCatAttr = array();
+        $updatedProdCatAttr = array();
+        if (!empty($prodCat)) {
+            $attrData = array(
+                'product_id' => $productId,
+            );
+            if ($productId > 0) {
+                $productData = ProductRequest::getAttributesByLangId($langId, $productId, null, applicationConstants::JOIN_RIGHT);
+                $data = json_decode($productData['preq_content'], true);
+                $numericAttributes = isset($data['num_attributes']) ? $data['num_attributes'] : [];
+                $textualAttributes = isset($data['text_attributes']) ? $data['text_attributes'] : [];
+
+                if (!empty($numericAttributes)) {
+                    foreach ($numericAttributes as $numericAttribute) {
+                        $attrGrpId = $numericAttribute['prodnumattr_attrgrp_id'];
+                        unset($numericAttribute['prodnumattr_product_id']);
+                        unset($numericAttribute['prodnumattr_attrgrp_id']);
+                        $attrData['num_attributes'][$attrGrpId] = $numericAttribute;
+                    }
+                }
+
+                if (!empty($textualAttributes)) {
+                    foreach ($textualAttributes as $textualAttribute) {
+                        $attrGrpId = $textualAttribute['prodtxtattr_attrgrp_id'];
+                        $langId = $textualAttribute['prodtxtattr_lang_id'];
+                        unset($textualAttribute['prodtxtattr_product_id']);
+                        unset($textualAttribute['prodtxtattr_attrgrp_id']);
+                        unset($textualAttribute['prodtxtattr_lang_id']);
+                        $attrData['text_attributes'][$attrGrpId][$langId] = $textualAttribute;
+                    }
+                }
+            }
+            $prodCatObj = new ProductCategory($prodCat);
+            $prodCatAttr = $prodCatObj->getAttrDetail(0, 0);
+            foreach ($prodCatAttr as $attr) {
+                $updatedProdCatAttr[$attr['attr_attrgrp_id']][$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
+            }
+            $prodCatAttr = $prod->formatAttributesData($prodCatAttr);
+            $frm = $prod->getProdCatCustomFieldsForm($prodCatAttr, $langId, false, $attrData);
+            $this->set('frm', $frm);
+        }
+
+        $languages = Language::getAllNames();
+        unset($languages[$langId]);
+        $this->set('updatedProdCatAttr', $updatedProdCatAttr);
+        $this->set('otherLangData', $languages);
+        $this->set('prodCat', $prodCat);
+        $this->set('siteDefaultLangId', $langId);
+        $this->set('prodCatAttr', $prodCatAttr);
+        $this->set('productId', $productId);
+        $json = [];
+        $json['html'] = $this->_template->render(false, false, 'products/prod-custom-fields.php', true, true);
+        $json['hasCustomFields'] = !empty($updatedProdCatAttr) ? applicationConstants::YES : applicationConstants::NO;
+        $json['msg'] = Labels::getLabel('MSG_SUCCESS', $this->siteLangId);
+        LibHelper::dieJsonSuccess($json);
+    }
+
 
     public function images($recordId, $fileType = 0, $optionId = 0, $langId = 0)
     {

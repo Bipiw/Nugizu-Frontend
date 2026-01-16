@@ -8,6 +8,8 @@ class GoogleLogin extends SocialMediaAuthBase
     private $redirectUri = '';
     private $clientData = [];
 
+    public $oauth2 = '';
+
     public $requiredKeys = [
         'client_id',
         'client_secret',

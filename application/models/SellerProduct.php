@@ -4,7 +4,6 @@
 
 class SellerProduct extends MyAppModel
 {
-
     public const DB_TBL = 'tbl_seller_products';
     public const DB_TBL_PREFIX = 'selprod_';
     public const DB_PROD_TBL = 'tbl_products';
@@ -31,6 +30,10 @@ class SellerProduct extends MyAppModel
     public const OPTION_NAME_SEPARATOR = ':';
     public const MULTIPLE_OPTION_SEPARATOR = ' | ';
     public const MAX_RANGE_OF_AVAILBLE_QTY = 999999999;
+
+    public const DELIVERY_TYPE_STANDARD_ONLY = 0;
+    public const DELIVERY_TYPE_INSTANT_ONLY = 1;
+    public const DELIVERY_TYPE_INSTANT_AND_STANDARD = 2;
 
     public const CART_TYPE_BOTH = 0;
     public const CART_TYPE_CART_ONLY = 1;
@@ -1028,6 +1031,63 @@ class SellerProduct extends MyAppModel
         return $this->rewriteUrl($keyword, 'moresellers');
     }
 
+    public function setMetaData($keyword, $langId)
+    {
+        if ($this->mainTableRecordId < 1) {
+            return false;
+        }
+
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type']);
+        if (empty($pluginData) || empty($keyword)) {
+            return false;
+        }
+        $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+
+        if (false === $pluginObj->init()) {
+            return false;
+        }
+
+        $langArr =  Language::getAllCodesAssoc();
+
+        $metaData = $pluginObj->generateMetaData($keyword, $langArr[$langId]);
+        if (empty($metaData) || $metaData['status'] == false) {
+            return false;
+        }
+
+        $tabsArr = MetaTag::getTabsArr();
+        $metaType = MetaTag::META_GROUP_PRODUCT_DETAIL;
+        if ($metaType == '' || !isset($tabsArr[$metaType])) {
+            return false;
+        }
+
+        $data = [
+            'lang_id' => $langId,
+            'meta_controller' => $tabsArr[$metaType]['controller'],
+            'meta_action' => $tabsArr[$metaType]['action'],
+            'meta_record_id' => $this->mainTableRecordId,
+            'meta_subrecord_id' => 0,
+        ];
+
+        $record = new MetaTag();
+        $record->assignValues($data);
+        if (!$record->save()) {
+            return false;
+        }
+        $metaId = $record->getMainTableRecordId();
+        $langData = array(
+            'metalang_lang_id' => $langId,
+            'metalang_meta_id' => $metaId,
+            'meta_title' => $metaData['data']['meta_title'] ?? $keyword,
+            'meta_keywords' => $metaData['data']['meta_keywords'] ?? '',
+            'meta_description' => $metaData['data']['meta_description'] ?? ''
+        );
+        if (!$record->updateLangData($langId, $langData)) {
+            return false;
+        }
+        return true;
+    }
+
     public static function getActiveCount($userId, $selprodId = 0): int
     {
         $selprodId = FatUtility::int($selprodId);
@@ -1524,6 +1584,95 @@ class SellerProduct extends MyAppModel
         return $arrListing;
     }
 
+    public static function isProductValid(int $selProdId): bool
+    {
+        $selProd = SellerProduct::getAttributesById($selProdId, ['selprod_deleted', 'selprod_product_id', 'selprod_user_id', 'selprod_code']);
+
+        if (!$selProd || $selProd['selprod_deleted']) {
+            return false;
+        }
+
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+            $currentActivePlan = OrderSubscription::getUserCurrentActivePlanDetails(0, $selProd['selprod_user_id'], [OrderSubscription::DB_TBL_PREFIX . 'till_date']);
+            if (!$currentActivePlan || FatDate::diff(date("Y-m-d"), $currentActivePlan[OrderSubscription::DB_TBL_PREFIX . 'till_date']) <= 0) {
+                return false;
+            }
+        }
+
+        $product = Product::getAttributesById($selProd['selprod_product_id'], ['product_approved', 'product_active', 'product_deleted', 'product_brand_id']);
+
+        if (!$product || $product['product_active'] !== applicationConstants::YES || $product['product_approved'] !== applicationConstants::YES || $product['product_deleted'] !== applicationConstants::NO) {
+            return false;
+        }
+
+        $prodToCatObj = new SearchBase(Product::DB_TBL_PRODUCT_TO_CATEGORY, 'ptc');
+        $prodToCatObj->addFld('ptc_prodcat_id');
+        $prodToCatObj->addCondition('ptc_product_id', '=', $selProd['selprod_product_id']);
+        $prodToCatObj->setPageSize(1);
+        $prodToCat = FatApp::getDb()->fetch($prodToCatObj->getResultSet());
+
+        if (!$prodToCat) {
+            return false;
+        }
+
+        $prodCat = ProductCategory::getAttributesById($prodToCat['ptc_prodcat_id'], ['prodcat_active', 'prodcat_deleted', 'prodcat_status']);
+
+        if (!$prodCat || $prodCat['prodcat_active'] !== applicationConstants::YES || $prodCat['prodcat_deleted'] !== applicationConstants::NO || $prodCat['prodcat_status'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $prodToTaxObj = new SearchBase(Tax::DB_TBL_PRODUCT_TO_TAX, 'ptt');
+        $prodToTaxObj->addFld('ptt_taxcat_id');
+        $prodToTaxObj->addCondition('ptt_product_id', '=', $selProd['selprod_product_id']);
+        $prodToTaxObj->setPageSize(1);
+        $prodToTax = FatApp::getDb()->fetch($prodToTaxObj->getResultSet());
+
+        if ($prodToTax) {
+            $tax = Tax::getAttributesById($prodToTax['ptt_taxcat_id'], ['taxcat_active', 'taxcat_deleted', 'taxcat_plugin_id']);
+
+            if (!$tax || Tax::getActivatedServiceId() != $tax['taxcat_plugin_id'] || $tax['taxcat_active'] !== applicationConstants::YES || $tax['taxcat_deleted'] !== applicationConstants::NO) {
+                return false;
+            }
+        }
+
+        if (FatApp::getConfig('CONF_PRODUCT_BRAND_MANDATORY', FatUtility::VAR_INT, 1) > 0) {
+            $brand = Brand::getAttributesById($product['product_brand_id'], ['brand_active', 'brand_deleted']);
+            if (!$brand || $brand['brand_active'] !== applicationConstants::YES || $brand['brand_deleted'] !== applicationConstants::NO) {
+                return false;
+            }
+        }
+
+        $userObj = User::getSearchObject(true, 0, false);
+        $userObj->addMultipleFields(['user_deleted', 'credential_active', 'credential_verified']);
+        $userObj->addCondition('user_id', '=', $selProd['selprod_user_id']);
+        $userObj->setPageSize(1);
+        $seller = FatApp::getDb()->fetch($userObj->getResultSet());
+
+        if (!$seller || $seller['user_deleted'] !== applicationConstants::NO || $seller['credential_active'] !== applicationConstants::YES || $seller['credential_verified'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $shop = Shop::getAttributesByUserId($selProd['selprod_user_id'], ['shop_active', 'shop_supplier_display_status', 'shop_country_id', 'shop_state_id']);
+        if (!$shop || $shop['shop_active'] !== applicationConstants::YES || $shop['shop_supplier_display_status'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $shopCountry = Countries::getAttributesById($shop['shop_country_id'], ['country_active']);
+        if (!$shopCountry || $shopCountry['country_active'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        $shopState = States::getAttributesById($shop['shop_state_id'], ['state_active']);
+        if (!$shopState || $shopState['state_active'] !== applicationConstants::YES) {
+            return false;
+        }
+
+        if (empty($selProd['selprod_code'])) {
+            return false;
+        }
+        return true;
+    }
+
     public static function getProdMissingInfo(int $selProdId, $langId): array
     {
         $validationArr = [
@@ -1563,7 +1712,7 @@ class SellerProduct extends MyAppModel
                     $validationArr['subscription']['currentStatus'] = $validationArr['subscription']['valid'] ? 1 : 0;
                 }
             }
-            $product = Product::getAttributesById($selProd['selprod_product_id'], ['product_approved', 'product_active', 'product_deleted', 'product_brand_id']);
+            $product = Product::getAttributesById($selProd['selprod_product_id'], ['product_approved', 'product_active', 'product_deleted', 'product_brand_id', 'product_type']);
             if ($product) {
                 $validationArr['product_active']['valid'] = $product['product_active'] === applicationConstants::YES;
                 $validationArr['product_active']['currentStatus'] = $product['product_active'];
@@ -1652,7 +1801,7 @@ class SellerProduct extends MyAppModel
                     }
                 }
             }
-            if(empty($selProd['selprod_code'])) {
+            if (empty($selProd['selprod_code'])) {
                 $validationArr['selprod_code'] = ['title' => Labels::getLabel('LBL_OPTION_BINDED', $langId), 'currentStatus' => '', 'valid' => false];
                 $validationArr['selprod_code']['code'] = 'selprod_code';
                 $validationArr['selprod_code']['valid']  = false;
@@ -1660,11 +1809,74 @@ class SellerProduct extends MyAppModel
                 $validationArr['selprod_code']['valid'] = empty($selProd['selprod_code']) ? false : true;
                 $validationArr['selprod_code']['currentStatus']  = empty($selProd['selprod_code']) ? false : true;
             }
+            if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED) {
+                unset($validationArr['taxcat_deleted'], $validationArr['taxcat_active']);
+            }
         }
 
         return $validationArr;
     }
 
+    public static function getDeliveryTypeArr(int $langId, $hidePrice = false): array
+    {
+        $arr = [
+            self::DELIVERY_TYPE_STANDARD_ONLY => Labels::getLabel('LBL_STANDARD_ONLY', $langId)
+        ];
+        if (true == $hidePrice) {
+            return $arr;
+        }
+        $arr[self::DELIVERY_TYPE_INSTANT_ONLY] = Labels::getLabel('LBL_INSTANT_ONLY', $langId);
+        $arr[self::DELIVERY_TYPE_INSTANT_AND_STANDARD] = Labels::getLabel('LBL_STANDARD_AND_INSTANT', $langId);
+
+        return $arr;
+    }
+
+    public static function getDeliveryType(array $prodArr): int
+    {
+        if (!FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            return SellerProduct::DELIVERY_TYPE_STANDARD_ONLY;
+        }
+
+        if (!isset($_SESSION['offer_checkout'])) {
+            /* if (isset($prodArr['shop_instant_delivery']) && isset($prodArr['shop_ship_by_me']) && 0 < $prodArr['shop_ship_by_me'] && $prodArr['shop_instant_delivery'] != self::DELIVERY_TYPE_INSTANT_AND_STANDARD) {
+                return $prodArr['shop_instant_delivery'];
+            }
+
+            if (isset($prodArr['selprod_instant_delivery'])) {
+                return $prodArr['selprod_instant_delivery'];
+            } */
+            $instantDeliveryType = in_array($prodArr['product_type'],  [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE]) ? SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD : $prodArr['selprod_instant_delivery'];
+            $deliveryTypeArr = Shop::getAllowedDeliveryTypeArr(0, $prodArr['shop_ship_by_me'], $prodArr['shop_instant_delivery']);
+            if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                $instantDeliveryType = SellerProduct::DELIVERY_TYPE_INSTANT_AND_STANDARD;
+                if (!array_key_exists($instantDeliveryType, $deliveryTypeArr)) {
+                    $instantDeliveryType = array_key_first($deliveryTypeArr);
+                }
+            }
+            return $instantDeliveryType;
+        }
+
+        return self::DELIVERY_TYPE_STANDARD_ONLY;
+    }
+
+    public static function getDeliveryTypeBadge(array $prodArr, int $langId): string
+    {
+        $deliverySpeed = self::getDeliveryType($prodArr);
+        $deliverSpeedArr = self::getDeliveryTypeArr($langId);
+        switch ($deliverySpeed) {
+            case self::DELIVERY_TYPE_INSTANT_ONLY:
+                $badge = '<span class="badge bg-success">' . Labels::getLabel('LBL_INSTANT_DELIVERY') . '</span>';
+                break;
+            case self::DELIVERY_TYPE_STANDARD_ONLY:
+                $badge = '<span class="badge bg-info">' . Labels::getLabel('LBL_STANDARD_DELIVERY') . '</span>';
+                break;
+
+            default:
+                $badge = '<span class="badge bg-secondary">' . Labels::getLabel('LBL_BOTH') . '</span>';
+                break;
+        }
+        return $badge;
+    }
     public static function getSellerProductIdByCode(string $selprod_code)
     {
         $srch = SellerProduct::getSearchObject();
@@ -1678,7 +1890,7 @@ class SellerProduct extends MyAppModel
 
     public static function getSelprodIdByProductId(int $productId): int
     {
-        if (1 > $productId || 1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
+        if (1 > $productId) {
             return 0;
         }
         $srch = new SearchBase(static::DB_TBL, 'sp');
@@ -1689,7 +1901,7 @@ class SellerProduct extends MyAppModel
         return $result['selprod_id'] ?? 0;
     }
 
-    public static function getCartType(int $siteLangId = 0): array
+    public static function getCartType(int $siteLangId = 0, $unsetKeyArr = []): array
     {
         $siteLangId = 0 < $siteLangId ? $siteLangId : CommonHelper::getLangId();
         $arr = [
@@ -1697,6 +1909,13 @@ class SellerProduct extends MyAppModel
             self::CART_TYPE_CART_ONLY => Labels::getLabel('LBL_CART_ONLY', $siteLangId),
             self::CART_TYPE_RFQ_ONLY => Labels::getLabel('LBL_RFQ_ONLY', $siteLangId),
         ];
+
+        if (!empty($unsetKeyArr)) {
+            foreach ($unsetKeyArr as $key) {
+                unset($arr[$key]);
+            }
+        }
+
         if (RequestForQuote::TYPE_INDIVIDUAL != FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0)) {
             unset($arr[self::CART_TYPE_CART_ONLY]);
         }
@@ -1743,5 +1962,87 @@ class SellerProduct extends MyAppModel
         }
 
         return false;
+    }
+
+    public function updateShipBy()
+    {
+        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0)) {
+            return;
+        }
+
+        if (1 > $this->mainTableRecordId) {
+            return;
+        }
+
+        $userId = self::getAttributesById($this->mainTableRecordId, 'selprod_user_id');
+        $shop = Shop::getAttributesByUserId($userId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me', 'shop_id', 'shop_user_id']);
+        return self::updateShipBySeller($shop, $this->mainTableRecordId);
+    }
+
+    public static function updateShipBySeller($shop = [], $selProdId = 0)
+    {
+        if (empty($shop) || 0 >= $shop['shop_id']) {
+            return;
+        }
+
+        $shopId = $shop['shop_id'];
+        $selprodCondition = (0 < $selProdId) ? ' and selprod_id = ' . $selProdId : '';
+
+        if ($shop['shop_ship_by_me'] && 1 > FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $query = "INSERT IGNORE INTO " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE s.shop_id = " . $shopId . $selprodCondition . " group by selprod_product_id) as temp";
+            FatApp::getDb()->query($query);
+        } else {
+            $query = "DELETE psbs.* FROM " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " AS psbs inner join ( SELECT selprod_id,selprod_product_id,selprod_user_id,shop_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE s.shop_id = " . $shopId . $selprodCondition . " group by selprod_product_id ) as temp on temp.selprod_product_id = psbs_product_id and psbs_user_id = temp.selprod_user_id where temp.shop_id = " . $shopId . "";
+            FatApp::getDb()->query($query);
+
+            $query = "INSERT IGNORE INTO " . Product::DB_PRODUCT_SHIPPED_BY_SELLER . " (psbs_product_id,psbs_user_id) select * from (SELECT selprod_product_id,0 as selprod_user_id FROM " . SellerProduct::DB_TBL . " AS sp INNER JOIN " . Shop::DB_TBL . " AS s on (s.shop_user_id = sp.selprod_user_id) WHERE s.shop_id = " . $shopId . $selprodCondition . " group by selprod_product_id) as temp";
+            FatApp::getDb()->query($query);
+        }
+
+        if (!$selProdId) {
+            return;
+        }
+
+        // link with default shipping profiles
+        $shippro_user_id = 0;
+        if ($shop['shop_ship_by_me'] && 1 > FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $shippro_user_id = $shop['shop_user_id'];
+        }
+
+        $productId = self::getAttributesById($selProdId, 'selprod_product_id');
+
+        $srch = new SearchBase(ShippingProfileProduct::DB_TBL, 'sppro');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('shippro_product_id', '=', $productId);
+        $srch->addCondition('shippro_user_id', '=', $shippro_user_id);
+        $rs = $srch->getResultSet();
+        $row = FatApp::getDb()->fetch($rs);
+        if (!empty($row)) {
+            return;
+        }
+        $shipProProdData = array(
+            'shippro_shipprofile_id' => ShippingProfile::getDefaultProfileId($shippro_user_id),
+            'shippro_product_id' => $productId,
+            'shippro_user_id' => $shippro_user_id,
+        );
+        $spObj = new ShippingProfileProduct();
+        if (!$spObj->addProduct($shipProProdData)) {
+            return false;
+        }
+    }
+
+    public static function getPluginDetailsByProdId(int $SelProdId)
+    {
+        $srch = new SearchBase(static::DB_SELLER_PROD_TO_PLUGIN_SELLER_PROD);
+        $srch->addCondition(static::DB_SELLER_PROD_TO_PLUGIN_SELLER_PROD_PREFIX . 'selprod_id', '=', 'mysql_func_' . $SelProdId, 'AND', true);
+        $srch->addMultipleFields(['spps_plugin_id', 'spps_plugin_selprod_id']);
+        $srch->doNotCalculateRecords();
+        $rs = $srch->getResultSet();
+        $records = FatApp::getDb()->fetch($rs);
+        if (!$records) {
+            return false;
+        }
+        return $records;
     }
 }

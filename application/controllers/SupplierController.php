@@ -710,7 +710,7 @@ class SupplierController extends MyAppController
 
                 case User::USER_FIELD_TYPE_PHONE:
                     $frm->addHiddenField('', $fieldName . '_dcode');
-                    $fld = $frm->addTextBox($field['sformfield_caption'], $fieldName, '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+                    $fld = $frm->addTextBox($field['sformfield_caption'], $fieldName, '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
                     $fld->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
                     break;
             }

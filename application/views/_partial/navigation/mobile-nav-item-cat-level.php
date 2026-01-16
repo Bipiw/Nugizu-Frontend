@@ -29,6 +29,12 @@ $selectorClass = $selectorClass ?? '';
                     <?php echo $childLevelHtml; ?>
                 </div>
             <?php } ?>
+            </span>
+            <?php if (0 < count($child['children'])) { ?>
+                <div class="collapse collapseJs" id="navCatItem-<?php echo $child['prodcat_id']; ?>" data-bs-parent="#level-cat-<?php echo $prodcatId; ?>">
+                    <?php echo $childLevelHtml; ?>
+                </div>
+            <?php } ?>
         </li>
     <?php } ?>
 </ul>

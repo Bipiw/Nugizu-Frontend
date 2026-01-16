@@ -1,5 +1,6 @@
 .ribbon {
     position: relative;
+
     .ribbon__target {
         display: flex;
         justify-content: center;
@@ -11,7 +12,7 @@
         // background-color: $brand-color;
         // color:  lighten($brand-color, 55%); 
         @include bg-brand();
-       
+
         >.ribbon__inner {
             z-index: -1;
             position: absolute;
@@ -21,10 +22,12 @@
             top: 0;
             #{$start-direction}: 0;
         }
+
         &:after {
             border-color: $brand-color;
         }
     }
+
     &--ver {
         .ribbon__target {
             padding: 5px 10px;
@@ -33,11 +36,13 @@
             text-align: center;
         }
     }
+
     &--shadow {
         .ribbon__target {
             box-shadow: 2px 2px 7px rgba(0, 0, 0, 0.4);
         }
     }
+
     &#{&}--round {
         &.ribbon--top {
             .ribbon__target {
@@ -45,18 +50,21 @@
                 border-top-left-radius: 4px;
             }
         }
+
         &.ribbon--bottom {
             .ribbon__target {
                 border-bottom-right-radius: 4px;
                 border-bottom-left-radius: 4px;
             }
         }
+
         &.ribbon--left {
             .ribbon__target {
                 border-top-left-radius: 4px;
                 border-bottom-left-radius: 4px;
             }
         }
+
         &.ribbon--right {
             .ribbon__target {
                 border-top-right-radius: 4px;
@@ -64,6 +72,7 @@
             }
         }
     }
+
     &--border-ver {
         .ribbon__target {
             &:after {
@@ -75,11 +84,12 @@
                 position: absolute;
                 top: 0;
                 bottom: 0;
-                left: 5px;
-                right: 5px;
+                #{$start-direction}: 5px;
+                #{$end-direction}: 5px;
             }
         }
     }
+
     &--border-hor {
         .ribbon__target {
             &:after {
@@ -96,6 +106,7 @@
             }
         }
     }
+
     &--border-dash-ver {
         .ribbon__target {
             &:after {
@@ -109,11 +120,12 @@
                 position: absolute;
                 top: 0;
                 bottom: 0;
-                left: 5px;
-                right: 5px;
+                #{$start-direction}: 5px;
+                #{$end-direction}: 5px;
             }
         }
     }
+
     &--border-dash-hor {
         .ribbon__target {
             &:after {
@@ -132,10 +144,12 @@
             }
         }
     }
+
     &--clip {
         &.ribbon--left {
             .ribbon__target {
-                left: -10px;
+                #{$start-direction}: -10px;
+
                 .ribbon__inner {
                     &:before {
                         content: '';
@@ -147,6 +161,7 @@
                         border-right-color: #222 !important;
                         #{$start-direction}: 0;
                     }
+
                     &:after {
                         content: '';
                         position: absolute;
@@ -157,9 +172,11 @@
                 }
             }
         }
+
         &.ribbon--right {
             .ribbon__target {
-                right: -10px;
+                #{$end-direction}: -10px;
+
                 .ribbon__inner {
                     &:before {
                         content: '';
@@ -171,6 +188,7 @@
                         border-left-color: #222 !important;
                         #{$end-direction}: 0;
                     }
+
                     &:after {
                         content: '';
                         position: absolute;
@@ -182,6 +200,7 @@
             }
         }
     }
+
     &--flag {
         .ribbon__target {
             >.ribbon__inner {
@@ -199,20 +218,24 @@
             }
         }
     }
+
     &--brand {
         .ribbon__target {
             // background-color: $brand-color;
-        // color:  lighten($brand-color, 55%); 
-        @include bg-brand();
+            // color:  lighten($brand-color, 55%); 
+            @include bg-brand();
             color: #ffffff;
+
             &:after {
                 border-color: rgba(255, 255, 255, 0.5);
             }
+
             >.ribbon__inner {
                 // background-color: $brand-color;
-        // color:  lighten($brand-color, 55%); 
-        @include bg-brand();
+                // color:  lighten($brand-color, 55%); 
+                @include bg-brand();
                 color: #ffffff;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $brand-color;
@@ -221,16 +244,20 @@
             }
         }
     }
+
     &--light {
         .ribbon__target {
-            background-color: $bg-white;
+            @include bg-white;
             color: $dark-color;
+
             &:after {
                 border-color: rgba(40, 42, 60, 0.5);
             }
+
             >.ribbon__inner {
-                background-color: $bg-white;
+                @include bg-white;
                 color: $dark-color;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: #ffffff;
@@ -239,16 +266,20 @@
             }
         }
     }
+
     &--dark {
         .ribbon__target {
             background-color: $dark-color;
             color: #ffffff;
+
             &:after {
                 border-color: rgba(255, 255, 255, 0.5);
             }
+
             >.ribbon__inner {
                 background-color: $dark-color;
                 color: #ffffff;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $dark-color;
@@ -257,16 +288,20 @@
             }
         }
     }
+
     &--primary {
         .ribbon__target {
             background-color: $primary-color;
             color: #ffffff;
+
             &:after {
                 border-color: rgba(255, 255, 255, 0.5);
             }
+
             >.ribbon__inner {
                 background-color: $primary-color;
                 color: #ffffff;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $primary-color;
@@ -275,16 +310,20 @@
             }
         }
     }
+
     &--success {
         .ribbon__target {
             background-color: $success-color;
             color: #ffffff;
+
             &:after {
                 border-color: rgba(255, 255, 255, 0.5);
             }
+
             >.ribbon__inner {
                 background-color: $success-color;
                 color: #ffffff;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $success-color;
@@ -293,16 +332,20 @@
             }
         }
     }
+
     &--info {
         .ribbon__target {
             background-color: $info-color;
             color: #ffffff;
+
             &:after {
                 border-color: rgba(255, 255, 255, 0.5);
             }
+
             >.ribbon__inner {
                 background-color: $info-color;
                 color: #ffffff;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $info-color;
@@ -311,16 +354,20 @@
             }
         }
     }
+
     &--warning {
         .ribbon__target {
             background-color: $warning-color;
             color: #111111;
+
             &:after {
                 border-color: rgba(17, 17, 17, 0.5);
             }
+
             >.ribbon__inner {
                 background-color: $warning-color;
                 color: #111111;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $warning-color;
@@ -329,16 +376,20 @@
             }
         }
     }
+
     &--danger {
         .ribbon__target {
             background-color: $danger-color;
             color: #ffffff;
+
             &:after {
                 border-color: rgba(255, 255, 255, 0.5);
             }
+
             >.ribbon__inner {
                 background-color: $danger-color;
                 color: #ffffff;
+
                 &:after {
                     border-color: transparent;
                     border-left-color: $danger-color;

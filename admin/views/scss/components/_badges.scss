@@ -6,38 +6,46 @@
     white-space: nowrap;
     display: inline-block;
     border-radius: $common-radius;
+
     &-default {
         background: #fff;
         border: $border;
     }
+
     &-brand {
         // background-color: $brand-color;
         // color:  lighten($brand-color, 55%);
         @include bg-brand();
     }
+
     &-primary {
         // background-color: $brand-color;
         // color:  lighten($brand-color, 55%);
         @include bg-brand();
     }
+
     &-secondary {
         // background: $secondary-color;
         // color: $secondary-color-inverse;
     }
+
     &-success {
-        background: lighten($success-color, 50);
+        background-color: rgba(lighten($success-color, 0%), 0.1);
         color: $success-color;
     }
+
     &-info {
-        background: lighten($info-color, 30);
+        background-color: rgba(lighten($info-color, 0%), 0.1);
         color: $info-color;
     }
+
     &-danger {
-        background: lighten($danger-color, 30);
+        background-color: rgba(lighten($danger-color, 0%), 0.1);
         color: $danger-color;
     }
+
     &-warning {
-        background: lighten($warning-color, 35);
+        background-color: rgba(lighten($warning-color, 0%), 0.1);
         color: $warning-color;
     }
 }

@@ -57,7 +57,7 @@
         $th = $tbl->appendElement('thead')->appendElement('tr');
         foreach ($arr_flds as $key => $val) {
             if ('select_all' == $key && $canEdit) {
-                $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input type="checkbox" onclick="selectAll( $(this) )" class="selectAll-js">' . $val . '</label>', true);
+                $th->appendElement('th', array('class' => 'col-check'))->appendElement('plaintext', array(), '<label class="checkbox"><input type="checkbox" onclick="selectAll( $(this) )" class="selectAll-js">' . $val . '</label>', true);
             } else {
                 $th->appendElement('th', array(), $val);
             }
@@ -93,33 +93,29 @@
                     case 'action':
                         $ul = $td->appendElement("ul", array("class" => "actions"));
                         if ($canEdit) {
-                            $li = $ul->appendElement("li");
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
                             $li->appendElement(
                                 'a',
                                 array(
                                     'href' => 'javascript:void(0)',
-                                    'class' => 'button small green', 'title' => Labels::getLabel('LBL_Edit', $siteLangId),
+                                    'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId),
                                     "onclick" => "getShopCollectionGeneralForm(" . $row['scollection_id'] . ")"
                                 ),
                                 '<svg class="svg" width="18" height="18">
-                                    <use
-                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
-                                    </use>
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit"></use>
                                 </svg>',
                                 true
                             );
 
-                            $li = $ul->appendElement("li");
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
                             $li->appendElement(
                                 'a',
                                 array(
-                                    'href' => "javascript:void(0)", 'class' => 'button small green',
+                                    'href' => "javascript:void(0)", 'class' => 'actions-link',
                                     'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "deleteShopCollection(" . $row['scollection_id'] . ")"
                                 ),
                                 '<svg class="svg" width="18" height="18">
-                                    <use
-                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
-                                    </use>
+                                    <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete"></use>
                                 </svg>',
                                 true
                             );

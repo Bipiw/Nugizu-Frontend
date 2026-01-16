@@ -3,7 +3,8 @@ body {
   padding: 0;
   margin: 0;
   height: 100%;
-  background-color: #fff;
+
+  @include bg-white;
 }
 
 .main {
@@ -23,7 +24,7 @@ body {
   @include media-breakpoint-up(lg) {
     display: block;
     position: absolute;
-    left: -240px;
+    #{$start-direction}: -240px;
     top: 0;
     font-size: 1.2rem;
     font-weight: $font-weight-bold;
@@ -31,7 +32,7 @@ body {
     &-arrow {
       width: 60px;
       position: absolute;
-      right: -20px;
+      #{$end-direction}: -20px;
       top: 30px;
     }
   }
@@ -40,7 +41,7 @@ body {
 .device-preview {
   padding: 2rem;
   border-radius: 10px;
-  // background: $bg-gray;
+  // background-color: $bg-gray;
   position: relative;
   width: 100%;
   max-width: 950px;
@@ -73,9 +74,9 @@ body {
   &-iframe {
     position: absolute;
     top: 0;
-    left: 0;
+    #{$start-direction}: 0;
     bottom: 0;
-    right: 0;
+    #{$end-direction}: 0;
     border: none;
     width: 100%;
     height: 100%;
@@ -138,7 +139,8 @@ body {
   }
 
   &-qr {
-    background-color: #fff;
+
+    @include bg-white;
     border: solid 2px #000;
     border-radius: 10px;
     padding: 0.5rem;
@@ -177,13 +179,13 @@ body {
     width: 60px;
     height: 5px;
     top: -30px;
-    left: 50%;
+    #{$start-direction}: 50%;
   }
 
   &:after {
     width: 35px;
     height: 35px;
-    left: 50%;
+    #{$start-direction}: 50%;
     bottom: -65px;
 
     border-radius: 50%;
@@ -214,7 +216,7 @@ body {
     height: 5px;
     position: absolute;
     top: -30px;
-    left: 50%;
+    #{$start-direction}: 50%;
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     background: #333;
@@ -227,7 +229,7 @@ body {
     width: 35px;
     height: 35px;
     position: absolute;
-    left: 50%;
+    #{$start-direction}: 50%;
     bottom: -65px;
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);

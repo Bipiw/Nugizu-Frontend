@@ -2,6 +2,7 @@
 
 $data = array(
     'threads' => array_values($arrListing),
+    'messageDetail' => empty($messageDetail) ? (object)[] : $messageDetail,
     'pageCount' => $pageCount,
     'recordCount' => $recordCount,
     'page' => $page,

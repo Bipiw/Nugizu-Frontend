@@ -1,12 +1,16 @@
 //Dropdown
 .dropdown-menu {
+  //@include bg-card;
+  background-color: $card-bg;
+  color: $txt-body;
   font-size: 0.85rem;
-  border: 0 !important;
+  border: $border;
   margin: 0;
   border-radius: 0;
   min-width: 14rem;
   //box-shadow: $card-shadow;
   box-shadow: $shadow-theme;
+  //box-shadow: var(--dropdown-shadow);
   padding: 1rem 0;
   border-radius: $common-radius;
   #{$start-direction}: 0;
@@ -39,11 +43,13 @@
     }
 
     .svg {
-      width: 14px;
-      min-width: 14px;
-      height: 14px;
+      width: 18px;
+      min-width: 18px;
+      height: 18px;
     }
   }
+
+
 }
 
 @-webkit-keyframes dropdown-menu-fade-in {
@@ -107,12 +113,16 @@
 }
 
 .dropdown-toggle {
+  &:after {
+    margin-#{$start-direction}: 0.25rem;
+  }
+
+
+
   &[data-toggle="collapse"] {
     &:after {
       transition: all 0.1s ease-in-out;
-
       transform-origin: center center;
-
       transform: rotate(-90deg);
     }
 
@@ -130,4 +140,8 @@
   &:focus {
     box-shadow: none;
   }
+}
+
+.dropdown-static {
+  position: static !important;
 }

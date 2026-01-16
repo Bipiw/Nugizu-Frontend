@@ -58,6 +58,7 @@
     }
 
     .uploaded-file {
+        @include bg-white;
         display: flex;
         align-items: center;
         //width: 100px;
@@ -66,7 +67,7 @@
         border-radius: $common-radius;
         padding: 5px;
         position: relative;
-        background-color: #fff;
+
     }
 
     .uploaded-file__thumb {
@@ -88,9 +89,10 @@
 
     .close-layer {
         box-shadow: $shadow1;
-        background-color: #fff;
+
+        @include bg-white;
         border-radius: 50%;
-        right: -10px;
+        #{$end-direction}: -10px;
         top: -10px;
     }
 }
@@ -130,10 +132,10 @@
                 video,
                 iframe {
                     position: absolute;
-                    left: 0;
+                    #{$start-direction}: 0;
                     top: 0;
                     bottom: 0;
-                    right: 0;
+                    #{$end-direction}: 0;
                     margin: auto;
                 }
 
@@ -149,12 +151,13 @@
                         content: attr(data-count);
                         position: absolute;
                         z-index: 2;
-                        left: 0;
+                        #{$start-direction}: 0;
                         top: 0;
                         bottom: 0;
-                        right: 0;
+                        #{$end-direction}: 0;
                         background-color: rgba(0, 0, 0, 0.5);
-                        color: #fff;
+                        color: var(--txt-white);
+                        ;
                         display: flex;
                         justify-content: center;
                         align-items: center;

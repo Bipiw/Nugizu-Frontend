@@ -1,6 +1,6 @@
 .loader-positon {
     position: absolute;
-    left: 50%;
+    #{$start-direction}: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
 }
@@ -417,7 +417,8 @@
     top: 0;
     width: 51%;
     height: 100%;
-    background-color: #fff;
+
+    @include bg-white;
     z-index: 1000;
 
     /* Chrome, Opera 15+, Safari 3.1+ */
@@ -519,7 +520,8 @@
     top: 15px;
     width: 10px;
     height: 10px;
-    background-color: #fff;
+
+    @include bg-white;
     border-radius: 50%;
 
     animation: ballbounce 0.6s ease-out infinite;
@@ -601,13 +603,13 @@
 }
 
 .page-loader {
-    background: rgba(255, 255, 255, 1);
+    @include bg-blur-white;
     display: grid;
     place-items: center;
     transition: opacity 0.4s ease;
     position: fixed;
-    left: 0;
-    right: 0;
+    #{$start-direction}: 0;
+    #{$end-direction}: 0;
     bottom: 0;
     top: 0;
     z-index: 99999;

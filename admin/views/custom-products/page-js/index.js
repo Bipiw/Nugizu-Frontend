@@ -8,6 +8,14 @@ $(function() {
             fcom.removeLoader();
         });
     };
+    viewSubscriptionLog = function(userId) {
+        $.ykmodal(fcom.getLoader(), true);
+        fcom.updateWithAjax(fcom.makeUrl('CustomProducts', "viewSubscriptionLog", [userId]), "", function(t) {
+            fcom.closeProcessing();
+            $.ykmodal(t.html, true,'modal-lg');
+            fcom.removeLoader();
+        });
+    };
 
     changeRequestStatus = function(frm) {
         if (!$(frm).validate()) return;

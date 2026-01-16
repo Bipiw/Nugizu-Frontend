@@ -14,7 +14,7 @@
             padding: 0;
             margin: 5px 0;
             margin-#{$end-direction}: 1rem;
-            color: $txt-body;
+            color: currentColor;
             font-size: 0.8125rem;
             display: block;
             font-weight: $font-weight-regular;
@@ -26,7 +26,7 @@
                 position: absolute;
                 #{$end-direction}: -1rem;
                 content: "/" !important;
-                // border: solid 1px darken($border-color, 50%);
+
                 // border-width: 1px 1px 0 0;
                 // transform: rotate(45deg);
                 // [dir="rtl"] & {
@@ -44,7 +44,7 @@
             }
 
             a {
-                color: $txt-gray;
+                color: currentColor;
                 font-size: inherit;
                 display: block;
                 line-height: inherit;
@@ -61,7 +61,7 @@
     }
 
     &-right {
-        color: #fff;
+        color: var(--txt-white);
 
         ul {
             justify-content: flex-end;
@@ -69,7 +69,7 @@
     }
 
     &-white {
-        color: #fff;
+        color: var(--txt-white);
 
         ul {
             li {

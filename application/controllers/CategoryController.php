@@ -10,6 +10,7 @@ class CategoryController extends MyAppController
     public function index()
     {
         $headerCategories = ProductCategory::getArray($this->siteLangId, 0, false, true, false, CONF_USE_FAT_CACHE);
+        LibHelper::trackEvent('Category-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->addJs('js/imagesloaded.pkgd.min.js');
         $this->set('categoriesArr', $headerCategories);
         $this->_template->render();
@@ -140,8 +141,22 @@ class CategoryController extends MyAppController
         if ($pageSize) {
             $srch->setPageSize($pageSize);
         }
-
+        //echo $srch->getQuery();
         $products = FatApp::getDb()->fetchAll($srch->getResultSet());
+        //print_r($products);
+        $prodCatAttributes = [];
+        $prodCustomFldsData = [];
+        if (!empty($products)) {
+            $productCatArr = array($categoryId);
+            $productIdsArr = array_unique(array_column($products, 'product_id'));
+            $prodCatObj = new ProductCategory();
+            $prodCatAttributes = $prodCatObj->getAttrDetail($this->siteLangId, 0, 'attr_attrgrp_id', $productCatArr, true);
+            $prodCatAttributes = Product::formatArrByCatId($prodCatAttributes);
+            $prodCustomFldsData = Product::getCustomFields($productIdsArr, $this->siteLangId);
+        }
+        //print_r($prodCatAttributes);
+        //print_r($prodCustomFldsData);
+
 
         $selProdIdsArr = array_column($products, 'selprod_id');
         $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, $selProdIdsArr);
@@ -153,6 +168,8 @@ class CategoryController extends MyAppController
             'products' => $products,
             'tRightRibbons' => $tRightRibbons,
             /* 'moreSellersProductsArr' => $moreSellersArr,*/
+            'prodCatAttributes' => $prodCatAttributes,
+            'prodCustomFldsData' => $prodCustomFldsData,
             'page' => $this->pageData['page'],
             'pageSize' => $this->pageData['pageSize'],
             'pageCount' => $this->pageData['pageCount'],
@@ -169,6 +186,10 @@ class CategoryController extends MyAppController
             'viewType' => $viewType,
             'pageSizeArr' => FilterHelper::getPageSizeArr($this->siteLangId)
         );
+        if (1 == $page) {
+            $eventdata = array_merge($get, ['cat_id' => $categoryId]);
+            LibHelper::trackEvent('Category-view', $this->siteLangId, MOBILE_APP_API_CALL, null, $eventdata);
+        }
 
         if (FatUtility::isAjaxCall() && $viewType != 'popupProduct' && $viewType != 'popup') {
             $this->set('products', $products);
@@ -176,6 +197,8 @@ class CategoryController extends MyAppController
             $this->set('pageCount', $srch->pages());
             $this->set('recordCount', $srch->recordCount());
             $this->set('pageSize', $data['pageSize']); */
+            $this->set('prodCatAttributes', $prodCatAttributes);
+            $this->set('prodCustomFldsData', $prodCustomFldsData);
             $this->set('postedData', $get);
             $this->set('siteLangId', $this->siteLangId);
             $this->set('pageSizeArr', $data['pageSizeArr']);

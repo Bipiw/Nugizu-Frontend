@@ -19,8 +19,8 @@
 }
 
 .ct-label {
-    fill: rgba(0, 0, 0, .4);
-    color: rgba(0, 0, 0, .4);
+    fill: var(--txt-gray-light);
+    color: var(--txt-gray-light);
     font-size: .75rem;
     line-height: 1
 }
@@ -33,7 +33,6 @@
 .ct-chart-bar .ct-label,
 .ct-chart-line .ct-label {
     display: block;
-    
     display: flex
 }
 
@@ -46,22 +45,22 @@
     -webkit-box-align: flex-end;
     -ms-flex-align: flex-end;
     align-items: flex-end;
-    
-    
+
+
     justify-content: flex-start;
     text-align: left;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-label.ct-horizontal.ct-end {
-    
-    
+
+
     align-items: flex-start;
-    
-    
+
+
     justify-content: flex-start;
     text-align: left;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-label.ct-vertical.ct-start {
@@ -79,57 +78,57 @@
     -webkit-box-align: flex-end;
     -ms-flex-align: flex-end;
     align-items: flex-end;
-    
-    
+
+
     justify-content: flex-start;
     text-align: left;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-chart-bar .ct-label.ct-horizontal.ct-start {
     -webkit-box-align: flex-end;
     -ms-flex-align: flex-end;
     align-items: flex-end;
-    
+
     justify-content: center;
     text-align: center;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-chart-bar .ct-label.ct-horizontal.ct-end {
-    
-    
+
+
     align-items: flex-start;
-    
+
     justify-content: center;
     text-align: center;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-chart-bar.ct-horizontal-bars .ct-label.ct-horizontal.ct-start {
     -webkit-box-align: flex-end;
     -ms-flex-align: flex-end;
     align-items: flex-end;
-    
-    
+
+
     justify-content: flex-start;
     text-align: left;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-chart-bar.ct-horizontal-bars .ct-label.ct-horizontal.ct-end {
-    
-    
+
+
     align-items: flex-start;
-    
-    
+
+
     justify-content: flex-start;
     text-align: left;
-    text-anchor:flex-start
+    text-anchor: flex-start
 }
 
 .ct-chart-bar.ct-horizontal-bars .ct-label.ct-vertical.ct-start {
-    
+
     align-items: center;
     -webkit-box-pack: flex-end;
     -ms-flex-pack: flex-end;
@@ -139,17 +138,14 @@
 }
 
 .ct-chart-bar.ct-horizontal-bars .ct-label.ct-vertical.ct-end {
-    
     align-items: center;
-    
-    
     justify-content: flex-start;
     text-align: left;
     text-anchor: end
 }
 
 .ct-grid {
-    stroke: rgba(0, 0, 0, .2);
+    stroke: var(--txt-gray-light);
     stroke-width: 1px;
     stroke-dasharray: 2px
 }
@@ -377,11 +373,11 @@
     display: table
 }
 
-.ct-square > svg {
+.ct-square>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-second {
@@ -403,11 +399,11 @@
     display: table
 }
 
-.ct-minor-second > svg {
+.ct-minor-second>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-second {
@@ -429,11 +425,11 @@
     display: table
 }
 
-.ct-major-second > svg {
+.ct-major-second>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-third {
@@ -455,11 +451,11 @@
     display: table
 }
 
-.ct-minor-third > svg {
+.ct-minor-third>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-third {
@@ -481,11 +477,11 @@
     display: table
 }
 
-.ct-major-third > svg {
+.ct-major-third>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-perfect-fourth {
@@ -507,11 +503,11 @@
     display: table
 }
 
-.ct-perfect-fourth > svg {
+.ct-perfect-fourth>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-perfect-fifth {
@@ -533,11 +529,11 @@
     display: table
 }
 
-.ct-perfect-fifth > svg {
+.ct-perfect-fifth>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-sixth {
@@ -559,11 +555,11 @@
     display: table
 }
 
-.ct-minor-sixth > svg {
+.ct-minor-sixth>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-golden-section {
@@ -587,11 +583,11 @@
     clear: both
 }
 
-.ct-golden-section > svg {
+.ct-golden-section>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-sixth {
@@ -613,11 +609,11 @@
     display: table
 }
 
-.ct-major-sixth > svg {
+.ct-major-sixth>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-minor-seventh {
@@ -639,11 +635,11 @@
     display: table
 }
 
-.ct-minor-seventh > svg {
+.ct-minor-seventh>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-seventh {
@@ -665,11 +661,11 @@
     display: table
 }
 
-.ct-major-seventh > svg {
+.ct-major-seventh>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-octave {
@@ -691,11 +687,11 @@
     display: table
 }
 
-.ct-octave > svg {
+.ct-octave>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-tenth {
@@ -717,11 +713,11 @@
     display: table
 }
 
-.ct-major-tenth > svg {
+.ct-major-tenth>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-eleventh {
@@ -743,11 +739,11 @@
     display: table
 }
 
-.ct-major-eleventh > svg {
+.ct-major-eleventh>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-major-twelfth {
@@ -769,11 +765,11 @@
     display: table
 }
 
-.ct-major-twelfth > svg {
+.ct-major-twelfth>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }
 
 .ct-double-octave {
@@ -795,9 +791,9 @@
     display: table
 }
 
-.ct-double-octave > svg {
+.ct-double-octave>svg {
     display: block;
     position: absolute;
     top: 0;
-    left: 0
+    #{$start-direction}: 0
 }

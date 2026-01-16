@@ -1,0 +1,130 @@
+//block-cart
+.block-cart {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    //padding: 0 1rem;
+
+    @include media-breakpoint-up(lg) {
+        gap: 2rem;
+    }
+
+    &-img {
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        flex: 0 0 80px;
+        max-width: 80px;
+
+        @include media-breakpoint-up(lg) {
+            flex: 0 0 130px;
+            max-width: 130px;
+        }
+
+        .products-img {
+            margin-bottom: 0;
+        }
+    }
+
+    &-detail {
+        padding: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        @include media-breakpoint-up(lg) {
+            //padding-top: 1rem;
+
+        }
+
+        .title {
+            // font-size: 1rem;
+            // font-weight: $font-weight-bold;
+        }
+
+        &-top {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+            flex: 1;
+            grid-gap: 2rem;
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row;
+            }
+        }
+
+        &-bottom {
+            display: flex;
+            gap: 0.5rem;
+            flex-flow: row wrap;
+
+            .not-available-txt {
+                @include media-breakpoint-up(lg) {
+                    margin-#{$start-direction}: auto;
+                }
+            }
+        }
+
+        .products-price {
+            font-weight: $font-weight-bold;
+            font-size: 1rem;
+        }
+    }
+
+    .cart-action {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        margin: 0;
+        color: $txt-body;
+        grid-gap: 1rem;
+        flex-wrap: wrap;
+
+        @include media-breakpoint-down(sm) {}
+
+        &-item {
+            line-height: 1;
+            position: relative;
+
+            &::after {
+                background-color: $border-color;
+                width: 1px;
+                height: 16px;
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                #{$end-direction}: -8px;
+                display: block;
+                content: "";
+            }
+
+            &:last-child {
+                &::after {
+                    content: normal;
+                }
+            }
+        }
+
+        .btn-link {
+            padding: 0;
+            margin: 0;
+            font-size: 0.875rem;
+            text-decoration: underline;
+            color: $txt-body;
+        }
+    }
+
+    &-sm {
+        .block-cart-img {
+            flex: 0 0 100px;
+            max-width: 100px;
+        }
+
+        .block-cart-detail-top {
+            //margin: 0;
+        }
+
+        .block-cart-detail {}
+    }
+}

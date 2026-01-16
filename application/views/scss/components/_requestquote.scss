@@ -1,36 +1,33 @@
 $space: 1rem;
 
 .request-quote {
-	background-color: $bg-white;
+
+	@include bg-white;
 	font-size: 1rem;
 
-	//font-family: $font-Noto;
 	&-head {
-		padding: #{$padding};
-		border-bottom: $border;
+		//padding: #{$padding};
+		//border-bottom: $border;
 
-		@include media-breakpoint-down(md) {
-			padding: 1rem;
-		}
+		@include media-breakpoint-down(md) {}
 	}
 
 	&-body {
+
 		//padding: 1rem $space;
-		padding: #{$padding};
-
-
+		//padding: #{$padding};
 		@include media-breakpoint-down(md) {
-			padding: 1rem;
+			//padding: 1rem;
 		}
 	}
 
 	&-foot {
-		padding: 1rem $space;
+		//padding: 1rem $space;
 		box-shadow: 0px 8px 32px 0px rgba(17, 17, 26, 0.05),
 			0px 4px 16px 0px rgba(17, 17, 26, 0.1);
 
 		@include media-breakpoint-down(md) {
-			padding: 1rem;
+			//	padding: 1rem;
 		}
 	}
 
@@ -39,8 +36,6 @@ $space: 1rem;
 		margin-bottom: 1.5rem;
 	}
 }
-
-
 
 .quote {
 	&-to {
@@ -165,7 +160,7 @@ $space: 1rem;
 			.qty-wrap {
 				display: flex;
 				//align-items: center;
-				gap: 0.5rem;
+				gap: 6px;
 
 				input,
 				select {

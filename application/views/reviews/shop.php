@@ -10,7 +10,7 @@ $shopPolicyArr = array(
 );
 ?>
 
-<div id="body" class="body template-<?php echo $template_id; ?>">
+<div id="main" class="main template-<?php echo $template_id; ?>">
     <?php
     $this->includeTemplate('shops/_breadcrumb.php');
     $userParentId = (isset($userParentId)) ? $userParentId : 0;
@@ -20,10 +20,10 @@ $shopPolicyArr = array(
     $this->includeTemplate('_partial/shop-reviews.php', [
         'reviews' => $reviews,
         'ratingAspects' => $ratingAspects,
-        'siteLangId' => $siteLangId,   
-        'shopView' => true,  
+        'siteLangId' => $siteLangId,
+        'shopView' => true,
     ] + $variables, false);
-    ?>       
+    ?>
     <div class="gap"></div>
 </div>
 <?php echo $this->includeTemplate('_partial/shareThisScript.php'); ?>

@@ -7,12 +7,10 @@ class BlogPostCategory extends MyAppModel
     public const DB_TBL_LANG = 'tbl_blog_post_categories_lang';
     public const DB_TBL_LANG_PREFIX = 'bpcategorylang_';
     public const REWRITE_URL_PREFIX = 'blog/category/';
-    private $db;
 
     public function __construct($id = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);        
         $this->objMainTableRecord->setSensitiveFields([self::DB_TBL_PREFIX . 'id']);
     }
 

@@ -25,9 +25,14 @@ class Shipping
     private $pluginData = [];
     public $fetchCustomShippingRates = false;
 
-    public const FULFILMENT_ALL = -1;
+    public const FULFILMENT_SHIP_AND_PICKUP = -1;
     public const FULFILMENT_PICKUP = 1;
     public const FULFILMENT_SHIP = 2;
+    public const FULFILMENT_INSTANT_DELIVERY = 3;
+    public const FULFILMENT_SERVICE = 4;
+
+    public const DLV_HANDLING_TYPE_RADIUS = 1;
+    public const DLV_HANDLING_TYPE_ZIP = 2;
 
     /**
      * __construct
@@ -73,25 +78,55 @@ class Shipping
      */
     public static function getFulFillmentArr(int $langId, int $fulFillmentType = -1): array
     {
+        $arr = [];
         switch ($fulFillmentType) {
             case self::FULFILMENT_SHIP:
-                return [
+                $arr =  [
                     self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
                 ];
                 break;
+            case self::FULFILMENT_INSTANT_DELIVERY:
+                $arr =  [
+                    self::FULFILMENT_INSTANT_DELIVERY => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
+                ];
+                break;
             case self::FULFILMENT_PICKUP:
-                return [
+                $arr = [
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId)
                 ];
                 break;
+            case self::FULFILMENT_SERVICE:
+                $arr = [
+                    self::FULFILMENT_SERVICE => Labels::getLabel('LBL_SERVICE', $langId)
+                ];
+                break;
             default:
-                return [
-                    self::FULFILMENT_ALL => Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId),
+                $arr = [
+                    self::FULFILMENT_SHIP_AND_PICKUP => Labels::getLabel('LBL_SHIPPED_AND_PICKUP', $langId),
                     self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_ONLY', $langId),
                     self::FULFILMENT_SHIP => Labels::getLabel('LBL_SHIPPED_ONLY', $langId)
                 ];
                 break;
         }
+
+        return $arr;
+    }
+
+    /**
+     * getFulFillmentArr
+     *
+     * @param  int $langId
+     * @param  int $fulFillmentType
+     * @return array
+     */
+    public static function getOrderFulFillmentArr(int $langId): array
+    {
+
+        return [
+            self::FULFILMENT_PICKUP => Labels::getLabel('LBL_PICKUP_FROM_STORE', $langId),
+            self::FULFILMENT_SHIP => Labels::getLabel('LBL_STANDARD_SHIPPING', $langId),
+            self::FULFILMENT_INSTANT_DELIVERY => Labels::getLabel('LBL_INSTANT_DELIVERY', $langId)
+        ];
     }
 
     /**
@@ -185,100 +220,211 @@ class Shipping
      * getSellerProductShippingRates
      *
      * @param  array $selProdIdArr
-     * @param  int $countryId
-     * @param  int $stateId
+     * @param  array $shippingAddressDetail
+     * @param  array $productInfo
      * @return array
      */
 
-    public function getSellerProductShippingRates(array $selProdIdArr, int $countryId, int $stateId, array $productInfo = []): array
+    public function getSellerProductShippingRates(array $selProdIdArr, array $shippingAddressDetail, array $productInfo = [], $fetchInstantShip = false): array
     {
         if (empty($selProdIdArr)) {
             return [];
         }
-
-        $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
+        $countryId = isset($shippingAddressDetail['addr_country_id']) ? $shippingAddressDetail['addr_country_id'] : 0;
+        $stateId = isset($shippingAddressDetail['addr_state_id']) ? $shippingAddressDetail['addr_state_id'] : 0;
         $shippedByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && true == $fetchInstantShip) {
+            $fetchInstantShip = true;
+        }
 
         $srch = new ProductSearch();
         $srch->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinSpecialPrice' => true], false);
-        $srch->joinProductShippedBy();
-        $srch->joinShippingProfileProducts();
+        $srch->joinProductShippedBy($fetchInstantShip);
+        $srch->joinShippingProfileProducts($fetchInstantShip);
         $srch->joinShippingProfile($this->langId);
         $srch->joinShippingProfileZones();
         $srch->joinShippingZones();
         $srch->joinShippingRates($this->langId);
         $srch->joinShippingLocations($countryId, $stateId, 0);
         $srch->addCondition('selprod_id', 'IN', $selProdIdArr);
-        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id'));
+        $srch->addMultipleFields(array('selprod_id', 'selprod_user_id', 'shippro_shipprofile_id', 'shipprofile_user_id', 'shipprozone_id', 'shiprate_id', 'coalesce(shipr_l.shiprate_name, shipr.shiprate_identifier) as shiprate_name', 'shiprate_cost', 'shiprate_condition_type', 'shiprate_min_val', 'shiprate_max_val', 'psbs.psbs_user_id', 'product_id', 'shiploc_shipzone_id', 'shipprofile_default', 'shop_id', 'coalesce(spprof_l.shipprofile_name, spprof.shipprofile_identifier) as shipprofile_name', 'shop_postalcode', 'shiploc_country_id', 'shop_lat', 'shop_lng', 'shop_ship_by_me'));
         if (0 < $shippedByAdminOnly) {
             $srch->addFld('0 as shiippingBySeller');
         } else {
-            $srch->addFld('if(psbs_user_id > 0 or product_seller_id > 0, 1, 0) as shiippingBySeller');
+            if (true == $fetchInstantShip) {
+                $srch->addFld('if(shop_ship_by_me > 0, 1, 0) as shiippingBySeller');
+                $srch->addDirectCondition('(case when shop_ship_by_me > 0 THEN shipprofile_user_id > 0 else shipprofile_user_id = 0 or shipprofile_user_id is null END)');
+            } else {
+                $srch->addFld('if(psbs_user_id > 0 or product_seller_id > 0, 1, 0) as shiippingBySeller');
+            }
         }
+
         $srch->addCondition('shiprate_id', '!=', 'null');
         $srch->addGroupBy('selprod_id');
         $srch->addGroupBy('shiprate_id');
         $srch->addOrder('shiprate_cost');
         $srch->doNotCalculateRecords();
-        //$srch->addOrder('shiprate_condition_type', 'desc');       
-        $prodSrchRs = $srch->getResultSet();
-        /*ToDo : Updated logic and fetch from query and also handle for states*/
 
         $res = [];
-        while ($row = FatApp::getDb()->fetch($prodSrchRs)) {
-            if ($row['shiploc_country_id'] == 0) {
-                continue;
-            }
 
-            if (0 < $row['shiippingBySeller']) {
-                $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
-            } else {
-                $row['shopAddress'] = $this->getShopAddress(0);
-            }
-
-            if (!empty($productInfo)) {
-                $product = $productInfo[$row['selprod_id']];
-                $shippedBy = -1; /*Shipped by admin */
-                $shippingLevel = self::LEVEL_PRODUCT;
-
-                if ($row['shiippingBySeller']) {
-                    $shippedBy = $product['shop_id'];
-                }
-
-                if ($row['shipprofile_default']) {
-                    $shippingLevel = self::LEVEL_ORDER;
-                    if ($row['shiippingBySeller']) {
-                        $shippingLevel = self::LEVEL_SHOP;
+        if (true == $fetchInstantShip) {
+            $srchObj = clone $srch;
+            $srchObj->addCondition('shiprate_condition_type', '=', ShippingRate::CONDITION_TYPE_DISTANCE);
+            $prodSrchRsObj = $srchObj->getResultSet();
+            while ($rows = FatApp::getDb()->fetch($prodSrchRsObj)) {
+                $distance = $this->calculateDistance($rows['shop_lat'], $rows['shop_lng'], $shippingAddressDetail['addr_lat'], $shippingAddressDetail['addr_lng'], 'K');
+                $distance = (1 > $distance) ? $distance + 0.01 : $distance;
+                if ($rows['shiprate_min_val'] <= $distance && $rows['shiprate_max_val'] > $distance) {
+                    $arr = $this->assignInstantShippingRates($rows, $productInfo);
+                    if (empty($arr)) {
+                        continue;
                     }
-                }
-
-                $prodWeight = $product['product_weight'] * $product['quantity'];
-                $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
-                $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
-
-                $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
-
-                if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
-                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
-                        'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
-                        'selProdCombinedWeight' => $productWeightInOunce,
-                        'seleprodIds' => [$row['selprod_id']],
-                    ];
-                }
-
-                if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
-                    if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
-                        $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
-                        $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
-                        array_push($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'], $row['selprod_id']);
-                    }
+                    $res[] = $arr;
                 }
             }
+        }
 
-
-            $res[] = $row;
+        if (false == $fetchInstantShip) {
+            $srch->addCondition('shiprate_condition_type', '!=', ShippingRate::CONDITION_TYPE_DISTANCE);
+            //$srch->addOrder('shiprate_condition_type', 'desc');       
+            $prodSrchRs = $srch->getResultSet();
+            /*ToDo : Updated logic and fetch from query and also handle for states*/
+            while ($row = FatApp::getDb()->fetch($prodSrchRs)) {
+                $arr = $this->assignShippingRates($row, $productInfo);
+                if (empty($arr)) {
+                    continue;
+                }
+                $res[] = $arr;
+            }
         }
         return $res;
+    }
+
+    /* Method to check distance b/w 2 points(lat, long) */
+    public function calculateDistance($lat1, $lon1, $lat2, $lon2, $unit)
+    {
+        if ((($lat1 == $lat2) && ($lon1 == $lon2)) || empty($lat1) || empty($lat2)) {
+            return 0;
+        } else {
+            $theta = $lon1 - $lon2;
+            $dist = sin(deg2rad($lat1)) * sin(deg2rad($lat2)) +  cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * cos(deg2rad($theta));
+            $dist = acos($dist);
+            $dist = rad2deg($dist);
+            $miles = $dist * 60 * 1.1515;
+            $unit = strtoupper($unit);
+            if ($unit == "K") {
+                return ($miles * 1.609344);
+            } else if ($unit == "N") {
+                return ($miles * 0.8684);
+            } else {
+                return $miles;
+            }
+        }
+    }
+
+    private function assignShippingRates(array $row, array $productInfo)
+    {
+        if ($row['shiploc_country_id'] == 0) {
+            return [];
+        }
+
+        $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
+
+        if (0 < $row['shiippingBySeller']) {
+            $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
+        } else {
+            $row['shopAddress'] = $this->getShopAddress(0);
+        }
+
+        if (!empty($productInfo)) {
+            $product = $productInfo[$row['selprod_id']];
+            $shippedBy = -1; /*Shipped by admin */
+            $shippingLevel = self::LEVEL_PRODUCT;
+
+            if ($row['shiippingBySeller']) {
+                $shippedBy = $product['shop_id'];
+            }
+
+            if ($row['shipprofile_default']) {
+                $shippingLevel = self::LEVEL_ORDER;
+                if ($row['shiippingBySeller']) {
+                    $shippingLevel = self::LEVEL_SHOP;
+                }
+            }
+
+            $prodWeight = $product['product_weight'] * $product['quantity'];
+            $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
+            $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
+
+            $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
+
+            if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
+                    'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
+                    'selProdCombinedWeight' => $productWeightInOunce,
+                    'seleprodIds' => [$row['selprod_id']],
+                ];
+            }
+
+            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
+                    array_push($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'], $row['selprod_id']);
+                }
+            }
+        }
+
+        return $row;
+    }
+
+    private function assignInstantShippingRates(array $row, array $productInfo)
+    {
+        if ($row['shiploc_country_id'] == 0) {
+            return [];
+        }
+
+        $weightUnitsArr = applicationConstants::getWeightUnitsArr($this->langId, true);
+
+        $row['shopAddress'] = $this->getShopAddress($row['shop_id']);
+
+        if (!empty($productInfo)) {
+            $product = $productInfo[$row['selprod_id']];
+            $shippedBy = -1; /*Shipped by admin */
+            $shippingLevel = self::LEVEL_PRODUCT;
+
+            if ($row['shiippingBySeller']) {
+                $shippedBy = $product['shop_id'];
+            }
+
+            if ($row['shipprofile_default']) {
+                $shippingLevel = self::LEVEL_SHOP;
+            } /* else {
+                $shippingLevel = self::LEVEL_SHOP;
+            } */
+
+            $prodWeight = $product['product_weight'] * $product['quantity'];
+            $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
+            $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
+
+            $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $row['selprod_id'] : $row['shippro_shipprofile_id'];
+            if (self::LEVEL_PRODUCT == $shippingLevel || !isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId] = [
+                    'selProdCombinedPrice' => ($product['theprice'] * $product['quantity']),
+                    'selProdCombinedWeight' => $productWeightInOunce,
+                    'seleprodIds' => [$row['selprod_id']],
+                ];
+            }
+
+            if (self::LEVEL_PRODUCT != $shippingLevel && isset($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'])) {
+                if (!in_array($row['selprod_id'], $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'])) {
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'] += ($product['theprice'] * $product['quantity']);
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'] += $productWeightInOunce;
+                    array_push($this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['seleprodIds'], $row['selprod_id']);
+                }
+            }
+        }
+        return $row;
     }
 
     private function getShopAddress($shopId)
@@ -321,6 +467,18 @@ class Shipping
             if (0 < FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
                 $isProductShippedBySeller = 0;
             }
+
+            /* if ($product['product_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
+                if ($product['shop_instant_delivery'] > 0) {
+                    continue;
+                }
+
+                if (!$isProductShippedBySeller) {
+                    if ($product['selprod_instant_delivery'] > 0) {
+                        continue;
+                    }
+                }
+            } */
 
             $useManualShipping = FatApp::getConfig('CONF_MANUAL_SHIPPING_RATES_ADMIN', FatUtility::VAR_INT, 0);
             if (0 < $isProductShippedBySeller) {
@@ -389,7 +547,7 @@ class Shipping
                 }
             }
 
-            if (empty($carriers)) {
+            if (empty($carriers) || (isset($carriers['errors']) && !empty($carriers['errors']))) {
                 $title = $shippingApiKey . " - " . $shippingApiObj->getError();
                 SystemLog::system($title, $title);
                 continue;
@@ -405,8 +563,13 @@ class Shipping
                 SystemLog::system($msg, $title);
                 continue;
             }
-            $shopAddress = 0 < $isProductShippedBySeller ? $this->getShopAddress($product['shop_id']) : $this->getShopAddress(0);
+            $useSellerAddress = 0;
+            if (isset($shippingApiObj->settings['use_shop_address'])) {
+                $useSellerAddress = $shippingApiObj->settings['use_shop_address'];
+            }
+            $shopAddress = (0 < $isProductShippedBySeller || 0 < $useSellerAddress) ? $this->getShopAddress($product['shop_id']) : $this->getShopAddress(0);
             $shopAddress = FatUtility::convertToType($shopAddress, FatUtility::VAR_STRING);
+
 
             if (method_exists($shippingApiObj, 'setAddressReference')) {
                 $referenceId = str_pad($shopAddress['shop_id'], 6, "0", STR_PAD_LEFT);
@@ -435,7 +598,7 @@ class Shipping
             }
             /* Retrieve Selected Shipping Service Detail. */
 
-            
+
             $prodWeight = $product['product_weight'] * $product['quantity'];
             $productWeightClass = isset($weightUnitsArr[$product['product_weight_unit']]) ? $weightUnitsArr[$product['product_weight_unit']] : '';
             $productWeightInOunce = static::convertWeightInOunce($prodWeight, $productWeightClass);
@@ -565,7 +728,7 @@ class Shipping
      * @param  bool $isAccepted
      * @return bool
      */
-    private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr, array $shippingAddressDetail = [], bool $isAccepted = false): bool
+    private function fetchShippingRatesFromSystem(array $productInfo, array &$physicalSelProdIdArr, $instantShipProd = false, array $shippingAddressDetail = [], bool $isAccepted = false): bool
     {
         foreach ($this->selProdShipRates as $rateId => $rates) {
             if (!empty($this->systemRatesToFetchSelprodIds) && !in_array($rates['selprod_id'], $this->systemRatesToFetchSelprodIds)) {
@@ -582,7 +745,7 @@ class Shipping
 
             if ($rates['shipprofile_default']) {
                 $shippingLevel = self::LEVEL_ORDER;
-                if ($rates['shiippingBySeller']) {
+                if ($rates['shiippingBySeller'] || true == $instantShipProd) {
                     $shippingLevel = self::LEVEL_SHOP;
                 }
             }
@@ -605,13 +768,20 @@ class Shipping
                     'shipping_level' => $shippingLevel,
                     'shipping_type' => self::TYPE_MANUAL,
                     'is_seller_plugin' => 0,
+                    'shipprofile_user_id' => $rates['shipprofile_user_id'],
                     /* 'shipprofile_key' => $rates['shipprofile_id'], */
                     'carrier_code' => $rates['shipprofile_name'],
                 ];
             }
             unset($physicalSelProdIdArr[$rates['selprod_id']]);
 
+            /* if (self::LEVEL_SHOP == $shippingLevel) {
+                $combineRateId = $product['shop_id'] . '-' . $rates['shippro_shipprofile_id'];
+            } else {
+                $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $rates['selprod_id'] : $rates['shippro_shipprofile_id'];
+            } */
             $combineRateId = self::LEVEL_PRODUCT == $shippingLevel ? $rates['selprod_id'] : $rates['shippro_shipprofile_id'];
+
             $prodCombinedPrice = $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedPrice'];
             $prodCombinedWeight = $this->shippedByArr[$shippedBy][$shippingLevel][$combineRateId]['selProdCombinedWeight'];
 
@@ -629,27 +799,28 @@ class Shipping
 
                     break;
                 case self::LEVEL_ORDER:
-                case self::LEVEL_SHOP:
-
                     $this->shippedByArr[$shippedBy][$shippingLevel]['products'][$rates['selprod_id']] = $product;
                     $this->shippedByArr[$shippedBy][$shippingLevel]['shipping_options'][$rates['shiprate_id']] = $rates;
                     if (isset($this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']]) && $this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']] != null) {
                         $this->setCost($this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']], $shippingCost);
                     }
                     $this->shippedByArr[$shippedBy][$shippingLevel]['rates'][$rates['shiprate_id']] = $shippingCost;
-
-                    // if (!isset($counter[$shippedBy][$shippingLevel][$combineRateId]['counter'])) {
-                    //     $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel]['rates'], $prodCombinedWeight, $prodCombinedPrice);
-                    //     $counter[$shippedBy][$shippingLevel][$combineRateId]['counter'] = 1;
-                    // }
-
                     $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel]['rates'], $prodCombinedWeight, $prodCombinedPrice);
+                    break;
+
+                case self::LEVEL_SHOP:
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['products'][$rates['selprod_id']] = $product;
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['shipping_options'][$rates['shiprate_id']] = $rates;
+                    if (isset($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']]) && $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']] != null) {
+                        $this->setCost($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']], $shippingCost);
+                    }
+                    $this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'][$rates['shiprate_id']] = $shippingCost;
+                    $this->filterShippingRates($this->shippedByArr[$shippedBy][$shippingLevel][$product['shop_id']]['rates'], $prodCombinedWeight, $prodCombinedPrice);
 
                     break;
             }
             $this->shippedByArr[$shippedBy][$shippingLevel]['pickup_options'] = [];
         }
-
         // $this->setCombinedCharges();
         return true;
     }
@@ -665,10 +836,6 @@ class Shipping
      */
     public function calculateCharges(array $physicalSelProdIdArr, array $shippingAddressDetail, array $productInfo, bool $isAccepted = false): array
     {
-        $shipToCountryId = isset($shippingAddressDetail['addr_country_id']) ? $shippingAddressDetail['addr_country_id'] : 0;
-
-        $shipToStateId = isset($shippingAddressDetail['addr_state_id']) ? $shippingAddressDetail['addr_state_id'] : 0;
-
         $shippingCost = [];
         if (isset($shippingAddressDetail['user_id']) && isset($_SESSION['offer_checkout'])) {
             foreach ($productInfo as $selProdId => $product) {
@@ -685,9 +852,9 @@ class Shipping
         if (empty($this->shippedByArr)) {
             $this->fetchShippingRatesFromApi($shippingAddressDetail, $productInfo, $physicalSelProdIdArr, $isAccepted);
             if (count($physicalSelProdIdArr)) {
-                $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shipToCountryId, $shipToStateId, $productInfo);
+                $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo);
                 if (!empty($this->selProdShipRates)) {
-                    $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr, $shippingAddressDetail, $isAccepted);
+                    $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr, false, $shippingAddressDetail, $isAccepted);
                 }
             }
             /*Include Physical products whose shipping rates not defined */
@@ -696,6 +863,30 @@ class Shipping
                 $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['shipping_options'][$selProdId] = [];
                 $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['rates'][$selProdId] = [];
             }
+        }
+
+        return $this->formatOutput(applicationConstants::SUCCESS, $this->shippedByArr);
+    }
+    /**
+     * calculateInstantCharges
+     *
+     * @param  array $physicalSelProdIdArr
+     * @param  array $shippingAddressDetail
+     * @param  array $productInfo
+     * @return array
+     */
+    public function calculateInstantCharges(array $physicalSelProdIdArr, array $shippingAddressDetail, array $productInfo): array
+    {
+        $this->selProdShipRates = $this->getSellerProductShippingRates($physicalSelProdIdArr, $shippingAddressDetail, $productInfo, true);
+        if (!empty($this->selProdShipRates)) {
+            $this->fetchShippingRatesFromSystem($productInfo, $physicalSelProdIdArr, true);
+        }
+
+        /*Include Physical products whose shipping rates not defined */
+        foreach ($physicalSelProdIdArr as $selProdId) {
+            $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['products'][$selProdId] = $productInfo[$selProdId];
+            $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['shipping_options'][$selProdId] = [];
+            $this->shippedByArr[$productInfo[$selProdId]['shop_id']][self::LEVEL_PRODUCT]['rates'][$selProdId] = [];
         }
 
         return $this->formatOutput(applicationConstants::SUCCESS, $this->shippedByArr);
@@ -974,5 +1165,159 @@ class Shipping
     public static function canUseShippingApi(int $userId): bool
     {
         return (1 > (int) User::getUserMeta($userId, 'easyEcomSyncingStatus'));
+    }
+
+    public static function deliveryHandlingTypeArr(int $langId): array
+    {
+        return [
+            self::DLV_HANDLING_TYPE_RADIUS => Labels::getLabel('LBL_BY_RADIUS', $langId),
+            self::DLV_HANDLING_TYPE_ZIP => Labels::getLabel('LBL_BY_ZIP', $langId)
+        ];
+    }
+
+
+    /**
+     * getSelProdFulFillmentType
+     *
+     * @param  int $langId
+     * @param  int $productId
+     * @param  int $shipBySeller
+     * @param  int $fulfillmentType
+     * @param  int $selProdId  //Used for frontend checkout level restrictions
+     * @return int
+     */
+    public static function getSelProdFulFillmentType(int $langId, int $productId = 0, int $shipBySeller = 0, $sellerId = 0, $fulfillmentType = -1, $selProdId = 0): int
+    {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            $defaultFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, Shipping::FULFILMENT_SHIP_AND_PICKUP);
+
+            if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $defaultFulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
+            }
+
+            if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                return $fulfillmentType;
+            }
+
+            if ($selProdId) {
+                $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
+                $fulfillmentType = $productInfo['product_fulfillment_type'];
+                if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $fulfillmentType;
+                }
+            }
+
+            return $fulfillmentType;
+        }
+
+        /* if (1 > $shipBySeller) {
+            // Admin catalog
+            // seller catalog
+        } */
+
+        $productInfo = Product::getAttributesById($productId, ['product_seller_id', 'product_fulfillment_type']);
+
+        $prodSellerId = $productInfo['product_seller_id'] ?? 0;
+        if (0 < $prodSellerId || $shipBySeller) {
+
+            $sellerId = (0 < $prodSellerId) ? $prodSellerId : $sellerId;
+            if (1 > $sellerId && $shipBySeller && $selProdId) {
+                $sellerId = SellerProduct::getAttributesById($selProdId, 'selprod_user_id');
+            }
+
+            if ($sellerId && $shipBySeller) {
+                $shopFulfillmentType = Shop::getAttributesByUserId($sellerId, 'shop_fulfillment_type');
+            } else {
+                $shopFulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+            }
+
+            if ($selProdId) {
+                if ($shopFulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $shopFulfillmentType;
+                }
+
+                $fulfillmentType = $productInfo['product_fulfillment_type'];
+                if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $fulfillmentType;
+                }
+
+                $fulfillmentType =  SellerProduct::getAttributesById($selProdId, 'selprod_fulfillment_type');
+            } else {
+                $fulfillmentType = $productInfo['product_fulfillment_type'];
+            }
+
+            $allowedFulfillmentTypes = Shipping::getFulFillmentArr($langId, $shopFulfillmentType);
+
+            if (!array_key_exists($fulfillmentType, $allowedFulfillmentTypes)) {
+                $fulfillmentType = $shopFulfillmentType;
+            }
+        } else {
+            $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
+
+            if ($selProdId) {
+                if ($fulfillmentType != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $fulfillmentType;
+                }
+
+                if ($productInfo['product_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
+                    return $productInfo['product_fulfillment_type'];
+                }
+
+                $selProdFulfillmentType =  SellerProduct::getAttributesById($selProdId, 'selprod_fulfillment_type');
+                $allowedFulfillmentTypes = Shipping::getFulFillmentArr($langId, $selProdFulfillmentType);
+
+                if (array_key_exists($selProdFulfillmentType, $allowedFulfillmentTypes)) {
+                    return $selProdFulfillmentType;
+                }
+            }
+        }
+
+        if (!FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0) && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $fulfillmentType = -1;
+        }
+        return $fulfillmentType;
+    }
+
+    public static function setShipmentType(array $product, array &$fulfillmentProdArr, int $fulFillmentType = -1)
+    {
+        $fulFillmentType = $product['fulfillment_type'] ?? $fulFillmentType;
+        $deliveryType = SellerProduct::getDeliveryType($product);
+        switch ($fulFillmentType) {
+            case Shipping::FULFILMENT_SHIP:
+                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                } else {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                }
+                break;
+            case Shipping::FULFILMENT_PICKUP:
+                $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                break;
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                break;
+            default: /* Ship + pickup */
+                if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY == $deliveryType) {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                } else if (SellerProduct::DELIVERY_TYPE_STANDARD_ONLY == $deliveryType) {
+                    if ($product['selprod_fulfillment_type'] == Shipping::FULFILMENT_SHIP) {
+                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                    } else if ($product['selprod_fulfillment_type'] == Shipping::FULFILMENT_PICKUP) {
+                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                    } else {
+                        $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                        $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                    }
+                } else {
+                    $fulfillmentProdArr[Shipping::FULFILMENT_SHIP][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_PICKUP][] = $product['selprod_id'];
+                    $fulfillmentProdArr[Shipping::FULFILMENT_INSTANT_DELIVERY][] = $product['selprod_id'];
+                }
+                break;
+        }
     }
 }

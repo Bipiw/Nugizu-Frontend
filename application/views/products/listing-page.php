@@ -2,10 +2,9 @@
 $viewType = $viewType ?? '';
 if (empty($products)) {
     $pSrchFrm = Common::getSiteSearchForm();
-    // $pSrchFrm->fill(array('btnSiteSrchSubmit' => Labels::getLabel('LBL_Submit', $siteLangId)));
+    // $pSrchFrm->fill(array('btnSiteSrchSubmit' => Labels::getLabel('LBL_Submit', $siteLangId)));        
     $pSrchFrm->setFormTagAttribute('onsubmit', 'submitSiteSearch(this); return(false);');
-
-    $this->includeTemplate('_partial/no-product-found.php', array('pSrchFrm' => $pSrchFrm, 'siteLangId' => $siteLangId, 'postedData' => $postedData), true);
+    $this->includeTemplate('_partial/no-product-found.php', array('pSrchFrm' => $pSrchFrm, 'siteLangId' => $siteLangId, 'postedData' => $postedData, 'keyword' => $keyword ?? ''), true);
     return;
 }
 
@@ -99,7 +98,7 @@ if (array_key_exists('brand_id', $postedData) && $postedData['brand_id'] > 0) {
 <?php
 
 $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearch' => $frmProductSearch, 'siteLangId' => $siteLangId, 'recordCount' => $recordCount, 'pageTitle' => (isset($pageTitle)) ? $pageTitle : 'Products'), false); ?>
-<div class="section productsAndFiltersJs">
+<section class="section productsAndFiltersJs">
     <div class="container">
         <div class="collection-search">
             <?php if ($viewType != 'popup') { ?>
@@ -195,9 +194,10 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                 'pageSize' => $pageSize,
                 'pageSizeArr' => $pageSizeArr,
                 'viewType' => $viewType ?? '',
+                'keyword' => $keyword ?? '',
             );
             if ($vtype != "map") { ?>
-                <div class="collection-listing filter-left">
+                <div class="collection-search-body collection-listing filter-left">
                     <aside class="collection-sidebar" data-sidebar="collection-sidebar">
                         <div class="productFiltersJs">
                             <ul class="grouping grouping-level">
@@ -218,11 +218,13 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
                         <div class="">
                             <?php $this->includeTemplate('products/products-list.php', $productsData, false); ?>
                         </div>
-                        <button class="btn btn-float link__filter btn--filters-control" data-bs-toggle="offcanvas"
-                            data-bs-target="#filters-right">
+                        <button class="btn btn-float btn--filters-control" data-bs-toggle="offcanvas"
+                            data-bs-target="#filters-right" aria-label="View on Map">
                             <svg class="svg" width="18" height="18">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#filter"></use>
-                            </svg>
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#filter">
+                                </use>
+                            </svg> <?php echo Labels::getLabel('LBL_FILTERS', $siteLangId); ?>
                             <span class="dot-count" id="mapFilterJs"></span>
                         </button>
                     </main>
@@ -234,7 +236,7 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
     if ($vtype == "map") {
         include(CONF_THEME_PATH . 'products/products-list-map-view.php');
     } ?>
-</div>
+</section>
 <section>
     <div class="container">
         <div class="row">
@@ -252,8 +254,10 @@ $this->includeTemplate('_partial/productsSearchForm.php', array('frmProductSearc
     $(function() {
         $currentPageUrl = "<?php echo html_entity_decode($canonicalUrl, ENT_QUOTES, 'utf-8'); ?>";
         $productSearchPageType = '<?php echo $productSearchPageType; ?>';
+        $prodTypeArr = '<?php echo isset($prodTypeArr) ? implode(',', $prodTypeArr) : ''; ?>';
         $recordId = <?php echo $recordId; ?>;
-        /* bannerAdds('<?php echo $bannerListigUrl; ?>'); */
+        /* bannerAdds('<?php //echo $bannerListigUrl; 
+                        ?>'); */
         loadProductListingfilters(document.frmProductSearch);
     });
 </script>

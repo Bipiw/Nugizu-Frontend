@@ -9,7 +9,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                     <th><?php echo Labels::getLabel('LBL_ITEMS_SUMMARY', $siteLangId); ?></th>
                     <th><?php echo Labels::getLabel('LBL_FULLFILED_BY', $siteLangId); ?></th>
                     <th><?php echo Labels::getLabel('LBL_STATUS', $siteLangId); ?></th>
-                    <th><?php echo Labels::getLabel('LBL_QTY.', $siteLangId); ?></th>
+                    <th><?php echo Labels::getLabel('LBL_QTY/SLOTS', $siteLangId); ?></th>
                     <th><?php echo Labels::getLabel('LBL_TOTAL', $siteLangId); ?></th>
                     <th class="align-right"><?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $siteLangId); ?></th>
                 </tr>
@@ -57,20 +57,30 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                     }
 
                     if ($store != $op['op_shop_name']) {
+                        $isShipped = ($op["op_status_id"] == FatApp::getConfig('CONF_DEFAULT_SHIPPING_ORDER_STATUS') && $op["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY);
                         if (!empty($store)) { ?>
             </tbody>
             <tbody>
             <?php } ?>
-
             <tr>
-                <td colspan="6">
+                <td class="text-start sold_by-td" colspan="<?php echo $isShipped ? 5 : 6; ?>">
                     <div class="sold_by">
-                        <svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icon-store">
-                            </use>
-                        </svg> <?php echo $op['op_shop_name']; ?>
+                        <img src="<?php echo UrlHelper::generateFileUrl('image', 'shopLogo', array($op['op_shop_id'], $siteLangId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONTEND); ?>"
+                            alt="<?php echo $op['op_shop_name']; ?>"
+                            <?php echo HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_THUMB); ?>>
+                        <?php echo $op['op_shop_name']; ?>
                     </div>
                 </td>
+                <?php if ($isShipped) { ?>
+                    <td class="text-end">
+                        <a class="link-dotted"
+                            href="<?php echo UrlHelper::generateUrl('Orders', 'track', [$op['os_id']]); ?>"
+                            title="<?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>"
+                            data-bs-toggle="tooltip">
+                            <?php echo Labels::getLabel('LBL_TRACK_ORDER', $siteLangId); ?>
+                        </a>
+                    </td>
+                <?php } ?>
             </tr>
         <?php } ?>
         <tr>
@@ -81,7 +91,7 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                 <?php
                     $label = (0 == $op['opshipping_by_seller_user_id'] ? Labels::getLabel('LBL_ME', $siteLangId) : Labels::getLabel('LBL_SELLER', $siteLangId));
                     $class = (0 == $op['opshipping_by_seller_user_id'] ? 'badge-warning' : 'badge-success');
-                    if (in_array($op['op_product_type'],[Product::PRODUCT_TYPE_DIGITAL,Product::PRODUCT_TYPE_SERVICE])) {
+                    if ($op['op_product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
                         $label = Labels::getLabel('LBL_N/A', $siteLangId);
                         $class = 'badge-danger';
                     }
@@ -113,7 +123,9 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
             </td>
 
             <td>
-                <span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover" data-bs-placement="left" data-bs-trigger="hover focus" data-popover-html="#price-<?php echo $op['op_id']; ?>">
+                <span class="d-inline-block link-dotted" tabindex="0" data-bs-toggle="popover"
+                    data-bs-placement="left" data-bs-trigger="hover focus"
+                    data-popover-html="#price-<?php echo $op['op_id']; ?>">
                     <?php echo CommonHelper::displayMoneyFormat(CommonHelper::orderProductAmount($op, 'NETAMOUNT'), true, true, true, false, true); ?>
                 </span>
                 <div class="hidden" id="price-<?php echo $op['op_id']; ?>">
@@ -141,7 +153,8 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                             <?php } ?>
                             <?php if (!empty($rewardPoint)) { ?>
                                 <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
+                                    <span
+                                        class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
                                     <span class="value"><?php echo $rewardPoint; ?></span>
                                 </li>
                             <?php }
@@ -166,7 +179,8 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                             <?php } ?>
                             <?php if (!empty($rewardPoint)) { ?>
                                 <li class="list-stats-item">
-                                    <span class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
+                                    <span
+                                        class="lable"><?php echo Labels::getLabel('LBL_REWARD_POINTS_DISCOUNT:'); ?></span>
                                     <span class="value"><?php echo $rewardPoint; ?></span>
                                 </li>
                         <?php }
@@ -274,14 +288,11 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                     ) {
                         //$allowedForPlugin = in_array($shippingApiObj->keyName, ['EasyPost', 'Aramex']);
 
-                        if (
-                            0 < $op['opshipping_rate_id'] &&
-                            (empty($op['opshipping_plugin_id']) ||
-                                ($shippingApiObj->getKey('plugin_id') != $op['opshipping_plugin_id'] &&
-                                    empty($op['opr_response'])
-                                )
+                        if ((empty($op['opshipping_plugin_id']) ||
+                            ($shippingApiObj->getKey('plugin_id') != $op['opshipping_plugin_id'] &&
+                                empty($op['opr_response'])
                             )
-                        ) {
+                        )) {
                             $data['dropdownButtons']['otherButtons'][] = [
                                 'attr' => [
                                     'href' => 'javascript:void(0)',
@@ -393,15 +404,14 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                 'onclick' => 'viewAttachments(' . $op['op_id'] . ')',
                             ],
                             'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#link">
-                                                </use>
-                                            </svg>
-                                        </i>' . Labels::getLabel('LBL_VIEW_ATTACHMENTS', $siteLangId),
+                                                        <svg class="svg" width="18" height="18">
+                                                            <use
+                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#link">
+                                                            </use>
+                                                        </svg>
+                                                    </i>' . Labels::getLabel('LBL_VIEW_ATTACHMENTS', $siteLangId),
                         ];
                     }
-
 
                     $orderObj = new Orders($order['order_id']);
                     $notAllowedStatues = $orderObj->getNotAllowedOrderCancellationStatuses();
@@ -412,12 +422,12 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
                                 'onclick' => 'getCancelOrderProductForm(' . $op['op_id'] . ')',
                             ],
                             'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#close">
-                                                </use>
-                                            </svg>
-                                        </i>' . Labels::getLabel('LBL_CANCEL_ORDER', $siteLangId),
+                                                        <svg class="svg" width="18" height="18">
+                                                            <use
+                                                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#close">
+                                                            </use>
+                                                        </svg>
+                                                    </i>' . Labels::getLabel('LBL_CANCEL_ORDER', $siteLangId),
                         ];
                     }
 
@@ -433,14 +443,14 @@ $returnRequestApproved = FatApp::getConfig("CONF_RETURN_REQUEST_APPROVED_ORDER_S
 </div>
 
 <script>
-    $(function () {
-    $('[data-bs-toggle="popover"]').each(function () {
-        new bootstrap.Popover(this, {
-            html: true,
-            content: $($(this).data('popover-html')).html(),
-            placement: $(this).data('bs-placement') || 'right',
-            trigger: $(this).data('bs-trigger') || 'hover',
+    $(function() {
+        $('[data-bs-toggle="popover"]').each(function() {
+            new bootstrap.Popover(this, {
+                html: true,
+                content: $($(this).data('popover-html')).html(),
+                placement: $(this).data('bs-placement') || 'right',
+                trigger: $(this).data('bs-trigger') || 'hover',
+            });
         });
     });
-});
 </script>

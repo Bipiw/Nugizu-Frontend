@@ -947,6 +947,9 @@ ALTER TABLE `tbl_promotions` ADD INDEX(`promotion_user_id`);
 ALTER TABLE `tbl_promotions` ADD INDEX(`promotion_active`, `promotion_deleted`);
 ALTER TABLE `tbl_order_products` ADD INDEX(`op_order_id`);
 ALTER TABLE `tbl_order_products` ADD INDEX(`op_selprod_user_id`);
+-- -----------------------Woocommerce data migration---------------------------- --
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'Woocommerce', '16', 'Woocommerce', '0', '1')
+ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_code = VALUES(plugin_code), plugin_active = VALUES(plugin_active);
 ALTER TABLE `tbl_promotions_charges` ADD INDEX(`pcharge_promotion_id`);
 ALTER TABLE `tbl_promotions_charges` ADD INDEX(`pcharge_end_piclick_id`);
 ALTER TABLE `tbl_promotion_item_charges` ADD INDEX(`picharge_pclick_id`);
@@ -1015,3 +1018,5 @@ ALTER TABLE `tbl_orders_status` ADD INDEX(`orderstatus_type`);
 ALTER TABLE `tbl_order_product_charges` ADD INDEX(`opcharge_order_type`, `opcharge_type`);
 ALTER TABLE `tbl_products` ADD INDEX(`product_active`, `product_deleted`);
 ALTER TABLE `tbl_seller_products` ADD INDEX(`selprod_active`, `selprod_deleted`);
+-- ----------------delivery module queries in delivery.sql------------
+

@@ -46868,7 +46868,7 @@ INSERT INTO `tbl_states` (`state_id`, `state_code`, `state_country_id`, `state_i
 (1490, 'TG', 99, 'Telangana', 1, '2020-08-05 14:51:57'),
 (1491, 'TR', 99, 'Tripura', 1, '2020-08-05 14:51:57'),
 (1492, 'UP', 99, 'Uttar Pradesh', 1, '2020-08-05 14:51:57'),
-(1493, 'UT', 99, 'Uttarakhand', 1, '2020-08-05 14:51:57'),
+(1493, 'UK', 99, 'Uttarakhand', 1, '2020-08-05 14:51:57'),
 (1494, 'WB', 99, 'West Bengal', 1, '2020-08-05 14:51:57'),
 (1495, 'AC', 100, 'Aceh', 1, '2020-08-05 14:51:57'),
 (1496, 'BA', 100, 'Bali', 1, '2020-08-05 14:51:57'),
@@ -67355,7 +67355,14 @@ label_key = VALUES(label_key),
 label_lang_id = VALUES(label_lang_id), 
 label_caption = VALUES(label_caption), 
 label_type = VALUES(label_type);
-
+UPDATE tbl_shops AS s
+INNER JOIN (
+    select shop_id from tbl_shops s 
+    INNER join tbl_countries c on c.country_id = s.shop_country_id
+    INNER JOIN tbl_states st on st.state_id = s.shop_state_id
+    where shop_supplier_display_status = 1 and (country_active = 0 or state_active = 0)
+) t ON t.shop_id = s.shop_id
+SET s.shop_supplier_display_status = 0;
 ALTER TABLE `tbl_addresses` ADD INDEX(`addr_type`, `addr_record_id`);
 ALTER TABLE `tbl_addresses` ADD INDEX(`addr_deleted`);
 ALTER TABLE `tbl_blog_post` ADD INDEX(`post_deleted`);
@@ -67378,4 +67385,3 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-

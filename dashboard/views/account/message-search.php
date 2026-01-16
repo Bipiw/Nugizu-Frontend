@@ -2,7 +2,7 @@
 $activeIndex = $activeIndex ?? '';
 
 if (1 == $page) {
-    $ul = new HtmlElement('ul', ['class' => 'message__list appendRowsJs listingRecordJs']);
+    $ul = new HtmlElement('ul', ['class' => 'message__list appendRowsJs listingRecordJs', 'id' => 'messageRecordJs']);
 }
 
 if (!empty($arrListing)) {
@@ -49,6 +49,10 @@ if (!empty($arrListing)) {
         $msg = $row['message_text'];
         $msg = 25 < strlen((string)$msg) ? substr($msg, 0, 25) . ' ...' : $msg;
         $data->appendElement('p', [], $msg);
+
+        if (Thread::THREAD_TYPE_PRODUCT == $row['thread_type']) {
+            $msgFrom->appendElement('div', ["class" => "badge badge-success h-100"], Labels::getLabel('LBL_ENQUIRY', $langId));
+        }
         /* --------- */
 
         /* Message to */
@@ -79,3 +83,8 @@ if (!empty($arrListing)) {
 if (1 == $page) {
     echo $ul->getHtml();
 }
+if ($page == $pageCount) { ?>
+    <script>
+        $('#messageRecordJs').removeAttr('id');
+    </script>
+<?php } ?>

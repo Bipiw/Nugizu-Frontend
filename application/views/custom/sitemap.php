@@ -1,4 +1,4 @@
-<div id="body" class="body">
+<main id="main" class="main">
     <?php $this->includeTemplate('_partial/page-head-section.php', ['headLabel' => Labels::getLabel('LBL_SITEMAP'), 'includeBreadcrumb' => true]); ?>
     <section class="section" data-section="section">
         <div class="container">
@@ -78,4 +78,4 @@
             </div>
         </div>
     </section>
-</div>
+</main>

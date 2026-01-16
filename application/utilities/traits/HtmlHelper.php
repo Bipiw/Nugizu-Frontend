@@ -50,11 +50,13 @@ class HtmlHelper
         /* Group Label and Input field. */
     }
 
-    public static function configureSwitchForCheckbox($fld, $msg = '')
+    public static function configureSwitchForCheckbox($fld, $msg = '', $fldId = '')
     {
+        $fldId = !empty($fldId) ? $fldId : $fld->getName() . '_' . rand(1, 99);
         $fld->developerTags['fldWidthValues'] = ['setting-block', null, null, null];
-        $fld->developerTags['cbLabelAttributes'] = ['class' => 'switch switch-sm switch-icon'];
+        $fld->developerTags['cbLabelAttributes'] = ['class' => 'switch switch-sm switch-icon', 'for' => $fldId];
         $fld->developerTags['cbHtmlAfterCheckbox'] = '<span class="input-helper"></span>';
+        $fld->setFieldTagAttribute('id', $fldId);
         if (!empty($msg)) {
             $fld->htmlAfterField = '<span class="form-text text-muted">' . $msg . '</span>';
         }
@@ -79,6 +81,7 @@ class HtmlHelper
             $fld->htmlAfterField = '<span class="form-text text-muted">' . $msg . '</span>';
         }
     }
+
     /**
      * getFieldHtml
      *
@@ -99,7 +102,7 @@ class HtmlHelper
      * @param  bool $doNotAddFieldWrapper
      * @return string
      */
-    public static function getFieldHtml(Form $frm, string $fldName, int $col = 6, array $setFieldTagAttrs = [],  string $fieldInfoText = '', string $labelInfoText = '', array $labelExtraArr = [], bool $doNotAddFieldWrapper = false): string
+    public static function getFieldHtml(Form $frm, string $fldName, int $col = 6, array $setFieldTagAttrs = [], string $fieldInfoText = '', string $labelInfoText = '', array $labelExtraArr = [], bool $doNotAddFieldWrapper = false): string
     {
 
         $fld = $frm->getField($fldName);
@@ -133,7 +136,7 @@ class HtmlHelper
                 ], $caption);
             } else {
 
-                $mainDiv = $div = $label =  new HtmlElement('label', [
+                $mainDiv = $div = $label = new HtmlElement('label', [
                     'class' => 'label',
                 ], $caption);
             }
@@ -142,12 +145,12 @@ class HtmlHelper
                 'class' => 'col-md-' . $col,
             ]);
 
-            $div1 =  $div = $mainDiv->appendElement('div', [
+            $div1 = $div = $mainDiv->appendElement('div', [
                 'class' => 'form-group',
             ]);
 
             if (!empty($labelExtraArr)) {
-                $div =  $div->appendElement('div', [
+                $div = $div->appendElement('div', [
                     'class' => 'd-flex justify-content-between',
                 ]);
             }
@@ -223,6 +226,89 @@ class HtmlHelper
         }
     }
 
+    private static function normalizeDatetimeValue($value)
+    {
+        try {
+
+            if (
+                ($timestamp = DateTime::createFromFormat(
+                    'Y-m-d|',
+                    $value
+                )
+                ) !== false
+            ) {
+                // try Y-m-d format (support invalid dates like 2012-13-01)
+                return  $timestamp;
+            }
+            if (
+                ($timestamp = DateTime::createFromFormat(
+                    'Y-m-d H:i:s',
+                    $value
+                )
+                ) !== false
+            ) {
+                // try Y-m-d H:i:s format (support invalid dates like 2012-13-01 12:63:12)
+                return  $timestamp;
+            }
+
+            return new DateTime($value);
+        } catch (\Exception $e) {
+            throw new InvalidArgumentException("'$value' is not a valid date time value: " . $e->getMessage()
+                . "\n" . print_r(DateTime::getLastErrors(), true), $e->getCode(), $e);
+        }
+    }
+
+    /**
+     * Formats the value as the time interval between a date and now in human readable form. 
+     * @return string the formatted result.
+     * @throws InvalidArgumentException if the input value can not be evaluated as a date value.
+     */
+
+    public static function getRelativeTime($datetime, $langId)
+    {
+        $timestamp = self::normalizeDatetimeValue($datetime);
+        $dateNow = new DateTime('now');
+        $interval = $timestamp->diff($dateNow);
+
+        if ($interval->y >= 1 || $interval->m >= 1 || $interval->d >= 1) {
+            return FatDate::format($datetime);
+        }
+
+        if ($interval->invert) {
+            if ($interval->h >= 1) {
+                $str =  $interval->h == 1 ? Labels::getLabel('LBL_IN_AN_HOUR', $langId) :  Labels::getLabel('LBL_IN_{INTERVAL}_HOURS', $langId);
+                return str_replace("{interval}", $interval->h, $str);
+            }
+            if ($interval->i >= 1) {
+                $str =  $interval->i == 1 ? Labels::getLabel('LBL_IN_A_MINUTE', $langId) :  Labels::getLabel('LBL_IN_{INTERVAL}_MINUTES', $langId);
+                return str_replace("{interval}", $interval->i, $str);
+            }
+
+            if ($interval->s == 0) {
+                return Labels::getLabel('LBL_JUST_NOW', $langId);
+            }
+
+            $str =  $interval->i == 1 ? Labels::getLabel('LBL_IN_A_SECOND', $langId) :  Labels::getLabel('LBL_IN_{INTERVAL}_SECONDS', $langId);
+            return str_replace("{interval}", $interval->i, $str);
+        } else {
+
+            if ($interval->h >= 1) {
+                $str =  $interval->h == 1 ? Labels::getLabel('LBL_AN_HOUR_AGO', $langId) :  Labels::getLabel('LBL_{INTERVAL}_HOURS_AGO', $langId);
+                return str_replace("{interval}", $interval->h, $str);
+            }
+            if ($interval->i >= 1) {
+                $str =  $interval->i == 1 ? Labels::getLabel('LBL_A_MINUTE_AGO', $langId) :  Labels::getLabel('LBL_{INTERVAL}_MINUTES_AGO', $langId);
+                return str_replace("{interval}", $interval->i, $str);
+            }
+            if ($interval->s == 0) {
+                return Labels::getLabel('LBL_JUST_NOW', $langId);
+            }
+
+            $str =  $interval->i == 1 ? Labels::getLabel('LBL_IN_A_SECOND', $langId) :  Labels::getLabel('LBL_IN_{INTERVAL}_SECONDS_AGO', $langId);
+            return str_replace("{interval}", $interval->i, $str);
+        }
+    }
+
     public static function configureCheckboxLabel(&$frm, $fldName)
     {
         $fld = $frm->getField($fldName);
@@ -243,7 +329,7 @@ class HtmlHelper
 
     public static function getfileInputHtml(array $fileInputAttributes, int $langId, string $removeFn, string $editFn = '', $imageArr = [], $headerClass = '')
     {
-        $str =  '<div class="dropzone ' . $headerClass . '">';
+        $str = '<div class="dropzone ' . $headerClass . '">';
         if (1 > count($imageArr)) {
             $str .= ' 
                             <div class="dropzone-upload dropzoneUploadJs">                 
@@ -263,8 +349,8 @@ class HtmlHelper
                                 <ul class="actions">';
             if (!empty($editFn)) {
                 $str .= '
-                                    <li>
-                                        <a href="javascript:void(0)"  onclick="' . $editFn . '" data-bs-toggle="tooltip" data-placement="top" title="' . Labels::getLabel('FRM_CLICK_HERE_TO_EDIT', $langId) . '">
+                                    <li class="actions-item">
+                                        <a href="javascript:void(0)" class="actions-link" onclick="' . $editFn . '" data-bs-toggle="tooltip" data-placement="top" title="' . Labels::getLabel('FRM_CLICK_HERE_TO_EDIT', $langId) . '">
                                             <svg class="svg" width="18" height="18">
                                                 <use
                                                     xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
@@ -273,8 +359,8 @@ class HtmlHelper
                                         </a>
                                     </li>';
             }
-            $str .= '<li>
-                                            <a href="javascript:void(0)"  onclick="' . $removeFn . '" data-bs-toggle="tooltip" data-placement="top" title="' . Labels::getLabel('FRM_CLICK_HERE_TO_REMOVE', $langId) . '">
+            $str .= '<li class="actions-item">
+                                            <a href="javascript:void(0)" class="actions-link" onclick="' . $removeFn . '" data-bs-toggle="tooltip" data-placement="top" title="' . Labels::getLabel('FRM_CLICK_HERE_TO_REMOVE', $langId) . '">
                                                 <svg class="svg" width="18" height="18">
                                                     <use
                                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
@@ -294,7 +380,7 @@ class HtmlHelper
 
 
         $str .= '</div>';
-        return   $str;
+        return $str;
     }
 
     public static function configureRadioAsButton(&$frm, $fldName)
@@ -327,7 +413,7 @@ class HtmlHelper
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && $langId != CommonHelper::getDefaultFormLangId()) {
             $langFld->developerTags['fldWidthValues'] = ['d-flex', '', '', ''];
-            $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="' . $onclickFn . '" class="btn" title="' .  Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
+            $langFld->htmlAfterField = '<a href="javascript:void(0);" onclick="' . $onclickFn . '" class="btn" title="' . Labels::getLabel('BTN_AUTOFILL_LANGUAGE_DATA', $langId) . '">
                                 <svg class="svg" width="18" height="18">
                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.yokart.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-translate">
                                     </use>
@@ -376,7 +462,7 @@ class HtmlHelper
         $icon = empty($icon) ? '<svg class="svg" height="18" width="18">
                                     <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#warning">
                                     </use>
-                                </svg>' :  $icon;
+                                </svg>' : $icon;
         return '<div class="alert alert-danger" role="alert">
                     <div class="alert-icon">' . $icon . '</div>
                     <div class="alert-text">' . $message . '</div>
@@ -406,15 +492,15 @@ class HtmlHelper
      */
     public static function formatDateTime(string $dateTime, bool $showTime = false, bool $usetimezone = false, string $timezone = '')
     {
-        if ('0000-00-00 00:00:00' ==  $dateTime || '0000-00-00' ==  $dateTime) {
-            return '<date>0000-00-00</date>';
+        if ('0000-00-00 00:00:00' == $dateTime || '0000-00-00' == $dateTime) {
+            return '<date class="date">0000-00-00</date>';
         }
         $timezone = FatApp::getConfig('CONF_TIMEZONE', FatUtility::VAR_STRING, date_default_timezone_get());
         $timeFormat = FatApp::getConfig('CONF_DATE_FORMAT_TIME', FatUtility::VAR_STRING, 'H:i');
         $formattedDT = FatDate::format($dateTime, $showTime, $usetimezone, $timezone);
 
         if (false === $showTime) {
-            return '<date>' . $formattedDT . '</date>';
+            return '<date class="date">' . $formattedDT . '</date>';
         }
 
         $time = date($timeFormat, strtotime($dateTime));
@@ -446,5 +532,30 @@ class HtmlHelper
                 return '<span class="badge badge-info">' . $msg . '</span>';
                 break;
         }
+    }
+
+    public static function hasHtmlContent(string|null $html): bool
+    {
+        $html = $html ?? '';
+        if ($html === '') {
+            return false;
+        }
+        $decoded = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $noBr = preg_replace('/<br\s*\/?>/i', '', $decoded);
+
+        $noBr = preg_replace('/&lt;\s*br\b[^&]*&gt;/i', '', $noBr);
+        $clean = strip_tags($noBr);
+        $clean = str_replace(
+            ['&nbsp;', "\xc2\xa0", "\u{00A0}", "\u{200B}", "\u{FEFF}"],
+            '',
+            $clean
+        );
+
+        $clean = preg_replace('/[\x00-\x1F\x7F]+/u', '', $clean);
+        $clean = preg_replace('/\s+/u', ' ', $clean);
+
+        $clean = trim($clean);
+
+        return ($clean !== '');
     }
 }

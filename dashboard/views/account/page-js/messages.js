@@ -40,7 +40,7 @@ $(document).ready(function () {
 		var threadId = currEle.data('threadId');
 		$('.listItemJs.is-active').removeClass('is-active');
 		currEle.addClass('is-active');
-		$('.threadJs').prepend(fcom.getLoader());
+		// $('.threadJsLoader').prepend(fcom.getLoader());
 		fcom.ajax(fcom.makeUrl('Account', "viewThread", [threadId]), '', function (t) {
 			$('.userJs').remove();
 			$('.threadJs').replaceWith(t.html);
@@ -58,7 +58,7 @@ $(document).ready(function () {
 		if (!$(frm).validate()) { return; }
 		if (frm.message_text.value == '') { return; }
 		var data = fcom.frmData(frm);
-		$('.threadJs').prepend(fcom.getLoader());
+		// $('.threadJs').prepend(fcom.getLoader());
 		fcom.ajax(fcom.makeUrl('Account', 'sendMessage'), data, function (t) {
 			fcom.removeLoader();
 			$(frm.message_text).val('');

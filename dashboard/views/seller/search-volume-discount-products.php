@@ -22,7 +22,7 @@
 
     foreach ($arr_flds as $key => $val) {
         if ('select_all' == $key) {
-            $th->appendElement('th')->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
+            $th->appendElement('th', array('class' => 'col-check'))->appendElement('plaintext', array(), '<label class="checkbox"><input title="' . $val . '" type="checkbox" onclick="selectAll($(this))" class="selectAll-js"></label>', true);
         } else {
             $th->appendElement('th', array(), $val);
         }
@@ -65,20 +65,20 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions actions--centered"), '', true);
 
-                    $li = $ul->appendElement('li');
+                    $li = $ul->appendElement('li', ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => 'javascript:void(0)', 'class' => '',
-                            'title' => Labels::getLabel('LBL_Delete', $siteLangId), "onclick" => "deleteSellerProductVolumeDiscount(" . $volDiscountId . ")"
+                            'href' => 'javascript:void(0)',
+                            'class' => 'actions-link',
+                            'title' => Labels::getLabel('LBL_Delete', $siteLangId),
+                            "onclick" => "deleteSellerProductVolumeDiscount(" . $volDiscountId . ")"
                         ),
-                        '<i class="icn">
-                    <svg class="svg" width="18" height="18">
-                        <use
-                            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
-                        </use>
-                    </svg>
-                </i>',
+                        '<svg class="svg" width="18" height="18">
+                            <use
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
+                            </use>
+                        </svg>',
                         true
                     );
                     break;

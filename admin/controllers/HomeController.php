@@ -157,12 +157,12 @@ class HomeController extends ListingBaseController
             FatCache::set('dashboardInfoCache' . $this->siteLangId, serialize($dashboardInfo), '.txt');
             //$cache->set("dashboardInfo" . $this->siteLangId, $dashboardInfo, 24 * 60 * 60);
         } else {
-            $dashboardInfo =  unserialize($dashboardInfoCache);
+            $dashboardInfo = unserialize($dashboardInfoCache);
         }
 
         //$saleStats = Stats::getTotalSalesStats();
         $this->_template->addJs(array('js/chartist.min.js'));
-        $this->_template->addCss(array('css/chartist.css'));
+        // $this->_template->addCss(array('css/chartist.css'));
 
         if (strpos($_SERVER['HTTP_USER_AGENT'], 'Trident/7.0; rv:11.0') !== false) {
             $this->_template->addCss('css/ie.css');
@@ -241,7 +241,9 @@ class HomeController extends ListingBaseController
                 $srch->addMultipleFields(
                     array(
                         'IFNULL(shop_name, shop_identifier) as shop_name',
-                        'credential_username as shop_owner_username', 'shop_created_on', 'shop_active'
+                        'credential_username as shop_owner_username',
+                        'shop_created_on',
+                        'shop_active'
                     )
                 );
 
@@ -257,8 +259,14 @@ class HomeController extends ListingBaseController
                 $cnd->attachCondition('u.user_is_buyer', '=', 'mysql_func_' . applicationConstants::YES, 'AND', true);
                 $srch->addMultipleFields(
                     array(
-                        'user_name', 'credential_username', 'credential_email', 'user_phone_dcode', 'user_phone',
-                        'user_regdate', 'user_is_buyer', 'user_is_supplier'
+                        'user_name',
+                        'credential_username',
+                        'credential_email',
+                        'user_phone_dcode',
+                        'user_phone',
+                        'user_regdate',
+                        'user_is_buyer',
+                        'user_is_supplier'
                     )
                 );
                 $srch->setPageNumber(1);
@@ -310,7 +318,7 @@ class HomeController extends ListingBaseController
         $srch->addOrder('order_date_added', 'DESC');
         $srch->addCondition('order_type', '=', 'mysql_func_' . Orders::ORDER_PRODUCT, 'AND', true);
         $srch->setPageSize($limit);
-        $srch->addMultipleFields(array('order_id', 'order_number', 'order_date_added', 'order_payment_status', 'buyer.user_name as buyer_user_name', 'buyer.user_updated_on as buyer_updated_on', 'buyer_cred.credential_username as buyer_credential_username', 'buyer_cred.credential_email as buyer_credential_email', 'order_user_id',  'order_net_amount'));
+        $srch->addMultipleFields(array('order_id', 'order_number', 'order_date_added', 'order_payment_status', 'buyer.user_name as buyer_user_name', 'buyer.user_updated_on as buyer_updated_on', 'buyer_cred.credential_username as buyer_credential_username', 'buyer_cred.credential_email as buyer_credential_email', 'order_user_id', 'order_net_amount'));
         $rs = $srch->getResultSet();
         $ordersList = FatApp::getDb()->fetchAll($rs);
         $dashboardInfo['recentOrders'] = $ordersList;
@@ -336,7 +344,7 @@ class HomeController extends ListingBaseController
         $srch->addMultipleFields(array('op_selprod_title', 'order_id', 'op_product_name as product_name', 'op_selprod_options', 'op_brand_name', 'SUM(op_qty - op_refund_qty) as totSoldQty', 'op.op_selprod_id', 'op_selprod_sku', 'op_shop_name', 'op_selprod_id', 'shop_id', 'SUBSTRING( op.op_selprod_code, 1, (LOCATE( "_", op.op_selprod_code ) - 1 ) ) as product_id'));
         $srch->addGroupBy('op.op_selprod_id');
         $srch->addHaving('totSoldQty', '>', 0);
-        $srch->doNotCalculateRecords();       
+        $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         $productsList = FatApp::getDb()->fetchAll($rs);
 
@@ -374,7 +382,7 @@ class HomeController extends ListingBaseController
                             'redirectUri' => UrlHelper::generateFullUrl('configurations', 'redirect', array(), '', false),
                             'googleAnalyticsID' => FatApp::getConfig("CONF_ANALYTICS_ID")
                         );
-                        
+
                         $analytics = new Ykart_analytics($analyticArr);
                         $token = $analytics->getRefreshToken(FatApp::getConfig("CONF_ANALYTICS_ACCESS_TOKEN"));
                         if (isset($token['accessToken'])) {
@@ -390,10 +398,10 @@ class HomeController extends ListingBaseController
                         case 'TOP_REFERRERS':
                             $result = $analytics->getTopReferrers($interval, 9);
                             break;
-                            /* case 'TOP_SEARCH_KEYWORD':
-                            $statsObj = new Statistics();
-                            $result = $statsObj->getTopSearchKeywords($interval, 10);
-                            break; */
+                        /* case 'TOP_SEARCH_KEYWORD':
+                        $statsObj = new Statistics();
+                        $result = $statsObj->getTopSearchKeywords($interval, 10);
+                        break; */
                         case 'TRAFFIC_SOURCE':
                             $result = $analytics->getTrafficSource($interval);
                             break;
@@ -401,9 +409,9 @@ class HomeController extends ListingBaseController
                             $result = $analytics->getVisitsByDate();
                             break;
                             /* case 'TOP_PRODUCTS':
-                            $statsObj = new Statistics();
-                            $result = $statsObj->getTopProducts($interval, $this->siteLangId, 10);
-                            break; */
+                        $statsObj = new Statistics();
+                        $result = $statsObj->getTopProducts($interval, $this->siteLangId, 10);
+                        break; */
                     }
                 } catch (exception $e) {
                     $str = "<li class='list-stats-item'>" . $e->getMessage() . "</li>";
@@ -429,9 +437,7 @@ class HomeController extends ListingBaseController
     {
         CommonHelper::recursiveDelete(CONF_UPLOADS_PATH . "caching");
         FatCache::clearAll();
-        if (Labels::isAPCUcacheAvailable()) {
-            apcu_clear_cache();
-        }
+        CacheHelper::clearData();
 
         $languages = Language::getAllNames();
         foreach ($languages as $langId => $lang) {
@@ -445,10 +451,10 @@ class HomeController extends ListingBaseController
         if (file_exists($cacheKey)) {
             unlink($cacheKey);
         } */
-        
+
         if (CommonHelper::demoUrl()) {
             $str = file_get_contents('https://' . $_SERVER['SERVER_NAME'] . '/admin/admin-users/createProcedures');
-        }        
+        }
         ProductCategory::UpdateHasChildCategoryFlag(0);
         Product::updateMinPrices();
         FatUtility::dieJsonSuccess(Labels::getLabel('MSG_CACHE_HAS_BEEN_CLEARED', $this->siteLangId));

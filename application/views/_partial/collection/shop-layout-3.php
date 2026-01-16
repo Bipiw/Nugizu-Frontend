@@ -44,7 +44,7 @@ if (isset($collection['shops']) && count($collection['shops'])) {
                                                 </span>
                                             </div>
                                         <?php } ?>
-                                        <h3 class="title"><?php echo $shop['shopData']['shop_name']; ?></h3>
+                                        <a class="title" href="<?php echo UrlHelper::generateUrl('shops', 'view', array($shop['shopData']['shop_id'])); ?>"><?php echo $shop['shopData']['shop_name']; ?></a>
                                         <p class="shop-address"> <?php echo $shop['shopData']['state_name']; ?>
                                             <?php echo ($shop['shopData']['country_name'] && $shop['shopData']['state_name']) ? ', ' : ''; ?>
                                             <?php echo $shop['shopData']['country_name']; ?>

@@ -51,6 +51,7 @@ class Product extends MyAppModel
     public const PRODUCT_TYPE_PHYSICAL = 1;
     public const PRODUCT_TYPE_DIGITAL = 2;
     public const PRODUCT_TYPE_SERVICE = 3;
+    public const PRODUCT_TYPE_CLASSIFIED = 4;
 
     public const APPROVED = 1;
     public const UNAPPROVED = 0;
@@ -83,6 +84,7 @@ class Product extends MyAppModel
     public const FILTER_TYPE_PRICE = 5;
     public const FILTER_TYPE_CONDITION = 6;
     public const FILTER_TYPE_AVAILABILITY = 7;
+    public const FILTER_TYPE_SHOP_TYPE = 8;
 
     /* Used in products/view API response */
     public const CONTENT_TYPE_PRODUCT = 1;
@@ -100,6 +102,9 @@ class Product extends MyAppModel
     public const CONTENT_TYPE_PRODUCT_POLICIES = 14;
     public const CONTENT_TYPE_PRODUCT_DESCRIPTION = 15;
     public const CONTENT_TYPE_DIGITAL_FILES_AND_LINKS = 16;
+    public const CONTENT_TYPE_SELLER_COMMENTS = 17;
+    public const CONTENT_TYPE_PRODUCT_FEATURES = 18;
+    public const CONTENT_TYPE_PRODUCT_LOCATION = 19;
     /* ------------------------------------------- */
 
     /* For API */
@@ -317,6 +322,7 @@ class Product extends MyAppModel
             self::PRODUCT_TYPE_PHYSICAL => Labels::getLabel('LBL_PHYSICAL', $langId),
             self::PRODUCT_TYPE_DIGITAL => Labels::getLabel('LBL_DIGITAL', $langId),
             self::PRODUCT_TYPE_SERVICE => Labels::getLabel('LBL_SERVICE', $langId),
+            self::PRODUCT_TYPE_CLASSIFIED => Labels::getLabel('LBL_CLASSIFIED', $langId),
         );
     }
 
@@ -931,7 +937,7 @@ class Product extends MyAppModel
         return true;
     }
 
-    public static function getProductNumericAttributes($product_id)
+    /* public static function getProductNumericAttributes($product_id)
     {
         if (!$product_id) {
             trigger_error(Labels::getLabel('ERR_INVALID_ARGUMENTS!', CommonHelper::getLangId()), E_USER_ERROR);
@@ -951,6 +957,50 @@ class Product extends MyAppModel
         $record = new TableRecord(static::DB_TEXT_ATTRIBUTES_TBL);
         $record->loadFromDb(array('smt' => static::DB_TEXT_ATTRIBUTES_PREFIX . 'product_id = ? AND ' . static::DB_TEXT_ATTRIBUTES_PREFIX . 'lang_id = ?', 'vals' => array($product_id, $langId)));
         return $record->getFlds();
+    } */
+
+    public static function getProductNumericAttributes($prodId, bool $keyByGroupId = false)
+    {
+        if (empty($prodId)) {
+            return [];
+        }
+        $srch = new SearchBase(static::DB_NUMERIC_ATTRIBUTES_TBL);
+        if (!is_array($prodId)) {
+            $srch->addCondition(static::DB_NUMERIC_ATTRIBUTES_PREFIX . 'product_id', '=', $prodId);
+        } else {
+            $srch->addCondition(static::DB_NUMERIC_ATTRIBUTES_PREFIX . 'product_id', 'IN', $prodId);
+        }
+
+        $rs = $srch->getResultSet();
+        if ($keyByGroupId) {
+            $records = FatApp::getDb()->fetchAll($rs, 'prodnumattr_attrgrp_id');
+        } else {
+            $records = FatApp::getDb()->fetchAll($rs);
+        }
+        return $records;
+    }
+
+    public static function getProductTextualAttributes($prodId, int $langId = 0, bool $keyByGroupId = false): array
+    {
+        if (empty($prodId)) {
+            return [];
+        }
+        $srch = new SearchBase(static::DB_TEXT_ATTRIBUTES_TBL);
+        if (!is_array($prodId)) {
+            $srch->addCondition(static::DB_TEXT_ATTRIBUTES_PREFIX . 'product_id', '=', $prodId);
+        } else {
+            $srch->addCondition(static::DB_TEXT_ATTRIBUTES_PREFIX . 'product_id', 'IN', $prodId);
+        }
+        if (0 < $langId) {
+            $srch->addCondition(static::DB_TEXT_ATTRIBUTES_PREFIX . 'lang_id', '=', $langId);
+        }
+        $rs = $srch->getResultSet();
+        if ($keyByGroupId) {
+            $records = FatApp::getDb()->fetchAll($rs, 'prodtxtattr_attrgrp_id');
+        } else {
+            $records = FatApp::getDb()->fetchAll($rs);
+        }
+        return $records;
     }
 
     public static function generateProductOptionsUrl($selprod_id, $selectedOptions, $option_id, $optionvalue_id, $product_id, $returnId = false)
@@ -1107,6 +1157,11 @@ class Product extends MyAppModel
         $pshold_prodgroup_id = FatUtility::int($pshold_prodgroup_id);
         $intervalInMinutes = FatApp::getConfig('cart_stock_hold_minutes', FatUtility::VAR_INT, 15);
 
+        /* delete old records[ */
+        $deleteQuery = "DELETE FROM tbl_product_stock_hold WHERE pshold_added_on < DATE_SUB(NOW(), INTERVAL " . $intervalInMinutes . " MINUTE)";
+        FatApp::getDb()->query($deleteQuery);
+        /* ] */
+
         $srch = new SearchBase('tbl_product_stock_hold');
         $srch->doNotCalculateRecords();
         $srch->addOrder('pshold_id', 'ASC');
@@ -1184,15 +1239,28 @@ class Product extends MyAppModel
         return $records;
     }
 
-    public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId)
+    public static function isProductShippedBySeller($productId, $productAddedBySellerId, $selProdSellerId, $fulfilmentType = null)
     {
-        $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
-        if (0 < FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
             return false;
         }
 
         $productId = FatUtility::int($productId);
+        $productAddedBySellerId = FatUtility::int($productAddedBySellerId);
         $selProdSellerId = FatUtility::int($selProdSellerId);
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $shopInfo = Shop::getAttributesByUserId($selProdSellerId, ['shop_fulfillment_type', 'shop_instant_delivery', 'shop_ship_by_me']);
+            return (isset($shopInfo['shop_ship_by_me']) && $shopInfo['shop_ship_by_me']) ? true : false;
+            /*  if (isset($shopInfo['shop_fulfillment_type']) && $shopInfo['shop_fulfillment_type'] != Shipping::FULFILMENT_PICKUP) {
+                if ($shopInfo['shop_instant_delivery'] == SellerProduct::DELIVERY_TYPE_INSTANT_ONLY) {
+                    return ($shopInfo['shop_ship_by_me']) ? true : false;
+                } else if ($fulfilmentType != null && $fulfilmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                    return ($shopInfo['shop_ship_by_me']) ? true : false;
+                }
+            } */
+        }
+
         if ($productAddedBySellerId && $productAddedBySellerId == $selProdSellerId) {
             return true;
         }
@@ -1607,6 +1675,9 @@ class Product extends MyAppModel
 
         if (array_key_exists('category', $criteria)) {
             $srch->addCategoryCondition($criteria['category']);
+            if (array_key_exists('attributes', $criteria)) {
+                $srch->joinAttributes($criteria['attributes']);
+            }
         }
 
         if (array_key_exists('prodcat', $criteria)) {
@@ -1662,8 +1733,24 @@ END,   special_price_found ) as special_price_found'
             if (true === MOBILE_APP_API_CALL) {
                 $criteria['condition'] = json_decode($criteria['condition'], true);
             }
-            $condition = is_array($criteria['condition']) ? array_filter($criteria['condition']) : $criteria['condition'];
+            $condition = is_array($criteria['condition']) ? array_filter($criteria['condition'], 'is_numeric') : $criteria['condition'];
             $srch->addConditionCondition($condition);
+        }
+
+        if (array_key_exists('type', $criteria)) {
+            if (true === MOBILE_APP_API_CALL) {
+                $criteria['type'] = json_decode($criteria['type'], true);
+            }
+            $type = is_array($criteria['type']) ? array_filter($criteria['type'], 'is_numeric') : $criteria['type'];
+            $srch->addTypeCondition($type);
+        }
+
+        if (array_key_exists('stype', $criteria)) {
+            if (true === MOBILE_APP_API_CALL) {
+                $criteria['stype'] = json_decode($criteria['stype'], true);
+            }
+            $condition = is_array($criteria['stype']) ? array_filter($criteria['stype'], 'is_numeric') : $criteria['stype'];
+            $srch->addShopTypeCondition($condition);
         }
 
         if (array_key_exists('out_of_stock', $criteria)) {
@@ -1775,6 +1862,9 @@ END,   special_price_found ) as special_price_found'
                     if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && FatApp::getConfig('CONF_PRODUCT_GEO_LOCATION', FatUtility::VAR_INT, 0) != applicationConstants::BASED_ON_CURRENT_LOCATION && !Plugin::isActiveByType(Plugin::TYPE_SHIPPING_SERVICES)) {
                         $srch->addOrder('availableInLocation', 'DESC');
                     }
+                    if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                        $srch->addOrder('shop_listing_priority', 'DESC');
+                    }
                     $srch->addOrder('selprod_sold_count', $sortOrder);
                     break;
                 case 'discounted':
@@ -1792,6 +1882,10 @@ END,   special_price_found ) as special_price_found'
 
         if (array_key_exists('keyword', $get) && !empty($get['keyword'])) {
             $srch->addOrder('keywordmatched', 'desc');
+        }
+
+        if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0) && !in_array($sortBy, array('popularity'))) {
+            $srch->addOrder('shop_listing_priority', 'DESC');
         }
         $srch->addOrder('selprod_id', 'DESC');
         return $srch;
@@ -1821,12 +1915,18 @@ END,   special_price_found ) as special_price_found'
         return $srch->recordCount();
     }
 
-    public static function isShippedBySeller($selprodUserId = 0, $productSellerId = 0, $shippedBySellerId = false)
+    public static function getShippedByUserId($selprodUserId = 0, $productSellerId = 0, $shippedBySellerId = 0): int
     {
         $productSellerId = FatUtility::int($productSellerId);
         $selprodUserId = FatUtility::int($selprodUserId);
         if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
-            return false;
+            return 0;
+        }
+
+        if (0 < $productSellerId && FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            $sellerId = (0 < $productSellerId) ? $productSellerId : $shippedBySellerId;
+            $shopInfo = Shop::getAttributesByUserId($sellerId, ['shop_ship_by_me']);
+            return ($shopInfo['shop_ship_by_me']) ? $sellerId : 0;
         }
 
         if ($productSellerId > 0 && $selprodUserId == $productSellerId) {
@@ -1838,7 +1938,7 @@ END,   special_price_found ) as special_price_found'
                 return $shippedBySellerId;
             }
         }
-        return false;
+        return 0;
     }
 
     public static function updateMinPrices($productId = 0, $shopId = 0, $brandId = 0, $countryId = 0, $stateId = 0)
@@ -2019,7 +2119,7 @@ END,   special_price_found ) as special_price_found'
     public function saveProductTax($taxId, $userId = 0)
     {
         $taxId = FatUtility::int($taxId);
-        if ($this->mainTableRecordId < 1 || $taxId < 1) {
+        if ($this->mainTableRecordId < 1 || $taxId == 0) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->commonLangId);
             return false;
         }
@@ -2208,6 +2308,7 @@ END,   special_price_found ) as special_price_found'
         $moreSellerSrch->addMultipleFields(
             array(
                 'selprod_id',
+                'product_type',
                 'selprod_user_id',
                 'selprod_price',
                 'special_price_found',
@@ -2279,6 +2380,8 @@ END,   special_price_found ) as special_price_found'
             afile_name,
             afile_attribute_title,
             afile_attribute_alt,
+            afile_url,
+            afile_url_type,
             afile_aspect_ratio,
             afile_display_order,
             afile_updated_at
@@ -2294,6 +2397,8 @@ END,   special_price_found ) as special_price_found'
             afile_attribute_title,
             afile_attribute_alt,
             afile_aspect_ratio,
+            afile_url,
+            afile_url_type,
             afile_display_order,
             afile_updated_at
         FROM
@@ -2319,5 +2424,249 @@ END,   special_price_found ) as special_price_found'
             return false;
         }
         return true;
+    }
+
+    public function formatAttributesData($prodCatAttr)
+    {
+        $response = array();
+        foreach ($prodCatAttr as $attr) {
+            $response[$attr['attr_id']][$attr['attrlang_lang_id']] = $attr;
+        }
+        return $response;
+    }
+
+    public static function getCustomFields(array $catalogIds, int $langId): array
+    {
+        $numericAttributes = Product::getProductNumericAttributes($catalogIds);
+        $textualAttributes = Product::getProductTextualAttributes($catalogIds, $langId);
+        $infoAttributes = $groupedArr = [];
+
+        /* if (empty($infoAttributes) && empty($textualAttributes)) {
+            $groupedArr = [];
+        } */
+
+        if (!empty($numericAttributes)) {
+            foreach ($numericAttributes as $numericAttribute) {
+                $catalogId = $numericAttribute['prodnumattr_product_id'];
+                $key = $numericAttribute['prodnumattr_attrgrp_id'];
+                $infoAttributes[$catalogId][$key] = $numericAttribute;
+            }
+        }
+        if (!empty($textualAttributes)) {
+            foreach ($textualAttributes as $textualAttribute) {
+                $catalogId = $textualAttribute['prodtxtattr_product_id'];
+                $key = $textualAttribute['prodtxtattr_attrgrp_id'];
+                if (!empty($infoAttributes[$catalogId][$key])) {
+                    $groupedArr[$catalogId][$key] = $infoAttributes[$catalogId][$key] + $textualAttribute;
+                    unset($infoAttributes[$catalogId][$key]);
+                    if (empty($infoAttributes[$catalogId])) {
+                        unset($infoAttributes[$catalogId]);
+                    }
+                } else {
+                    $groupedArr[$catalogId][$key] = $textualAttribute;
+                }
+            }
+        }
+        //print_r($infoAttributes);
+        //print_r($groupedArr);
+        $groupedArr = array_merge($infoAttributes, $groupedArr);
+        //print_r($groupedArr);
+        return $groupedArr;
+    }
+
+    public static function formatArrByCatId(array $prodCatAttributes): array
+    {
+        if (empty($prodCatAttributes)) {
+            return [];
+        }
+        $groupedArr = [];
+        foreach ($prodCatAttributes as $attribute) {
+            $groupedArr[$attribute['attr_prodcat_id']][$attribute['attr_attrgrp_id']][] = $attribute;
+        }
+        return $groupedArr;
+    }
+
+    public function getProdCatCustomFieldsForm(array $attributes, int $langId, bool $isCustomRequestForm = false, array $attrList = [])
+    {
+        $languages = Language::getAllNames();
+        $frm = new Form('prodCatCustomFieldForm', array('id' => 'prodCatCustomFieldForm'));
+
+        if (!empty($attributes)) {
+            foreach ($attributes as $attr) {
+                if (!isset($attr[$langId])) {
+                    $attr[$langId] = current($attr);
+                    $attr[$langId]['attrlang_lang_id'] = $langId;
+                }
+                $caption = ($attr[$langId]['attr_name'] != '') ? $attr[$langId]['attr_name'] : $attr[$langId]['attr_identifier'];
+                switch ($attr[$langId]['attr_type']) {
+                    case AttrGroupAttribute::ATTRTYPE_NUMBER:
+                        $selectedValue = '';
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                        }
+                        $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
+                        $fld = $frm->addIntegerField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', FatUtility::int($selectedValue));
+                        $fld->requirements()->setRange(0, 99999999999);
+                        $fld->requirements()->setRequired(false);
+                        /* $fld->requirements()->setFloat(); */
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_DECIMAL:
+                        $selectedValue = '';
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                        }
+                        $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
+                        $fld = $frm->addFloatField($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
+                        $fld->requirements()->setRange(0, 99999999999);
+                        $fld->requirements()->setRequired(false);
+                        /* $fld->requirements()->setFloat(); */
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_SELECT_BOX:
+                        $arr_options = array();
+
+                        $selectedoptions = [];
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                            if (is_array($selectedValue)) {
+                                $selectedoptions = $selectedValue;
+                            } else {
+                                if (trim($selectedValue) != '') {
+                                    $selectedoptions = explode(',', $selectedValue);
+                                }
+                            }
+                        }
+
+                        if ($attr[$langId]['attr_options'] != '') {
+                            $arr_options = explode("\n", $attr[$langId]['attr_options']);
+                            if (is_array($arr_options)) {
+                                $arr_options = array_map('trim', $arr_options);
+                            }
+                        }
+
+                        $arr_options = array_filter($arr_options);
+                        $fld = $frm->addSelectBox($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array(), '');
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_CHECKBOXES:
+                        $arr_options = array();
+
+                        $selectedoptions = [];
+                        if (!empty($attrList) && isset($attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']])) {
+                            $selectedValue = $attrList['num_attributes'][$attr[$langId]['attr_attrgrp_id']][$attr[$langId]['attr_fld_name']];
+                            if (is_array($selectedValue)) {
+                                $selectedoptions = $selectedValue;
+                            } else {
+                                if (trim($selectedValue) != '') {
+                                    $selectedoptions = explode(',', $selectedValue);
+                                }
+                            }
+                        }
+
+                        if ($attr[$langId]['attr_options'] != '') {
+                            $arr_options = explode("\n", $attr[$langId]['attr_options']);
+                            if (is_array($arr_options)) {
+                                $arr_options = array_map('trim', $arr_options);
+                            }
+                        }
+
+                        $arr_options = array_filter($arr_options);
+                        $fld = $frm->addCheckBoxes($caption, 'num_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $attr[$langId]['attr_fld_name'] . ']', $arr_options, $selectedoptions, array('class' => 'list-checkboxes'), array('data-field-caption' => $caption));
+                        break;
+                    case AttrGroupAttribute::ATTRTYPE_TEXT:
+                        foreach ($languages as $key => $language) {
+                            $selectedValue = '';
+                            if (!empty($attrList) && isset($attrList['text_attributes'][$attr[$langId]['attr_attrgrp_id']][$key][$attr[$langId]['attr_fld_name']])) {
+                                $selectedValue = $attrList['text_attributes'][$attr[$langId]['attr_attrgrp_id']][$key][$attr[$langId]['attr_fld_name']];
+                            }
+                            $selectedValue = (is_array($selectedValue)) ? "" : $selectedValue;
+                            $fld = $frm->addTextBox($caption, 'text_attributes[' . $attr[$langId]['attr_attrgrp_id'] . '][' . $key . '][' . $attr[$langId]['attr_fld_name'] . ']', $selectedValue);
+
+                            //$postfix_hint = Labels::getLabel('LBL_Enter_N.A._if_value_not_required.',$key);
+                            $postfix_hint = '';
+                            if (isset($attr[$key]['attr_postfix']) && $attr[$key]['attr_postfix'] != '') {
+                                $postfix_hint .= '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $key), $caption . ' ' . $attr[$key]['attr_prefix']) . $attr[$key]['attr_postfix'] . ')</span>';
+                            }
+
+                            $fld->htmlAfterField = $postfix_hint;
+                        }
+                        break;
+                }
+                if ($attr[$langId]['attr_type'] != AttrGroupAttribute::ATTRTYPE_TEXT) {
+                    if ($attr[$langId]['attr_postfix'] != '') {
+                        //$fld->htmlAfterField = '<small>' . $attr[$langId]['attr_postfix'] . ')</small>';
+                        $fld->htmlAfterField = '<span class="form-text text-muted">(' . sprintf(Labels::getLabel('LBL_Will_Display_as_:_%s_value_', $langId), $caption . ' ' . $attr[$langId]['attr_prefix']) . $attr[$langId]['attr_postfix'] . ')</span>';
+                    }
+                }
+            }
+        }
+        $frm->addHiddenField('', 'product_id', $attrList['product_id']);
+        $frm->addHiddenField('', 'preq_id', $attrList['product_id']);
+        return $frm;
+    }
+    public static function isValidForCheckout(int $deliveryType, int $shopId, int $shippingAddressId): bool
+    {
+        $distanceBaseShippingEnabled = FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0);
+        if (1 > $distanceBaseShippingEnabled) {
+            return true;
+        }
+
+        if (SellerProduct::DELIVERY_TYPE_INSTANT_ONLY != $deliveryType) {
+            return true;
+        }
+
+        $addressData = Address::getAttributesById($shippingAddressId, ['addr_zip', 'addr_lat', 'addr_lng']);
+        if (empty($addressData)) {
+            return false;
+        }
+        $handlingType = FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, 0);
+        if (Shipping::DLV_HANDLING_TYPE_ZIP == $handlingType) {
+            $srch = new SearchBase(Address::DB_TBL_DELIVERY_ZIP_CODES);
+            $srch->addCondition('dz_record_type', '=', Address::DLV_ZIP_CODE_FOR_SHOP);
+            $srch->addCondition('dz_record_id', '=', $shopId);
+            $srch->addCondition('dz_zip_code', '=', $addressData['addr_zip']);
+            $srch->addFld('dz_id');
+            $srch->setPageSize(1);
+            $srch->doNotCalculateRecords();
+            $zipCodes = FatApp::getDb()->fetch($srch->getResultSet());
+            return !empty($zipCodes);
+        }
+
+        $shopData = Shop::getAttributesById($shopId, ['shop_lat', 'shop_lng', 'shop_delivery_radius']);
+        if (empty($shopData)) {
+            return false;
+        }
+
+        $deliveryRadius = $shopData['shop_delivery_radius'];
+        if (empty($deliveryRadius)) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
+        $distance = (new Shipping(CommonHelper::getLangId()))->calculateDistance($shopData['shop_lat'], $shopData['shop_lng'], $addressData['addr_lat'], $addressData['addr_lng'], 'K');
+        return ($deliveryRadius >= ceil($distance));
+    }
+
+    public static function getPluginDetailsByProdId(int $ProdId)
+    {
+        $srch = new SearchBase(static::DB_PRODUCT_TO_PLUGIN_PRODUCT);
+        $srch->addCondition(static::DB_PRODUCT_TO_PLUGIN_PRODUCT_PREFIX . 'product_id', '=', 'mysql_func_' . $ProdId, 'AND', true);
+        $srch->addMultipleFields(['ptpp_plugin_id', 'ptpp_plugin_product_id']);
+        $srch->doNotCalculateRecords();
+        $rs = $srch->getResultSet();
+        $records = FatApp::getDb()->fetch($rs);
+        if (!$records) {
+            return false;
+        }
+        return $records;
+    }
+
+    public static function getShopIdForSlots($shopId, $shipBySeller)
+    {
+        if (FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+            return 0;
+        }
+
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && 0 == $shipBySeller) {
+            return 0;
+        }
+
+        return $shopId;
     }
 }

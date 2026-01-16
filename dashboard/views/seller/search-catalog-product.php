@@ -42,7 +42,7 @@
         foreach ($arr_flds as $key => $val) {
             switch ($key) {
                 case 'select_all':
-                    $th->appendElement('th', [], '<label class="checkbox"><input title="' . $val . '" data-bs-toggle="tooltip" type="checkbox" ' . $disableSelectAll . ' onclick="selectAll(this)" class="selectAllJs"><i class="input-helper"></i></label>', true);
+                    $th->appendElement('th', array('class' => 'col-check'), '<label class="checkbox"><input title="' . $val . '" data-bs-toggle="tooltip" type="checkbox" ' . $disableSelectAll . ' onclick="selectAll(this)" class="selectAllJs"><i class="input-helper"></i></label>', true);
                     break;
                 default:
                     $th->appendElement('th', array('width' => $width[$key]), $val);
@@ -68,7 +68,7 @@
                     case 'product_identifier':
                         $uploadedTime = AttachedFile::setTimeParam($row['product_updated_on']);
                         $html = '<div class="product-profile">
-                            <figure class="product-profile__pic"><img ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI) . ' src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($row['product_id'], ImageDimension::VIEW_MINI, 0, 0, $siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg') . '" title="' . $row['product_name'] . '" alt="' . $row['product_name'] . '"></figure>
+                            <figure class="product-profile-thumbnail"><img ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_MINI) . ' src="' . UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($row['product_id'], ImageDimension::VIEW_MINI, 0, 0, $siteLangId), CONF_WEBROOT_FRONTEND) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg') . '" title="' . $row['product_name'] . '" alt="' . $row['product_name'] . '"></figure>
                                 <div class="product-profile__description">
                                     <div class="product-profile__title">' . $row['product_name'] . '</div>
                                     <div class="product-profile__sub_title"> (' . $row[$key] . ') </div>
@@ -106,9 +106,13 @@
                     case 'product_shipped_by':
                         $str = Labels::getLabel('LBL_N/A', $siteLangId);
                         if (!$row['product_seller_id'] && !in_array($row['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
-                            $attributes = ($row['psbs_user_id']) ? "checked" : "";
+                            $attributes = ($row['psbs_user_id'] || $row['shipByShopOnly']) ? "checked" : "";
                             $statucAct = (!$row['psbs_user_id']) ? 'setShippedBySeller(' . $row['product_id'] . ')' : 'setShippedByAdmin(' . $row['product_id'] . ')';
-                            $attributes .= ' onclick="' . $statucAct . '"';
+                            if (null == $row['shipByShopOnly']) {
+                                $attributes .= ' onclick="' . $statucAct . '"';
+                            } else {
+                                $attributes .= ' disabled="disabled"';
+                            }
                             $str = HtmlHelper::configureSwitchForCheckboxStatic('', $row['product_id'], $attributes);
                         } else if (Product::PRODUCT_TYPE_SERVICE == $row['product_type']) {
                             $str = '<span class="badge badge-inline badge-success">' . Labels::getLabel('LBL_ME', $siteLangId) . '</span>';
@@ -126,102 +130,86 @@
                         if ($canEdit) {
                             $hasInventory = Product::hasInventory($row['product_id'], UserAuthentication::getLoggedUserId());
                             if ($hasInventory && !FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-                                $li = $ul->appendElement("li");
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement(
                                     'a',
-                                    array('href' => 'javascript:void(0)', 'onclick' => 'sellerProducts(' . $row['product_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_View_Inventories', $siteLangId), true),
-                                    '<i class="icn">
-                                <svg class="svg" width="18" height="18">
-                                    <use
-                                        xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#inventories">
-                                    </use>
-                                </svg>
-                            </i>',
+                                    array('href' => 'javascript:void(0)', 'onclick' => 'sellerProducts(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_View_Inventories', $siteLangId), true),
+                                    '<svg class="svg" width="18" height="18">
+                                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#inventories"></use>
+                                    </svg>',
                                     true
                                 );
                             }
 
                             if ($available && 1 > FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-                                $li = $ul->appendElement("li");
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement(
                                     'a',
-                                    array('href' => 'javascript:void(0)', 'class' => ($canAddToStore) ? 'icn-highlighted' : 'icn-highlighted disabled', 'onclick' => 'checkIfAvailableForInventory(' . $row['product_id'] . ')', 'title' => Labels::getLabel('LBL_Add_To_Store', $siteLangId), true),
-                                    '<i class="icn">
-                                    <svg class="svg" width="18" height="18">
+                                    array('href' => 'javascript:void(0)', 'class' => ($canAddToStore) ? 'actions-link icn-highlighted' : 'actions-link icn-highlighted disabled', 'onclick' => 'checkIfAvailableForInventory(' . $row['product_id'] . ')', 'title' => Labels::getLabel('LBL_Add_To_Store', $siteLangId), true),
+                                    '<svg class="svg" width="18" height="18">
                                         <use
                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#add">
                                         </use>
-                                    </svg>
-                                </i>',
+                                    </svg>',
                                     true
                                 );
                             }
 
                             if ($row['product_added_by_admin_id'] && 1 > $row['product_seller_id'] && 1 > $row['product_attachements_with_inventory'] && $row['product_type'] == Product::PRODUCT_TYPE_DIGITAL) {
-                                $li = $ul->appendElement("li");
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                                 $li->appendElement(
                                     'a',
-                                    array('href' => 'javascript:void(0)', 'onclick' => 'fileLinkForm(' . $row['product_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_LINK_OR_FILES', $siteLangId), true),
-                                    '<i class="icn">
-                                        <svg class="svg" width="18" height="18">
+                                    array('href' => 'javascript:void(0)', 'onclick' => 'fileLinkForm(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_LINK_OR_FILES', $siteLangId), true),
+                                    '<svg class="svg" width="18" height="18">
                                             <use
                                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#icon-download">
                                             </use>
-                                        </svg>
-                                    </i>',
+                                        </svg>',
                                     true
                                 );
                             }
 
                             if (0 != $row['product_seller_id']) {
-                                $li = $ul->appendElement("li");
-                                $li->appendElement('a', array('class' => '', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "href" => UrlHelper::generateUrl('products', 'form', array($row['product_id']))), '<i class="icn">
-                                    <svg class="svg" width="18" height="18">
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                                $li->appendElement('a', array('class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId), "href" => UrlHelper::generateUrl('products', 'form', array($row['product_id']))), '<svg class="svg" width="18" height="18">
                                         <use
                                             xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
                                         </use>
-                                    </svg>
-                                </i>', true);
+                                    </svg>', true);
                             }
 
-                            if ($canEditShipProfile && $row['product_added_by_admin_id'] && $row['psbs_user_id'] && $row['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
-                                $li = $ul->appendElement("li");
-                                $li->appendElement("a", array('title' => Labels::getLabel('LBL_Edit_Shipping', $siteLangId), 'onclick' => 'sellerShippingForm(' . $row['product_id'] . ')', 'href' => 'javascript:void(0)'), '<i class="icn">
-                                <svg class="svg" width="18" height="18">
+                            if ($canEditShipProfile && 0 == $row['product_seller_id'] && ($row['psbs_user_id'] || $row['shipByShopOnly']) && $row['product_type'] == Product::PRODUCT_TYPE_PHYSICAL) {
+                                $li = $ul->appendElement("li", ['class' => 'actions-item']);
+                                $li->appendElement("a", array('class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit_Shipping', $siteLangId), 'onclick' => 'sellerShippingForm(' . $row['product_id'] . ')', 'href' => 'javascript:void(0)'), '<svg class="svg" width="18" height="18">
                                     <use
                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#shipping">
                                     </use>
-                                </svg>
-                            </i>', true);
+                                </svg>', true);
                             }
                         }
 
-                        $li = $ul->appendElement("li");
+                        $li = $ul->appendElement("li", ['class' => 'actions-item']);
                         $li->appendElement(
                             'a',
-                            array('href' => 'javascript:void(0)', 'onclick' => 'catalogInfo(' . $row['product_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_PRODUCT_INFO', $siteLangId), true),
-                            '<i class="icn">
-                                <svg class="svg" width="18" height="18">
+                            array('href' => 'javascript:void(0)', 'onclick' => 'catalogInfo(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_PRODUCT_INFO', $siteLangId), true),
+                            '<svg class="svg" width="18" height="18">
                                     <use
                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                                     </use>
-                                </svg>
-                            </i>',
+                                </svg>',
                             true
                         );
 
                         if (0 != $row['product_seller_id']) {
-                            $li = $ul->appendElement("li");
+                            $li = $ul->appendElement("li", ['class' => 'actions-item']);
                             $li->appendElement(
                                 'a',
-                                array('href' => 'javascript:void(0)', 'onclick' => 'deleteCatalog(' . $row['product_id'] . ')', 'class' => '', 'title' => Labels::getLabel('LBL_DELETE_PRODUCT', $siteLangId), true),
-                                '<i class="icn">
-                                <svg class="svg" width="18" height="18">
+                                array('href' => 'javascript:void(0)', 'onclick' => 'deleteCatalog(' . $row['product_id'] . ')', 'class' => 'actions-link', 'title' => Labels::getLabel('LBL_DELETE_PRODUCT', $siteLangId), true),
+                                '<svg class="svg" width="18" height="18">
                                     <use
                                         xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#delete">
                                     </use>
-                                </svg>
-                            </i>',
+                                </svg>',
                                 true
                             );
                         }

@@ -1,7 +1,10 @@
+//.products
 .products {
+    background-color: transparent;
     position: relative;
     text-align: center;
-    //background: $bg-white;
+    //
+    //@include bg-white;
     //border-radius: $common-radius;
     //overflow: hidden;
     //border: $border;
@@ -13,10 +16,17 @@
     flex-direction: column;
     gap: 1rem;
 
-    a {
-        // color: inherit;
-        // font-size: inherit;
+    &-effect-zoom {
+        @include hover-zoom;
     }
+
+    // &-effect-zoom1 {
+    //     @include hover-zoom;
+    // }
+
+    // &-effect-zoom2 {
+    //     @include hover-zoom;
+    // }
 
     &:hover,
     &:focus,
@@ -49,7 +59,8 @@
             border-radius: 0;
             font-weight: normal;
             border-color: #fee188;
-            color: #fff;
+            color: var(--txt-white);
+            ;
             padding: 3px 8px 4px;
             position: absolute;
             #{$end-direction}: 15px;
@@ -91,6 +102,7 @@
         }
     }
 
+    //.products-img 
     &-img {
         display: block;
         margin: 0;
@@ -100,14 +112,24 @@
         overflow: hidden;
         background-color: $bg-gray;
         border-radius: $kart;
+        @include placeholder;
 
+        // @include shine;
         img {
-            // border: solid 1px lighten($border-color, 8);
+            @include transition;
+            @include imgSize;
+
             //  mix-blend-mode: multiply;
             object-fit: cover;
             max-width: 100%;
+            //  width: 100%;
+
+        }
+
+        >a {
             width: 100%;
-            transition: all 0.5s linear;
+            height: 100%;
+            display: block;
         }
     }
 
@@ -146,10 +168,11 @@
     }
 
     &-category {
+        display: inline-block;
         color: $txt-gray;
         font-size: 0.85rem;
         font-weight: $font-weight-regular;
-        //margin-bottom: 8px;
+        margin-bottom: 6px;
     }
 
     &-brand {
@@ -160,7 +183,7 @@
     }
 
     .products-head-specification {
-        color: lighten($txt-body, 50%);
+        color: $txt-gray;
         font-size: 1em;
         font-weight: $font-weight-regular;
     }
@@ -173,11 +196,10 @@
 
 //not-available
 .not-available {
+    @include bg-black;
     position: absolute;
     bottom: 0;
     z-index: 1;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: #fff;
     border-radius: 0;
     border: none;
     padding: 5px;
@@ -208,11 +230,12 @@
     &-txt {
         position: absolute;
         bottom: 0;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         z-index: 1;
         background-color: rgba(112, 112, 112, 0.8);
-        color: #fff;
+        color: var(--txt-white);
+        ;
         border-radius: 0;
         border: none;
         padding: 5px;

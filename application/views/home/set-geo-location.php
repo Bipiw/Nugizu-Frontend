@@ -20,9 +20,9 @@ $geoAddress = isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $ge
             <?php echo Labels::getLabel("MSG_PLEASE_PROVIDE_YOUR_DELIVERY_LOCATION_TO_SEE_PRODUCTS_AT_NEARBY_STORE", $siteLangId); ?>
         </p>
         <div class="form-group">
-            <label class="form-label">Change Location </label>
+            <label class="form-label"><?php echo Labels::getLabel("LBL_CHANGE_LOCATION", $siteLangId); ?></label>
             <?php $value = ($geoAddress == Labels::getLabel("LBL_LOCATION", $siteLangId)) ? "" : $geoAddress; ?>
-            <input autocomplete="no" id="ga-autoComplete-header" class="geo-location_input pac-target-input"
+            <input autocomplete="no" id="ga-autoComplete-header" class="geo-location_input  pac-target-input"
                 title="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>"
                 placeholder="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>" type="search"
                 name="location" value="<?php echo $value; ?>">
@@ -32,7 +32,8 @@ $geoAddress = isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $ge
         </div>
         <button onclick="loadGeoLocation()" class="btn btn-brand btn-block btn-detect">
             <svg class="svg" width="18" height="18">
-                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#gps">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#gps">
                 </use>
             </svg>
             <span class="txt">

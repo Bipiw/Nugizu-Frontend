@@ -105,7 +105,7 @@
     .infobox__header {
         .infobox__badge {
             color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.15);
+            @include bg-blur-white;
         }
     }
 }

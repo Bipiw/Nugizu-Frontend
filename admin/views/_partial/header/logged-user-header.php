@@ -32,6 +32,7 @@
                     </div>
                     <div class="main-header-toolbar">
                         <div class="header-action">
+
                             <div class="header-action__item">
                                 <a class="header-action__trigger"
                                     href="<?php echo SiteTourHelper::getUrl(SiteTourHelper::STEP_CONFIGURATION); ?>"
@@ -163,12 +164,53 @@
                                         </div>
                                     </div>
                                     <div class="separator m-0"></div>
+
                                     <nav class="nav nav--header-account">
                                         <a href="<?php echo UrlHelper::generateUrl('profile'); ?>">
                                             <?php echo Labels::getLabel('LBL_MY_PROFILE', $siteLangId); ?></a>
                                         <a
                                             href="<?php echo UrlHelper::generateUrl('profile', 'index', ['changePassword']); ?>"><?php echo Labels::getLabel('LBL_CHANGE_PASSWORD', $siteLangId); ?></a>
+                                        <div class="theme-switch">
+                                            <span
+                                                class="theme-switch-txt"><?php echo Labels::getLabel('LBL_Appearance', $siteLangId); ?></span>
+                                            <input type="checkbox" class="checkbox" id="checkbox" />
+                                            <label for="checkbox" class="label">
+                                                <svg class="moon" width="16" height="16" stroke-width="1.5"
+                                                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M3 11.5066C3 16.7497 7.25034 21 12.4934 21C16.2209 21 19.4466 18.8518 21 15.7259C12.4934 15.7259 8.27411 11.5066 8.27411 3C5.14821 4.55344 3 7.77915 3 11.5066Z"
+                                                        stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                                <svg class="sun" width="16" height="16" stroke-width="1.5"
+                                                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z"
+                                                        stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M12 2V1" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M12 23V22" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                                <div class="ball"></div>
+                                            </label>
+                                        </div>
                                     </nav>
+
+
                                     <div class="separator m-0"></div>
                                     <nav class="nav nav--header-account">
                                         <?php if (1 < count($languages)) { ?>
@@ -207,7 +249,8 @@
             <?php if (isset($pageData['plang_recommendations']) && !empty($pageData['plang_recommendations'])) { ?>
                 <div class="alert alert-solid-info fade show" role="alert">
                     <div class="alert-icon"><svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#info">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#info">
                             </use>
                         </svg></div>
                     <div class="alert-text"><?php echo nl2br($pageData['plang_recommendations']); ?></div>
@@ -217,7 +260,8 @@
                 <div class="alert alert-solid-warning fade alertWarningJs show " role="alert">
                     <div class="alert-icon">
                         <svg class="svg" width="20" height="20">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#warning">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.yokart.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#warning">
                             </use>
                         </svg>
                     </div>

@@ -2,20 +2,25 @@
     &-head {
         margin-bottom: 2rem;
     }
+
     &-body {
         height: 300px;
         overflow-y: auto;
+
         .menu-section {
             padding: 0.5rem 0;
         }
+
         .menu .sidebar-dropdown-menu .nav_link {
             padding: 6px 13px;
-            &:hover {
-            }
+
+            &:hover {}
+
             &:before {
                 z-index: -1;
                 background-color: $bg-gray;
             }
+
             &:after {
                 #{$start-direction}: -6px;
             }
@@ -25,15 +30,18 @@
 
 .quick-search-list {
     font-size: 0.8rem;
+
     &-item {
         list-style: none;
         display: flex;
         flex-direction: column;
         margin: 0 !important;
         margin-bottom: 2.5rem !important;
+
         &:last-child {
             margin-bottom: 0 !important;
         }
+
         .title {
             padding: 0;
             margin: 0;
@@ -44,41 +52,49 @@
             font-size: 0.8rem;
             display: flex;
             align-items: center;
+
             &-icon {
                 margin-#{$end-direction}: 5px;
             }
         }
     }
+
     .search-result {
         display: inline-flex;
         align-items: center;
         padding: 4px 0;
+
         &__icon {
             display: none;
             margin-#{$end-direction}: 10px;
+
             .svg {
                 width: 12px;
                 height: 12px;
             }
         }
+
         &__link {
             color: currentColor;
             font-size: 0.875rem;
             display: block;
             position: relative;
+
             &:after {
                 transition: all 0.5s ease;
                 position: absolute;
-                right: 0rem;
+                #{$end-direction}: 0rem;
                 opacity: 0;
                 content: "→";
             }
+
             &:hover {
                 color: $brand-color;
                 text-decoration: none;
+
                 &:after {
                     transition: all 0.5s ease;
-                    right: -1rem;
+                    #{$end-direction}: -1rem;
                     width: auto;
                     opacity: 1;
                 }
@@ -94,6 +110,7 @@
     display: flex;
     justify-content: center;
     padding: 0.5rem 0;
+
     p {
         margin: 0;
     }

@@ -5,12 +5,10 @@ class AffiliateCommission extends MyAppModel
     public const DB_TBL = 'tbl_affiliate_commission_settings';
     public const DB_TBL_HISTORY = 'tbl_affiliate_commission_setting_history';
     public const DB_TBL_PREFIX = 'afcommsetting_';
-    private $db;
 
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject()
@@ -46,9 +44,9 @@ class AffiliateCommission extends MyAppModel
 
         $sql = "SELECT afcommsetting_fees,
         CASE 
-			WHEN (afcommsetting_prodcat_id > 0 ".$categoryArrCondition.") AND afcommsetting_user_id = '".$affiliateUserId."' THEN 1 
-			WHEN afcommsetting_prodcat_id = 0 AND afcommsetting_user_id = '".$affiliateUserId."' THEN 2
-			WHEN (afcommsetting_prodcat_id > 0 ".$categoryArrCondition.") AND afcommsetting_user_id = '0' THEN 3
+			WHEN (afcommsetting_prodcat_id > 0 " . $categoryArrCondition . ") AND afcommsetting_user_id = '" . $affiliateUserId . "' THEN 1 
+			WHEN afcommsetting_prodcat_id = 0 AND afcommsetting_user_id = '" . $affiliateUserId . "' THEN 2
+			WHEN (afcommsetting_prodcat_id > 0 " . $categoryArrCondition . ") AND afcommsetting_user_id = '0' THEN 3
 			WHEN afcommsetting_prodcat_id = 0 AND afcommsetting_user_id = '0' THEN 4
 		END 		
 		AS matches FROM " . static::DB_TBL . " where afcommsetting_user_id = " . $affiliateUserId . " or afcommsetting_user_id = 0
@@ -73,11 +71,11 @@ class AffiliateCommission extends MyAppModel
             'acsh_afcommsetting_is_mandatory' => $data['afcommsetting_is_mandatory'],
             'acsh_added_on' => date('Y-m-d H:i:s'),
         );
-        if ($this->db->insertFromArray(static::DB_TBL_HISTORY, $assignValues)) {
+        if (FatApp::getDb()->insertFromArray(static::DB_TBL_HISTORY, $assignValues)) {
             return true;
         }
 
-        $this->error = $this->db->getError();
+        $this->error = FatApp::getDb()->getError();
         return false;
     }
 

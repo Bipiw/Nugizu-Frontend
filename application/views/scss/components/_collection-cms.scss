@@ -1,13 +1,13 @@
 //security-floor
 .security-floor {
+    background-color: #000;
+    color: #fff;
     background-size: cover;
     background-repeat: no-repeat;
-    background-color: #000;
     background-position: center;
     margin: auto;
     overflow: hidden;
     width: 100%;
-    color: #fff;
     position: relative;
     // padding: $section-space ;
     padding: calc(1rem + 3vw) 0;
@@ -36,7 +36,7 @@
     &-card {
         backdrop-filter: blur(50px);
         background: hsla(0, 0%, 100%, 0.11);
-        border-radius: 10px;
+        border-radius: $radius;
         font-size: 1rem;
         overflow: hidden;
         padding: 1.5rem;
@@ -99,7 +99,7 @@
             content: "";
             display: inline-block;
             height: 86%;
-            left: 0;
+            #{$start-direction}: 0;
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
@@ -115,11 +115,12 @@
         }
 
         p {
-            white-space: nowrap;
+            // white-space: nowrap;
             font-size: 1rem;
             color: $txt-gray;
             margin: 0;
             padding: 0;
+            // @include truncate(100%);
         }
     }
 }

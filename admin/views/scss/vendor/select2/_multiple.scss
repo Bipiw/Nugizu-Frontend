@@ -27,7 +27,7 @@
         border: none;
         font-size: 100%;
         margin-top: 5px;
-        margin-left: 5px;
+        margin-#{$start-direction}: 5px;
         padding: 0;
         max-width: 100%;
         resize: none;

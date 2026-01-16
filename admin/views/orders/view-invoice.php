@@ -200,7 +200,7 @@ $taxableAmount = CommonHelper::orderProductAmount($orderDetail, 'TAXABLE_AMOUNT'
                         <tr>
                             <td><strong><?php echo Labels::getLabel('LBL_Order', $siteLangId); ?>:</strong> <?php echo $orderDetail['order_number']; ?><br><strong><?php echo Labels::getLabel('LBL_Invoice_Number', $siteLangId); ?>:</strong> <?php echo $orderDetail['op_invoice_number']; ?><br><strong><?php echo Labels::getLabel('LBL_Payment_Method', $siteLangId); ?>:</strong> <?php echo $paymentMethodName; ?>
                             </td>
-                            <td><strong><?php echo Labels::getLabel('LBL_Order_Date', $siteLangId); ?>:</strong> <?php echo FatDate::format($orderDetail['order_date_added']); ?><br>
+                            <td><strong><?php echo Labels::getLabel('LBL_Order_Date', $siteLangId); ?>:</strong> <?php echo FatDate::format($orderDetail['order_date_added']); ?><br><strong><?php echo Labels::getLabel('LBL_FulFillment_Type', $siteLangId); ?>:</strong> <?php echo $fulFillmentArr[$orderDetail['order_fulfillment_type']]; ?><br>
                                 <?php if (!empty($orderDetail['opship_tracking_number'])) { ?>
                                     <strong><?php echo Labels::getLabel('LBL_Tracking_ID', $siteLangId); ?>:</strong><?php echo $orderDetail['opship_tracking_number']; ?>
                                 <?php } ?>
@@ -217,7 +217,7 @@ $taxableAmount = CommonHelper::orderProductAmount($orderDetail, 'TAXABLE_AMOUNT'
                         <tr>
                             <th width="<?php echo ($col6) ? '35%' : '55%'; ?>" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; "><?php echo Labels::getLabel('LBL_Item', $siteLangId); ?></th>
                             <th width="15%" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; "><?php echo Labels::getLabel('LBL_Price', $siteLangId); ?></th>
-                            <th width="10%" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; "><?php echo Labels::getLabel('LBL_Qty', $siteLangId); ?></th>
+                            <th width="10%" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; "><?php echo Labels::getLabel('LBL_QTY/SLOTS', $siteLangId); ?></th>
                             <?php if ($col6) { ?>
                                 <th width="15%" style="padding:10px; ;text-align: <?php echo CommonHelper::getLayoutDirection() == 'rtl' ? 'right' : 'left'; ?>; border-bottom:1px solid #ddd; background-color:#ddd; ">
                                     <?php if (FatApp::getConfig('CONF_TAX_CATEGORIES_CODE', FatUtility::VAR_INT, 1)) {

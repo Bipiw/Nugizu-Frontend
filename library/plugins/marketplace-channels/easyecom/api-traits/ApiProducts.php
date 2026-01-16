@@ -28,7 +28,7 @@ trait ApiProducts
         $srch->addCondition('selprod_active', '=', applicationConstants::ACTIVE);
         $srch->addCondition('sp.selprod_product_id', '=', $productId);
         $rs = $srch->getResultSet();
-        return $this->db->fetchAll($rs);
+        return FatApp::getDb()->fetchAll($rs);
     }
 
     /**
@@ -52,7 +52,7 @@ trait ApiProducts
             ]);
             $srch->addCondition('selprodoption_selprod_id', '=', $row['selprod_id']);
             $rs = $srch->getResultSet();
-            $row['options'] = $this->db->fetchAll($rs);
+            $row['options'] = FatApp::getDb()->fetchAll($rs);
         }
         return true;
     }
@@ -133,7 +133,6 @@ trait ApiProducts
      */
     public function getProducts(array $post): array
     {
-        $this->db = FatApp::getDb();
         $page = !isset($post['page']) || 1 > $post['page'] ? 1 : $post['page'];
 
         $pagesize = FatApp::getConfig('CONF_ITEMS_PER_PAGE_CATALOG', FatUtility::VAR_INT, 50);
@@ -170,7 +169,7 @@ trait ApiProducts
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
         $rs = $srch->getResultSet();
-        $products = $this->db->fetchAll($rs);
+        $products = FatApp::getDb()->fetchAll($rs);
 
         foreach ($products as &$row) {
             $productId = FatUtility::int($row['product_id']);

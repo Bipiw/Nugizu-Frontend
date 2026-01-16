@@ -313,6 +313,10 @@ class LibHelper extends FatUtility
 
     public static function emailAddressMasking(string $email): string
     {
+        if (empty($email)) {
+            return '';
+        }
+
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             list($first, $last) = explode('@', $email);
             $first = str_replace(substr($first, 1), str_repeat('*', strlen($first) - 2), $first) . substr($first, -1);
@@ -570,5 +574,35 @@ class LibHelper extends FatUtility
             $value = $str . $value;
         });
         return $arr;
+    }
+
+    public static function correctMisspelled($keyword)
+    {
+        $pluginObj = new Plugin();
+        $pluginData = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, ['plugin_code', 'plugin_id', 'plugin_type', 'plugin_active']);
+        if (!empty($pluginData) && $pluginData['plugin_active'] == applicationConstants::YES) {
+            $langId = CommonHelper::getLangId();
+            $pluginObj = LibHelper::callPlugin($pluginData['plugin_code'], [$langId], $error, $langId);
+            if (false === $pluginObj->init()) {
+                return $keyword;
+            }
+            $langArr =  Language::getAllCodesAssoc();
+            $content = $pluginObj->matchingWord($keyword, $langArr[$langId]);
+            if (empty($content) || false == $content['status']) {
+                return $keyword;
+            }
+            return $content['data']['keyword'];
+        } else {
+            return $keyword;
+        }
+    }
+
+    public static function trackEvent(string $eventName, int $langId,  $isApiCall = false, mixed $value = null, array $data = [])
+    {
+        $plugin = LibHelper::callPlugin('MetaPixelConversion', [$langId], $error, $langId);
+        if ($plugin) {
+            return $plugin->sendEvent($eventName, $value, $isApiCall, $data);
+        }
+        return true;
     }
 }

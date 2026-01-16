@@ -107,7 +107,7 @@ class ProductsController extends MyAppController
                 break;
         }
 
-        $get['vtype']  = $get['vtype'] ?? 'grid';
+        $get['vtype'] = $get['vtype'] ?? 'grid';
         if (!FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '')) && $get['vtype'] == 'map') {
             $get['vtype'] = 'grid';
         }
@@ -151,6 +151,8 @@ class ProductsController extends MyAppController
             $et->sendRequest();
         }
 
+        LibHelper::trackEvent('Products-listing-' . $method, $this->siteLangId, MOBILE_APP_API_CALL, null, $get);
+
         if (FatUtility::isAjaxCall() && $viewType != 'popupProduct' && $viewType != 'popup') {
             $this->set('products', $data['products']);
             $this->set('tRightRibbons', $tRightRibbons);
@@ -186,8 +188,8 @@ class ProductsController extends MyAppController
         $data['tRightRibbons'] = $tRightRibbons;
         $data['tRightRibbons'] = $tRightRibbons;
         $data['showBreadcrumb'] = true;
+        $data['prodTypeArr'] = $get['type'] ?? [];
         $this->set('data', $data);
-
         $this->includeProductPageJsCss();
         $this->_template->addJs('js/slick.min.js');
         $this->_template->render(true, true, 'products/index.php');
@@ -270,6 +272,11 @@ class ProductsController extends MyAppController
             $catProdSrchObj = $this->getFilterSearchObj($langIdForKeywordSeach, $catCriteria);
             $catProdSrchObj->doNotCalculateRecords();
             $catProdSrchObj->removeFld('1 as availableInLocation');
+
+            $prodType =  FatApp::getPostedData('prodTypeArr', FatUtility::VAR_STRING, '');
+            if (!empty($prodType)) {
+                $catProdSrchObj->addCondition('product_type', 'in', [$prodType]);
+            }
             $categoriesArr = FilterHelper::getCategories($this->siteLangId, $categoryId, $catProdSrchObj, $cacheKey);
         }
         /* ] */
@@ -373,6 +380,52 @@ class ProductsController extends MyAppController
         }
         $conditionsArr = array_filter($conditionsArr);
         /* ] */
+        $productTypeArr = array();
+        $productTypes = CacheHelper::get('prodtypes' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
+        if (!$productTypes) {
+            $typeArr = Product::getProductTypes($this->siteLangId);
+            $types = array();
+            foreach ($typeArr as $key => $val) {
+                $typesrch = clone $prodSrchObj;
+                $typesrch->setPageSize(1);
+                $typesrch->doNotCalculateRecords();
+                $typesrch->addMultipleFields(array('product_type'));
+                $typesrch->addCondition('product_type', '=', $key);
+                $typers = $typesrch->getResultSet();
+                $row = $db->fetch($typers);
+                if (!empty($row)) {
+                    $productTypeArr[] = $row;
+                }
+            }
+            CacheHelper::create('prodtypes' . $cacheKey, serialize($productTypeArr));
+        } else {
+            $productTypeArr = unserialize($productTypes);
+        }
+        $productTypeArr = array_filter($productTypeArr);
+        /* Condition filters data[ */
+        /* $shopTypesArr = array();
+        $shopType = CacheHelper::get('shopType' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
+        if (!$shopType) {
+            $shopTypeArr = Shop::getTypes($this->siteLangId);
+            $shopType = array();
+            foreach ($shopTypeArr as $key => $val) {
+                $shopTypeSrch = clone $prodSrchObj;
+                $shopTypeSrch->setPageSize(1);
+                $shopTypeSrch->doNotCalculateRecords();
+                $shopTypeSrch->addMultipleFields(array('shop_type'));
+                $shopTypeSrch->addCondition('shop_type', '=', $key);              
+                $shopTypeRs = $shopTypeSrch->getResultSet();
+                $row = $db->fetch($shopTypeRs);
+                if (!empty($row)) {
+                    $shopTypesArr[] = $row;
+                }
+            }
+            CacheHelper::create('shopType' . $cacheKey, serialize($shopTypesArr));
+        } else {
+            $shopTypesArr = unserialize($shopType);
+        }
+        $shopTypesArr = array_filter($shopTypesArr);  */
+        /* ] */
 
         /* Price Filters[ */
         $priceArr = FilterHelper::getPrice($headerFormParamsAssocArr, $this->siteLangId);
@@ -433,11 +486,30 @@ class ProductsController extends MyAppController
         if (array_key_exists('condition', $headerFormParamsAssocArr)) {
             $conditionsCheckedArr = $headerFormParamsAssocArr['condition'];
         }
+        $typesCheckedArr = array();
+        if (array_key_exists('type', $headerFormParamsAssocArr)) {
+            $typesCheckedArr = $headerFormParamsAssocArr['type'];
+        }
+
+        $shopTypesCheckedArr = array();
+        if (array_key_exists('stype', $headerFormParamsAssocArr)) {
+            $shopTypesCheckedArr = $headerFormParamsAssocArr['stype'];
+        }
 
         $availability = 0;
         if (array_key_exists('out_of_stock', $headerFormParamsAssocArr)) {
             $availability = $headerFormParamsAssocArr['out_of_stock'];
         }
+
+        $attrList = array();
+        $attrCheckedArr = array();
+        if (empty($keyword) && $categoryId && FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) {
+            $attrCheckedArr = FilterHelper::selectedAttributes($headerFormParamsAssocArr);
+            $prodCatObj = new ProductCategory($categoryId);
+            $attrList = $prodCatObj->getAttrDetail($this->siteLangId, [AttrGroupAttribute::ATTRTYPE_SELECT_BOX, AttrGroupAttribute::ATTRTYPE_CHECKBOXES]);
+        }
+        $this->set('attrList', $attrList);
+        $this->set('attrCheckedArr', $attrCheckedArr);
 
         $productFiltersArr = array('count_for_view_more' => FatApp::getConfig('CONF_COUNT_FOR_VIEW_MORE', FatUtility::VAR_INT, 5));
 
@@ -448,7 +520,11 @@ class ProductsController extends MyAppController
         $this->set('brandsCheckedArr', $brandsCheckedArr);
         $this->set('optionValueCheckedArr', $optionValueCheckedArr);
         $this->set('conditionsArr', $conditionsArr);
+        $this->set('productTypeArr', $productTypeArr);
+        /*   $this->set('shopTypesArr', $shopTypesArr); */
         $this->set('conditionsCheckedArr', $conditionsCheckedArr);
+        $this->set('typesCheckedArr', $typesCheckedArr);
+        $this->set('shopTypesCheckedArr', $shopTypesCheckedArr);
         $this->set('options', $options);
         $this->set('priceArr', $priceArr);
         $this->set('priceInFilter', $priceInFilter);
@@ -536,11 +612,8 @@ class ProductsController extends MyAppController
         $prodSrch = clone $prodSrchObj;
         $prodSrch->setLocationBasedInnerJoin(false);
         $prodSrch->setGeoAddress();
-        $prodSrch->setDefinedCriteria(0, 0, array('product_id' => $productId), false);
+        $prodSrch->setDefinedCriteria(0, 0, array('product_id' => $productId, 'doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true), false);
         $prodSrch->joinProductToCategory();
-        $prodSrch->joinShopSpecifics();
-        $prodSrch->joinProductSpecifics();
-        $prodSrch->joinSellerProductSpecifics();
         $prodSrch->joinSellerSubscription();
         $prodSrch->addSubscriptionValidCondition();
         $prodSrch->validateAndJoinDeliveryLocation(false);
@@ -555,13 +628,7 @@ class ProductsController extends MyAppController
         if (UserAuthentication::isUserLogged()) {
             $loggedUserId = UserAuthentication::getLoggedUserId();
         }
-        if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
-            $prodSrch->joinFavouriteProducts($loggedUserId);
-            $prodSrch->addFld('IFNULL(ufp_id, 0) as ufp_id');
-        } else {
-            $prodSrch->joinUserWishListProducts($loggedUserId);
-            $prodSrch->addFld('COALESCE(uwlp.uwlp_selprod_id, 0) as is_in_any_wishlist');
-        }
+
         $prodSrch->addCondition('selprod_code', 'IS NOT', 'mysql_func_null', 'and', true);
         $prodSrch->addMultipleFields(
             array(
@@ -590,6 +657,7 @@ class ProductsController extends MyAppController
                 'selprod_warranty',
                 'selprod_return_policy',
                 'selprodComments',
+                'selprodFeatures',
                 'theprice',
                 'selprod_stock',
                 'selprod_threshold_stock_level',
@@ -597,7 +665,6 @@ class ProductsController extends MyAppController
                 'brand_id',
                 'COALESCE(brand_name, brand_identifier) as brand_name',
                 'brand_short_description',
-                'user_name',
                 'shop_id',
                 'COALESCE(shop_name, shop_identifier) as shop_name',
                 'splprice_display_dis_type',
@@ -610,23 +677,28 @@ class ProductsController extends MyAppController
                 'selprod_available_from',
                 'selprod_min_order_qty',
                 'product_updated_on',
-                'product_warranty',
-                'selprod_return_age',
-                'selprod_cancellation_age',
-                'shop_return_age',
-                'shop_cancellation_age',
                 'selprod_fulfillment_type',
                 'shop_fulfillment_type',
                 'product_fulfillment_type',
                 'product_attachements_with_inventory',
                 'selprod_product_id',
-                'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name',
-                'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name',
                 'selprod_condition',
-                'product_warranty_unit',
                 'shop_rfq_enabled',
                 'selprod_cart_type',
-                'selprod_hide_price'
+                'selprod_hide_price',
+                'selprod_instant_delivery',
+                'ptc_prodcat_id',
+                'shop_ship_by_me',
+                'shop_instant_delivery',
+                'shop_phone',
+                'shop_phone_dcode',
+                'selprod_updated_on',
+                'product_show_contact',
+                'selprod_lng',
+                'selprod_lat',
+                'selprod_has_location',
+                'shop_country_id',
+                'shop_state_id',
             )
         );
         $productRs = $prodSrch->getResultSet();
@@ -634,10 +706,68 @@ class ProductsController extends MyAppController
         $row = (is_array($row) ? $row : []);
 
         if (!empty($row)) {
+            $row['is_in_any_wishlist'] = 0;
+            $row['ufp_id'] = 0;
+            $row['shop_state_name'] = '';
+            $row['shop_country_name'] = '';
+
+            $shopSpecific = ShopSpecifics::getAttributesById($row['shop_id'], ['shop_return_age',  'shop_cancellation_age']);
+            if (!$shopSpecific) {
+                $shopSpecific = ['shop_return_age' => 0, 'shop_cancellation_age' => 0];
+            }
+
+            $prodSpecific = ProductSpecifics::getAttributesById($row['product_id'], ['product_warranty', 'product_warranty_unit']);
+            if (!$prodSpecific) {
+                $prodSpecific = ['product_warranty' => 0, 'product_warranty_unit' => 0];
+            }
+            $selProdSpecific = SellerProductSpecifics::getAttributesById($row['selprod_id'], ['selprod_return_age', 'selprod_cancellation_age']);
+            if (!$selProdSpecific) {
+                $selProdSpecific = ['selprod_return_age' => 0, 'selprod_cancellation_age' => 0];
+            }
+
+            $row = array_merge($row, $shopSpecific, $prodSpecific, $selProdSpecific);
+            $row['user_name'] = User::getAttributesById($row['selprod_user_id'], 'user_name');
+
+            $state = States::getSearchObject(true, $this->siteLangId);
+            $state->joinTable(Countries::DB_TBL, 'INNER JOIN', 'state_country_id=country_id', 'c');
+            $state->joinTable(Countries::DB_TBL_LANG, 'LEFT JOIN', 'countrylang_country_id=country_id', 'cl');
+            $state->doNotCalculateRecords();
+            $state->doNotLimitRecords();
+            $state->addMultipleFields(['COALESCE(state_name,state_identifier) as shop_state_name', 'COALESCE(country_name,country_code) as shop_country_name']);
+            $state->addCondition('country_id', '=', $row['shop_country_id']);
+            $state->addCondition('state_id', '=', $row['shop_state_id']);
+            $state->addCondition('countrylang_lang_id', '=', $this->siteLangId);
+            $res = FatApp::getDb()->fetch($state->getResultSet());
+            $row['shop_state_name'] = $res['shop_state_name'] ?? '';
+            $row['shop_country_name'] = $res['shop_country_name'] ?? '';
+
+            if ($loggedUserId) {
+                if (FatApp::getConfig('CONF_ADD_FAVORITES_TO_WISHLIST', FatUtility::VAR_INT, 1) == applicationConstants::NO) {
+                    $favSrch = new SearchBase(Product::DB_TBL_PRODUCT_FAVORITE);
+                    $favSrch->doNotCalculateRecords();
+                    $favSrch->doNotLimitRecords();
+                    $favSrch->addCondition('ufp_selprod_id', '=', 'mysql_func_' . $row['selprod_id'], 'AND', true);
+                    $favSrch->addCondition('ufp_user_id', '=', 'mysql_func_' . $loggedUserId, 'AND', true);
+                    $favSrch->addMultipleFields(array('ufp_id'));
+                    $res = FatApp::getDb()->fetch($favSrch->getResultSet());
+                    $row['ufp_id'] = $res['ufp_id'] ?? 0;
+                } else {
+                    $wislistPSrchObj = new UserWishListProductSearch();
+                    $wislistPSrchObj->joinWishLists();
+                    $wislistPSrchObj->doNotCalculateRecords();
+                    $wislistPSrchObj->doNotLimitRecords();
+                    $wislistPSrchObj->addCondition('uwlist_user_id', '=', 'mysql_func_' . $loggedUserId, 'AND', true);
+                    $wislistPSrchObj->addCondition('uwlp_selprod_id', '=', 'mysql_func_' . $row['selprod_id'], 'AND', true);
+                    $wislistPSrchObj->addMultipleFields(array('uwlp_selprod_id', 'uwlp_uwlist_id'));
+                    $res = FatApp::getDb()->fetch($wislistPSrchObj->getResultSet());
+                    $row['is_in_any_wishlist'] = (isset($res['uwlp_selprod_id']) && $res['uwlp_selprod_id'] > 0) ? 1 : 0;
+                }
+            }
+
             $selProdReviewObj = $this->getSelProdReviewObj();
             $selProdReviewObj->addCondition('spr.spreview_product_id', '=', 'mysql_func_' . $productId, 'AND', true);
             $selProdReviewObj->addCondition('spreview_product_id', '=', $row['product_id']);
-            $row += (array)FatApp::getDb()->fetch($selProdReviewObj->getResultSet());
+            $row += (array) FatApp::getDb()->fetch($selProdReviewObj->getResultSet());
             $row['prod_rating'] = $row['prod_rating'] ?? 0;
             $row['totReviews'] = $row['totReviews'] ?? 0;
         }
@@ -806,23 +936,37 @@ class ProductsController extends MyAppController
                 }
             }
 
-            $fulfillmentType = $product['selprod_fulfillment_type'];
+            $fulfillmentType = Shipping::getSelProdFulFillmentType($this->siteLangId, $product['product_id'], $isProductShippedBySeller, $product['product_seller_id'], $product['selprod_fulfillment_type'], $product['selprod_id']);
+            /* $fulfillmentType = $product['selprod_fulfillment_type'];
             if (true == $isProductShippedBySeller) {
-                if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_ALL) {
+                if ($product['shop_fulfillment_type'] != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = $product['shop_fulfillment_type'];
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
             } else {
                 $fulfillmentType = isset($product['product_fulfillment_type']) ? $product['product_fulfillment_type'] : Shipping::FULFILMENT_SHIP;
                 $product['selprod_fulfillment_type'] = $fulfillmentType;
-                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_ALL) {
+                if (FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1) != Shipping::FULFILMENT_SHIP_AND_PICKUP) {
                     $fulfillmentType = FatApp::getConfig('CONF_FULFILLMENT_TYPE', FatUtility::VAR_INT, -1);
                     $product['selprod_fulfillment_type'] = $fulfillmentType;
                 }
-            }
+            } 
 
             if (in_array($product['product_type'], [Product::PRODUCT_TYPE_DIGITAL, Product::PRODUCT_TYPE_SERVICE])) {
-                $fulfillmentType = Shipping::FULFILMENT_ALL;
+                $fulfillmentType = Shipping::FULFILMENT_SHIP_AND_PICKUP;
+            }*/
+
+            if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+                $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+                $slots = $cartObj->getServiceSlots($selprod_id);
+                $slotsArr = [];
+                foreach ($slots as $slot) {
+                    $resArr = TimeSlot::convertStringToArr($slot);
+                    if (!empty($resArr)) {
+                        $slotsArr[] = $resArr;
+                    }
+                }
+                $product['service_slots'] = $slotsArr;
             }
 
             $this->set('fulfillmentType', $fulfillmentType);
@@ -845,7 +989,7 @@ class ProductsController extends MyAppController
             /* ] */
 
             $optionSrchObj = new ProductSearch($this->siteLangId);
-            $optionSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true]);
+            $optionSrchObj->setDefinedCriteria(0, 0, ['doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true]);
             $optionSrchObj->doNotCalculateRecords();
             $optionSrchObj->doNotLimitRecords();
             $optionSrchObj->joinTable(SellerProduct::DB_TBL_SELLER_PROD_OPTIONS, 'LEFT OUTER JOIN', 'selprod_id = tspo.selprodoption_selprod_id', 'tspo');
@@ -911,10 +1055,10 @@ class ProductsController extends MyAppController
 
         if (1 == $page || false === MOBILE_APP_API_CALL) {
             $srch = new ShopSearch($this->siteLangId);
-            $srch->setDefinedCriteria($this->siteLangId);
+            $srch->setDefinedCriteria($this->siteLangId, true, true);
             $srch->doNotCalculateRecords();
             $srch->addMultipleFields(
-                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy',  'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city')
+                array('shop_id', 'shop_user_id', 'shop_ltemplate_id', 'shop_created_on', 'COALESCE(shop_name, shop_identifier) as shop_name', 'shop_description', 'shop_payment_policy', 'shop_delivery_policy', 'shop_refund_policy', 'COALESCE(shop_country_l.country_name,shop_country.country_code) as shop_country_name', 'COALESCE(shop_state_l.state_name,state_identifier) as shop_state_name', 'shop_city', 'shop_lng', 'shop_lat', 'shop_avg_rating', 'shop_total_reviews')
             );
             $srch->addCondition('shop_id', '=', $product['shop_id']);
             $srch->setPageSize(1);
@@ -923,7 +1067,7 @@ class ProductsController extends MyAppController
 
             $shop_rating = 0;
             if (FatApp::getConfig("CONF_ALLOW_REVIEWS", FatUtility::VAR_INT, 0)) {
-                $shop_rating = SelProdRating::getSellerRating($shop['shop_user_id'], true);
+                $shop_rating = $shop['shop_avg_rating'] ?? SelProdRating::getSellerRating($shop['shop_user_id'], true);
             }
 
 
@@ -952,6 +1096,16 @@ class ProductsController extends MyAppController
             $displayProductNotAvailableLable = true;
         }
 
+        /* Get Product Custom Fields */
+        $prodCatAttributes = $prodCustomFldsData = array();
+        if (isset($product['ptc_prodcat_id']) && 0 < $product['ptc_prodcat_id']) {
+            $prodCatObj = new ProductCategory($product['ptc_prodcat_id']);
+            $prodCatAttr = $prodCatObj->getAttrDetail($this->siteLangId, 0, 'attr_attrgrp_id');
+            $prodCatAttributes = $this->formatAttributes($prodCatAttr);
+            $prodCustomFldsData = $this->getCustomFields($product['product_id']);
+        }
+        //print_r($prodCustomFldsData);
+        //print_r($prodCatAttributes);
         $tRightRibbons = Badge::getRibbons($this->siteLangId, Badge::RIBB_POS_TRIGHT, [$selprod_id]);
         $selProdRibbons = [];
         if (array_key_exists($selprod_id, $tRightRibbons)) {
@@ -965,6 +1119,8 @@ class ProductsController extends MyAppController
         $this->set('productView', true);
         $this->set('displayProductNotAvailableLable', $displayProductNotAvailableLable);
         $this->set('sellers', [$product]);
+        $this->set('productCustomFields', $prodCustomFldsData);
+        $this->set('attributes', $prodCatAttributes);
 
         $this->set('currSelprodId', $selprod_id);
         $this->set('canSubmitFeedback', $canSubmitFeedback);
@@ -976,7 +1132,7 @@ class ProductsController extends MyAppController
             $this->set('product', $product);
             $this->set('shop_rating', $shop_rating);
             $this->set('shop', $shop);
-            $this->set('shopTotalReviews', SelProdReview::getSellerTotalReviews($shop['shop_user_id'], true));
+            $this->set('shopTotalReviews', $shop['shop_total_reviews'] ?? SelProdReview::getSellerTotalReviews($shop['shop_user_id'], true));
             $this->set('productImagesArr', $productGroupImages);
 
 
@@ -986,7 +1142,7 @@ class ProductsController extends MyAppController
 
             $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($selprod_id);
             $this->set('currentStock', $currentStock);
-            $this->set('isOutOfMinOrderQty', ((int)($product['selprod_min_order_qty'] > $currentStock)));
+            $this->set('isOutOfMinOrderQty', ((int) ($product['selprod_min_order_qty'] > $currentStock)));
 
             /* Get Product Volume Discount (if any)[ */
             $this->set('volumeDiscountRows', $sellerProduct->getVolumeDiscounts());
@@ -995,6 +1151,9 @@ class ProductsController extends MyAppController
             if (!empty($product)) {
                 $afile_id = !empty($productGroupImages) ? array_keys($productGroupImages)[0] : 0;
                 $this->set('socialShareContent', $this->getOgTags($product, $afile_id));
+            }
+            if (true === MOBILE_APP_API_CALL) {
+                $this->set('groupedCustomFields', $this->groupProductCustomfield($prodCatAttributes, $prodCustomFldsData, $this->siteLangId));
             }
         }
 
@@ -1163,13 +1322,78 @@ class ProductsController extends MyAppController
             }
             $et->sendRequest();
         }
-
+        if (1 == $page) {
+            LibHelper::trackEvent('product-view', $this->siteLangId, MOBILE_APP_API_CALL, null, ['product_id' => $selprod_id]);
+        }
 
         if (false === MOBILE_APP_API_CALL) {
             // $this->includeFeatherLight();
             $this->_template->addJs(['js/popper.min.js', 'js/slick.min.js', 'js/jquery.fancybox.min.js']);
         }
         $this->_template->render();
+    }
+
+    public function getSelectedSlots(int $selprodId)
+    {
+        if (1 > $selprodId) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
+        $product = [];
+        $loggedUserId = 0;
+        if (UserAuthentication::isUserLogged()) {
+            $loggedUserId = UserAuthentication::getLoggedUserId();
+        }
+
+        $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+        $slots = $cartObj->getServiceSlots($selprodId);
+        $slotsArr = [];
+        foreach ($slots as $slot) {
+            $resArr = TimeSlot::convertStringToArr($slot);
+            if (!empty($resArr)) {
+                $slotsArr[] = $resArr;
+            }
+        }
+        $product['service_slots'] = $slotsArr;
+        $product['selprod_id'] = $selprodId;
+        $this->set('product', $product);
+        $this->_template->render(false, false);
+    }
+
+    private function formatAttributes(array $prodCatAttr): array
+    {
+        $response = array();
+        foreach ($prodCatAttr as $attr) {
+            $response[$attr['attr_attrgrp_id']]['attr_group_name'] = $attr['attrgrp_name'];
+            $response[$attr['attr_attrgrp_id']]['attributes'][] = $attr;
+        }
+
+        $formattedArr = $response;
+        if (isset($response[0]) && !empty($response[0])) {
+            $othersArr[] = $response[0];
+            unset($response[0]);
+            $formattedArr = $response + $othersArr;
+        }
+        return $formattedArr;
+    }
+
+    private function getCustomFields(int $catalogId): array
+    {
+        $infoAttributes = Product::getProductNumericAttributes($catalogId, true);
+        $textualAttributes = Product::getProductTextualAttributes($catalogId, $this->siteLangId);
+
+        if (empty($infoAttributes)) {
+            $infoAttributes = $textualAttributes;
+        } else {
+            foreach ($textualAttributes as $textualAttribute) {
+                $key = $textualAttribute['prodtxtattr_attrgrp_id'];
+                if (!empty($infoAttributes[$key])) {
+                    $infoAttributes[$key] = $infoAttributes[$key] + $textualAttribute;
+                } else {
+                    $infoAttributes[$key] = $textualAttribute;
+                }
+            }
+        }
+        return $infoAttributes;
     }
 
     public function moreSellersRows(string $selprodCode, int $sellerId)
@@ -1508,6 +1732,7 @@ class ProductsController extends MyAppController
     public function searchProducttagsAutocomplete()
     {
         $keyword = FatApp::getPostedData("keyword");
+        $productType = FatApp::getPostedData('product_type', FatUtility::VAR_INT, 1);
 
         $recentSearchArr = [];
         if (isset($_COOKIE['recentSearchKeywords_' . $this->siteLangId])) {
@@ -1528,7 +1753,7 @@ class ProductsController extends MyAppController
             $this->set('html', $html);
             $this->_template->render(false, false, 'json-success.php', false, false);
         }
-        $cacheKey = $this->siteLangId . '-' .  urlencode($keyword);
+        $cacheKey = $this->siteLangId . '-' . urlencode($keyword) . '-' . $productType;
 
 
         $autoSuggetionsCache = CacheHelper::get('autoSuggetionsCache' . $cacheKey, CONF_FILTER_CACHE_TIME, '.txt');
@@ -1545,6 +1770,9 @@ class ProductsController extends MyAppController
             $prodSrchObj->joinShops(0, true, true, 0, true);
             $prodSrchObj->joinProductToCategory($this->siteLangId);
             $prodSrchObj->joinProductToTax();
+            if (0 < $productType) {
+                $prodSrchObj->addCondition('product_type', '=', $productType);
+            }
             /*$prodSrchObj->validateAndJoinDeliveryLocation(false, false);*/
             $prodSrchObj->joinBrands($this->siteLangId);
 
@@ -1579,6 +1807,9 @@ class ProductsController extends MyAppController
             $catSrch->joinShops(0, true, true, 0, true);
             $catSrch->joinBrands(0);
             $catSrch->joinSellerSubscription(0, false, true);
+            if (0 < $productType) {
+                $catSrch->addCondition('product_type', '=', $productType);
+            }
             $catSrch->addSubscriptionValidCondition();
             $catSrch->doNotCalculateRecords();
 
@@ -1611,12 +1842,17 @@ class ProductsController extends MyAppController
             }
 
             $srch = Tag::getSearchObject($this->siteLangId);
+            if (0 < $productType) {
+                $srch->joinTable(Product::DB_PRODUCT_TO_TAG, 'LEFT OUTER JOIN', 't.tag_id = ptt.ptt_tag_id', 'ptt');
+                $srch->joinTable(Product::DB_TBL, 'LEFT OUTER JOIN', 'p.product_id = ptt.ptt_product_id', 'p');
+                $srch->addCondition('product_type', '=', $productType);
+            }
             $srch->doNotCalculateRecords();
             $srch->setPageSize(10);
-            $srch->addMultipleFields(array('tag_id', 'tag_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", tag_name) > 0 , LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", tag_name), 99) as level'));
+            $srch->addMultipleFields(array('t.tag_id', 't.tag_name', 'if(LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", t.tag_name) > 0 , LOCATE("' . FatApp::getDb()->quoteVariable($keyword) . '", t.tag_name), 99) as level'));
             $srch->addOrder('level');
-            $srch->addGroupby('tag_id');
-            $srch->addHaving('tag_name', 'LIKE', '%' . urldecode($keyword) . '%');
+            $srch->addGroupby('t.tag_id');
+            $srch->addHaving('t.tag_name', 'LIKE', '%' . urldecode($keyword) . '%');
             $tags = FatApp::getDb()->fetchAll($srch->getResultSet());
             $prodArr = [];
             if (empty($tags)) {
@@ -1728,7 +1964,7 @@ class ProductsController extends MyAppController
         $frm = new Form('frmBuyProduct', array('id' => 'frmBuyProduct'));
         $fld = $frm->addTextBox(Labels::getLabel('FRM_QUANTITY', $formLangId), 'quantity', 1);
         $fld->requirements()->setIntPositive();
-        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-brand btn-block quickView add-to-cart add-to-cart--js" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
+        $frm->addHTML('', 'btnAddToCart', '<button name="btnAddToCart" type="submit" id="btnAddToCart" class="btn btn-add-to-cart quickView add-to-cart addToCartJs" data-cart-has-product="' . ($cart->hasProducts() && $this->sellerId != $this->cartSellerId && 0 < FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)) . '"> ' . Labels::getLabel('BTN_ADD_TO_CART', $formLangId) . '</button>');
         $frm->addHiddenField('', 'selprod_id');
         return $frm;
     }
@@ -1891,6 +2127,7 @@ class ProductsController extends MyAppController
         $prodSrch->addMultipleFields(
             array(
                 'product_id',
+                'product_type',
                 'COALESCE(product_name,product_identifier ) as product_name',
                 'product_seller_id',
                 'product_model',
@@ -2265,6 +2502,7 @@ class ProductsController extends MyAppController
         $post = FatApp::getPostedData();
         $srch = Tax::getSearchObject($this->siteLangId, true);
         $srch->addCondition('taxcat_deleted', '=', 0);
+        $srch->addCondition('taxcat_id', '!=', -1);
         $activatedTaxServiceId = Tax::getActivatedServiceId();
 
         $srch->addFld('taxcat_id');
@@ -2482,5 +2720,287 @@ class ProductsController extends MyAppController
         /* ----------------- */
 
         $this->_template->render(false, false, 'json-success.php', true, false);
+    }
+
+    public function getAvailabilitySlots()
+    {
+        $prodType = FatApp::getPostedData('prodType', FatUtility::VAR_INT, 0);
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_INT, 0);
+        $selProdId = FatApp::getPostedData('code', FatUtility::VAR_STRING, 0);
+
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE != $prodType) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_STRING'));
+        }
+
+        $pickupInterval = ShopSpecifics::getAttributesById($shopId, 'shop_pickup_interval');
+        if (empty($pickupInterval)) {
+            $pickupInterval = FatApp::getConfig('CONF_TIME_SLOT_ADDITION', FatUtility::VAR_INT, 60);
+        }
+
+        $currentDay = date('w', strtotime(date('Y-m-d')));
+        $displayTime = date("H:i:s", strtotime('+' . $pickupInterval . ' min'));
+
+        $timeSlot = new TimeSlot();
+        $timeSlotArr = [];
+        $reservedDates = [];
+        $dateType = '';
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId);
+            $reservedDates = array_column(TimeSlot::getReservedDatesBySelProdId($selProdId), 'rdate_date');
+            $dateType = TimeSlot::getReservedTypeBySelprodId($selProdId);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {
+            $timeSlotArr = $timeSlot->timeSlotsByShopId($shopId);
+        }
+
+        $slotDays = [];
+        $activeDate = '';
+        $activeTimeSlots = [];
+
+        if (!empty($timeSlotArr)) {
+            foreach ($timeSlotArr as $value) {
+                if (!in_array($value['tslot_day'], $slotDays)) {
+                    $slotDays[] = $value['tslot_day'];
+                }
+
+                if ($currentDay != $value['tslot_day']) {
+                    continue;
+                }
+
+                if (strtotime($value['tslot_from_time']) > strtotime($displayTime)) {
+                    $currentDate = date('Y-m-d');
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $currentDate = TimeSlot::validateActiveDate($currentDate, $reservedDates, $dateType);
+                    }
+                    if (!empty($currentDate)) {
+                        $activeDate = $currentDate;
+                        if (isset($value['tslot_from_time'])) {
+                            $value['tslot_from_time'] = date("H:i", strtotime($value['tslot_from_time']));
+                        }
+                        if (isset($value['tslot_to_time'])) {
+                            $value['tslot_to_time'] = date("H:i", strtotime($value['tslot_to_time']));
+                        }
+                        $activeTimeSlots[] = $value;
+                    }
+                }
+            }
+        }
+
+        if (!empty($slotDays)) {
+            $daysArr = TimeSlot::getDaysArr($this->siteLangId);
+            $currentDay = date('w', strtotime(date('Y-m-d')));
+
+            if (empty($activeDate)) {
+                if (in_array($currentDay, $slotDays)) {
+                    $index = array_search($currentDay, $slotDays);
+                    if ($index < count($slotDays) - 1) {
+                        $next = $slotDays[$index + 1];
+                        $activeDate = date('Y-m-d', strtotime('+' . ($next - $currentDay) . ' days'));
+                    } else {
+                        $activeDate = date('Y-m-d', strtotime('+' . (count($daysArr) - $currentDay) . ' days'));
+                    }
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
+                    }
+                }
+
+                if (empty($activeDate)) {
+                    foreach ($slotDays as $slotDay) {
+                        if ($slotDay > $currentDay) {
+                            $activeDate = date('Y-m-d', strtotime('+' . ($slotDay - $currentDay) . ' days'));
+                            if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                                $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
+                            }
+                            if (!empty($activeDate))
+                                break;
+                        }
+                    }
+                }
+
+                if (empty($activeDate)) {
+                    $needToAddDays = count($daysArr) - $currentDay + min($slotDays);
+                    $activeDate = date('Y-m-d', strtotime('+' . $needToAddDays . ' days'));
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeDate = TimeSlot::validateActiveDate($activeDate, $reservedDates, $dateType);
+                    }
+                }
+
+                if (!empty($activeDate)) {
+                    $day = date('w', strtotime($activeDate));
+                    $timeSlot = new TimeSlot();
+                    if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                        $activeTimeSlots = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId, $day);
+                        if (!$activeTimeSlots) {
+                            $activeTimeSlots = $timeSlot->timeSlotsByShopId($shopId, $day);
+                        }
+                    } else {
+                        $activeTimeSlots = $timeSlot->timeSlotsByShopId($shopId, $day);
+                    }
+                }
+                if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+                    $activeTimeSlots = $timeSlot->filterValidSlots($selProdId, $activeDate, $activeTimeSlots);
+                }
+            }
+        }
+
+        $this->set('pickupInterval', $pickupInterval);
+        $this->set('slotDays', $slotDays);
+        $this->set('timeSlots', $activeTimeSlots);
+        $this->set('activeDate', $activeDate);
+        $this->set('shopId', $shopId);
+        $this->set('reservedDates', $reservedDates);
+        $this->set('dateType', $dateType);
+        $this->set('prodType', $prodType);
+        $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
+        $templete = NULL;
+        $slotId = FatApp::getPostedData('slotId', null, '');
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $slotId = explode(',', $slotId);
+            $templete = 'products/get-availability-slots-service.php';
+        }
+        $this->set('slotId', $slotId);
+        if (MOBILE_APP_API_CALL) {
+            $this->_template->render(true, true, $templete);
+        }
+        $this->_template->render(false, false, $templete);
+    }
+
+    public function getSlots()
+    {
+        $shopId = FatApp::getPostedData('shopId', FatUtility::VAR_INT, 0);
+        $prodType = FatApp::getPostedData('prodType', FatUtility::VAR_INT, 0);
+        $selProdId = FatApp::getPostedData('code', FatUtility::VAR_STRING, 0);
+
+        if (1 > FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE != $prodType) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
+
+        $selectedDate = FatApp::getPostedData('selectedDate', FatUtility::VAR_STRING, '');
+        $day = date('w', strtotime($selectedDate));
+        $currentDay = date('w', strtotime(date('Y-m-d')));
+        $activeSlots = ($day == $currentDay && date('d', strtotime($selectedDate)) == date('d', strtotime(date('Y-m-d'))));
+        $timeSlot = new TimeSlot();
+
+        $timeSlotArr = [];
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->timeSlotsBySelprodId($selProdId, $shopId, $day, $activeSlots);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE != $prodType || empty($timeSlotArr)) {
+            $timeSlotArr = $timeSlot->timeSlotsByShopId($shopId, $day, $activeSlots);
+        }
+
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $timeSlotArr = $timeSlot->filterValidSlots($selProdId, $selectedDate, $timeSlotArr);
+        }
+        $this->set('timeSlots', $timeSlotArr);
+
+        if (MOBILE_APP_API_CALL) {
+            $this->_template->render(true, true, 'products/get-slots-service.php');
+        }
+        $slotId = FatApp::getPostedData('slotId', null, '');
+        $this->set('prodType', $prodType);
+        $this->set('code', FatApp::getPostedData('code', FatUtility::VAR_STRING, ''));
+        $templete = NULL;
+        if (Product::PRODUCT_TYPE_SERVICE == $prodType) {
+            $slotId = explode(',', $slotId);
+            $templete = 'products/get-slots-service.php';
+        }
+        $this->set('slotId', $slotId);
+        $this->_template->render(false, false, $templete);
+    }
+
+    public function getProductSlots($selprodId = 0)
+    {
+        if ($selprodId == 0) {
+            LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST'));
+        }
+        $srch = SellerProduct::getSearchObject();
+        $srch->joinTable(Shop::DB_TBL, 'INNER JOIN', 'shop.shop_user_id = sp.selprod_user_id', 'shop');
+        $srch->addCondition('selprod_id', '=', $selprodId);
+        $srch->addMultipleFields(['shop_id', 'shop_ship_by_me']);
+        $srch->setPageSize(1);
+        $srch->doNotCalculateRecords();
+        $shopdetails = FatApp::getDb()->fetch($srch->getResultSet());
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+
+        $loggedUserId = 0;
+        if (UserAuthentication::isUserLogged()) {
+            $loggedUserId = UserAuthentication::getLoggedUserId();
+        }
+        $cartObj = new Cart($loggedUserId, $this->siteLangId, $this->app_user['temp_user_id']);
+        $slots = $cartObj->getServiceSlots($selprodId);
+        $slotsArr = [];
+        foreach ($slots as $slot) {
+            $resArr = TimeSlot::convertStringToArr($slot);
+            if (!empty($resArr)) {
+                $slotsArr[] = $resArr;
+            }
+        }
+        $product['service_slots'] = $slotsArr;
+        $product['selprod_id'] = $selprodId;
+        $this->set('product', $product);
+        $this->set('controller', FatApp::getPostedData('controller', FatUtility::VAR_STRING, ''));
+        $this->set('shopIdForDelSlots', Product::getShopIdForSlots($shopdetails['shop_id'], $shopdetails['shop_ship_by_me']));
+        $this->_template->render(false, false, '_partial/service-product-slots-modal.php');
+    }
+
+    private function groupProductCustomfield(array $attributes, array $productCustomFields, int $siteLangId)
+    {
+        if (empty($attributes) || empty($productCustomFields)) {
+            return [];
+        }
+        $result = [];
+        foreach ($attributes as $groupId => $attributeGroup) {
+            if (empty($attributeGroup['attributes'])) {
+                continue;
+            }
+            $groupName = $attributeGroup['attr_group_name'] ?? '';
+            $groupData = [];
+            foreach ($attributeGroup['attributes'] as $attr) {
+                $field = $attr['attr_fld_name'];
+                $attrType = (int) $attr['attr_type'];
+                if (!isset($productCustomFields[$groupId][$field]) || $productCustomFields[$groupId][$field] === '') {
+                    continue;
+                }
+                $rawValue = $productCustomFields[$groupId][$field];
+                $value = '';
+                if (
+                    $attrType === AttrGroupAttribute::ATTRTYPE_SELECT_BOX ||
+                    $attrType === AttrGroupAttribute::ATTRTYPE_CHECKBOXES
+                ) {
+                    $options = array_map('trim', explode("\n", $attr['attr_options']));
+                    $selectedIndexes = explode(',', $rawValue);
+                    $formatted = [];
+                    foreach ($selectedIndexes as $index) {
+                        if (isset($options[$index])) {
+                            $formatted[] = $options[$index] . $attr['attr_postfix'];
+                        }
+                    }
+                    $value = implode(', ', $formatted);
+                    if ($value === '') {
+                        $value = Labels::getLabel('LBL_N/A', $siteLangId);
+                    }
+                } else if ($attrType === AttrGroupAttribute::ATTRTYPE_NUMBER) {
+                    $value = intval($rawValue) . $attr['attr_postfix'];
+                } else {
+                    $value = $rawValue . $attr['attr_postfix'];
+                }
+
+                $groupData[] = [
+                    'label' => $attr['attr_name'] ?: $attr['attr_identifier'],
+                    'value' => $value
+                ];
+            }
+            if (!empty($groupData)) {
+                $result[] = [
+                    'group' => $groupName,
+                    'data'  => $groupData
+                ];
+            }
+        }
+
+        return $result;
     }
 }

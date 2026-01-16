@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-
 <main class="main">
     <div class="container">
         <?php $this->includeTemplate('_partial/header/header-breadcrumb.php', [], false); ?>
@@ -8,7 +7,7 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title">
+                            <div class="card-head-title">
                                 <a class="btn-back" href="<?php echo UrlHelper::generateUrl('Orders'); ?>">
                                     <svg class="svg" width="24" height="24">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
@@ -19,7 +18,8 @@
                                 $str = Labels::getLabel('LBL_ORDER_#{ORDER-NUMBER}', $siteLangId);
                                 echo CommonHelper::replaceStringData($str, ['{ORDER-NUMBER}' => $order['order_number']])
                                 ?>
-                            </h3>
+                            <?php echo  CommonHelper::getFullfilmentIcon($order['order_fulfillment_type'], $siteLangId); ?>
+                            </div>
                         </div>
                         <div class="card-toolbar <?php echo (1 >= count($sellers) ? 'hide' : '') ?>">
                             <select id='allSellerJs' class="form-select" onchange="getOrderParticulars(<?php echo $order['order_id'] ?>, this)">
@@ -59,7 +59,6 @@
             </div>
             <div class="col-md-3">
                 <?php require_once(CONF_THEME_PATH . 'orders/order-summary.php'); ?>
-
                 <?php if (!empty($order['buyer_user_name']) || !empty($order['buyer_email'])) { ?>
                     <div class="card">
                         <div class="card-head">
@@ -68,7 +67,6 @@
                                     <?php echo Labels::getLabel('LBL_CONTACT_INFORMATION', $siteLangId); ?>
                                 </h3>
                             </div>
-
                         </div>
                         <div class="card-body">
                             <ul class="list-stats">
@@ -133,8 +131,11 @@
         </div>
     </div>
 </main>
-
+<?php $products = current($order['products']);
+$opshipping_fulfillment_type = (isset($products['opshipping_fulfillment_type']) && $products['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) ? 1 : 0;
+?>
 <script>
     var canShipByPlugin = <?php echo (!empty($shippingApiObj) ? 1 : 0); ?>;
     var orderShippedStatus = <?php echo $shippedOrderStatus; ?>;
+    var instantDeliveryOrder = <?php echo $opshipping_fulfillment_type; ?>;
 </script>

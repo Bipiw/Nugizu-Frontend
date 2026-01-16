@@ -1,6 +1,7 @@
 <?php
 if (isset($includeEditor) && $includeEditor) { ?>
-    <script language="javascript" type="text/javascript" src="<?php echo CONF_WEBROOT_URL; ?>innovas/scripts/innovaeditor.js"></script>
+    <script language="javascript" type="text/javascript"
+        src="<?php echo CONF_WEBROOT_URL; ?>innovas/scripts/innovaeditor.js"></script>
     <script src="<?php echo CONF_WEBROOT_URL; ?>innovas/scripts/common/webfont.js" type="text/javascript"></script>
 <?php } ?>
 </head>
@@ -8,7 +9,7 @@ if (isset($includeEditor) && $includeEditor) { ?>
 $bodyClass = ($controllerName == 'Home') ? 'home' : 'inner';
 
 if (strtolower($controllerName) != 'subscriptioncheckout') {
-    $bodyClass = 'my-dashboard';
+    $bodyClass = 'bg-dashboard my-dashboard';
     $bodyClass = $bodyClass;
 }
 
@@ -24,9 +25,9 @@ if (CommonHelper::demoUrl()) {
         if (Message::getInfoCount() > 0 || Message::getDialogCount() > 0) { ?>
             $.ykmsg.info('<?php echo html_entity_decode(Message::getHtml()); ?>');
         <?php } else if (Message::getErrorCount() > 0) { ?>
-            $.ykmsg.error('<?php echo html_entity_decode(Message::getHtml()); ?>');
+                $.ykmsg.error('<?php echo html_entity_decode(Message::getHtml()); ?>');
         <?php } else if (Message::getMessageCount() > 0) { ?>
-            $.ykmsg.success('<?php echo html_entity_decode(Message::getHtml()); ?>');
+                    $.ykmsg.success('<?php echo html_entity_decode(Message::getHtml()); ?>');
         <?php } ?>
     </script>
     <?php

@@ -1,21 +1,20 @@
 $input-padding: 0 1rem;
-$input-height: 3rem;
+$input-height: 2.5rem;
 $input-line-height: $input-height;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
 $input-border-width: 1px;
-$input-border-color: #dedede;
+$input-border-color: var(--border-color);
 $input-border: none;
 $input-border-radius: 4px;
-$input-bg: $bg-gray;
-$input-color: #474747;
-$input-border-focus: #000;
-$form-bg: #000;
-$form-bg-inverse: #fff;
+$input-bg: var(--bg-input);
+$input-color: var(--txt-body);
+$input-border-focus: var(--border-color);
+
 
 @mixin input {
     border: $input-border-style $input-border-width $input-border-color;
-    background-color: transparent;
+    background-color: $input-bg;
     color: $input-color;
     height: $input-height;
     width: 100%;
@@ -25,20 +24,49 @@ $form-bg-inverse: #fff;
     line-height: $input-line-height;
     // border-radius: 4px;
     border-radius: $input-border-radius;
-    outline: none;
+    //outline: none;
     font-family: inherit;
     transition: 0.3s all ease-in-out;
     appearance: none;
 
     &:focus,
     &:hover {
-        //outline: ;
         border-color: $input-border-focus;
         box-shadow: none;
         transition: 0.3s all ease-in-out;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
+        background-color: $input-bg;
+        color: currentColor;
+    }
+
+    &:focus-visible {
+        outline-offset: 0px;
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
+    }
+
+    &:required:not(:placeholder-shown):invalid {
+        border-color: $danger-color;
+    }
+
+    &:required:not(:placeholder-shown):invalid:focus {
+        border-color: $input-border;
+        outline: none;
+    }
+
+    &:required:not(:placeholder-shown):valid {
+        border-color: $success-color;
+    }
+
+    &:required:not(:placeholder-shown):valid:focus {
+        border-color: $input-border;
+        outline: none;
     }
 
     &:disabled {
+        cursor: not-allowed;
         opacity: 0.5;
 
         &:hover {
@@ -47,8 +75,9 @@ $form-bg-inverse: #fff;
     }
 
     &.error {
-        border: 1px solid $danger-color;
-        background-color: transparent;
+        outline-color: $danger-color ;
+        border-color: $danger-color;
+        // background-color: transparent;
     }
 }
 
@@ -60,6 +89,15 @@ $form-bg-inverse: #fff;
     background-size: 10px;
     background-repeat: no-repeat;
     background-position: calc(100% - 12px) center;
+
+    [data-theme="dark"] & {
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+    }
+
+    & option {
+        background-color: inherit;
+        color: currentColor;
+    }
 
     &:hover {
         cursor: pointer;
@@ -103,7 +141,7 @@ $form-bg-inverse: #fff;
     line-height: $input-line-height;
     border-radius: $input-border-radius;
     overflow: hidden;
-    outline: none;
+    // outline: none;
     cursor: pointer;
     //border-color: transparent;
     width: auto;
@@ -202,6 +240,8 @@ $form-bg-inverse: #fff;
 
         &[type="file"] {
             @include input;
+            line-height: inherit;
+            padding-top: 10px;
             width: auto;
             overflow: hidden;
         }
@@ -221,6 +261,11 @@ $form-bg-inverse: #fff;
 
             [dir="rtl"] & {
                 background-position: calc(0% - -11px) center;
+            }
+
+            [data-theme="dark"] & {
+                // filter: invert(1) grayscale(100%) brightness(200%);
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI2ZmZiI+DQogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+DQogICAgPHBhdGggZD0iTTIwIDNoLTFWMWgtMnYySDdWMUg1djJINGMtMS4xIDAtMiAuOS0yIDJ2MTZjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY1YzAtMS4xLS45LTItMi0yem0wIDE4SDRWMTBoMTZ2MTF6bTAtMTNINFY1aDE2djN6Ii8+DQo8L3N2Zz4=");
             }
         }
     }
@@ -327,7 +372,8 @@ $form-bg-inverse: #fff;
 .custom-select {
     @extend input;
     border: $input-border-style $input-border-width $input-border-color;
-    background-color: transparent;
+    //  background-color: transparent;
+    background-color: $input-bg;
     color: $input-color;
     height: $input-height;
     width: 100%;
@@ -342,9 +388,18 @@ $form-bg-inverse: #fff;
     padding-#{$end-direction}: 35px;
     background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQoJPGc+DQoJCTxnIGlkPSJleHBhbmQtbW9yZSI+DQoJCQk8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KCQk8L2c+DQoJPC9nPg0KDQo8L3N2Zz4NCg==");
     background-size: 10px;
-    background-color: $bg-white;
+    @include bg-white;
     background-repeat: no-repeat;
     background-position: calc(100% - 11px) center;
+
+    [data-theme="dark"] & {
+        // filter: invert(1) grayscale(100%) brightness(200%);
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+    }
+
+    option {
+        line-height: 1.5;
+    }
 
     [dir="rtl"] & {
         //padding-#{$start-direction}: 35px;
@@ -355,9 +410,7 @@ $form-bg-inverse: #fff;
         font-size: 0.8rem;
     }
 
-    option {
-        line-height: 1.5;
-    }
+
 }
 
 .omni-search {
@@ -372,6 +425,11 @@ $form-bg-inverse: #fff;
     [dir="rtl"] & {
         // padding-#{$end-direction}: 40px;
         background-position: calc(100% - 13px) center;
+    }
+
+    [data-theme="dark"] & {
+        // filter: invert(1) grayscale(100%) brightness(200%);
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
     }
 }
 
@@ -395,13 +453,13 @@ $form-bg-inverse: #fff;
     position: relative;
 
     .btn-apply {
+        @include bg-white;
+        color: $txt-body;
         position: absolute;
         #{$end-direction}: 2px;
         top: 1px;
         bottom: 1px;
         border: 1px;
-        background-color: #fff;
-        color: $txt-body;
         font-weight: $font-weight-bold;
         width: auto;
         padding: 0 1rem;
@@ -425,6 +483,7 @@ $form-bg-inverse: #fff;
     }
 }
 
+//.input-group
 .input-group {
 
     input,
@@ -475,48 +534,7 @@ $form-bg-inverse: #fff;
     font-size: 0.7rem;
 }
 
-.form-floating {
-    &-group {
-        position: relative;
-    }
 
-    &-label {
-        position: absolute;
-        left: 1rem;
-        top: 0;
-        line-height: 50px;
-        margin: 0;
-        color: $txt-gray;
-        font-size: 0.85rem;
-        transform: scale(1);
-        transform-origin: left top;
-        transition: transform 0.2s ease-in-out;
-        pointer-events: none;
-    }
-
-    &-field {
-        padding-top: 16px !important;
-        width: 100%;
-        height: 50px !important;
-        line-height: normal;
-        resize: none;
-        transition: all 0.35s ease-in-out;
-
-        &:focus {
-            outline-color: $brand-color;
-            border-color: $brand-color;
-
-            +.form-floating-label {
-                transform: translateY(-6px) scale(0.8);
-            }
-        }
-
-        &.filled+.form-floating-label {
-            opacity: 0.7;
-            transform: translateY(-6px) scale(0.8);
-        }
-    }
-}
 
 .magni-search {
     background: url(images/retina/magni-gray.svg) no-repeat 9px center;
@@ -542,6 +560,10 @@ $form-bg-inverse: #fff;
     border: none;
     background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktdGhyZWUtZG90cyIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNMyA5LjVhMS41IDEuNSAwIDEgMSAwLTMgMS41IDEuNSAwIDAgMSAwIDN6bTUgMGExLjUgMS41IDAgMSAxIDAtMyAxLjUgMS41IDAgMCAxIDAgM3ptNSAwYTEuNSAxLjUgMCAxIDEgMC0zIDEuNSAxLjUgMCAwIDEgMCAzeiIvPgo8L3N2Zz4=);
 
+    [data-theme="dark"] & {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
     &-show {
         background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktZXllIiB2aWV3Qm94PSIwIDAgMTYgMTYiPgogIDxwYXRoIGQ9Ik0xNiA4cy0zLTUuNS04LTUuNVMwIDggMCA4czMgNS41IDggNS41UzE2IDggMTYgOHpNMS4xNzMgOGExMy4xMzMgMTMuMTMzIDAgMCAxIDEuNjYtMi4wNDNDNC4xMiA0LjY2OCA1Ljg4IDMuNSA4IDMuNWMyLjEyIDAgMy44NzkgMS4xNjggNS4xNjggMi40NTdBMTMuMTMzIDEzLjEzMyAwIDAgMSAxNC44MjggOGMtLjA1OC4wODctLjEyMi4xODMtLjE5NS4yODgtLjMzNS40OC0uODMgMS4xMi0xLjQ2NSAxLjc1NUMxMS44NzkgMTEuMzMyIDEwLjExOSAxMi41IDggMTIuNWMtMi4xMiAwLTMuODc5LTEuMTY4LTUuMTY4LTIuNDU3QTEzLjEzNCAxMy4xMzQgMCAwIDEgMS4xNzIgOHoiLz4KICA8cGF0aCBkPSJNOCA1LjVhMi41IDIuNSAwIDEgMCAwIDUgMi41IDIuNSAwIDAgMCAwLTV6TTQuNSA4YTMuNSAzLjUgMCAxIDEgNyAwIDMuNSAzLjUgMCAwIDEtNyAweiIvPgo8L3N2Zz4=);
     }
@@ -561,25 +583,77 @@ $form-bg-inverse: #fff;
     }
 }
 
-.list-radio {
+.list-radio-group {
+    background-color: $bg-gray;
+    background-color: #f3f3f4;
+    box-shadow: $shadow2;
+    padding: 0.75rem;
+    border-radius: 100px;
     display: flex;
-    gap: 2px;
+    flex-flow: row;
+    gap: 0.5rem;
+    position: relative;
 
-    li {
-        list-style-type: none;
+    @include media-breakpoint-up(md) {
+        margin: 0;
+        margin-#{$start-direction}: auto;
     }
 
-    .radio,
-    .checkbox {
-        padding: 10px 1rem;
-        background-color: $bg-gray;
-        height: $input-height;
-        border-radius: $input-border-radius;
-        display: flex;
-        align-items: center;
+    &-item {
+        line-height: 1;
+        position: relative;
+    }
 
-        &:hover {
-            background-color: darken($bg-gray, 10);
+    &-link {
+        background-color: transparent;
+        border: none;
+        border-radius: 50px;
+        box-shadow: none;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: $font-weight-bold;
+        color: $txt-gray;
+        display: inline-flex;
+        text-align: center;
+        align-items: center;
+        position: relative;
+
+        @include media-breakpoint-up(lg) {
+            white-space: nowrap;
         }
+    }
+
+    .control-label {
+        &:hover {
+            @include bg-gray;
+        }
+
+
+        &.is-active {
+            @include bg-brand;
+
+        }
+    }
+
+    .control-input {
+        &[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            z-index: -1;
+
+            &:checked+.control-label {}
+        }
+    }
+
+    .svg {
+        display: none;
+        margin-#{$end-direction}: 10px;
+    }
+
+    .disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
     }
 }

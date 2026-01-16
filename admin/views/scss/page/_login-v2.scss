@@ -1,14 +1,14 @@
 .login-2 {
     .logo {
         position: absolute;
-        left: 15px;
+        #{$start-direction}: 15px;
         top: 0;
         max-width: 150px;
         margin: 1.5rem auto;
     }
 
     h1 {
-        color: #fff;
+        color: var(--txt-white);
         font-size: 3rem;
     }
 

@@ -59,22 +59,22 @@ class CalculativeDataRecord
                 $value = self::updateOrderCancelRequestCount();
                 break;
             case CalculativeData::KEY_ORDER_RETURN:
-                $value = self::updateBlogContributionRequestCount();
+                $value = self::updateOrderReturnRequestCount();
                 break;
             case CalculativeData::KEY_BLOG_CONTRIBUTIONS:
-                $value = self::updateBlogCommentRequestCount();
+                $value = self::updateBlogContributionRequestCount();
                 break;
             case CalculativeData::KEY_BLOG_COMMENTS:
-                $value = self::updateThresholdSelprodRequestCount();
+                $value = self::updateBlogCommentRequestCount();
                 break;
             case CalculativeData::KEY_THRESHOLD_LEVEL_PRODUCTS:
-                $value = self::updateGdprRequestCount();
+                $value = self::updateThresholdSelprodRequestCount();
                 break;
             case CalculativeData::KEY_USER_GDPR:
-                $value = self::updateBadgeRequestCount();
+                $value = self::updateGdprRequestCount();
                 break;
             case CalculativeData::KEY_BADGE:
-                $value = self::updateOrderReturnRequestCount();
+                $value = self::updateBadgeRequestCount();
                 break;
             case CalculativeData::KEY_SELLER_PRODUCT:
                 $value = self::updateSelprodRequestCount();
@@ -205,7 +205,7 @@ class CalculativeDataRecord
         $blogContrSrchObj->addMultipleFields(array('count(bcontributions_id) as countOfRec'));
         $blogContrResult = FatApp::getDb()->fetch($blogContrSrchObj->getResultset());
         $count = is_array($blogContrResult) && isset($blogContrResult['countOfRec']) ? $blogContrResult['countOfRec'] : 0;
-        CalculativeData::updateValue(CalculativeData::KEY_ORDER_RETURN, $count);
+        CalculativeData::updateValue(CalculativeData::KEY_BLOG_CONTRIBUTIONS, $count);
         return $count;
     }
 
@@ -222,7 +222,7 @@ class CalculativeDataRecord
         $blogCommentsSrchObj->addMultipleFields(array('count(bpcomment_id) as countOfRec'));
         $blogCommentsResult = FatApp::getDb()->fetch($blogCommentsSrchObj->getResultset());
         $count = is_array($blogCommentsResult) && isset($blogCommentsResult['countOfRec']) ? $blogCommentsResult['countOfRec'] : 0;
-        CalculativeData::updateValue(CalculativeData::KEY_BLOG_CONTRIBUTIONS, $count);
+        CalculativeData::updateValue(CalculativeData::KEY_BLOG_COMMENTS, $count);
         return $count;
     }
 
@@ -243,7 +243,7 @@ class CalculativeDataRecord
         $selProdSrchObj->addMultipleFields(array('count(DISTINCT(selprod_id)) as countOfRec'));
         $threshSelProdResult = FatApp::getDb()->fetch($selProdSrchObj->getResultset());
         $count = is_array($threshSelProdResult) && isset($threshSelProdResult['countOfRec']) ? $threshSelProdResult['countOfRec'] : 0;
-        CalculativeData::updateValue(CalculativeData::KEY_BLOG_COMMENTS, $count);
+        CalculativeData::updateValue(CalculativeData::KEY_THRESHOLD_LEVEL_PRODUCTS, $count);
         return $count;
     }
 
@@ -261,7 +261,7 @@ class CalculativeDataRecord
         $gdprSrch->doNotCalculateRecords();
         $gdprResult = FatApp::getDb()->fetch($gdprSrch->getResultset());
         $count = is_array($gdprResult) && isset($gdprResult['countOfRec']) ? $gdprResult['countOfRec'] : 0;
-        CalculativeData::updateValue(CalculativeData::KEY_THRESHOLD_LEVEL_PRODUCTS, $count);
+        CalculativeData::updateValue(CalculativeData::KEY_USER_GDPR, $count);
         return $count;
     }
 
@@ -280,7 +280,7 @@ class CalculativeDataRecord
         $badgeRequest->doNotCalculateRecords();
         $badgeRequestResult = FatApp::getDb()->fetch($badgeRequest->getResultset());
         $count = is_array($badgeRequestResult) && isset($badgeRequestResult['countOfRec']) ? $badgeRequestResult['countOfRec'] : 0;
-        CalculativeData::updateValue(CalculativeData::KEY_USER_GDPR, $count);
+        CalculativeData::updateValue(CalculativeData::KEY_BADGE, $count);
         return $count;
     }
 
@@ -297,7 +297,7 @@ class CalculativeDataRecord
         $orderRetReqSrchObj->doNotCalculateRecords();
         $orderRetReqResult = FatApp::getDb()->fetch($orderRetReqSrchObj->getResultset());
         $count = is_array($orderRetReqResult) && isset($orderRetReqResult['countOfRec']) ? $orderRetReqResult['countOfRec'] : 0;
-        CalculativeData::updateValue(CalculativeData::KEY_BADGE, $count);
+        CalculativeData::updateValue(CalculativeData::KEY_ORDER_RETURN, $count);
         return $count;
     }
 

@@ -232,9 +232,9 @@ class ProductCategory extends MyAppModel
         $srch = new SearchBase(self::DB_TBL_PROD_CAT_RELATIONS, 'cr');
         if ($excludeCatHavingNoProducts) {
             $prodSrchObj = new ProductSearch();
-            // $prodSrchObj->addMultipleFields(array('count(selprod_id) as productCounts', 'c.prodcat_id as qryProducts_prodcat_id'));
+            // $prodSrchObj->addMultipleFields(array('count(DISTINCT(product_id)) as productCounts', 'cr.pcr_parent_id as qryProducts_prodcat_id'));
             $prodSrchObj->addMultipleFields(array('DISTINCT(prodcat_code)', 'cr.pcr_parent_id as qryProducts_prodcat_id'));
-            $prodSrchObj->setDefinedCriteria(0, 0, array('doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true));
+            $prodSrchObj->setDefinedCriteria(0, 0, array('doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShippingPkg' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true));
             $prodSrchObj->joinSellerSubscription(0, true);
             $prodSrchObj->addSubscriptionValidCondition();
             $prodSrchObj->doNotCalculateRecords();
@@ -245,8 +245,7 @@ class ProductCategory extends MyAppModel
             if (0 < $parentId) {
                 $prodSrchObj->addCondition('prodcat_code', 'like', $catCode . '%');
             }
-            /*  echo $prodSrchObj->getQuery();
-            exit; */
+
             $srch->joinTable('(' . $prodSrchObj->getQuery() . ')', 'INNER JOIN', 'qryProducts.qryProducts_prodcat_id = cr.pcr_prodcat_id', 'qryProducts');
         }
         $srch->joinTable(self::DB_TBL, 'INNER JOIN', 'c.prodcat_id = cr.pcr_prodcat_id', 'c');
@@ -342,7 +341,7 @@ class ProductCategory extends MyAppModel
             $prodSrchObj = new ProductSearch();
             // $prodSrchObj->addMultipleFields(array('count(selprod_id) as productCounts', 'c.prodcat_id as qryProducts_prodcat_id'));
             $prodSrchObj->addMultipleFields(array('DISTINCT(prodcat_code)', 'cr.pcr_parent_id as qryProducts_prodcat_id'));
-            $prodSrchObj->setDefinedCriteria(0, 0, array('doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true));
+            $prodSrchObj->setDefinedCriteria(0, 0, array('doNotJoinSpecialPrice' => true, 'doNotJoinSellers' => true, 'doNotJoinShopCountry' => true, 'doNotJoinShopState' => true));
             $prodSrchObj->joinSellerSubscription(0, true);
             $prodSrchObj->addSubscriptionValidCondition();
             $prodSrchObj->doNotCalculateRecords();
@@ -1607,9 +1606,11 @@ class ProductCategory extends MyAppModel
         $catId = $this->getMainTableRecordId();
         $srch = new SearchBase(ProductCategory::DB_TBL_PROD_CAT_RELATIONS, 'cr');
         $srch->addCondition('pcr_parent_id', '=', 'mysql_func_' . $catId, 'AND', true);
+        $srch->joinTable(static::DB_TBL, 'INNER JOIN', 'cr.pcr_prodcat_id = pccr.prodcat_id', 'pccr');
         if ($skipDeleted) {
-            $srch->joinTable(static::DB_TBL, 'INNER JOIN', 'cr.pcr_prodcat_id = pccr.prodcat_id AND pccr.prodcat_deleted = 0', 'pccr');
+            $srch->addCondition('pccr.prodcat_deleted', '=', 0);
         }
+        $srch->addCondition('pccr.prodcat_status', '!=', self::REQUEST_CANCELLED);
         $srch->addOrder('pcr_level', 'DESC');
         if (!empty($attr)) {
             $attr = in_array('pcr_prodcat_id', $attr) ? $attr : array_merge($attr, ['pcr_prodcat_id']);
@@ -1726,5 +1727,53 @@ class ProductCategory extends MyAppModel
     public static function UpdateHasChildCategoryFlag($catId = 0)
     {
         FatApp::getDb()->query('CALL UpdateHasChildCategoryFlag(' . $catId . ')');
+    }
+
+    public function getAttributes(int $langId): array
+    {
+        $srch = AttrGroupAttribute::getSearchObject();
+        $srch->joinTable(AttrGroupAttribute::DB_TBL . '_lang', 'LEFT JOIN', 'lang.attrlang_attr_id = ' . AttrGroupAttribute::DB_TBL_PREFIX . 'id AND attrlang_lang_id = ' . $langId, 'lang');
+        $srch->joinTable(AttributeGroup::DB_TBL, 'LEFT JOIN', 'attr_attrgrp_id = ' . AttributeGroup::DB_TBL_PREFIX . 'id');
+        $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT JOIN', AttributeGroup::DB_TBL_PREFIX . 'id= attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $this->mainTableRecordId);
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'active', '=', applicationConstants::ACTIVE);
+        $srch->addOrder(AttrGroupAttribute::DB_TBL_PREFIX . 'display_order');
+        $srch->addMultipleFields(array('attrgrp.*', 'IFNULL(attr_name, attr_identifier) as attr_name', 'attr_prefix', 'attr_postfix', 'IFNULL(attrgrp_name, attrgrp_identifier) as attrgrp_name', 'attr_options'));
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public function getAttrDetail(int $langId = 0, $attrType = 0, string $addOrder = '', array $catIds = [], bool $forListingOnly = false): array
+    {
+        $srch = AttrGroupAttribute::getSearchObject();
+        if (0 < $langId) {
+            $srch->joinTable(AttrGroupAttribute::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id AND attrLang_lang_id = ' . $langId);
+            $srch->joinTable(AttributeGroup::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attr_attrgrp_id = attrgrplang_attrgrp_id AND attrgrplang_lang_id = ' . $langId);
+            $srch->addMultipleFields(["*", "COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
+        } else {
+            $srch->joinTable(AttrGroupAttribute::DB_TBL_LANG, 'LEFT OUTER JOIN', 'attrgrp.attr_id = attrlang_attr_id');
+            $srch->addMultipleFields(["*", "COALESCE(NULLIF(attr_options, ''), attr_options_identifier) AS attr_options"]);
+        }
+        if (!empty($catIds)) {
+            $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', 'IN', $catIds);
+        } else {
+            $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'prodcat_id', '=', $this->mainTableRecordId);
+        }
+        /* if ($forListingOnly) {
+            $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'display_in_listing', '=', applicationConstants::YES);
+        } */
+
+        $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'active', '=', applicationConstants::YES);
+
+        if (is_array($attrType) && !empty($attrType)) {
+            $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'type', 'IN', $attrType);
+        } elseif (is_int($attrType) && $attrType > 0) {
+            $srch->addCondition(AttrGroupAttribute::DB_TBL_PREFIX . 'type', '=', $attrType);
+        }
+
+        if ($addOrder != '') {
+            $srch->addOrder($addOrder, 'ASC');
+        }
+        $rs = $srch->getResultSet();
+        return FatApp::getDb()->fetchAll($rs);
     }
 }

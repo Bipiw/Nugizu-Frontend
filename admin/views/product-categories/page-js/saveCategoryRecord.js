@@ -3,7 +3,7 @@
     saveCategoryRecord = function (frm) {
         if (!$(frm).validate()) { return; }
 
-        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView(), 'modal-dialog-vertical-md');
         var oldParentId = frm.prodcat_parent.dataset.oldParentId;
         var newParendId = frm.prodcat_parent.value;
         var recordId = frm.prodcat_id.value;
@@ -95,7 +95,7 @@
         if (!$(frm).validate()) {
             return;
         }
-        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView(), 'modal-dialog-vertical-md');
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl(controllerName, "langSetup"), data, function (t) {
             fcom.displaySuccessMessage(t.msg);
@@ -108,7 +108,7 @@
             if (t.langId > 0) {
                 editLangData(t.recordId, t.langId);
             } else if ("openMediaForm" in t) {
-                if ('undefined' != typeof catMediaForm) {
+                if ('undefined' != typeof catMediaForm && controllerName == "ProductCategories") {
                     catMediaForm(t.recordId);
                 } else {
                     mediaForm(t.recordId);

@@ -22,10 +22,12 @@
 //@import "components/stellarnav";
 @import "components/card";
 @import "components/dropdown";
+@import "components/popover";
 //@import "components/jquery.smartmenus.bootstrap-4";
 @import "components/pagination";
 @import "components/breadcrumb";
 @import "components/forms";
+@import "components/uploaded-media";
 @import "components/buttons";
 @import "components/switch";
 @import "components/badge";
@@ -46,12 +48,13 @@
 @import "components/datatable";
 @import "components/toaster";
 @import "components/modal";
+@import "components/accordion";
 @import "components/media";
 @import "components/spinner";
 @import "components/notes";
 @import "components/callout";
 @import "components/iconbox";
-@import "components/infobox";
+//@import "components/infobox";
 @import "components/ribbon";
 @import "components/dropzone";
 //@import "components/fullcalendar";
@@ -68,24 +71,31 @@
 @import "components/product-profile";
 @import "components/system-messages";
 @import "components/chat-room";
-@import "components/misc";
+@import "components/booked-slotes";
 @import "components/sticky-head-demo";
+@import "components/map-locator";
+@import "components/themes-customize";
+@import "components/theme-switch";
+@import "components/plugin";
 
 //vendor
 @import "vendor/particles";
-@import "vendor/line-awesome";
+//@import "vendor/line-awesome";
 @import "vendor/fontawesome";
 //@import "vendor/flaticon";
-@import "vendor/flaticon2";
+//@import "vendor/flaticon2";
 //@import "vendor/socicons";
-@import "vendor/select2/core";
-@import "components/select2";
 @import "vendor/chartist-settings";
 @import "vendor/chartist";
 //@import "vendor/simplebar";
-@import "vendor/scroll-hint"; 
+@import "vendor/scroll-hint";
 //@import "vendor/kanban";
 @import "vendor/jquery-ui";
+@import "vendor/intlTelInput.min";
+
+@import "vendor/select2";
+@import "vendor/select2-custom";
+@import "vendor/flatpikr-custom";
 
 //page
 @import "page/login-v1";
@@ -110,3 +120,6 @@
 @import "page/add-stock";
 @import "page/messages";
 @import "page/rfq-list";
+
+
+@import "components/misc";

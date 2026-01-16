@@ -2,14 +2,25 @@ $offcanvas-space: 1rem 2rem;
 $offcanvas-radius: 12px;
 
 .offcanvas {
+  @include bg-white;
+
   &-backdrop {
-    opacity: 1 !important;
-    background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
+    position: fixed;
+    top: 0;
+    #{$start-direction}: 0;
+    z-index: 1040;
+    width: 100vw;
+    height: 100vh;
+    @include backdrop;
+
   }
 
   &-header {
     padding: $offcanvas-space;
+
+    .btn-close {
+      padding: 0.25rem;
+    }
   }
 
   &-body {
@@ -47,12 +58,7 @@ $offcanvas-radius: 12px;
   }
 }
 
-.offcanvas-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1040;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.7);
+.offcanvas.show {
+  transform: none;
+  visibility: visible;
 }

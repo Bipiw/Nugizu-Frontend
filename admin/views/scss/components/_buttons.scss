@@ -9,6 +9,7 @@ $btn-padding: 0 1.25rem;
     border-radius: $common-radius !important;
     display: inline-flex;
     align-items: center;
+    color: currentColor;
 
     &:focus-visible {
         outline: 1px solid #000;
@@ -16,7 +17,8 @@ $btn-padding: 0 1.25rem;
     }
 
     &:hover {
-        outline: none !important;
+        color: currentColor;
+        // outline: none !important;
     }
 
     //versions
@@ -55,7 +57,7 @@ $btn-padding: 0 1.25rem;
     }
 
     &-white {
-        background: $bg-white;
+        @include bg-white;
         color: $txt-body;
     }
 
@@ -203,32 +205,33 @@ $btn-padding: 0 1.25rem;
         border-radius: 0.2rem;
     }
 
-	.dot {
-		background-color: #0d6efd;
-		border-radius: 50%;
-		width: 9px;
-		height: 9px;
-		display: block;
-		aspect-ratio: 1/1;
-		position: absolute;
-		top: 7px;
-		#{$end-direction}: 7px;
-	}
+    .dot {
+        background-color: #0d6efd;
+        border-radius: 50%;
+        width: 9px;
+        height: 9px;
+        display: block;
+        aspect-ratio: 1/1;
+        position: absolute;
+        top: 7px;
+        #{$end-direction}: 7px;
+    }
 }
 
 .btn-back {
     padding: 0;
-    width: 40px;
+    width: 2rem;
     flex-shrink: 0;
-    height: 40px;
+    height: 2rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: $bg-gray;
+    // background-color: $bg-gray;
     border-radius: 50%;
 
-    &:hover {
-        background-color: darken($bg-gray, 05);
+    &:hover,
+    &:focus {
+        background-color: var(--bg-gray-light);
     }
 
     .svg {
@@ -272,7 +275,7 @@ a.link {
     &:after {
         transition: all 0.5s ease;
         position: absolute;
-        right: -0.5rem;
+        #{$end-direction}: -0.5rem;
         opacity: 0;
         content: "→";
     }
@@ -283,7 +286,7 @@ a.link {
 
         &:after {
             transition: all 0.5s ease;
-            right: -1rem;
+            #{$end-direction}: -1rem;
             width: auto;
             opacity: 1;
         }

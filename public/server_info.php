@@ -128,6 +128,7 @@ $bcmath = extension_loaded('bcmath');
             margin: 0;
             padding: 0;
         }
+
         b {
             font-weight: bold;
         }

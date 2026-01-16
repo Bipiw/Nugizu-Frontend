@@ -10,7 +10,7 @@ if (isset($order['op_is_batch']) && $order['op_is_batch']) {
     if (Product::verifyProductIsValid($order['op_selprod_id']) == true) {
         $prodUrl = UrlHelper::generateUrl('Products', 'view', array($order['op_selprod_id']), CONF_WEBROOT_FRONTEND);
     }
-
+    $selprod_product_id = $order['selprod_product_id'] ?? 0;
     $imgSrc = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($selprod_product_id, ImageDimension::VIEW_SMALL, $order['op_selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
     $imgOrgSrc = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($selprod_product_id, ImageDimension::VIEW_ORIGINAL, $order['op_selprod_id'], 0, $siteLangId), CONF_WEBROOT_FRONTEND), CONF_IMG_CACHE_TIME, '.jpg');
 }
@@ -42,7 +42,7 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
         <?php } ?>
         <?php if (!empty($order['op_selprod_title'])) { ?>
             <div class="title">
-                <span class="d-inline-block" data-html="true" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-popover-html="#options-<?php echo $order['op_selprod_id']; ?>">
+                <span class="" data-html="true" tabindex="0" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover focus" data-popover-html="#options-<?php echo $order['op_selprod_id']; ?>">
                     <?php echo CommonHelper::subStringByWords($order['op_selprod_title'], 35, '...'); ?>
                 </span>
             </div>
@@ -55,7 +55,6 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
                 </svg> <?php echo $shopName; ?>
             </div>
         <?php }
-
         if (!empty($options)) {
         ?>
             <div class="brand">
@@ -73,7 +72,19 @@ $includeInvoiceNo = $includeInvoiceNo ?? true;
                     ?>
                 </ul>
             </div>
-        <?php } ?>
+        <?php }
+
+        if ($order['op_product_type'] == Product::PRODUCT_TYPE_SERVICE) {
+            // $decodedJson = html_entity_decode($order['ops_booked_slots'], ENT_QUOTES | ENT_HTML5);
+            // $bookedSlots = json_decode($decodedJson, true); ?>
+            <button type="button" class="link link-underline link-brand" onclick="getOrderProductSlots(<?php echo $order['op_id'] ?>)">
+                <?php echo Labels::getLabel('LBL_BOOKED_SLOTS') . '(' . $order['op_qty'] . ')'; ?><svg class="svg" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                    <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                </svg>
+            </button>
+        <?php }
+        ?>
         <div class="hidden" id="options-<?php echo $order['op_selprod_id']; ?>">
             <p><strong><?php echo $order['op_selprod_title']; ?></strong></p>
             <?php if (!empty($options)) {

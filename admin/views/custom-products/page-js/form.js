@@ -53,6 +53,20 @@
         });
     };
 
+    loadCustomFields = function (catId) {
+        var recordId = getCurrentFrmRecordId();
+        var langId = $("#addProductfrm [name='lang_id']").val();
+
+        fcom.ajax(fcom.makeUrl('CustomProducts', 'prodCustomFields'), { catId, recordId, langId }, function (res) {
+            if (res.hasCustomFields) {
+                $('#customFields').show();
+                $('#customFieldsListJs').html(res.html);
+            } else {
+                $('#customFields').hide();
+            }
+        }, { fOutMode: 'json' });
+    };
+
     addCategory = function () {
         fcom.resetEditorInstance();
         fcom.updateWithAjax(fcom.makeUrl('ProductCategories', "form"), "", function (t) {
@@ -118,6 +132,37 @@
             editTags: false,
         }).on('add', addTagData).on('input', getTagsAutoComplete).on('focus', getTagsAutoComplete);
     };
+
+    setupUrl = function (frm) {
+        if (!$(frm).validate()) { return; }
+        $.ykmodal(fcom.getLoader(), !$.ykmodal.isSideBarView());
+        var data = fcom.frmData(frm);
+        $("." + $.ykmodal.element + ' .submitBtnJs').attr('disabled', 'disabled');
+        fcom.ajax(fcom.makeUrl('CustomProducts', 'setupUrl'), data, function (t) {
+            $("." + $.ykmodal.element + ' .submitBtnJs').removeClass('loading').removeAttr('disabled');
+            fcom.removeLoader();
+            if (0 == t.status) {
+                fcom.displayErrorMessage(t.msg);
+                return;
+            }
+
+            if ('undefined' != typeof t.msg) {
+                fcom.displaySuccessMessage(t.msg);
+            }
+            imageForm();
+            productDefaultImages();
+        }, { fOutMode: 'json' });
+    };
+
+    $(document).on('change', '#prod_upload_type', function () {
+        if ($(this).val() == 2) {
+            // $('.upload__files').parent().parent().addClass('hide');
+            $('.form-edit-foot').removeClass('hide');
+        } else {
+            // $('.upload__files').parent().parent().removeClass('hide');
+            $('.form-edit-foot').addClass('hide');
+        }
+    });
 
     addSpecification = function () {
         let appendEle = $('#specificationsListJs');
@@ -519,7 +564,7 @@
                     fcom.updateWithAjax(fcom.makeUrl('CustomProducts', 'setImageOrder'), {
                         record_id,
                         ids: sort
-                    }, function (t) {fcom.displaySuccessMessage(t.msg)});
+                    }, function (t) { fcom.displaySuccessMessage(t.msg) });
                 }
             }).disableSelection();
         }, { fOutMode: 'json' });
@@ -664,6 +709,60 @@
         });
     };
 
+    getDescription = function () {
+        if (0 < $(".getDescriptionJs").length) {
+            $.ykmodal.show();
+        } else {
+            var productName = $("#addProductfrm [name='product_name']").val();
+            var data = 'input_keyword=' + productName;
+            fcom.updateWithAjax(fcom.makeUrl('Products', "getDescriptionForm"), data, function (t) {
+                fcom.closeProcessing();
+                $.ykmodal(t.html, true, 'getDescriptionJs');
+                fcom.removeLoader();
+            });
+        }
+    };
+
+    generateDescription = function () {
+        var frm = document.descrFrm;
+        var data = fcom.frmData(frm);
+        $('#dv-product_description').prepend(fcom.getLoader(false));
+        var keyword = $(frm.input_keyword).val();
+        if (keyword.length == 0) {
+            keyword = $.trim($("input[name=product_name]").val())
+        }
+        var lang_id = $('select[name="lang_id"]').find(":selected").val();
+        data += '&keyword=' + keyword + '&lang_id=' + lang_id;
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'generateDescription', []), data, function (t) {
+            oUtil.obj.putHTML(t.content);
+            fcom.closeProcessing();
+            fcom.removeLoader();
+            $.ykmodal.close();
+        });
+    };
+
+    generateAiImage = function () {
+        var frm = document.imageFrm;
+        var data = fcom.frmData(frm);
+
+        var product_name = $.trim($("input[name=product_name]").val());
+        var keyword = $(frm.input_keyword).val();
+        var optionId = $(frm.option_id).val();
+
+        if (keyword.length == 0) {
+            keyword += product_name
+            if (optionId > 0) {
+                keyword += " " + $.trim($('#image_option_id option:selected').text());
+            }
+        }
+
+        data += '&keyword=' + keyword;
+        fcom.updateWithAjax(fcom.makeUrl('Products', 'generateImage', []), data, function (t) {
+            productImages(t.recordId, t.optionId, t.langId);
+            productDefaultImages();
+        });
+        return;
+    };
 })();
 
 /** on option select/deselect */

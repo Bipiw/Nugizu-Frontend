@@ -21,6 +21,7 @@ if (!FatUtility::isAjaxCall()) {
     FatApp::setViewDataProvider('_partial/advertiser/advertiserDashboardNavigation.php', array('Navigation', 'advertiserDashboardNavigation'));
     FatApp::setViewDataProvider('_partial/seller/sellerDashboardNavigation.php', array('Navigation', 'sellerDashboardNavigation'));
     FatApp::setViewDataProvider('_partial/affiliate/affiliateDashboardNavigation.php', array('Navigation', 'affiliateDashboardNavigation'));
+    FatApp::setViewDataProvider('_partial/delivery-staff/deliveryStaffDashboardNavigation.php', array('Navigation', 'deliveryStaffDashboardNavigation'));
     FatApp::setViewDataProvider('_partial/topHeaderDashboard.php', array('Navigation', 'topHeaderDashboard'));
 
     FatApp::setViewDataProvider('_partial/headerUserArea.php', array('Common', 'headerUserArea'));

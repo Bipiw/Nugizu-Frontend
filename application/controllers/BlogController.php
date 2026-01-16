@@ -81,6 +81,7 @@ class BlogController extends MyAppController
         $this->set('featuredPostList', $featuredRecords);
         $this->set('popularPostList', $popularRecords);
         $this->_template->addJs('js/slick.min.js');
+        LibHelper::trackEvent('blogs-listing', $this->siteLangId, MOBILE_APP_API_CALL);
         $this->_template->render();
     }
 
@@ -355,11 +356,12 @@ class BlogController extends MyAppController
         $srchCommentsFrm = $this->getCommentSearchForm($blogPostId);
         $this->set('srchCommentsFrm', $srchCommentsFrm);
 
+        LibHelper::trackEvent('blog-view', $this->siteLangId, MOBILE_APP_API_CALL, null, ['blog_id' => $blogPostId]);
         if (false === MOBILE_APP_API_CALL) {
             $this->_template->addJs(array('js/masonry.pkgd.js'));
             $this->_template->addJs(array('js/slick.min.js'));
         }
-        $this->_template->render( true, (!CommonHelper::isAppUser()));
+        $this->_template->render(true, (!CommonHelper::isAppUser()));
     }
 
     public function setupPostComment()
@@ -563,7 +565,7 @@ class BlogController extends MyAppController
         $frm->addRequiredField(Labels::getLabel('FRN_Last_Name', $this->siteLangId), 'bcontributions_author_last_name', '');
         $frm->addEmailField(Labels::getLabel('FRM_Email_Address', $this->siteLangId), 'bcontributions_author_email', '');
         $frm->addHiddenField('', 'bcontributions_author_phone_dcode');
-        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_Phone', $this->siteLangId), 'bcontributions_author_phone', '', array('class' => 'phone-js ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
+        $fld_phn = $frm->addRequiredField(Labels::getLabel('FRM_Phone', $this->siteLangId), 'bcontributions_author_phone', '', array('class' => 'phoneJs ltr-right', 'placeholder' => ValidateElement::PHONE_NO_FORMAT, 'maxlength' => ValidateElement::PHONE_NO_LENGTH));
         $fld_phn->requirements()->setRegularExpressionToValidate(ValidateElement::PHONE_REGEX);
         $fld_phn->requirements()->setCustomErrorMessage(Labels::getLabel('FRM_Please_enter_valid_phone_number_format.', $this->siteLangId));
 

@@ -83,12 +83,12 @@ foreach ($arrListing as $sn => $row) {
             case 'action':
                 $ul = $td->appendElement("ul", array("class" => "actions"));
                 if ($canEdit) {
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
                             'href' => 'javascript:void(0)',
-                            'class' => 'button small green', 'title' => Labels::getLabel('LBL_Edit', $siteLangId),
+                            'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Edit', $siteLangId),
                             "onclick" => "promotionForm(" . $row['promotion_id'] . ")"
                         ),
                         '<svg class="svg" width="18" height="18">
@@ -100,12 +100,12 @@ foreach ($arrListing as $sn => $row) {
                     );
                 }
 
-                $li = $ul->appendElement("li");
+                $li = $ul->appendElement("li", ['class' => 'actions-item']);
                 $li->appendElement(
                     'a',
                     array(
                         'href' => UrlHelper::generateUrl('advertiser', 'analytics', array($row['promotion_id'])),
-                        'class' => 'button small green', 'title' => Labels::getLabel('LBL_Analytics', $siteLangId)
+                        'class' => 'actions-link', 'title' => Labels::getLabel('LBL_Analytics', $siteLangId)
                     ),
                     '<svg class="svg" width="18" height="18">
                     <use

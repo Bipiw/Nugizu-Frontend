@@ -6,10 +6,12 @@ $frm->setFormTagAttribute('onsubmit', 'setupSaveProductSearch(this,event); retur
 $search_title_fld = $frm->getField('pssearch_name');
 $search_title_fld->addFieldTagAttribute('placeholder', Labels::getLabel('LBL_Search_Title', $siteLangId));
 $btn = $frm->getField('btn_submit');
-$btn->addFieldTagAttribute('class', "btn btn-brand");
+$btn->addFieldTagAttribute('class', "btn-apply");
 ?>
 <div class="modal-header">
-    <h5 class="modal-title"><?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?></h5>
+    <h5 class="modal-title">
+        <?php echo Labels::getLabel('LBL_Save_Search', $siteLangId); ?>
+    </h5>
 </div>
 
 <div class="modal-body form-edit">

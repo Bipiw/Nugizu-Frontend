@@ -1,0 +1,77 @@
+:root {
+  --switch-bg: #f4f4f4;
+  --switch-bg-hover: #e2e2e2;
+  --switch-icon-color: #333;
+}
+
+[data-theme="dark"] {
+  --switch-bg-dark: #444;
+  --switch-icon-dark: #fff;
+}
+
+.theme-switch {
+  padding: 0 !important;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  // Hide the checkbox visually but keep it accessible
+  .checkbox {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    //box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+
+    &:hover {
+      // background-color: var(--switch-bg-hover, #e0e0e0);
+    }
+
+    svg {
+      position: absolute;
+      //width: 1rem;
+      //height: 1rem;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      stroke: currentColor;
+
+      &.sun {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+
+      &.moon {
+        opacity: 0;
+        transform: scale(0.6) rotate(-90deg);
+      }
+    }
+  }
+
+  // When the checkbox is checked (dark mode)
+  .checkbox:checked+.label {
+
+
+    svg.sun {
+      opacity: 0;
+      transform: scale(0.6) rotate(90deg);
+    }
+
+    svg.moon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+}

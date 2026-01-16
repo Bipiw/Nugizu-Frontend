@@ -21,15 +21,15 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
 <?php } else { ?>
     <div class="step">
         <span class="d-none">
-            <?php if (isset($opComments) && !empty($opComments)) { 
+            <?php if (isset($opComments) && !empty($opComments)) {
                 foreach ($opComments as $opSelProdId => $comment) { ?>
                     <textarea maxlength="250" class="d-none opCommentsJs" name="op_comments[<?php echo $opSelProdId; ?>]"><?php echo $comment; ?></textarea>
                 <?php } ?>
-            <?php }?>
+            <?php } ?>
         </span>
         <?php if ($fulfillmentType == Shipping::FULFILMENT_SHIP && $shippingAddressId == $billingAddressId) { ?>
-            <div class="step_section">
-                <div class="step_head">
+            <div class="step-section">
+                <div class="step-head">
                     <p><?php echo Labels::getLabel('LBL_MY_BILLING_IS_SAME_AS_SHIPPING_ADDRESS', $siteLangId); ?></p>
                     <button class="btn btn-outline-gray" type="button" onClick="loadAddressDiv(1);"><?php echo Labels::getLabel('LBL_CHANGE_ADDRESS_?') ?></button>
                 </div>
@@ -66,7 +66,7 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                                 <ul class="phone-list">
                                     <li class="phone-list-item phone-txt">
                                         <svg class="svg" width="20" height="20">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#mobile-alt">
                                             </use>
                                         </svg>
                                         <span class="default-ltr"><?php echo $addrPhone; ?></span>
@@ -80,11 +80,11 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
         <?php } ?>
 
         <?php if ($rewardPointBalance > 0 || 0 < $cartSummary['cartRewardPoints']) { ?>
-            <div class="step_section">
-                <div class="step_head">
-                    <h5 class="step_title"><?php echo Labels::getLabel('LBL_REWARD_POINTS', $siteLangId); ?></h5>
+            <div class="step-section">
+                <div class="step-head">
+                    <h5 class="step-title"><?php echo Labels::getLabel('LBL_REWARD_POINTS', $siteLangId); ?></h5>
                 </div>
-                <div class="step_body">
+                <div class="step-body">
                     <?php
                     if (empty($cartSummary['cartRewardPoints'])) {
                         $redeemRewardFrm->setFormTagAttribute('class', 'form form-apply');
@@ -118,18 +118,17 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                                     (<?php echo CommonHelper::displayMoneyFormat(CommonHelper::convertRewardPointToCurrency($cartSummary['cartRewardPoints']), true, false, true, false, true); ?>)</strong>
                                 <?php echo Labels::getLabel('LBL_SUCCESSFULLY_USED', $siteLangId); ?>
                             </span>
-                            <button type="button" class="btn-close text-reset" onclick="removeRewardPoints()" aria-label="Close"></button>
+                            <button class="btn-close text-reset" type="button" onclick="removeRewardPoints()" aria-label="Close"></button>
                         </div>
                     <?php } ?>
                 </div>
             </div>
         <?php } ?>
-
-        <div class="step_section">
-            <div class="step_head">
-                <h5 class="step_title"><?php echo Labels::getLabel('LBL_PAYMENT_SUMMARY', $siteLangId); ?></h5>
+        <div class="step-section">
+            <div class="step-head">
+                <h5 class="step-title"><?php echo Labels::getLabel('LBL_PAYMENT_SUMMARY', $siteLangId); ?></h5>
             </div>
-            <div class="step_body">
+            <div class="step-body">
                 <?php if ($noPaymentMethod) { ?>
                     <div class="text-center">
                         <img class="block__img" src="<?php echo CONF_WEBROOT_URL; ?>images/retina/no-payment-methods.svg" alt="<?php echo Labels::getLabel('LBL_NO_PAYMENT_METHOD_FOUND', $siteLangId); ?>">
@@ -309,7 +308,8 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                         }
                         $.ykmsg.close();
                     } else {
-                        if (0 < paymentMethodSection.find('.paymentFormSection-js').length && paymentMethodSection.find('.paymentFormSection-js').hasClass('d-none')) {
+                        if (0 < paymentMethodSection.find('.paymentFormSection-js').length && paymentMethodSection.find(
+                                '.paymentFormSection-js').hasClass('d-none')) {
                             paymentMethodSection.replaceWith(res.html);
                         } else {
                             paymentMethodSection.html(res.html);
@@ -325,7 +325,9 @@ if ($noPaymentMethod && $rewardsCurrAmtCanBeUsed < $cartSummary['orderNetAmount'
                             }, 100);
                         }
                     }
-                }, { fOutMode: 'json' });
+                }, {
+                    fOutMode: 'json'
+                });
             }
         </script>
 <?php }

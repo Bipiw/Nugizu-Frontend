@@ -14,7 +14,7 @@ $keyWordFld = $frmSearch->getField('keyword');
 if (null != $keyWordFld) {
     $keyWordFld->addFieldtagAttribute('class', 'form-control');
     $keyWordFld->addFieldTagAttribute('autocomplete', 'off');
-    $keyWordFld->setFieldTagAttribute('placeholder', $keywordPlaceholder);
+    $keyWordFld->setFieldTagAttribute('placeholder', html_entity_decode($keywordPlaceholder,ENT_QUOTES,'utf-8'));
 }
 
 $frmFields = [

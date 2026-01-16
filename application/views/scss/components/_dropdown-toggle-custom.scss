@@ -9,7 +9,7 @@
     position: absolute;
     transform: translate(-6px * $transform-direction, 0);
     top: calc(50% - 4px);
-    #{$end-direction}: 0;
+    #{$end-direction}: 2px;
 
     &:after,
     &:before {

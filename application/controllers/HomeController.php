@@ -12,7 +12,7 @@ class HomeController extends MyAppController
             foreach ($sponsoredProdsInCollection as $indexId => $collectionId) {
                 $ind = $collectionId;
                 if (true === MOBILE_APP_API_CALL) {
-                    $ind =  array_search(Collections::COLLECTION_TYPE_SPONSORED_PRODUCTS, array_column($collections, 'collection_type'));
+                    $ind = array_search(Collections::COLLECTION_TYPE_SPONSORED_PRODUCTS, array_column($collections, 'collection_type'));
                 }
                 $sponsoredProds = $this->getSponsoredProducts($loggedUserId);
 
@@ -36,6 +36,8 @@ class HomeController extends MyAppController
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         $product['ribbons'] = $selProdRibbons;
+                        $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                        $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                     }
                 }
 
@@ -52,7 +54,7 @@ class HomeController extends MyAppController
             foreach ($sponsoredShopsInCollection as $indexId => $collectionId) {
                 $recordId = $collectionId;
                 if (true === MOBILE_APP_API_CALL) {
-                    $recordId =  array_search(Collections::COLLECTION_TYPE_SPONSORED_SHOPS, array_column($collections, 'collection_type'));
+                    $recordId = array_search(Collections::COLLECTION_TYPE_SPONSORED_SHOPS, array_column($collections, 'collection_type'));
                 }
                 $sponsoredShops = $this->getSponsoredShops();
 
@@ -67,6 +69,10 @@ class HomeController extends MyAppController
         }
 
         $this->set('collections', $collections);
+        $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
+        if ($page == 1) {
+            LibHelper::trackEvent('Homepage', $this->siteLangId, MOBILE_APP_API_CALL);
+        }
 
         if (true === MOBILE_APP_API_CALL) {
             $slides = $this->getSlides();
@@ -156,6 +162,46 @@ class HomeController extends MyAppController
                         $tpl->set('bannerLayout1', $collection['banners']);
                         $tpl->set('collection', $collection);
                         $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-fifth-layout.php', true, true);
+                        $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
+                    }
+                    break;
+                case Collections::TYPE_BANNER_LAYOUT6:
+                    if (isset($collection['banners'])) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
+                        $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-sixth-layout.php', true, true);
+                        $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
+                    }
+                    break;
+                case Collections::TYPE_BANNER_LAYOUT7:
+                    if (isset($collection['banners'])) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
+                        $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-seven-layout.php', true, true);
+                        $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
+                    }
+                    break;
+                case Collections::TYPE_BANNER_LAYOUT8:
+                    if (isset($collection['banners'])) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
+                        $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-eight-layout.php', true, true);
+                        $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
+                    }
+                    break;
+                case Collections::TYPE_BANNER_LAYOUT9:
+                    if (isset($collection['banners'])) {
+                        $tpl = new FatTemplate('', '');
+                        $tpl->set('siteLangId', $this->siteLangId);
+                        $tpl->set('bannerLayout1', $collection['banners']);
+                        $tpl->set('collection', $collection);
+                        $bannersecondLayout = $tpl->render(false, false, '_partial/banners/home-banner-nine-layout.php', true, true);
                         $collectionTemplates[$collection['collection_id']]['html'] = $bannersecondLayout;
                     }
                     break;
@@ -557,7 +603,7 @@ class HomeController extends MyAppController
                 if (false == $isDefaultLangId) {
                     $redirectUrl .= strtolower($langCodeArr[$langId]) . '/';
                 }
-                $redirectUrl .= ltrim($pathname, '/');;
+                $redirectUrl .= ltrim($pathname, '/');
             }
         } else {
             if (empty($redirectUrl)) {
@@ -756,7 +802,7 @@ class HomeController extends MyAppController
                 $srch->doNotLimitRecords();
             }
             $srch->addOrder('collection_display_order', 'ASC');
-            $srch->addMultipleFields(array('collection_id', 'IFNULL(collection_name,collection_identifier) as collection_name', 'IFNULL( collection_description, "" ) as collection_description', 'IFNULL(collection_link_caption, "") as collection_link_caption', 'collection_link_url', 'collection_layout_type', 'collection_type', 'collection_criteria', 'collection_child_records', 'collection_primary_records', 'collection_display_media_only', 'collection_for_app', 'collection_for_web', 'collection_full_width', 'collection_display_order', 'collection_updated_on'));
+            $srch->addMultipleFields(array('collection_id', 'IFNULL(collection_name,collection_identifier) as collection_name', 'IFNULL( collection_description, "" ) as collection_description', 'IFNULL(collection_link_caption, "") as collection_link_caption', 'collection_link_url', 'collection_layout_type', 'collection_type', 'collection_criteria', 'collection_child_records', 'collection_primary_records', 'collection_display_media_only', 'collection_for_app', 'collection_for_web', 'collection_full_width', 'collection_display_order', 'collection_updated_on', 'collection_background_color', 'collection_heading_color', 'collection_show_heading'));
 
             $applicableForCol = (true === MOBILE_APP_API_CALL) ? 'collection_for_app' : 'collection_for_web';
             $srch->addCondition($applicableForCol, '=', applicationConstants::YES);
@@ -868,9 +914,9 @@ class HomeController extends MyAppController
 
                     if (true === MOBILE_APP_API_CALL && array_key_exists('banners', $banners) && !empty($banners['banners'])) {
                         $screen = CommonHelper::getAppScreenType();
-                        /* if (Collections::TYPE_BANNER_LAYOUT2 == $collection['collection_layout_type']) {
+                        if (Collections::TYPE_BANNER_LAYOUT2 == $collection['collection_layout_type'] || Collections::TYPE_BANNER_LAYOUT6 == $collection['collection_layout_type']) {
                             $screen = 0;
-                        } */
+                        }
 
                         foreach ($banners['banners'] as &$banner) {
                             $uploadedTime = AttachedFile::setTimeParam($banner['banner_updated_on']);
@@ -960,6 +1006,8 @@ class HomeController extends MyAppController
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                             $product['ribbons'] = $selProdRibbons;
+                            $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                            $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                         }
                     }
 
@@ -994,7 +1042,7 @@ class HomeController extends MyAppController
                     $productCatSrchTempObj->addCondition('prodcat_deleted', '=', applicationConstants::NO);
                     $basedOnItemCountArr = Collections::displayRecordsCount($collection['collection_layout_type']);
                     if (!empty($basedOnItemCountArr)) {
-                        $pageSize =  $collection['collection_primary_records'];
+                        $pageSize = $collection['collection_primary_records'];
                     } else {
                         $pageSize = Collections::getLayoutLimit($collection['collection_layout_type']);
                     }
@@ -1078,7 +1126,7 @@ class HomeController extends MyAppController
 
                             $basedOnItemCountArr = Collections::displayRecordsCount($collection['collection_layout_type']);
                             if (!empty($basedOnItemCountArr)) {
-                                $limit =  $collection['collection_primary_records'];
+                                $limit = $collection['collection_primary_records'];
                             } else {
                                 $limit = Collections::getLayoutLimit($collection['collection_layout_type']);
                             }
@@ -1127,6 +1175,8 @@ class HomeController extends MyAppController
                                     $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                                     $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                                     $product['ribbons'] = $selProdRibbons;
+                                    $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                                    $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                                 }
                             } else {
                                 $collections[$ind]['categories'][$counterInd]['catData'] = $catData;
@@ -1184,6 +1234,8 @@ class HomeController extends MyAppController
                                     $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                                     $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                                     $product['ribbons'] = $selProdRibbons;
+                                    $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                                    $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                                 }
                             } else {
                                 $collections[$ind]['categories'][$counterInd]['catData'] = $catData;
@@ -1558,6 +1610,9 @@ class HomeController extends MyAppController
         $srchSlide->addSkipExpiredPromotionAndSlideCondition();
         $srchSlide->joinBudget();
         $srchSlide->joinAttachedFile();
+        // if ($collectionId > 0) {
+        //     $srchSlide->joincollectionslide($collectionId);
+        // }
         $srchSlide->addMultipleFields(array('slide_id', 'slide_record_id', 'slide_type', 'IFNULL(promotion_name, promotion_identifier) as promotion_name,IFNULL(slide_title, slide_identifier) as slide_title', 'slide_target', 'slide_url', 'promotion_id', 'daily_cost', 'weekly_cost', 'monthly_cost', 'total_cost', 'slide_img_updated_on'));
 
         /* if ($recordLimit == 1) {
@@ -1827,7 +1882,12 @@ class HomeController extends MyAppController
         $data = [
             'CONF_ENABLE_GEO_LOCATION' => FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0),
             'CONF_DEFAULT_CURRENCY_SEPARATOR' => FatApp::getConfig('CONF_DEFAULT_CURRENCY_SEPARATOR', FatUtility::VAR_STRING, '.'),
-            'CONF_SINGLE_SELLER_CART' => FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0)
+            'CONF_SINGLE_SELLER_CART' => FatApp::getConfig('CONF_SINGLE_SELLER_CART', FatUtility::VAR_INT, 0),
+            'CONF_GOOGLEMAP_API_KEY' => FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''),
+            'CONF_DISTANCE_SHIPPING_ENABLE' => FatApp::getConfig('CONF_DISTANCE_SHIPPING_ENABLE', FatUtility::VAR_INT, 0),
+            'CONF_DELIVERY_HANDLING_TYPE' => FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE', FatUtility::VAR_INT, Shipping::DLV_HANDLING_TYPE_RADIUS),
+            'CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT' => FatApp::getConfig('CONF_DELIVERY_STAFF_MIN_COD_WALLET_LIMIT_AMT', FatUtility::VAR_FLOAT, 0),
+            'deliveryRadiusInMeters' => CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS, true),
         ];
 
         $data['languageLabels'] = [
@@ -1861,6 +1921,7 @@ class HomeController extends MyAppController
         $data['CONF_GLOBAL_RFQ_MODULE'] = FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0);
         $data['CONF_RFQ_MODULE'] = FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0);
         $data['CONF_HIDE_PRICES'] = FatApp::getConfig('CONF_HIDE_PRICES', FatUtility::VAR_INT, 0);
+        $data['languages'] = array_values(Language::getAllNames(false));
 
         $this->set('data', $data);
         $this->_template->render();

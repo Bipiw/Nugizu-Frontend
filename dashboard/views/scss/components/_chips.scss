@@ -1,0 +1,47 @@
+.chips {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 10px;
+  list-style: none;
+
+  .chip {
+    // background-color: $bg-white;
+    @include bg-white;
+    border: $border-light;
+    border-radius: $radius;
+    color: $txt-gray;
+    font-size: 0.8rem;
+    font-weight: $font-weight-regular;
+    padding: 0.5rem 0.85rem;
+    margin: 0;
+    position: relative;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+
+    &.more {
+      font-weight: $font-weight-bold;
+      padding-#{$end-direction}: 14px;
+    }
+
+    .remove {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      margin-#{$start-direction}: 5px;
+      font-size: 10px;
+      color: inherit;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: transparent;
+      }
+    }
+  }
+}

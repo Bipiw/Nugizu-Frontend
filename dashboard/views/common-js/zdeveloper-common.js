@@ -529,6 +529,12 @@ function codeLatLng(lat, lng, callback) {
 						if (results[0].address_components[i].types[0] == "postal_code") {
 							var postal_code = results[0].address_components[i].long_name;
 						}
+						if (results[0].address_components[i].types[0] == "political") {
+							var address_line_1 = results[0].address_components[i].long_name;
+						}
+						if (results[0].address_components[i].types[0] == "locality") {
+							var address_line_2 = results[0].address_components[i].long_name;
+						}
 					}
 					var data = {
 						country: country,
@@ -539,6 +545,8 @@ function codeLatLng(lat, lng, callback) {
 						lat: lat,
 						lng: lng,
 						postal_code: postal_code,
+						address_line_1: address_line_1,
+						address_line_2: address_line_2
 					};
 					callback(data);
 				} else {
@@ -1099,11 +1107,16 @@ function stylePhoneNumberFld(
 	inputList.forEach(function (input) {
 		var form = input.closest("form");
 		if (true == destroy) {
-			$(input, form).removeAttr("style");
+			if ('rtl' == langLbl.layoutDirection) {
+				$(input).removeAttr("style");
+			}
 			var clone = input.cloneNode(true);
 			$(".iti").replaceWith(clone);
 		} else {
 			if ($(input, form).hasClass("hasFlag-js")) {
+				if ('rtl' == langLbl.layoutDirection) {
+					$(input).removeAttr("style");
+				}
 				return;
 			}
 
@@ -1160,7 +1173,28 @@ function stylePhoneNumberFld(
 				}
 				$(input, form).val(phoneNumber);
 			}
+			let paddingVal = 74;
+			var paddingLeftValue = parseInt($(input, form).css('padding-left'));
+			if (paddingLeftValue > 94) {
+				var codeLength = $('.iti__selected-dial-code').text().length;
+				if (codeLength > 3) {
+					paddingVal = 94;
+				} else if (codeLength > 2) {
+					paddingVal = 87;
+				}
+				$(input, form).css('padding-left', paddingVal);
+			}
 
+			var paddingRightValue = parseInt($(input, form).css('padding-right'));
+			if (paddingRightValue > 94) {
+				var codeLength = $('.iti__selected-dial-code').text().length;
+				if (codeLength > 3) {
+					paddingVal = 94;
+				} else if (codeLength > 2) {
+					paddingVal = 87;
+				}
+				$(input, form).css('padding-right', paddingVal);
+			}
 			input.addEventListener("countrychange", function (e) {
 				if (typeof iti.getSelectedCountryData().dialCode !== "undefined") {
 					var dialCode = "+" + iti.getSelectedCountryData().dialCode;
@@ -1200,6 +1234,10 @@ function stylePhoneNumberFld(
 			});
 		}
 	});
+	setTimeout(function () {
+		var width = $('.iti--allow-dropdown').width();
+		$('.iti__country-list').css('max-width', width);
+	}, 200);
 }
 
 function getCountryIso2CodeFromDialCode(dialCode) {
@@ -1354,6 +1392,16 @@ $(document).ready(function () {
 				$(this).tooltip("hide");
 			}, 100);
 		});
+
+	$(document).on('change', '.onlineStatusJs', function () {
+		let isOnline = $(this).is(':checked') ? 1 : 0;
+		if (isOnline) {
+			$('.onlineLblJs').text(langLbl.online);
+		} else {
+			$('.onlineLblJs').text(langLbl.offline);
+		}
+		fcom.ajax(fcom.makeUrl("DeliveryStaff", "updateOnlineStaus"), "suc_online=" + isOnline, function () { });
+	});
 });
 $(document).on("change", "input[type='file']", fileSizeValidation);
 
@@ -1602,3 +1650,20 @@ function getImageTemplate(fileName, src) {
                 </div>
             </li>`;
 }
+
+redirectWithValues = async function (url, hiddenfields = {}, nid = 0, newTab = false) {
+	newTab = typeof newTab != "undefined" ? newTab : true;
+	if (nid > 0) {
+		await $.ajax({
+			url: fcom.makeUrl('Notifications', 'updateReadStatus'),
+			type: 'POST',
+			data: { recordId: nid, status: 1, fOutMode: 'json', fIsAjax: 1 },
+		});
+	}
+	var target = newTab ? ' target="_blank" ' : " ";
+	let inputs = "";
+	$.each(hiddenfields, function (index, value) {
+		inputs += '<input type="hidden" name="' + index + '" value="' + value + '">';
+	});
+	$("<form" + target + 'action="' + url + '" method="POST">' + inputs + "</form>").appendTo($(document.body)).submit();
+};

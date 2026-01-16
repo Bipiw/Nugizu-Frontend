@@ -1,0 +1,118 @@
+//flatpikr
+.flatpikr-custom-calendar {
+    @include bg-white;
+    width: fit-content;
+    border-radius: $radius;
+    border: $border;
+    padding: 1rem;
+
+    span.flatpickr-weekday {
+        color: currentColor;
+        font-weight: 600;
+        padding: 10px 0;
+    }
+
+    input.numInput {
+        @include bg-white;
+        border: none;
+        border-radius: 0;
+        line-height: normal;
+    }
+
+    .flatpickr-prev-month,
+    .flatpickr-next-month {
+        top: 6px;
+        // border: solid 1px #999999;
+        color: $txt-body;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1 / 1;
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        padding: 0;
+        @include btn-hover;
+
+        &:hover {
+            border-color: #565656;
+            color: $txt-body;
+
+            svg {
+                width: 12px;
+                height: 12px;
+                fill: $txt-black;
+            }
+
+        }
+
+        svg {
+            width: 12px;
+            height: 12px;
+            fill: $txt-black;
+        }
+    }
+
+    .flatpickr-current-month {
+        padding-top: 1px;
+        vertical-align: top;
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .flatpickr-monthDropdown-months,
+    input.numInput {
+        background-image: none !important;
+        background-color: $input-bg;
+        color: $input-color;
+        border: $input-border-style 0 $input-border-color;
+        border-radius: 2px;
+        font-size: 0.88rem;
+        padding: 3px 6px;
+        vertical-align: top;
+        height: 32px;
+
+        &:hover {
+            background-color: $input-bg;
+            color: $input-color;
+            border: $input-border-style 0 $input-border-color;
+        }
+    }
+
+    .flatpickr-calendar {
+        @include bg-white;
+        box-shadow: none;
+        // width: 100%;
+
+    }
+
+    .flatpickr-day {
+        color: currentColor;
+    }
+
+    .flatpickr-days {
+        // width: 100%;
+        // max-width: 100%;
+        // height: auto;
+    }
+
+    .dayContainer {
+        max-width: 100%;
+        width: 100%;
+        gap: 3px;
+    }
+
+
+    .flatpickr-weekdays {
+        height: 4rem;
+    }
+
+    .flatpickr-rContainer {
+        width: 100%;
+    }
+
+
+}

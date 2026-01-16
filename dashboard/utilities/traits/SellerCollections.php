@@ -56,12 +56,12 @@ trait SellerCollections
 
     public function shopCollectionGeneralForm($scollection_id = 0)
     {
-        $scollection_id = FatUtility::int($scollection_id);       
+        $scollection_id = FatUtility::int($scollection_id);
         $shop_id = $this->commonShopCollection();
-        $colectionForm = $this->getCollectionGeneralForm($scollection_id, $shop_id); 
-        $identifier = ''; 
-        $baseUrl = '';      
-        if(0 < $scollection_id){
+        $colectionForm = $this->getCollectionGeneralForm($scollection_id, $shop_id);
+        $identifier = '';
+        $baseUrl = '';
+        if (0 < $scollection_id) {
             $shopcolDetails = ShopCollection::getCollectionGeneralDetail($shop_id, $scollection_id, CommonHelper::getDefaultFormLangId());
             $baseUrl = Shop::getRewriteCustomUrl($shop_id);
             if (!empty($shopcolDetails)) {
@@ -70,7 +70,7 @@ trait SellerCollections
                 $urlSrch->doNotCalculateRecords();
                 $urlSrch->setPageSize(1);
                 $urlSrch->addFld('urlrewrite_custom');
-    
+
                 $urlSrch->addCondition('urlrewrite_original', '=', 'shops/collection/' . $shop_id . '/' . $scollection_id);
                 $rs = $urlSrch->getResultSet();
                 $urlRow = FatApp::getDb()->fetch($rs);
@@ -80,12 +80,12 @@ trait SellerCollections
                 /* ] */
                 $scollection_id = (array_key_exists('scollection_id', $shopcolDetails)) ? $shopcolDetails['scollection_id'] : 0;
                 $shopcolDetails['scollection_name'] = !empty($shopcolDetails[ShopCollection::tblFld('name')]) ? $shopcolDetails[ShopCollection::tblFld('name')] : $shopcolDetails[ShopCollection::tblFld('identifier')];
-                
+
                 $colectionForm->fill($shopcolDetails);
                 $identifier = $shopcolDetails[ShopCollection::tblFld('identifier')];
             }
         }
-        
+
         $this->set('scollection_id', $scollection_id);
         $this->set('identifier', $identifier);
         $this->set('baseUrl', $baseUrl);
@@ -149,18 +149,18 @@ trait SellerCollections
         $shop_id = FatUtility::int($shop_id);
         $frm = new Form('frmShopCollection');
         $frm->addHiddenField('', 'scollection_id', $scollection_id);
-        $frm->addHiddenField('', 'scollection_shop_id', $shop_id);      
-        $frm->addRequiredField(Labels::getLabel('FRM_COLLECTION_NAME', $this->siteLangId), 'scollection_name');  
+        $frm->addHiddenField('', 'scollection_shop_id', $shop_id);
+        $frm->addRequiredField(Labels::getLabel('FRM_COLLECTION_NAME', $this->siteLangId), 'scollection_name');
         $fld = $frm->addTextBox(Labels::getLabel('FRM_SEO_FRIENDLY_URL', $this->siteLangId), 'urlrewrite_custom');
-        $fld->requirements()->setRequired(); 
+        $fld->requirements()->setRequired();
         $frm->addCheckBox(Labels::getLabel('FRM_STATUS', $this->siteLangId), 'scollection_active', applicationConstants::ACTIVE, array(), true, applicationConstants::INACTIVE);
-        
+
         $languageArr = Language::getDropDownList();
         $translatorSubscriptionKey = FatApp::getConfig('CONF_TRANSLATOR_SUBSCRIPTION_KEY', FatUtility::VAR_STRING, '');
         if (!empty($translatorSubscriptionKey) && 1 < count($languageArr)) {
             $frm->addCheckBox(Labels::getLabel('FRM_UPDATE_OTHER_LANGUAGES_DATA', $this->siteLangId), 'auto_update_other_langs_data', 1, array(), false, 0);
         }
-        
+
         return $frm;
     }
 
@@ -172,12 +172,12 @@ trait SellerCollections
         $scollection_id = FatUtility::int($post['scollection_id']);
         if (!UserPrivilege::canEditSellerCollection($shop_id)) {
             FatUtility::dieJsonError(Labels::getLabel("ERR_INVALID_ACCESS", $this->siteLangId));
-        }        
+        }
         $frm = $this->getCollectionGeneralForm($scollection_id);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         if (false === $post) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
-        }        
+        }
 
         $record = new ShopCollection($scollection_id);
         $post[$record::tblFld('identifier')] = $post[$record::tblFld('name')];
@@ -203,8 +203,8 @@ trait SellerCollections
             $shop->setupCollectionUrl($post['urlrewrite_custom'], $collection_id);
         }
         /* ] */
-        
-        $this->set('collection_id', $collection_id);       
+
+        $this->set('collection_id', $collection_id);
         $this->_template->render(false, false, 'json-success.php');
     }
 
@@ -284,10 +284,10 @@ trait SellerCollections
 
         if (!empty($row) && 0 < count($row)) {
             $row['scollection_id'] = $row['scollectionlang_scollection_id'];
-            $row['lang_id'] = $row['scollectionlang_lang_id'];          
+            $row['lang_id'] = $row['scollectionlang_lang_id'];
             $shopColLangFrm->fill($row);
         }
-       
+
         $this->set('shopColLangFrm', $shopColLangFrm);
         $this->set('formLayout', Language::getLayoutDirection($langId));
         $this->set('userId', $this->userParentId);
@@ -301,10 +301,10 @@ trait SellerCollections
     private function getCollectionLangForm($scollection_id = 0, $langId = 0)
     {
         $frm = new Form('frmMetaTagLang');
-        $frm->addHiddenField('', 'scollection_id', $scollection_id);        
+        $frm->addHiddenField('', 'scollection_id', $scollection_id);
         $fld = $frm->addSelectBox(Labels::getLabel('FRM_LANGUAGE', $langId), 'lang_id', Language::getDropDownList(CommonHelper::getDefaultFormLangId()), $langId, array(), '');
-        $fld->requirements()->setRequired(); 
-        $fld->requirements()->setInt(); 
+        $fld->requirements()->setRequired();
+        $fld->requirements()->setInt();
         $frm->addRequiredField(Labels::getLabel('FRM_COLLECTION_NAME', $langId), 'scollection_name');
         return $frm;
     }
@@ -316,16 +316,16 @@ trait SellerCollections
         $scollection_id = FatUtility::int($post['scollection_id']);
         if (!UserPrivilege::canEditSellerCollection($scollection_id)) {
             FatUtility::dieJsonError(Labels::getLabel("ERR_INVALID_ACCESS", $this->siteLangId));
-        }        
+        }
         $frm = $this->getCollectionLangForm($scollection_id);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         if (false === $post) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
-        }        
+        }
         $record = new ShopCollection($scollection_id);
         $this->setLangData($record, [$record::tblFld('name') => $post[$record::tblFld('name')]], $post['lang_id']);
-       
-        if ($this->get('langId') == 0 && !$this->isCollectionLinkFormFilled($scollection_id)) {             
+
+        if ($this->get('langId') == 0 && !$this->isCollectionLinkFormFilled($scollection_id)) {
             $this->set('openCollectionLinkForm', true);
         }
         $this->set('scollection_id', $scollection_id);
@@ -354,8 +354,8 @@ trait SellerCollections
         }
         $sellProdObj = new ShopCollection();
         $products = $sellProdObj->getShopCollectionProducts($scollection_id, $this->siteLangId);
-       
-        $collectionLinkFrm = $this->getCollectionLinksFrm();       
+
+        $collectionLinkFrm = $this->getCollectionLinksFrm();
         if (!empty($products)) {
             $sellerProducts = [];
             foreach ($products as $key => $val) {
@@ -366,21 +366,21 @@ trait SellerCollections
                 });
                 $productName = strip_tags(html_entity_decode(($val['product_name'] != '') ? $val['product_name'] : $val['product_identifier'], ENT_QUOTES, 'UTF-8'));
                 $productName .= $variantsStr;
-                $sellerProducts[$val['selprod_id']] = $productName;   
-                
+                $sellerProducts[$val['selprod_id']] = $productName;
+
                 $data['scp_selprod_id'] = array_keys($sellerProducts);
                 $fld = $collectionLinkFrm->getField('scp_selprod_id[]');
                 $fld->options = $sellerProducts;
-               
-            }           
-            $data['scp_scollection_id'] = $scollection_id; 
+
+            }
+            $data['scp_scollection_id'] = $scollection_id;
         }
         $data['scp_scollection_id'] = $scollection_id;
         $collectionLinkFrm->fill($data);
         $this->set('collectionLinkFrm', $collectionLinkFrm);
         $this->set('scollection_id', $scollection_id);
         $this->set('products', $products);
-        $this->set('languages', Language::getAllNames()); 
+        $this->set('languages', Language::getAllNames());
         $this->_template->render(false, false);
     }
 
@@ -414,11 +414,11 @@ trait SellerCollections
             Message::addErrorMessage($shopColObj->getError());
             FatUtility::dieWithError(Message::getHtml());
         }
-        
-        $attachment = AttachedFile::getAttachment(AttachedFile::FILETYPE_SHOP_COLLECTION_IMAGE, $scollection_id);       
+
+        $attachment = AttachedFile::getAttachment(AttachedFile::FILETYPE_SHOP_COLLECTION_IMAGE, $scollection_id);
         if (false == $attachment || 1 > $attachment['afile_id']) {
             $this->set('openMediaForm', true);
-        } 
+        }
         $this->set('scollection_id', $scollection_id);
         $this->set('msg', Labels::getLabel('MSG_RECORD_UPDATED_SUCCESSFULLY', $this->siteLangId));
         $this->_template->render(false, false, 'json-success.php');
@@ -466,7 +466,7 @@ trait SellerCollections
         }
 
         $collectionImg = AttachedFile::getAttachment(AttachedFile::FILETYPE_SHOP_COLLECTION_IMAGE, $scollection_id, 0, $lang_id, false);
-        $this->set('image', $collectionImg);       
+        $this->set('image', $collectionImg);
         $this->set('scollection_id', $scollection_id);
         $this->set('lang_id', $lang_id);
         $this->set('canEdit', $this->userPrivilege->canEditShop(UserAuthentication::getLoggedUserId(), true));

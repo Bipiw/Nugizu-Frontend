@@ -6,7 +6,7 @@
 
   @include media-breakpoint-up(lg) {
     width: 60%;
-    left: 50%;
+    #{$start-direction}: 50%;
     transform: translateX(-50%);
   }
 
@@ -18,8 +18,7 @@
     gap: 0.5rem;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: #fff;
+    @include bg-blur-black;
     padding: 1rem;
 
     @include media-breakpoint-up(lg) {
@@ -37,7 +36,8 @@
   &-message {
     font-size: 13px;
     font-weight: $font-weight-regular;
-    color: #fff;
+    color: var(--txt-white);
+    ;
     width: 100%;
     padding: 0 1rem;
   }
@@ -51,8 +51,8 @@
 
     .btn-decline {
       background-color: transparent;
-      border-color: #fff;
-      color: #fff;
+      border-color: var(--txt-white);
+      color: var(--txt-white);
       border-radius: 40px;
       padding: 10px 14px;
 
@@ -65,8 +65,7 @@
     }
 
     .btn-accept {
-      background-color: #fff;
-      color: #000;
+      @include bg-white;
       border-radius: 40px;
       padding: 10px 14px;
     }

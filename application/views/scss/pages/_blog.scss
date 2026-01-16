@@ -19,7 +19,7 @@ $blog-header-height: 58px;
 .blog-overlay {
   position: fixed;
   top: 0;
-  left: 0;
+  #{$start-direction}: 0;
   width: 100%;
   height: 100%;
   z-index: 999;
@@ -39,20 +39,21 @@ $blog-header-height: 58px;
   @include media-breakpoint-down(lg) {
     position: fixed;
     top: 0;
-    left: -19rem;
+    #{$start-direction}: -19rem;
     width: 19rem;
     height: 100%;
     z-index: 999;
     opacity: 0;
     overflow-y: auto;
     visibility: hidden;
-    background-color: #fff;
+
+    @include bg-white;
     box-shadow: $shadow1;
     transition: all 0.5s ease;
 
     &.open {
       visibility: visible;
-      left: 0;
+      #{$start-direction}: 0;
       opacity: 1;
     }
 
@@ -128,6 +129,7 @@ $blog-header-height: 58px;
 
 .btn-blog-search {
   background: transparent;
+  color: currentColor;
   border: none;
   margin: 0 0.5rem;
 
@@ -139,10 +141,11 @@ $blog-header-height: 58px;
 
 .blog-more {
   position: absolute;
-  left: 0;
-  right: 0;
+  #{$start-direction}: 0;
+  #{$end-direction}: 0;
   top: calc(100% + 2px);
-  background-color: #fff;
+
+  @include bg-white;
   border-bottom: $border;
   transition: all 0.1s ease-out;
 
@@ -209,7 +212,7 @@ $blog-header-height: 58px;
     &::before {
       content: "";
       display: block;
-      left: 50%;
+      #{$start-direction}: 50%;
       position: absolute;
       top: 50%;
       border: 0.1rem solid currentColor;
@@ -260,14 +263,33 @@ $blog-header-height: 58px;
     flex: 1;
   }
 
+  &-fieldset {
+    position: relative;
+
+  }
+
+  &-btn {
+    @include bg-brand;
+    border: none;
+    border-radius: 50%;
+    @include center;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    top: 5px;
+    #{$end-direction}: 5px;
+    aspect-ratio: 1/1;
+    width: 30px;
+  }
+
   &-input {
     padding: 10px 1rem;
-    padding-#{$start-direction}: 40px;
+    // padding-#{$start-direction}: 40px;
     font-size: 0.85rem;
     // background-color: $bg-secondary-light !important;
     // background-color: $bg-secondary !important;
     background-color: $bg-gray !important;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
+    // background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
     background-repeat: no-repeat;
     background-position: calc(15px) center;
     background-size: 14px;
@@ -276,6 +298,11 @@ $blog-header-height: 58px;
     height: 40px;
     width: 100%;
     margin-bottom: 2rem;
+
+    [data-theme="dark"] & {
+      filter: invert(1) grayscale(100%) brightness(200%);
+      background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+    }
 
     [dir="rtl"] & {
       //padding-#{$end-direction}: 40px;
@@ -322,26 +349,26 @@ $blog-header-height: 58px;
   }
 
   &-media {
+    aspect-ratio: $blog-ratio;
     position: relative;
     margin: 0;
-    padding-bottom: 56.25%;
-    background-color: $bg-placeholder;
+    //background-color: $bg-placeholder;
+    @include placeholder;
     /* 16:9, for an aspect ratio of 1:1 change to this value to 100% */
 
     img {
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      // display: block;
+      // position: absolute;
+      // top: 0;
+      //#{$start-direction}: 0;
+      // width: 100%;
+      // height: 100%;
     }
 
     iframe {
       display: block;
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
     }
@@ -349,20 +376,25 @@ $blog-header-height: 58px;
 
   &-category {
     display: flex;
+    align-items: center;
+    gap: 10px;
     //margin-bottom: 1rem;
     flex-wrap: wrap;
 
     &-tag {
-      a {
-        display: block;
-        font-size: 0.8rem;
-        line-height: 1.2;
-        color: $txt-gray;
-        /*text-transform: uppercase;*/
-        padding: 5px 0;
-        margin-bottom: 10px;
-        margin-#{$end-direction}: 10px;
-      }
+      font-size: 0.8rem;
+      color: $txt-gray-light;
+    }
+
+    &-link {
+      @include bg-gray;
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: $txt-gray;
+      /*text-transform: uppercase;*/
+      padding: 5px;
     }
   }
 
@@ -454,7 +486,7 @@ $blog-header-height: 58px;
     }
 
     .article__date {
-      color: lighten($txt-body, 50%);
+      color: $txt-gray;
     }
   }
 
@@ -502,12 +534,12 @@ $blog-header-height: 58px;
       .post__pic {
         .media-wrapper {
           position: relative;
-          padding-bottom: 56.25%;
+          @include placeholder;
+          aspect-ratio: $blog-ratio;
 
           iframe {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
           }
@@ -549,13 +581,14 @@ $blog-header-height: 58px;
   display: flex;
   align-items: center;
   margin-bottom: 2rem;
-  color: lighten($txt-body, 50%);
+  color: $txt-gray;
   font-size: 0.875rem;
   text-transform: uppercase;
   flex-flow: row wrap;
   gap: 0.5rem;
 
   span {
+    flex: 1;
     border-#{$end-direction}: $border;
     padding-#{$end-direction}: 1rem;
     margin-#{$end-direction}: 1rem;
@@ -593,6 +626,7 @@ $blog-header-height: 58px;
       flex-shrink: 0;
       display: inline-block;
       background: $bg-placeholder;
+      @include placeholder;
     }
   }
 
@@ -639,7 +673,9 @@ $blog-header-height: 58px;
   input {
     &[type="text"] {
       flex: 1;
-      background-color: #fff;
+
+      @include bg-white;
+      @include bg-white;
       height: 3.5rem;
       width: 100%;
       line-height: 1.2;
@@ -664,7 +700,8 @@ $blog-header-height: 58px;
       padding: 5px 15px;
       margin: 0;
       border: none;
-      color: #fff;
+      color: var(--txt-white);
+      ;
       vertical-align: top;
       font-weight: $font-weight-regular;
       border-radius: 0;
@@ -915,7 +952,7 @@ $blog-header-height: 58px;
   time {
     display: block;
     font-style: normal;
-    color: lighten($txt-body, 50%);
+    color: $txt-gray;
     font-weight: $font-weight-regular;
     font-size: 0.875rem;
   }
@@ -939,7 +976,7 @@ $blog-header-height: 58px;
 }
 
 .blog-subscribers-inner {
-  background: $brand-color;
+  background-color: $brand-color;
   color: $brand-color-inverse;
 
   h3 {

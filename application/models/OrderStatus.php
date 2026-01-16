@@ -17,7 +17,6 @@ class OrderStatus extends MyAppModel
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
         $this->objMainTableRecord->setSensitiveFields([self::DB_TBL_PREFIX . 'id']);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject($isActive = true, $langId = 0)
@@ -164,6 +163,7 @@ class OrderStatus extends MyAppModel
         $defaultShipped = FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS");
         $defaultDelivered = FatApp::getConfig("CONF_DEFAULT_DEIVERED_ORDER_STATUS");
         $defaultCompleted = FatApp::getConfig("CONF_DEFAULT_COMPLETED_ORDER_STATUS");
+        $defaultpickup = FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS");
         switch ($status) {
             case Orders::ORDER_PAYMENT_PENDING:
                 return Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_PENDING', $langId);
@@ -186,7 +186,9 @@ class OrderStatus extends MyAppModel
             case $defaultCompleted:
                 return Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_COMPLETED', $langId);
                 break;
-
+            case $defaultpickup:
+                return Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_PICKUP', $langId);
+                break;
             default:
                 return '';
                 break;

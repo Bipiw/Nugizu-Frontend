@@ -15,21 +15,33 @@ $html = ($layoutType == applicationConstants::SCREEN_MOBILE) ? '<i class="icon i
 $userPrivilege = UserPrivilege::getInstance();
 if ($userPrivilege->canViewSales(UserAuthentication::getLoggedUserId(), true)) {
 ?>
-    <li class="<?php echo $liClass; ?>">
-        <a class="<?php echo $aClass; ?>" href="<?php echo UrlHelper::generateUrl('Seller', 'Sales', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><?php echo Labels::getLabel("LBL_Sales", $siteLangId); ?><?php echo $html; ?></a>
-    </li>
+    <div class="<?php echo $liClass; ?>">
+        <a class="<?php echo $aClass; ?>"
+            href="<?php echo UrlHelper::generateUrl('Seller', 'Sales', [], CONF_WEBROOT_DASHBOARD, null, false, false, false); ?>"><svg
+                class="svg" width="18" height="18">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-sales">
+                </use>
+            </svg><?php echo Labels::getLabel("LBL_Sales", $siteLangId); ?><?php echo $html; ?></a>
+    </div>
 <?php
 }
 ?>
 
-<?php if ($userPrivilege->canViewProducts(UserAuthentication::getLoggedUserId(), true)) { 
-    $prodUrl = UrlHelper::generateUrl('seller', 'products',[],CONF_WEBROOT_DASHBOARD);
+<?php if ($userPrivilege->canViewProducts(UserAuthentication::getLoggedUserId(), true)) {
+    $prodUrl = UrlHelper::generateUrl('seller', 'products', [], CONF_WEBROOT_DASHBOARD);
     if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) {
-        $prodUrl = UrlHelper::generateUrl('seller', 'catalog',[],CONF_WEBROOT_DASHBOARD);
+        $prodUrl = UrlHelper::generateUrl('seller', 'catalog', [], CONF_WEBROOT_DASHBOARD);
     }
-    ?>
-    <li class="<?php echo $liClass; ?>">
-        <a class="<?php echo $aClass; ?>" href="<?php echo $prodUrl; ?>"><?php echo Labels::getLabel('LBL_Shop_Inventory', $siteLangId); ?><?php echo $html; ?></a>
-    </li>
+?>
+    <div class="<?php echo $liClass; ?>">
+        <a class="<?php echo $aClass; ?>"
+            href="<?php echo $prodUrl; ?>"><svg
+                class="svg" width="18" height="18">
+                <use
+                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-header.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#icn-products">
+                </use>
+            </svg><?php echo Labels::getLabel('LBL_Shop_Inventory', $siteLangId); ?><?php echo $html; ?></a>
+    </div>
 
 <?php } ?>

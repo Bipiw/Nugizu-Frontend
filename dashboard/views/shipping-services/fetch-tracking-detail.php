@@ -8,7 +8,8 @@
         <ul class="timeline" id="timeline">
             <?php if (!empty($trackingData) && array_key_exists('trackingUrl', $trackingData)) { ?>
                 <li class="event" data-date="">
-                    <a href="<?php echo $trackingData['trackingUrl']; ?>" target="_blank" class="link"><?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK_EXTERNALLY', $siteLangId); ?></a>
+                    <a href="<?php echo $trackingData['trackingUrl']; ?>" target="_blank"
+                        class="link-underline"><?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK_EXTERNALLY', $siteLangId); ?></a>
                     <hr>
                 </li>
             <?php } ?>
@@ -27,5 +28,4 @@
             } ?>
         </ul>
     </div>
-    <?php require_once(CONF_THEME_PATH . '_partial/listing/form-edit-foot.php'); ?>
 </div>

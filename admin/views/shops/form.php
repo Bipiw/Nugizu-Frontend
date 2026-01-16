@@ -49,11 +49,21 @@ $fld = $frm->getField('shop_state');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_postalcode');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+/* $fld = $frm->getField('shop_type');
+$fld->developerTags['colWidthValues'] = [null, '6', null, null]; */
 
 $fld = $frm->getField('shop_cod_min_wallet_balance');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_fulfillment_type');
-$fld->developerTags['colWidthValues'] = [null, '6', null, null];
+if ($fld != null) {
+    $fld->setFieldTagAttribute('class', 'fulfillmentTypeJs');
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
+$fld = $frm->getField('shop_instant_delivery');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'instantDeliveryJs');
+    $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+}
 $fld = $frm->getField('shop_return_age');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_cancellation_age');
@@ -64,6 +74,27 @@ $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 $fld = $frm->getField('shop_contact_person');
 $fld->developerTags['colWidthValues'] = [null, '6', null, null];
 
+if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+    $fld = $frm->getField('shop_ship_by_me');
+    // $fld->setWrapperAttribute('class', 'shipByShopJs');
+    HtmlHelper::configureSwitchForCheckbox($fld);
+    $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+    $fld->developerTags['noCaptionTag'] = true;
+
+    if (!FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0)) {
+        $fld = $frm->getField('shop_delivery_radius');
+        if (null != $fld) {
+            $fld->setWrapperAttribute('class', 'deliveryRadiusJs');
+            $fld->developerTags['colWidthValues'] = [null, '6', null, null];
+        }
+
+        $fld = $frm->getField('shop_order_broadcasting');
+        $fld->setWrapperAttribute('class', 'orderBroadCastingJs');
+        HtmlHelper::configureSwitchForCheckbox($fld);
+        $fld->developerTags['colWidthValues'] = [null, '12', null, null];
+        $fld->developerTags['noCaptionTag'] = true;
+    }
+}
 
 $fld = $frm->getField('shop_active');
 HtmlHelper::configureSwitchForCheckbox($fld);
@@ -73,6 +104,11 @@ $fld->developerTags['noCaptionTag'] = true;
 $fld = $frm->getField('shop_featured');
 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 $fld->developerTags['noCaptionTag'] = true;
+
+$fld = $frm->getField('shop_use_manual_shipping_rates');
+if ($fld != null) {
+    $fld->setWrapperAttribute('class', 'manualShippingRatesJs');
+}
 
 $fld = $frm->getField('auto_update_other_langs_data');
 if ($fld != null) {
@@ -86,8 +122,13 @@ $langTabExtraClass = "modal-dialog-vertical-md";
 
 $formTitle = Labels::getLabel('LBL_SHOP_SETUP', $siteLangId);
 require_once(CONF_THEME_PATH . '_partial/listing/form.php');
+
+$displayMap = false;
+if ((FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) || FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0))  && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) {
+    $displayMap = true;
+}
 ?>
-<?php if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0)) { ?>
+<?php if (true == $displayMap) { ?>
     <script>
         $(document).ready(function() {
             var lat = $('#lat').val();

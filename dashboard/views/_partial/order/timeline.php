@@ -33,7 +33,7 @@
                         </div>
                         <div class="timeline_data_body">
                             <?php
-                            if (isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] ==  FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
+                            if (isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && $childOrderDetail["opshipping_fulfillment_type"] != Shipping::FULFILMENT_INSTANT_DELIVERY) {
 
                                 $trackingNumbers = !empty($childOrderDetail['opship_tracking_number']) ? explode(",", $childOrderDetail['opship_tracking_number']) : (!empty($childOrderDetail['oshistory_tracking_number']) ? [$childOrderDetail['oshistory_tracking_number']] : []);
 
@@ -47,13 +47,16 @@
                                     } */
                                 ?>
                                     <div class="clipboard mb-4">
-                                        <input class="copy-input trackingNumberJs" type="text" readonly value="<?php echo $trackingNumber; ?>" />
+                                        <input class="copy-input trackingNumberJs" type="text" readonly
+                                            value="<?php echo $trackingNumber; ?>" />
 
-                                        <button class="copy-btn" type="button" onclick="copyContent(this)" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
+                                        <button class="copy-btn" type="button" onclick="copyContent(this)" data-bs-toggle="tooltip"
+                                            data-placement="top"
+                                            title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
                                             <i class="far fa-copy"></i>
                                         </button>
                                     </div>
-                                <?php  } ?>
+                                <?php } ?>
                                 <p>
                                     <?php
                                     if (empty($row['oshistory_courier'])) {
@@ -64,9 +67,9 @@
                                                 /*if (is_numeric($trackingNumber)) {
                                                     $trackingNumber = number_format($trackingNumber, 0, null, '');
                                                 }*/
-                                                $str .=  '<div><a class="link" href="javascript:void(0)" onclick="fetchTrackingDetail(' . "'" . $trackingNumber . "'" . ',' . "'" . $childOrderDetail['op_id'] . "'" . ')" title="' . Labels::getLabel("MSG_TRACK", $siteLangId) . '">' . Labels::getLabel("MSG_TRACK", $siteLangId) . '</a></div>';
+                                                $str .= '<div><a class="link-underline" href="javascript:void(0)" onclick="fetchTrackingDetail(' . "'" . $trackingNumber . "'" . ',' . "'" . $childOrderDetail['op_id'] . "'" . ')" title="' . Labels::getLabel("MSG_TRACK", $siteLangId) . '">' . Labels::getLabel("MSG_TRACK", $siteLangId) . '</a></div>';
                                                 if (empty($childOrderDetail['opship_tracking_url']) && !empty($trackingNumber)) {
-                                                    $str .=  Labels::getLabel("LBL_VIA", $siteLangId) . "<em>" . CommonHelper::displayNotApplicable($siteLangId, $childOrderDetail["opshipping_label"]) . "</em>";
+                                                    $str .= Labels::getLabel("LBL_VIA", $siteLangId) . "<em>" . CommonHelper::displayNotApplicable($siteLangId, $childOrderDetail["opshipping_label"]) . "</em>";
                                                 }
                                             }
                                         }
@@ -74,7 +77,7 @@
                                             $trackingUrls = (array) explode(', ', $childOrderDetail['opship_tracking_url']);
                                             $str .= '<br>';
                                             foreach ($trackingUrls as $url) {
-                                                $str .=  " <a class='link-underline' href='" . $url . "' target='_blank'>" . Labels::getLabel("MSG_TRACK", $siteLangId) . "</a>";
+                                                $str .= " <a class='link-underline' href='" . $url . "' target='_blank'>" . Labels::getLabel("MSG_TRACK", $siteLangId) . "</a>";
                                             }
                                         }
                                         echo $str;
@@ -85,7 +88,9 @@
                                                 $trackingNumber = number_format($trackingNumber, 0, null, '');
                                             } */
                                     ?>
-                                            <a class="link" href="javascript:void(0)" title="<?php echo Labels::getLabel('LBL_TRACK', $siteLangId); ?>" onclick="trackOrder('<?php echo trim($trackingNumber); ?>', '<?php echo trim($carrier); ?>', '<?php echo $childOrderDetail['op_invoice_number']; ?>')">
+                                            <a class="link-underline" href="javascript:void(0)"
+                                                title="<?php echo Labels::getLabel('LBL_TRACK', $siteLangId); ?>"
+                                                onclick="trackOrder('<?php echo trim($trackingNumber); ?>', '<?php echo trim($carrier); ?>', '<?php echo $childOrderDetail['op_invoice_number']; ?>')">
                                                 <?php echo $trackingNumber; ?>
                                             </a>
                                         <?php } ?>
@@ -96,7 +101,17 @@
                                     <?php } ?>
                                 </p>
                             <?php } ?>
-                            <?php if (!empty($row['oshistory_tracking_url'])) { ?>
+                            <?php if ('S' == $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab']) {
+                                $trackUrl = UrlHelper::generateUrl('Seller', 'track', [$childOrderDetail['os_id']]);
+                            } else {
+                                $trackUrl = UrlHelper::generateUrl('Buyer', 'track', [$childOrderDetail['os_id']]);
+                            }
+                            if (!empty($trackUrl) && isset($row['oshistory_orderstatus_id']) && $row['oshistory_orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS") && $childOrderDetail["opshipping_fulfillment_type"] == Shipping::FULFILMENT_INSTANT_DELIVERY && $childOrderDetail['orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) { ?>
+                                <a href="<?php echo $trackUrl; ?>" target="_blank" class="link-underline">
+                                    <?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK', $siteLangId); ?>
+                                </a>
+                            <?php }
+                            if (!empty($row['oshistory_tracking_url'])) { ?>
                                 <a href="<?php echo $row['oshistory_tracking_url']; ?>" target="_blank" class="link-underline">
                                     <?php echo Labels::getLabel('LBL_CLICK_HERE_TO_TRACK', $siteLangId); ?>
                                 </a>
@@ -105,8 +120,10 @@
                                 <?php if (isset($row['oshistory_comments']) && !empty(trim(($row['oshistory_comments'])))) { ?>
                                     <?php echo nl2br($row['oshistory_comments']); ?>
                                 <?php } else {
-                                    if (Product::PRODUCT_TYPE_SERVICE == $row['op_product_type'] && $row['oshistory_orderstatus_id'] ==  FatApp::getConfig("CONF_DEFAULT_INPROCESS_ORDER_STATUS")) {
+                                    if (Product::PRODUCT_TYPE_SERVICE == $row['op_product_type'] && $row['oshistory_orderstatus_id'] == FatApp::getConfig("CONF_DEFAULT_INPROCESS_ORDER_STATUS")) {
                                         echo Labels::getLabel('LBL_YOUR_SERVICE_PROVIDER_WILL_REACH_OUT_TO_YOU_SOON', $siteLangId);
+                                    } elseif ($row['oshistory_orderstatus_id'] == FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS") && $childOrderDetail['order_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+                                        echo Labels::getLabel('LBL_TIMELINE_ORDER_STATUS_INSTANT_PICKUP', $siteLangId);
                                     } else {
                                         echo OrderStatus::getDefaultOrderStatusMsg($statusId, $siteLangId);
                                     }
@@ -133,9 +150,11 @@
                     </div>
 
                     <?php if ($orderCancelled) { ?>
-                        <p><?php echo Labels::getLabel('LBL_THE_ORDER_HAS_BEEN_CANCELLED_DUE_TO_CERTAIN_REASON.', $siteLangId); ?></p>
+                        <p><?php echo Labels::getLabel('LBL_THE_ORDER_HAS_BEEN_CANCELLED_DUE_TO_CERTAIN_REASON.', $siteLangId); ?>
+                        </p>
                         <?php if (isset($cancellationComment) && !empty($cancellationComment)) { ?>
-                            <p><strong><?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_COMMENT:_{COMMENT}'), ['{COMMENT}' => $cancellationComment]); ?></strong></p>
+                            <p><strong><?php echo CommonHelper::replaceStringData(Labels::getLabel('LBL_COMMENT:_{COMMENT}'), ['{COMMENT}' => $cancellationComment]); ?></strong>
+                            </p>
                         <?php } ?>
                     <?php } else if ($index <= $selectUpto) { ?>
                         <div class="timeline_data_body">

@@ -22,8 +22,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
         <div class="content-header-title">
             <h2>
                 <a class="btn btn-back" href="<?php echo UrlHelper::generateUrl('sellerRequests'); ?>">
-                    <svg class="svg" width="24" height="24">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
+                    <svg class="svg" width="18" height="18">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#back">
                         </use>
                     </svg>
                 </a>
@@ -65,10 +66,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 <div class="card" id="basic-details">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_BASIC_DETAILS', $langId); ?>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_BASIC_DETAILS', $langId); ?>
                             </h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_BASIC_INFORMATIONS', $langId); ?></span>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_BASIC_INFORMATIONS', $langId); ?>
+                            </span>
                         </div>
                     </div>
                     <div class="card-body">
@@ -78,12 +81,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                             echo HtmlHelper::getFieldHtml($frm, 'product_identifier', 12, [], Labels::getLabel('MSG_A_UNIQUE_IDENTIFIER_ASSOCIATED_FOR_PRODUCT_NAME', $langId));
                             echo HtmlHelper::getFieldHtml($frm, 'product_name', 12, [], Labels::getLabel('MSG_A_NAME_OF_THE_PRODUCT_TO_BE_LISTED', $langId));
                             echo HtmlHelper::getFieldHtml($frm, 'selprod_url_keyword', 12);
-                            echo HtmlHelper::getFieldHtml($frm, 'product_brand_id', 6, ['id' => 'product_brand_id'], '', '', ['label' => FatApp::getConfig('CONF_BRAND_REQUEST_APPROVAL', FatUtility::VAR_INT, 0) ? Labels::getLabel('FRM_REQUEST_FOR_BRAND', $langId) : Labels::getLabel('FRM_ADD_BRAND', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addBrandReqForm(0)', 'class' => 'link']]);
-                            echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id'], '', '', ['label' => FatApp::getConfig('CONF_PRODUCT_CATEGORY_REQUEST_APPROVAL', FatUtility::VAR_INT, 0) ? Labels::getLabel('FRM_REQUEST_FOR_CATEGORY', $langId) : Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategoryReqForm(0)', 'class' => 'link']]);
+                            echo HtmlHelper::getFieldHtml($frm, 'product_brand_id', 6, ['id' => 'product_brand_id'], '', '', ['label' => FatApp::getConfig('CONF_BRAND_REQUEST_APPROVAL', FatUtility::VAR_INT, 0) ? Labels::getLabel('FRM_REQUEST_FOR_BRAND', $langId) : Labels::getLabel('FRM_ADD_BRAND', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addBrandReqForm(0)', 'class' => 'link-underline']]);
+                            echo HtmlHelper::getFieldHtml($frm, 'ptc_prodcat_id', 6, ['id' => 'ptc_prodcat_id', 'onChange' => 'loadCustomFields(this.value)'], '', '', ['label' => FatApp::getConfig('CONF_PRODUCT_CATEGORY_REQUEST_APPROVAL', FatUtility::VAR_INT, 0) ? Labels::getLabel('FRM_REQUEST_FOR_CATEGORY', $langId) : Labels::getLabel('FRM_ADD_CATEGORY', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'addCategoryReqForm(0)', 'class' => 'link-underline']]);
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                            ?>
+                                ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -101,8 +104,10 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                                 </button>
                                                 <div class="dropdown-menu dropdown-menu-end">
                                                     <?php foreach ($warrantTypes as $type => $name) { ?>
-                                                        <a class="dropdown-item warrantyTypeJs" href="javascript:void(0)"
-                                                            data-type="<?php echo $type; ?>"><?php echo $name; ?></a>
+                                                        <div class="dropdown-menu-item"><a
+                                                                class="dropdown-menu-link warrantyTypeJs"
+                                                                href="javascript:void(0)"
+                                                                data-type="<?php echo $type; ?>"><?php echo $name; ?></a></div>
                                                     <?php } ?>
                                                 </div>
                                             </div>
@@ -114,7 +119,13 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                             echo HtmlHelper::getFieldHtml($frm, 'product_min_selling_price', 6);
                             echo HtmlHelper::getFieldHtml($frm, 'product_youtube_video', 12);
                             echo HtmlHelper::getFieldHtml($frm, 'product_attachements_with_inventory', 6, ['class' => 'attachmentWithInventoryJs'], Labels::getLabel('FRM_PRODUCT_DOWNLOAD_ATTACHEMENTS_AT_INVENTORY_LEVEL_INFO', $langId));
-                            echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
+                            $pluginObj = new Plugin();
+                            $pluginId = $pluginObj->getDefaultPluginData(Plugin::TYPE_CONTENT_GENERATION, 'plugin_id');
+                            if ($pluginId) {
+                                echo HtmlHelper::getFieldHtml($frm, 'product_description', 12, ['id' => 'product_description'], '', '', ['label' => Labels::getLabel('FRM_GENERATE_DESCRIPTION', $langId), 'attr' => ['href' => 'javascript:void(0)', 'onclick' => 'getDescription()', 'class' => 'link-underline']]);
+                            } else {
+                                echo HtmlHelper::getFieldHtml($frm, 'product_description', 12);
+                            }
                             echo HtmlHelper::getFieldHtml($frm, 'record_id', 6);
                             echo HtmlHelper::getFieldHtml($frm, 'selprod_id', 6);
                             echo HtmlHelper::getFieldHtml($frm, 'temp_product_id', 6, ['id' => 'temp_product_id']);
@@ -142,10 +153,15 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_stock', 4); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_min_order_qty', 4); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_available_from', 4); ?>
-                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', 6, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_max_download_times', 6); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_download_validity_in_days', 6); ?>
+                                        <?php
+                                        $instantDelivery = $frm->getField('selprod_instant_delivery');
+                                        $col = $instantDelivery ? 4 : 6;
+                                        ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_sku', 6, [], Labels::getLabel('LBL_STOCK_KEEPING_UNIT', $siteLangId)); ?>
                                         <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_condition', 6); ?>
+                                        <?php echo HtmlHelper::getFieldHtml($frm, 'selprod_instant_delivery', $col); ?>
 
                                         <?php
                                         $fld = $frm->getField('selprod_subtract_stock');
@@ -204,7 +220,8 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                             <th width="45%"><?php echo Labels::getLabel('FRM_OPTION_VALUES', $langId) ?>
                                             </th>
                                             <th class="align-right" width="15%">
-                                                <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?></th>
+                                                <?php echo Labels::getLabel('LBL_ACTION_BUTTONS', $langId) ?>
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -216,26 +233,28 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                         ?>
                                     </tbody>
                                 </table>
-                                <div class="separator separator-dashed my-4"></div>
-                                <div class="form-group px-4">
-                                    <div class="row">
-                                        <div class="col">
-                                            <label
-                                                class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
-                                        </div>
-                                        <div class="col-auto">
-                                            <?php
-                                            $fld = $frm->getField('upc_type');
-                                            HtmlHelper::configureSwitchForRadio($fld);
-                                            $fld->addOptionListTagAttribute('class', 'list-radio');
-                                            $fld->addFieldTagAttribute('onchange', 'upcType()');
-                                            $fld->addFieldTagAttribute('class', 'upc_type');
-                                            echo $fld->getHtml();
-                                            ?>
+                                <?php if ($productType != Product::PRODUCT_TYPE_SERVICE) { ?>
+                                    <div class="separator separator-dashed my-4"></div>
+                                    <div class="form-group px-4">
+                                        <div class="row">
+                                            <div class="col">
+                                                <label
+                                                    class="label"><?php echo Labels::getLabel('LBL_PRODUCT_HAS_SAME_EAN/UPC_CODE_FOR_ALL_VARIENTS', $langId); ?></label>
+                                            </div>
+                                            <div class="col-auto">
+                                                <?php
+                                                $fld = $frm->getField('upc_type');
+                                                HtmlHelper::configureSwitchForRadio($fld);
+                                                $fld->addOptionListTagAttribute('class', 'list-radio');
+                                                $fld->addFieldTagAttribute('onchange', 'upcType()');
+                                                $fld->addFieldTagAttribute('class', 'upc_type');
+                                                echo $fld->getHtml();
+                                                ?>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div id="variantsListJs"></div>
+                                    <div id="variantsListJs"></div>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -244,9 +263,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                     <div class="card-head dropdown-toggle-custom collapsed" data-bs-toggle="collapse"
                         data-bs-target="#stock-block2" aria-expanded="false" aria-controls="stock-block2">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_MEDIA', $langId); ?></h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_YOUR_PRODUCT_IMAGES_GALLERY', $langId); ?></span>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_MEDIA', $langId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_YOUR_PRODUCT_IMAGES_GALLERY', $langId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar">
                             <i class="dropdown-toggle-custom-arrow"></i>
@@ -256,17 +278,22 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         <div class="card-body">
                             <div>
                                 <div class="d-flex justify-content-between mb-3">
-                                    <h6 class="h6 "><?php echo Labels::getLabel('LBL_UPLOADED_MEDIA', $langId); ?></h6>
-                                    <a href="javascript:void(0)" onclick="imageForm();"
-                                        class="link"><?php echo Labels::getLabel('LBL_ADVANCED_MEDIA', $langId); ?></a>
+                                    <h6 class="h6 ">
+                                        <?php echo Labels::getLabel('LBL_UPLOADED_MEDIA', $langId); ?>
+                                    </h6>
+                                    <a href="javascript:void(0)" onclick="imageForm();" class="link-underline">
+                                        <?php echo Labels::getLabel('LBL_ADVANCED_MEDIA', $langId); ?>
+                                    </a>
                                 </div>
                                 <ul class="uploaded-stocks" id="productDefaultImagesJs">
                                     <li class="browse unsortableJs"><button type="button" class="browse-button"
                                             onclick="$('#hiddenMediaFrmFileJs').click();">
                                             <strong>
-                                                <?php echo Labels::getLabel('LBL_UPLOAD_IMAGES(S)', $langId); ?></strong>
-                                            <span
-                                                class="text-muted form-text"><?php echo Labels::getLabel('MSG_PNG,JPEG_ACCEPTED', $langId); ?></span></button>
+                                                <?php echo Labels::getLabel('LBL_UPLOAD_IMAGES(S)', $langId); ?>
+                                            </strong>
+                                            <span class="text-muted form-text">
+                                                <?php echo Labels::getLabel('MSG_PNG,JPEG_ACCEPTED', $langId); ?>
+                                            </span></button>
                                     </li>
                                 </ul>
                                 <div class="form-text text-muted pt-2">
@@ -281,10 +308,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         data-bs-target="#specifications-block" aria-expanded="false"
                         aria-controls="specifications-block">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_SPECIFICATIONS', $langId); ?>
+                            <h3 class="card-head-title">
+                                <?php echo Labels::getLabel('NAV_SPECIFICATIONS', $langId); ?>
                             </h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_SPECIFICATIONS', $langId); ?></span>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_RELATED_SPECIFICATIONS', $langId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                     </div>
@@ -343,6 +372,28 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         </div>
                     </div>
                 </div>
+                <?php if (FatApp::getConfig('CONF_USE_CUSTOM_FIELDS', FatUtility::VAR_INT, 0)) { ?>
+                    <div class="card card-toggle" id="customFields">
+                        <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse"
+                            data-bs-target="#customFields-block" aria-expanded="false" aria-controls="customFields-block">
+                            <div class="card-head-label">
+                                <h3 class="card-head-title"><?php echo Labels::getLabel('NAV_CUSTOM_FIELDS', $langId); ?>
+                                </h3>
+                                <span
+                                    class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_CUSTOM_FIELDS', $langId); ?>
+                                </span>
+                            </div>
+                            <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
+                        </div>
+                        <div class="collapse show" id="customFields-block">
+                            <div class="card-body">
+                                <div id="customFieldsFormJs">
+                                    <?php echo Labels::getLabel('MSG_NOT_AVAILABLE_FOR_THE_SELECTED_CATEGORY', $langId); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php } ?>
                 <div class="card card-toggle" id="tax-shipping">
                     <div class="card-head dropdown-toggle-custom" data-bs-toggle="collapse"
                         data-bs-target="#stock-block4" aria-expanded="true" aria-controls="stock-block4">
@@ -350,8 +401,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                             <h3 class="card-head-title">
                                 <?php echo Labels::getLabel('NAV_TAX_AND_SHIPPING', $siteLangId); ?>
                             </h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); ?></span>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_SETUP_TAX_AND_SHIPPING_INFORMATION_OF_THE_PRODUCT', $siteLangId); ?>
+                            </span>
                         </div>
                         <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
                     </div>
@@ -377,9 +429,11 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         data-bs-target="#digital-file-block" aria-expanded="false" aria-controls="stock-block2">
                         <div class="card-head-label">
                             <h3 class="card-head-title">
-                                <?php echo Labels::getLabel('NAV_DIGITAL_FILES', $siteLangId); ?></h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_FILES', $siteLangId); ?></span>
+                                <?php echo Labels::getLabel('NAV_DIGITAL_FILES', $siteLangId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_FILES', $siteLangId); ?>
+                            </span>
                         </div>
                         <?php if ($displayDigitalDownloadList) { ?>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
@@ -404,7 +458,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                                     xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                 </use>
                                             </svg>
-                                            <span><?php echo Labels::getLabel('BTN_DIGITAL_FILES', $langId); ?></span>
+                                            <span>
+                                                <?php echo Labels::getLabel('BTN_DIGITAL_FILES', $langId); ?>
+                                            </span>
                                         </button>
                                     </div>
                                 </div>
@@ -421,9 +477,11 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         data-bs-target="#digital-link-block" aria-expanded="false" aria-controls="stock-block2">
                         <div class="card-head-label">
                             <h3 class="card-head-title">
-                                <?php echo Labels::getLabel('NAV_DIGITAL_LINKS', $siteLangId); ?></h3>
-                            <span
-                                class="text-muted"><?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_LINKS', $siteLangId); ?></span>
+                                <?php echo Labels::getLabel('NAV_DIGITAL_LINKS', $siteLangId); ?>
+                            </h3>
+                            <span class="text-muted">
+                                <?php echo Labels::getLabel('MSG_MANAGE_PRODUCT_DIGITIAL_LINKS', $siteLangId); ?>
+                            </span>
                         </div>
                         <?php if ($displayDigitalDownloadList) { ?>
                             <div class="card-toolbar"> <i class="dropdown-toggle-custom-arrow"></i></div>
@@ -448,7 +506,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                                                     xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#add">
                                                 </use>
                                             </svg>
-                                            <span><?php echo Labels::getLabel('BTN_DIGITAL_LINKS', $langId); ?></span>
+                                            <span>
+                                                <?php echo Labels::getLabel('BTN_DIGITAL_LINKS', $langId); ?>
+                                            </span>
                                         </button>
                                     </div>
                                 </div>
@@ -465,8 +525,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                 <div class="sticky-top">
                     <div class="card">
                         <div class="card-body">
-                            <button type="submit"
-                                class="btn btn-brand btn-block"><?php echo Labels::getLabel('FRM_SAVE', $langId); ?></button>
+                            <button type="submit" class="btn btn-brand btn-block">
+                                <?php echo Labels::getLabel('FRM_SAVE', $langId); ?>
+                            </button>
                             <div class="mt-3">
                                 <?php
 
@@ -495,7 +556,9 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                         <div class="card">
                             <div class="card-body">
                                 <a href="<?php echo UrlHelper::generateUrl('CustomProducts', 'submitForApproval', [$recordId]); ?>"
-                                    class="btn btn-brand btn-block"><?php echo Labels::getLabel('FRM_SUBMIT_FOR_APPROVAL', $langId); ?></a>
+                                    class="btn btn-brand btn-block">
+                                    <?php echo Labels::getLabel('FRM_SUBMIT_FOR_APPROVAL', $langId); ?>
+                                </a>
                             </div>
                         </div>
                     <?php } ?>
@@ -530,7 +593,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                    ?>
+                        ?>
                         <div class="card">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -578,10 +641,13 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
     var fulfilmentTypePickup = '<?php echo Shipping::FULFILMENT_PICKUP; ?>';
     var prodTypeDigital = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
 
-    $(function() {
+    $(function () {
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
+    <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
+                '<?php echo $productData['product_prodcat_id']; ?>');
+        <?php } ?>
         tagifyProducts();
         productDefaultImages();
         var langId = getCurrentFrmLangId();
@@ -593,11 +659,12 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
             langId
         });
 
-        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants.webrootfront), {
+        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+            .webrootfront), {
             langId
         });
 
-        $('#addProductfrm .optionsJs').each(function(index) {
+        $('#addProductfrm .optionsJs').each(function (index) {
             var selectedOptionData = [];
             if (index in productOptions) {
                 let optionName = productOptions[index]['option_name'];
@@ -622,7 +689,7 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
         });
 
 
-        $('#addProductfrm .optionValuesJs').each(function(index) {
+        $('#addProductfrm .optionValuesJs').each(function (index) {
             tagifyOptionValue("#" + $(this).attr('id'));
         });
 
@@ -632,20 +699,21 @@ if (0 < FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0))
             getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
         <?php } ?>
         upcType();
-        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
             fixTableColumnWidth();
         })
     });
 
-    $(document).ready(function() {
-        if (prodTypeDigital == $('.productTypeJs:checked').val() && 0 == $('.attachmentWithInventoryJs:checked').val()) {
+    $(document).ready(function () {
+        if (prodTypeDigital == $('.productTypeJs:checked').val() && 0 == $('.attachmentWithInventoryJs:checked')
+            .val()) {
             $('.digitalDownloadSectionJS').removeClass('hidden');
         } else if (!$('.digitalDownloadSectionJS').hasClass('hidden')) {
             $('.digitalDownloadSectionJS').addClass('hidden');
         }
     });
 
-    $(document).on('change', '.attachmentWithInventoryJs', function() {
+    $(document).on('change', '.attachmentWithInventoryJs', function () {
         if (prodTypeDigital == $('.productTypeJs:checked').val()) {
             if (1 == $(this).val()) {
                 $('.digitalDownloadSectionJS').addClass('hidden');

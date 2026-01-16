@@ -115,12 +115,21 @@ class Navigation
         } elseif (isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'])) {
             $activeTab = $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'];
         }
+
+        $isOnline = 0;
+        if ('D' == $activeTab && User::canViewDeliveryStaffTab()) {
+            $shippingUserConf = User::getShippingConf($userId);
+            $isOnline = $shippingUserConf['suc_online'] ?? 0;
+        }
+
+
         /*
         $shop = new Shop(0, $userId);
         $isShopActive = $shop->isActive();
         $template->set('shop_id', $shop_id);
         $template->set('isShopActive', $isShopActive);
         */
+        $template->set('isOnline', $isOnline);
         $template->set('userPrivilege', UserPrivilege::getInstance());
         $template->set('activeTab', $activeTab);
         $template->set('controllerName', $controllerName);
@@ -153,8 +162,7 @@ class Navigation
         $controller = str_replace('Controller', '', FatApp::getController());
         $action = FatApp::getAction();
 
-        $shopDetails = Shop::getAttributesByUserId($userId, array('shop_id'), false);
-
+        $shopDetails = Shop::getAttributesByUserId($userId, array('shop_id','shop_ship_by_me','shop_use_manual_shipping_rates'), false);
         $shop_id = 0;
         if (!false == $shopDetails) {
             $shop_id = $shopDetails['shop_id'];
@@ -170,6 +178,7 @@ class Navigation
         $template->set('siteLangId', $siteLangId);
         $template->set('controller', $controller);
         $template->set('action', $action);
+        $template->set('shopDetails', $shopDetails);
         $template->set('params', FatApp::getParameters());
         $template->set('todayUnreadMessageCount', $todayUnreadMessageCount);
     }
@@ -404,5 +413,16 @@ class Navigation
         $blog = new BlogController();
         $blogSearchFrm = $blog->getBlogSearchForm();
         $template->set('blogSearchFrm', $blogSearchFrm);
+    }
+    
+    public static function deliveryStaffDashboardNavigation($template)
+    {
+        $siteLangId = CommonHelper::getLangId();
+        $controller = str_replace('Controller', '', FatApp::getController());
+        $action = FatApp::getAction();
+
+        $template->set('siteLangId', $siteLangId);
+        $template->set('controller', $controller);
+        $template->set('action', $action);
     }
 }

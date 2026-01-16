@@ -26,14 +26,17 @@ if (!empty($postList)) {
                     $categories = array_combine($categoryIds, $categoryNames);
                     foreach ($categories as $id => $name) { ?>
                         <li class="post-category-tag">
-                            <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
+                            <a class="post-category-link"
+                                href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"><?php echo $name; ?>
                             </a>
                         </li>
                     <?php } ?>
                 </ul>
                 <h2 class="post-title">
-                    <a href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo $blogPost['post_title'] ?></a>
-                </h2> <a class="post-link" href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
+                    <a
+                        href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo $blogPost['post_title'] ?></a>
+                </h2> <a class="post-link"
+                    href="<?php echo UrlHelper::generateUrl('Blog', 'postDetail', array($blogPost['post_id'])); ?>"><?php echo Labels::getLabel('LBL_READ_MORE', $siteLangId); ?></a>
 
             </div>
 

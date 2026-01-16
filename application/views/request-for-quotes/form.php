@@ -14,6 +14,8 @@ $fld->addFieldTagAttribute('class', 'form-control rfqQtyJs');
 
 $fld = $frm->getField('rfq_quantity_unit');
 $fld->addFieldTagAttribute('class', 'form-select ');
+
+
 $fld = $frm->getField('rfq_description');
 $fld->addFieldTagAttribute('class', 'form-textarea');
 $fld->addFieldTagAttribute('placeholder', Labels::getLabel('LBL_COMMENTS_FOR_SELLER*'));
@@ -89,14 +91,15 @@ if (null != $fld) {
 <div class="modal-header">
     <h5 class="modal-title"><?php echo Labels::getLabel('LBL_REQUEST_A_QUOTE'); ?></h5>
 </div>
-<div class="modal-body">
+<div class="modal-body  pd-0">
     <?php
     echo $frm->getFormTag();
     echo $frm->getFieldHtml('rfq_product_id');
     echo $frm->getFieldHtml('rfq_addr_id');
     echo $frm->getFieldHtml('rfq_selprod_id');
+
     ?>
-    <div class="request-quote">
+    <div class="request-quote ">
         <?php if (!$isUserLogged) { ?>
             <div class="request-quote-head">
                 <div class="row g-2">
@@ -224,7 +227,7 @@ if (null != $fld) {
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="form-group">
-                            <label class="field_label">
+                            <label class="form-label">
                                 <?php echo $frm->getField('rfq_title')->getCaption(); ?>
                                 <span class="spn_must_field">*</span>
                             </label>
@@ -256,8 +259,9 @@ if (null != $fld) {
                                 <span class="spn_must_field">*</span>
                             </label>
                             <div class="input-group groupFieldsJs">
-                                <?php echo $frm->getFieldHtml('rfq_quantity'); ?>
-                                <?php echo $frm->getFieldHtml('rfq_quantity_unit'); ?>
+                                <?php echo $frm->getFieldHtml('rfq_quantity');
+                                echo $frm->getFieldHtml('rfq_quantity_unit');
+                                ?>
                             </div>
                         </div>
                     </div>
@@ -266,7 +270,7 @@ if (null != $fld) {
                     <div class="form-group">
                         <div class="field-set">
                             <div class="caption-wraper d-flex justify-content-between align-items-center">
-                                <label class="field_label">
+                                <label class="form-label">
                                     <?php $fld = $frm->getField('rfq_delivery_date');
                                     echo $fld->getCaption(); ?>
                                 </label>
@@ -285,7 +289,7 @@ if (null != $fld) {
                     <div class="form-group">
                         <div class="field-set">
                             <div class="caption-wraper d-flex justify-content-between align-items-center">
-                                <label class="field_label">
+                                <label class="form-label">
                                     <?php echo Labels::getLabel('LBL_DELIVERY_ADDRESS'); ?><span
                                         class="spn_must_field">*</span>
                                 </label>
@@ -313,7 +317,7 @@ if (null != $fld) {
             <div class="row">
                 <div class="col-12">
                     <div class="form-group">
-                        <label class="field_label">
+                        <label class="form-label">
                             <?php echo Labels::getLabel('LBL_COMMENTS'); ?><span class="spn_must_field">*</span>
                         </label>
                         <?php echo $frm->getFieldHtml('rfq_description'); ?>
@@ -341,16 +345,16 @@ if (null != $fld) {
         var PRODUCT_TYPE_DIGITAL = '<?php echo Product::PRODUCT_TYPE_DIGITAL; ?>';
         $(document).ready(function() {
             var rfqItemNameSelector = $("#rfqItemNameJs");
-            if (0 < rfqItemNameSelector.length) {
+            if (rfqItemNameSelector.length > 0) {
                 rfqItemNameSelector.autocomplete({
-                    'classes': {
+                    classes: {
                         "ui-autocomplete": "custom-ui-autocomplete z-index-9999"
                     },
-                    'source': function(request, response) {
+                    source: function(request, response) {
                         $.ajax({
                             url: fcom.makeUrl('RequestForQuotes', 'searchItemAutoComplete'),
                             data: {
-                                keyword: request['term'],
+                                keyword: request.term,
                                 rfq_product_type: $('#rfqProductTypeJs').val(),
                                 excludeDuplicateNames: 1,
                                 fIsAjax: 1
@@ -358,15 +362,18 @@ if (null != $fld) {
                             dataType: 'json',
                             type: 'post',
                             success: function(json) {
-                                response($.map(json['results'], function(item) {
+                                response($.map(json.results, function(item) {
                                     return {
-                                        label: item['text'],
-                                        value: item['text'],
-                                        id: item['id']
+                                        label: item.text,
+                                        value: item.text,
+                                        id: item.id
                                     };
                                 }));
-                            },
+                            }
                         });
+                    },
+                    select: function(event, ui) {
+                        $('.selprodIdJs').val(ui.item.id);
                     }
                 });
             }
@@ -407,37 +414,38 @@ if (null != $fld) {
             var categorySelector = $("#categoryJs");
             if (0 < categorySelector.length) {
                 categorySelector.select2({
-                    tags: true,
-                    closeOnSelect: true,
-                    allowClear: true,
-                    dir: langLbl.layoutDirection,
-                    placeholder: categorySelector.attr('placeholder'),
-                    dropdownParent: categorySelector.closest('form'),
-                    ajax: {
-                        url: fcom.makeUrl('Products', 'linksAutocomplete'),
-                        dataType: 'json',
-                        delay: 250,
-                        method: 'post',
-                        data: function(params) {
-                            return {
-                                keyword: params.term,
-                                langId: <?php echo $siteLangId; ?>
-                            };
+                        tags: true,
+                        closeOnSelect: true,
+                        allowClear: true,
+                        dir: langLbl.layoutDirection,
+                        placeholder: categorySelector.attr('placeholder'),
+                        dropdownParent: categorySelector.closest('form'),
+                        ajax: {
+                            url: fcom.makeUrl('Products', 'linksAutocomplete'),
+                            dataType: 'json',
+                            delay: 250,
+                            method: 'post',
+                            data: function(params) {
+                                return {
+                                    keyword: params.term,
+                                    langId: <?php echo $siteLangId; ?>
+                                };
+                            },
+                            processResults: function(data, params) {
+                                return {
+                                    results: data.results
+                                };
+                            },
+                            cache: true
                         },
-                        processResults: function(data, params) {
-                            return {
-                                results: data.results
-                            };
-                        },
-                        cache: true
-                    },
-                    minimumInputLength: 0,
-                });
+                        minimumInputLength: 0,
+                    }).on("select2:unselecting", function(e) {
+                        clearSearch();
+                    }).on('select2:open', function(e) {
+                        $('#categoryJs').data("select2").$dropdown.addClass("custom-select2 custom-select2-single");
+                    })
+                    .data("select2").$container.addClass("custom-select2-width custom-select2 custom-select2-single");
             }
-
-            $(document).on('change', '#rfqProductTypeJs', function() {
-                $('#rfqItemNameJs').val('');
-            });
 
             $(document).on('change', '#rfqProductTypeJs', function() {
                 if (PRODUCT_TYPE_DIGITAL == $(this).val()) {
@@ -446,6 +454,7 @@ if (null != $fld) {
                     $('.addressSectionBlockJs').fadeIn();
                 }
                 $('#rfqItemNameJs').val('');
+                $('#selprodIdJs').val('');
             });
         });
     </script>

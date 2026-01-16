@@ -1,17 +1,18 @@
 $input-height: 2.625rem;
-$input-padding: 0.6rem 0.75rem;
+$input-padding: 0 0.75rem;
 $input-line-height: 1.5;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
 $input-border-width: 2px;
-$input-border-color: $border-color;
+$input-border-color: var(--border-color);
 $input-border: none;
 $input-border-radius: 0.25rem;
-$input-bg: #fff;
-$input-color: #474747;
+$input-bg: var(--bg-input);
+$input-color: var(--txt-body);
 $input-border-focus: #000;
 $form-bg: #1770ca;
 $form-bg-inverse: #fff;
+
 
 @mixin input {
   border: $input-border-style 1px $input-border-color;
@@ -32,19 +33,40 @@ $form-bg-inverse: #fff;
 
   &:focus,
   &:hover {
+    outline: none;
     box-shadow: none;
     background-color: $input-bg;
+    color: currentColor;
     transition: 0.3s all ease-in-out;
-    border-color: darken($border-color, 10);
+    border-color: $border-color;
   }
 
   &:focus-visible {
-    // outline: $focus-outline;
+    outline-offset: 0px;
+    // outline: 1px solid $input-border-focus;
+    transition: all 0.2s ease;
+  }
+
+  &:required:not(:placeholder-shown):invalid {
+    border-color: $danger-color;
+  }
+
+  &:required:not(:placeholder-shown):invalid:focus {
+    border-color: $input-border;
     outline: none;
-    box-shadow: none;
+  }
+
+  &:required:not(:placeholder-shown):valid {
+    border-color: $success-color;
+  }
+
+  &:required:not(:placeholder-shown):valid:focus {
+    border-color: $input-border;
+    outline: none;
   }
 
   &:disabled {
+    cursor: not-allowed;
     opacity: 0.5;
 
     &:hover {
@@ -53,8 +75,9 @@ $form-bg-inverse: #fff;
   }
 
   &.error {
+    outline-color: $danger-color ;
     border-color: $danger-color;
-    background-color: transparent;
+    // background-color: transparent;
   }
 }
 
@@ -65,6 +88,15 @@ $form-bg-inverse: #fff;
   background-size: 10px;
   background-repeat: no-repeat;
   background-position: calc(100% - 12px) center;
+
+  [data-theme="dark"] & {
+    // filter: invert(1) grayscale(100%) brightness(200%);
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+  }
+
+  & option {
+    background-color: inherit;
+  }
 
   &:hover {
     cursor: pointer;
@@ -116,6 +148,8 @@ $form-bg-inverse: #fff;
   width: auto;
 }
 
+//form
+
 .form {
 
   .field-set,
@@ -123,8 +157,30 @@ $form-bg-inverse: #fff;
     margin-bottom: 1.3rem;
 
     &:has(.btn-search) {
-      margin-bottom: 0;
+      // margin-bottom: 0;
     }
+  }
+
+  &-fieldset {
+    border: $border;
+    background-color: transparent;
+    padding: 1rem;
+
+    &+& {
+      margin-top: 1rem;
+    }
+  }
+
+
+  &-legend {
+
+    font-size: 1rem;
+    color: $txt-black;
+    font-weight: 500;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 5px;
   }
 
   &-label,
@@ -142,7 +198,7 @@ $form-bg-inverse: #fff;
     font-weight: 500;
 
     &:empty {
-      min-height: 21px;
+      min-height: 25px;
       display: block;
     }
   }
@@ -172,11 +228,13 @@ $form-bg-inverse: #fff;
 
       &::-webkit-search-cancel-button {
         -webkit-appearance: none;
-        height: 1.25em;
-        width: 1.25em;
+        height: 1.25rem;
+        width: 1.25rem;
         border-radius: 50em;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath d='M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z'/%3E%3C/svg%3E") no-repeat 50% 50%;
-        background-size: contain;
+        background-size: 0.75rem;
+        @include bg-gray-dark;
+        padding: 0;
 
         &:hover {
           cursor: pointer;
@@ -204,7 +262,8 @@ $form-bg-inverse: #fff;
       @include input;
     }
 
-    &[type="number"] {
+    // &[type="number"],
+    &.input-number {
       @include input;
     }
 
@@ -230,6 +289,11 @@ $form-bg-inverse: #fff;
       [dir="rtl"] & {
         // padding-#{$start-direction}: 38px !important;
         background-position: calc(0% - -11px) center;
+      }
+
+      [data-theme="dark"] & {
+        //  filter: invert(1) grayscale(100%) brightness(200%);
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI2ZmZiI+DQogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+DQogICAgPHBhdGggZD0iTTIwIDNoLTFWMWgtMnYySDdWMUg1djJINGMtMS4xIDAtMiAuOS0yIDJ2MTZjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY1YzAtMS4xLS45LTItMi0yem0wIDE4SDRWMTBoMTZ2MTF6bTAtMTNINFY1aDE2djN6Ii8+DQo8L3N2Zz4=");
       }
     }
   }
@@ -327,7 +391,7 @@ $form-bg-inverse: #fff;
 
   .no-focus {
     &:focus {
-      outline: none !important;
+      // outline: none !important;
       border-color: inherit !important;
     }
   }
@@ -374,63 +438,18 @@ $form-bg-inverse: #fff;
 
 .thanks-msg {
   display: block;
-
   margin: 10px auto;
   text-align: center;
 }
 
-.btn--fileupload {
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-
-  & input {
-    opacity: 0;
-    position: absolute;
-    #{$start-direction}: 0;
-    #{$end-direction}: 0;
-    top: 0;
-    bottom: 0;
-    cursor: pointer;
-    height: auto !important;
-  }
-
-  & .uploadedphoto {
-    margin: 25px 0;
-    display: block;
-
-    img {
-      display: inline-block;
-      vertical-align: top;
-      margin-#{$end-direction}: 10px;
-      max-width: 150px;
-    }
-  }
-}
-
-form.custom-form {
-  display: table;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  input[type="text"] {
-    width: auto;
-    margin: 0;
-    margin-#{$end-direction}: 5px;
-    flex: 1;
-  }
-
-  input[type="submit"] {
-    margin: 0;
-  }
-}
-
+//form-apply
 .form-apply {
   margin-bottom: 1rem;
   position: relative;
+
+  .fly-field {
+    padding-#{$end-direction}: 3rem;
+  }
 
   .btn-apply {
     position: absolute;
@@ -438,7 +457,8 @@ form.custom-form {
     top: 1px;
     // bottom: 1px;
     border: 1px;
-    background-color: #fff;
+    //background-color: #fff;
+    @include bg-white;
     color: $brand-color;
     font-weight: 600;
     width: auto;
@@ -447,6 +467,7 @@ form.custom-form {
   }
 }
 
+//form-otp
 .form-otp {
   .otp-row {
     display: flex;
@@ -464,6 +485,7 @@ form.custom-form {
   }
 }
 
+//.input-group
 .input-group {
   position: relative;
   display: flex;
@@ -535,147 +557,8 @@ form.custom-form {
   font-size: 0.7rem;
 }
 
-.form-floating {
-  &-group {
-    position: relative;
-  }
 
-  &-label {
-    position: absolute;
-    left: 1rem;
-    top: 0;
-    line-height: 50px;
-    margin: 0;
-    color: $txt-gray;
-    font-size: 0.85rem;
-    transform: scale(1);
-    transform-origin: left top;
-    transition: transform 0.2s ease-in-out;
-    pointer-events: none;
-  }
-
-  &-field {
-    padding-top: 16px !important;
-    width: 100%;
-    height: 50px !important;
-    line-height: normal;
-    resize: none;
-    transition: all 0.35s ease-in-out;
-
-    &:focus {
-      outline-color: $brand-color;
-      border-color: $brand-color;
-
-      +.form-floating-label {
-        transform: translateY(-6px) scale(0.8);
-      }
-    }
-
-    &.filled+.form-floating-label {
-      opacity: 0.7;
-      transform: translateY(-6px) scale(0.8);
-    }
-  }
-}
-
-.form-fly {
-  position: relative;
-
-  .fly-field {
-    padding-#{$end-direction}: 3rem;
-  }
-
-  .fly-btn {
-    position: absolute;
-    top: 0;
-    #{$end-direction}: 0px;
-    background: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 5px;
-    border: none;
-    height: $input-height;
-    padding: $input-padding;
-    line-height: $input-line-height;
-    color: $brand-color;
-    z-index: 3;
-    width: 40px;
-
-    .svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    &:hover {
-      box-shadow: none;
-    }
-
-    &[disabled] {
-      color: $txt-gray;
-      opacity: 0.5;
-    }
-  }
-}
-
-.form-inline {
-  display: flex;
-
-  .form-group {
-    margin-#{$end-direction}: 10px;
-    flex: 1;
-  }
-}
-
-.date-selector {
-  position: relative;
-
-  .date-picker-wrapper {
-    display: block;
-    position: absolute;
-    #{$end-direction}: 0;
-    background-color: #fff;
-    border: 0;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px,
-      rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
-
-    .drp_top-bar {
-      button {
-        height: auto;
-        padding: 5px;
-      }
-    }
-
-    .month-wrapper {
-      padding: 0;
-      border: 0;
-
-      table {
-        .day {
-          padding: 8px;
-        }
-      }
-    }
-
-    .apply-btn,
-    .footer {
-      display: none;
-    }
-
-    .prev,
-    .next {
-      font-size: 1.1rem;
-
-      &:hover {
-        background: none !important;
-        color: $brand-color !important;
-      }
-    }
-  }
-}
-
+//form-search
 .form-search {
   .card-head {
     align-items: inherit;
@@ -696,6 +579,7 @@ form.custom-form {
   }
 
   .advanced-trigger {
+    color: currentColor;
 
     &:hover,
     &:focus {
@@ -750,7 +634,7 @@ form.custom-form {
       border: $border;
       margin: 0;
       margin-#{$end-direction}: -2px;
-      background-color: #ffffff;
+      @include bg-white;
       display: block;
       text-align: center;
     }

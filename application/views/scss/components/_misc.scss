@@ -22,6 +22,19 @@ html {
   }
 }
 
+body {
+  @include media-breakpoint-down(md) {
+    overflow-x: hidden;
+  }
+}
+
+html,
+body {
+  :focus-visible {
+    @include focus-visible;
+  }
+}
+
 @media (min-width: 1600px) {
   .container {
     max-width: 1440px;
@@ -47,7 +60,7 @@ html {
 
 :focus {
   //box-shadow: none !important;
-  outline: 0 !important;
+  //outline: 0 !important;
 }
 
 h1,
@@ -121,7 +134,8 @@ mark,
 }
 
 .txt-white {
-  color: #fff;
+  color: var(--txt-white);
+  ;
 }
 
 .txt-brand {
@@ -203,7 +217,7 @@ mark,
   color: var(--body-color);
   height: 100%;
 
-  .cards-message-icon {
+  &-icon {
     display: flex;
     align-items: center;
     padding: 1.25rem 0;
@@ -267,7 +281,6 @@ mark,
   width: 32px;
   height: 32px;
   opacity: 0.3;
-
   transition: all 300ms;
   display: flex;
   align-items: center;
@@ -303,7 +316,9 @@ mark,
 
     &:before,
     &:after {
-      background-color: #fff;
+
+      @include bg-white;
+      @include bg-white;
     }
   }
 
@@ -350,36 +365,7 @@ mark,
   }
 }
 
-.form-edit {
-  display: flex;
-  flex-direction: column;
-  //height: 100%;
-  padding: 0;
 
-  &-head {
-    padding: 0 2rem;
-    border-bottom: $border;
-  }
-
-  &-body {
-    flex: 1 1 auto;
-    padding: 1.5rem 2rem;
-
-    .h3 {
-      font-size: 1rem;
-      color: $txt-body;
-    }
-  }
-
-  &-foot {
-    border-top: $border;
-    position: sticky;
-    bottom: 0;
-    z-index: 1020;
-    background-color: $bg-white;
-    padding: 1.5rem 2rem;
-  }
-}
 
 //.slider-controls
 .slider-controls {
@@ -391,8 +377,8 @@ mark,
   flex-wrap: nowrap;
 
   .btn {
-    background-color: #f1f1f1;
-    color: #000;
+    // @include bg-gray-light;
+    @include btn-backdrop;
     border: solid 1px transparent;
     padding: 0;
     width: 30px;
@@ -404,7 +390,7 @@ mark,
     justify-content: center;
 
     @include media-breakpoint-up(lg) {
-      //border: $border-black;
+      //border: $border-dark;
     }
 
     &-prev span {
@@ -414,7 +400,7 @@ mark,
       width: 8px;
       height: 8px;
       transform: rotate(136deg * $transform-direction);
-      margin-#{$end-direction}: -3px;
+      margin-#{$end-direction}: -4px;
     }
 
     &-next span {
@@ -424,12 +410,11 @@ mark,
       width: 8px;
       height: 8px;
       transform: rotate(-45deg * $transform-direction);
-      margin-#{$start-direction}: -3px;
+      margin-#{$start-direction}: -4px;
     }
 
     &:is(:hover, :focus) {
-      background-color: #000;
-      color: #fff;
+      @include bg-brand;
       box-shadow: none;
 
       span {}
@@ -442,28 +427,18 @@ mark,
 }
 
 .processing {
-  background-color: rgba(255, 255, 255, 0.55);
+  @include bg-blur-white;
+  backdrop-filter: blur(0);
   position: absolute;
   z-index: 1024;
   top: 0;
   bottom: 0;
-  left: 0;
-  right: 0;
+  #{$start-direction}: 0;
+  #{$end-direction}: 0;
   text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  &:after {
-    position: absolute;
-    content: "";
-    background-color: rgba(255, 255, 255, 0.05);
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 1;
-  }
 }
 
 .skeleton {
@@ -482,7 +457,7 @@ mark,
     content: "";
     display: block;
     position: absolute;
-    left: -150px;
+    #{$start-direction}: -150px;
     top: 0;
     height: 100%;
     width: 150px;
@@ -496,11 +471,11 @@ mark,
 
 @keyframes load {
   from {
-    left: -150px;
+    #{$start-direction}: -150px;
   }
 
   to {
-    left: 100%;
+    #{$start-direction}: 100%;
   }
 }
 
@@ -517,26 +492,42 @@ mark,
 }
 
 .badges-list {
+  // border-radius: 2px;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 5px;
-  width: 100%;
+  gap: 3px;
+  margin-bottom: 5px;
+  // width: 100%;
 
   &-img {
-    border-radius: 6px;
-    height: 100%;
-    width: 100%;
+    @include placeholder;
+    border-radius: 4px;
+    border: $border;
+    padding: 6px;
+    width: 30px;
+    height: 30px;
+    aspect-ratio: 1/1;
     object-fit: cover;
-    max-width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    //max-width: 22px;
   }
 }
 
 .badges-wrap {
   z-index: 1;
   position: absolute;
-  #{$end-direction}: 0.25rem;
-  top: 0.25rem;
+  #{$end-direction}: 8px;
+  top: 8px;
+  display: flex;
+  gap: 0.5rem;
+  flex-flow: row wrap;
+
+  .badge {
+    @include flash-move;
+  }
 }
 
 .dropdown-addresses {
@@ -621,12 +612,130 @@ mark,
 
 //product-type
 .product-type {
-  background-color: $bg-black;
-  color: #fff;
-  border-radius: $radius;
+  @include bg-gradient;
+  z-index: 1;
+  position: absolute;
+  #{$start-direction}: 0.5rem;
+  top: 0.5rem;
+  border-radius: 15px;
   border: none;
-  padding: 3px 6px;
+  aspect-ratio: 1/1;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 5px;
+  line-height: 1.5;
   font-size: 11px;
   font-weight: 600;
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  @include transition;
+
+  .svg {
+    flex-shrink: 0;
+  }
+
+  &-txt {
+    position: absolute;
+    opacity: 0;
+  }
+
+  &:hover {
+
+    padding: 5px 8px;
+    width: auto;
+
+    .product-type-txt {
+
+      position: static;
+      opacity: 1;
+    }
+  }
+}
+
+
+.skip-link {
+  @include bg-white;
+  min-width: 200px;
+  position: fixed;
+  top: 50px;
+  #{$start-direction}: 20px;
+  text-align: center;
+  padding: 13px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 16px;
+  text-shadow: 0 0 #27272d;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  direction: ltr;
+  border: solid 3px rgb(19, 110, 248);
+  transition: top .22s ease;
+
+  .enter {
+    @include bg-brand;
+    display: inline-flex;
+    margin-inline-start: 30px;
+    font-size: 10px;
+    text-transform: uppercase;
+
+    justify-content: center;
+
+    align-items: center;
+    border-radius: inherit;
+    padding: 5px 10px;
+
+    .icn {
+      font-size: 0.85rem;
+      margin-inline-end: 3px;
+      line-height: 1;
+    }
+  }
+
+  &:focus {
+    top: 20px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+}
+
+//#toast-container
+#toast-container>div {
+
+  border-radius: 60px !important;
+  font-weight: 400 !important;
+  font-size: 0.85rem !important;
+}
+
+//phone code
+.iti--separate-dial-code {
+  display: grid !important;
+
+  .iti__flag-container {
+    grid-row: span 2 / 2;
+  }
+
+  .errorlist {
+    grid-column: span 2 / 2;
+  }
+}
+
+
+.mobile-only {
+  display: block;
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+.desktop-only {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    display: block;
+  }
 }

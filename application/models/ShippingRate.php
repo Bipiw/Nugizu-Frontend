@@ -9,12 +9,12 @@ class ShippingRate extends MyAppModel
 
     const CONDITION_TYPE_PRICE = 1;
     const CONDITION_TYPE_WEIGHT = 2;
+    const CONDITION_TYPE_DISTANCE = 3;
 
     public $db;
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject($langId)
@@ -31,17 +31,22 @@ class ShippingRate extends MyAppModel
         return $srch;
     }
 
-    public static function getConditionTypes($langId)
+    public static function getConditionTypes($langId, $zoneId = 0)
     {
+        $arr = [
+            self::CONDITION_TYPE_PRICE => Labels::getLabel('LBL_Item_price', $langId)
+        ];
+
         if (FatApp::getConfig("CONF_PRODUCT_WEIGHT_ENABLE", FatUtility::VAR_INT, 1)) {
-            return array(
-                self::CONDITION_TYPE_WEIGHT => Labels::getLabel('LBL_Item_weight_(KG)', $langId),
-                self::CONDITION_TYPE_PRICE => Labels::getLabel('LBL_Item_price', $langId),
-            );
+            $arr[self::CONDITION_TYPE_WEIGHT] = Labels::getLabel('LBL_Item_weight_(KG)', $langId);
         }
 
-        return array(
-            self::CONDITION_TYPE_PRICE => Labels::getLabel('LBL_Item_price', $langId),
-        );
+        if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+            if (0 < $zoneId) {
+                // Add condition to display this option for order level shipping profile with rest of the world.
+            }
+            $arr[self::CONDITION_TYPE_DISTANCE] = Labels::getLabel('LBL_DISTANCE_BASED_(KMS)', $langId);
+        }
+        return $arr;
     }
 }

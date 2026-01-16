@@ -46,6 +46,10 @@ if (1 == $page) {
         $originalImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_ORIGINAL, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         $mainImgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, 0, $image['afile_id'])) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
         $productImagesArr[$afile_id]['product_image_url'] = $mainImgUrl;
+        if (!empty($image['afile_url']) && AttachedFile::ATTACHMENT_TYPE_YOUTUBE_LINK == $image['afile_url_type']) {
+            $productImagesArr[$afile_id]['youtube_url'] = "https://www.youtube.com/watch?v=
+            " . $image['afile_url'];
+        }
     }
 
     $selectedOptionsArr = $product['selectedOptionValues'];
@@ -97,28 +101,52 @@ if (1 == $page) {
 
     $product['selprod_return_policies'] = !empty($product['selprod_return_policies']) ? $product['selprod_return_policies'] : (object) array();
     $product['selprod_warranty_policies'] = !empty($product['selprod_warranty_policies']) ? $product['selprod_warranty_policies'] : (object) array();
+
+    $product['product_description'] = HtmlHelper::hasHtmlContent($product['product_description']) ? $product['product_description'] : '';
     $product['product_description'] = html_entity_decode($product['product_description'] ?? '', ENT_QUOTES, 'utf-8');
     $product['product_description'] = str_replace('/editor/editor-image/', FatUtility::generateFullUrl() . 'editor/editor-image/', $product['product_description']);
     $product['product_description'] = preg_replace('/<img\s+([^>]*?)style="[^"]*"\s*([^>]*)>/i', '<img $1$2>', $product['product_description']);
 
     $product['product_cart_btn'] = 0;
+    $product['product_enquiry_btn'] = 0;
+    if ($product['product_type'] == Product::PRODUCT_TYPE_SERVICE && false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+        $shipByAdminOnly = FatApp::getConfig('CONF_SHIPPED_BY_ADMIN_ONLY', FatUtility::VAR_INT, 0);
+        $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
+    }
     $fromDate = strtotime($product['selprod_available_from']);
     $currentDate = strtotime(FatDate::nowInTimezone(FatApp::getConfig('CONF_TIMEZONE'), 'Y-m-d'));
+
+    if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
+        $transformed = array_values(array_reduce($product['service_slots'], function ($carry, $slot) {
+            $date = $slot['date'];
+            if (!isset($carry[$date])) {
+                $carry[$date] = ['key' => $date, 'value' => []];
+            }
+
+            $carry[$date]['value'][] = $slot;
+            return $carry;
+        }, []));
+        $product['service_slots'] = $transformed;
+    }
 
     if (
         $fromDate <= $currentDate &&
         false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) &&
         (
             SellerProduct::isCartType($product['shop_rfq_enabled'], $product['selprod_cart_type'])
-        )
+        ) && ($product['product_type'] != Product::PRODUCT_TYPE_CLASSIFIED)
     ) {
         $product['product_cart_btn'] = 1;
     }
     $product['product_rfq_btn'] = 0;
     if (
-        RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type'])
+        (RequestForQuote::isEnabled($product['shop_rfq_enabled'], $product['selprod_cart_type']) && !in_array($product['product_type'], [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]))
     ) {
         $product['product_rfq_btn'] = 1;
+    }
+
+    if ($product['product_type'] == Product::PRODUCT_TYPE_CLASSIFIED || (SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled']) && $product['product_type'] == Product::PRODUCT_TYPE_SERVICE)) {
+        $product['product_enquiry_btn'] = 1;
     }
 
     if (!empty($product['moreSellersArr']) && 0 < count($product['moreSellersArr'])) {
@@ -261,7 +289,7 @@ if (1 == $page) {
                 $fulfillmentLabel = Labels::getLabel('LBL_PICKUP_ONLY', $siteLangId);
                 $icon .= 'item_pickup_30x30.png';
                 break;
-            case Shipping::FULFILMENT_ALL:
+            case Shipping::FULFILMENT_SHIP_AND_PICKUP:
                 $fulfillmentLabel = Labels::getLabel('LBL_SHIPPMENT_AND_PICKUP', $siteLangId);
                 $icon .= 'shipping_30x30.png';
                 break;
@@ -297,6 +325,20 @@ if (1 == $page) {
         ];
     }
 
+    if (in_array($product['product_type'], [Product::PRODUCT_TYPE_CLASSIFIED, Product::PRODUCT_TYPE_SERVICE])) {
+        $address = [
+            'lng' => $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng'],
+            'lat' => $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat'],
+        ];
+        if (!empty($address['lng']) && !empty($address['lat'])) {
+            $data['data'][] = [
+                'type' => Product::CONTENT_TYPE_PRODUCT_LOCATION,
+                'title' => Labels::getLabel('LBL_PRODUCT_LOCATION', $siteLangId),
+                'content' => $address,
+            ];
+        }
+    }
+
     if (0 < count($previewLinks) || 0 < count($previewAttachments)) {
         $content = [];
         if (0 < count($previewLinks)) {
@@ -318,11 +360,63 @@ if (1 == $page) {
         }
     }
 
-    if (!empty($productSpecifications)) {
+    if (!empty($productSpecifications) || $groupedCustomFields) {
+        $grouped = [];
+        if (!empty($productSpecifications)) {
+            $others = [];
+            foreach ($productSpecifications as $item) {
+                $group = trim($item['prodspec_group']);
+                $mapped = [
+                    'label' => $item['prodspec_name'],
+                    'value' => $item['prodspec_value']
+                ];
+
+                if ($group === '') {
+                    $others[] = $mapped;
+                    continue;
+                }
+
+                if (!isset($grouped[$group])) {
+                    $grouped[$group] = [
+                        'group' => $group,
+                        'data'  => []
+                    ];
+                }
+                $grouped[$group]['data'][] = $mapped;
+            }
+            $otherLbl = (0 == count($grouped)) ? '' : Labels::getLabel('LBL_OTHERS', $siteLangId);
+
+
+            if (!empty($others)) {
+                $grouped['Others'] = [
+                    'group' => $otherLbl,
+                    'data'  => $others
+                ];
+            }
+            $grouped = array_values($grouped);
+        }
+        $grouped = array_merge($groupedCustomFields, $grouped);
         $data['data'][] = [
             'type' => Product::CONTENT_TYPE_SPECIFICATIONS,
             'title' => Labels::getLabel('LBL_PRODUCT_SPECIFICATIONS', $siteLangId),
-            'content' => $productSpecifications
+            'content' => $grouped
+        ];
+    }
+
+    if (!empty($product['selprodComments'])) {
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_SELLER_COMMENTS,
+            'title' => Labels::getLabel('LBL_Extra_comments', $siteLangId),
+            'content' => $product['selprodComments'],
+        ];
+    }
+
+    if (isset($product['selprodFeatures']) && !empty($product['selprodFeatures'])) {
+        $featuresArr = $features = array_map('trim', explode('|', $product['selprodFeatures']));
+        $data['data'][] = [
+            'type' => Product::CONTENT_TYPE_PRODUCT_FEATURES,
+            'title' => Labels::getLabel('LBL_FEATURES_&_AMENITIES', $siteLangId),
+            'content' => $featuresArr,
         ];
     }
 
@@ -403,8 +497,9 @@ if (1 == $page) {
 
     $productDetailPageBanner = [];
     if (!empty($banners) && $banners['blocation_active'] && count($banners['banners'])) {
+        $uploadedTime = AttachedFile::setTimeParam();
         foreach ($banners['banners'] as &$val) {
-            $val['banner_image_url'] = UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, 'PRODUCTLAYOUT'));
+            $val['banner_image_url'] = UrlHelper::getCachedUrl(UrlHelper::generateFullUrl('Banner', 'BannerImage', array($val['banner_id'], $siteLangId, applicationConstants::SCREEN_DESKTOP, 'PRODUCTLAYOUT')) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             $urlTypeData = CommonHelper::getUrlTypeData($val['banner_url']);
             if (false === $urlTypeData) {
                 $urlTypeData = array(

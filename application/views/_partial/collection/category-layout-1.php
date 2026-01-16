@@ -18,7 +18,7 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     <?php echo $category['catData']['prodcat_name']; ?>
                                 </button>
                             </li>
-                            <?php if (4 == $x) {
+                        <?php if (4 == $x) {
                                 break;
                             }
                         } ?>
@@ -30,7 +30,7 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                     <?php $j = 0;
                     foreach ($collection['categories'] as $key => $category) {
                         $j++;
-                        ?>
+                    ?>
                         <div class="tab-pane fade category-product-layout-1  <?php echo 1 == $j ? 'show active' : ''; ?>"
                             id="tb-<?php echo $key . "-" . $collection['collection_id']; ?>">
                             <div class="product-listing"
@@ -45,7 +45,7 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                     if (array_key_exists($product['selprod_id'], $tRightRibbons)) {
                                         $selProdRibbons[] = $tRightRibbons[$product['selprod_id']];
                                     }
-                                    ?>
+                                ?>
                                     <div class="product-listing-item">
                                         <div
                                             class="products <?php echo (isset($layoutClass)) ? $layoutClass : ''; ?> <?php if ($product['selprod_stock'] <= 0) { ?> out-of-stock <?php } ?>">
@@ -55,14 +55,14 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                                         <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
                                                     </div>
                                                 <?php } ?>
-                                                <div class="badges-wrap">
-                                                    <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
-                                                    if (!empty($selProdRibbons)) {
-                                                        foreach ($selProdRibbons as $ribbRow) {
-                                                            $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
-                                                        }
-                                                    } ?>
-                                                </div>
+                                                <?php $this->includeTemplate('_partial/product-type-ribbon.php', ['productType' => $product['product_type'], 'siteLangId' => $siteLangId], false);
+                                                if (!empty($selProdRibbons)) { ?>
+                                                    <div class="badges-wrap"> <?php
+                                                                                foreach ($selProdRibbons as $ribbRow) {
+                                                                                    $this->includeTemplate('_partial/ribbon-ui.php', ['ribbRow' => $ribbRow], false);
+                                                                                } ?>
+                                                    </div>
+                                                <?php } ?>
                                                 <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
                                                     <div class="not-available">
                                                         <svg class="svg">
@@ -80,10 +80,10 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                                         <?php
                                                         $fileRow = CommonHelper::getImageAttributes(AttachedFile::FILETYPE_PRODUCT_IMAGE, $product['product_id']);
                                                         $pictureAttr = [
-                                                            'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], "WEBP" . ImageDimension::VIEW_CLAYOUT2, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp')],
-                                                            'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_CLAYOUT2, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg')],
+                                                            'webpImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], "WEBP" . ImageDimension::VIEW_MEDIUM, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.webp')],
+                                                            'jpgImageUrl' => [ImageDimension::VIEW_DESKTOP => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg')],
                                                             'ratio' => '1:1',
-                                                            'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_CLAYOUT2, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
+                                                            'imageUrl' => UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'product', array($product['product_id'], ImageDimension::VIEW_MEDIUM, $product['selprod_id'], 0, $siteLangId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'),
                                                             'alt' => (!empty($fileRow['afile_attribute_alt'])) ? $fileRow['afile_attribute_alt'] : $product['prodcat_name'],
                                                             'siteLangId' => $siteLangId,
                                                         ];
@@ -101,11 +101,11 @@ if (isset($collection['categories']) && count($collection['categories'])) { ?>
                                             </div>
                                         </div>
                                     </div>
-                                    <?php $i++;
+                                <?php $i++;
                                 } ?>
                             </div>
                         </div>
-                        <?php if (4 == $j) {
+                    <?php if (4 == $j) {
                             break;
                         }
                     } ?>

@@ -24,13 +24,13 @@ class Navigation
         $orderCancelReqCount = CalculativeDataRecord::getValue(CalculativeData::KEY_ORDER_CANCELLATION);
 
         /* blog contributions */
-        $blogContrCount = CalculativeDataRecord::getValue(CalculativeData::KEY_ORDER_RETURN);
+        $blogContrCount = CalculativeDataRecord::getValue(CalculativeData::KEY_BLOG_CONTRIBUTIONS);
 
         /* blog comments */
-        $blogCommentsCount = CalculativeDataRecord::getValue(CalculativeData::KEY_BLOG_CONTRIBUTIONS);
+        $blogCommentsCount = CalculativeDataRecord::getValue(CalculativeData::KEY_BLOG_COMMENTS);
 
         /* threshold level products */
-        $threshSelProdCount = CalculativeDataRecord::getValue(CalculativeData::KEY_BLOG_COMMENTS);
+        $threshSelProdCount = CalculativeDataRecord::getValue(CalculativeData::KEY_THRESHOLD_LEVEL_PRODUCTS);
         
         /* seller orders */
         /* $sellerOrderStatus = FatApp::getConfig('CONF_BADGE_COUNT_ORDER_STATUS', FatUtility::VAR_STRING, '0');
@@ -45,13 +45,13 @@ class Navigation
         } */
 
         /* User GDPR requests */
-        $gdprReqCount = CalculativeDataRecord::getValue(CalculativeData::KEY_THRESHOLD_LEVEL_PRODUCTS);
+        $gdprReqCount = CalculativeDataRecord::getValue(CalculativeData::KEY_USER_GDPR);
 
         /* Badge requests */
-        $badgeRequestCount = CalculativeDataRecord::getValue(CalculativeData::KEY_USER_GDPR);
+        $badgeRequestCount = CalculativeDataRecord::getValue(CalculativeData::KEY_BADGE);
 
         /* Order return requests */
-        $orderRetReqCount = CalculativeDataRecord::getValue(CalculativeData::KEY_BADGE);
+        $orderRetReqCount = CalculativeDataRecord::getValue(CalculativeData::KEY_ORDER_RETURN);
 
         /* Seller product requests */
         $selProdReqCount = CalculativeDataRecord::getValue(CalculativeData::KEY_SELLER_PRODUCT);

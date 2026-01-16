@@ -12,7 +12,7 @@ foreach ($arrListing as $sn => $row) {
     if ($row['spackage_active'] != applicationConstants::ACTIVE) {
         $tr->setAttribute("class", " nodrag nodrop");
     }
-    
+
     if ($row['spackage_active'] == applicationConstants::ACTIVE) {
         $tr->setAttribute("id", $row[SellerPackages::DB_TBL_PREFIX . 'id']);
     }
@@ -37,6 +37,9 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'spackage_name':
                 $td->appendElement('plaintext', $tdAttr, $row[$key], true);
+                break;
+            case 'spackage_type':
+                $td->appendElement('plaintext', $tdAttr, $packageTypes[$row[$key]], true);
                 break;
             case 'spackage_active':
                 $statusAct = ($canEdit) ? 'updateStatus(event, this, ' . $row[SellerPackages::DB_TBL_PREFIX . 'id'] . ', ' . ((int) !$row[$key]) . ')' : 'return false;';

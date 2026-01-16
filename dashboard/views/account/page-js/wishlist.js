@@ -16,10 +16,13 @@ $("document").ready(function () {
         $("#tab-wishlist").parents().children().removeClass("is-active");
         $("#tab-wishlist").addClass("is-active");
         $(dv).prepend(fcom.getLoader());
-        fcom.ajax(fcom.makeUrl("Account", "wishListSearch"), "", function (res) {
+        fcom.ajax(fcom.makeUrl("Account", "wishListSearch"), "", function (ans) {
             fcom.removeLoader();
-            $(dv).html(res);
-            $('#headerToolbar').html('');
+            ans = $.parseJSON(ans);
+            let toolbar = $(ans.html).find('.card-toolbar').html();
+            $(dv).replaceWith(ans.html);
+            $(dv).find('.card-toolbar').remove();
+            $('#headerToolbar').html(toolbar);
         });
     };
 
@@ -32,9 +35,18 @@ $("document").ready(function () {
             function (ans) {
                 if (ans.status) {
                     searchWishList();
+                    $.ykmodal.close();
                 }
             }
         );
+    };
+
+    newForm = function () {
+        $.ykmodal(fcom.getLoader(), true);
+        fcom.updateWithAjax(fcom.makeUrl('Account', 'wishlistform'), '', function (t) {
+            fcom.removeLoader();
+            $.ykmodal(t.html, true);
+        });
     };
 
     deleteWishList = function (uwlist_id) {
@@ -193,12 +205,11 @@ $("document").ready(function () {
             fcom.makeUrl("Account", "removeFromFavoriteArr"),
             data,
             function (ans) {
-                if (false === moveToCart) {
-                    searchFavouriteListItems();
-                    if (ans.status) {
-                        fcom.displaySuccessMessage(ans.msg);
-                    }
+                searchFavouriteListItems();
+                if (ans.status) {
+                    fcom.displaySuccessMessage(ans.msg);
                 }
+
             }
         );
     };
@@ -215,6 +226,7 @@ $("document").ready(function () {
             function (ans) {
                 if (ans.status) {
                     fcom.displaySuccessMessage(ans.msg);
+                    searchWishList();
                 }
             }
         );
@@ -227,7 +239,7 @@ $("document").ready(function () {
             $(this).prop("checked", false);
         });
 
-        obj.parent().siblings("li").find(".selectItem--js").prop("checked", true);
+        obj.closest('.products-body').find('.selectItem--js').prop('checked', true);
 
         addSelectedToCart(event, isWishlist);
     };
@@ -240,6 +252,7 @@ $("document").ready(function () {
         } else {
             var data = $("#favtlistForm").serialize();
         }
+        console.log(data);
         fcom.updateWithAjax(
             fcom.makeUrl("cart", "addSelectedToCart", [], siteConstants.webrootfront),
             data,

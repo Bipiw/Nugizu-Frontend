@@ -11,114 +11,86 @@
 @import "layout/offcanvas-menu";
 
 //Components
-@import "components/toaster";
+@import "components/card-commerce";
+@import "components/sales-graph";
 @import "components/searchbar";
 @import "components/alert";
-// @import 'components/main-search';
-// @import 'components/accordion';
-// @import 'components/categories';
 @import "components/tagify";
 @import "components/auto-complete";
+@import "components/auto-suggestions";
 @import "components/uploaded-media";
-// @import 'components/avtar';
-// @import 'components/back-to-top'; 
 @import "components/breadcrumbs";
-// @import 'components/browser_ie';
 @import "components/form";
 @import "components/checkbox";
+@import "components/switch";
 @import "components/button";
 @import "components/link";
-// @import 'components/cart';
-// @import 'components/side-cart';
-// @import 'components/catalog-popup';
 @import "components/cms";
-@import "components/cookies";
 @import "components/data-not-found";
-@import "components/dropdown";
-@import "components/dropdown-toggle-custom";
+
 @import "components/featured-shop";
-// @import 'components/fetured-slider';
-// @import 'components/ftshops';
 @import "components/graph";
-// @import 'components/hamburger';
-// @import 'components/heart';
-// @import 'components/ion.rangeSlider';
-// @import 'components/ion.rangeSlider.skinHTML5';
-// @import 'components/jquery.datetimepicker';
-// @import 'components/jquery-ui-timepicker-addon';
-//@import "components/label";
 @import "components/loader";
 @import "components/spinner";
-// @import 'components/login-wrapper';
-// @import 'components/magnific-popup';
-// @import 'components/media';
-@import "components/messages";
-@import "components/usercard";
+
 @import "components/modal";
 @import "components/offcanvas";
 @import "components/catalog-popup";
 @import "components/multi-list";
 @import "components/pagination";
 @import "components/form-edit";
-@import "components/card-commerce";
 @import "components/cards-message";
 @import "components/user-profile";
 @import "components/wishlist";
 @import "components/order-success";
 @import "components/coupon";
 @import "components/points-timeline";
+@import "components/timeline";
 @import "components/dropzone";
 @import "components/iti";
-@import "components/select2-container";
 @import "components/shipping-zone";
 @import "components/profile-image";
-// @import 'components/preview';
-
-// @import 'components/pro-info';
 @import "components/scroll-hint";
 @import "components/slider";
-// @import 'components/social-profiles';
 @import "components/star-rating";
-// @import 'components/steps';
-// @import 'components/sticky-head-demo';
 @import "components/system-messages";
 @import "components/table";
 @import "components/actions";
 @import "components/tabs";
-// @import 'components/top-brands';
-// @import 'components/wrap-drop';
-@import "components/auto-suggestions";
-// @import 'components/filter-directory';
+@import "components/cookies";
 @import "components/cards";
-@import "components/switch";
+@import "components/dropdown";
+@import "components/dropdown-toggle-custom";
 @import "components/print";
+@import "components/messages";
 @import "components/progress-checkout";
 @import "components/list-group";
-// @import 'components/media-more';
-
-// @import 'components/location-permission';
-// @import 'components/quick-view';
-// @import 'components/quantity-input';
 @import "components/saved-cards";
 @import "components/no-data";
-// @import 'components/timeline';
-// @import 'components/review-media';
 @import "components/separator";
 @import "components/badges";
+@import "components/addresses";
 @import "components/scrollbar";
 @import "components/packages";
 @import "components/dropzone";
-@import "components/misc";
+@import "components/popover";
+@import "components/clipboard";
+@import "components/booked-slotes";
+@import "components/product-profile";
 @import "components/chat-room";
+@import "components/chips";
+@import "components/theme-switch";
+@import "components/dashboard-user";
+@import "components/plugin";
 @import "../../../application/views/scss/components/bg";
-@import "../../../application/views/scss/components/clipboard";
 @import "../../../application/views/scss/components/demo";
 @import "../../../application/views/scss/components/product-listing";
 @import "../../../application/views/scss/components/product-card";
 @import "../../../application/views/scss/components/cart-summary";
-@import "../../../application/views/scss/components/product-profile";
+
 
 //Vendors
+@import "vendors/toasts";
 @import "vendors/fontawesome";
 @import "vendors/chartist";
 @import "vendors/cropper";
@@ -130,10 +102,14 @@
 // @import 'vendors/xzoom';
 //@import "vendors/tagify";
 @import "vendors/intlTelInput.min";
+@import "vendors/flatpikr-custom";
 // @import 'vendors/nouislider.min';
+@import "vendors/select2";
+@import "vendors/select2-custom";
 
 //pages
 @import "pages/dashboard";
+@import "pages/wishlists";
 @import "pages/add-stock";
 @import "pages/share-earn";
 @import "pages/orders";
@@ -143,3 +119,5 @@
 @import "../../../application/views/scss/pages/cart";
 @import "../../../application/views/scss/pages/checkout";
 //
+
+@import "components/misc";

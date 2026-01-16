@@ -53,7 +53,22 @@ foreach ($arrListing as $sn => $row) {
                     'siteLangId' => $siteLangId,
                     'recordId' => $row['preq_id']
                 ];
+                if (FatApp::getConfig('CONF_ENABLE_SELLER_SUBSCRIPTION_MODULE', FatUtility::VAR_INT, 0)) {
+                    $data['otherButtons'][] = [
+                        'attr' => [
+                            'href' => 'javascript:void(0)',
+                            'onclick' => 'viewSubscriptionLog(' . $row['user_id'] . ')',
+                            'title' => Labels::getLabel('LBL_CHECK_SUBSCRIPTION_LIMIT', $siteLangId)
+                        ],
+                        'label' => '<svg class="svg" width="18" height="18">
+                            <use
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
+                            </use>
+                        </svg>'
+                    ];
+                }
                 if ($canEdit && $row['preq_status'] == ProductRequest::STATUS_PENDING) {
+                   
                     $data['otherButtons'][] = [
                         'attr' => [
                             'href' => UrlHelper::generateUrl('CustomProducts', 'form', array($row['preq_id'])),

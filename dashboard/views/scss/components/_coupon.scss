@@ -57,6 +57,8 @@
       background-color: #e1e1e1;
       padding: 1rem;
       overflow: hidden;
+      aspect-ratio: 1/1;
+      @include placeholder;
 
       img {
         margin: auto;
@@ -68,7 +70,8 @@
       margin-top: 1rem;
       font-size: 0.85rem;
       color: $txt-gray;
-      background-color: $bg-white;
+      // background-color: $bg-white;
+      @include bg-white;
       border: dashed 1px $border-color;
       padding: 4px 10px;
       border-radius: 100px;
@@ -118,6 +121,8 @@
       }
 
       .coupon__img {
+
+
         img {
           filter: grayscale(1);
           opacity: 0.5;

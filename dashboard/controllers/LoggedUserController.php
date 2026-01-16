@@ -5,6 +5,7 @@ class LoggedUserController extends DashboardBaseController
     public $userParentId = 0;
     public $userId = 0;
     public $userInfo = [];
+    public $userPrivilege;
 
     public function __construct($action)
     {
@@ -51,20 +52,7 @@ class LoggedUserController extends DashboardBaseController
 
         if (!isset($_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'])) {
             $userPreferedDashboardType = $this->userInfo['user_preferred_dashboard'] ?? $this->userInfo['user_registered_initially_for'];
-            switch ($userPreferedDashboardType) {
-                case User::USER_TYPE_BUYER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'B';
-                    break;
-                case User::USER_TYPE_SELLER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'S';
-                    break;
-                case User::USER_TYPE_AFFILIATE:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'AFFILIATE';
-                    break;
-                case User::USER_TYPE_ADVERTISER:
-                    $_SESSION[UserAuthentication::SESSION_ELEMENT_NAME]['activeTab'] = 'Ad';
-                    break;
-            }
+            User::setUserActiveTab($userPreferedDashboardType);
         }
 
         /* These actions are used while configuring Phone from "Configure Email/Phone Page". */
@@ -79,7 +67,6 @@ class LoggedUserController extends DashboardBaseController
             LibHelper::exitWithError($message, false, true);
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'configureEmail', [], CONF_WEBROOT_FRONTEND));
         }
-
         $this->userParentId = (0 < $this->userInfo['user_parent']) ? $this->userInfo['user_parent'] : $this->userId;
         $this->initCommonValues();
         global $sellerRating;
@@ -104,7 +91,7 @@ class LoggedUserController extends DashboardBaseController
         $frm->addDateField(Labels::getLabel('FRM_TO_DATE', $langId), 'ocrequest_date_to', '', array('readonly' => 'readonly'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 
@@ -125,7 +112,7 @@ class LoggedUserController extends DashboardBaseController
         $frm->addDateField(Labels::getLabel('FRM_DATE_TO', $langId), 'orrequest_date_to', '', array('readonly' => 'readonly'));
 
         HtmlHelper::addSearchButton($frm);
-        HtmlHelper::addClearButton($frm, 'btn btn-clear');
+        HtmlHelper::addClearButton($frm, 'btn btn-outline-gray btn-clear');
         return $frm;
     }
 

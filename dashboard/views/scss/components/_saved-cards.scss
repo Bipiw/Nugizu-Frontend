@@ -6,7 +6,8 @@
     >li {
         border-radius: $common-radius;
         border: $border;
-        background-color: #fff;
+        //background-color: #fff;
+        @include bg-white;
         padding: 1rem;
         position: relative;
 
@@ -26,7 +27,7 @@
 
                 h6,
                 p {
-                    color: #fff;
+                    color: var(--txt-white);
                 }
             }
         }
@@ -75,7 +76,7 @@
                 display: flex;
 
                 a {
-                    color: #fff;
+                    color: var(--txt-white);
 
                     .svg {
                         width: 20px;

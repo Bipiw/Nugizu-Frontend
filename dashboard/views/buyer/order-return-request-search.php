@@ -1,13 +1,13 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="js-scrollable table-wrap table-responsive">
     <?php $arr_flds = array(
-        'orrequest_id'    =>    Labels::getLabel('LBL_ID', $siteLangId),
-        'orrequest_date'    =>    Labels::getLabel('LBL_Date', $siteLangId),
-        'op_invoice_number'        =>    Labels::getLabel('LBL_ORDER_INVOICE_NUMBER', $siteLangId),
-        'products'            => Labels::getLabel('LBL_PRODUCT_NAME', $siteLangId),
-        'orrequest_qty'        =>    Labels::getLabel('LBL_Return_Qty', $siteLangId),
-        'orrequest_status'    =>    Labels::getLabel('LBL_Status', $siteLangId),
-        'action'            =>    '',
+        'orrequest_id' => Labels::getLabel('LBL_ID', $siteLangId),
+        'orrequest_date' => Labels::getLabel('LBL_Date', $siteLangId),
+        'op_invoice_number' => Labels::getLabel('LBL_ORDER_INVOICE_NUMBER', $siteLangId),
+        'products' => Labels::getLabel('LBL_PRODUCT_NAME', $siteLangId),
+        'orrequest_qty' => Labels::getLabel('LBL_Return_Qty', $siteLangId),
+        'orrequest_status' => Labels::getLabel('LBL_Status', $siteLangId),
+        'action' => Labels::getLabel('LBL_ACTIONS', $siteLangId)
     );
     $tableClass = '';
     if (0 < count($requests)) {
@@ -37,6 +37,7 @@
                     $td->appendElement('plaintext', array(), $returnRequestTypeArr[$row[$key]], true);
                     break;
                 case 'products':
+                    $row['ops_booked_slots'] ='';
                     $txt = $this->includeTemplate('_partial/product/product-info-html.php', ['order' => $row, 'siteLangId' => $siteLangId], false, true);
                     $td->appendElement('plaintext', array(), $txt, true);
                     break;
@@ -52,20 +53,18 @@
                     if ($sellerPage) {
                         $url = UrlHelper::generateUrl('Seller', 'ViewOrderReturnRequest', array($row['orrequest_id']));
                     }
-                    $li = $ul->appendElement("li");
+                    $li = $ul->appendElement("li", ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         array(
-                            'href' => $url, 'class' => '',
+                            'href' => $url, 'class' => 'actions-link',
                             'title' => Labels::getLabel('LBL_View_Return_Order_Request', $siteLangId)
                         ),
-                        '<i class="icn">
-                        <svg class="svg" width="18" height="18">
+                        '<svg class="svg" width="18" height="18">
                             <use
                                 xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#view">
                             </use>
-                        </svg>
-                    </i>',
+                        </svg>',
                         true
                     );
                     break;

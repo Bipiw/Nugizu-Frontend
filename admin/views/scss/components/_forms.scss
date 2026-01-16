@@ -1,5 +1,5 @@
 $input-height: 2.625rem;
-$input-padding: 0.6rem 1rem;
+$input-padding: 0 1rem;
 $input-line-height: 1.5;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
@@ -7,8 +7,11 @@ $input-border-width: 2px;
 $input-border-color: transparent;
 $input-border: none;
 $input-border-radius: 1px;
-$input-bg: $bg-gray;
-$input-color: #474747;
+$input-bg: var(--bg-input);
+$input-color: var(--txt-body);
+$input-border-focus: #000;
+$bg-form: #1770ca;
+$bg-form-inverse: #fff;
 
 @mixin input {
     border: $input-border-style 0 $input-border-color;
@@ -31,14 +34,20 @@ $input-color: #474747;
     &:hover {
         outline: none;
         box-shadow: none;
-        background-color: darken($input-bg, 5%);
+        background-color: $input-bg;
+        color: currentColor;
         transition: 0.3s all ease-in-out;
+        border-color: $border-color;
     }
 
+
     &:focus-visible {
-        outline: $focus-outline;
-        box-shadow: none;
+        outline-offset: 0px;
+        outline: 1px solid $input-border-focus;
+        transition: all 0.2s ease;
     }
+
+
 
     &:disabled {
         opacity: 0.5;
@@ -50,8 +59,13 @@ $input-color: #474747;
 
     &.error {
         border: 1px solid $danger-color;
-        background-color: transparent;
+        // background-color: transparent;
     }
+}
+
+.error {
+    border: 1px solid $danger-color;
+    background-color: transparent;
 }
 
 @mixin select {
@@ -62,6 +76,14 @@ $input-color: #474747;
     background-repeat: no-repeat;
     background-position: calc(100% - 12px) center;
     color: $txt-gray;
+
+    [data-theme="dark"] & {
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+    }
+
+    & option {
+        background-color: inherit;
+    }
 
     &:hover {
         cursor: pointer;
@@ -111,8 +133,29 @@ $input-color: #474747;
 }
 
 .form {
-    .form-group {
+    &-group {
         margin-bottom: 1.8rem;
+    }
+
+    &-fieldset {
+        border: $border;
+        background-color: transparent;
+        padding: 1rem;
+
+        &+& {
+            margin-top: 1rem;
+        }
+    }
+
+    &-legend {
+
+        font-size: 1rem;
+        color: $txt-black;
+        font-weight: 500;
+        float: none;
+        width: auto;
+        margin: 0;
+        padding: 0 5px;
     }
 
     &-label,
@@ -229,6 +272,10 @@ $input-color: #474747;
                 padding-#{$start-direction}: 38px !important;
                 background-position: calc(0% - -11px) center;
             }
+
+            [data-theme="dark"] & {
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI2ZmZiI+DQogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+DQogICAgPHBhdGggZD0iTTIwIDNoLTFWMWgtMnYySDdWMUg1djJINGMtMS4xIDAtMiAuOS0yIDJ2MTZjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY1YzAtMS4xLS45LTItMi0yem0wIDE4SDRWMTBoMTZ2MTF6bTAtMTNINFY1aDE2djN6Ii8+DQo8L3N2Zz4=");
+            }
         }
     }
 
@@ -268,11 +315,15 @@ $input-color: #474747;
 
             &:hover,
             &:focus {
-                box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.05), 0px 4px 5px 0px rgba(0, 0, 0, 0.05), 0px 1px 10px 0px rgba(0, 0, 0, 0.05);
+                box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.05),
+                    0px 4px 5px 0px rgba(0, 0, 0, 0.05),
+                    0px 1px 10px 0px rgba(0, 0, 0, 0.05);
             }
 
             &:active {
-                box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
+                box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
+                    0px 4px 5px 0px rgba(0, 0, 0, 0.04),
+                    0px 1px 10px 0px rgba(0, 0, 0, 0.04);
             }
         }
     }
@@ -464,6 +515,7 @@ form.custom-form {
     }
 }
 
+//.input-group
 .input-group {
     position: relative;
     z-index: 1;
@@ -531,7 +583,7 @@ form.custom-form {
 
     &__label {
         position: absolute;
-        left: 1rem;
+        #{$start-direction}: 1rem;
         top: 0;
         line-height: 50px;
         margin: 0;
@@ -664,6 +716,7 @@ form.custom-form {
     }
 }
 
+//.checkbox
 $checkbox-size: 18px;
 $checkbox-hover-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rgba(0, 0, 0, 0.04), 0px 1px 10px 0px rgba(0, 0, 0, 0.04);
 $checkbox-focus-shadow: inset 0px 1px 2px -1px rgba(0, 0, 0, 0.08), inset 0px 4px 5px 0px rgba(0, 0, 0, 0.08), inset 0px 1px 10px 0px rgba(0, 0, 0, 0.08);
@@ -675,7 +728,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
     font-weight: 400;
     line-height: 1rem;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     gap: 8px;
 
     a {
@@ -696,10 +749,11 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         // flex: 0 0 $checkbox-size;
         // max-width: $checkbox-size;
         // transition: all 0.15s ease-out 0s;
-        border: solid 1px darken($border-color, 10);
+        border: $border;
         border-radius: 2px;
         // background-color: transparent;
         cursor: pointer;
+        flex-shrink: 0;
 
         // display: inline-block;
         // //margin-#{$end-direction}: 0.5rem;
@@ -714,13 +768,13 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         }
 
         &:hover {
-            border-color: darken($border-color, 30);
+            border-color: var(--border-color);
             text-decoration: none !important;
             //box-shadow: $checkbox-hover-shadow;
         }
 
         &:focus {
-            outline: none !important;
+            // outline: none !important;
             //box-shadow: $checkbox-focus-shadow;
         }
 
@@ -747,7 +801,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 // border-right: 2px solid #fff;
                 // border-bottom: 2px solid #fff;
                 // transform: rotate(45deg);
-                // left: 50%;
+                //#{$start-direction}: 50%;
                 // top: 50%;
                 // margin: -7px 0 0 -3px;
             }
@@ -760,6 +814,10 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
                 // z-index: 100;
             }
         }
+    }
+
+    >span:empty {
+        display: none;
     }
 }
 
@@ -782,12 +840,11 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
 .omni-search {
     height: 3.2rem !important;
     border: $border !important;
-    background-color: #fff !important;
 }
 
 .form-nav-search {
     border-bottom: $border;
-    padding: 10px 0;
+    padding: 10px;
 
     .omni-search {
         border: none !important;
@@ -795,7 +852,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
         &:hover,
         &:focus,
         &:focus-visible {
-            outline: none !important;
+            // outline: none !important;
             border: none !important;
         }
     }
@@ -864,7 +921,7 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
             border: $border;
             margin: 0;
             margin-#{$end-direction}: -2px;
-            background-color: #ffffff;
+            @include bg-white;
             display: block;
             text-align: center;
         }
@@ -896,7 +953,8 @@ $checkbox-active-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.04), 0px 4px 5px 0px rg
 }
 
 .select-language {
-    background-color: darken($input-bg, 5%) !important;
+    border: $border !important;
+    // background-color: var(--bg-gray);
 }
 
 .form-search {

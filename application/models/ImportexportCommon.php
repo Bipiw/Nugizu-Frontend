@@ -12,6 +12,8 @@ class ImportexportCommon extends FatModel
     public const VALIDATE_INT = 'int';
     public const VALIDATE_FLOAT = 'float';
     public const VALIDATE_NOT_NULL = 'notNull';
+    private $defaultLangId = 0;
+    private $settings = [];
 
     public function __construct($id = 0)
     {
@@ -232,6 +234,38 @@ class ImportexportCommon extends FatModel
                 $arr['prodcat_deleted'] = Labels::getLabel('LBL_DELETED', $langId);
             }
         }
+        return $arr;
+    }
+
+    public function getCustomFieldsColoumArr(int $langId): array
+    {
+        $arr = [
+            'attr_id' => Labels::getLabel('LBL_CUSTOM_FIELD_ID', $langId),
+            'attrgrp_identifier' => Labels::getLabel('LBL_FIELD_GROUP_IDENTIFIER', $langId),
+            'attrgrp_name' => Labels::getLabel('LBL_FIELD_GROUP_NAME', $langId),
+            'attr_identifier' => Labels::getLabel('LBL_FIELD_IDENTIFIER', $langId),
+            'attr_name' => Labels::getLabel('LBL_FIELD_NAME', $langId),
+            'attr_type' => Labels::getLabel('LBL_FIELD_TYPE', $langId),
+            'attr_prefix' => Labels::getLabel('LBL_PREFIX', $langId),
+            'attr_postfix' => Labels::getLabel('LBL_POSTFIX', $langId),
+            'attr_options' => Labels::getLabel('LBL_ATTRIBUTE_OPTIONS', $langId),
+        ];
+        if ($this->isDefaultSheetData($langId)) {
+            unset($arr['attr_identifier']);
+            unset($arr['attrgrp_name']);
+            $arr['attr_display_in_filter'] = Labels::getLabel('LBL_DISPLAY_IN_FILTER', $langId);
+            if ($this->settings['CONF_USE_CATEGORY_ID']) {
+                $arr['attr_prodcat_id'] = Labels::getLabel('LBL_CATEGORY_ID', $langId);
+            } else {
+                $arr['prodcat_identifier'] = Labels::getLabel('LBL_CATEGORY_IDENTIFIER', $langId);
+            }
+
+            $arr['attr_active'] = Labels::getLabel('LBL_Active', $langId);
+        } else {
+            unset($arr['attrgrp_identifier']);
+            unset($arr['attr_type']);
+        }
+
         return $arr;
     }
 
@@ -536,6 +570,18 @@ class ImportexportCommon extends FatModel
         return $arr;
     }
 
+    public function getProductCustomFieldsColoumArr(int $langId): array
+    {
+        $arr = [
+            'product_id' => Labels::getLabel('LBL_PRODUCT_ID', $langId),
+            'product_identifier' => Labels::getLabel('LBL_PRODUCT_NAME', $langId),
+            'attr_id' => Labels::getLabel('LBL_Field_id', $langId),
+            'attr_identifier' => Labels::getLabel('LBL_ATTRIBUTE_NAME', $langId),
+            'field_value' => Labels::getLabel('LBL_VALUE', $langId),
+        ];
+        return $arr;
+    }
+
     public function getProductMediaColoumArr($langId)
     {
         $arr = array();
@@ -613,6 +659,7 @@ class ImportexportCommon extends FatModel
 
         $arr['selprod_title'] = Labels::getLabel('LBL_TITLE', $langId);
         $arr['selprod_comments'] = Labels::getLabel('LBL_COMMENTS', $langId);
+        $arr['selprod_features'] = Labels::getLabel('LBL_FEATURES', $langId);
         $arr['selprod_return_age'] = Labels::getLabel('LBL_RETURN_AGE', $langId);
         $arr['selprod_cancellation_age'] = Labels::getLabel('LBL_CANCELLATION_AGE', $langId);
 
@@ -627,6 +674,7 @@ class ImportexportCommon extends FatModel
             $arr['selprod_active'] = Labels::getLabel('LBL_ACTIVE', $langId);
             $arr['selprod_cod_enabled'] = Labels::getLabel('LBL_COD_AVAILABLE', $langId);
             $arr['selprod_fulfillment_type'] = Labels::getLabel('LBL_FULFILLMENT_TYPE', $langId);
+            $arr['selprod_instant_delivery'] = Labels::getLabel('LBL_FULFILLMENT_TYPE', $langId);
             $arr['selprod_deleted'] = Labels::getLabel('LBL_DELETED', $langId);
             if (!$userId) {
                 $arr['selprod_sold_count'] = Labels::getLabel('LBL_SOLD_COUNT', $langId);
@@ -738,6 +786,36 @@ class ImportexportCommon extends FatModel
             $arr['ppoint_identifier'] = Labels::getLabel('LBL_POLICY_POINT_IDENTIFIER', $langId);
         }
         return $arr;
+    }
+
+    /**
+     * Summary of getSelProdSlotsColoumArr
+     * @param int $langId
+     * @return array{tslot_availability: string, tslot_day: string, tslot_from_time: string, tslot_record_id: string, tslot_to_time: string}
+     */
+    public function getSelProdSlotsColoumArr(int $langId): array
+    {
+        return [
+            'tslot_record_id' => Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId),
+            'tslot_availability' => Labels::getLabel('LBL_AVALIBILITY_TYPE', $langId),
+            'tslot_day' => Labels::getLabel('LBL_SELLER_PRODUCT_DAY', $langId),
+            'tslot_from_time' => Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_FROM', $langId),
+            'tslot_to_time' => Labels::getLabel('LBL_SELLER_PRODUCT_AVALIABLE_TO', $langId)
+        ];
+    }
+
+    /**
+     * Summary of getSelProdrevDatesColoumArr
+     * @param int $langId
+     * @return array{rdate_dates: string, rdate_record_id: string, rdate_type: string}
+     */
+    public function getSelProdrevDatesColoumArr(int $langId): array
+    {
+        return [
+            'rdate_record_id' => Labels::getLabel('LBL_SELLER_PRODUCT_ID', $langId),
+            'rdate_type' => Labels::getLabel('LBL_SELLER_PRODUCT_AVALIBILITY', $langId),
+            'rdate_dates' => Labels::getLabel('LBL_SELLER_PRODUCT_BOOKABLE_DATES', $langId)
+        ];
     }
 
     public function getOptionsColoumArr($langId, $userId = 0)
@@ -1465,6 +1543,16 @@ class ImportexportCommon extends FatModel
                 $srch->doNotLimitRecords();
             }
         }
+        $rs = $srch->getResultSet();
+        return $this->db->fetchAllAssoc($rs);
+    }
+
+    public function getAllAttrGrpArr(): array
+    {
+        $srch = AttributeGroup::getSearchObject();
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addMultipleFields(array('CONCAT(lower(attrgrp_identifier),"_",attrgrp_prodcat_id) as attrgrp_identifier', 'attrgrp_id'));
         $rs = $srch->getResultSet();
         return $this->db->fetchAllAssoc($rs);
     }

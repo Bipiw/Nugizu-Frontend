@@ -64,10 +64,11 @@
                 case 'action':
                     $ul = $td->appendElement("ul", array("class" => "actions actions--centered"), '', true);
 
-                    $li = $ul->appendElement('li');
+                    $li = $ul->appendElement('li', ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         [
+                            'class' => 'actions-link',
                             'href' => 'javascript:void(0)',
                             'title' => Labels::getLabel('LBL_UNLINK', $siteLangId), "onclick" => "unlinkProduct(" . $row['abprod_adsbatch_id'] . ", " . $row['abprod_selprod_id'] . ")"
                         ],
@@ -78,18 +79,19 @@
                         </svg>',
                         true
                     );
-                    $li = $ul->appendElement('li');
+                    $li = $ul->appendElement('li', ['class' => 'actions-item']);
                     $li->appendElement(
                         'a',
                         [
+                            'class' => 'actions-link',
                             'href' => 'javascript:void(0)',
                             'title' => Labels::getLabel('LBL_EDIT', $siteLangId), "onclick" => "bindproductform(" . $row['abprod_adsbatch_id'] . ", " . $row['abprod_selprod_id'] . ")"
                         ],
                         '<svg class="svg" width="18" height="18">
-        <use
-            xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
-        </use>
-    </svg>',
+                            <use
+                                xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite-actions.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#edit">
+                            </use>
+                        </svg>',
                         true
                     );
                     break;

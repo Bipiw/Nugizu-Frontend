@@ -25,7 +25,8 @@ if (FatApp::getConfig('CONF_AUTO_RESTORE_ON', FatUtility::VAR_INT, 1) && CommonH
 
                 <ul class="checkout-progress">
                     <li id="step1" class="checkout-progress-step checkoutNav-js">
-                        <a href="<?php echo UrlHelper::generateUrl('Seller', 'packages'); ?>">
+                        <a class="checkout-progress-link"
+                            href="<?php echo UrlHelper::generateUrl('Seller', 'packages'); ?>">
                             <?php echo Labels::getLabel('LBL_PACKAGES', $siteLangId); ?>
                         </a>
                     </li>

@@ -33,7 +33,7 @@
 	font-size: 14px;
 	line-height: 1.42857143;
 	color: #555555;
-	background-color: #FFFFFF;
+ @include bg-white;
 	background-image: none;
 	border: 1px solid #CCCCCC;
 	border-radius: $common-radius;

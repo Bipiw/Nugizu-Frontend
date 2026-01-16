@@ -5,7 +5,7 @@
 // .c-hamburger {
 //     position: relative;
 //     top: 0;
-//     left: 0;
+//    #{$start-direction}: 0;
 //     display: block;
 //     margin-#{$start-direction}: 10px;
 //     width: $validArea;
@@ -32,8 +32,8 @@
 //     width: $menuBarWidth;
 //     height: $menuBarHeight;
 //     top: ($validArea - $menuBarHeight) / 2;
-//     left: 0;
-//     right: 0;
+//    #{$start-direction}: 0;
+//    #{$end-direction}: 0;
 //     margin: auto;
 //     background-color: currentColor;
 //     transition: 0.2s ease-out;

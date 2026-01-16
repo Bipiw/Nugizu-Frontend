@@ -1,0 +1,12 @@
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+if (count($unavilableDates) == 0) { ?>
+    <div class="noRecordDatesJs text-muted"><?php echo Labels::getLabel('LBL_NO_UNAVAILABLE_DATES_AVILABLE', $siteLangId) ?></div>
+    <?php
+} else {
+    foreach ($unavilableDates as $date) { ?>
+        <span class="chip" data-date="<?php echo $date['rdate_date'] ?>">
+            <?php echo $date['rdate_date'] ?>
+            <span class="removeDateJs" data-date="<?php echo $date['rdate_date'] ?>">X</span>
+        </span>
+    <?php } ?>
+<?php } ?>

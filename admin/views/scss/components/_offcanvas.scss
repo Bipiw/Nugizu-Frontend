@@ -1,19 +1,35 @@
 $offcanvas-space: 1rem 2rem;
+
 .offcanvas {
+    &-backdrop {
+        position: fixed;
+        top: 0;
+        #{$start-direction}: 0;
+        z-index: 1040;
+        width: 100vw;
+        height: 100vh;
+        @include backdrop;
+
+    }
+
     &-header {
         padding: $offcanvas-space;
     }
+
     &-body {
         padding: $offcanvas-space;
     }
+
     &-foot {
         padding: $offcanvas-space;
     }
+
     &-start {
         border: none;
         #{$end-direction}: auto;
         #{$start-direction}: 0;
     }
+
     &-end {
         border: none;
         #{$start-direction}: auto;

@@ -28,6 +28,13 @@
                     <?php echo $childLevelHtml; ?>
                 </div>
             <?php } ?>
-        </li>
+        </span>
+        <?php if (0 < count($child['children'])) { ?>
+        <div class="collapse collapseJs" id="navItem-<?php echo $child['nlink_id']; ?>"
+            data-bs-parent="#level-link-<?php echo $linkId; ?>">
+            <?php echo $childLevelHtml; ?>
+        </div>
+        <?php } ?>
+    </li>
     <?php } ?>
 </ul>

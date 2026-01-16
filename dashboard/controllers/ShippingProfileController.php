@@ -30,6 +30,7 @@ class ShippingProfileController extends SellerBaseController
 
         $prodCountSrch = ShippingProfileProduct::getSearchObject($this->siteLangId);
         $prodCountSrch->addCondition('shippro_user_id', '=', $this->userParentId);
+        $prodCountSrch->addCondition(Product::DB_TBL_PREFIX . 'type', '=', Product::PRODUCT_TYPE_PHYSICAL);
         $prodCountSrch->doNotCalculateRecords();
         $prodCountSrch->doNotLimitRecords();
         $prodCountSrch->addGroupBy('shippro_shipprofile_id');
@@ -53,8 +54,7 @@ class ShippingProfileController extends SellerBaseController
 
         $srch->setPageNumber($page);
         $srch->setPageSize($pageSize);
-        $rs = $srch->getResultSet();
-        $records = FatApp::getDb()->fetchAll($rs);
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $zones = array();
         if (!empty($records)) {
             $profileIds = array_column($records, 'shipprofile_id');

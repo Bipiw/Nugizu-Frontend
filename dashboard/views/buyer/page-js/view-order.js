@@ -7,21 +7,21 @@ $(document).ready(function () {
     updatePayment = function (frm) {
         if (!$(frm).validate()) { return; }
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('Buyer', 'updatePayment'), data, function (t) {
+        fcom.updateWithAjax(fcom.makeUrl('Buyer', 'updatePayment'), data, function () {
             setTimeout(function () { location.reload(true); }, 2000);
         });
     };
 
     fetchTrackingDetail = function (trackingId, opInvoiceId) {
         fcom.displayProcessing();
-        fcom.ajax(fcom.makeUrl('ShippingServices', 'fetchTrackingDetail', [trackingId, opInvoiceId]), '', function (res) {
+        fcom.ajax(fcom.makeUrl('Buyer', 'fetchTrackingDetail', [trackingId, opInvoiceId]), '', function (res) {
             $.ykmsg.close();
             $.ykmodal(res);
         });
     }
 
     addItemsToCart = function (orderId) {
-        fcom.updateWithAjax(fcom.makeUrl('Buyer', 'addItemsToCart', [orderId]), '', function (ans) {
+        fcom.updateWithAjax(fcom.makeUrl('Buyer', 'addItemsToCart', [orderId]), '', function () {
             window.location = fcom.makeUrl('Cart', '', '', siteConstants.dashboard_redirect);
             return true;
         });

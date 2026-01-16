@@ -1,16 +1,16 @@
 .pagination {
     display: flex;
-    background: $bg-white;
-    border-radius: $common-radius;
-    overflow: hidden;
     margin: 1rem 0;
+
     &.pagination--center {
         justify-content: center;
         width: 100%;
     }
+
     &.pagination--right {
         justify-content: flex-end;
     }
+
     li {
         a {
             width: 40px;
@@ -26,25 +26,30 @@
             position: relative;
             overflow: hidden;
             margin: 0 3px;
+
             &:hover {
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
                 border-color: $brand-color;
             }
         }
+
         &.selected {
             a {
                 border-color: $brand-color;
-                background: $brand-color;
+                background-color: $brand-color;
                 color: $brand-color-inverse;
             }
         }
+
         &.disabled {
             opacity: 0.4;
+
             a {
                 cursor: not-allowed;
             }
         }
+
         &.prev {
             a {
                 &:before {
@@ -60,6 +65,7 @@
                 }
             }
         }
+
         &.next {
             a {
                 &:before {
@@ -76,6 +82,7 @@
             }
         }
     }
+
     [dir="rtl"] & {
         i {
             transform: rotate(180deg);

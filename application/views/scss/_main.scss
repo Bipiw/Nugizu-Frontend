@@ -15,6 +15,7 @@
 //components
 @import "components/site-demo";
 @import "components/main-search";
+@import "components/custom-dropdown";
 @import "components/carousels";
 @import "components/accordion";
 @import "components/grouping";
@@ -43,7 +44,7 @@
 //@import "components/media";
 //@import "components/message";
 @import "components/modal";
-@import "components/toaster";
+
 @import "components/offcanvas";
 @import "components/demo";
 @import "components/multi-list";
@@ -84,6 +85,7 @@
 @import "components/share-this";
 @import "components/cart-summary";
 @import "components/list-cart";
+@import "components/block-cart";
 @import "components/list-shipping";
 @import "components/product-profile";
 @import "components/shop-profile";
@@ -103,15 +105,18 @@
 @import "components/jquery-ui-timepicker-addon";
 @import "components/collection-faq";
 @import "components/product-gallery-slider";
+@import "components/gallery-slider";
 @import "components/alert";
 @import "components/system-messages";
 @import "components/requestquote";
-@import "components/select2";
 @import "components/dropdown-toggle-custom";
+@import "components/popover";
+@import "components/slots";
+@import "components/theme-switch";
 @import "components/plugin";
-@import "components/misc";
 
 //vendors
+@import "vendors/toasts";
 //@import "vendors/animate";
 //@import "vendors/fontawesome";
 //@import "vendors/chartist";
@@ -126,7 +131,8 @@
 //@import "vendors/tagify";
 @import "vendors/intlTelInput.min";
 @import "vendors/nouislider.min";
-@import "vendors/select2/core";
+@import "vendors/select2";
+@import "vendors/select2-custom";
 
 //pages
 @import "pages/offline";
@@ -134,6 +140,7 @@
 @import "pages/login";
 @import "pages/listing";
 @import "pages/detail";
+@import "pages/detail-2";
 @import "pages/cart";
 @import "pages/checkout";
 @import "pages/blog";
@@ -146,3 +153,6 @@
 @import "pages/sitemap";
 @import "pages/order-completed";
 //
+
+
+@import "components/misc";

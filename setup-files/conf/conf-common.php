@@ -34,9 +34,14 @@ define('S3_KEY', '');
 define('S3_SECRET', '');
 define('S3_REGION', 'us-east-2');
 
+define('CONF_REDIS_HOST', '');
+define('CONF_REDIS_PORT', '');
+define('CONF_REDIS_PASS', '');
+
 /*CDN sub domain url which points to site document root*/
 define('CDN_DOMAIN_URL', '');
 
 define('ALLOW_EMAILS', (strpos(($_SERVER['SERVER_NAME']), '4livedemo.com') > 0) ? false : true);
 define('DEMO_FROM_EMAIL', 'testu9137@gmail.com');
 define('USE_X_FORWARDED_PROTO', false);
+define('CONF_LAUNCHED_WITH_DELIVERY_APP', false);

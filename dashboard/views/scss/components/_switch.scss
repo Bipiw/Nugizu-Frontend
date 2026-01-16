@@ -1,11 +1,13 @@
 .form-group.row {
   .switch {
     margin-top: 0.15rem;
+
     &.switch-lg {
       margin-top: 0rem;
       position: relative;
       top: -0.3rem;
     }
+
     &.switch-sm {
       margin-top: 0.3rem;
     }
@@ -14,18 +16,408 @@
 
 .switch-tab {
   position: relative;
+
   .btn-group {
     position: relative;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
     button {
       font-size: 1rem;
       padding: 0.5rem 3rem;
     }
+
     .is-active {
       opacity: 1 !important;
     }
+
     .btn-brand {
       opacity: 0.5;
     }
+  }
+}
+
+//switch
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  input {
+    appearance: none;
+
+    &:empty {
+      appearance: none;
+      overflow: hidden;
+      position: absolute;
+      display: inline-block;
+      position: relative;
+      //float: left;
+      text-indent: 0;
+      cursor: pointer;
+      user-select: none;
+      line-height: 30px;
+      margin: 2px 0;
+      height: 30px;
+      width: 54px;
+      border-radius: 1rem;
+
+      &:before {
+        position: absolute;
+        display: block;
+        top: 0;
+        bottom: 0;
+        #{$start-direction}: 0;
+        content: " ";
+        transition: all 100ms ease-in;
+        width: 54px;
+        border-radius: 1rem;
+        background-color: #ddd;
+      }
+
+      &:after {
+        position: absolute;
+        display: block;
+        top: 0;
+        bottom: 0;
+        #{$start-direction}: 0;
+        content: " ";
+        transition: all 100ms ease-in;
+        width: 54px;
+        border-radius: 1rem;
+        height: 24px;
+        width: 24px;
+        line-height: 26px;
+        top: 3px;
+        bottom: 3px;
+        margin-#{$start-direction}: 3px;
+        font-size: 0.9em;
+        text-align: center;
+        //vertical-align: middle;
+        color: #f8f9fb;
+        // background-color: $bg-white;
+        @include bg-white;
+      }
+    }
+
+    &:checked {
+      &:after {
+        margin-#{$start-direction}: 26px;
+      }
+
+      &:before {
+        @include bg-form;
+
+      }
+    }
+
+    &[disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  &#{&}-lg {
+    input {
+      &:empty {
+        line-height: 40px;
+        margin: 2px 0;
+        height: 40px;
+        width: 75px;
+        border-radius: 20px;
+
+        &:before {
+          width: 72px;
+          border-radius: 20px;
+        }
+
+        &:after {
+          width: 72px;
+          border-radius: 20px;
+          height: 34px;
+          width: 34px;
+          line-height: 34px;
+          top: 3px;
+          bottom: 3px;
+          margin-#{$start-direction}: 3px;
+          font-size: 1em;
+          text-align: center;
+          vertical-align: middle;
+        }
+      }
+
+      &:checked {
+        &:after {
+          margin-#{$start-direction}: 34px;
+        }
+      }
+    }
+  }
+
+  &#{&}-sm {
+    input {
+      &:empty {
+        line-height: 20px;
+        margin: 2px 0;
+        height: 20px;
+        width: 40px;
+        border-radius: $switch-radius;
+
+        &:before {
+          width: 38px;
+          border-radius: $switch-radius;
+        }
+
+        &:after {
+          border-radius: $switch-radius;
+          height: 16px;
+          width: 16px;
+          line-height: 16px;
+          top: 2px;
+          bottom: 2px;
+          margin-#{$start-direction}: 2px;
+          font-size: 0.7rem;
+          text-align: center;
+          vertical-align: middle;
+        }
+      }
+
+      &:checked {
+        &:after {
+          margin-#{$start-direction}: 20px;
+        }
+      }
+    }
+  }
+}
+
+.radio-list,
+.checkbox-list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1rem;
+
+  &-item {}
+
+  .column {
+    gap: 0.6rem;
+    flex-flow: column;
+  }
+}
+
+//checkbox-group-list
+.checkbox-group {
+  border: $border;
+  border-width: 3px;
+  border-radius: $radius * 4;
+  padding: 0.4rem;
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    position: relative;
+    padding-#{$start-direction}: 1.4rem;
+
+    &::after {
+      position: absolute;
+      content: "";
+      #{$start-direction}: 0;
+      width: 1rem;
+      height: 1rem;
+      border: $border;
+      border-width: 2px;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: border 0.2s ease;
+    }
+  }
+
+  &-element {
+    margin-bottom: 0.5rem;
+    display: block;
+
+    .img-fluid {
+      border-radius: $radius * 2;
+    }
+  }
+}
+
+.btn-check {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+
+  &:checked {
+    &+.checkbox-group {
+      border-color: $bg-form;
+
+      .checkbox-group-text {
+        &:after {
+          border-width: 4px;
+          border-color: $bg-form;
+        }
+      }
+    }
+  }
+}
+
+.checkbox-group-list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1rem;
+
+  .checkbox-group-item {
+    width: 100%;
+    // max-width: 160px;
+  }
+}
+
+//.switch-toggle
+.switch-toggle {
+  @include bg-gray;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  padding: 0.4rem;
+  border-radius: 40px;
+
+  .btn-check {
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    width: 1px;
+    border: 0;
+    overflow: hidden;
+
+    &:checked+label {
+      @include transition;
+      @include bg-white;
+      color: $txt-black;
+      box-shadow: $shadow4;
+      // font-weight: 600;
+    }
+  }
+
+  &-label {
+    min-width: 100px;
+    border-radius: 40px;
+    color: $txt-gray;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.1s ease-in-out;
+    @include transition;
+
+    &:hover {
+      cursor: pointer;
+    }
+
+  }
+}
+
+
+//checkbox-chips
+.checkbox-chips {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 10px;
+
+  &-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-check {
+    appearance: none;
+    position: absolute;
+
+    &:checked {
+      +.check-content {
+        @include transition;
+        color: $form-bg;
+        box-shadow: 0 2px 4px 0 rgba(219, 215, 215, 0.5), 0 0 0 1px $form-bg;
+
+        .check-icon {
+          width: 16px;
+          height: 16px;
+          min-width: 16px;
+          border: none;
+          border-radius: 50%;
+          position: relative;
+          background: $form-bg;
+          opacity: 1;
+          visibility: visible;
+          display: block;
+          transform: scale(1.2);
+          @include transition;
+          overflow: hidden;
+          margin-#{$end-direction}: 7px;
+
+          &:before {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    &:focus-visible {
+      +.check-content {
+        @include focus-visible;
+      }
+    }
+  }
+
+  .check-icon {
+    opacity: 1;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    transform: scale(0);
+    @include transition;
+
+    &:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='9' viewBox='0 0 12 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.93552 4.58423C0.890286 4.53718 0.854262 4.48209 0.829309 4.42179C0.779553 4.28741 0.779553 4.13965 0.829309 4.00527C0.853759 3.94471 0.889842 3.88952 0.93552 3.84283L1.68941 3.12018C1.73378 3.06821 1.7893 3.02692 1.85185 2.99939C1.91206 2.97215 1.97736 2.95796 2.04345 2.95774C2.11507 2.95635 2.18613 2.97056 2.2517 2.99939C2.31652 3.02822 2.3752 3.06922 2.42456 3.12018L4.69872 5.39851L9.58026 0.516971C9.62828 0.466328 9.68554 0.42533 9.74895 0.396182C9.81468 0.367844 9.88563 0.353653 9.95721 0.354531C10.0244 0.354903 10.0907 0.369582 10.1517 0.397592C10.2128 0.425602 10.2672 0.466298 10.3112 0.516971L11.0651 1.25003C11.1108 1.29672 11.1469 1.35191 11.1713 1.41247C11.2211 1.54686 11.2211 1.69461 11.1713 1.82899C11.1464 1.88929 11.1104 1.94439 11.0651 1.99143L5.06525 7.96007C5.02054 8.0122 4.96514 8.0541 4.90281 8.08294C4.76944 8.13802 4.61967 8.13802 4.4863 8.08294C4.42397 8.0541 4.36857 8.0122 4.32386 7.96007L0.93552 4.58423Z' fill='white'/%3E%3C/svg%3E%0A");
+      background-repeat: no-repeat;
+      background-size: 8px;
+      background-position: center center;
+      transform: scale(1.6);
+      @include transition;
+      opacity: 0;
+    }
+  }
+
+  .check-content {
+    //background-color: #fff;
+    @include bg-white;
+    border: none;
+    box-shadow: 0 2px 4px 0 rgba(219, 215, 215, 0.5), 0 0 0 1px $border-color;
+    border-radius: 50px;
+    padding: 10px 12px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    height: auto;
+    line-height: 1.2;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    min-width: 90px;
+    justify-content: center;
+    // gap: 7px;
+    @include transition;
   }
 }

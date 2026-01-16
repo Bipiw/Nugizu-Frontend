@@ -22,6 +22,9 @@ class OrderProduct extends MyAppModel
     public const DB_TBL_PLUGIN_SPECIFICS = 'tbl_order_product_plugin_specifics';
     public const DB_TBL_PLUGIN_SPECIFICS_PREFIX = 'opps_';
 
+    public const DB_TBL_OP_BOOKING_SLOTS = 'tbl_order_product_booked_slots';
+    public const DB_TBL_OP_BOOKING_SLOTS_PREFIX = 'opbs_';
+
     public const CHARGE_TYPE_TAX = 1;
     public const CHARGE_TYPE_DISCOUNT = 2;
     public const CHARGE_TYPE_SHIPPING = 3;
@@ -401,5 +404,14 @@ class OrderProduct extends MyAppModel
         $statusArr = applicationConstants::getClassArr();
         $class = $statusArr[$status] ?? 'badge-info';
         return '<span class="badge ' . $class . '">' . $msg . '</span>';
+    }
+
+    public static function canChangeDeliveryUser(int $opStatusId)
+    {
+        if ($opStatusId >= FatApp::getConfig("CONF_DEFAULT_SHIPPING_ORDER_STATUS")) {
+            return ($opStatusId == FatApp::getConfig("CONF_PICKUP_READY_ORDER_STATUS"));
+        }
+        
+        return true;
     }
 }

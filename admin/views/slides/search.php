@@ -25,7 +25,41 @@ foreach ($arrListing as $sn => $row) {
             case 'listSerial':
                 $td->appendElement('plaintext', $tdAttr, $serialNo);
                 break;
-            case 'slide_media':
+                case 'slide_media':
+                    $icon = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $row['slide_id'], 0, $siteLangId, screen:applicationConstants::SCREEN_DESKTOP);
+                    $uploadedTime = AttachedFile::setTimeParam($icon['afile_updated_at']);
+                    $imageSlideDimensions = ImageDimension::getData(ImageDimension::TYPE_SLIDE, ImageDimension::VIEW_THUMB);
+                    $action = (AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO == $icon['afile_attachment_type']) ? 'SlideThumbnail' : 'Slide';
+                    $url = UrlHelper::getCachedUrl(
+                        UrlHelper::generateFileUrl(
+                            'Image',
+                            $action,
+                            array(
+                                $row['slide_id'],
+                                applicationConstants::SCREEN_DESKTOP,
+                                $siteLangId,
+                                ImageDimension::VIEW_THUMB,
+                                false
+                            ),
+                            CONF_WEBROOT_FRONT_URL
+                        ) . $uploadedTime,
+                        CONF_IMG_CACHE_TIME,
+                        '.jpg'
+                    );
+    
+                    $videoIcon = '';
+                    $featherLightFn = 'image';
+                    $href = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('Image', 'slide', array($row['slide_id'], applicationConstants::SCREEN_DESKTOP, $siteLangId, ImageDimension::VIEW_ORIGINAL, false), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
+                    if (AttachedFile::FILE_ATTACHMENT_TYPE_VIDEO == $icon['afile_attachment_type']) {
+                        $videoIcon = '<svg class="video-icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#5f6368"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>';
+                        $featherLightFn = 'iframe';
+                        $href = UrlHelper::getStaticImageUrl($icon['afile_physical_path']);
+                    }
+    
+                    $slideImage = '<div class="placeholder-thumb" style="width: 200px; height
+                    :112px;"><a class="media-type" href="' . $href . '" data-featherlight="' . $featherLightFn . '" data-featherlight-iframe-allowfullscreen="true" data-featherlight-iframe-width="1000" data-featherlight-iframe-height="666"><img data-aspect-ratio = "' . $imageSlideDimensions[ImageDimension::VIEW_THUMB]['aspectRatio'] . '" class="banner-thumb"  title="' . $row['slide_title'] . '" alt="' . $row['slide_title'] . '" src="' . $url . '">' . $videoIcon . '</a></div>';
+                    $td->appendElement('plaintext', $tdAttr, $slideImage, true);
+                    break;
                 $icon = AttachedFile::getAttachment(AttachedFile::FILETYPE_HOME_PAGE_BANNER, $row['slide_id'], 0, $siteLangId);
                 $uploadedTime = AttachedFile::setTimeParam($icon['afile_updated_at']);
                 $imageSlideDimensions = ImageDimension::getData(ImageDimension::TYPE_SLIDE, ImageDimension::VIEW_THUMB);

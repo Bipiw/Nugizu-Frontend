@@ -7,13 +7,10 @@ class SupplierFormFields extends MyAppModel
 
     public const DB_TBL_LANG = 'tbl_user_supplier_form_fields_lang';
 
-    private $db;
-
     public function __construct($id = 0)
     {
         parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $id);
         $this->objMainTableRecord->setSensitiveFields(['sformfield_id']);
-        $this->db = FatApp::getDb();
     }
 
     public static function getSearchObject()

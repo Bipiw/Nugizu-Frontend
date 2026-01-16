@@ -104,12 +104,17 @@ $("document").ready(function () {
     };
 
     loadFinancialSummary = function (isShippingSelected) {
-        isShippingSelected = ('undefined' == typeof isShippingSelected ? 0 : isShippingSelected);
-        if (1 > $(financialSummary + ' .skeleton').length) {
+        isShippingSelected =
+            "undefined" == typeof isShippingSelected ? 0 : isShippingSelected;
+        if (1 > $(financialSummary + " .skeleton").length) {
             $(financialSummary).prepend(fcom.getLoader(true));
         }
         financialSummaryAjax = 1;
-        fcom.updateWithAjax(fcom.makeUrl("Checkout", "getFinancialSummary", [isShippingSelected]), "",
+        fcom.updateWithAjax(
+            fcom.makeUrl("Checkout", "getFinancialSummary", [
+                isShippingSelected,
+            ]),
+            "",
             function (ans) {
                 $(financialSummary).hide().html(ans.html).fadeIn();
                 $("#netAmountSummary").hide().html(ans.netAmount).fadeIn();
@@ -158,10 +163,7 @@ $("document").ready(function () {
                 [],
                 siteConstants.webroot_dashboard
             ),
-            data,
-            function (res) {
-                loadAddressDiv(address_type);
-            }
+            data
         );
     };
 
@@ -173,15 +175,20 @@ $("document").ready(function () {
             address_type = 0;
         }
 
-        $.ykmodal(fcom.getLoader());
+        $.ykmodal(fcom.getLoader(), false, "modal-dialog-vertical-md");
         var data = "address_id=" + address_id + "&address_type=" + address_type;
-        fcom.ajax(fcom.makeUrl("Checkout", "editAddress"), data, function (ans) {
-            fcom.removeLoader();
-            $.ykmodal(ans);
-            if ($(".payment-js").hasClass("is-active") == false) {
-                setCheckoutFlow("BILLING");
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "editAddress"),
+            data,
+            function (ans) {
+                fcom.removeLoader();
+                $.ykmodal(ans, false, "modal-dialog-vertical-md");
+                stylePhoneNumberFld("input[name='addr_phone']");
+                if ($(".payment-js").hasClass("is-active") == false) {
+                    setCheckoutFlow("BILLING");
+                }
             }
-        });
+        );
     };
 
     setUpAddress = function (frm, address_type) {
@@ -206,7 +213,11 @@ $("document").ready(function () {
                     }
 
                     if (address_type == 1) {
-                        if ($(frm.addr_id).val() != 0 && $(frm.shipping_addr_id).val() == $(frm.addr_id).val()) {
+                        if (
+                            $(frm.addr_id).val() != 0 &&
+                            $(frm.shipping_addr_id).val() ==
+                            $(frm.addr_id).val()
+                        ) {
                             setUpAddressSelection(t.addr_id);
                             $.ykmodal.close();
                         } else {
@@ -218,11 +229,12 @@ $("document").ready(function () {
                             }, 1000);
                         }
                     } else {
-                        showShippingSummaryDiv(t.addr_id);
-                        setUpAddressSelection(t.addr_id);
-                        $.ykmodal.close();
+                        // to not select the address when we edit it.
+                        // showShippingSummaryDiv(t.addr_id);
+                        // setUpAddressSelection(t.addr_id);
+                        loadAddressDiv(address_type);
+                        // $.ykmodal.close();
                     }
-
                 }
             }
         );
@@ -240,11 +252,18 @@ $("document").ready(function () {
 
     setUpAddressSelection = function (addr_id) {
         if (typeof addr_id == "undefined") {
-            var shipping_address_id = $('input[name="shipping_address_id"]:checked').val();
+            var shipping_address_id = $(
+                'input[name="shipping_address_id"]:checked'
+            ).val();
         } else {
             var shipping_address_id = addr_id;
         }
-        var data = "shipping_address_id=" + shipping_address_id + "&billing_address_id=" + shipping_address_id + "&isShippingSameAsBilling=1";
+        var data =
+            "shipping_address_id=" +
+            shipping_address_id +
+            "&billing_address_id=" +
+            shipping_address_id +
+            "&isShippingSameAsBilling=1";
         $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpAddressSelection"),
@@ -295,17 +314,26 @@ $("document").ready(function () {
     getProductShippingGroupComment = function (el, prodgroup_id) {
         var sduration_id = $(el).find(":selected").val();
         $(".shipping_group_comment_" + prodgroup_id).hide();
-        $("#shipping_group_comment_" + prodgroup_id + "_" + sduration_id).show();
+        $(
+            "#shipping_group_comment_" + prodgroup_id + "_" + sduration_id
+        ).show();
     };
 
     setUpShippingMethod = function () {
         $(shippingSummaryDiv).prepend(fcom.getLoader());
         $(financialSummary).prepend(fcom.getLoader(true));
         var data = $("#shipping-summary select").serialize();
+        if (0 < $(".selectedSlotsJs").length) {
+            data += "&" + $(".selectedSlotsJs").serialize();
+        }
+        if (0 < $(".selectedSlotsDateJs").length) {
+            data += "&" + $(".selectedSlotsDateJs").serialize();
+        }
+
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpShippingMethod"),
             data,
-            function (t) {
+            function () {
                 financialSummaryAjax = paymentSummaryAjax = 1;
                 loadPaymentSummary();
                 loadFinancialSummary(1);
@@ -356,14 +384,18 @@ $("document").ready(function () {
         fcom.ajax(
             fcom.makeUrl("Checkout", "removeShippingSummary"),
             "",
-            function (ans) { }
+            function () { }
         );
     };
 
     resetCartReview = function () {
-        fcom.ajax(fcom.makeUrl("Checkout", "resetCartReview"), "", function (ans) {
-            $(cartReviewDiv).html(ans);
-        });
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "resetCartReview"),
+            "",
+            function (ans) {
+                $(cartReviewDiv).html(ans);
+            }
+        );
     };
 
     loadShippingSummary = function () {
@@ -390,19 +422,26 @@ $("document").ready(function () {
     };
 
     loadShippingSummaryDiv = function (reloadFinancialSummary) {
-        if (1 > $(pageContent + ' .skeleton').length) {
+        if (1 > $(pageContent + " .skeleton").length) {
             $(pageContent).prepend(fcom.getLoader());
         }
-        reloadFinancialSummary = ('undefined' == typeof reloadFinancialSummary ? false : reloadFinancialSummary)
-        fcom.ajax(fcom.makeUrl("Checkout", "shippingSummary"), "", function (ans) {
-            fcom.removeLoader();
-            $(pageContent).hide().html(ans).fadeIn();
-            $(".sduration_id-Js").trigger("change");
-            setCheckoutFlow("SHIPPING");
-            if (reloadFinancialSummary) {
-                loadFinancialSummary();
+        reloadFinancialSummary =
+            "undefined" == typeof reloadFinancialSummary
+                ? false
+                : reloadFinancialSummary;
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "shippingSummary"),
+            "",
+            function (ans) {
+                fcom.removeLoader();
+                $(pageContent).hide().html(ans).fadeIn();
+                $(".sduration_id-Js").trigger("change");
+                setCheckoutFlow("SHIPPING");
+                if (reloadFinancialSummary) {
+                    loadFinancialSummary();
+                }
             }
-        });
+        );
     };
 
     resetPaymentSummary = function () {
@@ -437,10 +476,14 @@ $("document").ready(function () {
     /* Not In Use. */
     loadCartReview = function () {
         $(reviewSection).show().prepend(fcom.getLoader());
-        fcom.updateWithAjax(fcom.makeUrl("Checkout", "loadCartReview"), "", function (ans) {
-            fcom.removeLoader();
-            $(reviewSection).html(ans.html);
-        });
+        fcom.updateWithAjax(
+            fcom.makeUrl("Checkout", "loadCartReview"),
+            "",
+            function (ans) {
+                fcom.removeLoader();
+                $(reviewSection).html(ans.html);
+            }
+        );
     };
 
     loadPaymentSummary = function () {
@@ -451,18 +494,22 @@ $("document").ready(function () {
             fcom.makeUrl("Checkout", "PaymentSummary"),
             data,
             function (res) {
+                console.log(res);
                 if (1 > res.status) {
-                    loadShippingSummaryDiv();
-                    loadFinancialSummary();
+                    // loadShippingSummaryDiv();
+                    // loadFinancialSummary();
                     fcom.displayErrorMessage(res.msg);
+                    fcom.removeLoader();
                     return;
                 }
 
                 paymentSummaryAjax = 0;
-                if ('' == res.html) {
-                    $('.checkoutPageJs').hide();
+                if ("" == res.html) {
+                    $(".checkoutPageJs").hide();
                     setTimeout(() => {
-                        $('.checkoutPageJs').addClass('checkout-page-single').fadeIn();
+                        $(".checkoutPageJs")
+                            .addClass("checkout-page-single")
+                            .fadeIn();
                     }, 200);
                 } else {
                     $(pageContent).hide().html(res.html).fadeIn();
@@ -472,7 +519,8 @@ $("document").ready(function () {
                 if (0 == financialSummaryAjax) {
                     fcom.removeLoader();
                 }
-            }, { 'fOutMode': 'json' }
+            },
+            { fOutMode: "json" }
         );
     };
 
@@ -485,7 +533,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "walletSelection"),
             data,
-            function (ans) {
+            function () {
                 financialSummaryAjax = paymentSummaryAjax = 1;
                 loadFinancialSummary(1);
                 loadPaymentSummary();
@@ -500,7 +548,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "useRewardPoints"),
             data,
-            function (res) {
+            function () {
                 loadFinancialSummary(1);
                 loadPaymentSummary();
             }
@@ -512,7 +560,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "removeRewardPoints"),
             "",
-            function (res) {
+            function () {
                 fcom.closeProcessing();
                 loadFinancialSummary(1);
                 loadPaymentSummary();
@@ -532,7 +580,10 @@ $("document").ready(function () {
         obj.find(".checkoutNav-js").removeClass("is-active");
         obj.find(".checkoutNav-js").removeClass("pending");
         if (obj.find(".shipping-js")) {
-            obj.find(".shipping-js").attr("onclick", "loadShippingSummaryDiv(1)");
+            obj.find(".shipping-js").attr(
+                "onclick",
+                "loadShippingSummaryDiv(1)"
+            );
         }
         switch (type) {
             case "BILLING":
@@ -626,8 +677,30 @@ $("document").ready(function () {
             data,
             function (rsp) {
                 $.ykmsg.close();
-                $.ykmodal(rsp, true, 'modal-dialog-vertical-md');
+                $.ykmodal(rsp, true, "modal-dialog-vertical-lg");
                 $("input[name='coupon_code']").focus();
+            }
+        );
+    };
+
+    displaySlots = function (shopId, prodType, code) {
+        fcom.displayProcessing();
+        var slotId = $(".js-slot-id" + code).val();
+        var data =
+            "shopId=" +
+            shopId +
+            "&slotId=" +
+            slotId +
+            "&code=" +
+            code +
+            "&prodType=" +
+            prodType;
+        fcom.ajax(
+            fcom.makeUrl("Products", "getAvailabilitySlots"),
+            data,
+            function (rsp) {
+                $.ykmsg.close();
+                $.ykmodal(rsp, true, "modal-lg");
             }
         );
     };
@@ -643,7 +716,7 @@ $("document").ready(function () {
         fcom.updateWithAjax(
             fcom.makeUrl("Checkout", "setUpPickUp"),
             data,
-            function (t) {
+            function () {
                 loadFinancialSummary(1);
                 loadPaymentSummary();
                 setCheckoutFlow("PAYMENT");
@@ -652,11 +725,17 @@ $("document").ready(function () {
     };
 
     setUpBillingAddressSelection = function () {
-        var billing_address_id = $('input[name="shipping_address_id"]:checked').val();
-        var data = "billing_address_id=" + billing_address_id + "&isShippingSameAsBilling=0";
+        var billing_address_id = $(
+            'input[name="shipping_address_id"]:checked'
+        ).val();
+        var data =
+            "billing_address_id=" +
+            billing_address_id +
+            "&isShippingSameAsBilling=0";
         fcom.updateWithAjax(
-            fcom.makeUrl("Checkout", "setUpBillingAddressSelection"), data,
-            function (t) {
+            fcom.makeUrl("Checkout", "setUpBillingAddressSelection"),
+            data,
+            function () {
                 loadFinancialSummary(1);
                 loadPaymentSummary();
                 setCheckoutFlow("PAYMENT");
@@ -706,7 +785,7 @@ $("document").ready(function () {
                 return false;
             }
             $(".otpVal-js").val("");
-            $('#codCodeSentOnInfo').removeClass('d-none');
+            $("#codCodeSentOnInfo").removeClass("d-none");
             if ("" != frm) {
                 $(frm).attr("onsubmit", "validateOtp(this); return(false);");
                 $('input[name="btn_submit"]', frm).val(langLbl.proceed);
@@ -742,7 +821,9 @@ $("document").ready(function () {
     orderShippingData = function (order_id) {
         fcom.displayProcessing();
         var data = "order_id=" + order_id;
-        fcom.ajax(fcom.makeUrl("Checkout", "orderShippingData"), data,
+        fcom.ajax(
+            fcom.makeUrl("Checkout", "orderShippingData"),
+            data,
             function (rsp) {
                 $.ykmsg.close();
                 $.facebox(rsp);
@@ -751,17 +832,20 @@ $("document").ready(function () {
     };
 
     scrollToFinancialSummary = function () {
-        $('html, body').animate({
-            scrollTop: $(financialSummary).offset().top
-        }, 'slow');
-    }
+        $("html, body").animate(
+            {
+                scrollTop: $(financialSummary).offset().top,
+            },
+            "slow"
+        );
+    };
 
-    $(document).on('click', '.addrListJs', function () {
-        $('.addrListJs').removeClass('is-active');
-        $(this).addClass('is-active');
+    $(document).on("click", ".addrListJs", function () {
+        $(".addrListJs").removeClass("is-active");
+        $(this).addClass("is-active");
     });
 
-    $(document).on('keydown', '#cc_number', function () {
+    $(document).on("keydown", "#cc_number", function () {
         $(this).addClass(getCardType($(this).val()).toLowerCase());
     });
 })();

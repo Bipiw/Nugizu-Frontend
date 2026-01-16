@@ -4,12 +4,10 @@ class ImportexportSettings extends MyAppModel
 {
     public const DB_TBL = 'tbl_import_export_settings';
     public const DB_TBL_PREFIX = 'setting_';
-    protected $db;
 
     public function __construct($settingId = 0)
     {
-        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $settingId);
-        $this->db = FatApp::getDb();
+        parent::__construct(static::DB_TBL, static::DB_TBL_PREFIX . 'id', $settingId);        
     }
 
     public static function getSearchObject()

@@ -6,6 +6,10 @@ class CommonHelper extends FatUtility
     private static $_langData = [];
     private static $_currencyData = [];
 
+    public const IN_MILES = 1;
+    public const IN_METERS = 2;
+    public const IN_KILOMETERS = 3;
+
     public static function initCommonVariables($isAdmin = false)
     {
         self::setClassVariables($isAdmin);
@@ -35,6 +39,38 @@ class CommonHelper extends FatUtility
 
         self::$_langData = $langData;
         self::$_currencyData = $currencyData;
+    }
+
+    public static function getMaxfileUploadSize()
+    {
+        static $maxSize = -1;
+
+        if ($maxSize < 0) {
+            // Start with post_max_size.
+            $postMaxSize = self::parseSize(ini_get('post_max_size'));
+            if ($postMaxSize > 0) {
+                $maxSize = $postMaxSize;
+            }
+
+            // If upload_max_size is less, then reduce. Except if upload_max_size is zero, which indicates no limit.
+            $uploadMaxFilesize = self::parseSize(ini_get('upload_max_filesize'));
+            if ($uploadMaxFilesize > 0 && $uploadMaxFilesize < $maxSize) {
+                $maxSize = $uploadMaxFilesize;
+            }
+        }
+        return $maxSize;
+    }
+
+    public static function parseSize($size)
+    {
+        $unit = preg_replace('/[^bkmgtpezy]/i', '', $size); // Remove the non-unit characters from the size.
+        $size = preg_replace('/[^0-9\.]/', '', $size); // Remove the non-numeric characters from the size.
+        if ($unit) {
+            // Find the position of the unit in the ordered string which is the power of magnitude to multiply a kilobyte by.
+            return round($size * pow(1024, stripos('bkmgtpezy', $unit[0])));
+        } else {
+            return round($size);
+        }
     }
 
     private static function setClassVariables($isAdmin = false)
@@ -849,7 +885,7 @@ class CommonHelper extends FatUtility
             //$line = array_map( FatUtility::decodeHtmlEntities, $line );
             //fprintf( $temp_memory, chr(0xEF).chr(0xBB).chr(0xBF) );
             //fputs( $temp_memory, $bom = chr(0xEF) . chr(0xBB) . chr(0xBF) );
-            fputcsv($temp_memory, $line, $delimiter);
+            fputcsv($temp_memory, $line, $delimiter, escape: '\\');
         }
         /** rewrind the "file" with the csv lines **/
         fseek($temp_memory, 0);
@@ -884,7 +920,7 @@ class CommonHelper extends FatUtility
         }
 
         if (is_array($fileContent) && 0 < count($fileContent)) {
-            fputcsv($handle, $fileContent);
+            fputcsv($handle, $fileContent, escape: '\\');
         }
     }
 
@@ -933,10 +969,10 @@ class CommonHelper extends FatUtility
         $file = fopen(ImportexportCommon::IMPORT_ERROR_LOG_PATH . $fileName, "r");
 
         /**** Skip first heading row ****/
-        fgetcsv($file);
+        fgetcsv($file, escape: '\\');
         /**** Skip first heading row ****/
 
-        $havingData = fgetcsv($file);
+        $havingData = fgetcsv($file, escape: '\\');
 
         if (!$havingData) {
             unlink(ImportexportCommon::IMPORT_ERROR_LOG_PATH . $fileName);
@@ -1523,8 +1559,23 @@ class CommonHelper extends FatUtility
 
     public static function seoUrl($string)
     {
+        // Ensure UTF-8 encoding
+        $string = mb_convert_encoding($string, 'UTF-8', mb_list_encodings());
+
+        // Optional: transliterate to ASCII (remove diacritics)
+        $string = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $string);
+
         //Lower case everything
-        $string = ltrim(strtolower($string), '/');
+        $string = ltrim(mb_strtolower($string), '/');
+
+        // Replace all characters that are NOT:
+        // - Unicode letters (\p{L})
+        // - Unicode numbers (\p{N})
+        // - Dash (-)
+        // With a dash
+        //$string = preg_replace('/[^\p{L}\p{N}-]+/u', '-', $string);
+        $string = preg_replace('/[^\p{L}\p{N}\/-]+/u', '-', $string);
+
         //Make alphanumeric (removes all other characters)
         //$string = preg_replace("/[^a-z0-9,&_\s-\/]/", "", $string);
         //covert / to -
@@ -1534,8 +1585,9 @@ class CommonHelper extends FatUtility
         //Convert whitespaces and underscore to dash
         $string = preg_replace("/[\s_]/", "-", $string);
         $string = str_replace('"', "", $string);
-        $keyword = strtolower($string);
-        $keyword = ucfirst(FatUtility::dashed2Camel($keyword));
+        // Remove multiple dashes
+        $string = preg_replace('/-+/', '-', $string);
+        $keyword = ucfirst(FatUtility::dashed2Camel($string));
 
         if (file_exists(CONF_INSTALLATION_PATH . 'application/controllers/' . $keyword . 'Controller' . '.php')) {
             return $string . '-' . rand(1, 100);
@@ -1952,6 +2004,14 @@ class CommonHelper extends FatUtility
         return (strpos($_SERVER['SERVER_NAME'], 'demo.yo-kart.com') !== false);
     }
 
+
+    public static function isTestUrl()
+    {
+        return (strpos($_SERVER['SERVER_NAME'], '4livedemo.com') !== false);
+    }
+
+
+
     public static function jsonEncodeUnicode($data, $convertToType = false)
     {
         if (true === $convertToType) {
@@ -2210,9 +2270,9 @@ class CommonHelper extends FatUtility
         if (empty(array_filter($userEmail))) {
             return;
         }
-        $emailFirstPart = substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1);
-        $emailSecondPart = str_repeat('*', strlen($userEmail[1]));
-        $emailThirdPart = $userEmail[2];
+        $emailFirstPart = isset($userEmail[0]) ? substr($userEmail[0], 0, 1) . str_repeat('*', strlen($userEmail[0]) - 1) : '';
+        $emailSecondPart = isset($userEmail[1]) ? str_repeat('*', strlen($userEmail[1])) : '';
+        $emailThirdPart = $userEmail[2] ?? '';
         return $emailFirstPart . '@' . $emailSecondPart . '.' . $emailThirdPart;
     }
 
@@ -2298,5 +2358,405 @@ class CommonHelper extends FatUtility
             return $a[$key] <=> $b[$key];
         });
         return $data;
+    }
+
+    public static function hoursRange($lower = 0, $upper = 86400, $step = 3600, $format = 'H:i')
+    {
+        $times = array();
+        if (empty($format)) {
+            $format = 'H:i';
+        }
+
+        foreach (range($lower, $upper, $step) as $increment) {
+            $increment = gmdate('H:i', $increment);
+            $times[] = $increment;
+        }
+
+        return $times;
+    }
+
+    public static function validateDob($dob, $minAgeRestriction = 0, &$errorMessageKey = '')
+    {
+        if (!FatDate::validateDateString($dob)) {
+            $errorMessageKey = 'LBL_INVALID_DATE';
+            return false;
+        }
+
+        if (0 < $minAgeRestriction) {
+            $curDateObj = new DateTime(date('Y-m-d'));
+            $dobObj = new DateTime($dob);
+            $interval = $curDateObj->diff($dobObj);
+
+            if ($minAgeRestriction > $interval->y) {
+                $errorMessageKey = 'MSG_AGE_SHOULD_BE_MORE_THAN_' . $minAgeRestriction . '_YEARS';
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * getDeliveryRadius
+     *
+     * @param  int $term //Default in KMS
+     * @return float
+     */
+    public static function getDeliveryRadius(int $term = self::IN_KILOMETERS, bool $parentRadiusOnly = false): float
+    {
+        $deliveryRadius = 0;
+        if (UserAuthentication::isUserLogged()) {
+            if ($parentRadiusOnly) {
+                $parentId = User::getAttributesById(UserAuthentication::getLoggedUserId(), 'user_parent');
+                if (0 < $parentId) {
+                    $deliveryRadius = Shop::getAttributesByUserId($parentId, 'shop_delivery_radius');
+                }
+            } else {
+                $shippingUserConf = User::getShippingConf(UserAuthentication::getLoggedUserId());
+                $deliveryRadius = $shippingUserConf['suc_delivery_radius'] ?? 0;
+            }
+        }
+
+        if (0 == $deliveryRadius) {
+            $deliveryRadius = FatApp::getConfig('CONF_DELIVERY_RADIUS', FatUtility::VAR_FLOAT, 0);
+        }
+
+        switch ($term) {
+            case self::IN_METERS:
+                $deliveryRadius *= 1000;
+                break;
+            case self::IN_MILES:
+                $deliveryRadius *= 0.621371;
+                break;
+        }
+        return $deliveryRadius;
+    }
+
+
+    public static function verifyZipcode(string $countryCode, string $zipcode): bool
+    {
+        $zipcodes = [
+            'AF' => "/[0-9]{4}/",
+            'AL' => "/(120|122)[0-9]{2}/",
+            'DZ' => '/[0-9]{5}/',
+            'AS' => '/[0-9]{5}/',
+            'AD' => '/[0-9]{5}/',
+            'AO' => '/^\d{5}$/',
+            'AI' => '/AI-2640/',
+            'AG' => '/\d{5}(?:[-\s]\d{4})?/',
+            'AR' => '/[A-Z]{1}[0-9]{4}[A-Z]{3}/',
+            'AM' => '/[0-9]{4}/',
+            'AW' => '/^\d{5}$/',
+            'AU' => '/[0-9]{4}/',
+            'AT' => '/[0-9]{4}/',
+            'AZ' => '/[0-9]{4}/',
+            'BS' => '/^\d{5}$/',
+            'BH' => '/^\d{5}$/',
+            'BD' => '/[0-9]{4}/',
+            'BB' => '/BB[0-9]{5}/',
+            'BY' => '/[0-9]{6}/',
+            'BE' => '/[0-9]{4}/',
+            'BZ' => '/^\d{5}$/',
+            'BJ' => '/^\d{5}$/',
+            'BM' => '/[A-Z]{2}[0-9]{2}/',
+            'BT' => '/[0-9]{5}/',
+            'BO' => '/^\d{5}$/',
+            'BQ' => '/^\d{5}$/',
+            'BA' => '/[0-9]{5}/',
+            'BW' => '/^\d{5}$/',
+            'BR' => '/[0-9]{5}-[0-9]{3}/',
+            'BN' => '/[A-Z]{2}[0-9]{4}/',
+            'BG' => '/[0-9]{4}/',
+            'BF' => '/^\d{5}$/',
+            'BI' => '/^\d{5}$/',
+            'KH' => '/[0-9]{5}/',
+            'CM' => '/^\d{5}$/',
+            'CA' => '/[A-Z][0-9][A-Z] ?[0-9][A-Z][0-9]/',
+            'CI' => '/^\d{5}$/',
+            'CV' => '/[0-9]{4}/',
+            'KY' => '/[A-Z]{2}[0-9]-[0-9]{4}/',
+            'CF' => '/^\d{5}$/',
+            'TD' => '/^\d{5}$/',
+            'CL' => '/[0-9]{7}/',
+            'CN' => '/[0-9]{6}/',
+            'CO' => '/[0-9]{6}/',
+            'KM' => '/^\d{5}$/',
+            'CG' => '/^\d{5}$/',
+            'CD' => '/^\d{5}$/',
+            'CK' => '/^\d{5}$/',
+            'CR' => '/[0-9]{5}/',
+            'HR' => '/[0-9]{5}/',
+            'CU' => '/[0-9]{5}/',
+            'CW' => '/^\d{5}$/',
+            'CY' => '/[0-9]{4}/',
+            'CZ' => '/[0-9]{3} [0-9]{2}/',
+            'DK' => '/[0-9]{5}/',
+            'DJ' => '/^\d{5}$/',
+            'DM' => '/^\d{5}$/',
+            'DO' => '/[0-9]{5}/',
+            'TL' => '/^\d{5}$/',
+            'EC' => '/[0-9]{6}/',
+            'EG' => '/[0-9]{5}/',
+            'SV' => '/[0-9]{4}/',
+            'ER' => '/^\d{5}$/',
+            'EE' => '/[0-9]{5}/',
+            'ET' => '/[0-9]{4}/',
+            'FK' => '/FIQQ 1ZZ/',
+            'FO' => '/[0-9]{3}/',
+            'FJ' => '/^\d{5}$/',
+            'FI' => '/[0-9]{5}/',
+            'FR' => '/[0-9]{5}/',
+            'PF' => '/[0-9]{5}/',
+            'GA' => '/^\d{5}$/',
+            'GM' => '/^\d{5}$/',
+            'GE' => '/^\d{5}$/',
+            'DE' => '/[0-9]{5}/',
+            'GH' => '/^\d{5}$/',
+            'GI' => '/GX11 1AA/',
+            'GR' => '/[0-9]{3} [0-9]{2}/',
+            'GL' => '/[0-9]{4}/',
+            'GD' => '/^\d{5}$/',
+            'GP' => '/971[0-9]{2}/',
+            'GU' => '/\d{5}(?:[-\s]\d{4})?/',
+            'GT' => '/[0-9]{5}/',
+            'GG' => '/([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2})/',
+            'GW' => '/[0-9]{4}/',
+            'GQ' => '/^\d{5}$/',
+            'GN' => '/[0-9]{3}/',
+            'GY' => '/^\d{5}$/',
+            'GF' => '/973[0-9]{2}/',
+            'HT' => '/[0-9]{4}/',
+            'HN' => '/[0-9]{5}/',
+            'HK' => '/^\d{5}$/',
+            'HU' => '/[0-9]{4}/',
+            'IS' => '/[0-9]{3}/',
+            'IN' => '/[1-9][0-9]{5}/',
+            'ID' => '/[0-9]{5}/',
+            'IR' => '/[0-9]{5}/',
+            'IQ' => '/[0-9]{5}/',
+            'IE' => '/(?:^[AC-FHKNPRTV-Y][0-9]{2}|D6W)[ -]?[0-9AC-FHKNPRTV-Y]{4}$/',
+            'IL' => '/[0-9]{5}|[0-9]{7}/',
+            'IT' => '/[0-9]{5}/',
+            'JM' => '/^\d{5}$/',
+            'JP' => '/[0-9]{3}-[0-9]{4}/',
+            'JE' => '/([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2})/',
+            'JO' => '/[0-9]{5}/',
+            'KZ' => '/[0-9]{6}/',
+            'KE' => '/[0-9]{5}/',
+            'KI' => '/^\d{5}$/',
+            'KR' => '/[0-9]{5}/',
+            'KP' => '/^\d{5}$/',
+            'XK' => '/[0-9]{5}/',
+            'KW' => '/[0-9]{5}/',
+            'KG' => '/[0-9]{6}/',
+            'LA' => '/[0-9]{5}/',
+            'LV' => '/LV-[0-9]{4}/',
+            'LB' => '/[0-9]{4} [0-9]{4}/',
+            'LS' => '/[0-9]{3}/',
+            'LR' => '/[0-9]{4}/',
+            'LY' => '/^\d{5}$/',
+            'LI' => '/[0-9]{4}/',
+            'LT' => '/LT-[0-9]{5}/',
+            'LU' => '/[0-9]{4}/',
+            'MO' => '/^\d{5}$/',
+            'MK' => '/[0-9]{4}/',
+            'MG' => '/[0-9]{3}/',
+            'MW' => '/^\d{5}$/',
+            'MY' => '/[0-9]{5}/',
+            'MV' => '/[0-9]{5}/',
+            'ML' => '/^\d{5}$/',
+            'MT' => '/[A-Z]{3} [0-9]{4}/',
+            'MH' => '/\d{5}(?:[-\s]\d{4})?/',
+            'MQ' => '/972[0-9]{2}/',
+            'MR' => '/^\d{5}$/',
+            'MU' => '/[0-9]{5}/',
+            'YT' => '/976[0-9]{2}/',
+            'MX' => '/[0-9]{5}/',
+            'MD' => '/MD-?[0-9]{4}/',
+            'MC' => '/980[0-9]{2}/',
+            'MN' => '/[0-9]{5}/',
+            'ME' => '/[0-9]{5}/',
+            'MS' => '/MSR [0-9]{4}/',
+            'MA' => '/[0-9]{5}/',
+            'MZ' => '/[0-9]{4}/',
+            'MM' => '/[0-9]{5}/',
+            'NA' => '/^\d{5}$/',
+            'NR' => '/^\d{5}$/',
+            'NP' => '/[0-9]{5}/',
+            'NL' => '/(?:NL-)?(\d{4})\s*([A-Z]{2})/',
+            'NC' => '/988[0-9]{2}/',
+            'NZ' => '/[0-9]{4}/',
+            'NI' => '/^\d{5}$/',
+            'NE' => '/[0-9]{4}/',
+            'NG' => '/[0-9]{6}/',
+            'NU' => '/^\d{5}$/',
+            'MP' => '/96950/',
+            'NO' => '/[0-9]{4}/',
+            'OM' => '/[0-9]{3}/',
+            'PK' => '/[0-9]{5}/',
+            'PW' => '/\d{5}(?:[-\s]\d{4})?/',
+            'PA' => '/[0-9]{4}/',
+            'PG' => '/[0-9]{3}/',
+            'PY' => '/[0-9]{4}/',
+            'PE' => '/[0-9]{5}/',
+            'PH' => '/[0-9]{4}/',
+            'PL' => '/[0-9]{2}-[0-9]{3}/',
+            'PT' => '/[0-9]{4}-[0-9]{3}/',
+            'PR' => '/\d{5}(?:[-\s]\d{4})?/',
+            'QA' => '/^\d{5}$/',
+            'RE' => '/974[0-9]{2}/',
+            'RO' => '/[0-9]{6}/',
+            'RU' => '/[0-9]{6}/',
+            'RW' => '/^\d{5}$/',
+            'WS' => '/WS[0-9]{4}/',
+            'ST' => '/^\d{5}$/',
+            'SA' => '/[0-9]{5}(-[0-9]{4})?/',
+            'SN' => '/[0-9]{5}/',
+            'RS' => '/[0-9]{5}/',
+            'SC' => '/^\d{5}$/',
+            'SL' => '/^\d{5}$/',
+            'SG' => '/[0-9]{6}/',
+            'SK' => '/[0-9]{3} [0-9]{2}/',
+            'SI' => '/[0-9]{4}/',
+            'SB' => '/^\d{5}$/',
+            'SO' => '/[A-Z]{2} [0-9]{5}/',
+            'ZA' => '/[0-9]{4}/',
+            'SS' => '/^\d{5}$/',
+            'ES' => '/[0-9]{5}/',
+            'LK' => '/[0-9]{4}/',
+            'BL' => '/[0-9]{5}/',
+            'VI' => '/\d{5}(?:[-\s]\d{4})?/',
+            'SE' => '/[0-9]{3} [0-9]{2}/',
+            'SH' => '/STHL 1ZZ/',
+            'KN' => '/[A-Z]{2}[0-9]{4}/',
+            'LC' => '/[A-Z]{2}[0-9]{2} [0-9]{3}/',
+            'SX' => '/^\d{5}$/',
+            'VC' => '/VC[0-9]{4}/',
+            'SD' => '/[0-9]{5}/',
+            'SR' => '/^\d{5}$/',
+            'SZ' => '/[A-Z]{1}[0-9]{3}/',
+            'CH' => '/[0-9]{4}/',
+            'SY' => '/^\d{5}$/',
+            'TW' => '/[0-9]{3}(-[0-9]{2})?/',
+            'TZ' => '/[0-9]{5}/',
+            'TH' => '/[0-9]{5}/',
+            'TG' => '/^\d{5}$/',
+            'TO' => '/^\d{5}$/',
+            'VG' => '/VG[0-9]{4}/',
+            'TT' => '/[0-9]{6}/',
+            'TN' => '/[0-9]{4}/',
+            'TR' => '/[0-9]{5}/',
+            'TM' => '/[0-9]{6}/',
+            'TC' => '/TKCA 1ZZ/',
+            'TV' => '/^\d{5}$/',
+            'UG' => '/^\d{5}$/',
+            'UA' => '/[0-9]{5}/',
+            'AE' => '/^\d{5}$/',
+            'GB' => '/([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2})/',
+            'US' => '/\d{5}(?:[-\s]\d{4})?/',
+            'UY' => '/[0-9]{5}/',
+            'UZ' => '/[0-9]{6}/',
+            'VU' => '/^\d{5}$/',
+            'VE' => '/[0-9]{4}(-[A-Z]{1})?/',
+            'VN' => '/[0-9]{6}/',
+            'YE' => '/^\d{5}$/',
+            'ZM' => '/[0-9]{5}/',
+            'ZW' => '/^\d{5}$/',
+        ];
+
+        if (!isset($zipcodes[$countryCode])) {
+            return false;
+        }
+
+        return preg_match($zipcodes[$countryCode], $zipcode) === 1;
+    }
+
+    /**
+     * setSlotsForMobile
+     *
+     * @param  mixed $slots
+     * @param  mixed $isOrder
+     * @return array
+     */
+    public static function setSlotsForMobile($slots, $isOrder = false): array
+    {
+        if ($isOrder) {
+            $data = json_decode($slots, true);
+            if (!isset($data['booked_slots']) || !is_array($data['booked_slots'])) {
+                return [];
+            }
+            $slots = $data['booked_slots'];
+        }
+
+        $transformed = array_values(array_reduce($slots, function ($carry, $slot) use ($isOrder) {
+            $date = $isOrder ? $slot['opbs_date'] : $slot['date'];
+            if (!isset($carry[$date])) {
+                $carry[$date] = ['key' => $date, 'value' => []];
+            }
+
+            $carry[$date]['value'][] = $slot;
+            return $carry;
+        }, []));
+
+        return $transformed;
+    }
+
+    public static function getSlotData(array $slots, string $searchKey)
+    {
+        // 1. Direct match
+        if (isset($slots[$searchKey])) {
+            return $slots[$searchKey];
+        }
+
+        // Precompute exploded slot keys once
+        $slotPartsMap = [];
+        foreach ($slots as $key => $value) {
+            $slotPartsMap[$key] = explode('_', $key);
+        }
+
+        // 2. Check if search key exists inside any slot key
+        foreach ($slotPartsMap as $key => $parts) {
+            if (in_array($searchKey, $parts)) {
+                return $slots[$key]; // return first match
+            }
+        }
+
+        // 3. Explode search key and check against slot keys
+        $searchParts = explode('_', $searchKey);
+        foreach ($slotPartsMap as $key => $parts) {
+            if (array_intersect($searchParts, $parts)) {
+                return $slots[$key]; // return first match
+            }
+        }
+
+        // 3. Not found
+        return [];
+    }
+
+    public static function getFullfilmentIcon(int $fullfilment,int $langid): string
+    {
+        $fullfilemtarray = Shipping::getOrderFulFillmentArr($langid);
+        switch ($fullfilment) {
+            case Shipping::FULFILMENT_PICKUP:
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                                    <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#pickup">
+                                    </use>
+                                </svg></span>';
+                break;
+            case Shipping::FULFILMENT_SHIP:
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                                    <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#ship">
+                                    </use>
+                                </svg></span>';
+                break;
+            case Shipping::FULFILMENT_INSTANT_DELIVERY:
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                                    <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#instant">
+                                    </use>
+                                </svg></span>';
+                break;
+            default:
+                return '';
+                break;
+        }
     }
 }

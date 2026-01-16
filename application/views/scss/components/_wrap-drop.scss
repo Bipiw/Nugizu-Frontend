@@ -12,7 +12,8 @@
     cursor: pointer;
     padding-#{$start-direction}: 10px;
     padding-#{$end-direction}: 35px;
-    background-color: #fff;
+
+    @include bg-white;
 
     span {
         white-space: nowrap;
@@ -34,13 +35,13 @@
     }
 
     &:after {
-        right: 10px;
+        #{$end-direction}: 10px;
 
         transform: rotate(-45deg);
     }
 
     &:before {
-        right: 16px;
+        #{$end-direction}: 16px;
 
         transform: rotate(45deg);
     }
@@ -56,13 +57,14 @@
     }
 
     .drop {
-        background-color: #fff;
+
+        @include bg-white;
         border: $border;
         position: absolute;
 
         transition: all 300ms;
-        left: 0;
-        right: 0;
+        #{$start-direction}: 0;
+        #{$end-direction}: 0;
         pointer-events: none;
         position: absolute;
         opacity: 0;

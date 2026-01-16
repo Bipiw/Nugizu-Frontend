@@ -3,7 +3,7 @@ if (!array_key_exists('screenWidth', $_COOKIE)) {
     setcookie('screenWidth', 769, 0, CONF_WEBROOT_URL);
 }
 
-if (isset($_SERVER['HTTP_ACCEPT_ENCODING']) && substr_count($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip')) {
+if (isset($_SERVER['HTTP_ACCEPT_ENCODING']) && substr_count($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') && !ob_get_level()) {
     ob_start("ob_gzhandler");
 } else {
     ob_start();
@@ -65,4 +65,4 @@ if (strpos(CONF_UPLOADS_PATH, 's3://') !== false) {
 define('SYSTEM_INIT', true);
 define('WHITE_LABELED', false);
 define('CONF_WEB_APP_VERSION', 'TV-10.2.0-20250116');
-define('RELEASE_DATE', '2025-01-16');
+define('RELEASE_DATE', '2025-01-17');

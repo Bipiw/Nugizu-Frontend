@@ -66,7 +66,8 @@
 
 /* Shortened version style */
 .ui-timepicker-div.ui-timepicker-oneLine {
-	padding-right: 2px;
+	padding-#{$end-direction}: 2px;
+
 }
 
 .ui-timepicker-div.ui-timepicker-oneLine .ui_tpicker_time,
@@ -84,7 +85,7 @@
 }
 
 .ui-timepicker-div.ui-timepicker-oneLine dl dd,
-.ui-timepicker-div.ui-timepicker-oneLine dl dd > div {
+.ui-timepicker-div.ui-timepicker-oneLine dl dd>div {
 	display: inline-block;
 	margin: 0;
 }
