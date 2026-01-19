@@ -541,6 +541,9 @@ class HtmlHelper
             return false;
         }
         $decoded = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (preg_match('/<(img|video|iframe)\b[^>]*>/i', $decoded)) {
+            return true;
+        }
         $noBr = preg_replace('/<br\s*\/?>/i', '', $decoded);
 
         $noBr = preg_replace('/&lt;\s*br\b[^&]*&gt;/i', '', $noBr);
