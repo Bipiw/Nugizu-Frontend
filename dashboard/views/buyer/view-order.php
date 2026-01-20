@@ -112,13 +112,13 @@ if (!$print) {
 </div>
 
 <script>
-    $(document).ready(function () {
-        setTimeout(function () {
+    $(document).ready(function() {
+        setTimeout(function() {
             $('.printBtn-js').fadeIn();
         }, 500);
-        $(document).on('click', '.printBtn-js', function () {
+        $(document).on('click', '.printBtn-js', function() {
             $('.printFrame-js').show();
-            setTimeout(function () {
+            setTimeout(function() {
                 frames['frame'].print();
                 $('.printFrame-js').hide();
             }, 500);
@@ -126,7 +126,7 @@ if (!$print) {
     });
 
     function increaseDownloadedCount(linkId, opId) {
-        fcom.ajax(fcom.makeUrl('buyer', 'downloadDigitalProductFromLink', [linkId, opId]), '', function (t) {
+        fcom.ajax(fcom.makeUrl('buyer', 'downloadDigitalProductFromLink', [linkId, opId]), '', function(t) {
             var ans = $.parseJSON(t);
             if (ans.status == 0) {
                 fcom.displayErrorMessage(ans.msg);
@@ -137,9 +137,9 @@ if (!$print) {
         });
     }
 
-    trackOrder = function (trackingNumber, courier, orderNumber) {
+    trackOrder = function(trackingNumber, courier, orderNumber) {
         fcom.displayProcessing();
-        fcom.ajax(fcom.makeUrl('Buyer', 'orderTrackingInfo', [trackingNumber, courier, orderNumber]), '', function (res) {
+        fcom.ajax(fcom.makeUrl('Buyer', 'orderTrackingInfo', [trackingNumber, courier, orderNumber]), '', function(res) {
             $.ykmsg.close();
             $.ykmodal(res);
         });
