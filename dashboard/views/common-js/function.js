@@ -598,6 +598,9 @@ function loadGeoLocationDelivery() {
             var lng = position.coords.longitude;
             codeLatLng(lat, lng, getGeoAddressDelivery);
             initMap(lat, lng);
+            console.log('here');
+            document.getElementById("lat").value = lat;
+            document.getElementById("lng").value = lng;
         },
         function (error) {
             if (1 == error.code) {

@@ -489,17 +489,17 @@ $(document).ready(function () {
     deleteProdSpec = function (el) {
         let prodSpecId = $(el).closest('tr').data('id');
         let prodSpecLangId = $(el).data('langId');
+        $(el).closest('tr').remove();
+        if ($('#specificationsListJs').find('table tbody tr').length == 0) {
+            $('#specificationsListJs').find('table').addClass('hide');
+            $('#specificationsListSeprJs').addClass('hide');
+        }
         if (1 > prodSpecId) {
-            $(el).closest('tr').remove();
-            if ($('#specificationsListJs').find('table tbody tr').length == 0) {
-                $('#specificationsListJs').find('table').addClass('hide');
-                $('#specificationsListSeprJs').addClass('hide');
-            }
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Products', 'deleteProdSpec'), { prodSpecId, prodSpecLangId }, function (t) {
             fcom.displaySuccessMessage(t.msg);
-            prodSpecifications();
+            // prodSpecifications();
         });
     };
 
