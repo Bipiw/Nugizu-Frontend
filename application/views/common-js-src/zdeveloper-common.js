@@ -515,6 +515,7 @@ removeFromCart = function (key) {
 
 function submitSiteSearch(frm, page) {
     ykevents.search();
+    console.log($(frm).find('input[name="keyword"]').val());
     var keyword = $.trim($(frm).find('input[name="keyword"]').val());
     var product_type = $("#selectedProductType").val();
     keyword = keyword.replace("&", "++");
@@ -1065,9 +1066,12 @@ $(function () {
         searchSuggestionsJs.html("");
     };
     searchTags = function (obj) {
-        var frmSiteSearch = document.frmSiteSearch;
-        $(frmSiteSearch.keyword).val($(obj).data("txt"));
-        $(frmSiteSearch).trigger("submit");
+        const frmSiteSearch = document.frmSiteSearch;
+        const $frmSiteSearch = $(frmSiteSearch);
+        $frmSiteSearch
+            .find('input[name="keyword"]')
+            .val($(obj).data('txt'));
+        $frmSiteSearch.trigger('submit');
     };
     searchProductTagsAuto = function (keyword, productType = 0) {
         if (parseInt($(window).width()) < 768 || keyword.length < 3) {
@@ -1608,7 +1612,7 @@ $(function () {
     $(document).on("blur", ".productQty-js", function () {
         var key = $(this).attr("data-key");
         var page = $(this).attr("data-page");
-        
+
         if ($(this).attr("data-value") == $(this).val()) {
             return;
         }

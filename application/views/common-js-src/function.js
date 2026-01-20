@@ -680,12 +680,6 @@ function setDefaultGeoAddress(data) {
     setCookie("_ykGeoLng", data.lng);
     setCookie("_ykdGeoLng", data.lng);
 
-    if ("undefined" != typeof data.postal_code) {
-        setCookie("_ykGeoZip", data.postal_code);
-        setCookie("_ykdGeoZip", data.postal_code);
-        address += data.postal_code + ", ";
-    }
-
     if ("undefined" != typeof data.city) {
         address += data.city + ", ";
     }
@@ -701,13 +695,19 @@ function setDefaultGeoAddress(data) {
         setCookie("_ykdGeoCountryCode", data.country_code);
         address += data.country + ", ";
     }
+    
+    if ("undefined" != typeof data.postal_code) {
+        setCookie("_ykGeoZip", data.postal_code);
+        setCookie("_ykdGeoZip", data.postal_code);
+        address += data.postal_code + ", ";
+    }
     address = address.replace(/,\s*$/, "");
 
     var formatedAddr =
         "undefined" == typeof data.formatted_address
             ? ""
             : data.formatted_address;
-    address = "" == address ? formatedAddr : address;
+    address = "" != formatedAddr ? formatedAddr : address;
 
     setCookie("_ykGeoAddress", address);
     setCookie("_ykdGeoAddress", address);
@@ -838,6 +838,8 @@ function googleAddressAutocomplete(
                     data["city"] = value;
                 }
             }
+            data["formatted_address"] = place["name"] +' '+ data["formatted_address"];
+
             address = setDefaultGeoAddress(data);
             if ("" == address) {
                 var msg = langLbl.fieldNotFound.replace("{field}", field);
@@ -1950,5 +1952,5 @@ $(function () {
     $(document).on("click", ".resetAttachmentJs", function () {
         $(".rfqDocumentJs").val("");
         $(".rfqFileNameJs").html("");
-    });    
+    });
 });

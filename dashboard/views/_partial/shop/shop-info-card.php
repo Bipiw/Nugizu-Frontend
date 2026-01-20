@@ -25,11 +25,11 @@ $showAdminImage = $showAdminImage ?? false;
                 $siteLogo = UrlHelper::getCachedUrl(UrlHelper::generateUrl('image', 'favicon', array($siteLangId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
             ?>
         <img src="<?php echo $siteLogo; ?>" alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId); ?>"
-            title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>" width="60" height="60">
+            title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId) ?>" >
         <?php } else { ?>
         <a href="<?php echo $imgOrgUrl; ?>" <?php echo $onclick; ?>>
             <img data-aspect-ratio="<?php echo $getShopAspectRatio[ImageDimension::VIEW_THUMB]['aspectRatio']; ?>"
-                src="<?php echo $imgSrc; ?>" width="60" height="60">
+                src="<?php echo $imgSrc; ?>" >
         </a>
         <?php } ?>
     </div>

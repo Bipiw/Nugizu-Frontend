@@ -36,6 +36,8 @@ class HomeController extends MyAppController
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                         $product['ribbons'] = $selProdRibbons;
+                        $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                        $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                     }
                 }
 
@@ -1004,6 +1006,8 @@ class HomeController extends MyAppController
                             $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                             $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                             $product['ribbons'] = $selProdRibbons;
+                            $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                            $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                         }
                     }
 
@@ -1171,6 +1175,8 @@ class HomeController extends MyAppController
                                     $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                                     $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                                     $product['ribbons'] = $selProdRibbons;
+                                    $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                                    $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                                 }
                             } else {
                                 $collections[$ind]['categories'][$counterInd]['catData'] = $catData;
@@ -1228,6 +1234,8 @@ class HomeController extends MyAppController
                                     $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                                     $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
                                     $product['ribbons'] = $selProdRibbons;
+                                    $currentStock = $product['selprod_stock'] - Product::tempHoldStockCount($product['selprod_id']);
+                                    $product['isOutOfMinOrderQty'] = ((int)($product['selprod_min_order_qty'] > $currentStock));
                                 }
                             } else {
                                 $collections[$ind]['categories'][$counterInd]['catData'] = $catData;

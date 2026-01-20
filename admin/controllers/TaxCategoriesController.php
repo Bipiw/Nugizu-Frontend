@@ -91,6 +91,7 @@ class TaxCategoriesController extends ListingBaseController
 
         $srch = Tax::getSearchObject($this->siteLangId, false);
         $srch->addCondition('taxcat_deleted', '=', 0);
+        $srch->addCondition('taxcat_id', '!=',-1);
         $srch->addCondition('taxcat_plugin_id', '=', Tax::getActivatedServiceId());
         if (isset($post['keyword']) && '' != $post['keyword']) {
             $cnd = $srch->addCondition('t.taxcat_identifier', 'like', '%' . $post['keyword'] . '%');
@@ -205,6 +206,7 @@ class TaxCategoriesController extends ListingBaseController
         $keyword = FatApp::getPostedData('keyword');
         $srch = Tax::getSearchObject($langId, true);
         $srch->addCondition('taxcat_deleted', '=', 0);
+        $srch->addCondition('taxcat_id', '!=', -1);
         $activatedTaxServiceId = Tax::getActivatedServiceId();
 
         $srch->addFld('taxcat_id');

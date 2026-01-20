@@ -25,8 +25,7 @@ foreach ($arrListing as $sn => $row) {
                     'user' => $row,
                     'siteLangId' => $siteLangId,
                     'href' => $href,
-                    'onclick' => $onclick,
-                    'extraClass' => 'user-profile-sm'
+                    'onclick' => $onclick
                 ], false, true);
                 $td->appendElement('plaintext', $tdAttr, '<div class="user-profile">' . $str . '</div>', true);
                 break;

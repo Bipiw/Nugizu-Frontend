@@ -66,11 +66,13 @@
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-gap: 5rem;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: auto;
+  grid-gap: 1rem;
 
-  @include media-breakpoint-down(lg) {
-    display: block;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 2fr 1fr;
+    grid-gap: 5rem;
+
   }
 
   &-single {
@@ -79,17 +81,21 @@
     margin: auto;
   }
 
-  &_main {
+  &-main {
     position: relative;
     padding: 0;
-    margin-bottom: 2rem;
+
   }
 
-  &_aside {
+  &-aside {
     flex: 1;
 
     @include media-breakpoint-down(lg) {
       //display: none;
+    }
+
+    .sticky-summary {
+      top: 80px;
     }
   }
 }

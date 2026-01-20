@@ -51,9 +51,13 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         $product['discount'] = ($product['selprod_price'] > $product['theprice']) ? CommonHelper::showProductDiscountedText($product, $siteLangId) : '';
                         $product['selprod_price'] = CommonHelper::displayMoneyFormat($product['selprod_price']);
                         $product['theprice'] = CommonHelper::displayMoneyFormat($product['theprice']);
+
                         if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
                             $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                            if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+                                $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
+                            }
                         }
                         if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                             $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
@@ -138,6 +142,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                             if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
                                 $product['service_slots_count'] = count($product['service_slots']);
                                 $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                                if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+                                    $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
+                                }
                             }
                             if (Product::PRODUCT_TYPE_PHYSICAL == $product['product_type'] && $fulfillmentType == Shipping::FULFILMENT_INSTANT_DELIVERY) {
                                 $preferredSlots[] = CommonHelper::getSlotData($preferredDeliverySlots, $product['selprod_id']);
@@ -247,6 +254,9 @@ foreach ($shippingRates as $shippedBy => $shippedByItemArr) {
                         if (Product::PRODUCT_TYPE_SERVICE == $product['product_type']) {
                             $product['service_slots_count'] = count($product['service_slots']);
                             $product['service_slots'] = CommonHelper::setSlotsForMobile($product['service_slots']);
+                            if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) {
+                                $product['shop_ship_by_me'] = Product::getShopIdForSlots($product['shop_id'], $product['shop_ship_by_me']) != 0 ? 1 : 0;
+                            }
                         }
                         $data['products'] = [$product];
                         $data['shipLevel'] = $shipLevel;

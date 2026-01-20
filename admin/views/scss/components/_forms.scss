@@ -1,5 +1,5 @@
 $input-height: 2.625rem;
-$input-padding: 0.6rem 1rem;
+$input-padding: 0 1rem;
 $input-line-height: 1.5;
 $input-font-size: 0.85rem;
 $input-border-style: solid;
@@ -61,6 +61,11 @@ $bg-form-inverse: #fff;
         border: 1px solid $danger-color;
         // background-color: transparent;
     }
+}
+
+.error {
+    border: 1px solid $danger-color;
+    background-color: transparent;
 }
 
 @mixin select {

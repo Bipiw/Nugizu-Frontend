@@ -2502,6 +2502,7 @@ class ProductsController extends MyAppController
         $post = FatApp::getPostedData();
         $srch = Tax::getSearchObject($this->siteLangId, true);
         $srch->addCondition('taxcat_deleted', '=', 0);
+        $srch->addCondition('taxcat_id', '!=', -1);
         $activatedTaxServiceId = Tax::getActivatedServiceId();
 
         $srch->addFld('taxcat_id');

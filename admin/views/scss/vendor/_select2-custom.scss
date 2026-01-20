@@ -1,0 +1,242 @@
+.select2-container--default {
+    flex: 1 1 auto;
+    width: 1%;
+
+    .select2-dropdown {
+        @include bg-white;
+        //padding: 1rem;
+        border: $border !important;
+        border-radius: $common-radius !important;
+        box-shadow: 0px 0px 50px 0px $shadow-rgb;
+
+        .select2-results__option {
+            font-size: 0.875rem;
+        }
+    }
+
+    &:focus-visible,
+    & *:focus-visible {
+        outline: $focus-outline !important;
+    }
+
+    //single
+    .select2-selection--single {
+        border: none;
+        height: auto;
+
+        .select2-selection__placeholder {
+            color: $txt-gray;
+        }
+
+        .select2-selection__arrow {
+            display: none;
+        }
+
+        .select2-selection__rendered {
+            background-color: $input-bg;
+            color: $input-color;
+            border: $input-border-style $input-border-width $input-border-color;
+            border-radius: $input-border-radius;
+            height: $input-height !important;
+            width: 100%;
+            padding: $input-padding;
+            font-size: 0.85rem;
+            line-height: $input-height;
+            padding-#{$end-direction}: 35px;
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQoJPGc+DQoJCTxnIGlkPSJleHBhbmQtbW9yZSI+DQoJCQk8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KCQk8L2c+DQoJPC9nPg0KDQo8L3N2Zz4NCg==");
+            background-size: 10px;
+            background-repeat: no-repeat;
+            background-position: calc(100% - 12px) center;
+
+            &:hover {
+                cursor: pointer;
+            }
+
+            [data-theme="dark"] & {
+                background-image: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMzA2cHgiIGhlaWdodD0iMzA2cHgiIHZpZXdCb3g9IjAgMCAzMDYgMzA2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAzMDYgMzA2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQogICAgPGc+DQogICAgICAgIDxnIGZpbGw9IiNmZmYiIGlkPSJleHBhbmQtbW9yZSI+DQogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjI3MC4zLDU4LjY1IDE1MywxNzUuOTUgMzUuNyw1OC42NSAwLDk0LjM1IDE1MywyNDcuMzUgMzA2LDk0LjM1IiAvPg0KICAgICAgICA8L2c+DQogICAgPC9nPg0KPC9zdmc+);
+            }
+
+            .main[dir="rtl"] & {
+                padding-#{$start-direction}: 35px;
+                padding-#{$end-direction}: 0.75rem;
+                text-align: #{$end-direction};
+            }
+
+            .main[dir="ltr"] & {
+                padding-#{$start-direction}: 35px;
+                padding-#{$end-direction}: 0.75rem;
+                background-position: calc(100% - 12px) center;
+            }
+
+            [dir="rtl"] & {
+                background-position: calc(0% - -12px) center;
+            }
+        }
+
+        .select2-results__options {
+            .select2-results__option {
+                font-size: 0.85rem;
+
+                &:hover {
+                    cursor: pointer;
+                    @include bg-gray;
+                }
+            }
+        }
+    }
+
+    //multiple
+    .select2-selection--multiple {
+        @include bg-white;
+        padding-bottom: 17px;
+        border: $border !important;
+
+        &:focus {
+            outline: 0;
+        }
+
+        &.select2-selection--clearable {
+            padding-#{$end-direction}: 25px;
+        }
+
+        .select2-selection__choice {
+            @include bg-gray;
+            border: 0;
+            border-radius: $common-radius;
+            margin-#{$end-direction}: 5px;
+            padding: 5px;
+            font-size: 0.85rem;
+            padding-#{$start-direction}: 30px;
+
+            &__display {
+                font-size: 0.85rem;
+            }
+        }
+
+        .select2-selection__choice__remove {
+            background-color: $bg-gray-lightest;
+            color: $txt-gray;
+            border: none !important;
+            line-height: 1;
+            #{$start-direction}: 4px !important;
+            top: 4px;
+            aspect-ratio: 1 / 1;
+            border-radius: 30px !important;
+            font-size: 1rem;
+            width: 1rem;
+            height: 1rem;
+            display: inline-flex;
+
+            &:hover,
+            &:focus {
+                background-color: #f1f1f1;
+                color: $txt-body;
+                outline: none;
+            }
+        }
+
+        .select2-search {
+            display: block;
+            color: $input-color;
+            height: $input-height;
+            width: 100%;
+            padding: 0.25rem 0.35rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+
+    }
+}
+
+.select2-search--dropdown {
+    margin: 1rem;
+    padding: 0;
+}
+
+//custom select2
+.custom-select2 {
+
+    .select2-selection__clear {
+        display: none !important;
+        aspect-ratio: 1 / 1;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: $bg-gray-lightest;
+        border: none;
+        font-size: 1em;
+        margin-#{$end-direction}: 0;
+
+        .main[dir="rtl"] & {
+            float: #{$start-direction};
+        }
+    }
+
+    input.select2-search__field {
+        margin: 0;
+        padding: 0;
+        border: $input-border-style $input-border-width $input-border-color !important;
+        height: $input-height !important;
+        appearance: none;
+        padding-#{$start-direction}: 40px;
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM4ODgiIGQ9Ik0yMjUuNDc0LDBDMTAxLjE1MSwwLDAsMTAxLjE1MSwwLDIyNS40NzRjMCwxMjQuMzMsMTAxLjE1MSwyMjUuNDc0LDIyNS40NzQsMjI1LjQ3NA0KCQkJYzEyNC4zMywwLDIyNS40NzQtMTAxLjE0NCwyMjUuNDc0LTIyNS40NzRDNDUwLjk0OCwxMDEuMTUxLDM0OS44MDQsMCwyMjUuNDc0LDB6IE0yMjUuNDc0LDQwOS4zMjMNCgkJCWMtMTAxLjM3MywwLTE4My44NDgtODIuNDc1LTE4My44NDgtMTgzLjg0OFMxMjQuMTAxLDQxLjYyNiwyMjUuNDc0LDQxLjYyNnMxODMuODQ4LDgyLjQ3NSwxODMuODQ4LDE4My44NDgNCgkJCVMzMjYuODQ3LDQwOS4zMjMsMjI1LjQ3NCw0MDkuMzIzeiIvPg0KCTwvZz4NCjwvZz4gDQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iIzg4OCIgZD0iTTUwNS45MDIsNDc2LjQ3MkwzODYuNTc0LDM1Ny4xNDRjLTguMTMxLTguMTMxLTIxLjI5OS04LjEzMS0yOS40MywwYy04LjEzMSw4LjEyNC04LjEzMSwyMS4zMDYsMCwyOS40M2wxMTkuMzI4LDExOS4zMjgNCgkJCWM0LjA2NSw0LjA2NSw5LjM4Nyw2LjA5OCwxNC43MTUsNi4wOThjNS4zMjEsMCwxMC42NDktMi4wMzMsMTQuNzE1LTYuMDk4QzUxNC4wMzMsNDk3Ljc3OCw1MTQuMDMzLDQ4NC41OTYsNTA1LjkwMiw0NzYuNDcyeiIvPg0KCTwvZz4NCjwvZz4NCiANCjwvc3ZnPg0K");
+        background-size: 14px;
+        background-repeat: no-repeat;
+        background-position: calc(13px) center;
+        background-color: $input-bg !important;
+        color: currentColor;
+        margin: 0;
+        width: 100% !important;
+        font-size: 0.85rem;
+        font-family: inherit;
+
+        &:focus,
+        &:hover,
+        &:focus-visible {
+            outline: 0;
+            // outline: none !important;
+            //  border: none !important;
+        }
+
+        .main[dir="rtl"] & {
+            padding-#{$end-direction}: 40px;
+        }
+
+        [dir="rtl"] & {
+            background-position: calc(100% - 13px) center;
+        }
+    }
+
+    .select2-results__option--highlighted {
+        @include bg-form;
+        cursor: pointer !important;
+    }
+
+    .select2-dropdown {
+        @include bg-white;
+    }
+
+    .select2-selection--single {
+        @include bg-white;
+    }
+
+    &.custom-select2-multiple {
+        li {
+            &[aria-selected="true"] {
+                @include bg-form;
+
+            }
+        }
+    }
+
+    &.custom-select2-width {
+        width: 100% !important;
+    }
+}
+
+.error {
+    border: 1px solid $danger-color;
+    background-color: transparent;
+}

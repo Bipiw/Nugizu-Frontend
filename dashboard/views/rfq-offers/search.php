@@ -15,12 +15,7 @@ if (count($arrListing) == 0) {
         ?>
         <div class="offers-card">
             <div class="offers-card-body">
-                <div class="offers-card-head">
-                    <h6 class="h6">
-                        <?php echo Labels::getLabel('LBL_SELLER_LATEST_OFFER', $siteLangId); ?>
-                        <span>(<?php echo $offersCountArr[$row['offer_primary_offer_id']]['sellerOffersCount'] ?? 0; ?>
-                            <?php echo Labels::getLabel('LBL_OFFERS', $siteLangId); ?>)</span>
-                    </h6>
+                <div class="offer-block seller-block">
                     <?php
                     $basicConditions = ($expiredOn >= strtotime(date('Y-m-d')) &&
                         (RfqOffers::STATUS_OPEN == $row['offer_status'] ||
@@ -37,16 +32,22 @@ if (count($arrListing) == 0) {
                     $canReplyOffer = $basicConditions && $row['offer_negotiable'] == applicationConstants::YES;
 
                     if ($canReplyOffer) { ?>
-                        <div class="offers-card-head-action">
-                            <button class="link-brand link-underline"
-                                onClick="counter(<?php echo $row['offer_id']; ?>,<?php echo $rfqId; ?>)"
-                                data-bs-toggle="tooltip" title="<?php echo Labels::getLabel('LBL_COUNTER', $siteLangId); ?>">
-                                <?php echo Labels::getLabel('LBL_REPLY'); ?>
-                            </button>
+                        <div class="offer-block-head">
+                            <h6 class="h6">
+                                <?php echo Labels::getLabel('LBL_SELLER_LATEST_OFFER', $siteLangId); ?>
+                                <span>(<?php echo $offersCountArr[$row['offer_primary_offer_id']]['sellerOffersCount'] ?? 0; ?>
+                                    <?php echo Labels::getLabel('LBL_OFFERS', $siteLangId); ?>)</span>
+                            </h6>
+                            <div class="offer-block-head-action">
+                                <button class="btn btn-brand btn-sm"
+                                    onClick="counter(<?php echo $row['offer_id']; ?>,<?php echo $rfqId; ?>)"
+                                    data-bs-toggle="tooltip"
+                                    title="<?php echo Labels::getLabel('LBL_COUNTER', $siteLangId); ?>">
+                                    <?php echo Labels::getLabel('LBL_REPLY'); ?>
+                                </button>
+                            </div>
                         </div>
                     <?php } ?>
-                </div>
-                <div class="offer-block seller-block">
                     <div class="offer-block-head">
                         <?php
                         $row['shop_updated_on'] = $row['rfq_added_on'];
@@ -197,32 +198,32 @@ if (count($arrListing) == 0) {
                         </div>
                     <?php } ?>
                 </div>
-                <div class="offers-card-head">
-                    <h6 class="h6">
-                        <?php echo Labels::getLabel('LBL_BUYER_QUOTED_OFFER', $siteLangId); ?>
-                        <span>(<?php echo $offersCountArr[$row['offer_primary_offer_id']]['buyerOffersCount'] ?? 0; ?>
-                            <?php echo Labels::getLabel('LBL_OFFERS', $siteLangId); ?>)</span>
-                    </h6>
-                    <?php
-                    $canEditOffer = (0 < $row['counter_offer_id'] &&
-                        RequestForQuote::STATUS_CLOSED != $row['rfq_status'] &&
-                        FatUtility::int($row['rlo_buyer_offer_id']) > FatUtility::int($row['rlo_seller_offer_id']) &&
-                        !in_array(RfqOffers::STATUS_ACCEPTED, [$row['offer_status'], $row['counter_offer_status']]) &&
-                        RfqOffers::STATUS_REJECTED != $row['offer_status'] && /* If rejected by Buyer. Not allowed to edit counter offer. */
-                        1 > $row['rlo_buyer_acceptance']
-                    );
-
-                    if ($canEditOffer) { ?>
-                        <div class="offer-block-head-action">
-                            <button class="link-brand link-underline"
-                                onClick="editRecord(<?php echo $row['counter_offer_id']; ?>,<?php echo $row['counter_offer_rfq_id']; ?>)"
-                                data-bs-toggle="tooltip" title="<?php echo Labels::getLabel('LBL_EDIT', $siteLangId); ?>">
-                                <?php echo Labels::getLabel('LBL_EDIT'); ?>
-                            </button>
-                        </div>
-                    <?php } ?>
-                </div>
                 <div class="offer-block buyer-block">
+                    <div class="offer-block-head">
+                        <h6 class="h6">
+                            <?php echo Labels::getLabel('LBL_BUYER_QUOTED_OFFER', $siteLangId); ?>
+                            <span>(<?php echo $offersCountArr[$row['offer_primary_offer_id']]['buyerOffersCount'] ?? 0; ?>
+                                <?php echo Labels::getLabel('LBL_OFFERS', $siteLangId); ?>)</span>
+                        </h6>
+                        <?php
+                        $canEditOffer = (0 < $row['counter_offer_id'] &&
+                            RequestForQuote::STATUS_CLOSED != $row['rfq_status'] &&
+                            FatUtility::int($row['rlo_buyer_offer_id']) > FatUtility::int($row['rlo_seller_offer_id']) &&
+                            !in_array(RfqOffers::STATUS_ACCEPTED, [$row['offer_status'], $row['counter_offer_status']]) &&
+                            RfqOffers::STATUS_REJECTED != $row['offer_status'] && /* If rejected by Buyer. Not allowed to edit counter offer. */
+                            1 > $row['rlo_buyer_acceptance']
+                        );
+
+                        if ($canEditOffer) { ?>
+                            <div class="offer-block-head-action">
+                                <button class="link-brand link-underline"
+                                    onClick="editRecord(<?php echo $row['counter_offer_id']; ?>,<?php echo $row['counter_offer_rfq_id']; ?>)"
+                                    data-bs-toggle="tooltip" title="<?php echo Labels::getLabel('LBL_EDIT', $siteLangId); ?>">
+                                    <?php echo Labels::getLabel('LBL_EDIT'); ?>
+                                </button>
+                            </div>
+                        <?php } ?>
+                    </div>
                     <?php $uploadedTime = AttachedFile::setTimeParam($row['rfq_added_on']);
                     $userImageUrl = UrlHelper::getCachedUrl(UrlHelper::generateFileUrl('image', 'user', array($row['buyer_user_id'], ImageDimension::VIEW_MINI_THUMB, true), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg'); ?>
                     <div class="offer-block-head">
@@ -364,117 +365,117 @@ if (count($arrListing) == 0) {
                         </div>
                     <?php } ?>
                 </div>
-                <div class="offer-block actions-block">
-                    <div class="actions-block-body">
-                        <?php
-                        $offerStatusArr = [$row['offer_status'], $row['counter_offer_status']];
-                        if (in_array(RfqOffers::STATUS_ACCEPTED, $offerStatusArr) && false == RfqOffers::isBought($row['rlo_accepted_offer_id']) && 1 == $row['rlo_buyer_acceptance'] && 1 == $row['rlo_seller_acceptance']) {
-                            $offerId = RfqOffers::STATUS_ACCEPTED == $row['offer_status'] ? $row['offer_id'] : $row['counter_offer_id']; ?>
-                            <a class="btn btn-brand btn-icon"
-                                href="<?php echo UrlHelper::generateUrl('RfqOffers', 'checkout', [$row['rlo_selprod_id'], $row['rlo_accepted_offer_id']]); ?>"
-                                data-bs-toggle="tooltip" title="<?php echo Labels::getLabel('LBL_BUY_NOW', $siteLangId); ?>">
-                                <svg class="svg" width="16" height="16">
-                                    <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#cart">
-                                    </use>
-                                </svg>
-                                <?php echo Labels::getLabel('LBL_BUY_NOW'); ?>
-                            </a>
-                        <?php } else if (1 == $row['rlo_buyer_acceptance'] && 0 == $row['rlo_seller_acceptance']) { ?>
-                                <div>
-                                    <button class="btn btn-brand btn-block btn-icon" data-bs-toggle="tooltip"
-                                        title="<?php echo Labels::getLabel('LBL_SELLER_ACCEPTANCE_PENDING_FOR_THIS_OFFER', $siteLangId); ?>"
-                                        disabled>
-                                        <svg class="svg" width="16" height="16">
-                                            <use
-                                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#cart">
-                                            </use>
-                                        </svg>
-                                    <?php echo Labels::getLabel('LBL_BUY_NOW'); ?>
-                                    </button>
-
-                                    <div class="form-text text-muted">
-                                    <?php echo Labels::getLabel('LBL_SELLER_ACCEPTANCE_PENDING_FOR_THIS_OFFER.'); ?>
-                                    </div>
-                                </div>
-                        <?php } ?>
-
-                        <?php if ($expiredOn >= strtotime(date('Y-m-d')) && !in_array(RfqOffers::STATUS_ACCEPTED, [$row['offer_status'], $row['counter_offer_status']])) {
-                            $isOfferedByBuyer = FatUtility::int($row['rlo_buyer_offer_id']) > FatUtility::int($row['rlo_seller_offer_id']);
-                            if (in_array($row['offer_status'], [RfqOffers::STATUS_OPEN, RfqOffers::STATUS_COUNTERED]) && 0 == $row['rlo_buyer_acceptance'] && !$isOfferedByBuyer) { ?>
-                                <button class="btn btn-accept btn-icon"
-                                    onClick="buyerAcceptance(<?php echo $row['offer_id']; ?>,<?php echo $rfqId; ?>)"
-                                    data-bs-toggle="tooltip"
-                                    title="<?php echo Labels::getLabel('LBL_ACCEPT_SELLER_OFFER', $siteLangId); ?>">
-                                    <svg class="svg" width="16" height="16">
-                                        <use
-                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#accept">
-                                        </use>
-                                    </svg> <?php echo Labels::getLabel('LBL_ACCEPT'); ?>
-                                </button>
-                            <?php }
-
-                            if (!in_array($row['offer_status'], [RfqOffers::STATUS_ACCEPTED, RfqOffers::STATUS_REJECTED]) && $basicConditions && 0 == $row['rlo_buyer_acceptance']) { ?>
-                                <button class="btn btn-reject btn-icon"
-                                    onClick="reject(<?php echo $row['offer_id']; ?>,<?php echo $rfqId; ?>)" data-bs-toggle="tooltip"
-                                    title="<?php echo Labels::getLabel('LBL_REJECT_SELLER_OFFER', $siteLangId); ?>">
-                                    <svg class="svg" width="16" height="16">
-                                        <use
-                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#reject">
-                                        </use>
-                                    </svg> <?php echo Labels::getLabel('LBL_REJECT'); ?>
-                                </button>
-                            <?php }
-                        } ?>
-
-                        <button class="btn btn-outline-gray btn-icon"
-                            onclick="view(<?php echo $rfqId; ?>, <?php echo $row['rlo_primary_offer_id']; ?>)">
+            </div>
+            <div class="offers-card-foot actions-block">
+                <div class="actions-block-body">
+                    <?php
+                    $offerStatusArr = [$row['offer_status'], $row['counter_offer_status']];
+                    if (in_array(RfqOffers::STATUS_ACCEPTED, $offerStatusArr) && false == RfqOffers::isBought($row['rlo_accepted_offer_id']) && 1 == $row['rlo_buyer_acceptance'] && 1 == $row['rlo_seller_acceptance']) {
+                        $offerId = RfqOffers::STATUS_ACCEPTED == $row['offer_status'] ? $row['offer_id'] : $row['counter_offer_id']; ?>
+                        <a class="btn btn-brand btn-icon"
+                            href="<?php echo UrlHelper::generateUrl('RfqOffers', 'checkout', [$row['rlo_selprod_id'], $row['rlo_accepted_offer_id']]); ?>"
+                            data-bs-toggle="tooltip" title="<?php echo Labels::getLabel('LBL_BUY_NOW', $siteLangId); ?>">
                             <svg class="svg" width="16" height="16">
                                 <use
-                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#log">
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#cart">
                                 </use>
-                            </svg> <?php echo Labels::getLabel('LBL_OFFERS_LOG', $siteLangId); ?>
+                            </svg>
+                            <?php echo Labels::getLabel('LBL_BUY_NOW'); ?>
+                        </a>
+                    <?php } else if (1 == $row['rlo_buyer_acceptance'] && 0 == $row['rlo_seller_acceptance']) { ?>
+                            <div>
+                                <button class="btn btn-brand btn-block btn-icon" data-bs-toggle="tooltip"
+                                    title="<?php echo Labels::getLabel('LBL_SELLER_ACCEPTANCE_PENDING_FOR_THIS_OFFER', $siteLangId); ?>"
+                                    disabled>
+                                    <svg class="svg" width="16" height="16">
+                                        <use
+                                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#cart">
+                                        </use>
+                                    </svg>
+                                <?php echo Labels::getLabel('LBL_BUY_NOW'); ?>
+                                </button>
+
+                                <div class="form-text text-muted">
+                                <?php echo Labels::getLabel('LBL_SELLER_ACCEPTANCE_PENDING_FOR_THIS_OFFER.'); ?>
+                                </div>
+                            </div>
+                    <?php } ?>
+
+                    <?php if ($expiredOn >= strtotime(date('Y-m-d')) && !in_array(RfqOffers::STATUS_ACCEPTED, [$row['offer_status'], $row['counter_offer_status']])) {
+                        $isOfferedByBuyer = FatUtility::int($row['rlo_buyer_offer_id']) > FatUtility::int($row['rlo_seller_offer_id']);
+                        if (in_array($row['offer_status'], [RfqOffers::STATUS_OPEN, RfqOffers::STATUS_COUNTERED]) && 0 == $row['rlo_buyer_acceptance'] && !$isOfferedByBuyer) { ?>
+                            <button class="btn btn-accept btn-icon"
+                                onClick="buyerAcceptance(<?php echo $row['offer_id']; ?>,<?php echo $rfqId; ?>)"
+                                data-bs-toggle="tooltip"
+                                title="<?php echo Labels::getLabel('LBL_ACCEPT_SELLER_OFFER', $siteLangId); ?>">
+                                <svg class="svg" width="16" height="16">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#accept">
+                                    </use>
+                                </svg> <?php echo Labels::getLabel('LBL_ACCEPT'); ?>
+                            </button>
+                        <?php }
+
+                        if (!in_array($row['offer_status'], [RfqOffers::STATUS_ACCEPTED, RfqOffers::STATUS_REJECTED]) && $basicConditions && 0 == $row['rlo_buyer_acceptance']) { ?>
+                            <button class="btn btn-reject btn-icon"
+                                onClick="reject(<?php echo $row['offer_id']; ?>,<?php echo $rfqId; ?>)" data-bs-toggle="tooltip"
+                                title="<?php echo Labels::getLabel('LBL_REJECT_SELLER_OFFER', $siteLangId); ?>">
+                                <svg class="svg" width="16" height="16">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#reject">
+                                    </use>
+                                </svg> <?php echo Labels::getLabel('LBL_REJECT'); ?>
+                            </button>
+                        <?php }
+                    } ?>
+
+                    <button class="btn btn-outline-gray btn-icon"
+                        onclick="view(<?php echo $rfqId; ?>, <?php echo $row['rlo_primary_offer_id']; ?>)">
+                        <svg class="svg" width="16" height="16">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#log">
+                            </use>
+                        </svg> <?php echo Labels::getLabel('LBL_OFFERS_LOG', $siteLangId); ?>
+                    </button>
+
+                    <?php
+                    // if (RfqOffers::STATUS_ACCEPTED == $row['offer_status'] || RfqOffers::STATUS_ACCEPTED == $row['counter_offer_status']) 
+                    {
+                        $unreadMessages = RfqOffers::unreadMessagesForBuyer($row['rfq_user_id'], $row['rlo_primary_offer_id']);
+                        ?>
+                        <button class="btn btn-outline-gray btn-icon"
+                            onclick="attachmentForm(<?php echo $row['rlo_primary_offer_id']; ?>, 1)">
+                            <?php if (0 < $unreadMessages['attachmentCount']) { ?>
+                                <span class="dot"></span>
+                            <?php } ?>
+                            <svg class="svg" width="16" height="16">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#linking">
+                                </use>
+                            </svg> <?php echo Labels::getLabel('LBL_ATTACHMENTS', $siteLangId); ?>
                         </button>
-
-                        <?php
-                        // if (RfqOffers::STATUS_ACCEPTED == $row['offer_status'] || RfqOffers::STATUS_ACCEPTED == $row['counter_offer_status']) 
-                        {
-                            $unreadMessages = RfqOffers::unreadMessagesForBuyer($row['rfq_user_id'], $row['rlo_primary_offer_id']);
-                            ?>
-                            <button class="btn btn-outline-gray btn-icon"
-                                onclick="attachmentForm(<?php echo $row['rlo_primary_offer_id']; ?>, 1)">
-                                <?php if (0 < $unreadMessages['attachmentCount']) { ?>
-                                    <span class="dot"></span>
-                                <?php } ?>
-                                <svg class="svg" width="16" height="16">
-                                    <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#linking">
-                                    </use>
-                                </svg> <?php echo Labels::getLabel('LBL_ATTACHMENTS', $siteLangId); ?>
-                            </button>
-                            <button class="btn btn-outline-gray btn-icon"
-                                onclick="attachmentForm(<?php echo $row['rlo_primary_offer_id']; ?>, 0)">
-                                <?php if (0 < $unreadMessages['totalUnread']) { ?>
-                                    <span class="dot"></span>
-                                <?php } ?>
-                                <svg class="svg" width="16" height="16">
-                                    <use
-                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#messages">
-                                    </use>
-                                </svg> <?php echo Labels::getLabel('LBL_MESSAGES', $siteLangId); ?>
-                            </button>
-                        <?php } ?>
-                    </div>
-
-                    <?php if (Product::PRODUCT_TYPE_PHYSICAL == $row['rfq_product_type']) { ?>
-                        <div class="actions-block-foot">
-                            <button class="link-black link-underline" type="button" aria-label="Shipping Rates"
-                                onclick="viewShippingRates(<?php echo $rfqId; ?>,<?php echo $row['rlo_seller_user_id']; ?>,<?php echo $row['rlo_primary_offer_id']; ?>)">
-                                <?php echo Labels::getLabel('LBL_SHIPPING_RATES', $siteLangId); ?>
-                            </button>
-                        </div>
+                        <button class="btn btn-outline-gray btn-icon"
+                            onclick="attachmentForm(<?php echo $row['rlo_primary_offer_id']; ?>, 0)">
+                            <?php if (0 < $unreadMessages['totalUnread']) { ?>
+                                <span class="dot"></span>
+                            <?php } ?>
+                            <svg class="svg" width="16" height="16">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#messages">
+                                </use>
+                            </svg> <?php echo Labels::getLabel('LBL_MESSAGES', $siteLangId); ?>
+                        </button>
                     <?php } ?>
                 </div>
+
+                <?php if (Product::PRODUCT_TYPE_PHYSICAL == $row['rfq_product_type']) { ?>
+                    <div class="actions-block-foot">
+                        <button class="link-black link-underline" type="button" aria-label="Shipping Rates"
+                            onclick="viewShippingRates(<?php echo $rfqId; ?>,<?php echo $row['rlo_seller_user_id']; ?>,<?php echo $row['rlo_primary_offer_id']; ?>)">
+                            <?php echo Labels::getLabel('LBL_SHIPPING_RATES', $siteLangId); ?>
+                        </button>
+                    </div>
+                <?php } ?>
             </div>
         </div>
     <?php } ?>
