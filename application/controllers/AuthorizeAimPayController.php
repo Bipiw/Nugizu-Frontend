@@ -72,6 +72,7 @@ class AuthorizeAimPayController extends PaymentController
             $token = $this->generateHostedToken($orderId, $amount, $orderInfo);
             $this->set('token', $token);
             $this->set('langId', $this->siteLangId);
+            $this->set('orderInfo', $orderInfo);
 
             if (FatUtility::isAjaxCall()) {
                 $json['html'] = $this->_template->render(false, false, 'authorize-aim-pay/charge-ajax.php', true, false);
