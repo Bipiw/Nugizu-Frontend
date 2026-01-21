@@ -63,6 +63,7 @@ class AuthorizeAimPayController extends PaymentController
         $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
         $amount = $orderPaymentObj->getOrderPaymentGatewayAmount();
         $orderInfo = $orderPaymentObj->getOrderPrimaryinfo();
+        $paymentAmount = $orderPaymentObj->getOrderPaymentGatewayAmount();
 
         if ($amount <= 0 || !$orderInfo['id']) {
             FatUtility::exitWithErrorCode(404);
@@ -73,6 +74,7 @@ class AuthorizeAimPayController extends PaymentController
             $this->set('token', $token);
             $this->set('langId', $this->siteLangId);
             $this->set('orderInfo', $orderInfo);
+            $this->set('paymentAmount', $paymentAmount);
 
             if (FatUtility::isAjaxCall()) {
                 $json['html'] = $this->_template->render(false, false, 'authorize-aim-pay/charge-ajax.php', true, false);

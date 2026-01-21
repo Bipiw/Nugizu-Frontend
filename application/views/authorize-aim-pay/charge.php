@@ -11,7 +11,7 @@
                     <span class="value"> <?php echo CommonHelper::displayMoneyFormat($paymentAmount) ?> </span>
                 </p>
                 <p> <span class="label"> <?php echo Labels::getLabel('LBL_Order_Invoice', $siteLangId); ?>: </span>
-                    <span class="value"><?php echo $orderInfo["invoice"]; ?></span>
+                    <span class="value"><?php echo $orderInfo["order_number"]; ?></span>
                 </p>
             </div>
         </div>
