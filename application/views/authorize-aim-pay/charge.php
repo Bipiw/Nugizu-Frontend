@@ -16,7 +16,7 @@
             </div>
         </div>
         <div class="payable-amount-body from-payment">
-            <form method="post"
+            <form name="AuthorizeFormJs" method="post"
                 action="https://<?= FatApp::getConfig('CONF_TRANSACTION_MODE') ? 'accept' : 'test' ?>.authorize.net/payment/payment">
                 <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
                 <div class="text-center m-2">
@@ -32,11 +32,11 @@
         </div>
     </div>
 </section>
-<script>
-    window.onload = function() {
-        if (document.forms.length > 0) {
-            document.forms[0].submit();
-        }
-    };
+<script type="text/javascript">
+    $(function() {
+        setTimeout(function() {
+            $('form[name="AuthorizeFormJs"]').submit();
+        }, 2000);
+    });
 </script>
 <?php include(CONF_THEME_PATH . '_partial/footer-part/fonts.php'); ?>
