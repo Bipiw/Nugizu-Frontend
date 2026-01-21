@@ -204,7 +204,6 @@ class AuthorizeAimPayController extends PaymentController
         $anetSignature = $headers['X-Anet-Signature'] ?? '';
         SystemLog::plugin('webhook_call', 'call recieved', 'authorizeaim', SystemLog::TYPE_INFO);
         $data = json_decode($payload, true);
-        SystemLog::plugin('webhook_data', $data, 'authorizeaim', SystemLog::TYPE_INFO);
 
         $expectedSignature = 'sha512=' . strtoupper(hash_hmac('sha512', $payload, $signatureKey));
         if (strtoupper($anetSignature) !== strtoupper($expectedSignature)) {
