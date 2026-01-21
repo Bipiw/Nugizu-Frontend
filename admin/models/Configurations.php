@@ -79,7 +79,7 @@ class Configurations extends FatModel
             Configurations::FORM_EMAIL => Labels::getLabel('NAV_EMAIL_CONFIGURATION', $langId),
             Configurations::FORM_CMS => Labels::getLabel('NAV_CMS_PAGES', $langId),
             Configurations::FORM_CHECKOUT_PROCESS => Labels::getLabel('NAV_CHECKOUT', $langId),
-            Configurations::FORM_DELIVERY_SETTINGS => Labels::getLabel('NAV_DELIVERY_SETTINGS', $langId),
+            // Configurations::FORM_DELIVERY_SETTINGS => Labels::getLabel('NAV_DELIVERY_SETTINGS', $langId),
             Configurations::FORM_SYSTEM => Labels::getLabel('NAV_SYSTEM', $langId),
             /* Configurations::FORM_SERVER => Labels::getLabel('NAV_SERVER', $langId), */
         );
@@ -117,7 +117,7 @@ class Configurations extends FatModel
             Configurations::FORM_SYSTEM => Labels::getLabel('NAV_SETUP_SYSTEM_LEVEL_CONFIGURATIONS', $langId),
             Configurations::FORM_LIVE_CHAT => Labels::getLabel('NAV_SETUP_LIVE-CHAT_MODULE_VISIBILITY', $langId),
             Configurations::FORM_PPC => Labels::getLabel('NAV_SETUP_COST-PER-CLICK,_PPC_SLIDES_COUNT_AND_MORE', $langId),
-            Configurations::FORM_DELIVERY_SETTINGS => Labels::getLabel('NAV_SETUP_DELIVERY_SETTINGS', $langId),
+       //     Configurations::FORM_DELIVERY_SETTINGS => Labels::getLabel('NAV_SETUP_DELIVERY_SETTINGS', $langId),
             /* Configurations::FORM_SERVER => Labels::getLabel('NAV_SETUP_SSL_AND_MAINTENANCE_MODE', $langId), */
         );
         CacheHelper::create('confTabMsgCacheVar' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);
@@ -208,7 +208,7 @@ class Configurations extends FatModel
             self::FORM_SYSTEM => 'system',
             self::FORM_LIVE_CHAT => 'live-chat',
             self::FORM_PPC => 'ppc',
-            self::FORM_DELIVERY_SETTINGS => 'delivery-settings',
+         //   self::FORM_DELIVERY_SETTINGS => 'delivery-settings',
             self::FORM_RFQ => 'request-quote',
             /* self::FORM_SERVER => 'server', */
         ];

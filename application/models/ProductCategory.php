@@ -213,6 +213,8 @@ class ProductCategory extends MyAppModel
     public static function getArray($langId, $parentId = 0, $sortByName = false, $excludeCatHavingNoProducts = false, $keywords = false, $useCache = false, $parseTree = true)
     {
         $cacheKey = $langId . '-' . $parentId . '-' . $sortByName . '-' . $excludeCatHavingNoProducts . '-' . $keywords . '-' . $parseTree;
+        $cacheKey = (true ===  MOBILE_APP_API_CALL) ? $cacheKey . '-m' : $cacheKey;
+
         global $rootCatArr;
         if (!empty($rootCatArr) && array_key_exists($cacheKey, $rootCatArr)) {
             return $rootCatArr[$cacheKey];

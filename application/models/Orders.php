@@ -55,6 +55,8 @@ class Orders extends MyAppModel
 
     private $orderId;
     private $orderNo;
+    public $langId;
+    public $opId;
 
     public function __construct($id = 0)
     {

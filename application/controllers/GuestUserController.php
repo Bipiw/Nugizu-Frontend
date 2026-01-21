@@ -519,6 +519,7 @@ class GuestUserController extends MyAppController
                     if (!$token = $userObj->setMobileAppToken()) {
                         LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId), true);
                     }
+                    $uploadedTime = AttachedFile::setTimeParam();
                     $data = [
                         'user_name' => $post['user_name'],
                         'user_id' => $userId,
@@ -526,7 +527,7 @@ class GuestUserController extends MyAppController
                         'user_phone' => $post['user_phone'] ?? '',
                         'credential_email' => $post['credential_email'] ?? '',
                         'token' => $token,
-                        'user_image' => UrlHelper::generateFullUrl('image', 'user', array($userId, ImageDimension::VIEW_THUMB))
+                        'user_image' => UrlHelper::generateFullUrl('image', 'user', array($userId, ImageDimension::VIEW_THUMB)) . $uploadedTime
                     ];
                 } else {
                     $redirectUrl = UrlHelper::generateUrl('Buyer', '', [], CONF_WEBROOT_DASHBOARD, null, false, false, false);

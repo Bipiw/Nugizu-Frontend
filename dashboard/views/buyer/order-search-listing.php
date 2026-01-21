@@ -42,7 +42,7 @@
             $td = $tr->appendElement('td');
             switch ($key) {
                 case 'order_id':
-                    $txt = '<div class="d-flex gap-1">'.CommonHelper::getFullfilmentIcon($order['order_fulfillment_type'], $siteLangId).'<a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . $orderDetailUrl . '">';
+                    $txt = '<div class="d-flex gap-1">' . CommonHelper::getFullfilmentIcon($order['order_fulfillment_type'], $siteLangId) . '<a title="' . Labels::getLabel('LBL_View_Order_Detail', $siteLangId) . '" href="' . $orderDetailUrl . '">';
                     if ($order['totOrders'] > 1) {
                         $txt .= $order['op_invoice_number'];
                     } else {
