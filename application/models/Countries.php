@@ -62,7 +62,7 @@ class Countries extends MyAppModel
         return $srch;
     }
 
-    public function getCountriesArr(int $langId, bool $isActive = true): array
+    public function getCountriesArr(int $langId, bool $isActive = true, $countryCode = ''): array
     {
         $srch = $this->searchCountriesObj($langId, $isActive);
         $srch->addMultipleFields(
@@ -72,6 +72,9 @@ class Countries extends MyAppModel
                 'country_code',
             )
         );
+        if ($countryCode) {
+            $srch->addCondition('country_code', 'LIKE', $countryCode);
+        }
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
         return (array) FatApp::getDb()->fetchAll($rs);
@@ -83,7 +86,7 @@ class Countries extends MyAppModel
 
         $srch = $this->searchCountriesObj($langId, $isActive);
 
-        if(!in_array($idCol,['country_id','country_code','country_code_alpha3'])){
+        if (!in_array($idCol, ['country_id', 'country_code', 'country_code_alpha3'])) {
             $idCol = 'country_code';
         }
 
