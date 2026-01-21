@@ -167,8 +167,9 @@ class AuthorizeAimPayController extends PaymentController
             foreach ($response->getTransactions() as $transaction) {
 
                 $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
-                $orderDetail = Orders::getOrderByOrderNo($orderId);
+                $orderDetail = $orderPaymentObj->getOrderPrimaryinfo();
                 if (!$orderDetail) {
+                    FatApp::redirectUser(CommonHelper::getPaymentFailurePageUrl());
                     exit;
                 }
                 if ($orderDetail['order_payment_status'] == Orders::ORDER_PAYMENT_PAID) {
@@ -202,6 +203,9 @@ class AuthorizeAimPayController extends PaymentController
         $signatureKey = $this->settings['signature_key'];
         $anetSignature = $headers['X-Anet-Signature'] ?? '';
         SystemLog::plugin('webhook_call', 'call recieved', 'authorizeaim', SystemLog::TYPE_INFO);
+        $data = json_decode($payload, true);
+        SystemLog::plugin('webhook_data', $data, 'authorizeaim', SystemLog::TYPE_INFO);
+
         $expectedSignature = 'sha512=' . strtoupper(hash_hmac('sha512', $payload, $signatureKey));
         if (strtoupper($anetSignature) !== strtoupper($expectedSignature)) {
             SystemLog::plugin('signatureCheck', 'faled', 'authorizeaim', SystemLog::TYPE_ERROR);
@@ -209,8 +213,6 @@ class AuthorizeAimPayController extends PaymentController
             exit();
         }
 
-        $data = json_decode($payload, true);
-        SystemLog::plugin('webhook_data', $data, 'authorizeaim', SystemLog::TYPE_INFO);
         $eventType = $data['eventType'];
 
         $transactionId = $data['payload']['id'];
