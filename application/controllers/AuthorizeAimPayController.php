@@ -146,9 +146,9 @@ class AuthorizeAimPayController extends PaymentController
         }
     }
 
-     public function response($orderId)
+    public function response($orderId)
     {
-        sleep(5); // so that all the prcoess should be completed at the backend
+        sleep(3);
         $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
         $merchantAuthentication->setName($this->settings['login_id']);
         $merchantAuthentication->setTransactionKey($this->settings['transaction_key']);
@@ -167,6 +167,14 @@ class AuthorizeAimPayController extends PaymentController
             foreach ($response->getTransactions() as $transaction) {
 
                 $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
+                $orderDetail = Orders::getOrderByOrderNo($orderId);
+                if (!$orderDetail) {
+                    exit;
+                }
+                if ($orderDetail['order_payment_status'] == Orders::ORDER_PAYMENT_PAID) {
+                    FatApp::redirectUser(UrlHelper::generateUrl('custom', 'paymentSuccess', [$orderPaymentObj->getOrderNo()]));
+                    exit;
+                }
                 if ($transaction->getInvoiceNumber() == $orderPaymentObj->getOrderNo()) {
                     $status = $transaction->getTransactionStatus();
                     if ($status == 'capturedPendingSettlement' || $status == 'settledSuccessfully') {
@@ -185,5 +193,83 @@ class AuthorizeAimPayController extends PaymentController
         }
 
         FatApp::redirectUser(CommonHelper::getPaymentFailurePageUrl());
+    }
+
+    public function webhook()
+    {
+        $payload = file_get_contents('php://input');
+        $headers = getallheaders();
+        $signatureKey = $this->settings['signature_key'];
+        $anetSignature = $headers['X-Anet-Signature'] ?? '';
+        SystemLog::plugin('webhook_call', 'call recieved', 'authorizeaim', SystemLog::TYPE_INFO);
+        $expectedSignature = 'sha512=' . strtoupper(hash_hmac('sha512', $payload, $signatureKey));
+        if (strtoupper($anetSignature) !== strtoupper($expectedSignature)) {
+            SystemLog::plugin('signatureCheck', 'faled', 'authorizeaim', SystemLog::TYPE_ERROR);
+            http_response_code(401);
+            exit();
+        }
+
+        $data = json_decode($payload, true);
+        SystemLog::plugin('webhook_data', $data, 'authorizeaim', SystemLog::TYPE_INFO);
+        $eventType = $data['eventType'];
+
+        $transactionId = $data['payload']['id'];
+
+        if ($eventType == 'net.authorize.payment.authcapture.created') {
+
+            $transactionDetails = $this->getTransactionDetails($transactionId);
+
+            if ($transactionDetails) {
+                $orderNo = $transactionDetails->getInvoiceNumber();
+                $amount = $transactionDetails->getAuthAmount();
+
+                $orderDetail = Orders::getOrderByOrderNo($orderNo);
+                if (!$orderDetail) {
+                    exit();
+                }
+                if ($orderDetail['order_payment_status'] == Orders::ORDER_PAYMENT_PAID) {
+                    exit();
+                }
+                $orderId = $orderDetail['order_id'];
+                $orderPaymentObj = new OrderPayment($orderId, $this->siteLangId);
+
+                $orderPaymentObj->addOrderPayment(
+                    $this->settings['plugin_code'],
+                    $transactionId,
+                    $amount,
+                    "Verified via Webhook",
+                    $payload
+                );
+            }
+        }
+
+        http_response_code(200);
+    }
+
+    private function getTransactionDetails($transactionId)
+    {
+        $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
+        $merchantAuthentication->setName($this->settings['login_id']);
+        $merchantAuthentication->setTransactionKey($this->settings['transaction_key']);
+
+        $request = new AnetAPI\GetTransactionDetailsRequest();
+        $request->setMerchantAuthentication($merchantAuthentication);
+        $request->setTransId($transactionId);
+
+        $controller = new AnetController\GetTransactionDetailsController($request);
+
+        $env = FatApp::getConfig('CONF_TRANSACTION_MODE', FatUtility::VAR_BOOLEAN, false)
+            ? \net\authorize\api\constants\ANetEnvironment::PRODUCTION
+            : \net\authorize\api\constants\ANetEnvironment::SANDBOX;
+
+        $response = $controller->executeWithApiResponse($env);
+
+        if ($response != null && $response->getMessages()->getResultCode() == "Ok") {
+            return $response->getTransaction();
+        } else {
+            $errorMessages = $response->getMessages()->getMessage();
+             SystemLog::plugin('webhook_data_transaction', $errorMessages[0]->getText(), 'authorizeaim', SystemLog::TYPE_ERROR);
+            return null;
+        }
     }
 }
