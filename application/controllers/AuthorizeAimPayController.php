@@ -74,6 +74,7 @@ class AuthorizeAimPayController extends PaymentController
             $this->set('token', $token);
             $this->set('langId', $this->siteLangId);
             $this->set('orderInfo', $orderInfo);
+            $this->set('exculdeMainHeaderDiv', true);
             $this->set('paymentAmount', $paymentAmount);
 
             if (FatUtility::isAjaxCall()) {
