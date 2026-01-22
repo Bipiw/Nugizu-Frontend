@@ -23,32 +23,33 @@ trait TrackOrder
         $this->set('pageTitle', $pageTitle);
 
         $srch = new OrderProductSearch($this->siteLangId, true, true);
-        $srch->addMultipleFields(['oua_address1',
-                                'oua_address2',
-                                'oua_city',
-                                'oua_state',
-                                'oua_country',
-                                'oua_zip',
-                                'order_id',
-                                'op_shop_name',
-                                'oua_lat',
-                                'oua_lng',
-                                'os_id',
-                                'shop_lat',
-                                'shop_lng',
-                                'shop_phone_dcode',
-                                'shop_phone',
-                                'COALESCE(country_name, country_code) as shop_country',
-                                'COALESCE(state_name, state_identifier) as shop_state',
-                                'shop_postalcode',
-                                'shop_address_line_1',
-                                'shop_address_line_2',
-                                'shop_city',
-                                'opshipping_by_seller_user_id',
-                                'op_status_id',
-                                'os_invoice_number',
-                                'os_shop_id'
-                            ]);
+        $srch->addMultipleFields([
+            'oua_address1',
+            'oua_address2',
+            'oua_city',
+            'oua_state',
+            'oua_country',
+            'oua_zip',
+            'order_id',
+            'op_shop_name',
+            'oua_lat',
+            'oua_lng',
+            'os_id',
+            'shop_lat',
+            'shop_lng',
+            'shop_phone_dcode',
+            'shop_phone',
+            'COALESCE(country_name, country_code) as shop_country',
+            'COALESCE(state_name, state_identifier) as shop_state',
+            'shop_postalcode',
+            'shop_address_line_1',
+            'shop_address_line_2',
+            'shop_city',
+            'opshipping_by_seller_user_id',
+            'op_status_id',
+            'os_invoice_number',
+            'os_shop_id'
+        ]);
         $srch->joinOrderShop(false, true);
         $srch->joinShippingCharges();
         $srch->joinShop($this->siteLangId, true);
@@ -56,7 +57,7 @@ trait TrackOrder
         $srch->joinShopState($this->siteLangId);
         $srch->joinDeliveryStaff();
         $srch->joinOrderAddress();
-        
+
         $srch->addFld('oso.os_user_id as delivery_staff_id');
         $srch->addFld('du.user_name as delivery_staff_name');
         $srch->addFld('du.user_phone as delivery_staff_phone');
@@ -68,6 +69,15 @@ trait TrackOrder
         if (!is_array($row) && empty($row)) {
             LibHelper::exitWithError(Labels::getLabel('ERR_INVALID_ORDER'));
             CommonHelper::redirectUserReferer();
+        }
+
+        if (true === MOBILE_APP_API_CALL) {
+            $orderStatuses = Orders::getOrderProductStatusArr($this->siteLangId, unserialize(FatApp::getConfig("CONF_BUYER_ORDER_STATUS")), 0, 0, false);
+            $this->set('orderStatuses', $orderStatuses);
+            $this->set('data', [
+                'order' => $row,
+                'orderStatuses' => $orderStatuses,
+            ]);
         }
 
         $this->set('row', $row);
