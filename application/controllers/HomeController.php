@@ -1847,7 +1847,8 @@ class HomeController extends MyAppController
     public function countries()
     {
         $countryObj = new Countries();
-        $countriesArr = $countryObj->getCountriesArr($this->siteLangId);
+        $countryCode = FatApp::getPostedData('country_code', FatUtility::VAR_STRING, '');
+        $countriesArr = $countryObj->getCountriesArr($this->siteLangId, true, $countryCode);
 
         $arrCountry = array();
         foreach ($countriesArr as $country) {
@@ -1868,7 +1869,8 @@ class HomeController extends MyAppController
             $message = Labels::getLabel('ERR_INVALID_REQUEST', $this->siteLangId);
             FatUtility::dieJsonError($message);
         }
-        $statesArr = $this->getStates($countryId, 0, true);
+        $stateCode = FatApp::getPostedData('state_code', FatUtility::VAR_STRING, '');
+        $statesArr = $this->getStates($countryId, 0, true, 'state_id', $stateCode);
         $states = array();
         foreach ($statesArr as $key => $val) {
             $states[] = array("id" => $key, 'name' => $val);

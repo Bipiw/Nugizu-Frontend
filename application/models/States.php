@@ -88,7 +88,7 @@ class States extends MyAppModel
         return $row;
     }
 
-    public function getStatesByCountryId($countryId, $langId, $isActive = true, $idCol = 'state_id')
+    public function getStatesByCountryId($countryId, $langId, $isActive = true, $idCol = 'state_id', $stateCode = '')
     {
         $langId = FatUtility::int($langId);
         $countryId = FatUtility::int($countryId);
@@ -98,11 +98,14 @@ class States extends MyAppModel
         if ('state_code' == $idCol) {
             $srch->addCondition('state_code', '!=', '');
         }
+        if (!empty($stateCode)) {
+            $srch->addCondition('state_code', 'Like', $stateCode);
+        }
 
-        if(!in_array($idCol,['state_code','state_country_id','state_identifier','state_id'])){
+        if (!in_array($idCol, ['state_code', 'state_country_id', 'state_identifier', 'state_id'])) {
             $idCol = 'state_code';
         }
-        
+
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addOrder('state_name', 'ASC');
@@ -126,10 +129,10 @@ class States extends MyAppModel
         if (!$stateCode) {
             return false;
         }
-        
+
         $srch = static::getSearchObject();
         $srch->addCondition('state_code', '=', strtoupper($stateCode));
-        if(0 < $countryId){
+        if (0 < $countryId) {
             $srch->addCondition('state_country_id', '=', $countryId);
         }
 

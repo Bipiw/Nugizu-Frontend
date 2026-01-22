@@ -318,12 +318,12 @@ class MyAppController extends FatController
         return isset($this->app_user["user_id"]) ? $this->app_user["user_id"] : 0;
     }
 
-    public function getStates($countryId, $stateId = 0, $return = false, $idCol = 'state_id')
+    public function getStates($countryId, $stateId = 0, $return = false, $idCol = 'state_id', $stateCode = '')
     {
         $countryId = FatUtility::int($countryId);
 
         $stateObj = new States();
-        $statesArr = $stateObj->getStatesByCountryId($countryId, $this->siteLangId, true, $idCol);
+        $statesArr = $stateObj->getStatesByCountryId($countryId, $this->siteLangId, true, $idCol, $stateCode);
 
         if (true === $return) {
             return $statesArr;
