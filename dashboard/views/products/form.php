@@ -241,8 +241,8 @@ if (null !== ($fld)) {
                                                         <label class="field_label" for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
                                                         <div class="form-on-map-group">
                                                             <div class="form-on-map-field">
-                                                                <input class="form-on-map-input pac-target-input" id="pac-input" type="text"
-                                                                    placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
+                                                                <gmp-place-autocomplete class="form-on-map-input pac-target-input" id="pac-input" type="text"
+                                                                    placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>"></gmp-place-autocomplete>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -859,9 +859,7 @@ if (null !== ($fld)) {
         <?php if (((FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
             var lng = $('#selprod_lng').val() ?? 0;
             var lat = $('#selprod_lat').val() ?? 0;
-            $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
-                initMap(lat, lng); // Example Chandigarh coordinates
-            });
+            initMap(lat, lng);
         <?php } ?>
 
         $("input[name='selprod_has_location']").change(function() {

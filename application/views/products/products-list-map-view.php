@@ -85,14 +85,12 @@ foreach ($productsByShop as $shopId => &$marker) {
     var markers = <?php echo json_encode($productsByShop); ?>;
     var realtedMarkers = <?php echo json_encode($productsBySelProdCode); ?>;
     $(function() {
-        if (typeof map == 'undefined') {
-            initMutipleMapMarker(markers, 'productMapJs', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'),
-                dragCallback);
-        } else {
-            clearMarkers();
-            createMarkers(markers);
-            clearMoreSellerMarkers();
-        }
+        initMutipleMapMarker(markers, 'productMapJs', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'),
+            dragCallback);
+        clearMarkers();
+        createMarkers(markers);
+        clearMoreSellerMarkers();
+
     });
 
     function viewMoreSeller(selprodCode, selprod_id) {

@@ -34,8 +34,3 @@ $markers = [];
     <?php
     include(CONF_THEME_PATH . 'shops/search-list-map-view.php'); ?>
 </ul>
-<script>
-    $(function() {
-        initMutipleMapMarker(markers, 'shopMap--js', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'), dragCallback);
-    });
-</script>

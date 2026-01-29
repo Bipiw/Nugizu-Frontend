@@ -14,8 +14,8 @@ if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) 
                 <div class="form-on-map">
                     <div class="form-on-map-group">
                         <div class="form-on-map-field">
-                            <input class="form-on-map-input" id="searchmyaddress" type="text"
-                                placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>">
+                            <gmp-place-autocomplete class="form-on-map-input" id="searchmyaddress"
+                                placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>"></gmp-place-autocomplete>
                             <button class="icn-detect" type="button" onclick="loadGeoLocation(); return false;">
                                 <svg class="svg" width="16" height="16">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#geo-location">
@@ -31,6 +31,5 @@ if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) 
     <script>
         var lat = (!$('#lat').val()) ? 0 : $('#lat').val();
         var lng = (!$('#lng').val()) ? 0 : $('#lng').val();
-        initMap(lat, lng);
     </script>
 <?php } ?>

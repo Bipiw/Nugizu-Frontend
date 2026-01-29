@@ -695,7 +695,6 @@ function setDefaultGeoAddress(data) {
         setCookie("_ykdGeoCountryCode", data.country_code);
         address += data.country + ", ";
     }
-    
     if ("undefined" != typeof data.postal_code) {
         setCookie("_ykGeoZip", data.postal_code);
         setCookie("_ykdGeoZip", data.postal_code);
@@ -770,92 +769,91 @@ function getCookie(cname) {
 }
 
 function displayGeoAddress(address) {
-    if (0 < $("#ga-autoComplete-header").length) {
-        $("#ga-autoComplete-header").val(address);
-        $(".geo-location-selected").text(address);
+    const placeEl = document.getElementById("ga-autoComplete-header");
+    if (placeEl) {
+        const displayText =
+            typeof address === "string"
+                ? address
+                : address.formatted_address || "";
+        placeEl.value = displayText;
+        $(".geo-location-selected").text(displayText);
     }
-
-    if ("" != marker && "undefined" != typeof marker) {
-        marker.setPosition(new google.maps.LatLng(address.lat, address.lng));
+    if (
+        typeof marker !== "undefined" &&
+        marker &&
+        address &&
+        typeof address === "object" &&
+        address.lat &&
+        address.lng
+    ) {
+        marker.setPosition({
+            lat: Number(address.lat),
+            lng: Number(address.lng),
+        });
     }
 }
 
-function googleAddressAutocomplete(
+
+async function googleAddressAutocomplete(
     elementId = "ga-autoComplete",
     field = "formatted_address",
     saveCookie = true,
     callback = "googleSelectedAddress"
 ) {
-    if (1 > $("#" + elementId).length) {
-        /* var msg = (langLbl.fieldNotFound).replace('{field}', elementId + ' Field');
-        fcom.displayErrorMessage(msg); */
+    const autocompleteComponent = document.getElementById(elementId);
+
+    if (!autocompleteComponent) {
         return false;
     }
-    var fieldElement = document.getElementById(elementId);
-    setTimeout(function () {
-        $("#" + elementId).attr("autocomplete", "no");
-    }, 500);
-    var options = {
-        /* types: ['address'] */
-        fields: ["formatted_address", "geometry", "name", "address_components"],
-    };
 
-    if (typeof google !== "object" || typeof google.maps !== "object") {
-        return;
-    }
+    // Listener for the new 'gmp-select' event
+    autocompleteComponent.addEventListener("gmp-select", async (event) => {
+        const prediction = event.placePrediction;
+        const place = prediction.toPlace();
+        if (!place) {
+            return;
+        }
+        await place.fetchFields({
+            fields: ["displayName", "formattedAddress", "location", "addressComponents"],
+        });
+        const data = {};
+        data["lat"] = place.location.lat();
+        data["lng"] = place.location.lng();
+        data["formatted_address"] = place.formattedAddress;
 
-    var autocomplete = new google.maps.places.Autocomplete(
-        fieldElement,
-        options
-    );
-    window.addEventListener("scroll", () =>
-        google.maps.event.trigger(autocomplete, "resize")
-    );
+        if (place.addressComponents && place.addressComponents.length > 0) {
+            place.addressComponents.forEach((component) => {
+                const type = component.types[0];
+                const longName = component.longText;
+                const shortName = component.shortText;
 
-    google.maps.event.addListener(autocomplete, "place_changed", function () {
-        var place = autocomplete.getPlace();
-        var lat = place["geometry"]["location"].lat();
-        var lng = place["geometry"]["location"].lng();
-        var address = "";
-        var data = {};
-        data["lat"] = lat;
-        data["lng"] = lng;
-        data["formatted_address"] = place["formatted_address"];
-        if (0 < place.address_components.length) {
-            var addressComponents = place.address_components;
-            for (var i = 0; i < addressComponents.length; i++) {
-                var key = place.address_components[i].types[0];
-                var value = place.address_components[i].long_name;
-                data[key] = value;
-                if ("country" == key) {
-                    data["country_code"] =
-                        place.address_components[i].short_name;
-                    data["country"] = value;
-                } else if ("administrative_area_level_1" == key) {
-                    data["state_code"] = place.address_components[i].short_name;
-                    data["state"] = value;
-                } else if ("administrative_area_level_2" == key) {
-                    data["city"] = value;
+                data[type] = longName;
+
+                if (type === "country") {
+                    data["country_code"] = shortName;
+                    data["country"] = longName;
+                } else if (type === "administrative_area_level_1") {
+                    data["state_code"] = shortName;
+                    data["state"] = longName;
+                } else if (type === "administrative_area_level_2") {
+                    data["city"] = longName;
                 }
-            }
-            data["formatted_address"] = place["name"] +' '+ data["formatted_address"];
+            });
 
-            address = setDefaultGeoAddress(data);
-            if ("" == address) {
-                var msg = langLbl.fieldNotFound.replace("{field}", field);
-                fcom.displayErrorMessage(msg);
+            data["formatted_address"] = (place.displayName || "") + ' ' + (data["formatted_address"] || "");
+            const address = setDefaultGeoAddress(data);
+            if (address === "") {
+                const msg = langLbl.fieldNotFound.replace("{field}", field);
+                if (typeof fcom !== 'undefined') fcom.displayErrorMessage(msg);
             }
-
-            $("#" + elementId).val(address);
         }
 
-        if (0 < $("#facebox #" + elementId).length) {
+        if ($("#facebox #" + elementId).length > 0) {
             $(document).trigger("close.facebox");
         }
-        if (eval("typeof " + callback) == "function") {
+        if (typeof window[callback] === "function") {
             window[callback](data);
         }
-
         $("body").removeClass("loaded");
         location.reload();
     });
@@ -898,175 +896,148 @@ var map;
 var marker;
 var geocoder;
 var infowindow;
-var radiusCircle;
+var radiusCircle = null;
 /* Initialize the map. */
 
-function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
-    var lat = parseFloat(lat);
-    var lng = parseFloat(lng);
+async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
+    lat = parseFloat(lat) || 40.72;
+    lng = parseFloat(lng) || -73.96;
 
-    var latlng = { lat: lat, lng: lng };
-    var address = "";
+    const latlng = { lat, lng };
     if (1 > $("#" + elementId).length) {
         return;
     }
 
     map = new google.maps.Map(document.getElementById(elementId), {
-        zoom: 8,
         center: latlng,
+        zoom: 8,
+        mapId: "DEMO_MAP_ID"
     });
+
     geocoder = new google.maps.Geocoder();
     infowindow = new google.maps.InfoWindow();
 
-    marker = new google.maps.Marker({
+    marker = new google.maps.marker.AdvancedMarkerElement({
+        map,
         position: latlng,
-        map: map,
-        title: address,
-        draggable: true,
+        gmpDraggable: true
     });
 
-    if ("undefined" != typeof $("#" + elementId).data("autocomplete")) {
-        let autoCompleteEle = $("#" + elementId).data("autocomplete");
-        if (0 < $("#" + autoCompleteEle).length) {
-            var el = document.getElementById(autoCompleteEle);
-            var jautocomplete = new google.maps.places.Autocomplete(el);
-            jautocomplete.addListener("place_changed", function () {
-                marker.setVisible(false);
+    const autoCompleteId = $("#" + elementId).data("autocomplete");
+    const placeEl = autoCompleteId ? document.getElementById(autoCompleteId) : null;
 
-                const place = jautocomplete.getPlace();
+    if (placeEl) {
+        await customElements.whenDefined("gmp-place-autocomplete");
 
-                if (!place.geometry || !place.geometry.location) {
-                    // User entered the name of a Place that was not suggested and
-                    // pressed the Enter key, or the Place Details request failed.
-                    window.alert(
-                        "No details available for input: '" + place.name + "'"
-                    );
-                    return;
-                }
+        placeEl.addEventListener("gmp-select", async ({ placePrediction }) => {
+            if (!placePrediction) return;
 
-                // If the place has a geometry, then present it on a map.
-                if (place.geometry.viewport) {
-                    map.fitBounds(place.geometry.viewport);
-                } else {
-                    map.setCenter(place.geometry.location);
-                    map.setZoom(10);
-                }
+            const place = placePrediction.toPlace();
 
-                marker.setPosition(place.geometry.location);
-                marker.setVisible(true);
-                geocoder.geocode(
-                    { latLng: marker.getPosition() },
-                    function (results, status) {
-                        if (status == google.maps.GeocoderStatus.OK) {
-                            geocodeSetData(results);
-                        }
-                    }
-                );
+            await place.fetchFields({
+                fields: ["location"]
             });
-        }
-    }
 
-    google.maps.event.addListener(marker, "dragend", function () {
-        geocoder.geocode(
-            { latLng: marker.getPosition() },
-            function (results, status) {
-                if (status == google.maps.GeocoderStatus.OK) {
+            if (!place.location) return;
+
+            const pos = {
+                lat: place.location.lat(),
+                lng: place.location.lng()
+            };
+
+            marker.position = pos;
+            map.panTo(pos);
+            map.setZoom(12);
+
+            geocoder.geocode({ location: pos }, (results, status) => {
+                if (status === "OK") {
                     geocodeSetData(results);
                 }
-            }
-        );
-    });
-
-    let radius = $("#" + elementId).data("radius");
-    if ("undefined" != typeof radius && "" != radius) {
-        google.maps.event.addListener(map, "zoom_changed", function () {
-            radiusCircle.setMap(null);
-            radiusCircle = new google.maps.Circle({
-                strokeColor: "#FF0000",
-                strokeOpacity: 0.8,
-                strokeWeight: 2,
-                fillColor: "#FF0000",
-                fillOpacity: 0.35,
-                map,
-                center: marker.getPosition(),
-                radius: radius,
             });
+
+            updateRadius(pos, elementId);
         });
     }
 
-    if (0 == lat && 0 == lng && "" != getAddressString()) {
+    marker.addListener("dragend", () => {
+        const pos = marker.position;
+
+        geocoder.geocode({ location: pos }, (results, status) => {
+            if (status === "OK") geocodeSetData(results);
+        });
+
+        updateRadius(pos, elementId);
+    });
+
+    if (lat === 0 && lng === 0 && getAddressString() !== "") {
         geocodeAddress(
             geocoder,
             map,
             infowindow,
-            { address: `${getAddressString()}` },
+            { address: getAddressString() },
             true
         );
     } else {
         geocodeAddress(geocoder, map, infowindow, { location: latlng });
     }
 
-    if (null != document.getElementById("postal_code")) {
-        document
-            .getElementById("postal_code")
-            .addEventListener("blur", function () {
-                var sel = document.getElementById("shop_country_code");
-                var country = sel.options[sel.selectedIndex].text;
+    if (document.getElementById("postal_code") !== null) {
+        document.getElementById("postal_code").addEventListener("blur", function () {
+            let sel = document.getElementById("shop_country_code");
+            let country = sel.options[sel.selectedIndex].text;
 
-                var sel = document.getElementById("shop_state");
-                var state = sel.options[sel.selectedIndex].text;
+            sel = document.getElementById("shop_state");
+            let state = sel.options[sel.selectedIndex].text;
 
-                address = document.getElementById("postal_code").value;
-                address = country + " " + state + " " + address;
-                geocodeAddress(geocoder, map, infowindow, { address: address });
-            });
+            let address = document.getElementById("postal_code").value;
+            address = country + " " + state + " " + address;
+
+            geocodeAddress(geocoder, map, infowindow, { address });
+        });
     }
 
-    if (null != document.getElementById("shop_state")) {
-        document
-            .getElementById("shop_state")
-            .addEventListener("change", function () {
-                var sel = document.getElementById("shop_country_code");
-                var country = sel.options[sel.selectedIndex].text;
+    if (document.getElementById("shop_state") !== null) {
+        document.getElementById("shop_state").addEventListener("change", function () {
+            let sel = document.getElementById("shop_country_code");
+            let country = sel.options[sel.selectedIndex].text;
 
-                var sel = document.getElementById("shop_state");
-                var state = sel.options[sel.selectedIndex].text;
+            sel = document.getElementById("shop_state");
+            let state = sel.options[sel.selectedIndex].text;
 
-                address = country + " " + state;
+            let address = country + " " + state;
 
-                geocodeAddress(geocoder, map, infowindow, { address: address });
-            });
+            geocodeAddress(geocoder, map, infowindow, { address });
+        });
     }
 
-    if (null != document.getElementById("addr_state_id")) {
-        document
-            .getElementById("addr_state_id")
-            .addEventListener("change", function () {
-                var sel = document.getElementById("addr_country_id");
-                var country = sel.options[sel.selectedIndex].text;
+    if (document.getElementById("addr_state_id") !== null) {
+        document.getElementById("addr_state_id").addEventListener("change", function () {
+            let sel = document.getElementById("addr_country_id");
+            let country = sel.options[sel.selectedIndex].text;
 
-                var sel = document.getElementById("addr_state_id");
-                var state = sel.options[sel.selectedIndex].text;
+            sel = document.getElementById("addr_state_id");
+            let state = sel.options[sel.selectedIndex].text;
 
-                address = country + " " + state;
+            let address = country + " " + state;
 
-                geocodeAddress(geocoder, map, infowindow, { address: address });
-            });
+            geocodeAddress(geocoder, map, infowindow, { address });
+        });
     }
 
-    if (null != document.getElementById("shop_country_code")) {
+    if (document.getElementById("shop_country_code") !== null) {
         document
             .getElementById("shop_country_code")
             .addEventListener("change", function () {
-                var sel = document.getElementById("shop_country_code");
-                var country = sel.options[sel.selectedIndex].text;
+                let sel = document.getElementById("shop_country_code");
+                let country = sel.options[sel.selectedIndex].text;
+
                 geocodeAddress(geocoder, map, infowindow, { address: country });
             });
     }
 
     if (
-        "undefined" == typeof $("#" + elementId).data("syncFormToMap") ||
-        1 == $("#" + elementId).data("syncFormToMap")
+        typeof $("#" + elementId).data("syncFormToMap") === "undefined" ||
+        $("#" + elementId).data("syncFormToMap") == 1
     ) {
         $(document).on(
             "change",
@@ -1076,11 +1047,35 @@ function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
                     geocoder,
                     map,
                     infowindow,
-                    { address: `${getAddressString()}` },
+                    { address: getAddressString() },
                     true
                 );
             }
         );
+    }
+    setTimeout(() => {
+        google.maps.event.trigger(map, "resize");
+        map.setCenter(marker.position);
+    }, 300);
+}
+
+function updateRadius(position, elementId) {
+    const radius = $("#" + elementId).data("radius");
+    if (!radius) return;
+
+    if (!(radiusCircle instanceof google.maps.Circle)) {
+        radiusCircle = new google.maps.Circle({
+            map,
+            center: position,
+            radius: Number(radius),
+            strokeColor: "#FF0000",
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: "#FF0000",
+            fillOpacity: 0.35
+        });
+    } else {
+        radiusCircle.setCenter(position);
     }
 }
 
@@ -1106,57 +1101,54 @@ function geocodeAddress(
     geocoder.geocode(address, function (results, status) {
         if (status === google.maps.GeocoderStatus.OK) {
             resultsMap.setCenter(results[0].geometry.location);
-            if (marker && marker.setMap) {
-                marker.setMap(null);
+
+            if (marker && marker.map) {
+                marker.map = null;
             }
-            marker = new google.maps.Marker({
+
+            marker = new google.maps.marker.AdvancedMarkerElement({
                 map: resultsMap,
                 position: results[0].geometry.location,
-                draggable: true,
+                gmpDraggable: true,
             });
 
             if (setLatLngOnly) {
+                const pos = marker.position;
                 if (
                     null != document.getElementById("lat") &&
                     null != document.getElementById("lng")
                 ) {
-                    document.getElementById("lat").value = marker
-                        .getPosition()
-                        .lat();
-                    document.getElementById("lng").value = marker
-                        .getPosition()
-                        .lng();
+                    document.getElementById("lat").value = pos.lat;
+                    document.getElementById("lng").value = pos.lng;
                 }
             }
             let radius = $("#" + elementId).data("radius");
-            if ("undefined" != typeof radius && "" != radius) {
-                google.maps.event.addListener(marker, "dragend", function () {
-                    radiusCircle.setMap(null);
+            if (radius) {
+                marker.addListener("dragend", () => {
+                    if (radiusCircle) {
+                        radiusCircle.setMap(null);
+                    }
                 });
             }
 
-            google.maps.event.addListener(marker, "dragend", function () {
-                geocoder.geocode(
-                    { latLng: marker.getPosition() },
-                    function (results, status) {
-                        if (status == google.maps.GeocoderStatus.OK) {
-                            geocodeSetData(results);
-                        }
+            marker.addListener("dragend", () => {
+                const pos = marker.position;
+                const latlng = { lat: pos.lat, lng: pos.lng };
+                geocoder.geocode({ location: latlng }, (results, status) => {
+                    if (status === google.maps.GeocoderStatus.OK) {
+                        geocodeSetData(results, elementId);
                     }
-                );
+                });
+                if (radius) updateRadius(latlng, elementId);
             });
 
-            if ("undefined" != typeof radius && "" != radius) {
-                radiusCircle = new google.maps.Circle({
-                    strokeColor: "#FF0000",
-                    strokeOpacity: 0.8,
-                    strokeWeight: 2,
-                    fillColor: "#FF0000",
-                    fillOpacity: 0.35,
-                    map,
-                    center: marker.getPosition(),
-                    radius: radius,
-                });
+            if (radius) {
+                const pos = marker.position;
+                const latlng = {
+                    lat: pos.lat,
+                    lng: pos.lng,
+                };
+                updateRadius(latlng, elementId);
             }
         } else {
             console.log(
@@ -1167,8 +1159,10 @@ function geocodeAddress(
 }
 
 function geocodeSetData(results, elementId = "map") {
-    document.getElementById("lat").value = marker.getPosition().lat();
-    document.getElementById("lng").value = marker.getPosition().lng();
+    const position = marker.position;
+
+    document.getElementById("lat").value = position.lat;
+    document.getElementById("lng").value = position.lng;
 
     let radius = $("#" + elementId).data("radius");
     if ("undefined" != typeof radius && "" != radius) {
@@ -1179,7 +1173,7 @@ function geocodeSetData(results, elementId = "map") {
             fillColor: "#FF0000",
             fillOpacity: 0.35,
             map,
-            center: marker.getPosition(),
+            center: marker.position,
             radius: radius,
         });
     }
@@ -1394,22 +1388,33 @@ function initMutipleMapMarker(
         console.warn("Invalid markers passed");
         return;
     }
+    const centerPos = {
+        lat: Number(centeredLat),
+        lng: Number(centeredLng)
+    };
+
     map = new google.maps.Map(document.getElementById(elementId), {
         zoom: 4,
-        center: new google.maps.LatLng(centeredLat, centeredLng),
-        mapTypeId: google.maps.MapTypeId.ROADMAP,
+        center: centerPos,
+        mapId: "DEMO_MAP_ID",
         mapTypeControlOptions: {
             style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
-            position: google.maps.ControlPosition.TOP_RIGHT, // Change position here
-        },
+            position: google.maps.ControlPosition.TOP_RIGHT
+        }
     });
 
-    new google.maps.Marker({
-        position: new google.maps.LatLng(centeredLat, centeredLng),
-        map: map,
+    const img = document.createElement("img");
+    img.src = fcom.makeUrl() + "images/pin3.png";
+    img.style.width = "32px";
+    img.style.height = "32px";
+
+    new google.maps.marker.AdvancedMarkerElement({
+        map,
+        position: centerPos,
         title: langLbl.currentSearchLocation,
-        icon: fcom.makeUrl() + "images/pin3.png",
+        content: img
     });
+
     infowindow = new google.maps.InfoWindow();
     createMarkers(markers);
     /* hide loader */
@@ -1517,53 +1522,68 @@ function createMarkers(markers) {
             console.warn("Invalid marker passed");
             return;
         }
-        if (marker["lat"] != "" || marker["lng"] != "") {
-            var newMarker = new google.maps.Marker({
-                position: new google.maps.LatLng(marker["lat"], marker["lng"]),
+
+        if (marker.lat === "" || marker.lng === "") {
+            return;
+        }
+
+        const position = {
+            lat: Number(marker.lat),
+            lng: Number(marker.lng),
+        };
+
+        /* ---- icon replacement for `icon:` ---- */
+        const markerImg = document.createElement("img");
+        markerImg.src = fcom.makeUrl() + "images/pin.png";
+        markerImg.style.width = "32px";
+        markerImg.style.height = "32px";
+        markerImg.style.cursor = "pointer";
+
+        /* ---- Advanced Marker ---- */
+        const newMarker = new google.maps.marker.AdvancedMarkerElement({
+            map: map,
+            position: position,
+            content: markerImg,
+            title: marker.title || "",
+        });
+
+        newMarker.refId = index;
+
+        /* ---- click event ---- */
+        markerImg.addEventListener("click", function () {
+            infowindow.close();
+            infowindow.setContent(marker.content);
+
+            infowindow.open({
                 map: map,
-                //title: marker['title'],
-                icon: fcom.makeUrl() + "images/pin.png",
-                refId: index,
+                anchor: newMarker,
             });
 
-            google.maps.event.addListener(
-                newMarker,
-                "click",
-                (function (newMarker) {
-                    return function () {
-                        infowindow.close();
-                        infowindow.setContent(marker["content"]);
-                        infowindow.open(map, newMarker);
+            google.maps.event.addListenerOnce(
+                infowindow,
+                "domready",
+                function () {
+                    const infoWindowElement =
+                        document.querySelector(".gm-style-iw-ch");
 
-                        // Add a title after the InfoWindow DOM is ready
-                        google.maps.event.addListener(
-                            infowindow,
-                            "domready",
-                            function () {
-                                // Select the target element inside the InfoWindow
-                                const infoWindowElement =
-                                    document.querySelector(".gm-style-iw-ch");
-                                if (
-                                    infoWindowElement &&
-                                    typeof langLbl.shopInfo != "undefined"
-                                ) {
-                                    infoWindowElement.innerHTML =
-                                        langLbl.shopInfo;
-                                }
-                            }
-                        );
-                    };
-                })(newMarker, index)
+                    if (
+                        infoWindowElement &&
+                        typeof langLbl.shopInfo !== "undefined"
+                    ) {
+                        infoWindowElement.innerHTML = langLbl.shopInfo;
+                    }
+                }
             );
-            mapMarker[index] = newMarker;
-        }
+        });
+
+        mapMarker[index] = newMarker;
     });
 }
 
 function clearMarkers() {
     $.each(mapMarker, function (index, marker) {
         if (typeof marker != "undefined") {
-            marker.setMap(null);
+            marker.map = null;
         }
     });
 }

@@ -597,14 +597,17 @@ function initProductMap(lat, lng) {
 
     const svgUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 
-    new google.maps.Marker({
-        position: centerLocation,
+    const img = document.createElement("img");
+    img.src = svgUrl;
+    img.style.width = "48px";
+    img.style.height = "48px";
+    img.style.transform = "translate(-50%, -50%)"; // anchor center
+
+    // 🔹 NEW Marker API
+    new google.maps.marker.AdvancedMarkerElement({
         map: map,
-        icon: {
-            url: svgUrl,
-            scaledSize: new google.maps.Size(48, 48),
-            anchor: new google.maps.Point(24, 24)
-        }
+        position: centerLocation,
+        content: img,
     });
 
     return map;
