@@ -621,6 +621,10 @@ function loadGeoLocationDelivery() {
             var lng = position.coords.longitude;
             codeLatLng(lat, lng, getGeoAddressDelivery);
             initMap(lat, lng);
+
+            setTimeout(() => {
+                updateRadius({ lat, lng }, "map");
+            }, 300);
         },
         function (error) {
             if (1 == error.code) {
@@ -1106,6 +1110,11 @@ function geocodeAddress(
                 marker.map = null;
             }
 
+            if (radiusCircle) {
+                radiusCircle.setMap(null);
+                radiusCircle = null;
+            }
+
             marker = new google.maps.marker.AdvancedMarkerElement({
                 map: resultsMap,
                 position: results[0].geometry.location,
@@ -1123,33 +1132,26 @@ function geocodeAddress(
                 }
             }
             let radius = $("#" + elementId).data("radius");
+
             if (radius) {
-                marker.addListener("dragend", () => {
-                    if (radiusCircle) {
-                        radiusCircle.setMap(null);
-                    }
-                });
+                const pos = marker.position;
+                updateRadius({ lat: pos.lat, lng: pos.lng }, elementId);
             }
 
             marker.addListener("dragend", () => {
                 const pos = marker.position;
                 const latlng = { lat: pos.lat, lng: pos.lng };
+
                 geocoder.geocode({ location: latlng }, (results, status) => {
                     if (status === google.maps.GeocoderStatus.OK) {
                         geocodeSetData(results, elementId);
                     }
                 });
-                if (radius) updateRadius(latlng, elementId);
-            });
 
-            if (radius) {
-                const pos = marker.position;
-                const latlng = {
-                    lat: pos.lat,
-                    lng: pos.lng,
-                };
-                updateRadius(latlng, elementId);
-            }
+                if (radius) {
+                    updateRadius(latlng, elementId);
+                }
+            });
         } else {
             console.log(
                 "Geocode was not successful for the following reason: " + status
@@ -1165,18 +1167,18 @@ function geocodeSetData(results, elementId = "map") {
     document.getElementById("lng").value = position.lng;
 
     let radius = $("#" + elementId).data("radius");
-    if ("undefined" != typeof radius && "" != radius) {
-        radiusCircle = new google.maps.Circle({
-            strokeColor: "#FF0000",
-            strokeOpacity: 0.8,
-            strokeWeight: 2,
-            fillColor: "#FF0000",
-            fillOpacity: 0.35,
-            map,
-            center: marker.position,
-            radius: radius,
-        });
-    }
+    // if ("undefined" != typeof radius && "" != radius) {
+    //     radiusCircle = new google.maps.Circle({
+    //         strokeColor: "#FF0000",
+    //         strokeOpacity: 0.8,
+    //         strokeWeight: 2,
+    //         fillColor: "#FF0000",
+    //         fillOpacity: 0.35,
+    //         map,
+    //         center: marker.position,
+    //         radius: radius,
+    //     });
+    // }
 
     let syncLatLngOnly = $("#" + elementId).data("syncLatlngOnly");
     if (
