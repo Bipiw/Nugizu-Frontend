@@ -989,7 +989,7 @@ function displayGeoAddress(address) {
     }
 }
 
-function loadGeoLocation() {
+function loadGeoLocation(elementId = 'map') {
     if (!CONF_ENABLE_GEO_LOCATION) {
         return;
     }
