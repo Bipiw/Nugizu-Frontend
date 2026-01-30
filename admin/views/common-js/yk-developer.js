@@ -669,7 +669,6 @@ async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
         }, 500);
     });
 
-    console.log('rreger');
     let radius = $('#' + elementId).data('radius');
     if ('undefined' != typeof radius && '' != radius) {
         google.maps.event.addListener(map, 'zoom_changed', function () {
@@ -795,7 +794,6 @@ function geocodeAddress(geocoder, resultsMap, _infowindow, address, setLatLngOnl
                 }, 500);
             });
 
-            console.log('rrergrgregegger');
             if ('undefined' != typeof radius && '' != radius) {
                 radiusCircle = new google.maps.Circle({
                     strokeColor: "#FF0000",
