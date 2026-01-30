@@ -669,6 +669,7 @@ async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
         }, 500);
     });
 
+    console.log('rreger');
     let radius = $('#' + elementId).data('radius');
     if ('undefined' != typeof radius && '' != radius) {
         google.maps.event.addListener(map, 'zoom_changed', function () {
@@ -794,6 +795,7 @@ function geocodeAddress(geocoder, resultsMap, _infowindow, address, setLatLngOnl
                 }, 500);
             });
 
+            console.log('rrergrgregegger');
             if ('undefined' != typeof radius && '' != radius) {
                 radiusCircle = new google.maps.Circle({
                     strokeColor: "#FF0000",
@@ -1001,10 +1003,34 @@ function loadGeoLocation() {
         function (position) {
             var lat = position.coords.latitude;
             var lng = position.coords.longitude;
+
+            const currentPos = {
+                lat: lat,
+                lng: lng
+            };
+
+            let radius = $('#' + elementId).data('radius');
+            if (typeof radius !== 'undefined' && radius !== '') {
+                if (typeof radiusCircle !== 'undefined' && radiusCircle) {
+                    radiusCircle.setMap(null);
+                }
+
+                radiusCircle = new google.maps.Circle({
+                    strokeColor: "#FF0000",
+                    strokeOpacity: 0.8,
+                    strokeWeight: 2,
+                    fillColor: "#FF0000",
+                    fillOpacity: 0.35,
+                    map: map,
+                    center: currentPos,
+                    radius: Number(radius), // meters
+                });
+            }
+
             codeLatLng(lat, lng, displayGeoAddress);
         },
         function (error) {
-            if (1 == error.code) {
+            if (error.code === 1) {
                 fcom.displayErrorMessage(error.message);
             }
         }

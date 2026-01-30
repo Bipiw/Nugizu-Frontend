@@ -566,7 +566,7 @@ function playVideo(videoPath, _type, filename) {
             .play();
     });
 }
-function initProductMap(lat, lng) {
+function initMap(lat, lng) {
 
     lat = lat || 28.5835;
     lng = lng || 77.2190;
@@ -583,6 +583,7 @@ function initProductMap(lat, lng) {
         zoomControl: true,
         streetViewControl: true,
         fullscreenControl: true,
+        mapId: "DEMO_MAP_ID"
     });
 
     if (Producttype == CLASSIFIED) {

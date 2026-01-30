@@ -240,7 +240,7 @@ if (
 
 if (!isset($_SESSION['geo_location']) && FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '') != '') { ?>
     <script
-        src="https://maps.googleapis.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places,marker&callback=initMap&v=weekly"
+        src="https://maps.googleapis.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places,marker&loading=async&callback=initMap&v=weekly"
         async
         defer>
     </script>

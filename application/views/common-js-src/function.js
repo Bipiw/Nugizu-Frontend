@@ -622,9 +622,9 @@ function loadGeoLocationDelivery() {
             codeLatLng(lat, lng, getGeoAddressDelivery);
             initMap(lat, lng);
 
-            setTimeout(() => {
-                updateRadius({ lat, lng }, "map");
-            }, 300);
+             setTimeout(() => {
+            updateRadius({ lat, lng }, "map");
+        }, 300);
         },
         function (error) {
             if (1 == error.code) {
