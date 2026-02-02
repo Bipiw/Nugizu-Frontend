@@ -91,6 +91,7 @@ div.faqanswer {
         border-radius: 50px !important;
         height: 3rem !important;
         @include bg-white;
+        color: var(--bg-white-text) !important;
         box-shadow: $shadow1 !important;
         border-color: transparent !important;
     }
