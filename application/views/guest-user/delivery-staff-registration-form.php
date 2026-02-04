@@ -48,7 +48,8 @@ $loadMap = ($distanceShippingModule && Shipping::DLV_HANDLING_TYPE_RADIUS == Fat
                                     <div class="form-on-map">
                                         <div class="form-on-map-group">
                                             <div class="form-on-map-field">
-                                                <gmp-place-autocomplete class="form-on-map-input" id="searchmyaddress" type="text"
+                                                <gmp-place-autocomplete class="gmp-place-autocomplete" id="searchmyaddress"
+                                                    type="text"
                                                     placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>"></gmp-place-autocomplete>
                                                 <button class="icn-detect" type="button"
                                                     onclick="loadGeoLocationDelivery(); return false;">
@@ -99,5 +100,5 @@ if (!empty($mapApiKey)) { ?>
     <script async
         src="https://maps.googleapis.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places,marker&callback=loadMap&v=weekly"
         defer>
-    </script>
+        </script>
 <?php }

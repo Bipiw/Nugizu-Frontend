@@ -164,7 +164,7 @@ if (null != $fld) {
                             <div class="form-on-map">
                                 <div class="form-on-map-group">
                                     <div class="form-on-map-field">
-                                        <gmp-place-autocomplete class="form-on-map-input pac-target-input" id="pac-input" type="text" placeholder="' . Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId) . '"></gmp-place-autocomplete>
+                                        <gmp-place-autocomplete class="gmp-place-autocomplete" id="pac-input" type="text" placeholder="' . Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId) . '"></gmp-place-autocomplete>
                                     </div>
                                 </div>
                             </div>
@@ -187,7 +187,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
 ?>
 
 <script type="text/javascript">
-    $("document").ready(function() {
+    $("document").ready(function () {
         <?php if ($shippedBySeller == 0) { ?>
             $(".selprod_cod_enabled_fld").hide();
         <?php } ?>
@@ -198,7 +198,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
             var lat = $('#selprod_lat').val() ?? 0;
             initMap(lat, lng);
         <?php } ?>
-        $("input[name='selprod_has_location']").change(function() {
+        $("input[name='selprod_has_location']").change(function () {
             if ($(this).is(":checked")) {
                 $('#serviceMapDivJS').removeClass('hidden');
             } else {
@@ -207,7 +207,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         });
         $("input[name='selprod_has_location']").trigger("change");
     });
-    $(document).on("click", "#copyBtn", function(e) {
+    $(document).on("click", "#copyBtn", function (e) {
         var textToCopy = $("#linkText a").attr("href") || $("#linkText").text();
 
         if (navigator.clipboard && window.isSecureContext) {

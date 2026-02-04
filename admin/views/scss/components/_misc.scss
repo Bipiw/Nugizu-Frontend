@@ -2004,8 +2004,8 @@ mark,
       margin-#{$end-direction}: 0.5rem;
 
       >img {
-       // width: 20px;
-       // height: 20px;
+        // width: 20px;
+        // height: 20px;
       }
     }
   }
@@ -3484,33 +3484,29 @@ $header-height: 65px;
     }
 
     &-field {
-      flex: 1;
-      position: relative;
-      // max-width: 350px;
-    }
-
-    &-input {
-
       @include bg-white;
       border-radius: $radius;
-      border: $border;
-      box-shadow: $shadow1;
-      font-size: 0.85rem;
-      font-weight: $font-weight-normal;
-      height: $height;
-      line-height: $height;
-      width: 100%;
-      padding: 0.5rem 1rem;
-      padding-#{$end-direction}: 4rem;
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+      position: relative;
+      padding: 0.5rem;
+
+      // max-width: 350px;
+      .gmp-place-autocomplete {
+        flex: 1;
+        border: none;
+      }
     }
 
+
+
     .icn-detect {
-      background-color: transparent;
+      @include bg-white;
+      color: var(--bg-form);
+      aspect-ratio: 1/1;
       border: none;
-      color: $brand-color;
-      position: absolute;
-      top: 12px;
-      #{$end-direction}: 1rem;
+      border-#{$start-direction}: $border;
     }
 
     .btn-locate {

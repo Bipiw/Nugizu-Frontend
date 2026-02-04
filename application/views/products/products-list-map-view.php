@@ -56,12 +56,12 @@ foreach ($products as $product) {
 
 
 foreach ($productsByShop as $shopId => &$marker) {
-    $contentString = '<div class="seller-card seller-card-map">
-                <div class="seller-card-thumbnail">
-                    <img class="seller-card-img" src="' . UrlHelper::generateFullUrl('image', 'shopLogo', [$shopId, $siteLangId, ImageDimension::VIEW_SMALL]) . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_SMALL) . '>
+    $contentString = '<div class="seller-map">
+                <div class="seller-map-thumbnail">
+                    <img class="seller-map-img" src="' . UrlHelper::generateFullUrl('image', 'shopLogo', [$shopId, $siteLangId, ImageDimension::VIEW_MEDIUM]) . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_MEDIUM) . '>
                 </div>
-                <div class="seller-card-data">
-                <div class="seller-card-title">' . $marker['shop_name'] . '</div>                
+                <div class="seller-map-data">
+                <div class="seller-map-title">' . $marker['shop_name'] . '</div>                
                 </div> 
             </div>
             <ul class="gmap-list">';
@@ -69,7 +69,7 @@ foreach ($productsByShop as $shopId => &$marker) {
         $amount = CommonHelper::displayMoneyFormat($product['theprice']);
         $contentString .= '<li  class="gmap-list-item">
             <figure class="product-profile">
-            <div class="product-profile-thumbnail"><img class="product-img" width="36" height="auto" src="' . $product['img'] . '" alt="' . $product['name'] . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB) . '></div>
+            <div class="product-profile-thumbnail"><img class="product-img" height="auto" src="' . $product['img'] . '" alt="' . $product['name'] . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_PRODUCTS, ImageDimension::VIEW_THUMB) . '></div>
             <div class="product-profile-data"><div class="title"><a href="' . $product['url'] . '" title="' . $product['name'] . '">' . $product['name'] . '</a><div class="price">' . $amount . '</div></div>
                 
             </div>
@@ -84,7 +84,7 @@ foreach ($productsByShop as $shopId => &$marker) {
 <script>
     var markers = <?php echo json_encode($productsByShop); ?>;
     var realtedMarkers = <?php echo json_encode($productsBySelProdCode); ?>;
-    $(function() {
+    $(function () {
         initMutipleMapMarker(markers, 'productMapJs', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'),
             dragCallback);
         clearMarkers();
@@ -100,7 +100,7 @@ foreach ($productsByShop as $shopId => &$marker) {
         let relMarkers = realtedMarkers[selprodCode];
 
         if (relMarkers.length) {
-            $.each(relMarkers, function(index, marker) {
+            $.each(relMarkers, function (index, marker) {
                 relMarkers[index]['isDefault'] = (marker.selprod_id == selprod_id ? 1 : 0);
             });
         }

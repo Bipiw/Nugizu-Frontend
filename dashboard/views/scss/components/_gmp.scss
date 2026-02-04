@@ -1,0 +1,21 @@
+[data-theme="light"] {
+  gmp-place-autocomplete {
+    color-scheme: light;
+    font-family: inherit;
+  }
+}
+
+[data-theme="dark"] {
+  gmp-place-autocomplete {
+    color-scheme: dark;
+    font-family: inherit;
+  }
+}
+
+gmp-place-autocomplete {
+  font-family: inherit;
+  border: $input-border-style $input-border-width $input-border-color;
+}
+
+//
+.gmp-place-autocomplete {}

@@ -14,11 +14,12 @@ if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) 
                 <div class="form-on-map">
                     <div class="form-on-map-group">
                         <div class="form-on-map-field">
-                            <gmp-place-autocomplete class="form-on-map-input" id="searchmyaddress"
+                            <gmp-place-autocomplete class="gmp-place-autocomplete" id="searchmyaddress"
                                 placeholder="<?php echo Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $siteLangId); ?>"></gmp-place-autocomplete>
                             <button class="icn-detect" type="button" onclick="loadGeoLocation(); return false;">
                                 <svg class="svg" width="16" height="16">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#geo-location">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#geo-location">
                                     </use>
                                 </svg>
                             </button>

@@ -53,34 +53,29 @@
 		}
 
 		&-field {
+			@include bg-white;
+			border-radius: $radius;
+			display: flex;
+			gap: 0.5rem;
 			flex: 1;
 			position: relative;
+			padding: 0.5rem;
+
 			// max-width: 350px;
+			.gmp-place-autocomplete {
+				flex: 1;
+				border: none;
+			}
 		}
 
-		&-input {
-			font-size: 0.85rem;
-			font-weight: $font-weight-bold;
-			border-radius: $radius;
-			border: $border;
 
-			@include bg-white;
-			@include bg-white;
-			box-shadow: $shadow1;
-			height: $height;
-			line-height: $height;
-			width: 100%;
-			padding: 0.5rem 1rem;
-			padding-#{$end-direction}: 4rem;
-		}
 
 		.icn-detect {
-			background-color: transparent;
+			@include bg-white;
+			color: var(--bg-form);
+			aspect-ratio: 1/1;
 			border: none;
-			color: $brand-color;
-			position: absolute;
-			top: 12px;
-			#{$end-direction}: 1rem;
+			border-#{$start-direction}: $border;
 		}
 
 		.btn-locate {

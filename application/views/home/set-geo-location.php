@@ -22,7 +22,7 @@ $geoAddress = isset($_COOKIE["_ykGeoAddress"]) ? $_COOKIE["_ykGeoAddress"] : $ge
         <div class="form-group">
             <label class="form-label"><?php echo Labels::getLabel("LBL_CHANGE_LOCATION", $siteLangId); ?></label>
             <?php $value = ($geoAddress == Labels::getLabel("LBL_LOCATION", $siteLangId)) ? "" : $geoAddress; ?>
-            <gmp-place-autocomplete autocomplete="no" id="ga-autoComplete-header" class="geo-location_input  pac-target-input"
+            <gmp-place-autocomplete class="gmp-place-autocomplete" autocomplete="no" id="ga-autoComplete-header"
                 title="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>"
                 placeholder="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>" type="search"
                 name="location" value="<?php echo $value; ?>"></gmp-place-autocomplete>
