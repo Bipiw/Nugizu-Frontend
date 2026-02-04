@@ -59,10 +59,10 @@ if (FatApp::getConfig('CONF_ENABLE_GEO_LOCATION', FatUtility::VAR_INT, 0) && !em
                     ?>
                     <div class="geo-location_dropdown-menu">
                         <div class="geo-location_body">
-                            <input autocomplete="no" id="ga-autoComplete-mobile" class="geo-location_input pac-target-input"
+                            <gmp-place-autocomplete autocomplete="no" id="ga-autoComplete-mobile" class="geo-location_input pac-target-input"
                                 title="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>"
                                 placeholder="<?php echo Labels::getLabel('LBL_TYPE_YOUR_ADDRESS', $siteLangId); ?>"
-                                type="text" name="location" value="<?php echo $geoAddress; ?>">
+                                name="location" value="<?php echo $geoAddress; ?>"></gmp-place-autocomplete>
                             <div class="or">
                                 <span><?php echo Labels::getLabel("LBL_OR", $siteLangId); ?></span>
                             </div>
