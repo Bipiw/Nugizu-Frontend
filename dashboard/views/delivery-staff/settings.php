@@ -19,8 +19,7 @@ if (isset($frm) && null != $frm) {
     $fld->htmlAfterField = '<button class="icn-detect" type="button" onclick="loadGeoLocationDelivery(); return false;">
                             <svg class="svg" width="16" height="16">
                                 <use xlink:href="' . CONF_WEBROOT_URL . 'images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#geo-location">
-                            </use></svg></button>';
-    $fld->fieldWrapper = ['<div class="form-on-map-field">', '</div>'];
+                            </use></svg></button></div>';
     $fld = $frm->getField('suc_delivery_radius');
     $fld->setFieldTagAttribute('class', 'radiusJs');
     $fld->developerTags['col'] = 3;
