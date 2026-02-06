@@ -26,6 +26,7 @@
                             <?php
                             $btn = $frm->getField('btn_submit');
                             $btn->addFieldTagAttribute('class', 'btn btn-secondary');
+                            $btn->addFieldTagAttribute('id', 'btn-submit-pay');
                             $btn->addFieldTagAttribute('data-processing-text', Labels::getLabel('LBL_PLEASE_WAIT..', $siteLangId));
                             echo $frm->getFieldHtml('btn_submit');
                             ?>
@@ -48,3 +49,7 @@
         </div>
     </div>
 </section>
+
+<script>
+    $('input[name="btn_submit"]').trigger('click');
+</script>
