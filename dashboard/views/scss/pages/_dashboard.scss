@@ -1544,17 +1544,28 @@ input.sp-input {
 		top: 4rem;
 	}
 
+	&-group {
+		display: flex;
+		gap: 1rem;
+		flex: 1 1 100%;
+		position: relative;
+	}
+
 	&-field {
 		@include bg-white;
 		border-radius: $radius;
 		display: flex;
-		gap: 1rem;
+		gap: 0.5rem;
 		flex: 1;
 		position: relative;
+		padding: 0;
+		width: 100%;
+		max-width: 100%;
 
 		// max-width: 350px;
 		.gmp-place-autocomplete {
 			flex: 1;
+			border: none;
 		}
 	}
 
@@ -1562,6 +1573,7 @@ input.sp-input {
 		@include bg-white;
 		color: var(--bg-form);
 		aspect-ratio: 1/1;
+		width: 40px;
 		border: none;
 		border-#{$start-direction}: $border;
 	}
