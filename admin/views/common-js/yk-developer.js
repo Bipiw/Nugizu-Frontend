@@ -605,7 +605,7 @@ async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
         address = address + " " + zip.value;
     }
 
-    marker = new AdvancedMarkerElement({
+    marker = new google.maps.marker.AdvancedMarkerElement({
         map: map,
         position: latlng,
         gmpDraggable: true,

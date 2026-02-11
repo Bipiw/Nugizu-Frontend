@@ -29,7 +29,9 @@ echo $this->getJsCssIncludeHtml(!CONF_DEVELOPMENT_MODE, false, true, false, fals
 <?php $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
 if (!empty($mapApiKey)) { ?>
     <script
-        src="https://maps.googleapis.com/maps/api/js?key=<?php echo $mapApiKey; ?>&v=weekly&libraries=places,marker&callback=initMap&loading=async">
+        async
+        src="https://maps.googleapis.com/maps/api/js?key=<?php echo $mapApiKey; ?>&v=weekly&libraries=places,marker&callback=initMap&v=weekly"
+        defer>
     </script>
 <?php }
 
