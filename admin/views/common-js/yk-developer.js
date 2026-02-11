@@ -576,7 +576,6 @@ async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
 
     if (typeof google !== 'object' || typeof google.maps !== 'object') { return; }
 
-    const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
     map = new google.maps.Map(document.getElementById(elementId), {
         zoom: 12,
         center: latlng,

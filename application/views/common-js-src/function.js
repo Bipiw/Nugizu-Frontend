@@ -915,7 +915,8 @@ async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
     map = new google.maps.Map(document.getElementById(elementId), {
         center: latlng,
         zoom: 8,
-        mapId: "DEMO_MAP_ID"
+        mapId: "DEMO_MAP_ID",
+        streetViewControl: false
     });
 
     geocoder = new google.maps.Geocoder();
@@ -1399,6 +1400,7 @@ function initMutipleMapMarker(
         zoom: 4,
         center: centerPos,
         mapId: "DEMO_MAP_ID",
+        streetViewControl: false,
         mapTypeControlOptions: {
             style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
             position: google.maps.ControlPosition.TOP_RIGHT
