@@ -22,13 +22,17 @@ $registerFrm->developerTags['colClassPrefix'] = 'col-lg-12  col-sm-';
 $registerFrm->developerTags['fld_default_col'] = 12;
 
 echo $registerFrm->getFormTag();
+
+if (null != $registerFrm->getField('g-recaptcha-response')) {
+    echo $registerFrm->getFieldHTML('g-recaptcha-response');
+}
 ?>
 <div class="row gx-2">
     <div class="col-lg-6">
         <div class="form-group">
-            <?php $fld = $registerFrm->getField('user_name');?>
+            <?php $fld = $registerFrm->getField('user_name'); ?>
             <label class="form-label" for="<?php echo $fld->setId(); ?>">
-                <?php 
+                <?php
                 echo $fld->getCaption();
                 ?>
             </label>
@@ -155,3 +159,11 @@ echo $registerFrm->getFormTag();
 </div>
 </form>
 <?php echo $registerFrm->getExternalJs(); ?>
+
+<?php
+$siteKey = FatApp::getConfig('CONF_RECAPTCHA_SITEKEY', FatUtility::VAR_STRING, '');
+$secretKey = FatApp::getConfig('CONF_RECAPTCHA_SECRETKEY', FatUtility::VAR_STRING, '');
+if (!empty($siteKey) && !empty($secretKey)) { ?>
+    <script defer src='https://www.google.com/recaptcha/api.js?onload=googleCaptcha&render=<?php echo $siteKey; ?>'>
+    </script>
+<?php } ?>

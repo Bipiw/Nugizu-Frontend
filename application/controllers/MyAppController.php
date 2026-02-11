@@ -466,6 +466,8 @@ class MyAppController extends FatController
             $fld1->requirements()->setCompareWith('user_password', 'eq', Labels::getLabel('FRM_PASSWORD', $siteLangId));
         }
 
+        CommonHelper::addCaptchaField($frm);
+
         $fld = $frm->addCheckBox('', 'agree', 1);
         $fld->requirements()->setRequired();
         $fld->requirements()->setCustomErrorMessage(Labels::getLabel('FRM_TERMS_CONDITION_IS_MANDATORY.', $siteLangId));
