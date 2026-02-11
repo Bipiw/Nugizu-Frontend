@@ -13,7 +13,7 @@ You will require the following server specifications for setting up the Yokart s
    - Supported Web Servers: 
        - Apache 2.4.x
        - Nginx
-   - PHP Compatibility: 8.1
+   - PHP Compatibility: 8.3
    - Server Hosting :
        - Ability to run scheduled jobs.
        - Ability to override options in .htaccess files
@@ -32,7 +32,7 @@ You will require the following server specifications for setting up the Yokart s
        - Memory_limit 64M or more (Some pages with advanced feature may need upto 128M)
        - bcmath
    - My SQL:
-       - 5.7 or greater
+       - 8.0 or greater
        - sql_mode - strict_trans_tables should be disabled.
 
 ## Documentation & Updates
@@ -56,7 +56,7 @@ You will require the following server specifications for setting up the Yokart s
 
 	- You are able to aceess the server using **SSH**.
 	- You have installed **Apache** , **MySql** and **PHP** on linux server.
-	- You have installed ioncube loader compatible to **Fatbit library v2.4**
+	- You have installed ioncube loader compatible to **Fatbit library v2.6**
 
 1. **Clone Yo!Kart**
 
@@ -79,7 +79,7 @@ You will require the following server specifications for setting up the Yokart s
 
     Download and install Fatbit library and unzip to library directory.
 
-		wget http://fatlib.4livedemo.com/download/v2.4/core.zip
+		wget http://fatlib.4livedemo.com/download/v2.6/core.zip
 		unzip core.zip -d library
 		rm core.zip
 

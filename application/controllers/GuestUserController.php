@@ -465,6 +465,15 @@ class GuestUserController extends MyAppController
             FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'RegistrationForm', [], CONF_WEBROOT_FRONTEND));
         }
 
+        if (false === MOBILE_APP_API_CALL && !CommonHelper::verifyCaptcha()) {
+            $message = Labels::getLabel('ERR_THAT_CAPTCHA_WAS_INCORRECT', $this->siteLangId);
+            if (true === MOBILE_APP_API_CALL) {
+                FatUtility::dieJsonError($message);
+            }
+            Message::addErrorMessage($message);
+            FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'RegistrationForm', [], CONF_WEBROOT_FRONTEND));
+        }
+
         $post['user_phone_dcode'] = $dialCode;
         $post['user_is_buyer'] = User::USER_TYPE_BUYER;
         $post['user_preferred_dashboard'] = User::USER_BUYER_DASHBOARD;
@@ -1727,6 +1736,15 @@ class GuestUserController extends MyAppController
         if ($post === false) {
             $msg = current($frm->getValidationErrors());
             LibHelper::exitWithError($msg, true);
+        }
+
+        if (false === MOBILE_APP_API_CALL && !CommonHelper::verifyCaptcha()) {
+            $message = Labels::getLabel('ERR_THAT_CAPTCHA_WAS_INCORRECT', $this->siteLangId);
+            if (true === MOBILE_APP_API_CALL) {
+                FatUtility::dieJsonError($message);
+            }
+            Message::addErrorMessage($message);
+            FatApp::redirectUser(UrlHelper::generateUrl('GuestUser', 'deliveryStaffRegistrationForm', [], CONF_WEBROOT_FRONTEND));
         }
         $post['user_state_id'] = FatApp::getPostedData('user_state_id', FatUtility::VAR_INT, 0);
         /* validate phone */
