@@ -748,8 +748,6 @@
     }
 
     &-icon {
-
-
         @include bg-white;
         @include placeholder;
         border: solid 1px rgba(0, 0, 0, 0.1);
@@ -760,12 +758,16 @@
         min-width: 80px;
         width: 100%;
         height: 100%;
+
         // width: 5rem;
         // height: 5rem;
         // @include media-breakpoint-up(xl) {
         //   width: 8.75rem;
         //   height: 8.75rem;
         // }
+        img {
+            border-radius: 50%;
+        }
     }
 
     &-block {
