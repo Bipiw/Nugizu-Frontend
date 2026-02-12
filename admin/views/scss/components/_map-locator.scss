@@ -36,13 +36,13 @@
 		flex-direction: column;
 		position: absolute;
 		z-index: 1;
-		top: 1rem;
+		top: 5rem;
 		right: 1rem;
 		left: 1rem;
 
 		@include media-breakpoint-up(lg) {
 			// flex-flow: row wrap;
-			top: 4rem;
+			//top: 4rem;
 		}
 
 		&-group {
@@ -60,6 +60,8 @@
 			flex: 1;
 			position: relative;
 			padding: 0.5rem;
+			width: 100%;
+			max-width: 100%;
 
 			// max-width: 350px;
 			.gmp-place-autocomplete {

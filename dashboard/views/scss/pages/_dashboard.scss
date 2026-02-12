@@ -1532,7 +1532,7 @@ input.sp-input {
 	flex-direction: column;
 	position: absolute;
 	z-index: 1;
-	top: 1rem;
+	top: 5rem;
 	right: 1rem;
 	left: 1rem;
 	padding: 1rem;
@@ -1541,7 +1541,7 @@ input.sp-input {
 
 	@include media-breakpoint-up(lg) {
 		// flex-flow: row wrap;
-		top: 4rem;
+		//top: 4rem;
 	}
 
 	&-group {

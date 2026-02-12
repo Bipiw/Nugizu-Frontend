@@ -160,7 +160,7 @@ if (null != $fld) {
     $fld->developerTags['colWidthValues'] = [null, '12', null, null];
     $fld->htmlAfterField = '<div class="distance-map" id="serviceMapDivJS">
                         <div class="distance-map-body">
-                        <div class="delivery-map" data-autocomplete="pac-input" id="map" style="height: 400px; width: 400px;"></div>
+                        <div class="delivery-map" data-autocomplete="pac-input" id="map"></div>
                             <div class="form-on-map">
                                 <div class="form-on-map-group">
                                     <div class="form-on-map-field">
@@ -193,7 +193,7 @@ require_once(CONF_THEME_PATH . '_partial/listing/form.php');
         <?php } ?>
         $("#selprod_track_inventory").trigger('change');
         var includeEditor = false;
-        <?php if (($product_type == Product::PRODUCT_TYPE_SERVICE || $product_type == Product::PRODUCT_TYPE_CLASSIFIED)  && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
+        <?php if (($product_type == Product::PRODUCT_TYPE_SERVICE || $product_type == Product::PRODUCT_TYPE_CLASSIFIED) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
             var lng = $('#selprod_lng').val() ?? 0;
             var lat = $('#selprod_lat').val() ?? 0;
             initMap(lat, lng);

@@ -469,7 +469,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     flex-direction: column;
     position: absolute;
     z-index: 1;
-    top: 1rem;
+    top: 5rem;
     #{$end-direction}: 1rem;
     #{$start-direction}: 1rem;
     max-width: 500px;
@@ -477,7 +477,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
     @include media-breakpoint-up(lg) {
         // flex-flow: row wrap;
-        top: 4rem;
+        //top: 4rem;
     }
 
     &-group {

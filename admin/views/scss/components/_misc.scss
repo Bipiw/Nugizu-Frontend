@@ -3451,10 +3451,12 @@ $header-height: 65px;
     position: relative;
   }
 
-  &-ui {
+  .delivery-map {
     width: 100%;
-    min-height: 450px;
+    aspect-ratio: 1/1;
+    min-height: 400px;
   }
+
 
   .form-on-map {
     $height: 52px !important;
@@ -3465,7 +3467,7 @@ $header-height: 65px;
     flex-direction: column;
     position: absolute;
     z-index: 1;
-    top: 1rem;
+    top: 5rem;
     #{$end-direction}: 1rem;
     #{$start-direction}: 1rem;
     max-width: 500px;
@@ -3473,7 +3475,7 @@ $header-height: 65px;
 
     @include media-breakpoint-up(lg) {
       // flex-flow: row wrap;
-      top: 4rem;
+      // top: 4rem;
     }
 
     &-group {
@@ -3491,6 +3493,10 @@ $header-height: 65px;
       flex: 1;
       position: relative;
       padding: 0.5rem;
+      width: 100%;
+      max-width: 100%;
+
+
 
       // max-width: 350px;
       .gmp-place-autocomplete {
@@ -3516,9 +3522,7 @@ $header-height: 65px;
   }
 }
 
-.pac-container {
-  z-index: $zindex-modal;
-}
+
 
 [dir="rtl"] .default-ltr {
   direction: ltr;
