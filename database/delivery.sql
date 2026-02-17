@@ -200,7 +200,7 @@ ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
 -- -----------------End Custom Fields----------------------
 
-INSERT INTO `tbl_tax_categories` (`taxcat_id`, `taxcat_identifier`, `taxcat_code`, `taxcat_parent`, `taxcat_plugin_id`, `taxcat_active`, `taxcat_deleted`) VALUES ('-1', 'Default', '-1', '0', '', '1', '0') ON DUPLICATE KEY UPDATE taxcat_id = VALUES(taxcat_id), taxcat_identifier = VALUES(taxcat_identifier), taxcat_code = VALUES(taxcat_code), taxcat_parent = VALUES(taxcat_parent), taxcat_plugin_id = VALUES(taxcat_plugin_id), taxcat_active = VALUES(taxcat_active), taxcat_deleted = VALUES(taxcat_deleted);
+INSERT INTO `tbl_tax_categories` (`taxcat_id`, `taxcat_identifier`, `taxcat_code`, `taxcat_parent`, `taxcat_plugin_id`, `taxcat_active`, `taxcat_deleted`) VALUES ('-1', 'Default', '-1', '0', 0, '1', '0') ON DUPLICATE KEY UPDATE taxcat_id = VALUES(taxcat_id), taxcat_identifier = VALUES(taxcat_identifier), taxcat_code = VALUES(taxcat_code), taxcat_parent = VALUES(taxcat_parent), taxcat_plugin_id = VALUES(taxcat_plugin_id), taxcat_active = VALUES(taxcat_active), taxcat_deleted = VALUES(taxcat_deleted);
 ALTER TABLE `tbl_order_seller_subscriptions` ADD `ossubs_addon_plan_id` int NOT NULL AFTER `ossubs_price`;
 ALTER TABLE `tbl_seller_packages` ADD `spackage_listing_priority` int NOT NULL AFTER `spackage_rfq_offers_allowed`;
 ALTER TABLE `tbl_shops` ADD `shop_listing_priority` int NOT NULL AFTER `shop_rfq_enabled`;
@@ -235,7 +235,7 @@ CREATE TABLE `tbl_order_product_booked_slots`(
 ALTER TABLE `tbl_order_product_specifics` ADD `ops_booked_slots` JSON NOT NULL AFTER `op_special_price`;
 ALTER TABLE `tbl_attribute_group_attributes` ADD `attr_options_identifier` MEDIUMTEXT NOT NULL AFTER `attr_type`;
 ALTER TABLE `tbl_attribute_group_attributes` DROP `attr_display_in_listing`;
-INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_type`, `epage_content_for`, `epage_active`, `epage_default`, `epage_default_content`, `epage_extra_info`, `epage_updated_on`) VALUES (NULL, 'Import Custom Fields', '50', '1', '1', '', 'Import Custom Fields', '', now());
+INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_type`, `epage_content_for`, `epage_active`, `epage_default`, `epage_default_content`, `epage_extra_info`, `epage_updated_on`) VALUES (NULL, 'Import Custom Fields', '50', '1', '1', 0, 'Import Custom Fields', '', now());
 
 INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `etpl_subject`, `etpl_body`, `etpl_replacements`, `etpl_priority`, `etpl_status`) VALUES ('NEW_ORDER_ASSIGNED', '1', 'New Order Assigned', 'New Order Assigned - {order_number}', '<table width=\"600px\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin: 0 auto; table-layout: fixed; background: #ffffff; border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.04)\">\r\n    <tbody>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:20px 0 10px; text-align:center;\">\r\n                <h4\r\n                    style=\"font-weight:normal; text-transform:uppercase; color:#999;margin:0; padding:10px 0; font-size:18px;\">\r\n                </h4>\r\n                <h2 style=\"margin:0; font-size:34px; padding:0;\">New Order Assigned</h2>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td style=\"background:#fff;padding:0 30px; text-align:center; color:#999;vertical-align:top;\">\r\n                <table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\r\n                    <tbody>\r\n                        <tr>\r\n                            <td style=\"padding:20px 0 30px;\"><strong style=\"font-size:18px;color:#333;\">Dear {delivery_user_name}\r\n                                </strong><br />\r\n                                A new Order has been assigned to you with Order Number - {order_number}</td>\r\n                        </tr>\r\n                    </tbody>\r\n                </table>\r\n            </td>\r\n        </tr>\r\n    </tbody>\r\n</table>', '{delivery_user_name} delivery user name<br>\r\n{order_number} order number<br>\r\n{social_media_icons} <br>\r\n{contact_us_url} <br>\r\n', '5', '1')
 ON DUPLICATE KEY UPDATE etpl_subject = VALUES(etpl_subject), etpl_body = VALUES(etpl_body);
@@ -249,8 +249,8 @@ ON DUPLICATE KEY UPDATE etpl_subject = VALUES(etpl_subject), etpl_body = VALUES(
 INSERT INTO `tbl_sms_templates` (`stpl_code`, `stpl_lang_id`, `stpl_name`, `stpl_body`, `stpl_replacements`, `stpl_status`) VALUES ('ORDER_REASSIGNED', '1', 'Order Re-Assigned', 'Hello {delivery_user_name},\r\n\r\nWe wanted to inform you that the assignment for Order {order_number}, which was previously allocated to you, has now been reassigned to another delivery partner.\r\n\r\n{SITE_NAME} Team', '[{\"title\":\"Delivery User name\", \"variable\":\"{delivery_user_name}\"}, {\"title\":\"Order Number\", \"variable\":\"{order_number}\"}, {\"title\":\"Website Name\", \"variable\":\"{SITE_NAME}\"}]', '1')
 ON DUPLICATE KEY UPDATE stpl_body = VALUES(stpl_body), stpl_replacements = VALUES(stpl_replacements);
 ALTER TABLE `tbl_attribute_group_attributes` ADD UNIQUE(`attr_prodcat_id`, `attr_identifier`);
+ALTER TABLE `tbl_shop_specifics` CHANGE `shop_pickup_interval` `shop_pickup_interval` TINYINT(6) NOT NULL COMMENT 'In Mins';
 update `tbl_shop_specifics` set `shop_pickup_interval` = `shop_pickup_interval`*60 where `shop_pickup_interval` > 0;
-ALTER TABLE `tbl_shop_specifics` CHANGE `shop_pickup_interval` `shop_pickup_interval` TINYINT(4) NOT NULL COMMENT 'In Mins';
 
 ALTER TABLE `tbl_attribute_groups` ADD `attrgrp_prodcat_id` INT NOT NULL AFTER `attrgrp_identifier`;
 ALTER TABLE `tbl_attribute_groups` ADD UNIQUE(`attrgrp_identifier`, `attrgrp_prodcat_id`);
@@ -585,4 +585,4 @@ ON DUPLICATE KEY UPDATE plugin_identifier = VALUES(plugin_identifier), plugin_co
 INSERT INTO `tbl_cron_schedules` (`cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES ('clearCache', 'Cronjob/clearCache', '10080', '1');
 
 UPDATE `tbl_states` SET `state_code` = 'UK' WHERE `tbl_states`.`state_id` = 1493;
-INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'AuthorizeAim', '13', 'AuthorizeAim', '', '');
+INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'AuthorizeAim', '13', 'AuthorizeAim', 0, 1);
