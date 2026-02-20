@@ -456,10 +456,11 @@
 		max-width: 100px;
 		aspect-ratio: 1/1;
 		@include placeholder;
+		background-color: #636363;
 
 		img {
-			max-width: 100%;
-			width: 100%;
+			//max-width: 100%;
+			//width: 100%;
 		}
 
 
