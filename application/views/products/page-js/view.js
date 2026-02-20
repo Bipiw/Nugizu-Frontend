@@ -566,7 +566,7 @@ function playVideo(videoPath, _type, filename) {
             .play();
     });
 }
-function initProductMap(lat, lng) {
+function initMap(lat, lng) {
 
     lat = lat || 28.5835;
     lng = lng || 77.2190;
@@ -583,6 +583,7 @@ function initProductMap(lat, lng) {
         zoomControl: true,
         streetViewControl: true,
         fullscreenControl: true,
+        mapId: "DEMO_MAP_ID"
     });
 
     if (Producttype == CLASSIFIED) {
@@ -597,14 +598,23 @@ function initProductMap(lat, lng) {
 
     const svgUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 
-    new google.maps.Marker({
-        position: centerLocation,
+    const markerWrapper = document.createElement("div");
+    markerWrapper.style.width = "48px";
+    markerWrapper.style.height = "48px";
+
+    const img = document.createElement("img");
+    img.src = svgUrl;
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.display = "block";
+
+    markerWrapper.appendChild(img);
+
+    new google.maps.marker.AdvancedMarkerElement({
         map: map,
-        icon: {
-            url: svgUrl,
-            scaledSize: new google.maps.Size(48, 48),
-            anchor: new google.maps.Point(24, 24)
-        }
+        position: centerLocation,
+        content: markerWrapper,
+        anchor: new google.maps.Point(24, 48)
     });
 
     return map;

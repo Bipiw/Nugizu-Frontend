@@ -676,6 +676,10 @@ class ConfigurationsController extends ListingBaseController
                     $fld->setFieldTagAttribute('disabled', 'disabled');
                 }
 
+                $fld = $frm->addCheckBox(Labels::getLabel("FRM_ALLOW_SEARCH_ON_DRAG", $langId), 'CONF_ALLOW_SEARCH_ON_DRAG', 1, array(), false, 0);
+                HtmlHelper::configureSwitchForCheckbox($fld);
+                $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_WHEN_ACTIVATED_USER_WILL_GET_OPTIONS_TO_SEARCH_WILE_DRAGING_ON_MAP.", $langId) . "</span>";
+
                 $fld = $frm->addCheckBox(Labels::getLabel("FRM_SET_DEFAULT_GEO_LOCATION", $langId), 'CONF_DEFAULT_GEO_LOCATION', applicationConstants::YES, array(), false, applicationConstants::NO);
                 HtmlHelper::configureSwitchForCheckbox($fld, Labels::getLabel("FRM_SET_DEFAULT_LOCATION_FOR_PRODUCT_LISTING", $langId));
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];

@@ -12,7 +12,7 @@
         "pay-now/paynow-php-sdk": "2.2.1",
         "nyholm/psr7": "1.8.0",
         "php-http/curl-client": "2.2.1",
-        "phpunit/phpunit": "9.5.26",
+        "phpunit/phpunit": "^9.5.26",
         "khipu/khipu-api-client": "2.9.1",
         "easypost/easypost-php": "7.4.2",
         "mollie/mollie-api-php": "2.48.0",

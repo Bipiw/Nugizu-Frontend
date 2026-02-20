@@ -28,8 +28,8 @@ $(function () {
 			} else {
 				$(dv).html(ans.html);
 			}
-				$("#loadMoreBtnDiv").html(ans.loadMoreBtnHtml);
-				$("#favShopCount").html(ans.totalRecords);
+			$("#loadMoreBtnDiv").html(ans.loadMoreBtnHtml);
+			$("#favShopCount").html(ans.totalRecords);
 		});
 	};
 
@@ -45,9 +45,9 @@ $(function () {
 		fcom.updateWithAjax(fcom.makeUrl('Shops', 'search'), data, function (ans) {
 			fcom.closeProcessing();
 			fcom.removeLoader();
-				$('#mapShops--js').html(ans.html);
-				clearMarkers();
-				createMarkers(markers);
+			$('#mapShops--js').html(ans.html);
+			clearMarkers();
+			createMarkers(markers);
 		});
 	}
 
@@ -56,7 +56,7 @@ $(function () {
 			page = 1;
 		}
 		append = 'undefined' == typeof append ? 1 : append;
-		
+
 		currPage = page;
 		var frm = document.frmSearchShopsPaging;
 		$(frm.page).val(page);
@@ -79,15 +79,15 @@ $(function () {
 	};
 
 	$(document).on("change", "select[name=pageSizeSelectMap]", function () {
-        var selectedVal = $(this).val();
-        $("form[name=frmSearchShopsPagingMap] input[name=viewType]").val(
-            "popupShops"
-        );
-        $("form[name=frmSearchShopsPagingMap] input[name=pageSize]").val(
-            selectedVal
-        );
-        goToShopSearchPage();
-    });
+		var selectedVal = $(this).val();
+		$("form[name=frmSearchShopsPagingMap] input[name=viewType]").val(
+			"popupShops"
+		);
+		$("form[name=frmSearchShopsPagingMap] input[name=pageSize]").val(
+			selectedVal
+		);
+		goToShopSearchPage();
+	});
 
 	dragCallback = function (dragendMap) {
 		canSetCookie = true;
@@ -106,20 +106,22 @@ $(function () {
 		fcom.updateWithAjax(fcom.makeUrl('Shops', 'search'), data, function (ans) {
 			$.facebox(ans.html, "modal-fullscreen modal-map");
 			fcom.displaySuccessMessage();
+			initMutipleMapMarker(markers, 'shopMap--js', getCookie('_ykGeoLat'), getCookie('_ykGeoLng'), dragCallback);
 		});
 	};
 
 })();
 
 $(document).on('mouseover mouseout', '#mapShops--js > li', function (e) {
-	let shopId = $(this).data('shopid');
+	const shopId = $(this).data('shopid');
 	$.each(mapMarker, function (index, marker) {
-		if (typeof marker != 'undefined') {
-			let iconImage = fcom.makeUrl() + 'images/pin.png';
-			if (marker['refId'] == shopId && e.type == 'mouseover') {
-				iconImage = fcom.makeUrl() + 'images/pin2.png';
-			}
-			marker.setIcon(iconImage);
+		if (!marker || !marker.content) return;
+		const imgEl = marker.content;
+		if (!(imgEl instanceof HTMLImageElement)) return;
+		let iconImage = fcom.makeUrl() + 'images/pin.png';
+		if (marker.refId == shopId && e.type === 'mouseover') {
+			iconImage = fcom.makeUrl() + 'images/pin2.png';
 		}
+		imgEl.src = iconImage;
 	});
-})
+});

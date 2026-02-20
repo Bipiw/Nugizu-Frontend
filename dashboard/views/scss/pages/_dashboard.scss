@@ -1532,7 +1532,7 @@ input.sp-input {
 	flex-direction: column;
 	position: absolute;
 	z-index: 1;
-	top: 1rem;
+	top: 5rem;
 	right: 1rem;
 	left: 1rem;
 	padding: 1rem;
@@ -1541,39 +1541,41 @@ input.sp-input {
 
 	@include media-breakpoint-up(lg) {
 		// flex-flow: row wrap;
-		top: 4rem;
+		//top: 4rem;
+	}
+
+	&-group {
+		display: flex;
+		gap: 1rem;
+		flex: 1 1 100%;
+		position: relative;
 	}
 
 	&-field {
-		flex: 1;
-		position: relative;
-		// max-width: 350px;
-	}
-
-	&-input {
-		//background-color: #fff;
-		@include bg-white;
 		@include bg-white;
 		border-radius: $radius;
-		border: $border;
-		box-shadow: $shadow1;
-		font-size: 0.85rem;
-		font-weight: $font-weight-normal;
-		height: $height;
-		line-height: $height;
+		display: flex;
+		gap: 0.5rem;
+		flex: 1;
+		position: relative;
+		padding: 0;
 		width: 100%;
-		padding: 0.5rem 1rem;
-		padding-#{$end-direction}: 4rem !important;
+		max-width: 100%;
+
+		// max-width: 350px;
+		.gmp-place-autocomplete {
+			flex: 1;
+			border: none;
+		}
 	}
 
 	.icn-detect {
-		background-color: transparent;
+		@include bg-white;
+		color: var(--bg-form);
+		aspect-ratio: 1/1;
+		width: 40px;
 		border: none;
-		border-radius: 0;
-		color: $brand-color;
-		position: absolute;
-		top: 7px;
-		#{$end-direction}: 1rem;
+		border-#{$start-direction}: $border;
 	}
 
 	.btn-locate {
@@ -1581,8 +1583,6 @@ input.sp-input {
 		line-height: $height;
 	}
 }
-
-
 
 .empty-state {
 	.content {
@@ -1706,7 +1706,6 @@ input.sp-input {
 //reports
 .bg-form {
 	//background-color: #fff;
-	@include bg-white;
 	@include bg-white;
 	background-repeat: no-repeat;
 	background-size: cover;
