@@ -67385,3 +67385,14 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+UPDATE tbl_email_templates t
+SET etpl_priority = (
+    SELECT max_priority
+    FROM (
+        SELECT etpl_code, MAX(etpl_priority) AS max_priority
+        FROM tbl_email_templates
+        GROUP BY etpl_code
+    ) AS temp
+    WHERE temp.etpl_code = t.etpl_code
+);

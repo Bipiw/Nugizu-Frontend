@@ -6,7 +6,7 @@
     </h5>
 </div>
 <div class="modal-body form-edit">
-    <div class="form-edit-body loaderContainerJs">
+    <div class="form-edit-table loaderContainerJs">
         <div class="js-scrollable table-wrap table-responsive">
             <table class="table table-justified">
                 <thead>
