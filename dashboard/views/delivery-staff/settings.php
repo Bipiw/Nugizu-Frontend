@@ -8,7 +8,7 @@ if (isset($frm) && null != $frm) {
 
     $fldSubmit = $frm->getField('btn_submit');
     $frm->developerTags['fld_default_col'] = 2;
-    $fldSubmit->setFieldTagAttribute('class', 'btn btn-brand btn-wide');
+    $fldSubmit->setFieldTagAttribute('class', 'btn btn-brand');
 
     $fld = $frm->getField('location_autocomplete');
     $fld->overrideFldType('search');
@@ -38,79 +38,80 @@ if (isset($frm) && null != $frm) {
         <div class="card">
             <div class="card-body p-0">
                 <?php if (Shipping::DLV_HANDLING_TYPE_ZIP == FatApp::getConfig('CONF_DELIVERY_HANDLING_TYPE')) { ?>
-                    <div class="card-head border-0 py-4">
-                        <div class="card-head-label">
-                            <h5 class="card-title"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $siteLangId); ?>
-                            </h5>
+                <div class="card-head border-0 py-4">
+                    <div class="card-head-label">
+                        <h5 class="card-title"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES', $siteLangId); ?>
+                        </h5>
+                        <p class="form-text text-muted">
+                            <?php echo Labels::getLabel('LBL_PLEASE_ENTER_ZIP_CODES', $siteLangId); ?>
+                        </p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <input type="text" class="tagifyJs"
+                        placeholder="<?php echo Labels::getLabel('LBL_SEARCH_ZIP_CODE', $siteLangId); ?>"
+                        value='<?php echo json_encode($zipCodes); ?>'
+                        <?php echo empty($shopZipCodes) ? 'readonly' : ''; ?>>
+                    <?php if (empty($shopZipCodes)) { ?>
+                    <span
+                        class="form-text text-muted"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES_ARE_NOT_AVAILABLE'); ?></span>
+                    <?php } ?>
+                </div>
+
+                <script>
+                bindTagify = function() {
+                    var input = document.querySelectorAll('.tagifyJs');
+                    var list = '<?php echo json_encode($shopZipCodes); ?>';
+                    input.forEach(function(element) {
+                        tagify = new Tagify(element, {
+                            enforceWhitelist: true,
+                            whitelist: JSON.parse(list),
+                            dropdown: {
+                                position: 'input',
+                                enabled: 0 // show suggestions dropdown after 1 typed character
+                            }
+                        }).on('dropdown:select', bindZipCode).on('remove', removeZipCode);
+                    });
+                };
+                /* Bind Tagify */
+                bindZipCode = function(e) {
+                    fcom.ajax(fcom.makeUrl('DeliveryStaff', "bindZipCode"), 'zip_code=' + e.detail.data.value,
+                        function(t) {}, {
+                            fOutMode: 'json'
+                        });
+                }
+
+                removeZipCode = function(e) {
+                    fcom.ajax(fcom.makeUrl('DeliveryStaff', 'removeZipCode'), 'zip_code=' + e.detail.data.value,
+                        function(t) {}, {
+                            fOutMode: 'json'
+                        });
+                }
+
+                bindTagify();
+                </script>
+                <?php } else { ?>
+                <div class="map-wrap">
+                    <div class="address-map map-locator">
+                        <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0"
+                            data-sync-latlng-only="1"
+                            data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
+                        </div>
+                        <div class="form-on-map">
+                            <?php echo $frm->getFormHtml(); ?>
                             <p class="form-text text-muted">
-                                <?php echo Labels::getLabel('LBL_PLEASE_ENTER_ZIP_CODES', $siteLangId); ?>
+                                <?php $lbl = Labels::getLabel('LBL_DEFAULT_RADIUS_{RADIUS}KM`S_WILL_BE_CONSIDERED_IF_BLANK.', $siteLangId);
+                                    echo CommonHelper::replaceStringData($lbl, ['{RADIUS}' => CommonHelper::getDeliveryRadius(parentRadiusOnly: true)]); ?>
                             </p>
                         </div>
                     </div>
-                    <div class="card-body">
-                        <input type="text" class="tagifyJs"
-                            placeholder="<?php echo Labels::getLabel('LBL_SEARCH_ZIP_CODE', $siteLangId); ?>"
-                            value='<?php echo json_encode($zipCodes); ?>' <?php echo empty($shopZipCodes) ? 'readonly' : ''; ?>>
-                        <?php if (empty($shopZipCodes)) { ?>
-                            <span
-                                class="form-text text-muted"><?php echo Labels::getLabel('LBL_DELIVERY_ZIP_CODES_ARE_NOT_AVAILABLE'); ?></span>
-                        <?php } ?>
-                    </div>
-
-                    <script>
-                        bindTagify = function () {
-                            var input = document.querySelectorAll('.tagifyJs');
-                            var list = '<?php echo json_encode($shopZipCodes); ?>';
-                            input.forEach(function (element) {
-                                tagify = new Tagify(element, {
-                                    enforceWhitelist: true,
-                                    whitelist: JSON.parse(list),
-                                    dropdown: {
-                                        position: 'input',
-                                        enabled: 0 // show suggestions dropdown after 1 typed character
-                                    }
-                                }).on('dropdown:select', bindZipCode).on('remove', removeZipCode);
-                            });
-                        };
-                        /* Bind Tagify */
-                        bindZipCode = function (e) {
-                            fcom.ajax(fcom.makeUrl('DeliveryStaff', "bindZipCode"), 'zip_code=' + e.detail.data.value,
-                                function (t) { }, {
-                                fOutMode: 'json'
-                            });
-                        }
-
-                        removeZipCode = function (e) {
-                            fcom.ajax(fcom.makeUrl('DeliveryStaff', 'removeZipCode'), 'zip_code=' + e.detail.data.value,
-                                function (t) { }, {
-                                fOutMode: 'json'
-                            });
-                        }
-
-                        bindTagify();
-                    </script>
-                <?php } else { ?>
-                    <div class="map-wrap">
-                        <div class="address-map map-locator">
-                            <div class="delivery-map" id="map" data-autocomplete="searchmyaddress" data-sync-form-to-map="0"
-                                data-sync-latlng-only="1"
-                                data-radius="<?php echo CommonHelper::getDeliveryRadius(CommonHelper::IN_METERS); ?>">
-                            </div>
-                            <div class="form-on-map">
-                                <?php echo $frm->getFormHtml(); ?>
-                                <p class="form-text text-muted">
-                                    <?php $lbl = Labels::getLabel('LBL_DEFAULT_RADIUS_{RADIUS}KM`S_WILL_BE_CONSIDERED_IF_BLANK.', $siteLangId);
-                                    echo CommonHelper::replaceStringData($lbl, ['{RADIUS}' => CommonHelper::getDeliveryRadius(parentRadiusOnly: true)]); ?>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <script>
-                        $(window).on('load', function () {
-                            initMap("<?php echo $userLatLng['user_delivery_lat'] ?? 'null'; ?>",
-                                "<?php echo $userLatLng['user_delivery_lng'] ?? 'null'; ?>");
-                        });
-                    </script>
+                </div>
+                <script>
+                $(window).on('load', function() {
+                    initMap("<?php echo $userLatLng['user_delivery_lat'] ?? 'null'; ?>",
+                        "<?php echo $userLatLng['user_delivery_lng'] ?? 'null'; ?>");
+                });
+                </script>
                 <?php } ?>
             </div>
         </div>
