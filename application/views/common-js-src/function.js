@@ -607,6 +607,7 @@ function loadGeoLocation() {
             }
         }
     );
+    fcom.displaySuccessMessage(langLbl.successMessage);
 }
 
 function loadGeoLocationDelivery() {
