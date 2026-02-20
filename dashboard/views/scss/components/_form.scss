@@ -592,7 +592,7 @@ $form-bg-inverse: #fff;
   }
 
   .btn-search {
-    // margin-#{$start-direction}: 0.5rem;
+    margin-#{$start-direction}: 0.5rem;
 
     +.btn {
       margin-#{$start-direction}: 0.5rem;

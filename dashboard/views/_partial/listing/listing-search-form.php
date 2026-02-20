@@ -70,13 +70,13 @@ foreach ($frmFields['hidden'] as $fldName) {
 }
 
 if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
-    <div class="card-head mb-0">
-        <div class="card-head-label">
-            <div class="row">
-                <?php if (0 == $extraFldCount) { ?>
-                    <div class="col-md-12">
-                        <div class="input-group">
-                            <?php if (null != $keyWordFld) {
+<div class="card-head mb-0">
+    <div class="card-head-label">
+        <div class="row g-2">
+            <?php if (0 == $extraFldCount) { ?>
+            <div class="col-md-12">
+                <div class="input-group">
+                    <?php if (null != $keyWordFld) {
                                 echo $frmSearch->getFieldHtml('keyword');
                             } else {
                                 $fld = $frmSearch->getField($firstElement['name']);
@@ -92,23 +92,23 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
                                 echo $frmSearch->getFieldHtml($firstElement['name']);
                             }
                             ?>
-                            <div class="input-group-append">
-                                <?php
+                    <div class="input-group-append">
+                        <?php
                                 echo $frmSearch->getFieldHtml('btn_submit');
 
                                 if (null != $frmSearch->getField('btn_clear')) {
                                     echo $frmSearch->getFieldHtml('btn_clear');
                                 }
                                 ?>
-                            </div>
-                        </div>
                     </div>
-                <?php } else if (1 == $extraFldCount) { ?>
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <?php if (null != $keyWordFld) { ?>
-                                <label class="label"><?php echo $keyWordFld->getCaption(); ?></label>
-                            <?php echo $frmSearch->getFieldHtml('keyword');
+                </div>
+            </div>
+            <?php } else if (1 == $extraFldCount) { ?>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <?php if (null != $keyWordFld) { ?>
+                    <label class="label"><?php echo $keyWordFld->getCaption(); ?></label>
+                    <?php echo $frmSearch->getFieldHtml('keyword');
                             } else {
                                 $fld = $frmSearch->getField($firstElement['name']);
 
@@ -119,41 +119,41 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
                                 if (!$fld->getFieldtagAttribute('placeholder')) {
                                     $fld->setFieldtagAttribute('placeholder', $firstElement['caption']);
                                 } ?>
-                                <label class="label"><?php echo $fld->getCaption(); ?></label>
-                            <?php echo $frmSearch->getFieldHtml($firstElement['name']);
+                    <label class="label"><?php echo $fld->getCaption(); ?></label>
+                    <?php echo $frmSearch->getFieldHtml($firstElement['name']);
                             }
                             ?>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <?php
-                            $flds = current($frmFields['advSrchFlds'][0]);
-                            $fld = $frmSearch->getField($flds['name']);
-                            $class = (string) $fld->getFieldtagAttribute('class');
-                            $class .= (false === strpos($class, 'form-control') ? ' form-control' : '');
-                            $class = ltrim($class, ' ');
-                            $fld->setFieldtagAttribute('class', $class);
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <?php
+                                $flds = current($frmFields['advSrchFlds'][0]);
+                                $fld = $frmSearch->getField($flds['name']);
+                                $class = (string) $fld->getFieldtagAttribute('class');
+                                $class .= (false === strpos($class, 'form-control') ? ' form-control' : '');
+                                $class = ltrim($class, ' ');
+                                $fld->setFieldtagAttribute('class', $class);
 
-                            if (!$fld->getFieldtagAttribute('placeholder')) {
-                                $fld->setFieldtagAttribute('placeholder', $flds['caption']);
-                            } ?>
-                            <label class="label"><?php echo $fld->getCaption(); ?></label>
-                            <?php echo $frmSearch->getFieldHtml($flds['name']); ?>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label class="label"></label>
-                            <?php echo $frmSearch->getFieldHtml('btn_submit'); ?>
-                            <?php echo $frmSearch->getFieldHtml('btn_clear'); ?>
-                        </div>
-                    </div>
+                                if (!$fld->getFieldtagAttribute('placeholder')) {
+                                    $fld->setFieldtagAttribute('placeholder', $flds['caption']);
+                                } ?>
+                    <label class="label"><?php echo $fld->getCaption(); ?></label>
+                    <?php echo $frmSearch->getFieldHtml($flds['name']); ?>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="label"></label>
+                    <?php echo $frmSearch->getFieldHtml('btn_submit'); ?>
+                    <?php echo $frmSearch->getFieldHtml('btn_clear'); ?>
+                </div>
+            </div>
 
-                <?php } else { ?>
-                    <div class="col-md-12">
-                        <div class="input-group">
-                            <?php if (null != $keyWordFld) {
+            <?php } else { ?>
+            <div class="col-md-12">
+                <div class="input-group">
+                    <?php if (null != $keyWordFld) {
                                 echo $frmSearch->getFieldHtml('keyword');
                             } else {
                                 $fld = $frmSearch->getField($firstElement['name']);
@@ -168,30 +168,31 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
                                 echo $frmSearch->getFieldHtml($firstElement['name']);
                             }
                             ?>
-                            <?php if ($haveExtraFlds && $extraFldCount > 1) { ?>
-                                <a class="btn advanced-trigger collapsed advSrchToggleJs" data-bs-toggle="collapse"
-                                    href="#collapseKeyword" aria-expanded="true" aria-controls="collapseKeyword">
-                                    <svg class="svg" width="22" height="22">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#filter">
-                                        </use>
-                                    </svg>
-                                </a>
-                            <?php } ?>
-                            <div class="input-group-append advSrchBtnJs">
-                                <?php echo $frmSearch->getFieldHtml('btn_submit'); ?>
-                            </div>
-                        </div>
+                    <?php if ($haveExtraFlds && $extraFldCount > 1) { ?>
+                    <a class="btn advanced-trigger collapsed advSrchToggleJs" data-bs-toggle="collapse"
+                        href="#collapseKeyword" aria-expanded="true" aria-controls="collapseKeyword">
+                        <svg class="svg" width="22" height="22">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#filter">
+                            </use>
+                        </svg>
+                    </a>
+                    <?php } ?>
+                    <div class="input-group-append advSrchBtnJs">
+                        <?php echo $frmSearch->getFieldHtml('btn_submit'); ?>
                     </div>
-                <?php } ?>
+                </div>
             </div>
+            <?php } ?>
         </div>
     </div>
-    <?php if ($haveExtraFlds && $extraFldCount > 1) { ?>
-        <div class="advanced-search collapse advancedSearchJs" id="collapseKeyword">
-            <?php
+</div>
+<?php if ($haveExtraFlds && $extraFldCount > 1) { ?>
+<div class="advanced-search collapse advancedSearchJs" id="collapseKeyword">
+    <?php
             foreach ($frmFields['advSrchFlds'] as $itr => $fldsGroup) { ?>
-                <div class="row">
-                    <?php foreach ($fldsGroup as $frmFld) {
+    <div class="row g-2">
+        <?php foreach ($fldsGroup as $frmFld) {
                         $fld = $frmSearch->getField($frmFld['name']);
                         if ('btn_clear' == strtolower($frmFld['name'])) {
                             $clearBtn = $fld;
@@ -203,18 +204,18 @@ if (null != $keyWordFld || $haveExtraFlds || !empty($firstElement)) { ?>
                         $class = ltrim($class, ' ');
 
                         $fld->setFieldTagAttribute('class', $class);
-                    ?>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label class="label"><?php echo $fld->getCaption(); ?></label>
-                                <?php echo $fld->getHTML(); ?>
-                            </div>
-                        </div>
-                    <?php } ?>
-                </div>
-            <?php } ?>
-
+                        ?>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="label"><?php echo $fld->getCaption(); ?></label>
+                <?php echo $fld->getHTML(); ?>
+            </div>
         </div>
+        <?php } ?>
+    </div>
+    <?php } ?>
+
+</div>
 <?php }
 } ?>
 </form>
