@@ -34,8 +34,6 @@
         $this->includeTemplate('products/products-map-list-left.php', $productsData, false);
         ?>
     </div>
-
-
 </div>
 <?php
 $productsByShop = [];

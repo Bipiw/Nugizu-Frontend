@@ -31,9 +31,8 @@ $markers = [];
 
         </button>
     </div>
+    <ul class="interactive-stores-list stores" id="mapShops--js">
+        <?php
+        include(CONF_THEME_PATH . 'shops/search-list-map-view.php'); ?>
+    </ul>
 </div>
-
-<ul class="interactive-stores-list stores" id="mapShops--js">
-    <?php
-    include(CONF_THEME_PATH . 'shops/search-list-map-view.php'); ?>
-</ul>
