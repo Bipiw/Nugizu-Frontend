@@ -598,17 +598,23 @@ function initMap(lat, lng) {
 
     const svgUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 
+    const markerWrapper = document.createElement("div");
+    markerWrapper.style.width = "48px";
+    markerWrapper.style.height = "48px";
+
     const img = document.createElement("img");
     img.src = svgUrl;
-    img.style.width = "48px";
-    img.style.height = "48px";
-    img.style.transform = "translate(-50%, -50%)"; // anchor center
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.display = "block";
 
-    // 🔹 NEW Marker API
+    markerWrapper.appendChild(img);
+
     new google.maps.marker.AdvancedMarkerElement({
         map: map,
         position: centerLocation,
-        content: img,
+        content: markerWrapper,
+        anchor: new google.maps.Point(24, 48)
     });
 
     return map;
