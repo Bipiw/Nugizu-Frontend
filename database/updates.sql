@@ -1020,3 +1020,13 @@ ALTER TABLE `tbl_products` ADD INDEX(`product_active`, `product_deleted`);
 ALTER TABLE `tbl_seller_products` ADD INDEX(`selprod_active`, `selprod_deleted`);
 -- ----------------delivery module queries in delivery.sql------------
 
+UPDATE tbl_email_templates t
+SET etpl_priority = (
+    SELECT max_priority
+    FROM (
+        SELECT etpl_code, MAX(etpl_priority) AS max_priority
+        FROM tbl_email_templates
+        GROUP BY etpl_code
+    ) AS temp
+    WHERE temp.etpl_code = t.etpl_code
+);

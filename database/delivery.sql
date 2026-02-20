@@ -586,3 +586,14 @@ INSERT INTO `tbl_cron_schedules` (`cron_name`, `cron_command`, `cron_duration`, 
 
 UPDATE `tbl_states` SET `state_code` = 'UK' WHERE `tbl_states`.`state_id` = 1493;
 INSERT INTO `tbl_plugins` (`plugin_id`, `plugin_identifier`, `plugin_type`, `plugin_code`, `plugin_active`, `plugin_display_order`) VALUES (NULL, 'AuthorizeAim', '13', 'AuthorizeAim', '', '');
+
+UPDATE tbl_email_templates t
+SET etpl_priority = (
+    SELECT max_priority
+    FROM (
+        SELECT etpl_code, MAX(etpl_priority) AS max_priority
+        FROM tbl_email_templates
+        GROUP BY etpl_code
+    ) AS temp
+    WHERE temp.etpl_code = t.etpl_code
+);
