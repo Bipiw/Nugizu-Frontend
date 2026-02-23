@@ -158,7 +158,8 @@
 .custom-select2 {
 
     .select2-selection__clear {
-        display: none !important;
+        // display: none !important;
+        height: auto !important;
         aspect-ratio: 1 / 1;
         align-items: center;
         display: flex;
@@ -167,7 +168,7 @@
         background-color: $bg-gray-lightest;
         border: none;
         font-size: 1em;
-        margin-#{$end-direction}: 0;
+        margin-#{$end-direction}: 20px !important;
 
         .main[dir="rtl"] & {
             float: #{$start-direction};
