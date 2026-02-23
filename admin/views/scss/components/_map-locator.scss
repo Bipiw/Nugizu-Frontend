@@ -36,13 +36,13 @@
 		flex-direction: column;
 		position: absolute;
 		z-index: 1;
-		top: 1rem;
+		top: 5rem;
 		right: 1rem;
 		left: 1rem;
 
 		@include media-breakpoint-up(lg) {
 			// flex-flow: row wrap;
-			top: 4rem;
+			//top: 4rem;
 		}
 
 		&-group {
@@ -53,34 +53,31 @@
 		}
 
 		&-field {
+			@include bg-white;
+			border-radius: $radius;
+			display: flex;
+			gap: 0.5rem;
 			flex: 1;
 			position: relative;
-			// max-width: 350px;
-		}
-
-		&-input {
-			font-size: 0.85rem;
-			font-weight: $font-weight-bold;
-			border-radius: $radius;
-			border: $border;
-
-			@include bg-white;
-			@include bg-white;
-			box-shadow: $shadow1;
-			height: $height;
-			line-height: $height;
+			padding: 0.5rem;
 			width: 100%;
-			padding: 0.5rem 1rem;
-			padding-#{$end-direction}: 4rem;
+			max-width: 100%;
+
+			// max-width: 350px;
+			.gmp-place-autocomplete {
+				flex: 1;
+				border: none;
+			}
 		}
+
+
 
 		.icn-detect {
-			background-color: transparent;
+			@include bg-white;
+			color: var(--bg-form);
+			aspect-ratio: 1/1;
 			border: none;
-			color: $brand-color;
-			position: absolute;
-			top: 12px;
-			#{$end-direction}: 1rem;
+			border-#{$start-direction}: $border;
 		}
 
 		.btn-locate {

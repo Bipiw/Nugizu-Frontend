@@ -112,7 +112,7 @@ if (null !== ($fld)) {
                             echo HtmlHelper::getFieldHtml($frm, 'product_model', 6);
                             $fld = $frm->getField('product_warranty');
                             if (null !== $fld) {
-                            ?>
+                                ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <?php
@@ -236,20 +236,22 @@ if (null !== ($fld)) {
                                             <div class="map-start">
                                                 <div class="address-map map-locator">
                                                     <div class="delivery-map" id="map" style="height: 620px;"></div>
-
                                                     <div class="form-on-map">
-                                                        <label class="field_label" for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
+                                                        <label class="field_label"
+                                                            for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
                                                         <div class="form-on-map-group">
                                                             <div class="form-on-map-field">
-                                                                <input class="form-on-map-input pac-target-input" id="pac-input" type="text"
+                                                                <gmp-place-autocomplete class="gmp-place-autocomplete"
+                                                                    id="pac-input" type="text"
                                                                     placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
+                                                                </gmp-place-autocomplete>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    <?php
+                                        <?php
                                         echo $frm->getFieldHtml('selprod_lng');
                                         echo $frm->getFieldHtml('selprod_lat');
                                     } ?>
@@ -719,7 +721,7 @@ if (null !== ($fld)) {
                     if (null != $fld) {
                         $fld->addFieldTagAttribute('class', 'form-tagify');
                         $fld->addFieldTagAttribute('id', 'product_tags');
-                    ?>
+                        ?>
                         <div class="card">
                             <div class="card-head">
                                 <div class="card-head-label">
@@ -772,70 +774,70 @@ if (null !== ($fld)) {
     var daysArr = <?php echo json_encode(TimeSlot::getDaysArr($siteLangId)); ?>;
     var ALL = "<?php echo Labels::getLabel('LBL_ALL', $siteLangId); ?>";
     var product_type = <?php echo $productType; ?>;
-    $(function() {
+    $(function () {
         $('body').addClass('isLoading');
         $('#addStock').prepend(fcom.getLoader());
         prodSpecifications();
-        <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
-            '<?php echo $productData['product_prodcat_id']; ?>');
-    <?php } ?>
-    tagifyProducts();
-    productDefaultImages();
-    var langId = getCurrentFrmLangId();
-    select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
-        brand_active: 1,
-        langId: langId
-    });
-    select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
-        langId
-    });
+    <?php if (isset($productData['product_prodcat_id'])) { ?>loadCustomFields(
+                '<?php echo $productData['product_prodcat_id']; ?>');
+        <?php } ?>
+        tagifyProducts();
+        productDefaultImages();
+        var langId = getCurrentFrmLangId();
+        select2('product_brand_id', fcom.makeUrl('Brands', 'autoComplete', [], siteConstants.webrootfront), {
+            brand_active: 1,
+            langId: langId
+        });
+        select2('ptc_prodcat_id', fcom.makeUrl('Products', 'linksAutocomplete', [], siteConstants.webrootfront), {
+            langId
+        });
 
-    select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
-        .webrootfront), {
-        langId
-    });
-    select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
-        langId
-    });
+        select2('ptt_taxcat_id', fcom.makeUrl('products', 'autoCompleteTaxCategories', [], siteConstants
+            .webrootfront), {
+            langId
+        });
+        select2('ps_from_country_id', fcom.makeUrl('Seller', 'countries_autocomplete', []), {
+            langId
+        });
 
-    $('#addProductfrm .optionsJs').each(function(index) {
-        var selectedOptionData = [];
-        if (index in productOptions) {
-            let optionName = productOptions[index]['option_name'];
-            if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
-                optionName += '(' + productOptions[index]['option_identifier'] + ')';
+        $('#addProductfrm .optionsJs').each(function (index) {
+            var selectedOptionData = [];
+            if (index in productOptions) {
+                let optionName = productOptions[index]['option_name'];
+                if (productOptions[index]['option_name'] != productOptions[index]['option_identifier']) {
+                    optionName += '(' + productOptions[index]['option_identifier'] + ')';
+                }
+                selectedOptionData = [{
+                    selected: true,
+                    id: productOptions[index]['option_id'],
+                    text: optionName,
+                    option_is_separate_images: productOptions[index]['option_is_separate_images'],
+                }]
             }
-            selectedOptionData = [{
-                selected: true,
-                id: productOptions[index]['option_id'],
-                text: optionName,
-                option_is_separate_images: productOptions[index]['option_is_separate_images'],
-            }]
-        }
-        select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
-            resetOptionValuesTag,
-            resetOptionValuesTag,
-            '',
-            selectedOptionData
-        );
-        $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
-    });
+            select2($(this).attr('id'), fcom.makeUrl('seller', 'autoCompleteOptions'), optionDataCallback,
+                resetOptionValuesTag,
+                resetOptionValuesTag,
+                '',
+                selectedOptionData
+            );
+            $("#" + $(this).attr('id')).data("select2").$container.addClass("w-100");
+        });
 
 
-    $('#addProductfrm .optionValuesJs').each(function(index) {
-        tagifyOptionValue("#" + $(this).attr('id'));
-    });
-    <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
-        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
-        getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
-    <?php } ?>
-    upcType();
-    document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
-        fixTableColumnWidth();
-    })
+        $('#addProductfrm .optionValuesJs').each(function (index) {
+            tagifyOptionValue("#" + $(this).attr('id'));
+        });
+        <?php if (0 < $recordId && $displayDigitalDownloadList) { ?>
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_FILE; ?>, <?php echo $recordId; ?>);
+            getDigitalDownloads(<?php echo applicationConstants::DIGITAL_DOWNLOAD_LINK; ?>, <?php echo $recordId; ?>);
+        <?php } ?>
+        upcType();
+        document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
+            fixTableColumnWidth();
+        })
 
     });
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('#product_fulfillment_type').trigger('change');
         var attachmentWithInventory = $('.attachmentWithInventoryJs:checked').val();
         <?php if (FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0)) { ?>
@@ -859,12 +861,10 @@ if (null !== ($fld)) {
         <?php if (((FatApp::getConfig('CONF_WITHOUT_PROD_VARIANTS', FatUtility::VAR_INT, 0) && Product::PRODUCT_TYPE_SERVICE == $productType) || $productType == Product::PRODUCT_TYPE_CLASSIFIED) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
             var lng = $('#selprod_lng').val() ?? 0;
             var lat = $('#selprod_lat').val() ?? 0;
-            $.getScript("https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places", function() {
-                initMap(lat, lng); // Example Chandigarh coordinates
-            });
+            initMap(lat, lng);
         <?php } ?>
 
-        $("input[name='selprod_has_location']").change(function() {
+        $("input[name='selprod_has_location']").change(function () {
             if ($(this).is(":checked")) {
                 $('#serviceMapDivJS').removeClass('hidden');
             } else {
@@ -874,7 +874,7 @@ if (null !== ($fld)) {
         $("input[name='selprod_has_location']").trigger("change");
 
     });
-    $(document).on('change', '.attachmentWithInventoryJs', function() {
+    $(document).on('change', '.attachmentWithInventoryJs', function () {
         if (prodTypeDigital == $('.productTypeJs').find(":selected").val()) {
             if (1 == $(this).val()) {
                 $('.digitalDownloadSectionJS').addClass('hidden');
@@ -884,9 +884,9 @@ if (null !== ($fld)) {
         }
     });
 
-    $(window).on('load', function() {
+    $(window).on('load', function () {
         if (null != document.getElementById('stock-block1')) {
-            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function() {
+            document.getElementById('stock-block1').addEventListener('shown.bs.collapse', function () {
                 fixTableColumnWidth();
             });
         }
@@ -895,7 +895,7 @@ if (null !== ($fld)) {
     var unavilableDates = {};
 
     <?php if ($productType == Product::PRODUCT_TYPE_SERVICE) { ?>
-        $(document).ready(function() {
+        $(document).ready(function () {
             const selectedType = $('input[name="selprod_unavilable_date_type"]:checked').val();
             unavilableDates = {};
             unavilableDates[selectedType] = <?php echo json_encode(array_column($unavilableDates, 'rdate_date')); ?>;
@@ -906,7 +906,7 @@ if (null !== ($fld)) {
                 inline: true,
                 locate: '<?php echo strtolower(Language::getAttributesById($langId, 'language_code')); ?>',
                 defaultDate: unavilableDates[selectedType],
-                onChange: function(selectedDates, dateStr, instance) {
+                onChange: function (selectedDates, dateStr, instance) {
                     const type = $('input[name="selprod_unavilable_date_type"]:checked').val();
                     unavilableDates[type] = selectedDates.map(date =>
                         instance.formatDate(date, "Y-m-d")
@@ -914,7 +914,7 @@ if (null !== ($fld)) {
                 }
             });
 
-            $('input[name="selprod_unavilable_date_type"]').on('change', function() {
+            $('input[name="selprod_unavilable_date_type"]').on('change', function () {
                 const prevType = $('input[name="selprod_unavilable_date_type"]:not(:checked)')
                     .val(); // optional
                 const newType = $(this).val();

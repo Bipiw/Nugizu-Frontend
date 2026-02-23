@@ -9,6 +9,7 @@
     - Task-116743 Delivery Slots & Fees Management.    
     - Task-132780- Color contrast checker tool to check the site accessibility ratio, whether good or bad.
     - Screen Reader Accessibility Compliance as per Web Content Accessibility Guidelines (WCAG).
+    - Google places API.
 
 ## New Features : 
     - Task-131489- added video upload funcionality in slider.

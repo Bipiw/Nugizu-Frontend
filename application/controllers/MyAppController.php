@@ -189,6 +189,8 @@ class MyAppController extends FatController
                     'unFavoriteShop' => Labels::getLabel('LBL_UNFAVORITE_SHOP', $this->siteLangId),
                     'deliveryAddressMandatory' => Labels::getLabel('ERR_DELIVERY_ADDRESS_IS_MANDATORY', $this->siteLangId),
                     'instantDelivery' => Labels::getLabel('LBL_INSTANT_DELIVERY', $this->siteLangId),
+                    'allowSearchOnDrag' => FatApp::getConfig('CONF_ALLOW_SEARCH_ON_DRAG', FatUtility::VAR_INT, 0),
+                    'successMessage' => Labels::getLabel('MSG_UPDATED_SUCCESSFULLY', $this->siteLangId),
                 );
 
                 $languages = Language::getAllNames(false);

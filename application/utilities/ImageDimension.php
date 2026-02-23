@@ -232,7 +232,7 @@ class ImageDimension extends FatUtility
 
     public static function getSlideData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 666],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -245,7 +245,7 @@ class ImageDimension extends FatUtility
 
     public static function getProductImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_CLAYOUT2 => [self::WIDTH => 468, self::HEIGHT => 468],
             self::VIEW_CLAYOUT1 => [self::WIDTH => 341, self::HEIGHT => 341],
             self::VIEW_CLAYOUT3 => [self::WIDTH => 300, self::HEIGHT => 300],
@@ -271,7 +271,7 @@ class ImageDimension extends FatUtility
 
     public static function getUserImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_MINI_THUMB => [self::WIDTH => 40, self::HEIGHT => 40],
             self::VIEW_THUMB => [self::WIDTH => 150, self::HEIGHT => 150],
             self::VIEW_MINI => [self::WIDTH => 70, self::HEIGHT => 70],
@@ -286,19 +286,20 @@ class ImageDimension extends FatUtility
     {
         $sizeType = self::formatString($sizeType);
 
-        $arr[AttachedFile::RATIO_TYPE_RECTANGULAR] =  [
+        $arr[AttachedFile::RATIO_TYPE_RECTANGULAR] = [
             self::VIEW_THUMB => [self::WIDTH => 62, self::HEIGHT => 35],
             self::VIEW_MINI => [self::WIDTH => 80, self::HEIGHT => 45],
             self::VIEW_DEFAULT => [self::WIDTH => 500, self::HEIGHT => 280],
         ];
 
-        $arr[AttachedFile::RATIO_TYPE_SQUARE] =  [
+        $arr[AttachedFile::RATIO_TYPE_SQUARE] = [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 200],
             self::VIEW_MINI => [self::WIDTH => 80, self::HEIGHT => 80],
+            self::VIEW_MEDIUM => [self::WIDTH => 300, self::HEIGHT => 300],
             self::VIEW_DEFAULT => [self::WIDTH => 500, self::HEIGHT => 500],
         ];
 
-        $arr[AttachedFile::RATIO_TYPE_CUSTOM] =  $arr[AttachedFile::RATIO_TYPE_SQUARE];
+        $arr[AttachedFile::RATIO_TYPE_CUSTOM] = $arr[AttachedFile::RATIO_TYPE_SQUARE];
 
         if (!empty($sizeType)) {
             if (!array_key_exists($sizeType, $arr[$aspectRatioType])) {
@@ -312,7 +313,7 @@ class ImageDimension extends FatUtility
 
     public static function getShopBannerImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_DESKTOP => [self::WIDTH => 2048, self::HEIGHT => 512],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -325,7 +326,7 @@ class ImageDimension extends FatUtility
 
     public static function getPromotionMediaImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_PREVIEW => [self::WIDTH => 1298, self::HEIGHT => 600],
             self::VIEW_DEFAULT => [self::WIDTH => 1298, self::HEIGHT => 600]
         ];
@@ -337,7 +338,7 @@ class ImageDimension extends FatUtility
     {
         $sizeType = self::formatString($sizeType);
 
-        $arr[AttachedFile::RATIO_TYPE_RECTANGULAR] =  [
+        $arr[AttachedFile::RATIO_TYPE_RECTANGULAR] = [
             self::VIEW_MINI_THUMB => [self::WIDTH => 62, self::HEIGHT => 35],
             self::VIEW_THUMB => [self::WIDTH => 62, self::HEIGHT => 35],
             self::VIEW_LISTING_PAGE => [self::WIDTH => 500, self::HEIGHT => 280],
@@ -345,7 +346,7 @@ class ImageDimension extends FatUtility
             self::VIEW_COLLECTION_PAGE => [self::WIDTH => 160, self::HEIGHT => 90],
         ];
 
-        $arr[AttachedFile::RATIO_TYPE_SQUARE] =  [
+        $arr[AttachedFile::RATIO_TYPE_SQUARE] = [
             self::VIEW_MINI_THUMB => [self::WIDTH => 42, self::HEIGHT => 42],
             self::VIEW_THUMB => [self::WIDTH => 61, self::HEIGHT => 61],
             self::VIEW_LISTING_PAGE => [self::WIDTH => 530, self::HEIGHT => 530],
@@ -365,7 +366,7 @@ class ImageDimension extends FatUtility
 
     public static function getBrandImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
             self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -382,10 +383,10 @@ class ImageDimension extends FatUtility
                 self::VIEW_DEFAULT => [self::WIDTH => 150, self::HEIGHT => 150],
             ],
             AttachedFile::RATIO_TYPE_RECTANGULAR =>
-            [
-                self::VIEW_THUMB => [self::WIDTH => 150, self::HEIGHT => 85],
-                self::VIEW_DEFAULT => [self::WIDTH => 150, self::HEIGHT => 85],
-            ]
+                [
+                    self::VIEW_THUMB => [self::WIDTH => 150, self::HEIGHT => 85],
+                    self::VIEW_DEFAULT => [self::WIDTH => 150, self::HEIGHT => 85],
+                ]
         ];
 
         if (!empty($sizeType)) {
@@ -400,7 +401,7 @@ class ImageDimension extends FatUtility
 
     public static function getSocialFeedImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 120, self::HEIGHT => 80],
             self::VIEW_DEFAULT => [self::WIDTH => 240, self::HEIGHT => 160],
         ];
@@ -410,7 +411,7 @@ class ImageDimension extends FatUtility
 
     public static function getWaterImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
         ];
 
@@ -421,7 +422,7 @@ class ImageDimension extends FatUtility
     {
         $sizeType = self::formatString($sizeType);
 
-        $arr =  [
+        $arr = [
             self::VIEW_MINI => [self::WIDTH => 72, self::HEIGHT => 72],
             self::VIEW_SMALL => [self::WIDTH => 114, self::HEIGHT => 114],
             self::VIEW_THUMB => [self::WIDTH => 150, self::HEIGHT => 150],
@@ -447,7 +448,7 @@ class ImageDimension extends FatUtility
 
     public static function getMobileLogoImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_DEFAULT => [self::WIDTH => 82, self::HEIGHT => 268],
         ];
@@ -457,7 +458,7 @@ class ImageDimension extends FatUtility
 
     public static function getInvoiceLogoImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_DEFAULT => [self::WIDTH => 37, self::HEIGHT => 168],
         ];
@@ -467,7 +468,7 @@ class ImageDimension extends FatUtility
 
     public static function getCategoryCollectionBGImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100]
         ];
 
@@ -477,7 +478,7 @@ class ImageDimension extends FatUtility
 
     public static function getCouponImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_NORMAL => [self::WIDTH => 120, self::HEIGHT => 120],
             self::VIEW_DEFAULT => [self::WIDTH => 600, self::HEIGHT => 400],
@@ -489,7 +490,7 @@ class ImageDimension extends FatUtility
 
     public static function getMetaImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_DEFAULT => [self::WIDTH => 600, self::HEIGHT => 400]
         ];
@@ -499,7 +500,7 @@ class ImageDimension extends FatUtility
 
     public static function getFirstPurchaseCouponImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_NORMAL => [self::WIDTH => 120, self::HEIGHT => 150],
             self::VIEW_DEFAULT => [self::WIDTH => 600, self::HEIGHT => 400],
@@ -513,7 +514,7 @@ class ImageDimension extends FatUtility
     {
         $sizeType = self::formatString($sizeType);
 
-        $arr =  [
+        $arr = [
             self::VIEW_MINI => [self::WIDTH => 72, self::HEIGHT => 72],
             self::VIEW_SMALL => [self::WIDTH => 114, self::HEIGHT => 114],
         ];
@@ -540,7 +541,7 @@ class ImageDimension extends FatUtility
 
     public static function getSocialPlatformImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 100],
             self::VIEW_DEFAULT => [self::WIDTH => 30, self::HEIGHT => 30]
         ];
@@ -551,7 +552,7 @@ class ImageDimension extends FatUtility
 
     public static function getDisplayCollectionImageData(string $sizeType = '', int $layout = 0): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_DESKTOP => [self::WIDTH => 278, self::HEIGHT => 417],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 480],
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
@@ -577,7 +578,7 @@ class ImageDimension extends FatUtility
 
     public static function getDisplayCollectionBGImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100]
         ];
 
@@ -586,7 +587,7 @@ class ImageDimension extends FatUtility
 
     public static function getBlogPostImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_SMALL => [self::WIDTH => 200, self::HEIGHT => 200],
             self::VIEW_LAYOUT1 => [self::WIDTH => 800, self::HEIGHT => 450],
@@ -599,7 +600,7 @@ class ImageDimension extends FatUtility
 
     public static function getBatchProductImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_SMALL => [self::WIDTH => 200, self::HEIGHT => 200],
             self::VIEW_DEFAULT => [self::WIDTH => 400, self::HEIGHT => 400]
@@ -610,7 +611,7 @@ class ImageDimension extends FatUtility
 
     public static function getTestimonialImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_MEDIUM => [self::WIDTH => 300, self::HEIGHT => 300],
             self::VIEW_THUMB => [self::WIDTH => 61, self::HEIGHT => 61],
             self::VIEW_MINI_THUMB => [self::WIDTH => 42, self::HEIGHT => 52],
@@ -622,7 +623,7 @@ class ImageDimension extends FatUtility
 
     public static function getCPageBackgroundImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 150, self::HEIGHT => 45],
             self::VIEW_COLLECTION_PAGE => [self::WIDTH => 45, self::HEIGHT => 41],
             self::VIEW_DEFAULT => [self::WIDTH => 1300, self::HEIGHT => 400],
@@ -633,7 +634,7 @@ class ImageDimension extends FatUtility
 
     public static function getCBlockBackgroundImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_DEFAULT => [self::WIDTH => 1300, self::HEIGHT => 400]
         ];
@@ -643,7 +644,7 @@ class ImageDimension extends FatUtility
 
     public static function getShopCollectionImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_SHOP => [self::WIDTH => 610, self::HEIGHT => 305]
         ];
@@ -653,7 +654,7 @@ class ImageDimension extends FatUtility
 
     public static function getPluginImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_ICON => [self::WIDTH => 30, self::HEIGHT => 30],
             self::VIEW_MINI_THUMB => [self::WIDTH => 61, self::HEIGHT => 61],
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
@@ -668,7 +669,7 @@ class ImageDimension extends FatUtility
 
     public static function getReviewImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_ICON => [self::WIDTH => 30, self::HEIGHT => 30],
             self::VIEW_MINI_THUMB => [self::WIDTH => 61, self::HEIGHT => 61],
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
@@ -683,7 +684,7 @@ class ImageDimension extends FatUtility
 
     public static function getBadgeIconImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 60, self::HEIGHT => 60],
             self::VIEW_MINI => [self::WIDTH => 40, self::HEIGHT => 40]
         ];
@@ -692,7 +693,7 @@ class ImageDimension extends FatUtility
 
     public static function getUserProfileImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_CROPED => [self::WIDTH => 230, self::HEIGHT => 230]
         ];
@@ -704,7 +705,7 @@ class ImageDimension extends FatUtility
 
     public static function getBadgeRequestImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 60, self::HEIGHT => 60],
             self::VIEW_MINI => [self::WIDTH => 35, self::HEIGHT => 35]
         ];
@@ -715,7 +716,7 @@ class ImageDimension extends FatUtility
 
     public static function getCategoryImage(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_LARGE => [self::WIDTH => 400, self::HEIGHT => 400],
             self::VIEW_COLLECTION_PAGE => [self::WIDTH => 45, self::HEIGHT => 41]
@@ -727,7 +728,7 @@ class ImageDimension extends FatUtility
 
     public static function getCategoryIcon(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_COLLECTION_PAGE => [self::WIDTH => 48, self::HEIGHT => 48],
             self::VIEW_DEFAULT => [self::WIDTH => 100, self::HEIGHT => 100],
@@ -739,7 +740,7 @@ class ImageDimension extends FatUtility
 
     public static function getCategoryThumb(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 60, self::HEIGHT => 60],
             self::VIEW_SMALL => [self::WIDTH => 128, self::HEIGHT => 128],
             self::VIEW_ICON => [self::WIDTH => 300, self::HEIGHT => 300],
@@ -751,7 +752,7 @@ class ImageDimension extends FatUtility
 
     public static function getCategorySellerBanner(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 250, self::HEIGHT => 100],
             self::VIEW_ICON => [self::WIDTH => 1320, self::HEIGHT => 320]
         ];
@@ -762,7 +763,7 @@ class ImageDimension extends FatUtility
 
     public static function getCategoryBanner(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 200, self::HEIGHT => 112],
             self::VIEW_MEDIUM => [self::WIDTH => 400, self::HEIGHT => 100],
             self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
@@ -777,7 +778,7 @@ class ImageDimension extends FatUtility
 
     public static function getAdminBadgeRequestImage(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 50, self::HEIGHT => 50],
         ];
 
@@ -787,7 +788,7 @@ class ImageDimension extends FatUtility
 
     public static function getBannerImageData(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_HOME_PAGE_BANNER_TOP_LAYOUT => [self::WIDTH => 1350, self::HEIGHT => 405],
             self::VIEW_HOME_PAGE_BANNER_MIDDLE_LAYOUT => [self::WIDTH => 600, self::HEIGHT => 338],
             self::VIEW_HOME_PAGE_BANNER_BOTTOM_LAYOUT => [self::WIDTH => 600, self::HEIGHT => 198],
@@ -806,7 +807,7 @@ class ImageDimension extends FatUtility
 
         switch ($layout) {
             case Collections::TYPE_BANNER_LAYOUT1:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 666],
                     self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
                     self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -814,7 +815,7 @@ class ImageDimension extends FatUtility
                 ];
                 break;
             case Collections::TYPE_BANNER_LAYOUT2:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 920, self::HEIGHT => 690],
                     self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 480],
                     self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -830,7 +831,7 @@ class ImageDimension extends FatUtility
                 ];
                 break; */
             case Collections::TYPE_BANNER_LAYOUT4:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 1200, self::HEIGHT => 360],
                     self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
                     self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -838,7 +839,7 @@ class ImageDimension extends FatUtility
                 ];
                 break;
             case Collections::TYPE_BANNER_LAYOUT5:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 500, self::HEIGHT => 250],
                     self::VIEW_MOBILE => [self::WIDTH => 600, self::HEIGHT => 300],
                     self::VIEW_TABLET => [self::WIDTH => 600, self::HEIGHT => 300],
@@ -846,7 +847,7 @@ class ImageDimension extends FatUtility
                 ];
                 break;
             case Collections::TYPE_BANNER_LAYOUT6:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 920, self::HEIGHT => 690],
                     self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 960],
                     self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -854,7 +855,7 @@ class ImageDimension extends FatUtility
                 ];
                 break;
             case Collections::TYPE_BANNER_LAYOUT7:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 300, self::HEIGHT => 510],
                     self::VIEW_MOBILE => [self::WIDTH => 300, self::HEIGHT => 510],
                     self::VIEW_TABLET => [self::WIDTH => 300, self::HEIGHT => 510],
@@ -862,7 +863,7 @@ class ImageDimension extends FatUtility
                 ];
                 break;
             case Collections::TYPE_BANNER_LAYOUT8:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 210, self::HEIGHT => 303],
                     self::VIEW_MOBILE => [self::WIDTH => 210, self::HEIGHT => 303],
                     self::VIEW_TABLET => [self::WIDTH => 210, self::HEIGHT => 303],
@@ -870,7 +871,7 @@ class ImageDimension extends FatUtility
                 ];
                 break;
             case Collections::TYPE_BANNER_LAYOUT9:
-                $arr =  [
+                $arr = [
                     self::VIEW_DESKTOP => [self::WIDTH => 384, self::HEIGHT => 576],
                     self::VIEW_MOBILE => [self::WIDTH => 384, self::HEIGHT => 576],
                     self::VIEW_TABLET => [self::WIDTH => 384, self::HEIGHT => 576],
@@ -880,7 +881,7 @@ class ImageDimension extends FatUtility
         }
 
         if (empty($layout)) {
-            $arr =  [
+            $arr = [
                 self::VIEW_DESKTOP => [self::WIDTH => 2000, self::HEIGHT => 666],
                 self::VIEW_MOBILE => [self::WIDTH => 640, self::HEIGHT => 360],
                 self::VIEW_TABLET => [self::WIDTH => 1024, self::HEIGHT => 576],
@@ -902,7 +903,7 @@ class ImageDimension extends FatUtility
 
     public static function getPushNotification(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_DEFAULT => [self::WIDTH => 1000, self::HEIGHT => 563]
         ];
 
@@ -911,7 +912,7 @@ class ImageDimension extends FatUtility
 
     public static function getPaymentPageLogo(string $sizeType = ''): array
     {
-        $arr =  [
+        $arr = [
             self::VIEW_THUMB => [self::WIDTH => 100, self::HEIGHT => 100],
             self::VIEW_DEFAULT => [self::WIDTH => 100, self::HEIGHT => 100]
         ];
@@ -931,7 +932,7 @@ class ImageDimension extends FatUtility
 
     public static function getUploadRatio()
     {
-        return $arr =  [
+        return $arr = [
             '1' => '1:1',
             '2' => '16:9'
         ];
@@ -941,7 +942,7 @@ class ImageDimension extends FatUtility
     {
         $sizetypes = self::getData($type);
 
-        return  [
+        return [
             self::VIEW_DESKTOP => $sizetypes[self::VIEW_DESKTOP],
             self::VIEW_MOBILE => $sizetypes[self::VIEW_MOBILE],
             self::VIEW_TABLET => $sizetypes[self::VIEW_TABLET]
