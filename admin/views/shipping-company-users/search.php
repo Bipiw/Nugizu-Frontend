@@ -86,8 +86,11 @@ foreach ($arrListing as $sn => $row) {
                                                 </use>
                                             </svg>
                                         </i>'
-                    ],
-                    [
+                    ]
+                ];
+                if (FatApp::getConfig("CONF_DISTANCE_SHIPPING_ENABLE", FatUtility::VAR_INT, 0)) {
+                    $data['otherButtons'][] = [
+
                         'attr' => [
                             'href' => 'javascript:void(0)',
                             'onclick' => 'changeUserPassword(' . $row['user_id'] . ')',
@@ -99,8 +102,8 @@ foreach ($arrListing as $sn => $row) {
                                                 </use>
                                             </svg>
                                         </i>'
-                    ],
-                    [
+                    ];
+                    $data['otherButtons'][] = [
                         'attr' => [
                             'href' => UrlHelper::generateUrl('Users', 'login', array($row['user_id'])),
                             'onclick' => '',
@@ -113,8 +116,8 @@ foreach ($arrListing as $sn => $row) {
                                                 </use>
                                             </svg>
                                         </i>'
-                    ]
-                ];
+                    ];
+                }
                 $actionItems = $this->includeTemplate('_partial/listing/listing-action-buttons.php', $data, false, true);
                 $td->appendElement('plaintext', $tdAttr, $actionItems, true);
                 break;
