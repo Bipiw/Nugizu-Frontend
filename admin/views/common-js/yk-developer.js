@@ -699,7 +699,7 @@ async function initMap(lat = 40.72, lng = -73.96, elementId = "map") {
                 address = document.getElementById("geo_postal_code").value;
                 address = country + " " + address;
 
-                geocodeAddress(geocoder, map, infowindow, { address: address });
+                geocodeAddress(geocoder, map, infowindow, { address: address }, true);
             });
     }
 
