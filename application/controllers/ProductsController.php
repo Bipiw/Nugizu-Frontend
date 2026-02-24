@@ -699,6 +699,8 @@ class ProductsController extends MyAppController
                 'selprod_has_location',
                 'shop_country_id',
                 'shop_state_id',
+                'shop_lat',
+                'shop_lng'
             )
         );
         $productRs = $prodSrch->getResultSet();
