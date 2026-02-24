@@ -480,7 +480,9 @@
                                                     var lat = <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
                                                     var lng = <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
                                                     $(document).ready(function() {
-                                                        initMap(lat, lng);
+                                                        setTimeout(function() {
+                                                            initMap(lat, lng);
+                                                        }, 400);
                                                     });
                                                 </script>
                                             <?php } ?>
