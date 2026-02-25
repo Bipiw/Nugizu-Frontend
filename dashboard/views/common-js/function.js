@@ -1359,7 +1359,7 @@ select2 = function (
         dropdownParent: obj,
         closeOnSelect: ele.data("closeOnSelect") || true,
         data: data,
-        dir: langLbl.layoutDirection,
+        // dir: langLbl.layoutDirection,
         allowClear: ele.data("allowClear") || true,
         placeholder: ele.attr("placeholder") || "",
         ajax: {
