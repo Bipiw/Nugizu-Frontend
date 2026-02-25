@@ -52,6 +52,23 @@ class EmailTemplates extends MyAppModel
         return false;
     }
 
+    public static function getEtplPrority($etpl_code)
+    {
+        if (empty($etpl_code)) {
+            return;
+        }
+        $srch = new SearchBase(static::DB_TBL);
+        $srch->addCondition(static::DB_TBL_PREFIX . 'code', 'LIKE', $etpl_code);
+        $srch->addOrder('etpl_priority', 'DESC');
+        $srch->addFld('etpl_priority');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        if ($data = FatApp::getDb()->fetch($srch->getResultSet(),'etpl_priority')) {
+            return $data['etpl_priority'];
+        }
+        return false;
+    }
+
     public static function getSearchObject($langId = 0, $addOrderBy = true)
     {
         $langId = FatUtility::int($langId);
@@ -90,6 +107,7 @@ class EmailTemplates extends MyAppModel
             static::DB_TBL_PREFIX . 'name' => $data['etpl_name'],
             static::DB_TBL_PREFIX . 'subject' => $data['etpl_subject'],
             static::DB_TBL_PREFIX . 'body' => $data['etpl_body'],
+            static::DB_TBL_PREFIX . 'priority' => $data['etpl_priority'],
         );
 
         if (!FatApp::getDb()->insertFromArray(static::DB_TBL, $assignValues, false, array(), $assignValues)) {

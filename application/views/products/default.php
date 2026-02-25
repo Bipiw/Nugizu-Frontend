@@ -39,15 +39,13 @@
             </div>
         </section>
         <script>
-            var lat =
-                <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
-            var lng =
-                <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
-            $.getScript(
-                "https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places",
-                function() {
-                    initProductMap(lat, lng);
-                });
+            var lat = <?php echo $product['selprod_has_location'] ? $product['selprod_lat'] : $shop['shop_lat']; ?>;
+            var lng = <?php echo $product['selprod_has_location'] ? $product['selprod_lng'] : $shop['shop_lng']; ?>;
+            $(document).ready(function() {
+                setTimeout(function() {
+                    initMap(lat, lng);
+                }, 400);
+            });
         </script>
     <?php } ?>
     <div class="relatedProductsSectionJs"></div>

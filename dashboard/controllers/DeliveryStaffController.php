@@ -1222,7 +1222,8 @@ class DeliveryStaffController extends DeliveryStaffBaseController
     public function getSettingsForm(): Form
     {
         $frm = new Form('frmSettings');
-        $frm->addTextBox(Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId), 'location_autocomplete');
+        $htm = '<div class="caption-wraper"><label class="field_label">' . Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId) . '</label></div><div class="field-set form-on-map-field"><gmp-place-autocomplete class="gmp-place-autocomplete" id="searchmyaddress" placeholder="' . Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId) . '" data-field-caption="' . Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId) . '" type="search" name="location_autocomplete" value=""></gmp-place-autocomplete>';
+        $frm->addHTML(Labels::getLabel('LBL_SEARCH_DELIVERY_LOCATION', $this->siteLangId), 'location_autocomplete', $htm);
         $frm->addTextBox(Labels::getLabel('LBL_RADIUS_(KM)', $this->siteLangId), 'suc_delivery_radius');
         $frm->addHiddenField('', 'user_delivery_lat', '', ['id' => 'lat']);
         $frm->addHiddenField('', 'user_delivery_lng', '', ['id' => 'lng']);

@@ -86,7 +86,7 @@ if (null != $fld) {
 
                 $fld = $frm->getField('product_warranty');
                 if (null !== $fld) {
-                ?>
+                    ?>
                     <div class="col-md-6">
                         <div class="form-group">
                             <?php
@@ -96,7 +96,8 @@ if (null != $fld) {
                                     class="spn_must_field">*</span></label>
                             <div class="input-group">
                                 <?php echo $fld->getHtml(); ?>
-                                <select class="warrantyTypeButtonJs form-select" style="max-width:120px"> <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
+                                <select class="warrantyTypeButtonJs form-select" style="max-width:120px">
+                                    <?php echo $warrantTypes[$frm->getField('product_warranty_unit')->value] ?? current($warrantTypes); ?>
                                     <?php foreach ($warrantTypes as $type => $name) { ?>
                                         <option value="<?php echo $type; ?>">
                                             <?php echo $name; ?>
@@ -208,19 +209,24 @@ if (null != $fld) {
                                     </div>
                                 </div>
                             </div>
-                            <div class="distance-map" id="serviceMapDivJS">
-                                <div class="distance-map-body">
-                                    <div class="delivery-map" id="map" style="height: 620px; width: 620px;"></div>
-                                    <div class="form-on-map">
-                                        <div class="form-on-map-group">
-                                            <div class="form-on-map-field">
-                                                <input class="form-on-map-input pac-target-input" id="pac-input" type="text" placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
+                            <div class="col-md-12">
+                                <div class="distance-map" id="serviceMapDivJS">
+                                    <div class="distance-map-body">
+                                        <div class="delivery-map" id="map"></div>
+                                        <div class="form-on-map">
+                                            <div class="form-on-map-group">
+                                                <div class="form-on-map-field">
+                                                    <gmp-place-autocomplete class="gmp-place-autocomplete" id="pac-input"
+                                                        type="text"
+                                                        placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
+                                                    </gmp-place-autocomplete>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        <?php
+                            <?php
                             echo $frm->getFieldHtml('selprod_lng');
                             echo $frm->getFieldHtml('selprod_lat');
                         } ?>
@@ -697,7 +703,7 @@ if (null != $fld) {
         if (null != $fld) {
             $fld->addFieldTagAttribute('class', 'form-tagify');
             $fld->addFieldTagAttribute('id', 'product_tags');
-        ?>
+            ?>
             <div class="card">
                 <div class="card-head">
                     <div class="card-head-label">

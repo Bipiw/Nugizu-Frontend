@@ -146,12 +146,15 @@ class EmailTemplatesController extends ListingBaseController
 
         $etplCode = $post['etpl_code'];
 
+        $prority = EmailTemplates::getEtplPrority($etplCode) ?? 5;
+
         $data = [
             'etpl_lang_id' => $lang_id,
             'etpl_code' => $etplCode,
             'etpl_name' => $post['etpl_name'],
             'etpl_subject' => $post['etpl_subject'],
             'etpl_body' => $post['etpl_body'],
+            'etpl_priority' => $prority
         ];
 
         $etplCode = $data['etpl_code'];

@@ -746,48 +746,60 @@ $(document).on("click", "#copyBtn", function (e) {
 	}
 });
 
-function initMap(lat, lng) {
-	lat = parseFloat(lat);
-	lng = parseFloat(lng);
-	var map = new google.maps.Map(document.getElementById("map"), {
-		center: {
-			lat: lat,
-			lng: lng
-		},
-		zoom: 12,
-		fullscreenControl: false
-	});
+async function initMap(lat, lng) {
+    // 1. Sanitize Coordinates
+    lat = parseFloat(lat) || 40.72;
+    lng = parseFloat(lng) || -73.96;
+    const center = { lat: lat, lng: lng };
 
-	var marker = new google.maps.Marker({
-		position: {
-			lat: lat,
-			lng: lng
-		},
-		map: map,
-		draggable: true
-	});
+    const { Map } = await google.maps.importLibrary("maps");
+    const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+    const { Place } = await google.maps.importLibrary("places");
 
-	google.maps.event.addListener(marker, "dragend", function (e) {
-		$('#selprod_lng').val(e.latLng.lng());
-		$('#selprod_lat').val(e.latLng.lat());
-	});
+    map = new Map(document.getElementById("map"), {
+        center: center,
+        zoom: 12,
+        fullscreenControl: false,
+        mapId: "DEMO_MAP_ID", 
+    });
 
-	var input = document.getElementById("pac-input");
-	var searchBox = new google.maps.places.SearchBox(input);
+    marker = new AdvancedMarkerElement({
+        map: map,
+        position: center,
+        gmpDraggable: true,
+        title: "Product Location"
+    });
 
-	map.addListener("bounds_changed", function () {
-		searchBox.setBounds(map.getBounds());
-	});
-	searchBox.addListener("places_changed", function () {
-		const places = searchBox.getPlaces();
-		if (!places || places.length === 0) return;
+    marker.addListener("dragend", () => {
+        const pos = marker.position; 
+        $('#selprod_lat').val(pos.lat);
+        $('#selprod_lng').val(pos.lng);
+    });
 
-		const place = places[0];
+    const autocompleteElement = document.getElementById("pac-input");
 
-		marker.setPosition(place.geometry.location);
+    autocompleteElement.addEventListener("gmp-select", async ({ placePrediction }) => {
 
-		map.panTo(place.geometry.location);
-		$('#selprod_lng').val(place.geometry.location.lng());
-		$('#selprod_lat').val(place.geometry.location.lat());
-	});
+        const selectedPlace = placePrediction.toPlace();
+        
+        await selectedPlace.fetchFields({ 
+            fields: ["location", "displayName"] 
+        });
+
+        if (!selectedPlace.location) {
+            console.error("No location data available for this selection.");
+            return;
+        }
+
+        const newPos = {
+            lat: selectedPlace.location.lat(),
+            lng: selectedPlace.location.lng()
+        };
+
+        marker.position = newPos;
+        map.panTo(newPos);
+
+        $('#selprod_lat').val(newPos.lat);
+        $('#selprod_lng').val(newPos.lng);
+    });
 }

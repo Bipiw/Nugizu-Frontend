@@ -71,6 +71,9 @@ var controllerName = '<?php echo LibHelper::getControllerName(); ?>';
 
 $mapApiKey = FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '');
 if (!empty($mapApiKey)) { ?>
-<script async src="https://maps.google.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places&callback=loadMap">
-</script>
+<script
+        src="https://maps.googleapis.com/maps/api/js?key=<?php echo $mapApiKey; ?>&libraries=places,marker&loading=async&callback=initMap&v=weekly"
+        async
+        defer>
+    </script>
 <?php }

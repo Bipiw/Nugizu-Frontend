@@ -6,6 +6,7 @@
     width: auto;
     align-items: flex-start;
     position: relative;
+    margin: 0;
 
     &-sm {
         .product-profile-thumbnail {
@@ -55,7 +56,6 @@
         width: 50px;
         border: $border;
         border-radius: $common-radius;
-        margin: 0;
         //margin-#{$end-direction}: 10px;
         display: flex;
         justify-content: center;

@@ -2004,8 +2004,8 @@ mark,
       margin-#{$end-direction}: 0.5rem;
 
       >img {
-       // width: 20px;
-       // height: 20px;
+        // width: 20px;
+        // height: 20px;
       }
     }
   }
@@ -3451,10 +3451,12 @@ $header-height: 65px;
     position: relative;
   }
 
-  &-ui {
+  .delivery-map {
     width: 100%;
-    min-height: 450px;
+    aspect-ratio: 1/1;
+    min-height: 400px;
   }
+
 
   .form-on-map {
     $height: 52px !important;
@@ -3465,7 +3467,7 @@ $header-height: 65px;
     flex-direction: column;
     position: absolute;
     z-index: 1;
-    top: 1rem;
+    top: 5rem;
     #{$end-direction}: 1rem;
     #{$start-direction}: 1rem;
     max-width: 500px;
@@ -3473,7 +3475,7 @@ $header-height: 65px;
 
     @include media-breakpoint-up(lg) {
       // flex-flow: row wrap;
-      top: 4rem;
+      // top: 4rem;
     }
 
     &-group {
@@ -3484,33 +3486,33 @@ $header-height: 65px;
     }
 
     &-field {
-      flex: 1;
-      position: relative;
-      // max-width: 350px;
-    }
-
-    &-input {
-
       @include bg-white;
       border-radius: $radius;
-      border: $border;
-      box-shadow: $shadow1;
-      font-size: 0.85rem;
-      font-weight: $font-weight-normal;
-      height: $height;
-      line-height: $height;
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+      position: relative;
+      padding: 0.5rem;
       width: 100%;
-      padding: 0.5rem 1rem;
-      padding-#{$end-direction}: 4rem;
+      max-width: 100%;
+
+
+
+      // max-width: 350px;
+      .gmp-place-autocomplete {
+        flex: 1;
+        border: none;
+      }
     }
 
+
+
     .icn-detect {
-      background-color: transparent;
+      @include bg-white;
+      color: var(--bg-form);
+      aspect-ratio: 1/1;
       border: none;
-      color: $brand-color;
-      position: absolute;
-      top: 12px;
-      #{$end-direction}: 1rem;
+      border-#{$start-direction}: $border;
     }
 
     .btn-locate {
@@ -3520,9 +3522,7 @@ $header-height: 65px;
   }
 }
 
-.pac-container {
-  z-index: $zindex-modal;
-}
+
 
 [dir="rtl"] .default-ltr {
   direction: ltr;

@@ -659,14 +659,14 @@ if (null !== $fld) {
                         <div class="map-start">
                             <div class="address-map map-locator">
                                 <div class="delivery-map" id="map" style="height: 620px;"></div>
-
                                 <div class="form-on-map">
                                     <label class="field_label"
                                         for="pac-input"><?php echo Labels::getLabel('LBL_SERVICE_LOCATION', $siteLangId) ?></label>
                                     <div class="form-on-map-group">
                                         <div class="form-on-map-field">
-                                            <input class="form-on-map-input pac-target-input" id="pac-input" type="text"
+                                            <gmp-place-autocomplete class="gmp-place-autocomplete" id="pac-input"
                                                 placeholder="<?php echo Labels::getLabel('LBL_SEARCH_PRODUCT_LOCATION', $siteLangId); ?>">
+                                            </gmp-place-autocomplete>
                                         </div>
                                     </div>
                                 </div>
@@ -735,11 +735,7 @@ if (null !== $fld) {
         <?php if (in_array($product_type, [Product::PRODUCT_TYPE_SERVICE, Product::PRODUCT_TYPE_CLASSIFIED]) && !empty(FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''))) { ?>
             var lng = $('#selprod_lng').val() ?? 0;
             var lat = $('#selprod_lat').val() ?? 0;
-            $.getScript(
-                "https://maps.googleapis.com/maps/api/js?key=<?= FatApp::getConfig('CONF_GOOGLEMAP_API_KEY'); ?>&libraries=places",
-                function () {
-                    initMap(lat, lng); // Example Chandigarh coordinates
-                });
+            initMap(lat, lng);
         <?php } ?>
         if (productType == PRODUCT_TYPE_DIGITAL || shippedBySeller == 0) {
             $(".selprod_cod_enabled_fld").hide();

@@ -198,8 +198,12 @@ $form-bg-inverse: #fff;
     font-weight: 500;
 
     &:empty {
-      min-height: 25px;
-      display: block;
+      display: none;
+
+      @include media-breakpoint-up(md) {
+        min-height: 21px;
+        display: block;
+      }
     }
   }
 

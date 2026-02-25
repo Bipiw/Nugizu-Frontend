@@ -96,12 +96,12 @@ foreach ($moreSellersProductsArr as $product) {
 }
 
 foreach ($productsByShop as $shopId => &$marker) {
-    $contentString = '<div class="seller-card seller-card-map">
-                        <div class="seller-card-thumbnail">
-                            <img class="seller-card-img" src="' . UrlHelper::generateFullUrl('image', 'shopLogo', [$shopId, $siteLangId, ImageDimension::VIEW_SMALL]) . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_SMALL) . '>
+    $contentString = '<div class="seller-map">
+                        <div class="seller-map-thumbnail">
+                            <img class="seller-map-img" src="' . UrlHelper::generateFullUrl('image', 'shopLogo', [$shopId, $siteLangId, ImageDimension::VIEW_SMALL]) . '" ' . HtmlHelper::getImgDimParm(ImageDimension::TYPE_SHOP_LOGO, ImageDimension::VIEW_SMALL) . '>
                         </div>
-                        <div class="seller-card-data">
-                        <div class="seller-card-title">' . $marker['shop_name'] . '</div>                
+                        <div class="seller-map-data">
+                        <div class="seller-map-title">' . $marker['shop_name'] . '</div>                
                         </div> 
                     </div>
             <ul class="gmap-list">';
@@ -109,7 +109,7 @@ foreach ($productsByShop as $shopId => &$marker) {
         $amount = CommonHelper::displayMoneyFormat($product['theprice']);
         $contentString .= '<li class="gmap-list-item">
                                 <figure class="product-profile">
-                                    <div class="product-profile-thumbnail"><img class="product-img" width="36" height="auto" src="' . $product['img'] . '" alt="' . $product['name'] . '"></div>
+                                    <div class="product-profile-thumbnail"><img class="product-img" height="auto" src="' . $product['img'] . '" alt="' . $product['name'] . '"></div>
                                     <div class="product-profile-data"><div class="title"><a href="' . $product['url'] . '" title="' . $product['name'] . '">' . $product['name'] . '</a>  <div class="price">' . $amount . '</div></div>
                                        
                                     </div>

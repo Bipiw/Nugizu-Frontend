@@ -469,7 +469,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     flex-direction: column;
     position: absolute;
     z-index: 1;
-    top: 1rem;
+    top: 5rem;
     #{$end-direction}: 1rem;
     #{$start-direction}: 1rem;
     max-width: 500px;
@@ -477,7 +477,7 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
 
     @include media-breakpoint-up(lg) {
         // flex-flow: row wrap;
-        top: 4rem;
+        //top: 4rem;
     }
 
     &-group {
@@ -488,34 +488,30 @@ $btn-focus-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 
     }
 
     &-field {
-        flex: 1;
-        position: relative;
-        // max-width: 350px;
-    }
-
-    &-input {
-
         @include bg-white;
         border-radius: $radius;
-        border: $border;
-        box-shadow: $shadow1;
-        font-size: 0.85rem;
-        font-weight: $font-weight-normal;
-        height: $height;
-        line-height: $height;
+        display: flex;
+        gap: 0.5rem;
+        flex: 1;
+        position: relative;
+        padding: 0;
         width: 100%;
-        padding: 0.5rem 1rem;
-        padding-#{$end-direction}: 4rem;
+        max-width: 100%;
+
+        // max-width: 350px;
+        .gmp-place-autocomplete {
+            flex: 1;
+            border: none;
+        }
     }
 
     .icn-detect {
-
         @include bg-white;
+        color: var(--bg-form);
+        aspect-ratio: 1/1;
+        width: 40px;
         border: none;
-        color: $brand-color;
-        position: absolute;
-        top: 12px;
-        #{$end-direction}: 1rem;
+        border-#{$start-direction}: $border;
     }
 
     .btn-locate {
