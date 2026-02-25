@@ -242,7 +242,7 @@ class Tax extends MyAppModel
             }
 
             if ($this->toStateId > 0) {
-                $srch->addDirectCondition('(taxruleloc_to_country_id = -1 or (taxruleloc_to_country_id = ' . $this->toCountryId . ' and ((taxruleloc_type = ' . TaxRule::TYPE_INCLUDE_STATES . ' AND taxruleloc_to_state_id = ' . $this->toStateId . ') OR (taxruleloc_type = ' . TaxRule::TYPE_ALL_STATES . ' AND taxruleloc_to_state_id = -1) OR (taxruleloc_type = ' . TaxRule::TYPE_EXCLUDE_STATES . ' AND taxruleloc_to_state_id != ' . $this->toStateId . ' and (select count(1) from ' . TaxRuleLocation::DB_TBL . ' where taxruleloc_type = ' . TaxRule::TYPE_EXCLUDE_STATES . ' and taxruleloc_to_state_id = ' . $this->toStateId . ' and taxruleloc_taxcat_id = ptt.ptt_taxcat_id) = 0))))', 'AND');
+                $srch->addDirectCondition('(taxruleloc_to_country_id = -1 or (taxruleloc_to_country_id = ' . $this->toCountryId . ' and ((taxruleloc_type = ' . TaxRule::TYPE_INCLUDE_STATES . ' AND taxruleloc_to_state_id = ' . $this->toStateId . ') OR (taxruleloc_type = ' . TaxRule::TYPE_ALL_STATES . ' AND taxruleloc_to_state_id = -1) OR (taxruleloc_type = ' . TaxRule::TYPE_EXCLUDE_STATES . ' AND taxruleloc_to_state_id != ' . $this->toStateId . /* ' and (select count(1) from ' . TaxRuleLocation::DB_TBL . ' where taxruleloc_type = ' . TaxRule::TYPE_EXCLUDE_STATES . ' and taxruleloc_to_state_id = ' . $this->toStateId . ' and taxruleloc_taxcat_id = ptt.ptt_taxcat_id) = 0 '. */ '))))', 'AND');
             }
             $srch->addMultipleFields(array('*', 'ts.taxstr_is_combined', 'taxRule.taxrule_taxstr_id', 'taxstr_name', '(CASE WHEN taxruleloc_type = ' . TaxRule::TYPE_ALL_STATES . ' and taxruleloc_to_country_id = -1 THEN 99 WHEN taxruleloc_type = ' . TaxRule::TYPE_ALL_STATES . ' and taxruleloc_to_country_id = ' . $this->toCountryId . ' THEN 98 ELSE taxruleloc_type END) AS displayOrder'));
             //$srch->addGroupBy('taxrule_id');
@@ -732,17 +732,17 @@ class Tax extends MyAppModel
         $taxData = array();
         $taxObj = static::getTaxCatObjByProductId($productId, $langId);
         $taxObj->addCondition('ptt_seller_user_id', '=', 'mysql_func_' . $userId, 'AND', true);
-             
+
         if ($fields) {
             $taxObj->addMultipleFields($fields);
-        }else{
+        } else {
             $taxPluginId = Tax::getActivatedServiceId();
             if (0 < $taxPluginId) {
                 $fields = ['concat(IFNULL(taxcat_name,taxcat_identifier)', '" (",taxcat_code,")") as taxcat_name', 'taxcat_id'];
             } else {
-                $fields = ['IFNULL(taxcat_name,taxcat_identifier) as taxcat_name', 'taxcat_id'];               
+                $fields = ['IFNULL(taxcat_name,taxcat_identifier) as taxcat_name', 'taxcat_id'];
             }
-            $taxObj->addCondition('taxcat_plugin_id', '=', $taxPluginId);  
+            $taxObj->addCondition('taxcat_plugin_id', '=', $taxPluginId);
             $taxObj->addMultipleFields($fields);
         }
 
