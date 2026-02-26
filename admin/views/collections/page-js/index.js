@@ -16,47 +16,52 @@ $(document).on('change', '.prefDimensionsJs', function () {
 
 (function () {
     bindSortable = function () {
-        if (1 > $('[data-field="dragdrop"]').length) {
+
+        if ($('[data-field="dragdrop"]').length < 1) {
             return;
         }
+
         $(".listingTableJs tbody.listingRecordJs").sortable({
+
             handle: '.handleJs',
             helper: fixWidthHelper,
             start: fixPlaceholderStyle,
+
             update: function (event, ui) {
                 fcom.displayProcessing();
                 $('.listingTableJs').prepend(fcom.getLoader());
                 var order = $(this).sortable('toArray');
+                var currentPage = parseInt(
+                    $("form[name='frmRecordSearchPaging'] input[name='page']").val()
+                ) || 1;
+                var pageSize = parseInt($("#pageSize").val()) || order.length;
+                var offset = (currentPage - 1) * pageSize;
                 var data = '';
-                const bindData = new Promise((resolve, reject) => {
-                    for (let i = 0; i < order.length; i++) {
-                        data += 'collectionList[' + (i + 1) + ']=' + order[i];
-                        if (i + 1 < order.length) {
-                            data += '&';
-                        }
+                for (let i = 0; i < order.length; i++) {
+                    var realPosition = offset + (i + 1);
+                    data += 'collectionList[' + realPosition + ']=' + order[i];
+                    if (i + 1 < order.length) {
+                        data += '&';
                     }
-                    resolve(data);
-                });
-                bindData.then(
-                    function (value) {
-                        fcom.ajax(fcom.makeUrl(controllerName, 'updateOrder'), value, function (res) {
-                            fcom.closeProcessing();
-                            fcom.removeLoader();
-                            var ans = JSON.parse(res);
-                            if (ans.status != 1) {
-                                fcom.displayErrorMessage(ans.msg);
-                                return;
-                            }
-                            fcom.displaySuccessMessage(ans.msg);
-                            reloadList();
-                        });
-                    },
-                    function (error) {
-                        fcom.removeLoader();
+                }
+
+                fcom.ajax(
+                    fcom.makeUrl(controllerName, 'updateOrder'),
+                    data,
+                    function (res) {
                         fcom.closeProcessing();
+                        fcom.removeLoader();
+                        var ans = JSON.parse(res);
+                        if (ans.status != 1) {
+                            fcom.displayErrorMessage(ans.msg);
+                            return;
+                        }
+                        fcom.displaySuccessMessage(ans.msg);
+                        searchRecords(document.frmRecordSearchPaging, currentPage);
+
                     }
                 );
-            },
+            }
         });
     };
 
