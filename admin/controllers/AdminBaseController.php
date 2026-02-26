@@ -25,7 +25,7 @@ class AdminBaseController extends FatController
 
         if (!AdminAuthentication::isAdminLogged()) {
             CommonHelper::initCommonVariables(true);
-            if ($this->_controllerName != 'HomeController') {
+            if ($this->_controllerName != 'HomeController' || FatUtility::isAjaxCall()) {
                 LibHelper::exitWithError(Labels::getLabel('ERR_SESSION_SEEMS_TO_BE_EXPIRED', CommonHelper::getLangId()), false, true);
             }
             FatApp::redirectUser(UrlHelper::generateUrl('AdminGuest', 'loginForm'));
