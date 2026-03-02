@@ -20,7 +20,7 @@ class ImportexportCommon extends FatModel
         //$this->defaultLangId = FatApp::getConfig('CONF_DEFAULT_SITE_LANG',FatUtility::VAR_INT,CommonHelper::getLangId());
         $this->defaultLangId = CommonHelper::getLangId();
         $this->db = FatApp::getDb();
-        $this->settings = $this->getSettingsArr();
+        $this->settings = $this->getSettingsArr(true);
     }
 
     public function CSVFileName($fileName = '', $langId = 0)

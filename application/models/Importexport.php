@@ -3692,7 +3692,7 @@ class Importexport extends ImportexportCommon
                     $errMsg = Labels::getLabel("LBL_Invalid_Custom_Field", $langId);
                     CommonHelper::writeToCSVFile($this->CSVfileObj, array($rowIndex, ($valFldIndex), $errMsg));
                 }
-                
+
                 if (isset($attributeData['attr_type']) && $attributeData['attr_type'] == AttrGroupAttribute::ATTRTYPE_NUMBER && false === $errorInRow) {
                     $columnVal = (int)$customFldsArr['field_value'];
                     if ($columnVal <= "0" || $columnVal > "99999999999") {
