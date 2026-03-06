@@ -59,7 +59,6 @@ class Importexport extends ImportexportCommon
     public const ACTION_SELLER_PRODUCTS = 3;
 
     private $actionType = self::ACTION_ALL_PRODUCTS;
-    private $settings = [];
 
     public static function getImportExportTypeArr($type, $langId, $sellerDashboard = false)
     {
@@ -812,7 +811,8 @@ class Importexport extends ImportexportCommon
 
     public function exportCategories($langId, $userId = 0)
     {
-        $userId = FatUtility::int($userId);
+        $userId = FatUtility::int($userId);        
+        $this->settings = $this->getSettings($userId);
 
         if (!$userId) {
             $urlKeywords = $this->getAllRewriteUrls(ProductCategory::REWRITE_URL_PREFIX);
