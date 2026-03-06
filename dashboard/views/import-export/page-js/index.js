@@ -48,7 +48,7 @@ $(document).ready(function () {
             fcom.ajax(fcom.makeUrl('ImportExport', 'exportForm', [actionType]), '', function (t) {
                 fcom.removeLoader();
                 fcom.closeProcessing();
-                $.ykmodal(t, true);
+                $.ykmodal(t);
             });
         }
     };
