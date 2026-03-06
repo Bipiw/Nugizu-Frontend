@@ -6,16 +6,6 @@
                 <?php echo Labels::getLabel('LBL_SOLD_OUT', $siteLangId); ?>
             </div>
         <?php } ?>
-        <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
-            <div class="not-available">
-                <svg class="svg">
-                    <use
-                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#linkedinfo">
-                    </use>
-                </svg>
-                <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
-            </div>
-        <?php } ?>
 
         <?php $uploadedTime = AttachedFile::setTimeParam($product['product_updated_on']); ?>
         <div class="products-img">
@@ -45,9 +35,19 @@
         </div>
     </div>
     <?php $selprod_condition = true; ?>
-    <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
-        <div class="products-foot">
-            <?php require(CONF_THEME_PATH . '_partial/collection/product-price.php'); ?>
-        </div>
-    <?php } ?>
+    <div class="products-foot">
+        <?php if (true == $displayProductNotAvailableLable && array_key_exists('availableInLocation', $product) && 0 == $product['availableInLocation']) { ?>
+            <div class="products-price">
+                <span class="products-price-new">
+                    <?php echo Labels::getLabel('LBL_NOT_AVAILABLE', $siteLangId); ?>
+                </span>
+            </div>
+        <?php } else if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
+            <?php if (false === SellerProduct::isPriceHidden($product['selprod_hide_price'], $product['shop_rfq_enabled'])) { ?>
+                <div class="products-price">
+                    <span class="products-price-new" aria-label="Current Price: <?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?>"><?php echo trim(CommonHelper::displayMoneyFormat($product['theprice'], true, false, true, false, false, true)); ?></span>
+                </div>
+            <?php } ?>
+        <?php } ?>
+    </div>
 </div>
